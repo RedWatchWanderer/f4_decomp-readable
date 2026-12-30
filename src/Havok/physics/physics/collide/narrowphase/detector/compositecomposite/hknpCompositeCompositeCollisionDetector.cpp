@@ -7,6 +7,8 @@
 #include "hknpCollisionTypes.h"
 #include "hkPlanarPrelude.h"
 #include "shared/hknpQueryFilterData.h"
+#include "havok_base.h"
+#include "types/hknpShapeTagPathEntry.h"
 
 // @f4 0x14176c2b0
 // Base implementation: the detector keeps no collision cache of its own.
@@ -96,13 +98,6 @@ void hkDeallocateStack_hknpManifold(Element* ptr, int n)
 namespace ns_hkInplaceArray_unsigned_int_1024_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x14176dd80)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -196,12 +191,6 @@ void hkBlockStreamBase_RandomAccessConsumer_consume(int64_t self,int64_t block,u
 
 // @f4 0x14176dfd0
 namespace ns_hknpShapeTagCodec_decode {
-struct hknpShapeTagPathEntry {
-    uint16_t m_shapeTag;
-    const hknpShape* m_parentShape;
-    uint32_t m_shapeKey;
-    const hknpShape* m_shape;
-};
 
 // src: reasoned (vtable slots 0..4 are unknown stand-ins)
 class hkReferencedObject {
@@ -231,12 +220,6 @@ void hknpShapeTagCodec::decode(const hknpShapeTagPathEntry* shapeTagPath, int nu
 
 // @f4 0x14176e0e0
 namespace ns_hknpShapeTagCodec_decodeImpl {
-struct hknpShapeTagPathEntry {
-    uint16_t m_shapeTag;
-    const hknpShape* m_parentShape;
-    uint32_t m_shapeKey;
-    const hknpShape* m_shape;
-};
 
 // src: reasoned (vtable slots 0..4 are unknown stand-ins)
 class hkReferencedObject {

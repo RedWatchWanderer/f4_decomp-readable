@@ -4,8 +4,8 @@
 #include "Actor.h"
 #include <math.h>
 #include <xmmintrin.h>
+#include "types/BGSKeyword.h"
 
-class BGSKeyword;
 class HandleManager;
 
 // A smart pointer to an object that holds its own reference count (the engine's NiPointer).

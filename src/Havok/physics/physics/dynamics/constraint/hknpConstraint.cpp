@@ -10,6 +10,9 @@
 #include "hknpCollisionTypes.h"
 #include "shared/hkpSolverResults.h"
 #include "shared/hknpConstraintIdDiscriminant.h"
+#include "types/hknpImmediateConstraintIdDiscriminant.h"
+#include "types/hkpConstraintAtom.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
 
 // @f4 0x141760e00
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
@@ -18,7 +21,6 @@ namespace ns_hknpConstraint_init {
 
 typedef hkHandle<unsigned, 0x7fffffff, struct hknpConstraintIdDiscriminant>
     hknpConstraintId;
-struct hknpImmediateConstraintIdDiscriminant;
 class hkpConstraintAtom {
 public:
   enum SolvingMethod { METHOD_STABILIZED, METHOD_OLD };
@@ -393,7 +395,6 @@ void hkAllocateChunk_char(uint32_t numberOfObjects)
 namespace ns_hknpConstraint_initCommon {
 // src: PC_PDB_2019 0x1417612e0
 
-struct hkpConstraintAtom;
 
 // hknpBodyId: hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
 typedef struct { unsigned int m_value; } hknpBodyId;
@@ -635,8 +636,6 @@ namespace ns_hknpConstraint_initPermanent {
 
 struct hkpConstraintRuntime;
 
-struct hknpBodyIdBaseDiscriminant;
-struct hknpImmediateConstraintIdDiscriminant;
 
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
 

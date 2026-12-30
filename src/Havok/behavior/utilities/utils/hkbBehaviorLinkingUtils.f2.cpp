@@ -8,6 +8,7 @@
 #include "hkbContext.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "shared/hkbVariableBindingSet.h"
+#include "types/hkSemaphore.h"
 
 // @f4 0x1418b2bf0
 namespace ns_hkbBehaviorLinkingUtils_convertAnnotationsToTriggers_hkbClipGenerator {
@@ -72,7 +73,6 @@ namespace ns_hkbBehaviorLinkingUtils_convertAnnotationsToTriggers_hkbClipGenerat
 
 template<class T0, class T1> class hkStringMap;
 struct hkJob;
-class hkSemaphore;
 class hkaAnimatedReferenceFrame;
 class hkaAnimation;
 class hkaAnimationBinding;

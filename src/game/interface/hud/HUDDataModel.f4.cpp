@@ -17,6 +17,10 @@
 #include "shared/BSTValueEvent.h"
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
 #include "BSTSingletonSDM.h"
+#include "types/ColorUpdateEvent.h"
+#include "types/BSInputEventReceiver.h"
+#include "types/TeleportPath.h"
+#include "types/BSFixedStringCS.h"
 
 // @f4 0x140a50d30
 namespace ns_GameUIModel_ctor {
@@ -46,7 +50,6 @@ public:
 // The global event singleton.  src: PC_PDB_2019 (BSTGlobalEvent* pinstanceS)
 extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
-struct ColorUpdateEvent;
 struct RevertPlayerCharacterEvent;
 struct DoBeforeNewOrLoadCompletedEvent;
 class SaveLoadMessageTypeEvent;
@@ -218,13 +221,6 @@ struct CalculateCompassMarkersFunctor
 	BSTArray<HUDCompassMarker*, BSTArrayHeapAllocator> MarkersA;
 };
 
-class __declspec(novtable) BSInputEventReceiver
-{
-public:
-	virtual ~BSInputEventReceiver() {}
-
-	char pad08[0x8];
-};
 
 extern void* BSTSingletonSDMBase_pinstanceS_HUDDataModel; // HUDDataModel's singleton pointer
 
@@ -346,7 +342,6 @@ namespace ns_HUDDataModel_UpdateCompassModel {
 // src: PDB 1.10.155 (class, struct, enumeration, enumerator, member, method, parameter and layout of the stand-in types;
 // untouched ranges are gaps named by their offset)
 
-class TeleportPath;
 class TESObjectREFR;
 
 // src: PDB 1.10.155 (the class, its base and the copy constructor it declares)
@@ -1870,23 +1865,6 @@ public:
 
     void* data;
 };
-// A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
-    ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
-
-    // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
-
-    // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
-    // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_dtor();
-
-    void* data;
-};
 
 // The value of HUDEnemyHealthDisplayEvent: a string and 16 bytes of plain data.  src: modding community (Buffout 4
 // PDB, name); layout src: reasoned (one BSFixedString destroyed, 24 bytes before the flag)
@@ -2894,23 +2872,6 @@ public:
 
     // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
     BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
-
-    void* data;
-};
-// A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
-    ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
-
-    // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
-
-    // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
-    // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_dtor();
 
     void* data;
 };

@@ -27,6 +27,9 @@
 #include "IKeywordFormBase.h"
 #include "shared/ArrayEqualFunctor.h"
 #include "fields/RaceSubGraphData.h"
+#include "types/SubGraphData.h"
+#include "types/BGSKeyword.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1400301a0
 namespace ns_BGSAnimationSubGraphDataSingleton_dtor {
@@ -141,7 +144,6 @@ struct RaceIndexMap
     RaceIndexMapEntry* pEntries;    // 28
 };
 
-struct SubGraphData;
 
 // src: PC_PDB_2019 (RaceSubGraphData, reduced)
 class RaceSubGraphData
@@ -1257,7 +1259,6 @@ private:
 template <class T, size_t Count>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * Count> > {};
 
-class BGSKeyword;
 
 
 template <class T, class F, class Allocator1, class Allocator2>
@@ -1829,8 +1830,6 @@ bool BGSAnimationSubGraphDataSingleton_lambda_b2f1c61a_helper_func_cdecl(void** 
 
 // @f4 0x140032ba0
 namespace ns_BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_ctor_BSScrapArrayAllocator {
-class BGSKeyword;
-class ScrapHeap;
 
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable[];
@@ -2602,11 +2601,6 @@ enum ForEachResult {
 };
 }
 
-// class key unknown (no RTTI)
-class SubGraphData {
-public:
-    uint8_t bytes[0x70];
-};
 
 // src: RTTI (class key)
 class IRaceSubGraphDataFunctor {
@@ -4143,8 +4137,6 @@ void BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_AddUninitialized(void* sel
 }   // namespace ns_BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_AddUninitialized
 
 // @f4 0x140035910
-namespace ns_BSTArray_SubGraphData_BSTArrayHeapAllocator_AddUninitialized {
-struct SubGraphData;  // SubGraphData
 
 // BSTArray<SubGraphData, BSTArrayHeapAllocator>
 struct SubGraphDataArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -4158,7 +4150,6 @@ uint32_t SubGraphDataArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 112  /* sizeof(SubGraphData) */);
 }
-}   // namespace ns_BSTArray_SubGraphData_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x140035950
 namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_AddUninitialized {

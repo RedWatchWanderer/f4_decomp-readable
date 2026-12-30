@@ -5,6 +5,9 @@
 #include <math.h>
 #include "BSTArray.h"
 #include <emmintrin.h>
+#include "IPostAnimationChannelUpdateFunctor.h"
+#include "types/bhkIWorldStepListener.h"
+#include "types/BShkbAnimationGraphSwapData.h"
 
 // @f4 0x141620ec0
 namespace ns_BShkbAnimationGraph_UpdateImpl {
@@ -16,7 +19,6 @@ public:
         return dx*dx + dy*dy + dz*dz;
     }
 };
-class IPostAnimationChannelUpdateFunctor;
 struct BSAnimationUpdateData {
     float fDeltaTime;
     const NiPoint3 *pOptionalEyePosition;
@@ -95,7 +97,6 @@ public:
     hkbPhysicsInterface *spBehaviorInterface;
 };
 class BShkbAnimationGraph;
-class bhkIWorldStepListener;
 extern bhkIWorldStepListener s_stepListener;
 extern float bhkWorld_fPrevFramePhysicsUpdateReminderS, fAnimInterpMinTimeS_uValue_str, fAnimInterpMaxTimeS_uValue_str, fAnimInterpNearDistS_uValue_str, fAnimInterpFarDistS_uValue_str, fAnimInterpSlopS_uValue_str;
 extern bool bFootIKS_uValue_str;
@@ -105,7 +106,6 @@ extern void hkbRagdollDriver_preGenerate(hkbRagdollDriver *, const hkbContext &,
 extern void GraphPhysicsStepListener_AddGraphToUpdate(bhkIWorldStepListener *, BShkbAnimationGraph *) throw();
 extern void bhkWorld_AddPhysicsStepListener(bhkWorld *, bhkIWorldStepListener &) throw();
 extern void hkbFootIkDriver_setTimestep(hkbFootIkDriver *, float) throw();
-class BShkbAnimationGraphSwapData;
 class BShkbAnimationGraph {
     struct RagdollDispatch {
         void *driverMethods[19];

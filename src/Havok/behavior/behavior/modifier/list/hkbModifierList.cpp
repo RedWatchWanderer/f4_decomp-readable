@@ -12,6 +12,7 @@
 #include "shared/hkObj.h"
 #include "shared/HeapAllocator.h"
 #include "fields/hkbModifierList.h"
+#include "types/hkbNodeInfo.h"
 
 // @f4 0x141ef0470
 namespace ns_hkbModifierList_dtor {
@@ -501,7 +502,6 @@ public:
     bool m_areBindingsFinalized;       // 0x28
 };
 
-class hkbNodeInfo;
 class hkbNode : public hkbBindable
 {
 public:
@@ -714,11 +714,6 @@ void hkArrayBase_hkbModifier_clearAndDeallocate(ValueBuffer* buffer, Allocator* 
 
 // @f4 0x141ef0d50
 namespace ns_hkArrayBase_hkbModifier_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {

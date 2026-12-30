@@ -2,9 +2,10 @@
 #include "f4_common.h"
 #include <cmath>
 #include <math.h>
+#include "types/BSGeometry.h"
+#include "types/NiBackToFrontAccumulator.h"
 
 // @f4 0x141bdab20
-namespace ns_NiBackToFrontAccumulator_SortObjectsByDepth {
 // Back-to-front depth sort of the accumulated geometry list.
 //
 // The geometry pointers live in m_ppkItems and their view-space sort values in
@@ -16,18 +17,7 @@ namespace ns_NiBackToFrontAccumulator_SortObjectsByDepth {
 // that lands on `r` itself would recurse on the whole range, so that case only
 // shrinks `r` instead.
 
-class BSGeometry;
 
-class NiBackToFrontAccumulator
-{
-public:
-    char m_pad0[0x38];
-    BSGeometry** m_ppkItems;   // +0x38: geometry pointers, index-parallel to the depths
-    float* m_pfDepths;         // +0x40: sort values, indexed by depth
-
-protected:
-    void SortObjectsByDepth(int l, int r);
-};
 
 // src: PC_PDB_2019 0x141bdab20
 void NiBackToFrontAccumulator::SortObjectsByDepth(int l, int r)
@@ -96,7 +86,6 @@ void NiBackToFrontAccumulator::SortObjectsByDepth(int l, int r)
         }
     }
 }
-}   // namespace ns_NiBackToFrontAccumulator_SortObjectsByDepth
 
 // @f4 0x142af03f0
 extern "C" float real_3f758559;

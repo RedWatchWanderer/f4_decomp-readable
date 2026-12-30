@@ -12,6 +12,7 @@
 #include "shared/BGSSaveLoadBuffer.h"
 #include "fields/AnimationStreamLoadGame.h"
 #include "fields/AnimationStreamSaveGame.h"
+#include "types/BGSSaveGameBuffer.h"
 
 // @f4 0x140f8f910
 namespace ns_AnimationStreamLoadGame_dtor {
@@ -554,18 +555,7 @@ bool AnimationStreamSaveGame_WriteImpl_uchar(BufferOwner* self, const uint8_t* v
 }   // namespace ns_AnimationStreamSaveGame_WriteImpl_uchar
 
 // @f4 0x140f8fee0
-namespace ns_AnimationStreamSaveGame_WriteImpl_bool {
 
-// src: PDB 1.10.155
-class BGSSaveGameBuffer
-{
-public:
-    virtual ~BGSSaveGameBuffer();
-
-    BGSSaveLoadBuffer Buffer;
-    unsigned int iBufferSize;
-    unsigned int iBufferPosition;
-};
 
 // src: PDB 1.10.155
 class AnimationStreamSaveGame : public IAnimationStreamWrite
@@ -592,7 +582,6 @@ bool AnimationStreamSaveGame::WriteImpl(const bool* arbBool)
     apSaveGameBuffer->iBufferPosition = iNewPosition;
     return true;
 }
-}   // namespace ns_AnimationStreamSaveGame_WriteImpl_bool
 
 // @f4 0x140f8ff30
 namespace ns_AnimationStreamSaveGame_WriteImpl_float {

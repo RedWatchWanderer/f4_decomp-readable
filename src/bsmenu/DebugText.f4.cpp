@@ -15,6 +15,9 @@
 #include "shared/IDebugText.h"
 #include "shared/NiColorA.h"
 #include "NiPointer.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiNode.h"
 
 // @f4 0x14211a5d0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -254,8 +257,6 @@ public:
 	virtual void DetachChild(NiAVObject* apChild);
 };
 
-class NiTimeController;
-class NiExtraDataContainer;
 class NiAVObject : public NiRefObject
 {
 public:
@@ -1217,7 +1218,6 @@ public:
 };
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
-class NiNode : public NiRefObject {};
 class NiColorA {
 public:
   NiColorA() : r(0), g(0), b(0), a(0) {}
@@ -1340,9 +1340,6 @@ public:
 };
 
 
-class NiNode : public NiRefObject
-{
-};
 
 
 

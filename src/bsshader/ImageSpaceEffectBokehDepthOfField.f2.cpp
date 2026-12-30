@@ -3,10 +3,10 @@
 #include "shared/ImageSpaceEffectParam.h"
 #include "shared/NiTPrimitiveArray.h"
 #include "shared/NiColor.h"
+#include "types/BSTriShape.h"
 
 // @f4 0x142875340
 namespace ns_ImageSpaceEffectBokehDepthOfField_Render {
-class BSTriShape;
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {
 public:
     char unk00[0xc];

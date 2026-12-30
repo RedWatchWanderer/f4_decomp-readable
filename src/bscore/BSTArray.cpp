@@ -12,6 +12,8 @@
 #include <string.h>
 #include "MemoryManager.h"
 #include <stddef.h>
+#include "types/ScrapHeap.h"
+#include "BSTAlignedHeapArrayAllocatorBase.h"
 
 // @f4 0x141b10d00
 namespace ns_BSTArrayBase_ctor {
@@ -248,8 +250,6 @@ extern "C" bool BSScrapArrayAllocator_Allocate(Cls* self, uint32_t count, uint32
 }   // namespace ns_BSScrapArrayAllocator_Allocate
 
 // @f4 0x141b114b0
-namespace ns_BSScrapArrayAllocator_Deallocate {
-class ScrapHeap;
 
 // Frees a block back to its scrap heap.
 void ScrapHeap_Deallocate(ScrapHeap* pHeap, void* pBuffer);
@@ -278,7 +278,6 @@ void BSScrapArrayAllocator::Deallocate()
         this->uiAllocSize = 0;
     }
 }
-}   // namespace ns_BSScrapArrayAllocator_Deallocate
 
 // @f4 0x141b114f0
 void** BSTAlignedHeapArrayAllocatorBase_ctor(void** apThis)
@@ -318,7 +317,6 @@ bool BSTAlignedHeapArrayAllocatorBase_Allocate(int64_t *self,uint8_t aucAlignmen
 }   // namespace ns_BSTAlignedHeapArrayAllocatorBase_Allocate
 
 // @f4 0x141b115a0
-namespace ns_BSTAlignedHeapArrayAllocatorBase_Reallocate {
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
@@ -335,14 +333,6 @@ static __forceinline MemoryManager& GetMemoryManager()
     return *(MemoryManager*)MemoryManager_Instance_cbuffer;
 }
 
-class BSTAlignedHeapArrayAllocatorBase {
-public:
-    bool Reallocate(unsigned char aucAlignment, unsigned int aiMinNewSizeInItems, unsigned int aiFrontCopyCount,
-                    unsigned int aiShiftCount, unsigned int aiBackCopyCount, unsigned int aiElemSize);
-
-    void* pBuffer;
-    unsigned int iAllocSize;
-};
 
 // src: PC_PDB_2019 0x141b115a0
 bool BSTAlignedHeapArrayAllocatorBase::Reallocate(unsigned char aucAlignment, unsigned int aiMinNewSizeInItems,
@@ -380,7 +370,6 @@ bool BSTAlignedHeapArrayAllocatorBase::Reallocate(unsigned char aucAlignment, un
     }
     return bSuccess;
 }
-}   // namespace ns_BSTAlignedHeapArrayAllocatorBase_Reallocate
 
 // @f4 0x141b11720
 namespace ns_BSTAlignedHeapArrayAllocatorBase_Deallocate {

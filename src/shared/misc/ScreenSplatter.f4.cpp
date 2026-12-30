@@ -24,6 +24,7 @@
 #include "NiExtraData.h"
 #include "NiAVObject.h"
 #include "shared/NiColorA.h"
+#include "types/NiCamera.h"
 
 // @f4 0x1401e4af0
 namespace ns_BSSplatterExtraData_KillSDM {
@@ -211,7 +212,6 @@ public:
     };
     Dispatch* methods;
 };
-class NiCamera;
 class NiUpdateData {
 public:
     float time;
@@ -674,7 +674,6 @@ NiNode* ScreenSplatter::CreateGeometry(unsigned short auiCount)
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1401e63e0
-namespace ns_ScreenSplatterTextureManager_dtor {
 class NiTexture;
 
 namespace BSTextureDB { struct DBTraits {}; }
@@ -744,7 +743,6 @@ public:
 // src: PC_PDB_2019 0x1401e63e0
 ScreenSplatterTextureManager::~ScreenSplatterTextureManager() {
 }
-}   // namespace ns_ScreenSplatterTextureManager_dtor
 
 // @f4 0x1429b3910
 namespace ns_init_bBloodSplatterEnabled {

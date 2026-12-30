@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <math.h>
 #include <stdint.h>
+#include "NiObject.h"
+#include "types/BSEffectShaderPropertyFloatController.h"
 
 // @f4 0x1428c5b20
 namespace ns_BSEffectShaderPropertyFloatController_CreateClone {
@@ -482,15 +484,8 @@ uint32_t BSEffectShaderPropertyFloatController_GetTargetFloatValue(uint64_t self
 }
 
 // @f4 0x1428c6030
-namespace ns_CreateNS_BSEffectShaderPropertyFloatController_Create {
 // src: PC_PDB_2019 0x1428c6030
-class NiObject;
 
-class BSEffectShaderPropertyFloatController
-{
-public:
-    static NiObject* CreateObject();
-};
 
 namespace CreateNS_BSEffectShaderPropertyFloatController
 {
@@ -500,7 +495,6 @@ namespace CreateNS_BSEffectShaderPropertyFloatController
         return BSEffectShaderPropertyFloatController::CreateObject();
     }
 }
-}   // namespace ns_CreateNS_BSEffectShaderPropertyFloatController_Create
 
 // @f4 0x1428c6040
 namespace ns_BSEffectShaderPropertyFloatController_dtor {

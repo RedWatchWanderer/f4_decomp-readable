@@ -1,6 +1,7 @@
 // Functions of Havok/behavior/behavior/modifier/rotatecharacter/hkbRotateCharacterModifierUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkbNodeInfo.h"
 
 // @f4 0x141fd36d0
 #pragma push_macro("NDEBUG")
@@ -22,7 +23,6 @@ public:
 
 // src: PC_PDB_2019 hkbNode.
 enum hkbNodeType {};
-class hkbNodeInfo;
 class hkbNode : public hkbBindable
 {
 public:

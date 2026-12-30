@@ -5,10 +5,10 @@
 #include "shared/hkbVariableBindingSet.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "shared/hkbEvent.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x1418b1300
 namespace ns_iStateTaggingFunctor_CheckStateInfo {
-class hkbEventPayload;
 class hkbEventPropertyArray;
 class hkbGeneratorSyncInfo;
 struct hkbNodeInfo;

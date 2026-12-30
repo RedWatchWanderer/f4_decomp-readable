@@ -8,6 +8,8 @@
 #include <xmmintrin.h>
 #include "NiObjectNET.h"
 #include "NiPointer.h"
+#include "types/NiRTTI.h"
+#include "types/BSXFlags.h"
 
 namespace DirectX {
 struct XMVECTORF32 { __m128 v; };
@@ -106,15 +108,10 @@ static inline void CopyLocalTransform(NiTransform& dst, const NiTransform& src) 
     _mm_store_ps(&dst.m_Translate.x, _mm_load_ps(&src.m_Translate.x));
 }
 
-class NiRTTI;
 class NiAVObject : public NiObjectNET {
 public:
     NiTransform m_LocalTransform;
     NiTransform m_WorldTransform;
-};
-class BSXFlags : public NiExtraData {
-public:
-    int m_iValue;
 };
 
 

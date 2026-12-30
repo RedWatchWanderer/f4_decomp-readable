@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
+#include "types/NiCullingProcess.h"
 
 // @f4 0x141bc4f90
 namespace ns_BSSegmentedTriShape_CreateClone {
@@ -132,7 +133,6 @@ BSSegmentedTriShape::BSSegmentedTriShape(unsigned short usVertices,
 }   // namespace ns_BSSegmentedTriShape_ctor_ushort
 
 // @f4 0x141bc5320
-namespace ns_BSSegmentedTriShape_OnVisible {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext
@@ -143,7 +143,6 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-class NiCullingProcess;
 
 class NiAVObject
 {
@@ -228,4 +227,3 @@ void BSSegmentedTriShape::OnVisible(NiCullingProcess& kCuller)
     if ((bFlag18d && uiCount184 > 0) || uiCount178 > 0)
         NiAVObject::OnVisible(kCuller);
 }
-}   // namespace ns_BSSegmentedTriShape_OnVisible

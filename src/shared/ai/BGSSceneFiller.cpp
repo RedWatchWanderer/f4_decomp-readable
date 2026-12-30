@@ -9,6 +9,7 @@
 #include "BSPointerHandle.h"
 #include "BSTSingletonSDM.h"
 #include "fields/BGSSceneFillerSingleton.h"
+#include "types/BGSSceneFillerData.h"
 
 // @f4 0x140029e50
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -600,12 +601,6 @@ void BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_Remove(Array12* array, ui
 
 // @f4 0x14002a970
 namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_RemoveAt {
-struct BGSSceneFillerData
-{
-    uint32_t hActor_iBits;
-    uint32_t LastOnScreenTime_fTimeStamp;
-    uint32_t unk08;
-};
 
 struct BSTArrayIterator
 {

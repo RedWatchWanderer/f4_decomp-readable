@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "shared/RefCounted.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c75330
 namespace ns_NiPSysPlanarCollider_CopyMembers {
@@ -514,7 +515,6 @@ void* NiPSysPlanarCollider_scalar_deleting_dtor(Object* apArg1, int apArg2)
 
 // @f4 0x141c76ce0
 namespace ns_NiPSysPlanarCollider_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysPlanarCollider_ms_RTTI;
 
 class NiPSysPlanarCollider {

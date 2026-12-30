@@ -5,18 +5,13 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "havok_base.h"
+#include "types/hkbRotateCharacterModifierInternalState.h"
 
 // @f4 0x141fd35a0
 namespace ns_hkbRotateCharacterModifier_createInternalState {
 // src: PC_PDB_2019 0x141fd35a0 hkbRotateCharacterModifierInternalState allocation helper (heap blockAlloc + placement construct)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-class hkbRotateCharacterModifierInternalState {
-public:
-  virtual ~hkbRotateCharacterModifierInternalState();
-  unsigned int m_memSizeAndRefCount;
-  hkbRotateCharacterModifierInternalState() : m_memSizeAndRefCount(0xffff0001) {}
-};
 hkbRotateCharacterModifierInternalState* hkbRotateCharacterModifier_createInternalState()
 {
   char* tls = (char*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -46,15 +41,9 @@ void hkbRotateCharacterModifier_getInternalState(const hkbRotateCharacterModifie
 }   // namespace ns_hkbRotateCharacterModifier_getInternalState
 
 // @f4 0x141fd3600
-namespace ns_hkbRotateCharacterModifier_setInternalState {
 // src: PC_PDB_2019 0x141fd3600
 
 
-class hkbRotateCharacterModifierInternalState : public hkReferencedObject
-{
-public:
-    float m_angle;
-};
 
 class hkbRotateCharacterModifier
 {
@@ -72,7 +61,6 @@ void hkbRotateCharacterModifier::setInternalState(hkReferencedObject const& inte
         static_cast<hkbRotateCharacterModifierInternalState const&>(internalStateIn);
     m_angle = state.m_angle;
 }
-}   // namespace ns_hkbRotateCharacterModifier_setInternalState
 
 // @f4 0x141fd3610
 namespace ns_hkbRotateCharacterModifierInternalState_ctor {

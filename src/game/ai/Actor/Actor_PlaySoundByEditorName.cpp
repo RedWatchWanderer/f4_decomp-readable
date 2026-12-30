@@ -1,12 +1,10 @@
 #include "f4_common.h"
 #include "Actor.h"
 #include "NiAVObject.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "shared/BSISoundDescriptor.h"
+#include "types/BSAudioManager.h"
 
-class BGSSoundDescriptorForm;
-class BSISoundDescriptor {
-public:
-    struct ExtraResolutionData;
-};
 
 // Sound handle: id and state bytes as written by the constructor path in this function.
 class BSSoundHandle {
@@ -18,11 +16,6 @@ public:
     void SetObjectToFollow(NiAVObject* apObject);
 };
 
-class BSAudioManager {
-public:
-    float GetListenerDistance(const NiPoint3& akPos) const;
-    bool GetSoundHandle(BSSoundHandle& arHandle, const BSISoundDescriptor& arDescriptor, float afDistance, unsigned int aiFlags, BSISoundDescriptor::ExtraResolutionData* apExtra);
-};
 
 namespace BGSAudio {
 BGSSoundDescriptorForm* GetSoundDescriptor(const char* apName);

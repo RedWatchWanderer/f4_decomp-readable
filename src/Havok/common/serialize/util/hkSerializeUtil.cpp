@@ -12,6 +12,11 @@
 #include "shared/hkDataObject_Handle.h"
 #include "shared/hkObj.h"
 #include "shared/hkStringMapOperations.h"
+#include "types/hkClassNameRegistry.h"
+#include "types/hkStreamReader.h"
+#include "types/hkClass.h"
+#include "types/hkDataClassImpl.h"
+#include "types/hkDataObjectImpl.h"
 
 // @f4 0x1415007d0
 namespace ns_hkSerializeUtil_LoadOptions_getClassNameRegistry {
@@ -248,7 +253,6 @@ public:
     virtual hkBool isOk() const;
 };
 
-class hkClassNameRegistry;
 class hkTypeInfoRegistry;
 class hkObjectResource;
 
@@ -505,7 +509,6 @@ struct hkStringPtr
 void hkStringPtr_ctor(hkStringPtr* apString);
 void hkStringPtr_dtor(hkStringPtr* apString);
 
-struct hkStreamReader;
 
 struct hkLayoutRules
 {
@@ -757,10 +760,6 @@ namespace hkString {
     int strLen(const char* text);
 }
 
-class hkClass {
-public:
-    unsigned int getSignature(int flags) const;
-};
 
 class hkPackfileSectionHeader;
 
@@ -2430,12 +2429,6 @@ public:
     mutable int m_count;                    // 0c
 };
 
-class hkDataClassImpl : public hkDataRefCounted
-{
-public:
-    virtual void getWorld();                  // 08
-    virtual const char* getName() const; // 10
-};
 
 class hkDataClass
 {
@@ -2486,12 +2479,6 @@ public:
     hkDataObjectImpl* wrapObject(void* object, const hkClass& klass) const;
 };
 
-class hkClassNameRegistry : public hkReferencedObject
-{
-public:
-    virtual void getName();                                                  // 20
-    virtual const hkClass* getClassByName(const char* name) const = 0;  // 28
-};
 
 class hkPackfileWriter
 {
@@ -2734,13 +2721,6 @@ template char* hkArray<char, hkContainerTempAllocator>::expandBy(int n);
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_PeekStreamReader_expandPeekBuffer {
 #define HK_DISABLE_MATH_CONSTRUCTORS
-class hkStreamReader : public hkReferencedObject {
-public:
-    virtual int read(void*,int)=0;
-    virtual hkBool isOk()const=0;
-    virtual int skip(int);
-    virtual int peek(void*,int);
-};
 namespace {
 class PeekStreamReader : public hkStreamReader {
     hkStreamReader* m_underlyingStream;
@@ -2819,12 +2799,6 @@ void* hkDataObject_getClass(Object* apArg1, Object3* apArg2)
 }   // namespace ns_hkDataObject_getClass
 
 // @f4 0x1415046e0
-namespace ns_hkDataObject_getHandle {
-class hkDataObjectImpl {
-public:
-    virtual void dummy0();
-    virtual hkDataObject_Handle getHandle() const;
-};
 
 class hkDataObject {
 public:
@@ -2838,7 +2812,6 @@ hkDataObject_Handle hkDataObject::getHandle() const
     hkDataObject_Handle h = { 0, 0 };
     return m_impl ? m_impl->getHandle() : h;
 }
-}   // namespace ns_hkDataObject_getHandle
 
 // @f4 0x141504810
 namespace ns_hkTypeInfoRegistry_getTypeInfo {

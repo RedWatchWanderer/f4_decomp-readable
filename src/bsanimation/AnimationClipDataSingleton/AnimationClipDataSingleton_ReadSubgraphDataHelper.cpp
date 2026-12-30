@@ -18,6 +18,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/_FILETIME.h"
 
 // Q14: the engine's global deallocation over its memory manager
 inline void operator delete(void* apMemory)
@@ -74,11 +75,6 @@ public:
 void SaveLoadBinaryHelpers_LoadFixedString(BSResourceNiBinaryStream& arStream, BSFixedString& arString);
 
 
-struct _FILETIME
-{
-    unsigned long dwLowDateTime;
-    unsigned long dwHighDateTime;
-};
 
 
 

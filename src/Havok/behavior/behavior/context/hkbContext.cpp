@@ -8,6 +8,7 @@
 #include "shared/SharedObject.h"
 #include "shared/hkbVariableBindingSet.h"
 #include "havok_base.h"
+#include "types/hkbAttachmentManager.h"
 
 // @f4 0x141720420
 namespace ns_hkbContext_ctor {
@@ -117,7 +118,6 @@ LocalRecord* LocalRecord::hkbContext_ctor(const LocalRecord& other)
 // @f4 0x141720530
 namespace ns_hkbContext_ctor_hkbCharacter {
 class hkbCharacter;
-class hkbAttachmentManager;
 class hkbBehaviorGraph;
 
 class hkReferencedObject {

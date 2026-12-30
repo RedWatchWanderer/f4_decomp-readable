@@ -13,6 +13,14 @@
 #include "TESForm.h"
 #include "NiAVObject.h"
 #include "BSHandleRefObject.h"
+#include "types/DialogueItem.h"
+#include "types/TESTopicInfo.h"
+#include "types/PlayerCamera.h"
+#include "types/MenuOpenCloseEvent.h"
+#include "types/PositionPlayerEvent.h"
+#include "types/BSInputEnableLayer.h"
+#include "types/BGSScene.h"
+#include "types/BSInputEnableManager.h"
 
 // @f4 0x140ca32e0
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -71,10 +79,8 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 }
 
 class BGSScene;
-class DialogueItem;
 class DialogueResponse;
 class TESIdleForm;
-class TESTopicInfo;
 
 // Scene calls use the primary reference table immediately after the form slots.
 template <class Base> class DialogueMethods : public Base {
@@ -190,7 +196,6 @@ public:
 extern PipboyManager *BSTSingletonSDMBase_pinstanceS_PipboyManager;
 extern bool PipboyManager_QPipboyActive(const PipboyManager *self);
 
-class PlayerCamera;
 extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern bool PlayerCamera_QCameraEquals(const PlayerCamera *self, unsigned int auiState);
 extern const BSFixedString &InterfaceStrings_QDialogueMenu();
@@ -210,9 +215,6 @@ extern float fAIDelayShowDialogueMenuonFocus_uValue_str;
 static bool bUpdate;
 extern bool bDialogueUseFrustrumCheckNotPick_uValue_str;
 
-struct MenuOpenCloseEvent;
-struct PositionPlayerEvent;
-class BSInputEnableLayer;
 class MenuTopicManager : public BSTSingletonSDM<MenuTopicManager, BSTSingletonSDMOpStaticBuffer>,
                          public BSTEventSink<MenuOpenCloseEvent>,
                          public BSTEventSink<PositionPlayerEvent> {
@@ -397,7 +399,6 @@ void MenuTopicManager::UpdateSpeaker() {
 
 // @f4 0x140ca3c30
 namespace ns_MenuTopicManager_SetSpeaker {
-class BGSScene;
 class AIProcess;
 class Actor;
 class PlayerCharacter;
@@ -453,9 +454,6 @@ public:
 
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ObjectHandle&, NiPointer<TESObjectREFR>&);
 extern PlayerCharacter* pPlayer_2;
-class PlayerCamera;
-class BSInputEnableManager;
-struct BSInputEnableLayer { unsigned uiLayerID; };
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern const void* BSInputEnableManager_DebugNameFunctor_lambda_0183a108_vftable[];

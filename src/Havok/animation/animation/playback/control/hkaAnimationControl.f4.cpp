@@ -2,59 +2,12 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x1419ab750
-namespace ns_hkaAnimationControl_ctor {
 // Builds an animation control for a binding: empty weight arrays and listener list, full weight, then default track weights.
 
-class hkReferencedObject
-{
-public:
-    hkReferencedObject() : memSizeAndRefCount(0xFFFF0001) {}
-    virtual ~hkReferencedObject();
 
-    void addReference() const
-    {
-        if (memSize != 0)
-        {
-            for (;;)
-            {
-                uint32_t oldValue = memSizeAndRefCount;
-                uint32_t newValue = oldValue ^ (((oldValue + 1) ^ oldValue) & 0xFFFF);
-                if ((uint32_t)_InterlockedCompareExchange((long*)&memSizeAndRefCount, newValue, oldValue) == oldValue)
-                {
-                    break;
-                }
-            }
-        }
-    }
-
-    union
-    {
-        uint32_t memSizeAndRefCount;
-        struct
-        {
-            uint16_t refCount;
-            uint16_t memSize;
-        };
-    };
-};
-
-template <class T>
-class hkRefPtr
-{
-public:
-    hkRefPtr(T* e)
-    {
-        if (e)
-        {
-            e->addReference();
-        }
-        pntr = e;
-    }
-
-    T* pntr;
-};
 
 
 class hkaAnimationBinding : public hkReferencedObject
@@ -91,19 +44,11 @@ hkaAnimationControl::hkaAnimationControl(const hkaAnimationBinding* binding)
     localTime = 0.0f;
     initWeights();
 }
-}   // namespace ns_hkaAnimationControl_ctor
 
 // @f4 0x1419ab800
 namespace ns_hkaAnimationControl_dtor {
 // src: PC_PDB_2019 0x1419ab800
 
-struct hkMemoryAllocator {
-    virtual void dtor_0() {}
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc[];
 
@@ -112,31 +57,6 @@ public:
     virtual ~hkBaseObject() {}
 };
 
-class hkReferencedObject : public hkBaseObject {
-public:
-    unsigned short m_memSizeAndFlags; // 0x08
-    short m_referenceCount;           // 0x0a
-    int f0c;                          // 0x0c
-
-    void removeReference() const {
-        if (m_referenceCount != 0) {
-            long* p = (long*)&m_memSizeAndFlags;
-            for (;;) {
-                long cur = *p;
-                long next = cur ^ ((cur ^ (cur - 1)) & 0xffff);
-                if (_InterlockedCompareExchange(p, next, cur) == cur) {
-                    if ((short)next == 0) {
-                        deleteThis();
-                    }
-                    break;
-                }
-            }
-        }
-    }
-    virtual void v08() {}
-    virtual void getClassType() {}
-    virtual void deleteThis() const { delete this; }
-};
 
 template <class T>
 struct hkArray {

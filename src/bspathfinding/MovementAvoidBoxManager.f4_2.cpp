@@ -19,6 +19,10 @@
 #include <intrin.h>
 #include <new>
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/BSPathingSpace.h"
+#include "types/BSNavmeshInfo.h"
+#include "NiAVObject.h"
+#include "types/MovementAvoidBoxOperation.h"
 
 // @f4 0x142530f70
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -41,8 +45,6 @@ namespace ns_MovementAvoidBoxManager_CheckAvoidBox {
 
 class BSPathingCell;
 class BSPathingDoor;
-class BSPathingSpace;
-class BSNavmeshInfo;
 class bhkWorld;
 class hknpShape;
 class hknpBody;
@@ -486,7 +488,6 @@ namespace bhkUtilFunctions
     bool GetMaterialIsStairs(unsigned int uiMaterial);
 }
 
-class NiAVObject;
 class bhkNPCollisionObject
 {
 public:
@@ -569,7 +570,6 @@ inline void ConvertTransform(const NiTransform& arSource, hkTransformf& arDest)
     *(__m128i*)&arDest.getTranslation() = _mm_or_si128(_mm_castps_si128(_mm_mul_ps(_mm_load_ps(&arSource.m_Translate.x), vBS2HkScaleSC_MovementAvoidBoxManager)), _mm_castps_si128(DirectX_g_XMIdentityR3));
 }
 
-class MovementAvoidBoxOperation;
 class MovementAvoidBoxManager : public BSTSingletonSDM<MovementAvoidBoxManager, BSTSingletonSDMOpStaticBuffer>
 {
 private:

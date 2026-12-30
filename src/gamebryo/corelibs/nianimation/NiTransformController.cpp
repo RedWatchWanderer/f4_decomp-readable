@@ -6,6 +6,9 @@
 #include "NiPoint3.h"
 #include <float.h>
 #include "NiMatrix3.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiRTTI.h"
+#include "types/NiBlendAccumTransformInterpolator.h"
 
 // @f4 0x141c26170
 namespace ns_NiTransformController_CreateClone {
@@ -275,7 +278,6 @@ class NiObjectNET : public NiObject
 {
 };
 
-class NiExtraDataContainer;
 class NiNode;
 class NiAVObject : public NiObjectNET
 {
@@ -785,21 +787,14 @@ void NiBlendAccumTransformInterpolator::AccumArrayItem::ClearValues()
 }   // namespace ns_NiBlendAccumTransformInterpolator_AccumArrayItem_ClearValues
 
 // @f4 0x141c26c50
-namespace ns_NiBlendAccumTransformInterpolator_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiBlendAccumTransformInterpolator_ms_RTTI;
 
-class NiBlendAccumTransformInterpolator {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* NiBlendAccumTransformInterpolator::GetRTTI() const
 {
     return &NiBlendAccumTransformInterpolator_ms_RTTI;
 }
-}   // namespace ns_NiBlendAccumTransformInterpolator_GetRTTI
 
 // @f4 0x141c26c60
 namespace ns_NiTransformController_GetRTTI {

@@ -11,6 +11,8 @@
 #include "MemoryManager.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/PipboyDataGroup.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSLocation.h"
 
 // @f4 0x140c47e50
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -54,14 +56,12 @@ public:
   const char *data;
 };
 
-class BGSKeyword;
 // The keyword interface calls slot one with a keyword and a null context.
 class KeywordQuery {
 public:
   virtual ~KeywordQuery();
   virtual bool HasKeyword(const BGSKeyword *keyword, const void *data) const;
 };
-class BGSLocation;
 namespace Workshop {
 struct WorkshopModeEvent;
 int GetPowerRating(const TESObjectREFR &);

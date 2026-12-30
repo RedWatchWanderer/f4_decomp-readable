@@ -27,6 +27,16 @@
 #include "shared/BSTValueRequestEvent.h"
 #include "shared/BSTOptional.h"
 #include "shared/BSTValueEvent.h"
+#include "types/PositionPlayerEvent.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BGSLocation.h"
+#include "types/BSAudioManager.h"
+#include "types/BGSTerrainManager.h"
+#include "types/BSFogProperty.h"
+#include "types/NiCamera.h"
+#include "types/UI.h"
+#include "types/ScrapHeap.h"
+#include "types/PlayerRegionState.h"
 
 // @f4 0x140d36e50
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1098,7 +1108,6 @@ void Main::OnIdle_MultiBoundCulling() {
 
 // @f4 0x140d3a5a0
 namespace ns_Main_OnIdle_UpdateVegetationCollisions {
-class HandleManager;
 class TESBoundObject;
 class TESObjectREFR;
 
@@ -1203,9 +1212,6 @@ public:
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
 
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
-    void *Allocate(unsigned auiSize) const;
-};
 
 template <class T>
 struct ArenaPage {
@@ -1418,7 +1424,6 @@ void Main::ChangeSignedInPlayer()
 namespace ns_Main_PerformGameReset {
 #define SLOTS8(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7();
 
-class BGSLocation;
 class NiNode;
 class bhkCharacterController;
 class TESObjectREFR;
@@ -1666,13 +1671,6 @@ public:
 	static void PostThreadInit();
 };
 
-class BSAudioManager
-{
-public:
-	void KillAll(bool abImmediate, unsigned __int64 aullTime);
-	bool GetCacheEnabled() const;
-	void SetCacheEnabled(bool abEnabled);
-};
 
 class VATS
 {
@@ -1767,11 +1765,6 @@ public:
 	bool CompileFiles(bool abFlag);
 };
 
-class BGSTerrainManager
-{
-public:
-	void UnloadAll(bool abFirst, bool abSecond);
-};
 
 class TaskQueueInterface
 {
@@ -2144,9 +2137,7 @@ public:
   operator T *() const { return m_pObject; }
 };
 
-class BSFogProperty;
 class ShadowSceneNode;
-class NiCamera;
 struct NiUpdateData {
   float fTime;
   NiCamera* pCamera;
@@ -2233,15 +2224,6 @@ public:
 };
 
 
-class UI
-{
-public:
-    bool GetMenuOpen(const BSFixedString& arMenu);
-
-    void BeginRender();
-    void ScreenSpace_RenderMenus();
-    void EndRender();
-};
 
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
@@ -2289,11 +2271,6 @@ public:
 
 extern Renderer_BSGraphics_gRenderer BSGraphics_gRenderer;
 
-class ScrapHeap
-{
-public:
-    void ClearKeepPages();
-};
 
 class MemoryManager
 {
@@ -2467,80 +2444,6 @@ public:
     long refCount;
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual void IsMagicItem();
-    virtual void IsWater();
-    virtual void Unk32();
-    virtual void Unk33();
-    virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag();
-    virtual void Copy();
-    virtual void BelongsInGroup();
-    virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual void GetFormEditorID();
-    virtual void SetFormEditorID();
-    virtual void IsParentForm();
-    virtual void IsParentFormTree();
-    virtual void IsFormTypeChild();
-    virtual void LoopingActivate();
-    virtual void Activate();
-    virtual void SetFormID(uint32_t flag, bool set);
-
-    uint64_t SourceFiles_pArray;
-    uint64_t unk10;
-    uint64_t unk18;
-};
 
 class Actor : public TESForm, public BSHandleRefObject
 {
@@ -3835,7 +3738,6 @@ public:
     T* mpObject;
 };
 
-class PlayerRegionState;
 
 template <class T>
 class BSTSingletonSDMOpStaticBuffer
@@ -4292,11 +4194,6 @@ BSEventNotifyControl BSTValueEventSource<HUDSubtitleDisplayEvent>::ProcessEvent(
 
 // @f4 0x140d51870
 namespace ns_PathManagerPositionPlayerAdapter_ProcessEvent_PositionPlayerEvent {
-struct PositionPlayerEvent
-{
-    enum EVENT_TYPE : int;
-    EVENT_TYPE eType;
-};
 
 enum BSEventNotifyControl { kContinue };
 

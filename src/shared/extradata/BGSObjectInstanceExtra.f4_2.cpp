@@ -14,6 +14,10 @@
 #include "shared/BSDataBufferHeapAllocator.h"
 #include "shared/BSTDataBuffer.h"
 #include "NiAVObject.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSKeyword.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/TESFullName.h"
 
 // @f4 0x14003b5c0
 namespace ns_BGSObjectInstanceExtra_ctor_BGSMod {
@@ -21,9 +25,6 @@ namespace ns_BGSObjectInstanceExtra_ctor_BGSMod {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
-class BGSKeyword;
-struct BSTObjectArenaScrapAlloc;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 (layout), f4decomp_symbols.json (Deallocate)
 class BSScrapArrayAllocator {
@@ -102,13 +103,6 @@ public:
     uint8_t cEtype;
 };
 
-// A form's name.  src: PC_PDB_2019 TESFullName
-class TESFullName {
-public:
-    virtual ~TESFullName();
-
-    void* sFullName;
-};
 
 namespace BGSMod {
 

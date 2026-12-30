@@ -14,6 +14,12 @@
 #include "AIProcess.h"
 #include "shared/TESCondition.h"
 #include "TESObjectREFR.h"
+#include "types/TESPackage.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/PACKAGE_DATA.h"
+#include "types/PackageSchedule.h"
+#include "types/BGSTopicSubtypeUnion.h"
+#include "types/PackageEventAction.h"
 
 // @f4 0x140f59490
 namespace ns_SpectatorPackage_Update {
@@ -300,11 +306,6 @@ public:
     }
 };
 
-class TESPackage {
-public:
-    virtual ~TESPackage();
-    char pad08[0xc8 - 0x08];
-};
 
 class SpectatorPackage : public TESPackage {
 public:
@@ -464,7 +465,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
 };
 
 class Actor;
-class BGSDialogueBranch;
 enum DIALOGUE_TYPE { DIALOGUE_TYPE_COMBAT = 7 };
 enum DIALOGUE_SUBTYPE { DIALOGUE_SUBTYPE_OBSERVE_COMBAT = 0x54 };
 
@@ -638,54 +638,9 @@ template<> class BSTArray<SpectatorThreatInfo, BSTArrayHeapAllocator> : public B
 public:
     bool SetSize(unsigned int);
 };
-struct PACKAGE_DATA
-{
-    unsigned int uiUnknown00; // meaning unknown
-    char uiUnknown04; // meaning unknown
-    unsigned char uiUnknown05; // meaning unknown
-    unsigned char uiUnknown06; // meaning unknown
-    unsigned short uiUnknown08; // meaning unknown
-    unsigned short uiUnknown0A; // meaning unknown
-};
 
-struct PackageSchedule
-{
-    unsigned char uiUnknown00; // meaning unknown
-    unsigned char uiUnknown01; // meaning unknown
-    unsigned char uiUnknown02; // meaning unknown
-    unsigned char uiUnknown03; // meaning unknown
-    unsigned char uiUnknown04; // meaning unknown
-    unsigned int uiUnknown08; // meaning unknown
-};
-struct BGSTopicSubtypeUnion
-{
-    unsigned int uiUnknown00; // meaning unknown
-    unsigned int uiUnknown04; // meaning unknown
-};
-struct PackageEventAction
-{
-    class TESIdleForm* uiUnknown00; // meaning unknown
-    unsigned int uiUnknown08; // meaning unknown
-    BGSTopicSubtypeUnion uiUnknown0C; // meaning unknown
-};
 enum PACKAGE_PROCEDURE_TYPE : int;
 
-class TESPackage : public TESForm
-{
-public:
-    PACKAGE_DATA PackData;
-    class TESPackageData* pPackData;
-    class PackageLocation* pPackLoc;
-    class PackageTarget* pPackTarg;
-    class BGSIdleCollection* pIdleCollection;
-    PackageSchedule packSched;
-    TESCondition packConditions;
-    class TESCombatStyle* pCombatStyle;
-    class TESQuest* pOwnerQuest;
-    PackageEventAction OnBegin, OnEnd, OnChange;
-    PACKAGE_PROCEDURE_TYPE ePROCEDURE_TYPE;
-    unsigned int uiRefCount;
-};
 class SpectatorPackage : public TESPackage {
 public:
     void AddThreatFromActorToCombatTarget(Actor& aSourceActor);
@@ -975,13 +930,6 @@ struct TESPackageSchedule
     unsigned int duration;
 };
 
-// src: PackageEventAction methods and package event entries
-struct PackageEventAction
-{
-    unsigned int type;
-    class TESIdleForm* idle;
-    class TESTopic* topic;
-};
 
 // src: RTTI and TESPackage accessors
 class TESPackage : public TESForm

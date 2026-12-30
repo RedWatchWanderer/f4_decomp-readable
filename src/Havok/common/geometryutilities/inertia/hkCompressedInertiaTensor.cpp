@@ -60,7 +60,6 @@ void Dst::hkCompressedMassProperties_pack(const Src& src) {
 
 // @f4 0x14174e780
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkCompressedMassProperties_unpack_hkDiagonalizedMassProperties {
 // src: Havok 2014.1 SDK (hk2014_1_0_r1) Source/Common/Base/Math/Vector/hkPackedVector3.h:38 (hkPackedUnitVector<4>::unpack, inlined by hand with in-place forms); the rest from the listing and PDB layouts
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // Layout header for hkCompressedMassProperties::unpack (0x14174e780, 166 bytes). Inline this text into the source; keep the shared include.
@@ -152,7 +151,6 @@ void hkCompressedMassProperties::unpack(hkDiagonalizedMassProperties* props) con
     props->m_inertiaTensor = inertia;
 }
 
-}   // namespace ns_hkCompressedMassProperties_unpack_hkDiagonalizedMassProperties
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x14174e830

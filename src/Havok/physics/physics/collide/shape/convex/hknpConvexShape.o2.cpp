@@ -7,6 +7,7 @@
 #include <xmmintrin.h>
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x14164e960
 #pragma push_macro("g_vectorfConstants")
@@ -99,7 +100,6 @@ namespace ns_hknpConvexShape_getFaceInfo {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
-class hkRefCountedProperties;
 
 
 

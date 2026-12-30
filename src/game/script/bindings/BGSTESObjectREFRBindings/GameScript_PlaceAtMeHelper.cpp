@@ -10,6 +10,8 @@
 #include <new>
 #include "shared/TESLeveledList.h"
 #include "BSExtraData.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSObjectInstanceExtra.h"
 
 class TESWorldSpace;
 class TESBoundObject : public TESForm {};
@@ -119,7 +121,6 @@ public:
     }
     T *end() { return empty() ? 0 : static_cast<T *>(data) + size; }
 };
-class BGSKeyword;
 struct KeywordChance {
     BGSKeyword *keyword;
     unsigned chance;
@@ -145,7 +146,6 @@ struct CALCED_OBJECT {
     INSTANCE_FILTER instanceFilter;
 };
 class BGSPrimitive;
-class BGSObjectInstanceExtra;
 struct NEW_REFR_DATA {
     virtual void HandlePre3D(TESObjectREFR *) {}
     NiPoint3 kLocation, kDirection;

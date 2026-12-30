@@ -7,6 +7,12 @@
 #include "MemoryManager.h"
 #include "NiObject.h"
 #include "shared/NiFrustum.h"
+#include "types/NiStream.h"
+#include "types/NiFloatInterpController.h"
+#include "types/BSFrustumFOVController.h"
+#include "types/NiCamera.h"
+#include "types/NiUpdateData.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c4a720
 namespace ns_BSFrustumFOVController_CreateClone {
@@ -55,29 +61,15 @@ void* CreateGuardedProperty(void* self, void* arg) {
 }   // namespace ns_BSFrustumFOVController_CreateClone
 
 // @f4 0x141c4a800
-namespace ns_BSFrustumFOVController_LoadBinary {
 // src: PC_PDB_2019 0x141c4a800
-class NiStream;
 
-// src: PC_PDB_2019 0x141c56420
-class NiFloatInterpController
-{
-public:
-    virtual void LoadBinary(NiStream& kStream);
-};
 
-class BSFrustumFOVController : public NiFloatInterpController
-{
-public:
-    virtual void LoadBinary(NiStream& kStream) override;
-};
 
 // src: PC_PDB_2019 0x141c4a800
 void BSFrustumFOVController::LoadBinary(NiStream& kStream)
 {
     NiFloatInterpController::LoadBinary(kStream);
 }
-}   // namespace ns_BSFrustumFOVController_LoadBinary
 
 // @f4 0x141c4a810
 void NiFloatInterpController_LinkObject();
@@ -188,11 +180,6 @@ CombatInventoryItem* CombatInventoryItem::BSFrustumFOVController_ctor()
 namespace ns_BSFrustumFOVController_Update {
 extern const float NiInterpController_INVALID_TIME;
 
-class NiCamera {
-public:
-    char sceneObjectAndWorldToCam[0x160];
-    NiFrustum m_kViewFrustum;
-};
 class NiInterpolator;
 struct InterpolatorMethods {
     void* objectAndInterpolation[44];
@@ -214,7 +201,6 @@ public:
     NiCamera* m_pkTarget;
     NiTimeController* m_spNext;
 };
-class NiUpdateData { public: float fTime; };
 class BSFrustumFOVController : public NiTimeController {
     NiInterpolator* m_spInterpolator;
 public:
@@ -389,7 +375,6 @@ void* ScalarDeletingDestructor(BSFrustumFOVControllerDtorView* object, unsigned 
 
 // @f4 0x141c4abb0
 namespace ns_BSFrustumFOVController_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSFrustumFOVController_ms_RTTI;
 
 class BSFrustumFOVController {

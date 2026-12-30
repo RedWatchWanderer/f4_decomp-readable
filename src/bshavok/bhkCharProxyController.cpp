@@ -2916,13 +2916,11 @@ uint64_t * bhkCharacterProxy_ctor(uint64_t *self)
 
 // @f4 0x141dc6ce0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hknpCharacterProxyCinfo_ctor_bhkCharProxyController {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 // src: PC_PDB_2019 0x141dc6ce0 (symbol map: hknpCharacterProxyCinfo::hknpCharacterProxyCinfo(), vtable
 //      ??_7hknpCharacterProxyCinfo@@6B@; field names follow the Havok 2014 character proxy cinfo)
 
-class hknpShape;
 class hknpWorld;
 
 // src: RTTI
@@ -2979,7 +2977,6 @@ hknpCharacterProxyCinfo::hknpCharacterProxyCinfo()
     m_refreshManifoldInCheckSupport = false;
     m_presenceInWorld = false;
 }
-}   // namespace ns_hknpCharacterProxyCinfo_ctor_bhkCharProxyController
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141dc6d90

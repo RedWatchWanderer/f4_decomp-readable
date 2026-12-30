@@ -44,6 +44,14 @@
 #include "shared/CombatPathingSearchPolicy.h"
 #include "shared/CombatTargetLocationSearch.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
+#include "types/BSNavmesh.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/CombatBehaviorContextChargingMovement.h"
+#include "NiRefObject.h"
+#include "shared/HandleManager.h"
+#include "types/TESObjectCELL.h"
+#include "types/CombatActorHitEvent.h"
+#include "types/CombatNavmeshSearchNode.h"
 
 // @f4 0x14084b830
 namespace ns_CombatBehaviorAnimate_Update {
@@ -182,12 +190,6 @@ struct CombatController {
 struct CombatBehaviorController {
   char state[0x68];
   CombatController *pCombatController;
-};
-class CombatBehaviorContextChargingMovement {
-public:
-  char movementState[0x38];
-
-  bool CheckMoveTarget() const throw();
 };
 struct ContextEntry {
   unsigned __int64 node;
@@ -334,33 +336,8 @@ namespace ns_CombatBehaviorAOEAttack_Update {
 // the attacker's location when the timer elapses, otherwise the charging path is stepped and the
 // action attacks, stops the path, restarts or fails depending on how far the target still is.
 
-// gamebryo/corelibs/nimain/nirefobject.h
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    // src: PC_PDB_2019 0x1400118f0 (NiRefObject::DecRefCount returns the new count)
-    unsigned int DecRefCount()
-    {
-        const unsigned int uiCount =
-            static_cast<unsigned int>(_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-        if (uiCount == 0)
-            DeleteThis();
-        return uiCount;
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 
-class HandleManager;
 
 template <unsigned int FREE_LIST_BITS, unsigned int AGE_SHIFT>
 class BSUntypedPointerHandle;
@@ -437,20 +414,8 @@ public:
 
 // src: modding community form layout
 class TESFileArray;
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    TESFileArray* pSourceFiles;
-    unsigned int uiFormFlags;
-    unsigned int uiFormID;
-    unsigned short usInGameFormFlags;
-    unsigned char ucFormType;
-};
 
 class TESBoundObject;
-class TESObjectCELL;
 class TESWorldSpace;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -673,7 +638,6 @@ public:
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-class CombatActorHitEvent;
 class CombatMeleeAttackEvent;
 class CombatTargetLocation;
 class CombatTrackTargetAimController;
@@ -1013,20 +977,7 @@ void CombatChargingSearchData::Setup(const NiPoint3& arStart, const NiPoint3& ar
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
 // @f4 0x1408535e0
-namespace ns_CombatPathingSearchPolicyWithdraw_CalculateCost {
-struct BSFastNavmeshEdgeHandle;
-class CombatNavmeshSearchNode;
-class CombatPathingSearchPolicyStandard;
-class CombatPathingSearchPolicyWithdraw;
 float GetAngleDelta(float, float);
-class CombatPathingSearchPolicyStandard {
-public:
-    float CalculateCost(CombatNavmeshSearchNode const &, CombatNavmeshSearchNode const &, BSFastNavmeshEdgeHandle const &, float) const;
-};
-class CombatPathingSearchPolicyWithdraw {
-public:
-    float CalculateCost(CombatNavmeshSearchNode const & arStartLocation, CombatNavmeshSearchNode const & arEndLocation, BSFastNavmeshEdgeHandle const & arConnection, float afDistance);
-};
 
 extern float fCombatChargingWithdrawTurnTolerance_uValue_str;
 extern float fCombatChargingWithdrawTurnCostMult_uValue_str;
@@ -1057,7 +1008,6 @@ float CombatPathingSearchPolicyWithdraw::CalculateCost(CombatNavmeshSearchNode c
     }
     return v1;
 }
-}   // namespace ns_CombatPathingSearchPolicyWithdraw_CalculateCost
 
 // @f4 0x140868e10
 namespace ns_CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyTunnel {
@@ -1849,9 +1799,6 @@ public:
     }
 };
 
-struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
-    int iEdgeIndex;
-};
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
     NiPoint3 Location;
 };
@@ -1989,10 +1936,6 @@ namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyWithdraw_Combat
 // AddNode of CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw,
 // CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyWithdraw> >. // src: PC_PDB_2019 0x140869d30
 
-struct BSNavmesh {
-	virtual ~BSNavmesh();
-	virtual uint32_t QNavmeshID(); // slot 1 // src: PDB 1.10.155
-};
 
 struct BSFastNavmeshEdgeHandle { // src: PDB 1.10.155
 	BSNavmesh* pNavMesh;   // 0x00
@@ -5293,7 +5236,6 @@ struct TargetLocData {
     uint8_t unk00[0x34];
     NiPoint3 Location; // +0x34
 };
-class CombatTargetLocationSearch;
 class CombatPathingGoalPolicyFindTargetLocation {
 public:
     uint8_t unk00[0x28];
@@ -5302,7 +5244,6 @@ public:
     bool GetGoalLocation(NiPoint3& loc);
 };
 
-class BSNavmesh;
 struct BSFastNavmeshTriLocation {
     BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -5318,9 +5259,6 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk1c;
 };
 
-struct BSFastNavmeshEdgeHandle {
-    uint64_t unk00;
-};
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
 public:
@@ -5560,7 +5498,6 @@ struct TargetLocData {
     uint8_t unk00[0x34];
     NiPoint3 Location; // +0x34
 };
-class CombatTargetLocationSearch;
 class CombatPathingGoalPolicyFindTargetLocation {
 public:
     uint8_t unk00[0x28];
@@ -5569,7 +5506,6 @@ public:
     bool GetGoalLocation(NiPoint3& loc);
 };
 
-class BSNavmesh;
 struct BSFastNavmeshTriLocation {
     BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -5585,9 +5521,6 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk1c;
 };
 
-struct BSFastNavmeshEdgeHandle {
-    uint64_t unk00;
-};
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
 public:

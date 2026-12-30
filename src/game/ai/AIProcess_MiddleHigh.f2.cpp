@@ -7,6 +7,7 @@
 #include <math.h>
 #include "shared/FixedString.h"
 #include "fields/AIProcess.h"
+#include "types/MiddleLowProcessData.h"
 
 // @f4 0x140e725c0
 namespace ns_AIProcess_GenerateStanceData {
@@ -249,7 +250,6 @@ struct ClearEquippedItemHeightFunctor {};
 
 void AIProcess_ForEachEquippedWeapon_lambda_282d8ff6(AIProcess* apThis, const ClearEquippedItemHeightFunctor& arFunctor);
 
-class MiddleLowProcessData;
 class AIProcess {
 public:
     void GenerateStanceData(const Actor& arActor);

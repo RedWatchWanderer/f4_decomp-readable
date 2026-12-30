@@ -33,6 +33,40 @@
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/BSTArrayIterator.h"
 #include "BSTEventSink.h"
+#include "types/BGSPreviewTransform.h"
+#include "types/BGSSoundTagComponent.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "shared/BGSOpenCloseForm.h"
+#include "types/BGSNativeTerminalForm.h"
+#include "types/BGSDialogueBranch.h"
+#include "NiAVObject.h"
+#include "types/TESObjectCELL.h"
+#include "AIProcess.h"
+#include "types/Calendar.h"
+#include "types/BSGeometry.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSFadeNode.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/ExtraDataList.h"
+#include "types/NavMeshArray.h"
+#include "types/BGSLightingTemplate.h"
+#include "types/INTERIOR_DATA.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "types/GridCellArray.h"
+#include "types/NiRTTI.h"
+#include "shared/Handler.h"
+#include "types/TESFullName.h"
+#include "types/ScrapHeap.h"
+#include "types/NiUpdateData.h"
+#include "NiObject.h"
+#include "types/NiNode.h"
+#include "types/bhkWorld.h"
 
 // @f4 0x14033b140
 namespace ns_TESObjectDOOR_ClearData {
@@ -66,8 +100,6 @@ namespace BGSMod { namespace Template {
     class Items : public BaseFormComponent { BSTArray<void*> uiUnknown08; /* meaning unknown */ };
 }}
 class BGSTransform;
-class BGSPreviewTransform : public BaseFormComponent { BGSTransform* uiUnknown08; /* meaning unknown */ };
-class BGSSoundTagComponent : public BaseFormComponent {};
 class TESBoundObject : public TESObject {
     struct BOUND_DATA {
         short uiUnknown00;  // meaning unknown
@@ -91,25 +123,11 @@ class TESModel : public BaseFormComponent {
     unsigned* pAddonsA;
     unsigned char uiNumTextures, uiNumTexturesSRGB, uiNumAddons, NumMaterials, cFlags;
 };
-class BGSMaterialSwap;
-class BGSModelMaterialSwap : public TESModel {
-    BGSMaterialSwap* uiUnknown30; /* meaning unknown */
-    float uiUnknown38; /* meaning unknown */
-};
-class BGSKeyword;
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-    BGSKeyword** pKeywordsA;
-    unsigned uiNumKeywords;
-};
 
 class TESBoundAnimObject : public TESBoundObject {};
 class TESMagicCasterForm {};
 class TESMagicTargetForm {};
 class DestructibleObjectData;
-class BGSSoundDescriptorForm;
-class BGSDestructibleObjectForm : public BaseFormComponent { DestructibleObjectData* pData; };
-class BGSOpenCloseForm : public BaseFormComponent {};
-class BGSNativeTerminalForm : public BaseFormComponent { uint64_t uiUnknown08; /* meaning unknown */ };
 
 class TESObjectDOOR : public TESBoundAnimObject, public TESFullName, public BGSModelMaterialSwap,
                       public TESMagicCasterForm, public TESMagicTargetForm, public BGSDestructibleObjectForm,
@@ -335,8 +353,6 @@ public:
 
 class Actor;
 class AIProcess;
-class BGSDialogueBranch;
-class BGSKeyword;
 class NiAVObject;
 class TESImageSpaceModifier;
 class TESObjectCELL;
@@ -1036,9 +1052,7 @@ public:
     uint32_t uiHandle;
 };
 
-class NiAVObject;
 
-class TESObjectCELL;
 class DoorTeleportData
 {
 public:
@@ -1047,13 +1061,6 @@ public:
     uint8_t cFlags;
 };
 
-class TESForm
-{
-public:
-    char pad00[0x10];
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-};
 
 class TESObjectREFR
 {
@@ -1324,10 +1331,6 @@ public:
     if (!(remaining & 0x3ff))
       DeleteThis();
   }
-};
-class AIProcess {
-public:
-  void SetLastTimeProcessed(float afTime, bool aAffectMovement) throw();
 };
 class TESFileArray;
 class TESForm {
@@ -1634,7 +1637,6 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 public:
 };
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(BSPointerHandle<T> &aHandle, NiPointer<T> &spSmartPointerOut) throw();
@@ -1662,7 +1664,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
   }
   return spSmartPointerOut.ptr != 0;
 }
-class Calendar;
 extern float Calendar_GetHour(const Calendar *self) throw();
 class ProcessLists;
 extern void ProcessLists_BuildFollowerListRecursive(ProcessLists *self, Actor *apActor, void *aReturnArray) throw();
@@ -1745,9 +1746,6 @@ namespace ns_TESObjectDOOR_AttachTransitionCell {
 class NiPoint3A;
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-class BSGeometry;
-class BSMultiBoundNode;
-class BSFadeNode;
 class BSPortalGraph;
 class bhkWorld;
 struct bhkIAddToWorld;
@@ -1757,10 +1755,8 @@ class NiRTTI;
 class NiCamera;
 class TESWorldSpace;
 class TESObjectCELL;
-struct LOADED_REF_DATA;
 class BGSInventoryList;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 struct Event;
 }
@@ -1789,13 +1785,10 @@ public:
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
-class ExtraDataList;
 class NiCollisionObject;
 class NiExtraData;
 class NiTimeController;
 class TESObjectLAND;
-class NavMeshArray;
-class BGSLightingTemplate;
 
 int BSsprintf(char* apBuffer, size_t auiSize, const char* apFormat, ...);
 
@@ -2047,7 +2040,6 @@ public:
     float fMeshLODFadeAmount;   // 0x13c
 };
 
-class BSGeometry : public NiAVObject {};
 
 // NiObjectNET::SetName (0x141b97810)
 void NiObjectNET_SetName(NiObjectNET* apObject, const BSFixedString& arName);
@@ -2143,7 +2135,6 @@ class BGSWaterUpdateI;
 }
 
 // src: PC_PDB_2019 (layout)
-class INTERIOR_DATA;
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
     template <class F>
@@ -2194,11 +2185,6 @@ public:
     uint32_t hLinkedDoor;   // 0x8
 };
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class T>
 class BSTEventSource {
@@ -2210,12 +2196,7 @@ public:
     bool bNotifying;
 };
 
-class BSHandleRefObject : public NiRefObject {};
 
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 
@@ -2256,7 +2237,6 @@ public:
     static void AttachTransitionCell(TESObjectREFR& arDoorRef);
 };
 
-class GridCellArray;
 class NiDirectionalLight;
 class NiFogProperty;
 class TES {
@@ -2463,13 +2443,10 @@ public:
 };
 
 void* operator_new(size_t size);
-class NiAVObject;
 class TESObjectREFR;
 class NiTimeController;
-class NiRTTI;
 class NiObjectNET;
 class BSPlayerDistanceCheckController;
-struct Handler;
 class TESBoundObject;
 
 template<class T>
@@ -2572,7 +2549,6 @@ public:
     uint64_t value;
 };
 
-struct Handler;
 void* NiObjectNET_GetOrCreateExtraData_lambda_8cce1953(void* object, void* self, void* arg);
 
 extern NiRTTI BSPlayerDistanceCheckController_ms_RTTI;
@@ -2679,12 +2655,6 @@ public:
     uint8_t cFormType;
 };
 
-// src: RTTI
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
 
 // src: PC_PDB_2019 (layout)
 class TESObjectCELL : public TESForm, public TESFullName
@@ -2724,7 +2694,6 @@ public:
 };
 
 // src: PC_PDB_2019 (layout)
-class BGSSoundDescriptorForm;
 class TESObjectDOOR
 {
 public:
@@ -2799,7 +2768,6 @@ void TESObjectDOOR::RemoveRandomTeleport(TESForm* apSpace)
 
 // @f4 0x14033f1b0
 namespace ns_TESObjectDOOR_FindRandomTeleportTarget {
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -2946,110 +2914,13 @@ TESObjectREFR* TESObjectDOOR::FindRandomTeleportTarget(TESObjectREFR* apStartDoo
 
 // @f4 0x1403401f0
 namespace ns_TESObjectDOOR_lambda_3b9fe944_operator_call {
-class NiUpdateData;
 
-class NiObject : public NiRefObject {
-public:
-    virtual void VirtualSlot02();
-    virtual void VirtualSlot03();
-    virtual void VirtualSlot04();
-    virtual void VirtualSlot05();
-    virtual void VirtualSlot06();
-    virtual void VirtualSlot07();
-    virtual void VirtualSlot08();
-    virtual void VirtualSlot09();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
-    virtual void VirtualSlot21();
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
-    virtual void VirtualSlot45();
-    virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
-    virtual void VirtualSlot48();
-    virtual void VirtualSlot49();
-    virtual void VirtualSlot50();
-    virtual void VirtualSlot51();
-    virtual void VirtualSlot52();
-    virtual void VirtualSlot53();
-    virtual void VirtualSlot54();
-    virtual void VirtualSlot55();
-    virtual void VirtualSlot56();
-    virtual void VirtualSlot57();
-    NiObject* Clone();
-};
 
-class NiAVObject : public NiObject {
-public:
-    void Update(NiUpdateData& arData);
-};
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    NiPointer(const NiPointer& arPointer) : m_pObject(arPointer.m_pObject) {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class NiNode : public NiAVObject {
-public:
-    virtual void AttachChild(NiAVObject* apChild, bool abFirstAvail);   // slot 58 (+0x1d0)
-};
 
 struct bhkIAddToWorld;
 
-class bhkWorld {
-public:
-    bool AddObjects(NiAVObject* apObject, bool abRecurse, bool abForce, unsigned int auiGroup, bool abActivate,
-                    const bhkIAddToWorld* apAddToWorld);
-};
 
 // Visits the geometry under a scene graph object with a functor.
 struct GeometryFunctor {};
@@ -3314,12 +3185,6 @@ namespace BSTGlobalEvent {
 }
 struct ClearQuickContainerEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();

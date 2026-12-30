@@ -12,7 +12,6 @@
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_sortTriangleAabbs {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #define HKMASKALIGN_SPECIAL_MEMBERS
@@ -98,7 +97,6 @@ void sortTriangleAabbs(const hkAabb& aabb_cloth,
     triangleAabbs[endIndex + 3].m_min[0] = 0xffff;
     return hclAabb16Sorter::sort(numTriangles, triangleAabbs);
 }
-}   // namespace ns_sortTriangleAabbs
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

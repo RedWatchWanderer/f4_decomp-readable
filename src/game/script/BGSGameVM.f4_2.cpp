@@ -9,6 +9,7 @@
 #include <utility>
 #include "shared/Handler.h"
 #include "TESObjectREFR.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x141376bd0
 namespace ns_GameVM_LoadGameImpl {
@@ -127,7 +128,6 @@ public:
     uint64_t uiValue;
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pHeap;
@@ -349,7 +349,6 @@ private:
 BSScript::Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameVM(TESObjectREFR* apValue, BSScript::IVirtualMachine& arVM);
 
 // The scrap-heap block of a BSScrapArray.  src: symbol map (BSScrapArrayAllocator::Deallocate)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : pScrapHeap(0), data(0), capacity(0) {}

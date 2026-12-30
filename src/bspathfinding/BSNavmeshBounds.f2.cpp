@@ -6,7 +6,6 @@
 #include <math.h>
 
 // @f4 0x1425106e0
-namespace ns_BSNavmeshBounds_IsPointInBounds {
 extern bool BSNavmeshMath_IsPointInsideTriangle(const NiPoint3 &aTriVert1Loc, const NiPoint3 &aTriVert2Loc, const NiPoint3 &aTriVert3Loc,
                           const NiPoint3 &aLocation, float &afZDiff, float afMaxZdistAbove, float afMaxZdistBelow);
 
@@ -43,7 +42,6 @@ bool BSNavmeshBounds::IsPointInBounds(const NiPoint3 &aPoint) const {
   }
   return bResult;
 }
-}   // namespace ns_BSNavmeshBounds_IsPointInBounds
 
 // @f4 0x142510820
 namespace ns_BSNavmeshBounds_DistanceFromPointToBounds {

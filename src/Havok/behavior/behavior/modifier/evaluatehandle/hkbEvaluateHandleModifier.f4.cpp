@@ -5,13 +5,13 @@
 #include <new>
 #include <intrin.h>
 #include "havok_base.h"
+#include "types/hkLocalFrame.h"
 
 // @f4 0x141ed2c10
 namespace ns_hkbEvaluateHandleModifier_dtor {
 
 
 
-class hkLocalFrame;
 class hkbCharacter;
 
 class hkbHandle : public hkReferencedObject
@@ -90,7 +90,6 @@ public:
   hkbPhysicsInterface *getPhysicsInterface() const;
 };
 
-class hkLocalFrame;
 class hkbHandle : public hkReferencedObject {
 public:
   void getExtrapolatedWorldFromHandle(hkbPhysicsInterface *physicsInterface, hkTransformf &worldFromHandle,

@@ -8,6 +8,7 @@
 #include "shared/Vector4.h"
 #include "hknpCollisionTypes.h"
 #include "fields/hknpVehicleDriverInputAnalogStatus.h"
+#include "types/hknpAction.h"
 
 // @f4 0x141f95a70
 namespace ns_hkMath_quadReciprocalSquareRoot_hknpVehicleDefaultAnalogDriverInput {
@@ -303,9 +304,6 @@ struct hknpVehicleSuspension : hkReferencedObject {
     float m_length;
   };
   hkArray<SuspensionWheelParameters> m_wheelParams;
-};
-class hknpAction : public hkReferencedObject {
-  hkUlong m_userData;
 };
 class hknpUnaryAction : public hknpAction {
 public:

@@ -20,6 +20,10 @@
 #include "shared/hknpSimulation.h"
 #include "shared/hknpStepInput.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hkCriticalSection.h"
 
 // @f4 0x141a74c90
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -70,17 +74,13 @@ namespace ns_hknpRagdollController_calcDesiredPoseWorldSpace {
 template<class T0> class hkBlockStream;
 template<class T0> struct hkSignal1;
 template<class T0, class T1, class T2> struct hkSignal3;
-struct _RTL_CRITICAL_SECTION;
-struct _RTL_CRITICAL_SECTION_DEBUG;
 class hkBitField;
-class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
     struct Block;
 }
 namespace hkBlockStreamBase {
     class Stream;
 }
-class hkCriticalSection;
 class hkIntSpaceUtil;
 class hkPrimaryCommandDispatcher;
 class hkSecondaryCommandDispatcher;
@@ -274,22 +274,6 @@ public:
     hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_mutableShapeInfos;   // 0x0
     hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_freeMutableShapeInfos;   // 0x10
     hkBool m_isAnyShapeMutated;   // 0x20
-};
-// winnt.h:17231  (size 0x28)
-struct _RTL_CRITICAL_SECTION
-{
-    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;   // 0x0
-    long LockCount;   // 0x8
-    long RecursionCount;   // 0xc
-    void* OwningThread;   // 0x10
-    void* LockSemaphore;   // 0x18
-    unsigned __int64 SpinCount;   // 0x20
-};
-// havok/source/common/base/thread/criticalsection/hkcriticalsection.h:56  (size 0x28)
-class hkCriticalSection
-{
-public:
-    _RTL_CRITICAL_SECTION m_section;   // 0x0
 };
 // havok/source/physics/physics/dynamics/world/hknpworldcinfo.h:26  (size 0x100)
 struct hknpWorldCinfo

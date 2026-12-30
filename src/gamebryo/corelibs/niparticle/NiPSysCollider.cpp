@@ -4,6 +4,29 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiAVObject.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSFadeNode.h"
+#include "types/BSGeometry.h"
+#include "types/BSLines.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/BSTriShape.h"
+#include "types/NiControllerManager.h"
+#include "types/NiGeometry.h"
+#include "types/NiNode.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiParticles.h"
+#include "types/NiParticleSystem.h"
+#include "types/NiStream.h"
+#include "types/NiSwitchNode.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiTriStrips.h"
+#include "types/NiRTTI.h"
+#include "types/NiPSysColliderManager.h"
+#include "types/NiPSysSpawnModifier.h"
 
 // @f4 0x141c80c40
 namespace ns_NiPSysCollider_CopyMembers {
@@ -491,29 +514,8 @@ class NiObject;
 class bhkBlendCollisionObject;
 class bhkLimitedHingeConstraint;
 class bhkNiCollisionObject;
-class bhkNPCollisionObject;
 class bhkRigidBody;
-class BSDynamicTriShape;
-class BSFadeNode;
-class BSGeometry;
-class BSLines;
-class BSMultiBoundNode;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class BSTriShape;
-class NiControllerManager;
-class NiGeometry;
 class NiLight;
-class NiNode;
-class NiObjectGroup;
-class NiParticles;
-class NiParticleSystem;
-class NiStream;
-class NiSwitchNode;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiTriStrips;
-struct NiRTTI;
 
 class NiObject {
 public:
@@ -638,8 +640,6 @@ namespace ns_NiPSysCollider_ctor_float {
 // src: PC_PDB_2019 0x141c812b0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class NiPSysColliderManager;
-class NiPSysSpawnModifier;
 
 class NiObject
 {
@@ -691,7 +691,6 @@ NiPSysCollider::NiPSysCollider(float fBounce, bool bSpawnOnCollide, bool bDieOnC
 }   // namespace ns_NiPSysCollider_ctor_float
 
 // @f4 0x141c81350
-namespace ns_NiPSysCollider_ctor {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -707,8 +706,6 @@ public:
 };
 
 // src: RTTI (class name)
-class NiPSysSpawnModifier;
-class NiPSysColliderManager;
 class NiPSysCollider : public NiObject_ctor_
 {
 public:
@@ -735,7 +732,6 @@ NiPSysCollider::NiPSysCollider() throw()
     manager = 0;
     next = 0;
 }
-}   // namespace ns_NiPSysCollider_ctor
 
 // @f4 0x141c813c0
 namespace ns_NiPSysCollider_scalar_deleting_dtor {
@@ -790,7 +786,6 @@ void* NiPSysCollider_scalar_deleting_dtor(Object* apArg1, int apArg2)
 
 // @f4 0x141c81440
 namespace ns_NiPSysCollider_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysCollider_ms_RTTI;
 
 class NiPSysCollider {

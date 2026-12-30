@@ -45,6 +45,34 @@
 #include "IPostAnimationChannelUpdateFunctor.h"
 #include "AIProcess.h"
 #include "TESObjectREFR.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BaseExtraList.h"
+#include "types/BGSBipedObjectForm.h"
+#include "types/NiNode.h"
+#include "types/TaskQueueInterface.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSBlockBashData.h"
+#include "types/BGSEquipSlot.h"
+#include "types/TESContainer.h"
+#include "types/INSTANCE_FILTER.h"
+#include "types/BGSKeyword.h"
+#include "types/TESConditionItem.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSTransformDeltaEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
+#include "types/BGSLocation.h"
+#include "types/ActorMover.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/CastPowerItem.h"
+#include "types/BGSListForm.h"
+#include "types/CombatController.h"
+#include "types/ContainerItemExtra.h"
+#include "types/TESRace.h"
+#include "types/ActorPackageData.h"
+#include "types/BGSAttackData.h"
 
 // @f4 0x1409cb1f0
 namespace ns_PowerArmor_OccupiedFurnitureIsPowerArmor {
@@ -376,14 +404,11 @@ namespace ns_PowerArmor_ReEquipArmor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 class Actor;
-class BGSEquipSlot;
 class BGSInventoryList;
 class TBO_InstanceData;
 class TESBoundObject;
-class TESContainer;
 class TESObjectARMO;
 class TESObjectREFR;
-struct INSTANCE_FILTER;
 
 // src: PC_PDB_2019 (PACKAGE_OBJECT_TYPE)
 enum PACKAGE_OBJECT_TYPE
@@ -467,15 +492,6 @@ public:
     T* pPtr;
 };
 
-class BaseExtraList
-{
-public:
-    bool RemoveExtra(unsigned char aeType);
-
-    BSExtraData* pHead;      // 0x00
-    BSExtraData** ppTail;    // 0x08
-    unsigned char* pFlags;   // 0x10
-};
 
 class ExtraDataList
 {
@@ -925,7 +941,6 @@ void PowerArmor::ReEquipArmor(Actor& arWearer)
 namespace ns_PowerArmor_FireFusionCore {
 class ActorValueInfo;
 class AlchemyItem;
-class BGSEquipSlot;
 class TESAmmo;
 
 class BSIntrusiveRefCounted
@@ -1076,12 +1091,7 @@ namespace PowerArmor
 
 // @f4 0x1409cc290
 namespace ns_PowerArmor_HandleItemTransfer {
-class BGSBipedObjectForm;
-class BGSKeyword;
-class TBO_InstanceData;
-class TESContainer;
 class TESObjectREFR;
-class NiNode;
 
 extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory context
 
@@ -1186,11 +1196,6 @@ public:
     IKeywordFormBase Keywords;   // 0x210
 };
 
-class BGSBipedObjectForm
-{
-public:
-    bool FillsMatchingBipedSlots(BGSBipedObjectForm* apOther);
-};
 
 BGSBipedObjectForm* BGSBipedObjectForm_GetFormAsBipedObject(TESForm* apForm);   // BGSBipedObjectForm::GetFormAsBipedObject
 BGSKeyword* PowerArmor_GetArmorKeyword();                           // PowerArmor::GetFrameKeyword
@@ -1374,7 +1379,6 @@ public:
 };
 
 // A recipe: the items it needs and the form it makes.
-class TESConditionItem;
 class BGSConstructibleObject : public TESForm
 {
 public:
@@ -1693,15 +1697,6 @@ public:
 const unsigned char EXTRA_DATA_CD = 0xCD;
 const unsigned char EXTRA_DATA_CE = 0xCE;
 
-class BSExtraData;
-class BaseExtraList {
-public:
-    bool RemoveExtra(unsigned char aeType);
-
-    BSExtraData* pUnknown00;
-    void* pUnknown08;
-    void* pUnknown10;
-};
 
 class ExtraDataList {
 public:
@@ -1722,7 +1717,6 @@ class TESRace;
 
 class TESObjectCELL;
 class TESBoundObject;
-class LOADED_REF_DATA;
 class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -2254,7 +2248,6 @@ class __declspec(align(16)) NiPoint3A : public NiPoint3
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
@@ -2324,29 +2317,20 @@ inline NiPointer<TESObjectREFR> LookupRefByHandle(const BSPointerHandle<TESObjec
 
 
 
-class BSMovementDataChangedEvent;
-class BSTransformDeltaEvent;
-class BSSubGraphActivationUpdate;
 class bhkCharacterMoveFinishEvent;
 class bhkNonSupportContactEvent;
 class bhkCharacterStateChangeEvent;
 class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;
-class BGSLocation;
-class ActorMover;
-class BGSKeyword;
 class MovementControllerNPC;
 class TESPackage;
 class CombatController;
 class TESFaction;
-class BGSDialogueBranch;
-class CastPowerItem;
 class TESRace;
 class TESFurniture;
 class TESNPC;
 class TESClass;
-class BGSListForm;
 class TESCombatStyle;
 class TESObjectARMO;
 
@@ -2723,7 +2707,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
 }
 
 class ExtraDataList;
-class CombatController;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -2749,11 +2732,6 @@ public:
     void DestroyPowerArmorExtraData();
 };
 
-class CombatController
-{
-public:
-    void UpdateCurrentCombatStyle();
-};
 
 class PlayerCamera
 {
@@ -2794,7 +2772,6 @@ class TESAmmo;
 class TESBoundObject;
 class TESObjectARMO;
 class TBO_InstanceData;
-class BGSEquipSlot;
 class ActorValueInfo;
 namespace BGSMod { namespace Attachment { class Mod; } }
 
@@ -2892,17 +2869,6 @@ public:
     };
 };
 
-class BGSBipedObjectForm {
-public:
-    virtual void BipedSlot000();
-    virtual void BipedSlot001();
-    virtual void BipedSlot002();
-    virtual void BipedSlot003();
-    virtual void BipedSlot004();
-    virtual void BipedSlot005();
-    virtual void BipedSlot006();
-    virtual bool FillsBipedSlot(unsigned int auiSlot) const;
-};
 
 class TESBoundObject {
 public:
@@ -3338,7 +3304,6 @@ public:
     mutable BSReadWriteLock RWLock;                                         // 78
 };
 
-class ContainerItemExtra;
 
 // src: PDB 1.10.155 (class ContainerObject: the members)
 class ContainerObject
@@ -3403,17 +3368,6 @@ public:
     uint8_t unknown100[0x10];
 };
 
-// src: PDB 1.10.155 (class, the members; the size, 0x18)
-class BaseExtraList
-{
-public:
-    // src: PC_PDB_2019 0x140080680
-    BSExtraData* GetExtraData(unsigned char acType) const;
-
-    BSExtraData* pHead;      // 0
-    BSExtraData** ppTail;    // 8
-    unsigned char* pFlags;   // 10
-};
 
 // src: PDB 1.10.155 (class, the base, the members and the method; the size, 0x28); the body of the method as the game's
 // own copy 0x1400436a0 has it
@@ -3618,7 +3572,6 @@ public:
   char pad[0xd8];
   IKeywordFormBase keywordBase; // 0xd8
 };
-class TESRace;
 
 template <class T> class NiPointer {
 public:
@@ -3670,10 +3623,6 @@ public:
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefManager;
 extern const RefHandle BSUntypedPointerHandle_21_5_hNull;
 
-class BaseExtraList {
-public:
-  void *entries[3];
-};
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock *self) throw();
 extern void BSReadWriteLock_UnlockWrite(BSReadWriteLock *self) throw();
 extern bool BaseExtraList_RemoveExtra_uchar(BaseExtraList *self, unsigned char acType) throw();
@@ -4039,7 +3988,6 @@ public:
     bool IsInterruptPackage();
 };
 
-class ActorPackageData;
 
 class ActorPackage
 {
@@ -4064,7 +4012,6 @@ class HighProcessData;
 class CachedValues;
 class ObjectstoAcquire;
 class TESBoundObject;
-class BGSListForm;
 
 class AIProcess
 {
@@ -4205,7 +4152,6 @@ public:
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
@@ -4401,7 +4347,6 @@ class bhkCharacterStateChangeEvent;
 class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;
-class BGSLocation;
 
 class Actor : public TESObjectREFR,
               public MagicTarget,
@@ -4589,35 +4534,7 @@ namespace BSContainer
 }
 
 class EnchantmentItem;
-class BGSMaterialSwap;
-class BGSKeywordForm;
-class BGSBlockBashData;
-class TESForm;
 
-// src: PDB 1.10.155 (class template BSTArrayConstIterator: the member, the constructor the array uses, the destructor,
-// the comparison, the dereference and the increment)
-template <class T>
-class BSTArrayConstIterator
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
-
-public:
-    ~BSTArrayConstIterator() {}
-
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-
-    const T* pCurrent;
-};
 
 // src: PDB 1.10.155 (class template BSTArray over the kit's allocator and base: the const begin and end)
 template <class T, class TAllocator>
@@ -4656,14 +4573,6 @@ namespace BGSTypedFormValuePair
     void ForEachPair(const TFunctor& arFunc, const BSTArray<BSTTuple<TESForm*, SharedVal>, BSTArrayHeapAllocator>* apPairs);
 }
 
-// src: PDB 1.10.155 (class TBO_InstanceData: the virtual destructor; its base BSIntrusiveRefCounted at 0x08 is a gap)
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (class TESObjectARMO, the class of its nested struct; struct TESObjectARMO::InstanceData: the base,
 // the members up to the damage types and the member template ForEachDamageType; the size, 0x58)
@@ -4782,7 +4691,6 @@ namespace ns_PowerArmor_lambda_6da538b7_operator_call {
 
 class TESBoundObject : public TESForm {};      // first base of TESObjectARMO
 class TESObjectARMO : public TESBoundObject {};
-class BGSEquipSlot;
 class Actor;
 
 class TBO_InstanceData {
@@ -4951,7 +4859,6 @@ class TESBoundObject : public TESForm {};
 class TESObjectARMO : public TESBoundObject {};
 class TESObjectREFR;
 class Actor;
-class TESContainer;
 class PlayerCharacter {
 public:
   struct ScopedInventoryChangeMessageContext {
@@ -4967,11 +4874,6 @@ template <class L> struct WritePolicy {
 template <class L> struct ReadPolicy {
   static void Lock(L &lock) { lock.LockForRead(); }
   static void Unlock(L &lock) { lock.UnlockRead(); }
-};
-class BaseExtraList {
-public:
-  void *entries[3];
-  bool RemoveExtra(unsigned char);
 };
 class ExtraDataList {
 public:
@@ -5120,9 +5022,6 @@ public:
   }
 };
 class ActorEquipManager;
-class BGSEquipSlot;
-class TESRace;
-class TaskQueueInterface;
 extern int Actor_GetProcessLevel(Actor const *self);
 extern class TESContainer *TESObjectREFR_HasContainer(TESObjectREFR const *self);
 extern class TESObjectARMO *PowerArmor_GetPowerArmorArmorObject(class Actor &arForActor,
@@ -5279,7 +5178,6 @@ class TESObjectWEAP : public TESForm
 };
 
 // src: PC_PDB_2019 (HitData)
-class BGSAttackData;
 class HitData
 {
 public:
@@ -5850,11 +5748,6 @@ namespace BGSMod
 void DetachParentsAddedByNode(NiPointer<NiAVObject>& arNode, NiNode& arParent);
 }
 
-class TaskQueueInterface
-{
-public:
-    void QueueNodeDetach(NiAVObject* __restrict apNode);
-};
 
 extern TaskQueueInterface* TaskQueueInterface_pInstance;   // the task queue singleton
 
@@ -5918,7 +5811,6 @@ BSContainer::ForEachResult RemoveModGeometryFunctor::operator()(const BGSMod::At
 
 // @f4 0x1409d5000
 namespace ns_PowerArmor_lambda_9e61a92d_operator_call {
-class TBO_InstanceData;
 class BGSMod;
 
 
@@ -5935,15 +5827,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class BSExtraData;
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(uint8_t aeType) const;
-    BSExtraData* pHead;
-    void* pTail;
-    void* pFlags;
-};
 
 enum { EXTRA_OBJECT_INSTANCE = 0x35 };
 
@@ -5961,13 +5844,6 @@ public:
     BSReadWriteLock ExtraLock;
 };
 
-class BGSBipedObjectForm
-{
-public:
-    bool FillsMatchingBipedSlots(BGSBipedObjectForm* apOther);
-    void* vtable;
-    uint32_t uiSlots;
-};
 
 class TESObjectARMOPad
 {
@@ -6212,62 +6088,8 @@ public:
 };
 
 
-class NiAVObject : public NiRefObject
-{
-public:
-	virtual void GetRTTI();
-	virtual void Unk03();
-	virtual void Unk04();
-	virtual void IsSwitchNode();
-	virtual void IsFadeNode();
-	virtual void IsMultiBoundNode();
-	virtual void IsGeometry();
-	virtual void IsTriStrips();
-	virtual void IsTriShape();
-	virtual void IsDynamicTriShape();
-	virtual void IsSegmentedTriShape();
-	virtual void IsSubIndexTriShape();
-	virtual void IsNiGeometry();
-	virtual void IsNiTriBasedGeom();
-	virtual void IsNiTriShape();
-	virtual void IsParticlesGeom();
-	virtual void IsParticleSystem();
-	virtual void IsLinesGeom();
-	virtual void IsLight();
-	virtual void IsBhkNiCollisionObject();
-	virtual void IsBhkBlendCollisionObject();
-	virtual void IsBhkRigidBody();
-	virtual void IsBhkLimitedHingeConstraint();
-	virtual void IsbhkNPCollisionObject();
-	virtual void CreateClone();
-	virtual void LoadBinary();
-	virtual void LinkObject();
-	virtual void RegisterStreamables();
-	virtual void SaveBinary();
-	virtual void IsEqual();
-	virtual void ProcessClone();
-	virtual void PostLinkObject();
-	virtual void StreamCanSkip();
-	virtual void GetStreamableRTTI();
-	virtual void GetBlockAllocationSize();
-	virtual void GetGroup();
-	virtual void SetGroup();
-	virtual void IsNiControllerManager();
-	virtual void UpdateControllers();
-	virtual void PerformOp();
-	virtual void AttachProperty();
-	virtual void SetMaterialNeedsUpdate();
-	virtual void SetDefaultMaterialNeedsUpdateFlag();
-	virtual void SetAppCulled(bool abValue);   // +0x168
-};
-class NiNode : public NiAVObject {};
 
 namespace BGSMod { void DetachParentsAddedByNode(NiPointer<NiAVObject>& rspObject, NiNode& arNode); }
-class TaskQueueInterface
-{
-public:
-	void QueueNodeDetach(NiAVObject* __restrict apObject);
-};
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 struct DetachFunctor
@@ -7054,9 +6876,6 @@ namespace BSContainer
 }
 
 class EnchantmentItem;
-class BGSMaterialSwap;
-class BGSKeywordForm;
-class BGSBlockBashData;
 
 
 
@@ -7102,14 +6921,6 @@ namespace BGSTypedFormValuePair
     void ForEachPairFloat(const TFunctor& arFunc, BSTArray<BSTTuple<TESForm*, SharedVal>, BSTArrayHeapAllocator>* apPairs);
 }
 
-// src: PDB 1.10.155 (class TBO_InstanceData: the virtual destructor; its base BSIntrusiveRefCounted at 0x08 is a gap)
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (class TESObjectARMO, the class of its nested struct; struct TESObjectARMO::InstanceData: the base,
 // the members up to the damage types and the member template ForEachDamageType; the size, 0x58)

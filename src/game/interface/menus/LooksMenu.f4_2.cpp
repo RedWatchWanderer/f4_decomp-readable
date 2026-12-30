@@ -14,6 +14,7 @@
 #include "BSTEventSink.h"
 #include "NiPointer.h"
 #include "BSTSingletonSDM.h"
+#include "types/TaskQueueInterface.h"
 
 // @f4 0x140b42670
 namespace ns_LooksMenu_ComputeWeightPoint {
@@ -178,10 +179,6 @@ protected:
     void MoveSculptCursor(float x, float y);
 };
 
-class TaskQueueInterface {
-public:
-    void QueueLooksMenuPick();
-};
 
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern unsigned int BSGraphics_gState_uiBackBufferWidth;

@@ -40,7 +40,6 @@ void hkVector4f_setMul4(__m128* result, const __m128* a, const __m128* b)
 // @f4 0x14042fcf0
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_hkcdRay_setOriginDirection {
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #define g_vectorfConstants g_vectorfConstants_2
 
@@ -71,7 +70,6 @@ void hkcdRay::setOriginDirection(hkVector4fParameter origin, hkVector4fParameter
     hkcdRay_setDirection(direction, fraction, this);
     m_origin = origin;
 }
-}   // namespace ns_hkcdRay_setOriginDirection
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")
 

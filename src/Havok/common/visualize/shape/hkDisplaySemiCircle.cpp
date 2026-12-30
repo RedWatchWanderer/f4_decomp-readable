@@ -145,7 +145,6 @@ hkVector4f hkDisplaySemiCircle::getNormal() const
 }   // namespace ns_hkDisplaySemiCircle_getNormal
 
 // @f4 0x141aaa3d0
-namespace ns_hkDisplaySemiCircle_getCenter {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 
@@ -163,7 +162,6 @@ hkVector4f hkDisplaySemiCircle::getCenter()
 {
     return center;
 }
-}   // namespace ns_hkDisplaySemiCircle_getCenter
 
 // @f4 0x141aaa3f0
 namespace ns_hkDisplaySemiCircle_getPerp {

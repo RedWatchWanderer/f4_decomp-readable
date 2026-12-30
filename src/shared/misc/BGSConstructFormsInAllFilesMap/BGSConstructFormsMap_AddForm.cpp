@@ -2,6 +2,7 @@
 #include "TESForm.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
+#include "types/ConstructFormData.h"
 
 // src: PC_PDB_2019 0x141b107a0
 namespace BSCRC32 {
@@ -19,11 +20,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 0x14017b730
-struct ConstructFormData {
-    TESForm* pForm;
-    unsigned int iFlags;
-};
 
 // src: PC_PDB_2019 0x14017b730
 

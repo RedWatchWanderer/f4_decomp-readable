@@ -3,16 +3,10 @@
 #include <float.h>
 #include "NiPoint3.h"
 #include <math.h>
+#include "shared/NiAnimationKey.h"
 
 // @f4 0x141c2e680
 namespace ns_NiPosKey_Equal {
-class NiAnimationKey
-{
-protected:
-    static bool Equal(const NiAnimationKey& key0, const NiAnimationKey& key1);
-
-    float m_fTime;
-};
 
 class NiPosKey : public NiAnimationKey
 {

@@ -14,6 +14,7 @@
 #include "ENUM_FORM_ID.h"
 #include "shared/BGSLocalizedString.h"
 #include "IKeywordFormBase.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x1402d2810
 namespace ns_BGSInstanceNamingRules_Load {
@@ -349,7 +350,6 @@ bool BGSInstanceNamingRules::Load(TESFile* apFile)
 }   // namespace ns_BGSInstanceNamingRules_Load
 
 // @f4 0x1402d2e30
-namespace ns_BGSInstanceNamingRules_Export {
 extern "C" __declspec(dllimport) int __stdcall DeleteFileA(const char *lpFileName);
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -457,7 +457,6 @@ void BGSInstanceNamingRules::Export() {
     spStream->Close();
   }
 }
-}   // namespace ns_BGSInstanceNamingRules_Export
 
 // @f4 0x1402d4650
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -699,7 +698,6 @@ void BSTArray_ConditionalRemove_BGSInstanceNamingRules(BSTArray<BGSInstanceNamin
 // @f4 0x1402d47d0
 namespace ns_BSTArray_ConstructItems_TESFile {
 class TESFile;
-class BGSKeyword;
 
 struct BGSLocalizedString {
     const char* StringData;

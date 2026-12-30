@@ -6,6 +6,15 @@
 #include <stddef.h>
 #include "BSTEventSink.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/IXAudio2SourceVoice.h"
+#include "shared/BSISoundCategory.h"
+#include "shared/BSIAudioEffectChain.h"
+#include "types/IXAudio2VoiceCallback.h"
+#include "types/X3DAUDIO_DISTANCE_CURVE_POINT.h"
+#include "types/BSXAudio2StreamState.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/IUnknown.h"
 
 // @f4 0x141afaf40
 namespace ns_BSXAudio2GameSound_SyncOpen {
@@ -111,7 +120,6 @@ struct MemoryContext {
   ~MemoryContext() { etMemContextS = previous; }
 };
 
-struct IXAudio2SourceVoice;
 struct IXAudio2VoiceCallback {
   virtual void OnVoiceProcessingPassStart(unsigned) = 0;
 };
@@ -377,8 +385,6 @@ struct WaveData
     tWAVEFORMATEX Format;
 };
 
-class BSISoundCategory;
-class BSIAudioEffectChain;
 class BSGameSound
 {
 public:
@@ -417,19 +423,10 @@ public:
     uint8_t ucReverbIndex;
 };
 
-struct IXAudio2VoiceCallback
-{
-    void* pVTable;
-};
 
 struct BSXAudio2StreamEvent;
 
 
-struct X3DAUDIO_DISTANCE_CURVE_POINT
-{
-    float Distance;
-    float DSPSetting;
-};
 
 #pragma pack(push, 1)
 struct X3DAUDIO_DSP_SETTINGS
@@ -449,7 +446,6 @@ struct X3DAUDIO_DSP_SETTINGS
 };
 #pragma pack(pop)
 
-class BSXAudio2StreamState;
 class BSXAudio2GameSound : public BSGameSound, public IXAudio2VoiceCallback, public BSTEventSink<BSXAudio2StreamEvent>
 {
 private:
@@ -510,10 +506,8 @@ void BSXAudio2GameSound::OutputModelChangedImpl()
 
 // @f4 0x141afd390
 namespace ns_BSXAudio2GameSound_RecalcAttenuationCurveImpl {
-class ScrapHeap;
 
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Allocator, unsigned PageSize>
 class BSTObjectArena : public Allocator {
@@ -667,11 +661,6 @@ void BSXAudio2GameSound::RecalcAttenuationCurveImpl()
 
 // @f4 0x141afd550
 namespace ns_BSXAudio2GameSound_DoApplyEffectChain {
-struct IUnknown {
-  virtual long QueryInterface(const void *, void **) = 0;
-  virtual unsigned long AddRef() = 0;
-  virtual unsigned long Release() = 0;
-};
 struct XAUDIO2_EFFECT_DESCRIPTOR {
   IUnknown *pEffect;
   int InitialState;

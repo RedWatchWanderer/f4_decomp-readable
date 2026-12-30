@@ -22,6 +22,9 @@
 #include "MemoryManager.h"
 #include "fields/IngredientItem.h"
 #include "fields/MagicItem.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSPickupPutdownSounds.h"
 
 // @f4 0x140074fe0
 namespace ns_IngredientItem_lambda_b4f61d57_operator_call {
@@ -639,11 +642,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
 }
 
-class BGSLoadGameBuffer {
-public:
-    bool LoadFormID(unsigned int& arFormID);
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiEndianSize);
-};
 
 class IngredientItem {
 public:
@@ -907,7 +905,6 @@ typedef BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, unsigned _
                                                     8> >
     UInt64SetKernel;
 
-class BGSLoadGameBuffer;
 
 extern UInt64SetKernel KnownFailures;   // IngredientItem's shared set of 64-bit keys
 
@@ -1154,9 +1151,6 @@ struct BGSEquipType : BaseFormComponent {
   virtual void componentMethod7();
   virtual void setSlot(unsigned);
   void *slot;
-};
-struct BGSDestructibleObjectForm : BaseFormComponent {
-  void *destructionData;
 };
 struct BGSPickupPutdownSounds : BaseFormComponent {
   void *pickupSound, *dropSound;
@@ -2005,15 +1999,6 @@ public:
 
 static_assert(sizeof(IngredientFormLayout) == 0x150, "Ingredient sound component offset");
 
-// src: RTTI
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-public:
-    BGSPickupPutdownSounds();
-    virtual ~BGSPickupPutdownSounds();
-    class BGSSoundDescriptorForm* pickupSound;
-    class BGSSoundDescriptorForm* putdownSound;
-};
 
 // src: RTTI IngredientItem, slot 0
 class IngredientItem : public IngredientFormLayout, public BGSPickupPutdownSounds

@@ -1,7 +1,7 @@
 #define g_vectorfConstants g_vectorfConstants_2
 #include "hkPlanarPrelude.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
 
-struct hknpBodyIdBaseDiscriminant;
 struct hknpBodyId : hkHandle<hkUint32, 0x7fffffffu, hknpBodyIdBaseDiscriminant> {};
 struct hknpSolverIdDiscriminant;
 struct hknpMotionPropertiesIdBaseDiscriminant;

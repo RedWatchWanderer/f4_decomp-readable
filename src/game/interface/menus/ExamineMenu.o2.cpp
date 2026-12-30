@@ -10,6 +10,13 @@
 #include "shared/BSInputEventUser.h"
 #include "BSIntrusiveRefCounted.h"
 #include "shared/BSTArrayConstIterator.h"
+#include "types/NiNode.h"
+#include "types/TESObject.h"
+#include "types/BaseLoadedInventoryModel.h"
+#include "types/LoadedInventoryModel.h"
+#include "types/IMenu.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x140b1f7c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -20,7 +27,6 @@ namespace ns_ExamineMenu_GetCurrent3DLoaded {
 // src: PDB 1.10.155 (class, struct, member and method names and the layouts of the stand-in types; untouched ranges are gaps
 // named by their offset)
 
-class NiNode;
 
 
 // src: PDB 1.10.155 (class template over the shared allocator and base: operator[] and GetLast)
@@ -113,10 +119,6 @@ namespace BSResource
     }
 }
 
-// src: PDB 1.10.155 (base, the size, 0x20)
-class TESObject : public TESForm
-{
-};
 
 // src: PDB 1.10.155 (base, the size, 0x68)
 class TESBoundObject : public TESObject
@@ -136,19 +138,7 @@ private:
     uint8_t unknown008[0x8];
 };
 
-// src: PDB 1.10.155 (member; the size, 0x40)
-struct BaseLoadedInventoryModel
-{
-    uint8_t unknown000[0x10];
-    NiPointer<NiAVObject> spModel;  // 10
-    uint8_t unknown018[0x28];
-};
 
-// src: PDB 1.10.155 (base; the size, 0xA0)
-struct LoadedInventoryModel : public BaseLoadedInventoryModel
-{
-    uint8_t unknown040[0x60];
-};
 
 
 
@@ -172,12 +162,6 @@ public:
     uint8_t unknown048[0xF8];
 };
 
-// src: PDB 1.10.155 (bases; the size, 0x70)
-class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser
-{
-public:
-    uint8_t unknown020[0x50];
-};
 
 // src: PDB 1.10.155 (base; the size, 0xE0)
 class GameMenuBase : public IMenu
@@ -301,12 +285,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (base; the size, 0x28)
-class ExtraDataList : public BSIntrusiveRefCounted
-{
-public:
-    uint8_t unknown004[0x24];
-};
 
 // src: PDB 1.10.155 (base; the size, 0x68)
 class TESBoundObject : public TESForm
@@ -336,9 +314,6 @@ public:
     uint8_t unknown008[0x8];
 };
 
-class BGSKeyword
-{
-};
 
 class ExamineMenu;
 
@@ -474,12 +449,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (base; the size, 0x28)
-class ExtraDataList : public BSIntrusiveRefCounted
-{
-public:
-    uint8_t unknown004[0x24];
-};
 
 // src: PDB 1.10.155 (base; the size, 0x68)
 class TESBoundObject : public TESForm

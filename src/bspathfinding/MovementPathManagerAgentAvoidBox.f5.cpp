@@ -10,6 +10,9 @@
 #include "BSReadWriteLock.h"
 #include "shared/IMovementPathManagerAgent.h"
 #include "shared/BSPathingSolution.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingDoor.h"
+#include "types/MovementMessage.h"
 
 // @f4 0x14254b9a0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -121,7 +124,6 @@ public:
     virtual bool QAttached() const;
 };
 
-class BSNavmeshInfo;
 
 // src: PC_PDB_2019 (bspathfinding/bspathinglocation.h, 0x30 bytes)
 class BSPathingLocation
@@ -690,7 +692,6 @@ public:
     T* pObject;
 };
 
-class BSPathingDoor : public BSIntrusiveRefCounted {};
 
 class BSNavmesh : public BSIntrusiveRefCounted {
 public:
@@ -705,7 +706,6 @@ public:
     bool GetNavMesh(BSTSmartPointer<BSNavmesh>& arNavMesh) const;
 };
 
-class MovementMessage;
 class BSPathingNode {
 public:
     BSPathingLocation Location; // 0x00

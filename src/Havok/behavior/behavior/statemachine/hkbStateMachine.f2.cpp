@@ -1,6 +1,9 @@
 // Functions of Havok/behavior/behavior/statemachine/hkbStateMachine in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkbBindableCollector.h"
+#include "shared/hkbEvent.h"
+#include "hkbGeneratorOutput.h"
 
 // @f4 0x14189f7a0
 namespace ns_hkbStateMachine_updateTransitionIntervalsForTime_TransitionInfoArray {
@@ -197,11 +200,8 @@ public:
 };
 
 class hkbBehaviorGraph;
-class hkbBindableCollector;
 class hkbCharacter;
 class hkbContext;
-class hkbEvent;
-class hkbGeneratorOutput;
 struct hkbNodeChildInfo;
 class hkbNodeInternalStateInfo;
 struct hkbSyncVariableSetup;

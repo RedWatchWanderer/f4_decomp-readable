@@ -4,6 +4,7 @@
 #include "NiTransform.h"
 #include "NiPoint3.h"
 #include "shared/BSShader.h"
+#include "types/ID3D11Buffer.h"
 
 // @f4 0x14289dd10
 namespace ns_BSLightingShader_SetupGeometry {
@@ -398,7 +399,6 @@ void BSLightingShader::SetupGeometry(BSRenderPass *apCurrentPass) {
 
 // @f4 0x14289fc20
 namespace ns_BSLightingShader_GeometrySetupConstantLandBlendParams {
-struct ID3D11Buffer;
 struct ID3D11VertexShader;
 
 namespace BSGraphics
@@ -500,8 +500,6 @@ void BSLightingShader::GeometrySetupConstantLandBlendParams(BSGraphics::Constant
 }   // namespace ns_BSLightingShader_GeometrySetupConstantLandBlendParams
 
 // @f4 0x14289fe40
-namespace ns_BSLightingShader_GeometrySetupConstantTreeParams {
-struct ID3D11Buffer;
 
 namespace BSGraphics {
 class ConstantGroup {
@@ -809,4 +807,3 @@ void BSLightingShader::GeometrySetupConstantTreeParams(BSGraphics::ConstantGroup
     pParams[2] = fAmplitude;
     pParams[3] = pLeaf ? pLeaf->fFrequency : 1.0f;
 }
-}   // namespace ns_BSLightingShader_GeometrySetupConstantTreeParams

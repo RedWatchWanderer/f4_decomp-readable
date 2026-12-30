@@ -34,6 +34,12 @@
 #include "shared/IBSTCreator.h"
 #include "shared/BSPathingStreamRead.h"
 #include "AITimeStamp.h"
+#include "types/IPackageDataAIWorldLocationHandle.h"
+#include "types/IAITarget.h"
+#include "TESObjectREFR.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/PathingStreamLoadGame.h"
 
 // @f4 0x1406febf0
 namespace ns_BGSProcedureSleep_lambda_3763db3e_ctor {
@@ -307,8 +313,6 @@ bool BGSProcedureSit_ValidateExecState(void* context, Object* object)
 namespace ns_BGSProcedureSit_InitExecState {
 class TESFile;
 class BGSPackageDataValidationContext;
-class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public IPackageData {};
-class IAITarget : public IPackageDataAIWorldLocationHandle {};
 
 class TESPackage {
 public:
@@ -1471,19 +1475,7 @@ public:
     virtual ~IAITargetBase();
 };
 
-// src: RTTI (IAITarget)
-class IAITarget : public IAITargetBase, public IPackageData
-{
-};
 
-// src: PC_PDB_2019 (BGSPackageDataList)
-class BGSPackageDataList
-{
-public:
-    uint8_t GetUIDForData(const IPackageData* data) const;
-
-    uint8_t pad00[0x18];
-};
 
 // src: PC_PDB_2019 (CustomActorPackageData)
 class CustomActorPackageData
@@ -1600,28 +1592,9 @@ public:
 };
 
 
-class TESObjectREFR;
 
 
-// src: symbol map (BGSLoadGameBuffer)
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-    // src: reasoned name (slot 1, the save version being loaded)
-    virtual uint8_t GetVersion() const;
 
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    uint32_t LoadVariableSizedValue();
-    template <class T, class Handle>
-    bool LoadFormID(BSPointerHandle<T, Handle>& handle);
-    void BGSLoadGameBuffer_LoadStringA_BSFixedString(BSFixedString& string);                     // loads a pooled string
-};
-
-// src: PC_PDB_2019 (BGSLoadFormBuffer)
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
 
 
 // stand-in: the base of IPackageDataAIWorldLocationHandle ahead of its IPackageData part
@@ -1631,10 +1604,6 @@ public:
     virtual ~IPackageDataAIWorldLocationHandleBase();
 };
 
-// src: RTTI (IPackageDataAIWorldLocationHandle)
-class IPackageDataAIWorldLocationHandle : public IPackageDataAIWorldLocationHandleBase, public IPackageData
-{
-};
 
 // stand-in: the base of IAITarget ahead of its IPackageData part
 class IAITargetBase
@@ -1643,19 +1612,7 @@ public:
     virtual ~IAITargetBase();
 };
 
-// src: RTTI (IAITarget)
-class IAITarget : public IAITargetBase, public IPackageData
-{
-};
 
-// src: PC_PDB_2019 (BGSPackageDataList)
-class BGSPackageDataList
-{
-public:
-    IPackageData* GetByUID(uint8_t uid) const;
-
-    uint8_t pad00[0x18];
-};
 
 // src: PC_PDB_2019 (CustomActorPackageData)
 class CustomActorPackageData
@@ -1752,17 +1709,6 @@ struct BSTSmartPointer
 };
 
 
-// src: symbol map (PathingStreamLoadGame); constructor and destructor are out of line
-struct PathingStreamLoadGame
-{
-    void PathingStreamLoadGame_ctor(BGSLoadGameBuffer* buffer);                // constructor
-    void PathingStreamLoadGame_dtor();                                         // destructor
-
-    BSPathingStreamRead& Stream() { return *reinterpret_cast<BSPathingStreamRead*>(this); }
-
-    void* m_vtable;                 // 00
-    BGSLoadGameBuffer* m_buffer;    // 08
-};
 
 
 
@@ -1827,12 +1773,10 @@ void BGSProcedureSitSleepExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer
 }   // namespace ns_BGSProcedureSitSleepExecState_LoadGame
 
 // @f4 0x1407003c0
-namespace ns_BGSProcedureSitSleepExecState_InitLoadGame {
 // src: RTTI
 __int64 BGSProcedureSitSleepExecState_SetExternalTarget(void*, void*);
 
 // src: RTTI
-class IAITarget;
 class BGSProcedureSitSleepExecState
 {
 public:
@@ -1845,7 +1789,6 @@ __int64 BGSProcedureSitSleepExecState::InitLoadGame()
 {
     return BGSProcedureSitSleepExecState_SetExternalTarget(this, pFurniture);
 }
-}   // namespace ns_BGSProcedureSitSleepExecState_InitLoadGame
 
 // @f4 0x140701000
 namespace ns_BGSProcedureSleep_lambda_4ff4e78f_operator_call {

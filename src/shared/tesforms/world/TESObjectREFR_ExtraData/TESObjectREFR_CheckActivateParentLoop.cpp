@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "shared/HandleManager.h"
+#include "types/ScrapHeap.h"
 
 extern __declspec(thread) unsigned int etMemContextS;
 
@@ -32,12 +33,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& auiCRC, unsigned int auiData, unsigned int auiSeed);
 }
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t auiSize, size_t auiAlignment);
-    void Deallocate(void* apMemory);
-};
 
 struct REF_ACTIVATE_DATA
 {

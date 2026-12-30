@@ -16,6 +16,13 @@
 #include "BSPathingLocation.h"
 #include "shared/IBSTCreator.h"
 #include "BSScrapArray.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/BSPathingRestrictions.h"
+#include "types/BSVirtualPathingNode.h"
+#include "types/IMovementParameters.h"
+#include "types/BSPathingStart.h"
+#include "types/BSPathingGoal.h"
 
 // @f4 0x14078f150
 namespace ns_PathingRequestClosestGoal_PathBuilder_BuildPath {
@@ -63,8 +70,6 @@ public:
 
 
 
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingAvoidNodeArray;
 class IMovementParameters;
 
@@ -117,11 +122,6 @@ struct BSPathingSearchAreaRestrictions {
     float fRadius;
 };
 
-// The restrictions of a search.  src: PC_PDB_2019 BSPathingRestrictions
-struct BSPathingRestrictions {
-    BSPathingAvoidNodeArray* spAvoidNodeArray;
-    BSPathingSearchAreaRestrictions AreaRestrictions;
-};
 
 
 // A BSTSmallArray<unsigned int, 1>.  src: PC_PDB_2019 BSTSmallArray layout
@@ -434,7 +434,6 @@ public:
     }
 };
 
-class BSNavmeshInfo;
 
 struct BSFastNavmeshEdgeHandle
 {
@@ -498,7 +497,6 @@ public:
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern BSPathing* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 
-class BSVirtualPathingNode;
 
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator
@@ -631,21 +629,9 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, unsigned*);
 extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 
-class BSNavmeshInfo;
-class BSPathingCell;
-class IMovementParameters;
 class BSPathingAvoidNodeArray;
-class BSPathingStart;
 
 
-struct BSPathingGoal {
-    NiPoint3 TargetPoint;
-    float fTargetAngleTolerance;
-    BSPathingLocation Location;
-    float fZDelta;
-    float fGoalRadius;
-    float fNormalizedSpeedAtGoal;
-};
 
 struct __declspec(novtable) BSPathingRequest {
     virtual ~BSPathingRequest();

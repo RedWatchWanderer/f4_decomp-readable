@@ -31,6 +31,12 @@
 #include "MagicTarget.h"
 #include "shared/HandleManager.h"
 #include "shared/hknpQueryFilterData.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/NiNode.h"
+#include "types/TBO_InstanceData.h"
+#include "types/EffectItem.h"
+#include "types/TESObject.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -43,14 +49,6 @@ inline void operator delete(void* apPtr)
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes no
 // member names are gaps named by their offset)
 
-class BGSLoadFormBuffer;
-class BGSSaveFormBuffer;
-class NiNode;
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 class TESObjectCELL;
 class TESWorldSpace;
 
@@ -93,7 +91,6 @@ class Actor;
 class TESObjectREFR;
 class CombatController;
 class bhkPickData;
-class EffectItem;
 // src: PDB 1.10.155 (enumeration ENUM_FORM_ID, the actor reference enumerator)
 enum { ACHR_ID = 0x41 };
 
@@ -152,11 +149,6 @@ public:
     }
 };
 
-class NiNode : public NiAVObject
-{
-public:
-
-};
 
 // src: PDB 1.10.155 (TESObjectREFR bases, virtual slots, and members; size 0x110)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -338,7 +330,6 @@ class PlayerCharacter : public Actor
 };
 
 // src: PDB 1.10.155 (class MagicItem and its bases: virtual slots named where the PDB names them, the size)
-class TESObject;
 class TESBoundObject;
 namespace MagicSystem
 {

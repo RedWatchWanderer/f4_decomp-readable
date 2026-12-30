@@ -24,6 +24,7 @@
 #include "shared/ReferenceEffectController.h"
 #include "NiPointer.h"
 #include "fields/ShaderReferenceEffect.h"
+#include "types/BSEffectShaderData.h"
 
 // @f4 0x140c7ff10
 namespace ns_ShaderReferenceEffect_lambda_3917b636_operator_call {
@@ -1014,7 +1015,6 @@ void ShaderReferenceEffect_QueuedClear(char* arTask)
 }   // namespace ns_ShaderReferenceEffect_QueuedClear
 
 // @f4 0x140c812d0
-namespace ns_ShaderReferenceEffect_Push {
 // Pushes the effect once more (the count at +0x11C) when it has the data at +0xF8.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -1022,7 +1022,6 @@ namespace ns_ShaderReferenceEffect_Push {
 // Private stand-ins until include/ has the types.
 // src: RTTI (NiObject)
 // src: RTTI (ShaderReferenceEffect; bases ReferenceEffect, BSTempEffect)
-class BSEffectShaderData;
 class ShaderReferenceEffect : public NiObject
 {
 public:
@@ -1039,7 +1038,6 @@ void ShaderReferenceEffect::Push()
     if (pEffectShaderData)
         ++uiPushCount;
 }
-}   // namespace ns_ShaderReferenceEffect_Push
 
 // @f4 0x140c812f0
 namespace ns_ShaderReferenceEffect_Pop {

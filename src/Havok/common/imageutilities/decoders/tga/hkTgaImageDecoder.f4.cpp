@@ -2,14 +2,10 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "types/hkIstream.h"
 
 // @f4 0x142037d60
 namespace ns_hkTgaImageDecoder_load {
-class hkIstream {
-public:
-    hkBool isOk() const;
-    int read(void* buffer, int size);
-};
 
 class hkImage : public hkReferencedObject {
 public:

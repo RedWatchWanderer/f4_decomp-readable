@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
+#include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141e064d0
 // Empty stub: returns immediately without touching any state.
@@ -44,10 +45,6 @@ namespace ns_getVtablehknpMalleableConstraintData {
 // addr: 0x141de9030
 // src: reasoned from disassembly of hkMemoryResourceContainer construction
 
-struct hkFinishLoadedObjectFlag
-{
-    int m_finishing;
-};
 
 struct LocalHkMemoryResourceContainer
 {

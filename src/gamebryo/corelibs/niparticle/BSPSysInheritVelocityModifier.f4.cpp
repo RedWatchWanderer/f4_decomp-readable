@@ -6,6 +6,8 @@
 #include <float.h>
 #include "NiObject.h"
 #include "NiAVObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiPSysModifier.h"
 
 // @f4 0x141c5c6a0
 namespace ns_BSPSysInheritVelocityModifier_CreateClone {
@@ -27,7 +29,6 @@ protected:
 
 
 extern __declspec(thread) unsigned int etMemContextS;
-class NiCloningProcess;
 class MemoryContext {
 public:
     explicit MemoryContext(unsigned int current) : previous(etMemContextS) { etMemContextS = current; }
@@ -36,11 +37,6 @@ private:
     unsigned int previous;
 };
 
-class NiPSysModifier : public NiObject {
-public:
-    void CopyMembers(NiPSysModifier* clone, NiCloningProcess& process);
-    unsigned char modifierState[32];
-};
 class BSPSysInheritVelocityModifier : public NiPSysModifier {
 public:
     BSPSysInheritVelocityModifier();

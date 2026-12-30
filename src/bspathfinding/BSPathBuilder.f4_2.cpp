@@ -9,6 +9,10 @@
 #include "shared/NavmeshSearchLedgeFilter.h"
 #include "BSTSingletonImplicit.h"
 #include "shared/INavmeshSearchFilterSet.h"
+#include "types/BSPathingCell.h"
+#include "types/ScrapHeap.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BSNavmeshInfo.h"
 
 // @f4 0x1425266f0
 namespace ns_BSPathBuilder_FindClosestOpenEdge {
@@ -64,8 +68,6 @@ extern const NiPoint3 NiPoint3_ZERO;
 
 class BSNavmesh;
 class BSNavmeshInfo;
-class BSPathingCell;
-class ScrapHeap;
 
 extern void BSTArrayBase_ctor(BSTArrayBase* array);
 extern void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -242,8 +244,6 @@ bool BSPathBuilder::FindClosestOpenEdge(BSPathingLocation location, BSPathingLoc
 
 // @f4 0x1425270f0
 namespace ns_BSPathBuilder_RunNavMeshSearch {
-struct BSFastNavmeshEdgeHandle;
-class BSNavmeshInfo;
 class BSPathingAvoidNodeArray;
 class BSTSmallArrayHeapAllocatorCore;
 class NiPoint3 {

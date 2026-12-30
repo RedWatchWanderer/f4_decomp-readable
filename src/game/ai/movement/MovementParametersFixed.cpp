@@ -93,7 +93,6 @@ MovementParametersFixed::MovementParametersFixed()
 }   // namespace ns_MovementParametersFixed_ctor
 
 // @f4 0x1409c3ca0
-namespace ns_MovementParametersFixed_dtor {
 // The destructor of IMovementParameters: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
 // src: RTTI
@@ -105,7 +104,6 @@ public:
 IMovementParameters::~IMovementParameters()
 {
 }
-}   // namespace ns_MovementParametersFixed_dtor
 
 // @f4 0x1409c3cc0
 namespace ns_MovementParametersFixed_ctor_BSPointerHandle {

@@ -561,10 +561,6 @@ public:
 // The container heap allocator's shared instance.
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
 // Last-in first-out allocator for short-lived per-thread buffers.
 class hkLifoAllocator
@@ -630,31 +626,6 @@ inline void hkDeallocateStack(T* p, int n)
     hkMemoryRouter::getInstance().stack().fastBlockFree(p, (sizeof(T) * n + 127) & ~127);
 }
 
-template <class T, class Allocator>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3fffffff,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
-
-    ~hkArray()
-    {
-        m_size = 0;
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class T>
 class hkLocalArray : public hkArray<T, hkContainerHeapAllocator>
@@ -813,10 +784,6 @@ public:
 // The container heap allocator's shared instance.
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
 // Last-in first-out allocator for short-lived per-thread buffers.
 class hkLifoAllocator
@@ -861,29 +828,6 @@ inline void hkDeallocateStack(T* p, int n)
     hkMemoryRouter::getInstance().stack().fastBlockFree(p, (sizeof(T) * n + 127) & ~127);
 }
 
-template <class T, class Allocator>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3fffffff,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    ~hkArray()
-    {
-        m_size = 0;
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class T>
 class hkLocalArray : public hkArray<T, hkContainerHeapAllocator>

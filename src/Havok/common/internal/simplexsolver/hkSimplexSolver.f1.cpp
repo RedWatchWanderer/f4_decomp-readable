@@ -3,6 +3,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkSimplexSolverActivePlanes.h"
 
 // @f4 0x141a8cd10
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
@@ -59,13 +60,6 @@ struct hkSimplexSolverOutput
     hkSurfaceConstraintInteraction* m_planeInteractions;
 };
 
-// src: PC_PDB_2019 hkSimplexSolverActivePlanes.
-struct hkSimplexSolverActivePlanes
-{
-    int m_index;
-    const hkSurfaceConstraintInfo* m_constraint;
-    hkSurfaceConstraintInteraction* m_interaction;
-};
 
 // src: PC_PDB_2019 hkSimplexSolverInfo. Four entries follow the measured96B
 // support-array extent and24B record layout, confirmed by four initial records.

@@ -3,11 +3,9 @@
 #include "f4_common.h"
 
 #include "hkPlanarPrelude.h"
+#include "types/hkLocalFrame.h"
 
 class hknpShape;
-class hkLocalFrame : public hkReferencedObject
-{
-};
 
 struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, hknpBodyId>
 {

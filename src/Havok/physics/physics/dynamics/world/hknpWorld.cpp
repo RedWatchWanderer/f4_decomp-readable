@@ -70,6 +70,23 @@
 #include "shared/hkSlot.h"
 #include "fields/hknpModifierManager.h"
 #include "fields/hknpMotion.h"
+#include "types/hkCommand.h"
+#include "types/hkSecondaryCommandDispatcher.h"
+#include "types/hknpWorldSignals.h"
+#include "types/hknpConstraint.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpIslandIdDiscriminant.h"
+#include "types/hknpSolverIdDiscriminant.h"
+#include "types/hkPrimaryCommandDispatcher.h"
+#include "types/hkTaskGraph.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
+#include "types/hknpCollisionQueryDispatcherBase.h"
+#include "types/hkClass.h"
+#include "types/hkpConstraintData.h"
+#include "types/hknpCollisionDetector.h"
+#include "types/hknpConstraintForceExceededEventCreator.h"
+#include "types/hkGeometry.h"
+#include "types/hknpShapeCastQuery.h"
 
 // @f4 0x1414bc8c0
 extern "C" void hknpThreadSafetyCheck_acquireWriteAccess(void* self);
@@ -978,10 +995,6 @@ public:
     hknpWorld *m_world;
     hkArray<hknpDeactivationState> m_deactivationStates;
 };
-struct hknpWorldSignals {
-    char bodySignals[64];
-    void *m_motionBufferFull, *m_motionBufferChanged, *m_motionCreated;
-};
 extern void hkSignal2_hknpWorld_hknpMotionManager_fire_2(void *, hknpWorld *, hknpMotionManager *);
 extern void hkSignal3_hknpWorld_hknpMotionCinfo_hknpMotionId_fire_2(void *, hknpWorld *, const hknpMotionCinfo *, hknpMotionId);
 class hknpWorld : public hkReferencedObject {
@@ -1180,13 +1193,6 @@ struct hknpBodyIdBaseDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
 
 
-class hknpConstraint
-{
-public:
-    hknpBodyId m_bodyIdA;
-    hknpBodyId m_bodyIdB;
-    char pad08[0x38 - 8];
-};
 
 class hknpConstraintManager
 {
@@ -2580,7 +2586,6 @@ void hknpWorld::addBodyToMotion(hknpBodyId bodyId, hknpMotionId motionId, const 
 namespace ns_hknpWorld_removeBodyFromMotion {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hknpBodyIdBaseDiscriminant;
 struct hknpMotionIdDiscriminant;
 
 
@@ -3995,7 +4000,6 @@ void hknpCastShapeFuncs_castShapeConvex_hknpStaticCompoundShape(
 
 // @f4 0x1414c41f0
 namespace ns_hknpWorldEx_handleConstraintActivationMode {
-struct hknpIslandIdDiscriminant;
 typedef hkHandle<hkUint16, 0xFFFF, hknpIslandIdDiscriminant> hknpIslandId;
 
 struct hknpBodyId
@@ -4156,7 +4160,6 @@ struct hkPackedUnitVector3 {
 };
 
 
-struct hknpSolverIdDiscriminant {};
 
 
 struct hknpMotionId {unsigned value;};
@@ -4288,13 +4291,6 @@ namespace hkBlockStreamBase
 }
 // src: Havok 2014.1.0 SDK, hkBlockStreamBaseRange.h / hkBlockStreamBaseRange.inl
 
-class hkCommand;
-class hkSecondaryCommandDispatcher : public hkReferencedObject
-{
-public:
-    virtual void exec(const hkCommand& command) = 0;
-    virtual void print(const hkCommand& command, hkOstream& stream) const {}
-};
 
 class hkBlockStreamCommandWriter : public hkSecondaryCommandDispatcher
 {
@@ -4308,7 +4304,6 @@ class hknpWorld;
 class hknpSolverData;
 class hknpSimulationThreadContext;
 class hknpEventDispatcher;
-class hkPrimaryCommandDispatcher;
 
 struct hkSignal
 {
@@ -4391,7 +4386,6 @@ public:
     int m_currentGridEntryDebug;
 };
 
-class hkTaskGraph;
 class hknpSimulationContext
 {
 public:
@@ -5587,8 +5581,6 @@ public:
     char* m_capacityMinus16;
 };
 
-class hkThreadLocalBlockStreamAllocator;
-class hkPrimaryCommandDispatcher;
 
 namespace hkBlockStreamBase
 {
@@ -7135,7 +7127,6 @@ public:
 
 class hknpShape;
 class hknpCollisionFilter;
-class hknpCollisionQueryDispatcherBase;
 class hknpShapeTagCodec;
 class hknpTriangleShape;
 class hknpShapeKeyMask;
@@ -7394,7 +7385,6 @@ public:
 };
 
 class hknpShape;
-class hknpBody;
 class hknpCollisionFilter;
 class hknpCollisionQueryDispatcherBase;
 class hknpShapeTagCodec;
@@ -11778,7 +11768,6 @@ struct hknpTaskSlot
 };
 
 // src: PC_PDB_2019 0x1414cbbe0
-class hkTaskGraph;
 struct hknpSimulationContext
 {
     hkTaskGraph* m_vtableOrHeader;                                  // +0x00
@@ -11896,7 +11885,6 @@ inline hkMemoryAllocator& ContainerAllocator()
 
 
 // src: Havok 2014.1.0 SDK, Common/Base/Object/hkReferencedObject.h and .inl
-class hkClass;
 
 
 
@@ -12917,7 +12905,6 @@ public:
 };
 
 
-class hkpConstraintData : public hkReferencedObject {};
 
 class hknpConstraint
 {
@@ -16324,7 +16311,6 @@ namespace ns_hknpConstraint_scalar_deleting_dtor {
 struct hknpConstraint;
 struct hkMemoryRouter;
 
-class hkpConstraintData;
 struct hknpConstraint
 {
     uint8_t pad0[0x8];
@@ -17993,7 +17979,6 @@ struct hknpBodyId
     unsigned int m_serialAndIndex;
 };
 
-class hknpShape;
 class hknpBody
 {
 public:
@@ -18076,7 +18061,6 @@ struct hknpAabbQuery;
 struct hknpQueryFilterData;
 struct hknpShapeQueryInfo;
 struct hknpSolverInfo;
-struct hkGeometry;
 template <class T> class hkBlockStream { public: class Writer; };
 
 class __declspec(align(16)) hknpShape : public hkReferencedObject
@@ -19423,11 +19407,6 @@ void InitializeCastShapeFunctions_1414d1ba0(int shapeMask, DispatchTable_1414d1b
 
 // @f4 0x1414d1ec0
 namespace ns_initializeUnwrapClosestPointsFunctions_hknpWorld {
-class hknpCollisionQueryContext;
-struct hknpShapeCastQuery;
-struct hknpShapeQueryInfo;
-class hknpShape;
-struct hknpQueryFilterData;
 class hkTransformf;
 class hknpCollisionQueryCollector;
 
@@ -19514,11 +19493,6 @@ void initializeUnwrapClosestPointsFunctions(
 
 // @f4 0x1414d1ff0
 namespace ns_initializeUnwrapShapeCastFunctions_hknpWorld {
-class hknpCollisionQueryContext;
-struct hknpShapeCastQuery;
-struct hknpShapeQueryInfo;
-class hknpShape;
-struct hknpQueryFilterData;
 class hkTransformf;
 class hknpCollisionQueryCollector;
 
@@ -19895,11 +19869,6 @@ struct WriteAccessGuard
 
 typedef hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> hknpConstraintId;
 
-class hknpConstraint
-{
-public:
-    char pad[0x38];
-};
 
 class hknpConstraintManager
 {
@@ -20739,26 +20708,12 @@ template void hkArray<hknpSolverVelocity, hkContainerHeapAllocator>::clearAndDea
 }   // namespace ns_hkArray_hknpSolverVelocity_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x1414d2fc0
-namespace ns_hknpCollisionDetector_collide {
-class hknpSimulationThreadContext;
-class hknpModifierSharedData;
-struct hknpCdBody;
-class hknpShape;
-struct hknpCollisionCache;
 struct hknpCsContactJacInjector;
 
-// hknpCollisionDetector dispatches collision tests through a virtual entry point.
-// src: PC_PDB_2019 0x1414d2fc0
-class hknpCollisionDetector
-{
-public:
-	virtual void collide(hknpSimulationThreadContext const& tl, hknpModifierSharedData const& sharedData, hknpCdBody* cdBodyA, hknpShape const* shapeA, hknpCdBody* cdBodyB, hknpShape const* shapeB, hknpCollisionCache* collisionCache, hknpCsContactJacInjector* jacInjector);
-};
 
 void hknpCollisionDetector::collide(hknpSimulationThreadContext const& tl, hknpModifierSharedData const& sharedData, hknpCdBody* cdBodyA, hknpShape const* shapeA, hknpCdBody* cdBodyB, hknpShape const* shapeB, hknpCollisionCache* collisionCache, hknpCsContactJacInjector* jacInjector)
 {
 }
-}   // namespace ns_hknpCollisionDetector_collide
 
 // @f4 0x1414d3120
 namespace ns_hknpBodyManager_destroyBody {
@@ -20917,7 +20872,6 @@ void hknpShapeKeyArrayCacheCdDetector::hknpSetShapeKeyACdDetector_destructAndKil
 }   // namespace ns_hknpSetShapeKeyACdDetector_destructAndKillJacobian
 
 // @f4 0x1414d32a0
-namespace ns_hknpShapeKeyArrayCacheCdDetector_destructAndKillJacobian {
 class hknpCollisionCacheStream;
 
 class hknpShapeKeyArrayCacheCdDetector
@@ -20944,7 +20898,6 @@ void hknpShapeKeyArrayCacheCdDetector::destructAndKillJacobian(hknpSimulationThr
                                                                hknpCollisionCacheDestructReason::Enum reason)
 {
 }
-}   // namespace ns_hknpShapeKeyArrayCacheCdDetector_destructAndKillJacobian
 
 // @f4 0x1414d32b0
 namespace ns_hknpSimulationThreadContext_endCommands {
@@ -22033,19 +21986,11 @@ int hknpConstraintForceEventCreator_getEnabledFunctions()
 }
 
 // @f4 0x1414d4120
-namespace ns_hknpConstraintForceExceededEventCreator_getEnabledFunctions {
-// src: PC_PDB_2019 0x1414d4120
-class hknpConstraintForceExceededEventCreator
-{
-public:
-    virtual int getEnabledFunctions();
-};
 
 int hknpConstraintForceExceededEventCreator::getEnabledFunctions()
 {
     return 0x40;
 }
-}   // namespace ns_hknpConstraintForceExceededEventCreator_getEnabledFunctions
 
 // @f4 0x1414d4130
 // Returns the bitmask of enabled event functions.
@@ -22356,7 +22301,6 @@ int hkArrayBase::getSize() const
 }   // namespace ns_hkArrayBase_hknpBody_getSize
 
 // @f4 0x1414d43b0
-namespace ns_hkTask_getSpuElf {
 class hkTask
 {
 public:
@@ -22368,7 +22312,6 @@ void* hkTask::getSpuElf()
 {
     return NULL;
 }
-}   // namespace ns_hkTask_getSpuElf
 
 // @f4 0x1414d43c0
 void* hkTaskGraph_getTasks(void* value)
@@ -22667,21 +22610,13 @@ void hknpMotionManager_overrideCellIndexInternal(UnknownRecord* record, unsigned
 }   // namespace ns_hknpMotionManager_overrideCellIndexInternal
 
 // @f4 0x1414d4610
-namespace ns_hkSecondaryCommandDispatcher_print {
-class hkCommand;
 class hkOstream;
 
-class hkSecondaryCommandDispatcher
-{
-public:
-    virtual void print(hkCommand const& command, hkOstream& stream) const;
-};
 
 // src: PC_PDB_2019 0x1414d4610
 void hkSecondaryCommandDispatcher::print(hkCommand const& command, hkOstream& stream) const
 {
 }
-}   // namespace ns_hkSecondaryCommandDispatcher_print
 
 // @f4 0x1414d4620
 namespace ns_hknpPostCollideTask_process {

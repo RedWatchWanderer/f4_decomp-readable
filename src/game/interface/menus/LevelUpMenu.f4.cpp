@@ -15,6 +15,10 @@
 #include "BSTEventSink.h"
 #include "BSScaleformExternalTexture.h"
 #include "shared/DynamicMemoryManagementPol.h"
+#include "types/UIMessage.h"
+#include "types/HUDModeType.h"
+#include "Actor.h"
+#include "types/MenuCursor.h"
 
 // @f4 0x140b38060
 namespace ns_LevelUpMenu_ctor {
@@ -107,9 +111,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-class UIMessage;
 class IMenu;
-class HUDModeType;
 
 // Loads the menus' movies.  src: PC_PDB_2019 (class name)
 class BSScaleformManager {
@@ -448,12 +450,6 @@ public:
 // BSAudioManager::QPlatformInstance  // src: PC_PDB_2019 0x141ac9a70
 BSAudioManager* BSAudioManager_QInstance();
 
-// An actor.  src: PC_PDB_2019 (class name)
-class Actor {
-public:
-    // src: PC_PDB_2019 (bound name)
-    unsigned short GetLevel() const;
-};
 
 // The player.  src: PC_PDB_2019 (class name)
 class PlayerCharacter : public Actor {
@@ -465,12 +461,6 @@ public:
 // The player singleton.  src: reasoned
 extern PlayerCharacter* pPlayer_2;
 
-// The mouse cursor of the menus.  src: PC_PDB_2019 (class name)
-class MenuCursor {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void CenterCursor();
-};
 // The menu cursor singleton.  src: reasoned
 extern MenuCursor* BSTSingletonSDMBase_pinstanceS_MenuCursor;
 

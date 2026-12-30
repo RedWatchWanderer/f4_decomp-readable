@@ -367,7 +367,6 @@ float Obj::hkbFootIkDriver_getWorldFromModelFeedback()
 }   // namespace ns_hkbFootIkDriver_getWorldFromModelFeedback
 
 // @f4 0x141726320
-namespace ns_hkbFootIkDriver_reset {
 
 
 
@@ -424,7 +423,6 @@ void hkbFootIkDriver::reset()
     m_isGroundPositionValid = false;
     m_timeStep = 0.0f;
 }
-}   // namespace ns_hkbFootIkDriver_reset
 
 // @f4 0x1417263c0
 namespace ns_hkbFootIkDriver_setDisabled {
@@ -1181,7 +1179,6 @@ void hkArray_hkQuaternionf_hkContainerHeapAllocator_clearAndDeallocate(PhysicsAr
 }   // namespace ns_hkArray_hkQuaternionf_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x141729cc0
-namespace ns_hkaPose_getBoneLocalSpace {
 extern const hkQuadFloat32 hkMath_hkSse_floatTwo; // 2.0f in each lane
 extern const hkQuadFloat32 g_vectorfConstants_18_m128_f32_0; // 0.5f in each lane
 
@@ -1289,7 +1286,6 @@ const hkQsTransformf& hkaPose::getBoneLocalSpace(int boneIdx) const
     m_boneFlags[boneIdx] &= ~LOCAL_DIRTY;
     return m_localPose[boneIdx];
 }
-}   // namespace ns_hkaPose_getBoneLocalSpace
 
 // @f4 0x141729f60
 namespace ns_hkbCharacter_getCapabilities {

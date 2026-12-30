@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1419e9aa0
-namespace ns_hkFreeList_calcBlockFree {
 // Havok 2014.1 hkSort.h
 namespace hkAlgorithm
 {
@@ -159,4 +158,3 @@ hkBool32 hkFreeList::_calcBlockFree(Block* block)
 	}
 	return false;
 }
-}   // namespace ns_hkFreeList_calcBlockFree

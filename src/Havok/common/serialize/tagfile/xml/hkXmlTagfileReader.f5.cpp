@@ -6,6 +6,9 @@
 #include "shared/hkDataObject_Handle.h"
 #include "shared/hkStringMapOperations.h"
 #include "shared/hkCachedHashMap.h"
+#include "types/hkDataArray.h"
+#include "types/hkDataArrayImpl.h"
+#include "types/hkDataClass_MemberInfo.h"
 
 // @f4 0x1417ed300
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
@@ -134,11 +137,9 @@ public:
 
 // src: Havok 2014.1.0 Common/Serialize/Data/hkDataObjectDeclarations.h
 class hkDataObject;
-class hkDataArray;
 class hkDataClass;
 class hkDataWorld;
 class hkDataObjectImpl;
-class hkDataArrayImpl;
 class hkDataClassImpl;
 
 struct _hkDataObject_MemberHandle;
@@ -148,13 +149,6 @@ typedef hkTypeManager::Type* hkDataObject_Type;
 
 class hkDataObject_Value;
 
-struct hkDataClass_MemberInfo
-{
-    const char* m_name;
-    const hkDataClassImpl* m_owner;
-    hkTypeManager::Type* m_type;
-    const void* m_valuePtr;
-};
 
 // src: Havok 2014.1.0 Common/Serialize/Data/hkDataObjectImpl.h:23
 class hkDataRefCounted

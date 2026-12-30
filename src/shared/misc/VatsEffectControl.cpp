@@ -28,6 +28,15 @@
 #include "shared/Geometry.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/FixedString.h"
+#include "types/BSGeometrySegmentFlagData.h"
+#include "types/BSGeometry.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiNode.h"
+#include "types/BSCullingProcess.h"
+#include "types/NiCamera.h"
+#include "types/BSGeometrySegmentData.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1401e7d70
 namespace ns_VatsEffectTarget_ctor {
@@ -1007,10 +1016,6 @@ private:
     uint32_t uiSize;        // +0x28
 };
 
-// The segment flags of the parts of one effect target.
-struct BSGeometrySegmentFlagData {
-    uint64_t uiFlags[7];    // +0x00
-};
 
 // The segment state saved before the effect replaced it.
 class VatsSegmentStateArray {
@@ -1146,7 +1151,6 @@ struct NiRTTI;
 class NiAVObject;
 class NiNode;
 class NiSwitchNode;
-class BSGeometry;
 
 
 
@@ -1163,7 +1167,6 @@ public:
 };
 
 class NiTimeController;
-class NiExtraDataContainer;
 class NiObjectNET : public NiObject {
 public:
     BSFixedString m_name;
@@ -1171,7 +1174,6 @@ public:
     NiExtraDataContainer* m_spExtra;
 };
 
-class NiCollisionObject;
 class NiAVObject : public NiObjectNET {
 public:
     NiNode* m_pkParent;
@@ -1369,8 +1371,6 @@ void AccumulateSceneWithoutSkinnedDecals(SceneOperation* operation, SceneObject*
 namespace ns_AccumulateVatsTarget {
 // src: PC_PDB_2019 0x1401e9ed0 (`anonymous namespace'::AccumulateVatsTarget, Shared/misc/VatsEffectControl.cpp)
 
-class NiNode;
-class BSCullingProcess;
 
 class NiAVObject
 {
@@ -1389,9 +1389,6 @@ public:
     unsigned __int64 uiFlags;  // 108
 };
 
-class NiCamera : public NiAVObject
-{
-};
 
 
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>)
@@ -3158,7 +3155,6 @@ BSVisit::BSVisitControl BSVisit::TraverseScenegraphGeometries<VatsLambda>(NiAVOb
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_5eba1d33 {
 struct NiNode;
 struct BSGeometry;
-struct BSGeometrySegmentData;
 struct BSScrapArray;
 
 enum BSVisitControl : uint32_t {
@@ -3241,11 +3237,6 @@ struct BSGeometry {
     virtual BSGeometrySegmentData* GetSegmentData();
 };
 
-template <class T>
-struct NiPointer {
-    T* object;
-    operator T*() const { return object; }
-};
 
 struct NiNode {
     uint8_t baseData[0x128];
@@ -3761,15 +3752,11 @@ void BSTArray_dtor_BSTSmartPointer_VatsEffectTarget(Object* object)
 
 // @f4 0x1401ec1e0
 namespace ns_BSTArray_NiPointer_BSGeometrySegmentData_BSScrapArrayAllocator_dtor {
-class ScrapHeap;
 
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
 
 
-// src: RTTI (class key)
-class BSGeometrySegmentData : public NiRefObject {
-};
 
 
 

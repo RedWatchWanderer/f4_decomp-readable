@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "hkcdRay.h"
 #include "havok_base.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x1414ca660
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -91,7 +92,6 @@ struct hknpCollisionQueryContext
 };
 
 // src: PDB 1.10.155
-class hkRefCountedProperties;
 struct __declspec(align(16)) hknpShape : hkReferencedObject
 {
     unsigned short m_flags;

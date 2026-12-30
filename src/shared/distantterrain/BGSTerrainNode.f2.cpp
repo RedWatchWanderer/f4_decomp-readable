@@ -2,13 +2,13 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "types/BGSTerrainManager.h"
+#include "types/BGSTerrainChunk.h"
+#include "types/BGSDistantObjectBlock.h"
+#include "types/BGSDistantTreeBlock.h"
+#include "types/BGSTerrainNode.h"
 
 // @f4 0x1407c6070
-namespace ns_BGSTerrainNode_GetPointIsInNode {
-class BGSTerrainManager;
-class BGSTerrainChunk;
-class BGSDistantObjectBlock;
-class BGSDistantTreeBlock;
 
 namespace BGSBtrDB { struct DBTraits; }
 namespace BGSBtoDB { struct DBTraits; }
@@ -29,22 +29,6 @@ namespace BSResource
 
 extern float BGSTerrainNode_fCellWidth;
 
-class BGSTerrainNode
-{
-public:
-    BGSTerrainManager* pManager;
-    BSResource::TerrainHandleTypes<BGSTerrainChunk,BGSBtrDB::DBTraits>::Handle ChunkHandle;
-    BSResource::TerrainHandleTypes<BGSDistantObjectBlock,BGSBtoDB::DBTraits>::Handle BlockHandle;
-    BSResource::TerrainHandleTypes<BGSDistantTreeBlock,BGSBttDB::DBTraits>::Handle TreeHandle;
-    BSResource::TerrainHandleTypes<BGSTerrainChunk,BGSBtrDB::DBTraits>::Handle MapChunkHandle;
-    BSResource::TerrainHandleTypes<BGSDistantObjectBlock,BGSBtoDB::DBTraits>::Handle MapBlockHandle;
-    BGSTerrainNode* pChildren;
-    BGSTerrainNode* pParent;
-    unsigned uiNodeState, uiNodeNumber;
-    short sBaseCellX, sBaseCellY;
-    float fFade;
-    bool GetPointIsInNode(const NiPoint3& aPoint);
-};
 
 // src: PC_PDB_2019 0x1407c6070
 bool BGSTerrainNode::GetPointIsInNode(const NiPoint3& aPoint)
@@ -61,4 +45,3 @@ bool BGSTerrainNode::GetPointIsInNode(const NiPoint3& aPoint)
         return false;
     return true;
 }
-}   // namespace ns_BGSTerrainNode_GetPointIsInNode

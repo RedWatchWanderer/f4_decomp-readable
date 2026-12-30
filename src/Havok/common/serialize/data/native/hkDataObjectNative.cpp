@@ -20,6 +20,10 @@
 #include "fields/hkDataWorldNative.h"
 #include "fields/hkDataArrayNative.h"
 #include "fields/hkDataClassNative.h"
+#include "types/hkClass.h"
+#include "types/hkClassNameRegistry.h"
+#include "types/hkClassEnum.h"
+#include "types/hkDataObjectImpl.h"
 
 // @f4 0x1417d8c20
 namespace ns_hkDataWorldNative_getContents {
@@ -1820,13 +1824,10 @@ namespace ns_hkDataObjectNative_asObject {
 // src: PC_PDB_2019 0x1417da380 (Havok/Common/Serialize/Data/Native/hkDataObjectNative.cpp)
 // Reads the object pointed to by a member and wraps it as a native data object (null if empty).
 
-class hkClass;
 class hkVtableClassRegistry;
-class hkClassNameRegistry;
 struct _hkDataObject_MemberHandle;
 
 // src: Havok (hkClassMember)
-class hkClassEnum;
 class hkClassMember
 {
 public:
@@ -1882,7 +1883,6 @@ public:
     const hkClass* m_klass;         // 08
 };
 
-class hkDataObjectImpl;
 
 // src: PC_PDB_2019 (hkDataWorldNative, fields used here)
 class hkDataWorldNative
@@ -3206,15 +3206,9 @@ void* hkStringMap_hkDataClassNative_hkContainerHeapAllocator_isValid(void* apArg
 }
 
 // @f4 0x1417db000
-namespace ns_hkDataObjectNative_isValid {
 // src: PC_PDB_2019 0x1417db000
 // hkDataObjectNative::isValid
 
-class hkClass
-{
-public:
-    int getNumMembers() const;
-};
 
 struct hkClassAccessor
 {
@@ -3238,7 +3232,6 @@ unsigned int hkDataObjectNative::isValid(int it) const
 {
     return static_cast<unsigned int>(it < m_object.m_pClass->getNumMembers());
 }
-}   // namespace ns_hkDataObjectNative_isValid
 
 // @f4 0x1417db020
 void hkClassMemberAccessor_ctor_hkVariant(void*, void*);

@@ -101,7 +101,6 @@ const void* getVtablehkbPoseStoringGeneratorOutputListener() {
 }   // namespace ns_getVtablehkbPoseStoringGeneratorOutputListener
 
 // @f4 0x141deeba0
-namespace ns_hkbPoseStoringGeneratorOutputListener_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141deeba0
 
 extern "C" DWORD hkMemoryRouter_s_memoryRouter;
@@ -143,7 +142,6 @@ hkbPoseStoringGeneratorOutputListener::hkbPoseStoringGeneratorOutputListener(hkF
         m_nodeToIndexMap = new hkPointerMap<const hkbNode*, int, hkContainerHeapAllocator>();
     }
 }
-}   // namespace ns_hkbPoseStoringGeneratorOutputListener_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141deec10
 namespace ns_hkArray_dtor_hkbPoseStoringGeneratorOutputListener {

@@ -6,6 +6,9 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "shared/BSPathingLockData.h"
+#include "types/ScrapHeap.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingDoor.h"
 
 // @f4 0x1411e3c20
 namespace ns_CombatPathBuilder_FindCloseLocation {
@@ -15,7 +18,6 @@ namespace ns_CombatPathBuilder_FindCloseLocation {
 void BSTArrayBase_ctor(BSTArrayBase* base);   // BSTArrayBase's constructor
 void BSTArrayBase_dtor(BSTArrayBase* base);   // BSTArrayBase's destructor
 
-class ScrapHeap;
 
 // The block of a BSScrapArray: the scrap heap it came from, the data and its capacity.
 class BSScrapArrayAllocator
@@ -68,8 +70,6 @@ namespace ns_CombatPathBuilderStandard_BuildHighLevelPath {
 // the goal cannot be reached directly, retries through close edges around it;
 // then trims the virtual path at the first node outside a loaded cell.
 
-class BSNavmeshInfo;
-class BSPathingDoor;
 
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -135,7 +135,6 @@ public:
     uint64_t spActionAtNode_pPtr;
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

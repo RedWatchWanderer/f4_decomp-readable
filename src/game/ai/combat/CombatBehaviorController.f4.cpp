@@ -13,6 +13,12 @@
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatController.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
 
 // @f4 0x1410bfd60
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -304,8 +310,6 @@ struct BSTScatterTableDefaultHashPolicy<BSFixedString>
 
 
 
-class CombatBehaviorThread;
-class CombatController;
 class CombatBehaviorController;
 
 class CombatBehaviorResource : public NiRefObject
@@ -350,9 +354,6 @@ bool CombatBehaviorController::GetResource(const BSFixedString& arResourceID, Ni
 // @f4 0x1410c0570
 namespace ns_CombatBehaviorController_LoadGame {
 class CombatBehaviorController;
-class CombatBehaviorTreeNode;
-class CombatController;
-class ScrapHeap;
 class BSFixedString {
 public:
   BSFixedString();
@@ -364,12 +365,6 @@ public:
   }
 };
 class BSFixedStringCS : public BSFixedString {};
-class BGSLoadGameBuffer {
-public:
-  void LoadDataEndian(void *, unsigned, unsigned);
-  unsigned LoadVariableSizedValue();
-};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 extern void BGSLoadGameBuffer_LoadStringA_BSFixedString(BGSLoadGameBuffer *, BSFixedStringCS &);
 class MemoryManager {
 protected:

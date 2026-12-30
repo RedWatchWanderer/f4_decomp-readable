@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 #include "shared/DispatchObject.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141bc9af0
 namespace ns_NiTriBasedGeom_CopyMembers {
@@ -221,7 +222,6 @@ void* DeleteNiTriBasedGeom(void* object, uint32_t flags) {
 
 // @f4 0x141bc9c90
 namespace ns_NiTriBasedGeom_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiTriBasedGeom_ms_RTTI;
 
 class NiTriBasedGeom {

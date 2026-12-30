@@ -24,6 +24,12 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "NiExtraData.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiRTTI.h"
+#include "types/NiTimeController.h"
+#include "types/NiNode.h"
+#include "types/NiCollisionObject.h"
+#include "shared/NiTNewInterface.h"
 
 // @f4 0x141ba07b0
 namespace ns_BSFlattenedBoneTree_CreateClone {
@@ -64,7 +70,6 @@ protected:
     char nodeData[304];
 };
 
-class NiCloningProcess;
 extern char BSTScatterTableKernel_deadbeef_BSFixedString_int[];
 
 class BSFlattenedBoneTree : public NiNode
@@ -118,7 +123,6 @@ NiObject* BSFlattenedBoneTree::CreateClone(NiCloningProcess& kCloning)
 namespace ns_BSFlattenedBoneTree_CopyMembers {
 #define NIREFOBJECT_SPECIAL_MEMBERS
 
-class NiRTTI;
 class NiNode;
 class NiCloningProcess;
 
@@ -177,7 +181,6 @@ public:
     T* m_pObject;
 };
 
-class NiTimeController;
 
 
 
@@ -877,7 +880,6 @@ NiAVObject* BSFlattenedBoneTree::ConvertNodeTree(NiAVObject* apSrcRoot)
 
 // @f4 0x141ba2380
 namespace ns_BSFlattenedBoneTree_FlattenedBone_Clear {
-class NiNode : public NiRefObject {};
 
 class BSFlattenedBoneTree {
 public:
@@ -941,19 +943,9 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 };
 
-class NiRTTI;
 extern const NiRTTI NiNode_ms_RTTI;   // the RTTI GetRTTI() is compared with (NiNode's)
 
-class NiTimeController;
-class NiCollisionObject;
 
-template <class T>
-class NiPointer
-{
-public:
-	operator T*() const { return m_pObject; }
-	T* m_pObject;
-};
 
 
 // The extra data block of an NiObjectNET: a BSTArray of entries guarded by a read-write lock.
@@ -969,11 +961,6 @@ struct NiExtraDataContainer
 	}
 };
 
-class NiObject : public NiRefObject
-{
-public:
-	virtual const NiRTTI* GetRTTI() const;   // +0x10
-};
 
 class NiObjectNET : public NiObject
 {
@@ -1013,7 +1000,6 @@ public:
 	unsigned short m_usESize;
 	unsigned short m_usGrowBy;
 };
-template <class T> class NiTNewInterface {};
 template <class T> class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> > {};
 
 class NiNode : public NiAVObject

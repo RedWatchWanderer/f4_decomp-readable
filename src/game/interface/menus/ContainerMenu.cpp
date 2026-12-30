@@ -21,6 +21,12 @@
 #include "BSExtraData.h"
 #include "shared/Form.h"
 #include "Setting.h"
+#include "types/ScrapHeap.h"
+#include "types/TESObject.h"
+#include "BSTArray_inst.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x1412635a0
 namespace ns_ContainerMenu_lambda_3917b636_operator_call {
@@ -698,7 +704,6 @@ namespace BSContainer
     };
 }
 
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -807,7 +812,6 @@ namespace BSContainer
     };
 }
 
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -905,9 +909,6 @@ enum ForEachResult
 };
 }
 
-class TESObject : public TESForm
-{
-};
 
 class TESBoundObject : public TESObject
 {
@@ -921,8 +922,6 @@ public:
     }
 };
 
-template <class T, class Allocator> class BSTArray;
-class BSTArrayHeapAllocator;
 template <class T1, class T2> struct BSTTuple;
 namespace BGSTypedFormValuePair
 {
@@ -950,11 +949,6 @@ struct ComponentArrayHeader
     unsigned int uiSize;
 };
 
-class ExtraDataList
-{
-public:
-    bool HasQuestObjectAlias() const;
-};
 
 template <class T>
 class BSTSmartPointer
@@ -1157,12 +1151,6 @@ public:
     bool bFlag43d;
 };
 
-class ExtraDataList
-{
-public:
-    uint8_t pad00[0x18];
-    void* pData;
-};
 
 
 template <class T>
@@ -2144,8 +2132,6 @@ void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_ddaa98aa(Owner* owne
 
 // @f4 0x1412688a0
 namespace ns_BGSListForm_ForEachInList_lambda_d94bfea7 {
-struct BGSKeyword; // src: PDB 1.10.155
-struct TBO_InstanceData; // src: PDB 1.10.155
 
 
 struct IKeywordFormBase // src: PDB 1.10.155

@@ -5,6 +5,8 @@
 #include <new>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "types/NiRTTI.h"
+#include "types/NiFloatInterpController.h"
 
 // @f4 0x141c56410
 namespace ns_NiFloatInterpController_CopyMembers {
@@ -335,21 +337,14 @@ void* ScalarDeletingDestructor(NiFloatInterpControllerDtorView* object, unsigned
 }   // namespace ns_NiFloatInterpController_scalar_deleting_dtor
 
 // @f4 0x141c56690
-namespace ns_NiFloatInterpController_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiFloatInterpController_ms_RTTI;
 
-class NiFloatInterpController {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* NiFloatInterpController::GetRTTI() const
 {
     return &NiFloatInterpController_ms_RTTI;
 }
-}   // namespace ns_NiFloatInterpController_GetRTTI
 
 // @f4 0x142af2350
 namespace ns_init_NiFloatInterpController_ms_RTTI {

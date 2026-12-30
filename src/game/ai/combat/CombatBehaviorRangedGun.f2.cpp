@@ -17,6 +17,9 @@
 #include "shared/HandleManager.h"
 #include "shared/CombatBehaviorStack.h"
 #include "shared/CombatBehaviorContext.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "shared/TESObjectWEAP.h"
+#include "types/CombatBehaviorContextGun.h"
 
 // @f4 0x14088e990
 namespace ns_CombatBehaviorContextGun_Update {
@@ -917,10 +920,6 @@ public:
   char formData[0x198];
   InstanceData weaponData;
 };
-template <class T> class CombatBehaviorContext {
-public:
-  static T *GetContext() throw();
-};
 class CombatBehaviorContextGun : public CombatBehaviorContext<CombatBehaviorContextGun> {
 public:
   float TargetUpdateTimer[2];
@@ -974,7 +973,6 @@ namespace ns_CombatBehaviorContextGun_CheckShouldReload {
 class TESObjectCELL;
 
 
-class HandleManager;
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject() throw();
@@ -1308,7 +1306,6 @@ public:
     unsigned int uiSize;
 };
 
-class CombatBehaviorTreeNode;
 class CombatBehaviorController;
 
 // src: PC_PDB_2019 CombatFlagsT<T>  (game/ai/combat/combatdefs.h)
@@ -1451,7 +1448,6 @@ public:
     float fTargetTime;
 };
 
-class TESObjectWEAP;
 
 // src: PC_PDB_2019 CombatProjectileAimController  (game/ai/combat/combataimcontroller.h)
 class CombatProjectileAimController
@@ -1593,7 +1589,6 @@ class TESObjectCELL;
 enum ATTACK_STATE_ENUM {};
 
 
-class HandleManager;
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject() throw();
@@ -1719,14 +1714,6 @@ struct CombatController {
 struct CombatBehaviorController {
   char state[0x68];
   CombatController *pCombatController;
-};
-class CombatBehaviorContextGun {
-public:
-  char gunState[0x38];
-  BGSEquipIndex EquipIndex;
-  bool CheckAmmo() const throw();
-  float CalcFireWaitTime() const throw();
-  bool ShouldStopSuppression() const throw();
 };
 struct ContextEntry {
   unsigned __int64 node;

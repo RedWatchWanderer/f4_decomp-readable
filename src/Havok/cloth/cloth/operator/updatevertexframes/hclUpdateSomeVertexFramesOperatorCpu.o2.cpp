@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/hclOperator.h"
+#include "types/hclVectorBuffer.h"
 
 // @f4 0x141e32530
 namespace ns_hclUpdateSomeVertexFramesOperator_execute_T_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateOutput {
@@ -30,12 +31,6 @@ struct hkMonitorStream {
     static hkMonitorStream &getInstance() {
         return *static_cast<hkMonitorStream *>(TlsGetValue(hkMonitorStream_m_instance));
     }
-};
-struct hclVectorBuffer {
-    void *m_bufferStart;
-    unsigned m_numElements;
-    unsigned char m_stride;
-    unsigned m_flags;
 };
 struct hclTriangleBuffer {
     const void *m_bufferStart;
@@ -397,12 +392,6 @@ struct hkMonitorStream {
     static hkMonitorStream &getInstance() {
         return *static_cast<hkMonitorStream *>(TlsGetValue(hkMonitorStream_m_instance));
     }
-};
-struct hclVectorBuffer {
-    void *m_bufferStart;
-    unsigned m_numElements;
-    unsigned char m_stride;
-    unsigned m_flags;
 };
 struct hclTriangleBuffer {
     const void *m_bufferStart;

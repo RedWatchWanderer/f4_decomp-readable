@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/hkStepInfo.h"
 
 // @f4 0x1419bfa40
 #pragma push_macro("g_vectorfConstants")
@@ -189,7 +190,6 @@ public:
   }
 };
 
-class hkStepInfo;
 class hknpCharacterProxy {
 public:
   struct ObjectInteraction;

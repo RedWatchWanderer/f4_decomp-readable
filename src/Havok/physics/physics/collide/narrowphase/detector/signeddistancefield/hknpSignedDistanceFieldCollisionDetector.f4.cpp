@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hknpSolverInfo.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
 
 // @f4 0x141787460
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -13,7 +14,6 @@ namespace ns_hknpSignedDistanceFieldCollisionDetector_collideWithChildren {
 // hknpSignedDistanceFieldCollisionDetector::collideWithChildren: asks the signed distance field shape B for the
 // contacts of the query body A (in B's space), then builds the jacobians from those contacts and the child caches.
 
-class hkThreadLocalBlockStreamAllocator;
 class hknpCollisionCacheStream;
 class hknpCollisionCacheWriter;
 struct hknpJacobianConsumer;

@@ -51,6 +51,9 @@
 #include "shared/TESCondition.h"
 #include "BSTArray_inst.h"
 #include "AIProcess.h"
+#include "types/BGSScene.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSQuestObjective.h"
 
 // @f4 0x1405edcf0
 namespace ns_BSTScrapSet_TESQuest_ctor {
@@ -1888,7 +1891,6 @@ int ActorUpdater::TargetsUpdater_TESQuestTarget_BSTArrayHeapAllocator_operator_c
 
 // @f4 0x1405f01c0
 namespace ns_ActorDialogueChecker_operator_call {
-struct BGSScene;
 
 // src: modding community (handle reference count and deletion slot)
 struct BSHandleRefObject {
@@ -2484,12 +2486,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (TESCondition)
-class TESCondition
-{
-public:
-    bool IsTrue(ConditionCheckParams& arParams) const;
-};
 
 // src: PC_PDB_2019 (BGSRefAlias: the alias flags at 0x1c, the conditions at 0x40)
 class BGSRefAlias
@@ -3429,7 +3425,6 @@ uint32_t BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Add(PointerArray* array, vo
 // @f4 0x1405f1590
 namespace ns_BSTArray_BGSLocation_BSScrapArrayAllocator_Add_TESQuest {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -4458,15 +4453,6 @@ public:
 };
 
 
-class BGSQuestObjective
-{
-public:
-    uint64_t strDisplayText_StringData_pData;
-    uint64_t pOwnerQuest;
-    uint64_t pTargetsA;
-    uint32_t uiNumTargets;
-    uint16_t usIndex;
-};
 
 class TESQuest
 {

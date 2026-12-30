@@ -58,7 +58,6 @@ hknpLinearSurfaceVelocity::hknpLinearSurfaceVelocity(const hkVector4f& velocity,
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hknpLinearSurfaceVelocity_calcSurfaceVelocity {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // target: ?calcSurfaceVelocity@hknpLinearSurfaceVelocity@@UEBAXAEBVhkVector4f@@0AEBVhkTransformf@@PEAV2@2@Z
 // unit:   -Zi -W4 -WX- -Ox -Ob1 -Oi -Ot -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -GR -YuPhysics/Physics/hknpPhysics.h -Gd -TP
@@ -116,7 +115,6 @@ void hknpLinearSurfaceVelocity::calcSurfaceVelocity(hkVector4f const & positionW
     }
     *linearSurfaceVelocityWsOut = vel;
 }
-}   // namespace ns_hknpLinearSurfaceVelocity_calcSurfaceVelocity
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")

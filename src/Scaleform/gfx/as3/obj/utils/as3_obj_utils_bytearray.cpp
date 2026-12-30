@@ -19,6 +19,8 @@
 #include "shared/RefObject.h"
 #include "shared/ASStringNode.h"
 #include "shared/CheckResult.h"
+#include "types/internal_state.h"
+#include "types/z_stream_s.h"
 
 // @f4 0x14229bb50
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ByteArray_4 {
@@ -12967,26 +12969,7 @@ void Timer::stop(const Value& result)
 
 // @f4 0x1422a6540
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_uncompress {
-struct internal_state;
 
-// src: zlib stream interface
-struct z_stream_s
-{
-    unsigned char* next_in;
-    unsigned int avail_in;
-    unsigned long total_in;
-    unsigned char* next_out;
-    unsigned int avail_out;
-    unsigned long total_out;
-    char* msg;
-    internal_state* state;
-    void* (*zalloc)(void*, unsigned int, unsigned int);
-    void (*zfree)(void*, void*);
-    void* opaque;
-    int data_type;
-    unsigned long adler;
-    unsigned long reserved;
-};
 
 extern "C" int inflateInit_2(z_stream_s* stream, const char* version, int streamSize);
 extern "C" int inflate(z_stream_s* stream, int flush);

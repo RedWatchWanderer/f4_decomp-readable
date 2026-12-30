@@ -1,6 +1,12 @@
 // Functions of shared/radiant story/BGSStoryManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "Setting.h"
+#include "types/BGSStoryManagerBranchNode.h"
+#include "types/BSLog.h"
+#include "types/BGSStoryEventManager.h"
+#include "types/BGSStoryManagerNodeBase.h"
+#include "types/BGSStoryManagerTreeForm.h"
+#include "types/MemoryManager.h"
 
 // @f4 0x1407ee5b0
 namespace ns_BGSStoryManager_ctor {
@@ -75,8 +81,6 @@ public:
     char unk00[0xc0];
 };
 
-class BGSStoryManagerBranchNode;
-class BSLog;
 
 // Runs the story manager's events.  src: PC_PDB_2019 (class name, field names)
 class BGSStoryManager : public BSTSingletonSDM<BGSStoryManager> {
@@ -101,78 +105,7 @@ BGSStoryManager::BGSStoryManager() : pRoot(0), pVisitor(0), iNextQueryID(1), pLo
 // @f4 0x1407eebe0
 namespace ns_BGSStoryManager_AddLogEntry {
 class BGSStoryEvent { public: unsigned eventID, eventIndex; };
-class BGSStoryEventManager;
 class BGSRegisteredStoryEvent;
-class BGSStoryManagerNodeBase;
-class BGSStoryManagerTreeForm;
-class BGSStoryManagerTreeForm {
-public:
-  virtual void FormMethod00();
-  virtual void FormMethod01();
-  virtual void FormMethod02();
-  virtual void FormMethod03();
-  virtual void FormMethod04();
-  virtual void FormMethod05();
-  virtual void FormMethod06();
-  virtual void FormMethod07();
-  virtual void FormMethod08();
-  virtual void FormMethod09();
-  virtual void FormMethod10();
-  virtual void FormMethod11();
-  virtual void FormMethod12();
-  virtual void FormMethod13();
-  virtual void FormMethod14();
-  virtual void FormMethod15();
-  virtual void FormMethod16();
-  virtual void FormMethod17();
-  virtual void FormMethod18();
-  virtual void FormMethod19();
-  virtual void FormMethod20();
-  virtual void FormMethod21();
-  virtual void FormMethod22();
-  virtual void FormMethod23();
-  virtual void FormMethod24();
-  virtual void FormMethod25();
-  virtual void FormMethod26();
-  virtual void FormMethod27();
-  virtual void FormMethod28();
-  virtual void FormMethod29();
-  virtual void FormMethod30();
-  virtual void FormMethod31();
-  virtual void FormMethod32();
-  virtual void FormMethod33();
-  virtual void FormMethod34();
-  virtual void FormMethod35();
-  virtual void FormMethod36();
-  virtual void FormMethod37();
-  virtual void FormMethod38();
-  virtual void FormMethod39();
-  virtual void FormMethod40();
-  virtual void FormMethod41();
-  virtual void FormMethod42();
-  virtual void FormMethod43();
-  virtual void FormMethod44();
-  virtual void FormMethod45();
-  virtual void FormMethod46();
-  virtual void FormMethod47();
-  virtual void FormMethod48();
-  virtual void FormMethod49();
-  virtual void FormMethod50();
-  virtual void FormMethod51();
-  virtual void FormMethod52();
-  virtual void FormMethod53();
-  virtual void FormMethod54();
-  virtual void FormMethod55();
-  virtual void FormMethod56();
-  virtual void FormMethod57();
-  virtual const char *GetFormEditorID() const;
-};
-class BGSStoryManagerNodeBase : public BGSStoryManagerTreeForm {
-public:
-  char formData[0x20];
-  BGSStoryManagerNodeBase *pParent;
-};
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern bool bEnableStoryManagerLogging_uValue_str;

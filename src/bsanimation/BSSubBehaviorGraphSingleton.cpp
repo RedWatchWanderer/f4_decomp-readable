@@ -27,6 +27,9 @@
 #include "shared/BSAnimationDBData.h"
 #include "NiPointer.h"
 #include "shared/OwnedObject.h"
+#include "shared/QueuedFile.h"
+#include "types/hkbAnimationBindingWithTriggers.h"
+#include "types/LoadedBehavior.h"
 
 // @f4 0x141710800
 namespace ns_SharedBehaviorGraphData_ctor {
@@ -37,7 +40,6 @@ extern const unsigned char BSTScatterTableKernel_deadbeef_hkbStateMachine;
 // BSTArrayBase::BSTArrayBase() (0x141b10d00); BSTArray.h does not declare it yet, so it is called by placeholder.
 void BSTArrayBase_ctor(BSTArrayBase* apArray);
 
-class hkbAnimationBindingWithTriggers;
 class hkbBehaviorGraph;
 class hkbStateMachine;
 class BShkbGlobalTransitionData;
@@ -156,10 +158,6 @@ struct BSTArray : Allocator, BSTArrayBase
 template <class T, int N>
 struct BSTSmallArray : BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> > {};
 
-struct LoadedBehavior
-{
-    hkbBehaviorGraph* pUnknown00;   // meaning unknown
-};
 
 class SharedBehaviorGraphData
 {
@@ -5289,14 +5287,6 @@ public:
     T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
 };
 
-// A file being loaded in the background.  src: PC_PDB_2019 (class name)
-class QueuedFile {
-public:
-    virtual ~QueuedFile();
-
-    // src: PC_PDB_2019 0x141ca7d50
-    void QueueMe();
-};
 
 namespace BShkbHkxDB {
 

@@ -4,17 +4,9 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include <cmath>
+#include "shared/NiAnimationKey.h"
 
 // @f4 0x141c2de10
-namespace ns_NiRotKey_Equal {
-class NiAnimationKey
-{
-public:
-    float m_fTime;
-
-protected:
-    static bool Equal(NiAnimationKey const& key0, NiAnimationKey const& key1);
-};
 
 class NiQuaternion
 {
@@ -53,7 +45,6 @@ bool NiRotKey::Equal(NiAnimationKey const& key0, NiAnimationKey const& key1)
 
     return rotKey0.m_quat == rotKey1.m_quat;
 }
-}   // namespace ns_NiRotKey_Equal
 
 // @f4 0x141c2de90
 namespace ns_NiRotKey_FillDerivedVals {

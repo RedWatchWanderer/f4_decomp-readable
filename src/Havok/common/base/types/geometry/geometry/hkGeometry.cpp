@@ -101,7 +101,6 @@ hkBool hkGeometry::isValid() const
 }   // namespace ns_hkGeometry_isValid
 
 // @f4 0x14182f1f0
-namespace ns_hkGeometry_appendGeometry_hkMatrix4f {
 struct hkGeometry : public hkReferencedObject {
     struct Triangle {
         int m_a;
@@ -144,7 +143,6 @@ hkResult hkGeometry::appendGeometry(const hkGeometry& geometry, const hkMatrix4f
     }
     return HK_SUCCESS;
 }
-}   // namespace ns_hkGeometry_appendGeometry_hkMatrix4f
 
 // @f4 0x14182f3c0
 namespace ns_hkMemoryAllocator_bufAlloc_hkGeometry_Triangle {

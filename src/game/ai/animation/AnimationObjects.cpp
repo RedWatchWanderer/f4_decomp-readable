@@ -15,6 +15,10 @@
 #include "shared/TraversalChildren.h"
 #include "shared/TraversalNode.h"
 #include "TESObjectREFR.h"
+#include "types/TESObjectANIO.h"
+#include "types/BSAnimationGraphManager.h"
+#include "types/BSInputEnableLayer.h"
+#include "types/NiTimeController.h"
 
 // @f4 0x140f8c6f0
 namespace ns_AnimationObjects_lambda_3917b636_operator_call {
@@ -54,7 +58,6 @@ namespace ns_AnimationObject_ctor_AnimationObjects {
 // src: PC_PDB_2019 0x140f8c790 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class TESObjectANIO;
 
 class SimpleAnimationGraphManagerHolder
 {
@@ -163,9 +166,7 @@ struct AnimationSourcePointer
     }
 };
 
-class BSAnimationGraphManager;
 class SimpleAnimationGraphManagerLoadingTask;
-class TESObjectANIO;
 struct AnimationObject
 {
     const void* const* vtable;  // 00
@@ -347,7 +348,6 @@ class AnimationObjects;
 extern AnimationObjects* BSTSingletonSDMBase_pinstanceS_AnimationObjects;
 
 // The objects actors hold in their animations.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class BSInputEnableLayer;
 class AnimationObjects : public BSTSingletonSDM<AnimationObjects, &BSTSingletonSDMBase_pinstanceS_AnimationObjects> {
 public:
     AnimationObjects();
@@ -493,7 +493,6 @@ struct AnimObjectArray {
     uint32_t uiSize;
 };
 
-class BSInputEnableLayer;
 class AnimationObjects {
 public:
     bool GetUsingAnimationObject(BSPointerHandle<TESObjectREFR> ahRef);
@@ -682,8 +681,6 @@ public:
     uint32_t flags;
 };
 
-class TESObjectANIO : public TESForm {
-};
 
 struct Handle_BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle {
     Handle_BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle() {}
@@ -965,7 +962,6 @@ public:
 extern const NiRTTI BSValueNode_ms_RTTI;   // node RTTI
 extern const NiRTTI NiVisController_ms_RTTI;   // controller RTTI
 
-class NiTimeController;
 
 // src: PC_PDB_2019 (NiObjectNET / NiAVObject, reduced)
 class NiObjectNET
@@ -1507,7 +1503,6 @@ public:
     bool IAnimationGraphManagerHolder_LoadAnimationGraphManager(const BSFixedString& projectName);
 };
 
-class TESObjectANIO;
 class AnimationObject : public IAnimationGraphManagerHolder {
 public:
     uint8_t pad00[0x1c];
@@ -1565,9 +1560,6 @@ BSContainer::ForEachResult AnimationObjectArray::BSTArray_ForEach_lambda_c40ca31
 
 // @f4 0x140f8ef90
 namespace ns_BGSLoadGameBuffer_LoadFormID_TESObjectANIO {
-// src: RTTI
-class TESObjectANIO : public TESForm {
-};
 
 struct Reader;
 bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);

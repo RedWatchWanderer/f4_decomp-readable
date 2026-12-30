@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "types/BGSKeyword.h"
 class TESBoundObject : public TESForm {};
 class TBO_InstanceData;
 class ExtraDataList {
@@ -76,7 +77,6 @@ public:
   } conditional;
   float healthMult;
 };
-class BGSKeyword;
 struct KeywordChance {
   BGSKeyword *keyword;
   unsigned chance;

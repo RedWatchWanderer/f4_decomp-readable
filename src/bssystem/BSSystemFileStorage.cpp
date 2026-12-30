@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <cstdint>
 #include "MemoryManager.h"
+#include "types/BSStorage.h"
 
 // @f4 0x141b62a60
 namespace ns_BSSystemFileStorage_ctor {
@@ -193,16 +194,6 @@ namespace BSStorageDefs
     enum SeekMode { SEEK_BEGIN = 0, SEEK_CURRENT = 1, SEEK_END = 2 };
 }
 
-class BSStorage
-{
-public:
-    virtual void v0();
-    virtual void GetSize();
-    virtual void GetPosition();
-    virtual BSStorageDefs::ErrorCode Seek(__int64 aOffset, BSStorageDefs::SeekMode aSeekMode) const;   // slot 3
-
-    char pad08[0x18];
-};
 
 class BSSystemFile
 {

@@ -27,6 +27,7 @@
 #include "shared/BGSEquipIndex.h"
 #include "shared/TESObjectWEAP.h"
 #include "shared/Form.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // @f4 0x140f62670
 namespace ns_ActorAnimationChannels_lambda_3917b636_operator_call {
@@ -459,7 +460,6 @@ namespace ns_ActorDirectionDegreesChannel_Actor_float_operator_call {
 extern const float RAD_TO_DEG_ActorAnimationChannels;
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 struct Event;
 }

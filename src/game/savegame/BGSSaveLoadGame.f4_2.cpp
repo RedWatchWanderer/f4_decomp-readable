@@ -4,6 +4,8 @@
 #include <string.h>
 #include "shared/BGSLoadFormData.h"
 #include "ENUM_FORM_ID.h"
+#include "types/BGSSaveLoadFile.h"
+#include "types/BGSSaveLoadFormIDMap.h"
 
 // @f4 0x140cdb990
 namespace ns_BGSSaveLoadGame_ctor {
@@ -218,7 +220,6 @@ public:
 
 class TESForm;
 class BGSSaveFormBuffer;
-class BGSSaveLoadFile;
 
 class BGSChangeFlags {
 public:
@@ -300,13 +301,6 @@ public:
     char pad030[8];
 };
 
-class BGSSaveLoadFile {
-public:
-    uint64_t Write(const void* apData, uint64_t auiSize);
-    uint32_t GetFilePosition();
-
-    char pSaveFileName[260];
-};
 
 void SaveGameDataToFileFunction(BGSSaveLoadFile* apFile, void* apData, uint32_t auiSize);
 void BGSSaveLoadFile_SeekSet(BGSSaveLoadFile* apFile, uint32_t auiPosition);
@@ -343,12 +337,6 @@ public:
     char pad000[0x18];
 };
 
-class BGSSaveLoadFormIDMap {
-public:
-    void Save(BGSSaveLoadFile* apFile);
-
-    char pad000[0x68];
-};
 
 class Main {
 public:

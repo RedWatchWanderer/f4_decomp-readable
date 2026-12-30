@@ -9,26 +9,17 @@
 #include <string.h>
 #include "hknpCollisionTypes.h"
 #include "shared/HandleManager.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/TESWaterForm.h"
+#include "types/TESWaterSystem.h"
+#include "NiAVObject.h"
+#include "types/LOADED_REF_DATA.h"
 
 // A Havok body handle uses 0x7FFFFFFF as its invalid ID.
-struct hknpBodyIdBaseDiscriminant;
 
 class hknpBSWorld;
-class TESWaterForm;
-class TESWaterSystem {
-public:
-    void SetUnderwaterVariables(bool underwater, float height);
-};
 
 // The cached data of a loaded reference.
-class NiAVObject;
-struct LOADED_REF_DATA
-{
-    void* pVtbl;                     // 0x0
-    NiAVObject* pData3D;                   // 0x8
-    TESWaterForm* pCurrentWaterType;         // 0x10
-    float fRelevantWaterHeight;      // 0x18
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 

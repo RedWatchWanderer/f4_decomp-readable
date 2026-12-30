@@ -18,6 +18,7 @@
 #include "shared/NiRect.h"
 #include "NiPointer.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/NiCamera.h"
 
 // @f4 0x141d21220
 namespace ns_BSGraphics_State_ctor {
@@ -226,12 +227,6 @@ BSGraphics::State::~State()
 // @f4 0x141d215c0
 namespace ns_BSGraphics_State_SetCameraData {
 
-class NiCamera
-{
-public:
-    unsigned char unk000[0x184];
-    NiRect<float> m_kPort;
-};
 
 extern bool BSGraphics_bEnableCameraCache_uValue_str;
 
@@ -1190,7 +1185,6 @@ BSContainer::ForEachResult BSTArray<BSGraphics::CameraStateData, BSTArrayHeapAll
 }   // namespace ns_BSTArray_ForEach_lambda_899f2f99
 
 // @f4 0x141d23650
-namespace ns_BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_ctor {
 struct BSTArrayHeapAllocator_ctor_ : BSTArrayHeapAllocator
 {
     BSTArrayHeapAllocator_ctor_();
@@ -1219,7 +1213,6 @@ template <>
 BSTArray<BSGraphics::CameraStateData, BSTArrayHeapAllocator>::BSTArray()
 {
 }
-}   // namespace ns_BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141d236d0
 namespace ns_BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_dtor {

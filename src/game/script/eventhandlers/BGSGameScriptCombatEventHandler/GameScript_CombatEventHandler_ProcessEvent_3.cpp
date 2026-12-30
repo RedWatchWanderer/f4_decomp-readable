@@ -8,13 +8,9 @@
 #include "TESObjectREFR.h"
 #include <new>
 #include <type_traits>
+#include "types/ScrapHeap.h"
+#include "types/BGSRefAlias.h"
 
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t size, uint64_t alignment);
-    void Deallocate(void* buffer);
-};
 
 // The allocator the engine gives to std::function: it takes the storage from the calling thread's scrap heap.
 template<class T>
@@ -236,7 +232,6 @@ namespace BSScript
     };
 }
 
-class BGSRefAlias;
 
 class IAliasFunctor
 {

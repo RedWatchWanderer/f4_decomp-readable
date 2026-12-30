@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTEventSink.h"
+#include "Actor.h"
 
 class BSFixedStringCS
 {
@@ -35,11 +36,6 @@ private:
     friend class HUDCrosshair;
 };
 
-class Actor
-{
-public:
-    bool IsOnMount() const;
-};
 
 namespace nsFlashCrosshair
 {

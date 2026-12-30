@@ -1,23 +1,13 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "shared/hkDataObject_Handle.h"
+#include "types/hkClass.h"
+#include "types/hkClassNameRegistry.h"
+#include "types/hkResource.h"
+#include "types/hkDataObjectImpl.h"
 
-// src: PC_PDB_2019 0x1414ff3b0
-class hkClass
-{
-public:
-    const char* getName() const;
-};
 
-// src: PC_PDB_2019 0x1417db840
-class hkClassNameRegistry : public hkReferencedObject
-{
-};
 
-// src: PC_PDB_2019 0x1417db840
-class hkResource : public hkReferencedObject
-{
-};
 
 // src: PC_PDB_2019 0x14193f120
 class hkPackfileData : public hkResource
@@ -35,7 +25,6 @@ public:
 };
 
 // src: PC_PDB_2019 0x1417db840
-class hkDataObjectImpl;
 class hkDataObject
 {
 public:

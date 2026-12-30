@@ -16,6 +16,10 @@
 #include "hkbGeneratorOutput.h"
 #include "shared/hkbProjectData.h"
 #include "shared/hkbSpatialQueryInterface.h"
+#include "types/hkbAnimationBindingSet.h"
+#include "types/hkbSceneCharacters.h"
+#include "types/hkbSceneModifier.h"
+#include "types/hkbSceneModifierUtils.h"
 
 // @f4 0x1419b7f90
 namespace ns_hkbAttachmentSceneModifier_ctor {
@@ -553,7 +557,6 @@ class hkbHandIkDriver;
 class hkbDockingDriver;
 class hkbCharacterSetup;
 class hkbBehaviorGraph;
-class hkbAnimationBindingSet;
 
 class hkbFootIkDriver {
 public:
@@ -959,18 +962,6 @@ void hkbDockingSceneModifier::modify(hkbSceneCharacters& sceneCharacters, float 
 }   // namespace ns_hkbDockingSceneModifier_modify
 
 // @f4 0x1419b8770
-namespace ns_hkbSceneModifierUtils_applySceneModifiers {
-struct hkbSceneCharacters;
-class hkbSceneModifier {
-public:
-    virtual ~hkbSceneModifier();
-    virtual void v08(); virtual void getClassType(); virtual void deleteThisReferencedObject();
-    virtual void modify(hkbSceneCharacters& sceneCharacters, float timestep);
-};
-class hkbSceneModifierUtils {
-public:
-    static void applySceneModifiers(hkbSceneCharacters& sceneCharacters, hkbSceneModifier** sceneModifiers, int numSceneModifiers, float timestep);
-};
 
 // src: PC_PDB_2019 0x1419b8770
 void hkbSceneModifierUtils::applySceneModifiers(hkbSceneCharacters& sceneCharacters, hkbSceneModifier** sceneModifiers, int numSceneModifiers, float timestep) {
@@ -979,7 +970,6 @@ void hkbSceneModifierUtils::applySceneModifiers(hkbSceneCharacters& sceneCharact
             sceneModifiers[i]->modify(sceneCharacters, timestep);
     }
 }
-}   // namespace ns_hkbSceneModifierUtils_applySceneModifiers
 
 // @f4 0x1419b8810
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

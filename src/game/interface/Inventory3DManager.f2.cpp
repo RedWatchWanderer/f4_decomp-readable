@@ -15,6 +15,9 @@
 #include "NiAVObject.h"
 #include "NiPointer.h"
 #include "NiPoint2.h"
+#include "types/NiCamera.h"
+#include "types/ScrapHeap.h"
+#include "types/LoadedInventoryModel.h"
 
 // @f4 0x14128ba20
 namespace ns_Inventory3DManager_HandleEvent_MouseMoveEvent {
@@ -247,7 +250,6 @@ public:
   virtual void DetachChild(NiAVObject *child);
 };
 
-class NiCamera;
 
 class Renderer {
 public:
@@ -680,11 +682,6 @@ void Inventory3DManager::StartItemInterpolation(LoadedInventoryModel &arModel, R
 
 // @f4 0x14128f200
 namespace ns_Inventory3DManager_lambda_cf545824_operator_call {
-class ScrapHeap {
-public:
-  void *Allocate(uint64_t aSize, uint64_t aAlignment);
-  void Deallocate(void *apMem);
-};
 class MemoryManager {
 public:
   static void UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
@@ -866,10 +863,6 @@ int Closure::Inventory3DManager_lambda_cf545824_operator_call(BSGeometry *apGeom
 
 // @f4 0x141290790
 namespace ns_BinarySearch_lambda_21a0c683 {
-class NiCamera {
-public:
-    void WorldPtToScreenPtNoClip(const NiPoint3&, float&, float&, float) const;
-};
 struct InventoryPreviewBounds {
     unsigned char boundsState[0x30];
     float offsetX;
@@ -909,10 +902,6 @@ namespace ns_BinarySearch_lambda_a2d81d79 {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 
-class NiCamera {
-public:
-    void WorldPtToScreenPtNoClip(const NiPoint3&, float&, float&, float) const;
-};
 
 class TESBoundObject;
 
@@ -928,7 +917,6 @@ struct BaseLoadedInventoryModel {
     float VerticalBound, VerticalBoundOffset;
 };
 
-struct LoadedInventoryModel : BaseLoadedInventoryModel {};
 
 struct ScreenHeightEval {
     NiPoint3& testPt;
@@ -967,10 +955,6 @@ float BinarySearch(float aMin, float aMax, float aGranularity, const ScreenHeigh
 
 // @f4 0x141290bb0
 namespace ns_BinarySearch_lambda_ef5de1e7 {
-class NiCamera {
-public:
-    void WorldPtToScreenPtNoClip(const NiPoint3&, float&, float&, float) const;
-};
 struct InventoryPreviewVerticalBounds {
     unsigned char boundsState[0x34];
     float halfHeight, centerZ;

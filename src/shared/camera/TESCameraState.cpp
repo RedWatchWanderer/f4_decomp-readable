@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "NiMatrix3.h"
+#include "shared/NiQuaternion.h"
 
 // @f4 0x14082eba0
 namespace ns_TransitionState_SetTarget {
@@ -71,12 +72,7 @@ void TransformFollower::TransitionState_SetTarget(const TransformSourcePtr& repl
 
 // @f4 0x14082ef50
 namespace ns_TransitionState_Begin {
-class NiQuaternion;
 class TransitionState;
-class NiQuaternion {
-public:
-    void FromRotation(NiMatrix3 const &);
-};
 class TransitionState {
 public:
     static void CorrectQuaternion(NiQuaternion &, NiQuaternion const &);

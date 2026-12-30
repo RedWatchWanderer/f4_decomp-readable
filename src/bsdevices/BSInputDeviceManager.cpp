@@ -6,6 +6,7 @@
 #include <type_traits>
 #include "MemoryManager.h"
 #include "shared/InputEvent.h"
+#include "types/BSInputDevice.h"
 
 // @f4 0x141b2bd10
 namespace ns_BSInputDeviceManager_ctor {
@@ -97,14 +98,6 @@ extern "C" void BSInputDeviceManager_dtor(Cls* self)
 }   // namespace ns_BSInputDeviceManager_dtor
 
 // @f4 0x141b2be30
-namespace ns_BSInputDeviceManager_PollInputDevices {
-// src: RTTI
-class BSInputDevice
-{
-public:
-    virtual ~BSInputDevice();
-    virtual void Poll(float timeDelta); // slot 1
-};
 
 void Rumble_Update(float timeDelta); // polls the remaining input sources
 
@@ -135,7 +128,6 @@ void BSInputDeviceManager::PollInputDevices(float timeDelta)
         Rumble_Update(timeDelta);
     }
 }
-}   // namespace ns_BSInputDeviceManager_PollInputDevices
 
 // @f4 0x141b2bea0
 namespace ns_BSInputDeviceManager_GetButtonNameFromID {

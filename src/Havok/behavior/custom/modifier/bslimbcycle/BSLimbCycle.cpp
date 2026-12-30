@@ -5,6 +5,11 @@
 #include "havok_base.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "types/hkbEventPayload.h"
+#include "types/hkbEventQueue.h"
+#include "types/hkbSharedEventQueue.h"
+#include "types/hkbGeneratorOutputListener.h"
+#include "types/hkbNodeInfo.h"
 
 // @f4 0x141f68de0
 namespace ns_BSLimbCycleModifier_ctor {
@@ -148,7 +153,6 @@ struct hkbEvent {
 };
 
 // src: modding community (hkbEventProperty: an event id and its payload, 16 bytes)
-class hkbEventPayload;
 struct hkbEventProperty {
     int32_t id;
     int32_t unk04;
@@ -158,9 +162,6 @@ struct hkbEventProperty {
 // src: reasoned layout. The behavior context field the handlers flag.
 class hkbCharacter;
 class hkbBehaviorGraph;
-class hkbEventQueue;
-class hkbSharedEventQueue;
-class hkbGeneratorOutputListener;
 class hkbSyncVariableSetup;
 struct hkbContext {
     hkbCharacter* m_character;
@@ -190,7 +191,6 @@ extern uint8_t hkbContextConstants_cEventChangedNodeStateFlagC;  // the flag a h
 
 // src: RTTI (.?AVBSLimbCycleModifier@@); fields from this function
 class hkbVariableBindingSet;
-class hkbNodeInfo;
 class BSLimbCycleModifier {
 public:
     virtual ~BSLimbCycleModifier();

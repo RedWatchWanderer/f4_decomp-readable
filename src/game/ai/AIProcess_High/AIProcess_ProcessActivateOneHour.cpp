@@ -5,6 +5,8 @@
 #include <math.h>
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
+#include "types/DoorTeleportData.h"
+#include "types/ObjectstoAcquire.h"
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 template <class T> class NiPointer
 {
@@ -65,7 +67,6 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-class DoorTeleportData;
 class TESWorldSpace;
 class BSPathingAvoidNodeArray;
 class PlayerCharacter : public Actor
@@ -98,17 +99,6 @@ class TESPackage : public TESForm
 };
 
 class ExtraDataList;
-struct ObjectstoAcquire
-{
-    ObjectRefHandle hRef;
-    TESBoundObject *pObject;
-    int iamount;
-    int iWantValue;
-    ExtraDataList* spExtra;
-    int eType;
-    bool bSteal;
-    bool bKill;
-};
 
 // The reference dispatches the death query through primary virtual slot 192.
 static inline bool IsDead(TESObjectREFR *ref, bool excludeEssential)

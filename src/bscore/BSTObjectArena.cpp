@@ -3,6 +3,7 @@
 #include <random>
 #include <string.h>
 #include "MemoryManager.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x141b13790
 namespace ns_BSTObjectArenaHeapAlloc_Allocate {
@@ -67,10 +68,6 @@ void BSTObjectArenaScrapAllocBase_dtor()
 
 // @f4 0x141b138a0
 namespace ns_BSTObjectArenaScrapAlloc_Allocate {
-// The scrap heap that backs the allocation.  src: reasoned name
-struct ScrapHeap {
-    char pad00[0x08];
-};
 
 extern "C" void* ScrapHeap_Allocate(ScrapHeap* heap, uint64_t count, uint64_t itemSize);
 

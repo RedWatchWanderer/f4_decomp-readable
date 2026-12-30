@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <new>
+#include "hkbContext.h"
 
 // @f4 0x141740b60
 namespace ns_hkbBehaviorGraph_collectStateMachinesRootFirstInternal {
@@ -195,7 +196,6 @@ int hkbBehaviorGraph::collectStateMachinesRootFirstInternal(hkbGenerator* genera
 
 // @f4 0x1417422c0
 namespace ns_hkbBehaviorGraph_setActiveGeneratorLocalTimeInternal {
-class hkbContext;
 struct hkbNode;
 struct hkbNodeInfo;
 struct hkbGeneratorSyncInfo;

@@ -4,33 +4,13 @@
 #include <math.h>
 #include "NiPoint3.h"
 #include "TESForm.h"
+#include "types/WeatherEntry.h"
+#include "types/TESWeatherList.h"
+#include "types/TESRegionData.h"
+#include "types/TESRegionDataWeather.h"
 
 // @f4 0x140290b10
-namespace ns_TESRegionDataWeather_BlendInto {
-struct WeatherEntry;
-class TESWeatherList : public BSSimpleList<WeatherEntry *> {
-public:
-  void CopyComponent(const TESWeatherList *apCopyWL, bool abAppend);
-};
-class TESRegionData;
 extern bool TESRegionData_SetPriority(TESRegionData *, unsigned char);
-class TESRegionData {
-public:
-  virtual ~TESRegionData();
-  virtual bool LoadRegionData(void *);
-  virtual void Initialize(void *);
-  virtual unsigned GetID() const;
-  virtual TESRegionData *Copy() const;
-  virtual TESRegionData *Blend(const TESRegionData *) const;
-  virtual void BlendInto(const TESRegionData *, unsigned);
-  bool bOverride, bIgnore;
-  unsigned char cPriority;
-};
-class TESRegionDataWeather : public TESRegionData {
-public:
-  TESWeatherList weatherList;
-  void BlendInto(TESRegionData const *, unsigned);
-};
 
 // src: PC_PDB_2019 0x140290b10
 void TESRegionDataWeather::BlendInto(TESRegionData const *apRegionData,
@@ -64,4 +44,3 @@ void TESRegionDataWeather::BlendInto(TESRegionData const *apRegionData,
     }
   }
 }
-}   // namespace ns_TESRegionDataWeather_BlendInto

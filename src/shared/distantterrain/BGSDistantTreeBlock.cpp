@@ -36,6 +36,9 @@
 #include "shared/ScatterEntry.h"
 #include "NiPointer.h"
 #include "shared/ScatterTableEntry.h"
+#include "types/BGSDistantTreeBlock.h"
+#include "types/ScrapHeap.h"
+#include "types/NiStream.h"
 
 // @f4 0x1407af6e0
 namespace ns_BGSBttDB_DBTraits_Destroy {
@@ -167,7 +170,6 @@ namespace ns_BGSBttDB_Request {
 
 class BGSTerrainNode;
 class BGSTerrainManager;
-class BGSDistantTreeBlock;
 
 enum ErrorCode
 {
@@ -973,10 +975,6 @@ extern "C" void BGSDistantTreeBlock_CullTrees(Cls* self, uint8_t flag)
 // @f4 0x1407b0fd0
 namespace ns_BGSDistantTreeBlock_AllocateStaticDataForTreeType {
 extern __declspec(thread) unsigned etMemContextS;
-struct ScrapHeap {
-  void *Allocate(size_t bytes, size_t alignment);
-  void Deallocate(void *);
-};
 struct MemoryManager {
   void UpdateInitState(unsigned *);
   ScrapHeap *GetThreadScrapHeap();
@@ -1906,13 +1904,6 @@ void OutputStream::NiBinaryStreamLoad_float(const uint32_t* values, uint32_t cou
 namespace ns_NiBinaryStreamLoad_NiPointer_BSTriShape {
 // The same machine code as NiBinaryStreamLoad<unsigned___int64>(NiBinaryStream&,unsigned___int64*,uint) (0x141bb1730); the declarations below are named after that copy's types.
 
-// Reads and writes Gamebryo object files.  src: RTTI
-class NiStream {
-public:
-    uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
-};
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>

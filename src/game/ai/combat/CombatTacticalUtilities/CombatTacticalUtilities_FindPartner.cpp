@@ -8,6 +8,8 @@
 #include "BSSpinLock.h"
 #include "Actor.h"
 #include <new>
+#include "shared/CombatMember.h"
+#include "types/CombatEventSource.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -87,7 +89,6 @@ static uint32_t ArrayAdd(BSTArray<T, Allocator>& arr, const T& item)
     return index;
 }
 
-class CombatMember;
 
 class CombatGroup
 {
@@ -98,14 +99,6 @@ public:
     BSTArray<CombatMember, BSTArrayHeapAllocator> MemberArray;
 };
 
-class CombatEventSource
-{
-public:
-    uint8_t Map[0x30];
-    BSSpinLock Lock;
-    uint32_t uiRegisteredEvents;
-    uint32_t uiModifiedCount;
-};
 
 class CombatController : public CombatEventSource
 {

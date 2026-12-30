@@ -209,7 +209,6 @@ unsigned __int64* BSAudioMonitor_Receiver_ctor(unsigned __int64* destination, un
 }
 
 // @f4 0x141aee4e0
-namespace ns_BSAudio_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -234,4 +233,3 @@ void* ScalarDeletingDestructor(BSAudio* object, unsigned int flags)
     }
     return object;
 }
-}   // namespace ns_BSAudio_scalar_deleting_dtor

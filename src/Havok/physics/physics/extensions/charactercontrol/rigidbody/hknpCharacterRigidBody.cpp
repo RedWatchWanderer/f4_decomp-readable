@@ -25,6 +25,12 @@
 #include "shared/hkSignal2.h"
 #include "hkAabb16.h"
 #include "shared/hkSignal.h"
+#include "types/hknpCharacterRigidBodyListener.h"
+#include "types/_LIST_ENTRY.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/hkBlockStreamCommandWriter.h"
+#include "types/hkCommand.h"
 
 // @f4 0x141a71080
 extern __m128 hkMath_hkSse_signMask;
@@ -500,9 +506,6 @@ typedef uint32_t hkUint32;
 
 
 
-class hknpCharacterRigidBodyListener : public hkReferencedObject
-{
-};
 
 class hknpCharacterRigidBody : public hkReferencedObject
 {
@@ -855,9 +858,6 @@ template<class T0, class T1, class T2> struct hkSignal3;
 template<class T0> class hknpGrid;
 template<class T0, class T1, int V2, class T3> struct hkFreeListArray;
 template<class T0> struct hkFreeListArrayElement;
-struct _LIST_ENTRY;
-struct _RTL_CRITICAL_SECTION;
-struct _RTL_CRITICAL_SECTION_DEBUG;
 class hkBitField;
 namespace hkBlockStreamBase {
 	struct Block;
@@ -874,8 +874,6 @@ namespace hkBlockStreamBase {
 namespace hkBlockStreamBase {
 	class Writer;
 }
-class hkBlockStreamCommandWriter;
-class hkCommand;
 class hkContactPoint;
 class hkCriticalSection;
 class hkIntSpaceUtil;
@@ -1136,15 +1134,6 @@ public:
 	hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_mutableShapeInfos;
 	hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_freeMutableShapeInfos;
 	hkBool m_isAnyShapeMutated;
-};
-struct _RTL_CRITICAL_SECTION
-{
-	_RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-	long LockCount;
-	long RecursionCount;
-	void* OwningThread;
-	void* LockSemaphore;
-	unsigned __int64 SpinCount;
 };
 class hkCriticalSection
 {
@@ -2964,20 +2953,6 @@ extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hk
 
 
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hkSignal2_Slot_operator_delete_hknpSolverData(void* p)

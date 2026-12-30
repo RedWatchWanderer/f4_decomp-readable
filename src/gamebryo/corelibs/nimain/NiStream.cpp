@@ -29,6 +29,24 @@
 #include "NiPointer.h"
 #include "shared/NiTMapItem.h"
 #include "fields/NiStream.h"
+#include "types/BSPointerAllocator.h"
+#include "types/NiSearchPath.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiRTTI.h"
+#include "types/NiNode.h"
+#include "types/NiSwitchNode.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSGeometry.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/NiGeometry.h"
+#include "types/NiParticles.h"
+#include "types/NiParticleSystem.h"
+#include "types/BSLines.h"
+#include "types/NiCloningProcess.h"
 
 // @f4 0x141bb94c0
 namespace ns_NiStream_RemoveAllObjects {
@@ -146,7 +164,6 @@ bool NiStream_Load_uint64(StreamConsumer* self, void* data, size_t size)
 
 // @f4 0x141bb97e0
 namespace ns_NiStream_Load_NiBinaryStream {
-class NiSearchPath;
 
 // NiBinaryStream and NiStream are not in the shared headers yet; the layouts are the
 // 2019 PDB's.
@@ -222,7 +239,6 @@ bool NiStream::Load(NiBinaryStream* pkIstr)
 }   // namespace ns_NiStream_Load_NiBinaryStream
 
 // @f4 0x141bb9830
-namespace ns_NiStream_Save_NiBinaryStream {
 // Saves the stream's objects to an output stream: the output is set for the save and cleared after it; returns what the save returned.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -265,7 +281,6 @@ bool NiStream::Save(NiBinaryStream* output)
     ostr = NULL;
     return result;
 }
-}   // namespace ns_NiStream_Save_NiBinaryStream
 
 // @f4 0x141bb9890
 namespace ns_NiStream_GetVersionFromString {
@@ -469,8 +484,6 @@ public:
 };
 
 
-class NiObjectGroup;
-class NiSearchPath;
 
 class NiStream
 {
@@ -1870,30 +1883,15 @@ namespace ns_NiStream_RegisterObjects {
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
 class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
 class NiTriBasedGeom;
 class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
-class NiCloningProcess;
 class NiStream;
 
 // Gamebryo's base object: its virtual slots 00-1F after CommonLibF4 NiObject.h and NiRefObject.h.
@@ -1992,30 +1990,15 @@ namespace ns_NiStream_SaveTopLevelObjects {
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
 class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
 class NiTriBasedGeom;
 class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
-class NiCloningProcess;
 class NiStream;
 
 
@@ -2436,8 +2419,6 @@ public:
 };
 
 
-class NiObjectGroup;
-class NiSearchPath;
 
 class NiStream
 {
@@ -4797,10 +4778,6 @@ namespace ns_NiTStringTemplateMap_ClearValue_NiObject {
 typedef NiObject* (*NiObjectCreator)();
 
 
-// Tag base of the block allocator the map's items come from.  // src: PDB 1.10.155
-struct BSPointerAllocator
-{
-};
 
 template <class T>
 class NiTPointerAllocator : public BSPointerAllocator

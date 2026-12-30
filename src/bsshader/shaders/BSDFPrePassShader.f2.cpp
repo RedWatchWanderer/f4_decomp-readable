@@ -3,6 +3,10 @@
 #include "NiPoint2.h"
 #include <stdint.h>
 #include "NiPointer.h"
+#include "types/ID3D11ShaderResourceView.h"
+#include "types/ID3D11Resource.h"
+#include "types/ID3D11Buffer.h"
+#include "types/ID3D11DeviceContext.h"
 
 // @f4 0x142862870
 namespace ns_BSDFPrePassShader_SetupMaterial {
@@ -22,88 +26,9 @@ namespace ns_BSDFPrePassShader_SetupMaterial {
 
 // Private stand-ins until include/ has the types.
 
-struct ID3D11ShaderResourceView;
 
-struct ID3D11Resource
-{
-};
 
-struct ID3D11Buffer : public ID3D11Resource
-{
-};
 
-// the device context: only Unmap and the constant-buffer setters of four shader stages are used here; the other
-// slots are named by their vtable offset
-struct ID3D11DeviceContext
-{
-    virtual long QueryInterface(const struct _GUID& riid, void** object);
-    virtual unsigned long AddRef();
-    virtual unsigned long Release();
-    virtual void GetDevice();
-    virtual void GetPrivateData();
-    virtual void SetPrivateData();
-    virtual void SetPrivateDataInterface();
-    virtual void VSSetConstantBuffers(unsigned int startSlot, unsigned int bufferCount, ID3D11Buffer* const* buffers);
-    virtual void PSSetShaderResources();
-    virtual void PSSetShader();
-    virtual void PSSetSamplers();
-    virtual void VSSetShader();
-    virtual void DrawIndexed();
-    virtual void Draw();
-    virtual void Map();
-    virtual void Unmap(ID3D11Resource* resource, unsigned int subresource);
-    virtual void PSSetConstantBuffers(unsigned int startSlot, unsigned int bufferCount, ID3D11Buffer* const* buffers);
-    virtual void IASetInputLayout();
-    virtual void IASetVertexBuffers();
-    virtual void IASetIndexBuffer();
-    virtual void DrawIndexedInstanced();
-    virtual void DrawInstanced();
-    virtual void GSSetConstantBuffers();
-    virtual void GSSetShader();
-    virtual void IASetPrimitiveTopology();
-    virtual void VSSetShaderResources();
-    virtual void VSSetSamplers();
-    virtual void Begin();
-    virtual void End();
-    virtual void GetData();
-    virtual void SetPredication();
-    virtual void GSSetShaderResources();
-    virtual void GSSetSamplers();
-    virtual void OMSetRenderTargets();
-    virtual void OMSetRenderTargetsAndUnorderedAccessViews();
-    virtual void OMSetBlendState();
-    virtual void OMSetDepthStencilState();
-    virtual void SOSetTargets();
-    virtual void DrawAuto();
-    virtual void DrawIndexedInstancedIndirect();
-    virtual void DrawInstancedIndirect();
-    virtual void Dispatch();
-    virtual void DispatchIndirect();
-    virtual void RSSetState();
-    virtual void RSSetViewports();
-    virtual void RSSetScissorRects();
-    virtual void CopySubresourceRegion();
-    virtual void CopyResource();
-    virtual void UpdateSubresource();
-    virtual void CopyStructureCount();
-    virtual void ClearRenderTargetView();
-    virtual void ClearUnorderedAccessViewUint();
-    virtual void ClearUnorderedAccessViewFloat();
-    virtual void ClearDepthStencilView();
-    virtual void GenerateMips();
-    virtual void SetResourceMinLOD();
-    virtual void GetResourceMinLOD();
-    virtual void ResolveSubresource();
-    virtual void ExecuteCommandList();
-    virtual void HSSetShaderResources();
-    virtual void HSSetShader();
-    virtual void HSSetSamplers();
-    virtual void HSSetConstantBuffers(unsigned int startSlot, unsigned int bufferCount, ID3D11Buffer* const* buffers);
-    virtual void DSSetShaderResources();
-    virtual void DSSetShader();
-    virtual void DSSetSamplers();
-    virtual void DSSetConstantBuffers(unsigned int startSlot, unsigned int bufferCount, ID3D11Buffer* const* buffers);
-};
 
 
 

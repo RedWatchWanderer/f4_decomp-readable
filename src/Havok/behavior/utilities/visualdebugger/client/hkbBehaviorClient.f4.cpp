@@ -7,6 +7,8 @@
 #include <new>
 #include "shared/hkbVariableValue.h"
 #include "shared/hkStringMapOperations.h"
+#include "types/hkRemoteObjectClientSideListener.h"
+#include "types/hkbBehaviorGraphData.h"
 
 // @f4 0x141f437c0
 namespace ns_hkbClientCharacterState_ctor_uint64 {
@@ -277,10 +279,6 @@ struct hkContainerHeapAllocator {
     }
 };
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
 
 
@@ -438,11 +436,6 @@ public:
     bool m_forAllCharacters;
 };
 
-class hkRemoteObjectClientSideListener {
-public:
-    virtual void Reserved() {}
-    void sendObject(hkReferencedObject* object);
-};
 
 class hkbBehaviorClient : public hkReferencedObject, public hkRemoteObjectClientSideListener {
 public:
@@ -653,9 +646,7 @@ void hkbBehaviorClient::aiControlPathTo(unsigned __int64 id, const hkVector4f& g
 }   // namespace ns_hkbBehaviorClient_aiControlPathTo
 
 // @f4 0x141f454a0
-namespace ns_hkbBehaviorClient_handleCharacterAddedInfo {
 class hkaSkeleton : public hkReferencedObject {};
-class hkbBehaviorGraphData : public hkReferencedObject {};
 
 class hkbCharacterAddedInfo : public hkReferencedObject {
 public:
@@ -735,7 +726,6 @@ void hkbBehaviorClient::handleCharacterAddedInfo(const hkbCharacterAddedInfo &in
     hkError_messageWarning(0x4fda0112, assertBuf, "VisualDebugger\\Client\\hkbBehaviorClient.cpp", 599);
   }
 }
-}   // namespace ns_hkbBehaviorClient_handleCharacterAddedInfo
 
 // @f4 0x141f45830
 namespace ns_hkbBehaviorClient_handleCharacterInfo {
@@ -997,13 +987,6 @@ public:
     virtual void eventRaisedCallback(hkbBehaviorClient* client, hkUint64 characterId, const char* eventName, bool raisedBySdk, int senderId);
 };
 
-// src: PC_PDB_2019 (class name)
-class hkRemoteObjectClientSideListener {
-public:
-    virtual ~hkRemoteObjectClientSideListener();
-
-    void* m_sendFunc;
-};
 
 // src: PC_PDB_2019 (class name)
 class hkbBehaviorClient : public hkReferencedObject, public hkRemoteObjectClientSideListener {

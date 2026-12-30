@@ -23,13 +23,13 @@
 #include "TESForm.h"
 #include "Workshop_ContextData.h"
 #include "Workshop_WorkshopMenuNode.h"
+#include "types/BGSKeyword.h"
 
 extern "C" int __cdecl atexit(void(__cdecl*)());
 
 class Actor;
 class BGSConstructibleObject;
 class BGSInventoryList;
-class BGSKeyword;
 class BGSListForm;
 class BGSLocation;
 class BGSPerk;

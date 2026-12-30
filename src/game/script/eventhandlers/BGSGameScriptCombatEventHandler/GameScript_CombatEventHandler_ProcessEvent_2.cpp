@@ -6,6 +6,7 @@
 #include <type_traits>
 #include "NiPointer.h"
 #include "shared/EffectSetting.h"
+#include "types/ScrapHeap.h"
 
 // the per-thread memory context id
 extern __declspec(thread) uint32_t etMemContextS;
@@ -31,11 +32,6 @@ namespace BSContainer
     };
 }
 
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-};
 
 class BGSRefAlias;
 

@@ -5,6 +5,7 @@
 #include <atomic>
 #include <float.h>
 #include "shared/Point3.h"
+#include "types/bhkCollisionQueryRequest.h"
 
 // @f4 0x1425693a0
 namespace ns_PathFollowerStateShortcut_ctor {
@@ -214,7 +215,6 @@ finished:
 
 // @f4 0x142569df0
 namespace ns_PathFollowerStateShortcut_CheckTraceResults {
-class bhkCollisionQueryRequest;
 
 // Names a collision query whose results are picked up later; all bits set when there is none.
 struct bhkCollisionQueryResultHandle {

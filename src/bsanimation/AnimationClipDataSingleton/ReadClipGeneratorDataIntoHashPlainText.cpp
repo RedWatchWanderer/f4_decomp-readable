@@ -5,14 +5,10 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stddef.h>
+#include "types/ScrapHeap.h"
 
 class BSResourceNiBinaryStream;
 class ClipGeneratorData;
-class ScrapHeap {
-public:
-    void* Allocate(unsigned __int64 auiSize, unsigned __int64 auiAlignment);
-    void Deallocate(void* apMemory);
-};
 extern char BSTScatterTableKernel_deadbeef_BSTTuple_float;
 
 // The supplied BSFixedString has its real storage but not its lifetime members.

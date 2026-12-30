@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
+#include "types/hkaSkeletonUtils.h"
 
 // @f4 0x1418a6170
 namespace ns_hkbLodUtils_computeFullPoseModelFromPartialPoseLocal_int {
@@ -15,11 +16,6 @@ public:
 };
 
 class hkbGeneratorPartitionInfo;
-class hkaSkeletonUtils {
-public:
-    static void transformLocalPoseToModelPose(int numBones, const hkInt16* parents,
-        const hkQsTransformf* __restrict poseLocal, hkQsTransformf* __restrict poseModel);
-};
 
 class hkbLodUtils {
 public:

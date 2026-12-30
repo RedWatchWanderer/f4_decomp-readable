@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "types/BGSListForm.h"
 
 // @f4 0x1413c05f0
 namespace ns_GameScript_st_Game_FindClosestReferenceOfAnyTypeInList {
@@ -176,7 +178,6 @@ public:
 };
 
 
-class HandleManager;
 
 template <class T, class Manager> class BSPointerHandleManagerInterface
 {
@@ -191,12 +192,6 @@ public:
     BSScrapArray(uint32_t auiReserve) : BSTArray<T, BSScrapArrayAllocator>(auiReserve) {}
 };
 
-// src: PC_PDB_2019 (BGSListForm)
-class BGSListForm : public TESForm
-{
-public:
-    unsigned int QSizeOfArray() const;
-};
 
 // The list visitor that collects every bound object of a form list.
 struct CollectBoundObjects
@@ -518,7 +513,6 @@ public:
 };
 
 
-class HandleManager;
 
 template <class T, class Manager> class BSPointerHandleManagerInterface
 {
@@ -533,12 +527,6 @@ public:
     BSScrapArray(uint32_t auiReserve) : BSTArray<T, BSScrapArrayAllocator>(auiReserve) {}
 };
 
-// src: PC_PDB_2019 (BGSListForm)
-class BGSListForm : public TESForm
-{
-public:
-    unsigned int QSizeOfArray() const;
-};
 
 // The list visitor that collects every bound object of a form list.
 struct CollectBoundObjects

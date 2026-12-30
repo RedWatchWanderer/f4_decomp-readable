@@ -26,6 +26,16 @@
 #include "shared/BSGFxDisplayObject.h"
 #include "shared/NiColorA.h"
 #include "shared/UIShaderColors.h"
+#include "types/BGSEquipSlot.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BSCloneReserver.h"
+#include "types/BGSConstructibleObject.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/UIMessage.h"
+#include "types/HUDModeType.h"
+#include "types/BSInputDeviceManager.h"
+#include "types/BSGFxFunctionBase.h"
+#include "types/IUIMessageData.h"
 
 // @f4 0x14126f6c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -524,7 +534,6 @@ bool FavoritesManager::ShouldHandleEvent(const InputEvent* apEvent)
 // @f4 0x14126fcb0
 namespace ns_FavoritesManager_UseQuickkeyItem {
 class ActorValueInfo;
-class BGSEquipSlot;
 class Actor;
 
 
@@ -770,7 +779,6 @@ namespace AnimationSystemUtils {
 class TESModelAndAnimationHandles : public QueuedFile {};
 } // namespace AnimationSystemUtils
 
-class TBO_InstanceData;
 
 class BGSPreloadable {
 public:
@@ -794,11 +802,6 @@ public:
   BGSPreloadable preloadable;
 };
 
-class PipboyValue {
-public:
-  virtual ~PipboyValue();
-  char valueState[16];
-};
 
 template <class T> class PipboyPrimitiveValue : public PipboyValue {
 public:
@@ -830,7 +833,6 @@ public:
   TBO_InstanceData *GetInventoryItemInstanceData(TESBoundObject *apObject, unsigned auiStackID) const;
 };
 
-class BSCloneReserver;
 extern void DeferredDeleter_Add_QueuedFile(const NiPointer<BSCloneReserver> &aspCloneReserver);  // DeferredDeleter::Add
 
 extern BSFixedString PipboyInventoryData_HandleIDKeySC;
@@ -893,8 +895,6 @@ inline void operator delete(void* apPtr)
     MemoryManager::Instance().Deallocate(apPtr, false);
 }
 
-class BGSConstructibleObject;
-class BGSLoadGameBuffer;
 class TESBoundObject;
 
 // src: PDB 1.10.155 (struct template BSTScatterTableDefaultHashPolicy)
@@ -1550,7 +1550,6 @@ typedef BSAutoQueuedResourceCollection<
     ModelCollection;
 class FavoritesManager;
 class BGSInventoryInterface;
-class TBO_InstanceData;
 struct ModelPart;
 struct ModelMethods {
   void *operations[7];
@@ -1756,9 +1755,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-class UIMessage;
 class IMenu;
-class HUDModeType;
 
 // Loads the menus' movies.  src: PC_PDB_2019 (class name)
 class BSScaleformManager {
@@ -1868,12 +1865,6 @@ private:
 // The input layer manager singleton.  src: PC_PDB_2019 (BSInputEnableManager* pinstanceS)
 extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
-// The input devices.  src: PC_PDB_2019 (class name)
-class BSInputDeviceManager {
-public:
-    // BSInputDeviceManager::IsGamepadConnected  // src: PC_PDB_2019 0x141b2bf40
-    bool QUsingGamepad();
-};
 // The input device manager singleton.  src: PC_PDB_2019 (BSInputDeviceManager* pinstanceS)
 extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 
@@ -2114,7 +2105,6 @@ public:
 }
 }
 
-class BSGFxFunctionBase;
 class ButtonHintBar;
 
 
@@ -2156,7 +2146,6 @@ public:
 static_assert(sizeof(BSGFxShaderFXTarget) == 176, "BSGFxShaderFXTarget");
 
 // The data some user-interface messages carry.  src: PC_PDB_2019 IUIMessageData
-class IUIMessageData;
 
 // What a user-interface message asks of a menu.  src: PC_PDB_2019 UI_MESSAGE_TYPE
 enum UI_MESSAGE_TYPE {
@@ -2183,9 +2172,6 @@ public:
     UI_MESSAGE_TYPE eType;
 };
 
-// src: PC_PDB_2019 IUIMessageData
-class IUIMessageData : public UIMessage {
-};
 
 // A message data holding a string, a fixed string or one value.  src: PC_PDB_2019 BSUIMessageData (layout)
 class BSUIMessageData : public IUIMessageData {

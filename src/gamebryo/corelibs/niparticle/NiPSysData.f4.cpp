@@ -6,6 +6,8 @@
 #include "MemoryManager.h"
 #include "shared/NiQuaternion.h"
 #include "shared/NiBinaryStream.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiStream.h"
 
 // @f4 0x141c638b0
 namespace ns_NiPSysData_CopyMembers {
@@ -32,7 +34,6 @@ protected:
 };
 
 
-class NiCloningProcess;
 void* NiMalloc(size_t bytes);
 void NiFree(void* data);
 
@@ -265,13 +266,6 @@ public:
     NiParticleInfo();
 };
 extern void NiQuaternion_ToAngleAxis(const NiQuaternion *self, float &angle, NiPoint3 &axis);
-class NiStream {
-public:
-    char streamHeader[0x200];
-    unsigned m_uiNifFileVersion;
-    char streamData[0x194];
-    NiBinaryStream *m_pkIstr;
-};
 class NiParticlesData {
 public:
     virtual void LoadBinary(NiStream&);

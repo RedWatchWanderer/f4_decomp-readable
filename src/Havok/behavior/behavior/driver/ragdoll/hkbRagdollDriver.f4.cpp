@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkbPhysicsInterface.h"
 
 // @f4 0x1416ffbf0
 #pragma push_macro("g_vectorfConstants")
@@ -12,7 +13,6 @@ namespace ns_hkbRagdollDriver_initRagdollPoseAndVelocity {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
-class hkbPhysicsInterface;
 class hkbRagdollController;
 
 template <typename T> class hkFixedArray {

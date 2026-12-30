@@ -2,8 +2,8 @@
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkgpConvexHull.h"
 
-class hkgpConvexHull;
 
 class hkgpMeshBase
 {

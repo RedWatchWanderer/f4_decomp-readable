@@ -63,6 +63,25 @@
 #include "fields/ExtraInstanceData.h"
 #include "fields/ExtraOcclusionShape.h"
 #include "fields/ExtraPortal.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSSoundOutput.h"
+#include "types/ScrapHeap.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/BSStringT.h"
+#include "types/TESObjectCELL.h"
+#include "types/TESRace.h"
+#include "types/BSAnimationGraphManager.h"
+#include "types/BGSNumericIDIndex.h"
+#include "types/BGSSaveLoadFormInfo.h"
+#include "types/BGSSaveLoadFormHeader.h"
+#include "types/NiNode.h"
+#include "types/BSMagicShaderParticles.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/MarkerUsedData.h"
+#include "types/BGSLocationRefType.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/ExtraRoomRefData.h"
 
 // @f4 0x1400b9d40
 namespace ns_ExtraLocationRefType_ctor {
@@ -143,7 +162,6 @@ enum CHUNK_ID {
 
 class BSFile;
 class TESBitArrayFile;
-class TESObjectCELL;
 
 // Only the fields up to the chunk size are modelled.  src: PC_PDB_2019
 class TESFile {
@@ -306,8 +324,6 @@ struct Object2;
 struct Object3;
 struct Object4;
 
-class BSExtraData;
-class TESRace;
 struct ExtraAnimGraphPreload
 {
     void* m0;
@@ -516,7 +532,6 @@ struct IAnimationGraphManagerHolderVtbl;
 
 
 // Holds the animation graph manager of an object.  src: PDB 1.10.155
-class BSAnimationGraphManager;
 class SimpleAnimationGraphManagerLoadingTask;
 struct SimpleAnimationGraphManagerHolder
 {
@@ -559,7 +574,6 @@ struct BSTObjectArena
     unsigned int Size;         // 30
 };
 
-struct TESRace;
 
 // Preloads the animation graphs an extra-data record needs.  src: PDB 1.10.155
 struct ExtraAnimGraphPreload : BSExtraData, SimpleAnimationGraphManagerHolder
@@ -740,7 +754,6 @@ namespace AnimationSystemUtils
 
 extern "C" const BSPointerHandle<struct TESObjectREFR, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;
 
-class TESRace;
 class ExtraAnimGraphPreload : public BSExtraData, public SimpleAnimationGraphManagerHolder
 {
 public:
@@ -1442,32 +1455,9 @@ namespace ExtraAnimSounds
     };
 }
 
-// src: PDB 1.10.155 (member, the constructors, members at their offsets, the size, 0x3)
-struct BGSNumericIDIndex
-{
-    BGSNumericIDIndex();
-    uint8_t cData1;
-    uint8_t cData2;
-    uint8_t cData3;
-};
 
 
-// src: PDB 1.10.155 (member, the constructor, member at its offset, the size, 0x1)
-struct BGSSaveLoadFormInfo
-{
-    BGSSaveLoadFormInfo();
 
-    unsigned char cData;
-};
-
-// src: PDB 1.10.155 (members): the form header is packed, as the PDB lays it out (the change flags at 3)
-struct BGSSaveLoadFormHeader
-{
-    BGSNumericIDIndex FormIDIndex;
-    BGSChangeFlags iChangeFlags;
-    BGSSaveLoadFormInfo FormInfo;
-    unsigned char cVersion;
-};
 
 // src: PDB 1.10.155 (base, the virtual destructor, SaveString and its parameters, the SaveSimpleData template,
 // ExpandBuffer and its parameter, members at their offsets, the size, 0x18); SaveSimpleData grows the buffer
@@ -2031,14 +2021,9 @@ int ExtraDataObjects_lambda_c0e18d65_operator_call(void* unused, TickedObject* s
 // @f4 0x1400ca860
 namespace ns_BreakableFXManager_RequestParticleFX {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-class NiNode;
 class BGSMaterialType {
 public:
   static BGSMaterialType *GetMaterialFromID(unsigned);
-};
-class BSMagicShaderParticles {
-public:
-  void Apply(NiNode *, unsigned);
 };
 namespace BSCRC32 {
 void GenerateCRC(unsigned &, unsigned __int64, unsigned);
@@ -2243,7 +2228,6 @@ struct hknpBodyId
 
 struct hkMemoryAllocator;
 
-struct bhkNPCollisionObject;
 
 struct CollisionWorldArray
 {
@@ -2620,15 +2604,6 @@ private:
 };
 
 
-// src: PC_PDB_2019
-struct MarkerUsedData {
-public:
-    // Built only through ConstructItems; this function uses only its size.
-
-    uint32_t hActorinMarker_iBits;
-    uint32_t uiMarkerId;
-    uint32_t Expiration_fTimeStamp;
-};
 
 // src: PC_PDB_2019 0x1400cb420
 template <>
@@ -2849,7 +2824,6 @@ namespace ns_BSTArray_Add_IKeywordFormBase {
 // Vtable of BSTArrayAllocatorFunctor<BSScrapArrayAllocator>.  // src: PDB 1.10.155
 extern "C" const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
-struct ScrapHeap;
 struct TESObjectREFR;
 
 // BSTArray<IKeywordFormBase const *, BSScrapArrayAllocator>  // src: PDB 1.10.155
@@ -2911,7 +2885,6 @@ uint32_t BSTArray_Add_IKeywordFormBase(KeywordFormArray* this_, const BSPointerH
 
 // @f4 0x1400cb860
 namespace ns_ArrayPartitionRecursive_bool {
-class BGSKeyword;
 template<class T, class U>
 struct BSTTuple {
     T first;
@@ -2955,7 +2928,6 @@ unsigned ArrayPartitionRecursive(BSTArray<KeywordEntry, BSTArrayHeapAllocator>& 
 
 // @f4 0x1400cb950
 namespace ns_ArrayPartitionRecursive_ExtraLinkedRef {
-class BGSKeyword;
 class ExtraLinkedRef {
 public:
     struct LinkedRef {
@@ -3092,7 +3064,6 @@ uint32_t BSCRC32_CRC_BGSMaterialType_BSIntToType(uint64_t* source, uint32_t scal
 
 // @f4 0x1400cbd00
 namespace ns_CompareArrays_BGSLocationRefType_ArrayEqualFunctor {
-class BGSLocationRefType;
 
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -3219,7 +3190,6 @@ template bool CompareArrays<KeywordItem, BSTArrayHeapAllocator, BSTArrayHeapAllo
 
 // @f4 0x1400cbea0
 namespace ns_CompareArrays_ExtraLinkedRef_LinkedRef_ArrayEqualFunctor {
-class BGSKeyword;
 
 class ExtraLinkedRef {
 public:
@@ -3275,7 +3245,6 @@ template bool CompareArrays(const Links&, const Links&, const ArrayEqualFunctor<
 
 // @f4 0x1400cbf20
 namespace ns_CompareArrays_ExtraLinkedRef_LinkedRef_BSTSmallArrayHeapAllocator {
-class BGSKeyword;
 
 class ExtraLinkedRef {
 public:
@@ -3371,7 +3340,6 @@ bool EqualUInt32Arrays(const BSTArrayHeapAllocator* left, const BSTArrayHeapAllo
 // @f4 0x1400cc060
 namespace ns_CompareArrays_BGSObjectInstance_ArrayEqualFunctor {
 class TESBoundObject;
-class TBO_InstanceData;
 
 class BGSObjectInstance {
 public:
@@ -3411,7 +3379,6 @@ template bool CompareArrays<BGSObjectInstance, ArrayEqualFunctor<BGSObjectInstan
 // @f4 0x1400cc0d0
 namespace ns_CompareArrays_BGSObjectInstance {
 class TESBoundObject;
-class TBO_InstanceData;
 
 class BGSObjectInstance {
 public:
@@ -3892,11 +3859,6 @@ struct SubgraphHandle
     uint64_t uiHandle;
 };
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc
-{
-    ScrapHeap* pAllocator;
-};
 
 // A heap allocator with a local buffer of N bytes, used until the array outgrows it (top bit of the size).
 template <int N>
@@ -5710,11 +5672,6 @@ void BSTScatterTableBase_KillTable_BSFixedString_BGSActionData(Container* contai
 
 // @f4 0x1400cf3d0
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSKeyword_ExtraDataObjects {
-class BGSKeyword : public TESForm
-{
-public:
-	virtual ~BGSKeyword();
-};
 
 bool BGSLoadGameBuffer_LoadFormID(void* a_stream, uint32_t* a_formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t a_formID);
@@ -5730,11 +5687,6 @@ bool BGSLoadGameBuffer_LoadFormID_BGSKeyword_ExtraDataObjects(void* a_stream, BG
 
 // @f4 0x1400cf430
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSKeyword_ExtraDataObjects_2 {
-class BGSKeyword : public TESForm
-{
-public:
-	virtual ~BGSKeyword();
-};
 
 bool BGSLoadGameBuffer_LoadFormID(void* a_stream, uint32_t* a_formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t a_formID);
@@ -5780,11 +5732,6 @@ bool BGSLoadGameBuffer_LoadFormID_BGSProjectile(Source* a_source, BGSProjectile*
 
 // @f4 0x1400cf4f0
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSSoundOutput_ExtraDataObjects {
-class BGSSoundOutput : public TESForm
-{
-public:
-	virtual ~BGSSoundOutput();
-};
 
 bool BGSLoadGameBuffer_LoadFormID(void* a_stream, uint32_t* a_formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t a_formID);
@@ -6032,11 +5979,6 @@ bool RemoveFirstEqualFast_BGSKeyword_BSScrapArrayAllocator_BGSKeyword(ItemArray*
 
 // @f4 0x1400cf8e0
 namespace ns_ReplaceTagsWithText_BaseNameParserFunc {
-class ScrapHeap {
-public:
-  void *Allocate(uint64_t aSize, uint64_t aAlignment);
-  void Deallocate(void *apMem);
-};
 class MemoryManager {
 public:
   static void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
@@ -6168,12 +6110,6 @@ namespace ns_ReplaceTagsWithText_TextPairParserFunc {
 // src: PDB 1.10.155 (MemoryManager::Instance, BSStringT's template arguments, members and member functions,
 //      TextPairParserFunc and its operator(), the parameter names)
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t aSize, size_t aAlignment);
-    void Deallocate(void* apMemory);
-};
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -6193,8 +6129,6 @@ protected:
     static void UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
 };
 
-template <class, int> class DynamicMemoryManagementPol;
-template <class, int, template <class, int> class> class BSStringT;
 
 template <>
 class BSStringT<char, -1, DynamicMemoryManagementPol>
@@ -10271,16 +10205,13 @@ void ExtraWithArray::ExtraReservedMarkers_dtor()
 }   // namespace ns_ExtraReservedMarkers_dtor
 
 // @f4 0x1400d4020
-namespace ns_ExtraRoomRefData_dtor {
 extern "C" void ExtraRoomRefData_Clear(void* a);
-class ExtraRoomRefData { public: virtual void f() {} char pad[8]; };
 void ExtraRoomRefData_dtor(char* self)
 {
     ((ExtraRoomRefData*)self)->ExtraRoomRefData::ExtraRoomRefData();
     ExtraRoomRefData_Clear(self);
     ((BSExtraData*)self)->BSExtraData::BSExtraData();
 }
-}   // namespace ns_ExtraRoomRefData_dtor
 
 // @f4 0x1400d4080
 namespace ns_ExtraUsedMarkers_dtor {

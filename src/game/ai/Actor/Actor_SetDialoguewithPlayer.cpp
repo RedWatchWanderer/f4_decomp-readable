@@ -3,6 +3,8 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "TESObjectREFR.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BGSKeyword.h"
 
 class NiAVObject;
 class TESBoundObject : public TESForm {};
@@ -80,8 +82,6 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
   return spSmartPointerOut.m_pObject != 0;
 }
 
-class BGSDialogueBranch;
-class BGSKeyword;
 class BGSScene;
 class BGSStoryTeller;
 class CombatController;

@@ -12,6 +12,8 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "havok_base.h"
+#include "hkbContext.h"
+#include "hkbGeneratorOutput.h"
 
 // @f4 0x141f54770
 namespace ns_hkbStateDependentModifier_ctor {
@@ -261,9 +263,7 @@ void hkbStateDependentModifier_cloneNode(uint64_t self)
 namespace ns_hkbStateDependentModifier_modify {
 // src: PC_PDB_2019 0x141f54b40
 
-class hkbContext;
 class hkbModifier;
-class hkbGeneratorOutput;
 
 struct hkbModifierUtils
 {
@@ -305,7 +305,6 @@ void hkbStateDependentModifier_predictiveModify(Holder* holder, void* dest) {
 }   // namespace ns_hkbStateDependentModifier_predictiveModify
 
 // @f4 0x141f54ba0
-namespace ns_hkbStateDependentModifier_setModifier {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
@@ -340,7 +339,6 @@ void hkbStateDependentModifier::setModifier(hkbModifier* modifier)
 {
     m_modifier = modifier;
 }
-}   // namespace ns_hkbStateDependentModifier_setModifier
 
 // @f4 0x141f54c40
 namespace ns_hkbStateDependentModifier_addStateId {

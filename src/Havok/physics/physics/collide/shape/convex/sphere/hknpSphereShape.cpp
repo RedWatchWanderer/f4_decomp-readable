@@ -4,10 +4,10 @@
 #include <windows.h>
 #include <xmmintrin.h>
 #include "havok_base.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x141578260
 namespace ns_hknpSphereShape_createSphereShape {
-class hkRefCountedProperties;
 
 // src: reasoned names for the size and byte offset of the inline vertices
 struct SphereVertexArray

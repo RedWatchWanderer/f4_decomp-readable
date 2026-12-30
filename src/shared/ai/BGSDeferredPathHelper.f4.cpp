@@ -8,6 +8,7 @@
 #include <new>
 #include <stdlib.h>
 #include "NiPointer.h"
+#include "types/NiNode.h"
 
 // @f4 0x14000c5a0
 namespace ns_BGSDeferredPathHelper_BuildDeferredPath {
@@ -571,7 +572,6 @@ struct EntryDBTraits {
 
 }  // namespace BSResource
 
-class NiNode;
 
 namespace BSModelDB {
 struct DBTraits {
@@ -634,7 +634,6 @@ bool BSResource::EntryDBBase<
 
 // @f4 0x14000ebd0
 namespace ns_BSResource_Streamer_ReleaseRequestList_NiNode {
-class NiNode;
 class BSFixedString {
 public:
     const char* data;

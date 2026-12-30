@@ -9,6 +9,8 @@
 #include <windows.h>
 #include "shared/hclOperator.h"
 #include "fields/hclSkinOperator.h"
+#include "types/hclBufferUsageTracker.h"
+#include "types/hclVectorBuffer.h"
 
 // @f4 0x141e36a60
 // src: PC_PDB_2019 0x141e36a60 (declaration types; members are read and written at byte offsets)
@@ -66,11 +68,6 @@ struct hclBufferUsage {
     enum Component : int { POSITION, NORMAL, TANGENT, BITANGENT };
 };
 
-class hclBufferUsageTracker {
-public:
-    void flagVertexRead(unsigned int buffer, unsigned int vertex, hclBufferUsage::Component component);
-    void flagVertexWritten(unsigned int buffer, unsigned int vertex, hclBufferUsage::Component component);
-};
 
 
 class hclSkinOperator : public hclOperator {
@@ -1276,13 +1273,6 @@ public:
     }
 };
 
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    unsigned int m_numElements;
-    unsigned char m_stride;
-    unsigned int m_flags;
-};
 struct hclTriangleBuffer
 {
     const void* m_bufferStart;
@@ -1303,12 +1293,6 @@ class hclTransformSet : public hkReferencedObject
 {
 public:
     hkArray<hkMatrix4f> m_transforms, m_inverseTransposes;
-};
-class hclOperator : public hkReferencedObject
-{
-public:
-    const char* m_name;
-    unsigned int m_type;
 };
 class hclSkinOperator : public hclOperator
 {
@@ -1428,12 +1412,6 @@ struct hclDualQuaternion
 
 enum hclOperatorType : int;
 
-class hclOperator : public hkReferencedObject
-{
-public:
-    hkStringPtr uiUnknown10; // meaning unknown
-    hclOperatorType uiUnknown18; // meaning unknown
-};
 
 class hclTransformSet : public hkReferencedObject
 {

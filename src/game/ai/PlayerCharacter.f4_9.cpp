@@ -6,6 +6,8 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "AIProcess.h"
+#include "types/BSLight.h"
+#include "types/ActorMagicCaster.h"
 
 // @f4 0x140eb13e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -28,9 +30,6 @@ class NiLight : public NiAVObject
 {
 };
 
-class BSLight : public NiRefObject
-{
-};
 
 // src: PC_PDB_2019 (REFR_LIGHT: the reference's light, its renderer light and a fade; field names assumed)
 struct REFR_LIGHT
@@ -40,12 +39,6 @@ struct REFR_LIGHT
     float fWantDimmer;                    // 0x10
 };
 
-// src: PC_PDB_2019 (ActorMagicCaster)
-class ActorMagicCaster
-{
-public:
-    void AdjustLight(const NiPoint3& arAdjustPos);
-};
 
 
 void AIProcess_ForEachMuzzleFlash_lambda_e76a39da(AIProcess* apProcess, const NiPoint3** appOffset);   // AIProcess::ForEachMuzzleFlash (a lambda holding the offset)

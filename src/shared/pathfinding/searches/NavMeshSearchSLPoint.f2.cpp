@@ -2,6 +2,9 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <math.h>
+#include "types/BSNavmeshTriangle.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BSNavmeshInfo.h"
 
 // @f4 0x14078e040
 namespace ns_NavMeshSearchSLPoint_IsGoalNode {
@@ -49,12 +52,6 @@ public:
 struct BSNavmeshVertex {
   NiPoint3 location;
 };
-struct BSNavmeshTriangle {
-  unsigned short Vertices[3], Triangles[3];
-  float fHeight;
-  unsigned TriangleFlags;
-  unsigned char ucTraversalFlags;
-};
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -79,7 +76,6 @@ struct BSFastNavmeshTriHandle {
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
   NiPoint3 position;
 };
-struct BSFastNavmeshEdgeHandle;
 template <class Data, class Link> class AStarNode {
 public:
   float cost, heuristic;
@@ -94,7 +90,6 @@ public:
   float fRadius;
 };
 template <class T> class BSScrapArray;
-class BSNavmeshInfo;
 class NavMeshSearchSLPoint {
 public:
   virtual bool IsGoalNode(const Node *apNode);

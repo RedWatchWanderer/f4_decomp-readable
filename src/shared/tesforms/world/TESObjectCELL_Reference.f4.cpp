@@ -46,6 +46,18 @@
 #include "BSTSingletonSDM.h"
 #include "fields/TESObjectCELL.h"
 #include "fields/TESObjectREFR.h"
+#include "types/NiNode.h"
+#include "types/TESRegion.h"
+#include "shared/QueuedFile.h"
+#include "types/ExtraDataList.h"
+#include "types/INTERIOR_DATA.h"
+#include "types/TESObjectLAND.h"
+#include "types/NavMeshArray.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSLight.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSFogProperty.h"
+#include "types/NiCollisionObject.h"
 
 // @f4 0x1403e1000
 namespace ns_TESObjectCELL_QueueAttachChild {
@@ -823,15 +835,9 @@ public:
   }
 };
 
-class NiNode;
 class TESObjectLIGH : public TESForm {
 public:
     char lightData[0x180];
-    NiColor EmittanceColor;
-};
-class TESRegion : public TESForm {
-public:
-    char regionData[0x20];
     NiColor EmittanceColor;
 };
 class Sky {
@@ -959,7 +965,6 @@ public:
 
 
 
-class NiNode;
 
 // src: PC_PDB_2019 (TESBoundObject: its form type at 0x1a)
 class TESBoundObject
@@ -1345,7 +1350,6 @@ struct Unknown_Array {
 };
 
 // The data a loaded cell keeps.  src: PC_PDB_2019 LOADED_CELL_DATA
-class QueuedFile;
 struct LOADED_CELL_DATA {
     Unknown_HashMap EmittanceSourceRefMap;
     Unknown_HashMap EmittanceLightRefMap;
@@ -1366,10 +1370,6 @@ struct LOADED_CELL_DATA {
 };
 
 // A cell of the world.  src: PC_PDB_2019 TESObjectCELL
-class ExtraDataList;
-class INTERIOR_DATA;
-class TESObjectLAND;
-class NavMeshArray;
 class TESObjectCELL : public TESForm {
 public:
     void RemoveActivatingRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
@@ -1785,7 +1785,6 @@ void TESObjectCELL::AttachMultiBoundNodes() {
 namespace ns_TESObjectCELL_AddReferenceSimple {
 class ExtraDataList;
 class TESObjectCELL;
-class TESObjectREFR;
 void TESObjectCELL_AddReferenceSimple(uint8_t *self,uint8_t *a1);
 class ExtraDataList {
 public:
@@ -1799,10 +1798,6 @@ public:
 private:
     void CellRefLockEnter();
     void CellRefLockLeave();
-};
-class TESObjectREFR {
-public:
-    void AddLight();
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -1887,10 +1882,7 @@ namespace ns_TESObjectCELL_GetFirstRefr_TESObject {
 class TESObject;
 class TESObjectCELL;
 class TESObjectLAND;
-class NavMeshArray;
-class ExtraDataList;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 struct Event;
 }
@@ -1979,7 +1971,6 @@ private:
 };
 
 // src: PC_PDB_2019 cell bases, fields and lock methods
-class INTERIOR_DATA;
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
     TESObjectREFR* GetFirstRefr(TESObject* apObject, bool abSkipDeleted);
@@ -2029,11 +2020,8 @@ TESObjectREFR* TESObjectCELL::GetFirstRefr(TESObject* apObject, bool abSkipDelet
 // @f4 0x1403e35c0
 namespace ns_TESObjectCELL_PerformCellNodeAttach {
 class Actor;
-class BSLight;
-class BSMultiBoundNode;
 class BSShadowDirectionalLight;
 class BSFaceGenNiNode;
-class BSFogProperty;
 class NiAVObject;
 class NiCamera;
 class NiCollisionObject;
@@ -2173,7 +2161,6 @@ public:
 };
 
 class NiLight : public NiAVObject {};
-class BSLight : public NiRefObject {};
 
 struct REFR_LIGHT {
     NiPointer<NiLight> spLight;
@@ -3158,12 +3145,6 @@ class QueuedCellAttachManager;
 // attach manager; the shared map does not name it
 extern QueuedCellAttachManager* BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager;
 
-// src: PDB 1.10.155 (the traits, the static-buffer policy's Destroy, the singleton base with its policy as its private
-// base, QInstancePtr and KillSDM, the singleton with KillSDM)
-template <class T, class Op>
-struct BSTSDMTraits
-{
-};
 
 template <class T>
 struct BSTSingletonSDMOpStaticBuffer
@@ -3318,7 +3299,6 @@ namespace ns_QueuedNodeAttaches_PerformAttaches {
 class NiAVObject;
 class NiNode;
 class NiTimeController;
-class NiCollisionObject;
 class NiExtraDataContainer;
 template <class T> class NiTNewInterface;
 
@@ -3410,7 +3390,6 @@ public:
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 namespace BGSInventoryListEvent { struct Event; }
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 
 // The shared header omits this virtual table.
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder, public IKeywordFormBase, public ActorValueOwner, public BSTEventSource<ActorValueEvents::ActorValueChangedEvent>

@@ -5,16 +5,13 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
+#include "types/BSPathingSearchAreaRestrictions.h"
+#include "types/BSPathingAvoidNode.h"
 
 // @f4 0x142562240
 namespace ns_BSPathingRestrictions_Write {
-struct BSFixedString;
 
-// src: PDB 1.10.155
-struct BSPathingSearchAreaRestrictions {
-    NiPoint3 Center;
-    float fRadius;
-};
 
 // src: PDB 1.10.155
 struct BSPathingAvoidNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -30,7 +27,6 @@ struct BSPathingStreamWrite {
     virtual bool DoWrite_5(uint32_t value) = 0;
 };
 
-struct BSPathingAvoidNode;
 
 // src: PDB 1.10.155
 struct BSPathingRestrictions {

@@ -24,6 +24,20 @@
 #include "shared/ResourceSlot.h"
 #include "SEX.h"
 #include "shared/IFormFactory.h"
+#include "types/TESFullName.h"
+#include "types/TESRaceForm.h"
+#include "types/TESEnchantableForm.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSPickupPutdownSounds.h"
+#include "types/TESBipedModelForm.h"
+#include "types/BGSEquipType.h"
+#include "types/BGSBipedObjectForm.h"
+#include "types/BGSBlockBashData.h"
+#include "types/BGSKeywordForm.h"
+#include "types/TESDescription.h"
+#include "types/BGSInstanceNamingRulesForm.h"
+#include "types/TESObjectARMA.h"
+#include "types/BGSMaterialSwap.h"
 
 // @f4 0x140330b60
 namespace ns_TESObjectARMO_lambda_3917b636_operator_call {
@@ -146,80 +160,17 @@ public:
     uint64_t unk50, unk58, unk60;
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint64_t strFullName_StringData_pData;
-};
 
-class TESRaceForm : public BaseFormComponent
-{
-public:
-    uint64_t pFormRace;
-};
 
-class TESEnchantableForm : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10;
-};
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    uint64_t pData;
-};
 
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10;
-};
 
-class TESBipedModelForm : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40;
-    uint64_t unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80;
-    uint64_t unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8, unkC0;
-    uint64_t unkC8, unkD0, unkD8, unkE0, unkE8, unkF0, unkF8, unk100;
-};
 
-class BGSEquipType : public BaseFormComponent
-{
-public:
-    uint64_t pEquipSlot;
-};
 
-class BGSBipedObjectForm : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
 
-class BGSBlockBashData : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10;
-};
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    uint64_t unk10, unk18;
-};
 
-class TESDescription : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10;
-};
 
-class BGSInstanceNamingRulesForm : public BaseFormComponent
-{
-public:
-    uint64_t pInstanceNamingRules;
-};
 
 // The first part of the class: up to the components this function returns.
 class TESObjectARMO :
@@ -1576,11 +1527,6 @@ public:
     uint64_t SoundTagComponent;                         // 60
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint64_t strFullName_StringData_pData;  // 08
-};
 
 class TESRaceForm : public BaseFormComponent
 {
@@ -1590,12 +1536,6 @@ public:
     uint64_t pFormRace;  // 08
 };
 
-class TESEnchantableForm : public BaseFormComponent
-{
-public:
-    uint64_t pFormEnchanting;  // 08
-    uint64_t unk10;  // 10
-};
 
 class BGSDestructibleObjectForm : public BaseFormComponent
 {
@@ -1772,9 +1712,6 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 void TESForm_InitItem(TESForm* form);
 void TESForm_SetInitialized(TESForm* form, bool value);
 
-// src: RTTI (TESObjectARMA)
-class TESObjectARMA : public TESForm {
-};
 
 // One armor addon of an armor.
 struct Unknown_Addon {
@@ -2092,15 +2029,7 @@ void TESObjectARMO_AddToBiped(Owner* owner, void* context, void* extra, uint32_t
 namespace ns_TESObjectARMO_BuildDefaultModelList {
 
 class EnchantmentItem;
-class BGSMaterialSwap;
-class BGSBlockBashData;
-class BGSKeywordForm;
 
-class TESObjectARMA
-{
-public:
-    const char* GetBipedModel(SEX aeSex);
-};
 
 class TESObjectARMO : public TESForm
 {

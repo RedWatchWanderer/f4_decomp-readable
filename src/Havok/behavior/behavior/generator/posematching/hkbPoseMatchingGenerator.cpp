@@ -10,6 +10,8 @@
 #include "shared/AllocatorVtable.h"
 #include "shared/hkArr.h"
 #include "fields/hkbPoseMatchingGenerator.h"
+#include "types/hkbPhysicsInterface.h"
+#include "types/hkbRagdollInterface.h"
 
 // @f4 0x1419bc110
 namespace ns_hkMath_quadReciprocal_hkbPoseMatchingGenerator {
@@ -615,7 +617,6 @@ hkArr* target(hkArr* self, uint32_t flags) {
 // @f4 0x1419bd780
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_hkbRagdollInterface_getPoseModelSpace {
 // The SDK's constant tables have no names in the symbol map; bind them to their address placeholders.
 #define g_vectorfConstants g_vectorfConstants_2
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
@@ -623,25 +624,7 @@ namespace ns_hkbRagdollInterface_getPoseModelSpace {
 namespace hkMath { extern "C" __declspec(align(16)) const int hkMath_hkSse_floatTwo[4]; }
 
 class hkaSkeleton;
-class hkbPhysicsInterface;
 
-// src: Havok (class name)
-class hkbRagdollInterface : public hkReferencedObject
-{
-public:
-    virtual bool isInWorld() const;                                                 // 20
-    virtual hkbRagdollInterface* clone() const;                                     // 28
-    virtual void scaleBy(float scale);                                              // 30
-    virtual hkReferencedObject* getRigidBodyOfBone(int boneIndex) const;            // 38
-    virtual hkReferencedObject* getConstraintOfBone(int boneIndex) const;           // 40
-    virtual void updateConstraints();                                               // 48
-    virtual const hkaSkeleton* getSkeleton() const = 0;                             // 50
-    virtual void setSkeleton(hkaSkeleton* skeleton);                                // 58
-    virtual void getPoseWorldSpace(hkQsTransformf* poseWorldSpaceOut) const = 0;    // 60
-
-    hkInt16 getNumBones() const;
-    void getPoseModelSpace(hkQsTransformf* poseModelSpaceOut, const hkQsTransformf& worldFromModel) const;
-};
 
 // src: Havok (class name)
 class hkaSkeleton : public hkReferencedObject
@@ -672,6 +655,5 @@ void hkbRagdollInterface::getPoseModelSpace(hkQsTransformf* poseModelSpaceOut, c
         poseModelSpaceOut[i].setMul(modelFromWorld, poseModelSpaceOut[i]);
     }
 }
-}   // namespace ns_hkbRagdollInterface_getPoseModelSpace
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")

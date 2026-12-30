@@ -10,20 +10,23 @@
 #include "BSTArray.h"
 #include "NiTransform.h"
 #include "shared/NiTObjectArray.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
+#include "types/BSGeometry.h"
+#include "types/BSFadeNode.h"
+#include "types/NiParticles.h"
+#include "types/NiRTTI.h"
+#include "types/TextureUpdateStage.h"
 
 // @f4 0x140d6a120
 namespace ns_ResetToggle {
 class NiAVObject;
 class NiNode;
 class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
 
 
 class NiRTTI;
-class BSGeometry;
 class NiSwitchNode;
-class BSFadeNode;
 
 // Slot names follow which classes override them in the vtables
 // (NiNode: IsNode, NiSwitchNode: IsSwitchNode, BSFadeNode: IsFadeNode at 0x30).
@@ -189,8 +192,6 @@ class NiAVObject;
 class NiNode;
 class BSGeometry;
 class BSFadeNode;
-class NiParticles;
-class NiRTTI;
 struct NiBound {
   NiPoint3 center;
   float radius;
@@ -399,8 +400,6 @@ class NiAVObject;
 class NiNode;
 class BSGeometry;
 class BSFadeNode;
-class NiParticles;
-class NiRTTI;
 struct NiBound {
   NiPoint3 center;
   float radius;
@@ -480,13 +479,6 @@ extern PlayerCharacter *pPlayer_2;
 extern NiRTTI BSPortalSharedNode_ms_RTTI, BSMultiBoundRoom_ms_RTTI;
 extern bool TextureUpdateStage_bRoundToggleS, TextureUpdateStage_bNoUpgradeS;
 extern unsigned GetDesiredDegradeLevel(const NiPoint3 &, float);
-class TextureUpdateStage {
-public:
-  virtual ~TextureUpdateStage();
-  virtual BSVisitControl Run() = 0;
-protected:
-  static bool CheckStop(unsigned);
-};
 class ProcessObjects : public TextureUpdateStage,
                        public BSShaderProperty::ForEachVisitor {
 protected:
@@ -579,15 +571,12 @@ namespace ns_ProcessObjectsLocal_UpdateRec {
 class NiAVObject;
 class NiNode;
 class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
 
 struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 
 class NiRTTI;
 class BSGeometry;
 class NiSwitchNode;
-class BSFadeNode;
 
 // Slot names follow which classes override them in the vtables
 // (NiNode: IsNode, NiSwitchNode: IsSwitchNode, BSFadeNode: IsFadeNode at 0x30).

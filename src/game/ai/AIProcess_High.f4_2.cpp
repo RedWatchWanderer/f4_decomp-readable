@@ -11,6 +11,12 @@
 #include "shared/HandleManager.h"
 #include "shared/BSPathingStreamRead.h"
 #include "Actor.h"
+#include "types/BGSLoadedReferenceCollection.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/BSPathingStreamWrite.h"
+#include "types/BGSAttackData.h"
+#include "types/ActorKnowledge.h"
 
 // @f4 0x140e3b8f0
 namespace ns_AIProcess_CallforHelpQueued {
@@ -124,11 +130,6 @@ public:
                                                        EnumReferenceCallback callback, int64_t data);
 };
 
-class BGSLoadedReferenceCollection {
-public:
-    void EnumTeleportDoorsCloseToPoint(const NiPoint3& center, float radius, const NiPoint3& origin,
-                                      float originRadius, EnumReferenceCallback callback, int64_t data) const;
-};
 
 namespace AIProcessPriv {
 bool FindDoorsToSendYellAlarm(TESObjectREFR* reference, int64_t data);
@@ -201,10 +202,7 @@ class BSPathingLocation;
 class TESObjectREFR;
 class TESWorldSpace;
 class PackageTarget;
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingAvoidNodeArray;
-class BSPathingStreamWrite;
 class Pathing;
 class ObjectstoAcquire;
 struct KeySource;
@@ -888,7 +886,6 @@ extern float AITimer_fTimer;
 class TESShout;
 class IAIWorldLocation;
 class BSNavmesh;
-class BGSAttackData;
 class BGSSoundOutput;
 class NiNode;
 class TESTopicInfo;
@@ -899,7 +896,6 @@ class NiBillboardNode;
 class DetectionEvent;
 class PathingRequest;
 class Crime;
-class ActorKnowledge;
 struct QueuedDialogueType;
 struct AvoidAreaStruct;
 

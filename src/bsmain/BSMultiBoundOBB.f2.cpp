@@ -9,6 +9,7 @@
 #include "NiPoint3A.h"
 #include "NiMatrix3.h"
 #include "NiObject.h"
+#include "types/BSMultiBoundShape.h"
 
 // @f4 0x141cacf10
 namespace ns_BSMultiBoundOBB_CheckBound_NiBound {
@@ -315,11 +316,6 @@ public:
 
 };
 
-class BSMultiBoundShape : public NiObject
-{
-public:
-    uint32_t kCullResult;    // BSMultiBoundShape::BSMBCullResult
-};
 
 class BSMultiBoundAABB : public BSMultiBoundShape
 {

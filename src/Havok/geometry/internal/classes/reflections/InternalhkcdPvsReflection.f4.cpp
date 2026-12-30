@@ -1,6 +1,7 @@
 // Functions of Havok/geometry/internal/classes/reflections/InternalhkcdPvsReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141def170
 namespace ns_hkcdStaticPvs_dtor {
@@ -18,10 +19,6 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-// src: Havok (class name)
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
 
 // src: Havok (class name)

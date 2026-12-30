@@ -6,10 +6,12 @@
 #include "TESObjectREFR.h"
 #include "shared/BSISoundCategory.h"
 #include "TESForm.h"
+#include "shared/TESCondition.h"
+#include "types/BGSAudioEffectChain.h"
+#include "types/BGSSoundOutput.h"
 
 // @f4 0x1404c2080
 namespace ns_BGSStandardSoundDef_DoResolve {
-class TESCondition;
 
 extern TESObjectREFR* pPlayer_2;
 
@@ -132,22 +134,8 @@ public:
     };
 };
 
-class TESCondition
-{
-public:
-    bool IsTrue(TESObjectREFR* apActionRef, TESObjectREFR* apTargetRef) const;
-};
 
 
-class BGSAudioEffectChain;
-struct BGSSoundOutput : TESForm, BSISoundOutputModel
-{
-    void* pAttenuation;
-    void* pSpeakerOutputArrays;
-    BGSAudioEffectChain* pEffectChain;
-    unsigned int uiFlags;
-    unsigned int eMode;
-};
 
 struct BGSSoundCategory
 {

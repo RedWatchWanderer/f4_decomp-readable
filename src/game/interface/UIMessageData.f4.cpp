@@ -17,6 +17,10 @@
 #include "shared/HandleManager.h"
 #include "TESForm.h"
 #include "shared/DynamicMemoryManagementPol.h"
+#include "types/UI.h"
+#include "types/UIMessage.h"
+#include "types/IUIMessageData.h"
+#include "types/BGSSoundDescriptorForm.h"
 
 // @f4 0x1412b9410
 namespace ns_SendUIMessage_ShowFaderMenu {
@@ -213,11 +217,6 @@ public:
     void AddMessage(const BSFixedString&, UI_MESSAGE_TYPE, std::unique_ptr<T>&);
 };
 
-class UI
-{
-public:
-    bool QItemMenuOpen() const;
-};
 
 namespace InterfaceStrings { const BSFixedString& QTopMenu(); }
 
@@ -549,7 +548,6 @@ extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern const void* DialogueMenuUtils_DialogueMessageData_vftable[];
 
 struct BSFixedString;
-struct UIMessage;
 
 namespace DialogueMenuUtils {
 struct DialogueMessageData;
@@ -580,17 +578,7 @@ struct BSString {
     BSString() : pData(nullptr), m_size(0), m_bufLen(0) {}
 };
 
-// src: PDB 1.10.155
-struct UIMessage {
-    UIMessage() {}
-    virtual ~UIMessage();
-    uint64_t pad_08;
-    uint64_t pad_10;
-};
 
-// src: PDB 1.10.155
-struct IUIMessageData : UIMessage {
-};
 
 namespace DialogueMenuUtils {
 // src: PDB 1.10.155
@@ -660,7 +648,6 @@ extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern const void* DialogueMenuUtils_DialogueMessageData_vftable[];
 
 struct BSFixedString;
-struct UIMessage;
 
 namespace DialogueMenuUtils {
 struct DialogueMessageData;
@@ -691,17 +678,7 @@ struct BSString {
     BSString() : pData(nullptr), m_size(0), m_bufLen(0) {}
 };
 
-// src: PDB 1.10.155
-struct UIMessage {
-    UIMessage() {}
-    virtual ~UIMessage();
-    uint64_t pad_08;
-    uint64_t pad_10;
-};
 
-// src: PDB 1.10.155
-struct IUIMessageData : UIMessage {
-};
 
 namespace DialogueMenuUtils {
 // src: PDB 1.10.155
@@ -1072,7 +1049,6 @@ public:
 };
 
 // The Vault-Boy animation the HUD plays.  src: PC_PDB_2019
-class BGSSoundDescriptorForm;
 struct HUDPerkVaultBoyData {
     HUDPerkVaultBoyData() : pSoundForm(0), VATSCritAppliedAnim(false), VATSCritFilledAnim(false), DialogueSpeechChallengeAnim(false) {}
 

@@ -13,6 +13,9 @@
 #include <stdint.h>
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/BSInputEnableLayer.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x141b20890
 namespace ns_BSInputEnableManager_RegisterForUserEventEnabled {
@@ -221,12 +224,6 @@ public:
     bool UseStreamBuffer;
 };
 
-class BSInputEnableLayer
-{
-public:
-    uint32_t uiLayerID;
-    uint32_t uiRefCount;
-};
 
 template <class T>
 class BSTSmartPointer
@@ -463,11 +460,6 @@ public:
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
 };
 
-class BSInputEnableLayer {
-public:
-    uint32_t uiLayerID;
-    uint32_t uiRefCount;
-};
 
 struct Unk40 {
     void* unk00;
@@ -592,13 +584,7 @@ public:
 
 // Holds a lock for the lifetime of the object.
 
-class ScrapHeap;
 
-struct BSTObjectArenaScrapAlloc {
-    void Deallocate(void* apPage) const;
-
-    ScrapHeap* pHeap;
-};
 
 // A paged arena of objects, filled at the back and emptied at the front.
 template <class T, class Allocator, uint32_t N>
@@ -1016,11 +1002,6 @@ template BSContainer::ForEachResult BSTArray<BSInputEnableLayerPtr, BSTArrayHeap
 
 // @f4 0x141b23440
 namespace ns_BSInputEnableManager_NotifyLayerChanged_lambda_614d467d {
-class BSInputEnableLayer {
-public:
-    unsigned int uiLayerID;
-    unsigned int uiRefCount;
-};
 
 void BSTSmartPointerIntrusiveRefCount_BSInputEnableLayer_Release(BSInputEnableLayer* apLayer);
 

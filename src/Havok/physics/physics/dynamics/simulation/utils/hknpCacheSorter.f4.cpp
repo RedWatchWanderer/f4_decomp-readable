@@ -4,6 +4,8 @@
 #include "havok_base.h"
 #include "shared/hknpThreadSafetyCheck.h"
 #include "hknpCollisionTypes.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
+#include "types/hknpBodyIdPair.h"
 
 // @f4 0x1418ed0e0
 namespace ns_hknpCollisionCacheSorter_sortCaches {
@@ -50,7 +52,6 @@ public:
     int m_initialCapacity;
 };
 
-class hkThreadLocalBlockStreamAllocator;
 
 class hkBlockStreamBase
 {
@@ -514,7 +515,6 @@ public:
 class hknpSimulationThreadContext;
 class hknpDeactivatedIsland;
 class hknpCollisionCacheStream;
-class hkThreadLocalBlockStreamAllocator;
 namespace hkBlockStreamBase {
 class Writer;
 class Stream {
@@ -616,9 +616,6 @@ public:
 struct hknpCollisionCache {
   int m_bodyA, m_bodyB;
   unsigned char m_type, m_sizeDiv16;
-};
-struct hknpBodyIdPair {
-  int m_a, m_b;
 };
 class hknpDeactivatedIsland {
 public:

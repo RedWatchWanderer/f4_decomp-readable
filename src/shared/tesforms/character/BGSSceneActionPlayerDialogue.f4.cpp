@@ -17,6 +17,12 @@
 #include "BSFixedString.h"
 #include "NiAVObject.h"
 #include "shared/BGSSceneAction.h"
+#include "types/BGSScene.h"
+#include "types/DialogueItem.h"
+#include "types/BGSSoundOutput.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSScenePhase.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x1402c4550
 namespace ns_BGSSceneActionPlayerDialogue_SendHasSpeechChallenge {
@@ -41,7 +47,6 @@ public:
 
 
 
-class BGSScene;
 
 
 // src: PC_PDB_2019 (CHARISMA_CHALLENGE_DIFFICULTY)
@@ -253,7 +258,6 @@ public:
   char data[0x3a];
   bool bUseEmotion;
 };
-class DialogueItem;
 class MenuTopicManager {
 public:
   char data[0x14];
@@ -358,7 +362,6 @@ void BGSSceneActionPlayerDialogue::EndAction(BGSScene *apParentScene) {
 #pragma push_macro("VPAD10")
 namespace ns_BGSSceneActionPlayerDialogue_UpdateAction {
 class BGSScene;
-class BGSSoundOutput;
 class ExtraSayToTopicInfo;
 class ModelLoader;
 class PlayerCamera;
@@ -1027,8 +1030,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-class BGSLoadFormBuffer;
-class BGSScenePhase;
 
 // A NiPointer that takes its object from a handle.  src: PC_PDB_2019 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR,HandleManager> >
 template <class Interface>
@@ -1079,8 +1080,6 @@ public:
 
 
 class TESTopic;
-class BGSKeyword;
-class BGSSoundOutput;
 
 // The shared part of the scene actions that run a conversation.  src: PC_PDB_2019 BGSSceneActionConversationBase
 class BGSSceneActionConversationBase : public BGSSceneAction {

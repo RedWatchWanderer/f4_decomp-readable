@@ -46,6 +46,24 @@
 #include "shared/BGSSaveGameBuffer.h"
 #include "shared/BGSObjectInstance.h"
 #include "shared/BGSObjectInstanceT.h"
+#include "types/CombatGroup.h"
+#include "types/CombatBlackboard.h"
+#include "types/CombatBehaviorController.h"
+#include "types/TESCombatStyle.h"
+#include "types/TESPackage.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatObjectBase.h"
+#include "types/CombatEventSource.h"
+#include "types/BGSWorldLocation.h"
+#include "types/ExtraDataList.h"
+#include "types/CombatDelegateBase.h"
+#include "types/CombatDialogueManager.h"
+#include "types/BGSObjectInstanceExtra.h"
+#include "types/BGSLocation.h"
+#include "types/CombatManager.h"
+#include "types/CombatBehaviorTreeManager.h"
+#include "types/BGSLoadFormBuffer.h"
 
 // @f4 0x14089cc70
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -364,7 +382,6 @@ CombatController::~CombatController() {
 namespace ns_CombatController_Update {
 class Actor;
 class CombatGroup;
-class CombatBlackboard;
 class TESCombatStyle;
 class CombatAimController;
 class CombatArea;
@@ -556,10 +573,6 @@ public:
     void Update();
 };
 
-class CombatBehaviorController {
-public:
-    void Update();
-};
 
 // src: PC_PDB_2019 COMBAT_STANCE
 enum COMBAT_STANCE {
@@ -660,11 +673,6 @@ void CombatController::Update()
 
 // @f4 0x14089d540
 namespace ns_CombatController_UpdateLow {
-class ExtraDataList
-{
-public:
-    void AddBadPositionExtra();
-};
 
 
 class Actor
@@ -794,11 +802,6 @@ public:
     void UpdateLow();
 };
 
-class CombatBehaviorController
-{
-public:
-    void Update();
-};
 
 class CombatController
 {
@@ -1364,12 +1367,6 @@ class Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 
-// A group of actors in combat.  src: PC_PDB_2019 CombatGroup
-class CombatGroup {
-public:
-    // src: f4decomp_symbols.json (CombatGroup::NotifyMemberAttacked)
-    void NotifyMemberAttacked(Actor* apMember, Actor* apAttacker);
-};
 
 // The combat state of an actor.  src: PC_PDB_2019 CombatState
 class CombatState {
@@ -1377,9 +1374,6 @@ public:
     // src: f4decomp_symbols.json (CombatState::DamagedByAttacker)
     void DamagedByAttacker(Actor*, float afDamage);
 };
-class CombatBlackboard;
-class CombatBehaviorController;
-class TESCombatStyle;
 class CombatAimController;
 class CombatArea;
 class CombatTargetSelector;
@@ -1593,7 +1587,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 {
 };
 
-class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
 
 class CombatEventSource
@@ -1760,8 +1753,6 @@ struct ActorRef {
 };
 class Actor;
 class CombatController;
-class CombatDialogueManager;
-class CombatGroup;
 extern void CombatInventory_Init(CombatInventory *self);
 extern void CombatState_DoInitialUpdate(CombatState *self);
 extern void Actor_StopMoving(Actor *self, float afDecelerationMult);
@@ -1815,15 +1806,6 @@ public:
   }
 };
 class TESFileArray;
-class TESForm {
-public:
-  virtual ~TESForm();
-  TESFileArray* sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  char formState[8];
-  bool HasFlag(unsigned bit) const { return (flags >> bit) & 1; }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
 template <class T> class NiPointer {
@@ -2037,7 +2019,6 @@ struct ActorRef {
 };
 
 class CombatController;
-class CombatDialogueManager;
 class CombatGroup {
 public:
   char data[0x98];
@@ -2726,8 +2707,6 @@ class TESFile;
 class TESObjectCELL;
 class LOADED_REF_DATA;
 class BaseExtraList;
-class BGSObjectInstanceExtra;
-class BGSLocation;
 class ActionInput;
 class bhkWorld;
 class NiNode;
@@ -3049,8 +3028,6 @@ public:
     T* m_pObject;
     operator T*() const { return m_pObject; }
 };
-class CombatBlackboard;
-class CombatBehaviorController;
 extern void CombatObjectT_Save_CombatObject(BGSSaveGameBuffer*, CombatObject*);
 extern void CombatState_SaveGame(const CombatState*, BGSSaveFormBuffer*);
 extern void CombatInventory_SaveGame(const CombatInventory*, BGSSaveFormBuffer*);
@@ -3255,12 +3232,6 @@ void CombatController::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const {
 // @f4 0x14089f5c0
 namespace ns_CombatController_LoadGame {
 class Actor;
-class CombatManager;
-class CombatGroup;
-class CombatBlackboard;
-class CombatBehaviorController;
-class CombatBehaviorTreeManager;
-class TESCombatStyle;
 class BGSLoadFormBuffer;
 class CombatController;
 enum COMBAT_STANCE { COMBAT_STANCE_NONE };
@@ -3287,12 +3258,6 @@ public:
   Actor *GetActor();
 };
 
-class BGSLoadGameBuffer {
-public:
-  char pad0[0x28];
-  void LoadDataEndian(void *apData, unsigned auiSize, unsigned auiElementSize);
-  unsigned LoadVariableSizedValue();
-};
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 public:
   BGSLoadFormData formData;
@@ -3469,10 +3434,6 @@ struct TreeTable {
   }
 };
 
-class CombatEventSource {
-public:
-  char pad[0x40];
-};
 
 
 class CombatController : public CombatEventSource {
@@ -3709,7 +3670,6 @@ struct ActorRef {
 class CombatController;
 class CombatGroup;
 class CombatManager;
-class BGSLoadFormBuffer;
 extern bool CombatManager_AddMemberToGroup(CombatManager *self, Actor &arActor, CombatGroup *apGroup);
 extern CombatGroup *CombatManager_CreateCombatGroup(CombatManager *self);
 extern bool CombatGroup_AddMember(CombatGroup *self, Actor *apActor);
@@ -3744,14 +3704,6 @@ void CombatController::InitLoadGame(BGSLoadFormBuffer *) {
 
 // @f4 0x1408a0000
 namespace ns_CombatController_SetInactive {
-// src: PC_PDB_2019 Actor
-class Actor : public TESObjectREFR {
-public:
-    // src: f4decomp_symbols.json (Actor::CombatStateActiveChange)
-    void CombatStateActiveChange(bool abActive);
-    // src: f4decomp_symbols.json (Actor::GetFullStance)
-    ActorStance GetFullStance() const;
-};
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
@@ -3930,16 +3882,7 @@ class Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 
-// A group of actors in combat.  src: PC_PDB_2019 CombatGroup
-class CombatGroup {
-public:
-    // src: f4decomp_symbols.json (CombatGroup::NotifyMemberAttacked)
-    void NotifyMemberAttacked(Actor* apMember, Actor* apAttacker);
-};
 
-class CombatBlackboard;
-class CombatBehaviorController;
-class TESCombatStyle;
 class CombatAimController;
 class CombatArea;
 class CombatTargetSelector;
@@ -4010,14 +3953,6 @@ void CombatController::SetInactive(bool abValue)
 
 // @f4 0x1408a0420
 namespace ns_CombatController_CheckAim {
-// src: PC_PDB_2019 Actor
-class Actor : public TESObjectREFR {
-public:
-    // src: f4decomp_symbols.json (Actor::CombatStateActiveChange)
-    void CombatStateActiveChange(bool abActive);
-    // src: f4decomp_symbols.json (Actor::GetFullStance)
-    ActorStance GetFullStance() const;
-};
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
@@ -4196,16 +4131,7 @@ class Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 
-// A group of actors in combat.  src: PC_PDB_2019 CombatGroup
-class CombatGroup {
-public:
-    // src: f4decomp_symbols.json (CombatGroup::NotifyMemberAttacked)
-    void NotifyMemberAttacked(Actor* apMember, Actor* apAttacker);
-};
 
-class CombatBlackboard;
-class CombatBehaviorController;
-class TESCombatStyle;
 class CombatAimController;
 class CombatArea;
 class CombatTargetSelector;
@@ -4477,12 +4403,6 @@ public:
 	uint32_t QHandleEntryIndex() const { return m_uiRefCount >> 11; }
 };
 
-class TESForm
-{
-public:
-	virtual ~TESForm();
-	uint8_t pad08[0x18];
-};
 
 class TESObjectREFR : public TESForm
 {
@@ -4678,10 +4598,7 @@ namespace ns_CombatController_StartHoldPosition {
 // Starts holding position for a package: builds the three hold areas and, if any of them is set, adds a new
 // CombatAreaHoldPosition to the controller's areas.
 
-class TESPackage;
 class CombatController;
-class CombatObjectSaveLoadManager;
-class BGSLoadGameBuffer;
 
 // The engine heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -4725,9 +4642,6 @@ public:
     }
 };
 
-// src: RTTI
-class CombatObjectBase : public NiRefObject {
-};
 
 // src: RTTI
 template <class T, class SaveLoadManager, class SaveBuffer, class LoadBuffer>
@@ -4902,41 +4816,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (the smart pointer: its constructors, the destructor and the conversions)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& arOther)
-    {
-        if (m_pObject != arOther.m_pObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(arOther.m_pObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-protected:
-    T* Acquire(T* apObject) { if (apObject) apObject->IncRefCount(); return apObject; }
-    void Release(T* apObject) { if (apObject) apObject->DecRefCount(); }
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the handle object base: the reference count and QHandleEntryIndex)
 class BSHandleRefObject : public NiRefObject
@@ -5121,18 +5000,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (the event source: its lock and counters)
-class CombatEventSource
-{
-public:
-    uint8_t unknown000[0x30];
-    BSSpinLock Lock;
-    unsigned int uiRegisteredEvents;
-    unsigned int uiModifiedCount;
-
-protected:
-    template <class TEvent> bool NotifyInternal(const TEvent& arEvent);
-};
 
 
 // src: PDB 1.10.155 (the projectile fired event: its members)
@@ -5254,7 +5121,6 @@ public:
 
 
 
-class Actor;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
 template <class T, class Manager>
@@ -5264,31 +5130,8 @@ public:
     __declspec(noalias) static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer) throw();
 };
 
-// src: PC_PDB_2019 (BGSWorldLocation: a position in a worldspace or cell)
-class BGSWorldLocation
-{
-public:
-    void* pSpace;       // 0x00: the worldspace or cell
-    float fX;           // 0x08
-    float fY;           // 0x0c
-    float fZ;           // 0x10
-};
 
-// src: PC_PDB_2019 (TESObjectREFR: its BSHandleRefObject at 0x20)
-class TESObjectREFR
-{
-public:
-    BGSWorldLocation GetWorldLocation() const throw();
-    void DecRefCount() { kHandleRefObject.DecRefCount(); }
 
-    char cFormData[0x20];
-    BSHandleRefObject kHandleRefObject;   // 0x20
-};
-
-// src: PC_PDB_2019 (Actor)
-class Actor : public TESObjectREFR
-{
-};
 
 
 extern const BSPointerHandle<Actor> BSUntypedPointerHandle_21_5_hNull;   // the invalid actor handle
@@ -5440,14 +5283,6 @@ public:
   }
 };
 class TESFileArray;
-class TESForm {
-public:
-  virtual ~TESForm();
-  TESFileArray* sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  char formState[8];
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {
 public:

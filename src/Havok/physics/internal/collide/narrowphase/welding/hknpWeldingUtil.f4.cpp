@@ -10,10 +10,7 @@ namespace ns_hknpWeldingUtil_neighborWeld {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 // src: PC_PDB_2019 (layouts of the types below)
-struct hknpShape;
 struct hknpShapeCollector;
-struct hknpMotion;
-struct hknpMaterial;
 
 
 namespace hkcdGsk

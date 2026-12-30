@@ -46,6 +46,38 @@
 #include "shared/BSPathingActorAttributes.h"
 #include "shared/CombatObjectBase.h"
 #include "fields/CombatBehaviorThread.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatBehaviorContextGrenade.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/ConditionalChildSelector.h"
+#include "types/CombatController.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "shared/TableEntry.h"
+#include "types/CombatDelegateBase.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/CombatBehaviorContextChargingMovement.h"
+#include "types/CombatBehaviorContextCloseMovement.h"
+#include "types/BSFastNavmeshTriLocation.h"
+#include "types/CombatNavmeshSearchNode.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/CombatPathingRequest.h"
+#include "types/BSNavmesh.h"
+#include "types/CombatPathingGoalPolicyLocation.h"
+#include "types/CombatPathingGoalPolicyStandard.h"
+#include "types/CombatPathingGoalPolicyFindTargetLocation.h"
+#include "types/CombatPathingSearchPolicyCharge.h"
+#include "types/IMovementParameters.h"
+#include "types/BSPathingStart.h"
+#include "types/BSPathingGoal.h"
+#include "types/BSPathingSearchAreaRestrictions.h"
+#include "types/BSPathingRestrictions.h"
+#include "types/MeanderSettingsData.h"
+#include "types/BSPathingSolution.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x14086ead0
 namespace ns_BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyCharge {
@@ -247,7 +279,6 @@ void CombatBehaviorChildSelector_RandomChanceChildSelector_Enter(uint8_t* self)
 
 // @f4 0x14086ec80
 namespace ns_CombatBehaviorDynamicSelector_ConditionalChildSelector_Enter {
-class CombatBehaviorTreeNode;
 
 class CombatBehaviorThread
 {
@@ -477,10 +508,6 @@ struct ContextBaseB
     uint64_t unk00;
 };
 
-struct CombatBehaviorContextGrenade : ContextBaseA, ContextBaseB
-{
-    float Test() const;
-};
 
 typedef float (CombatBehaviorContextGrenade::*MemberFunc)() const;
 
@@ -583,10 +610,6 @@ struct ContextBaseB
     uint64_t unk00;
 };
 
-struct CombatBehaviorContextGrenade : ContextBaseA, ContextBaseB
-{
-    float Test() const;
-};
 
 typedef float (CombatBehaviorContextGrenade::*MemberFunc)() const;
 
@@ -696,18 +719,7 @@ void CombatBehaviorTreeCreateContextNodeCombatBehaviorContextChargingMovement::E
 namespace ns_CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorDynamicSelector {
 
 
-// src: PDB 1.10.155 (only the members this function touches; StackFrameArray and the tail are padding here)
-struct CombatBehaviorThread
-{
-	CombatBehaviorStack Stack;
-	unsigned __int8 gap0010[0x110]; // BSTSmallArray<BSTTuple<CombatBehaviorTreeNode const*, unsigned int>, 16> StackFrameArray
-	unsigned int uiStackPosition;
-};
 
-// src: PDB 1.10.155
-struct ConditionalChildSelector
-{
-};
 
 // src: PDB 1.10.155 (CombatBehaviorDynamicSelector<Selector>: CombatBehaviorNode, Selector; both bases empty)
 template <class Selector>
@@ -720,15 +732,6 @@ struct CombatBehaviorDynamicSelector
 	AITimer UpdateTimer;
 };
 
-// src: PDB 1.10.155
-struct CombatBehaviorTreeNode
-{
-	void* pvfTable; // CombatBehaviorTreeNode_vtbl*
-	unsigned __int8 padName[8]; // BSFixedString Name
-	CombatBehaviorTreeNode* pParent;
-	CombatBehaviorTreeNode** pChildArray;
-	unsigned int uiChildCount;
-};
 
 // src: PDB 1.10.155 (CombatBehaviorTreeNodeObjectBase<NodeT> is an empty base between the two)
 template <class NodeT, class DataT>
@@ -1665,16 +1668,6 @@ public:
 
 
 
-// Runs an actor's combat.  src: RTTI
-class CombatController {
-public:
-    // CombatController::ForceUpdateCombatArea(void)  // src: modding community (Buffout 4 PDB)
-    void CombatController_ForceUpdateCombatArea();
-
-    uint8_t pad000[0x48];
-    CombatState* state;
-    CombatInventory* inventory;
-};
 
 // What a behavior thread belongs to.  src: reasoned (the combat controller at +0x68)
 struct CombatBehaviorOwner {
@@ -1683,7 +1676,6 @@ struct CombatBehaviorOwner {
 };
 
 // One running behavior tree.  src: RTTI
-class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -5502,8 +5494,6 @@ CombatPathDestinationLocation* CombatPathT_GetPathDestination_CombatPath_CombatP
 
 // @f4 0x140875160
 namespace ns_CombatSharedPathT_CombatCoveredPath_GetPathDestination {
-class BSNavmeshInfo;
-class BSPathingCell;
 struct BSTSmartPointerIntrusiveRefCount;
 
 template <class T, class RefCountPolicy = BSTSmartPointerIntrusiveRefCount>
@@ -7310,10 +7300,6 @@ struct ContextBaseB
     uint64_t unk00;
 };
 
-struct CombatBehaviorContextChargingMovement : ContextBaseA, ContextBaseB
-{
-    bool Test() const;
-};
 
 typedef bool (CombatBehaviorContextChargingMovement::*MemberFunc)() const;
 
@@ -7346,7 +7332,6 @@ public:
 };
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 inline CombatBehaviorThread* CombatBehaviorThread::Current(){return CombatBehaviorController_pCurrentThread;}
-class CombatBehaviorContextCloseMovement {};
 class CombatBehaviorContextChargingMovement : public CombatBehaviorContextCloseMovement {};
 template<class Context, class FunctionType> class CombatBehaviorMemberFunc {
 public:
@@ -7690,23 +7675,7 @@ public:
     };
 };
 
-class BSFastNavmeshTriLocation
-{
-public:
-    unsigned long long unk00;    // +0x00
-    unsigned long long unk08;    // +0x08
-    unsigned long long unk10;    // +0x10
-    unsigned long long unk18;    // +0x18
-};
 
-class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation
-{
-public:
-    float fDistance;             // +0x20
-    unsigned short usUserData;   // +0x24
-    unsigned char ucGoalIndex;   // +0x26
-    unsigned char ucFlags;       // +0x27
-};
 
 // Object reached through the policy's first pointer member.
 class CombatPathingGoal
@@ -8668,7 +8637,6 @@ public:
 };
 
 // src: RTTI (class key)
-class BGSLoadFormBuffer;
 
 // class key unknown (no RTTI)
 class CombatBehaviorFallback {
@@ -8807,7 +8775,6 @@ public:
 };
 
 // src: RTTI (class key)
-class BGSLoadFormBuffer;
 
 // class key unknown (no RTTI)
 class CombatBehaviorRepeat {
@@ -8849,15 +8816,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorRepeat>::LoadGame(CombatBeha
 // @f4 0x1408776a0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorReposition_LoadGame {
 
-// src: PDB 1.10.155
-struct CombatBehaviorThread
-{
-    CombatBehaviorStack Stack;            // 0x0
-    unsigned char       pad10[0x110];     // 0x10
-    unsigned int        uiStackPosition;  // 0x120
-};
 
-struct BGSLoadFormBuffer;
 struct CombatBehaviorAdvance;
 
 // src: PDB 1.10.155 - CombatBehaviorStack::CheckBuffer
@@ -8933,7 +8892,6 @@ public:
 };
 
 // src: RTTI (class key)
-class BGSLoadFormBuffer;
 
 // class key unknown (no RTTI)
 class CombatBehaviorSequence {
@@ -9064,7 +9022,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_LoadGame(void* cont
 // @f4 0x140877ab0
 namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyCharge {
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer;
 
 
 
@@ -9073,7 +9030,6 @@ class CombatObject : public NiRefObject {
 };
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -9087,33 +9043,12 @@ class CombatChargingSearchData : public CombatObject {
 };
 
 
-class CombatPathingRequest;
-class BSNavmesh;
 
 
-// A point on a triangle of a navmesh.  src: PC_PDB_2019 BSFastNavmeshTriLocation
-struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
-    NiPoint3 Location;
-};
 
 
-// Goal policy: a goal location.  src: PC_PDB_2019 CombatPathingGoalPolicyLocation
-class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy {
-public:
-    BSFastNavmeshTriLocation Goal;
-};
 
-// Goal policy: the standard goal.  src: PC_PDB_2019 CombatPathingGoalPolicyStandard
-class CombatPathingGoalPolicyStandard : public CombatPathingGoalPolicyLocation {
-};
 
-// Goal policy: a goal found by a target location search.  src: PC_PDB_2019 CombatPathingGoalPolicyFindTargetLocation
-class CombatPathingGoalPolicyFindTargetLocation : public CombatPathingGoalPolicyStandard {
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    NiPointer<CombatTargetLocationSearch> spTargetLocationSearch;
-};
 
 // src: PC_PDB_2019 CombatPathingGoalPolicyCharge
 class CombatPathingGoalPolicyCharge : public CombatPathingGoalPolicyFindTargetLocation {
@@ -9128,11 +9063,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 CombatPathingSearchPolicyCharge
-class CombatPathingSearchPolicyCharge : public CombatPathingSearchPolicyStandard {
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-};
 
 template <class Goal, class Search>
 class CombatPathingRequestGeneric;
@@ -10177,37 +10107,14 @@ void CombatPathT::LoadGame(void* arg) {
 // @f4 0x140878730
 namespace ns_CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyCharge {
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer;
 
 
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
 };
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -10220,11 +10127,7 @@ public:
 class CombatChargingSearchData : public CombatObject {
 };
 
-// src: PC_PDB_2019 (CombatTargetLocationSearch)
-class CombatTargetLocationSearch : public CombatObject {
-};
 
-class BSNavmesh;
 
 // The reference manager of an intrusively counted smart pointer.  src: PC_PDB_2019 (BSTSmartPointer argument)
 struct BSTSmartPointerIntrusiveRefCount {
@@ -10243,7 +10146,6 @@ public:
 
 
 class BSPathingAvoidNodeArray;
-class IMovementParameters;
 
 // A BSTArray on the heap allocator.  src: PC_PDB_2019 BSTArray layout
 template <class T>
@@ -10252,41 +10154,9 @@ class Unknown_HeapArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // A place on the navmesh.  src: PC_PDB_2019 BSPathingLocation
 
-// Where a path starts.  src: PC_PDB_2019 BSPathingStart
-struct BSPathingStart {
-    BSPathingLocation Location;
-    float Tangent;
-};
 
-// Where a path ends.  src: PC_PDB_2019 BSPathingGoal
-struct BSPathingGoal {
-    // Moves the goal; the client data of the old location stays.
-    void SetLocation(const BSPathingLocation& arLocation)
-    {
-        uint8_t uiClientData = Location.uiClientData;
-        Location = arLocation;
-        Location.uiClientData = uiClientData;
-    }
 
-    NiPoint3 TargetPoint;
-    float fTargetAngleTolerance;
-    BSPathingLocation Location;
-    float fZDelta;
-    float fGoalRadius;
-    float fNormalizedSpeedAtGoal;
-};
 
-// The area a search stays in.  src: PC_PDB_2019 BSPathingSearchAreaRestrictions
-struct BSPathingSearchAreaRestrictions {
-    NiPoint3 Center;
-    float fRadius;
-};
-
-// The restrictions of a search.  src: PC_PDB_2019 BSPathingRestrictions
-struct BSPathingRestrictions {
-    BSPathingAvoidNodeArray* spAvoidNodeArray;
-    BSPathingSearchAreaRestrictions AreaRestrictions;
-};
 
 
 // A BSTSmallArray<unsigned int, 1>.  src: PC_PDB_2019 BSTSmallArray layout
@@ -10305,12 +10175,6 @@ struct MovementActorAvoidanceParameters {
     uint32_t uiFlags;
 };
 
-// How a path meanders.  src: PC_PDB_2019 MeanderSettingsData
-struct MeanderSettingsData {
-    int32_t eType;
-    NiPoint2 AmplitudeRange;
-    NiPoint2 WavelengthRange;
-};
 
 // A request for a path.  src: PC_PDB_2019 BSPathingRequest, f4decomp_symbols.json (CopyTo)
 class BSPathingRequest : public BSIntrusiveRefCounted {
@@ -10332,7 +10196,6 @@ public:
     bool bDisablePathEndIdle;
 };
 
-class BSPathingSolution;
 class CombatPathingSearchArea;
 
 // A handle to an actor.  src: PC_PDB_2019 BSPointerHandle
@@ -10364,34 +10227,10 @@ public:
 };
 
 
-// A point on a triangle of a navmesh.  src: PC_PDB_2019 BSFastNavmeshTriLocation
-struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
-    NiPoint3 Location;
-};
 
-// The head of every pathing goal policy.  src: PC_PDB_2019 CombatPathingGoalPolicy
-class CombatPathingGoalPolicy {
-public:
-    CombatNavmeshSearch* pSearch;
-};
 
-// Goal policy: a goal location.  src: PC_PDB_2019 CombatPathingGoalPolicyLocation
-class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy {
-public:
-    BSFastNavmeshTriLocation Goal;
-};
 
-// Goal policy: the standard goal.  src: PC_PDB_2019 CombatPathingGoalPolicyStandard
-class CombatPathingGoalPolicyStandard : public CombatPathingGoalPolicyLocation {
-};
 
-// Goal policy: a goal found by a target location search.  src: PC_PDB_2019 CombatPathingGoalPolicyFindTargetLocation
-class CombatPathingGoalPolicyFindTargetLocation : public CombatPathingGoalPolicyStandard {
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    NiPointer<CombatTargetLocationSearch> spTargetLocationSearch;
-};
 
 // src: PC_PDB_2019 CombatPathingGoalPolicyCharge
 class CombatPathingGoalPolicyCharge : public CombatPathingGoalPolicyFindTargetLocation {
@@ -10418,11 +10257,6 @@ public:
     bool bCanFloat;
 };
 
-// src: PC_PDB_2019 CombatPathingSearchPolicyCharge
-class CombatPathingSearchPolicyCharge : public CombatPathingSearchPolicyStandard {
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-};
 
 // A combat pathing request with a goal policy and a search policy.  src: PC_PDB_2019 CombatPathingRequestGeneric
 template <class GoalPolicy, class SearchPolicy>
@@ -10697,24 +10531,9 @@ void CombatBehaviorThread_Pause(void* obj)
 
 // @f4 0x140878e80
 namespace ns_AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_PopFront {
-class BSNavmesh;
 
-struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
-    int edge;
-};
 
-struct BSFastNavmeshTriLocation {
-    BSFastNavmeshTriHandle handle;
-    NiPoint3 point;
-};
 
-class CombatNavmeshSearchNode {
-    BSFastNavmeshTriLocation location;
-    float cost;
-    unsigned short index;
-    unsigned char edge;
-    unsigned char flags;
-};
 
 template <class Node, class Edge> class AStarNode {
 public:
@@ -11279,7 +11098,6 @@ bool ScatterSetContains(Table* table, const uint32_t& key)
 }   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_uchar
 
 // @f4 0x140879650
-namespace ns_BSTSingletonImplicit_QInstance_CombatObjectBase {
 // src: PC_PDB_2019 0x140879650
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<CombatObjectBase>,64,BSTSingletonImplicit> >::QInstance
 
@@ -11309,12 +11127,6 @@ public:
     Entry* pEntries;                    // 620 (N = 64)
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 typedef BSTFactoryManager<unsigned int, IBSTCreator<CombatObjectBase>, 512, BSTSingletonImplicit> FactoryInstance;
 
@@ -11364,7 +11176,6 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
     }
     return BSTSingletonImplicit_instance_CombatObjectBase;
 }
-}   // namespace ns_BSTSingletonImplicit_QInstance_CombatObjectBase
 
 // @f4 0x140879730
 namespace ns_BSTSingletonImplicit_QInstance_CombatBehaviorContextCloseMovement {
@@ -12128,12 +11939,6 @@ void BSTScatterTableBase_Rehash_CombatDelegateBase(RehashTable* table)
 
 // @f4 0x14087a680
 namespace ns_BSTScatterTableBase_Rehash_CombatObjectBase_512 {
-struct TableEntry
-{
-    uint32_t key;
-    uint64_t value;
-    TableEntry* next;
-};
 
 struct InlineTable
 {
@@ -12398,13 +12203,6 @@ bool ScatterTable::BSTScatterTableKernel_Remove_BSTSmallArray(Entry* table, uint
 
 // @f4 0x14087ab70
 namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_RemoveAt {
-// An element of the array; its fields are not identified yet.  src: PC_PDB_2019 (class name)
-class CombatDelegateBase
-{
-    uint64_t pObjectPtr_pPointer;
-    uint64_t unk08;
-    uint64_t pFunction;
-};
 
 // The block of a BSTArray that keeps up to N bytes of elements inside the object.  src: RTTI (class key)
 template <uint32_t N>
@@ -12585,12 +12383,6 @@ void UInt32Array::BSTArray_RemoveFirst_BSPointerHandle()
 
 // @f4 0x14087adf0
 namespace ns_BSTObjectArena_RemoveHeadPage_CombatNavmeshSearchNode {
-// The page allocator of an object arena: pages from the game heap.  src: modding community (Buffout 4 PDB)
-class BSTObjectArenaHeapAlloc {
-public:
-    // BSTObjectArenaHeapAlloc::Deallocate  // src: modding community (Buffout 4 PDB)
-    void Deallocate(void* block);
-};
 
 // A stand-in for AStarNode<CombatNavmeshSearchNode,BSFastNavmeshEdgeHandle> (104 bytes, read from the page size).  src: reasoned
 struct AStarNodeCombatNavmeshSearchNodeBSFastNavmeshEdgeHandleItem {
@@ -13017,7 +12809,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 };
 
 // src: RTTI (class key)
-class BGSLoadGameBuffer;
 
 // class key unknown (no RTTI)
 class AITimer {
@@ -13031,7 +12822,6 @@ public:
 // src: RTTI (class key)
 class CombatObject;
 // class key unknown (no RTTI)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by id.  src: modding community (Buffout 4 PDB)
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>

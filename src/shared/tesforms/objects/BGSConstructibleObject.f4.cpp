@@ -4,6 +4,7 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 #include "BSReadWriteLock.h"
+#include "types/BGSInventoryItem.h"
 
 // @f4 0x1402e8810
 namespace ns_ListHasItem {
@@ -17,10 +18,6 @@ extern unsigned int BGSInventoryList_GetCount(BGSInventoryList const *self, TESB
 extern unsigned int BGSInventoryList_GetQuestItemCount(BGSInventoryList const *self, TESBoundObject const *apObject);
 extern unsigned int BSTArray_Add_BSTTuple_TESBoundObject_uint_BSScrapArrayAllocator(void *self, TESBoundObject *aP0, unsigned int aP1);
 
-struct BGSInventoryItem {
-  TESBoundObject* object;
-  void *stack;
-};
 
 class TESForm {
 public:

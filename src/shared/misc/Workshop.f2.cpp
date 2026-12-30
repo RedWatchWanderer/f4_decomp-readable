@@ -33,6 +33,12 @@
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
 #include "shared/Point3.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSConstructibleObject.h"
+#include "types/TESValueForm.h"
+#include "Actor.h"
+#include "types/NiCamera.h"
 
 // @f4 0x1401ee770
 extern uint32_t Workshop_Budget_TriangleCount;
@@ -438,8 +444,6 @@ bool Workshop_ShouldHideHappinessBar(Object* object)
 // @f4 0x1401f6290
 namespace ns_Workshop_CanProduce {
 class ActorValueInfo;
-class BGSKeyword;
-class TBO_InstanceData;
 class TESBoundObject;
 class TESObjectREFR;
 
@@ -681,7 +685,6 @@ unsigned int GetWorkshopComponentCount(bool repairing, unsigned int count)
 
 // @f4 0x1401fc140
 namespace ns_PowerUtils_ItemIsPowerReceiver {
-struct BGSKeyword;
 struct ActorValue;
 
 extern unsigned __int64 CanBePowered_pForm;  // CanBePowered
@@ -773,18 +776,8 @@ bool HasNonzeroRegistryScalar(void *object) {
 namespace ns_RewardWorkshopExperience {
 // src: reasoned name unknown; kept as the placeholder.
 
-class TBO_InstanceData;
-class BGSConstructibleObject : public TESForm {};
 
-class TESValueForm {
-public:
-    static int GetFormValue(const TESForm* apForm, const TBO_InstanceData* apInstance);
-};
 
-class Actor {
-public:
-    void RewardExperience(float afAmount, bool abDirect, TESObjectREFR* apSource, TESObjectWEAP* apWeapon);
-};
 
 extern Actor* pPlayer_2;
 extern float fWorkshopExperienceMult_uValue_str;
@@ -1013,12 +1006,6 @@ static inline NiMatrix3 product(const NiMatrix3& left, const NiMatrix3& right)
     return result;
 }
 
-class NiQuaternion
-{
-  public:
-    float w, x, y, z;
-    void ToRotation(NiMatrix3& rot) const;
-};
 
 class NiAVObject
 {
@@ -2533,7 +2520,6 @@ namespace ns_Workshop_lambda_62556a53_operator_call {
 // src: PC_PDB_2019 0x140210c50
 // src: public symbol name, PC_PDB_2019 0x140210c50
 
-struct BGSKeyword;
 struct ActorValueInfo;
 struct PowerGrid;
 struct WorkshopExtraData;
@@ -3191,16 +3177,6 @@ float WrapValueToPeriod(float value)
 
 // @f4 0x140240360
 namespace ns_Workshop_GroundInfo_ClampToGround {
-class NiCamera;
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 bool PointInFrustum(NiPoint3 point, NiCamera* camera, float margin);
 extern "C" NiCamera* Main_WorldRootCamera(); // Gets the current world camera.
@@ -3368,7 +3344,6 @@ bool NiMatrix3::Inverse(NiMatrix3& inv) const {
 // @f4 0x140244aa0
 namespace ns_Workshop_FindCurrentPowerGenerator_IsValid {
 class ActorValueInfo;
-class BGSKeyword;
 class TBO_InstanceData;
 
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)

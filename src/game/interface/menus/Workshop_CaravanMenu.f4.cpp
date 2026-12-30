@@ -22,6 +22,10 @@
 #include "shared/HandleManager.h"
 #include "TESObjectREFR.h"
 #include "BSTEventSink.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSListForm.h"
+#include "types/BGSLocation.h"
+#include "types/IUIMessageData.h"
 
 // @f4 0x140c00ab0
 namespace ns_Workshop_CaravanMenu_ctor {
@@ -131,9 +135,6 @@ protected:
     UI_MESSAGE_TYPE eType;
 };
 namespace BSScript { class IVirtualMachine; }
-class BGSKeyword;
-class BGSListForm;
-class BGSLocation;
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class Manager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
@@ -328,11 +329,6 @@ public:
 
 
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    const char* GetDisplayFullName();
-};
 
 template <class T>
 class NiPointer
@@ -453,7 +449,6 @@ public:
   static TESForm* GetFormByNumericID(uint32_t auiID);
 };
 class BGSLocation : public TESForm {};
-class BGSKeyword;
 
 namespace Scaleform {
 namespace GFx {
@@ -814,9 +809,6 @@ FXWorkshopCaravanMenu::FXWorkshopCaravanMenu(const GFxValue& parent)
 
 // @f4 0x140c01480
 namespace ns_nsWS_Caravan_ShowMenu {
-class BGSKeyword;
-class BGSLocation;
-class BGSListForm;
 
 enum UI_MESSAGE_TYPE
 {
@@ -1046,9 +1038,6 @@ bool nsWS_Caravan::ShowMenu(const BSPointerHandle<TESObjectREFR, BSUntypedPointe
 
 // @f4 0x140c01630
 namespace ns_nsWS_Caravan_CanShowMenu {
-class BGSKeyword;
-class BGSLocation;
-class BGSListForm;
 
 
 namespace BSScript
@@ -1259,7 +1248,6 @@ unsigned int nsWS_Caravan::CanShowMenu(const BSPointerHandle<TESObjectREFR>& ahR
 
 // @f4 0x140c03860
 namespace ns_nsWS_Caravan_ForEachValidWorkshop_lambda_830a8caa {
-class BGSKeyword;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -1278,13 +1266,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (BGSLocation: TESForm at 0; only the function used here)
-class BGSLocation : public TESForm
-{
-public:
-    // src: PC_PDB_2019 0x14037f0b0
-    BGSLocation* FindLocationWithKeyword(const BGSKeyword* apKeyword);
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -1367,16 +1348,6 @@ extern BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull;
 // src: reasoned name (the keyword that marks the workshop location of a settlement)
 extern BGSKeyword* Workshop_WorkshopLocationLinkKeyword_pForm;
 
-// src: PC_PDB_2019 (IUIMessageData, the base of menu messages; 0x18 bytes)
-// src: modding-community layout (the members)
-class IUIMessageData
-{
-public:
-    virtual ~IUIMessageData();  // 00
-
-    void* menuName;             // 08
-    uint32_t type;              // 10
-};
 
 namespace nsWS_Caravan
 {

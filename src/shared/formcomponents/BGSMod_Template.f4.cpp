@@ -15,6 +15,12 @@
 #include "TESForm.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "shared/BSAutoLockWriteLockPolicy.h"
+#include "types/BGSKeyword.h"
+#include "shared/BGSLocalizedString.h"
+#include "types/ExtraDataList.h"
+#include "types/INSTANCE_FILTER.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BaseExtraList.h"
 
 // @f4 0x140050720
 namespace ns_BGSMod_Template_Item_ctor_Data {
@@ -24,17 +30,8 @@ namespace ns_BGSMod_Template_Item_ctor_Data {
 // The memory context an item copy runs in.
 const uint32_t kContextItemCopy = 0x62;
 
-class BGSKeyword;
 class Items;
 
-class BGSLocalizedString
-{
-public:
-    BGSLocalizedString();
-    void SetString(const char* apString);
-
-    const char* pString; // 0x00
-};
 
 
 class TESFullName
@@ -337,19 +334,7 @@ namespace ns_BGSMod_Template_Items_CreateInstanceDataForReference {
 const uint32_t kContextInstanceData = 0x57;
 
 class TESBoundObject;
-class ExtraDataList;
 
-struct INSTANCE_FILTER
-{
-    unsigned int uiLevelOverride;    // 0x00
-    unsigned char cTierStartLevel;   // 0x04
-    unsigned char cAltLevelsPerTier; // 0x05
-    bool bEpic;                      // 0x06
-    uint64_t KeywordChanceA_pScrapHeap;                  // 0x08
-    uint64_t KeywordChanceA_pBuffer;                  // 0x10
-    uint64_t unk18;                  // 0x18
-    uint64_t unk20;                  // 0x20
-};
 
 struct OBJ_REFR
 {
@@ -469,10 +454,8 @@ namespace ns_BGSMod_Template_Items_CreateInstanceDataForObjectAndExtra {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class BGSKeyword;
 class TESBoundObject;
 struct INSTANCE_FILTER;
-class TBO_InstanceData;
 
 namespace BGSMod
 {
@@ -582,17 +565,6 @@ struct INSTANCE_FILTER
     BSScrapArray<BSTTuple<BGSKeyword*, unsigned int> > KeywordChanceA;
 };
 
-// src: PDB 1.10.155 (HasExtra, AddExtra and the head, tail and flags members)
-class BaseExtraList
-{
-public:
-    bool HasExtra(unsigned char type) const;
-    BSExtraData* AddExtra(BSExtraData* extra);
-
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
-};
 
 // src: PDB 1.10.155 (the extra list at 0x8, the lock and CreateInstanceData)
 class ExtraDataList
@@ -771,7 +743,6 @@ bool BGSMod::Template::Items::CreateInstanceDataForObjectAndExtra(TESBoundObject
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140052af0
-namespace ns_TESFullName_SetFullName {
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -782,12 +753,6 @@ struct MemoryContextScope {
     uint32_t saved;
 };
 
-// class key unknown (no RTTI)
-class BGSLocalizedString {
-public:
-    // BGSLocalizedString::SetString(char*)  // src: modding community (Buffout 4 PDB)
-    void SetString(char* value);
-};
 
 // src: RTTI (class key)
 class TESFullName {
@@ -804,4 +769,3 @@ void TESFullName::SetFullName(char* value)
     MemoryContextScope context(98);
     bGSLocalizedString.SetString(value);
 }
-}   // namespace ns_TESFullName_SetFullName

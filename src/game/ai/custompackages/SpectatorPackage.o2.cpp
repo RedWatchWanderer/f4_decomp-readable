@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "TESObjectREFR.h"
+#include "types/TESPackage.h"
 
 // @f4 0x140f59c70
 namespace ns_SpectatorPackage_LookAtCombatants {
@@ -62,12 +63,6 @@ struct SpectatorThreatArray
     uint32_t size;
 };
 
-class TESPackage
-{
-public:
-    virtual ~TESPackage();
-    char pad08[0xc8 - 8];
-};
 
 class SpectatorPackage : public TESPackage
 {

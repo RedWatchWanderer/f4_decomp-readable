@@ -5,6 +5,11 @@
 #include <float.h>
 #include <cmath>
 #include <math.h>
+#include "types/NiCloningProcess.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiUpdateData.h"
+#include "types/NiPSysModifier.h"
+#include "types/NiInterpolator.h"
 
 // @f4 0x141c67750
 namespace ns_NiPSysUpdateCtlr_Update {
@@ -80,11 +85,9 @@ public:
 };
 
 class NiTimeController;
-class NiCloningProcess;
 class NiParticleSystem;
 
 // src: PC_PDB_2019 NiObjectNET
-class NiExtraDataContainer;
 class NiObjectNET : public NiObject
 {
 public:
@@ -95,12 +98,6 @@ public:
     NiTimeController* GetControllers() const { return m_spControllers; }
 };
 
-// src: PC_PDB_2019 NiUpdateData
-class NiUpdateData
-{
-public:
-    float fTime;
-};
 
 // src: PC_PDB_2019 NiTFlags<unsigned short,NiTimeController>, Gamebryo 2.6 CoreLibs/NiMain/NiFlags.h
 template <class T, class Owner>
@@ -189,15 +186,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 NiPSysModifier
-class NiPSysModifier : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    unsigned int m_uiOrder;
-    NiParticleSystem* m_pkTarget;
-    bool m_bActive;
-};
 
 // src: PC_PDB_2019 NiPSysEmitter
 class NiPSysEmitter : public NiPSysModifier
@@ -221,7 +209,6 @@ public:
 };
 
 // src: PC_PDB_2019 NiPSysEmitterCtlr
-class NiInterpolator;
 class NiPSysEmitterCtlr : public NiTimeController
 {
 public:

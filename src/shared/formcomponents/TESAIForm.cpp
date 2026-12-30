@@ -11,6 +11,9 @@
 #include "shared/Member18_Object.h"
 #include "BaseFormComponent.h"
 #include "Setting.h"
+#include "types/MemoryManager.h"
+#include "types/PackageList.h"
+#include "types/TESPackage.h"
 
 // @f4 0x14014c810
 namespace ns_TESAIForm_lambda_b4f61d57_ctor {
@@ -1176,24 +1179,16 @@ bool TESAIForm_lambda_62660755_helper_func_cdecl(void* const& item)
 
 // @f4 0x14014d1b0
 namespace ns_TESAIForm_scalar_deleting_dtor {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* const TESAIForm_vftable[];
 extern const void* const BaseFormComponent_vftable[];
 
-struct PackageList;
 void PackageList_FreePackageList(PackageList* packages);
 void PackageList_dtor(PackageList* packages);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-class TESPackage;
-struct PackageList
-{
-    TESPackage* tail;
-    void* head;
-};
 
 struct TESAIForm
 {

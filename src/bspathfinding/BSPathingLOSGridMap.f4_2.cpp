@@ -3,6 +3,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "types/ScrapHeap.h"
+#include "types/BSNavmeshInfo.h"
 
 // @f4 0x14251c770
 namespace ns_BSPathingLOSGrid_SetLocationSeen {
@@ -33,7 +35,6 @@ private:
     T* ptr;
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : heap(nullptr), data(nullptr), capacity(0) {}
@@ -204,7 +205,6 @@ struct Count : BSTArrayBase {
 };
 struct GridArray : Allocation, Count {};
 
-class BSNavmeshInfo;
 class BSPathingLOSGrid {
 public:
   BSPathingLOSGrid() : pData(0) {}

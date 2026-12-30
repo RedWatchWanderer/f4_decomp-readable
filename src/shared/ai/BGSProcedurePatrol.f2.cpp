@@ -14,6 +14,10 @@
 #include "AIProcess.h"
 #include "shared/BSPathingLockData.h"
 #include "shared/BGSPackageDataList.h"
+#include "IMovementState.h"
+#include "types/BGSAIOperationsMeter.h"
+#include "types/TESObjectCELL.h"
+#include "NiPoint3A.h"
 
 // @f4 0x1406ecdc0
 namespace ns_BGSProcedurePatrol_StartTravelToRef {
@@ -124,11 +128,6 @@ public:
   }
   float GetDistanceSqFromReference(const TESObjectREFR *, bool, bool,
                                    bool) const throw();
-};
-class IMovementState {
-public:
-  virtual ~IMovementState();
-  float GetMovementHeading() const throw();
 };
 class ActorState : public IMovementState {
 public:
@@ -276,11 +275,6 @@ public:
   BGSProcedurePatrolExecState *pExecState;
   void SetNodeFailed() throw();
 };
-class BGSAIOperationsMeter {
-public:
-  bool CheckPermissionForPathing() throw();
-  void LogPathing() throw();
-};
 extern BGSAIOperationsMeter *BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;
 extern float fIdleMarkerAngleTolerance_uValue_str, DEG_TO_RAD_BGSProcedurePatrol;
 extern bool BGSProcedureBase_MountOrDismountHorse(BGSProcessContext &, bool) throw();
@@ -364,7 +358,6 @@ void BGSProcedurePatrol::StartTravelToRef(BGSProcessContext &arContext,
 
 // @f4 0x1406ef2c0
 namespace ns_BGSProcedurePatrol_StartTravelToRefLow {
-class TESObjectCELL;
 class TESWorldSpace;
 class Actor;
 
@@ -491,7 +484,6 @@ inline NiPointer<T>::NiPointer(const Handle &h) throw() : m_pObject(0) {
   BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(h, *this);
 }
 class TESBoundObject : public TESForm {};
-struct __declspec(align(16)) NiPoint3A : NiPoint3 {};
 struct OBJ_REFR {
   NiPoint3A Angle, Location;
   TESBoundObject *pObjectReference;

@@ -7,6 +7,7 @@
 #include "NiTransform.h"
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
+#include "shared/NiQuaternion.h"
 
 // @f4 0x1401c9860
 namespace ns_BSTransCon_UpdateTarget {
@@ -154,11 +155,6 @@ struct NiPoint3 {
     y = p.y;
     z = p.z;
   }
-};
-struct NiQuaternion {
-  void ToRotation(NiMatrix3 &result) const;
-  float w, x, y, z;
-  NiQuaternion(const NiQuaternion &q) : w(q.w), x(q.x), y(q.y), z(q.z) {}
 };
 extern const NiPoint3 NiQuatTransform_INVALID_TRANSLATE;
 extern const NiQuaternion NiQuatTransform_INVALID_ROTATE;

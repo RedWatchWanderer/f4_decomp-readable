@@ -14,6 +14,7 @@
 #include "shared/HandleManager.h"
 #include "shared/BGSEquipIndex.h"
 #include "AITimer.h"
+#include "Actor.h"
 
 // @f4 0x1409b4d80
 namespace ns_CombatTacticalUtilities_lambda_3917b636_operator_call {
@@ -251,12 +252,6 @@ public:
 };
 
 
-// src: RTTI (Actor: its TESObjectREFR base is at 0)
-class Actor : public TESObjectREFR
-{
-public:
-    bool IsStartingAttack(BGSEquipIndex aEquipIndex) const;    // src: PC_PDB_2019 0x140e00b50
-};
 
 // src: PC_PDB_2019 (NiPointer<Actor>)
 // Q14: this stand-in has no destructor; the reference it holds is dropped by the caller.

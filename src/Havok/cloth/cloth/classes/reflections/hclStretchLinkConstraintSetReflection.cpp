@@ -31,7 +31,6 @@ void cleanupLoadedObjecthclStretchLinkConstraintSet(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthclStretchLinkConstraintSet
 
 // @f4 0x141e02f50
-namespace ns_hclStretchLinkConstraintSet_ctor_hkFinishLoadedObjectFlag {
 // The default constructor of hclStretchLinkConstraintSet: the hclConstraintSet part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (2).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -67,7 +66,6 @@ hclStretchLinkConstraintSet::hclStretchLinkConstraintSet()
 {
     type = 2;
 }
-}   // namespace ns_hclStretchLinkConstraintSet_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141e02f90
 namespace ns_hkArray_hclStretchLinkConstraintSet_Link_hkContainerHeapAllocator_dtor {

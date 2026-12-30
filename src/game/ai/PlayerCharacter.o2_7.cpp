@@ -8,15 +8,14 @@
 #include "shared/HandleRefObject.h"
 #include "hkPlanarPrelude.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/TESObjectCELL.h"
+#include "TESObjectREFR.h"
+#include "types/TeleportPath.h"
 
 // @f4 0x140ec6040
 namespace ns_SetMapMarkerHelper {
 class MemoryManager;
-class TESForm;
-class TESObjectCELL;
-class TESObjectREFR;
 class TESWorldSpace;
-class TeleportPath;
 void SetMapMarkerHelper(uint32_t *a1,uint8_t *a2, uint8_t *a3, uint64_t *a4);
 class MemoryManager {
     friend void SetMapMarkerHelper(uint32_t *a1,uint8_t *a2, uint8_t *a3, uint64_t *a4);
@@ -24,14 +23,6 @@ public:
     void * Allocate(unsigned __int64, unsigned int, bool);
 protected:
     static void UpdateInitState(char *, unsigned int *);
-};
-class TESForm {
-public:
-    void SetTemporary();
-};
-class TESObjectREFR {
-public:
-    bool BuildPathToTarget(TESObjectREFR *, TeleportPath *, bool, bool);
 };
 class TESWorldSpace {
 public:
@@ -451,7 +442,6 @@ uint32_t PlayerCharacter_lambda_f7a89a05_helper_func_cdecl(NegatedResultSource* 
 }
 
 // @f4 0x140ec67e0
-namespace ns_PlayerCharacter_lambda_4d534566_operator_call {
 
 
 struct hknpBodyId
@@ -535,7 +525,6 @@ int Lambda::PlayerCharacter_lambda_4d534566_operator_call(hknpSpringAction* cons
     pWorld->setBodyLinearVelocity(body.m_id, newLinVel);
     return 1;
 }
-}   // namespace ns_PlayerCharacter_lambda_4d534566_operator_call
 
 // @f4 0x140ec68b0
 namespace ns_PlayerCharacter_lambda_505fc073_operator_call {

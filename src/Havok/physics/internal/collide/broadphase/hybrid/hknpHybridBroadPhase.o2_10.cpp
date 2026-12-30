@@ -5,7 +5,6 @@
 #include "hknpCollisionTypes.h"
 
 // @f4 0x1417907a0
-namespace ns_hknpHybridBroadPhaseUtils_addBody {
 
 template <class Key, class Index, class Volume> class hknpHybridAabbTree {
 public:
@@ -92,7 +91,6 @@ void hknpHybridBroadPhaseUtils::addBody(Tree *tree, hknpBodyId idx,
   insertToLeaf(&idx, 1, bodies, tree, closestNodeIdx);
   tree->fixupVolume(&tree->m_nodeManager.m_nodes[tree->m_rootNodeIdx]);
 }
-}   // namespace ns_hknpHybridBroadPhaseUtils_addBody
 
 // @f4 0x141790940
 namespace ns_hknpHybridBroadPhaseUtils_removeBody {

@@ -15,6 +15,9 @@
 #include <cmath>
 #include "shared/AngleSinCos.h"
 #include "NiPoint3A.h"
+#include "types/BSNavmeshMath.h"
+#include "types/Sphere.h"
+#include "types/AngleSinCosArc.h"
 
 // @f4 0x1424c4570
 namespace ns_BSNavmeshMath_OrientedBoundingBox_Contains2D {
@@ -1201,12 +1204,6 @@ public:
     float y;
 };
 
-// src: PDB 1.10.155 (members; the size, 0x10)
-struct Sphere
-{
-    NiPoint3 Center;
-    float fRadius;
-};
 
 // src: PDB 1.10.155 (class key, ComputeNormalAngleToTangentsFromPoint)
 class BSNavmeshMath
@@ -1595,25 +1592,10 @@ int BSNavmeshMath_ComputeTangentPoints(const Sphere& aSphereA, const Sphere& aSp
 
 // @f4 0x1424c8f40
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
-namespace ns_BSNavmeshMath_CheckArcAgainstCircle {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-struct Sphere
-{
-    NiPoint3 Center;
-    float fRadius;
-};
 
-struct AngleSinCosArc
-{
-    bool WithinRange(const AngleSinCos& angle) const;
-};
 
-class BSNavmeshMath
-{
-public:
-    static bool CheckArcAgainstCircle(const Sphere& aCircle1, const AngleSinCosArc& aArc, const Sphere& aCircle2);
-};
 
 // src: PC_PDB_2019 0x1424c8f40
 bool BSNavmeshMath::CheckArcAgainstCircle(const Sphere& aCircle1, const AngleSinCosArc& aArc, const Sphere& aCircle2)
@@ -1665,7 +1647,6 @@ bool BSNavmeshMath::CheckArcAgainstCircle(const Sphere& aCircle1, const AngleSin
         return false;
     return !aArc.WithinRange(angle2);
 }
-}   // namespace ns_BSNavmeshMath_CheckArcAgainstCircle
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
 // @f4 0x1424c9160
@@ -1736,22 +1717,10 @@ unsigned int BSNavmeshMath::RaySphereIntersection(NiPoint3 const& arRayStart, Ni
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_BSNavmeshMath_FindPointOnCircleAtGivenOffsetFromLine {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 0x1424c94b0 (FindPointOnCircleAtGivenOffsetFromLine and its parameter names)
-// src: PC_PDB_2019 0x1424c93a0 (RaySphereIntersection); PDB 1.10.155 (class key, its parameter names)
-class BSNavmeshMath
-{
-public:
-    static unsigned int RaySphereIntersection(const NiPoint3& arRayStart, const NiPoint3& arRayDelta, const NiPoint3& arSphereCenter,
-                                              float afSphereRadius, float& arfRetTOI, float& arfRetTOE);
-    static bool FindPointOnCircleAtGivenOffsetFromLine(const NiPoint3& arPointOnLine, const NiPoint3& arLineTangent,
-                                                       const NiPoint3& arLineOffset, const NiPoint3& arCircleCenter,
-                                                       float afCircleRadius, NiPoint3& arOutPointOnCircle);
-};
 
 // src: PC_PDB_2019 0x1424c93a0 (function name); PDB 1.10.155 (parameter names)
 // Where the ray start + t * delta enters and leaves the circle around the sphere's centre in the XY plane: the two
@@ -1795,7 +1764,6 @@ bool BSNavmeshMath::FindPointOnCircleAtGivenOffsetFromLine(const NiPoint3& arPoi
         arOutPointOnCircle = arPointOnLine + arLineOffset + arLineTangent * fEnter;
     return bFound;
 }
-}   // namespace ns_BSNavmeshMath_FindPointOnCircleAtGivenOffsetFromLine
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -1830,22 +1798,9 @@ bool BSNavmeshMath::SnapPointToPlane(const NiPoint3& arPoint, const NiPoint3& ar
 // @f4 0x1424c9720
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_BSNavmeshMath_DoNavmeshTrianglesIntersect {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 0x1424c9720 (class, member names and parameter names)
-class BSNavmeshMath
-{
-public:
-    static bool IsPointInsideTriangle(const NiPoint3& arTriP0, const NiPoint3& arTriP1, const NiPoint3& arTriP2,
-        const NiPoint3& arPoint, float& afHeight, float afMaxAbove, float afMaxBelow);
-    static bool Find2DIntersection(const NiPoint3& arSegAP0, const NiPoint3& arSegAP1, const NiPoint3& arSegBP0,
-        const NiPoint3& arSegBP1);
-    static bool DoNavmeshTrianglesIntersect(const NiPoint3& arTriAP0, const NiPoint3& arTriAP1,
-        const NiPoint3& arTriAP2, const NiPoint3& arTriBP0, const NiPoint3& arTriBP1, const NiPoint3& arTriBP2,
-        float afMinHeight, float afDistanceEpsilon);
-};
 
 // Q14: smaller and larger of two values, written as min and max helpers
 inline float NavMin(float a, float b) { return a < b ? a : b; }
@@ -1923,7 +1878,6 @@ bool BSNavmeshMath::DoNavmeshTrianglesIntersect(const NiPoint3& arTriAP0, const 
     }
     return bIntersect;
 }
-}   // namespace ns_BSNavmeshMath_DoNavmeshTrianglesIntersect
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 

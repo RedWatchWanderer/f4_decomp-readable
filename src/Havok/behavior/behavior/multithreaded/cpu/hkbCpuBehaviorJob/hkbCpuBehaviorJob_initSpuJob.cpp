@@ -4,11 +4,11 @@
 #include "hkbGeneratorOutput.h"
 #include <new.h>
 #include "shared/hkbVariableBounds.h"
+#include "types/hkaMirroredSkeleton.h"
 
 #define HK_NULL 0
 
 class hkaSkeleton;
-class hkaMirroredSkeleton;
 class hkaSkeletonMapper;
 class hkbAnimationBindingSet;
 class hkbCharacterData;

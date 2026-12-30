@@ -18,6 +18,12 @@
 #include "shared/HandleManager.h"
 #include "shared/BGSSaveGameBuffer.h"
 #include "shared/CombatBehaviorStack.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatCoverEdge.h"
+#include "types/CombatCoverEdgeSegment.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatSuppressiveFireRequest.h"
+#include "types/CombatActorHitEvent.h"
 
 // @f4 0x1411c0b20
 namespace ns_CombatBehaviorAttackFromCover_Enter {
@@ -141,7 +147,6 @@ public:
     T Flags;
 };
 
-class BGSLoadGameBuffer;
 
 // src: PC_PDB_2019 CombatObject  (game/ai/combat/combatobject.h)
 class CombatObject : public NiRefObject
@@ -161,8 +166,6 @@ public:
     virtual void Start();      // 0x1411d91a0
 };
 
-class CombatCoverEdge;
-class CombatCoverEdgeSegment;
 
 // src: PC_PDB_2019 CombatCoverLocation  (game/ai/combat/combatcoverutilities.h)
 class CombatCoverLocation : public CombatObject
@@ -282,7 +285,6 @@ public:
     unsigned int uiSize;
 };
 
-class CombatBehaviorTreeNode;
 
 // src: PC_PDB_2019 CombatBehaviorThread  (game/ai/combat/combatbehaviorthread.h)
 class CombatBehaviorThread
@@ -444,8 +446,6 @@ class CombatBehaviorContextAction
 {
 };
 
-class CombatSuppressiveFireRequest;
-class CombatActorHitEvent;
 
 // The attack wait times: the second one once an attack from cover has already failed.
 extern SettingT<GameSettingCollection> fCombatCoverAttackMaxWaitTime;

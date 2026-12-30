@@ -11,6 +11,7 @@
 #include "shared/TraversalChildren.h"
 #include "shared/TraversalNode.h"
 #include "shared/NiColorA.h"
+#include "types/BSRenderPass.h"
 
 // @f4 0x1427ca350
 namespace ns_BSEffectShaderProperty_CreateClone {
@@ -688,7 +689,6 @@ struct BSGeometryTypeView
     virtual void* type();
 };
 
-class BSRenderPass;
 
 extern uint8_t BSStripParticleSystem_ms_RTTI;
 extern void* BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject;
@@ -1022,11 +1022,6 @@ public:
     NiBinaryStream* output;
 };
 
-// class key unknown (no RTTI)
-class NiColorA {
-public:
-    uint8_t bytes[0x10];
-};
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>

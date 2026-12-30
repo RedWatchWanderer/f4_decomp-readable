@@ -442,27 +442,7 @@ hkBitFieldBase< hkBitFieldInplaceStorage<8> >::hkBitFieldBase(int numBits, hkBit
 
 // @f4 0x1418884c0
 namespace ns_hkLocalArray_hkBool_dtor {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
-struct hkContainerHeapAllocator
-{
-    struct Allocator : public hkMemoryAllocator
-    {
-    };
-
-    static hkMemoryAllocator& get(const void*) { return hkContainerHeapAllocator_s_alloc; }
-
-    // hkContainerHeapAllocator::s_alloc
-    static Allocator hkContainerHeapAllocator_s_alloc;
-};
 
 
 // hkMemoryRouter::s_memoryRouter (the TLS slot of the thread's router)
@@ -497,29 +477,6 @@ public:
 };
 
 
-template<typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline hkArray() {}
-
-    __forceinline ~hkArray() { releaseMemory(); }
-
-    __forceinline void clear()
-    {
-        this->m_size = 0;
-    }
-
-    __forceinline void releaseMemory()
-    {
-        clear();
-        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get(this).bufFree(this->m_data, this->getCapacity() * int(sizeof(T)));
-        this->m_data = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
-};
 
 template<typename T>
 class hkLocalArray : public hkArray<T, hkContainerHeapAllocator>

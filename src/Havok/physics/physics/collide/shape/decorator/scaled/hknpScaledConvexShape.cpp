@@ -19,6 +19,7 @@
 #include "shared/hknpShapeQueryInfo.h"
 #include "shared/hknpShapeKeyPath.h"
 #include "shared/hkDiagonalizedMassProperties.h"
+#include "types/hknpShapeSignals.h"
 
 // @f4 0x1416df480
 // Base constructor of the object.
@@ -1048,14 +1049,6 @@ public:
 };
 
 
-class hknpShapeSignals
-{
-public:
-    void* m_first;
-    void* m_second;
-
-    hknpShapeSignals() : m_first(0), m_second(0) {}
-};
 
 class hknpScaledConvexShapeBase
 {

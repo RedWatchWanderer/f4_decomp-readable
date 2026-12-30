@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <new>
+#include "shared/NiQuaternion.h"
 
 // @f4 0x141c4f770
 namespace ns_NiLinRotKey_RegisterLoader {
@@ -126,7 +127,6 @@ void NiLinRotKey_DeleteArray(void* apArg1)
 
 // @f4 0x141c4fdc0
 namespace ns_NiLinRotKey_Interpolate {
-class NiQuaternion { public: float w,x,y,z; void Slerp(float, const NiQuaternion&, const NiQuaternion&); };
 struct RotationKey { float time; NiQuaternion value; };
 
 void NiLinRotKey_Interpolate(float weight, const RotationKey* left, const RotationKey* right, NiQuaternion* result)

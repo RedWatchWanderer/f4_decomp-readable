@@ -450,7 +450,6 @@ void* IBSTCreator<MovementAgent>::BSTDerivedCreator_scalar_deleting_dtor_Movemen
 }   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementPlannerAgentHorseControlsLoadScrapper
 
 // @f4 0x1409c3690
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementPlannerAgentKeepOffsetLoadScrapper {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -480,7 +479,6 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementPlannerAgentKeepOffsetLoad
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementPlannerAgentKeepOffsetLoadScrapper
 
 // @f4 0x1409c36e0
 namespace ns_MovementPlannerAgentHorseControlsLoadScrapper_scalar_deleting_dtor {

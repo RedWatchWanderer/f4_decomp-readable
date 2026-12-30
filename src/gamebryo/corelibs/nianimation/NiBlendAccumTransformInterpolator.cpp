@@ -7,6 +7,8 @@
 #include "NiObject.h"
 #include "shared/Container.h"
 #include "fields/NiBlendAccumTransformInterpolator.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiStream.h"
 
 // @f4 0x141c27800
 namespace ns_NiBlendAccumTransformInterpolator_CreateClone {
@@ -30,7 +32,6 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-class NiCloningProcess;
 
 // src: RTTI
 class NiBlendAccumTransformInterpolator
@@ -78,7 +79,6 @@ extern "C" {
     extern unsigned int MemoryManager_Instance_uiinitFence;
 }
 
-class NiStream { public: void* vptr; char pad[0x6f0]; };
 typedef struct { char pad[0x30]; void LoadBinary(NiStream&); } NiMatrix3;
 typedef struct { char pad[0x20]; void LoadBinary(NiStream&); } NiQuatTransform;
 

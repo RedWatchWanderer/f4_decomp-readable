@@ -4,13 +4,13 @@
 #include "hkPlanarPrelude.h"
 #include "hknpSolverInfo.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
 
 // @f4 0x1414b4d30
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpWorld_setBodyCollisionLookAheadDistance {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hknpBodyIdBaseDiscriminant;
 class hknpThreadSafetyCheck {
 public:
   void acquireWriteAccess();

@@ -109,7 +109,6 @@ void NiPoint3::PointsEqualFloatTimesPoints(NiPoint3* __restrict result, float sc
 }   // namespace ns_NiPoint3_PointsEqualFloatTimesPoints
 
 // @f4 0x141bc5ab0
-namespace ns_NiPoint3_PointsPlusEqualFloatTimesPoints {
 class NiPoint3
 {
 public:
@@ -144,7 +143,6 @@ void NiPoint3::PointsPlusEqualFloatTimesPoints(NiPoint3* pkDst, float f, const N
         pkDst[i] += f * pkSrc[i];
     }
 }
-}   // namespace ns_NiPoint3_PointsPlusEqualFloatTimesPoints
 
 // @f4 0x141bc5c60
 namespace ns_NiPoint3_WeightedPointsPlusWeightedPoints {

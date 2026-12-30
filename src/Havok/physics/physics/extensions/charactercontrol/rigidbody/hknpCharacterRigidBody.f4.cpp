@@ -21,6 +21,8 @@
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpShapeQueryInfo.h"
 #include "shared/hknpSimulation.h"
+#include "types/hkClass.h"
+#include "types/hkLocalFrame.h"
 
 // @f4 0x141a71380
 namespace ns_hknpCharacterRigidBody_ctor {
@@ -89,7 +91,6 @@ struct hkArrayUtil
     }
 };
 
-class hkClass;
 
 
 
@@ -114,7 +115,6 @@ struct hknpBodyId { unsigned int m_value; __forceinline hknpBodyId() {} __forcei
 struct hknpMotionId { unsigned int m_value; __forceinline hknpMotionId() {} __forceinline hknpMotionId(unsigned int v):m_value(v) {} };
 struct hknpMaterialId { unsigned short m_value; __forceinline hknpMaterialId() {} __forceinline hknpMaterialId(unsigned short v):m_value(v) {} };
 class hknpShape : public hkReferencedObject {};
-class hkLocalFrame : public hkReferencedObject {};
 class hknpSurfaceVelocity;
 class hknpMaterial {
 public:

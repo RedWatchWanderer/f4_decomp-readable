@@ -5,6 +5,8 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "Actor.h"
+#include "types/CombatAIFormulas.h"
 
 // @f4 0x14123d820
 namespace ns_CombatAIFormulas_Magic_lambda_3917b636_operator_call {
@@ -68,8 +70,6 @@ float CombatAIFormulas_CalcCastOffensiveConcentrationMagicChance()
 }   // namespace ns_CombatAIFormulas_CalcCastOffensiveConcentrationMagicChance
 
 // @f4 0x14123d9d0
-namespace ns_CombatAIFormulas_CalcCastOffensiveConcentrationMagicCastTime {
-struct Actor;
 struct MagicItem;
 
 extern float fCombatCastConcentrationOffensiveMagicCastTimeMin_uValue_str;
@@ -79,10 +79,6 @@ float CombatAIFormulas_CalcModifiedOffensiveMult(Actor* apActor, MagicItem const
 float BSRandom_Float(float lo, float hi);
 float LerpByFactor(float a, float b, float t);
 
-// src: PC_PDB_2019 0x14123d9d0
-struct CombatAIFormulas {
-    static float CalcCastOffensiveConcentrationMagicCastTime(Actor* apActor, MagicItem const* apMagic);
-};
 
 float CombatAIFormulas::CalcCastOffensiveConcentrationMagicCastTime(Actor* apActor, MagicItem const* apMagic)
 {
@@ -93,7 +89,6 @@ float CombatAIFormulas::CalcCastOffensiveConcentrationMagicCastTime(Actor* apAct
     float extra = reinterpret_cast<float (*)(void const*)>(vtable[120])(apMagic);
     return rnd + extra;
 }
-}   // namespace ns_CombatAIFormulas_CalcCastOffensiveConcentrationMagicCastTime
 
 // @f4 0x14123da30
 namespace ns_CombatAIFormulas_CalcCastOffensiveConcentrationMagicWaitTime {

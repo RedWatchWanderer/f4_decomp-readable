@@ -312,7 +312,6 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 }   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequestStopMoving
 
 // @f4 0x140798f40
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PathingRequestStopMoving {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -342,7 +341,6 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestStopMoving_Scalar
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PathingRequestStopMoving
 
 // @f4 0x140798f90
 namespace ns_PathingRequestStopMoving_scalar_deleting_dtor {

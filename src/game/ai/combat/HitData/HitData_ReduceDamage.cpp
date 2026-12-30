@@ -8,6 +8,11 @@
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
 #include "BSTEventSink.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSTransformDeltaEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
+#include "types/MovementMessageUpdateRequestImmediate.h"
+#include "types/BGSAttackData.h"
 
 class ActorValueInfo;
 class TESAmmo;
@@ -16,13 +21,9 @@ class TESObjectWEAP;
 class SpellItem;
 class VATSCommand;
 struct ActorCPMEvent;
-struct BSMovementDataChangedEvent;
-class BSTransformDeltaEvent;
-struct BSSubGraphActivationUpdate;
 class bhkCharacterMoveFinishEvent;
 class bhkNonSupportContactEvent;
 class bhkCharacterStateChangeEvent;
-class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents {
 struct PerkValueChangedEvent;
 struct PerkEntryUpdatedEvent;
@@ -138,7 +139,6 @@ public:
     T* get() const { return this->m_pObject; }
 };
 
-class BGSAttackData;
 
 // The damage test uses the boolean result from MagicTarget slot 4.
 class MagicTarget

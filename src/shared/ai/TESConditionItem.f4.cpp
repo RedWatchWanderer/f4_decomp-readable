@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "shared/FUNCTION_DATA.h"
 #include "shared/HandleManager.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x14072c530
 namespace ns_TESConditionItem_IsTrue_ConditionCheckParams {
@@ -35,7 +36,6 @@ class BGSStoryEvent;
 class BGSPackageDataList;
 class IPackageData;
 class IAITarget;
-class BGSKeyword;
 class TESGlobal;
 class BGSStoryEventManager;
 struct ConditionCheckParams;

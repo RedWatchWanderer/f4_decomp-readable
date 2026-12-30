@@ -8,6 +8,10 @@
 #include "BSScrapArray.h"
 #include <new>
 #include "shared/BSTValueEventSink.h"
+#include "types/BSFixedStringCS.h"
+#include "types/TESObject.h"
+#include "types/ExtraDataList.h"
+#include "types/TESContainer.h"
 
 // @f4 0x140a90060
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -96,11 +100,6 @@ public:
     if (BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent)
       BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent->source.UnregisterSink(this);
   }
-};
-class BSFixedStringCS {
-public:
-  unsigned QLength() const;
-  void *pData;
 };
 template <class Event> class BSTValueEventSource {
 public:
@@ -221,19 +220,11 @@ namespace BSContainer
     };
 }
 
-class TESObject
-{
-};
 
 class TESBoundObject : public TESObject
 {
 };
 
-class ExtraDataList
-{
-public:
-    bool CompareListForUI(const ExtraDataList& arOther) const;
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -362,11 +353,6 @@ namespace InventoryUserUIUtils
     bool IsValidItem(const BGSInventoryItem& arItem, uint32_t auiStackIndex);
 }
 
-class TESContainer
-{
-public:
-    static bool IsGold(const TESObject* apObject);
-};
 
 struct QuickContainerGroupedStack
 {

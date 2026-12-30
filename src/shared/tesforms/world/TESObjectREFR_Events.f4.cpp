@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "types/BGSAttackData.h"
 
 // @f4 0x1404341e0
 namespace ns_REFREventCallbacks_IEventCallback_LoadAndCreate {
@@ -340,7 +341,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 }
 
 // src: PC_PDB_2019 (HitData layout, fields used here)
-class BGSAttackData;
 class HitData {
 public:
     uint64_t unk0;

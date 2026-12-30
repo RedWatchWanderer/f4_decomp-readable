@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "BSTEventSink.h"
+#include "types/BSFixedStringWCS.h"
 
 // src: PC_PDB_2019 0x142110430 (function name and the locals translationFile, spfileOpenerBase and parser)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types)
@@ -634,7 +635,6 @@ public:
     unsigned short sMaxLen;
 };
 
-class BSFixedStringWCS;
 struct BSTScatterTableDefaultKVStorage;
 
 // src: PDB 1.10.155 (struct template BSTScatterTableEntry)

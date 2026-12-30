@@ -12,15 +12,6 @@ namespace ns_hclClothData_ctor_char {
 // src: RTTI (hclClothData : hkReferencedObject) and Havok's class shape: default constructor with an empty name and
 // six empty arrays (hkArray default: no data, size 0, DONT_DEALLOCATE capacity flag).
 
-// src: Havok (hkReferencedObject)
-class __declspec(novtable) hkReferencedObject
-{
-public:
-    hkReferencedObject() : m_memSizeAndRefCount(0xffff0001) {}
-    virtual ~hkReferencedObject();
-
-    uint32_t m_memSizeAndRefCount;   // 08
-};
 
 class hkStringPtr;
 hkStringPtr* hkStringPtr_ctor_char(hkStringPtr* string) throw();   // hkStringPtr()

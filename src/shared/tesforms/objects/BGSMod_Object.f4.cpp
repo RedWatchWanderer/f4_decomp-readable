@@ -8,6 +8,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/BGSMaterialSwap.h"
 
 // @f4 0x1402f3360
 namespace ns_BGSMod_Attachment_Mod_TryAttach3DRecurse {
@@ -16,7 +17,6 @@ class NiAVObject;
 class NiNode;
 class NiCloningProcess;
 class TBO_InstanceData;
-class BGSMaterialSwap;
 
 namespace BSResource
 {

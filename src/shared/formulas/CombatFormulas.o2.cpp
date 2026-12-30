@@ -29,6 +29,28 @@
 #include "BSHandleRefObject.h"
 #include "BSTEventSink.h"
 #include "IAnimationGraphManagerHolder.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSKeyword.h"
+#include "types/AttackData.h"
+#include "types/BGSAttackData.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/ExtraDataList.h"
+#include "IMovementState.h"
+#include "types/BGSLocation.h"
+#include "types/ActorMover.h"
+#include "types/CombatController.h"
+#include "types/TESFaction.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/CastPowerItem.h"
+#include "types/Perks.h"
+#include "types/BipedAnim.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSImpactDataSet.h"
+#include "types/BGSMaterialType.h"
+#include "types/BGSInstanceNamingRules.h"
 
 // @f4 0x14065ef90
 namespace ns_CombatFormulas_GetDamageSkillMultiplier {
@@ -901,8 +923,6 @@ extern float fActionPointsAttackWeaponBase_uValue_str;
 extern float fActionPointsAttackWeaponMult_uValue_str;
 extern float fPowerAttackActionPointsPenalty_uValue_str;
 
-class BGSEquipSlot;
-class BGSKeyword;
 class SpellItem;
 
 // src: PDB 1.10.155
@@ -936,31 +956,7 @@ class BGSObjectInstanceT : public BGSObjectInstance
 };
 
 
-// src: PDB 1.10.155
-struct AttackData
-{
-	float fDamageMult;            // 00
-	float fAttackChance;          // 04
-	SpellItem* pAttackSpell;      // 08
-	unsigned int uiFlags;         // 10
-	float fAttackAngle;           // 14
-	float fStrikeAngle;           // 18
-	int iStaggerOffset;           // 1C
-	BGSKeyword* pAttackType;      // 20
-	float fKnockdown;             // 28
-	float fRecoveryTime;          // 2C
-	float fActionPointsMult;      // 30
-};
 
-// src: PDB 1.10.155
-class BGSAttackData : public NiRefObject
-{
-public:
-	BSFixedString Event;               // 10
-	AttackData Data;                   // 18
-	BGSEquipSlot* pWeaponEquipSlot;    // 50
-	BGSEquipSlot* pRequiredEquipSlot;  // 58
-};
 
 extern "C" float TESWeightForm_GetFormWeight(TESForm* apObject, TBO_InstanceData* apInstanceData);
 extern "C" const BGSObjectInstanceT<TESObjectWEAP>* Actor_GetUnarmedWeapon(Actor* apActor, BGSObjectInstanceT<TESObjectWEAP>* apResult);
@@ -1480,18 +1476,9 @@ public:
 };
 
 class TESFileArray;
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    TESFileArray* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-};
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 struct Event;
 }
@@ -1505,11 +1492,8 @@ public:
     virtual float GetActorValue(const ActorValueInfo& arInfo);
 };
 
-class TESObjectCELL;
 class TESBoundObject;
-class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
                       public BSTEventSink<BSActiveGraphIfInactiveEvent>,
@@ -1544,10 +1528,6 @@ public:
 };
 
 
-class IMovementState {
-public:
-    virtual ~IMovementState();
-};
 
 class ActorState : public IMovementState {
 public:
@@ -1557,18 +1537,9 @@ public:
     unsigned int uiFlags2;
 };
 
-class BGSLocation;
-class ActorMover;
-class BGSKeyword;
 class MovementControllerNPC;
 class TESPackage;
-class CombatController;
-class TESFaction;
-class BGSDialogueBranch;
-class CastPowerItem;
 class TESRace;
-class Perks;
-class BipedAnim;
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState {
 public:
     void* pUnknown138;
@@ -2256,14 +2227,8 @@ public:
 
 class TESFileArray;
 class BGSTransform;
-class BGSMaterialSwap;
 class EnchantmentItem;
 class DestructibleObjectData;
-class BGSEquipSlot;
-class BGSSoundDescriptorForm;
-class BGSImpactDataSet;
-class BGSMaterialType;
-class BGSInstanceNamingRules;
 class TESObjectWEAP {
 public:
     class InstanceData {

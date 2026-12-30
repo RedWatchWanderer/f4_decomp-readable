@@ -15,23 +15,23 @@
 #include "shared/HandleManager.h"
 #include "TESObjectREFR.h"
 #include "shared/TESChildCell.h"
+#include "types/ActorMover.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BGSKeyword.h"
+#include "types/ActorPackageData.h"
+#include "types/BGSStoryTeller.h"
 
-class Actor;
-class ActorMover;
 class CombatController;
 class TESObjectCELL;
 class TESWorldSpace;
 class TESTopic;
 class TESTopicInfo;
-class BGSDialogueBranch;
-class BGSKeyword;
 class BSPathingAvoidNodeArray;
 class PackageLocation;
 class PackageTarget;
 class PlayerCharacter;
 struct HighProcessData;
 struct MiddleLowProcessData;
-class ActorPackageData;
 
 #include "NiPoint3A.h"
 
@@ -445,7 +445,6 @@ public:
 };
 
 class TES;
-class BGSStoryTeller;
 
 extern PlayerCharacter* pPlayer_2;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;

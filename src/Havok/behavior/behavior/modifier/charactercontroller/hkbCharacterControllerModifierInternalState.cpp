@@ -3,6 +3,7 @@
 #include <windows.h>
 #include <new>
 #include <xmmintrin.h>
+#include "types/hkbCharacterControllerModifier.h"
 
 // @f4 0x141fc9e00
 namespace ns_hkbCharacterControllerModifier_createInternalState {
@@ -20,9 +21,6 @@ struct hkbCharacterControllerModifierInternalState : hkReferencedObject
     uint32_t m_memSizeAndRefCount;
 };
 
-struct hkbCharacterControllerModifier
-{
-};
 
 struct Allocator
 {

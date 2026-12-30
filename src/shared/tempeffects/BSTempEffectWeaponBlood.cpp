@@ -18,6 +18,7 @@
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
 #include "shared/NiRefObj.h"
+#include "types/BSTempEffect.h"
 
 // @f4 0x140738da0
 namespace ns_BSTempEffectWeaponBlood_lambda_b4f61d57_operator_call {
@@ -127,13 +128,8 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& crc, unsigned __int64 data, unsigned int seed);
 }
 
-class NiAVObject;
 class ProcessLists;
 
-// src: PC_PDB_2019, temporary effect hierarchy
-class BSTempEffect : public NiRefObject
-{
-};
 
 class BSTempEffectWeaponBlood : public BSTempEffect
 {
@@ -258,10 +254,6 @@ public:
     T* m_pObject;
 };
 
-// src: PC_PDB_2019 (BSTempEffect, reduced)
-class BSTempEffect : public NiRefObject
-{
-};
 
 // src: PC_PDB_2019 (BSTempEffectWeaponBlood, reduced)
 class BSTempEffectWeaponBlood : public BSTempEffect

@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include <math.h>
 #include "shared/BSTArrayIterator.h"
+#include "types/ImageSpaceShaderParam.h"
 
 // @f4 0x142818b80
 namespace ns_BSImagespaceShaderLensFlare_SetupVisLightData {
@@ -299,11 +300,6 @@ struct SkyLike {
     BSLight* sunLight;
 };
 
-class ImageSpaceShaderParam {
-public:
-    char data[144];
-    void SetVertexConstant(int aiIndex, float afVal0, float afVal1, float afVal2, float afVal3);
-};
 
 extern BSLensFlareRenderData* BSImagespaceShaderLensFlare_pSolarLensFlare_DO;
 extern SkyLike* BSShaderManager_St;

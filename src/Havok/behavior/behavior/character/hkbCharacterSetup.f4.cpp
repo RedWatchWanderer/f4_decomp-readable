@@ -3,6 +3,10 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkbAnimationBindingSet.h"
+#include "types/hkaMirroredSkeleton.h"
+#include "types/hkbSymbolIdMap.h"
+#include "types/hkCriticalSection.h"
 
 // @f4 0x141878e90
 namespace ns_hkbCharacterSetup_ctor {
@@ -125,10 +129,7 @@ struct hkObjectArray {
 
 class hkaSkeletonMapper : public hkReferencedObject {};
 class hkaSkeleton : public hkReferencedObject {};
-class hkbAnimationBindingSet : public hkReferencedObject {};
 class hkbCharacterData : public hkReferencedObject {};
-class hkaMirroredSkeleton : public hkReferencedObject {};
-class hkbSymbolIdMap : public hkReferencedObject {};
 
 // src: PC_PDB_2019 0x141878f30
 class hkbCharacterSetup : public hkReferencedObject {
@@ -161,7 +162,6 @@ class hkaSkeleton;
 class hkaMirroredSkeleton;
 class hkbCharacterData;
 class hkbMirroredSkeletonInfo;
-class hkCriticalSection;
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(hkCriticalSection* section);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(hkCriticalSection* section);

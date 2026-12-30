@@ -3,6 +3,7 @@
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
 #include <math.h>
+#include "types/BGSObjectInstanceExtra.h"
 
 class NiNode;
 class TESModel;
@@ -338,7 +339,6 @@ public:
   signed char cAnimationType;
 };
 class TBO_InstanceData;
-class BGSObjectInstanceExtra;
 class TESObjectARMA;
 struct BIPOBJECT {
   TESForm *pParent;

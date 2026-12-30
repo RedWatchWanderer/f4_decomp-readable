@@ -14,6 +14,10 @@
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
 #include "shared/NiColor.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiNode.h"
+#include "types/NiCloningProcess.h"
 
 // @f4 0x141bd45f0
 namespace ns_NiSpotLight_CreateClone {
@@ -48,10 +52,6 @@ public:
 };
 
 class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
-class NiNode;
-class NiCloningProcess;
 
 
 

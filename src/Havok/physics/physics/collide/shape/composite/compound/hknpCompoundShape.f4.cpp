@@ -21,6 +21,8 @@
 #include "shared/hknpConstraintIdDiscriminant.h"
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "hkAabb16.h"
+#include "types/hkDataClassImpl.h"
+#include "types/hkDataClass_MemberInfo.h"
 
 // @f4 0x14165a090
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -1403,8 +1405,6 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 struct hkContainerHeapAllocator {
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
-// The result of a Havok operation.  src: modding community (Buffout 4 PDB)
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
 struct hkResult {
     hkResult(hkResultEnum b) : m_enum(b) {}
     hkResultEnum m_enum;
@@ -1472,119 +1472,11 @@ HK_FORCE_INLINE void hkDeallocateStack(T* p, int n)
     hkMemoryRouter::getInstance().stack().fastBlockFree(p, (n * (int)sizeof(T) + 127) & ~127);
 }
 
-// The root of Havok's classes with virtual functions.  src: modding community (Buffout 4 PDB)
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
-// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
-class hkReferencedObject : public hkBaseObject {
-public:
-    // Slot order: src: reasoned (deleteThisReferencedObject is slot 3)
-    virtual ~hkReferencedObject() {}
-    virtual void* getClassType();
-    virtual void* __first_virtual_table_function__();
-    virtual void deleteThisReferencedObject() const;
 
-    // A new object holds one reference and has no size of its own until the heap gives one.  src: reasoned
-    HK_FORCE_INLINE hkReferencedObject() : m_memSizeAndRefCount(0xffff0001) {}
-
-    // Adds one reference (the count is the low 16 bits; objects with no size are static and never counted).
-    // src: reasoned
-    HK_FORCE_INLINE void addReference() const
-    {
-        if (m_memSize != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_memSizeAndRefCount), newValue, oldValue) != oldValue);
-        }
-    }
-
-    // Drops one reference (the count is the low 16 bits; objects with no size are static and never counted).
-    // src: reasoned
-    HK_FORCE_INLINE void removeReference() const
-    {
-        if (m_memSize != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_memSizeAndRefCount), newValue, oldValue) != oldValue);
-            if ((newValue & 0xFFFF) == 0) {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    union {
-        long m_memSizeAndRefCount;
-        struct {
-            unsigned short m_referenceCount;
-            unsigned short m_memSize;
-        };
-    };
-};
-
-// A counted reference to a Havok object.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkRefPtr {
-public:
-    hkRefPtr() : m_pntr(0) {}
-    HK_FORCE_INLINE hkRefPtr(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr)
-            rp.m_pntr->addReference();
-        m_pntr = rp.m_pntr;
-    }
-    HK_FORCE_INLINE hkRefPtr& operator=(T* e)
-    {
-        if (e)
-            e->addReference();
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = e;
-        return *this;
-    }
-    HK_FORCE_INLINE hkRefPtr& operator=(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr)
-            rp.m_pntr->addReference();
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = rp.m_pntr;
-        return *this;
-    }
-    HK_FORCE_INLINE void setAndDontIncrementRefCount(T* e)
-    {
-        if (m_pntr && m_pntr != e)
-            m_pntr->removeReference();
-        m_pntr = e;
-    }
-    HK_FORCE_INLINE ~hkRefPtr()
-    {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-    T* val() const { return m_pntr; }
-    T* operator->() const { return m_pntr; }
-    operator T*() const { return m_pntr; }
-    T* m_pntr;
-};
 
 template <class T> struct hkIsPodType { typedef hkTypeIsClass type; };
 
-// A typed integer id with a reserved invalid value.  src: modding community (Havok headers)
-template <typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
-struct hkHandle {
-    HK_FORCE_INLINE bool isValid() const { return m_value != INVALID_VALUE; }
-    TYPE m_value;
-};
 template <typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
 struct hkIsPodType<hkHandle<TYPE, INVALID_VALUE, DISCRIMINANT> > { typedef hkTypeIsPod type; };
 
@@ -1664,18 +1556,7 @@ public:
     __m128 m_quad;
 };
 
-// A counted reference to any Havok object.  src: modding community (Buffout 4 PDB)
-class hkRefVariant : public hkRefPtr<hkReferencedObject> {
-};
 
-// An enum kept in a smaller integer.  src: modding community (Havok headers)
-template <typename ENUM, typename STORAGE>
-class hkEnum {
-public:
-    HK_FORCE_INLINE hkEnum() {}
-    HK_FORCE_INLINE hkEnum(ENUM e) : m_storage(static_cast<STORAGE>(e)) {}
-    STORAGE m_storage;
-};
 
 // A list of callbacks.  src: modding community (Buffout 4 PDB)
 class hkSignal {
@@ -1854,15 +1735,6 @@ extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 extern hkMemoryAllocator hkContainerDebugAllocator_s_alloc;
 template <> struct hkIsPodType<hkVector4f> { typedef hkTypeIsPod type; };
 template <> struct hkIsPodType<hkQsTransformf> { typedef hkTypeIsPod type; };
-class hkDataClassImpl;
-// What a data class says about one member.  src: modding community (Buffout 4 PDB); field names src: reasoned
-struct hkDataClass_MemberInfo {
-    HK_FORCE_INLINE hkDataClass_MemberInfo() : m_name(0), m_owner(0), m_type(0), m_valuePtr(0) {}
-    const char* m_name;               // +00
-    const hkDataClassImpl* m_owner;   // +08
-    void* m_type;                     // +10
-    const void* m_valuePtr;           // +18
-};
 // An array whose first block comes from the thread's stack allocator.  src: modding community (Havok headers)
 template <class T>
 class hkLocalArray : public hkArray<T> {

@@ -5,6 +5,8 @@
 #include <functional>
 #include <memory>
 #include <new>
+#include "types/ScrapHeap.h"
+#include "types/TESScenePhaseEvent.h"
 extern void BSFixedString_ctor(BSFixedString *) throw();
 extern void BSFixedString_dtor(BSFixedString *) throw();
 class BSHandleRefObject : public NiRefObject {
@@ -41,7 +43,6 @@ public:
   }
   ~AutoMemContext() { etMemContextS = iOldMemContext; }
 };
-class ScrapHeap;
 extern void *ScrapHeap_Allocate(ScrapHeap *, size_t, size_t);
 struct FunctionMethods;
 struct FunctionBody {
@@ -174,7 +175,6 @@ struct TESPackageEvent;
 struct TESSceneActionEvent;
 struct TESQuestStageEvent;
 struct TESSceneEvent;
-struct TESScenePhaseEvent;
 struct TESTopicInfoEvent;
 namespace GameScript {
 struct HandlePolicy {

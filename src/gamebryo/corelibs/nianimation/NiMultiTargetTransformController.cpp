@@ -12,6 +12,28 @@
 #include "NiObject.h"
 #include "shared/FixedString.h"
 #include "NiAVObject.h"
+#include "types/NiMultiTargetTransformController.h"
+#include "types/NiBlendTransformInterpolator.h"
+#include "types/NiRTTI.h"
+#include "types/NiNode.h"
+#include "types/NiSwitchNode.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSGeometry.h"
+#include "types/NiTriStrips.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/NiGeometry.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiParticles.h"
+#include "types/NiParticleSystem.h"
+#include "types/BSLines.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiStream.h"
 
 // @f4 0x141c1c1c0
 namespace ns_NiMultiTargetTransformController_CopyMembers {
@@ -604,12 +626,6 @@ struct NiQuatTransform
 
 
 
-struct NiMultiTargetTransformController
-{
-    char pad[0x50];
-    NiAVObject** m_ppkTargets;
-    unsigned __int16 m_usNumInterps;
-};
 
 void* NiMultiTargetTransformController_CreatePoseInterpolator(NiMultiTargetTransformController* aController, unsigned __int16 aIndex)
 {
@@ -661,12 +677,6 @@ namespace ns_NiMultiTargetTransformController_CreateBlendInterpolator {
 
 
 
-// src: RTTI (NiBlendTransformInterpolator)
-class NiBlendTransformInterpolator : public NiObject
-{
-public:
-    unsigned char unknown010[0x38];
-};
 
 // src: RTTI (NiMultiTargetTransformController); the array is named in our own words.
 class NiMultiTargetTransformController : public NiObject
@@ -830,8 +840,6 @@ bool NiMultiTargetTransformController_TargetIsRequiredType(Object* object)
 
 // @f4 0x141c1cd70
 namespace ns_NiMultiTargetTransformController_ProcessClone {
-class NiObject;
-class NiAVObject;
 class NiCloningProcess;
 
 namespace BSCRC32 {
@@ -1028,31 +1036,11 @@ namespace ns_NiMultiTargetTransformController_InterpolatorIsCorrectType {
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
-class NiStream;
 
 // Gamebryo's base object: its virtual slots 00-1F after CommonLibF4 NiObject.h and NiRefObject.h.
 class NiObject

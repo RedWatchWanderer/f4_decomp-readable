@@ -36,6 +36,15 @@
 #include "shared/TESObjectWEAP.h"
 #include "BSTSingletonImplicit.h"
 #include "NiPointer.h"
+#include "types/EffectItem.h"
+#include "types/BGSKeyword.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BGSObjectInstanceExtra.h"
+#include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/TBO_InstanceData.h"
+#include "types/ExtraDataList.h"
+#include "types/BaseExtraList.h"
 
 // @f4 0x140baad50
 namespace ns_RobotModMenu_FillModSlotList {
@@ -161,7 +170,6 @@ namespace ns_RobotModMenu_ShouldShowModSlot_uchar {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class BGSKeyword;
 
 namespace BSContainer {
 enum ForEachResult { STOP, CONTINUE };
@@ -1130,7 +1138,6 @@ public:
     }
 };
 
-class BGSKeyword;
 class BGSComponent;
 
 // A form and a count.  src: PC_PDB_2019 (class name)
@@ -1606,7 +1613,6 @@ struct OBJ_REFR {
 };
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 // src: PC_PDB_2019 BGSInventoryListEvent
 struct BGSInventoryListEvent {
     struct Event;
@@ -1795,9 +1801,6 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QBuildRobot();
 
 
 
-// src: PC_PDB_2019 BGSObjectInstanceExtra
-class BGSObjectInstanceExtra : public BSExtraData {
-};
 
 
 // A list of extra data.  src: PC_PDB_2019 BaseExtraList
@@ -2246,7 +2249,6 @@ namespace BSContainer {
     };
 }
 
-class BGSKeyword;
 
 // A list of forms.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4: the forms at +20)
 class BGSListForm {
@@ -2569,8 +2571,6 @@ public:
 };
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
-class TESObjectCELL;
-class LOADED_REF_DATA;
 class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -2898,13 +2898,7 @@ void RobotModMenu::RenameCurrent(const char* apNewName)
 namespace ns_RobotModMenu_SetDataForConditionCheck {
 // src: PC_PDB_2019 0x140baccc0
 
-class TBO_InstanceData;
 
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 
 class TESObjectREFR
@@ -3230,10 +3224,6 @@ public:
 };
 
 
-class ExtraDataList {
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -4463,11 +4453,6 @@ public:
     T* m_pObject;
 };
 
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(uint8_t acType) const;
-    uint8_t pad00[0x18];
-};
 
 class BGSInventoryList {
 public:
@@ -5587,7 +5572,6 @@ int lambda_699499244ecfb084a60abfa49fb3b0d2::operator()(TESForm *apObj) const {
 
 // @f4 0x140bb0bc0
 namespace ns_RobotModMenu_lambda_8dff298f_operator_call {
-class EffectItem;
 
 class TBO_InstanceData {
 public:

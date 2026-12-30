@@ -11,6 +11,7 @@
 #include "shared/MethodIGNORE.h"
 #include "shared/MethodINVERT.h"
 #include "shared/hclOperator.h"
+#include "types/hclVectorBuffer.h"
 
 // @f4 0x141f88350
 namespace ns_hclObjectSpaceMeshMeshDeformOperator_ctor_hclOperatorType {
@@ -687,12 +688,6 @@ struct hkMonitorStream {
         return *static_cast<hkMonitorStream *>(TlsGetValue(hkMonitorStream_m_instance));
     }
 };
-struct hclVectorBuffer {
-    void *m_bufferStart;
-    unsigned m_numElements;
-    unsigned char m_stride;
-    unsigned m_flags;
-};
 struct hclTriangleBuffer {
     const void *m_bufferStart;
     unsigned m_numElements;
@@ -784,12 +779,6 @@ struct hkMonitorStream {
     static hkMonitorStream &getInstance() {
         return *static_cast<hkMonitorStream *>(TlsGetValue(hkMonitorStream_m_instance));
     }
-};
-struct hclVectorBuffer {
-    void *m_bufferStart;
-    unsigned m_numElements;
-    unsigned char m_stride;
-    unsigned m_flags;
 };
 struct hclTriangleBuffer {
     const void *m_bufferStart;

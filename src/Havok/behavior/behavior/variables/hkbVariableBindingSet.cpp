@@ -10,6 +10,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "fields/hkbVariableBindingSet.h"
+#include "types/hkClass.h"
 
 // @f4 0x1419b60e0
 namespace ns_hkbVariableBindingSet_copyVariablesToMembers {
@@ -351,7 +352,6 @@ uint64_t * hkbVariableBindingSet_findBindingByMemberPath(int64_t self,uint64_t m
 
 // @f4 0x1419b6660
 namespace ns_hkbVariableBindingSet_initMemberOffsetsInternal {
-struct hkClass;
 struct hkbBindable;
 
 struct hkVariant
@@ -481,7 +481,6 @@ void Copy(Elem* pDst, int n, const Elem* pSrc)
 // @f4 0x1419b67c0
 namespace ns_hkArrayUtil_destruct_hkbVariableBindingSet_Binding {
 
-class hkClass;
 
 class hkbVariableBindingSet
 {
@@ -586,7 +585,6 @@ namespace ns_hkbVariableBindingSet_Binding_ctor_char {
 // src: PC_PDB_2019 0x1419b68d0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class hkClass;
 
 class hkStringPtr
 {

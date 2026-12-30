@@ -10,42 +10,13 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEventProperty.h"
+#include "havok_base.h"
 
 // @f4 0x141a69d00
 namespace ns_hkArrayUtil_destruct_hkaMeshBinding_Mapping {
-// src: PC_PDB_2019 0x141a69d00
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
-};
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	~hkArray()
-	{
-		m_size = 0;
-		if (m_capacityAndFlags >= 0)
-		{
-			hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-			alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-		}
-		m_data = 0;
-		m_capacityAndFlags = 0x80000000;
-	}
-};
 
 namespace hkaMeshBinding
 {
@@ -259,11 +230,6 @@ namespace ns_hkArrayBase_hkaMeshBinding_Mapping_clearAndDeallocate {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {

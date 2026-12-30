@@ -5,6 +5,9 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkxVertexBuffer.h"
+#include "types/hkxIndexBuffer.h"
+#include "types/hkxVertexAnimation.h"
 
 // @f4 0x141a9a4c0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -104,13 +107,7 @@ public:
     }
 };
 
-class hkxVertexBuffer : public hkReferencedObject {
-};
-class hkxIndexBuffer : public hkReferencedObject {
-};
 class hkxMaterial : public hkReferencedObject {
-};
-class hkxVertexAnimation : public hkReferencedObject {
 };
 // Which skeleton bones a mesh section's bone matrices stand for.  src: modding community (Havok headers)
 struct hkMeshBoneIndexMapping {

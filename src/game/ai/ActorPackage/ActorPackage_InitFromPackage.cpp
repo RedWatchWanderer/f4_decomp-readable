@@ -6,9 +6,9 @@
 #include "TESObjectREFR.h"
 #include <intrin.h>
 #include "Actor.h"
+#include "types/Calendar.h"
+#include "types/ActorPackageData.h"
 
-class Calendar;
-class ActorPackageData;
 
 // src: PC_PDB_2019 (TESPackage::PackData)
 struct PACKAGE_DATA

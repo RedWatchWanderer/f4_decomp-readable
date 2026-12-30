@@ -29,6 +29,60 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEventProperty.h"
+#include "types/hknpAction.h"
+#include "types/hkbEventPayload.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hkBlockStreamCommandWriter.h"
+#include "types/hkCommand.h"
+#include "types/hkLocalFrame.h"
+#include "types/hkPrimaryCommandDispatcher.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hkSecondaryCommandDispatcher.h"
+#include "types/hkSignal0.h"
+#include "types/hkTask.h"
+#include "types/hkTaskGraph.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpBodyIdPair.h"
+#include "types/hknpBodyQualityIdBaseDiscriminant.h"
+#include "types/hknpBroadPhaseConfig.h"
+#include "types/hknpClosestPointsQuery.h"
+#include "types/hknpCollisionCacheManager.h"
+#include "types/hknpCollisionDetector.h"
+#include "types/hknpCollisionDispatcher.h"
+#include "types/hknpCollisionQueryDispatcherBase.h"
+#include "types/hknpConstraint.h"
+#include "types/hknpConstraintAtomSolver.h"
+#include "types/hknpConstraintCinfo.h"
+#include "types/hknpConstraintSolver.h"
+#include "types/hknpContactConstraintSolver.h"
+#include "types/hknpDeactivationManager.h"
+#include "types/hknpDeactivationStepInfo.h"
+#include "types/hknpEventDispatcher.h"
+#include "types/hknpIdxRange.h"
+#include "types/hknpImmediateConstraintIdDiscriminant.h"
+#include "types/hknpInternalCommandProcessor.h"
+#include "types/hknpIslandIdDiscriminant.h"
+#include "types/hknpMaterialIdBaseDiscriminant.h"
+#include "types/hknpMaterialLibrary.h"
+#include "types/hknpMotionIdBaseDiscriminant.h"
+#include "types/hknpMotionPropertiesIdBaseDiscriminant.h"
+#include "types/hknpMotionPropertiesLibrary.h"
+#include "types/hknpNullShapeTagCodec.h"
+#include "types/hknpPostCollideTask.h"
+#include "types/hknpPostSolveTask.h"
+#include "types/hknpShapeCastQuery.h"
+#include "types/hknpShapeSignals.h"
+#include "types/hknpShapeTagCodec.h"
+#include "types/hknpSimulationContext.h"
+#include "types/hknpSolverIdDiscriminant.h"
+#include "types/hknpSpaceSplitter.h"
+#include "types/hknpSpaceSplitterData.h"
+#include "types/hknpSurfaceVelocity.h"
+#include "types/hknpWorldSignals.h"
+#include "types/hkpConstraintAtom.h"
+#include "types/hkpConstraintData.h"
+#include "types/hknpActionManager.h"
 
 // @f4 0x1414d4e00
 namespace ns_hknpActionManager_ctor {
@@ -245,7 +299,6 @@ struct _LIST_ENTRY;
 struct _RTL_CRITICAL_SECTION;
 struct _RTL_CRITICAL_SECTION_DEBUG;
 class hkBitField;
-class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
 	struct Block;
 }
@@ -261,44 +314,19 @@ namespace hkBlockStreamBase {
 namespace hkBlockStreamBase {
 	class Writer;
 }
-class hkBlockStreamCommandWriter;
-class hkCommand;
 class hkCriticalSection;
 class hkIntSpaceUtil;
-class hkLocalFrame;
-class hkPrimaryCommandDispatcher;
-class hkRefCountedProperties;
-class hkSecondaryCommandDispatcher;
-struct hkSignal0;
 struct hkSlot;
-class hkTask;
-struct hkTaskGraph;
-class hkThreadLocalBlockStreamAllocator;
-class hknpAction;
 class hknpActionManager;
 struct hknpBodyCinfo;
-struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyIdPair;
 class hknpBodyManager;
-struct hknpBodyQualityIdBaseDiscriminant;
 class hknpBodyQualityLibrary;
-class hknpBroadPhaseConfig;
-struct hknpClosestPointsQuery;
-class hknpCollisionCacheManager;
 class hknpCollisionCacheRange;
 class hknpCollisionCacheStream;
-class hknpCollisionDetector;
-class hknpCollisionDispatcher;
 class hknpCollisionFilter;
 class hknpCollisionQueryCollector;
-class hknpCollisionQueryDispatcherBase;
 class hknpCommandGrid;
-class hknpConstraint;
-class hknpConstraintAtomSolver;
-class hknpConstraintCinfo;
 class hknpConstraintManager;
-class hknpConstraintSolver;
-class hknpContactConstraintSolver;
 class hknpCsAtomJacGrid;
 class hknpCsAtomJacRange;
 class hknpCsContactJacGrid;
@@ -308,42 +336,16 @@ class hknpCsContactJacWriter;
 class hknpCsJacAndTempsRange;
 class hknpCsJacRange;
 class hknpDeactivatedIsland;
-class hknpDeactivationManager;
-class hknpDeactivationStepInfo;
 struct hknpDeactivationThreadData;
-class hknpEventDispatcher;
-struct hknpIdxRange;
-struct hknpImmediateConstraintIdDiscriminant;
-class hknpInternalCommandProcessor;
-struct hknpIslandIdDiscriminant;
-struct hknpMaterialIdBaseDiscriminant;
-class hknpMaterialLibrary;
 struct hknpMotionCinfo;
-struct hknpMotionIdBaseDiscriminant;
 class hknpMotionManager;
-struct hknpMotionPropertiesIdBaseDiscriminant;
-class hknpMotionPropertiesLibrary;
-class hknpNullShapeTagCodec;
-class hknpPostCollideTask;
-class hknpPostSolveTask;
-struct hknpShapeCastQuery;
 class hknpShapeManager;
-class hknpShapeSignals;
-class hknpShapeTagCodec;
-class hknpSimulationContext;
 class hknpSolverData;
-struct hknpSolverIdDiscriminant;
 class hknpSolverStepInfo;
 class hknpSolverSumVelocity;
 class hknpSolverVelocity;
-class hknpSpaceSplitter;
-struct hknpSpaceSplitterData;
-class hknpSurfaceVelocity;
 class hknpWorld;
 struct hknpWorldCinfo;
-struct hknpWorldSignals;
-struct hkpConstraintAtom;
-class hkpConstraintData;
 struct hkpConstraintRuntime;
 template<> struct hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >
 {
@@ -395,11 +397,6 @@ public:
 	hkArray<hkRefPtr<hknpAction>,hkContainerHeapAllocator> m_actions;
 	hkBitField m_bodies;
 	hknpActionManager::Signals m_signals;
-};
-class hknpAction : public hkReferencedObject
-{
-public:
-	unsigned __int64 m_userData;
 };
 bool hknpActionManager::isActionAdded(hknpAction* action) const
 {
@@ -512,10 +509,6 @@ namespace ns_hknpActionManagerEx_unsubscribeFromWorld {
 // src: PC_PDB_2019 0x1414d5830
 
 
-struct hkSignal {
-    void* m_slots;  // hkPtrAndInt<hkSlot, unsigned int, 3>
-    void unsubscribeAll(void* listener);  // src: PC_PDB_2019 0x1416a5250
-};
 
 struct hkSignal1 : hkSignal {};
 struct hkSignal2 : hkSignal {};
@@ -564,7 +557,6 @@ void hknpActionManagerEx::unsubscribeFromWorld() {
 
 // @f4 0x1414d58a0
 namespace ns_hknpActionManagerEx_onPreCollide {
-class hknpActionManager { public: void applyActions(float); };
 
 void hknpActionManagerEx_onPreCollide(hknpActionManager* manager, void*, const float* step)
 {
@@ -1244,20 +1236,6 @@ extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hk
 
 
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hkSignal1_MemberSlot_operator_delete_hknpActionManagerEx(void* p)
@@ -1289,20 +1267,6 @@ extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hk
 
 
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hkSignal2_MemberSlot_operator_delete_hknpStepInput_hknpActionManagerEx(void* p)
@@ -1334,20 +1298,6 @@ extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hk
 
 
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hkSignal2_MemberSlot_operator_delete_hkVector4f(void* p)
@@ -1379,20 +1329,6 @@ extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hk
 
 
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hkSignal2_MemberSlot_operator_delete_hknpBodyId_hknpActionManagerEx(void* p)
@@ -1424,20 +1360,6 @@ extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hk
 
 
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hkSignal1_Slot_operator_delete_hknpWorld(void* p)
@@ -1469,20 +1391,6 @@ extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hk
 
 
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hkSignal2_Slot_operator_delete_hknpStepInput(void* p)
@@ -1514,20 +1422,6 @@ extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hk
 
 
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hkSignal2_Slot_operator_delete_hkVector4f(void* p)
@@ -1859,9 +1753,6 @@ namespace ns_hkArrayBase_hkRefPtr_hknpAction_clearAndDeallocate {
 
 
 
-// src: RTTI (class key)
-class hknpAction : public hkReferencedObject {
-};
 
 // Type traits Havok's array code selects on.  src: modding community (Buffout 4 PDB)
 namespace hkTrait {
@@ -1968,9 +1859,6 @@ void NodeList::hkSignal1_hknpAction_fire_hknpActionManager(void* argument)
 namespace ns_hkArrayBase_hkRefPtr_hknpAction_pushBack {
 
 
-class hknpAction : public hkReferencedObject
-{
-};
 
 template <typename T>
 class hkRefPtr
@@ -2115,9 +2003,6 @@ namespace ns_hkArrayBase_hkRefPtr_hknpAction_clear {
 
 
 
-// src: RTTI (class key)
-class hknpAction : public hkReferencedObject {
-};
 
 // Type traits Havok's array code selects on.  src: modding community (Buffout 4 PDB)
 namespace hkTrait {
@@ -2408,9 +2293,6 @@ class hkContainerHeapAllocator : public hkMemoryAllocator
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hknpAction : public hkReferencedObject
-{
-};
 
 template <typename T>
 class hkRefPtr
@@ -2577,15 +2459,9 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 
 
-class hknpAction : public hkReferencedObject
-{
-};
 
 template void hkArrayBase<hkRefPtr<hknpAction> >::removeAt(int index);
 }   // namespace ns_hkArrayBase_hkRefPtr_hknpAction_removeAt

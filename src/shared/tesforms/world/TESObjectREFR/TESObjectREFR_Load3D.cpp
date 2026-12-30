@@ -17,6 +17,9 @@
 #include "AIProcess.h"
 #include "shared/NiColor.h"
 #include "TESForm.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSKeyword.h"
 
 // The virtual slot labels, names of partial views, and local names for
 // base subobjects and register values are ours where the symbols omit them.
@@ -34,8 +37,6 @@ class TESBoundObject;
 struct TESModel;
 struct BGSTextureSet;
 struct BGSModelMaterialSwap;
-struct BGSMaterialSwap;
-struct BGSDestructibleObjectForm;
 struct TBO_InstanceData;
 struct ExtraDataList;
 struct BaseExtraList;
@@ -45,7 +46,6 @@ struct OBJ_REFR;
 struct IKeywordFormBase;
 struct GenerationParams;
 struct BSModelDBArgs;
-struct BGSKeyword;
 struct NavMeshObstacleManager;
 
 extern __declspec(thread) NiAVObject *TESObjectREFR_pBackgroundLoading3D;

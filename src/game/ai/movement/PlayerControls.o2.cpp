@@ -10,6 +10,9 @@
 #include "BSTEventSink.h"
 #include "Actor.h"
 #include "BSPointerHandle.h"
+#include "types/MenuOpenCloseEvent.h"
+#include "types/UserEventEnabledEvent.h"
+#include "types/IMovementPlayerControls.h"
 
 // @f4 0x140f42370
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -17,10 +20,8 @@ namespace ns_PlayerControls_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 class PlayerControls;
-class MenuOpenCloseEvent;
 class MenuModeChangeEvent;
 struct TESFurnitureEvent;
-class UserEventEnabledEvent;
 class QuickContainerStateEvent;
 class BSInputEventReceiver {
 public:
@@ -34,9 +35,6 @@ template <class E> class BSTEventSource {
 public:
   char sinkStorage[0x58];
   void RegisterSink(BSTEventSink<E> *);
-};
-struct IMovementPlayerControls {
-  virtual ~IMovementPlayerControls() {}
 };
 extern PlayerControls *BSTSingletonSDMBase_pinstanceS_PlayerControls;
 template <class T> struct BSTSingletonSDM {

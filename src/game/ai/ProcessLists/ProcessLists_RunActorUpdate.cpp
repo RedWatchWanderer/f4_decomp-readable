@@ -13,6 +13,8 @@
 #include "NiPointer.h"
 #include "shared/BSTIteratorBase.h"
 #include "shared/HandleManager.h"
+#include "NiAVObject.h"
+#include "types/Calendar.h"
 
 // Files the allocations of its scope under a memory context and restores the previous one at scope exit
 // (as in the verified matches that use it).
@@ -306,15 +308,6 @@ public:
     bool IsSleepingorResting();
 };
 
-// src: RTTI (NiObject)
-// src: PC_PDB_2019 (NiAVObject, 0x120 bytes: only the local transform m_kLocal at 0x30 is read here)
-class NiAVObject : public NiObject
-{
-public:
-    unsigned char ucUnknown010[0x20];
-    NiTransform m_kLocal;               // 0x30
-    unsigned char ucUnknown070[0xb0];
-};
 
 // src: PC_PDB_2019 (NiTObjectArray<NiPointer<NiAVObject> >, the Gamebryo array: vftable, base, max size, size)
 template <class T>
@@ -400,12 +393,6 @@ extern unsigned int hPlayer_2;   // a handle the followers are compared with (no
 // A scene node whose first child gives the reference point for the face test (no name in the symbol map).
 extern NiPointer<NiNode> Main_spWorldRoot;
 extern NiPointer<PlayerCharacter> pPlayer;
-// src: PC_PDB_2019 (Calendar; the hour getter at 0x140d1dae0 has no name in the symbol map)
-class Calendar
-{
-public:
-    float GetHour() const;
-};
 
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;   // Calendar::pinstanceS
 

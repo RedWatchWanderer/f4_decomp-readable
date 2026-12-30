@@ -30,6 +30,16 @@
 #include "shared/Vector3.h"
 #include "shared/BSAutoLockWriteLockPolicy.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
+#include "types/BSTriShape.h"
+#include "types/ImageSpaceManager.h"
+#include "types/NiCamera.h"
+#include "types/BSGeometry.h"
+#include "types/ShadowSceneNode.h"
+#include "types/OldScreenEffectControl.h"
+#include "types/UI.h"
+#include "types/NiAlphaProperty.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
 
 // @f4 0x140ae5890
 namespace ns_Interface3D_Renderer_KillSDM {
@@ -1253,16 +1263,8 @@ bool Interface3D_Renderer_Offscreen_QDebugMode()
 // @f4 0x140ae6b70
 namespace ns_Interface3D_Renderer_Offscreen_SetDebugMode {
 
-class BSTriShape : public NiRefObject
-{
-};
 
 
-class ImageSpaceManager
-{
-public:
-    BSTriShape* CreatePartialScreenGeometry(unsigned int auiWidth, unsigned int auiHeight);
-};
 
 namespace BSGraphics
 {
@@ -1666,7 +1668,6 @@ struct PickData
 };
 
 
-class NiCamera;
 
 void NiPick_ctor(PickData* pick, uint32_t a, uint32_t b);
 void NiPick_dtor(PickData* pick);
@@ -2253,11 +2254,8 @@ void Interface3D::Renderer::RenderAll(unsigned int auiDestTarget, bool abPostAA)
 
 // @f4 0x140ae8780
 namespace ns_Interface3D_Renderer_RenderMain {
-class NiCamera;
 class NiDirectionalLight;
-class BSGeometry;
 class BSShaderAccumulator;
-class ShadowSceneNode;
 
 
 namespace BSStringPool
@@ -2318,39 +2316,6 @@ struct __declspec(align(16)) UIShaderFXInfo
     UIShaderColors kColors;    // name is a guess
 };
 
-// Layout read from OldScreenEffectControl's constructor and Update; the field names are guesses.
-class OldScreenEffectControl
-{
-public:
-    float fOffsetX;              // +0x00
-    float fOffsetY;              // +0x04
-    float fFlashOutput;          // +0x08
-    float fIntensity;            // +0x0C
-    float fScrollPos;            // +0x10
-    float fScrollSpeed;          // +0x14
-    float fNoiseAmplitude;       // +0x18
-    float fNoiseFrequency;       // +0x1C
-    float fOffTimeMin;           // +0x20
-    float fOffTimeMax;           // +0x24
-    float fOnTimeMin;            // +0x28
-    float fOnTimeMax;            // +0x2C
-    float fOnNoiseFrequency;     // +0x30
-    float fOnNoiseOffset;        // +0x34
-    float fScrollDelayMin;       // +0x38
-    float fScrollDelayMax;       // +0x3C
-    bool bEnabled;               // +0x40
-    float fFlash;                // +0x44
-    float fFlashDecayRate;       // +0x48
-    float fWobbleTime;           // +0x4C
-    float fScrollDelay;          // +0x50
-    float fToggleTimer;          // +0x54
-    float fRollPos;              // +0x58
-    float fWobbleAmplitude;      // +0x5C
-    float fWobbleDuration;       // +0x60
-    float fRollSpeed;            // +0x64
-    float fTime;                 // +0x68
-    bool bOn;                    // +0x6C
-};
 
 namespace BSGraphics
 {
@@ -2384,7 +2349,6 @@ namespace BSGraphics
     };
 }
 
-class UI;
 
 namespace Interface3D
 {
@@ -3451,7 +3415,6 @@ uint32_t Interface3DRenderer_lambda_6c82a404_operator_call(HandledKeyA720* const
 
 // @f4 0x140aea750
 namespace ns_Interface3DRenderer_lambda_3f04edbc_operator_call {
-class NiAlphaProperty;
 class BSShaderProperty;
 class BSShaderAccumulator;
 
@@ -4402,7 +4365,6 @@ void QuickSort_Interface3D_Renderer_lambda_1fde8508_BSTArrayHeapAllocator(Counte
 // @f4 0x140aeb380
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_4866592b {
 class NiNode;
-class BSGeometry;
 
 // src: RTTI / vtable layout (slot 4 IsNode and slot 8 IsGeometry return this in NiNode and BSGeometry)
 class NiAVObject
@@ -4456,9 +4418,6 @@ public:
     virtual void SetAppCulled(bool culled);
 };
 
-class BSGeometry : public NiAVObject
-{
-};
 
 class NiNode : public NiAVObject
 {
@@ -4580,8 +4539,6 @@ namespace ns_BSVisit_TraverseScenegraphNodes_lambda_e1396b87 {
 class NiAVObject;
 class NiNode;
 class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
 
 
 class NiRTTI;

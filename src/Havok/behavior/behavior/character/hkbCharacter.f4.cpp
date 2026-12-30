@@ -9,6 +9,7 @@
 #include "shared/hkbEvent.h"
 #include "hkbGeneratorOutput.h"
 #include "shared/hkbSpatialQueryInterface.h"
+#include "types/hkbAttachmentManager.h"
 
 // @f4 0x14187dae0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -806,7 +807,6 @@ public:
 class hkbCharacter;
 class hkbContext;
 class hkbPhysicsInterface;
-class hkbAttachmentManager;
 class hkbBehaviorGraph;
 
 class hkbContext {
@@ -961,7 +961,6 @@ hkbCharacter::hkbCharacter(hkFinishLoadedObjectFlag flag)
 }   // namespace ns_hkbCharacter_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141880380
-namespace ns_hkaBoneAttachment_dtor {
 
 
 
@@ -983,4 +982,3 @@ public:
 hkaBoneAttachment::~hkaBoneAttachment()
 {
 }
-}   // namespace ns_hkaBoneAttachment_dtor

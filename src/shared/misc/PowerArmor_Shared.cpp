@@ -4,6 +4,10 @@
 #include <intrin.h>
 #include "shared/ManagedObject.h"
 #include "shared/TESObjectWEAP.h"
+#include "types/TESRace.h"
+#include "types/TESCombatStyle.h"
+#include "types/BGSSoundCategorySnapshot.h"
+#include "types/BGSPerk.h"
 
 // @f4 0x1401e2830
 namespace ns_PowerArmor_Shared_lambda_3917b636_operator_call {
@@ -373,7 +377,6 @@ public:
 };
 
 // src: RTTI (class key) (form type 17)
-class TESRace;
 
 // The default object's form.  src: reasoned (a default object's form pointer)
 extern TESForm* PowerArmor_PowerArmorRaceDO_SC_pForm;
@@ -518,7 +521,6 @@ public:
 };
 
 // src: RTTI (class key) (form type 83)
-class TESCombatStyle;
 
 // The default object's form.  src: reasoned (a default object's form pointer)
 extern TESForm* PowerArmor_CombatStyleDO_SC_pForm;
@@ -576,7 +578,6 @@ public:
 };
 
 // src: RTTI (class key) (form type 152)
-class BGSSoundCategorySnapshot;
 
 // The default object's form.  src: reasoned (a default object's form pointer)
 extern TESForm* PowerArmor_InteriorSoundCategorySnapshot_pForm;
@@ -605,7 +606,6 @@ public:
 };
 
 // src: RTTI (class key) (form type 95)
-class BGSPerk;
 
 // The default object's form.  src: reasoned (a default object's form pointer)
 extern TESForm* PowerArmor_FusionCoreLaunchPerkDO_SC_pForm;

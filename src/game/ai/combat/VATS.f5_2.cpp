@@ -35,6 +35,26 @@
 #include "shared/FixedString.h"
 #include "shared/HandleManager.h"
 #include "shared/CombatTarget.h"
+#include "types/BGSAction.h"
+#include "types/BGSCameraPathManager.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSSoundCategorySnapshot.h"
+#include "types/BSInputEnableManager.h"
+#include "types/BSTimer.h"
+#include "types/UI.h"
+#include "types/UIMessageQueue.h"
+#include "types/PlayerCamera.h"
+#include "types/TaskQueueInterface.h"
+#include "types/BSLight.h"
+#include "types/NiNode.h"
+#include "types/CombatController.h"
+#include "types/TESObjectCELL.h"
+#include "types/Projectile.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSCameraPath.h"
+#include "types/VATS.h"
+#include "types/ImageSpaceModifierInstanceForm.h"
+#include "types/ImageSpaceModifierInstanceRB.h"
 
 // @f4 0x140fe0090
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -241,24 +261,14 @@ struct TESObjectREFR;
 struct Actor;
 struct Projectile;
 struct VATSCommand;
-struct BGSAction;
 struct BGSCameraPath;
 struct BGSCameraShot;
-struct BGSCameraPathManager;
 struct VATSCameraContext;
-struct BGSSoundDescriptorForm;
-struct BGSSoundCategorySnapshot;
-struct BSInputEnableManager;
-struct BSTimer;
-struct UI;
-struct UIMessageQueue;
 struct NiAVObject;
 struct TESActionData;
 struct WeaponInstance;
 struct ProjectileImpact;
 struct TESAmmo;
-struct PlayerCamera;
-struct TaskQueueInterface;
 struct ImageSpaceModifierInstance;
 
 struct RefHandle {
@@ -590,7 +600,6 @@ struct VATSCameraContext {
 static_assert(offsetof(VATSCameraContext, dollyStartingPos) == 0x70, "VATSCameraContext layout");
 
 class TESIdleForm;
-class BSLight;
 struct VATS {
     enum Mode { None, Playback };
     void Update();
@@ -1508,7 +1517,6 @@ namespace ns_VATS_SetProjectileLaunchData {
 
 // Partial engine declarations. Field names and inline operations outside
 // the PDB layouts are inferred from the access patterns in the launch path.
-class NiNode;
 class TESObjectWEAP;
 struct WeaponFiringData
 {
@@ -1661,11 +1669,6 @@ public:
 
 
 class Actor;
-class PlayerCamera
-{
-public:
-    void Get1stPersonCameraPosition(NiPoint3& arkPosition);
-};
 
 class Actor : public TESObjectREFR
 {
@@ -1896,13 +1899,9 @@ public:
     CameraField* pField18;  // 0x18
 };
 
-class CombatController;
 class TESAmmo;
-class TESObjectCELL;
 class MagicItem;
 class AlchemyItem;
-class Projectile;
-class BSLight;
 class TESIdleForm;
 class ProjectileLaunchData
 {
@@ -2290,7 +2289,6 @@ void VATS::SetProjectileLaunchData(ProjectileLaunchData& arLaunchData, NiAVObjec
 // @f4 0x140feb500
 namespace ns_WouldKillAllCombatantsIdentifyNearestTargetFunctor_operator_call {
 class MagicItem;
-class TESObjectCELL;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -2580,10 +2578,6 @@ static inline __m128 Length(__m128 V) {
     return vResult;
 }
 
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-  public:
-    virtual ~TBO_InstanceData();
-};
 
 class BGSProjectile;
 
@@ -2625,10 +2619,6 @@ template <class T, template <class> class Mgr> class BSTSmartPointer {
 };
 
 
-class Projectile : public TESObjectREFR {
-  public:
-    float GetSpeed() const;
-};
 
 template <class T> class BGSObjectInstanceT {
   public:
@@ -2686,7 +2676,6 @@ class BGSCameraShot {
     CAMERA_SHOT_DATA Data;
 };
 
-class BGSCameraPath;
 class VATSCameraContext {
   public:
     void GetDynamicCameraTimes(float* apfIntroTime, float* apfDynamicTime, float* apfOutroTime,
@@ -2741,10 +2730,6 @@ float TESObjectWEAP_GetFireTime(const TESObjectWEAP* self, const TESObjectWEAP::
     return seconds / (apData ? apData->fSpeed : self->WeaponData.fSpeed);
 }
 
-class VATS {
-  public:
-    float GetPlayerUpdateMult() const;
-};
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 
 // ScaleByInversePlayerMult uses the current multiplier only for synchronized animation.
@@ -2872,10 +2857,6 @@ void VATSCameraContext::GetDynamicCameraTimes(
 
 // @f4 0x140fed8a0
 namespace ns_VATSCameraContext_SetCameraTimes {
-class Projectile;
-class BGSCameraPath;
-class ImageSpaceModifierInstanceForm;
-class ImageSpaceModifierInstanceRB;
 
 // Shortest time a VATS camera shot stays up (0.1 in the image; a writable global).
 extern float fVATSCameraMinTime_uValue_str;
@@ -3077,11 +3058,7 @@ namespace ns_VATSCameraContext_UpdateCamera {
 #define NIPOINT3_SPECIAL_MEMBERS
 
 class BGSCameraPath;
-class BGSCameraPathManager;
 
-class BSTimer;
-class PlayerCamera;
-class TaskQueueInterface;
 class VATSCameraContext;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
@@ -3161,13 +3138,7 @@ public:
   NiPointer<NiAVObject> spTarget; // 0x18
   void SetTarget(NiAVObject *apTarget) { spTarget = apTarget; }
 };
-class ImageSpaceModifierInstanceRB {
-public:
-  char pad[0x10];
-  float fStrength; // 0x10
-};
 
-class Projectile;
 
 class BGSCameraShot {
 public:

@@ -12,11 +12,23 @@
 #include "Actor.h"
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
+#include "types/PositionPlayerEvent.h"
+#include "types/NiNode.h"
+#include "types/NiCamera.h"
+#include "types/BSTriShape.h"
+#include "types/BSGeometryListCullingProcess.h"
+#include "types/TESObjectCELL.h"
+#include "types/BSGeometry.h"
+#include "types/TESWaterSystem.h"
+#include "types/VATS.h"
+#include "types/BSCullingProcess.h"
+#include "types/TESObjectLAND.h"
+#include "types/VatsEffectControl.h"
+#include "types/BSImagespaceShaderLensFlare.h"
 
 // @f4 0x140d3a9c0
 namespace ns_Main_OnIdle_UpdateHighActorsArraySorted {
 class Actor;
-struct PositionPlayerEvent;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
@@ -378,13 +390,8 @@ void Main::OnIdle_UpdateHighActorsArraySorted(float fMaxDistance) {
 
 // @f4 0x140d3d590
 namespace ns_Main_DrawWorld_PreRender {
-class NiNode;
-class NiCamera;
-class BSTriShape;
 class BSShaderAccumulator;
-class BSGeometryListCullingProcess;
 class TESWorldSpace;
-class PositionPlayerEvent;
 
 template <class T>
 class NiPointer
@@ -590,15 +597,6 @@ const BSFixedString& QMainMenu();
 const BSFixedString& QMapMenu();
 }
 
-// src: PC_PDB_2019 (TESObjectCELL)
-class TESObjectCELL
-{
-public:
-    NiNode* Get3D() const;
-
-    unsigned char pad_000[0x40];
-    unsigned short sCellFlags;   // 0x40
-};
 
 class TESWorldSpace
 {
@@ -628,7 +626,6 @@ public:
     NiNode* pSunBaseNode;   // 0x28
 };
 
-class BSGeometry;
 class Precipitation
 {
 public:
@@ -653,18 +650,6 @@ public:
     int eMode;   // 0x36c
 };
 
-// src: PC_PDB_2019 (TESWaterSystem)
-class TESWaterSystem
-{
-public:
-    void HideAllDisplacementWater();
-    NiNode* GetWaterRoot();
-
-    unsigned char pad_000[0x10];
-    int iAccumulationCount;   // 0x10
-    unsigned char pad_014[0x9c];
-    bool bUnderWater;   // 0xb0
-};
 
 // src: PC_PDB_2019 (ProcessLists)
 class ProcessLists
@@ -678,15 +663,8 @@ public:
 
 };
 
-class VATS
-{
-public:
-    unsigned char pad_000[0x40];
-    int eMode;   // 0x40
-};
 
 // src: PC_PDB_2019 (SceneGraph)
-class BSCullingProcess;
 class SceneGraph
 {
 public:
@@ -775,23 +753,8 @@ public:
     unsigned short usChildCount;   // 0x134
 };
 
-class TESObjectLAND
-{
-public:
-    static void CullLandShaderBuffers();
-};
 
-class VatsEffectControl
-{
-public:
-    static void RenderQueriesAndMask(NiCamera* apCamera);
-};
 
-class BSImagespaceShaderLensFlare
-{
-public:
-    static void RenderLensFlare(const NiCamera& arCamera);
-};
 
 namespace nsPipboy_LocalMap
 {

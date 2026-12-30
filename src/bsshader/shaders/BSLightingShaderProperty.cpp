@@ -24,6 +24,19 @@
 #include "NiAVObject.h"
 #include "shared/ArrayEqualFunctor.h"
 #include "fields/BSEffectShaderData.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiSearchPath.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/BSFadeNode.h"
+#include "types/BSEffectShaderData.h"
+#include "types/BSRenderPass.h"
+#include "types/NiProperty.h"
+#include "types/NiShadeProperty.h"
+#include "types/NiSwitchNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/NiRTTI.h"
+#include "types/BSShaderProperty.h"
 
 // @f4 0x1427cc240
 namespace ns_BSLightingShaderProperty_CopyMembers {
@@ -120,13 +133,6 @@ void* AllocWithTag()
 
 // @f4 0x1427cc390
 namespace ns_BSLightingShaderProperty_LoadBinary {
-class NiObjectGroup;
-class NiSearchPath;
-class NiTimeController;
-class NiExtraDataContainer;
-class BSFadeNode;
-class BSEffectShaderData;
-class BSRenderPass;
 class NiSourceTexture;
 class BSShaderProperty;
 
@@ -227,8 +233,6 @@ public:
     virtual void LoadBinary(NiStream& stream);
 };
 
-class NiProperty : public NiObjectNET {};
-class NiShadeProperty : public NiProperty {};
 
 class BSShaderProperty : public NiShadeProperty {
 public:
@@ -919,7 +923,6 @@ public:
 class NiAVObject;
 class NiNode;
 class BSGeometry;
-class BSFadeNode;
 class BSMultiBoundNode;
 class NiSwitchNode;
 class NiCollisionObject;
@@ -1051,21 +1054,12 @@ BSLightingShaderProperty* BSLightingShaderProperty::FindPerPixelLighting(NiNode*
 // @f4 0x1427cd300
 namespace ns_BSLightingShaderProperty_FindPerPixelLighting_Recurse {
 class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
 class BSGeometry;
 class BSLightingShaderProperty;
 
-class NiRTTI;
 
 extern const NiRTTI BSLightingShaderProperty_ms_RTTI;
 
-class BSShaderProperty : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 class BSLightingShaderProperty : public BSShaderProperty
 {

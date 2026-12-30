@@ -11,6 +11,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiTMallocInterface.h"
 #include "TESObjectREFR.h"
+#include "types/BGSCameraPath.h"
 
 // @f4 0x1404a1ce0
 namespace ns_BGSCameraPathManager_lambda_3917b636_operator_call {
@@ -58,7 +59,6 @@ bool BGSCameraPathManager_lambda_4b841932_operator_call(void* unused, Record** r
 
 // @f4 0x1404a1d80
 namespace ns_BGSCameraPathManager_ctor {
-class BGSCameraPath;
 
 // src: RTTI (vtable ??_7NiFormArray@@6B@)
 class NiFormArray
@@ -219,10 +219,8 @@ void* BGSCameraPathManager_GetDefaultPath()
 }
 
 // @f4 0x1404a1f20
-namespace ns_BGSCameraPathManager_AddLoadedPath {
 // src: PC_PDB_2019 0x1404a1f20
 
-class BGSCameraPath;
 
 
 // A small dynamic array owned by an engine object.
@@ -270,7 +268,6 @@ void BGSCameraPathManager::AddLoadedPath(BGSCameraPath* apPath)
     }
     paths.m_pBase[uiIndex] = apPath;
 }
-}   // namespace ns_BGSCameraPathManager_AddLoadedPath
 
 // @f4 0x1404a2010
 namespace ns_BGSCameraPathManager_InitLoadedPaths {
@@ -340,9 +337,6 @@ void CameraRegistry::BGSCameraPathManager_InitLoadedPaths()
 
 // @f4 0x1404a20e0
 namespace ns_BGSCameraPathManager_DestroyRootPathArrayForms {
-class BGSCameraPath : public TESForm
-{
-};
 
 
 // Gamebryo NiTArray (16-bit sizes)

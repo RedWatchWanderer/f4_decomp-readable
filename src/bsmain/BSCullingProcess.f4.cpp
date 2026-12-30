@@ -17,17 +17,19 @@
 #include "shared/NiFrustum.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "types/NiCamera.h"
+#include "types/NiCollisionObject.h"
+#include "types/BSPortalGraphEntry.h"
+#include "types/BSCompoundFrustum.h"
+#include "types/NiPlane.h"
+#include "types/BSCuller.h"
 
 // @f4 0x141cce200
 namespace ns_BSCullingProcess_Process_NiCamera {
 class NiCullingProcess;
 class NiVisibleArray;
-class NiCamera;
 class NiAccumulator;
 class NiNode;
-class NiCollisionObject;
-class BSPortalGraphEntry;
-class BSCompoundFrustum;
 
 
 // The planes a culling process tests bounds against.
@@ -72,12 +74,6 @@ public:
     unsigned char ucPreviousMeshLODLevel;               // 0x11F
 };
 
-class NiCamera : public NiAVObject
-{
-public:
-    float m_aafWorldToCam[16];  // 0x120
-    NiFrustum m_kViewFrustum;   // 0x160
-};
 
 // A refcounted accumulator that receives the visible set.
 class NiAccumulator : public NiRefObject
@@ -515,22 +511,11 @@ namespace ns_CullingJob_BatchCull_EndBatch {
 
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void *hEvent);
 
-class NiCamera;
-class NiPlane;
-class BSCompoundFrustum;
 
 struct BSEventFlag {
   void *handle;
 };
 
-class BSCuller {
-public:
-  char cullData[0x3a60];
-  BSCompoundFrustum *pCompoundFrustum;
-  unsigned uiSize;
-  bool bBeginGroupingAlphas, bEndGroupingAlphas, bNoSortGroupedAlphas,
-      bIgnorePrecull;
-};
 
 template <class T, class Alloc, unsigned N> class BSTObjectArena {
 public:

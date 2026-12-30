@@ -95,7 +95,6 @@ hkbHandIkDriverInfo::Hand::Hand()
 }   // namespace ns_hkbHandIkDriverInfo_Hand_ctor
 
 // @f4 0x14198b300
-namespace ns_hkbHandIkDriverInfo_isValid {
 // The SIMD constant contains 1.0f in all four lanes.
 extern const hkQuadFloat32 g_vectorfConstants_3_m128_f32_0;
 
@@ -193,4 +192,3 @@ bool hkbHandIkDriverInfo::isValid(const hkaSkeleton* skeleton, hkStringPtr& erro
     }
     return true;
 }
-}   // namespace ns_hkbHandIkDriverInfo_isValid

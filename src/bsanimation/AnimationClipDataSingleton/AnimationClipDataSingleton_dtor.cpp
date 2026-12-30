@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "shared/SubgraphIdentifier.h"
+#include "types/BoundAnimationData.h"
 struct AnimationDataSetupEvent;
 struct AnimationDataCleanupEvent;
 class AnimationClipDataSingleton;
@@ -40,7 +41,6 @@ struct LoadedGraphData
 {
     ~LoadedGraphData();
 };
-class BoundAnimationData;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <class T, template <class> class RefCount> class BSTSmartPointer;
 typedef BSTSmartPointer<BoundAnimationData, BSTSmartPointerIntrusiveRefCount> BoundAnimationPtr;

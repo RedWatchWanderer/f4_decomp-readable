@@ -1200,7 +1200,6 @@ HashSlot* hkArrayBase_float_reserve(HashTable* table, HashSlot* slot, void* key,
 
 // @f4 0x1418cae10
 namespace ns_hkArrayBase_float_setSize_hkMatrixfNm {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}

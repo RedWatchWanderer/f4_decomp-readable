@@ -336,7 +336,6 @@ void hkbGeneratorPartitionInfo_setNumLodBones(int64_t self,uint64_t skeleton,sho
 }
 
 // @f4 0x141872a00
-namespace ns_hkbGeneratorPartitionInfo_getBoneIndexFromTrackIdx {
 struct hkaBone;
 
 class hkaSkeleton : public hkReferencedObject
@@ -394,7 +393,6 @@ short hkbGeneratorPartitionInfo::getBoneIndexFromTrackIdx(hkaSkeleton const& ske
     }
     return boneIdxOut;
 }
-}   // namespace ns_hkbGeneratorPartitionInfo_getBoneIndexFromTrackIdx
 
 // @f4 0x141872ae0
 namespace ns_hkbGeneratorPartitionInfo_truncateMasksToLOD {

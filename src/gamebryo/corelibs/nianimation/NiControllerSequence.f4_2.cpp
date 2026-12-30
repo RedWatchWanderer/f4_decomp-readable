@@ -16,6 +16,13 @@
 #include "shared/BSStreamHeader.h"
 #include "NiPointer.h"
 #include "NiObjectNET.h"
+#include "types/BSAnimNote.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiTextKeyExtraData.h"
+#include "types/NiControllerManager.h"
+#include "types/NiStringPalette.h"
+#include "types/NiInterpolator.h"
+#include "types/NiBlendInterpolator.h"
 
 // @f4 0x141c121f0
 namespace ns_NiControllerSequence_LoadBinary {
@@ -140,8 +147,6 @@ class NiInterpController : public NiObject {
 class NiTextKeyExtraData : public NiObject {
 };
 class NiStringPalette : public NiObject {
-};
-class BSAnimNote : public NiRefObject {
 };
 class NiControllerManager;
 
@@ -398,7 +403,6 @@ void NiControllerSequence::CreateSequenceFromFile(const NiStream& kStream,
 
 // @f4 0x141c13420
 namespace ns_NiControllerSequence_CreateAllSequencesFromFile_NiStream {
-class NiObjectGroup;
 class NiSearchPath;
 
 class NiRTTI
@@ -668,8 +672,6 @@ public:
     static void operator delete(void* pMem) { MemoryManager::Instance().Deallocate(pMem, false); }
 };
 
-class NiTextKeyExtraData : public NiObject {
-};
 
 
 class NiTimeController : public NiObject {
@@ -725,9 +727,7 @@ public:
     unsigned int m_uiTextKeyReference;
 };
 
-class NiControllerManager;
 
-class NiStringPalette;
 class NiControllerSequence : public NiObject {
 public:
     NiControllerSequence(const BSFixedString& kName, unsigned int uiArraySize, unsigned int uiArrayGrowBy);
@@ -888,10 +888,6 @@ public:
     virtual void IsNiControllerManager();
 };
 
-class NiInterpolator : public NiObject {
-};
-class NiBlendInterpolator : public NiInterpolator {
-};
 
 class NiTimeController : public NiObject {
 public:

@@ -22,6 +22,7 @@
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
 #include "shared/BSTValueRequestEvent.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140a06b60
 namespace ns_HUDActiveEffectsDisplay_lambda_3917b636_operator_call {
@@ -65,7 +66,6 @@ bool HUDActiveEffectsDisplay_lambda_4b841932_operator_call(void* context, Manage
 
 // @f4 0x140a06fb0
 namespace ns_HUDActiveEffectsDisplay_UpdateDisplayObject {
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
   BSScrapArrayAllocator() throw() : scrapHeap(0), data(0), capacity(0) {}

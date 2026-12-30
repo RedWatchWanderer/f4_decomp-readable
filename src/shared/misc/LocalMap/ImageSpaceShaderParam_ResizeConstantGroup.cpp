@@ -1,14 +1,6 @@
 #include "f4_common.h"
+#include "types/ImageSpaceShaderParam.h"
 
-// Private stand-in for the part of this parameter class this function touches.
-struct ImageSpaceShaderParam {
-    uint8_t unk00[0x30];
-    float* pfVertexConstantGroup;   // +0x30
-    int iVSize;                     // +0x38
-    uint8_t unk3c[4];
-    float* pfPixelConstantGroup;    // +0x40
-    int iPSize;                     // +0x48
-};
 
 struct LocalMemoryManager { uint8_t unk00[0x100]; };
 extern "C" LocalMemoryManager MemoryManager_Instance_cbuffer;

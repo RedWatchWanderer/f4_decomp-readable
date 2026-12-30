@@ -2,11 +2,11 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkbCharacterControllerDriverUtils.h"
 
 // @f4 0x1419f7860
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hkbCharacterControllerDriverUtils_updateWorldFromModelPosition {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
@@ -18,14 +18,6 @@ struct hkbCharacterControllerControlData {
   float m_maxHorizontalDisplacement;
 };
 
-struct hkbCharacterControllerDriverUtils {
-  static void updateWorldFromModelPosition(const hkVector4f &worldUp,
-                                           const hkVector4f &actualCharacterControllerPosition,
-                                           const hkVector4f &expectedCharacterControllerPosition,
-                                           const hkbCharacterControllerControlData &controlData,
-                                           const float verticalDisplacement, hkVector4f &horizontalDisplacementInOut,
-                                           hkVector4f &worldFromModelPositionInOut);
-};
 
 // src: PC_PDB_2019 0x1419f7860
 void hkbCharacterControllerDriverUtils::updateWorldFromModelPosition(
@@ -60,6 +52,5 @@ void hkbCharacterControllerDriverUtils::updateWorldFromModelPosition(
   }
   worldFromModelPositionInOut.setAddMul(newPosition, worldUp, hkSimdFloat32::convert(_mm_set1_ps(newHeight)));
 }
-}   // namespace ns_hkbCharacterControllerDriverUtils_updateWorldFromModelPosition
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")

@@ -17,6 +17,36 @@
 #include <math.h>
 #include <DirectXMath.h>
 #include "shared/hkBitFieldStorage.h"
+#include "NiObject.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "types/NiNode.h"
+#include "types/NiRTTI.h"
+#include "types/NiStream.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiCullingProcess.h"
+#include "types/NiAlphaProperty.h"
+#include "types/NiGeometry.h"
+#include "types/NiParticles.h"
+#include "types/NiParticleSystem.h"
+#include "types/NiTriShape.h"
+#include "types/NiTriStrips.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiControllerManager.h"
+#include "types/NiUpdateData.h"
+#include "types/BSGeometry.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSLines.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/NiSwitchNode.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
 
 // @f4 0x141dae330
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -98,128 +128,16 @@ public:
     hkMonitorStream& m_stream;
 };
 
-class NiObject;
-class NiObjectNET;
-class NiAVObject;
-class NiNode;
-class NiRTTI;
-class NiStream;
-class NiCloningProcess;
-class NiCullingProcess;
-class NiAlphaProperty;
-class NiGeometry;
 class NiLight;
-class NiParticles;
-class NiParticleSystem;
-class NiTriShape;
-class NiTriStrips;
-class NiTriBasedGeom;
-class NiObjectGroup;
-class NiControllerManager;
-class NiUpdateData;
 class PerformOpFunc;
-class BSGeometry;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSLines;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiSwitchNode;
-class NiTimeController;
-class NiExtraDataContainer;
 
-// src: PDB 1.10.155, NiObject slots 2 through 39
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual NiTriStrips* IsTriStrips();
-    virtual BSTriShape* IsTriShape();
-    virtual BSDynamicTriShape* IsDynamicTriShape();
-    virtual BSSegmentedTriShape* IsSegmentedTriShape();
-    virtual BSSubIndexTriShape* IsSubIndexTriShape();
-    virtual NiGeometry* IsNiGeometry();
-    virtual NiTriBasedGeom* IsNiTriBasedGeom();
-    virtual NiTriShape* IsNiTriShape();
-    virtual NiParticles* IsParticlesGeom();
-    virtual NiParticleSystem* IsParticleSystem();
-    virtual BSLines* IsLinesGeom();
-    virtual NiLight* IsLight();
-    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
-    virtual NiObject* CreateClone(NiCloningProcess&);
-    virtual void LoadBinary(NiStream&);
-    virtual void LinkObject(NiStream&);
-    virtual bool RegisterStreamables(NiStream&);
-    virtual void SaveBinary(NiStream&);
-    virtual bool IsEqual(NiObject*);
-    virtual void ProcessClone(NiCloningProcess&);
-    virtual void PostLinkObject(NiStream&);
-    virtual bool StreamCanSkip();
-    virtual const NiRTTI* GetStreamableRTTI() const;
-    virtual unsigned int GetBlockAllocationSize() const;
-    virtual NiObjectGroup* GetGroup() const;
-    virtual void SetGroup(NiObjectGroup*);
-    virtual NiControllerManager* IsNiControllerManager();
-};
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;                       // 0x10
-    NiPointer<NiTimeController> m_spControllers; // 0x18
-    NiExtraDataContainer* pExtra;                // 0x20
-};
 
-// src: PDB 1.10.155, NiAVObject slots 40 through 57 and fields through m_kWorld
-class NiAVObject : public NiObjectNET
-{
-public:
-    virtual void UpdateControllers(NiUpdateData&);
-    virtual void PerformOp(PerformOpFunc&);
-    virtual void AttachProperty(NiAlphaProperty*);
-    virtual void SetMaterialNeedsUpdate(bool);
-    virtual void SetDefaultMaterialNeedsUpdateFlag(bool);
-    virtual void SetAppCulled(bool);
-    virtual NiAVObject* GetObjectByName(const BSFixedString&);
-    virtual void SetSelectiveUpdateFlags(bool&, bool, bool&);
-    virtual void UpdateDownwardPass(NiUpdateData&, unsigned int);
-    virtual void UpdateSelectedDownwardPass(NiUpdateData&, unsigned int);
-    virtual void UpdateRigidDownwardPass(NiUpdateData&, unsigned int);
-    virtual void UpdateWorldBound();
-    virtual void UpdateWorldData(NiUpdateData*);
-    virtual void UpdateTransformAndBounds(NiUpdateData&);
-    virtual void UpdateTransforms(NiUpdateData&);
-    virtual void PreAttachUpdate(NiNode*, NiUpdateData&);
-    virtual void PostAttachUpdate();
-    virtual void OnVisible(NiCullingProcess&);
 
-    NiNode* m_pkParent;      // 0x28
-    NiTransform m_kLocal;    // 0x30
-    NiTransform m_kWorld;    // 0x70
-};
-
-class NiNode : public NiAVObject
-{
-public:
-    virtual void AttachChild(NiAVObject* pkChild, bool bFirstAvail);   // slot 58
-};
 
 class NiQuaternion
 {

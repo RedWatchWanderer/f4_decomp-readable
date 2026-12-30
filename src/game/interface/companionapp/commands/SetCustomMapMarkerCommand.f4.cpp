@@ -3,11 +3,11 @@
 #include "NiPoint3.h"
 #include <new>
 #include "TESForm.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x1409fa080
 namespace ns_SetCustomMapMarkerCommand_DoExecute {
 
-class TESObjectCELL : public TESForm {};
 
 class TESWorldSpace : public TESForm {
 public:

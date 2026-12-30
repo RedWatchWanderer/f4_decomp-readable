@@ -30,23 +30,19 @@
 #include "hknpCollisionTypes.h"
 #include "havok_base.h"
 #include "hkPlanarPrelude.h"
+#include "types/BGSSaveLoadFile.h"
+#include "types/Sky.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSPrimitive.h"
+#include "types/INTERIOR_DATA.h"
+#include "types/NavMeshArray.h"
 
 // @f4 0x140cec500
 namespace ns_BGSSaveLoadThread_ExecuteTask {
 // BGSSaveLoadThread::ExecuteTask  src: PDB 1.10.155 0x140cec500
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    uint32_t QLength() const;
-    const char* QString() const;
 
-private:
-    const char* data;
-};
-
-class BGSSaveLoadFile;
 
 class BGSSaveLoadManager {
 public:
@@ -1258,7 +1254,6 @@ class NiTexture : public NiRefObject {};
 namespace BSGraphics { enum Usage { USAGE_DEFAULT = 0 }; }
 namespace ScreenShot { void BufferScreenShot(NiPointer<NiTexture>& rspTexture, unsigned int uiWidthDiv, unsigned int uiHeightDiv, BSGraphics::Usage eUsage); }
 
-class Sky { public: void Update(float afTime); };
 struct SkyOwner { char pad[0x98]; Sky* pSky; };
 extern SkyOwner* tes_2;
 extern float Main_fFrameAnimTime;
@@ -1648,12 +1643,10 @@ public:
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 
 class BGSInventoryList;
-class ExtraDataList;
 class TESObjectCELL;
 class TESBoundObject;
 class LOADED_REF_DATA;
@@ -1832,13 +1825,7 @@ public:
     uint8_t cFlags;  // +20, guess name; only bit 0 is tested here
 };
 
-class BGSPrimitive;
 
-class ExtraDataList
-{
-public:
-    BGSPrimitive* GetPrimitive() const;
-};
 
 class TESFullName
 {
@@ -1855,9 +1842,7 @@ struct lambda_50a8b7ee28d5089266454c6919cbed2f
 {
 };
 
-class INTERIOR_DATA;
 class TESObjectLAND;
-class NavMeshArray;
 class TESObjectCELL : public TESForm, public TESFullName
 {
 public:
@@ -2383,7 +2368,6 @@ void SavefileMetadata::FillDataFromFileName(const char* apSaveName)
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140cfa9c0
-namespace ns_BSTArray_Insert_BSStringT {
 class ScrapArray : public BSScrapArrayAllocator
 {
 public:
@@ -2421,7 +2405,6 @@ bool BSTArray_Insert_BSStringT(ScrapArray* array, uint32_t index, const BSString
     }
     return ok;
 }
-}   // namespace ns_BSTArray_Insert_BSStringT
 
 // @f4 0x140cfc870
 namespace ns_hknpWorld_getActiveBodies {

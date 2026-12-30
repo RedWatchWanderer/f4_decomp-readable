@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "Setting.h"
+#include "types/NiStream.h"
+#include "NiPoint3.h"
 
 // @f4 0x141cd76e0
 namespace ns_BSBound_CreateClone {
@@ -65,18 +67,7 @@ namespace ns_BSBound_LoadBinary {
 
 
 // Private stand-ins until include/ has the types.
-class NiStream;
 
-// Layout after CommonLibF4 NiPoint3.h.
-class NiPoint3
-{
-public:
-    void LoadBinary(NiStream& stream);   // reads the point
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: RTTI (NiExtraData); LoadBinary is its name in the shared symbol map.
 class NiExtraData

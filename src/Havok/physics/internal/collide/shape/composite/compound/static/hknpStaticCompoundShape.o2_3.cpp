@@ -6,12 +6,10 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkgpMeshBase.h"
 
 // @f4 0x14154c970
 namespace ns_hkcdDynamicTree_Tree_insert_uint64 {
-struct hkgpMeshBase {
-    struct Triangle;
-};
 namespace hkcdDynamicTree {
 template <class Index> struct CodecRaw {
     hkAabb m_aabb;

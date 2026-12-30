@@ -14,6 +14,8 @@
 #include "shared/hknpCollisionQueryContext.h"
 #include "hknpSolverInfo.h"
 #include "Setting.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hkGeometry.h"
 
 // @f4 0x1403df160
 namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_end {
@@ -193,14 +195,12 @@ namespace ns_hknpShapeQueryInterface_queryPoint_hkTransformf {
 // unit:   -Zi -Wall -WX -O2 -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -YuAppPCH.h -Gd -TP
 // source: Shared/TESForms/World/TESObjectCELL.cpp (submit form: comments, line map and layout checks left out; full header: hklayout.h)
 template<class T0> class hkBlockStream;
-class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
 	struct Block;
 }
 namespace hkBlockStreamBase {
 	class Stream;
 }
-struct hkGeometry;
 class hkRefCountedProperties;
 namespace hkcdGsk {
 	struct Cache;

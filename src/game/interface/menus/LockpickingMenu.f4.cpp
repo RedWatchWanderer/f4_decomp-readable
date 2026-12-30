@@ -26,6 +26,12 @@
 #include "BSTSingletonImplicit.h"
 #include "TESObjectREFR.h"
 #include "shared/TESObjectWEAP.h"
+#include "types/HUDModeType.h"
+#include "types/NiControllerManager.h"
+#include "types/NiControllerSequence.h"
+#include "types/NiCamera.h"
+#include "types/NiRTTI.h"
+#include "types/INSTANCE_FILTER.h"
 
 // @f4 0x14129c0b0
 namespace ns_LockpickingMenu_ctor {
@@ -34,7 +40,6 @@ class BGSSoundDescriptorForm;
 class BSScaleformManager;
 
 class GameMenuBase;
-class HUDModeType;
 class IMenu;
 class UIMessageQueue;
 extern void AppResourceCaching_Pause();
@@ -219,8 +224,6 @@ struct NiNodePtr {
   }
 };
 class UIMessage;
-class NiControllerManager;
-class NiControllerSequence;
 class LockpickingMenu : public GameMenuBase {
 public:
   NiMatrix3 OrigPickRotate;
@@ -460,7 +463,6 @@ class NiColor {
     NiColor(const NiColor &c) : r(c.r), g(c.g), b(c.b) {}
 };
 
-class NiCamera;
 struct NiUpdateData {
     float fTime;
     NiCamera* pCamera;
@@ -587,7 +589,6 @@ extern float fLockpickMenuLightPosX_uValue_str, fLockpickMenuLightPosY_uValue_st
     fLockpickMenuLightRadius_uValue_str, fLockpickingBrightness_uValue_str;
 // Update receives the model root directly as its scene object.
 extern void NiAVObject_Update(NiNode *, NiUpdateData &);
-struct NiRTTI;
 extern NiRTTI NiControllerManager_ms_RTTI;
 // The root supplies the object base and the type filter selects a controller manager.
 extern NiControllerManager *NiObjectNET_GetController(const NiNode *, const NiRTTI *);
@@ -804,7 +805,6 @@ class TESBoundObject : public TESForm
 {
 };
 
-struct INSTANCE_FILTER;
 
 struct REFR_LOCK
 {

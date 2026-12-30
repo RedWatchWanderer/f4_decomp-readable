@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include "shared/BSAudioManager.h"
+#include "types/BSGameSound.h"
 
 // @f4 0x141aeecc0
 namespace ns_BSGameSound_CalcEffectiveDistance {
@@ -134,15 +135,9 @@ void BSGameSound::Set2DAttenuation()
 }   // namespace ns_BSGameSound_Set2DAttenuation
 
 // @f4 0x141aef530
-namespace ns_BSGameSound_SetVolume {
 extern const float real_3f800000;
 extern const float real_3727c5ac;
 
-class BSGameSound
-{
-public:
-    void SetVolume(float afNewVolume);
-};
 
 // src: PC_PDB_2019 0x141aef530
 void BSGameSound::SetVolume(float afNewVolume)
@@ -158,4 +153,3 @@ void BSGameSound::SetVolume(float afNewVolume)
     void** vtable = *(void***)this;
     ((void (__fastcall *)(BSGameSound*, float))vtable[0xb8 / 8])(this, afNewVolume);
 }
-}   // namespace ns_BSGameSound_SetVolume

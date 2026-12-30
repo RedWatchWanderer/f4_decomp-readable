@@ -1,13 +1,9 @@
 #include "f4_common.h"
 #include "ENUM_FORM_ID.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/BGSSaveLoadFormInfo.h"
 
-class BGSSaveFormBuffer;
-class BGSSaveLoadFormInfo;
 class BGSUnloadedFormBuffer;
-class BGSSaveLoadFormInfo {
-public:
-    ::ENUM_FORM_ID GetFormType();
-};
 class BGSUnloadedFormBuffer {
 public:
     void Initialize(::BGSSaveFormBuffer * apSaveGameBuffer);

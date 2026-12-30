@@ -10,6 +10,8 @@
 #include "NiObject.h"
 #include "shared/NiBinaryStream.h"
 #include "BSFixedString.h"
+#include "types/NiBSplineData.h"
+#include "types/NiBSplineBasisData.h"
 
 // @f4 0x141c38cc0
 namespace ns_NiBSplinePoint3Interpolator_CopyMembers {
@@ -263,8 +265,6 @@ public:
     }
 };
 
-class NiBSplineData;
-class NiBSplineBasisData;
 
 class NiBSplineInterpolator : public NiObject
 {
@@ -567,7 +567,6 @@ uint32_t NiBSplinePoint3Interpolator::GetControlHandle(uint16_t channel) const
 }   // namespace ns_NiBSplinePoint3Interpolator_GetControlHandle
 
 // @f4 0x141c39190
-namespace ns_NiBSplinePoint3Interpolator_SetControlHandle {
 // Sets the data handle of a channel; only channel 0 has one.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -589,7 +588,6 @@ void NiBSplinePoint3Interpolator::SetControlHandle(uint32_t newHandle, uint16_t 
     if (channel == 0)
         handle = newHandle;
 }
-}   // namespace ns_NiBSplinePoint3Interpolator_SetControlHandle
 
 // @f4 0x141c391b0
 void NiBSplinePoint3Interpolator_CreateObject();

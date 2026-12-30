@@ -20,6 +20,8 @@
 #include "shared/BGSPackageDataList.h"
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
+#include "types/PackageTarget.h"
+#include "types/IAITarget.h"
 
 // @f4 0x1406b1110
 namespace ns_BGSPackageDataRef_lambda_3917b636_operator_call {
@@ -1069,21 +1071,7 @@ namespace ns_BGSPackageDataPointerTemplate_Compare_IAITarget {
 // src: PC_PDB_2019 0x1406b2080
 
 
-// A resolved package target: what the package acts on.
-class PackageTarget
-{
-public:
-	bool Compare(PackageTarget* apTarget);
-};
 
-// The AI side a package data is built for.
-class IAITarget : public IPackageData
-{
-public:
-	virtual ~IAITarget();
-
-	void* m_pOwner;   // 0x08
-};
 
 // The name of the package-data type this selector stores.
 extern const BSFixedString kPackageDataRef2TypeName;

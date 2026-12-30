@@ -6,6 +6,9 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdVertexGeometry
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #include "hkPlanarPrelude.h"
+#include "types/hkcdPlanarEntityDebugger.h"
+#include "types/hkcdPlanarEntity.h"
+#include "types/hkCriticalSection.h"
 
 namespace hkAlgorithm
 {
@@ -26,18 +29,8 @@ namespace hkAlgorithm
 }
 #define hkSort hkAlgorithm::quickSort
 
-class hkcdPlanarEntityDebugger : public hkReferencedObject
-{
-};
 
-// src: Havok 2013.2 hkcdPlanarEntity.h:45 (size 0x18)
-class hkcdPlanarEntity : public hkReferencedObject
-{
-public:
-	hkRefPtr<hkcdPlanarEntityDebugger> m_debugger; // 0x10
-};
 
-class hkCriticalSection;
 
 // src: Havok 2013.2 hkcdPlanarGeometryPlanesCollection.h:21, .inl:12-25 (size 0x40)
 class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject

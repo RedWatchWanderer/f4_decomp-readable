@@ -14,6 +14,7 @@
 #include <xutility>
 #include "shared/CallbackBase.h"
 #include "shared/DynamicMemoryManagementPol.h"
+#include "types/BSStorage.h"
 
 // @f4 0x14257e010
 #pragma push_macro("_VARIADIC_MAX")
@@ -2611,16 +2612,6 @@ namespace BSStorageDefs {
 enum ErrorCode {};
 enum SeekMode {};
 } // namespace BSStorageDefs
-class BSStorage {
-public:
-  virtual ~BSStorage();
-  virtual uint64_t GetSize() const;
-  virtual uint64_t GetPosition() const;
-  virtual BSStorageDefs::ErrorCode Seek(int64_t, BSStorageDefs::SeekMode) const;
-  virtual BSStorageDefs::ErrorCode Read(uint64_t, unsigned char *) const;
-  virtual BSStorageDefs::ErrorCode Write(uint64_t length,
-                                         const unsigned char *data);
-};
 
 namespace BSPlatform {
 enum BNetResult { kSuccess = 0, kWriteFailed = 276 };

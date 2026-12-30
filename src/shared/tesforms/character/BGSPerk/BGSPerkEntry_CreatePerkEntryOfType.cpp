@@ -2,6 +2,7 @@
 // Class names and vtables from the RTTI symbols in the listing.
 
 #include "f4_common.h"
+#include "types/BGSEntryPointFunctionData.h"
 
 extern int MemoryManager_Instance_uiinitFence;   // MemoryManager::FlagsMemoryManager
 extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
@@ -55,7 +56,6 @@ public:
     SpellItem* unk10;  // 0x10
 };
 
-class BGSEntryPointFunctionData;
 class TESCondition;
 class BGSPerk;
 class BGSEntryPointPerkEntry : public BGSPerkEntry

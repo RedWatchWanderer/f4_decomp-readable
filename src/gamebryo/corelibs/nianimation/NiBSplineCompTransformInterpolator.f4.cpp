@@ -8,6 +8,8 @@
 #include "Setting.h"
 #include "MemoryManager.h"
 #include "shared/NiQuaternion.h"
+#include "types/NiBSplineData.h"
+#include "types/NiBSplineBasisData.h"
 
 // @f4 0x141c37cb0
 namespace ns_NiBSplineCompTransformInterpolator_CreateClone {
@@ -129,8 +131,6 @@ public:
     static void* operator new(size_t size){return MemoryManager::GetInstance().Allocate(size,0,false);}
 };
 class NiInterpolator:public NiObject {public:float m_fLastTime;};
-class NiBSplineData;
-class NiBSplineBasisData;
 template<class T> class NiPointer {T* ptr;};
 class NiBSplineInterpolator:public NiInterpolator {
 public:

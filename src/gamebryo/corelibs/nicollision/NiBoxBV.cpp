@@ -7,6 +7,7 @@
 #include <string.h>
 #include "shared/NiBoundingVolume.h"
 #include "fields/NiBoxBV.h"
+#include "types/NiBox.h"
 
 // @f4 0x141be24a0
 namespace ns_NiBoxBV_CreateFromStream {
@@ -219,12 +220,6 @@ void NiBoxBV_UpdateWorldData(NiBoxBV& world, const NiBoxBV& model, const NiTrans
 // @f4 0x141be29d0
 namespace ns_NiBoxBV_Copy {
 
-struct NiBox
-{
-    NiPoint3 center;
-    NiPoint3 axes[3];
-    float extents[3];
-};
 
 struct __declspec(align(8)) NiBoxBV : NiBoundingVolume
 {

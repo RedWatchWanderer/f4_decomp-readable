@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include <float.h>
 #include <math.h>
+#include "types/bhkICharOrientationController.h"
 
 // @f4 0x141e16b70
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -175,7 +176,6 @@ void bhkQuadOrientationController::AddSupportHeight(unsigned int aiIndex, const 
 
 // @f4 0x141e17120
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_bhkQuadOrientationController_ComputeTiltUsingSupport {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 class bhkCharacterController
@@ -187,11 +187,6 @@ public:
     float fSpeedPct;                // 0x34c
 };
 
-class bhkICharOrientationController
-{
-public:
-    unsigned char pad00[0x10];
-};
 
 class bhkQuadOrientationController : public bhkICharOrientationController
 {
@@ -279,5 +274,4 @@ float bhkQuadOrientationController::ComputeTiltUsingSupport(bhkCharacterControll
     }
     return fResult;
 }
-}   // namespace ns_bhkQuadOrientationController_ComputeTiltUsingSupport
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

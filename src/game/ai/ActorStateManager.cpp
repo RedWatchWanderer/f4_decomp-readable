@@ -17,6 +17,8 @@
 #include "shared/Visitor.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "types/ExtraDataList.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x140e23970
 namespace ns_ActorStateManager_lambda_3917b636_operator_call {
@@ -730,11 +732,6 @@ uint32_t ActorStateManager_lambda_90ece5ea_operator_call(CountCallback* self, Co
 
 // @f4 0x140e24da0
 namespace ns_ActorStateManager_lambda_81e8e7cb_operator_call {
-// A list of extra data.  src: reasoned
-class ExtraDataList {
-public:
-    float GetHealthPerc() const;
-};
 
 // A stack entry that holds an extra data list.  src: reasoned
 struct StackEntry {
@@ -1242,14 +1239,7 @@ struct ArrayElementDeleter {
 class TESBoundObject;
 
 // The instance data of a base object (its mods).  src: RTTI
-class TBO_InstanceData;
 
-// src: RTTI
-class ExtraDataList {
-public:
-    // ExtraDataList::GetHealthPerc  // src: modding community (Buffout 4 PDB)
-    float GetHealthPerc();
-};
 
 // The state of one inventory stack.  src: modding community (Buffout 4 PDB, name)
 struct InventoryStackState {

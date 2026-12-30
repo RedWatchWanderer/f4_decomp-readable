@@ -56,7 +56,6 @@ const void* const* getVtablehclBendStiffnessConstraintSet()
 }   // namespace ns_getVtablehclBendStiffnessConstraintSet
 
 // @f4 0x141df4dd0
-namespace ns_hclBendStiffnessConstraintSet_ctor_hkFinishLoadedObjectFlag {
 // The default constructor of hclBendStiffnessConstraintSet: the hclConstraintSet part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (4).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -92,7 +91,6 @@ hclBendStiffnessConstraintSet::hclBendStiffnessConstraintSet()
 {
     type = 4;
 }
-}   // namespace ns_hclBendStiffnessConstraintSet_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141df4e10
 namespace ns_hkArray_hclBendStiffnessConstraintSet_Link_hkContainerHeapAllocator_dtor {

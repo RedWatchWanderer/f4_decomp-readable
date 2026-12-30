@@ -24,6 +24,7 @@
 #include "shared/Member40_Object.h"
 #include "TESForm.h"
 #include "fields/BGSStoryManagerQuestNode.h"
+#include "types/BGSStoryManagerBranchNode.h"
 
 // @f4 0x1407f4ec0
 namespace ns_BGSStoryManagerQuestNode_RemoveChild {
@@ -721,7 +722,6 @@ public:
     uint32_t iLastVisitorID;
 };
 
-class BGSStoryManagerBranchNode;
 
 // A node of the story manager tree.  src: PC_PDB_2019 BGSStoryManagerNodeBase
 class BGSStoryManagerNodeBase : public BGSStoryManagerTreeForm {

@@ -1,15 +1,11 @@
 #include "f4_common.h"
 #include "BSExtraData.h"
+#include "types/BGSSoundCategory.h"
+#include "types/BGSSoundOutput.h"
+#include "types/DialogueItem.h"
 
-class BGSSoundCategory;
-class BGSSoundOutput;
-class DialogueItem;
 class ExtraDataList;
 class MemoryManager;
-class DialogueItem {
-public:
-    bool FirstResponse();
-};
 class ExtraDataList {
 public:
     ::BSExtraData * AddExtra(::BSExtraData *);

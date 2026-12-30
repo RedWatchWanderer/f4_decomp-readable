@@ -1,6 +1,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <float.h>
+#include "types/ScrapHeap.h"
 struct NiPoint3 {
   float x, y, z;
   NiPoint3() {}
@@ -10,7 +11,6 @@ class BSPathingLocation {
 public:
   NiPoint3 Location;
 };
-class ScrapHeap;
 extern void ScrapHeap_Deallocate(ScrapHeap *, void *) throw();
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();

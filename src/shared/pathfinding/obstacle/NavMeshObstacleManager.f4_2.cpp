@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "types/BSNavmeshObstacleData.h"
 
 // @f4 0x140757fe0
 namespace ns_NavMeshObstacleManager_ForceUpdateAllObstacles {
@@ -225,7 +226,6 @@ public:
 };
 
 
-class BSNavmeshObstacleData;
 
 class BSNavmeshReferenceObstacleArray : public NiRefObject
 {

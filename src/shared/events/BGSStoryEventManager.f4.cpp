@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "shared/HandleManager.h"
 #include "BSTSingletonImplicit.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x1407ed030
 namespace ns_BGSStoryEventManager_dtor {
@@ -99,7 +100,6 @@ struct FormMethods {
   const char *(*GetFormEditorID)(const void *);
 };
 
-class BGSKeyword : public TESForm {};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
 template <class T>

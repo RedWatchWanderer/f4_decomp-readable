@@ -54,7 +54,6 @@ void hclBSClothParameterizedWindAction_step(LocalHclBSClothParameterizedWindActi
 }
 
 // @f4 0x141dd6ed0
-namespace ns_hclBSClothParameterizedWindAction_updateAirVelocity {
 extern "C" float real_3f800000;
 extern "C" float real_3f000000;
 
@@ -79,7 +78,6 @@ void hclBSClothParameterizedWindAction::_updateAirVelocity() {
     float r = (real_3f800000 + cb(m_currentTime * m_windFrequency)) * real_3f000000 * (f24 - b) + b;
     _mm_store_ps(out, _mm_mul_ps(_mm_load_ps(vec), _mm_set1_ps(r)));
 }
-}   // namespace ns_hclBSClothParameterizedWindAction_updateAirVelocity
 
 // @f4 0x141dd6f60
 extern float real_40490fdb;

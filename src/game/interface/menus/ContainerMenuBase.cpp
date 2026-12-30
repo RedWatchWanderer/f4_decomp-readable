@@ -22,6 +22,9 @@
 #include "shared/ReadWriteLock.h"
 #include "shared/BSGFxShaderFXTarget.h"
 #include "fields/ContainerMenuBase.h"
+#include "types/TBO_InstanceData.h"
+#include "types/TESWeightForm.h"
+#include "types/InventoryUserUIInterfaceEntry.h"
 
 // @f4 0x140b095f0
 namespace ns_ContainerMenuBase_lambda_3917b636_operator_call {
@@ -72,13 +75,11 @@ void DisableHeavyItemsFunc_SetContainerRef(void* self, char* arContainerRef)
 }   // namespace ns_DisableHeavyItemsFunc_SetContainerRef
 
 // @f4 0x140b096d0
-namespace ns_DisableHeavyItemsFunc_IsItemTooHeavy {
 // src: PC_PDB_2019 0x140b096d0
 // DisableHeavyItemsFunc::IsItemTooHeavy (Game/Interface/Menus/ContainerMenuBase.cpp): an item stack is too heavy when
 // moving all of it would push the destination over its carry weight; auiValidAmount gets how many still fit.
 
 class TESBoundObject;
-class TBO_InstanceData;
 
 // src: PC_PDB_2019 (BGSInventoryItem, reduced)
 class BGSInventoryItem
@@ -89,12 +90,6 @@ public:
     TESBoundObject* pObject;
 };
 
-// src: PC_PDB_2019 (TESWeightForm, reduced)
-class TESWeightForm
-{
-public:
-    static float GetFormWeight(const TESForm* apForm, const TBO_InstanceData* apInstanceData);
-};
 
 // src: PC_PDB_2019
 class DisableHeavyItemsFunc
@@ -132,7 +127,6 @@ bool DisableHeavyItemsFunc::IsItemTooHeavy(const BGSInventoryItem& arItem, unsig
         auiValidAmount = auiAmount;
     return bTooHeavy;
 }
-}   // namespace ns_DisableHeavyItemsFunc_IsItemTooHeavy
 
 // @f4 0x140b0a090
 namespace ns_ContainerMenuBase_dtor {
@@ -2667,10 +2661,6 @@ struct InvInterfaceStateChangeEvent {
     uint32_t value;
 };
 
-// src: PDB 1.10.155
-struct InventoryUserUIInterfaceEntry {
-    uint8_t data[0x20];
-};
 
 // src: PDB 1.10.155
 template <class T, class Allocator>

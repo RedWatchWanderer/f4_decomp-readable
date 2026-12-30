@@ -3,15 +3,12 @@
 #include <functional>
 #include <new>
 #include "MemoryManager.h"
+#include "types/ScrapHeap.h"
+#include "BSFixedString.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t size, uint64_t alignment);
-};
 
 extern void* GameScript_Internal_ScriptTimer_scalar_deleting_dtor(void* self, unsigned int flags) throw();
 extern void BSTArray_RemoveFast_ScriptTimer(void* self, unsigned int aiIndex, unsigned int aiHowMany) throw();
@@ -130,7 +127,6 @@ public:
     BSScript::IStackCallbackFunctor* ptr;
 };
 
-class BSFixedString;
 
 class VirtualMachine
 {

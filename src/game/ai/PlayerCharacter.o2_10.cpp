@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "shared/BSISoundOutputModel.h"
 #include "NiPointer.h"
+#include "types/BGSSoundOutput.h"
 
 // @f4 0x140ec58c0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -43,7 +44,6 @@ public:
     NiTObjectArray<NiPointer<NiAVObject> > m_children;
 };
 
-class BGSSoundOutput : public TESForm, public BSISoundOutputModel {};
 
 namespace BGSAudio {
 const BGSSoundOutput *QPlayer3rdOtherOutputModel();

@@ -11,6 +11,8 @@
 #include "shared/NiFrustum.h"
 #include "shared/RenderTargetManager.h"
 #include "shared/NiColor.h"
+#include "types/ID3D11DeviceContext.h"
+#include "types/ID3D11ShaderResourceView.h"
 
 // @f4 0x142878490
 namespace ns_NVGodrays_Initialize {
@@ -391,9 +393,7 @@ public:
   NiFrustum m_kViewFrustum;
 };
 struct GFSDK_GodraysLib_Ctx;
-struct ID3D11DeviceContext;
 struct ID3D11RenderTargetView;
-struct ID3D11ShaderResourceView;
 enum GFSDK_GodraysLib_Status { GFSDK_GODRAYS_STATUS_OK = 0 };
 
 struct ID3D11BlendState;

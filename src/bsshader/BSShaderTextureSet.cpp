@@ -10,6 +10,9 @@
 #include "shared/NiBinaryStream.h"
 #include "shared/NiTNewInterface.h"
 #include "NiPointer.h"
+#include "types/NiGeometry.h"
+#include "types/BSTriShape.h"
+#include "types/NiStream.h"
 
 // @f4 0x1427bcd50
 namespace ns_BSTextureSet_LoadBinary {
@@ -218,8 +221,6 @@ void BSTextureSet::GetTexture(const BSTextureDB::TextureHandle& arPrefetchedHand
 // @f4 0x1427bce40
 namespace ns_BSTextureSet_AttemptPrefetch {
 class NiTexture;
-template <class T>
-class NiPointer;
 
 class BSShaderProperty {
 public:
@@ -566,10 +567,6 @@ namespace ns_BSShaderTextureSet_GetTexture {
 // src: RTTI (NiObject)
 class NiObject : public NiRefObject {
 };
-class NiGeometry : public NiObject {
-};
-class BSTriShape : public NiObject {
-};
 
 // src: RTTI (NiTexture)
 class NiTexture : public NiObject {
@@ -782,13 +779,6 @@ bool BSShaderTextureSet_lambda_1db17da3_helper_func_cdecl(void* apArg)
 
 // @f4 0x1427bd5d0
 namespace ns_NiBinaryStreamSave_BSShaderProperty_TextureTypeEnum {
-// Reads and writes Gamebryo object files.  src: RTTI
-class NiStream {
-public:
-    uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
-};
 
 // src: RTTI
 class BSShaderProperty {

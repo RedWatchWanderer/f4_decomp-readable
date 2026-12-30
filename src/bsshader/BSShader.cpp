@@ -14,6 +14,10 @@
 #include "shared/HashTable.h"
 #include "shared/HashEntry.h"
 #include "shared/MapEntry.h"
+#include "types/BSReloadShaderI.h"
+#include "types/BSShaderProperty.h"
+#include "types/NiAlphaProperty.h"
+#include "types/BSMergeInstancedTriShape.h"
 
 // @f4 0x142890be0
 namespace ns_BSShader_SetupMaterial {
@@ -85,12 +89,6 @@ public:
     unsigned int m_uiRefCount;   // 08
 };
 
-// src: RTTI (BSReloadShaderI)
-class BSReloadShaderI
-{
-public:
-    virtual void ReloadShaders(void* apStream) = 0;
-};
 
 namespace BSGraphics
 {
@@ -235,11 +233,6 @@ public:
     unsigned short Source() const { return (m_uFlags >> 1) & 15; }
     unsigned short Destination() const { return (m_uFlags >> 5) & 15; }
 };
-class BSShaderProperty {
-public:
-    unsigned char unk000[0x28];
-    float fAlpha;
-};
 namespace BSGraphics {
     enum AlphaBlendMode { BlendDisabled, BlendStandard, BlendAdditive, BlendMultiply, BlendPremultiplied };
 }
@@ -282,9 +275,6 @@ BSGraphics::AlphaBlendMode BSShader::GetAlphaBlendMode(const NiAlphaProperty* ap
 }   // namespace ns_BSShader_GetAlphaBlendMode
 
 // @f4 0x142890eb0
-namespace ns_BSShader_SetupGeometryAlphaBlending {
-class NiAlphaProperty;
-class BSShaderProperty;
 
 namespace BSGraphics {
     enum AlphaBlendMode : int;
@@ -319,7 +309,6 @@ void BSShader::SetupGeometryAlphaBlending(const NiAlphaProperty* apAlpha, BSShad
         state.eAlphaBlendMode = mode;
     }
 }
-}   // namespace ns_BSShader_SetupGeometryAlphaBlending
 
 // @f4 0x142890f10
 namespace ns_BSShader_SetupBoneMatrices {
@@ -387,7 +376,6 @@ public:
   } BoneTransA;
 };
 } // namespace BSSkin
-class BSMergeInstancedTriShape;
 namespace BSGraphics {
 class TriShape;
 }
@@ -410,10 +398,6 @@ public:
   unsigned uiNumTriangles;
 };
 class BSMeshLODTriShape : public BSTriShape {
-public:
-  unsigned GetNumPrimitivesAtLodMode(unsigned auiLODMode) const;
-};
-class BSMergeInstancedTriShape : public BSTriShape {
 public:
   unsigned GetNumPrimitivesAtLodMode(unsigned auiLODMode) const;
 };

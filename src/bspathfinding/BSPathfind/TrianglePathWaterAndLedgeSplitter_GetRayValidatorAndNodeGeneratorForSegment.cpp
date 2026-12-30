@@ -6,11 +6,16 @@
 #include "BSTArray_inst.h"
 #include <new>
 #include "shared/BSPathingRequest.h"
+#include "types/ScrapHeap.h"
+#include "types/BSNavmeshTriangle.h"
+#include "types/BSNavmeshVertex.h"
+#include "types/BSNavmesh.h"
+#include "types/GenerateNodeForArcParameters.h"
+#include "types/BSPathingNode.h"
+#include "types/ISmoothingRayValidator.h"
+#include "types/IPathingNodeGenerator.h"
+#include "types/ITrianglePathSplitter.h"
 
-class ScrapHeap {
-public:
-  void *Allocate(size_t, size_t);
-};
 template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
 public:
   static T *GetPtr(BSScrapArray &array, unsigned i) { return &array[i]; }
@@ -27,21 +32,7 @@ public:
   }
 };
 
-struct BSNavmeshTriangle {
-  unsigned short Vertices[3], Triangles[3];
-  float fHeight;
-  unsigned TriangleFlags;
-  unsigned char ucTraversalFlags;
-};
 
-class BSNavmeshVertex;
-class BSNavmesh {
-public:
-  virtual ~BSNavmesh();
-  long refCount;
-  BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator> Vertices;
-  BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> Triangles;
-};
 
 struct BSFastNavmeshTriHandle {
   BSNavmesh *pNavMesh;
@@ -67,20 +58,9 @@ struct TrianglePathSegment {
   BSScrapArray<struct BSFastNavmeshEdgeHandle> Links;
 };
 
-struct GenerateNodeForArcParameters {
-  float fMinThresholdAngle, fMinThresholdRadius, fMaxThresholdAngle, fStepAngle;
-};
 
-class BSPathingNode;
 typedef BSScrapArray<BSPathingNode> NodeArray;
-struct ISmoothingRayValidator {
-  virtual ~ISmoothingRayValidator();
-};
 
-struct IPathingNodeGenerator {
-  virtual ~IPathingNodeGenerator();
-  NodeArray &rOutNodes;
-};
 // Each validator and generator uses the thread scrap heap with eight-byte alignment.
 class WaterPathRayValidator : public ISmoothingRayValidator {
 public:
@@ -122,9 +102,6 @@ public:
   bool bCanFloat;
 };
 
-struct ITrianglePathSplitter {
-  virtual ~ITrianglePathSplitter();
-};
 
 class TrianglePathWaterAndLedgeSplitter : public ITrianglePathSplitter {
 public:

@@ -16,6 +16,10 @@
 #include "shared/OwnerStandIn.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "types/NiCamera.h"
+#include "types/BSGeometry.h"
+#include "types/BGSShaderParticleGeometryData.h"
+#include "types/BSCompoundFrustum.h"
 
 // @f4 0x140648cd0
 namespace ns_Precipitation_lambda_3763db3e_ctor {
@@ -781,12 +785,8 @@ void Precipitation::FlushAll()
 }   // namespace ns_Precipitation_FlushAll
 
 // @f4 0x14064a720
-namespace ns_UpdateParticles {
-class NiCamera;
 
 
-class BSGeometry : public NiAVObject {
-};
 
 class Sky {
 public:
@@ -1028,11 +1028,6 @@ public:
     uint32_t uiFlags;
 };
 
-class BGSShaderParticleGeometryData {
-public:
-    static void UpdateShaderGeometry(BSGeometry* apGeom, NiCamera* apCamera, float afDelta, float afCubeSize, float afDensity,
-                                     float afParam1, float afParam2);
-};
 
 // The scene holder whose camera the particles are updated against.
 struct CameraHolder {
@@ -1102,7 +1097,6 @@ void UpdateParticles(BSGeometry* apGeom, float afDensity, float afDelta, float a
         }
     }
 }
-}   // namespace ns_UpdateParticles
 
 // @f4 0x14064a830
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1738,7 +1732,6 @@ public:
     struct CullerArenaAlloc;
 };
 
-class BSCompoundFrustum;
 class BSCuller {
     unsigned char frustumState[0x3060];
     CullState states[512];

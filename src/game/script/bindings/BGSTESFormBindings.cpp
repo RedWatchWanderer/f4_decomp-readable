@@ -20,6 +20,9 @@
 #include "shared/TwoPointers.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/ScriptParameter.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x1413edcc0
 namespace ns_BGSTESFormBindings_lambda_3763db3e_ctor {
@@ -53,8 +56,6 @@ bool BGSTESFormBindings_lambda_3763db3e_operator_call(void*** self, void** other
 
 // @f4 0x1413edd20
 namespace ns_GameScript_HasKeywordsImpl_TESForm {
-class BGSKeyword;
-class TBO_InstanceData;
 class TESObjectREFR;
 
 // src: PC_PDB_2019 (IKeywordFormBase)
@@ -147,10 +148,6 @@ class TESObjectREFR : public TESObjectREFRBases, public IKeywordFormBase
 };
 
 
-// src: PC_PDB_2019 (BSTObjectArenaScrapAlloc)
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
-{
-};
 
 // src: PC_PDB_2019 (BSTObjectArena<const BGSKeyword*,BSTObjectArenaScrapAlloc,32>)
 template <class T, class Allocator, int N> class BSTObjectArena : public Allocator

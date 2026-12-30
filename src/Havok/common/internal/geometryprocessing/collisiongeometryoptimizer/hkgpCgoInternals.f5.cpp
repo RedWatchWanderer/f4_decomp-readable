@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <windows.h>
+#include "types/hkgpJobQueue.h"
 
 // @f4 0x1419ef4b0
 namespace ns_hkgpCgoInternal_ICollapse_bind {
@@ -633,10 +634,6 @@ struct hkgpIndexedMesh {
     hkUint64 m_memSizeAndRefCount;
     hkUint64 unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48;
     hkUint64 unk50, unk58, unk60, unk68, unk70, unk78, unk80, unk88;
-};
-struct hkgpJobQueue {
-    hkUint64 unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48;
-    hkUint64 unk50, unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, unkA0;
 };
 struct hkgpCgo {
     struct Config {

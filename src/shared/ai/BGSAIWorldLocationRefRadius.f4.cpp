@@ -10,6 +10,8 @@
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
+#include "types/TESObjectCELL.h"
+#include "types/BGSLoadFormBuffer.h"
 
 // @f4 0x14000b930
 namespace ns_BGSAIWorldLocationRefRadius_GetWorldSpace {
@@ -336,7 +338,6 @@ bool BGSAIWorldLocationRefRadius::IsMobile() const
 
 // @f4 0x14000ba20
 namespace ns_BGSAIWorldLocationRefRadius_GetPathingShouldOrientAtEnd {
-class TESObjectCELL;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -701,7 +702,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 };
 
-class BGSLoadFormBuffer;
 
 
 // src: PDB 1.10.155 (base, members, SaveGame; the size, 0x20)

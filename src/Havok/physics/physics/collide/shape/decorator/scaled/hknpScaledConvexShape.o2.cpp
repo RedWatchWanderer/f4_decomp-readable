@@ -3,6 +3,8 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpDecoratorShape.h"
+#include "types/hknpShapeSignals.h"
 
 // @f4 0x1416df650
 namespace ns_hknpScaledConvexShapeBase_getSupportVertices {
@@ -32,12 +34,6 @@ public:
     hkRelArray<hkcdVertex> m_vertices;
 };
 
-class hknpDecoratorShape : public hknpShape
-{
-public:
-    const hknpShape* m_coreShape;
-    hkUint64 m_pad38;
-};
 
 class hknpScaledConvexShapeBase : public hknpDecoratorShape
 {
@@ -77,7 +73,6 @@ namespace ns_hknpScaledConvexShapeBase_getFaceVertices {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
-class hknpShapeSignals;
 
 
 class hknpDecoratorShape : public hknpShape

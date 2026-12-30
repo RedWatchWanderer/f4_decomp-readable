@@ -11,6 +11,7 @@
 #include "shared/HandleOwner.h"
 #include "shared/ManagedObject.h"
 #include "BSTArray_inst.h"
+#include "types/UI.h"
 
 // @f4 0x1412afc60
 namespace ns_SitWaitMenu_lambda_3917b636_operator_call {
@@ -286,11 +287,6 @@ enum UI_MESSAGE_TYPE
     UI_MESSAGE_SHOW = 1
 };
 
-class UI
-{
-public:
-    bool GetMenuOpen(const BSTArray<BSFixedString, BSTArrayHeapAllocator>& aMenuNames);
-};
 
 class UIMessageQueue
 {

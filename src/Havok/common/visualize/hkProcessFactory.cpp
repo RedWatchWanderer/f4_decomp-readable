@@ -54,12 +54,6 @@ struct ProcessIdPair
     uint64_t field10;
 };
 
-class hkReferencedObject
-{
-public:
-    uint64_t field00;
-    uint64_t field08;
-};
 
 class hkCriticalSection;
 class hkProcessFactory
@@ -333,23 +327,8 @@ void hkProcessFactory_operator_new(unsigned long long value)
 namespace ns_hkProcessFactory_ProcessIdPair_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
 class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 

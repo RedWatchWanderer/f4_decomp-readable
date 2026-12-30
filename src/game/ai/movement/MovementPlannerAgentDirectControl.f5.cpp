@@ -4,6 +4,8 @@
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include <math.h>
+#include "IMovementState.h"
+#include "types/BSPathingFaceTarget.h"
 
 // @f4 0x140f3c3a0
 namespace ns_MovementPlannerAgentDirectControl_CanIgnoreFaceTarget {
@@ -17,16 +19,8 @@ extern float real_40490fdb;
 extern float real_c0490fdb;
 extern float real_40c90fdb;
 
-struct IMovementState {
-    bool CanStrafe() const;
-    bool CanMoveBackwards() const;
-};
 
 
-struct BSPathingFaceTarget {
-    bool HasFaceTarget() const;
-    void ComputeTargetAngle(const IMovementState& movementState, NiPoint3& angle) const;
-};
 
 template <class T>
 struct BSReadLockPolicy {

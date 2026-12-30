@@ -336,7 +336,6 @@ void Object::FileFinder_GetFileTime_uint(Handle* out, int key)
 }   // namespace ns_FileFinder_GetFileTime_uint
 
 // @f4 0x141b4f9d0
-namespace ns_FileFinder_CombineFileNames {
 class FileFinder {
 public:
     static void CombineFileNames(char* apBase, char* apAddition, char* apOutput);
@@ -374,7 +373,6 @@ void FileFinder::CombineFileNames(char* apBase, char* apAddition, char* apOutput
         strcpy_s(apOutput, 260, apAddition);
     }
 }
-}   // namespace ns_FileFinder_CombineFileNames
 
 // @f4 0x141b4fb50
 namespace ns_FileFinder_LookForFile {

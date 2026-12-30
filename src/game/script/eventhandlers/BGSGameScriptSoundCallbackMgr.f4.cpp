@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <cstdint>
+#include "BSSoundHandle.h"
 
 // @f4 0x141355ba0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -295,14 +296,6 @@ public:
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
 
-class BSSoundHandle {
-public:
-    void SetCompletionCallback(void (*apCallback)(void*, bool), void* apContext);
-
-    unsigned int iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
-};
 
 void GameScript_SoundCallbackMgr_SoundCompletionCallback(void* apContext, bool abCompleted);
 

@@ -10,15 +10,15 @@
 #include "BSTArray_inst.h"
 #include <float.h>
 #include "shared/TESDataHandler.h"
+#include "types/BGSKeyword.h"
+#include "types/PackageLocation.h"
+#include "types/BGSListForm.h"
 
 class TESNPC : public TESForm {};
-class BGSKeyword;
-class PackageLocation;
 class PackageTarget;
 class ProcessLists;
 class TESPackage;
 class MagicItem : public TESForm {};
-class BGSListForm : public TESForm {};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
@@ -72,7 +72,6 @@ struct ObjectstoAcquire {
 
 typedef BSTArray<ObjectstoAcquire, BSScrapArrayAllocator> AcquireArray;
 extern void BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_Clear(AcquireArray *self, bool abFreeMemory);
-class AIProcess;
 struct EvaluateForAcquire_Results {
   Actor *pActor;
   AIProcess* pReserved;

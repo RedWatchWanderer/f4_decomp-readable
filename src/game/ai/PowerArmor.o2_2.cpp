@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "NiPoint3.h"
+#include "types/BGSConstructibleObject.h"
 
 // @f4 0x1409d5f00
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -61,11 +62,6 @@ public:
 
 class TESBoundObject;
 
-class BGSConstructibleObject : public TESForm {
-public:
-    uint8_t ucUnknown20[0x60 - 0x20];
-    TESForm* pCreatedItem;
-};
 
 namespace PowerArmor {
     TESForm* GetFirstRequiredItem(BGSConstructibleObject& arRecipe) throw();

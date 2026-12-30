@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "Setting.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/TESModel.h"
 
 // @f4 0x140052f20
 namespace ns_BGSModelMaterialSwap_CopyComponent {
@@ -24,20 +26,8 @@ struct AutoMemContext
 };
 
 // src: RTTI
-class BGSMaterialSwap;
 
 
-// src: PC_PDB_2019 TESModel
-class TESModel : public BaseFormComponent
-{
-public:
-    virtual void CopyComponent(BaseFormComponent* apCopyFC);
-    uint64_t cModel_pData;
-    uint64_t pTexturesA;
-    uint64_t pMaterialsA;
-    uint64_t pAddonsA;
-    uint64_t unk28;
-};
 
 // src: PC_PDB_2019 BGSModelMaterialSwap
 class BGSModelMaterialSwap : public TESModel

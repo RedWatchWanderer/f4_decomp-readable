@@ -12,6 +12,7 @@
 #include "shared/ImageSpaceEffectParam.h"
 #include "shared/Shader.h"
 #include "Setting.h"
+#include "types/BSDynamicTriShape.h"
 
 // @f4 0x1428d65d0
 namespace ns_ImageSpaceEffectHUDGlass_KillSDM {
@@ -387,7 +388,6 @@ struct Context
 
 extern "C" __declspec(thread) BSGraphics::Context* BSGraphics_pCurContext; // BSGraphics::pCurrentContext  // src: PDB 1.10.155
 
-struct BSDynamicTriShape;
 
 struct ImageSpaceManager
 {
@@ -735,7 +735,6 @@ bool ImageSpaceEffectHUDGlass_UpdateGeometry(HUDGlassPass *pass, QuadBuffer *buf
 }   // namespace ns_ImageSpaceEffectHUDGlass_UpdateGeometry
 
 // @f4 0x1428d7370
-namespace ns_BSImagespaceShaderHUDGlassCopy_SetupGeometry {
 struct GpuBuffer;
 struct RenderContext;
 
@@ -907,7 +906,6 @@ void BSImagespaceShaderHUDGlassCopy::SetupGeometry(uint32_t)
     GetTextureStage().SetFilterMode(0, 1);
     BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 0, BSShaderManager_St_uiPipboyScreenTarget, 0);
 }
-}   // namespace ns_BSImagespaceShaderHUDGlassCopy_SetupGeometry
 
 // @f4 0x1428d75e0
 namespace ns_BSImagespaceShaderHUDGlassCopy_RestoreGeometry {

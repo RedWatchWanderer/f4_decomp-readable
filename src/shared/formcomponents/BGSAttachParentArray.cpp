@@ -26,6 +26,7 @@
 #include "shared/ScatterTableEntry.h"
 #include "shared/Task.h"
 #include "MemoryManager.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x140046dd0
 namespace ns_BGSAttachParentArray_ctor {
@@ -180,7 +181,6 @@ public:
     entry_type* pTable;
 };
 
-class BGSKeyword;
 struct AttachParentGroups;
 
 
@@ -347,7 +347,6 @@ namespace ns_BGSAttachParentArray_Load_BSStreamer {
 // src: PC_PDB_2019 0x140047740
 // Shared/FormComponents/BGSAttachParentArray.cpp
 
-class BGSKeyword;
 class TESFile;
 
 namespace BSStreamer
@@ -973,7 +972,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_BGSKeyword_DEFINED
 #define F4_FORM_REFERENCE_BGSKeyword_DEFINED
-class BGSKeyword : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);
@@ -1270,9 +1268,6 @@ void BSTScatterTableBase_dtor_BGSAttachParentArray_BGSKeyword(Collection* object
 namespace ns_TESForm_DefaultFormIDResolver_BGSKeyword_operator_call {
 // TESForm_DefaultFormIDResolver_BGSKeyword_operator_call: looks up the form for *a_formID and returns it if it is a BGSKeyword.
 
-class BGSKeyword : public TESForm
-{
-};
 
 TESForm* TESForm_GetFormByNumericID(uint32_t a_formID);
 
@@ -1822,9 +1817,6 @@ bool BSStreamer_BaseT_BSStreamer_ScrapAllocator_IsVersionGE(const Record* record
 namespace ns_BGSTypedKeywordValue_2_Load_uint {
 struct SaveReader;
 
-class BGSKeyword : public TESForm
-{
-};
 
 void* TESForm_GetFile(SaveReader* reader, int32_t index);
 void TESForm_AddCompileIndex(uint32_t* formId, void* mapping);

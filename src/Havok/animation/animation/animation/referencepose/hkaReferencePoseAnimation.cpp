@@ -11,6 +11,8 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "shared/hkSignal.h"
+#include "types/hkaAnimatedReferenceFrame.h"
+#include "types/hkClass.h"
 
 // @f4 0x1419ae590
 namespace ns_hkaReferencePoseAnimation_sampleTracks {
@@ -147,7 +149,6 @@ public:
 };
 
 // src: Havok (class name)
-class hkaAnimatedReferenceFrame;
 class hkaAnimation : public hkReferencedObject {
 public:
     int m_type;                     // src: Havok
@@ -1430,7 +1431,6 @@ void hkArray<hkaAnnotationTrack, hkContainerHeapAllocator>::clearAndDeallocate()
 }   // namespace ns_hkArray_hkaAnnotationTrack_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x1419af4c0
-namespace ns_hkaAnimation_getExtractedMotionDeltaReferenceFrame {
 // src: Havok 2014.1.0 SDK, Animation/Animation/Animation/hkaAnimation.h and hkaAnimation.inl,
 // Animation/Animation/Motion/hkaAnimatedReferenceFrame.h, Common/Base/Object/hkBaseObject.h,
 // Common/Base/Object/hkReferencedObject.h, Common/Base/Types/hkRefPtr.h and hkRefPtr.inl,
@@ -1440,19 +1440,11 @@ typedef float hkFloat32;
 typedef hkFloat32 hkReal;
 typedef unsigned int hkUint32;
 
-class hkClass;
 typedef hkQsTransformf hkQsTransform;
 
 
 
 
-class hkaAnimatedReferenceFrame : public hkReferencedObject
-{
-public:
-    virtual void getReferenceFrame(hkReal time, hkQsTransform& motionOut) const = 0;
-    virtual void getDeltaReferenceFrame(hkReal time, hkReal nextTime, int loops, hkQsTransform& deltaMotionOut,
-                                        hkReal cropStartAmount, hkReal cropEndAmount) const = 0;
-};
 
 class hkaAnimation : public hkReferencedObject
 {
@@ -1473,7 +1465,6 @@ void hkaAnimation::getExtractedMotionDeltaReferenceFrame(hkReal time, hkReal nex
     return m_extractedMotion->getDeltaReferenceFrame(time, nextTime, loops, deltaMotionOut, cropStartAmount,
                                                      cropEndAmount);
 }
-}   // namespace ns_hkaAnimation_getExtractedMotionDeltaReferenceFrame
 
 // @f4 0x1419af4d0
 namespace ns_hkaAnimation_getExtractedMotionReferenceFrame {
@@ -1533,7 +1524,6 @@ int hkaReferencePoseAnimation::getSizeInBytes() const
 }   // namespace ns_hkaReferencePoseAnimation_getSizeInBytes
 
 // @f4 0x1419af500
-namespace ns_hkaReferencePoseAnimation_getSkeleton {
 class hkaSkeleton;
 
 class hkaReferencePoseAnimation
@@ -1555,7 +1545,6 @@ hkaSkeleton const* hkaReferencePoseAnimation::getSkeleton() const
 {
     return m_skeleton;
 }
-}   // namespace ns_hkaReferencePoseAnimation_getSkeleton
 
 // @f4 0x1419af510
 namespace ns_hkaReferencePoseAnimation_requiresSkeleton {

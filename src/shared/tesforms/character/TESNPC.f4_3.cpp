@@ -8,6 +8,9 @@
 #include "BSIntrusiveRefCounted.h"
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
+#include "types/TBO_InstanceData.h"
+#include "types/TESTopicInfo.h"
+#include "types/TESTopic.h"
 
 // @f4 0x1405b6050
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -98,10 +101,6 @@ struct RemoveItemData {
     }
 };
 
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-    virtual ~TBO_InstanceData();
-};
 
 struct ObjectInstance {
     void* object;
@@ -115,8 +114,6 @@ struct ObjectInstance {
     }
 };
 
-class TESTopicInfo;
-class TESTopic;
 class TESQuest;
 class DialogueItem {
 public:

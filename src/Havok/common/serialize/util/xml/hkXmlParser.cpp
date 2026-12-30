@@ -16,6 +16,7 @@
 #include "shared/ThreadData.h"
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
+#include "types/hkStreamReader.h"
 
 // @f4 0x141943cb0
 namespace ns_hkXmlParser_StartElement_getAttribute {
@@ -149,10 +150,6 @@ public:
     int pad;
 };
 
-class hkStreamReader : public hkReferencedObject
-{
-public:
-};
 
 
 template <class T> struct hkTree { void* m_root; };

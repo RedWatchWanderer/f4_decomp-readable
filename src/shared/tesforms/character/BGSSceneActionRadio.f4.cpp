@@ -10,13 +10,16 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "shared/BGSSceneAction.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSScenePhase.h"
+#include "types/BGSSoundOutput.h"
 
 // @f4 0x1402c76a0
 namespace ns_BGSSceneActionRadio_EndAction {
 class TESTopic;
-class BGSSoundDescriptorForm;
 class BGSSoundOutput;
-class BGSKeyword;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -379,8 +382,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-class BGSLoadFormBuffer;
-class BGSScenePhase;
 
 // A NiPointer that takes its object from a handle.  src: PC_PDB_2019 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR,HandleManager> >
 template <class Interface>
@@ -431,9 +432,6 @@ public:
 
 
 class TESTopic;
-class BGSKeyword;
-class BGSSoundOutput;
-class BGSSoundDescriptorForm;
 
 // A scene action that plays a topic over the radio.  src: PC_PDB_2019 BGSSceneActionRadio
 class BGSSceneActionRadio : public BGSSceneAction {

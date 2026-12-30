@@ -250,7 +250,6 @@ LABEL_FALSE:
 }   // namespace ns_hkbExtrapolatingTransitionEffect_isDone
 
 // @f4 0x141ed6cc0
-namespace ns_hkbExtrapolatingTransitionEffect_getFromGeneratorSyncInfo {
 // src: PC_PDB_2019 0x141ed6cc0
 
 namespace hkString {
@@ -305,7 +304,6 @@ hkbGeneratorSyncInfo const& hkbExtrapolatingTransitionEffect::getFromGeneratorSy
     }
     return m_fromGeneratorSyncInfo;
 }
-}   // namespace ns_hkbExtrapolatingTransitionEffect_getFromGeneratorSyncInfo
 
 // @f4 0x141ed6d30
 namespace ns_hkbExtrapolatingTransitionEffect_getTransitionDuration {

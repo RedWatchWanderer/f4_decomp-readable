@@ -7,6 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/hclConstraintSet.h"
+#include "types/hclClothInstance.h"
 
 // @f4 0x141f91200
 namespace ns_hkMxVectorUtil_hkMxVectorfUtil_Implementation_transformPositionH {
@@ -221,7 +222,6 @@ public:
     hkArray<hclConstraintInstanceEntry> m_constraintData;  // B0
 };
 
-class hclClothInstance;
 
 template <class T>
 struct hclMxBatchReaderCpu

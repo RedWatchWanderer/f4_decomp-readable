@@ -20,7 +20,6 @@ CompactPairHeader::CompactPairHeader() : first(0), second(0) {}
 }   // namespace ns_Date_ctor
 
 // @f4 0x1401ce2f0
-namespace ns_Date_ctor_ushort {
 // src: reasoned (a pair of 16-bit values)
 struct WordPair
 {
@@ -34,7 +33,6 @@ struct WordPair
 WordPair::WordPair(uint16_t a, uint16_t b) : first(a), second(b)
 {
 }
-}   // namespace ns_Date_ctor_ushort
 
 // @f4 0x1401ce310
 namespace ns_Date_ctor_ushort_2 {

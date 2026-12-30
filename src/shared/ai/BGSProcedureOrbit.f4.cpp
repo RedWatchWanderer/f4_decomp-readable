@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "shared/IProcedureTreeExecState.h"
 #include "shared/BGSTypedItem.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x1406eb2d0
 namespace ns_BGSProcedureOrbitExecState_InitLoadGame {
@@ -55,15 +56,6 @@ public:
 void Actor_GetCurrentPathingRequest(Actor* apActor, BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount>& arRequest);
 
 class ScrapHeap;
-class BGSLoadGameBuffer
-{
-public:
-    void* pUnknown00;
-    void* pUnknown08;
-    ScrapHeap* pUnknown10;
-    void* pUnknown18;
-    void* pUnknown20;
-};
 
 class TESForm;
 class BGSLoadFormData

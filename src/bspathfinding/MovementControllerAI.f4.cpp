@@ -23,6 +23,11 @@
 #include "BSTSingletonImplicit.h"
 #include "shared/BSPathingStreamRead.h"
 #include "shared/IBSTCreator.h"
+#include "types/MovementHandlerOutputDataLargeDelta.h"
+#include "types/MovementTweenerOutputData.h"
+#include "types/IMovementControllerDataTracker.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BSPathingStreamWrite.h"
 
 // @f4 0x1424ec480
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -30,8 +35,6 @@ namespace ns_MovementControllerAI_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 struct MovementHandlerOutputDataSmallDelta;
-struct MovementHandlerOutputDataLargeDelta;
-struct MovementTweenerOutputData;
 
 // src: PC_PDB_2019, controller base layout
 struct BSIntrusiveRefCounted {
@@ -79,11 +82,6 @@ private:
     volatile uint64_t lockState;  // src: reasoned name for the packed lock state
 };
 
-// src: PC_PDB_2019, controller data tracker field and singleton
-class IMovementControllerDataTracker {
-public:
-    virtual ~IMovementControllerDataTracker();
-};
 
 class MovementControllerNullDataTracker : public IMovementControllerDataTracker {};
 
@@ -180,7 +178,6 @@ class ObstacleMovingSphere;
 class ObstaclePolygon;
 }
 
-struct BSTObjectArenaScrapAlloc;
 
 template <class T, class Allocator, unsigned Capacity>
 class BSTObjectArena {
@@ -202,7 +199,6 @@ struct MovementUpdateDataSmallDelta {
     MovementTweenerOutputData tweenerOutput;
 };
 
-struct MovementHandlerOutputDataLargeDelta;
 
 class MovementArbiter {
 public:
@@ -404,7 +400,6 @@ namespace ns_MovementControllerAI_LoadSet {
 // src: PC_PDB_2019 0x1424ecb00 (function name, parameter and local names, layouts)
 
 class IMovementDebugRenderingInterface;
-class BSPathingStreamWrite;
 
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -1103,7 +1098,6 @@ struct MovementControllerActiveSetDescription
 class MovementArbiter;
 class MovementAgent;
 
-class IMovementControllerDataTracker;
 
 // src: PC_PDB_2019 (bases and member offsets)
 class MovementControllerAI : public IMovementControllerRegisterInterface, public BSIntrusiveRefCounted
@@ -1852,7 +1846,6 @@ template bool BSTArray<IndexPair, BSScrapArrayAllocator>::AppendTo<IndexPair, BS
 
 // @f4 0x1424f0c70
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_MovementUpdateDataLargeDelta_ctor {
 // The shared header's own switch: it declares the array base's and the heap allocator's constructors, which the
 // game's code calls.
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1902,13 +1895,6 @@ struct MovementHandlerUpdateDataLargeDelta
     float fMaxRotationSpeed;
 };
 
-// src: PDB 1.10.155 (member, the default constructor); a private stand-in until include/ has it
-struct MovementHandlerOutputDataLargeDelta
-{
-    MovementHandlerOutputDataLargeDelta() {}
-
-    BSTArray<BSFixedString, BSTArrayHeapAllocator> EventsA;
-};
 
 // src: PDB 1.10.155 (members, the constructor); a private stand-in until include/ has it
 struct MovementUpdateDataLargeDelta
@@ -1929,7 +1915,6 @@ MovementUpdateDataLargeDelta::MovementUpdateDataLargeDelta(float afTimeDelta)
       HandlerUpdateData(afTimeDelta)
 {
 }
-}   // namespace ns_MovementUpdateDataLargeDelta_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1424f1860

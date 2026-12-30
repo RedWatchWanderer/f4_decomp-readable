@@ -7,6 +7,7 @@
 
 #include <memory>
 #include <type_traits>
+#include "types/HUDModeType.h"
 
 // src: modding community
 enum UI_MESSAGE_TYPE
@@ -184,7 +185,6 @@ class GameMenuBase : public IMenu
 
 class UserEventEnabledEvent;
 class RequestHUDModesEvent;
-class HUDModeType;
 
 // src: PC_PDB_2019 0x141278e40
 class HUDMenu : public GameMenuBase,

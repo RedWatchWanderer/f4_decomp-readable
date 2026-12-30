@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "shared/BSPathingSolution.h"
+#include "types/CombatObjectBase.h"
 
 // @f4 0x1408aef90
 namespace ns_CombatCoveredPathDebugData_ctor {
@@ -138,13 +139,6 @@ public:
     BSTArrayBaseOwner base;
 };
 
-class CombatObjectBase
-{
-public:
-    virtual ~CombatObjectBase();
-
-    unsigned int uiRefCount;
-};
 
 class __declspec(novtable) CombatObject : public CombatObjectBase
 {

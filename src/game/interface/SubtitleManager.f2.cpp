@@ -3,12 +3,12 @@
 #include "BSTArray.h"
 #include <math.h>
 #include "BSTSingletonSDM.h"
+#include "types/TESTopicInfo.h"
 
 // @f4 0x1412b34c0
 namespace ns_SubtitleManager_operator_call {
 extern "C" const float real_38d1b717;
 
-class TESTopicInfo;
 struct SubtitleInfo {
     uint32_t hSpeaker;
     uint8_t pad04[4];

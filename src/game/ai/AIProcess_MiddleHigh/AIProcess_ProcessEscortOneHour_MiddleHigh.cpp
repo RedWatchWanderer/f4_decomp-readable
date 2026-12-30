@@ -16,10 +16,10 @@
 #include "shared/ProcessLists.h"
 #include "shared/HandleManager.h"
 #include "shared/SmartPtr.h"
+#include "types/DoorTeleportData.h"
 
 class TESWorldSpace;
 class TESObjectCELL;
-class DoorTeleportData;
 class ExtraDataList;
 class TESPackage;
 

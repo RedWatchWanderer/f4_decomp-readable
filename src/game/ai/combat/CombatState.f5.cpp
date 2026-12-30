@@ -17,6 +17,10 @@
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include "shared/CombatEventT.h"
+#include "Actor.h"
+#include "types/CombatBlackboard.h"
+#include "types/CombatInventory.h"
+#include "types/BGSWorldLocation.h"
 
 // @f4 0x14108e230
 namespace ns_CombatState_UpdateThreatRatio {
@@ -225,11 +229,6 @@ void CombatState::UpdateThreatRatio()
 namespace ns_CombatState_CheckShouldHide {
 
 
-class Actor : public TESObjectREFR
-{
-public:
-    float CalculateViewDelta(const NiPoint3& arPoint) const;
-};
 
 // CombatUtilities::CalculateAttackRange (not bound in the symbol map)
 float CombatUtilities_CalculateAttackRange(const Actor* apAttacker, const Actor* apTarget);
@@ -383,22 +382,7 @@ public:
     T* pObject;             // +08
 };
 
-class CombatBlackboard
-{
-public:
-    unsigned char pad00[0x48];
-    unsigned int uiFlags;
-};
 
-class CombatInventory
-{
-public:
-    unsigned char pad00[0x1bc];
-    float fActorExtents;
-    unsigned char pad1c0[0x10];
-    float fMaximumOptimalOffensiveRange;
-    float fMinimumRange;
-};
 
 class CombatController
 {
@@ -651,13 +635,6 @@ public:
     T* pObject;             // +08
 };
 
-// src: PDB 1.10.155 (class, bases, the size, 0x18)
-class BGSWorldLocation
-{
-public:
-    NiPoint3 Point;   // +00
-    TESForm* pSpace;  // +10
-};
 
 // src: PDB 1.10.155 (class, members, QTarget, QDistance and SetLocation with their parameters; the size, 0x28)
 class CombatUnreachableTarget

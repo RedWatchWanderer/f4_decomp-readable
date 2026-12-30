@@ -8,10 +8,12 @@
 #include "BSTArray_inst.h"
 #include "shared/BSPrecisionTimer.h"
 #include "shared/AStarSearchBase.h"
+#include "types/BSPathingDoor.h"
+#include "types/BSNavmesh.h"
+#include "types/BSCompressedNavmeshBounds.h"
 
 // @f4 0x1424fc480
 namespace ns_BSNavmeshInfoSearch_Pathfind {
-class BSPathingDoor;
 class BSPathingSpace;
 struct PathingCellHandle;
 namespace BSPathing { enum DOOR_LOCK_DISPOSITION : int; }
@@ -51,8 +53,6 @@ public:
 };
 
 
-class BSNavmesh;
-class BSCompressedNavmeshBounds;
 class BSNavmeshInfo {
 public:
     unsigned NavMeshID;

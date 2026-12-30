@@ -35,6 +35,8 @@
 #include "shared/BSPathingStreamRead.h"
 #include "AITimeStamp.h"
 #include "fields/BGSProcedureUseMagicExecState.h"
+#include "types/CustomActorPackageData.h"
+#include "types/IPackageDataAIWorldLocationHandle.h"
 
 // @f4 0x14070b820
 namespace ns_BGSProcedureUseMagic_lambda_3763db3e_ctor {
@@ -1013,7 +1015,6 @@ public:
     uint8_t pad18[0x30 - 0x18];
 };
 
-class CustomActorPackageData;
 
 
 // src: RTTI (PathingRequest)
@@ -1244,7 +1245,6 @@ public:
     Handle m_handle;
 };
 
-class TESObjectREFR;
 
 
 // src: symbol map (BGSLoadGameBuffer)
@@ -1275,10 +1275,6 @@ public:
     virtual ~IPackageDataAIWorldLocationHandleBase();
 };
 
-// src: RTTI (IPackageDataAIWorldLocationHandle)
-class IPackageDataAIWorldLocationHandle : public IPackageDataAIWorldLocationHandleBase, public IPackageData
-{
-};
 
 
 // src: PC_PDB_2019 (CustomActorPackageData)
@@ -2296,7 +2292,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureUseMagic {
 // The constructor of the factory that registers the BGSProcedureUseMagic creator with the procedure factory
 // manager under its name (class names from RTTI).
 
-class BSFixedString;
 class IProcedure;
 class BGSProcedureUseMagic;
 

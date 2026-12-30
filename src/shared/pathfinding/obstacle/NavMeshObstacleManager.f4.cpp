@@ -29,6 +29,14 @@
 #include "NiPoint3A.h"
 #include "TESObjectREFR.h"
 #include "shared/ArrayEqualFunctor.h"
+#include "types/BGSKeyword.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSNavmeshReferenceObstacleArray.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/BSTaskJobber.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpEventHandlerInput.h"
+#include "types/hknpEvent.h"
 
 // @f4 0x140757450
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -285,7 +293,6 @@ public:
     OBJ_REFR data;
 };
 
-class BSNavmeshReferenceObstacleArray;
 
 class NavMeshObstacleManager {
 public:
@@ -618,7 +625,6 @@ public:
     OBJ_REFR data;
 };
 
-class BSNavmeshReferenceObstacleArray;
 
 class NavMeshObstacleManager {
 public:
@@ -1132,8 +1138,6 @@ public:
 
 extern TES* tes_2;
 
-class BSNavmeshReferenceObstacleArray : public NiRefObject {
-};
 
 namespace {
 struct DebugTextPrinterFunctor {
@@ -1597,7 +1601,6 @@ public:
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, K, BSTSetKeyValuePolicy> >, 8> > table;
 };
 
-class bhkNPCollisionObject;
 
 extern BSCriticalSection LostCollisionSetLock;
 
@@ -1936,7 +1939,6 @@ void NavMeshObstacleManager::ProcessRemovedReferences()
 
 // @f4 0x1407594e0
 namespace ns_NavMeshObstacleManager_ProcessActivatedObstacles {
-class bhkNPCollisionObject;
 class BSNavmeshObstacleData {
 public:
     virtual ~BSNavmeshObstacleData();
@@ -2034,8 +2036,6 @@ void NavMeshObstacleManager::ProcessActivatedObstacles()
 
 // @f4 0x1407596e0
 namespace ns_NavMeshObstacleManager_ProcessDeactivatedObstacles {
-class bhkNPCollisionObject;
-class BSNavmeshReferenceObstacleArray;
 
 namespace BSCRC32
 {
@@ -2339,12 +2339,6 @@ struct SafeSleep {
     } else
       Sleep(1);
   }
-};
-class BSTaskJobber {
-public:
-  void Flush();
-
-  char data[0x58];
 };
 
 class ObstacleTaskData;
@@ -2715,7 +2709,6 @@ public:
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
 
-class BSNavmeshInfo;
 
 class BSNavmeshObstacleData : public NiRefObject {
 public:
@@ -3143,7 +3136,6 @@ public:
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
 
-class BSNavmeshInfo;
 
 class __declspec(align(16)) NiPoint3A {
 public:
@@ -4123,7 +4115,6 @@ public:
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
 
-class BSNavmeshInfo;
 
 class __declspec(align(16)) NiPoint3A {
 public:
@@ -4740,8 +4731,6 @@ public:
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
 
-class BSNavmeshInfo;
-class bhkNPCollisionObject;
 
 template <class T, class Allocator, class U>
 uint32_t Find(BSTArray<T, Allocator>& array, const U& item)
@@ -4862,7 +4851,6 @@ void NavMeshObstacleManager::ReallyRemoveObstaclesForReference(unsigned int aiFo
 // @f4 0x14075bb10
 namespace ns_NavMeshObstacleManager_AddActivationListener {
 
-struct hknpBodyIdBaseDiscriminant;
 
 struct hknpEventType
 {
@@ -4872,8 +4860,6 @@ struct hknpEventType
     };
 };
 
-struct hknpEventHandlerInput;
-struct hknpEvent;
 class NavMeshObstacleManager;
 
 // stand-in for hkSignal2<const hknpEventHandlerInput&, const hknpEvent&> (only the member used here)
@@ -5497,7 +5483,6 @@ public:
     T* pPtr;
 };
 
-class BGSKeyword;
 class TBO_InstanceData;
 
 
@@ -6089,7 +6074,6 @@ public:
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
 
-class BSNavmeshInfo;
 
 
 class BSNavmesh : public NiRefObject {

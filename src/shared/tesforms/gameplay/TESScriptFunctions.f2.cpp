@@ -8,6 +8,10 @@
 #include "TESObjectREFR.h"
 #include "shared/ConditionCheckParams.h"
 #include "shared/BSISoundCategory.h"
+#include "types/NiCamera.h"
+#include "AIProcess.h"
+#include "NiAVObject.h"
+#include "TESForm.h"
 
 // @f4 0x1404f0f90
 namespace ns_Script_SetActorValueFunction {
@@ -197,7 +201,6 @@ bool Cmd_FadeSFX_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptDa
 namespace ns_Script_AddFlamesFunction {
 class Script;
 class NiNode;
-class NiCamera;
 
 // stand-in: NiUpdateData
 struct NiUpdateData {
@@ -358,11 +361,6 @@ ActorValueList* BSTSingletonImplicit_ActorValue_QInstance();        // the actor
 float MagicSystem_GetInvisibilityMaxRefraction();                  // a refraction setting
 float MagicSystem_GetInvisibilityMinRefraction();                  // a refraction setting
 
-// stand-in: AIProcess
-class AIProcess {
-public:
-    void SetScriptRefractionPower(float refraction);   // stores the refraction value
-};
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -748,7 +746,6 @@ extern const float NiPoint3_ZERO_y;   // NiPoint3::ZERO.y
 extern const float NiPoint3_ZERO_z;   // NiPoint3::ZERO.z
 
 class hknpBSWorld;
-class NiAVObject;
 
 // The physics world a cell keeps for its collision.  src: PDB 1.10.155
 struct bhkWorld
@@ -1193,57 +1190,6 @@ namespace ns_BGSListForm_ForEachInList_CheckFlagFunctor {
 // src: PC_PDB_2019 0x140514ac0
 // src: public symbol name BGSListForm::ForEachInList<CheckFlagFunctor>
 
-class TESForm
-{
-public:
-    virtual void Slot00();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual bool IsBoundObject(); // boolean type query; exact name unknown
-};
 
 class ScriptLocals
 {

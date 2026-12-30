@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <math.h>
 #include <new>
+#include "types/BGSMaterialSwap.h"
 
 class NiCloningProcess;
 class NiObject : public NiRefObject {
@@ -141,7 +142,6 @@ public:
   virtual ~TESObject();
   char objectData[96];
 };
-class BGSMaterialSwap;
 class ExtraDataList;
 struct BGSModelMaterialSwap {
   struct Methods {

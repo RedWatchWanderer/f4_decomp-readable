@@ -3,13 +3,13 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include <string.h>
+#include "types/ScrapHeap.h"
 
 // src: PC_PDB_2019 0x1426e6420 (function name, parameter and the locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names and the typedef names in
 // BSTScatterTableTraits and BSTHashMapTraits are ours; untouched ranges are gaps named by their offset)
 
-class ScrapHeap;
 
 // src: PDB 1.10.155 (struct template, the members, QKey and QValue)
 template <class TStoredKey, class TStoredValue>

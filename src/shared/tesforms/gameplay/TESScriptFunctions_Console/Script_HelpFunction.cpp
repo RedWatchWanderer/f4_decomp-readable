@@ -9,6 +9,8 @@
 #include "SCRIPT_PARAMETER.h"
 #include "ScriptLocals.h"
 #include "shared/TESDataHandler.h"
+#include "types/TESObjectCELL.h"
+#include "types/SCRIPT_FUNCTION.h"
 
 __forceinline void* operator new(size_t size)
 {
@@ -54,13 +56,6 @@ struct FormSortFunc {
     }
 };
 
-class TESObjectCELL : public TESForm {
-public:
-    char fullName[0x10];
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-};
 
 class Script : public TESForm {
 public:
@@ -74,13 +69,6 @@ public:
     void PrintLine(const char* apFormat, ...);
 };
 
-struct SCRIPT_FUNCTION {
-    const char* pFunctionName;
-    const char* pShortName;
-    void* pad10;
-    const char* pHelpString;
-    char pad20[0x30];
-};
 
 extern SCRIPT_FUNCTION scriptConsole[];
 extern SCRIPT_FUNCTION scriptFunctions_2[];

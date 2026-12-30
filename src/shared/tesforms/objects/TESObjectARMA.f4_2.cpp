@@ -5,6 +5,13 @@
 #include <stdint.h>
 #include <string.h>
 #include "TESForm.h"
+#include "types/BGSBipedObjectForm.h"
+#include "types/OBJ_ARMA.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/TESModel.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/BGSListForm.h"
+#include "types/BGSFootstepSet.h"
 
 // @f4 0x14032df20
 namespace ns_TESObjectARMA_dtor {
@@ -34,47 +41,10 @@ public:
     TESRace* pFormRace;
 };
 
-// src: PC_PDB_2019 BGSBipedObjectForm
-class BGSBipedObjectForm : public BaseFormComponent {
-public:
-    virtual ~BGSBipedObjectForm();
 
-    uint32_t iBipedObjectSlots;
-    uint32_t eArmorType;
-};
 
-// src: PC_PDB_2019 OBJ_ARMA
-struct OBJ_ARMA {
-    uint8_t cMalePriority;
-    uint8_t cFemalePriority;
-    uint8_t cMaleFaceMorphID;
-    uint8_t cFemaleFaceMorphID;
-    float fDetectionSoundValue;
-    float fWeaponAdjust;
-    uint32_t unkC;
-};
 
-class BGSMaterialSwap;
 
-// src: PC_PDB_2019 TESModel
-class TESModel : public BaseFormComponent {
-public:
-    const char* cModel;
-    void* pTextures;
-    void* pMaterials;
-    void* pAddons;
-    uint8_t cNumTextures;
-    uint8_t cNumAddons;
-};
-
-// src: PC_PDB_2019 BGSModelMaterialSwap
-class BGSModelMaterialSwap : public TESModel {
-public:
-    virtual ~BGSModelMaterialSwap();
-
-    BGSMaterialSwap* pSwapForm;
-    float fColorRemappingIndex;
-};
 
 // src: PC_PDB_2019 0x141b10fc0 (BSTArrayBase::~BSTArrayBase)
 void BSTArrayBase_dtor(BSTArrayBase* apBase);
@@ -97,8 +67,6 @@ public:
 };
 
 class BGSTextureSet;
-class BGSListForm;
-class BGSFootstepSet;
 class BGSArtObject;
 
 // An armor addon: the models a piece of armor shows on each race.  src: PC_PDB_2019 TESObjectARMA

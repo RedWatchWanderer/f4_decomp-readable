@@ -10,6 +10,7 @@
 #include "shared/hknpConstraintIdDiscriminant.h"
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "hknpCollisionTypes.h"
+#include "types/hkProcessContext.h"
 
 // @f4 0x141a90010
 namespace ns_hkStatisticsProcess_ctor {
@@ -69,7 +70,6 @@ struct hkMonitorStreamFrameInfo {
   int m_threadId, m_frameStreamStart, m_frameStreamEnd;
   hkMonitorStreamFrameInfo();
 };
-class hkProcessContext;
 class hkProcess {
 public:
   virtual ~hkProcess();
@@ -161,7 +161,6 @@ typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpCon
 
 
 
-class hkProcessContext;
 // A visual debugger process.  src: modding community (Buffout 4 PDB); fields not needed here
 class hkProcess {
 public:

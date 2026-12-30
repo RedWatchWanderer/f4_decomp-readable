@@ -4,6 +4,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "shared/HandleManager.h"
+#include "types/BGSObjectInstanceExtra.h"
 
 class BGSPrimitiveBox;
 class ExtraDataList;
@@ -141,7 +142,6 @@ public:
   }
 };
 class INSTANCE_FILTER;
-class BGSObjectInstanceExtra;
 struct NEW_REFR_DATA {
   NEW_REFR_DATA(const NiPoint3 &arLocation, const NiPoint3 &arDirection,
                 TESBoundObject *apObject, TESObjectCELL *apInterior,

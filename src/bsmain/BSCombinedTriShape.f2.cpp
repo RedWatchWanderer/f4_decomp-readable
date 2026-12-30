@@ -3,6 +3,7 @@
 #include <math.h>
 #include "BSTArray.h"
 #include "NiPoint3.h"
+#include "NiBound.h"
 
 // @f4 0x141d00520
 namespace ns_BSCombinedTriShape_CheckModelBounds {
@@ -15,12 +16,6 @@ public:
   T *end() const { return empty() ? 0 : static_cast<T *>(data) + size; }
 };
 
-class NiBound {
-public:
-  void Merge(const NiBound *apBound);
-  NiPoint3 m_kCenter;
-  float m_fRadius;
-};
 
 class BSTriShape {
 public:

@@ -4,6 +4,8 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include "shared/Point3.h"
+#include "types/NiPlane.h"
+#include "types/BSMultiBoundShape.h"
 
 // @f4 0x141cabb20
 namespace ns_BSMultiBoundAABB_IsEqual {
@@ -159,13 +161,6 @@ struct __declspec(align(16)) NiPoint3A
     float x, y, z, w;
 };
 
-// src: PC_PDB_2019 (NiPlane)
-class NiPlane
-{
-public:
-    NiPoint3 m_kNormal;             // 00
-    float m_fConstant;              // 0c
-};
 
 // src: PC_PDB_2019 (NiFrustumPlanes)
 class NiFrustumPlanes
@@ -181,14 +176,6 @@ public:
     unsigned int m_uiBasePlaneStates;       // 64
 };
 
-// src: PC_PDB_2019 (BSMultiBoundShape, reduced: vtable and NiObject header)
-class BSMultiBoundShape
-{
-public:
-    virtual ~BSMultiBoundShape();
-
-    char unk08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019 (BSMultiBoundAABB)
 class BSMultiBoundAABB : public BSMultiBoundShape

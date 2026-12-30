@@ -15,6 +15,11 @@
 #include "BSHandleRefObject.h"
 #include "BSTEventSink.h"
 #include "IAnimationGraphManagerHolder.h"
+#include "types/BSClonePools.h"
+#include "types/ProjectileBeginUpdateEvent.h"
+#include "types/ActorCause.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSMagicShaderParticles.h"
 
 // @f4 0x140fc8fa0
 namespace ns_Projectile_Manager_ctor {
@@ -22,7 +27,6 @@ extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 extern void BSTArrayBase_ctor(BSTArrayBase*);
 extern bool BSTArrayBase_SetAllocSize(BSTArrayBase*, void*, unsigned int, unsigned int, unsigned int);
 extern void Projectile_PreCacheCollisionShapes();
-class BSClonePools;
 extern BSClonePools* BSClonePools_ctor(BSClonePools*);
 extern BSClonePools BSTSingletonSDMOpStaticBuffer_BSClonePools_QBuffer_cBuffer;
 extern BSClonePools* BSTSingletonSDMBase_pinstanceS_BSClonePools;
@@ -60,7 +64,6 @@ struct ManagerSingleton {
 template<class Interface> struct BSPointerHandleSmartPointer {
     void* value;
 };
-struct ProjectileBeginUpdateEvent;
 struct ProjectileSpinLock : BSSpinLock {
     ProjectileSpinLock() { owningThread = 0; lockCount = 0; }
 };
@@ -166,7 +169,6 @@ template <class T> struct BGSObjectInstanceT : BGSObjectInstance {
 };
 class bhkNPCollisionObject;
 class NiLight;
-class ActorCause;
 class BGSExplosion;
 class MagicItem;
 class EffectSetting;
@@ -240,7 +242,6 @@ public:
   char formState[0x18];
 };
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 struct Event;
 }
@@ -306,7 +307,6 @@ extern void SetDwordBitAt10Mask8(unsigned *, bool);
 
 class BGSExplosion;
 class EffectSetting;
-class BSMagicShaderParticles;
 class TESAmmo;
 class Projectile : public TESObjectREFR {
 public:

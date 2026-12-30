@@ -4,6 +4,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "NiObject.h"
+#include "types/BSMasterParticleSystem.h"
 
 // @f4 0x141ce50f0
 namespace ns_BSPSysMultiTargetEmitterCtlr_CreateClone {
@@ -62,7 +63,6 @@ protected:
 };
 
 // src: RTTI
-class BSMasterParticleSystem;
 class BSPSysMultiTargetEmitterCtlr : public NiPSysEmitterCtlr {
 public:
     BSPSysMultiTargetEmitterCtlr() : pMasterParticleSystem(0), usMaxFullEmitters(0) {}

@@ -3,6 +3,7 @@
 #include <math.h>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1416ebf90
 namespace ns_AreDirectionsCloseEnough {
@@ -51,7 +52,6 @@ bool AreDirectionsAligned(float angle, float reference)
 
 // @f4 0x1416ec720
 namespace ns_ArrayPartitionRecursive_AnimationSpeedInformationTypes {
-class ScrapHeap;
 namespace AnimationSpeedInformationTypes {
 struct RequestedSpeed {
     float speed;

@@ -6,6 +6,8 @@
 #include <string.h>
 #include <windows.h>
 #include <stddef.h>
+#include "types/NiSearchPath.h"
+#include "types/NiFilename.h"
 
 // @f4 0x141b3fd70
 namespace ns_NiSearchPath_ctor {
@@ -30,19 +32,12 @@ Object* NiSearchPath_ctor(Object* apThis)
 }   // namespace ns_NiSearchPath_ctor
 
 // @f4 0x141b3fda0
-namespace ns_NiSearchPath_dtor {
 // The destructor of NiSearchPath: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
-// src: RTTI
-class NiSearchPath {
-public:
-    virtual ~NiSearchPath();
-};
 
 NiSearchPath::~NiSearchPath()
 {
 }
-}   // namespace ns_NiSearchPath_dtor
 
 // @f4 0x141b3fdc0
 uint64_t NiPath_Standardize(uint64_t);
@@ -117,24 +112,7 @@ namespace ns_NiSearchPath_GetNextSearchPath {
 extern const char str_empty[];
 extern char NiSearchPath_ms_acDefPath[];
 
-// src: PDB 1.10.155
-struct NiFilename
-{
-    char m_acDir[256];
-    char m_acDrive[3];
-    char m_acExt[256];
-    char m_acFname[256];
-    char m_acSubDir[256];
-};
 
-// src: PDB 1.10.155
-struct NiSearchPath
-{
-    void* vftable;
-    unsigned int m_uiNextPath;
-    char m_acFilePath[260];
-    char m_acReferencePath[260];
-};
 
 void NiFilename_ctor(NiFilename*, const char*);
 void NiFilename_GetFullPath(NiFilename*, char*, unsigned int);
@@ -187,17 +165,11 @@ bool NiSearchPath_GetNextSearchPath(NiSearchPath* pThis, char* pcPath, unsigned 
 }   // namespace ns_NiSearchPath_GetNextSearchPath
 
 // @f4 0x141b40050
-namespace ns_NiSearchPath_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: RTTI (.?AVNiSearchPath@@)
-class NiSearchPath {
-public:
-    virtual ~NiSearchPath() {}
-};
 
 // src: RTTI (slot 0 of NiSearchPath's vtable: its scalar deleting destructor, written out). Runs the destructor
 // chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
@@ -212,4 +184,3 @@ void* ScalarDeletingDestructor(NiSearchPath* object, unsigned int flags)
     }
     return object;
 }
-}   // namespace ns_NiSearchPath_scalar_deleting_dtor

@@ -8,6 +8,8 @@
 #include "TESForm.h"
 #include "shared/BSISoundDescriptor.h"
 #include "NiAVObject.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BSAudioManager.h"
 extern "C" const __declspec(align(16)) int hkVector4fComparison_maskToComparison_JetpackEffect[64];
 
 // @f4 0x140c60aa0
@@ -142,14 +144,9 @@ public:
     bhkCharacterController* GetCharController() const;
     bool IsFalling();
 };
-class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor { class BGSSoundDescriptor* pImpl; };
 namespace JetpackUtils {
     BGSSoundDescriptorForm* GetJetpackThrustSound();
 }
-class BSAudioManager {
-public:
-    float GetListenerDistance(const NiPoint3&) const;
-};
 extern BGSAction* JetpackUtils_GetActionJetpack();
 extern bool BSSoundHandle_IsPlaying(BSSoundHandle const*);
 extern BSAudioManager& BSAudioManager_QInstance();

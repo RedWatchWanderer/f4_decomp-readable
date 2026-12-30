@@ -19,9 +19,10 @@
 #include <intrin.h>
 #include <math.h>
 #include <type_traits>
+#include "types/NiCamera.h"
+#include "types/bhkWorld.h"
+#include "shared/NiQuaternion.h"
 
-class NiCamera;
-class bhkWorld;
 class ActorValueInfo;
 
 // Q14: stand-in body for the engine's inline NiTransform::operator*(const NiPoint3&) (kept copy 0x14000a540): the
@@ -85,16 +86,6 @@ inline void SetMatrix(NiMatrix3& kDest, const NiMatrix3& kSrc)
     }
 }
 
-class NiQuaternion
-{
-public:
-    void ToRotation(NiMatrix3& kRot) const;
-
-    float w;
-    float x;
-    float y;
-    float z;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 

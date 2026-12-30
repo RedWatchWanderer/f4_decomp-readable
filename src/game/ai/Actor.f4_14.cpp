@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "types/NiRTTI.h"
+#include "types/HighProcessData.h"
 
 // @f4 0x140dc0050
 namespace ns_Actor_PrecacheData {
@@ -69,7 +71,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class NiRTTI;
 class NiObject
 {
 public:
@@ -188,7 +189,6 @@ protected:
     FIGHT_REACTION CalculateFightReaction();
 };
 
-class HighProcessData;
 class AIProcess
 {
 public:

@@ -7,14 +7,10 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <emmintrin.h>
+#include "types/BSSemaphoreBase.h"
 
 // @f4 0x141b6c670
 namespace ns_BSTaskletManagerCallback_ctor {
-// src: PDB 1.10.155
-struct BSSemaphoreBase
-{
-    void *hSemaphore;
-};
 
 // src: PDB 1.10.155
 struct BSCountedSemaphore : BSSemaphoreBase
@@ -272,11 +268,6 @@ namespace ns_BSTaskletManager_SignalInstanceAvailable {
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(
     void* hSemaphore, long releaseCount, long* previousCount);
 
-// src: PDB 1.10.155
-struct BSSemaphoreBase
-{
-    void* hSemaphore;
-};
 
 struct BSCountedSemaphore : BSSemaphoreBase
 {

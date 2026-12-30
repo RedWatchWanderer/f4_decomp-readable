@@ -2,6 +2,7 @@
 #include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "types/hkbAnimationBindingWithTriggers.h"
 
 // src: PC_PDB_2019 0x1416a76a0
 // `anonymous namespace'::GetIndexForLoadedAnimGraph (BSAnimation/AnimationFileManagerSingleton.cpp): under the
@@ -11,7 +12,6 @@ bool operator==(const BSFixedString& arString, const char* apString);
 
 
 // src: PC_PDB_2019 (LoadedIdleAnimData, reduced to what this search reads)
-class hkbAnimationBindingWithTriggers;
 struct LoadedIdleAnimData
 {
     BSFixedString strFilename;       // 00

@@ -4,6 +4,8 @@
 #include <math.h>
 #include "shared/NiColorA.h"
 #include "NiPointer.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundShape.h"
 
 // @f4 0x1401bbf60
 namespace ns_BGSPrimitive_CreateSphere {
@@ -39,17 +41,7 @@ protected:
 };
 
 
-class BSFadeNode;
 
-// src: PC_PDB_2019 (NiPointer<T>, reduced)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    T* m_pObject;
-};
 
 class BGSPrimitiveSphere;
 
@@ -161,8 +153,6 @@ void BGSPrimitivePlane_SetRadii(DestinationPair* destination, const SourcePair* 
 }   // namespace ns_BGSPrimitivePlane_SetRadii
 
 // @f4 0x1401bc3a0
-namespace ns_BGSPrimitivePlane_IsInside {
-struct NiColorA;
 
 class BGSPrimitive
 {
@@ -194,7 +184,6 @@ bool BGSPrimitivePlane::IsInside(const NiPoint3& aPoint) const
         return false;
     return true;
 }
-}   // namespace ns_BGSPrimitivePlane_IsInside
 
 // @f4 0x1401bc660
 namespace ns_BGSPrimitiveBox_SetRadii {
@@ -211,7 +200,6 @@ public:
     NiPoint3(float xValue, float yValue, float zValue) : x(xValue), y(yValue), z(zValue) {}
 };
 
-class BSFadeNode;
 class BSMultiBoundShape;
 class BGSPrimitive {
 public:
@@ -241,7 +229,6 @@ void BGSPrimitiveBox::SetRadii(const NiPoint3& aRadii)
 
 // @f4 0x1401bc6a0
 namespace ns_BGSPrimitiveBox_IsInside {
-struct NiColorA;
 
 class BGSPrimitive
 {
@@ -284,7 +271,6 @@ public:
 };
 
 class BSFadeNode;
-class BSMultiBoundShape;
 class BGSPrimitive {
 public:
     virtual ~BGSPrimitive();
@@ -347,8 +333,6 @@ public:
     NiPoint3(float xValue, float yValue, float zValue) : x(xValue), y(yValue), z(zValue) {}
 };
 
-class BSFadeNode;
-class BSMultiBoundShape;
 class BGSPrimitive {
 public:
     virtual ~BGSPrimitive();

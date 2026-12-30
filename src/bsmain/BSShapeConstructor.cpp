@@ -13,6 +13,7 @@
 #include <stdlib.h>
 #include "shared/BSShapeConstructor.h"
 #include "shared/NiColorA.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x141d03be0
 namespace ns_BSShapeConstructor_dtor {
@@ -59,7 +60,6 @@ struct NiPoint3
     }
 };
 
-class ScrapHeap;
 template <class T, class Allocator> struct BSTArray : Allocator, BSTArrayBase
 {
     T &operator[](unsigned i)
@@ -175,7 +175,6 @@ struct NiPoint3
     }
 };
 
-class ScrapHeap;
 template <class T, class Allocator> struct BSTArray : Allocator, BSTArrayBase
 {
     T &operator[](unsigned i)

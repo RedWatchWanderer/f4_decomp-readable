@@ -30,6 +30,10 @@
 #include "BSPathingLocation.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSMovementDataChangedEvent.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -42,7 +46,6 @@ inline void operator delete(void* apPtr)
 // template parameter names are ours; bytes no member names are gaps named by their offset)
 
 class Actor;
-class BGSLoadGameBuffer;
 class CombatAimController;
 class CombatController;
 class CombatObjectSaveLoadManager;
@@ -51,7 +54,6 @@ class IMovementSetSprinting;
 class MovementControllerAI;
 class MovementControllerNPC;
 class NiAVObject;
-struct BSFastNavmeshEdgeHandle;
 class BSNavmeshInfo;
 class CombatCoverLocation;
 class CombatCoverSearchData;
@@ -439,8 +441,6 @@ struct LOADED_REF_DATA;
 class BGSInventoryList;
 class ExtraDataList;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
-struct BSMovementDataChangedEvent;
 struct BSTransformDeltaEvent;
 struct BSSubGraphActivationUpdate;
 struct bhkCharacterMoveFinishEvent;

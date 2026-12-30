@@ -76,7 +76,6 @@ void hkaPoseMatchingUtility::computeAlignment(const hkQsTransformf* poseA, const
 // @f4 0x1418a5b60
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hkaPoseMatchingUtility_computeOrientation {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
@@ -109,7 +108,6 @@ void hkaPoseMatchingUtility::computeOrientation(const hkQsTransformf* poseModelS
     r.setColumn<2>(axis);
     frameOut.set(r);
 }
-}   // namespace ns_hkaPoseMatchingUtility_computeOrientation
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 

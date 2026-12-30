@@ -36,6 +36,11 @@
 #include "shared/TargetHandle.h"
 #include "shared/NiColorA.h"
 #include "fields/TESNPC.h"
+#include "types/BSFaceGenPendingHeadData.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BSFaceGenNiNode.h"
+#include "NiPointer.h"
 
 // @f4 0x1406784e0
 namespace ns_BSFaceGenManager_lambda_3917b636_operator_call {
@@ -317,11 +322,6 @@ class PlayerCharacter : public Actor {
 public:
     char playerState[0xd00];
     BGSCharacterTint::Entries *pTintingData;
-};
-class BSFaceGenPendingHeadData {
-public:
-    char headData[0x83];
-    bool bCustomizationPending;
 };
 class BSFaceGenManager {
 public:
@@ -714,8 +714,6 @@ public:
     char padToKeywords[0x160 - 0x18];
 };
 
-class BGSKeyword;
-class TBO_InstanceData;
 class BGSKeywordForm {
 public:
     virtual ~BGSKeywordForm();
@@ -969,7 +967,6 @@ void* BSFaceGenManager_QueueCustomizationTexturesForNPC_2(void* target, void* ap
 // @f4 0x14067a7e0
 namespace ns_BSFaceGenManager_HasNextPendingCustomization {
 class TESNPC;
-class BSFaceGenPendingHeadData;
 namespace BSFaceGenUtils { class FaceGenData; }
 template <class T> class NiPointer {
 public:
@@ -1158,7 +1155,6 @@ enum LocalIO_TASK_PRIORITY {
 };
 
 class TESNPC;
-class BSFaceGenNiNode;
 
 extern void* BSFaceGenPendingHeadData_vftable[];             // BSFaceGenPendingHeadData vftable
 
@@ -1198,12 +1194,6 @@ public:
     RHandleType() : pEntry(0) {}
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-    NiPointer() : m_pObject(0) {}
-};
 
 class LocalBSFaceGenPendingHeadData : public QueuedFileVtbl {
 public:
@@ -4642,10 +4632,6 @@ namespace ns_BSTObjectArena_RemoveHeadPage_BSFaceGenManager {
 
 void Deallocate(__int64, __int64);  // BSTObjectArenaHeapAlloc::Deallocate
 
-struct BSTObjectArenaHeapAlloc
-{
-    void Deallocate(void* page);
-};
 
 // Arena of 128 PendingCustomizationData objects per page; the page links its next page after the buffer.
 struct BSTObjectArena : public BSTObjectArenaHeapAlloc

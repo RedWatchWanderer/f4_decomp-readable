@@ -10,15 +10,9 @@
 #include <intrin.h>
 #include <stdlib.h>
 #include <string.h>
+#include "NiObjectNET.h"
+#include "types/NiDefaultAVObjectPalette.h"
 
-class NiObjectNET : public NiRefObject
-{
-  public:
-    BSFixedString m_kName;
-    class NiTimeController* m_spControllers;
-    class NiExtraDataContainer* pExtra;
-    NiExtraData* GetExtraData(const BSFixedString&) const;
-};
 class NiAVObject : public NiObjectNET
 {
   public:
@@ -28,7 +22,6 @@ class NiAVObject : public NiObjectNET
 class NiNode : public NiAVObject
 {
 };
-class NiDefaultAVObjectPalette;
 class NiControllerSequence : public NiRefObject
 {
   public:

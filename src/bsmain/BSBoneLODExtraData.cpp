@@ -11,6 +11,9 @@
 #include <stdlib.h>
 #include "BSTArray_inst.h"
 #include "shared/IProcedureTreeExecState.h"
+#include "types/NiStream.h"
+#include "types/BSBoneLODTuple.h"
+#include "types/BSBoneLODExtraData.h"
 
 // @f4 0x141cf8c00
 namespace ns_BSBoneLODTuple_SaveBinary {
@@ -156,18 +159,6 @@ void BSBoneLODExtraData_LinkObject(void)
 
 // @f4 0x141cf8e50
 namespace ns_BSBoneLODExtraData_RegisterStreamables {
-// src: modding community (Gamebryo NiStream: RegisterFixedString is vtable slot 7)
-class NiStream {
-public:
-    virtual ~NiStream();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual bool RegisterFixedString(const BSFixedString& string);
-};
 
 // src: reasoned layout. One bone LOD entry (16 bytes): its bone name at +0x08.
 struct BoneLODEntry {
@@ -226,20 +217,8 @@ struct NiStream
     NiBinaryStream *m_pkOstr; // offset 0x3a0
 };
 
-// BSBoneLODTuple // src: PDB 1.10.155
-struct BSBoneLODTuple
-{
-    unsigned int uiDistance;
-    BSFixedString BoneName;
-};
 
 
-// BSBoneLODExtraData // src: PDB 1.10.155
-struct BSBoneLODExtraData
-{
-    char pad[0x18]; // NiExtraData base
-    BSTArray<BSBoneLODTuple, BSTArrayHeapAllocator> BoneLODA;
-};
 
 // NiExtraData::SaveBinary // src: PDB 1.10.155
 extern "C" void NiExtraData_SaveBinary(BSBoneLODExtraData *self, NiStream *stream);

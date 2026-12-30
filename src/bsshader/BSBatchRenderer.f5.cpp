@@ -4,6 +4,8 @@
 #include <emmintrin.h>
 #include "NiPoint2.h"
 #include "NiTransform.h"
+#include "types/BSLeafAnimNode.h"
+#include "types/BSTreeNode.h"
 
 // @f4 0x1428809b0
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
@@ -126,17 +128,7 @@ class BSTriShape : public BSGeometry
 {
 };
 
-class BSLeafAnimNode
-{
-  public:
-    char node[0x1c0];
-    float fSqrDistanceToCamera, fLeafAmplitudeRefr, fLeafFrequency, fRunningTime, fPreviousTimer;
-    float GetAdjustedAmplitude() const;
-};
 
-class BSTreeNode : public BSLeafAnimNode
-{
-};
 
 struct ParentNode;
 struct NodeVTable

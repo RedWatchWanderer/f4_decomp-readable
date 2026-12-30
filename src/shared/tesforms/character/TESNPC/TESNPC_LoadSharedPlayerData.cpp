@@ -9,6 +9,7 @@
 #include "SEX.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/BGSColorForm.h"
 
 // The engine routes every heap allocation through its memory manager.
 inline void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
@@ -75,7 +76,6 @@ namespace BSStreamer
     };
 }
 
-class BGSColorForm : public TESForm {};
 class BGSTextureSet : public TESForm {};
 class BGSHeadPart : public TESForm {};
 

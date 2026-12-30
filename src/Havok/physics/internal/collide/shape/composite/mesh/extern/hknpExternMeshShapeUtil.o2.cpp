@@ -7,6 +7,7 @@
 #include "shared/hknpShapeKeyPath.h"
 #include "hknpCollisionTypes.h"
 #include "shared/hknpCollisionQueryContext.h"
+#include "types/hknpShapeKeyMask.h"
 
 // @f4 0x141604200
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -82,7 +83,6 @@ struct hknpShapeCastQuery : public hknpCollisionQuery {
     hkFloat32 m_accuracy;                     // 0x68
 };
 
-class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
     const hknpBody* m_body;                   // 0x00
     const class hknpShape* m_rootShape;       // 0x08

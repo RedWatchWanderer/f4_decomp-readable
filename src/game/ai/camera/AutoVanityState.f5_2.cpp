@@ -8,6 +8,7 @@
 #include <math.h>
 #include "NiPointer.h"
 #include "NiExtraData.h"
+#include "types/NiTimeController.h"
 
 // @f4 0x141241c90
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -72,7 +73,6 @@ void NiQuaternion_ToRotation(const NiQuaternion* apQuat, NiMatrix3& arMatrix)
 }
 
 
-class NiTimeController;
 class NiNode;
 class NiAVObject;
 

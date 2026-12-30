@@ -7,6 +7,11 @@
 #include "TESForm.h"
 #include "shared/IProcedureTreeExecState.h"
 #include "shared/HandleManager.h"
+#include "NiPointer.h"
+#include "types/BGSInventoryItem.h"
+#include "types/TESContainer.h"
+#include "types/BGSEquipSlot.h"
+#include "types/TESPackage.h"
 
 // @f4 0x1406cbc20
 namespace ns_BGSProcedureEat_Process {
@@ -71,35 +76,6 @@ public:
     int GetProcessLevel() const;
 };
 
-// src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // The handle manager's table entry, 0x10 bytes: the entry's handle bits, then the object.
 struct BSHandleEntry
@@ -326,12 +302,8 @@ void BGSProcedureEat::Process(BGSProcessContext& arContext) const
 namespace ns_BGSProcedureEatExecState_ProcessHigh {
 class BGSProcedureEatExecState;
 class AIProcess;
-class BGSInventoryItem;
-class TESContainer;
 class PlayerCharacter;
 class ActorEquipManager;
-class BGSEquipSlot;
-class TESPackage;
 class TESBoundObject : public TESForm {};
 class IngredientItem : public TESBoundObject {
 public:

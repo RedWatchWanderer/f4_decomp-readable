@@ -15,6 +15,8 @@
 #include "Setting.h"
 #include "shared/VarType.h"
 #include "BSTEventSource.h"
+#include "types/ScrapHeap.h"
+#include "types/TESScenePhaseEvent.h"
 
 // @f4 0x141307f50
 namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESPerkEntryRunEvent {
@@ -46,7 +48,6 @@ public:
   }
   ~AutoMemContext() { etMemContextS = iOldMemContext; }
 };
-class ScrapHeap;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
@@ -195,7 +196,6 @@ struct TESPackageEvent;
 struct TESSceneActionEvent;
 struct TESQuestStageEvent;
 struct TESSceneEvent;
-struct TESScenePhaseEvent;
 struct TESTopicInfoEvent;
 namespace GameScript {
 class HandlePolicy;
@@ -310,7 +310,6 @@ static inline FunctionMethods *tableOf(const ArgumentFiller &) {
 static inline FunctionMethods *tableOf(const QuestStageArguments &) {
   return &std_Func_impl_vftable_lambda_eaa26a7c;
 }
-class ScrapHeap;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
@@ -411,7 +410,6 @@ struct TESPackageEvent;
 struct TESPerkEntryRunEvent;
 struct TESSceneActionEvent;
 struct TESSceneEvent;
-struct TESScenePhaseEvent;
 struct TESTopicInfoEvent;
 namespace GameScript {
 class HandlePolicy;
@@ -500,7 +498,6 @@ public:
   }
   ~AutoMemContext() { etMemContextS = iOldMemContext; }
 };
-class ScrapHeap;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
@@ -644,7 +641,6 @@ struct TESPackageEvent;
 struct TESPerkEntryRunEvent;
 struct TESQuestStageEvent;
 struct TESSceneEvent;
-struct TESScenePhaseEvent;
 struct TESTopicInfoEvent;
 namespace GameScript {
 class FragmentSystem {
@@ -768,7 +764,6 @@ static inline FunctionMethods *tableOf(const ArgumentFiller &) {
 static inline FunctionMethods *tableOf(const QuestSetter &) {
   return &std_Func_impl_vftable_lambda_5b7ab3e5;
 }
-class ScrapHeap;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
@@ -869,7 +864,6 @@ struct TESPackageEvent;
 struct TESPerkEntryRunEvent;
 struct TESQuestStageEvent;
 struct TESSceneActionEvent;
-struct TESScenePhaseEvent;
 struct TESTopicInfoEvent;
 namespace GameScript {
 class HandlePolicy;
@@ -929,10 +923,6 @@ FragmentEventHandler::ProcessEvent(const TESSceneEvent &aEvt,
 // @f4 0x141308820
 namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESScenePhaseEvent {
 class MemoryManager;
-class ScrapHeap {
-public:
-  void Deallocate(void *);
-};
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *buffer, uint32_t *initFence);

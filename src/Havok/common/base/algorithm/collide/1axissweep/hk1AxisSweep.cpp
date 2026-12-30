@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include <cstdint>
 #include "havok_base.h"
+#include "types/hkKeyPair.h"
 
 // @f4 0x1419842a0
 extern __m128i simdSignBit;
@@ -47,12 +48,6 @@ namespace ns_hk1AxisSweep_collide_hkPadSpu {
 #endif
 
 class hk1AxisSweep;
-struct hkKeyPair;
-struct hkKeyPair
-{
-    unsigned int m_keyA;
-    unsigned int m_keyB;
-};
 class hk1AxisSweep
 {
 public:
@@ -190,12 +185,6 @@ namespace ns_hk1AxisSweep_collide_hkArray_hkContainerHeapAllocator {
 #endif
 
 class hk1AxisSweep;
-struct hkKeyPair;
-struct hkKeyPair
-{
-    unsigned int m_keyA;
-    unsigned int m_keyB;
-};
 class hk1AxisSweep
 {
 public:
@@ -400,12 +389,6 @@ namespace ns_hk1AxisSweep_collide_hkArray_hkContainerHeapAllocator_2 {
 #endif
 
 class hk1AxisSweep;
-struct hkKeyPair;
-struct hkKeyPair
-{
-    unsigned int m_keyA;
-    unsigned int m_keyB;
-};
 class hk1AxisSweep
 {
 public:
@@ -495,7 +478,6 @@ void hk1AxisSweep::collide(const AabbInt* pa, int numA, hkArray<hkKeyPair, hkCon
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141985280
-namespace ns_hk1AxisSweep_sortAabbs_hkArrayBase {
 // src: PC_PDB_2019 0x141985280
 
 class hkRadixSort {
@@ -543,7 +525,6 @@ void __cdecl hk1AxisSweep::sortAabbs(
     }
     hkString::memCpy16(aabbs, sortedAabbs.begin(), static_cast<int>((size * sizeof(AabbInt)) >> 4));
 }
-}   // namespace ns_hk1AxisSweep_sortAabbs_hkArrayBase
 
 // @f4 0x1419853e0
 extern uint8_t hkContainerHeapAllocator_s_alloc[];

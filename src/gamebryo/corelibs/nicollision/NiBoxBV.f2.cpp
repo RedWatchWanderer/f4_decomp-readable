@@ -8,6 +8,8 @@
 #include "NiPoint3.h"
 #include "shared/Vector3.h"
 #include "shared/NiBoundingVolume.h"
+#include "types/NiBox.h"
+#include "types/NiStream.h"
 
 // @f4 0x141be2b10
 namespace ns_NiBoxBV_BoxSphereTestIntersect {
@@ -2792,16 +2794,7 @@ inline NiPoint3 CrossProduct(const NiPoint3& first, const NiPoint3& second)
         first.x * second.y - first.y * second.x);
 }
 
-// src: PDB 1.10.155 (members)
-class NiBox
-{
-public:
-    NiPoint3 m_kCenter;
-    NiPoint3 m_akAxis[3];
-    float m_afExtent[3];
-};
 
-class NiStream;
 
 
 // src: PC_PDB_2019 0x141be8ab0 (class and function names)

@@ -4,6 +4,7 @@
 #include <new>
 #include "Setting.h"
 #include <stdlib.h>
+#include "types/MemoryManager.h"
 
 // @f4 0x1409c25f0
 namespace ns_SetupStateMachineData {
@@ -77,22 +78,9 @@ StateMachineResult SetupStateMachineData(unsigned char* apData, unsigned int aui
 }   // namespace ns_SetupStateMachineData
 
 // @f4 0x1409c2bd0
-namespace ns_FaceEmotionalIdles_ReadFromFilename {
 // Loads the emotional idle states from a file: reads the whole file into a buffer, parses it and rebuilds the
 // phoneme and modifier tables from the states.
 
-// The engine heap.  src: PC_PDB_2019 (MemoryManager)
-class MemoryManager {
-public:
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -241,4 +229,3 @@ void FaceEmotionalIdles::ReadFromFilename(const char* fileName)
         }
     }
 }
-}   // namespace ns_FaceEmotionalIdles_ReadFromFilename

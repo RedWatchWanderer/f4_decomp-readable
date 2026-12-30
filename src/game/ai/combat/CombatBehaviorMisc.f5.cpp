@@ -31,6 +31,8 @@
 #include "shared/CombatBehaviorEventSink.h"
 #include "BSFixedString.h"
 #include "shared/BGSSaveGameBuffer.h"
+#include "types/BSPathingNode.h"
+#include "types/CombatAreaChangedEvent.h"
 
 // @f4 0x14116d280
 namespace ns_CombatBehaviorFaceAngle_Update {
@@ -568,11 +570,6 @@ struct ScopedLocation : BSPathingLocation {
   ~ScopedLocation() { BSPathingLocation_dtor(this); }
 };
 
-struct BSPathingNode {
-  BSPathingLocation Location;
-  class MovementMessage *spActionAtNode;
-  NiPoint3 Tangent;
-};
 
 class BSPathingRequest : public BSIntrusiveRefCounted {
 public:
@@ -786,7 +783,6 @@ extern float fCombatUnreachableTargetCheckTime_uValue_str;
 extern float fCombatUnreachableTargetCurrentScoreMult_uValue_str;
 extern float fCombatUnreachableTargetPlayerScoreMult_uValue_str;
 class CombatUnreachableTargetAddedEvent;
-class CombatAreaChangedEvent;
 class CombatBehaviorCheckUnreachableTarget
     : public CombatBehaviorAction,
       public CombatBehaviorEventSink<CombatBehaviorCheckUnreachableTarget, const CombatUnreachableTargetAddedEvent>,

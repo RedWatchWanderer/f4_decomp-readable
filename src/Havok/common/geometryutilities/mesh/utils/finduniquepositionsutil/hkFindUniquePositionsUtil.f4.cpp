@@ -4,7 +4,6 @@
 #include <new>
 
 // @f4 0x141ffc8a0
-namespace ns_hkFindUniquePositionsUtil_setBuffer {
 // hkFindUniquePositionsUtil::setBuffer
 // src: PDB 1.10.155 0x141ffc8a0
 
@@ -51,4 +50,3 @@ void hkFindUniquePositionsUtil::setBuffer(void* buffer, int numVertices)
                             hkMap<hkUint64, hkUint64>::getSizeInBytesFor(numVertices));
     }
 }
-}   // namespace ns_hkFindUniquePositionsUtil_setBuffer

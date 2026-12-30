@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include <cstdint>
 #include <intrin.h>
+#include "hkbContext.h"
 
 // @f4 0x1418e1030
 namespace ns_hkbModifierUtils_disableModifier {
@@ -13,7 +14,6 @@ public:
     bool isActive() const { return ((unsigned)m_flags >> 6) & 1; }
 };
 
-class hkbContext;
 
 class hkbNode {
 public:

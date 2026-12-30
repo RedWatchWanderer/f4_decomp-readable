@@ -1,5 +1,6 @@
 // Functions of Havok/behavior/custom/classes/reflections/BSTweenerModifierReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141df2c10
 // Same code as 0x1414d8440 (matched). Original name unknown.
@@ -33,11 +34,6 @@ void cleanupLoadedObjectBSTweenerModifier(Object* apArg1)
 namespace ns_getVtableBSTweenerModifier {
 // src: PC_PDB_2019 0x141df2c40
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_i;
-};
 
 class BSTweenerModifier
 {

@@ -18,6 +18,11 @@ static __forceinline const hkVector4f& getDirection(const hkcdRay& ray) { return
 #include "shared/hkBitFieldBase.h"
 #include "shared/hknpSparseCompactMap.h"
 #include "shared/hknpCollisionQueryContext.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hknpCollisionQueryDispatcherBase.h"
+#include "types/hknpBodyIdPair.h"
+#include "types/hknpCompositeShape.h"
+#include "types/hknpShapeKeyMask.h"
 
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[33];       // shape key masks, by the number of bits in use
 extern const hkIntVector hkcdStaticTree_Codec3Axis_v_mask;         // the low four bits of every component
@@ -25,10 +30,7 @@ extern const signed char hkcdRayCastTriangle_flagsToRayResultTable[64];     // r
 extern hkSimdFloat32 hkcdRayCastTriangle_g_tolerance;             // the tolerance added around every triangle
 
 class hknpWorld;
-class hkRefCountedProperties;
 class hknpCompressedMeshShapeData;
-class hknpCollisionQueryDispatcherBase;
-struct hknpBodyIdPair;
 struct hknpCollisionResult;
 
 // src: PDB 1.10.155
@@ -578,13 +580,6 @@ static __forceinline void setTriangleVertices(hknpTriangleShape& triangle, hkVec
 }
 
 
-// src: PDB 1.10.155 (class and members)
-class hknpCompositeShape : public hknpShape
-{
-public:
-	hknpSparseCompactMap<hkUint16> m_edgeWeldingMap;
-	hkUint32 m_shapeTagCodecInfo;
-};
 
 // src: PDB 1.10.155 (class and members)
 class hknpCompressedMeshShape : public hknpCompositeShape
@@ -627,14 +622,6 @@ struct hknpShapeKeyPath
 	int m_size;
 };
 
-// src: PDB 1.10.155 (struct and members)
-struct hknpShapeKeyMask : public hkBaseObject
-{
-	virtual void setShapeKeyEnabled(hkUint32 key, bool enabled) = 0;
-	virtual bool commitChanges() = 0;
-	virtual bool isShapeKeyEnabled(hkUint32 key) const = 0;
-	virtual int calcSize() const = 0;
-};
 
 // src: PDB 1.10.155 (struct and members)
 struct hknpShapeQueryInfo

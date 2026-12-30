@@ -49,7 +49,6 @@ bool ContainerItemExtra_Load(Out* out, void* src)
 }   // namespace ns_ContainerItemExtra_Load
 
 // @f4 0x14007e9c0
-namespace ns_ContainerItemExtra_InitItem {
 class TESFile;
 class TESGlobal;
 
@@ -106,7 +105,6 @@ void FormPair::ContainerItemExtra_InitItem(TESForm* owner)
     }
     second = 0;
 }
-}   // namespace ns_ContainerItemExtra_InitItem
 
 // @f4 0x14007eac0
 namespace ns_ContainerItemExtra_Copy {

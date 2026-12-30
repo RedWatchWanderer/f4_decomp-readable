@@ -20,6 +20,11 @@
 #include "BSTSingletonImplicit.h"
 #include "shared/CombatStaticBlackboard.h"
 #include "shared/BGSSaveGameBuffer.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatBehaviorContextMagic.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "shared/CombatBehaviorStack.h"
 
 // @f4 0x1411d72b0
 namespace ns_CombatBehaviorContextUsePotion_UsePotion {
@@ -914,7 +919,6 @@ public:
 };
 
 // One running behavior tree.  src: RTTI
-class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -941,7 +945,6 @@ public:
 
 // src: modding community (Buffout 4 PDB)
 // src: RTTI (class key)
-class CombatBehaviorContextMagic;
 
 // src: modding community (Buffout 4 PDB)
 
@@ -1026,7 +1029,6 @@ public:
 };
 
 // One running behavior tree.  src: RTTI
-class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -1053,18 +1055,11 @@ public:
 
 // src: modding community (Buffout 4 PDB)
 // src: RTTI (class key)
-class CombatBehaviorContextMagic;
 
 // src: modding community (Buffout 4 PDB)
 
 typedef CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMagic, CombatBehaviorContextBase> ContextBlackboard;
 
-// A singleton made on first use.  src: modding community (Buffout 4 PDB)
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T* QInstance();
-};
 
 // The singleton holding the context's blackboard layout.  src: modding community (Buffout 4 PDB)
 template <>
@@ -1135,14 +1130,6 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextUsePotion>::Enter(
 
 // @f4 0x1411d8b40
 namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextUsePotion {
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual uint8_t GetVersion();
-    void LoadDataEndian(void* apDst, uint32_t auiSize, uint32_t auiElemSize);
-    bool LoadFormID(uint32_t& aruiFormID);
-};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
 
 
@@ -1213,14 +1200,6 @@ public:
     }
 };
 
-class CombatBehaviorStack {
-public:
-    uint8_t* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
-
-    void CheckBuffer(uint32_t auiNewSize);
-};
 
 class CombatBehaviorThread {
 public:

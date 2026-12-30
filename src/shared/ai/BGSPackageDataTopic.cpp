@@ -12,6 +12,8 @@
 #include "shared/OwnerStandIn.h"
 #include "MemoryManager.h"
 #include "shared/IBSTCreator.h"
+#include "types/BGSTopicSubtypeUnion.h"
+#include "types/BGSPackageDataTopic.h"
 
 // @f4 0x1406b2350
 namespace ns_BGSPackageDataTopic_lambda_3763db3e_ctor {
@@ -100,14 +102,6 @@ public:
     BSFixedString sName;
 };
 
-// src: PC_PDB_2019 (BGSTopicSubtypeUnion)
-class BGSTopicSubtypeUnion
-{
-public:
-    bool Compare(const BGSTopicSubtypeUnion* apCompare) const;
-
-    void* pData;
-};
 
 // src: PC_PDB_2019 (BGSPackageDataTopic: Data at 0x10, 24 bytes)
 class BGSPackageDataTopic : public BGSNamedPackageData<IPackageData>
@@ -255,7 +249,6 @@ void BGSPackageDataTopic_GetDescription(Object* apArg1)
 
 // @f4 0x1406b25b0
 namespace ns_BGSPackageDataTopic_InitSDM {
-class BGSPackageDataTopic; // src: RTTI
 
 class BSFixedString // src: RTTI
 {

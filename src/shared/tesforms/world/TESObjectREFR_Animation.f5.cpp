@@ -5,6 +5,8 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include <string.h>
+#include "types/NiTextKey.h"
+#include "types/NiControllerManager.h"
 
 // @f4 0x140431d00
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -17,14 +19,6 @@ extern float real_ff7fffff;
 extern uint64_t PlaySoundNoteLen;
 extern BSFixedString FixedStrings_strAttachSound;
 
-// src: Gamebryo 2.6 NiTextKey (FO4 PDB offsets: m_fTime 0x0, m_kText 0x8, stride 0x10)
-class NiTextKey
-{
-public:
-    float m_fTime;
-    unsigned char pad_0004[4];
-    BSFixedString m_kText;
-};
 
 // src: Gamebryo 2.6 NiTextKeyExtraData (FO4 PDB offsets: m_uiNumKeys 0x18, m_pKeys 0x20)
 class NiTextKeyExtraData
@@ -49,7 +43,6 @@ public:
 };
 
 // src: PC_PDB_2019 NiControllerSequence (fields at their PDB offsets)
-class NiControllerManager;
 class NiControllerSequence
 {
 public:

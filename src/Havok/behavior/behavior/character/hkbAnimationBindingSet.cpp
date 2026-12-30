@@ -10,6 +10,8 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "havok_base.h"
+#include "types/hkbAnimationBindingWithTriggers.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141878470
 namespace ns_hkbAnimationBindingWithTriggers_ctor {
@@ -44,12 +46,9 @@ Object* hkbAnimationBindingWithTriggers_ctor(Object* object)
 }   // namespace ns_hkbAnimationBindingWithTriggers_ctor
 
 // @f4 0x141878770
-namespace ns_hkbAnimationBindingSet_clear {
 // hkbAnimationBindingSet::clear
 // src: PC_PDB_2019 0x141878770
 
-class hkbAnimationBindingWithTriggers : public hkReferencedObject {
-};
 
 class hkbAssetBundle : public hkReferencedObject {
 };
@@ -73,7 +72,6 @@ void hkbAnimationBindingSet::clear()
     }
     m_assetBundles.clear();
 }
-}   // namespace ns_hkbAnimationBindingSet_clear
 
 // @f4 0x141878870
 namespace ns_hkArrayUtil_destruct_hkbAnimationBindingWithTriggers_Trigger {
@@ -431,9 +429,6 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 class hkbEventBase
 {

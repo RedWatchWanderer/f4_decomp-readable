@@ -6,9 +6,9 @@
 #include "shared/hkTypeIsClass.h"
 #include "shared/hkTypeIsPod.h"
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141f599f0
-namespace ns_hkMemoryMeshMaterial_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141f599f0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -42,7 +42,6 @@ hkMemoryMeshMaterial::hkMemoryMeshMaterial(hkFinishLoadedObjectFlag flag)
     : m_materialName(flag)
 {
 }
-}   // namespace ns_hkMemoryMeshMaterial_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f59a20
 #pragma push_macro("HK_FORCE_INLINE")
@@ -64,10 +63,6 @@ public:
 };
 // hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator hkArray grows through)
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 // The result of a Havok operation.  src: modding community (Buffout 4 PDB)
 enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
 // Havok's stack-like allocator for short-lived blocks.  src: modding community (Buffout 4 PDB)

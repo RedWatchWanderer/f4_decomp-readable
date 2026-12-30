@@ -43,6 +43,13 @@
 #include "shared/BGSEquipIndex.h"
 #include "shared/TESObjectWEAP.h"
 #include "fields/VATS.h"
+#include "types/BGSCameraPath.h"
+#include "types/BGSCameraShot.h"
+#include "types/ImageSpaceModifierInstanceForm.h"
+#include "types/ImageSpaceModifierInstanceRB.h"
+#include "types/VATSCameraContext.h"
+#include "types/BSLight.h"
+#include "types/Projectile.h"
 
 // @f4 0x140fdf760
 namespace ns_VATS_lambda_3917b636_operator_call {
@@ -452,7 +459,6 @@ class TESHitEvent;
 struct TESDeathEvent;
 class Projectile;
 class TESIdleForm;
-class BSLight;
 class TESObjectREFR;
 class VATSCameraContext;
 extern VATSCameraContext VATSUtils_CameraContext;
@@ -2560,9 +2566,7 @@ void VATS_DestroyVATSLight(uint64_t self)
 
 // @f4 0x140fe5290
 namespace ns_VATS_ProcessEvent_WeaponFiredEvent {
-class Actor;
 class TESImageSpaceModifier;
-class NiAVObject;
 class Projectile {
 public:
   char body[0x260];
@@ -2620,7 +2624,6 @@ public:
   unsigned flags;
 };
 enum BSEventNotifyControl { Continue };
-template <class T> class BSTEventSource;
 class VATS {
 public:
   virtual BSEventNotifyControl ProcessEvent(const WeaponFiredEvent &,
@@ -3475,9 +3478,6 @@ bool VATS::CalculateProbableKillShot(Actor* apTarget)
 namespace ns_VATS_ClearCurrentCamera {
 
 
-class Projectile : public TESForm, public BSHandleRefObject
-{
-};
 
 
 template <class T>
@@ -3492,9 +3492,6 @@ public:
 };
 
 class TESIdleForm;
-class BSLight;
-class TESObjectREFR;
-class Actor;
 class VATSCommand;
 class VATS
 {
@@ -6965,7 +6962,6 @@ extern "C" void VATSCameraContext_ClearCamera(void* self)
 
 // @f4 0x140febbd0
 namespace ns_VATSCameraContext_ClearContext {
-class BGSCameraPath;
 class ImageSpaceModifierInstanceForm;
 class ImageSpaceModifierInstanceRB;
 class VATSCommand;
@@ -8646,54 +8642,14 @@ void BSTEventSource_VATSCommand_UnregisterSink(ObjectLists* lists, ListedObject*
 }   // namespace ns_BSTEventSource_VATSCommand_UnregisterSink
 
 // @f4 0x140feeb00
-namespace ns_VATSCameraContext_UseNextCamera {
 // src: PC_PDB_2019 0x140feeb00
 // bool VATSCameraContext::UseNextCamera() (Game/AI/Combat/VATS.cpp): moves on to the camera shot after the current one
 // in the camera list; marks the camera path finished when there is none.
 
-// src: PC_PDB_2019 (BGSCameraShot, reduced)
-class BGSCameraShot
-{
-public:
-    void FreeCamera();
-};
 
-class BGSCameraPath;
 
 // src: PC_PDB_2019 (VATSCameraContext, fields this function uses)
-class ImageSpaceModifierInstanceForm;
-class ImageSpaceModifierInstanceRB;
 class VATSCommand;
-class VATSCameraContext
-{
-public:
-    bool UseNextCamera();
-
-    BGSCameraPath* pForceCameraPath;                  // 00
-    BGSCameraPath* pCameraPath;                       // 08
-    BSSimpleList<BGSCameraShot*>* pCameraList;        // 10
-    BGSCameraShot* pCamera;                           // 18
-    ImageSpaceModifierInstanceForm* pImagespaceMod;                             // 20
-    ImageSpaceModifierInstanceRB* pTransitionImagespaceMod;                   // 28
-    int eCameraAction;                                // 30
-    VATSCommand* spCameraCommand;                            // 38
-    VATSCommand* spPreviousCommand;                          // 40
-    float fCameraTimer;                               // 48
-    float fCameraMinTimer;                            // 4c
-    float fDynamicCamCutTime;                         // 50
-    float fDynamicCamShotTimer;                       // 54
-    float fDynamicCamActionTime;                      // 58
-    float fDynamicCamIntroTime;                       // 5c
-    float fDynamicCamOutroTime;                       // 60
-    float fNextHitFrameSec;                           // 64
-    bool bAdvanceCameraShot;                          // 68
-    bool bHasFollowCamera;                            // 69
-    bool bHasHitCamera;                               // 6a
-    bool bDynamicCameraTimes;                         // 6b
-    bool bCalculateHitFrame;                          // 6c
-    bool bForce1stPerson;                             // 6d
-    bool bCameraPathFinished;                         // 6e
-};
 
 bool VATSCameraContext::UseNextCamera()
 {
@@ -8723,7 +8679,6 @@ bool VATSCameraContext::UseNextCamera()
     bCameraPathFinished = pNextCamera == 0;
     return !bCameraPathFinished;
 }
-}   // namespace ns_VATSCameraContext_UseNextCamera
 
 // @f4 0x142ab6260
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATS {

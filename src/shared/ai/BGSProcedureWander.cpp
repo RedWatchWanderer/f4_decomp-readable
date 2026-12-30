@@ -26,6 +26,8 @@
 #include "Actor.h"
 #include "shared/Form.h"
 #include "fields/PathingRequestClosePoint.h"
+#include "types/CustomActorPackageData.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x140714c10
 namespace ns_BGSProcedureWander_lambda_3763db3e_ctor {
@@ -789,7 +791,6 @@ public:
     uint8_t pad18[0x30 - 0x18];
 };
 
-class CustomActorPackageData;
 
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
@@ -946,7 +947,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer
 {
 };
 
-class CustomActorPackageData;
 
 // src: RTTI (IAIWorldLocation)
 class IAIWorldLocation
@@ -1199,7 +1199,6 @@ void BGSProcedureWanderExecState_InitLoadGame(uint64_t self)
 
 // @f4 0x140715f20
 namespace ns_BGSProcedureWanderExecState_ProcessLow {
-class TESObjectCELL;
 class TESWorldSpace;
 
 class BGSProcessContext
@@ -1680,7 +1679,6 @@ AutoRegisterCreator<BGSProcedureWander, BSTCreateFactoryManager<BSFixedString, I
 // @f4 0x140716620
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureWander {
 class BGSProcedureWander;
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class IProcedure;

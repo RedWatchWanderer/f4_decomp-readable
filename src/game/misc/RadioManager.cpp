@@ -52,6 +52,13 @@
 #include "BSTArray_inst.h"
 #include "shared/BSISoundOutputModel.h"
 #include "shared/BSISoundCategory.h"
+#include "types/TESLoadGameEvent.h"
+#include "types/TESObjectCELL.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSSoundOutput.h"
+#include "types/BSAudioManager.h"
+#include "types/RADIO_DATA.h"
+#include "types/BSActorPathingMessageQueue.h"
 
 // @f4 0x140cc0a60
 namespace ns_RadioManager_lambda_3917b636_operator_call {
@@ -1200,16 +1207,6 @@ void FlushList(char* self) { char* list = self + 8; { char tmp[8]; BSTScatterTab
 
 // @f4 0x140cc3700
 namespace ns_SceneChannel_UpdateMusicState {
-class BSSoundHandle {
-public:
-    unsigned int iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
-
-    bool IsPlaying() const;
-    unsigned __int64 GetDuration() const;
-    void Seek(unsigned __int64);
-};
 
 namespace BSAudioUtil {
     unsigned int SecondsToMilliseconds(float);
@@ -1639,7 +1636,6 @@ extern "C" bool ReceiverData_ActivelyReceives(void* object, void* parameter);
 
 // A scrap-array allocator together with the block it lends to a BSTArray: the scrap heap, the block, its
 // capacity and the element count held in the trailing BSTArrayBase.  src: reasoned name
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* heap;            // 0x00
@@ -2228,7 +2224,6 @@ public:
     unsigned char eState;
 };
 
-class BGSSoundOutput;
 
 namespace
 {
@@ -2754,21 +2749,7 @@ struct ManagerBase
 {
 };
 
-class BSSoundHandle : public SoundBase
-{
-public:
-    void SetOutputModel(const BSISoundOutputModel* apOutputModel);
-    void SetSoundCategory(const BSISoundCategory* apCategory, unsigned short ausUnk);
-    bool IsPlaying() const;
-    bool IsPaused() const;
-    bool Play();
-};
 
-class BSAudioManager : public ManagerBase
-{
-public:
-    void GetSyncedPlaybackSoundHandle(BSSoundHandle& arhSource, BSSoundHandle& arhDestination, unsigned int auiFlags);
-};
 
 BSAudioManager* BSAudioManager_QInstance();
 void  SetSoundPositionFromReceiver(BSSoundHandle& arhDestination, const BSPointerHandle& ahObject);
@@ -3422,7 +3403,6 @@ void* RadioManager_lambda_689284be_ctor(void* rcx, void* rdx, void* r8, void* r9
 
 // @f4 0x140cc6ca0
 namespace ns_RadioManager_lambda_689284be_operator_call {
-class TESObjectREFR;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
@@ -4150,12 +4130,6 @@ public:
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
 
-struct RADIO_DATA {
-    float fFrequency;
-    float fUnk04;
-    uint32_t fMaxWeakSignalRange;
-    bool bIgnoreDistanceCheck;
-};
 
 namespace A0xa30a2e76 {
 struct ReceiverSlot {
@@ -4353,8 +4327,6 @@ namespace ns_RadioManager_lambda_b2753e73_operator_call {
 // src: PC_PDB_2019 0x140cc85d0 (function name, parameter and locals)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
-class BGSSoundOutput;
-class BSActorPathingMessageQueue;
 class BSTSmartPointerIntrusiveRefCount;
 
 // src: PDB 1.10.155 (class template BSPointerHandle: the handle base and the copy constructor)
@@ -12120,7 +12092,6 @@ template <class Key, class Value, template <class, class> class Storage>
 struct BSTScatterTableEntry;
 
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator,
           unsigned int N>
@@ -12323,7 +12294,6 @@ template <class Key, class Value, template <class, class> class Storage>
 struct BSTScatterTableEntry;
 
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator,
           unsigned int N>
@@ -12500,7 +12470,6 @@ template <class Key, class Value, template <class, class> class Storage>
 struct BSTScatterTableEntry;
 
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator,
           unsigned int N>
@@ -12662,7 +12631,6 @@ template <class Key, class Value, template <class, class> class Storage>
 struct BSTScatterTableEntry;
 
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator,
           unsigned int N>
@@ -12773,7 +12741,6 @@ TransmitterData* StaticObjectCache<TransmitterData, 64>::Acquire()
 // @f4 0x140cd0790
 namespace ns_BSTArray_RangeInfo_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -15243,9 +15210,6 @@ enum BSEventNotifyControl : int
     BSEventNotifyControl_Continue = 0
 };
 
-struct TESLoadGameEvent
-{
-};
 
 // The cell a reference is in; this accessor is inlined at its call.
 inline TESObjectCELL* GetParentCell(const TESObjectREFR* a_ref)
@@ -15352,7 +15316,6 @@ public:
     uint8_t GetFormType() const { return *(reinterpret_cast<const uint8_t*>(this) + 0x1a); }
 };
 
-class TESObjectCELL;
 
 // src: PC_PDB_2019 (BGSActorCellEvent)
 struct BGSActorCellEvent

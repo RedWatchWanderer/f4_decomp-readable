@@ -4,6 +4,7 @@
 #include <new>
 #include <intrin.h>
 #include <stdint.h>
+#include "types/BGSAction.h"
 
 // @f4 0x1401d4fe0
 namespace ns_JetpackUtils_lambda_b4f61d57_operator_call {
@@ -104,7 +105,6 @@ public:
 };
 
 // src: RTTI (class key) (form type 6)
-class BGSAction;
 
 // The default object's form.  src: reasoned (a default object's form pointer)
 extern TESForm* ActionPostJetpackDO_SC_pForm;

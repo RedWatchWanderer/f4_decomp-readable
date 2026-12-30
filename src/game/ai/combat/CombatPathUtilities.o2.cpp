@@ -57,6 +57,13 @@
 #include "TESObjectREFR.h"
 #include "shared/BSPathingRequest.h"
 #include "shared/MovementMessage.h"
+#include "types/CombatPathRequestWeightedMultiGoal.h"
+#include "TESForm.h"
+#include "types/CombatPathingGoalPolicyReturnToCombatArea.h"
+#include "types/CombatPathingGoalPolicyInvestigateLocation.h"
+#include "types/CombatPathingGoalPolicyDistract.h"
+#include "types/CombatPathingGoalPolicyFindTargetLocation.h"
+#include "types/CombatPathingGoalPolicyFlank.h"
 
 // @f4 0x141209ec0
 namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor {
@@ -256,7 +263,6 @@ struct NiPoint3
 };
 
 // src: PDB 1.10.155 - destination location for a combat path
-class TESForm;
 struct CombatPathDestinationLocation
 {
     NiPoint3 Point;
@@ -703,7 +709,6 @@ public:
     LocalBSTArray() throw() {}
 };
 
-class CombatPathRequestWeightedMultiGoal;
 class CombatPathDestinationLocations;
 
 template <class Path, class Request, class Destination>
@@ -3034,11 +3039,6 @@ public:
 };
 
 // src: RTTI (goal policies whose request copy is not inlined)
-class CombatPathingGoalPolicyReturnToCombatArea;
-class CombatPathingGoalPolicyInvestigateLocation;
-class CombatPathingGoalPolicyDistract;
-class CombatPathingGoalPolicyFindTargetLocation;
-class CombatPathingGoalPolicyFlank;
 
 // src: RTTI (CombatPathRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
@@ -4747,7 +4747,6 @@ public:
     char pad08[0x78 - 8];
 };
 
-class CombatPathRequestWeightedMultiGoal;
 class CombatPathDestinationLocations;
 
 class RequestData_CombatPathRequestWeightedMultiGoal_ctor
@@ -21264,7 +21263,6 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatPathT_CombatPath_Combat
 }   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
 
 // @f4 0x141215350
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatPathT_CombatPath_CombatPathRequestOrbit {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -21294,7 +21292,6 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatPathT_CombatPath_Combat
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatPathT_CombatPath_CombatPathRequestOrbit
 
 // @f4 0x1412153a0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatPathT_CombatPath_CombatPathRequestRotatePath {

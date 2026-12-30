@@ -7,11 +7,11 @@
 #include "shared/hkCachedHashMap.h"
 #include "shared/hkStringMapOperations.h"
 #include "shared/hkTypeInfo.h"
+#include "types/hkClass.h"
+#include "types/hkClassEnum.h"
+#include "types/hkClassNameRegistry.h"
 
 template<class T0, class T1> class hkStringMap;
-class hkClass;
-class hkClassEnum;
-class hkClassNameRegistry;
 class hkCustomAttributes;
 class hkPackfileData;
 class hkResource;
@@ -74,12 +74,6 @@ public:
     hkArray<hkResource::Import,hkContainerHeapAllocator> m_imports;   // 0x88
     hkArray<hkVariant,hkContainerHeapAllocator> m_postFinishObjects;   // 0x98
 };
-class hkClassNameRegistry : public hkReferencedObject
-{
-public:
-    virtual const char* getName() const = 0;
-    virtual const hkClass* getClassByName(const char* className) const = 0;
-};
 class hkTypeInfoRegistry : public hkReferencedObject, public hkSingleton<hkTypeInfoRegistry>
 {
 public:
@@ -92,36 +86,6 @@ public:
     hkStringMap<hkTypeInfo const *,hkContainerHeapAllocator> m_map;   // 0x10
     int m_finishFlag;   // 0x28
     int m_informMemoryTracker;   // 0x2c
-};
-class hkClass
-{
-public:
-    enum FlagValues {};   // enumerators are not in the PDB facts
-    hkBool isSuperClass(hkClass const & k) const;   // callee 0x1414ff470
-    hkVariant const * getAttribute(char const * id) const;   // callee 0x141500280
-    const char* m_name;   // 0x0
-    const hkClass* m_parent;   // 0x8
-    int m_objectSize;   // 0x10
-    int m_numImplementedInterfaces;   // 0x14
-    const hkClassEnum* m_declaredEnums;   // 0x18
-    int m_numDeclaredEnums;   // 0x20
-    const hkClassMember* m_declaredMembers;   // 0x28
-    int m_numDeclaredMembers;   // 0x30
-    const void* m_defaults;   // 0x38
-    const hkCustomAttributes* m_attributes;   // 0x40
-    hkFlags<hkClass::FlagValues,unsigned int> m_flags;   // 0x48
-    int m_describedVersion;   // 0x4c
-};
-class hkClassEnum
-{
-public:
-    class Item;
-    enum FlagValues {};   // enumerators are not in the PDB facts
-    const char* m_name;   // 0x0
-    const hkClassEnum::Item* m_items;   // 0x8
-    int m_numItems;   // 0x10
-    hkCustomAttributes* m_attributes;   // 0x18
-    hkFlags<hkClassEnum::FlagValues,unsigned int> m_flags;   // 0x20
 };
 class hkCustomAttributes
 {

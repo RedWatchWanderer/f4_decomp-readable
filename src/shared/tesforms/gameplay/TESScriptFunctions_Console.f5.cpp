@@ -16,6 +16,9 @@
 #include <stdlib.h>
 #include <xmmintrin.h>
 #include "shared/BGSEquipIndex.h"
+#include "types/BGSImpactDataSet.h"
+#include "types/BGSMaterialType.h"
+#include "types/NiNode.h"
 
 // @f4 0x14051d500
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -114,8 +117,6 @@ inline Actor *AsActor(TESObjectREFR *ref) {
   return ref->cFormType == 0x41 ? static_cast<Actor *>(ref) : 0;
 }
 class BGSTextureSet;
-class BGSImpactDataSet;
-class BGSMaterialType;
 class BGSImpactData {
 public:
   char form[0x68];
@@ -169,7 +170,6 @@ public:
   TESObjectCELL *GetCurrentCell();
 };
 extern TES *tes_2;
-class NiNode;
 class DECAL_CREATION_DATA {
 public:
   NiMatrix3 kProjection;

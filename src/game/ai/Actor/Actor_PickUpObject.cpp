@@ -7,6 +7,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "shared/TESObjectWEAP.h"
 #include "shared/ProcessLists.h"
+#include "types/BGSEquipSlot.h"
 
 class TESBoundObject : public TESForm {};
 class CombatController {
@@ -50,7 +51,6 @@ public:
 
 class BGSDynamicPersistenceManager;
 class ActorEquipManager;
-class BGSEquipSlot;
 class TaskQueueInterface;
 class EquippedItem;
 class Projectile;

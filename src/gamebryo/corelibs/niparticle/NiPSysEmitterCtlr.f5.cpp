@@ -3,9 +3,9 @@
 #include "BSTArray.h"
 #include <new>
 #include <math.h>
+#include "types/NiParticleSystem.h"
 
 // @f4 0x141c5e4c0
-namespace ns_NiPSysEmitterCtlr_EmitParticles {
 class BSScrapArrayAllocator {
 public:
   void *heap, *data;
@@ -44,10 +44,6 @@ public:
     f.table = BSTArrayBase_IAllocatorFunctor_vftable;
     new (static_cast<T *>(data) + index) T(value);
   }
-};
-struct NiParticleSystem {
-  char systemState[0x188];
-  float fLODEmitScale, fLODLastEmitScale, fLODSizeScale, fEmitScale;
 };
 struct NiPSysEmitter {
   struct Operations {
@@ -108,4 +104,3 @@ void NiPSysEmitterCtlr::EmitParticles(float fTime, float fCurTime,
                             static_cast<float *>(ageA.data));
   }
 }
-}   // namespace ns_NiPSysEmitterCtlr_EmitParticles

@@ -10,6 +10,7 @@
 #include <stdlib.h>
 #include <locale.h>
 #include <ctype.h>
+#include "types/hkSimdFloat32.h"
 
 // @f4 0x1416540a0
 namespace ns_hkVector4f_setRotatedDir_hkMatrix3f {
@@ -152,11 +153,6 @@ namespace ns_hkVector4f_setRotatedInverseDir_hkQuaternionf {
 // (0.5, 0.5, 0.5, 0.5)
 extern const __m128 g_vectorfConstants_18_m128_f32_0;
 
-class hkSimdFloat32
-{
-public:
-    __m128 m_real;
-};
 
 class hkVector4f
 {

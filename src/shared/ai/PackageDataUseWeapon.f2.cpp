@@ -2,47 +2,19 @@
 #include "f4_common.h"
 #include <math.h>
 #include "shared/TESPackageData.h"
+#include "shared/TESObjectWEAP.h"
+#include "types/PackageTarget.h"
+#include "types/PackageLocation.h"
+#include "types/TESUseWeaponPackageData.h"
 
 // @f4 0x140724420
-namespace ns_TESUseWeaponPackageData_Compare {
 // src: PC_PDB_2019 0x140724420
 // TESUseWeaponPackageData::Compare - true when the two use-weapon package
 // data sets differ.
 
-class TESObjectWEAP;
 
-class PackageTarget
-{
-public:
-	bool Compare(PackageTarget* apCompare);
-};
 
-class PackageLocation
-{
-public:
-	bool Compare(PackageLocation* apCompare);
-};
 
-class TESUseWeaponPackageData : public TESPackageData
-{
-public:
-	virtual bool Compare(TESPackageData* apCompare);
-
-	PackageTarget*		pAttackTarget;
-	PackageLocation*	pTargetLocation;
-	bool				bAlwaysHit;
-	bool				bDoNoDamage;
-	bool				bCrouch;
-	bool				bHoldFire;
-	bool				bVolleyFire;
-	bool				bRepeatFire;
-	unsigned short		sBurstCount;
-	unsigned short		sVolleyShotsMin;
-	unsigned short		sVolleyShotsMax;
-	float				fVolleyWaitMin;
-	float				fVolleyWaitMax;
-	TESObjectWEAP*		pWeapon;
-};
 
 bool TESUseWeaponPackageData::Compare(TESPackageData* apCompare)
 {
@@ -94,4 +66,3 @@ bool TESUseWeaponPackageData::Compare(TESPackageData* apCompare)
 	else
 		return false;
 }
-}   // namespace ns_TESUseWeaponPackageData_Compare

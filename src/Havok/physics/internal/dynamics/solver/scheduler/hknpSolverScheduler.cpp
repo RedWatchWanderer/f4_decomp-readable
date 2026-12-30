@@ -13,6 +13,10 @@
 #include "shared/hkObj.h"
 #include "shared/HeapAllocator.h"
 #include "fields/hknpSolverSchedulerTask.h"
+#include "types/hkTask.h"
+#include "types/hkTaskGraph.h"
+#include "types/hknpDeactivationStepInfo.h"
+#include "types/hknpIdxRange.h"
 
 // @f4 0x1419e0750
 namespace ns_hknpSolverSchedulerTask_process {
@@ -89,14 +93,6 @@ namespace ns_hknpSolverSchedulerTask_getName {
 // dump as "<code>(<a>,<b>)" from its task data, and gives the graph node's shape attributes.
 
 
-// src: Havok (hkTask, reduced)
-class hkTask
-{
-public:
-    virtual ~hkTask();
-
-    char m_unk08[0x10 - 0x08];
-};
 
 struct hknpSolverStepInfo;
 
@@ -171,15 +167,8 @@ void hknpSolverSchedulerTask::getName(hkStringBuf& nameOut, hkStringBuf* nodeAtt
 namespace ns_hknpSolverScheduler_addNonSolverTasks {
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 
-struct hkTaskGraph;
 class hknpSolverStepInfo;
 
-class hkTask : public hkReferencedObject {
-public:
-    virtual void process() = 0;
-    virtual void getName(hkStringBuf& name, hkStringBuf* attributes) const;
-    virtual void* getSpuElf();
-};
 
 struct hknpSolverSchedulerTaskData {
     enum ProcessType { SOLVE, SUB_INTEGRATE, GARBAGE_COLLECT_INACTIVE_CACHES, ADD_ACTIVE_BODY_PAIRS };
@@ -237,9 +226,7 @@ void hknpSolverScheduler::addNonSolverTasks(hkTaskGraph*, hkArray<hknpSolverSche
 namespace ns_hknpSolverScheduler_executeTask {
 // src: PC_PDB_2019 0x1419e1820
 class hknpSolverData;
-class hknpDeactivationStepInfo;
 template <typename T> class hknpGrid {};
-struct hknpIdxRange {};
 
 class hknpSimulationThreadContext {
 public:
@@ -330,16 +317,6 @@ namespace ns_createTask {
 
 class hknpSolverStepInfo;
 
-// src: Havok 2014.1.0 SDK, Common/Base/Thread/Task/hkTask.h (class, the constructor, virtual functions)
-class hkTask : public hkReferencedObject
-{
-public:
-    hkTask() {}
-
-    virtual void process() = 0;
-    virtual void* getSpuElf();
-    virtual void getName(hkStringBuf& nameOut, hkStringBuf* nodeAttributesOut = 0) const;
-};
 
 // src: Havok 2014.1.0 SDK, Common/Base/Thread/Task/hkTaskGraph.h (nested handle discriminant and Dependency)
 struct hkTaskGraph

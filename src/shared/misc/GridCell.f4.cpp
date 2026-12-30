@@ -6,15 +6,17 @@
 #include "Setting.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
+#include "types/TESObjectCELL.h"
+#include "types/GridCell.h"
+#include "types/TESObjectLAND.h"
+#include "types/NiNode.h"
 
 // @f4 0x1401d2f40
 namespace ns_GridCellArray_Detach {
-class TESObjectCELL { char cellData[0x44]; public: unsigned char cCellState; };
 extern unsigned int BSTArrayBase_AddUninitialized(BSTArrayBase *self, void * arFunctor, unsigned int auiAllocSize, unsigned int auiElemSize);
 extern bool RemoveFirstEqual_GridCellArray_QueuedAttach(void * arArray, class TESObjectCELL * const & arValue);
 extern void TESObjectCELL_Detach(TESObjectCELL *self, bool abDetachHavok, bool abDetachingDuringCellUnload);
 
-struct GridCell { TESObjectCELL* pCell; };
 class GridCellArray;
 struct GridMethods {
     void (*operations[6])();
@@ -102,24 +104,8 @@ public:
     uint32_t previous;
 };
 
-class TESObjectLAND;
 
-// A cell.  src: RTTI
-class TESObjectCELL {
-public:
-    // src: PC_PDB_2019 0x1403b1530
-    TESObjectLAND* GetLand();
 
-    // src: PC_PDB_2019 0x1403b49c0
-    void SetupCellHfCollision();
-};
-
-// Land data of a cell.  src: RTTI
-class TESObjectLAND {
-public:
-    // src: PC_PDB_2019 0x1403a18f0
-    void Attach3D(bool attach);
-};
 
 // One slot of a grid.  src: PC_PDB_2019 (struct name)
 struct GridCell {
@@ -184,21 +170,10 @@ void GridCellArray::AttachAllLand3D()
 
 // @f4 0x1401d3430
 namespace ns_GridCellArray_AttachToWorld {
-class TESObjectCELL {
-  char cellData[0x44];
-
-public:
-  unsigned char cCellState;
-};
 extern unsigned int BSTArrayBase_AddUninitialized(BSTArrayBase *self, void *arFunctor,
                                   unsigned int auiAllocSize,
                                   unsigned int auiElemSize);
 
-struct GridCell {
-  TESObjectCELL *pCell;
-};
-class NiNode;
-class TESObjectLAND;
 class GridCellArray;
 struct GridMethods {
   void (*operations[6])();
@@ -289,7 +264,6 @@ void GridCellArray::AttachToWorld(NiNode *apRoot, unsigned aiX, unsigned aiY) {
 
 // @f4 0x1401d38e0
 namespace ns_GridCellArray_PerformQueuedCellAttachDetach {
-class NiNode;
 class TES {
 public:
     char gridState[0x20];
@@ -299,16 +273,6 @@ public:
 extern TES* tes_2;
 extern unsigned char bProgressiveCellAttach_uValue_str, bProgressiveCellDetach_uValue_str;
 extern BSSpinLock AttachDetachQueueLock;
-class TESObjectCELL : public TESForm {
-public:
-    void Detach(bool, bool);
-    void AttachToWorld(NiNode*);
-    void AttachModels(bool);
-    void RegisterCombinedObjectVisibility();
-    void DetachHavokForActors();
-    void DetachHavokForReferences();
-    void DetachCombinedObjectArt();
-};
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
     struct IteratorBase { ~IteratorBase() {} };
@@ -325,7 +289,6 @@ public:
     void Clear() { if (data) { Deallocate(); size = 0; } }
     void Remove(unsigned int aiIndex, unsigned int aiHowMany);
 };
-class GridCell;
 class GridCellArray {
 public:
     class QueuedAttach {

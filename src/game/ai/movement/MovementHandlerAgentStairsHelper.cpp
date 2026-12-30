@@ -13,6 +13,8 @@
 #include "shared/TwoPointers.h"
 #include "BSFixedString.h"
 #include "shared/MovementAgent.h"
+#include "Actor.h"
+#include "shared/BSTDerivedCreator.h"
 
 // @f4 0x140f3a780
 namespace ns_MovementHandlerAgentStairsHelper_lambda_3763db3e_ctor {
@@ -97,7 +99,6 @@ bool MovementHandlerAgentStairsHelper_lambda_4b841932_operator_call(void* contex
 // @f4 0x140f3a890
 namespace ns_MovementHandlerAgentStairsHelper_ctor {
 // MovementHandlerAgentStairsHelper: primary vtable at +0, IMovementHandlerAgent interface vtable at +0x18.  src: RTTI
-class Actor;
 struct MovementHandlerAgentStairsHelper {
     const void* const* vtable;
     uint8_t unk08[0x10];
@@ -521,7 +522,6 @@ AutoRegisterCreator<MovementHandlerAgentStairsHelper, BSTCreateFactoryManager<BS
 
 // @f4 0x140f3add0
 namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentStairsHelper {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class MovementAgent;
@@ -948,7 +948,6 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 
 class MovementHandlerAgentStairsHelper;
 
-template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 
 // src: RTTI (.?AVMovementAgent@@)

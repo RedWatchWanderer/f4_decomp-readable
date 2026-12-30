@@ -20,11 +20,12 @@
 #include "NiPoint3A.h"
 #include "BSPathingLocation.h"
 #include "MemoryManager.h"
+#include "shared/IMovementControllerRegisterInterface.h"
+#include "types/IMovementQueryTweener.h"
 
 // @f4 0x14254e6c0
 namespace ns_MovementStateFollowPath_ctor {
 // MovementStateFollowPath: primary vtable at +0, MovementStateTransformOverride interface vtable at +0x18.  src: RTTI
-class IMovementControllerRegisterInterface;
 struct MovementStateFollowPath {
     const void* const* vtable;
     uint8_t unk08[0x10];
@@ -361,11 +362,6 @@ namespace ns_MovementStateFollowPath_DoGetEulerAngles {
 // The interface name the movement query tweener registers under (set up by InitializeIMovementQueryTweenerFixedString).
 extern BSFixedString IMovementQueryTweener_TypeString;
 
-// The tween interface a movement controller publishes: destructor, GetTransform, GetCCTransform (MovementTweenerArbiter).
-class IMovementQueryTweener : public IMovementInterface {
-public:
-    virtual bool GetTransform(NiTransform& arTransform) const = 0;
-};
 
 // The wrapped state as this function reads it: IMovementState's slot 4 is GetEulerAngles (the shared header leaves it unnamed,
 // and without the NiPoint3& it takes).
@@ -965,7 +961,6 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 }   // namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementStateFollowPath
 
 // @f4 0x14254f330
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementStateFollowPath {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -995,7 +990,6 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementStateFollowPath_ScalarDele
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementStateFollowPath
 
 // @f4 0x14254f380
 namespace ns_MovementStateFollowPath_scalar_deleting_dtor {

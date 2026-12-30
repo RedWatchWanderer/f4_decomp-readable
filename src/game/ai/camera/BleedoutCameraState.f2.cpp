@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "Actor.h"
 #include "NiAVObject.h"
+#include "types/PlayerCamera.h"
 
 // @f4 0x141242bf0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -37,10 +38,6 @@ inline NiPoint3 operator*(const NiPoint3& arPoint, const NiMatrix3& arMatrix)
                     arPoint.x * arMatrix.m_pEntry[0].z + arPoint.y * arMatrix.m_pEntry[1].z + arPoint.z * arMatrix.m_pEntry[2].z);
 }
 
-class PlayerCamera {
-public:
-    bool ApplyCameraCaster(const NiPoint3& arOrigin, NiPoint3& arTranslation, Actor*& arpActor, NiPoint3* apHitPoint);
-};
 
 class TESCameraState {
 public:

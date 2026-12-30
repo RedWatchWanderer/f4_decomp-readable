@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "Setting.h"
 #include "NiObjectNET.h"
+#include "types/NiCloningProcess.h"
 
 // @f4 0x1428bcdf0
 namespace ns_BSMeshLODTriShape_CreateClone {
@@ -28,7 +29,6 @@ protected:
 
 
 extern __declspec(thread) unsigned int etMemContextS;
-class NiCloningProcess;
 class MemoryContext {
 public:
     explicit MemoryContext(unsigned int current) : previous(etMemContextS) { etMemContextS = current; }

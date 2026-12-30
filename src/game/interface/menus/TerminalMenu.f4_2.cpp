@@ -28,6 +28,14 @@
 #include "shared/TESObjectWEAP.h"
 #include "BSPointerHandle.h"
 #include "shared/BSTArrayConstIterator.h"
+#include "types/UIMessage.h"
+#include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/TESObject.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BSFixedStringCS.h"
+#include "types/BGSMessage.h"
+#include "types/BGSStoryEventManager.h"
 
 // @f4 0x140bc94d0
 #pragma push_macro("SF_INLINE")
@@ -1405,7 +1413,6 @@ enum UI_MENU_FLAGS : unsigned int {
     kMenuFlag_DontHideCursorWhenTopmost = 1 << 14,
 };
 
-class UIMessage;
 class IMenu;
 
 // The movie loader.  src: PC_PDB_2019 (class name)
@@ -1762,15 +1769,8 @@ enum LOCK_LEVEL
     LL_COUNT = 9
 };
 
-class TESObjectCELL;
-class LOADED_REF_DATA;
 class BGSInventoryList;
 
-// src: PDB 1.10.155 (class TESObject: its base in TESForm)
-class TESObject : public TESForm
-{
-public:
-};
 
 // src: PDB 1.10.155 (class TESBoundObject: its base and the size, 0x68)
 class TESBoundObject : public TESObject
@@ -2051,9 +2051,6 @@ private:
 };
 
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
-    void *Allocate(unsigned auiSize) const;
-};
 
 template <class T, class Alloc, unsigned N>
 class BSTObjectArena : public Alloc {
@@ -2552,12 +2549,7 @@ public:
   BSFixedString(const BSFixedString &);
   ~BSFixedString();
 };
-class BSFixedStringCS {
-public:
-  const char *entry;
-};
 class TerminalMenu;
-class BGSMessage;
 class TutorialEvent {
 public:
   BSFixedString name;
@@ -2823,12 +2815,6 @@ public:
   BSFixedString(const BSFixedString &);
   ~BSFixedString();
 };
-class BSFixedStringCS {
-public:
-  const char *pData;
-  const char *QString() const;
-};
-class BGSMessage;
 class TutorialEvent {
 public:
   BSFixedString name;
@@ -2845,7 +2831,6 @@ struct ScriptEventSourceHolder {
 };
 extern ScriptEventSourceHolder *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
-class BGSStoryEventManager;
 extern BGSStoryEventManager &BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 extern unsigned int BGSStoryEventManager_AddEvent(BGSStoryEventManager *self, unsigned int auiIndex, const void *apEvent);
 struct BGSHackTerminal;

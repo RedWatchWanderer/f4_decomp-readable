@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "NiPoint2.h"
 #include "shared/NiColorA.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiAdditionalGeometryData.h"
 
 // @f4 0x141bafc20
 namespace ns_NiGeometryData_ctor_ushort {
@@ -12,7 +14,6 @@ public:
 };
 
 class NiRTTI;
-class NiCloningProcess;
 class NiStream;
 
 extern "C" const NiPoint3 NiPoint3_ZERO;
@@ -190,14 +191,6 @@ class BSReadWriteLock
     volatile unsigned int uiLock;
 public:
     BSReadWriteLock();
-};
-class NiAdditionalGeometryData : public NiObject
-{
-public:
-    unsigned int m_uiRevID;
-    unsigned short m_usVertexCount;
-    unsigned char m_uiDataStreamCount;
-    bool bIsBSPackedAGD;
 };
 template<class T> class NiPointer { T* m_pointer; public: NiPointer(T* pointer=0) : m_pointer(pointer) {} operator T*() const {return m_pointer;} T* operator->() const {return m_pointer;} };
 class NiColorA;

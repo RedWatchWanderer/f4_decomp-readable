@@ -12,6 +12,8 @@
 #include "BSScrapArray.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "TESObjectREFR.h"
+#include "types/BSAnimationGraphManager.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140f917c0
 namespace ns_BGSAnimationSystemUtils_RequestAnimationSubGraph_BGSAnimationSubGraphDataSingleton_BSScrapArray {
@@ -417,7 +419,6 @@ bool RequestAnimationSubGraph(const Actor& arActorC, const uint32_t& areRole, co
 
 // @f4 0x140f91980
 namespace ns_BGSAnimationSystemUtils_RequestAnimationSubGraph_BSAnimationGraphManager {
-class BSAnimationGraphManager;
 enum IO_TASK_PRIORITY {};
 namespace BGSAnimationSubGraphDataSingleton { enum Role {}; }
 
@@ -578,7 +579,6 @@ void BSTArrayBase_ctor(BSTArrayBase* apArray);
 bool BSTArrayBase_InitialReserve(BSTArrayBase* apArray, const BSTArrayBase::IAllocatorFunctor& arAllocator, uint32_t auiCount, uint32_t auiItemSize);
 void BSTArrayBase_dtor(BSTArrayBase* apArray);
 
-class ScrapHeap;
 
 // The scrap-heap block of a BSScrapArray.  src: RTTI (BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
 class BSScrapArrayAllocator {

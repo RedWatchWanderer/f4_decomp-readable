@@ -18,6 +18,14 @@
 #include "shared/NavmeshSearchEdgeLengthFilter.h"
 #include "BSPathingLocation.h"
 #include "shared/AStarSearchBase.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/BSNavmeshVertex.h"
+#include "types/BSPathingAvoidNode.h"
+#include "types/BSPathingStart.h"
+#include "types/BSPathingGoal.h"
+#include "types/BSPathingSearchAreaRestrictions.h"
+#include "types/NavmeshSearchDistFromCenterFilter.h"
 
 // @f4 0x14078a0b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -43,13 +51,7 @@ namespace ns_NavMeshSearchHide_BuildNodePath {
 extern const float real_3eaaaa9f;   // 0x3eaaaa9f (0.333333f)
 
 class BSNavmesh;
-class BSNavmeshInfo;
-class BSPathingCell;
 
-// src: PC_PDB_2019 (BSNavmeshVertex, 12 bytes)
-struct BSNavmeshVertex {
-    NiPoint3 Location;
-};
 
 // src: PC_PDB_2019 (BSNavmeshTriangle, 24 bytes)
 struct BSNavmeshTriangle {
@@ -136,15 +138,6 @@ struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
     int iEdgeIndex;
 };
 
-// src: PC_PDB_2019 (BSPathingAvoidNode, 36 bytes)
-class BSPathingAvoidNode {
-public:
-    NiPoint3 Point1;
-    NiPoint3 Point2;
-    float fRadius;
-    float fCost;
-    uint32_t eType;
-};
 
 // src: PC_PDB_2019 (BSTArrayRefCounted<T, Allocator>: BSTArray then m_uiRefCount)
 template <typename T, typename Alloc>
@@ -208,28 +201,8 @@ public:
 };
 
 
-// src: PC_PDB_2019 (BSPathingStart, 56 bytes)
-class BSPathingStart {
-public:
-    BSPathingLocation Location;
-    float Tangent;
-};
 
-// src: PC_PDB_2019 (BSPathingGoal, 80 bytes)
-class BSPathingGoal {
-public:
-    NiPoint3 TargetPoint;
-    float fTargetAngleTolerance;
-    BSPathingLocation Location;
-    float fZDelta;
-    float fGoalRadius;
-    float fNormalizedSpeedAtGoal;
-};
 
-// src: PC_PDB_2019 (BSPathingSearchAreaRestrictions fields not needed here; BSPathingRestrictions is 24 bytes)
-struct BSPathingSearchAreaRestrictions {
-    char pad_0000[16];
-};
 
 // src: PC_PDB_2019 (BSPathingRestrictions, 24 bytes)
 class BSPathingRestrictions {
@@ -512,11 +485,6 @@ struct NavmeshSearchHighLevelSolutionFilter {
 // src: PC_PDB_2019 (NavmeshSearchLedgeFilter, 1 byte)
 struct NavmeshSearchLedgeFilter {};
 
-// src: PC_PDB_2019 (NavmeshSearchDistFromCenterFilter, 16 bytes)
-struct NavmeshSearchDistFromCenterFilter {
-    const NiPoint3& rCenter;
-    const float fSqrRadius;
-};
 
 // src: PC_PDB_2019 (NavmeshSearchDoorFilter, 16 bytes)
 struct NavmeshSearchDoorFilter {

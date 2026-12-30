@@ -25,6 +25,12 @@
 #include "shared/BGSProcedureParamInfo.h"
 #include "shared/RefCountedObject.h"
 #include "MemoryManager.h"
+#include "types/BGSEquipSlot.h"
+#include "types/TBO_InstanceData.h"
+#include "types/EquippedItemData.h"
+#include "NiPointer.h"
+#include "types/ScrapHeap.h"
+#include "types/EquippedWeaponData.h"
 
 // @f4 0x14000f410
 namespace ns_BGSProcedureHeadtrack_lambda_3917b636_operator_call {
@@ -545,8 +551,6 @@ uint32_t LocalVisitor::BGSProcedureHeadtrack_lambda_38ec6f9a_operator_call(Form*
 
 // @f4 0x14000ff60
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ConstructItems_EquippedItem {
-class BGSEquipSlot;
-class TBO_InstanceData;
 class BGSObjectInstance;
 extern void BGSObjectInstance_ctor(BGSObjectInstance*, const BGSObjectInstance&) throw();
 class BGSObjectInstance {
@@ -555,22 +559,6 @@ public:
     TBO_InstanceData* instanceData;
     BGSObjectInstance(const BGSObjectInstance& other) { BGSObjectInstance_ctor(this, other); }
 };
-class EquippedItemData {
-public:
-    virtual ~EquippedItemData();
-    long refCount;
-};
-template<class T>
-class NiPointer {
-    T* pointer;
-public:
-    NiPointer(const NiPointer& other) : pointer(other.pointer) {
-        T* object = other.pointer;
-        if (object)
-            _InterlockedIncrement(&object->refCount);
-        pointer = object;
-    }
-};
 class EquippedItem {
 public:
     BGSObjectInstance item;
@@ -578,7 +566,6 @@ public:
     unsigned equipIndex;
     NiPointer<EquippedItemData> data;
 };
-class ScrapHeap;
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
     template<class Arg> void ConstructItems(unsigned, unsigned, Arg);
@@ -596,8 +583,6 @@ void BSTArray<EquippedItem,BSScrapArrayAllocator>::ConstructItems<const Equipped
 
 // @f4 0x14000ffe0
 namespace ns_BSTArray_ConstructItems_EquippedWeapon {
-class BGSEquipSlot;
-class TBO_InstanceData;
 class BGSObjectInstance;
 extern void BGSObjectInstance_ctor(BGSObjectInstance*, const BGSObjectInstance&) throw();
 class BGSObjectInstance {
@@ -606,22 +591,6 @@ public:
     TBO_InstanceData* instanceData;
     BGSObjectInstance(const BGSObjectInstance& other) { BGSObjectInstance_ctor(this, other); }
 };
-class EquippedWeaponData {
-public:
-    virtual ~EquippedWeaponData();
-    long refCount;
-};
-template<class T>
-class NiPointer {
-    T* pointer;
-public:
-    NiPointer(const NiPointer& other) : pointer(other.pointer) {
-        T* object = other.pointer;
-        if (object)
-            _InterlockedIncrement(&object->refCount);
-        pointer = object;
-    }
-};
 class EquippedWeapon {
 public:
     BGSObjectInstance item;
@@ -629,7 +598,6 @@ public:
     unsigned equipIndex;
     NiPointer<EquippedWeaponData> data;
 };
-class ScrapHeap;
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
     template<class Arg> void ConstructItems(unsigned, unsigned, Arg);
@@ -1572,7 +1540,6 @@ void* BGSPackageDataTypeCheck_scalar_deleting_dtor_BGSPackageDataBool(Polymorphi
 }   // namespace ns_BGSPackageDataTypeCheck_scalar_deleting_dtor_BGSPackageDataBool
 
 // @f4 0x140010fa0
-namespace ns_BGSPackageDataTypeCheck_scalar_deleting_dtor_BGSPackageDataFloat {
 class IPackageDataTypeCheck
 {
 public:
@@ -1597,7 +1564,6 @@ IPackageDataTypeCheck* BGSPackageDataTypeCheck_scalar_deleting_dtor_BGSPackageDa
     }
     return typeCheck;
 }
-}   // namespace ns_BGSPackageDataTypeCheck_scalar_deleting_dtor_BGSPackageDataFloat
 
 // @f4 0x140010ff0
 namespace ns_BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_scalar_deleting_dtor {
@@ -3317,7 +3283,6 @@ void Dispatcher::BGSProcedureTyped_QExpectedParamTypeName_kProcedureHeadtrackPar
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureHeadtrackParamTypes
 
 // @f4 0x140012080
-namespace ns_BSTSingletonImplicit_QInstance_IProcedure {
 // src: PC_PDB_2019 0x140012080
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<IProcedure>,64,BSTSingletonImplicit> >::QInstance
 
@@ -3402,7 +3367,6 @@ ProcedureFactory& BSTSingletonImplicit<ProcedureFactory>::QInstance()
     }
     return BSTSingletonImplicit_instance_IProcedure;
 }
-}   // namespace ns_BSTSingletonImplicit_QInstance_IProcedure
 
 // @f4 0x140012160
 namespace ns_BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_QInstanceS {

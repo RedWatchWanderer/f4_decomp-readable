@@ -44,6 +44,11 @@
 #include "shared/BGSLocalizedString.h"
 #include "BSTSingletonImplicit.h"
 #include "shared/TESCondition.h"
+#include "types/BGSSoundOutput.h"
+#include "types/BGSScene.h"
+#include "types/TESConditionItem.h"
+#include "Actor.h"
+#include "types/TESTopicInfo.h"
 
 // @f4 0x14061ef80
 namespace ns_TESTopicInfo_lambda_3917b636_operator_call {
@@ -690,9 +695,7 @@ public:
     TESQuest* pOwnerQuest;
 };
 
-class BGSSoundOutput : public TESForm {};
 class TESActorBase : public TESForm {};
-class BGSScene : public TESForm {};
 class TESGlobal : public TESForm {};
 
 class BGSDefaultObjectManager {
@@ -702,7 +705,6 @@ public:
 };
 
 
-class TESConditionItem;
 class TESCondition {
 public:
     void InitItem(TESForm* owner);
@@ -3811,7 +3813,6 @@ public:
 };
 
 class TESTopicInfo;
-class BGSScene;
 
 // src: PC_PDB_2019 (layout from the code)
 struct TOPIC_INFO_SCENEDATA
@@ -4847,13 +4848,7 @@ public:
     bool IsDeleted() const { return ((iFormFlags >> 5) & 1) != 0; }
 };
 
-class Actor : public TESObjectREFR
-{
-public:
-    bool GetPlayerActivated();
-};
 
-class TESConditionItem;
 class TESCondition
 {
 public:
@@ -6913,9 +6908,6 @@ bool TESForm_InitItemTT_TESActorBase(TESActorBase** apSlot, unsigned int& aFormI
 
 // @f4 0x140625330
 namespace ns_TESForm_InitItemTT_TESTopicInfo {
-class TESTopicInfo : public TESForm
-{
-};
 
 struct TESFile;
 

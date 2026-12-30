@@ -6,6 +6,8 @@
 #include <new>
 #include "shared/BSEventFlag.h"
 #include "BSTSingletonSDM.h"
+#include "types/hkTaskQueue.h"
+#include "types/hkThreadPool.h"
 
 extern const char str_HavokJobs[];  // "HavokJobs"
 namespace BSStringPool { class Entry; }
@@ -29,8 +31,6 @@ public:
     JobList(const BSFixedString&, unsigned char, unsigned, unsigned, unsigned, bool, BSEventFlag*, bool);
 };
 }
-class hkTaskQueue;
-class hkThreadPool : public hkReferencedObject {};
 class bhkThreadPool : public hkThreadPool {
 public:
     hkTaskQueue* uiUnknown10; // meaning unknown

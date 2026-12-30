@@ -18,6 +18,9 @@
 #include "shared/BSTValueRequestEvent.h"
 #include "BSTSingletonSDM.h"
 #include "shared/BSTValueEvent.h"
+#include "types/BSGFxFunctionBase.h"
+#include "types/BSFixedStringCS.h"
+#include "types/SaveLoadMessageStringData.h"
 
 // @f4 0x140b05150
 namespace ns_ButtonHintData_SetButtonIcons {
@@ -135,7 +138,6 @@ private:
     const char* data;
 };
 
-class BSGFxFunctionBase;
 class UsesBSGFXFunctionHandler {
 public:
     template <class Owner>
@@ -197,13 +199,6 @@ ButtonHintDataWithClone::ButtonHintDataWithClone(const Scaleform::GFx::Value& ob
 
 // @f4 0x140b053e0
 namespace ns_ButtonHintDataWithClone_CreateClone {
-class BSFixedStringCS {
-public:
-    const char* QString() const;
-    unsigned int QLength() const;
-
-    const char* pData;
-};
 
 namespace Scaleform {
 namespace GFx {
@@ -2010,18 +2005,7 @@ struct BSTOptional {
 // src: modding community (Buffout 4 PDB)
 class SaveLoadMessageStringEvent;
 
-// A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    void* data;
-};
 
-// The value of SaveLoadMessageStringEvent: two strings.  src: modding community (Buffout 4 PDB, name); layout src:
-// reasoned (a BSFixedStringCS, then a BSFixedString)
-struct SaveLoadMessageStringData {
-    BSFixedStringCS first;
-    BSFixedString second;
-};
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>

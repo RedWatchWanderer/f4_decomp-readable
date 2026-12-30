@@ -8,6 +8,8 @@
 #include "shared/IAIWorldLocation.h"
 #include "shared/IProcedureTreeExecState.h"
 #include "BSFixedString.h"
+#include "types/BGSProcedureTravelExecState.h"
+#include "types/TESPackage.h"
 
 // src: PC_PDB_2019 0x1406d46e0
 
@@ -15,11 +17,9 @@ class Actor;
 class AIProcess;
 class BGSProcessParams;
 class BGSProcedureFleeExecState;
-class BGSProcedureTravelExecState;
 class BSPathingRequest;
 class TESIdleForm;
 class TESObjectCELL;
-class TESPackage;
 struct LOADED_REF_DATA;
 class BGSInventoryList;
 
@@ -331,12 +331,6 @@ public:
     uint8_t unknown040;
 };
 
-class TESPackage
-{
-public:
-    uint8_t unknown000[0xc0];
-    uint32_t ePROCEDURE_TYPE;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

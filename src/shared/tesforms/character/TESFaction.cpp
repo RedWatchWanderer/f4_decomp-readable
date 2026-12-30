@@ -36,6 +36,16 @@
 #include "shared/ValueChainNode.h"
 #include "SEX.h"
 #include "shared/BGSLocalizedString.h"
+#include "types/FACTION_DATA.h"
+#include "types/TESFullName.h"
+#include "types/TESReactionForm.h"
+#include "types/PackageLocation.h"
+#include "shared/TESCondition.h"
+#include "types/BGSListForm.h"
+#include "types/BGSOutfit.h"
+#include "types/FACTION_CRIME_DATA.h"
+#include "types/FACTION_VENDOR_DATA.h"
+#include "types/GROUP_REACTION.h"
 
 // @f4 0x1405a42e0
 namespace ns_TESFaction_lambda_3763db3e_ctor {
@@ -260,10 +270,6 @@ void TESFaction_Destructor(TESFaction* object)
 namespace ns_TESFaction_InitializeData {
 extern float real_ff7fffff;
 
-struct FACTION_DATA {
-    uint32_t flags;
-    uint32_t pad04;
-};
 
 struct FACTION_CRIME_DATA {
     uint64_t pFactionJailMarker;
@@ -305,17 +311,7 @@ struct AITimeStamp {
 };
 
 
-class TESFullName {
-public:
-    virtual ~TESFullName() {}
-    uint64_t pad08;
-};
 
-class TESReactionForm {
-public:
-    virtual ~TESReactionForm() {}
-    uint64_t pad08[3];
-};
 
 class TESFaction : public TESForm, public TESFullName, public TESReactionForm {
 public:
@@ -512,8 +508,6 @@ public:
     uint64_t unk48[2];
 };
 
-class PackageLocation;
-class TESCondition;
 class TESFaction : public FactionFormPart, public FactionFullName, public FactionReactions
 {
 public:
@@ -788,7 +782,6 @@ bool TESFaction::Load(TESFile* file)
 namespace ns_TESFaction_InitItemImpl {
 // src: executable RTTI descriptors for TESForm, TESObjectREFR, BGSListForm, BGSOutfit.
 class TESForm{public:virtual ~TESForm();unsigned p8,pc,flags,p14;void* GetFile(int);void SetInitialized(bool);bool IsDeleted()const{return (flags>>3)&1;}};
-class BGSListForm:public TESForm{};class BGSOutfit:public TESForm{};
 TESForm* TESForm_GetFormByNumericID(unsigned);void TESForm_AddCompileIndex(unsigned&,void*);
 extern unsigned short iCrimeGoldMurder_uValue_str,iCrimeGoldAttack_uValue_str,iCrimeGoldTrespass_uValue_str,iCrimeGoldPickpocket_uValue_str,iCrimeGoldEscape_uValue_str;extern float fCrimeGoldSteal_uValue_str;
 struct Object;struct Location{void PackageLocation_InitItem(Object*);};struct Condition{void TESCondition_InitItem(Object*);};
@@ -1538,12 +1531,6 @@ public:
     uint32_t iOldChangeFlags_iFlags; // +0x44, bit 30 and bit 31 are read
 };
 
-class TESFullName
-{
-public:
-    uint64_t m_unk00; // +0x00
-    uint64_t m_unk08; // +0x08
-};
 
 class TESReactionForm
 {
@@ -1554,32 +1541,7 @@ public:
     uint64_t m_unk18; // +0x18
 };
 
-class FACTION_CRIME_DATA
-{
-public:
-    uint64_t pFactionJailMarker; // +0x00
-    uint64_t pFactionWaitMarker; // +0x08
-    uint64_t pFactionStolenContainer; // +0x10
-    uint64_t pFactionPlayerInventoryContainer; // +0x18
-    uint64_t pCrimeGroup; // +0x20
-    uint64_t pJailOutfit; // +0x28
-    uint64_t unk30; // +0x30
-    uint64_t unk38; // +0x38
-    uint64_t unk40; // +0x40
-};
 
-class FACTION_VENDOR_DATA
-{
-public:
-    uint64_t unk00; // +0x00
-    uint64_t unk08; // +0x08
-    uint64_t pVendorLocation; // +0x10
-    uint64_t pVendorConditions; // +0x18
-    uint64_t pVendorSellBuyList; // +0x20
-    uint64_t pMerchantContainer; // +0x28
-    int32_t uiLastDayReset;  // +0x30
-    int32_t unk34;  // +0x34
-};
 
 // An AI timestamp: a float wrapped in a value type.
 class AITimeStamp
@@ -2465,22 +2427,7 @@ enum FIGHT_REACTION
     FIGHT_REACTION_FRIEND = 3
 };
 
-// src: PC_PDB_2019 (GROUP_REACTION)
-struct GROUP_REACTION
-{
-    TESForm* pForm;          // 00
-    int iReaction;           // 08
-    int iFightReaction;      // 0c
-};
 
-// src: PC_PDB_2019 (TESFullName component)
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-
-    void* sFullName;   // 08
-};
 
 // src: PC_PDB_2019 (TESReactionForm component)
 class TESReactionForm
@@ -3255,16 +3202,7 @@ template void InstantiateVtable<TESFaction>();
 }   // namespace ns_TESFaction_vector_deleting_dtor
 
 // @f4 0x1405a7444
-namespace ns_TESFaction_vector_deleting_dtor_2 {
-// src: RTTI for the three TESFaction bases, modding community for fullName
-class TESFullName : public BaseFormComponent
-{
-public:
-    BSFixedString fullName;
-};
 
-class TESReactionForm : public BaseFormComponent
-{};
 
 // src: reasoned layout of the components preceding TESReactionForm
 struct FactionFormPrefix : TESForm
@@ -3283,7 +3221,6 @@ public:
 // src: RTTI TESFaction destructor adjustment for the TESReactionForm base
 TESFaction::TESFaction()
 {}
-}   // namespace ns_TESFaction_vector_deleting_dtor_2
 
 // @f4 0x1405a7450
 namespace ns_BSSimpleList_RANK_DATA_scalar_deleting_dtor {

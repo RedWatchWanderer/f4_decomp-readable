@@ -12,6 +12,32 @@
 #include "NiBound.h"
 #include "shared/NiTObjectArray.h"
 #include "SEX.h"
+#include "types/BSFaceGenMorphDataHead.h"
+#include "types/BSGeometry.h"
+#include "types/BSTriShape.h"
+#include "types/NiAlphaProperty.h"
+#include "types/NiCamera.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiControllerManager.h"
+#include "types/NiCullingProcess.h"
+#include "types/NiGeometry.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiParticles.h"
+#include "types/NiParticleSystem.h"
+#include "types/NiRTTI.h"
+#include "types/NiStream.h"
+#include "types/NiSwitchNode.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiTriStrips.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/bhkNPCollisionObject.h"
+#include "NiObjectNET.h"
+#include "types/BSFadeNode.h"
+#include "types/NiProperty.h"
 
 // @f4 0x140685a60
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -25,33 +51,10 @@ namespace ns_BSFaceGenNiNode_UpdateAllChildrenMorphData {
 // and template arguments of the stand-in types; template parameter names (T0, T1, ...) are ours; bytes no
 // member names are gaps named by their offset)
 
-class BSFaceGenMorphDataHead;
-class BSGeometry;
-class BSTriShape;
-class NiAlphaProperty;
-class NiCamera;
-class NiCloningProcess;
-class NiControllerManager;
-class NiCullingProcess;
-class NiGeometry;
 class NiLight;
 class NiNode;
-class NiObjectGroup;
-class NiParticles;
-class NiParticleSystem;
-class NiRTTI;
-class NiStream;
-class NiSwitchNode;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiTriStrips;
-class BSMultiBoundNode;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
 class bhkBlendCollisionObject;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
 class bhkNiCollisionObject;
 class bhkRigidBody;
 
@@ -116,28 +119,6 @@ public:
     static const NiRTTI ms_RTTI;
 };
 
-// src: PDB 1.10.155 (base, the destructor, the constructor, members of NiObjectNET, the size, 0x28)
-class NiObjectNET : public NiObject
-{
-public:
-    enum CopyType;
-
-protected:
-    NiObjectNET();
-
-public:
-    virtual ~NiObjectNET();
-
-    NiExtraData* GetExtraData(const BSFixedString& kKey) const;
-
-    static const NiRTTI ms_RTTI;
-    static NiObjectNET::CopyType ms_eCopyType;
-    static char ms_cAppendCharacter;
-
-    BSFixedString m_kName;
-    NiPointer<class NiTimeController> m_spControllers;
-    class NiExtraDataContainer* pExtra;
-};
 
 
 // src: PDB 1.10.155 (members, the size, 0x120, the flag masks and their values, GetAppCulled and GetSelectiveUpdate)
@@ -189,28 +170,7 @@ public:
     float fMeshLODFadeAmount;
 };
 
-// src: PDB 1.10.155 (members, the size, 0x160)
-class BSGeometry : public NiAVObject
-{
-public:
-    NiBound kModelBound;
-    NiPointer<class NiProperty> spProperties[2];
-    NiPointer<class BSSkinInstance> spSkinInstance;
-    void* pRendererData;
-    unsigned __int64 uiVertexDesc;
-    unsigned char ucType;
-    bool Registered;
-    unsigned char unknown15a[0x6];
-};
 
-// src: PDB 1.10.155 (base, the size, 0x170)
-class BSTriShape : public BSGeometry
-{
-public:
-    unsigned int TriangleCount;
-    unsigned short VertexCount;
-    unsigned char unknown166[0xa];
-};
 
 
 // src: PDB 1.10.155 (base, members used, at their offsets, the size, 0x2e8, and the methods used)
@@ -264,19 +224,7 @@ public:
     unsigned char unknown180[0x10];
 };
 
-// src: PDB 1.10.155 (the destructor, IsVisible)
-class BSFadeNode : public NiNode
-{
-public:
-    bool IsVisible() const;
 
-    unsigned char unknown140[0x80];
-};
-
-// src: PDB 1.10.155 (base, the members used, at their offsets, the size, 0x70)
-class NiProperty : public NiObjectNET
-{
-};
 
 // src: PDB 1.10.155 (members, the size, 0x18)
 template <class T0>

@@ -5,20 +5,15 @@
 #include "TESForm.h"
 #include <math.h>
 #include <new>
+#include "types/TESRegionObjectBase.h"
 
 // @f4 0x140294790
-namespace ns_TESRegionObject_ctor_TESForm {
 extern float flastXDim;  // flastXDim
 extern float flastYDim;  // flastYDim
 extern float fLastDiagonalDim;  // fLastDiagonalDim
 
 class TESBoundObject : public TESForm {};
 
-class TESRegionObjectBase
-{
-public:
-    virtual ~TESRegionObjectBase();
-};
 
 class TESRegionObject;
 
@@ -118,4 +113,3 @@ TESRegionObject::TESRegionObject(TESRegionObject* apParent, TESForm* apForm, sho
     for (; node && node->m_item; node = node->m_pkNext)
         node->m_item->ConstrainData();
 }
-}   // namespace ns_TESRegionObject_ctor_TESForm

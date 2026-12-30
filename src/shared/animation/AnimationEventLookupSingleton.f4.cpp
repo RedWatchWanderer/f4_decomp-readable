@@ -13,6 +13,7 @@
 #include "BSTSingletonSDM.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/NiBinaryStream.h"
+#include "types/ImportantEventData.h"
 
 // @f4 0x14002b110
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -99,7 +100,6 @@ public:
 
 struct AnimationDataSetupEvent;
 struct AnimationDataCleanupEvent;
-struct ImportantEventData;
 
 extern BSTGlobalEvent::EventSource<AnimationDataSetupEvent>* BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent;     // EventSource<AnimationDataSetupEvent>::pinstanceS
 extern BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>* BSTSingletonSDMBase_pinstanceS_AnimationDataCleanupEvent;   // EventSource<AnimationDataCleanupEvent>::pinstanceS

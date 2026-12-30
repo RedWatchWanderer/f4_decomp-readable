@@ -1,19 +1,14 @@
 // Functions of bspathfinding/BSPathingNodeGenerator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "types/BSNavmeshMath.h"
 
 // @f4 0x14255a6a0
-namespace ns_WaterNodeAndTangentModifyFunctor_operator_call {
 // src: PC_PDB_2019 0x14255a6a0
 // `anonymous namespace'::WaterNodeAndTangentModifyFunctor::operator()
 
 extern "C" NiPoint3 NiPoint3_ZERO;
 
-class BSNavmeshMath {
-public:
-static bool SnapPointToPlane(const NiPoint3& aPoint, const NiPoint3& aNormal,
-                      const NiPoint3& aPlanePoint, float& aPlaneZ);
-};
 
 class BSPathingLocation {
 public:
@@ -80,4 +75,3 @@ bool WaterNodeAndTangentModifyFunctor::operator()(BSPathingNode& arNodeToModify)
 }
 
 } // namespace
-}   // namespace ns_WaterNodeAndTangentModifyFunctor_operator_call

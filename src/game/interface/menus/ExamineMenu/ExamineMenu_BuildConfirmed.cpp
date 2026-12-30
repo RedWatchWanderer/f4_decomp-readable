@@ -4,18 +4,18 @@
 #include "BSTArray.h"
 #include "Actor.h"
 #include "BSExtraData.h"
+#include "types/BGSConstructibleObject.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSObjectInstanceExtra.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/ExtraDataList.h"
 
 class ActorEquipManager;
-class BGSConstructibleObject;
-class BGSEquipSlot;
 class BGSInventoryInterface;
-class BGSObjectInstanceExtra;
-class BGSSoundDescriptorForm;
 class TBO_InstanceData;
 class TESContainer;
 class TESFurniture;
 class TESObjectMISC;
-class ExtraDataList;
 namespace BGSMod { namespace Attachment { class Mod; } }
 
 namespace Scaleform {
@@ -89,10 +89,6 @@ public:
 };
 class TESFurniture : public TESBoundObject {};
 
-class ExtraDataList {
-public:
-  unsigned int GetModRank() const;
-};
 
 class BGSInventoryItem {
 public:

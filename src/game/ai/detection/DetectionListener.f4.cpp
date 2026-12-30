@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "types/ActorKnowledge.h"
 
 // @f4 0x140f5f660
 namespace ns_DetectionCollector_ctor {
@@ -40,7 +41,6 @@ public:
 };
 
 
-class ActorKnowledge;
 
 class DetectionListener : public NiRefObject
 {

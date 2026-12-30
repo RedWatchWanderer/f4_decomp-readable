@@ -10,6 +10,13 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/MapEntry.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSSaveLoadGame.h"
+#include "types/EffectSetting.h"
+#include "shared/EffectItemData.h"
+#include "shared/TESCondition.h"
+#include "types/EffectItem.h"
+#include "TESForm.h"
 
 // @f4 0x140d14a80
 namespace ns_BGSCreatedObjectManager_IncrementRef {
@@ -320,14 +327,11 @@ void BGSCreatedObjectManager::DecrementRef(AlchemyItem *apAlchItem) {
 
 // @f4 0x140d15450
 namespace ns_BGSCreatedObjectManager_LoadPotion {
-class BGSLoadGameBuffer;
-class BGSSaveLoadGame;
 class TESForm;
 extern bool BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer*, unsigned&);
 extern void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer*, void*, unsigned, unsigned);
 extern unsigned BGSLoadGameBuffer_LoadVariableSizedValue(BGSLoadGameBuffer*);
 
-class EffectSetting;
 struct EffectItem {
     char effectData[16];
     EffectSetting* baseEffect;
@@ -534,42 +538,10 @@ namespace ns_MagicItemCreationHelpers_AddCreatedItem {
 // src: PC_PDB_2019 0x140d15db0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, struct, member, method and layout names of the stand-in types; untouched ranges are gaps named by their offset)
 
-class EffectSetting;
 
-struct EffectItemData
-{
-    unsigned char unknown000[0x10];
-};
 
-class TESCondition
-{
-public:
-    unsigned char unknown000[0x8];
-};
 
-class EffectItem
-{
-public:
-    bool Compare(const EffectItem* apCompare) const;
 
-    EffectItemData data;
-    EffectSetting* pEffectSetting;
-    float fRawCost;
-    TESCondition Conditions;
-};
-
-class TESForm
-{
-public:
-    bool IsCreated() const;
-
-    unsigned char unknown000[0x10];
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-    unsigned char unknown01b[0x5];
-};
 
 template <class T, class TAllocator>
 class BSTArray : protected TAllocator, public BSTArrayBase

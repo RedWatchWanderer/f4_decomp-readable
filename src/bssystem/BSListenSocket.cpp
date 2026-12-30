@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include "shared/Member10_Object.h"
+#include "types/BSSocket.h"
 
 // @f4 0x141b677a0
 namespace ns_BSListenSocket_ctor {
@@ -92,12 +93,6 @@ public:
 
 extern BSSocketError BSSocketError_NONE;
 
-class BSSocket
-{
-public:
-    char pad[8];
-    unsigned __int64 Socket;
-};
 
 struct SocketFdSet
 {

@@ -1,6 +1,8 @@
 #include <xmmintrin.h>
 #include "NiTransform.h"
 #include "NiPointer_NiTexture.h"
+#include "types/BSGeometry.h"
+#include "shared/BSShader.h"
 
 namespace DirectX {
 struct XMMATRIX {
@@ -48,11 +50,6 @@ XMMATRIX XMMatrixMultiplyTranspose(const XMMATRIX& M1, const XMMATRIX& M2)
 }
 } // namespace DirectX
 
-class BSGeometry {
-public:
-  char sceneAndLocal[0x70];
-  NiTransform m_kWorld;
-};
 
 namespace BSGraphics {
 struct Texture {
@@ -133,7 +130,6 @@ public:
   unsigned eTextureClampMode;
   float *pfFadeAlpha;
 };
-class BSShader;
 class BSRenderPass {
 public:
   void *pCommandBuffer;

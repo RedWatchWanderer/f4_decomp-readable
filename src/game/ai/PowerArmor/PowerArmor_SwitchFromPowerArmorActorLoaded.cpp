@@ -6,6 +6,8 @@
 #include "shared/HandleManager.h"
 #include "ActorValue.h"
 #include "BSTSingletonImplicit.h"
+#include "BSExtraData.h"
+#include "types/BaseExtraList.h"
 
 class ActorValueInfo;
 class AIProcess;
@@ -110,16 +112,6 @@ enum PROCESS_TYPE
 };
 
 // src: PC_PDB_2019 (BaseExtraList)
-class BSExtraData;
-class BaseExtraList
-{
-public:
-    bool RemoveExtra(unsigned char aeType);
-
-    BSExtraData* pHead;
-    void* pTail;
-    void* pPresence;
-};
 
 // src: PC_PDB_2019 (ExtraDataList)
 class ExtraDataList

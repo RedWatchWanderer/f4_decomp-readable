@@ -12,6 +12,7 @@
 #include <new>
 #include "shared/HandleManager.h"
 #include "shared/ArrayEqualFunctor.h"
+#include "types/BGSKeyword.h"
 
 class BGSProcedureSandboxExecState;
 class BSFurnitureMarker;
@@ -138,7 +139,6 @@ class BGSIdleCollection {
 public:
     bool HasIdleForActor(Actor* apActor, TESObjectREFR* apTargetRef);
 };
-class BGSKeyword;
 class BGSIdleMarker {
 public:
     char markerData[0xb8];

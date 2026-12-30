@@ -21,6 +21,10 @@
 #include "BSTArray_inst.h"
 #include "shared/Bucket.h"
 #include "shared/IFormFactory.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSAddonNodeSoundHandleExtra.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x1402e11d0
 namespace ns_BGSAddonNode_ctor {
@@ -136,7 +140,6 @@ void BGSAddonNode::InitializeData()
 // @f4 0x1402e1640
 namespace ns_BGSAddonNode_InitItemImpl {
 class TESFile;
-class BGSSoundDescriptorForm;
 class TESObjectLIGH;
 
 class TESForm
@@ -153,9 +156,6 @@ public:
     char pad14[0xb0 - 0x14];
 };
 
-class BGSSoundDescriptorForm : public TESForm
-{
-};
 
 class TESObjectLIGH : public TESForm
 {
@@ -772,7 +772,6 @@ bool BGSAddonNode_lambda_21809acd_helper_func_cdecl(void** handle)
 
 // @f4 0x1402e26f0
 namespace ns_ArrayPartitionRecursive_BGSAddonNodeSoundHandleExtra {
-class ScrapHeap;
 
 struct ScoredEntry {
     unsigned char storage[16];
@@ -1181,7 +1180,6 @@ public:
     T* pObject;
 };
 
-class BGSAddonNodeSoundHandleExtra;
 namespace
 {
     // src: reasoned names (only the flag at +0x24 is used here)
@@ -2788,7 +2786,6 @@ void* BSTSmartPointer_GetPtr_AddonLoopingSoundEntry(void* const* object)
 
 // @f4 0x1402e4130
 namespace ns_BGSAddonNodeSoundHandleExtra_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BGSAddonNodeSoundHandleExtra_ms_RTTI;
 
 class BGSAddonNodeSoundHandleExtra {
@@ -2903,7 +2900,6 @@ bool BSTScatterTableKernel_QContainsKey_BGSAddonNodeSoundHandleExtra(HashTableHe
 // @f4 0x1402e42e0
 namespace ns_BSTScatterTableBase_QContainsKeyImpl_BGSAddonNodeSoundHandleExtra {
 // src: PDB 1.10.155
-struct BGSAddonNodeSoundHandleExtra;
 
 // One bucket of the open-addressed scatter table; the chain link lives at 0x10.
 struct ScatterTableEntry

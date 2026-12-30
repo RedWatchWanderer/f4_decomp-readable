@@ -2,15 +2,9 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hclVectorBuffer.h"
 
 // @f4 0x141f89930
-namespace ns_hclScratchBufferDefinition_checkBufferValidity {
-struct hclVectorBuffer {
-    void *m_bufferStart;
-    unsigned m_numElements;
-    unsigned char m_stride;
-    unsigned m_flags;
-};
 struct hclTriangleBuffer {
     const void *m_bufferStart;
     unsigned m_numElements;
@@ -100,4 +94,3 @@ hkBool hclScratchBufferDefinition::checkBufferValidity(const hclBuffer *buffer) 
     }
     return result;
 }
-}   // namespace ns_hclScratchBufferDefinition_checkBufferValidity

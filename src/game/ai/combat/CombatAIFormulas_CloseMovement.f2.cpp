@@ -1,9 +1,9 @@
 // Functions of game/ai/combat/CombatAIFormulas_CloseMovement in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "types/CombatAIFormulas.h"
 
 // @f4 0x14123c2e0
-namespace ns_CombatAIFormulas_CalcCircleAngle {
 class TESCombatStyle {
 public:
     char pad[0x7c];
@@ -34,10 +34,6 @@ extern const __m128 DirectX_g_XMInfinity;
 extern const float RAD_TO_DEG_CombatAIFormulas_CloseMovement;
 extern const float DEG_1_CombatAIFormulas_CloseMovement;
 
-class CombatAIFormulas {
-public:
-    static float CalcCircleAngle(Actor* apActor, Actor* apTarget);
-};
 
 // src: PC_PDB_2019 0x14123c2e0
 float CombatAIFormulas::CalcCircleAngle(Actor* apActor, Actor* apTarget)
@@ -70,4 +66,3 @@ float CombatAIFormulas::CalcCircleAngle(Actor* apActor, Actor* apTarget)
     fAngle = (fAngle < fMaxAngle) ? fAngle : fMaxAngle;
     return DEG_1_CombatAIFormulas_CloseMovement * fAngle;
 }
-}   // namespace ns_CombatAIFormulas_CalcCircleAngle

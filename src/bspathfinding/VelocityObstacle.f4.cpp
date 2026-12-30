@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include <new>
 #include <float.h>
+#include "types/ScrapHeap.h"
+#include "types/BSNavmesh.h"
 
 // @f4 0x142564d50
 namespace ns_BSTArray_AppendTo_BSFastNavmeshVertHandle {
@@ -23,7 +25,6 @@ struct BSTArrayAllocatorFunctorScope {
     BSTArrayAllocatorFunctor<Allocator> functor;
 };
 
-class ScrapHeap;
 
 // The engine's dynamic array.
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -81,7 +82,6 @@ public:
     bool AppendTo(BSTArray<T2, Allocator2>& arDestArray) const;
 };
 
-class BSNavmesh;
 
 // A vertex of a navmesh, named by the mesh and the vertex's index in it.
 struct BSFastNavmeshVertHandle {
@@ -147,7 +147,6 @@ namespace VelocityObstacle {
     };
 }
 
-class ScrapHeap;
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
     void ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount);

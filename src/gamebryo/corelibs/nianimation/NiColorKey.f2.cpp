@@ -1,17 +1,9 @@
 // Functions of gamebryo/corelibs/nianimation/NiColorKey in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <float.h>
+#include "shared/NiAnimationKey.h"
 
 // @f4 0x141c2d7e0
-namespace ns_NiColorKey_Equal {
-class NiAnimationKey
-{
-public:
-    float m_fTime;
-
-protected:
-    static bool Equal(NiAnimationKey const& key0, NiAnimationKey const& key1);
-};
 
 class NiColorA
 {
@@ -50,7 +42,6 @@ bool NiColorKey::Equal(NiAnimationKey const& key0, NiAnimationKey const& key1)
 
     return colKey0.m_color == colKey1.m_color;
 }
-}   // namespace ns_NiColorKey_Equal
 
 // @f4 0x141c2d860
 namespace ns_NiColorKey_GenInterp {

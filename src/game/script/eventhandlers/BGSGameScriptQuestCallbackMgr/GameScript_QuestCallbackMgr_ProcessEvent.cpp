@@ -8,6 +8,8 @@
 #include "BSFixedString.h"
 #include <functional>
 #include "shared/BSTArrayIteratorBase.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSBaseAlias.h"
 class TESQuest;
 namespace BSCRC32 {
 void GenerateCRC(unsigned &, unsigned, unsigned) throw();
@@ -149,10 +151,6 @@ public:
 };
 
 } // namespace GameScript
-class ScrapHeap {
-public:
-  void Deallocate(void *);
-};
 extern void *ScrapHeap_Allocate(ScrapHeap *, uint64_t, uint64_t);
 template <class T> class BSTThreadScrapSTLAllocator : public std::allocator<T> {
 public:
@@ -185,7 +183,6 @@ namespace BSScript {
 class Variable;
 }
 
-class BGSBaseAlias;
 template <class T> struct AliasIterator : BSTArrayIteratorBase {
   T *current;
   AliasIterator(T *value) : current(value) {}

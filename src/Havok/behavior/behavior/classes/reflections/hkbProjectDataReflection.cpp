@@ -7,6 +7,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "shared/Geometry.h"
+#include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x14174c5d0
 extern unsigned char hkbProjectDataClass[];
@@ -48,10 +49,6 @@ namespace ns_getVtablehkbProjectData {
 // addr: 0x141de5db0
 // src: reasoned from disassembly of hkGeometry construction
 
-struct hkFinishLoadedObjectFlag
-{
-    int m_finishing;
-};
 
 extern "C" {
 void hkbProjectData_ctor(Geometry* self, hkFinishLoadedObjectFlag flag);

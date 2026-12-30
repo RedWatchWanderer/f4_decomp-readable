@@ -7,6 +7,7 @@
 #include "havok_base.h"
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEventProperty.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141fb13c0
 namespace ns_hclTransformSetUsageTracker_trackClothDataTransformSetUsage {
@@ -289,9 +290,6 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 
 
@@ -390,9 +388,6 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 
 

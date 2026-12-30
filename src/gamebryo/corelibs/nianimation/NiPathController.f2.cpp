@@ -8,6 +8,8 @@
 #include <stdint.h>
 #include <cmath>
 #include "shared/NiTFlags.h"
+#include "types/NiFloatData.h"
+#include "types/NiTimeController.h"
 
 // @f4 0x141c408d0
 namespace ns_NiPathController_IsEqual {
@@ -42,12 +44,6 @@ public:
     uint32_t m_uiNumVertices;   // 0x10
 };
 
-// A curve of scalar keys: here the percentage along the path.
-class NiFloatData : public NiObject
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);
-};
 
 // A set of boolean options stored in one word, read one bit at a time.
 template <class T, class OWNER>
@@ -122,7 +118,6 @@ struct NiPosData {
 };
 typedef void (*Derivative)(float, const void *, const void *, NiPoint3 &);
 extern Derivative NiAnimationKey_ms_interpd1s_6[];
-class NiFloatData;
 struct NiPathController {
   char controller[0x58];
   NiPosData *path;
@@ -316,8 +311,6 @@ public:
 };
 
 
-class NiTimeController { unsigned char controllerState[72]; };
-class NiFloatData;
 class NiPathController : public NiTimeController
 {
 protected:
@@ -393,8 +386,6 @@ public:
 };
 
 
-class NiTimeController { unsigned char controllerState[72]; };
-class NiFloatData;
 class NiPathController : public NiTimeController
 {
 protected:

@@ -43,6 +43,22 @@
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
 #include "shared/BSNavmeshEdgeExtraInfo.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/BSNavmeshObstacleCoverData.h"
+#include "types/BSNavmeshVertex.h"
+#include "types/BSNavmeshTriangle.h"
+#include "types/BSNavmesh.h"
+#include "types/NavMesh.h"
+#include "types/TESObjectCELL.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/BSNavmeshObstacleUndoData.h"
+#include "types/BSNavmeshClosedDoorInfo.h"
+#include "types/BSNavmeshCoverEdge.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSNavmeshTriangleDoorPortal.h"
+#include "types/BSNavmeshWaypoint.h"
+#include "types/BSNavmeshGrid.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1424d6c20
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -122,8 +138,6 @@ inline unsigned int Add(BSTArray<T, BSTArrayHeapAllocator>& arArray, const T& ar
 }
 
 
-class bhkNPCollisionObject;
-class BSNavmeshObstacleCoverData;
 class BSNavmeshObstacleData : public NiRefObject {
 public:
     BSNavmeshObstacleData();
@@ -141,31 +155,10 @@ public:
     unsigned char remainder[0x50];
 };
 
-struct BSNavmeshVertex {
-    NiPoint3 Location;
-};
-
-struct BSNavmeshTriangle {
-    unsigned short Vertices[3];
-    unsigned short Triangles[3];
-    float fHeight;
-    unsigned int TriangleFlags;
-    unsigned char ucTraversalFlags;
-};
-
-class BSNavmesh : public BSIntrusiveRefCounted {
-public:
-    virtual ~BSNavmesh();
-
-    BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator> Vertices;
-    BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> Triangles;
-};
 
 
-class NavMesh : public TESForm, public TESChildCell, public BSNavmesh {
-public:
-    virtual ~NavMesh();
-};
+
+
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -556,13 +549,7 @@ public:
     T* pPtr;
 };
 
-// src: PC_PDB_2019 (BSNavmeshVertex)
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
-};
 
-struct BSNavmeshTriangle;
 
 // src: PC_PDB_2019 (BSNavmesh): Vertices at 0x10, Triangles at 0x28
 class BSNavmesh : public BSIntrusiveRefCounted
@@ -596,7 +583,6 @@ class NavMesh : public NavMeshFormPart, public NavMeshCellPart, public BSNavmesh
 };
 
 class bhkNPCollisionObject;
-class BSNavmeshObstacleCoverData;
 
 // src: PC_PDB_2019 (BSNavmeshObstacleData, 336 bytes): the members used here
 class BSNavmeshObstacleData : public NiRefObject
@@ -934,7 +920,6 @@ class BSNavmesh : public BSIntrusiveRefCounted {
     NavmeshArray<BSNavmeshTriangle> Triangles;
 };
 
-class TESObjectCELL;
 
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh {};
 
@@ -1108,7 +1093,6 @@ struct hknpCollisionQuery {
   }
 };
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
 public:
   hkUint16 m_flags;
@@ -1400,12 +1384,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 };
 
 class BSPathingCell;
-class BSNavmeshObstacleUndoData;
-struct BSNavmeshClosedDoorInfo;
-class BSNavmeshCoverEdge;
-class BSNavmeshInfo;
-struct BSNavmeshTriangleDoorPortal;
-struct BSNavmeshWaypoint;
 class TESObjectCELL;
 
 // src: PDB 1.10.155 (the members at their offsets, the size, 0x18)
@@ -1421,22 +1399,7 @@ struct BSNavmeshTriangle
     unsigned char unknown015[0x3];
 };
 
-// src: PDB 1.10.155 (member, the size, 0xc)
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
-};
 
-// src: PDB 1.10.155 (members at their offsets, the size, 0x30)
-struct BSNavmeshGrid
-{
-    unsigned int iGridSize;
-    float fColumnSectionLen;
-    float fRowSectionLen;
-    NiPoint3 GridBoundsMin;
-    NiPoint3 GridBoundsMax;
-    BSTArray<unsigned short, BSTArrayHeapAllocator>* GridData;
-};
 
 // src: PDB 1.10.155 (base, the destructor, virtual slot 1, the members at their offsets and CreatePortal, the size,
 // 0x208; the members this function does not touch past the arrays are gaps named by their offset)
@@ -1573,10 +1536,6 @@ namespace ns_BSDynamicNavmesh_lambda_0ac9e295_operator_call {
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class ScrapHeap {
-public:
-  void Deallocate(void *apMem);
-};
 
 class TESObjectCELL : public TESForm {
 public:
@@ -1880,12 +1839,6 @@ extern BGSDefaultObject Workshop_WorkshopPenetrationMaterialTypes;
 extern unsigned __int64 customDecalLayerCollision_BSDynamicNavmesh; // customDecalLayerCollision, the function's own static value
 extern int S10_BSDynamicNavmesh;             // the guard bit of that static
 
-// src: PDB 1.10.155 (the creation test)
-class TESForm
-{
-public:
-    bool IsCreated() const;
-};
 
 // src: PDB 1.10.155 (base class)
 class TESObjectREFR : public TESForm

@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <intrin.h>
+#include "types/hkStreamReader.h"
 
 // @f4 0x141941900
 #pragma push_macro("HK_FORCE_INLINE")
@@ -29,7 +30,6 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 
 
-class hkStreamReader : public hkReferencedObject {};
 
 class hkParserBuffer : public hkReferencedObject {
 public:

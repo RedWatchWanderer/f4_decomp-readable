@@ -12,10 +12,10 @@
 #include "BSPathingLocation.h"
 #include "NiPoint3A.h"
 #include "BSTSingletonImplicit.h"
+#include "types/BGSAction.h"
 
 // @f4 0x140dacfa0
 namespace ns_Actor_StartHover {
-class BGSAction;
 class TESIdleForm;
 class TESConditionItem;
 

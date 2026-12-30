@@ -30,6 +30,9 @@
 #include "shared/ScrapBuffer.h"
 #include "BSTArray_inst.h"
 #include "shared/BGSSceneAction.h"
+#include "types/BGSSoundOutput.h"
+#include "types/BGSKeyword.h"
+#include "types/BSInputEnableLayer.h"
 
 // @f4 0x140598410
 namespace ns_BGSSceneActionDialogue_lambda_3917b636_operator_call {
@@ -211,13 +214,7 @@ bool BGSSceneActionDialogue::Load(TESFile* file)
 
 // @f4 0x140598740
 namespace ns_BGSSceneActionDialogue_InitItem {
-// src: RTTI .?AVBGSSoundOutput@@ (a TESForm)
-class BGSSoundOutput : public TESForm {
-};
 
-// src: RTTI .?AVBGSKeyword@@ (a TESForm)
-class BGSKeyword : public TESForm {
-};
 
 // A topic as this code reads it: its type at +0x1A and its quest at +0x40.
 struct A8740Topic {
@@ -586,10 +583,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 };
 
-struct BSInputEnableLayer
-{
-    uint32_t uiLayerID;
-};
 
 struct SceneActionLayout
 {

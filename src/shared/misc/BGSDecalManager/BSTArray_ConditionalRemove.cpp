@@ -9,6 +9,9 @@
 #include "NiPoint4.h"
 #include "NiMatrix3.h"
 #include "NiTransform.h"
+#include "types/BGSImpactData.h"
+#include "types/BSTempEffect.h"
+#include "types/BGSParticleObjectCloneTask.h"
 
 namespace BSContainer
 {
@@ -46,23 +49,11 @@ inline void operator delete(void* p)
 
 class NiNode;
 class TESObjectCELL;
-class BGSImpactData;
 class BGSDecalEmitter;
 
 
 
-// Field names are inferred from construction and update.
-class BSTempEffect : public NiObject
-{
-public:
-    float fLifetime;
-    TESObjectCELL* pCell;
-    float fAge;
-    bool bInitialized;
-    unsigned int uiEffectID;
-};
 
-class BGSParticleObjectCloneTask;
 class BSTempEffectParticle : public BSTempEffect
 {
 public:

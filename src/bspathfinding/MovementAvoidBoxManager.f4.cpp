@@ -8,6 +8,8 @@
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include <new>
+#include "types/BSPathingDoor.h"
+#include "types/MovementAvoidBoxQuery.h"
 
 // @f4 0x142530c50
 namespace ns_MovementAvoidBoxManager_RemoveAllPendingOperations {
@@ -103,10 +105,6 @@ extern unsigned int iMaxAvoidBoxCheckPerFrame_uValue_str;
 
 void BSPathingLocation_dtor(BSPathingLocation* apLocation);
 
-class BSPathingDoor : public BSIntrusiveRefCounted {
-public:
-    virtual ~BSPathingDoor();
-};
 
 struct DoorPointer {
     DoorPointer() : pPtr(0) {}
@@ -153,13 +151,6 @@ public:
     long eState;
 };
 
-class MovementAvoidBoxQuery {
-public:
-    BSPathingLocation Location;
-    float fRadius;
-    float fHeightOffset;
-    float fZAngle;
-};
 
 struct MovementAvoidBoxOperation {
     unsigned int iSenderID;

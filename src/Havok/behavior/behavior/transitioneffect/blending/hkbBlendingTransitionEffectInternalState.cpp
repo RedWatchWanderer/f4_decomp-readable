@@ -146,7 +146,6 @@ void hkbBlendingTransitionEffect_getInternalState(hkbBlendingTransitionEffect* t
 }   // namespace ns_hkbBlendingTransitionEffect_getInternalState
 
 // @f4 0x141f50f90
-namespace ns_hkbBlendingTransitionEffect_setInternalState {
 struct hkbBlendingTransitionEffectInternalState {
   char m_head[0x10];
   hkVector4f m_fromPos;
@@ -200,7 +199,6 @@ void hkbBlendingTransitionEffect::setInternalState(
   m_alignThisFrame = state.m_alignThisFrame;
   m_alignmentFinished = state.m_alignmentFinished;
 }
-}   // namespace ns_hkbBlendingTransitionEffect_setInternalState
 
 // @f4 0x141f51130
 namespace ns_hkbBlendingTransitionEffectInternalState_operator_new {

@@ -4,11 +4,11 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "types/NiParticleSystem.h"
 
 // @f4 0x141cfddb0
 namespace ns_BSPSysSubTexModifier_IsEqual {
 // src: RTTI (.?AVBSPSysSubTexModifier@@); fields from this function, names from the modding community (nif format)
-class NiParticleSystem;
 class BSPSysSubTexModifier {
 public:
     virtual ~BSPSysSubTexModifier();

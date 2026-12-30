@@ -12,6 +12,7 @@
 #include "BSFixedString.h"
 #include "fields/IMenu.h"
 #include "fields/IDEvent.h"
+#include "types/IUIMessageData.h"
 
 // @f4 0x14210ed80
 // src: PC_PDB_2019 0x14210ed80 (declaration types; members are read and written at byte offsets)
@@ -983,10 +984,6 @@ public:
 } // namespace GFx
 } // namespace Scaleform
 
-class IUIMessageData {
-public:
-    uint64_t pad00[3];
-};
 
 class BSUIScaleformData : public IUIMessageData {
 public:

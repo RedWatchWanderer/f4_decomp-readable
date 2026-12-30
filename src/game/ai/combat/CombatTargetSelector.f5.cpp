@@ -9,6 +9,8 @@
 #include "TESForm.h"
 #include "shared/HandleManager.h"
 #include "NiPointer.h"
+#include "types/BGSWorldLocation.h"
+#include "types/CombatTargetSelectorData.h"
 
 // @f4 0x1410a3360
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -72,16 +74,6 @@ public:
     long m_uiRefCount;          // 08
 };
 
-// src: PC_PDB_2019 (BGSWorldLocation, 24 bytes)
-class BGSWorldLocation
-{
-public:
-    // src: PC_PDB_2019 0x140390ea0
-    float GetModifiedDistance(const BGSWorldLocation& arLocation, const NiPoint3& arAxisScale) const;
-
-    NiPoint3 Point;     // 00
-    TESForm* pSpace;    // 10
-};
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 class TESFileArray;
@@ -434,19 +426,6 @@ public:
     AITimeStamp GetLastAttackTimeStamp() const { return fLastAttackTimeStamp; }
 };
 
-// src: PC_PDB_2019 (CombatTargetSelectorData, 0x30 bytes)
-class CombatTargetSelectorData
-{
-public:
-    BGSWorldLocation AttackerWorldLocation;     // 00
-    float fOptimalRange;                        // 18
-    float fAttackerOptimalOffensiveRange;       // 1c
-    float fAttackerMaximumOffensiveRange;       // 20
-    unsigned int uiCurrentTargetAttackerCount;  // 24
-    bool bAttackerUsingMelee;                   // 28
-    bool bAttackerCanMove;                      // 29
-    bool bAttackerFocused;                      // 2a
-};
 
 // src: PC_PDB_2019 (CombatGroup, 0x128 bytes)
 class CombatGroup

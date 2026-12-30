@@ -1,14 +1,14 @@
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include "TESForm.h"
+#include "types/SCRIPT_HEADER.h"
+#include "types/SCRIPT_LOCAL.h"
+#include "types/Script.h"
 
 template<class T0, int V1> class DynamicMemoryManagementPol;
 template<class T0, int V1, template<class, int> class T2> class BSStringT;
-struct SCRIPT_HEADER;
 struct SCRIPT_LINE;
-struct SCRIPT_LOCAL;
 struct SCRIPT_REFERENCED_OBJECT;
-class Script;
 class ScriptCompileData;
 struct ScriptVariable;
 enum COMPILER_NAME {};   // enumerators are not in the PDB facts
@@ -24,16 +24,6 @@ public:
     char* pString;   // 0x0
     unsigned short sLen;   // 0x8
     unsigned short sMaxLen;   // 0xa
-};
-struct SCRIPT_HEADER
-{
-    unsigned int variableCount;   // 0x0
-    unsigned int refObjectCount;   // 0x4
-    unsigned int dataSize;   // 0x8
-    unsigned int m_uiLastID;   // 0xc
-    bool bIsQuestScript;   // 0x10
-    bool bIsMagicEffectScript;   // 0x11
-    bool bIsCompiled;   // 0x12
 };
 class ScriptCompileData
 {
@@ -54,12 +44,6 @@ public:
     Script* pCurrentScript;   // 0x70
     BSSimpleList<SCRIPT_LINE *> listLines;   // 0x78
 };
-struct SCRIPT_LOCAL
-{
-    unsigned int uiID;   // 0x0
-    float fValue;   // 0x4
-    bool bIsInteger;   // 0x8
-};
 struct ScriptVariable
 {
     SCRIPT_LOCAL data;   // 0x0
@@ -70,11 +54,6 @@ struct SCRIPT_REFERENCED_OBJECT
     BSStringT<char,-1, ::DynamicMemoryManagementPol> cEditorID;   // 0x0
     TESForm* pForm;   // 0x10
     unsigned int uiVariableID;   // 0x18
-};
-class Script : public TESForm
-{
-public:
-    unsigned char pad_0020[0x60];
 };
 struct SCRIPT_LINE
 {

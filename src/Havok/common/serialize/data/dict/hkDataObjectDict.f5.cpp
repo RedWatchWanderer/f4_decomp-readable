@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "hkMultiMap.h"
 #include "shared/hkStringMapOperations.h"
+#include "types/hkDataObjectDict.h"
 
 // @f4 0x1417d8500
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -43,7 +44,6 @@ struct InternedStringRefCounted : public hkReferencedObject
 };
 
 class hkDataClassDict;
-class hkDataObjectDict;
 
 // src: Havok 2013.2 Common/Serialize/Util/hkSerializeMultiMap.h
 template <class KEY, class VALUE, class INDEXMAPTYPE>

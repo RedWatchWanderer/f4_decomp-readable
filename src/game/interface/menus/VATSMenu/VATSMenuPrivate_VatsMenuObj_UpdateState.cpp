@@ -31,6 +31,8 @@
 #include <xmmintrin.h>
 #include <DirectXMath.h>
 #include "shared/HandleManager.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSSoundDescriptorForm.h"
 
 
 class __declspec(align(16)) NiPoint3AAlign : public NiPoint3
@@ -51,7 +53,6 @@ public:
 };
 
 class Actor;
-class BGSKeyword;
 class ActorValueInfo;
 class ShowingVATSCritAnim;
 class ImageSpaceModifierInstance;
@@ -617,7 +618,6 @@ public:
     void QueueSetTimeSlowdown(float afSlowdown, float afPlayerSlowdown);
 };
 
-class BGSSoundDescriptorForm;
 class HUDPerkVaultBoyData
 {
 public:

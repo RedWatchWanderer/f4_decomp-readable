@@ -5,6 +5,10 @@
 #include "NiPointer.h"
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "BSIntrusiveRefCounted.h"
+#include "types/BGSEquipSlot.h"
+#include "types/TBO_InstanceData.h"
+#include "types/EffectItem.h"
+#include "MagicTarget.h"
 
 class ActorValueInfo {
 public:
@@ -13,11 +17,6 @@ public:
 };
 class TESBoundObject;
 class MagicItem;
-class BGSEquipSlot;
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-  virtual ~TBO_InstanceData();
-};
 class BGSObjectInstance {
 public:
   TESBoundObject *object;
@@ -67,14 +66,12 @@ public:
     bool (*IsPoison)(const MagicItem *);
   } *methods;
 };
-class EffectItem;
 class EffectSetting {
 public:
   char effectData[0x70];
   unsigned flags;
   bool Recovers() const { return ((flags >> 1) & 1) != 0; }
 };
-class MagicTarget;
 class ActiveEffect {
 public:
   virtual ~ActiveEffect();

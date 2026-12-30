@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141fa1190
-namespace ns_hkaInterleavedUncompressedAnimation_ctor {
 // src: PC_PDB_2019 0x141fa1190
 // Havok/Animation/Animation/Animation/Interleaved/hkaInterleavedUncompressedAnimation.cpp
 
@@ -32,4 +31,3 @@ hkaInterleavedUncompressedAnimation::hkaInterleavedUncompressedAnimation(const h
 	m_transforms = that.m_transforms;
 	m_floats = that.m_floats;
 }
-}   // namespace ns_hkaInterleavedUncompressedAnimation_ctor

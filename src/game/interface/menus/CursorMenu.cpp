@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <new>
+#include "types/ControlMap.h"
 
 // @f4 0x14126ab10
 namespace ns_CursorMenu_ctor {
@@ -225,12 +226,6 @@ namespace UserEvents {
     };
 }
 
-// Maps input to user events.  src: PC_PDB_2019 (class name)
-class ControlMap {
-public:
-    // src: PC_PDB_2019 (bound name)
-    bool PopInputContext(UserEvents::INPUT_CONTEXT_ID context);
-};
 // The control map.  src: PC_PDB_2019 (ControlMap* pinstanceS)
 extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 

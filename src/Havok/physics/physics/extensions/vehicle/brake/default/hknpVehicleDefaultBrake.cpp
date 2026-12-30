@@ -3,6 +3,8 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <xmmintrin.h>
+#include "types/hknpAction.h"
+#include "types/hknpTyremarksInfo.h"
 
 // @f4 0x141f96200
 namespace ns_hknpVehicleDefaultBrake_calcBreakingInfo {
@@ -41,9 +43,6 @@ struct hkContactPoint {
   hkVector4f m_position, m_separatingNormal;
 };
 
-class hknpAction : public hkReferencedObject {
-  hkUlong m_userData;
-};
 class hknpUnaryAction : public hknpAction {
 public:
   hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdDiscriminant> m_bodyId;
@@ -55,7 +54,6 @@ class hknpVehicleTransmission;
 class hknpVehicleSuspension;
 class hknpVehicleAerodynamics;
 class hknpVehicleWheelCollide;
-class hknpTyremarksInfo;
 class hknpVehicleVelocityDamper;
 class hknpVehicleInstance : public hknpUnaryAction {
 public:

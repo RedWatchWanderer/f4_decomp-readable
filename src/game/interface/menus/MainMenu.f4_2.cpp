@@ -5,16 +5,17 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSTEventSource.h"
+#include "types/UIMessage.h"
+#include "types/MenuOpenCloseEvent.h"
+#include "types/BackgroundScreenModel.h"
+#include "types/MoviePlayer.h"
+#include "types/BSSystemUtility.h"
 
 // @f4 0x14129ff30
 namespace ns_MainMenu_ctor {
 // Supporting layout and member names: src: PDB 1.10.155
-class UIMessage;
-struct MenuOpenCloseEvent;
 struct NiTexture;
 struct UI;
-struct BackgroundScreenModel;
-struct MoviePlayer;
 
 namespace Scaleform {
 namespace GFx {
@@ -90,10 +91,6 @@ struct PlaybackSettings {
     };
 };
 
-struct BSSystemUtility {
-    unsigned char state[0xe4];
-    bool UserEngaged;
-};
 
 
 struct NiTexture : NiRefObject {};

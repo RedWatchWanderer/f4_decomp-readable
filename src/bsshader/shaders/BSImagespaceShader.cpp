@@ -9,6 +9,9 @@
 #include "NiPoint3.h"
 #include "shared/BSShader.h"
 #include "shared/ImageSpaceEffect.h"
+#include "types/ImageSpaceTexture.h"
+#include "types/BSReloadShaderI.h"
+#include "types/BSImagespaceShader.h"
 
 // @f4 0x1428c8290
 namespace ns_BSImagespaceShader_dtor {
@@ -473,11 +476,6 @@ void BSImagespaceShader_RestoreGeometry(Object* object)
 
 // @f4 0x1428c8980
 namespace ns_BSImagespaceShader_SetupComputeShaderResources {
-class ImageSpaceTexture
-{
-public:
-    void SetCSTextureToDevice(unsigned int slot);  // src: PC_PDB_2019 0x1428cdbd0
-};
 
 namespace BSGraphics
 {
@@ -528,16 +526,6 @@ extern BSGraphics::Renderer BSGraphics_gRenderer;
 extern ImageSpaceShaderParam* pCurrentParam;
 extern __declspec(thread) ID3D11DeviceContext* BSGraphics_pContext;
 
-// src: PC_PDB_2019 base and member layouts of BSImagespaceShader.
-class BSShader
-{
-protected:
-    bool BeginTechniqueCS(unsigned int technique);  // src: PC_PDB_2019 0x142891fb0
-
-private:
-    virtual void ReloadShaders(bool reloadAll);  // src: PC_PDB_2019 0x142891430
-    std::aligned_storage<0x110, 8>::type shaderState;
-};
 
 class ImageSpaceEffect
 {
@@ -816,13 +804,6 @@ bool BSGraphics_Renderer_IsShaderConstantUsed_BSGraphics_ComputeShader(void* con
 }   // namespace ns_BSGraphics_Renderer_IsShaderConstantUsed_BSGraphics_ComputeShader
 
 // @f4 0x1428c900c
-namespace ns_BSImagespaceShader_vector_deleting_dtor {
-// src: RTTI BSReloadShaderI and BSShader
-class BSReloadShaderI
-{
-public:
-    virtual void ReloadShaders(bool reload) = 0;
-};
 
 // src: reasoned from the shader stages and the size of the BSShader base
 template <class Shader>
@@ -850,21 +831,12 @@ namespace BSGraphics
 static_assert(sizeof(BSShader) == 0x118, "ImageSpaceEffect base offset");
 
 
-// src: RTTI BSImagespaceShader
-// src: PC_PDB_2019 0x1428c8290
-// The ImageSpaceEffect destructor entry forwards to the complete shader.
-class BSImagespaceShader : public BSShader, public ImageSpaceEffect
-{
-public:
-    virtual ~BSImagespaceShader();
-};
 
 // src: RTTI BSImagespaceShader, ImageSpaceEffect destructor entry
 // Only the base adjustment is modeled here. The bases own their cleanup.
 BSImagespaceShader::~BSImagespaceShader()
 {
 }
-}   // namespace ns_BSImagespaceShader_vector_deleting_dtor
 
 // @f4 0x1428c9020
 namespace ns_BSImagespaceShader_scalar_deleting_dtor {

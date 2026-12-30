@@ -29,6 +29,10 @@
 #include "shared/Output.h"
 #include "Actor.h"
 #include "fields/HitData.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/BGSAttackData.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSBodyPartData.h"
 
 // @f4 0x140fbdd80
 namespace ns_HitData_lambda_3917b636_operator_call {
@@ -498,7 +502,6 @@ inline void HkToNiPair(const hkVector4f& arVector, NiPoint3& arA, NiPoint3& arB)
     arB.z = z;
 }
 
-class bhkNPCollisionObject : public NiRefObject {};
 
 struct DamageImpactData {
     NiPoint3A kLocation;   // 0x00
@@ -553,9 +556,6 @@ public:
     unsigned int eMaterial;                // 0x40
 };
 
-class BGSAttackData;
-class TESForm;
-class TBO_InstanceData;
 class SpellItem;
 class VATSCommand;
 class TESAmmo;
@@ -631,7 +631,6 @@ namespace ns_HitData_InitializeHitData_Projectile {
 extern const unsigned char TESObjectWEAP_ucDefaultNumProjectiles;
 
 class Actor;
-class BGSAttackData;
 class bhkNPCollisionObject;
 class SpellItem;
 class TESAmmo;
@@ -648,13 +647,6 @@ namespace BGSBodyPartDefs
     enum LIMB_ENUM : int;
 }
 
-// src: PDB 1.10.155 (class template, the member, the size, 0x8)
-template <class TNiObject>
-class NiPointer
-{
-public:
-    TNiObject* m_pObject;
-};
 
 // src: PDB 1.10.155 (struct, members, the size, 0x40; 16-byte aligned like the shared OBJ_REFR over NiPoint3A)
 struct __declspec(align(16)) DamageImpactData
@@ -1101,7 +1093,6 @@ public:
 };
 extern Actor *TESObjectREFR_pPlayerRefr;
 
-class BGSAttackData;
 class HitData {
 public:
   char ImpactData[64];
@@ -1504,7 +1495,6 @@ struct TBO_InstanceData
     unsigned int flags;
 };
 
-class TESForm;
 struct BGSObjectInstance
 {
     TESForm* pObject;
@@ -2214,7 +2204,6 @@ void BGSTypedFormValuePair_ForEachPair_lambda_86cde355(void* self, Arr* arr) {
 
 // @f4 0x140fc2d60
 namespace ns_HitData_MultLimbDamage {
-class BGSBodyPartData;
 
 struct BGSBodyPart
 {
@@ -2254,7 +2243,6 @@ extern LocalActor* TESObjectREFR_pPlayerRefr;
 extern float real_3f800000;
 extern float fCombatPlayerBodyPartDamageMult_uValue_str;
 
-class BGSAttackData;
 class SpellItem;
 class VATSCommand;
 class TESAmmo;

@@ -1425,15 +1425,9 @@ bool JobListManager_PlayerClothFilter(uint64_t apTransformSet)
 }   // namespace ns_JobListManager_PlayerClothFilter
 
 // @f4 0x140cbdfa0
-namespace ns_JobListManager_NonPlayerClothFilter {
 extern void* pPlayer_2;
 
 
-class TESObjectREFR
-{
-public:
-    static TESObjectREFR* FindReferenceFor3D(NiAVObject* apObject);
-};
 
 namespace BSClothUtils
 {
@@ -1471,7 +1465,6 @@ bool JobListManager::NonPlayerClothFilter(BSClothUtils::BSTransformSet* apTransf
     }
     return !result;
 }
-}   // namespace ns_JobListManager_NonPlayerClothFilter
 
 // @f4 0x140cbdff0
 namespace ns_JobListManager_BuildClothJobs {

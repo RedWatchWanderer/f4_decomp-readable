@@ -2557,16 +2557,6 @@ HandleHolder* HandleHolder::GameScript_MagicEffectApplyFilter_ctor()
 }   // namespace ns_GameScript_MagicEffectApplyFilter_ctor
 
 // @f4 0x1412ed870
-namespace ns_GameScript_MagicEffectApplyFilter_PassesFilter {
-// GameScript::`anonymous namespace'::MagicEffectApplyFilter::PassesFilter
-// src: PC_PDB_2019 0x1412ed870
-class TESForm
-{
-public:
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
-    char pad[0x1a];
-    unsigned char cFormType; // +0x1a
-};
 
 namespace BSScript { struct IObjectHandlePolicy { virtual ~IObjectHandlePolicy(); }; }
 
@@ -2617,7 +2607,6 @@ bool MagicEffectApplyFilter::PassesFilter(const TESObjectREFR& aCaster, const Ef
 }
 
 }}
-}   // namespace ns_GameScript_MagicEffectApplyFilter_PassesFilter
 
 // @f4 0x1412ed930
 namespace ns_GameScript_MagicEffectApplyFilter_Save {
@@ -10962,7 +10951,6 @@ typedef struct {
 } BSTScatterTableDefaultKVStorage;
 
 template <class T> struct BSTScatterTableDefaultHashPolicy {};
-template <class T> struct BSTScatterTableHeapAllocator {};
 
 template <class K, class V, class S>
 struct BSTScatterTableEntry {

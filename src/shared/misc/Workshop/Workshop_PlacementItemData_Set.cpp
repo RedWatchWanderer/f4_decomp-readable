@@ -18,15 +18,12 @@
 #include <stdlib.h>
 #include <new>
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/BGSKeyword.h"
+#include "types/Projectile.h"
+#include "shared/NiQuaternion.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 class TESBoundObject : public TESForm {};
-class BGSKeyword;
-class Projectile;
-class NiQuaternion {
-public:
-    float w, x, y, z;
-    void ToRotation(NiMatrix3 &rot) const;
-};
 namespace BSConnectPoint {
 class Parent : public BSIntrusiveRefCounted {
 public:
@@ -81,7 +78,6 @@ static inline bool CanStore(TESObjectREFR &ref) {
     return TESContainer_ContainerCanHoldForm(ref.data.pObjectReference) && nonProjectile;
 }
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 template<class T, class Alloc, unsigned N>
 class BSTObjectArena : private Alloc {
     struct Page { T values[N]; Page *next; };

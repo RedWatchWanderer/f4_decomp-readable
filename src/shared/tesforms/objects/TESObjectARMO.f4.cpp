@@ -11,20 +11,32 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 #include "shared/BSDataBufferHeapAllocator.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSMessageIcon.h"
+#include "types/TESDescription.h"
+#include "types/TESFullName.h"
+#include "types/TESTexture.h"
+#include "types/TESObjectARMA.h"
+#include "types/TESRace.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSImpactDataSet.h"
+#include "types/BGSMaterialType.h"
+#include "types/BGSInstanceNamingRules.h"
+#include "types/DestructibleObjectData.h"
+#include "types/BGSPickupPutdownSounds.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/TESIcon.h"
+#include "types/BGSInstanceNamingRulesForm.h"
 
 // @f4 0x140331c80
 namespace ns_TESObjectARMO_Load {
 class BGSAttachParentArray;
-class BGSDestructibleObjectForm;
-class BGSKeywordForm;
-class BGSMessageIcon;
 class BGSModelMaterialSwap;
-class TESDescription;
 class TESFile;
 class TESForm;
-class TESFullName;
 class TESModel;
-class TESTexture;
 extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {
@@ -154,21 +166,9 @@ public:
   char formData[0x18];
 };
 
-class TESObjectARMA;
-class TESRace;
 class EnchantmentItem;
-class BGSSoundDescriptorForm;
-class BGSEquipSlot;
-class BGSImpactDataSet;
-class BGSMaterialType;
-class BGSInstanceNamingRules;
 class TESBoundObject : public TESForm {
   char boundState[0x68 - 0x20];
-};
-class TESFullName {
-public:
-  void *methods;
-  void *strFullName;
 };
 class TESRaceForm {
 public:
@@ -181,18 +181,6 @@ public:
   EnchantmentItem *pFormEnchanting;
   unsigned short castingType, usEnchantmentAmount;
 };
-class DestructibleObjectData;
-class BGSDestructibleObjectForm {
-public:
-  void *methods;
-  DestructibleObjectData* pData;
-};
-class BGSPickupPutdownSounds {
-public:
-  void *methods;
-  BGSSoundDescriptorForm *pPickupSound;
-  BGSSoundDescriptorForm *pPutdownSound;
-};
 class TESModel {
 public:
   void *methods;
@@ -202,22 +190,10 @@ public:
     static_cast<Fn *>(methods)[8](this, path);
   }
 };
-class BGSMaterialSwap;
 class BGSModelMaterialSwap : public TESModel {
 public:
   BGSMaterialSwap* pSwapForm;
   float fColorRemappingIndex;
-};
-class TESTexture {
-public:
-  void *methods;
-  void *TextureName;
-};
-class TESIcon : public TESTexture {};
-class BGSMessageIcon {
-public:
-  void *methods;
-  TESIcon icon;
 };
 class TESBipedModelForm {
 public:
@@ -246,19 +222,6 @@ public:
   void *methods;
   BGSImpactDataSet *pImpactDataSet;
   BGSMaterialType *pMaterialType;
-};
-class BGSKeywordForm {
-public:
-  char state[32];
-};
-class TESDescription {
-public:
-  char state[24];
-};
-class BGSInstanceNamingRulesForm {
-public:
-  void *methods;
-  BGSInstanceNamingRules *pInstanceNamingRules;
 };
 class BGSAttachParentArray {
 public:

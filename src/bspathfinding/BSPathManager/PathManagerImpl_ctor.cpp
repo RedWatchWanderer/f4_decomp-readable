@@ -4,6 +4,7 @@
 #include "NiAVObject.h"
 #include "NiPointer.h"
 #include "shared/BSPathingRequest.h"
+#include "types/PathingTaskData.h"
 
 class PathManagerServer;
 extern "C" PathManagerServer* PathManagerServer_ctor(PathManagerServer* server);
@@ -86,7 +87,6 @@ private:
     uint32_t padding;
 };
 
-class PathingTaskData;
 
 struct PathTaskEntry {
     BSPathingRequest* request;

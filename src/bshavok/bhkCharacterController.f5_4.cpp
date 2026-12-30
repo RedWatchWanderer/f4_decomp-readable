@@ -8,6 +8,8 @@
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
 #include "stddef.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/bhkNPCollisionObject.h"
 
 // @f4 0x141d9ce30
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -284,7 +286,6 @@ class hknpAnyHitCollector : public hknpClosestHitCollector
 };
 
 // src: PC_PDB_2019 (hknpShape, 0x30 bytes)
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
   public:
@@ -663,7 +664,6 @@ bool GetMaterialIsStairs(unsigned int auiMaterial);
 }
 
 // src: PC_PDB_2019 (bhkCharacterController, 0x450 bytes; virtual slots by their offsets)
-class bhkNPCollisionObject;
 class bhkCharacterController
 {
   public:

@@ -10,6 +10,12 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "types/BSAnimNote.h"
+#include "types/BSAnimNoteListener.h"
+#include "NiObjectNET.h"
+#include "types/NiTimeController.h"
+#include "types/NiTextKeyExtraData.h"
+#include "types/NiStringPalette.h"
 
 // @f4 0x141c12a70
 namespace ns_NiControllerSequence_IsEqual {
@@ -214,21 +220,10 @@ float NiControllerSequence_GetKeyTimeAtDivFreq(uint64_t self)
 // @f4 0x141c14c80
 namespace ns_NiControllerSequence_Update {
 
-class BSAnimNote : public NiObject {
-public:
-    int eType;
-    float fTime;
-};
 
-class BSAnimNoteListener {
-public:
-    void Update(BSAnimNote* apNote);
-};
 
 class NiControllerSequence;
 
-class NiObjectNET;
-class NiTimeController;
 class NiControllerManager {
 public:
     void* unk00;
@@ -258,9 +253,6 @@ protected:
     void NotifySequenceActivate(NiControllerSequence* pkSequence);
 };
 
-class NiTextKeyExtraData;
-class NiAVObject;
-class NiStringPalette;
 class NiControllerSequence : public NiObject {
 public:
     enum AnimState { INACTIVE, ANIMATING, EASEIN, EASEOUT, TRANSSOURCE, TRANSDEST, MORPHSOURCE };

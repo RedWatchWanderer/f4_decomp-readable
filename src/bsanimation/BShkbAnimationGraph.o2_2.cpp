@@ -28,6 +28,7 @@
 #include "havok_base.h"
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEvent.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x141643b90
 namespace ns_BSTScatterTableBase_Rehash_ClipGeneratorSaveData {
@@ -94,14 +95,6 @@ void HashTable::BSTScatterTableBase_Rehash_ClipGeneratorSaveData()
 namespace ns_BSTScatterTableBase_Rehash_SavedDirectAtModifierData {
 // Grows a scrap-heap scatter table to twice its size and moves every used entry into the new block.
 
-// A per-thread bump allocator for short-lived blocks.  src: PC_PDB_2019
-class ScrapHeap {
-public:
-    // src: PC_PDB_2019 0x141b13f70
-    void* Allocate(size_t size, size_t alignment);
-    // src: PC_PDB_2019 0x141b14580
-    void Deallocate(void* block);
-};
 
 // src: PC_PDB_2019
 namespace BSCRC32 {

@@ -4,10 +4,11 @@
 #include <intrin.h>
 #include "shared/TESObjectWEAP.h"
 #include "shared/HandleManager.h"
+#include "types/BGSEquipSlot.h"
+#include "types/EquipSlotData.h"
+#include "AIProcess.h"
 
-class BGSEquipSlot;
 class CombatController;
-class EquipSlotData;
 
 template <class T>
 class NiPointer
@@ -118,11 +119,6 @@ class BGSObjectInstanceT : public BGSObjectInstance
 {
 };
 
-class AIProcess
-{
-public:
-    BGSObjectInstance GetEquippedItem(const BGSEquipSlot* apEquipSlot) const;
-};
 
 class CombatActor : public Actor
 {

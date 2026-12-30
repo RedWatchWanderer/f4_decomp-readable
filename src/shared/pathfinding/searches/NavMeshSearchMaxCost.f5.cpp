@@ -7,11 +7,11 @@
 #include "shared/NavmeshSearchEdgeLengthFilter.h"
 #include "shared/NavmeshSearchLedgeFilter.h"
 #include "shared/INavmeshSearchFilterSet.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BSNavmeshInfo.h"
 
 // @f4 0x14078c250
 namespace ns_NavMeshSearchMaxCost_BuildNodePath {
-struct BSFastNavmeshEdgeHandle;
-class BSNavmeshInfo;
 class BSPathingAvoidNodeArray;
 class BSTSmallArrayHeapAllocatorCore;
 class NiPoint3 {

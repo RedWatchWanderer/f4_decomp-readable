@@ -29,6 +29,13 @@
 #include "shared/BGSObjectInstanceT.h"
 #include "TESObjectREFR.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
+#include "WEAPON_STATE.h"
+#include "types/BGSEquipSlot.h"
+#include "types/CombatController.h"
+#include "types/TBO_InstanceData.h"
+#include "BSExtraData.h"
+#include "types/BSLight.h"
+#include "shared/RefObj.h"
 
 // @f4 0x14103e0a0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -249,7 +256,6 @@ public:
   char referenceState[0x58 - 0x30];
   ActorValueOwner avOwner;   // 58
 };
-enum WEAPON_STATE { kSheathed, kWantToDraw, kDrawing, kDrawn };
 class Actor : public TESObjectREFR {
 public:
   char actorState[0x130 - 0x60];
@@ -401,7 +407,6 @@ bool CombatInventory::CanEquip(unsigned auiSlot, CombatInventoryItem *apItem) {
 
 // @f4 0x14103ec10
 namespace ns_CombatInventory_IsItemValid {
-class BGSEquipSlot;
 
 class TBO_InstanceData {
 public:
@@ -479,7 +484,6 @@ inline uint32_t Find(const BSTArray<T, Allocator>& arArray, const T& arItem, uin
     return uiIndex;
 }
 
-class CombatController;
 class CombatInventory {
 public:
     bool IsItemValid(const CombatInventoryItem* apItem) const;
@@ -1209,7 +1213,6 @@ CombatInventoryItem* CombatInventory::FindCurrentMaximumRangeItem(CombatInventor
 
 // @f4 0x14103f760
 namespace ns_CombatInventory_CalculateItemScore {
-class CombatController;
 class MagicItem;
 class TESAmmo;
 class TESObjectLIGH;
@@ -1322,15 +1325,8 @@ float CombatInventory::CalculateItemScore(const BGSObjectInstance &arItem, TESFo
 // @f4 0x141041540
 namespace ns_CombatInventory_AddItem_CombatInventoryItem {
 class ActorValueInfo;
-class CombatController;
 
 
-class BGSEquipSlot : public TESForm {
-public:
-    BSTArray<BGSEquipSlot*, BSTArrayHeapAllocator> ParentSlotA;   // 0x20
-    unsigned int uiFlags;                                          // 0x38
-    ActorValueInfo* pConditionActorValue;                          // 0x40
-};
 
 class CombatInventoryItemSlot {
 public:
@@ -1476,7 +1472,6 @@ bool CombatInventory::AddItem(CombatInventoryItem* apItem, const BGSEquipSlot* a
 
 // @f4 0x141042230
 namespace ns_CombatInventory_AddTorch {
-class BGSEquipSlot;
 class CombatController;
 
 template <class T>
@@ -1881,7 +1876,6 @@ class SpellItem : public MagicItem {
 };
 
 class TBO_InstanceData;
-class BGSEquipSlot;
 
 // src: PC_PDB_2019 BGSEquipType
 class BGSEquipType {
@@ -2197,14 +2191,6 @@ public:
     Actor* pActor;                      // 0x08
 };
 
-// src: PC_PDB_2019 (TBO_InstanceData: reference counted, the count after the virtual table)
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    unsigned int uiRefCount;   // 0x08
-};
 
 // src: PC_PDB_2019 (BSTSmartPointer with the intrusive reference count)
 struct BSTSmartPointerIntrusiveRefCount;
@@ -2257,7 +2243,6 @@ public:
     bool CanUseWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, bool abCheckEquipped) const;
 };
 
-class BGSEquipSlot;
 
 // src: PC_PDB_2019 (BGSEquipType)
 class BGSEquipType
@@ -2843,11 +2828,6 @@ CombatInventoryItemMagic* CombatInventory::CreateMagicInventoryItem(CombatInvent
 namespace ns_CombatInventory_CalculateAvailableEquipSlots {
 class ActorValueInfo;
 class TBO_InstanceData;
-class BGSObjectInstance {
-public:
-    TESForm* pObject;
-    TBO_InstanceData* spInstanceData;
-};
 struct ArrayIteratorBase { ~ArrayIteratorBase() {} };
 template<class T> struct ArrayIterator : ArrayIteratorBase {
     T* current;
@@ -2862,7 +2842,6 @@ public:
     ArrayIterator<T> begin() const { T* first = 0; if (size) first = entries(); return ArrayIterator<T>(first); }
     ArrayIterator<T> end() const { return ArrayIterator<T>(!size ? 0 : entries() + size); }
 };
-class BSExtraData;
 class BaseExtraList {
     BSExtraData* pHead;
     void** ppTail;
@@ -3038,7 +3017,6 @@ void CombatInventory::CalculateAvailableEquipSlots() {
 namespace ns_CombatInventory_SetupDefaultEquipment {
 class CombatInventoryItem;
 class TESBoundObject;
-class TBO_InstanceData;
 
 class BGSObjectInstance {
 public:
@@ -3254,7 +3232,6 @@ int32_t FilterFunctor::CombatInventory_lambda_ed1b64a1_operator_call(InventoryEn
 
 // @f4 0x141046d40
 namespace ns_BSTArray_ConditionalRemove_lambda_149f5a7c {
-class BSLight;
 
 namespace BSContainer
 {
@@ -3528,10 +3505,6 @@ template void BSTArray<NiPointer<CombatInventoryItem>, BSTArrayHeapAllocator>::C
 
 // @f4 0x141047090
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSObjectInstance {
-struct RefObj {
-    virtual ~RefObj();
-    volatile long refCount;
-};
 
 
 struct ObjInst {

@@ -10,6 +10,10 @@
 #include "shared/NiColor.h"
 #include "NiPointer.h"
 #include "MemoryManager.h"
+#include "types/NiCamera.h"
+#include "types/NiUpdateData.h"
+#include "types/BSGeometry.h"
+#include "types/NiProperty.h"
 
 // @f4 0x1428343c0
 namespace ns_NVFlex_DebrisInstanceNode_CreateClone {
@@ -192,23 +196,7 @@ void RenderObject::NVFlex_DebrisInstanceNode_UpdateDownwardPass(RenderUpdate* up
 
 // @f4 0x1428348d0
 namespace ns_NVFlex_DebrisInstanceNode_UpdateSelectedDownwardPass {
-class NiCamera;
-class NiUpdateData {
-public:
-    float fTime;
-    uint32_t pad04;
-    NiCamera* pCamera;
-    uint32_t Flags;
-    uint32_t RenderObjects;
-    uint32_t FadeNodeDepth;
-    uint32_t pad1C;
-};
 
-class BSGeometry {
-public:
-    uint64_t unk00[33];
-    uint64_t m_uFlags;
-};
 
 class NiNode {
 public:
@@ -247,16 +235,6 @@ void DebrisInstanceNode::UpdateSelectedDownwardPass(NiUpdateData& data, uint32_t
 
 // @f4 0x142834920
 namespace ns_NVFlex_DebrisInstanceNode_UpdateRigidDownwardPass {
-class NiCamera;
-class NiUpdateData
-{
-public:
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 class BSNiNode
 {
@@ -414,11 +392,6 @@ struct NiColorA
 };
 
 
-class NiProperty
-{
-public:
-    char unknown_00[0x28];
-};
 
 // Alpha property flags word; bit 9 enables the alpha test.
 class NiAlphaProperty : public NiProperty
@@ -461,12 +434,6 @@ public:
     NiColor GetEmitColor() const { return *pEmitColor; }
 };
 
-class BSGeometry
-{
-public:
-    char unknown_00[0x130];
-    NiPointer<NiProperty> spProperties[2];   // +0x130 alpha, +0x138 shader
-};
 
 namespace NVFlex
 {

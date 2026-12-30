@@ -14,6 +14,9 @@
 #include <DirectXMath.h>
 #include "BSPointerHandle.h"
 #include "stddef.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
 
 // @f4 0x140dc85a0
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -144,14 +147,6 @@ public:
     bool ShouldUpdate(NiCamera* apCamera, float afDistanceRatio);
 };
 
-// Q14: the per-reference loaded data, only the cached water height is used here
-struct LOADED_REF_DATA
-{
-    uint64_t HandleList_pHead;
-    uint64_t m_spData3D_m_pObject;
-    uint64_t pCurrentWaterType;
-    float fRelevantWaterHeight;   // 0x18
-};
 
 class TESRace
 {
@@ -890,8 +885,6 @@ struct FindTriangleForLocationTraversableFilter : public FindTriangleForLocation
     float fMaxZ;
 };
 
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingLocation
 {
 public:

@@ -1,6 +1,7 @@
 #include "BSSpinLock.h"
 #include "shared/BSTValueEvent.h"
 #include "BSTEventSink.h"
+#include "types/CurrentRadsPercentOfLethal.h"
 
 inline void* operator new(size_t, void* a_where) { return a_where; }
 inline void operator delete(void*, void*) {}
@@ -37,7 +38,6 @@ public:
 };
 
 
-struct CurrentRadsPercentOfLethal : public BSTValueEvent<float> {};
 
 
 template <class T>

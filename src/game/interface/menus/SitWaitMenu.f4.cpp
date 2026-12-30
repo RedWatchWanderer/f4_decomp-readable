@@ -11,6 +11,10 @@
 #include "shared/NiColor.h"
 #include "BSTEventSink.h"
 #include "BSHandleRefObject.h"
+#include "types/UIMessage.h"
+#include "types/HUDModeType.h"
+#include "types/BGSKeyword.h"
+#include "types/UIMessageQueue.h"
 
 // @f4 0x1412afd00
 namespace ns_SitWaitMenu_ctor {
@@ -87,9 +91,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-class UIMessage;
 class IMenu;
-class HUDModeType;
 
 // Loads the menus' movies.  src: PC_PDB_2019 (class name)
 class BSScaleformManager {
@@ -164,7 +166,6 @@ namespace InterfaceStrings {
 }
 
 // A mode of the HUD.  src: PC_PDB_2019 (class name)
-class HUDModeType;
 namespace HUDMode {
     // src: PC_PDB_2019 (bound name)
     const HUDModeType& QSitWaitMode();
@@ -226,10 +227,8 @@ SitWaitMenu::SitWaitMenu(const UIMessage&)
 // @f4 0x1412b0130
 namespace ns_SitWaitMenu_OnEnterFurniture {
 class BGSDefaultObjectManager;
-class BGSKeyword;
 class PlayerCharacter;
 class TESFurniture;
-class UIMessageQueue;
 
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {

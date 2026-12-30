@@ -11,6 +11,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/DesiredMovementData.h"
 
 // @f4 0x1424f47c0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -74,13 +75,6 @@ struct __declspec(align(16)) CurrentMovementData
     NiPoint3A RotationSpeed;                     // 10
 };
 
-struct __declspec(align(16)) DesiredMovementData
-{
-    NiPoint3A Position;                          // 00
-    NiPoint3A Orientation;                       // 10
-    NiPoint3A MovementSpeed;                     // 20
-    NiPoint3A RotationSpeed;                     // 30
-};
 
 // src: PC_PDB_2019 (IdleSelectionMovementData)
 struct __declspec(align(16)) IdleSelectionMovementData

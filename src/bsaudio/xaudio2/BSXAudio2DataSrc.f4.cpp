@@ -11,6 +11,13 @@
 #include "BSScrapArray.h"
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
+#include "types/BSAudioDataSrcBase.h"
+#include "types/tWAVEFORMATEX.h"
+#include "types/_GUID.h"
+#include "types/WAVEFORMATEXTENSIBLE.h"
+#include "types/XMA2WAVEFORMATEX.h"
+#include "types/BSAudioInit.h"
+#include "types/BSAudioManager.h"
 
 // @f4 0x141af5810
 namespace ns_BSXAudio2DataSrc_ReleaseStreamPacket {
@@ -161,27 +168,6 @@ namespace BSExternalAudioIO
     };
 }
 
-// src: PDB 1.10.155 (base class, virtual slots 0 to 3, the flag and size helpers, member uiFlags, the size, 0x10)
-class BSAudioDataSrcBase : public BSIntrusiveRefCounted
-{
-public:
-    BSAudioDataSrcBase();
-
-    virtual ~BSAudioDataSrcBase();
-    virtual unsigned int GetStorageSize() const = 0;
-    virtual unsigned int GetDurationMS() const = 0;
-    virtual unsigned int GetDecayMS() const = 0;
-
-    void SetAsSample();
-    void SetAsStream();
-    void SetHasInteriorLoopData();
-    bool QIsSample() const;
-    bool QIsStream() const;
-    bool QIsReady() const;
-    bool QContainsInteriorLoopData() const;
-
-    unsigned int uiFlags;
-};
 
 template <class T0, int I1>
 class BSTSmallArray;
@@ -201,57 +187,9 @@ public:
     BSExternalAudioIO::ExternalLoad* pExtPayload;
 };
 
-// src: PDB 1.10.155 (members at their offsets, the size, 0x12)
-struct tWAVEFORMATEX
-{
-    unsigned short wFormatTag;
-    unsigned short nChannels;
-    unsigned long nSamplesPerSec;
-    unsigned long nAvgBytesPerSec;
-    unsigned short nBlockAlign;
-    unsigned short wBitsPerSample;
-    unsigned short cbSize;
-};
 
-// src: PDB 1.10.155 (members at their offsets, the size, 0x10)
-struct _GUID
-{
-    unsigned long Data1;
-    unsigned short Data2;
-    unsigned short Data3;
-    unsigned char Data4[8];
-};
 
-// src: PDB 1.10.155 (members at their offsets, the samples union, the size, 0x28)
-struct WAVEFORMATEXTENSIBLE
-{
-    tWAVEFORMATEX Format;
-    union
-    {
-        unsigned short wValidBitsPerSample;
-        unsigned short wSamplesPerBlock;
-        unsigned short wReserved;
-    } Samples;
-    unsigned long dwChannelMask;
-    _GUID SubFormat;
-};
 
-// src: PDB 1.10.155 (members at their offsets, the size, 0x34)
-struct XMA2WAVEFORMATEX
-{
-    tWAVEFORMATEX wfx;
-    unsigned short NumStreams;
-    unsigned long ChannelMask;
-    unsigned long SamplesEncoded;
-    unsigned long BytesPerBlock;
-    unsigned long PlayBegin;
-    unsigned long PlayLength;
-    unsigned long LoopBegin;
-    unsigned long LoopLength;
-    unsigned char LoopCount;
-    unsigned char EncoderVersion;
-    unsigned short BlockCount;
-};
 
 namespace RiffFile
 {
@@ -812,24 +750,7 @@ public:
     BSContainer::ForEachResult ForEach(F& arFunctor) const;   // out of line
 };
 
-// src: PC_PDB_2019 (structure BSAudioInit, 0x50 bytes); only the field used here is named, the rest kept as bytes
-struct BSAudioInit
-{
-    unsigned char AudioCallbacksToHWThread[0x40];   // 00 AudioCallbacks .. uiAudioHWThread
-    uint32_t uiStreamingThreshold;                  // 40
-    float fDefaultMasterVolume;                     // 44
-    bool bRunDisabled;                              // 48
-    bool bEnableAudioCache;                         // 49
-    bool bEnableAsyncLoads;                         // 4A
-};
 
-// src: PC_PDB_2019 (class BSAudioManager, 0x238 bytes); the members before InitSettings kept as bytes
-class BSAudioManager
-{
-public:
-    unsigned char MessageListsToHWThread[0x1b0];   // 000 iMessageListIndex .. uiAudioHWThread
-    BSAudioInit InitSettings;                      // 1B0
-};
 
 // src: PC_PDB_2019 BSAudioManager::QPlatformInstance (no map name)
 BSAudioManager* BSAudioManager_QInstance();

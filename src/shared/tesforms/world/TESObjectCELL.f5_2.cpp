@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "NiPointer.h"
+#include "types/EXTERIOR_DATA.h"
 
 // @f4 0x1403b7b30
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -218,10 +219,6 @@ public:
   }
 };
 
-struct EXTERIOR_DATA {
-  int iCellX;
-  int iCellY;
-};
 
 struct LOADED_CELL_DATA {
   char cellData[0x1c0];

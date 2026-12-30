@@ -41,6 +41,33 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "AIProcess.h"
 #include "NiPoint3A.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
+#include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSLocation.h"
+#include "types/BaseExtraList.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSSoundOutput.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BGSTransform.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/DestructibleObjectData.h"
+#include "types/BGSLocationRefType.h"
+#include "types/BGSPreviewTransform.h"
+#include "types/BGSSoundTagComponent.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSPropertySheet.h"
+#include "types/BGSForcedLocRefType.h"
+#include "types/BGSNativeTerminalForm.h"
+#include "types/DoorTeleportData.h"
+#include "types/TESFaction.h"
+#include "types/REFR_LOCK.h"
+#include "ENUM_FORM_ID.h"
+#include "types/TESObject.h"
 
 // @f4 0x14047bbd0
 namespace ns_TESObjectREFR_HasUsedMarker {
@@ -1009,13 +1036,6 @@ namespace ns_TESObjectREFR_GetTransmitterData {
 
 
 
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(unsigned char type) const;
-
-private:
-    char listData[0x18];
-};
 
 class ExtraDataList {
 public:
@@ -1128,8 +1148,6 @@ bool TESObjectREFR::GetTransmitterData(RADIO_DATA& data) const
 namespace ns_TESObjectREFR_GetCurrentReceiverData {
 class TESBoundObject;
 class TESWaterForm;
-class BGSSoundDescriptorForm;
-class BGSSoundOutput;
 namespace TESObjectACTIDefs {
 struct RadioReceiverData {
     BGSSoundOutput* pOutputOverride;
@@ -1175,11 +1193,9 @@ public:
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
-class LOADED_REF_DATA;
 class BGSInventoryList;
 class ExtraDataList;
 
@@ -1212,11 +1228,6 @@ class TESObject : public TESForm
 {
 };
 
-class BGSTransform;
-class BGSMaterialSwap;
-class DestructibleObjectData;
-class BGSKeyword;
-class BGSLocationRefType;
 class BGSTerminal;
 
 namespace BGSMod
@@ -1233,15 +1244,7 @@ namespace BGSMod
     }
 }
 
-class BGSPreviewTransform : public BaseFormComponent
-{
-public:
-    BGSTransform* pTransform;  // +08 guess
-};
 
-class BGSSoundTagComponent : public BaseFormComponent
-{
-};
 
 class TESBoundObject : public TESObject
 {
@@ -1284,44 +1287,12 @@ public:
     unsigned char ucNumAddons;        // +2A guess
 };
 
-class BGSModelMaterialSwap : public TESModel
-{
-public:
-    BGSMaterialSwap* pSwapForm;       // +30 guess
-    float fColorRemappingIndex;       // +38 guess
-};
-
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    DestructibleObjectData* pData;  // +08 guess
-};
 
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    BGSKeyword** pKeywords;      // +10 guess
-    unsigned int uiNumKeywords;  // +18 guess
-};
 
-class BGSPropertySheet : public BaseFormComponent
-{
-public:
-    void* pProperties;  // +08 guess
-};
 
-class BGSForcedLocRefType : public BaseFormComponent
-{
-public:
-    BGSLocationRefType* pForcedType;  // +08 guess
-};
 
-class BGSNativeTerminalForm : public BaseFormComponent
-{
-public:
-    BGSTerminal* pTerminal;  // +08 guess
-};
+
 
 class TESObjectACTI : public TESBoundAnimObject,
                       public TESFullName,
@@ -1349,13 +1320,6 @@ public:
     TESObjectACTIDefs::RadioReceiverData data; // inferred
 };
 
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(unsigned char type) const;
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pPresenceBits;
-};
 
 
 
@@ -1827,16 +1791,8 @@ public:
 
 
 
-class DoorTeleportData;
 class TESObjectREFR;
 
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    __declspec(noalias) void SetRank(int aiRank) throw();
-    DoorTeleportData* GetTeleport() const throw();
-};
 
 // A smart pointer looked up from a handle.  src: PC_PDB_2019 (BSPointerHandleSmartPointer)
 template <class Interface>
@@ -1902,20 +1858,12 @@ void TESObjectREFR::SetRank(int aiRank)
 namespace ns_TESObjectREFR_IsAnOwner {
 class TESBoundObject : public TESForm {};
 class TESNPC : public TESBoundObject {};
-class TESFaction : public TESForm {};
-class BGSKeyword;
 class Actor;
 class PlayerCharacter;
-class TBO_InstanceData;
 class ExtraOwnership : public BSExtraData {
 public:
   TESForm *owner;
   unsigned ownerRefID;
-};
-class BaseExtraList {
-public:
-  char listState[0x18];
-  BSExtraData *GetExtraData(unsigned char) const;
 };
 class ExtraDataList {
 public:
@@ -1956,7 +1904,6 @@ struct REFR_LOCK {
   TESBoundObject *key;
   unsigned char flags;
 };
-class LOADED_REF_DATA;
 class BGSInventoryList;
 class TESObjectREFR : public TESForm {
 public:
@@ -2148,7 +2095,6 @@ namespace ns_TESObjectREFR_RemoveLock {
 
 // TESObjectREFR::RemoveLock, from Shared/TESForms/World/TESObjectREFR_ExtraData.cpp
 
-struct REFR_LOCK;
 struct DoorTeleportData {
     char pad00[0x08];
     uint32_t uiHandle;   // +0x08
@@ -2168,8 +2114,6 @@ struct BSHandleRefObject {
     long m_uiRefCount;   // +0x08
 };
 
-struct ExtraDataList {
-};
 
 struct LocalTESObjectREFR {
     virtual void V00() throw();
@@ -2319,7 +2263,6 @@ class TESBoundObject;
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 // src: PC_PDB_2019 BGSInventoryListEvent
 struct BGSInventoryListEvent {
     struct Event;
@@ -2564,10 +2507,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-// src: PC_PDB_2019 (ENUM_FORM_ID)
-enum ENUM_FORM_ID
-{
-};
 
 // src: PC_PDB_2019 (TESForm, reduced)
 class TESForm
@@ -2810,7 +2749,6 @@ void TESObjectREFR::InitChildActivates(TESObjectREFR* activator)
 
 // @f4 0x140481b40
 namespace ns_TESObjectREFR_SetEnableStateParent {
-class TESObject;
 class TESObjectREFR;
 
 
@@ -2840,7 +2778,6 @@ public:
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 struct BGSInventoryListEvent_Event;
 struct ActorValueChangedEvent;
 
@@ -2850,7 +2787,6 @@ struct BSTSinkArray {
 };
 
 
-class TESObjectCELL;
 class TESObjectREFR;
 
 class ExtraDataList {
@@ -2860,7 +2796,6 @@ public:
     void RemoveEnableStateChild(BSPointerHandle<TESObjectREFR> ahChild);
 };
 
-class LOADED_REF_DATA;
 class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject,
                       public BSTEventSink<BSActiveGraphIfInactiveEvent>,
@@ -2951,7 +2886,6 @@ void TESObjectREFR::SetEnableStateParent(BSPointerHandle<TESObjectREFR> ahParent
 // @f4 0x140482090
 namespace ns_TESObjectREFR_UpdateEnableStateChildrenFlagsRecursive {
 class Actor;
-class ExtraDataList;
 class MemoryManager;
 class TESObjectREFR;
 
@@ -3191,7 +3125,6 @@ class BSFadeNode : public NiNode
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 
@@ -3358,7 +3291,6 @@ void TESObjectREFR::AttachToParentRef3D()
 
 // @f4 0x140482bb0
 namespace ns_TESObjectREFR_UpdateChildMarkerPositions {
-class ExtraDataList;
 class TESObjectREFR;
 
 template <int I, int J> class BSUntypedPointerHandle {
@@ -3525,8 +3457,6 @@ void TESObjectREFR::UpdateChildMarkerPositions() {
 // @f4 0x140482f90
 namespace ns_CalculateFirstFreeMarkerFunctor_operator_call {
 class Actor;
-class BGSKeyword;
-class TBO_InstanceData;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
@@ -4129,7 +4059,6 @@ void TESFurniture::ForEachEnabledMarkerIndex<lambda_d6da41d18ea15e21aaa3a3bc7ee7
 
 // @f4 0x140484d00
 namespace ns_TESFurniture_ForEachEnabledMarkerIndex_CalculateFirstFreeMarkerFunctor {
-class TESObjectCELL;
 class Actor;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -4149,8 +4078,6 @@ public:
 };
 
 
-class BGSKeyword;
-class TBO_InstanceData;
 
 // src: RTTI (IKeywordFormBase)
 // src: modding-community layout (HasKeyword in virtual slot 1)
@@ -4162,9 +4089,7 @@ public:
 };
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
-class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -4403,9 +4328,7 @@ public:
 
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
-class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -4450,15 +4373,8 @@ public:
     bool bPredestroyed;                     // 10b
 };
 
-// src: PC_PDB_2019 (AIProcess)
-class AIProcess
-{
-public:
-    bool IsInstantInteractionInProgress() const;   // src: PC_PDB_2019 0x140e38a80
-};
 
 // src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0, the members start at 2d0)
-class BGSLocation;
 class Actor : public TESObjectREFR
 {
 public:

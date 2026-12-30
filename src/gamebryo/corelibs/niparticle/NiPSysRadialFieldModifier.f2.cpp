@@ -7,9 +7,9 @@
 #include <DirectXMath.h>
 #include <math.h>
 #include <cmath>
+#include "types/NiParticleInfo.h"
 
 // @f4 0x141c77330
-namespace ns_NiPSysRadialFieldModifier_ctor_char {
 
 // Stand-in for NiPSysFieldModifier (src: RTTI); its constructor is NiPSysFieldModifier_ctor_char.
 class NiPSysFieldModifier_ctor_char_
@@ -39,7 +39,6 @@ NiPSysRadialFieldModifier::NiPSysRadialFieldModifier(const char* pcName, NiAVObj
     m_fRadialType = (m_fRadialType < 0.0f) ? 0.0f : m_fRadialType;
     m_fRadialType = (m_fRadialType > 1.0f) ? 1.0f : m_fRadialType;
 }
-}   // namespace ns_NiPSysRadialFieldModifier_ctor_char
 
 // @f4 0x141c778a0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -49,16 +48,6 @@ namespace ns_NiPSysRadialFieldModifier_UpdateNoAttenuationNoDirNoDist {
 #define NIPOINT4_SPECIAL_MEMBERS
 using namespace DirectX;
 
-class NiParticleInfo {
-public:
-    NiPoint3 m_kVelocity;
-    float m_fAge;
-    float m_fLifeSpan;
-    float m_fLastUpdate;
-    unsigned short m_usGeneration;
-    unsigned short m_usCode;
-    unsigned int unknown1C;
-};
 
 class NiPSysData {
 public:

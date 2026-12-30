@@ -19,6 +19,7 @@
 #include "BSFixedString.h"
 #include "shared/IFormFactory.h"
 #include "fields/BGSSoundOutput.h"
+#include "types/BGSAudioEffectChain.h"
 
 // @f4 0x1404bfb90
 namespace ns_BGSSoundOutput_ctor {
@@ -463,9 +464,6 @@ bool BGSSoundOutput::Load(TESFile* file)
 // @f4 0x1404c00b0
 namespace ns_BGSSoundOutput_InitItemImpl {
 
-class BGSAudioEffectChain : public TESForm
-{
-};
 
 struct FormLoadContext;
 
@@ -1123,7 +1121,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_BGSAudioEffectChain_DEFINED
 #define F4_FORM_REFERENCE_BGSAudioEffectChain_DEFINED
-class BGSAudioEffectChain : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);

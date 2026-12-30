@@ -10,6 +10,8 @@
 #include "shared/NiColor.h"
 #include "shared/NiColorA.h"
 #include "shared/BGSEquipIndex.h"
+#include "types/Hazard.h"
+#include "types/BGSHeadPart.h"
 // src: PC_PDB_2019 bsmain/bspointerhandle.h: the handle constructors and the handle smart pointer.
 template<class T> class BSPointerHandle<T, BSUntypedPointerHandle<21,5> > : public BSUntypedPointerHandle<21,5>
 {
@@ -34,8 +36,6 @@ public:
 	BSPointerHandleSmartPointer(typename Interface::Handle& arHandle) { Interface::GetSmartPointer(arHandle, *this); }
 	BSPointerHandleSmartPointer(const typename Interface::Handle& arHandle) { Interface::GetSmartPointer(arHandle, *this); }
 };
-// Partial reference base for handle lookup only.
-class Hazard : public TESObjectREFR {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > ObjectRefHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> > ActorHandle;
 typedef BSPointerHandle<Hazard, BSUntypedPointerHandle<21,5> > HazardHandle;
@@ -421,7 +421,6 @@ void AnimationObjects_Loaded(Obj, Obj, bool);  // Loaded@AnimationObjects
 Obj TESObjectREFR_GetExtraData(Obj, U8);  // GetExtraData@TESObjectREFR
 bool TESObjectREFR_IsCellAttached(Obj);
 void BreakableFXManager_RequestParticleFX(U32, Obj);  // RequestParticleFX@BreakableFXManager
-class BGSHeadPart;
 namespace BSFaceGenUtils { void ReplaceHeadPartOnActor(Actor*,BGSHeadPart*,BGSHeadPart*); }  // ReplaceHeadPartOnActor@BSFaceGenUtils
 void TESObjectREFR_RebuildBendableSpline(Obj, bool, Obj);  // RebuildBendableSpline@TESObjectREFR
 void Workshop_GetLoadedCounts(U32*, U32*);  // GetLoadedCounts@Workshop

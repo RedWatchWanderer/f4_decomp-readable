@@ -22,6 +22,9 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/BGSLoadFormData.h"
 #include "fields/TESGlobal.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSBaseAlias.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1405746c0
 namespace ns_BGSQuestInstanceText_lambda_3917b636_operator_call {
@@ -282,16 +285,6 @@ struct FormTypeScope
     uint32_t m_saved;
 };
 
-// src: PC_PDB_2019 (BGSLoadGameBuffer)
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    uint32_t LoadVariableSizedValue();
-    bool LoadFormID(uint32_t& formID);
-
-    uint8_t pad00[0x28];
-};
 
 
 // src: PC_PDB_2019 (BGSLoadFormBuffer)
@@ -509,20 +502,8 @@ bool BGSQuestInstanceText_UpdateValueForGlobal(Table* table, void* key)
 }   // namespace ns_BGSQuestInstanceText_UpdateValueForGlobal
 
 // @f4 0x140575330
-namespace ns_BGSQuestInstanceText_UpdateValueForAlias {
 class TESQuest;
 
-// src: PDB 1.10.155 (class BGSBaseAlias: vtable, members at their offsets)
-class BGSBaseAlias
-{
-public:
-    virtual ~BGSBaseAlias();
-
-    BSFixedString AliasName;      // 0x08
-    TESQuest* pOwningQuest;       // 0x10
-    uint32_t uiAliasID;           // 0x18
-    uint32_t uiFlags;             // 0x1C
-};
 
 // src: PDB 1.10.155 (class BGSQuestInstanceText: nested StringData, iterator stand-in, members)
 class BGSQuestInstanceText
@@ -577,7 +558,6 @@ void BGSQuestInstanceText::UpdateValueForAlias(BGSBaseAlias const* apAlias, TESQ
     else
         AddAlias(apAlias, apQuest);
 }
-}   // namespace ns_BGSQuestInstanceText_UpdateValueForAlias
 
 // @f4 0x1405753c0
 namespace ns_BGSQuestInstanceText_SetJournalText {
@@ -976,12 +956,6 @@ namespace ns_ReplaceTagsWithText_InstanceDataParserFunc {
 // src: PDB 1.10.155 (MemoryManager::Instance, BSStringT's template arguments, members and member functions,
 //      the parameter names)
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t aSize, size_t aAlignment);
-    void Deallocate(void* apMemory);
-};
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;

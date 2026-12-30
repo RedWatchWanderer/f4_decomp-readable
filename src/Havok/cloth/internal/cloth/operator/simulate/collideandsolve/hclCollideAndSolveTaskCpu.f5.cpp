@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hclCollidable.h"
 #include "shared/hclRegularContactHandler.h"
+#include "types/hclPointContactPlanesShape.h"
 
 // @f4 0x14202de80
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -1575,7 +1576,6 @@ template void _collectParticles<hclPlaneShape>(
 namespace ns_collectParticles_hclPointContactPlanesShape {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclPlaneShapeReflection
 
-class hclPointContactPlanesShape;
 
 struct hclSimClothData
 {

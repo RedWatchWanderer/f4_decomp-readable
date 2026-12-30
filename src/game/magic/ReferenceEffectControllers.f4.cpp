@@ -15,6 +15,12 @@
 #include "NiAVObject.h"
 #include "NiPointer.h"
 #include "shared/ActorHandle.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/TESEffectShader.h"
+#include "AIProcess.h"
+#include "types/BGSSaveGameBuffer.h"
+#include "types/ActiveEffect.h"
 
 // @f4 0x140c7d2b0
 namespace ns_OwnedController_SaveGame {
@@ -185,17 +191,8 @@ protected:
     unsigned int iBufferPosition;
 };
 
-// src: PDB 1.10.155 (base)
-class BGSSaveFormBuffer : public BGSSaveGameBuffer
-{
-};
 
-class BGSLoadGameBuffer;
 
-// src: PDB 1.10.155 (base)
-class TESEffectShader : public TESForm
-{
-};
 
 // src: PDB 1.10.155 (base)
 class BGSArtObject : public TESForm
@@ -245,11 +242,6 @@ class NiNode;
 
 namespace BGSBodyPartDefs { enum LIMB_ENUM { LIMB_NONE = -1 }; }
 
-class AIProcess
-{
-public:
-    NiNode* GetDamageNode(BGSBodyPartDefs::LIMB_ENUM aeLimb) const;
-};
 
 class DismemberedLimb
 {
@@ -370,11 +362,6 @@ void OwnedController::UpdateAttachRootOverride()
 
 // @f4 0x140c7dc40
 namespace ns_ActiveEffectReferenceEffectController_SaveGame {
-// The save-game writer.  src: f4decomp_symbols.json (BGSSaveGameBuffer::SaveFormID)
-class BGSSaveGameBuffer {
-public:
-    void SaveFormID(const TESForm* apForm, unsigned int auiFlags);
-};
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
@@ -483,7 +470,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-class ActiveEffect;
 
 // Drives a reference effect for an active effect.  src: PC_PDB_2019 ActiveEffectReferenceEffectController
 class ActiveEffectReferenceEffectController : public ReferenceEffectController {

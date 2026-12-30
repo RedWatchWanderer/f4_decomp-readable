@@ -4,9 +4,10 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "TESObjectREFR.h"
+#include "TESForm.h"
+#include "types/ScrapHeap.h"
 
-class TESObjectREFR;
-class TESForm;
 class BGSProjectile;
 typedef BSScript::IVirtualMachine VirtualMachine;
 typedef BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> RegisteredObject;
@@ -98,10 +99,6 @@ struct CallableMethods {
 };
 extern CallableMethods std_Func_impl_vftable_lambda_c09462a9;
 
-class ScrapHeap {
-public:
-  void *Allocate(size_t aSize, size_t aAlignment);
-};
 template <class T> class BSTThreadScrapSTLAllocator {
 public:
   BSTThreadScrapSTLAllocator() {}

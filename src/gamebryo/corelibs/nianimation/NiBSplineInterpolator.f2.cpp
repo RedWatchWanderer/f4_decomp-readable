@@ -1,5 +1,6 @@
 // Functions of gamebryo/corelibs/nianimation/NiBSplineInterpolator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/NiBSplineData.h"
 
 // @f4 0x141c55b80
 namespace ns_NiBSplineInterpolator_IsEqual {
@@ -45,8 +46,6 @@ public:
     char pad[0x18 - 8];
 };
 
-class NiBSplineData : public NiObject {
-};
 
 class NiBSplineInterpolator : public NiInterpolator {
 public:

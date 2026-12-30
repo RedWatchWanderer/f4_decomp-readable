@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <intrin.h>
 #include <stdint.h>
+#include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141de57b0
 // Same code as 0x1414d8440 (matched). Original name unknown.
@@ -34,11 +35,6 @@ void cleanupLoadedObjecthkbModifierList(Object* apArg1)
 
 // @f4 0x141de57e0
 namespace ns_getVtablehkbModifierList {
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_flag;
-};
 
 struct hkbModifierList
 {

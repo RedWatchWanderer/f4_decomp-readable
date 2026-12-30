@@ -15,6 +15,8 @@
 #include "hknpCollisionTypes.h"
 #include "shared/hknpMaterialIdDiscriminant.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/hknpCharacterProxyListener.h"
+#include "types/hkStepInfo.h"
 
 // @f4 0x141dc2a90
 namespace ns_bhkCharProxyController_dtor {
@@ -1176,14 +1178,6 @@ public:
     hknpWorld* pWorld;   // 0x60
 };
 
-// src: Havok SDK (hknpCharacterProxyListener: the proxy's callback interface, 0x10 bytes)
-class hknpCharacterProxyListener
-{
-public:
-    virtual ~hknpCharacterProxyListener();
-
-    unsigned __int64 uiMemSizeAndRefCount;
-};
 
 // src: PC_PDB_2019 (bhkCharacterProxy: the game's holder of the Havok character proxy)
 class bhkCharacterProxy
@@ -1511,14 +1505,6 @@ namespace ns_bhkCharacterProxy_Integrate {
 class bhkWorld;
 class hknpAllHitsCollector;
 
-class hkStepInfo
-{
-public:
-    hkPadSpu<float> m_startTime;       // 00
-    hkPadSpu<float> m_endTime;         // 04
-    hkPadSpu<float> m_deltaTime;       // 08
-    hkPadSpu<float> m_invDeltaTime;    // 0C
-};
 
 
 class hknpThreadSafetyCheck

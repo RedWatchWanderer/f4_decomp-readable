@@ -1,12 +1,8 @@
 #include "f4_common.h"
 #include "shared/IMemoryStore.h"
+#include "types/BSCriticalSection.h"
 extern void* imp_EnterCriticalSection;
 extern void* imp_LeaveCriticalSection;
-class BSCriticalSection
-{
-public:
-    char cs[0x28];
-};
 class BSAutoLockCS
 {
 public:

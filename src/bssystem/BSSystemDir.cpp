@@ -42,7 +42,6 @@ void BSSystemDir_dtor(void)
 }
 
 // @f4 0x141b56a50
-namespace ns_BSSystemDir_MakePartialDirPath {
 // Minimal stand-in declarations for types not yet in the shared headers; only the
 // members this function uses. BSSystemFile::ErrorCode values used here: 0 = no error,
 // 3 = the directory already exists (Win32 ERROR_ALREADY_EXISTS, as mapped by
@@ -107,7 +106,6 @@ bool BSSystemDir::MakePartialDirPath(char const* apPath, unsigned __int64 aStart
     }
     return bResult;
 }
-}   // namespace ns_BSSystemDir_MakePartialDirPath
 
 // @f4 0x141b56b30
 void BSSystemDir_MakePartialDirPath(void*, int);

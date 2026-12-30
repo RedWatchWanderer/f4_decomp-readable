@@ -13,6 +13,11 @@
 #include <type_traits>
 #include "shared/BGSEquipIndex.h"
 #include "shared/HandleManager.h"
+#include "types/NiCollisionObject.h"
+#include "types/TESObjectCELL.h"
+#include "types/PlayerCamera.h"
+#include "types/BSAnimationGraphManager.h"
+#include "types/BaseExtraList.h"
 
 // src: PC_PDB_2019 0x140e60860
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
@@ -85,7 +90,6 @@ struct GameState
 extern GameState* pSaveLoadGame;
 
 // src: reasoned partial scene graph layouts
-class NiCollisionObject;
 class NiAVObject : public NiRefObject
 {
 public:
@@ -104,18 +108,7 @@ public:
     unsigned short faceFlags;
 };
 
-// src: PC_PDB_2019 0x140e60860
-class TESObjectCELL
-{
-public:
-    void AttachReference3D(TESObjectREFR*, bool, bool);
-};
 
-class PlayerCamera
-{
-public:
-    void Init3rdPersonCamera3D(NiAVObject&);
-};
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 namespace ActiveTriggers { void IgnoreActiveTriggerDeletion(TESObjectREFR*); }
@@ -159,12 +152,6 @@ struct BipedRef
     }
 };
 
-// src: PC_PDB_2019 0x140e60860
-class BSAnimationGraphManager : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~BSAnimationGraphManager();
-};
 
 template<> class BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>
 {
@@ -198,14 +185,6 @@ public:
 };
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefHandles;
 
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char) const;
-    BSExtraData* head;
-    BSExtraData** tail;
-    void* presence;
-};
 
 class ExtraRefractionProperty : public BSExtraData
 {

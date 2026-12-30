@@ -1,9 +1,9 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "hknpSolverInfo.h"
 #include "shared/hkBlockStreamBase.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
 
 
-struct hknpBodyIdBaseDiscriminant;
 struct hknpSolverIdDiscriminant;
 struct hknpMotionPropertiesIdBaseDiscriminant;
 struct hknpMaterialIdBaseDiscriminant;

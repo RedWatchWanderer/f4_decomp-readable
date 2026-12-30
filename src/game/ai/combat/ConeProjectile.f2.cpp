@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x140fa7c00
-namespace ns_ConeProjectile_ProcessImpacts {
 // ConeProjectile::ProcessImpacts  // src: PDB 1.10.155
 
 struct Projectile
@@ -53,4 +52,3 @@ bool ConeProjectile::ProcessImpacts()
     }
     return Projectile::ProcessImpacts();
 }
-}   // namespace ns_ConeProjectile_ProcessImpacts

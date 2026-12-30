@@ -8,13 +8,7 @@
 
 // @f4 0x141ab84f0
 namespace ns_hkxEnum_getNameOfValue {
-class hkContainerHeapAllocator;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
 struct hkResult
 {
@@ -25,13 +19,6 @@ struct hkResult
     hkResultEnum m_enum;
 };
 
-class hkReferencedObject
-{
-public:
-    int m_referenceCount; // 0x00
-    int m_unknown04;      // 0x04
-    void* m_unknown08;    // 0x08
-};
 
 class hkStringPtr
 {
@@ -81,7 +68,6 @@ hkResult hkxEnum::getNameOfValue(int val, const char** name) const
 }   // namespace ns_hkxEnum_getNameOfValue
 
 // @f4 0x141ab8560
-namespace ns_hkxEnum_getValueOfName {
 
 
 namespace hkString
@@ -120,4 +106,3 @@ hkResult hkxEnum::getValueOfName(const char* name, int* val) const
     }
     return HK_FAILURE;
 }
-}   // namespace ns_hkxEnum_getValueOfName

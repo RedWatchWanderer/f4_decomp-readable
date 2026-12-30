@@ -23,6 +23,9 @@
 #include "BSFixedString.h"
 #include "shared/BGSObjectInstance.h"
 #include "TESObjectREFR.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/CombatUtilities.h"
 
 // @f4 0x141054cc0
 namespace ns_CombatMagicCaster_CheckCost {
@@ -116,7 +119,6 @@ public:
 };
 
 class ActorValueInfo;
-class BGSEquipSlot;
 class MagicItem;
 
 namespace MagicSystem
@@ -546,7 +548,6 @@ public:
 class MagicItem;
 class EffectItem;
 class CombatInventoryItemResource;
-class BGSSaveFormBuffer;
 
 class CombatInventoryItem
 {
@@ -1946,13 +1947,6 @@ public:
 
 class CombatInventoryItemMagic;
 
-// src: PC_PDB_2019 (CombatUtilities)
-class CombatUtilities
-{
-public:
-    // src: PC_PDB_2019 0x1410b6b10
-    static float CalculateDistanceSquared(const TESObjectREFR* apRef, const NiPoint3& arPoint);
-};
 
 // src: PC_PDB_2019 (BSContainer::ForEachResult, the answer of a for-each callback)
 // src: modding-community layout (the two values)

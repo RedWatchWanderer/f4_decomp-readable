@@ -13,6 +13,7 @@
 #include "hknpCollisionTypes.h"
 #include "shared/hknpConstraintIdDiscriminant.h"
 #include "shared/hknpBodyIdDiscriminant.h"
+#include "types/hknpBodyIdPair.h"
 
 // @f4 0x141754ff0
 namespace ns_hknpDeactivationManager_dtor {
@@ -61,13 +62,6 @@ struct hkPodArray {
 };
 
 
-template <class KEY, class VAL, class OPS>
-class hkMapBase {
-public:
-    ~hkMapBase();
-    void clearAndDeallocate(hkMemoryAllocator& alloc);
-    uint8_t m_storage[0x10];
-};
 
 template <class KEY, class VAL, class OPS, class ALLOC>
 class hkMap : public hkMapBase<KEY, VAL, OPS> {
@@ -422,7 +416,6 @@ bool isCollisionEnabled(int, int);
 } // namespace hknpBSBroadPhaseConfigUtil
 class hknpWorld;
 class hknpSimulationContext;
-struct hknpBodyIdPair;
 struct hkTaskGraph {
   struct TaskIdDiscriminant;
 };
@@ -499,9 +492,6 @@ public:
     const hknpMotion &motion = m_motionManager.m_motions[id.value()];
     return motion;
   }
-};
-struct hknpBodyIdPair {
-  hknpBodyId m_bodyA, m_bodyB;
 };
 class hknpCollisionCacheRange {
   void *m_startBlock;

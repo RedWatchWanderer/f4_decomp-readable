@@ -7,6 +7,7 @@
 #include <new.h>
 #include "hkPlanarPrelude.h"
 #include "shared/hknpShapeKeyPath.h"
+#include "types/hkRefCountedProperties.h"
 
 extern "C" const __m128i hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint64;
 extern "C" const __m128i hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint;
@@ -62,7 +63,6 @@ struct hknpCollisionDispatchType
     };
 };
 
-class hkRefCountedProperties;
 
 // src: PDB 1.10.155 (hknpShape, its flags enumeration, init and the convex flag)
 class hknpShape : public hkReferencedObject

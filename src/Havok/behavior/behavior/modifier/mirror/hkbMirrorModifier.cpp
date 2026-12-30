@@ -175,7 +175,6 @@ void hkbMirrorModifier_modifyPartitionInfo(uint64_t self,int64_t *context,uint64
 }
 
 // @f4 0x141eef540
-namespace ns_hkbMirrorModifier_ctor_hkFinishLoadedObjectFlag {
 class hkbNode {
 public:
   virtual ~hkbNode();
@@ -200,7 +199,6 @@ hkbMirrorModifier::hkbMirrorModifier(hkFinishLoadedObjectFlag f)
 {
   if (f.m_finishing) m_flagByte = 0x51;
 }
-}   // namespace ns_hkbMirrorModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141eef580
 namespace ns_hkbMirrorModifier_operator_new {

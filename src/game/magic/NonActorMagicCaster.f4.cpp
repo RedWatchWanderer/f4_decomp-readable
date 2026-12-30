@@ -25,6 +25,7 @@
 #include "shared/HandleManager.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "BSHandleRefObject.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // @f4 0x140c77730
 namespace ns_NonActorMagicCaster_Manager_Add {
@@ -380,7 +381,6 @@ class TESBoundObject;
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 // src: PC_PDB_2019 BGSInventoryListEvent
 struct BGSInventoryListEvent {
     struct Event;

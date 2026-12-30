@@ -11,6 +11,9 @@
 #include "SEX.h"
 #include "shared/BGSOpenCloseForm.h"
 #include "shared/BSAutoLockWriteLockPolicy.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSKeywordForm.h"
 
 // Names and layouts: src: PDB 1.10.155 unless noted.
 
@@ -33,10 +36,8 @@ extern "C" __declspec(thread) MEM_CONTEXT etMemContextS;
 extern "C" __declspec(thread) unsigned int ModelLoader_uiTextureLoadLevel;
 
 class TES;
-class BGSKeyword;
 class BGSTextureSet;
 class BGSMaterialSwap;
-class BGSDestructibleObjectForm;
 class TESRace;
 struct QueueData;
 class QueuedReference;
@@ -210,19 +211,8 @@ public:
 };
 
 class DestructibleObjectData;
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    DestructibleObjectData* pData;
-};
 
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    BGSKeyword** pKeywordsA;
-    unsigned int uiNumKeywords;
-};
 
 class TESFurniture : public TESBoundObject, public TESFullName, public BGSModelMaterialSwap, public BGSDestructibleObjectForm, public BGSOpenCloseForm, public BGSKeywordForm
 {

@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkpConstraintMotor.h"
+#include "types/hkpAngLimitConstraintAtom.h"
+#include "types/hkpConstraintQueryOut.h"
 
 // @f4 0x1417bf7b0
 namespace ns_hkpConstraintDataUtils_convertToPowered {
@@ -14,7 +17,6 @@ void hkError_messageWarning(int id, const char* description, const char* file, i
 
 struct hkpConstraintRuntime;
 
-class hkpConstraintMotor;
 
 class hkpConstraintData
 {
@@ -106,11 +108,6 @@ struct hkpConeLimitConstraintAtom {
   hkUint8 m_isEnabled, m_twistAxisInA, m_refAxisInB, m_angleMeasurementMode, m_memOffsetToAngleOffset;
   float m_minAngle, m_maxAngle, m_angularLimitsTauFactor;
   hkUint8 m_padding[12];
-};
-struct hkpAngLimitConstraintAtom {
-  hkUint16 m_type;
-  hkUint8 m_isEnabled, m_limitAxis;
-  float m_minAngle, m_maxAngle, m_angularLimitsTauFactor;
 };
 struct hkp2dAngConstraintAtom {
   hkUint16 m_type;
@@ -209,7 +206,6 @@ extern const char str_Data_hkpConstraintDataUtils_cpp[];
 class hkpSolverResults;
 class hkpConstraintRuntime;
 class hkpConstraintQueryIn;
-class hkpConstraintQueryOut;
 
 // src: PDB 1.10.155 (struct, nested enums, member)
 struct hkpConstraintAtom
@@ -496,7 +492,6 @@ hkResult hkpConstraintDataUtils::getConstraintPivots(const hkpConstraintData* da
 
 // @f4 0x1417bfd10
 namespace ns_hkpConstraintDataUtils_getConstraintMotors {
-class hkpConstraintMotor;
 
 class hkpConstraintData : public hkReferencedObject {
 public:

@@ -10,6 +10,7 @@
 #include "shared/IProcedureTreeExecState.h"
 #include "shared/BGSPackageDataList.h"
 #include "shared/BGSTypedItem.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x14000f4c0
 namespace ns_BGSProcedureHeadtrack_Process {
@@ -17,7 +18,6 @@ namespace ns_BGSProcedureHeadtrack_Process {
 
 class AIProcess;
 class Actor;
-class HandleManager;
 class TESObjectREFR;
 class TESQuest;
 

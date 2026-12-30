@@ -6,6 +6,7 @@
 #include <new>
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
+#include "types/RoomRefData.h"
 
 // @f4 0x140091220
 namespace ns_ExtraDataList_SetOcclusionPlaneLinkedRefData {
@@ -393,7 +394,6 @@ enum EXTRA_DATA_TYPE {
     kExtraData_RoomRefData = 0x77
 };
 
-class RoomRefData;
 
 // src: PC_PDB_2019 (class name)
 class BSExtraData {

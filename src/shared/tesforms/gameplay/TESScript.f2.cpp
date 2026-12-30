@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include "TESForm.h"
+#include "types/SCRIPT_LOCAL.h"
+#include "types/SCRIPT_EFFECT_DATA.h"
 
 // @f4 0x1404e10e0
 namespace ns_ScriptLocals_SaveGame {
@@ -52,13 +54,6 @@ public:
     TESForm* pForm;         // 28
 };
 
-// src: PC_PDB_2019 (SCRIPT_LOCAL)
-struct SCRIPT_LOCAL
-{
-    uint32_t uiID;      // 00
-    float fValue;       // 04
-    bool bIsInteger;    // 08
-};
 
 // src: PC_PDB_2019 (SCRIPT_REFERENCED_OBJECT)
 struct SCRIPT_REFERENCED_OBJECT
@@ -74,14 +69,6 @@ struct ACTION_OBJECT
     uint32_t uiFlags;   // 08
 };
 
-// src: PC_PDB_2019 (SCRIPT_EFFECT_DATA)
-struct SCRIPT_EFFECT_DATA
-{
-    bool bEffectStart;      // 00
-    bool bEffectFinish;     // 01
-    uint8_t pad02[2];
-    float fSecondsElapsed;  // 04
-};
 
 class Script
 {

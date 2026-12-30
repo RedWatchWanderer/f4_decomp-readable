@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140f25a20
 namespace ns_ArrayPartitionRecursive_IMovementAvoidanceManager {
@@ -23,7 +24,6 @@ template<class First, class Second> struct SecondObjectSortingFunctor {
     }
 };
 }
-class ScrapHeap;
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:

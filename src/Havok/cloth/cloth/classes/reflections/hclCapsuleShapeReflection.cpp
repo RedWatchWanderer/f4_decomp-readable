@@ -437,7 +437,6 @@ void hclCapsuleShape::getClosestPoint(const hkVector4f& P, const hkSimdFloat32& 
 // @f4 0x141df8d10
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hclCapsuleShape_getClosestPointVirtual {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 #undef hkSse_floatThree
@@ -477,7 +476,6 @@ void hclCapsuleShape::getClosestPointVirtual(const hkVector4f& localPos, const h
     normal = outward;
     signedDistance = distance - radius;
 }
-}   // namespace ns_hclCapsuleShape_getClosestPointVirtual
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 

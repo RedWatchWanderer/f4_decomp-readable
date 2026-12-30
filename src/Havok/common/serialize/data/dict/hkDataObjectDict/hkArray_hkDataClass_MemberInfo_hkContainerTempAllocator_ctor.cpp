@@ -1,8 +1,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkDataClassImpl.h"
 
 // Element of the data class member table; its constructor clears all four pointer-sized slots.
-class hkDataClassImpl;
 struct hkDataClass_MemberInfo
 {
     void* name;

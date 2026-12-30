@@ -3,6 +3,8 @@
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
 #include "havok_base.h"
+#include "types/hknpMaterialIdBaseDiscriminant.h"
+#include "types/hknpSurfaceVelocity.h"
 
 // @f4 0x1414b17d0
 namespace ns_hknpMaterialLibrary_findEntryByName {
@@ -12,17 +14,7 @@ typedef int32_t hkInt32;
 typedef uint32_t hkUint32;
 typedef uint64_t hkUint64;
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    mutable hkUint32 m_memSizeAndRefCount;
-};
 
 namespace hkString
 {
@@ -58,12 +50,10 @@ public:
 };
 
 
-struct hknpMaterialIdBaseDiscriminant;
 
 
 
 
-class hknpSurfaceVelocity;
 
 class hknpMaterial
 {

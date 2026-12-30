@@ -6,6 +6,8 @@
 #include "hkPlanarPrelude.h"
 #include "hknpSolverInfo.h"
 #include "hknpCollisionTypes.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hkBlockStreamCommandWriter.h"
 
 // offsets of the members that are gathered for four motions at once
 enum MotionPropertiesOffset
@@ -63,7 +65,6 @@ class hknpCsAbstractJacGrid;
 class hknpSimulationContext;
 class hknpSolverData;
 struct hknpIdxRange;
-class hkBlockStreamAllocator;
 class hknpSolverStepInfo
 {
 public:
@@ -168,13 +169,6 @@ struct hknpCellIndexModifiedCommand : public hknpInternalCommand
 		: hknpInternalCommand(bodyId, 0, 0x10), m_oldCellIndex(oldCellIndex), m_newCellIndex(newCellIndex) {}
 	unsigned char m_oldCellIndex;
 	unsigned char m_newCellIndex;
-};
-// src: PDB 1.10.155 (primary vtable slot 4, the method used)
-class hkBlockStreamCommandWriter : public hkReferencedObject
-{
-public:
-	virtual void exec(const hkCommand&);
-	virtual void print(const hkCommand&, hkOstream&) const;
 };
 // src: PDB 1.10.155 (base, members at their offsets, the size)
 class hknpSpaceSplitter : public hkBaseObject

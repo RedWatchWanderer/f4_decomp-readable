@@ -3,6 +3,7 @@
 #include "havok_base.h"
 #include <intrin.h>
 #include "shared/hkStringMapOperations.h"
+#include "types/hkClass.h"
 
 // @f4 0x141505530
 namespace ns_hkCreateBuiltInTypeRegistry {
@@ -87,7 +88,6 @@ public:
     int m_hashMod;
 };
 
-class hkClass;
 
 // Vtable address to hkClass lookup.
 class hkVtableClassRegistry : public hkReferencedObject {

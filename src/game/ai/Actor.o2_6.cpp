@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "shared/FACTION_RANK.h"
 #include "BSTArray_inst.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x140d85d90
 namespace ns_Actor_ComputeOffsetForFollowers {
@@ -58,7 +59,6 @@ namespace ns_Actor_GetFactionMinorCrime {
 // addr: 0x140da2b30
 // src: public symbol Actor::GetFactionMinorCrime, PC_PDB_2019 0x140da2b30
 
-struct ExtraDataList;
 
 // A faction record; the minor-crime reaction is at +0xf4.
 struct TESFaction {
@@ -156,7 +156,6 @@ namespace ns_Actor_GetFactionMajorCrime {
 // addr: 0x140da2c40
 // src: public symbol Actor::GetFactionMajorCrime, PC_PDB_2019 0x140da2c40
 
-struct ExtraDataList;
 
 // A faction record; the major-crime value is at +0xf0.
 struct TESFaction {

@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSPathingLocation.h"
+#include "IMovementInterface.h"
 
 // @f4 0x140f24590
 namespace ns_CharacterCollisionHandler_HandleCharacterCollision {
@@ -114,12 +115,6 @@ public:
 // IMovementMessageInterface::TypeString (src: PDB 1.10.155); a .data global with no name in the shared map
 extern const BSFixedString IMovementMessageInterface_TypeString;
 
-// src: PDB 1.10.155 (the destructor)
-class IMovementInterface
-{
-public:
-    virtual ~IMovementInterface();
-};
 
 // src: PDB 1.10.155 (base, the destructor, virtual slots 1 to 4 (the GetInterface overload group
 // in descending slot order) and the member template GetInterface)

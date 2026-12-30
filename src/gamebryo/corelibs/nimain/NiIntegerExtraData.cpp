@@ -9,6 +9,8 @@
 #include <xmmintrin.h>
 #include "NiExtraData.h"
 #include "MemoryManager.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141bb5460
 namespace ns_NiIntegerExtraData_CreateClone {
@@ -32,7 +34,6 @@ struct ScopedMemoryContext_141bb5460
     uint32_t saved;
 };
 
-class NiCloningProcess;
 
 // base class NiExtraData (ctor at 0x141b965e0)
 class NiExtraData_ctor_
@@ -449,7 +450,6 @@ void* NiIntegerExtraData::NiIntegerExtraData_scalar_deleting_dtor(unsigned int f
 
 // @f4 0x141bb57c0
 namespace ns_NiIntegerExtraData_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiIntegerExtraData_ms_RTTI;
 
 class NiIntegerExtraData {

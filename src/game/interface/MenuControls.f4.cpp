@@ -14,6 +14,14 @@
 #include "shared/BSInputEventUser.h"
 #include "shared/BlockPipboyOpeningEvent.h"
 #include "NiPointer.h"
+#include "types/BSInputEventReceiver.h"
+#include "types/GFxConvertHandler.h"
+#include "types/CameraZoomHandler.h"
+#include "types/PipboyHandler.h"
+#include "types/BSInputEnableLayer.h"
+#include "types/ExtraDataList.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "BSFixedString.h"
 
 // @f4 0x1412a7b90
 namespace ns_MenuControls_dtor {
@@ -94,14 +102,6 @@ class MenuControls;
 
 extern MenuControls* BSTSingletonSDMBase_pinstanceS_MenuControls;   // MenuControls::pinstanceS
 
-// src: PC_PDB_2019 (BSInputEventReceiver, reduced)
-class BSInputEventReceiver
-{
-public:
-    virtual void PerformInputProcessing(const void* apQueueHead);
-
-    uint32_t uiCurrInputTimeCount;   // 08
-};
 
 // src: PC_PDB_2019 (BSTSingletonSDM<T, BSTSingletonSDMOpStaticBuffer>: forgets the instance when destroyed)
 struct MenuControlsSingleton
@@ -112,14 +112,11 @@ struct MenuControlsSingleton
 };
 
 // src: PC_PDB_2019 (MenuControls)
-class GFxConvertHandler;
 class DisconnectHandler;
 class ClickHandler;
 class QuickSaveLoadHandler;
 class MenuOpenHandler;
 class ScreenshotHandler;
-class CameraZoomHandler;
-class PipboyHandler;
 class MenuControls : public BSInputEventReceiver, public MenuControlsSingleton
 {
 public:
@@ -398,7 +395,6 @@ public:
     virtual ~ScreenshotHandler();
     uint16_t screenshotQueued;
 };
-class BSInputEnableLayer;
 class CameraZoomHandler : public BSInputEventUser {
 public:
     CameraZoomHandler() : fZoomDelta(0.0f), pCamera(0) {}
@@ -424,11 +420,6 @@ public:
     BSTValueEventSink<BlockPipboyOpeningEvent> blockSink;
 };
 
-class BSInputEventReceiver {
-public:
-    virtual ~BSInputEventReceiver();
-    uint64_t unk08;
-};
 
 class MenuControls : public BSInputEventReceiver {
 public:
@@ -570,12 +561,6 @@ extern unsigned int S20_MenuControls;  // blockPipboy's guard bit
 extern BSFixedString blockPipboy;  // blockPipboy (src: PDB 1.10.155)
 void atexit_lambda_d145360e_operator_blockPipboy();                // blockPipboy's destructor, run at exit
 
-// src: PC_PDB_2019 0x140099c90; src: PDB 1.10.155 (ExtraDataList::GetPowerArmorState)
-class ExtraDataList
-{
-public:
-    char GetPowerArmorState() const;
-};
 
 // src: PDB 1.10.155 (policy tag template parameter and BSTSmartPointer)
 template <class T>
@@ -625,7 +610,6 @@ public:
 };
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent
 {
     struct Event;
@@ -897,7 +881,6 @@ namespace Scaleform {
     }
 }
 
-class BSFixedString;
 
 class BSGFxEventBuffer {
 public:

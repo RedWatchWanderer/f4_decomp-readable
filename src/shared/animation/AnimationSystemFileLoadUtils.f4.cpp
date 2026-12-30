@@ -7,6 +7,7 @@
 #include "shared/FixedLengthMemoryManagementPol.h"
 #include "NiAVObject.h"
 #include "NiPointer.h"
+#include "types/NiNode.h"
 
 // @f4 0x1407fecd0
 namespace ns_AnimationSystemUtils_QueueAnimationsForProject_AnimationSystemFileLoadUtils {
@@ -165,7 +166,6 @@ public:
         return handles;
     }
 };
-class NiNode : public NiAVObject {};
 namespace TESModelDB {
 struct Resource {
     char NameID[12];

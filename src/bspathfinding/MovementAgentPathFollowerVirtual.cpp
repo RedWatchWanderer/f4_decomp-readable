@@ -16,6 +16,8 @@
 #include "BSReadWriteLock.h"
 #include "IMovementInterface.h"
 #include "BSFixedString.h"
+#include "types/IPipelineStageInterface.h"
+#include "shared/IMovementControllerRegisterInterface.h"
 
 // @f4 0x1425426b0
 namespace ns_MovementAgentPathFollowerVirtual_ctor {
@@ -459,10 +461,6 @@ struct MovementAgent : BSIntrusiveRefCounted
     IMovementState* pMovementState;
 };
 
-struct IPipelineStageInterface
-{
-    virtual ~IPipelineStageInterface();
-};
 
 
 struct IMovementPathManagerAgent : IPipelineStageInterface
@@ -478,7 +476,6 @@ struct IMovementPathManagerAgent : IPipelineStageInterface
 
 
 
-class IMovementControllerRegisterInterface;
 struct MovementAgentPathFollowerVirtual : MovementAgent, IMovementPlannerAgent, IMovementPathManagerAgent, IMovementQueryPathFollowing, IMovementSetPathFollowing
 {
     BSReadWriteLock Lock;
@@ -1275,7 +1272,6 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 }   // namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementAgentPathFollowerVirtual
 
 // @f4 0x142543a10
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementAgentPathFollowerVirtual {
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -1305,7 +1301,6 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementAgentPathFollowerVirtual_M
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementAgentPathFollowerVirtual
 
 // @f4 0x142543a60
 extern int MemoryManager_Instance_uiinitFence;

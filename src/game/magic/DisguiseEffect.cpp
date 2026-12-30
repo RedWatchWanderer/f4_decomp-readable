@@ -828,7 +828,6 @@ bool DisguiseEffect_lambda_2b534564_helper_func_cdecl(ManagedObject* const& obje
 }   // namespace ns_DisguiseEffect_lambda_2b534564_helper_func_cdecl
 
 // @f4 0x140c5bdc0
-namespace ns_DisguiseEffect_ctor {
 // The constructor of DisguiseEffect: builds the base part, sets its own vtable and clears the 32-bit value at +0x98.
 // src: RTTI (the vtable it stores)
 
@@ -873,7 +872,6 @@ public:
 DisguiseEffect::DisguiseEffect() : value(0)
 {
 }
-}   // namespace ns_DisguiseEffect_ctor
 
 // @f4 0x140c5be60
 namespace ns_DisguiseEffect_DetectionChecker_scalar_deleting_dtor {

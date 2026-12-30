@@ -4,22 +4,12 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "types/NiPlane.h"
+#include "types/BSOcclusionShape.h"
 
 // @f4 0x141cbeff0
-namespace ns_BSOcclusionShape_TestLineSegment {
 
-class NiPlane
-{
-public:
-    NiPoint3 m_kNormal;
-    float m_fConstant;
-};
 
-class BSOcclusionShape
-{
-public:
-    static bool TestLineSegment(NiPoint3& akPoint0, NiPoint3& akPoint1, NiPlane const& akPlane0, NiPlane const& akPlane1, NiPlane const& akPlane2);
-};
 
 // Intersects the segment with plane 0 and tests that the hit point is not behind plane 1 or plane 2.
 // src: PC_PDB_2019 0x141cbeff0
@@ -40,7 +30,6 @@ bool BSOcclusionShape::TestLineSegment(NiPoint3& akPoint0, NiPoint3& akPoint1, N
         return false;
     return true;
 }
-}   // namespace ns_BSOcclusionShape_TestLineSegment
 
 // @f4 0x141cbf140
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

@@ -3,31 +3,16 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
+#include "types/NiPSysModifier.h"
+#include "types/BSParentVelocityModifier.h"
 
 // @f4 0x141cfc030
-namespace ns_BSParentVelocityModifier_IsEqual {
 // src: PC_PDB_2019 0x141cfc030
 // Parent-velocity particle modifier equality: the base modifier comparison
 // must pass, then the damping values must be equal.
 
 
-class NiPSysModifier : public NiObject
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);
-    char pad10[0x20];            // 0x10 .. 0x30
-};
 
-class BSParentVelocityModifier : public NiPSysModifier
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);
-    float fLastTimeDelta;        // 0x30
-    float fTimeLast;             // 0x34
-    float fDamping;              // 0x38
-    NiPoint3 pntLast;            // 0x3c
-    NiPoint3 velLast;            // 0x48
-};
 
 bool BSParentVelocityModifier::IsEqual(NiObject* pkObject)
 {
@@ -36,7 +21,6 @@ bool BSParentVelocityModifier::IsEqual(NiObject* pkObject)
         bResult = static_cast<BSParentVelocityModifier*>(pkObject)->fDamping == fDamping;
     return bResult;
 }
-}   // namespace ns_BSParentVelocityModifier_IsEqual
 
 // @f4 0x141cfc210
 namespace ns_BSParentVelocityModifier_Update {

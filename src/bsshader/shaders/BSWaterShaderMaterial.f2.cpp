@@ -1,18 +1,10 @@
 // Functions of bsshader/shaders/BSWaterShaderMaterial in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <math.h>
+#include "types/BSShaderMaterial.h"
 
 // @f4 0x14288a650
 namespace ns_BSWaterShaderMaterial_DoIsCopy {
-class BSShaderMaterial {
-public:
-    virtual ~BSShaderMaterial();
-    unsigned int referenceCount;
-    float texCoordOffset[2][2];
-    float texCoordScale[2][2];
-    unsigned int hashKey;
-    unsigned int uniqueCode;
-};
 
 struct WaterParameterVector {
     float x, y, z, w;

@@ -6,11 +6,16 @@
 #include "BSTSingletonImplicit.h"
 #include "shared/IPathBuilder.h"
 #include "shared/IPathBuilderTracker.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingNode.h"
+#include "types/BSNavmeshTriHandle.h"
+#include "types/BSNavmeshEdgeHandle.h"
+#include "types/BSNavmeshEdgeLocation.h"
+#include "types/BSPathingRequest.h"
 
 // @f4 0x142524870
 namespace ns_BSPathBuilder_BuildPathFromNavMeshSearchGoal {
 enum RAYCASTPATH_RESULT { Pending, Success, Failure };
-class BSNavmeshInfo;
 
 struct FindTriangleForLocationFilter {
   virtual ~FindTriangleForLocationFilter() {}
@@ -52,7 +57,6 @@ public:
   MovementMessage* spActionAtNode;
   bool IsVirtualTeleportDoorNode() const;
 };
-class BSPathingNode;
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
 public:
@@ -82,28 +86,7 @@ public:
   float fGoalRadius;
   bool bIncompletePath;
 };
-struct BSNavmeshTriHandle {
-  const BSNavmeshInfo *pNavMeshInfo;
-  unsigned short usTriangle;
-};
-struct BSNavmeshEdgeHandle : BSNavmeshTriHandle {
-  int iEdgeIndex;
-};
-struct BSNavmeshEdgeLocation : BSNavmeshEdgeHandle {
-  NiPoint3 Location;
-};
 class NullPathBuilderTracker : public IPathBuilderTracker {};
-class BSPathingRequest {
-public:
-  char requestParameters[192];
-  struct {
-    float fRadius, fHeight, fFloatHeight;
-    void *spLockData;
-    unsigned uiData;
-    unsigned char ucTraversalFlags;
-  } ActorAttributes;
-  IPathBuilderTracker &GetPathBuilderTracker() const;
-};
 extern const char str_Could_not_find_a_valid_goal_triangle_for[], str_Goal_location_is_not_on_the_navmesh[];
 extern const float real_42800000, real_7f7fffff;
 // Each diagnostic calls a distinct tracker entry with the tracker first.

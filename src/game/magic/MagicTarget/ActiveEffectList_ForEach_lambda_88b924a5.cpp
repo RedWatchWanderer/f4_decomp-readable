@@ -1,7 +1,8 @@
 #include "BSTArray.h"
+#include "types/ActiveEffect.h"
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
 class MagicItem;
-class ActiveEffect {public:unsigned char omittedMembers[72];MagicItem* pSpell;};struct BSTSmartPointerIntrusiveRefCount;
+struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class P=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {T* pPtr;public:T* get()const{return pPtr;}};
 template<class T>class BSTArrayConstIterator {
  const T* item;

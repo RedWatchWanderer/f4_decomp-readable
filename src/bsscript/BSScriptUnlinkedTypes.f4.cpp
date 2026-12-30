@@ -14,6 +14,9 @@
 #include <new>
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "BSTArray_inst.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "shared/BSTScatterTableScrapAllocator.h"
 
 // @f4 0x14278abd0
 namespace ns_BSScript_UnlinkedTypes_InstructionStream_dtor {
@@ -38,11 +41,6 @@ public:
     ~BSFixedString();
 };
 
-class ScrapHeap
-{
-public:
-    void Deallocate(void* memory);
-};
 
 
 namespace BSScript
@@ -187,14 +185,6 @@ namespace BSContainer
     };
 }
 
-// src: PDB 1.10.155 (class ScrapHeap and its members)
-class ScrapHeap
-{
-public:
-    void Deallocate(void* apMem);   // src: PC_PDB_2019 0x141b14580
-
-    uint8_t unknown000[0x90];
-};
 
 // src: PDB 1.10.155 (class BSBitReader and its members, the constructor and Peek)
 class BSBitReader
@@ -270,13 +260,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (struct BSTObjectArenaScrapAlloc, its base and Allocate)
-struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAlloc() : BSTObjectArenaScrapAllocBase() {}
-
-    void* Allocate(unsigned int auiSize) const;   // src: PC_PDB_2019 0x141b138a0
-};
 
 // src: PDB 1.10.155 (class template BSTObjectArena: Page and Iterator with their members, the constructor, the
 // destructor, Reserve, Add, begin and End, PageEnd and the arena members)
@@ -1858,10 +1841,6 @@ inline const BSFixedString& BSShaderDataEmptyPath()
     return empty;
 }
 
-class ScrapHeap {
-public:
-    void Deallocate(void* apMemory);
-};
 
 class AutoMemContext {
 public:
@@ -2110,7 +2089,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aiCRC, unsigned int auiData, unsigned int aInitialValue);
 }
 
-class ScrapHeap;
 
 // src: PDB 1.10.155 (struct template BSTScatterTableDefaultHashPolicy: Hash)
 template <class TLookup>
@@ -2153,12 +2131,6 @@ struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
     BSTScatterTableEntry* pNext;
 };
 
-// src: PDB 1.10.155 (class template BSTScatterTableScrapAllocator: pThreadScrapHeap)
-template <class TEntry>
-struct BSTScatterTableScrapAllocator
-{
-    ScrapHeap* pThreadScrapHeap;
-};
 
 // src: PDB 1.10.155 (struct template BSTScatterTableTraits; the typedef names are ours)
 template <class TLookup, class TStored, template <class, class> class TStorage, class THashPolicy, class TAllocator, unsigned int CHUNK>

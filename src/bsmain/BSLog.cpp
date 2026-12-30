@@ -14,6 +14,7 @@
 #include "Setting.h"
 #include "shared/PoolState.h"
 #include "MemoryManager.h"
+#include "types/BSLog.h"
 
 // @f4 0x141cf37d0
 namespace ns_localtime_s {
@@ -563,13 +564,6 @@ inline void LockInline(BSSpinLock& lock) {
     }
 }
 
-class BSLog {
-public:
-    char logState[0x18];                                            // 0x0
-    BSSpinLock kBufferLock;                                         // 0x18
-    char* pBuffer;                                                  // 0x20
-    const unsigned uiBufferSizeC;                                   // 0x28 (const in the PDB, as in submitted/0x141cf3d20)
-};
 
 // BSLog::FlushBufferToFile is private in the PDB (decorated ...AEAA...), so it is bound by address here.
 extern bool BSLog_FlushBufferToFile(BSLog* self, unsigned auiBytes, bool abFlushFile);

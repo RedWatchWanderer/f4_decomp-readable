@@ -11,6 +11,11 @@
 #include "shared/HashEntry.h"
 #include "NiObject.h"
 #include "NiPointer.h"
+#include "types/NiStream.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiInterpController.h"
+#include "types/NiInterpolator.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c647e0
 namespace ns_NiPSysModifierCtlr_CopyMembers {
@@ -473,7 +478,6 @@ public:
         return 0;
     }
 };
-class NiStream;
 class NiSingleInterpController
 {
     unsigned char beforeTarget[48];
@@ -601,7 +605,6 @@ struct NiRTTI
     }
 };
 
-class NiExtraDataContainer;
 struct NiObjectNET : NiObject
 {
     BSFixedString m_kName;          // 0x10
@@ -616,11 +619,7 @@ struct NiTimeController : NiObject
     NiTimeController* m_spNext;                 // 0x40
 };
 
-struct NiInterpController : NiTimeController
-{
-};
 
-class NiInterpolator;
 struct NiSingleInterpController : NiInterpController
 {
     NiInterpolator* m_spInterpolator;         // 0x48
@@ -758,7 +757,6 @@ void* NiPSysModifierCtlr_scalar_deleting_dtor(Object* apArg1, int apArg2)
 
 // @f4 0x141c64de0
 namespace ns_NiPSysModifierCtlr_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysModifierCtlr_ms_RTTI;
 
 class NiPSysModifierCtlr {

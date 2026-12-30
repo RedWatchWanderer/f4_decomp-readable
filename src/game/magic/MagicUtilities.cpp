@@ -23,6 +23,8 @@
 #include "Actor.h"
 #include "TESForm.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/EffectItem.h"
 
 // @f4 0x140c735b0
 namespace ns_MagicUtilities_lambda_3917b636_operator_call {
@@ -372,7 +374,6 @@ bool MagicUtilities::UsesResourceWhileCasting(const MagicItem* apSpell, MagicSys
 
 // @f4 0x140c73930
 namespace ns_MagicUtilities_IsValidTelekinesisRef {
-struct bhkNPCollisionObject;
 
 struct hknpBodyId {
     uint32_t value;
@@ -861,7 +862,6 @@ extern "C" void* MagicUtilities_GetSpellResistance(void* self)
 // @f4 0x140c73c90
 namespace ns_MagicItemDataCollector_ctor {
 class MagicItem:public TESForm {};
-class EffectItem;
 extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 extern "C" void BSTArrayBase_ctor(BSTArrayBase*);
 class ArrayAllocatorConstructor:public BSTArrayHeapAllocator {public:ArrayAllocatorConstructor(){BSTArrayHeapAllocator_ctor(this);}};

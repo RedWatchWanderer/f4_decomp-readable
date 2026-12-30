@@ -14,13 +14,13 @@
 #include "IKeywordFormBase.h"
 #include "TESForm.h"
 #include "shared/HandleManager.h"
+#include "types/BSAnimationGraphEvent.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
 }
 class BGSInventoryList;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 class ExtraDataList;
 struct LOADED_REF_DATA;
 class TESObjectCELL;

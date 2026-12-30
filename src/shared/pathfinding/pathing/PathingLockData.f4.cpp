@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
+#include "types/ActorLockData.h"
 
 // @f4 0x140779f40
 namespace ns_PathingLockData_CanTraverse_bool {
@@ -307,16 +308,6 @@ public:
     uint64_t unk08;             // 08
 };
 
-// src: PC_PDB_2019 (ActorLockData, the member of PathingLockData at 18; 0x28 bytes, not read here)
-class ActorLockData
-{
-public:
-    uint64_t pActorBase;             // 00
-    uint64_t pKey1;             // 08
-    uint64_t pKey2;             // 10
-    uint64_t pOtherKeysA;             // 18
-    uint64_t unk20;             // 20
-};
 
 // src: PC_PDB_2019 (PathingLockData; 0x48 bytes)
 class PathingLockData : public BSPathingLockData

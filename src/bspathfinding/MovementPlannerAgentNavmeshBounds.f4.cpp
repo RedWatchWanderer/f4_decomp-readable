@@ -10,6 +10,11 @@
 #include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "types/BSPathingCell.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSNavmesh.h"
+#include "types/MovementPathManagerUpdateData.h"
+#include "shared/IMovementPlannerAgent.h"
 
 // @f4 0x142549480
 namespace ns_MovementPlannerAgentNavmeshBounds_PathManagerUpdate {
@@ -36,9 +41,6 @@ public:
     }
 };
 
-class BSPathingCell;
-class BSNavmeshInfo;
-class BSNavmesh;
 
 // src: PC_PDB_2019 0x142488da0, with reasoned names for the location data
 class BSPathingLocation {
@@ -62,13 +64,6 @@ struct BSWriteLockPolicy {
     static void Unlock(T& lock) { lock.UnlockWrite(); }
 };
 
-// src: PC_PDB_2019, MovementPathManagerUpdateData layout
-struct MovementPathManagerUpdateData {
-    enum UPDATE_TYPE : int;
-
-    float fTimeDelta;
-    UPDATE_TYPE eUpdateType;
-};
 
 // src: PC_PDB_2019, MovementPathManagerAgentReturnData layout
 struct MovementPathManagerAgentReturnData {
@@ -127,9 +122,6 @@ protected:
     const IMovementState* pMovementState;
 };
 
-struct IMovementPlannerAgent {
-    virtual ~IMovementPlannerAgent();
-};
 
 struct IMovementPathManagerAgent {
     virtual ~IMovementPathManagerAgent();

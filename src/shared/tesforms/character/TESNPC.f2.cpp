@@ -20,6 +20,8 @@
 #include "TESForm.h"
 #include "BSTSingletonImplicit.h"
 #include "shared/Shape.h"
+#include "types/NPC_DATA.h"
+#include "types/TESRace.h"
 
 // @f4 0x1405b4500
 extern unsigned char BSTScatterTableKernel_deadbeef_uint_float[];
@@ -961,15 +963,6 @@ public:
     unsigned char unknown0e0[0x398];
 };
 
-// src: PDB 1.10.155 (struct, members at their offsets, the size, 0x8)
-struct NPC_DATA
-{
-    short sAutoCalcHealth;
-    short sAutoCalcActionPoints;
-    unsigned short usFarDistance;
-    unsigned char cGearedUpWeapons;
-    unsigned char unknown007;
-};
 
 // src: PDB 1.10.155 (class, the member at its offset, the size, 0x308; untouched ranges are gaps)
 class TESNPC
@@ -1059,7 +1052,6 @@ void NPCAutoCalc::DistributePoints(TESNPC* apActor, int aiLevel, AVWeightPairLis
 // @f4 0x1405c1fa0
 namespace ns_TESNPC_lambda_7372973e_operator_call {
 class TESNPC;
-class TESRace;
 namespace BGSCharacterMorph {
 struct Preset;
 }
@@ -1068,10 +1060,6 @@ class TESNPC {
 public:
     float GetMorphSliderValue(unsigned int) const;
     char const * GetMorphNameForSlider(unsigned int, float) const;
-};
-class TESRace {
-public:
-    BGSCharacterMorph::Preset * GetMorphPreset(unsigned int) const;
 };
 
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;

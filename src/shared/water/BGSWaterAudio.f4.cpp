@@ -8,6 +8,9 @@
 #include "shared/BSISoundCategory.h"
 #include "shared/BSTIteratorBase.h"
 #include "BSTSingletonImplicit.h"
+#include "BSSoundHandle.h"
+#include "types/NiNode.h"
+#include "types/BGSReverbParameters.h"
 
 // @f4 0x1407d3210
 namespace ns_BGSWaterAudio_dtor {
@@ -24,17 +27,6 @@ struct MemoryContextScope
     ~MemoryContextScope() { etMemContextS = previous; }
 };
 
-// A handle to a playing sound.  src: PC_PDB_2019 (BSSoundHandle)
-class BSSoundHandle
-{
-public:
-    bool Release(bool immediate);
-
-    uint32_t soundID;
-    bool assumeSuccess;
-    uint8_t state;
-    uint16_t unk06;
-};
 
 // Visits the entries of the water sound table as it is emptied.
 struct Unknown_Visitor
@@ -112,13 +104,6 @@ BGSWaterAudio::~BGSWaterAudio()
 
 // @f4 0x1407d3c70
 namespace ns_BGSWaterAudio_UnRegisterWaterAudioEmitter {
-class NiNode;
-class BSSoundHandle {
-public:
-  bool Release(bool);
-  unsigned iSoundID;
-  unsigned char bAssumeSuccess, eState;
-};
 extern bool BSSoundHandle_Stop(BSSoundHandle *);
 
 extern void BSTArrayBase_dtor(BSTArrayBase *);
@@ -314,17 +299,6 @@ public:
     virtual ~BSISoundDescriptor();
 };
 
-class BSSoundHandle
-{
-public:
-    bool IsValid() const;                             // IsValid
-    bool Play();
-    bool FadeOutAndRelease(unsigned short ausMilliseconds);
-
-    unsigned int uiID;
-    bool bAssumeSuccess;
-    unsigned int eState;
-};
 
 class BSAudioManager
 {
@@ -345,7 +319,6 @@ public:
 struct Holder;
 void send_holder(Holder* apHolder, bool abFade, unsigned short ausMilliseconds);   // BSSoundCategoryHandle::Unmute (folded)
 
-class BGSReverbParameters;
 
 namespace TESAudio
 {

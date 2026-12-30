@@ -17,6 +17,8 @@
 #include "shared/BSIntToType.h"
 #include "BSTEventSink.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(unsigned __int64 aSize)
@@ -494,13 +496,8 @@ public:
 // src: PC_PDB_2019 0x1400431d0
 int BSsprintf(char* apBuffer, size_t auiBufferSize, const char* apFormat, ...);
 
-class ScrapHeap;
 
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
-{
-    void* Allocate(unsigned int auiSize) const;
-};
 
 // Q14: object arena layout and inline paths; destructor is at 0x1416f8520
 template <class T, class TAllocator, unsigned int N>

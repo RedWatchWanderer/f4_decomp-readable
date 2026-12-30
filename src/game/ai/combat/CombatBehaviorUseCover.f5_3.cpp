@@ -15,6 +15,11 @@
 #include "shared/HandleManager.h"
 #include "shared/BGSSaveGameBuffer.h"
 #include "shared/CombatBehaviorStack.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatCoverEdge.h"
+#include "types/CombatCoverEdgeSegment.h"
+#include "types/CombatState.h"
+#include "types/CombatBehaviorTreeNode.h"
 
 // @f4 0x1411bc0d0
 namespace ns_CombatBehaviorContextCover_RequestSuppressiveFire {
@@ -146,7 +151,6 @@ public:
     T Flags;
 };
 
-class BGSLoadGameBuffer;
 
 // src: PC_PDB_2019 CombatObject  (game/ai/combat/combatobject.h)
 class CombatObject : public NiRefObject
@@ -159,8 +163,6 @@ public:
     virtual void Queue();
 };
 
-class CombatCoverEdge;
-class CombatCoverEdgeSegment;
 
 // src: PC_PDB_2019 CombatCoverLocation  (game/ai/combat/combatcoverutilities.h)
 class CombatCoverLocation : public CombatObject
@@ -180,12 +182,6 @@ public:
     unsigned char ucMaxHeight;           // +0x0b9
 };
 
-// src: PC_PDB_2019 CombatState  (game/ai/combat/combatstate.h)
-class CombatState
-{
-public:
-    const NiPoint3& GetTargetLocation() const;     // 0x14108d7a0
-};
 
 // src: PC_PDB_2019 CombatController  (game/ai/combat/combatcontroller.h)
 class CombatBehaviorController;
@@ -287,7 +283,6 @@ public:
     unsigned int uiSize;
 };
 
-class CombatBehaviorTreeNode;
 
 // src: PC_PDB_2019 CombatBehaviorThread  (game/ai/combat/combatbehaviorthread.h)
 class CombatBehaviorThread

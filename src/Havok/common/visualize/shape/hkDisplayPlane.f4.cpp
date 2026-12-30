@@ -1,9 +1,9 @@
 // Functions of Havok/common/visualize/shape/hkDisplayPlane in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkGeometryUtils.h"
 
 // @f4 0x141aaa830
-namespace ns_hkDisplayPlane_getWireframeGeometry {
 struct hkGeometry : public hkReferencedObject {
     struct Triangle {
         int m_a;
@@ -16,10 +16,6 @@ struct hkGeometry : public hkReferencedObject {
     hkGeometry() {}
 };
 
-class hkGeometryUtils {
-public:
-    static void createPlaneGeometry(const hkVector4f& normal, const hkVector4f& center, const hkVector4f& perpToNormal, const hkVector4f& extent, hkGeometry& geomOut);
-};
 
 class hkDisplayPlane : public hkReferencedObject {
 public:
@@ -49,4 +45,3 @@ void hkDisplayPlane::getWireframeGeometry(hkArrayBase<hkVector4f>& lines, hkMemo
     lines[10] = geom.m_vertices[1];
     lines[11] = geom.m_vertices[3];
 }
-}   // namespace ns_hkDisplayPlane_getWireframeGeometry

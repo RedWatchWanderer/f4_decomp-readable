@@ -36,6 +36,15 @@
 #include "shared/EffectSetting.h"
 #include "BSTSingletonImplicit.h"
 #include "BSTArray_inst.h"
+#include "types/BGSEquipSlot.h"
+#include "types/EffectItem.h"
+#include "types/CombatBlackboard.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatGroup.h"
+#include "types/CombatBehaviorController.h"
+#include "types/TESCombatStyle.h"
+#include "types/CombatDelegateBase.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x141053b90
 namespace ns_CombatMagicItemData_GatherData {
@@ -283,7 +292,6 @@ public:
 };
 
 class MagicItem;
-class BGSEquipSlot;
 
 namespace MagicSystem
 {
@@ -302,7 +310,6 @@ MagicSystem::CastingSource Actor_GetMagicCastingSource_BGSEquipSlot(Actor* apAct
 
 // src: PC_PDB_2019 (CombatInventoryItemMagic, 88 bytes: pEffect 0x38, fDuration 0x40, fMagnitude 0x44, fCost 0x48; the base
 // CombatInventoryItem's equip slot at 0x28 and its slot 22 giving the spell are assumed)
-class EffectItem;
 class CombatInventoryItemMagic
 {
 public:
@@ -824,7 +831,6 @@ namespace ns_CombatMagicCaster_FindAreaEffectTargets {
 class TESObjectCELL;
 
 
-class HandleManager;
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject() throw();
@@ -1288,7 +1294,6 @@ class Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 class CombatGroup;
-class CombatBlackboard;
 class CombatBehaviorController;
 class TESCombatStyle;
 class CombatAimController;
@@ -1354,7 +1359,6 @@ public:
 };
 
 
-class CombatBehaviorTreeNode;
 
 // A BSTTuple<const CombatBehaviorTreeNode*, unsigned int>.  src: PC_PDB_2019 BSTTuple
 struct Unknown_FrameTuple {
@@ -1633,14 +1637,9 @@ public:
     T* pPtr;
 };
 
-class CombatGroup;
 class CombatState;
 class CombatInventory;
-class CombatBlackboard;
-class CombatBehaviorController;
-class TESCombatStyle;
 class CombatAimController;
-class CombatViewController;
 class CombatArea;
 class CombatTargetSelector;
 class CombatController {
@@ -1938,7 +1937,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 {
 };
 
-class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
 class AITimer
 {
@@ -2685,16 +2683,6 @@ public:
     CombatBlackboard* pCombatBlackboard;    // 58
 };
 
-// src: modding-community layout (EffectItem: its effect at 10)
-class EffectItem
-{
-public:
-    float fMagnitude;                   // 00
-    uint32_t uiArea;                    // 04
-    uint32_t uiDuration;                // 08
-    uint32_t unk0c;                     // 0c
-    EffectSetting* pEffectSetting;      // 10
-};
 
 // src: PC_PDB_2019 (CombatInventoryItemMagic)
 class CombatInventoryItemMagic
@@ -3272,7 +3260,6 @@ bool CombatMagicCasterRestore::CheckRestoreTarget(const CombatController* apComb
 
 // @f4 0x141056720
 namespace ns_CombatMagicCasterRestore_CheckTotalMagnitude {
-class HandleManager;
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject() throw();
@@ -3401,7 +3388,6 @@ public:
     fTargetTime = t;
   }
 };
-template <class T> class CombatBlackboardKey;
 class CombatBlackboard {
 public:
   template <class T>
@@ -3832,10 +3818,6 @@ public:
     static float CalculateDesiredAttackRange(Actor* apActor, TESObjectREFR* apTarget);
 };
 
-class EffectItem {
-public:
-    float GetMagnitude() const;
-};
 
 class CombatMagicItemData {
 public:
@@ -4288,7 +4270,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
 };
 
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 // Simplified scatter table: the real templates take more parameters (BSTScatterTableTraits<Key, Value,
 // BSTScatterTableDefaultKVStorage, ...>); field names and offsets are the real ones.
@@ -9638,7 +9619,6 @@ CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterWard>::Comb
 namespace ns_CombatInventoryItemMagic_ctor_CombatMagicCaster_2 {
 extern "C" long NiRefObject_ms_uiObjects;
 
-class TBO_InstanceData;
 
 class NiRefObject {
 public:

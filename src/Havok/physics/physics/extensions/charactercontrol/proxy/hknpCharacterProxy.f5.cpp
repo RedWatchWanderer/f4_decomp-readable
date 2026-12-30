@@ -5,6 +5,8 @@
 #include "hkPlanarPrelude.h"
 #include "hkAabb16.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpMotionIdBaseDiscriminant.h"
 
 // @f4 0x141a6c890
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
@@ -1002,11 +1004,8 @@ public:
     hkVector4f m_position, m_separatingNormal;
 };
 
-struct hknpBodyIdBaseDiscriminant;
-struct hknpMotionIdBaseDiscriminant;
 
 // src: PC_PDB_2019 hknpBody
-class hknpShape;
 class hknpBody
 {
 public:

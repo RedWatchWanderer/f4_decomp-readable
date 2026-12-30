@@ -16,6 +16,28 @@
 #include "shared/RefObject.h"
 #include "BSFixedString.h"
 #include "shared/NiTFlags.h"
+#include "types/NiRTTI.h"
+#include "types/NiNode.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSGeometry.h"
+#include "types/NiTriStrips.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/NiGeometry.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiParticles.h"
+#include "types/NiParticleSystem.h"
+#include "types/BSLines.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiStream.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiControllerManager.h"
+#include "types/NiAlphaProperty.h"
 
 // @f4 0x141ba72e0
 namespace ns_NiSwitchNode_CopyMembers {
@@ -850,33 +872,12 @@ namespace ns_NiSwitchNode_UpdateDownwardPass {
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
-class NiNode;
 class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
-class NiStream;
-class NiObjectGroup;
-class NiControllerManager;
 
 // Gamebryo's base object: its virtual slots 00-27 after CommonLibF4 NiObject.h and NiRefObject.h.
 class NiUpdateData
@@ -900,9 +901,7 @@ public:
     float radius;
 };
 
-class NiAlphaProperty;
 class PerformOpFunc;
-class NiNode;
 
 // src: RTTI (NiTimeController); next after the NIF format (NifTools nif.xml: Next Controller).
 class NiTimeController : public NiObject
@@ -1025,33 +1024,12 @@ namespace ns_NiSwitchNode_UpdateSelectedDownwardPass {
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
-class NiNode;
 class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
-class NiStream;
-class NiObjectGroup;
-class NiControllerManager;
 
 // Gamebryo's base object: its virtual slots 00-27 after CommonLibF4 NiObject.h and NiRefObject.h.
 class NiUpdateData
@@ -1078,9 +1056,7 @@ public:
     float radius;
 };
 
-class NiAlphaProperty;
 class PerformOpFunc;
-class NiNode;
 
 // src: RTTI (NiTimeController); next after the NIF format (NifTools nif.xml: Next Controller).
 class NiTimeController : public NiObject
@@ -1219,33 +1195,12 @@ namespace ns_NiSwitchNode_UpdateRigidDownwardPass {
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
-class NiNode;
 class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
-class NiStream;
-class NiObjectGroup;
-class NiControllerManager;
 
 // Gamebryo's base object: its virtual slots 00-27 after CommonLibF4 NiObject.h and NiRefObject.h.
 class NiUpdateData
@@ -1269,9 +1224,7 @@ public:
     float radius;
 };
 
-class NiAlphaProperty;
 class PerformOpFunc;
-class NiNode;
 
 // src: RTTI (NiTimeController); next after the NIF format (NifTools nif.xml: Next Controller).
 class NiTimeController : public NiObject
@@ -1537,13 +1490,6 @@ void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiSwitchNode(Stream* stream, con
 
 // @f4 0x141ba80a0
 namespace ns_NiBinaryStreamSave_int {
-// Reads and writes Gamebryo object files.  src: RTTI
-class NiStream {
-public:
-    uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
-};
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -1594,13 +1540,6 @@ void NiBinaryStreamSave<int>(NiBinaryStream& stream, int* values, uint32_t count
 
 // @f4 0x141ba80d0
 namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiSwitchNode {
-// Reads and writes Gamebryo object files.  src: RTTI
-class NiStream {
-public:
-    uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
-};
 
 // src: RTTI (class key)
 class NiSwitchNode;

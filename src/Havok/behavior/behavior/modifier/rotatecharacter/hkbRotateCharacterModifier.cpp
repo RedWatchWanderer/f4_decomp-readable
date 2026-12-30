@@ -11,6 +11,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/hkbVariableBindingSet.h"
+#include "hkbContext.h"
 
 // @f4 0x141ef26b0
 namespace ns_hkbRotateCharacterModifier_ctor {
@@ -152,10 +153,8 @@ void hkbRotateCharacterModifier_activate(Object* apArg1)
 
 // @f4 0x141ef2770
 #pragma push_macro("HK_FLOAT_DEG_TO_RAD")
-namespace ns_hkbRotateCharacterModifier_update {
 #define HK_FLOAT_DEG_TO_RAD 0.01745329251994329576923690768489f
 
-class hkbContext;
 
 class hkbModifier {
 public:
@@ -179,7 +178,6 @@ void hkbRotateCharacterModifier::update(const hkbContext& context, float timeste
 {
     m_angle = m_degreesPerSecond * HK_FLOAT_DEG_TO_RAD * m_speedMultiplier * timestep;
 }
-}   // namespace ns_hkbRotateCharacterModifier_update
 #pragma pop_macro("HK_FLOAT_DEG_TO_RAD")
 
 // @f4 0x141ef27a0

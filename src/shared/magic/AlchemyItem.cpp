@@ -12,6 +12,18 @@
 #include "shared/ManagedObject.h"
 #include "shared/NameString.h"
 #include "shared/BGSDefaultObjectManager.h"
+#include "types/BGSEquipSlot.h"
+#include "types/TESFullName.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/TESIcon.h"
+#include "types/BGSMessageIcon.h"
+#include "types/TESWeightForm.h"
+#include "types/BGSEquipType.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSPickupPutdownSounds.h"
+#include "types/BGSCraftingUseSound.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x140069b10
 namespace ns_AlchemyItem_dtor {
@@ -400,7 +412,6 @@ class TESWeightForm {
   void *methods;
   float weight;
 };
-class BGSEquipSlot;
 class BGSEquipType {
 public:
   struct Methods {
@@ -633,65 +644,15 @@ public:
     uint64_t SoundTagComponent;
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint64_t strFullName_StringData_pData;
-};
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    uint64_t unk10, unk18;
-};
 
-class BGSModelMaterialSwap : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-};
 
-class TESIcon : public BaseFormComponent
-{
-public:
-    uint64_t TextureName_pData;
-};
 
-class BGSMessageIcon : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10;
-};
 
-class TESWeightForm : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
 
-class BGSEquipType : public BaseFormComponent
-{
-public:
-    uint64_t pEquipSlot;
-};
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    uint64_t pData;
-};
 
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10;
-};
 
-class BGSCraftingUseSound : public BaseFormComponent
-{
-public:
-    uint64_t pCraftingUseSound;
-};
 
 class MagicItem :
     public TESBoundObject,
@@ -1126,11 +1087,6 @@ public:
     } soundTag;
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    const char* fullName;
-};
 
 // src: RTTI AlchemyItem, slot zero represented by its deleting destructor signature
 class AlchemyItem;
@@ -1819,7 +1775,6 @@ namespace ns_TESForm_GetPlayable {
 
 
 // Private stand-ins until include/ has the types.
-class TBO_InstanceData;
 
 // src: RTTI (TESForm); the target is its GetPlayable (src: CommonLibF4 TESForms.h, slot 1D).
 class TESForm

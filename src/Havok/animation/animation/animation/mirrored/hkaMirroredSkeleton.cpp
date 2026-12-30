@@ -16,6 +16,7 @@
 #include "havok_base.h"
 #include "shared/hkCachedHashMap.h"
 #include "fields/hkaMirroredSkeleton.h"
+#include "types/hkaMirroredSkeleton.h"
 
 // @f4 0x141986bf0
 namespace ns_hkaMirroredSkeleton_ctor {
@@ -550,20 +551,8 @@ void hkaMirroredSkeleton::getDataChunks(hkaAnimation::DataChunk* dataOut) const 
 
 // @f4 0x141987cc0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkaMirroredSkeleton_mirrorBonesNormal {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-// src: PC_PDB_2019 (class name and members)
-class hkaMirroredSkeleton : public hkReferencedObject {
-private:
-    static void inplaceSwap(hkQsTransformf* qInOut, const hkInt16* bonePairMap, int numBones);
-    static void mirrorBonesNormal(
-        hkQsTransformf* qInOut,
-        const hkInt16* parentIndices,
-        const hkQuaternionf* qInvariants,
-        const hkInt16* bonePairMap,
-        int numBones);
-};
 
 // src: PC_PDB_2019 0x141987cc0
 void hkaMirroredSkeleton::mirrorBonesNormal(
@@ -587,25 +576,12 @@ void hkaMirroredSkeleton::mirrorBonesNormal(
     }
     inplaceSwap(qInOut, bonePairMap, numBones);
 }
-}   // namespace ns_hkaMirroredSkeleton_mirrorBonesNormal
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141987ea0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkaMirroredSkeleton_mirrorBonesAdditive {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-// src: PC_PDB_2019 (class name and members)
-class hkaMirroredSkeleton : public hkReferencedObject {
-private:
-    static void inplaceSwap(hkQsTransformf* qInOut, const hkInt16* bonePairMap, int numBones);
-    static void mirrorBonesAdditive(
-        hkQsTransformf* qInOut,
-        const hkInt16* parentIndices,
-        const hkQuaternionf* qInvariants,
-        const hkInt16* bonePairMap,
-        int numBones);
-};
 
 // src: PC_PDB_2019 0x141987ea0
 void hkaMirroredSkeleton::mirrorBonesAdditive(
@@ -629,42 +605,22 @@ void hkaMirroredSkeleton::mirrorBonesAdditive(
     }
     inplaceSwap(qInOut, bonePairMap, numBones);
 }
-}   // namespace ns_hkaMirroredSkeleton_mirrorBonesAdditive
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141988090
-namespace ns_hkaMirroredSkeleton_getBoneParent {
 // src: PC_PDB_2019 0x141988090
 
-// A mirrored skeleton: the parent index of every bone is one table lookup.
-class hkaMirroredSkeleton
-{
-public:
-    uint8_t m_reserved[0x28];
-
-private:
-    const short* m_parentIndices;
-
-    int getBoneParent(int bone) const;
-};
 
 // src: PC_PDB_2019 0x141988090
 int hkaMirroredSkeleton::getBoneParent(int bone) const
 {
     return m_parentIndices[bone];
 }
-}   // namespace ns_hkaMirroredSkeleton_getBoneParent
 
 // @f4 0x1419880b0
-namespace ns_hkaMirroredSkeleton_canonicalize {
 // Havok's g_vectorfConstants[HK_QUADREAL_1] (the table itself is not in the shared symbol map).
 extern const hkQuadFloat32 g_vectorfConstants_3_m128_f32_0;
 
-// src: PC_PDB_2019 (class name and member)
-class hkaMirroredSkeleton : public hkReferencedObject {
-private:
-    void canonicalize(hkQuaternionf& qInOut, float tolerance, const hkQuaternionf* const cardinals, int n);
-};
 
 // src: PC_PDB_2019 0x1419880b0
 void hkaMirroredSkeleton::canonicalize(hkQuaternionf& qInOut, float tolerance, const hkQuaternionf* const cardinals, int n)
@@ -680,7 +636,6 @@ void hkaMirroredSkeleton::canonicalize(hkQuaternionf& qInOut, float tolerance, c
         }
     }
 }
-}   // namespace ns_hkaMirroredSkeleton_canonicalize
 
 // @f4 0x141988130
 namespace ns_hkaMirroredSkeleton_inplaceSwap {

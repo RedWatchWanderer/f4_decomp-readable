@@ -9,6 +9,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "havok_base.h"
+#include "types/hkLocalFrameCollector.h"
 
 // @f4 0x1419f7220
 namespace ns_hkbClosestLocalFrameCollector_ctor {
@@ -105,7 +106,6 @@ namespace ns_hkbClosestLocalFrameCollector_addFrame {
 // Havok/Behavior/Behavior/Utils/hkbClosestLocalFrameCollector.cpp
 
 class hkLocalFrameGroup;
-class hkLocalFrameCollector;
 class hkbCharacter;
 
 class hkLocalFrame : public hkReferencedObject
@@ -124,11 +124,6 @@ public:
     virtual void setGroup(const hkLocalFrameGroup* localFrameGroup) = 0;
 };
 
-class hkLocalFrameCollector : public hkReferencedObject
-{
-public:
-    virtual void addFrame(const hkLocalFrame* localFrame, hkReal distance) = 0;
-};
 
 class hkbHandle : public hkReferencedObject
 {

@@ -13,6 +13,11 @@
 #include "NiAVObject.h"
 #include <xmmintrin.h>
 #include <cmath>
+#include "types/NiParticleInfo.h"
+#include "types/NiPlane.h"
+#include "types/NiPSysSpawnModifier.h"
+#include "types/NiPSysColliderManager.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x141c75500
 namespace ns_NiPSysPlanarCollider_IsEqual {
@@ -58,14 +63,6 @@ namespace ns_NiPSysPlanarCollider_Resolve {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class NiParticleInfo {
-public:
-    NiPoint3 m_kVelocity;
-    float m_fAge, m_fLifeSpan, m_fLastUpdate;
-    unsigned short m_usGeneration, m_usCode;
-    short sSubTexFrame;
-    unsigned short sSubTexFrameCount;
-};
 
 class NiPSysData {
 public:
@@ -73,15 +70,7 @@ public:
     NiParticleInfo* m_pkParticleInfo;
 };
 
-class NiPlane {
-public:
-    NiPoint3 m_kNormal;
-    float m_fConstant;
-};
 
-class NiPSysSpawnModifier;
-class NiPSysColliderManager;
-class NiAVObject;
 
 class NiPSysCollider : public NiRefObject {
 public:
@@ -219,10 +208,6 @@ namespace ns_NiPSysPlanarCollider_Update {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class NiColorA;
-class NiAVObject;
-class NiPSysSpawnModifier;
-class NiPSysColliderManager;
 
 class NiParticleInfo {
 public:
@@ -249,11 +234,6 @@ public:
     NiPSysCollider* m_spNext;
 
     virtual void Update(float, NiPSysData*, unsigned short, NiPoint3*, NiPoint3*, NiColorA*);
-};
-class NiPlane {
-public:
-    NiPoint3 m_kNormal;
-    float m_fConstant;
 };
 class NiPSysPlanarCollider : public NiPSysCollider {
 public:
@@ -434,7 +414,6 @@ public:
 
 class NiPSysSpawnModifier;
 class NiPSysData;
-class NiColorA;
 class NiPSysCollider : public NiRefObject {
 public:
     float m_fBounce;

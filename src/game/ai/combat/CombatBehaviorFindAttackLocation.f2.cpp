@@ -44,6 +44,13 @@
 #include "shared/CombatPathingGoalPolicyFindValidLocation.h"
 #include "shared/CombatPathingGoalPolicyCharge.h"
 #include "shared/CombatPathingGoalPolicyFindAttackLocation.h"
+#include "shared/TESObjectWEAP.h"
+#include "types/CombatObjectBase.h"
+#include "types/BSPathingLOSMap.h"
+#include "types/BSFastNavmeshTriLocation.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BSPathingCell.h"
+#include "types/CombatPathingGoalPolicyCovered.h"
 
 // @f4 0x1411081f0
 namespace ns_CombatPathingGoalPolicyFindAttackLocation_GetHeuristic {
@@ -84,7 +91,6 @@ extern "C" float CombatPathingGoalPolicyFindAttackLocation_GetHeuristic(const Cl
 
 // @f4 0x141109620
 namespace ns_CombatBehaviorFindHoldPositionAttackLocation_Enter {
-class TESObjectWEAP;
 
 class BSHandleRefObject : public NiRefObject
 {
@@ -247,11 +253,6 @@ public:
 	float fRange1dc;
 };
 
-class CombatObjectBase
-{
-public:
-	static uint32_t GenerateClassType(const char* apName) throw();
-};
 
 extern uint32_t CombatAreaHoldPosition_GetClassType_uiclassType;
 extern uint32_t CombatAreaHoldPosition_GetClassType_local_static_guard;
@@ -1914,7 +1915,6 @@ public:
                                            CombatFlagsT<char>) throw();
 };
 class BSPathingLOSGridMap;
-class BSPathingLOSMap;
 template <class T> class BSPointerHandle {
 public:
   unsigned int uiHandle;
@@ -2477,17 +2477,7 @@ public:
 };
 
 
-struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
-    NiPoint3 Location;
 
-    BSFastNavmeshTriLocation() {}
-    BSFastNavmeshTriLocation(const BSFastNavmeshTriLocation& arRhs)
-        : BSFastNavmeshTriHandle(arRhs), Location(arRhs.Location) {}
-};
-
-struct BSFastNavmeshEdgeHandle {
-    uint64_t uiEdgeData[3];
-};
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
 public:
@@ -2548,7 +2538,6 @@ public:
 };
 
 
-class BSPathingCell;
 class CombatPathingRequest : public BSPathingRequest {
 public:
     uint32_t hActor;
@@ -2613,7 +2602,6 @@ public:
     }
 };
 
-class CombatPathingGoalPolicyCovered : public CombatPathingGoalPolicyFindCover {};
 
 
 class CombatPathingGoalPolicyInvestigateLocation : public CombatPathingGoalPolicyFindCover {

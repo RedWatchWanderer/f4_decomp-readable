@@ -7,6 +7,7 @@
 #include <xmmintrin.h>
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141ccb040
 namespace ns_BSPortalSharedNode_CreateClone {
@@ -472,7 +473,6 @@ void* BSPortalSharedNode_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141ccb510
 namespace ns_BSPortalSharedNode_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSPortalSharedNode_ms_RTTI;
 
 class BSPortalSharedNode {

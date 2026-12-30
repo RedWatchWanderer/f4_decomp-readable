@@ -3,8 +3,9 @@
 #include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "types/BGSSynchronizedAnimationInstance.h"
+#include "types/BGSLoadGameBuffer.h"
 
-class BGSSynchronizedAnimationInstance;
 
 // BSReadWriteLock's writer lock (not declared by the shared header yet).
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* apLock);   // BSReadWriteLock::LockForWrite
@@ -25,22 +26,7 @@ public:
     BSReadWriteLock* pLock;
 };
 
-// src: PC_PDB_2019 (BGSLoadGameBuffer, 0x28 bytes)
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiCount);
-};
 
-// src: PC_PDB_2019 (BGSSynchronizedAnimationInstance: reference counted, the count at 0x8)
-class BGSSynchronizedAnimationInstance
-{
-public:
-    virtual ~BGSSynchronizedAnimationInstance();
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    unsigned int uiRefCount;   // 0x08
-};
 
 template <class T0, template <class> class T1> class BSTSmartPointer;
 template <class T0> struct BSTSmartPointerIntrusiveRefCount;

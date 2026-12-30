@@ -6,6 +6,9 @@
 #include "shared/NiBinaryStream.h"
 #include "NiObject.h"
 #include "NiPointer.h"
+#include "types/BSTriShape.h"
+#include "types/BSShaderMaterial.h"
+#include "types/BSShaderProperty.h"
 
 // @f4 0x1428c6c10
 namespace ns_BSPSysSimpleColorModifier_CopyMembers {
@@ -678,7 +681,6 @@ namespace ns_BSVisit_TraverseScenegraphGeometries_CreateUniqueMaterialFunctor {
 // src: PC_PDB_2019 0x1428c7970
 class NiNode;
 class BSGeometry;
-class BSTriShape;
 
 class NiAVObject
 {
@@ -691,14 +693,6 @@ public:
     virtual BSTriShape* IsTriShape();  // slot 10
 };
 
-class BSShaderMaterial;
-class BSShaderProperty
-{
-public:
-    void SetMaterial(BSShaderMaterial* apMaterial, bool abUnique);
-    char pad00[0x58];
-    BSShaderMaterial* pMaterial; // +0x58
-};
 class BSGeometry : public NiAVObject
 {
 public:

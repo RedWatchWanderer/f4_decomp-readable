@@ -4,6 +4,9 @@
 #include <new>
 #include <intrin.h>
 #include <math.h>
+#include "types/ScrapHeap.h"
+#include "types/MovementMessage.h"
+#include "types/BSPathingCell.h"
 
 // @f4 0x142541180
 namespace ns_MovementAgentPathFollowerFlight_NextCurve {
@@ -19,7 +22,6 @@ public:
     return x == p.x && y == p.y && z == p.z;
   }
 };
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
   ScrapHeap* pScrapHeap;
@@ -70,7 +72,6 @@ public:
       new (&(*this)[index]) T(point);
   }
 };
-class MovementMessage;
 struct BSPathingNode {
   struct {
     NiPoint3 Point;
@@ -207,7 +208,6 @@ struct StateMethods {
 };
 class IMovementState { public: StateMethods *methods; void GetParameters(Ref<MovementParameters> &p) throw() { methods->GetParameters(this,p); } float DenormalizeSpeed(float) const throw(); };
 struct BSPathingRequest { char requestData[0x100]; Ref<MovementParameters> spMovementParameters; };
-class BSPathingCell;
 struct BSTSmartPointerIntrusiveRefCount {};
 template<class T,class Policy=BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer;
 class BSPathingLocation {

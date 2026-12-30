@@ -6,6 +6,7 @@
 #include <float.h>
 #include <xmmintrin.h>
 #include "shared/NiColorA.h"
+#include "types/NiAdditionalGeometryData.h"
 
 // @f4 0x141bae950
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -37,9 +38,6 @@ public:
 };
 
 
-class NiAdditionalGeometryData : public NiObject
-{
-};
 
 // the array holder of NiGeometryData (PDB type NiGeometryData::TPtrAllocation<T>); members inferred from use
 template <class T>

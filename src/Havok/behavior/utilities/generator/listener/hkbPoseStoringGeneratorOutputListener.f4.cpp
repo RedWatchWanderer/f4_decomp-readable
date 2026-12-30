@@ -7,6 +7,7 @@
 #include "shared/hkTypeIsPod.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkbGeneratorOutputListener.h"
 
 // @f4 0x141f52bb0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -45,9 +46,6 @@ public:
     long m_memSizeAndRefCount;
 };
 class hkbNode;
-// Something told about each generator output.  src: PC_PDB_2019 (class name)
-class hkbGeneratorOutputListener : public hkReferencedObject {
-};
 
 // Stores the poses generators make, by node.  src: PC_PDB_2019 (class name, field names and types of 0x141f52bb0)
 class hkbPoseStoringGeneratorOutputListener : public hkbGeneratorOutputListener {
@@ -90,10 +88,6 @@ public:
 };
 // hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator hkArray grows through)
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 // The result of a Havok operation.  src: modding community (Buffout 4 PDB)
 enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
 struct hkResult {
@@ -296,33 +290,8 @@ public:
     __m128 m_quad;
 };
 
-// A counted reference to any Havok object.  src: modding community (Buffout 4 PDB)
-class hkRefVariant : public hkRefPtr<hkReferencedObject> {
-};
 
 
-// The operations a map uses on its keys.  src: modding community (Havok headers)
-template <class KEY>
-struct hkMapOperations {
-};
-// Havok's open-addressing hash map.  src: modding community (Havok headers)
-template <class KEY, class VAL, class OPS>
-class hkMapBase {
-public:
-    // src: PC_PDB_2019 (bound name)
-    ~hkMapBase();
-    // src: PC_PDB_2019 (bound name)
-    void clearAndDeallocate(hkMemoryAllocator& alloc);
-    void* m_elem;      // +00
-    int m_numElems;    // +08
-    int m_hashMod;     // +0C
-};
-// A hash map that frees its memory through the given allocator.  src: modding community (Havok headers)
-template <class KEY, class VAL, class OPS, class Allocator>
-class hkMap : public hkMapBase<KEY, VAL, OPS> {
-public:
-    HK_FORCE_INLINE ~hkMap() { this->clearAndDeallocate(Allocator::get()); }
-};
 // A hash map with pointer-sized keys and values.  src: modding community (Havok headers)
 template <class K, class V, class Allocator = hkContainerHeapAllocator>
 class hkPointerMap {

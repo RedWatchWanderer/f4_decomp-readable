@@ -6,6 +6,12 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "shared/NiBoundingVolume.h"
+#include "types/NiSegment.h"
+#include "types/NiParallelogram.h"
+#include "types/NiCapsule.h"
+#include "types/NiCapsuleBV.h"
+#include "types/NiSqrDistance.h"
+#include "types/NiTrigon.h"
 
 // @f4 0x141becf90
 namespace ns_NiCapsuleBV_CapsuleSphereTestIntersect {
@@ -89,20 +95,7 @@ bool NiCapsuleBV_CapsuleSphereTestIntersect(float fraction, const CollisionCapsu
 }   // namespace ns_NiCapsuleBV_CapsuleSphereTestIntersect
 
 // @f4 0x141bed080
-namespace ns_NiCapsuleBV_CapsuleCapsuleTestIntersect {
 extern "C" const NiPoint3 NiPoint3_ZERO;
-class NiSegment {public:NiPoint3 m_kOrigin,m_kDirection;};
-class NiParallelogram {public:NiPoint3 m_kOrigin,m_kEdge0,m_kEdge1;};
-class NiCapsule {public:NiSegment m_kSegment;float m_fRadius;};
-class NiCapsuleBV:public NiBoundingVolume {
-public:
- NiPoint3 m_kCenter,m_kAxis;float m_fExtent;NiCapsule m_kCapsule;
- static bool CapsuleCapsuleTestIntersect(float,const NiBoundingVolume&,const NiPoint3&,const NiBoundingVolume&,const NiPoint3&);
-};
-class NiSqrDistance {public:
- static float Compute(const NiSegment&,const NiSegment&,float&,float&);
- static float Compute(const NiSegment&,const NiParallelogram&,float&,float&,float&);
-};
 // src: PC_PDB_2019 0x141bed080
 bool NiCapsuleBV::CapsuleCapsuleTestIntersect(float fTime,const NiBoundingVolume& kABV0,const NiPoint3& kV0,const NiBoundingVolume& kABV1,const NiPoint3& kV1) {
  const NiCapsuleBV& a=static_cast<const NiCapsuleBV&>(kABV0);
@@ -125,7 +118,6 @@ bool NiCapsuleBV::CapsuleCapsuleTestIntersect(float fTime,const NiBoundingVolume
 }
 
 
-}   // namespace ns_NiCapsuleBV_CapsuleCapsuleTestIntersect
 
 // @f4 0x141bed1b0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -138,43 +130,9 @@ namespace ns_NiCapsuleBV_CapsuleTriTestIntersect {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
-// src: Gamebryo 2.6 source (CoreLibs/NiCollision/NiSegment.h)
-// src: PC_PDB_2019 (NiSegment)
-class NiSegment
-{
-public:
-    NiPoint3 m_kOrigin;
-    NiPoint3 m_kDirection;
-};
 
-// src: Gamebryo 2.6 source (CoreLibs/NiCollision/NiCapsule.h)
-// src: PC_PDB_2019 (NiCapsule)
-class NiCapsule
-{
-public:
-    NiSegment m_kSegment;
-    float m_fRadius;
-};
 
-// src: Gamebryo 2.6 source (CoreLibs/NiCollision/NiTrigon.h)
-// src: PC_PDB_2019 (NiTrigon)
-class NiTrigon
-{
-public:
-    NiPoint3 m_kOrigin;
-    NiPoint3 m_kEdge0;
-    NiPoint3 m_kEdge1;
-};
 
-// src: Gamebryo 2.6 source (CoreLibs/NiCollision/NiParallelogram.h)
-// src: PC_PDB_2019 (NiParallelogram)
-class NiParallelogram
-{
-public:
-    NiPoint3 m_kOrigin;
-    NiPoint3 m_kEdge0;
-    NiPoint3 m_kEdge1;
-};
 
 // src: Gamebryo 2.6 source (CoreLibs/NiCollision/NiSqrDistance.h)
 // src: PC_PDB_2019 (NiSqrDistance)

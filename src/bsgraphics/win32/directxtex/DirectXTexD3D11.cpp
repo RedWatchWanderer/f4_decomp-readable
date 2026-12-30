@@ -6,6 +6,8 @@
 #include <windows.h>
 #include "shared/ScopedObject.h"
 #include "shared/TexMetadata.h"
+#include "types/D3D11_SUBRESOURCE_DATA.h"
+#include "types/DXGI_SAMPLE_DESC.h"
 
 // @f4 0x141d47600
 namespace ns_DirectX_IsSupportedTexture {
@@ -298,16 +300,7 @@ enum DXGI_FORMAT {
     DXGI_FORMAT_UNKNOWN = 0
 };
 
-struct D3D11_SUBRESOURCE_DATA {
-    const void* pSysMem;
-    uint32_t SysMemPitch;
-    uint32_t SysMemSlicePitch;
-};
 
-struct DXGI_SAMPLE_DESC {
-    uint32_t Count;
-    uint32_t Quality;
-};
 
 struct D3D11_TEXTURE1D_DESC {
     uint32_t Width;
@@ -822,10 +815,6 @@ enum D3D11_USAGE {
     D3D11_USAGE_STAGING = 3
 };
 
-struct DXGI_SAMPLE_DESC {
-    uint32_t Count;
-    uint32_t Quality;
-};
 
 struct D3D11_TEXTURE1D_DESC {
     uint32_t Width;

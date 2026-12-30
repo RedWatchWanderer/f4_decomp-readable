@@ -1,16 +1,12 @@
 // Functions of Havok/behavior/behavior/condition/expression/hkbExpressionCondition in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkbContext.h"
+#include "types/hkbCompiledExpressionSet.h"
 
 // @f4 0x1419b0620
 namespace ns_hkbExpressionCondition_isTrue {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-class hkbContext;
-class hkbCompiledExpressionSet
-{
-public:
-    bool evaluateExpression(const hkbContext& context, int index, float& result) const;
-};
 
 struct hkbExpressionCondition
 {

@@ -2,6 +2,7 @@
 #include "hkPlanarPrelude.h"
 #include "hkbContext.h"
 #include "hkbGeneratorOutput.h"
+#include "types/hkLocalFrame.h"
 
 class hkaSkeleton;
 
@@ -60,7 +61,6 @@ public:
 };
 
 // src: PDB 1.10.155
-class hkLocalFrame;
 class hkbHandle : public hkReferencedObject
 {
 public:

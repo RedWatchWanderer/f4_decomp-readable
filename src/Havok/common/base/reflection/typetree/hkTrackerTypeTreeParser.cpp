@@ -7,11 +7,11 @@
 #include <stdint.h>
 #include "shared/hkSubString.h"
 #include "havok_base.h"
+#include "types/hkTrackerTypeTreeNode.h"
 
 // @f4 0x141ac6290
 namespace ns_hkTrackerTypeTreeParser_parseType_char {
 
-class hkTrackerTypeTreeNode;
 
 namespace hkString
 {

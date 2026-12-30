@@ -21,6 +21,14 @@
 #include <stdlib.h>
 #include "shared/QueuedFile.h"
 #include "shared/BSTAtomicValue.h"
+#include "types/BSGeometry.h"
+#include "types/AddCellGrassTask.h"
+#include "types/BSIOStreamTraits.h"
+#include "types/NiNode.h"
+#include "types/GrassType.h"
+#include "NiAVObject.h"
+#include "types/BSInstanceTriShape.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x14018f8e0
 namespace ns_BGSQueuedGrassModelHandles_AddRequest {
@@ -584,7 +592,6 @@ public:
   GrassAreaData Area; // 0x28
 };
 
-class BSGeometry;
 class TESObjectLAND {
 public:
   bool ShouldQuadBeCulled(unsigned auiQuad, bool abAllowAttaching) const;
@@ -619,7 +626,6 @@ class ExtraDataList {
 public:
   BSTArray<CellGrassData *, BSTArrayHeapAllocator> *GetGrassHandleArray(bool abMustExist);
 };
-class AddCellGrassTask;
 class TESObjectCELL {
 public:
   char pad00[0x30];
@@ -664,13 +670,6 @@ public:
 };
 } // namespace BSResource
 
-class BSIOStreamTraits {
-public:
-  void *spStream;
-  bool bValid;
-  BSFixedString FileName;
-  unsigned Write(const void *apSource, unsigned auiBytes);
-};
 class BSOStream {
 public:
   BSOStream(const char *apFileName, BSResource::Location *apLocation);
@@ -1165,13 +1164,7 @@ extern __declspec(thread) int32_t etMemContextS;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-class NiNode
-{
-public:
-    void DetachAllChildren();
-};
 
-class GrassType;
 void GrassType_scalar_deleting_dtor(GrassType* apGrassType, unsigned int auiFlags);
 
 class MemoryManager
@@ -1298,32 +1291,13 @@ namespace ns_BGSGrassManager_ProcessAttachQueue {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);   // Windows API
 
 
-class NiAVObject : public NiRefObject {};
-class BSInstanceTriShape : public NiAVObject {};
 
-class NiNode : public NiAVObject {
-public:
-    virtual void GetRTTI(); virtual void vf03(); virtual void vf04(); virtual void IsSwitchNode(); virtual void IsFadeNode();
-    virtual void IsMultiBoundNode(); virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom(); virtual void IsNiTriShape();
-    virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom(); virtual void IsLight(); virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject(); virtual void CreateClone();
-    virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary(); virtual void IsEqual();
-    virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize();
-    virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager(); virtual void UpdateControllers(); virtual void PerformOp();
-    virtual void AttachProperty(); virtual void SetMaterialNeedsUpdate(); virtual void SetDefaultMaterialNeedsUpdateFlag(); virtual void SetAppCulled(); virtual void GetObjectByName();
-    virtual void SetSelectiveUpdateFlags(); virtual void UpdateDownwardPass(); virtual void UpdateSelectedDownwardPass(); virtual void UpdateRigidDownwardPass(); virtual void UpdateWorldBound();
-    virtual void UpdateWorldData(); virtual void UpdateTransformAndBounds(); virtual void UpdateTransforms(); virtual void PreAttachUpdate(); virtual void PostAttachUpdate();
-    virtual void OnVisible();
-    virtual void AttachChild(NiAVObject* apChild, bool abFirstAvail);   // slot 58 (+0x1d0)
-};
 
 class BSMultiStreamInstanceTriShape {
 public:
     static void ProcessGroupAttachQueue();
 };
 
-class GrassType;
 
 template <class Traits> struct BSTSingletonSDMBase;
 template <class T, class Op>
@@ -1460,12 +1434,6 @@ struct BSSafeSleep {
   }
 };
 
-class NiNode;
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer() : m_pObject(0) {}
-};
 namespace BSResource {
 struct FileID {
   unsigned uiFile, uiExt;
@@ -2128,11 +2096,6 @@ public:
     uint64_t name;
 };
 
-class ExtraDataList
-{
-public:
-    char unknown00[0x8];
-};
 
 // The owner being searched; its extra-data list sits at +0x100.
 class Owner

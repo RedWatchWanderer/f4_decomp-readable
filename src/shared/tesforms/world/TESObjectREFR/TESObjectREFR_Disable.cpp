@@ -4,6 +4,8 @@
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "shared/ProcessLists.h"
+#include "types/BaseExtraList.h"
+#include "types/TaskQueueInterface.h"
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 
@@ -51,12 +53,10 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
   return spSmartPointerOut.m_pObject != 0;
 }
 
-class BaseExtraList;
 class ExtraDataList;
 class Pathing;
 class PlayerCharacter;
 class TESFurniture;
-class TaskQueueInterface;
 extern bool BaseExtraList_HasExtra(BaseExtraList const *self, unsigned char acType);
 extern void BGSLocation_SetRefMetaDataFlag(unsigned int auiRefID, int aeFlag, bool abVal);
 extern void *ExtraDataList_GetWater(ExtraDataList const *self);
@@ -87,9 +87,6 @@ extern bool ExtraDataList_ShouldPopInWhenEnabledByParent(ExtraDataList *self);
 extern void TESObjectREFR_Enable(TESObjectREFR *self, bool aResetInventory);
 extern bool BSSimpleList_IsEmpty(void *self);
 typedef BSSimpleList<RefHandle> RefList;
-class BaseExtraList {
-  void *head, *tail, *flags;
-};
 struct ReadGuard {
   BSReadWriteLock *lock;
   explicit ReadGuard(BSReadWriteLock *p) : lock(p) { p->LockForRead(); }

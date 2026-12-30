@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include <memory>
 #include <new>
+#include "types/BSGFxFunctionBase.h"
 
 namespace Scaleform
 {
@@ -105,11 +106,6 @@ public:
     }
 };
 
-class BSGFxFunctionBase
-{
-public:
-    virtual ~BSGFxFunctionBase();
-};
 
 // Owns the function objects bound to a Flash object (layout from the BSGFxObject constructor).
 class UsesBSGFXFunctionHandler

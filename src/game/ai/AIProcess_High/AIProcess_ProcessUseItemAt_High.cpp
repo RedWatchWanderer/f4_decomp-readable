@@ -19,6 +19,9 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "shared/TESPackageData.h"
+#include "types/BGSListForm.h"
+#include "types/CachedValues.h"
+#include "types/BGSEquipSlot.h"
 // src: PC_PDB_2019 SetTarget 0x140e2a2a0 passes a separate handle copy to SetTarget_MiddleHigh.
 // The shared layout lacks the nontrivial copy operation.
 template<class T> class BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > : public BSUntypedPointerHandle<21, 5>
@@ -64,10 +67,7 @@ struct MiddleLowProcessData;
 struct MiddleHighProcessData;
 struct HighProcessData;
 struct ObjectstoAcquire;
-class BGSListForm;
-class CachedValues;
 class TBO_InstanceData;
-class BGSEquipSlot;
 
 namespace BSRandom
 {

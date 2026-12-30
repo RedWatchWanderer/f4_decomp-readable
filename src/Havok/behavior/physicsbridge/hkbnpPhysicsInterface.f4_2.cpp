@@ -4,6 +4,7 @@
 #include "havok_base.h"
 #include "shared/hkbnpRefCountedId.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/hkLocalFrame.h"
 
 // @f4 0x1418d73d0
 #pragma push_macro("g_vectorfConstants")
@@ -12,11 +13,6 @@ namespace ns_hkbnpPhysicsInterface_createConstraintImpl {
 
 typedef hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdDiscriminant> hknpBodyId;
 typedef hkHandle<unsigned, 0x7fffffff, struct hknpConstraintIdDiscriminant> hknpConstraintId;
-class hkLocalFrame {
-public:
-    void getTransformToRoot(hkTransformf&) const;
-    void getPositionInRoot(hkVector4f&) const;
-};
 struct hkbConstraintSetup {
     enum Type { BALL_AND_SOCKET, RAGDOLL };
     hkEnum<Type, hkInt8> m_type;

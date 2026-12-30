@@ -4,6 +4,7 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "types/hclShape.h"
 
 // @f4 0x141f83ce0
 namespace ns_hclConvexHeightFieldShape_dtor {
@@ -244,17 +245,10 @@ PositionAndRadius& hclConvexHeightFieldShape_BoundingVolume_ctor(PositionAndRadi
 }   // namespace ns_hclConvexHeightFieldShape_BoundingVolume_ctor
 
 // @f4 0x141f84710
-namespace ns_hclConvexHeightFieldShape_resolve {
 extern const unsigned char hkVector4Comparison_maskToLastIndex_2[16];  // src: reasoned name, last set component
 extern const __m128 xmm_3f0000003f0000003f0000003f000000;  // src: reasoned name, half scale
 extern const __m128 magicQuad_hclConvexHeightFieldShape;  // src: PC_PDB_2019, magicQuad
 
-// src: RTTI, shape base class
-class hclShape : public hkReferencedObject
-{
-protected:
-    unsigned int m_type;  // src: reasoned name, shape discriminator
-};
 
 // src: PC_PDB_2019 0x141f84710
 class hclConvexHeightFieldShape : public hclShape
@@ -351,4 +345,3 @@ void hclConvexHeightFieldShape::_resolve(
         break;
     }
 }
-}   // namespace ns_hclConvexHeightFieldShape_resolve

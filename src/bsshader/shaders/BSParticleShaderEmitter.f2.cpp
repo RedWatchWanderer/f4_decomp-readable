@@ -5,6 +5,9 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include <stddef.h>
+#include "types/BSParticleShaderProperty.h"
+#include "NiAVObject.h"
+#include "types/NiParticles.h"
 
 // @f4 0x14284a3f0
 namespace ns_BSParticleShaderEmitter_InitParticleData {
@@ -105,29 +108,13 @@ void BSParticleShaderEmitter::InitParticleData()
 }   // namespace ns_BSParticleShaderEmitter_InitParticleData
 
 // @f4 0x14284a5e0
-namespace ns_BSParticleShaderEmitter_UpdateParticles {
 extern "C"
 {
     extern const float real_7f7fffff;
     extern const float NiParticles_fGlobalEmissionScaleS;
 }
 
-// src: PDB 1.10.155
-struct BSParticleShaderProperty
-{
-    unsigned char pad00[0x70];
-    bool bWorldspace;
-    unsigned char pad71[3];
-    float fLifetime;
-    unsigned char pad78[0x4c];
-    unsigned int uiEndFrame;
-    unsigned int uiLoopStartFrame;
-    unsigned int uiLoopStartVar;
-    unsigned char padD0[0x8c];
-    unsigned int uiTextureCountX;
-};
 
-struct NiAVObject;
 
 // src: PDB 1.10.155
 class BSParticleShaderEmitter : public NiRefObject
@@ -183,12 +170,6 @@ namespace BSRandom
     unsigned int UnsignedInt(unsigned int uiMin, unsigned int uiMax);
 }
 
-// src: PDB 1.10.155
-class NiParticles
-{
-public:
-    static void RecordParticleUpdate(unsigned int uiParticleCount);
-};
 
 // src: PC_PDB_2019 0x14284a5e0
 void BSParticleShaderEmitter::UpdateParticles(float afDelta)
@@ -279,4 +260,3 @@ void BSParticleShaderEmitter::UpdateParticles(float afDelta)
 
     return NiParticles::RecordParticleUpdate(uiParticleCount);
 }
-}   // namespace ns_BSParticleShaderEmitter_UpdateParticles

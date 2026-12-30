@@ -1,9 +1,10 @@
 // src: PC_PDB_2019 0x141f0be50
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "hkPlanarPrelude.h"
+#include "types/hkCriticalSection.h"
+#include "types/hkcdPlanarEntityDebugger.h"
+#include "types/hkcdPlanarEntity.h"
 
-class hkCriticalSection;
-class hkcdPlanarEntityDebugger;
 
 // src: Havok 2014.1.0 hkGeometry.h (Triangle is declared POD there)
 struct hkGeometry : public hkReferencedObject
@@ -190,12 +191,6 @@ class hkcdPlanarGeometryPolygonCollection : public hkcdPlanarGeometryPrimitives:
 		}
 };
 
-// src: Havok 2014.1.0 hkcdPlanarEntity.h
-class hkcdPlanarEntity : public hkReferencedObject
-{
-	protected:
-		hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;
-};
 
 // src: Havok 2013.2 hkcdPlanarGeometry.h, hkcdPlanarGeometry.inl
 class hkcdPlanarGeometry : public hkcdPlanarEntity

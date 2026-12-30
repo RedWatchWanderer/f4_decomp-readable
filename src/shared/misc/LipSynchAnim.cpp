@@ -27,6 +27,8 @@
 #include "SEX.h"
 #include "shared/FixedString.h"
 #include "Setting.h"
+#include "types/BSIOStreamTraits.h"
+#include "types/LipSynchAnim.h"
 
 // @f4 0x1401d5180
 namespace ns_LipSynchUtility_UpdateOldPhoneme {
@@ -362,10 +364,6 @@ bool FloatTable::LipSynchAnim_Gather(uint8_t* buffer, uint32_t bufferSize, bool 
 
 // @f4 0x1401d6810
 namespace ns_LipSynchAnim_Decompress {
-class BSIOStreamTraits {
-public:
-    unsigned int Read(void* apData, unsigned int aiSize);
-};
 
 class BSIStream {
 public:
@@ -2241,7 +2239,6 @@ public:
     BSFixedString();
 };
 
-class LipSynchAnim;
 namespace LipSynchAnimDB {
 struct DBTraits {
     struct ArgsType {

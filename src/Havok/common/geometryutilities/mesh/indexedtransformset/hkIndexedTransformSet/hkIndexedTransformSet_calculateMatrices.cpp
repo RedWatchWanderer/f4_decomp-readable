@@ -3,9 +3,9 @@
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #include "hkPlanarPrelude.h"
+#include "types/hkMeshBoneIndexMapping.h"
 
 class hkIndexedTransformSet;
-struct hkMeshBoneIndexMapping;
 // src: Havok 2013.2 hkIndexedTransformSet.h:87 (size 0x68)
 class hkIndexedTransformSet : public hkReferencedObject
 {
@@ -19,11 +19,6 @@ public:
     hkArray<hkStringPtr,hkContainerHeapAllocator> m_matricesNames;
     hkArray<hkMeshBoneIndexMapping,hkContainerHeapAllocator> m_indexMappings;
     hkBool m_allMatricesAreAffine;
-};
-// src: Havok 2013.2 hkIndexedTransformSet.h:19 (size 0x10)
-struct hkMeshBoneIndexMapping
-{
-    hkArray<short,hkContainerHeapAllocator> m_mapping;
 };
 
 void hkIndexedTransformSet::calculateMatrices(const hkMatrix4f& parentToWorld, hkArray<hkMatrix4f,hkContainerHeapAllocator>& matricesOut) const

@@ -24,10 +24,10 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "types/BGSSoundCategory.h"
 
 // @f4 0x1402d8df0
 namespace ns_BGSSoundCategorySnapshot_ctor {
-class BGSSoundCategory;
 class TESFile;
 class TESFileArray;
 
@@ -688,7 +688,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_BGSSoundCategory_DEFINED
 #define F4_FORM_REFERENCE_BGSSoundCategory_DEFINED
-class BGSSoundCategory : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);
@@ -1122,9 +1121,6 @@ ConcreteFormFactory<BGSSoundCategorySnapshot, 152>::~ConcreteFormFactory()
 
 // @f4 0x1402da260
 namespace ns_TESForm_DefaultFormIDResolver_BGSSoundCategory_operator_call {
-// src: RTTI
-class BGSSoundCategory : public TESForm {
-};
 
 struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
@@ -1447,7 +1443,6 @@ ListNode* BSTScatterTableKernel_GetAt_BGSSoundCategory(HashTable* self, ListNode
 
 // @f4 0x1402da690
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSSoundCategory_float {
-struct BGSSoundCategory;
 
 struct ScatterEntry {
     BGSSoundCategory* key;

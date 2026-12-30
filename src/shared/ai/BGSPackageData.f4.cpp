@@ -11,6 +11,7 @@
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
 #include "shared/BGSNamedPackageData.h"
+#include "types/AIWorldLocationContext.h"
 
 // @f4 0x1406a9970
 namespace ns_BGSPackageDataRefOLD_AllocateLocation {
@@ -65,7 +66,6 @@ inline NiPointer<TESObjectREFR> GetSmartPointer(ObjectRefHandle handle)
     return reference;
 }
 
-class AIWorldLocationContext;
 
 class BGSAIWorldLocationRefRadius : public IAIWorldLocation {
 public:

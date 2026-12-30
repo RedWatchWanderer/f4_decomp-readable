@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
+#include "havok_base.h"
 
 // @f4 0x141ef2b70
 namespace ns_hkbScriptGenerator_ctor_2 {
@@ -190,41 +191,7 @@ hkbScriptGenerator::hkbScriptGenerator(hkFinishLoadedObjectFlag flag)
 }   // namespace ns_hkbScriptGenerator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141ef2f90
-namespace ns_hkbScriptGenerator_dtor {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytes);
-    virtual void bufFree(void* p, int numBytes);
-};
 
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void v1();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject() const;   // 18
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long lOld, lNew;
-            do {
-                lOld = m_refCountWord;
-                lNew = (((lOld - 1) ^ lOld) & 0xffff) ^ lOld;
-            } while (_InterlockedCompareExchange(&m_refCountWord, lNew, lOld) != lOld);
-            if (static_cast<uint16_t>(lNew) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-    union {
-        mutable volatile long m_refCountWord;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-    };
-};
 
 
 class hkbGenerator { public: virtual ~hkbGenerator(); uint8_t m_base[0x80]; };
@@ -242,4 +209,3 @@ public:
 // src: PC_PDB_2019 0x141ef2f90
 hkbScriptGenerator::~hkbScriptGenerator() {
 }
-}   // namespace ns_hkbScriptGenerator_dtor

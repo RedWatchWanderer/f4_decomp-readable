@@ -4,17 +4,11 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "types/NiTimeController.h"
 
 // @f4 0x141c550a0
-namespace ns_NiExtraDataController_dtor {
 
 
-// src: PC_PDB_2019 (class name; destructor bound)
-class NiTimeController {
-public:
-    virtual ~NiTimeController();
-    uint8_t pad08[0x40];
-};
 
 // src: PC_PDB_2019 (class name; destructor bound)
 class BSFixedString {
@@ -36,4 +30,3 @@ public:
 NiExtraDataController::~NiExtraDataController()
 {
 }
-}   // namespace ns_NiExtraDataController_dtor

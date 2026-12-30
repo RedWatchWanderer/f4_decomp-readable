@@ -9,6 +9,13 @@
 #include "NiAVObject.h"
 #include "NiPointer.h"
 #include "shared/NiBinaryStream.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiNode.h"
+#include "shared/NiTObjectArray.h"
+#include "shared/NiQuaternion.h"
+#include "NiPoint3.h"
+#include "shared/NiColorA.h"
+#include "types/NiParticleInfo.h"
 
 // @f4 0x141c66140
 namespace ns_NiMeshPSysData_CreateClone {
@@ -45,7 +52,6 @@ public:
     static uint32_t MemoryManager_Instance_uiinitFence;     // uiinitFence
 };
 
-class NiCloningProcess;
 
 // src: PC_PDB_2019 (NiPSysData, 0xb0 bytes)
 class __declspec(align(16)) NiPSysData
@@ -62,14 +68,6 @@ protected:
     char m_baseData[0xa8];   // 08 (NiObject, NiGeometryData and particle fields this function does not touch)
 };
 
-class NiNode;
-template <class T> class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    T* m_pObject;
-};
-template <class T> class NiTObjectArray;
 
 // src: PC_PDB_2019 (NiTArray: a growable array; m_usESize counts the used slots)
 template <class T>
@@ -594,56 +592,6 @@ bool NiMeshPSysData_IsEqual(const MeshParticleData* data, const MeshParticleData
 
 // @f4 0x141c66cd0
 namespace ns_NiMeshPSysData_ResolveAddedParticles {
-// src: RTTI (.?AVNiAVObject@@); vtable slot 45 takes one bool (reasoned)
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void UpdateControllers();
-    virtual void PerformOp();
-    virtual void AttachProperty();
-    virtual void SetMaterialNeedsUpdate();
-    virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void SetAppCulled(bool value);
-};
 
 // src: reasoned layout. The node holding the particle meshes (its child array storage at +0x128, NiNode's).
 struct ParticleMeshNode {
@@ -688,10 +636,6 @@ struct ParticleMeshNode {
 };
 
 // src: RTTI (.?AVNiMeshPSysData@@); fields from this function
-class NiQuaternion;
-class NiPoint3;
-class NiColorA;
-class NiParticleInfo;
 class NiMeshPSysData {
 public:
     virtual ~NiMeshPSysData();

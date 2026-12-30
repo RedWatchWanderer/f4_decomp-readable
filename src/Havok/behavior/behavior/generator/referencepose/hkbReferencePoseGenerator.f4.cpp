@@ -4,7 +4,6 @@
 #include "shared/hkbGeneratorPartitionInfo.h"
 
 // @f4 0x1418a5230
-namespace ns_hkbReferencePoseGenerator_ctor_hkFinishLoadedObjectFlag {
 
 class hkbNode
 {
@@ -44,4 +43,3 @@ hkbReferencePoseGenerator::hkbReferencePoseGenerator(hkFinishLoadedObjectFlag fl
     if (flag.m_finishing)
         m_flagsByte = 7;
 }
-}   // namespace ns_hkbReferencePoseGenerator_ctor_hkFinishLoadedObjectFlag

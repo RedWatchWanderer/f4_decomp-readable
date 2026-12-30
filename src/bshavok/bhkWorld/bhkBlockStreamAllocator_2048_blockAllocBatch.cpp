@@ -1,6 +1,7 @@
 #include "BSNonReentrantSpinLock.h"
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkBlockStreamAllocator.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
@@ -34,7 +35,6 @@ struct BSNonReentrantAutoLock {
   }
 };
 
-class hkBlockStreamAllocator;
 struct hkBlockStreamBase {
   struct Stream;
   struct Block {
@@ -56,11 +56,6 @@ public:
 typedef BSTLocklessQueue::PtrMultiProdCons<hkBlockStreamBase::Block, 4096, 0>
     BlockQueue;
 
-class hkBlockStreamAllocator : public hkReferencedObject {
-public:
-  virtual void blockAllocBatch(hkBlockStreamBase::Block **out, int count) = 0;
-  virtual void blockFreeBatch(hkBlockStreamBase::Block **blocks, int count) = 0;
-};
 
 template <int N> class bhkBlockStreamAllocator : public hkBlockStreamAllocator {
 public:

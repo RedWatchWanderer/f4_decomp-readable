@@ -14,6 +14,23 @@
 #include "NiPointer.h"
 #include "NiObjectNET.h"
 #include "BSReadWriteLock.h"
+#include "types/NiStream.h"
+#include "types/NiNode.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSGeometry.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/NiGeometry.h"
+#include "types/NiParticles.h"
+#include "types/NiParticleSystem.h"
+#include "types/BSLines.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiInterpolator.h"
+#include "types/NiRTTI.h"
+#include "types/NiTimeController.h"
 
 // @f4 0x141c54f00
 namespace ns_NiExtraDataController_CopyMembers {
@@ -53,16 +70,10 @@ void NiExtraDataController_CopyMembers(Object* apThis, Arg1* apArg1)
 }   // namespace ns_NiExtraDataController_CopyMembers
 
 // @f4 0x141c54f40
-namespace ns_NiExtraDataController_LoadBinary {
 // Links an extra-data controller after loading: its base class's links, then the name of its extra data.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-class NiStream
-{
-public:
-    void LoadFixedString(BSFixedString& string);   // the string of the stream being loaded
-};
 
 // src: RTTI (NiSingleInterpController)
 class NiSingleInterpController
@@ -87,7 +98,6 @@ void NiExtraDataController::LoadBinary(NiStream& stream)
     NiSingleInterpController::LoadBinary(stream);
     stream.LoadFixedString(extraDataName);
 }
-}   // namespace ns_NiExtraDataController_LoadBinary
 
 // @f4 0x141c54f80
 void NiSingleInterpController_LinkObject();
@@ -106,29 +116,16 @@ namespace ns_NiExtraDataController_RegisterStreamables {
 
 // Private stand-ins until include/ has the types.
 class NiRTTI;
-class NiNode;
 class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
 class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
 class NiTriBasedGeom;
 class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
-class NiCloningProcess;
 class NiStream;
 
 
@@ -209,9 +206,7 @@ void NiExtraDataController_SaveBinary(Object* apThis, unsigned __int64 auiArg1)
 namespace ns_NiExtraDataController_IsEqual {
 
 // src: RTTI (.?AVNiExtraDataController@@); fields from this function, names from the modding community (Gamebryo)
-class NiObjectNET;
 class NiTimeController;
-class NiInterpolator;
 class NiExtraDataController {
 public:
     virtual ~NiExtraDataController();
@@ -398,7 +393,6 @@ class NiInterpController : public NiTimeController
 {
 };
 
-class NiInterpolator;
 class NiSingleInterpController : public NiInterpController
 {
 public:
@@ -446,7 +440,6 @@ struct NiExtraData
     long references;
 };
 
-struct NiInterpolator;
 struct NiFixedString
 {
     const char* text;
@@ -611,12 +604,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-// Run-time type info: a class name and its base class's info.
-class NiRTTI {
-public:
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 
 // NiObjectNET::ms_RTTI
 extern const NiRTTI NiObjectNET_ms_RTTI;
@@ -638,7 +625,6 @@ public:
 };
 
 // src: PC_PDB_2019 (layout, 0x28 bytes)
-class NiTimeController;
 class NiObjectNET {
 public:
     virtual ~NiObjectNET();
@@ -854,7 +840,6 @@ void NiExtraDataController_GetExtraDataPointerFromName(Holder* holder)
 
 // @f4 0x141c55640
 namespace ns_NiExtraDataController_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiExtraDataController_ms_RTTI;
 
 class NiExtraDataController {

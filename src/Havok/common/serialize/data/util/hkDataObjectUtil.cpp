@@ -12,6 +12,9 @@
 #include "shared/hkDataObject_Handle.h"
 #include "shared/hkStringMapOperations.h"
 #include "fields/Copier.h"
+#include "types/hkClass.h"
+#include "types/hkClassNameRegistry.h"
+#include "types/hkPackfileData.h"
 
 // @f4 0x1417db800
 namespace ns_hkDataObjectUtil_toResource {
@@ -119,11 +122,6 @@ hkTypeManager::Type* hkDataObjectUtil::getBasicType(hkTypeManager& typeManager, 
 
 // @f4 0x1417dbcd0
 namespace ns_hkDataObjectUtil_getTypeFromMemberType {
-class hkClass
-{
-public:
-    const char* getName() const;
-};
 namespace hkClassMember
 {
 enum Type { TYPE_VOID };
@@ -4296,7 +4294,6 @@ struct hkMapOperations<hkDataObject_Handle>
     }
 };
 
-class hkClass;
 
 class Copier
 {
@@ -4381,8 +4378,6 @@ class Dummy;
 extern Dummy* hkMapBase_findKey_Copier(void*, hkDataObject_Handle);
 extern int hkSerializeMultiMap_getFirstIndex_hkDataObject_Handle(void*, hkDataObject_Handle);
 extern unsigned hkSerializeMultiMap_insert_hkDataObject_Handle(void*, hkDataObject_Handle, const void*);
-class hkClassNameRegistry;
-class hkPackfileData;
 struct Copier {
     struct PointerPatch { void* m_addr; hkBool m_isVariant, m_isOwning; };
     struct LiveObjectInfo { hkVariant m_variant; int m_refCount, m_size; };

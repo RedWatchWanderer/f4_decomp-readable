@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include "MemoryManager.h"
 #include "NiObject.h"
+#include "types/NiCloningProcess.h"
 
 // @f4 0x141bd1270
 namespace ns_NiFloatExtraData_CreateClone {
@@ -50,7 +51,6 @@ public:
     }
 };
 
-class NiCloningProcess;
 
 class NiExtraData : public NiObject
 {

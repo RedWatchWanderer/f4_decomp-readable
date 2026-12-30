@@ -4,6 +4,8 @@
 #include <new>
 #include "NiPoint3.h"
 #include "shared/BSAudio.h"
+#include "types/IXAudio2SourceVoice.h"
+#include "types/IXAudio2VoiceCallback.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t aSize)
@@ -34,7 +36,6 @@ class BSXAudio2DataSrc;
 class BSXAudio2StreamState;
 class BSGameSound;
 struct BSXAudio2StreamEvent;
-struct IXAudio2SourceVoice;
 struct X3DAUDIO_LISTENER;
 
 // src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator the code sets)
@@ -342,17 +343,6 @@ public:
     bool bStopped;                                     // 97
 };
 
-// src: PDB 1.10.155 (struct IXAudio2VoiceCallback: virtual slots 0 to 6; the size, 0x8)
-struct IXAudio2VoiceCallback
-{
-    virtual void OnVoiceProcessingPassStart(unsigned int) = 0;
-    virtual void OnVoiceProcessingPassEnd() = 0;
-    virtual void OnStreamEnd() = 0;
-    virtual void OnBufferStart(void*) = 0;
-    virtual void OnBufferEnd(void*) = 0;
-    virtual void OnLoopEnd(void*) = 0;
-    virtual void OnVoiceError(void*, HRESULT) = 0;
-};
 
 // src: PDB 1.10.155 (struct X3DAUDIO_DISTANCE_CURVE_POINT and X3DAUDIO_DISTANCE_CURVE: their members and sizes)
 struct X3DAUDIO_DISTANCE_CURVE_POINT

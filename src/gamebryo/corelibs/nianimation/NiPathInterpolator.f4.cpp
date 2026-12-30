@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "types/NiFloatData.h"
 
 // @f4 0x141c22280
 namespace ns_NiPathInterpolator_GetSequenceInterpolator {
@@ -11,12 +12,6 @@ namespace ns_NiPathInterpolator_GetSequenceInterpolator {
 
 
 
-// src: PDB 1.10.155 (base, GetSequenceData and its parameters)
-class NiFloatData : public NiRefObject
-{
-public:
-    void GetSequenceData(float fStartTime, float fEndTime, NiPointer<NiFloatData>& aspFloatData);
-};
 
 // src: PDB 1.10.155 (members, the virtual destructor, GetSequenceInterpolator and its parameters)
 class NiInterpolator

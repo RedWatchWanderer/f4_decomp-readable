@@ -13,6 +13,11 @@
 #include "shared/HandleManager.h"
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatBlackboard.h"
+#include "types/BGSWorldLocation.h"
 
 // @f4 0x1409b50a0
 namespace ns_CombatSuppressiveFireBehavior_StartedSuppression {
@@ -338,8 +343,6 @@ public:
   unsigned uiBufferSize;
   unsigned uiBufferPosition;
 };
-class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
-class BGSLoadGameBuffer;
 
 template <class T> class NiPointer {
 public:
@@ -480,12 +483,9 @@ namespace ns_CombatTacticalUtilities_CheckPartnerMovement {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
 class CombatBehaviorResource;
-class CombatBehaviorThread;
 class CombatController;
 class CombatBehaviorController;
-class CombatBlackboard;
 class Actor;
-class TESObjectREFR;
 
 
 // src: PDB 1.10.155 (the struct template, its members)
@@ -507,22 +507,7 @@ public:
     const TElement& GetLast() const { return (*this)[this->size - 1]; }
 };
 
-// src: PDB 1.10.155 (class, members; the size, 0x18)
-class BGSWorldLocation
-{
-public:
-    NiPoint3 Point;          // 0x00
-    uint8_t unknown00c[0x4];
-    TESForm* pSpace;         // 0x10
-};
 
-// src: PDB 1.10.155 (class; the size, 0x50)
-class CombatBlackboard
-{
-public:
-    uint8_t unknown000[0x48];
-    unsigned int uiFlags;    // 0x48
-};
 
 // src: PDB 1.10.155 (base, member; the size, 0x58)
 class CombatBehaviorResource : public NiRefObject
@@ -554,14 +539,6 @@ public:
     uint8_t unknown068[0x128];
 };
 
-// src: PDB 1.10.155 (base TESForm; the size, 0x110)
-class TESObjectREFR : public TESForm
-{
-public:
-    BGSWorldLocation GetWorldLocation() const;
-
-    uint8_t unknown020[0xf0];
-};
 
 // src: PDB 1.10.155 (base, members, the methods used; the size, 0x490)
 class Actor : public TESObjectREFR

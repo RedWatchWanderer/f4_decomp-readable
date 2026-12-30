@@ -4,6 +4,9 @@
 #include <float.h>
 #include <xmmintrin.h>
 #include "NiPoint3.h"
+#include "types/NiStream.h"
+#include "NiObject.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c7baf0
 namespace ns_NiPSysVortexFieldModifier_CreateClone {
@@ -89,7 +92,6 @@ namespace ns_NiPSysVortexFieldModifier_LoadBinary {
 // NiPSysVortexFieldModifier::LoadBinary (vtable slot 27): loads the base
 // field-modifier data, then the vortex direction.
 
-struct NiStream;
 
 struct NiPSysVortexFieldModifier
 {
@@ -176,7 +178,6 @@ namespace ns_NiPSysVortexFieldModifier_ProcessClone {
 // NiPSysVortexFieldModifier::ProcessClone (vtable slot 32): the clone takes the
 // cloned field object when one was made, else keeps the original one.
 
-struct NiObject;
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 void NiPSysModifier_ProcessClone(NiObject* self, void* cloning);
@@ -298,7 +299,6 @@ void* NiPSysVortexFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c7cf70
 namespace ns_NiPSysVortexFieldModifier_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysVortexFieldModifier_ms_RTTI;
 
 class NiPSysVortexFieldModifier {

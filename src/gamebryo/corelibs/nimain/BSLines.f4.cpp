@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "types/NiCloningProcess.h"
 
 // @f4 0x142976510
 namespace ns_BSLines_CreateClone {
@@ -51,7 +52,6 @@ public:
     }
 };
 
-class NiCloningProcess;
 
 class BSGeometry : public NiObject
 {

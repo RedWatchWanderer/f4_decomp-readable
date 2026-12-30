@@ -22,6 +22,8 @@
 #include "BSTEventSink.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "NiPointer.h"
+#include "types/NiNode.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // @f4 0x140fbad50
 namespace ns_Hazard_Manager_RemoveAll {
@@ -474,7 +476,6 @@ class BGSHazard;
 class TESObjectCELL;
 class TESBoundObject;
 class NiPoint3;
-class NiNode;
 class NiLight;
 
 template <class T>
@@ -529,7 +530,6 @@ public:
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 
 

@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "hknpSolverInfo.h"
 #include "shared/hknpDeactivationState.h"
+#include "types/hkBlockStreamAllocator.h"
 
 class hknpSimulationThreadContext;
 struct hknpManifoldCollisionCache;
@@ -1144,7 +1145,6 @@ class hknpMotion;
 class hknpBodyQuality;
 class hknpMotionProperties;
 struct hknpIdxRange;
-class hkBlockStreamAllocator;
 class hknpSimulationContext;
 struct hknpSolverData;
 class hkIntSpaceUtil;

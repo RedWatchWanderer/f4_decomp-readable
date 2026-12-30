@@ -22,6 +22,22 @@
 #include "shared/BSPointerHandleManagerInterface.h"
 #include "shared/BSStaticStringT.h"
 #include "shared/NiTFlags.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/ActiveEffectList.h"
+#include "types/ActorCause.h"
+#include "types/ActorMagicCaster.h"
+#include "types/ActorMover.h"
+#include "types/BGSAnimationSequencer.h"
+#include "types/BGSBehaviorRootData.h"
+#include "types/BGSDecalGroup.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSLocation.h"
+#include "types/BGSOutfit.h"
+#include "types/BGSScene.h"
+#include "types/BGSListForm.h"
+#include "types/ActorKnowledge.h"
 
 class TESObjectREFR;
 
@@ -142,7 +158,6 @@ class BGSInventoryList;
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (T0, T1, T2, T3) are ours; bytes no
 // member names are gaps named by their offset)
-class BGSLoadGameBuffer;
 class BSNavmeshInfo;
 class CombatAimController;
 class CombatCoverLocation;
@@ -219,25 +234,12 @@ enum ACTOR_LIFE_STATE;
 enum ACTOR_LOS_LOCATION;
 class CFilter;
 class AIProcess;
-class ActiveEffectList;
 class Actor;
 struct ActorCPMEvent;
-class ActorCause;
-class ActorMagicCaster;
 struct ActorMotionFeedbackData;
 struct ActorMotionFeedbackOutput;
-class ActorMover;
 class ActorValueInfo;
 class AlchemyItem;
-class BGSAnimationSequencer;
-struct BGSBehaviorRootData;
-class BGSDecalGroup;
-class BGSDialogueBranch;
-class BGSEquipSlot;
-class BGSKeyword;
-class BGSLocation;
-class BGSOutfit;
-class BGSScene;
 enum BIPED_OBJECT;
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -505,13 +507,11 @@ public:
 
 
 
-class BGSListForm;
 class CachedValues;
 struct HighProcessData;
 struct MiddleHighProcessData;
 struct MiddleLowProcessData;
 struct ObjectstoAcquire;
-class ActorKnowledge;
 enum FIGHT_REACTION { FIGHT_REACTION_NEUTRAL, FIGHT_REACTION_ENEMY, FIGHT_REACTION_ALLY, FIGHT_REACTION_FRIEND, FIGHT_REACTION_COUNT };
 
 // src: PDB 1.10.155 (the members at their offsets, the size, 0xe8; GetCommandingActor, GetEndAlarm and

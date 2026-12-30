@@ -19,6 +19,11 @@
 #include "shared/MovementMessage.h"
 #include "shared/IPathBuilderTracker.h"
 #include "BSTArray_inst.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/ScrapHeap.h"
+#include "types/BSVirtualPathingNode.h"
+#include "types/BSNavmesh.h"
 
 // @f4 0x1425203f0
 namespace ns_CheckLineOfSightFilterMisc_CanCrossEdge {
@@ -380,8 +385,6 @@ bool BSPathBuilder_CheckSearchFinished(const BSPathBuilder*)
 
 // @f4 0x142520c00
 namespace ns_BSPathBuilder_UpdateDetailedPath {
-class BSNavmeshInfo;
-class BSPathingCell;
 class ScrapHeap;
 template<class T> class BSTArray;
 class BSPathingLocation {
@@ -904,15 +907,7 @@ checkCurrent:
 
 // @f4 0x1425251a0
 namespace ns_BSPathBuilder_GetStartLocation {
-class BSNavmeshInfo;
-class BSPathingCell;
-class ScrapHeap;
 class MovementLog;
-class BSVirtualPathingNode {
-public:
-    BSPathingLocation Location;
-    MovementMessage* spActionAtNode;
-};
 template<class T, unsigned N> class BSTSmallArray {
     unsigned capacity : 31;
     unsigned local : 1;
@@ -988,11 +983,6 @@ tryCurrent:
 // @f4 0x1425253f0
 namespace ns_BSPathBuilder_GetEndLocation {
 class MovementMessage;
-class BSVirtualPathingNode {
-public:
-  BSPathingLocation Location;
-  MovementMessage* spActionAtNode;
-};
 template <class T, unsigned N> struct NodeArrayStorage {
   unsigned capacity;
   union {
@@ -1019,7 +1009,6 @@ extern PathLog *BSPathingRequest_GetPathBuilderTracker(BSPathingRequest *);
 extern PathLog *BSTSingletonImplicit_NullPathBuilderTracker_QInstance();
 extern void IPathBuilderTracker_Message(PathLog *, const char *, ...);
 extern unsigned BSPathingSolution_GetVirtualPathingNodeIndex(BSPathingSolution *, BSVirtualPathingNode *);
-class ScrapHeap;
 class BSPathBuilder {
   void *interfaceTable;
   BSPathingLocation StartLocation;
@@ -1374,7 +1363,6 @@ bool BSPathBuilder::ValidateCurvatureOrClearTangentAtNode(
 
 // @f4 0x142527840
 namespace ns_AddLoadedPathMeshes {
-class ScrapHeap;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
 class BSScrapArrayAllocator {
@@ -1397,11 +1385,6 @@ struct Unknown_Functor {
 // src: f4decomp_symbols.json (BSCRC32::GenerateCRC)
 void BSCRC32_GenerateCRC_2(uint32_t& auiCRC, uint32_t auiKey, uint32_t auiSeed);
 
-// One navmesh of the pathing graph.  src: PC_PDB_2019 BSNavmeshInfo
-class BSNavmeshInfo {
-public:
-    uint32_t NavMeshID;
-};
 
 // A BSScrapArray<const BSNavmeshInfo*>.  src: PC_PDB_2019 BSScrapArray
 class Unknown_InfoArray : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -1485,7 +1468,6 @@ public:
     int32_t iLastLoadedVirtualNodeIndex;
 };
 
-class BSNavmesh;
 
 // One slot of the loaded-navmesh table.
 struct Unknown_Entry {
@@ -1850,7 +1832,6 @@ struct NodeData {
     NiPoint3 position;
 };
 }
-class ScrapHeap;
 class BSScrapArrayAllocator {
 protected:
     ScrapHeap* pScrapHeap;
@@ -2389,7 +2370,6 @@ WrappedMemberOwner* WrappedMemberOwner::BSTHashMapBase_ctor_BSNavmesh()
 
 // @f4 0x1425287f0
 namespace ns_BSTScatterTableBase_ctor_BSNavmesh {
-class ScrapHeap;
 struct MemoryManager {
     ScrapHeap* GetThreadScrapHeap();
 };

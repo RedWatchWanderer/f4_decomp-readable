@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include <cstdlib>
 #include <new>
+#include "types/BGSEquipSlot.h"
 
 // @f4 0x1401e6b20
 namespace ns_ActorUtils_GetBodyPart3D_BGSBodyPartData {
@@ -63,7 +64,6 @@ private:
     const void* entry;
 };
 
-class BGSEquipSlot;
 
 struct EquipSlotData
 {

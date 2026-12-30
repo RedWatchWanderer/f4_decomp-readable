@@ -21,6 +21,9 @@
 #include "shared/TableEntry.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "NiPointer.h"
+#include "types/BGSKeyword.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiExtraDataContainer.h"
 
 // @f4 0x1401b14f0
 namespace ns_BGSKeywordFunc_RemapNode {
@@ -561,7 +564,6 @@ void HashTable::BSTScatterTableBase_SetAtImpl_BGSKeywordFunc(const uint64_t* key
 
 // @f4 0x1401b1c00
 namespace ns_BSVisit_TraverseScenegraphAVObjectsPostOrder_lambda_dc1c99ae {
-class BGSKeyword;
 class NiNode;
 
 void BSFixedString_dtor(BSFixedString* string);
@@ -571,14 +573,12 @@ void BSFixedString_dtor(BSFixedString* string);
 
 // src: PDB 1.10.155
 class NiObject;
-class NiCollisionObject;
 
 // src: PDB 1.10.155
 class NiObject : public NiRefObject {
 };
 
 // src: PDB 1.10.155
-class NiExtraDataContainer;
 class NiObjectNET : public NiObject {
 public:
     virtual const void* GetRTTI() const;                 // 0x10

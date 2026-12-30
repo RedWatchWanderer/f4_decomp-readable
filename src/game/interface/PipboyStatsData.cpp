@@ -26,6 +26,9 @@
 #include "BSTEventSource.h"
 #include "shared/SmartPtr.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/PipboyThrottleManager.h"
+#include "types/EffectItem.h"
+#include "shared/RefObj.h"
 
 // @f4 0x140c40510
 namespace ns_PipboyStatsData_lambda_3917b636_operator_call {
@@ -66,7 +69,6 @@ namespace ns_PipboyStatsData_ctor {
 // src: reasoned name PipboyStatsData constructor (PC_PDB_2019 0x140c405b0, class layout from the same build)
 
 class PipboyArray;
-class PipboyThrottleManager;
 
 extern char PipboyStatsData_vftable_PipboyDataGroup[];   // PipboyStatsData vtable, PipboyDataGroup part
 extern char PipboyStatsData_vftable_ActorValueEvents[];   // BSTEventSink<ActorValueEvents::ActorValueChangedEvent> part
@@ -1437,7 +1439,6 @@ public:
 };
 
 class MagicItem;
-class EffectItem;
 
 class EffectSetting
 {
@@ -2107,10 +2108,6 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
 
 // @f4 0x140c42800
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_ActiveEffect {
-struct RefObj {
-    virtual ~RefObj();
-    volatile long refCount;
-};
 
 
 struct ScatterEntry {

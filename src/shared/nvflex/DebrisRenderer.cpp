@@ -16,6 +16,7 @@
 #include "shared/ScatterTableCounts.h"
 #include "NiAVObject.h"
 #include "shared/NiRefObj.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x140266160
 namespace ns_DebrisRenderer_lambda_3763db3e_ctor {
@@ -978,7 +979,6 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(unsigned char* cbuffer, unsigned* initFence);
 void MemoryManager_Deallocate(unsigned char* cbuffer, void* block, bool aligned);
 
-class TESObjectCELL;
 
 namespace NVFlex {
 struct DebrisNode {

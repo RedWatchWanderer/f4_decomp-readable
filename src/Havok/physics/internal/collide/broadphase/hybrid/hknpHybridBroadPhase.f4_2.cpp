@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hkAabb16.h"
+#include "types/hknpCollisionQueryDispatcherBase.h"
 
 // @f4 0x14178d180
 namespace ns_hknpHybridBroadPhase_queryPoint {
@@ -124,7 +125,6 @@ struct hknpShapeTagCodec {
 };
 
 extern const hkVector4f g_vectorfConstants_2_m128_f32_0, xmm_3f8000003f8000003f8000003f800000;
-class hknpCollisionQueryDispatcherBase;
 class hknpWorld {
   public:
     char m_worldState[0x200];

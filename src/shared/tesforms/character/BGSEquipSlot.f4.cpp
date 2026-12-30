@@ -7,6 +7,8 @@
 #include <new>
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "types/FORM.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140563bb0
 namespace ns_BGSEquipSlot_ClearData {
@@ -94,16 +96,6 @@ enum CHUNK_ID {
     CHUNK_ANAM = 0x4d414e41
 };
 
-// The header of the form being read.  src: PC_PDB_2019 FORM
-struct FORM {
-    uint32_t form;
-    uint32_t length;
-    uint32_t flags;
-    uint32_t iFormID;
-    uint32_t iVersionControl;
-    uint16_t sFormVersion;
-    uint16_t sVCVersion;
-};
 
 // The plugin file being read.  src: f4decomp_symbols.json (TESFile), PC_PDB_2019 (m_actualChunkSize)
 class TESFile {
@@ -202,12 +194,6 @@ public:
     uint32_t m_actualChunkSize;
 };
 
-// The thread's scrap heap.  src: f4decomp_symbols.json (ScrapHeap)
-class ScrapHeap {
-public:
-    void* Allocate(size_t auiSize, size_t auiAlignment);
-    void Deallocate(void* apMemory);
-};
 
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;

@@ -7,6 +7,11 @@
 #include "BSIntrusiveRefCounted.h"
 #include "Setting.h"
 #include "shared/BSPrecisionTimer.h"
+#include "shared/CombatPathBuilder.h"
+#include "types/CombatPathingRequest.h"
+#include "shared/CombatPathingSearchPolicy.h"
+#include "types/BSNavmeshVertex.h"
+#include "types/AStarSearchBase.h"
 
 // src: PC_PDB_2019 0x14116ffb0 (the function name, its parameter and the shape below)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -15,15 +20,10 @@
 
 class BSNavmesh;
 class CombatNavmeshSearch;
-class CombatPathBuilder;
 class CombatPathingGoalPolicy;
-class CombatPathingRequest;
-class CombatPathingSearchPolicy;
-class GameSettingCollection;
 struct BSFastNavmeshTriHandle;
 struct BSFastNavmeshTriLocation;
 struct BSNavmeshTriangle;
-struct BSNavmeshVertex;
 template <class TNodeData, class TNodeLink> class AStarNode;
 template <class TSearchNode, class TSearchLink, int TSearchSize> class AStarSearch;
 template <class TScrapItem> class BSScrapArray;
@@ -74,11 +74,6 @@ struct BSNavmeshTriangle
     unsigned char GetTraversalFlags() const { return ucTraversalFlags; }
 };
 
-// src: PDB 1.10.155 (members at their offsets, the size, 0xc)
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
-};
 
 // src: PDB 1.10.155 (the constructors, the copy assignment, parameter names, members at their offsets, the size, 0x10)
 struct BSFastNavmeshTriHandle
@@ -140,10 +135,6 @@ public:
     CombatFlagsT<char> Flags;
 };
 
-// src: PDB 1.10.155 (base, the size, 0x4)
-class AStarSearchBase : public BSIntrusiveRefCounted
-{
-};
 
 // src: PDB 1.10.155 (the class template, from its instance AStarQueue<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>
 // (the parameter names are ours), the destructor, the constructor, members at their offsets, the size, 0xa8)

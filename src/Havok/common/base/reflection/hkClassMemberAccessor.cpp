@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
+#include "types/hkClassMemberAccessor.h"
 
 // @f4 0x141938920
 void hkClassMemberAccessor_connect_hkClassMember(void*);
@@ -194,27 +195,16 @@ hkHalf& hkClassMemberAccessor::asHalf(int index) const
 }   // namespace ns_hkClassMemberAccessor_asHalf
 
 // @f4 0x141938a90
-namespace ns_hkClassMemberAccessor_asInt32 {
 // src: PC_PDB_2019 0x141938a90
 // hkClassMemberAccessor::asUint32
 
 class hkClassMember;
 
-class hkClassMemberAccessor
-{
-public:
-    unsigned int& asUint32(int index) const;
-
-private:
-    void* m_address;                    // 0x00
-    const hkClassMember* m_member;      // 0x08
-};
 
 unsigned int& hkClassMemberAccessor::asUint32(int index) const
 {
     return reinterpret_cast<unsigned int*>(m_address)[index];
 }
-}   // namespace ns_hkClassMemberAccessor_asInt32
 
 // @f4 0x141938ab0
 namespace ns_hkClassMemberAccessor_asUint32 {
@@ -274,25 +264,14 @@ void** hkClassMemberAccessor_asUlong(const PointerArray* array, int index)
 }   // namespace ns_hkClassMemberAccessor_asUlong
 
 // @f4 0x141938b30
-namespace ns_hkClassMemberAccessor_asInt16 {
 class hkClassMember;
 
-// An accessor that reads one element of a reflected class member as a primitive.
-class hkClassMemberAccessor {
-public:
-    short& asInt16(int index) const;
-
-private:
-    void* m_address;                  // +0x00
-    const hkClassMember* m_member;    // +0x08
-};
 
 // src: PC_PDB_2019 0x141938b30
 short& hkClassMemberAccessor::asInt16(int index) const
 {
     return ((short*)m_address)[index];
 }
-}   // namespace ns_hkClassMemberAccessor_asInt16
 
 // @f4 0x141938b50
 namespace ns_hkClassMemberAccessor_asUint16 {

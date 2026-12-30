@@ -17,6 +17,10 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/NiCamera.h"
+#include "types/NiAccumulator.h"
+#include "types/ShadowSceneNode.h"
+#include "types/BSCullingProcess.h"
 
 // @f4 0x1401e8040
 namespace ns_VatsEffectControl_InitSDM {
@@ -198,8 +202,6 @@ class NiAccumulator {
 class ShadowSceneNode;
 
 
-class NiCamera : public NiAVObject {
-};
 
 class BSGeometry : public NiAVObject {
 public:
@@ -523,10 +525,7 @@ void VatsEffectControl::RenderQueriesAndMask(NiCamera *apCamera) {
 // @f4 0x1401e9080
 namespace ns_VatsEffectControl_RenderMask {
 // src: PC_PDB_2019 0x1401e9080
-class NiCamera;
 class NiVisibleArray;
-class NiAccumulator;
-class ShadowSceneNode;
 class BSShaderAccumulator {
 public:
     char pad000[0x558];
@@ -729,8 +728,6 @@ void VatsEffectControl::RenderMask(NiCamera* apCamera)
 
 // @f4 0x1401ea820
 namespace ns_VatsEffectControl_lambda_f4b82b16_operator_call {
-class NiCamera;
-class BSCullingProcess;
 class BSShaderAccumulator;
 class VatsEffectTarget;
 

@@ -813,7 +813,6 @@ void hkaBlender::blend(hkQuaternion* __restrict dst, hkReal* weightsOut, const h
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSimdReal_0")
 #pragma push_macro("hkSimdReal_1")
-namespace ns_hkaBlender_blend_hkQsTransformf_float_ROTATION_MODE {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 // hkMathHeaderConstantDefinitions.h (Havok 2014.1)
@@ -1044,7 +1043,6 @@ void hkaBlender::blend( hkQsTransform* __restrict dst, hkReal* weightsOut,const 
 		}
 	}
 }
-}   // namespace ns_hkaBlender_blend_hkQsTransformf_float_ROTATION_MODE
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("hkSimdReal_0")
 #pragma pop_macro("hkSimdReal_1")

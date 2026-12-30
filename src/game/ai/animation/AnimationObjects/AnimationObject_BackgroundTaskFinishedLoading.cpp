@@ -10,6 +10,9 @@
 #include <intrin.h>
 #include "BSPointerHandle.h"
 #include "BSNonReentrantSpinLock.h"
+#include "types/BSInputEnableLayer.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BGSModelMaterialSwap.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -17,13 +20,11 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and layout of the stand-in types; untouched
 // ranges are gaps named by their offset)
 
-class BSInputEnableLayer;
 class HandleManager;
 class QueuedAnimationObject;
 class SimpleAnimationGraphManagerLoadingTask;
 class TESObjectREFR;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent
 {
     struct Event;
@@ -208,12 +209,6 @@ struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, TOperations<
 {
 };
 
-// src: PDB 1.10.155 (base; the size, 0x40)
-class BGSModelMaterialSwap
-{
-public:
-    uint8_t unknown000[0x40];
-};
 
 // src: PDB 1.10.155 (bases, members, the size, 0x70)
 class TESObjectANIO : public TESForm, public BGSModelMaterialSwap

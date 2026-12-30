@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "shared/NiBinaryStream.h"
 #include "shared/VirtualObject.h"
+#include "types/NiCloningProcess.h"
 
 // @f4 0x141c483f0
 namespace ns_BSGrabIKNote_LoadBinary {
@@ -155,7 +156,6 @@ protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apFence);
 };
 
-class NiCloningProcess;
 
 // src: PC_PDB_2019 (NiObject)
 class NiObject : public NiRefObject

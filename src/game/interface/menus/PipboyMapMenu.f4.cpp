@@ -12,6 +12,9 @@
 #include "shared/FixedString.h"
 #include "shared/PipboyValue.h"
 #include "BSHandleRefObject.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x140b85d60
 namespace ns_PipboyMapMenu_SetMapPageObj {
@@ -539,8 +542,6 @@ inline bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPr
 
 TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);
 
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingLocation
 {
 public:
@@ -1950,7 +1951,6 @@ private:
 }
 
 
-class TESObjectCELL : public TESForm {};
 
 class TESWorldSpace : public TESForm {
 public:

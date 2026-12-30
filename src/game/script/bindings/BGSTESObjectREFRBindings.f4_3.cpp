@@ -3,6 +3,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "BSReadWriteLock.h"
+#include "BSExtraData.h"
 
 // @f4 0x141403c20
 #pragma push_macro("VF_PAD")
@@ -31,7 +32,6 @@ public:
     Handle handle;
 };
 
-class BSExtraData;
 class BaseExtraList {
 public:
     bool HasExtra(unsigned char type) const;

@@ -24,6 +24,8 @@
 #include "shared/Walker.h"
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpShapeKeyPath.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hknpClosestPointsQuery.h"
 
 // @f4 0x1416031b0
 namespace ns_hknpClosestPointFuncs_convexVsConvex_hknpExternMeshShapeUtil {
@@ -41,7 +43,6 @@ struct hkRelArrayVertices {
     }
 };
 
-class hkRefCountedProperties;
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
 public:
     uint16_t m_flags;
@@ -605,18 +606,6 @@ struct hknpShapeKeyPath {
     int m_size;
 };
 
-// stand-in: hkPadSpu<T> (a plain wrapper on PC)
-template <class T>
-class hkPadSpu {
-public:
-    hkPadSpu() {}
-    hkPadSpu(T v) : m_storage(v) {}
-    operator T() const { return m_storage; }
-    T operator->() const { return m_storage; }
-
-private:
-    T m_storage;
-};
 
 // stand-in: hknpShapeQueryInfo
 struct hknpShapeQueryInfo {
@@ -648,11 +637,6 @@ struct hknpShapeQueryInfo {
     hkVector4 m_shapeScaleOffset;       // 50
 };
 
-// stand-in: the target of the query and its filter data
-struct hknpQueryFilterData {
-    uint64_t q0;
-    uint64_t q1;
-};
 
 struct QueryTarget {
     uint64_t q00;                       // 00
@@ -2680,7 +2664,6 @@ public:
 
 struct hknpCollisionQueryContext;
 struct hknpAabbQuery { hkUint8 m_pad[0x40]; };
-struct hknpClosestPointsQuery { hkUint8 m_pad[0x38]; };
 struct hknpShapeQueryInfo
 {
 	hkPadSpu<const void*> m_body;

@@ -6,6 +6,8 @@
 #include <float.h>
 #include <new>
 #include <intrin.h>
+#include "types/TESRegionPoint.h"
+#include "types/TESRegionPointList.h"
 
 // @f4 0x1402972e0
 namespace ns_TESRegionPointList_Add {
@@ -449,34 +451,8 @@ bool TESRegionPointList::IntersectsRect(const NiPoint2 &aRectMin,
 }   // namespace ns_TESRegionPointList_IntersectsRect
 
 // @f4 0x1402982e0
-namespace ns_TESRegionPointList_IsInsideRegion {
 
-class TESRegionPoint
-{
-public:
-    NiPoint2 Point;
 
-    static float XIntercept(const TESRegionPoint* apVertex1, const TESRegionPoint* apVertex2, float afTestY);
-};
-
-class TESRegionPointList : public BSSimpleList<TESRegionPoint*>
-{
-public:
-    class ScaleResult;
-
-    float GetMinX() const;
-    float GetMaxX() const;
-    float GetMinY() const;
-    float GetMaxY() const;
-    bool IsInsideRegion(const TESRegionPoint* apTest) const;
-
-    ScaleResult* pLastScaleResult;      // +16
-    bool bOwnsPointMemory;              // +24
-    NiPoint2 Minimums;                  // +28
-    NiPoint2 Maximums;                  // +36
-    unsigned int iDistanceInsideAtMax;  // +44
-    unsigned int iCount;                // +48
-};
 
 __forceinline float TESRegionPointList::GetMinX() const
 {
@@ -599,7 +575,6 @@ bool TESRegionPointList::IsInsideRegion(const TESRegionPoint* apTest) const
 
     return iCrossings % 2 ? true : false;
 }
-}   // namespace ns_TESRegionPointList_IsInsideRegion
 
 // @f4 0x1402984f0
 namespace ns_TESRegionPointList_GetScaleBasedOnLocation {

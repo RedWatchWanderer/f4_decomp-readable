@@ -678,7 +678,6 @@ extern "C" TESRegionObject* TESRegionObject_scalar_deleting_dtor(TESRegionObject
 }   // namespace ns_TESRegionObject_scalar_deleting_dtor
 
 // @f4 0x140295940
-namespace ns_TESRegionObject_GetID {
 class TESRegionObject {
 public:
     uint32_t GetID() const;
@@ -688,7 +687,6 @@ uint32_t TESRegionObject::GetID() const
 {
     return 0;
 }
-}   // namespace ns_TESRegionObject_GetID
 
 // @f4 0x140295950
 // Returns the object it is given, unchanged.

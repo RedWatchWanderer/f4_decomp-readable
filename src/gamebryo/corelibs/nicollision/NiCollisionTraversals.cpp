@@ -21,6 +21,12 @@
 #include "shared/NiTNewInterface.h"
 #include "shared/NiBoundingVolume.h"
 #include "fields/NiAVObject.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiRTTI.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiSwitchNode.h"
+#include "types/NiNode.h"
 
 // @f4 0x141bdc230
 namespace ns_NiCollisionTraversals_IFindIntersections_ctor {
@@ -130,7 +136,6 @@ void NiCollisionTraversals_CreateCollisionData()
 
 // @f4 0x141bdc340
 namespace ns_NiCollisionTraversals_CheckForCollisionData {
-class NiCollisionObject;
 class NiNode;
 
 
@@ -894,10 +899,6 @@ int NiCollisionTraversals::TestCollisionsForRecord0(NiNode* pkNode, float fDelta
 // @f4 0x141bdd000
 namespace ns_NiCollisionTraversals_TestCollisionsForRecord1 {
 class NiNode;
-class NiRTTI;
-class NiTimeController;
-class NiCollisionObject;
-class NiExtraDataContainer;
 
 
 
@@ -972,7 +973,6 @@ int TestCollisionsForRecord1(NiNode* node, float time, NiCollisionGroup::Record&
 
 // @f4 0x141bdd0e0
 namespace ns_NiCollisionTraversals_TestHandleCollisions {
-class NiAVObject;
 
 class NiCollisionGroup {
 public:
@@ -2293,12 +2293,6 @@ namespace ns_NiCollisionTraversals_Find_OBBvsABV {
 class NiCollisionData;
 
 
-// src: PDB 1.10.155 (class): only its size is known here
-class NiCollisionObject
-{
-private:
-    uint8_t unknown000[0x18];
-};
 
 // src: PDB 1.10.155 (members, GetCollisionObject): only the collision object is used here
 class NiAVObject
@@ -2837,8 +2831,6 @@ int NiCollisionTraversals::Test_ABVvsABV(float deltaTime, NiAVObject* obj1, Node
 }   // namespace ns_NiCollisionTraversals_Test_ABVvsABV
 
 // @f4 0x141bde790
-namespace ns_NiCollisionTraversals_HandleCollisions {
-class NiAVObject;
 
 class NiCollisionGroup
 {
@@ -2956,11 +2948,9 @@ int NiCollisionTraversals::HandleCollisions(float fDeltaTime, NiCollisionGroup::
 
     return 0;
 }
-}   // namespace ns_NiCollisionTraversals_HandleCollisions
 
 // @f4 0x141bde960
 namespace ns_NiCollisionTraversals_FindIntersectionsSwitchNode {
-struct NiAVObject;  // src: PC_PDB_2019 0x141bde960
 
 struct NiPick  // src: PC_PDB_2019 0x141bde960
 {
@@ -2999,11 +2989,6 @@ struct NiPick  // src: PC_PDB_2019 0x141bde960
     bool m_bReturnColor;           // 0x4B
 };
 
-struct NiSwitchNode  // src: PC_PDB_2019 0x141bde960
-{
-    char pad0[0x144];
-    int m_iIndex;                  // 0x144
-};
 
 NiAVObject* NiSwitchNode_GetActiveChild(NiSwitchNode* pkSwitch);  // NiSwitchNode::GetActiveChild
 
@@ -3277,10 +3262,6 @@ namespace ns_NiPick_Record_ctor {
 
 
 
-// src: PDB 1.10.155 (base)
-class NiNode : public NiRefObject
-{
-};
 
 // src: PDB 1.10.155 (member); the assignment takes the new object, stores it, then releases the old one, as the game
 // does

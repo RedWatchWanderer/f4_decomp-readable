@@ -41,6 +41,13 @@
 #include "shared/IMenu.h"
 #include "shared/PipboyValue.h"
 #include "shared/Form.h"
+#include "types/BSInputEventSingleUser.h"
+#include "types/BGSKeyword.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSConstructibleObject.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "shared/QueuedFile.h"
+#include "types/BGSSaveGameBuffer.h"
 
 // @f4 0x14126f220
 namespace ns_FavoritesMenu_lambda_3917b636_operator_call {
@@ -547,12 +554,6 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const T& arEvent, BSTEventSource<T>* apSource) = 0;
 };
 
-class BSInputEventSingleUser
-{
-public:
-    virtual ~BSInputEventSingleUser();
-    char pad08[0x18];
-};
 
 class UI
 {
@@ -654,7 +655,6 @@ int FavoritesManager::SetFavorite(Entry** item)
 
 // @f4 0x14126fc00
 namespace ns_FavoritesManager_CanFavorite {
-class BGSKeyword;
 class TBO_InstanceData;
 BGSKeyword* PowerArmor_GetBatteryKeyword() throw();    // PowerArmor::GetBatteryKeyword
 
@@ -809,15 +809,10 @@ void EventSender::FavoritesManager_SetQuickkeyItem_FavoritesMenu(EventTarget* ta
 
 // @f4 0x141270000
 namespace ns_FavoritesManager_SetQuickkeyItem_BSTArray {
-template <class T, class Allocator> class BSTArray;
 namespace InventoryInterface { class Handle; }
 class FavoritesManager;
 class PipboyObject;
 
-class ExtraDataList {
-public:
-    char GetQuickkeyIndex() const;
-};
 
 class TESBoundObject;
 class BGSInventoryItem {
@@ -914,7 +909,6 @@ namespace UIUtils
     void PlayMenuSound(const char* apSoundName);
 }
 
-class BGSConstructibleObject;
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -1534,10 +1528,6 @@ class TESBoundObject : public TESForm
 {
 };
 
-// src: PC_PDB_2019
-class BGSConstructibleObject : public TESForm
-{
-};
 
 // src: PC_PDB_2019
 class BGSSaveGameBuffer
@@ -1720,18 +1710,9 @@ void FavoritesManager::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 
 // @f4 0x141270af0
 namespace ns_FavoritesManager_LoadGame {
-class BGSLoadGameBuffer {
-public:
-  virtual ~BGSLoadGameBuffer();
-  virtual unsigned char GetVersion();
-  unsigned LoadVariableSizedValue();
-  bool LoadFormID(unsigned &);
-  void LoadDataEndian(void *, unsigned, unsigned);
-};
 
 // The lookup takes only the numeric ID and returns the form for a runtime cast.
 extern TESForm *TESForm_GetFormByNumericID(unsigned aiSearchID);
-class BGSConstructibleObject : public TESForm {};
 class TESBoundObject : public TESForm {};
 class BGSComponent : public TESBoundObject {};
 namespace BSCRC32 {
@@ -1860,16 +1841,10 @@ template <class T> static inline T *loadForm(BGSLoadGameBuffer *buffer) {
   return dynamic_cast<T *>(TESForm_GetFormByNumericID(id));
 }
 
-class QueuedFile;
 namespace BGSInventoryListEvent { struct Event; }
 namespace InventoryInterface { struct FavoriteChangedEvent; }
 namespace FavoriteMgr_Events { struct ComponentFavoriteEvent; }
 
-class BSInputEventSingleUser {
-public:
-  virtual ~BSInputEventSingleUser();
-  unsigned char inputState[0x18];
-};
 
 class FavoritesManager :
     public BSInputEventSingleUser,
@@ -3057,9 +3032,6 @@ int BSTArray_PipboyObject_BSTArrayHeapAllocator_ForEach_lambda_0449f1fc(PipboyOb
 
 // @f4 0x1412731c0
 namespace ns_BSTSetBase_ForEach_BGSConstructibleObject {
-class BGSConstructibleObject : public TESForm
-{
-};
 
 namespace BSCRC32
 {
@@ -3274,11 +3246,6 @@ public:
     }
 };
 
-class BGSSaveGameBuffer
-{
-public:
-    void SaveFormID(const TESForm* apForm, unsigned int auiFlags);
-};
 
 // The lambda passed to ForEach (captures the buffer by reference): save every recipe's form ID.
 struct SaveRecipeFunctor
@@ -3715,19 +3682,9 @@ struct ArrayElementDeleter {
 // A form.  src: RTTI
 
 // A recipe for crafting.  src: RTTI
-class BGSConstructibleObject;
-
-// The buffer a save game is written to.  src: modding community (Buffout 4 PDB, name)
-class BGSSaveGameBuffer {
-public:
-    // BGSSaveGameBuffer::SaveFormID  // src: modding community (Buffout 4 PDB)
-    void SaveFormID(TESForm* form, uint32_t flags);
-};
 
 
-// src: RTTI
-class BGSConstructibleObject : public TESForm {
-};
+
 
 // A hash table: a set of recipes.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
@@ -4100,10 +4057,6 @@ bool BGSLoadGameBuffer_LoadFormID_BGSComponent(Reader* reader, BGSComponent** ou
 
 // @f4 0x141273b90
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSConstructibleObject {
-// src: RTTI
-class BGSConstructibleObject : public TESForm
-{
-};
 
 struct Reader
 {

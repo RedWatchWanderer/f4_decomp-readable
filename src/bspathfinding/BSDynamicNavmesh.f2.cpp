@@ -13,6 +13,9 @@
 #include <float.h>
 #include "NiPoint3A.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/bhkWorld.h"
+#include "types/TESObjectCELL.h"
+#include "types/BSNavmeshTriangle.h"
 
 // @f4 0x1424d8b40
 namespace ns_DynamicNavmesh_UpdateNavmeshZBoundsForXYRange {
@@ -169,8 +172,6 @@ struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
     }
 };
 
-class bhkWorld;
-class TESObjectCELL { public: bhkWorld* GetbhkWorld() const; };
 
 class TES { public: TESObjectCELL* GetCurrentCell(); };
 extern TES* tes_2;
@@ -249,15 +250,6 @@ namespace ns_DynamicNavmesh_BuildThread_ConnectExternalPortals_ValidPortalLink_C
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
-// src: reasoned (type name in the PDB scope list; fields reasoned from use)
-struct BSNavmeshTriangle
-{
-    unsigned short Vertices[3];
-    unsigned short Triangles[3];
-    float fHeight;
-    unsigned int uiTriangleFlags;
-    unsigned char ucTraversalFlags;
-};
 
 // One of the navmesh's element arrays: the element block first, then its capacity and count.
 // src: reasoned

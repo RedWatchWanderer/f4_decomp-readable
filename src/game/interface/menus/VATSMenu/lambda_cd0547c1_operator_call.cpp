@@ -8,6 +8,8 @@
 #include <intrin.h>
 #include "shared/HandleManager.h"
 #include "NiPointer.h"
+#include "types/VatsEffectTarget.h"
+#include "types/TESObjectCELL.h"
 
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, member, method and parameter names, the
 // layouts of the stand-in types; untouched ranges are gaps named by their offset)
@@ -23,7 +25,6 @@ namespace BSContainer
  };
 }
 
-class VatsEffectTarget;
 class bhkWorld;
 class hknpBSWorld;
 struct hknpBodyId;
@@ -277,14 +278,6 @@ namespace bhkCollisionQuery
 
 // TESObjectREFR comes from the kit header (its parent-cell member at its offset).
 
-// src: PDB 1.10.155 (class TESObjectCELL: GetbhkWorld and the size)
-class TESObjectCELL : public TESForm
-{
-public:
- class bhkWorld* GetbhkWorld() const;
-
- unsigned char unknown020[0xd0];
-};
 
 // src: PDB 1.10.155 (class bhkWorld: the world pointer at its offset and the size)
 class bhkWorld
@@ -306,16 +299,6 @@ namespace BSGraphics
  class OcclusionQuery;
 }
 
-// src: PDB 1.10.155 (class VatsEffectTarget: the members at their offsets and the size)
-class VatsEffectTarget
-{
-public:
- unsigned char unknown000[0x88];
- BSGraphics::OcclusionQuery* OcclusionQueries[2];
- unsigned int QueryResults[2];
- bool bPartiallyLit;
- unsigned char unknown0a1[7];
-};
 
 // src: PDB 1.10.155 (the intrusive-reference policy for the smart pointer)
 template <class T>

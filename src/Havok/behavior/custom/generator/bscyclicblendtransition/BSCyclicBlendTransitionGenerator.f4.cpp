@@ -5,6 +5,7 @@
 #include "hkbGeneratorOutput.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141f63c80
 namespace ns_BSCyclicBlendTransitionGenerator_ctor_hkFinishLoadedObjectFlag {
@@ -100,14 +101,6 @@ namespace ns_BSCyclicBlendTransitionGenerator_ctor_2 {
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-// Havok's allocator interface.  src: modding community (Buffout 4 PDB)
-class hkMemoryAllocator {
-public:
-    // Slot order: src: reasoned (blockAlloc is slot 1)
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* block, int numBytes);
-};
 // The thread-local slot of the thread's memory router.  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 // The allocators of one thread.  src: modding community (Buffout 4 PDB)
@@ -197,8 +190,6 @@ protected:
     hkbModifier(const hkbModifier& other) : hkbNode(other), m_enable(other.m_enable) {}
 public:
     bool m_enable;          // +50
-};
-class hkbEventPayload : public hkReferencedObject {
 };
 // An event with its payload.  src: modding community (Buffout 4 PDB)
 class hkbEventBase {

@@ -10,6 +10,8 @@
 #include <wchar.h>
 #include <math.h>
 #include "shared/FixedLengthMemoryManagementPol.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x141b456b0
 namespace ns_FilePathUtilities_Join {
@@ -309,12 +311,6 @@ unsigned __int64 FindLastSlash(const char* apDirPath)
 
 // @f4 0x141b45f30
 namespace ns_MakePathIntoArray {
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc
-{
-    void* Allocate(unsigned int size) const;
-    ScrapHeap* pHeap;
-};
 
 template<class A, class B>
 struct BSTTuple

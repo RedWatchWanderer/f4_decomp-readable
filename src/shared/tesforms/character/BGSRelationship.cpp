@@ -25,6 +25,8 @@
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableEntry.h"
 #include "shared/ScrapBuffer.h"
+#include "types/BGSAssociationType.h"
+#include "types/BGSLoadFormBuffer.h"
 
 // @f4 0x140588120
 namespace ns_BGSRelationship_lambda_3917b636_operator_call {
@@ -229,14 +231,12 @@ void BGSRelationship_dtor(BGSRelationship* relationship)
 }   // namespace ns_BGSRelationship_dtor
 
 // @f4 0x140588380
-namespace ns_BGSRelationship_InitializeData {
 // Sets a relationship form's data to its defaults: no NPCs, no association type, packed data 3.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
 // Private stand-ins until include/ has the types; fields after CommonLibF4 TESForms.h.
 class TESNPC;
-class BGSAssociationType;
 
 // src: RTTI (BGSRelationship)
 class BGSRelationship
@@ -258,7 +258,6 @@ void BGSRelationship::InitializeData()
     assocType = 0;
     packedData = 3;
 }
-}   // namespace ns_BGSRelationship_InitializeData
 
 // @f4 0x1405883a0
 namespace ns_BGSRelationship_Load {
@@ -845,7 +844,6 @@ namespace ns_BGSRelationship_GetRelationshipLevel_TESNPC {
 class TESNPC;
 
 // src: RTTI (BGSRelationship), members after CommonLibF4 TESForms.h
-class BGSAssociationType;
 class BGSRelationship
 {
 public:
@@ -1014,24 +1012,13 @@ void BGSRelationship_SaveGame(Source* source, Object* array)
 // @f4 0x140588fe0
 namespace ns_BGSRelationship_InitLoadGame {
 class TESFile;
-class BGSLoadFormBuffer;
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned &, unsigned __int64, unsigned) throw();
 }
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  virtual void InitLoadGame(BGSLoadFormBuffer *apLoadGameBuffer) throw();
-  TESFile *GetFile(int aiIndex) throw();
-  static void AddCompileIndex(unsigned &aiID, TESFile *apFile) throw();
-  static TESForm *GetFormByNumericID(unsigned aiSearchID) throw();
-  char pad08[0x18];
-};
 extern void TESForm_InitLoadGame(TESForm *self, BGSLoadFormBuffer *) throw();
 class TESNPC : public TESForm {};
-class BGSAssociationType;
 
 class BGSRelationship : public TESForm {
 public:

@@ -20,6 +20,7 @@
 #include "BSFixedString.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
+#include "types/BGSImpactDataSet.h"
 
 // @f4 0x141436a90
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_TESForm_0_BGSTESObjectREFRBindings_2 {
@@ -17561,7 +17562,6 @@ bool DispatchFunction::MarshallAndDispatch(Variable &base, IVirtualMachine &vm,
 namespace ns_BSScript_NativeFunction8_MarshallAndDispatch_bool {
 // Builds on an earlier contributor's saved attempt (best_2, 2026-12-02); change: result-variable if/else in TypeTraits<float>/<bool>::ExtractFromVariable.
 
-class BGSImpactDataSet;
 
 // src: PC_PDB_2019
 class BSFixedString

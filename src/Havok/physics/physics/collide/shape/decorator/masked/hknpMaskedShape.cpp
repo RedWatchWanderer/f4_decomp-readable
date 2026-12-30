@@ -12,6 +12,10 @@
 #include "havok_base.h"
 #include "shared/hknpCollisionQueryContext.h"
 #include "shared/hknpQueryFilterData.h"
+#include "types/hknpShapeKeyMask.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hknpShapeSignals.h"
+#include "types/hknpDecoratorShape.h"
 
 // @f4 0x141e14310
 namespace ns_hknpMaskedShape_ctor_hknpShape {
@@ -66,7 +70,6 @@ uint64_t * hknpMaskedShape_ctor_hknpShape(uint64_t * __restrict self)
 
 // @f4 0x141e14460
 namespace ns_hknpMaskedShape_ctor_hkFinishLoadedObjectFlag {
-class hknpShapeKeyMask;
 class hknpMaskedShape;
 
 // hknpDecoratorShape: polymorphic base, 64 bytes (the decorated shape is its last member).
@@ -390,8 +393,6 @@ public:
 };
 
 struct hkContainerHeapAllocator {};
-template <typename T, typename Alloc = hkContainerHeapAllocator>
-class hkArray;
 
 template <typename T>
 class hkPadSpu {
@@ -589,7 +590,6 @@ struct hknpCollisionQueryContext;
 struct hknpAabbQuery;
 struct hknpShapeQueryInfo;
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
 public:
     virtual void vfn1();
@@ -793,36 +793,8 @@ void hknpMaskedShape::castRayImpl(hknpCollisionQueryContext* queryContext, const
 namespace ns_hknpMaskedShape_getMutationSignals {
 // src: PC_PDB_2019 0x141e14810
 
-class hknpShapeKeyMask;
 
-// Signals other shapes subscribe to when this shape changes.
-class hknpShapeSignals
-{
-public:
-    void* m_shapeMutated;    // 0x00
-    void* m_shapeDestroyed;  // 0x08
-};
 
-class hknpDecoratorShape
-{
-public:
-    virtual ~hknpDecoratorShape();
-
-    int m_unk08;
-    int m_unk0C;
-    int m_unk10;
-    int m_unk14;
-    int m_unk18;
-    int m_unk1C;
-    int m_unk20;
-    int m_unk24;
-    int m_unk28;
-    int m_unk2C;
-    int m_unk30;
-    int m_unk34;
-    int m_unk38;
-    int m_unk3C;
-};
 
 class hknpMaskedShape : public hknpDecoratorShape
 {
@@ -1190,7 +1162,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hknpMaskedShape_scalar_deleting_dtor
 
 // @f4 0x141e14a60
-namespace ns_hknpMaskedShape_getType {
 // src: PC_PDB_2019 0x141e14a60
 
 class hknpCharacterState {
@@ -1209,4 +1180,3 @@ hknpCharacterState::hknpCharacterStateType bhkCharacterStateClimbing::getType() 
 {
     return hknpCharacterState::STATE_CLIMBING;
 }
-}   // namespace ns_hknpMaskedShape_getType

@@ -19,6 +19,8 @@
 #include "BSFixedString.h"
 #include "shared/IMovementPlannerAgent.h"
 #include "fields/MovementPlannerArbiter.h"
+#include "types/IMovementPlannerSetArbitration.h"
+#include "types/MovementPlannerAgent.h"
 
 // @f4 0x14253afe0
 namespace ns_MovementPlannerArbiter_ctor {
@@ -523,10 +525,6 @@ public:
     uint8_t pad08[0x10];
 };
 
-class IMovementPlannerSetArbitration {
-public:
-    virtual ~IMovementPlannerSetArbitration();
-};
 
 class MovementPlannerArbiter : public MovementArbiter, public IMovementPlannerSetArbitration {
 public:
@@ -1455,7 +1453,6 @@ AutoRegisterCreator<MovementPlannerArbiter, BSTCreateFactoryManager<BSFixedStrin
 
 // @f4 0x14253d690
 namespace ns_AutoRegisterFactory_ctor_MovementPlannerArbiter {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class MovementArbiter;
@@ -1942,11 +1939,6 @@ struct MovementPlannerAgentSecondaryBase {
     virtual ~MovementPlannerAgentSecondaryBase();
 };
 
-class MovementPlannerAgent : public MovementPlannerAgentPrimaryBase, public MovementPlannerAgentSecondaryBase {
-public:
-    // src: RTTI 0x14253e08c
-    virtual ~MovementPlannerAgent();
-};
 
 
 template <class T>
@@ -2082,7 +2074,6 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterMovementArbiterCreator_scalar_de
 }   // namespace ns_AutoRegisterMovementArbiterCreator_scalar_deleting_dtor_MovementPlannerArbiter
 
 // @f4 0x14253e1a0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementPlannerArbiter {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -2112,7 +2103,6 @@ IBSTCreator<MovementArbiter>* BSTDerivedCreator_MovementPlannerArbiter_ScalarDel
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementPlannerArbiter
 
 // @f4 0x14253e1f0
 namespace ns_IMovementAgentDataTracker_scalar_deleting_dtor_IMovementPlannerAgent {

@@ -6873,7 +6873,7 @@
 },
 {
 "address":"0x14201c8f0",
-"symbol":"?blend@hkaBlender@ns_hkaBlender_blend_hkQsTransformf_float_ROTATION_MODE@@YAXPEIAVhkQsTransformf@@PEIAMPEIBV3@PEIBM23AEBVhkSimdFloat32@@HW4BLEND_MODE@12@W4ROTATION_MODE@12@@Z",
+"symbol":"?blend@hkaBlender@@YAXPEIAVhkQsTransformf@@PEIAMPEIBV2@PEIBM23AEBVhkSimdFloat32@@HW4BLEND_MODE@1@W4ROTATION_MODE@1@@Z",
 "size":3255
 },
 {

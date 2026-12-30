@@ -12,6 +12,7 @@
 #include "hkcdRay.h"
 #include "shared/hknpCollisionQueryContext.h"
 #include "shared/BSTArrayIteratorBase.h"
+#include "types/bhkNPCollisionObject.h"
 
 // @f4 0x140216f00
 namespace ns_Workshop_lambda_e30d1162_operator_call {
@@ -1206,7 +1207,6 @@ public:
 
 template<class T> class BSPointerHandle : public BSUntypedPointerHandle {};
 
-class bhkNPCollisionObject;
 
 namespace BSConnectPoint {
 class Parent {

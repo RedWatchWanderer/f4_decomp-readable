@@ -8,12 +8,12 @@
 #include "BSTArray.h"
 #include <new>
 #include "Actor.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x14015bdb0
 namespace ns_TESLeveledList_CalculateCurrentFormList {
 class TESGlobal;
 class TESBoundObject;
-class BGSKeyword;
 class TESLeveledList;
 struct INSTANCE_FILTER;
 enum LeveledListAllBelowForce {};

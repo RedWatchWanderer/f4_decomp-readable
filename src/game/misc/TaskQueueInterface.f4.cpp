@@ -29,6 +29,12 @@
 #include "shared/TESObjectWEAP.h"
 #include "shared/BGSObjectInstanceT.h"
 #include "shared/BSTMessageQueue.h"
+#include "types/Projectile.h"
+#include "types/BGSAttackData.h"
+#include "types/TBO_InstanceData.h"
+#include "types/TaskQueueInterface.h"
+#include "NiObjectNET.h"
+#include "types/BSPackedTaskQueue.h"
 
 // @f4 0x140d586f0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -122,14 +128,6 @@ public:
     T* m_pObject;
 };
 
-// src: PDB 1.10.155 (class NiObject, the base class)
-// src: PDB 1.10.155 (class NiObjectNET: the name and the size)
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;   // 0x10
-    uint8_t unknown018[0x10];
-};
 
 class NiNode;
 
@@ -442,7 +440,6 @@ extern DeferredNodeSet ForcedDeferredCellNodes;   // ForcedDeferredCellNodes
 extern BSSpinLock DeferredCellNodeLock;   // DeferredCellNodeLock
 
 // src: PDB 1.10.155 (class TaskQueueInterface: the queues and the size)
-class BSPackedTaskQueue;
 class TaskQueueInterface
 {
 public:
@@ -3586,9 +3583,6 @@ void TaskQueueInterface::QueueActorDisarm(const uint32_t& a_arg1, const uint32_t
 
 // @f4 0x140d5ddc0
 namespace ns_TaskQueueInterface_QueueWeaponKillForce {
-class Projectile;
-class BGSAttackData;
-class TBO_InstanceData;
 class SpellItem;
 class VATSCommand;
 class TESAmmo;
@@ -5109,7 +5103,6 @@ void TaskQueueInterface::QueueProjectile3DLoaded(Projectile* apProjectileRef)
 }   // namespace ns_TaskQueueInterface_QueueProjectile3DLoaded
 
 // @f4 0x140d602c0
-namespace ns_TaskQueueInterface_Shutdown {
 // src: PC_PDB_2019 TaskQueueInterface::Shutdown
 
 namespace BSJobs {
@@ -5119,10 +5112,6 @@ public:
 };
 }
 
-class TaskQueueInterface {
-public:
-    static void Shutdown();
-};
 
 struct TaskQueueEntry {
     NiRefObject* ptr;
@@ -5198,7 +5187,6 @@ void TaskQueueInterface::Shutdown()
     }
     TaskQueueInterface_pInstance = 0;
 }
-}   // namespace ns_TaskQueueInterface_Shutdown
 
 // @f4 0x140d64280
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_AddRagdollToWorldFunctor {

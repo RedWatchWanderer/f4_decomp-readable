@@ -10,6 +10,10 @@
 #include <math.h>
 #include <cmath>
 #include "shared/Point3.h"
+#include "types/NiParticleSystem.h"
+#include "types/NiPSysEmitter.h"
+#include "types/BSGeometry.h"
+#include "types/BSTriShape.h"
 
 // @f4 0x141c58cc0
 namespace ns_NiPSysMeshEmitter_IsEqual {
@@ -73,18 +77,7 @@ float Float0To1();
 float Float(float aMin, float aMax);
 } // namespace BSRandom
 
-class NiParticleSystem : public NiAVObject {};
 
-class NiPSysEmitter {
-  protected:
-    char modifierState[0x20];
-    NiParticleSystem *m_pkTarget;
-    bool m_bActive;
-    char modifierAlignment[7];
-    float fEmissionRemainder;
-    float m_fSpeed, m_fSpeedVar;
-    char emissionSettings[0x34];
-};
 
 class NiPSysMeshEmitter : public NiPSysEmitter {
     enum InitialVelocityType { VELOCITY_USE_NORMALS, VELOCITY_USE_RANDOM, VELOCITY_USE_DIRECTION };
@@ -253,14 +246,6 @@ public:
     __m128 v;
 };
 
-class BSGeometry {};
-class BSTriShape : public BSGeometry {
-public:
-    char reserved[0x160];
-    unsigned int TriangleCount;
-    unsigned short VertexCount;
-    char tail[8];
-};
 
 namespace BSRandom {
 float Float0To1();

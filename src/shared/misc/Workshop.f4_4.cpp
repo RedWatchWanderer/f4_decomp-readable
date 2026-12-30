@@ -6,6 +6,8 @@
 #include "TESObjectREFR.h"
 #include "BSScrapArray.h"
 #include "TESForm.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSConstructibleObject.h"
 
 // @f4 0x140229980
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -303,8 +305,6 @@ private:
 template <class T, class BlockAllocator>
 void ClearArray(BSTArray<T*, BlockAllocator>& arArray, bool abFreeMemory);
 
-class BGSKeyword;
-class BGSConstructibleObject;
 
 namespace Workshop
 {
@@ -389,8 +389,6 @@ private:
 template <class T, class BlockAllocator>
 void ClearArray(BSTArray<T*, BlockAllocator>& arArray, bool abFreeMemory);
 
-class BGSKeyword;
-class BGSConstructibleObject;
 
 namespace Workshop
 {

@@ -8,6 +8,7 @@
 #include "hknpCollisionTypes.h"
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpShapeKeyPath.h"
+#include "types/hknpCollisionQuery.h"
 
 // @f4 0x140640080
 namespace ns_hknpShapeQueryInterface_getClosestPoints_hknpShapeQueryInfo {
@@ -305,13 +306,6 @@ struct hknpShapeQueryInfo
 	hkVector4f m_shapeScaleOffset;                      // 0x50
 };
 
-// src: reasoned
-struct hknpCollisionQuery
-{
-	hkPadSpu<hknpCollisionFilter*> pUnknown00; // meaning unknown
-	hknpQueryFilterData unknown08; // meaning unknown
-	hkPadSpu<unsigned char> uiUnknown18; // meaning unknown
-};
 
 // src: PC_PDB_2019 0x140640320
 struct hknpClosestPointsQuery : hknpCollisionQuery

@@ -5,14 +5,20 @@
 #include "BSSimpleList.h"
 #include "shared/BGSAimModel.h"
 #include "shared/BGSPreloadable.h"
+#include "types/BGSAttackDataMap.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSImpactDataSet.h"
+#include "types/BGSInstanceNamingRules.h"
+#include "types/BGSInventoryItem.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSEquipType.h"
+#include "types/BGSBlockBashData.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSInstanceNamingRulesForm.h"
+#include "types/BGSAttackDataForm.h"
 
-class BGSAttackDataMap;
-class BGSEquipSlot;
-class BGSImpactDataSet;
-class BGSInstanceNamingRules;
-class BGSInventoryItem;
-class BGSKeyword;
-class BGSMaterialSwap;
 class BGSMaterialType;
 class BGSPerk;
 class BGSSoundDescriptorForm;
@@ -135,16 +141,7 @@ class TESEnchantableForm : public BaseFormComponent
     unsigned int castingType;
 };
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-    struct Data;
-    Data* destructibleData;
-};
 
-class BGSEquipType : public BaseFormComponent
-{
-    BGSEquipSlot* equipSlot;
-};
 
 
 class BGSMessageIcon : public BaseFormComponent
@@ -158,17 +155,7 @@ class BGSPickupPutdownSounds : public BaseFormComponent
     BGSSoundDescriptorForm* putdownSound;
 };
 
-class BGSBlockBashData : public BaseFormComponent
-{
-    BGSImpactDataSet* blockBashImpactData;
-    BGSMaterialType* blockBashMaterial;
-};
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-    BGSKeyword** keywords;
-    unsigned int numKeywords;
-};
 
 class TESDescription : public BaseFormComponent
 {
@@ -177,10 +164,6 @@ class TESDescription : public BaseFormComponent
     BSFixedString description;
 };
 
-class BGSInstanceNamingRulesForm : public BaseFormComponent
-{
-    BGSInstanceNamingRules* namingRules;
-};
 
 class TESAmmo : public TESBoundObject
 {
@@ -323,10 +306,6 @@ class BGSSkinForm : public BaseFormComponent
     TESObjectARMO* skin;
 };
 
-class BGSAttackDataForm : public BaseFormComponent
-{
-    BGSAttackDataMap* attackDataMap;
-};
 
 class BGSPerkRankArray : public BaseFormComponent
 {

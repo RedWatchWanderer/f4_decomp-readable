@@ -22,6 +22,19 @@
 #include "shared/FixedString.h"
 #include "shared/Visitor.h"
 #include "Setting.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSLensFlare.h"
+#include "types/BGSGodRays.h"
+#include "types/NiRTTI.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/TESIcon.h"
+#include "types/BGSMessageIcon.h"
+#include "types/TESWeightForm.h"
+#include "types/TESValueForm.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSEquipType.h"
+#include "types/BGSPropertySheet.h"
+#include "types/BGSKeywordForm.h"
 
 // @f4 0x14031f9d0
 namespace ns_TESLight_lambda_3917b636_operator_call {
@@ -204,20 +217,11 @@ public:
     unsigned int pad1;
 };
 
-class BGSSoundDescriptorForm {};
 namespace BGSAudio {
 BGSSoundDescriptorForm* GetSoundDescriptor(unsigned int id);
 }
 
-class BGSLensFlare : public TESForm {
-public:
-    virtual ~BGSLensFlare() {}
-};
 
-class BGSGodRays : public TESForm {
-public:
-    virtual ~BGSGodRays() {}
-};
 
 class TESObjectLIGH : public TESForm {
 public:
@@ -525,7 +529,6 @@ SceneNode* SceneOwner::TESObjectLIGH_GetLightAttachNode()
 
 // @f4 0x1403215c0
 namespace ns_TESObjectLIGH_StopParticlesRecursive {
-struct NiRTTI;
 struct NiNode;
 struct Geometry;
 
@@ -738,59 +741,14 @@ public:
     uint64_t SoundTagComponent;
 };
 
-class BGSModelMaterialSwap : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-};
 
-class TESIcon : public BaseFormComponent
-{
-public:
-    uint64_t TextureName_pData;
-};
 
-class BGSMessageIcon : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10;
-};
 
-class TESWeightForm : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
 
-class TESValueForm : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    uint64_t pData;
-};
 
-class BGSEquipType : public BaseFormComponent
-{
-public:
-    uint64_t pEquipSlot;
-};
 
-class BGSPropertySheet : public BaseFormComponent
-{
-public:
-    uint64_t pProperties;
-};
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    uint64_t unk10, unk18;
-};
 
 // The first part of the class: up to the components this function returns.
 class TESObjectLIGH :
@@ -1145,7 +1103,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_BGSLensFlare_DEFINED
 #define F4_FORM_REFERENCE_BGSLensFlare_DEFINED
-class BGSLensFlare : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);

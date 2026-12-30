@@ -45,6 +45,22 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/BSAutoLockWriteLockPolicy.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
+#include "types/BGSBaseAlias.h"
+#include "types/BGSLocation.h"
+#include "types/BGSQuestInstanceText.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/TESTopicInfo.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSLocationRefType.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/BGSSaveLoadGame.h"
+#include "types/BGSScene.h"
+#include "types/TESFullName.h"
+#include "types/BGSQuestObjective.h"
+#include "types/TESTopic.h"
+#include "types/BGSStoryEvent.h"
+#include "types/BGSRefAlias.h"
+#include "types/BGSRefCollectionAlias.h"
 
 // @f4 0x1405d4b60
 namespace ns_TESQuest_Load {
@@ -55,7 +71,6 @@ class BGSRefCollectionAlias;
 class MemoryManager;
 class TESFile;
 class TESForm;
-class TESFullName;
 class TESQuest;
 class TESQuestStage;
 class TESQuestStageItem;
@@ -195,11 +210,6 @@ public:
 };
 
 class TESQuest;
-class TESFullName {
-public:
-  void *methods;
-  void *localizedName;
-};
 class BGSStoryManagerTreeForm : public TESForm {
   char treeState[8];
 };
@@ -255,7 +265,6 @@ public:
   BGSLocAlias(TESQuest *, unsigned);
 };
 class TESGlobal;
-class BGSLocation;
 struct ArrayAllocation {
   const void *methods;
   BSTArrayHeapAllocator *allocator;
@@ -585,7 +594,6 @@ bool TESQuest::Load(TESFile *apFile) {
 
 // @f4 0x1405d67d0
 namespace ns_TESQuest_CalcKeepInstance {
-class BGSQuestObjective;
 class TESQuestStage {
 public:
     char pad[0x1a];
@@ -816,10 +824,6 @@ public:
     Entry* pEntries;          // 28
 };
 
-class TESTopic {
-public:
-    void ClearSaidOnceInfos();
-};
 
 class TESQuest;
 
@@ -998,7 +1002,6 @@ public:
   char pad[0x1f];
   bool flag;
 };
-class BGSQuestInstanceText;
 extern void BGSQuestInstanceText_dtor(BGSQuestInstanceText *);
 
 class BGSStoryEvent {
@@ -1017,7 +1020,6 @@ class IOManager;
 extern IOManager *pIOManager_2;
 extern void IOManager_CancelTask(IOManager *self, IOTask *apTask, void *apTaskOwner);
 
-class BGSLocation;
 struct LocEntry {
   unsigned key;
   BGSLocation *value;
@@ -1161,7 +1163,6 @@ namespace ns_TESQuest_FillAliases {
 // src: PC_PDB_2019 0x1405da140
 
 class TESQuest;
-class BGSLocation;
 class TESFile;
 
 
@@ -1940,7 +1941,6 @@ public:
      }
     T& operator[](unsigned index) { return buffer()[index]; }
 };
-class BGSLocation;
 class TESQuest;
 class BGSBaseAlias {
 public:
@@ -2117,8 +2117,6 @@ void TESQuest::ClearAliases() {
 
 // @f4 0x1405dadd0
 namespace ns_TESQuest_ClearPartialAliasFill {
-class BGSLocation;
-class BGSStoryEvent;
 
 
 // Holds a lock for writing for its scope.  src: PC_PDB_2019 (BSAutoWriteLock)
@@ -2589,28 +2587,8 @@ public:
     };
 };
 
-// src: PDB 1.10.155 (class BGSBaseAlias, the size 0x28, and UpdateLinkedAliases)
-class BGSBaseAlias {
-public:
-    virtual ~BGSBaseAlias();
 
-    void UpdateLinkedAliases() const;
 
-    uint8_t unknown008[0x20];
-};
-
-// src: PDB 1.10.155 (class BGSRefAlias over BGSBaseAlias, the size 0x48)
-class BGSRefAlias : public BGSBaseAlias {
-public:
-    uint8_t unknown028[0x20];
-};
-
-// src: PDB 1.10.155 (class BGSRefCollectionAlias over BGSRefAlias, the member ucMaxInitialCount, the size 0x50)
-class BGSRefCollectionAlias : public BGSRefAlias {
-public:
-    unsigned char ucMaxInitialCount;   // 48
-    uint8_t unknown049[7];
-};
 
 // src: PC_PDB_2019 0x1405db200 (ClearRefCollectionAlias); src: PDB 1.10.155 (class TESQuest, the members
 // hAliasedHandlesA, AliasAccessLock and uiTotalRefsAliased, the size 0x2f0)
@@ -2846,9 +2824,6 @@ public:
     T& operator[](unsigned int i) { return ((T*)data)[i]; }
 };
 
-class BGSBaseAlias;
-class BGSRefAlias;
-class BGSRefCollectionAlias;
 
 extern BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull;
 
@@ -3707,7 +3682,6 @@ class TESFile;
 class TESObjectREFR;
 class TESQuest;
 class BGSLocation;
-class BGSKeyword;
 class TESBoundObject;
 
 namespace BSContainer
@@ -4408,7 +4382,6 @@ namespace ns_TESQuest_OutputAliases {
 // src: PC_PDB_2019 0x1405dca50 (function name)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases and layouts of the stand-in types)
 
-class BGSLocation;
 class TESQuest;
 
 namespace BSStringPool
@@ -5130,10 +5103,7 @@ namespace ns_TESQuest_FreeAllChildData {
 // src: PDB 1.10.155 (class, struct, member, method, enumerator and layout names of the stand-in types; untouched
 // ranges are gaps named by their offset)
 
-class BGSBaseAlias;
 class BGSScene;
-class BGSLocation;
-class BGSQuestInstanceText;
 class BGSQuestObjective;
 class BGSStoryEvent;
 class TESFile;
@@ -5142,7 +5112,6 @@ class TESQuest;
 class TESQuestStage;
 class TESTopic;
 class TESTopicInfo;
-class BGSDialogueBranch;
 class QueuedPromoteQuestTask;
 struct BSStringPoolEntry;
 
@@ -5661,7 +5630,6 @@ namespace ns_TESQuest_IsSafeToFreeInfos {
 class AIProcess;
 class BGSScene;
 class DialogueItem;
-class TESTopicInfo;
 class TESQuest;
 
 namespace BSContainer
@@ -6003,7 +5971,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-class BGSKeyword;
 
 // What a container's visitor tells the loop after one item.  src: PC_PDB_2019 BSContainer::ForEachResult
 namespace BSContainer {
@@ -6219,15 +6186,7 @@ public:
 };
 
 
-// src: RTTI (BGSLocation: a TESForm; its members are not needed here)
-class BGSLocation : public TESForm
-{
-};
 
-// src: RTTI (BGSLocationRefType: a TESForm; its members are not needed here)
-class BGSLocationRefType : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (ExtraDataList; only the functions used here)
 class ExtraDataList
@@ -6239,7 +6198,6 @@ public:
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 class TESObjectCELL;
-class LOADED_REF_DATA;
 class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -6663,10 +6621,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (base); a private stand-in until include/ has it
-class TESTopicInfo : public TESForm
-{
-};
 
 // src: PDB 1.10.155 (base, members, the member template VisitTopicInfos with its parameter); a private stand-in until
 // include/ has it
@@ -6690,12 +6644,6 @@ public:
     uint8_t unknown064[0x14];
 };
 
-// src: PDB 1.10.155 (UnloadForm with its parameters); a private stand-in until include/ has it
-class BGSSaveLoadGame
-{
-public:
-    void UnloadForm(TESForm* apForm, bool abUnloadWhileLoadingSaveGame);
-};
 
 // pSaveLoadGame (src: PDB 1.10.155), the game's save-load manager: a global the shared map does not name, read through
 // its placeholder
@@ -6799,10 +6747,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (base); a private stand-in until include/ has it
-class TESTopicInfo : public TESForm
-{
-};
 
 // src: PDB 1.10.155 (base, members, the member template VisitTopicInfos with its parameter); a private stand-in until
 // include/ has it
@@ -6826,12 +6770,6 @@ public:
     uint8_t unknown064[0x14];
 };
 
-// src: PDB 1.10.155 (UnloadForm with its parameters); a private stand-in until include/ has it
-class BGSSaveLoadGame
-{
-public:
-    void UnloadForm(TESForm* apForm, bool abUnloadWhileLoadingSaveGame);
-};
 
 // pSaveLoadGame (src: PDB 1.10.155), the game's save-load manager: a global the shared map does not name, read through
 // its placeholder
@@ -7037,9 +6975,6 @@ BSTArray<BSPointerHandle<Actor>, BSTArrayHeapAllocator>::ForEach<CheckRefAgainst
 
 // @f4 0x1405e8d10
 namespace ns_TESQuest_ForEachAliasedRef_lambda_70f841fb {
-class BGSKeyword;
-class BGSBaseAlias;
-class BGSQuestInstanceText;
 class TESFile;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -7374,12 +7309,6 @@ public:
     uint8_t unknown064[0x14];
 };
 
-// src: PDB 1.10.155 (LoadForm with its parameter); a private stand-in until include/ has it
-class BGSSaveLoadGame
-{
-public:
-    bool LoadForm(TESForm* apForm);
-};
 
 // pSaveLoadGame (src: PDB 1.10.155), the game's save-load manager: a global the shared map does not name, read through
 // its placeholder
@@ -7649,12 +7578,6 @@ public:
     uint8_t unknown064[0x14];
 };
 
-// src: PDB 1.10.155 (LoadForm with its parameter); a private stand-in until include/ has it
-class BGSSaveLoadGame
-{
-public:
-    bool LoadForm(TESForm* apForm);
-};
 
 // pSaveLoadGame (src: PDB 1.10.155), the game's save-load manager: a global the shared map does not name, read through
 // its placeholder
@@ -7940,17 +7863,7 @@ public:
 };
 
 
-// src: PDB 1.10.155 (base); a private stand-in until include/ has it
-class BGSScene : public TESForm
-{
-};
 
-// src: PDB 1.10.155 (LoadForm with its parameter); a private stand-in until include/ has it
-class BGSSaveLoadGame
-{
-public:
-    bool LoadForm(TESForm* apForm);
-};
 
 // pSaveLoadGame (src: PDB 1.10.155), the game's save-load manager: a global the shared map does not name, read through
 // its placeholder
@@ -8044,17 +7957,7 @@ public:
 };
 
 
-// src: PDB 1.10.155 (base); a private stand-in until include/ has it
-class BGSScene : public TESForm
-{
-};
 
-// src: PDB 1.10.155 (LoadForm with its parameter); a private stand-in until include/ has it
-class BGSSaveLoadGame
-{
-public:
-    bool LoadForm(TESForm* apForm);
-};
 
 // pSaveLoadGame (src: PDB 1.10.155), the game's save-load manager: a global the shared map does not name, read through
 // its placeholder

@@ -150,13 +150,6 @@ unsigned short hknpCompressedHeightFieldShape_getShapeTagAt(
 namespace ns_hkMemoryAllocator_bufAlloc_unsigned_short {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
-struct hkMemoryAllocator
-{
-    virtual void unknown000();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void* bufAlloc(int& n);
-};
 
 unsigned short* hkMemoryAllocator_bufAlloc_unsigned_short(hkMemoryAllocator* object, int& reqNumInOut)
 {
@@ -179,15 +172,6 @@ public:
     int m_finishing;
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void getClassType();
-
-    unsigned int m_referenceCount;    // 0x08
-    unsigned int m_memSizeAndFlags;   // 0x0c
-};
 
 class hknpShape : public hkReferencedObject
 {

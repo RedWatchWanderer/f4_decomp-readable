@@ -65,7 +65,6 @@ void hkDisplayConvex::buildGeometry()
 }   // namespace ns_hkDisplayConvex_buildGeometry
 
 // @f4 0x141929330
-namespace ns_hkDisplayConvex_getWireframeGeometry {
 class hkGeometry : public hkReferencedObject {
 public:
   struct Triangle {
@@ -103,7 +102,6 @@ void hkDisplayConvex::getWireframeGeometry(hkArrayBase<hkVector4f> &lines,
     lines._pushBack(a, m_geometry->m_vertices[vc]);
   }
 }
-}   // namespace ns_hkDisplayConvex_getWireframeGeometry
 
 // @f4 0x141929550
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

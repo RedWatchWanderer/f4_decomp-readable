@@ -10,22 +10,12 @@
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/BSTArrayIterator.h"
 #include "BSTArray_inst.h"
+#include "types/BSHash.h"
+#include "types/BSCriticalSection.h"
 
 class Archive;
 class BSFileEntry;
 
-// src: PDB 1.10.155 (class, members and method names)
-class BSHash
-{
-public:
-    BSHash();
-
-    unsigned char cLast;
-    unsigned char cLast2;
-    unsigned char cLength;
-    unsigned char cFirst;
-    unsigned int iCRC;
-};
 
 // src: PDB 1.10.155 (class, base, members and method names)
 class BSFileEntry : public BSHash
@@ -177,12 +167,6 @@ public:
     unsigned char unknown198[0x18];
 };
 
-// src: PDB 1.10.155 (class, member and the size 0x28)
-class BSCriticalSection
-{
-public:
-    unsigned char unknown000[0x28];
-};
 
 // src: PDB 1.10.155 (class, bases, the destructor, the constructor, members at their offsets, the size 0x260 and
 // method names with their parameters)

@@ -9,13 +9,14 @@
 #include "shared/ThreadData.h"
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEventProperty.h"
+#include "types/hkbEventPayload.h"
+#include "hkbContext.h"
 
 // @f4 0x141ecf1c0
 namespace ns_hkbDetectCloseToGroundModifier_ctor {
 enum hkbNodeType { HKB_NODE_TYPE_DETECT_CLOSE_TO_GROUND_MODIFIER = 0x5c };
 
 
-class hkbEventPayload;
 
 template <class T>
 class hkRefPtr
@@ -140,7 +141,6 @@ void* hkbDetectCloseToGroundModifier_ctor(Object* apArg1, Object2* apArg2)
 
 // @f4 0x141ecf290
 namespace ns_hkbDetectCloseToGroundModifier_activate {
-class hkbContext;
 class hkbDetectCloseToGroundModifier {
 public:
     virtual void activate(class hkbContext const &);
@@ -158,7 +158,6 @@ class hkbNode {
 public:
     virtual void v0();
 };
-class hkbEventPayload;
 
 class hkbEvent {
 public:

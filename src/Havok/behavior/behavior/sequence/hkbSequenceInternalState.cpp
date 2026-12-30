@@ -50,7 +50,6 @@ hkReferencedObject* hkbSequence::createInternalState()
 }   // namespace ns_hkbSequence_createInternalState
 
 // @f4 0x141a7a450
-namespace ns_hkbSequence_getInternalState {
 class hkbSequenceInternalState : public hkReferencedObject
 {
 public:
@@ -87,7 +86,6 @@ void hkbSequence::getInternalState(hkReferencedObject& internalStateOut) const
     internalState.m_time = m_time;
     internalState.m_isEnabled = m_isEnabled;
 }
-}   // namespace ns_hkbSequence_getInternalState
 
 // @f4 0x141a7a710
 namespace ns_hkbSequence_setInternalState {

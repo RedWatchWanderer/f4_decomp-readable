@@ -9,6 +9,8 @@
 #include "NiPointer.h"
 #include "NiTransform.h"
 #include "NiExtraData.h"
+#include "types/NiCollisionObject.h"
+#include "types/BSCullingProcess.h"
 
 // @f4 0x14281cea0
 namespace ns_BSShaderUtil_GenerateWorldSpaceProjectionFromWorldSpaceVector {
@@ -167,10 +169,8 @@ public:
 
 class NiTimeController;
 class NiNode;
-class NiCollisionObject;
 class NiCamera;
 class NiVisibleArray;
-class BSCullingProcess;
 
 // src: Project scene object declarations for the named object base.
 class NiObjectNET : public NiObject

@@ -4,6 +4,8 @@
 #include "NiPointer_NiTexture.h"
 #include "Setting.h"
 #include "TESForm.h"
+#include "types/TESActorBaseData.h"
+#include "types/TESFaction.h"
 
 // @f4 0x14030a990
 namespace ns_DoorLock_CanActorIgnoreDoorLock_ActorLockData {
@@ -29,11 +31,6 @@ public:
     BGSSoundTagComponent* pSoundTagComponent;
 };
 
-// src: PC_PDB_2019 for the component and GetFactionRank.
-class TESActorBaseData : public BaseFormComponent {
-public:
-    char GetFactionRank(const TESFaction* apFaction, bool abIsPlayer) const;
-};
 
 // src: reasoned layout for the actor base's form and faction data.
 class TESActorBase : public TESBoundObject, public TESActorBaseData {};
@@ -162,15 +159,8 @@ checkOwnership:
 
 // @f4 0x14030abb0
 namespace ns_DoorLock_IsAnOwner_ActorLockData {
-class TESFaction;
 
 
-// src: PC_PDB_2019 (TESActorBaseData)
-class TESActorBaseData
-{
-public:
-    char GetFactionRank(const TESFaction* apFaction, bool abIsPlayer) const;
-};
 
 // src: PC_PDB_2019 (TESActorBase: its TESActorBaseData at 0x68)
 class TESActorBase

@@ -5,6 +5,7 @@
 #include <ctype.h>
 #include <stdlib.h>
 #include <windows.h>
+#include "types/NiPath.h"
 
 // @f4 0x141b3de10
 extern "C" bool NiPath_IsRelative(void* self);
@@ -130,20 +131,12 @@ int NiPath_ConvertToAbsolute_2(void* aArg1, void* aArg2)
 }
 
 // @f4 0x141b3e250
-namespace ns_NiPath_ConvertToAbsolute_3 {
 // src: PC_PDB_2019 0x141b3e250
 //
 // NiPath::ConvertToAbsolute joins a relative path onto the directory it is relative to, folds
 // away its dot-dot components and reports the length of the resulting absolute path, or zero
 // when the caller's buffer cannot hold it.
 
-class NiPath
-{
-public:
-    static void RemoveDotDots(char* apcPath);
-    static unsigned __int64 ConvertToAbsolute(char* pcAbsolutePath, unsigned __int64 stAbsBytes,
-                                              char const* pcRelativePath, char const* pcRelativeToHere);
-};
 
 unsigned __int64 NiPath::ConvertToAbsolute(char* pcAbsolutePath, unsigned __int64 stAbsBytes,
                                            char const* pcRelativePath, char const* pcRelativeToHere)
@@ -169,15 +162,8 @@ unsigned __int64 NiPath::ConvertToAbsolute(char* pcAbsolutePath, unsigned __int6
 
     return strlen(pcAbsolutePath);
 }
-}   // namespace ns_NiPath_ConvertToAbsolute_3
 
 // @f4 0x141b3e340
-namespace ns_NiPath_RemoveSlashDotSlash {
-class NiPath
-{
-public:
-    static void RemoveSlashDotSlash(char* pcPath);
-};
 
 // src: PC_PDB_2019 0x141b3e340
 void NiPath::RemoveSlashDotSlash(char* pcPath)
@@ -190,7 +176,6 @@ void NiPath::RemoveSlashDotSlash(char* pcPath)
         pcFound = strstr(pcPath, acSlashDotSlash);
     }
 }
-}   // namespace ns_NiPath_RemoveSlashDotSlash
 
 // @f4 0x141b3e3b0
 namespace ns_NiPath_RemoveDotDots {

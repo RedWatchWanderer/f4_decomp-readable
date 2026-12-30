@@ -7,6 +7,8 @@
 #include "BSFixedString.h"
 #include <new>
 #include "BSTEventSink.h"
+#include "types/ScrapHeap.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // @f4 0x141608880
 namespace ns_BSAnimationGraphManager_SetActiveGraph {
@@ -26,7 +28,6 @@ struct BSTTuple {
     Second second;
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void Deallocate() throw();
@@ -86,7 +87,6 @@ public:
     BSTArrayBase base;
 };
 
-struct BSAnimationGraphEvent;
 
 template <class Event> class BSTEventSource {
 public:
@@ -159,7 +159,6 @@ extern void BSTArrayBase_dtor(BSTArrayBase* array);
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase* array, const BSTArrayBase::IAllocatorFunctor& allocator,
                          uint32_t capacity, uint32_t elementSize);
 
-class ScrapHeap;
 
 class BSScrapArrayAllocator {
 public:
@@ -376,7 +375,6 @@ public:
 };
 
 // src: PC_PDB_2019 (BSScrapArrayAllocator::Deallocate)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

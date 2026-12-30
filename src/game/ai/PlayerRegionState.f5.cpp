@@ -7,6 +7,8 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 #include <new>
+#include "types/TESRegionSound.h"
+#include "types/TESWeather.h"
 
 // @f4 0x140f01e40
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -86,7 +88,6 @@ class BGSMusicType {
     char musicData[0x2c];
     unsigned char priority;
 };
-struct TESRegionSound;
 class TESRegionData {
   public:
     virtual ~TESRegionData();
@@ -103,7 +104,6 @@ class TESRegionDataList {
     TESRegionData *Find(REGION_DATA_ID);
 };
 typedef BSSimpleList<TESRegionPointList *> BoundList;
-class TESWeather;
 class TESRegion {
   public:
     char formHeader[16];

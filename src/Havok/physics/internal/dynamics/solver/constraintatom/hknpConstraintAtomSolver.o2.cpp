@@ -5,6 +5,7 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpConstraintAtomSolver
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkpSolverElemTemp.h"
 
 // @f4 0x1417a50e0
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -21,14 +22,6 @@ namespace ns_hknpAtomSolverFunctions_solveDeformableAngConstraint {
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpConstraintAtomSolver
 
-struct hkpSolverElemTemp
-{
-	union
-	{
-		float m_impulseApplied;
-		float m_usedImpulseFactor;
-	};
-};
 
 class hkpDeformableAngSchema
 {
@@ -402,9 +395,6 @@ namespace ns_hknpAtomSolverFunctions_solveQuatAngular3D_hknpVelocityAccumulator 
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpConstraintAtomSolver
 
-struct hkpSolverElemTemp {
-    hkFloat32 m_impulseApplied;
-};
 
 namespace {
 class hknpVelocityAccumulator {

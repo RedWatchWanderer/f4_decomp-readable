@@ -1,6 +1,6 @@
 #include "hkPlanarPrelude.h"
+#include "types/hkbEventPayload.h"
 
-class hkbEventPayload;
 class hkbNode;
 
 struct hkbEvent

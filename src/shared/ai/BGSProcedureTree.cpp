@@ -29,6 +29,12 @@
 #include "shared/IAIWorldLocation.h"
 #include "AIProcess.h"
 #include "fields/BGSProcedureTreeBranch.h"
+#include "types/TESConditionItem.h"
+#include "types/TESPackage.h"
+#include "ActorPackage.h"
+#include "Actor.h"
+#include "shared/BGSPackageDataList.h"
+#include "types/BGSStoryEvent.h"
 
 // @f4 0x140705700
 namespace ns_BGSProcedureTree_lambda_3763db3e_ctor {
@@ -599,7 +605,6 @@ public:
 };
 
 // src: PC_PDB_2019
-class TESConditionItem;
 class TESCondition
 {
 public:
@@ -1416,7 +1421,6 @@ public:
     bool GetChunkData(void* apData, uint32_t auiSize);
 };
 
-class TESConditionItem;
 
 // A list of conditions.  src: PC_PDB_2019 0x140706260 (callee TESCondition::LoadCompact)
 class TESCondition {
@@ -1671,7 +1675,6 @@ public:
     virtual bool ValidateExecState(const IProcedureTreeExecState& arState) const;
 };
 
-class TESConditionItem;
 class BGSProcedureTreeConditionalItem : public IProcedureTreeItem {
 public:
     TESConditionItem* pConditionsUnknown08;
@@ -1912,33 +1915,9 @@ public:
     T& operator[](uint32_t index) const { return static_cast<T*>(this->data)[index]; }
 };
 
-class TESForm;
-class TESPackage;
-class IAIWorldLocation;
 
-// src: symbol map (ActorPackage)
-class ActorPackage
-{
-public:
-    uint8_t pad00[0x08];
-    TESPackage* pPackage;               // 08
-};
 
-// src: symbol map (AIProcess)
-class AIProcess
-{
-public:
-    ActorPackage* GetActorPackageThatIsRunning();
-    void SetSandboxLocation(const IAIWorldLocation* apLocation);
-};
 
-// src: PC_PDB_2019 (Actor)
-class Actor
-{
-public:
-    uint8_t pad000[0x300];
-    AIProcess* pCurrentProcess;         // 300
-};
 
 // stand-in: the parameters a procedure tree is processed with
 struct BGSProcessParams
@@ -1952,7 +1931,6 @@ struct BGSProcessParams
 };
 
 // stand-in: what a condition is evaluated on
-class BGSPackageDataList;
 struct ConditionCheckParams
 {
     // src: symbol map (ConditionCheckParams::ConditionCheckParams); out of line
@@ -1967,7 +1945,6 @@ struct ConditionCheckParams
 };
 
 // src: PC_PDB_2019 (TESCondition)
-class TESConditionItem;
 class TESCondition
 {
 public:
@@ -2085,13 +2062,6 @@ public:
     const Creator* GetFactory(const Key& key);
 };
 
-// src: symbol map (BSTSingletonImplicit<T>)
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // src: symbol map (BGSProcedureTreeExecStateFactory)
 class BGSProcedureTreeExecStateFactory
@@ -2356,8 +2326,6 @@ public:
 };
 
 class TESObjectREFR;
-class BGSStoryEvent;
-class BGSPackageDataList;
 struct ConditionCheckParams
 {
     void InitFromForm(const TESForm* form);
@@ -2617,7 +2585,6 @@ extern "C" void BGSProcedureTreeStackedExecState_InitLoadGame(BGSProcedureTreeSe
 
 // @f4 0x140706f40
 namespace ns_BGSProcedureTreeSimultaneous_Process {
-class TESPackage;
 class BGSPackageFlagOverrides;
 class BGSProcessContext;
 
@@ -2748,18 +2715,7 @@ uint32_t SortedInsert(BSTArray<T, Allocator>& arArray, const T& arItem)
     return uiIndex;
 }
 
-class ActorPackage
-{
-public:
-    uint64_t unk00;
-    TESPackage* pPackage;  // 08
-};
 
-class AIProcess
-{
-public:
-    ActorPackage* GetActorPackageThatIsRunning();
-};
 
 class Actor
 {
@@ -2769,7 +2725,6 @@ public:
 };
 
 // What a procedure tree evaluates its conditions with.
-class BGSPackageDataList;
 struct ConditionCheckParams
 {
     ConditionCheckParams();
@@ -2782,7 +2737,6 @@ struct ConditionCheckParams
     char pad30[0x70 - 0x30];
 };
 
-class TESConditionItem;
 class TESCondition
 {
 public:
@@ -3451,32 +3405,9 @@ public:
     T& operator[](uint32_t index) const { return static_cast<T*>(this->data)[index]; }
 };
 
-class TESForm;
-class TESPackage;
 
-// src: symbol map (ActorPackage)
-class ActorPackage
-{
-public:
-    uint8_t pad00[0x08];
-    TESPackage* pPackage;               // 08
-};
 
-// src: symbol map (AIProcess)
-class AIProcess
-{
-public:
-    ActorPackage* GetActorPackageThatIsRunning();
-    void SetSandboxLocation(const IAIWorldLocation* apLocation);
-};
 
-// src: PC_PDB_2019 (Actor)
-class Actor
-{
-public:
-    uint8_t pad000[0x300];
-    AIProcess* pCurrentProcess;         // 300
-};
 
 // stand-in: the parameters a procedure tree is processed with
 struct BGSProcessParams
@@ -3490,7 +3421,6 @@ struct BGSProcessParams
 };
 
 // stand-in: what a condition is evaluated on
-class BGSPackageDataList;
 struct ConditionCheckParams
 {
     // src: symbol map (ConditionCheckParams::ConditionCheckParams); out of line
@@ -3505,7 +3435,6 @@ struct ConditionCheckParams
 };
 
 // src: PC_PDB_2019 (TESCondition)
-class TESConditionItem;
 class TESCondition
 {
 public:
@@ -4019,7 +3948,6 @@ struct Package
     virtual bool unk080();
 };
 
-class TESPackage;
 struct ActorPackage
 {
     uint64_t unk00;

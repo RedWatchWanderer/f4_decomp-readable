@@ -9,6 +9,8 @@
 #include "NiPoint3.h"
 #include <new>
 #include "shared/NiAnimationKey.h"
+#include "types/NiPosKey.h"
+#include "types/NiLinPosKey.h"
 
 // @f4 0x141c4eff0
 namespace ns_NiLinPosKey_RegisterLoader {
@@ -225,26 +227,14 @@ void NiLinPosKey::InterpolateD1(float /*fraction*/, const NiAnimationKey* startK
 
 // @f4 0x141c4f650
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-namespace ns_NiLinPosKey_InterpolateD2 {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class NiPosKey : public NiAnimationKey
-{
-protected:
-    NiPoint3 position;  // 0x04
-};
-class NiLinPosKey : public NiPosKey
-{
-protected:
-    static void InterpolateD2(float fraction, const NiAnimationKey* startKey, const NiAnimationKey* endKey, void* result);
-};
 
 // src: TABLE (InterpolateD2 slot of the interpolation table of the animation keys; the other functions of the class are in the same row)
 void NiLinPosKey::InterpolateD2(float /*fraction*/, const NiAnimationKey* /*startKey*/, const NiAnimationKey* /*endKey*/, void* result)
 {
     *static_cast<NiPoint3*>(result) = NiPoint3::ZERO;
 }
-}   // namespace ns_NiLinPosKey_InterpolateD2
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
 // @f4 0x141c4f690

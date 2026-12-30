@@ -894,7 +894,6 @@ BSSubIndexTriShape_scalar_deleting_dtor_Object* BSSubIndexTriShape_scalar_deleti
 }   // namespace ns_BSSubIndexTriShape_scalar_deleting_dtor
 
 // @f4 0x141cd57e0
-namespace ns_BSGeometrySegmentData_ClampTotalNumPrimitives {
 // src: PC_PDB_2019 0x141cd57e0 (BSMain/BSSubIndexTriShape.cpp)
 
 template <class T>
@@ -948,7 +947,6 @@ bool BSGeometrySegmentData::ClampTotalNumPrimitives(unsigned int auiTriShapePrim
     }
     return bClamped;
 }
-}   // namespace ns_BSGeometrySegmentData_ClampTotalNumPrimitives
 
 // @f4 0x141cd5860
 namespace ns_BSSubIndexTriShape_GetCustomIndexBuffer {

@@ -6,6 +6,7 @@
 #include "shared/hkTypeIsClass.h"
 #include "shared/hkTypeIsPod.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkClass.h"
 
 // @f4 0x1419b5fa0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -158,61 +159,9 @@ public:
     };
 };
 
-// A counted reference to a Havok object.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkRefPtr {
-public:
-    hkRefPtr() : m_pntr(0) {}
-    HK_FORCE_INLINE hkRefPtr(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr)
-            rp.m_pntr->addReference();
-        m_pntr = rp.m_pntr;
-    }
-    HK_FORCE_INLINE hkRefPtr& operator=(T* e)
-    {
-        if (e)
-            e->addReference();
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = e;
-        return *this;
-    }
-    HK_FORCE_INLINE hkRefPtr& operator=(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr)
-            rp.m_pntr->addReference();
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = rp.m_pntr;
-        return *this;
-    }
-    HK_FORCE_INLINE void setAndDontIncrementRefCount(T* e)
-    {
-        if (m_pntr && m_pntr != e)
-            m_pntr->removeReference();
-        m_pntr = e;
-    }
-    HK_FORCE_INLINE ~hkRefPtr()
-    {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-    T* val() const { return m_pntr; }
-    T* operator->() const { return m_pntr; }
-    operator T*() const { return m_pntr; }
-    T* m_pntr;
-};
 
 template <class T> struct hkIsPodType { typedef hkTypeIsClass type; };
 
-// A typed integer id with a reserved invalid value.  src: modding community (Havok headers)
-template <typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
-struct hkHandle {
-    HK_FORCE_INLINE bool isValid() const { return m_value != INVALID_VALUE; }
-    TYPE m_value;
-};
 template <typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
 struct hkIsPodType<hkHandle<TYPE, INVALID_VALUE, DISCRIMINANT> > { typedef hkTypeIsPod type; };
 
@@ -291,18 +240,7 @@ public:
     __m128 m_quad;
 };
 
-// A counted reference to any Havok object.  src: modding community (Buffout 4 PDB)
-class hkRefVariant : public hkRefPtr<hkReferencedObject> {
-};
 
-// An enum kept in a smaller integer.  src: modding community (Havok headers)
-template <typename ENUM, typename STORAGE>
-class hkEnum {
-public:
-    HK_FORCE_INLINE hkEnum() {}
-    HK_FORCE_INLINE hkEnum(ENUM e) : m_storage(static_cast<STORAGE>(e)) {}
-    STORAGE m_storage;
-};
 
 // Copies of small aligned blocks.  src: modding community (Havok headers); loop form src: reasoned
 namespace hkMemUtil {
@@ -316,7 +254,6 @@ HK_FORCE_INLINE void memCpyOneAligned(void* dst, const void* src)
         *reinterpret_cast<CopyType*>(static_cast<char*>(dst) + i) = *reinterpret_cast<const CopyType*>(static_cast<const char*>(src) + i);
 }
 }
-class hkClass;
 // The bindings from behavior variables to node members.  src: PC_PDB_2019 0x1419b5fa0 (class, field names and
 // types)
 class hkbVariableBindingSet : public hkReferencedObject {

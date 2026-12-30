@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <algorithm>
 #include "havok_base.h"
+#include "types/hkCustomAttributes.h"
 
 // @f4 0x1417c5260
 namespace ns_hkClassEnum_getNameOfValue {
@@ -131,7 +132,6 @@ public:
     }
 };
 
-class hkCustomAttributes;
 
 class hkClassEnum
 {

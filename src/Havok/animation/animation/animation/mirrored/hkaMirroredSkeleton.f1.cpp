@@ -3,10 +3,12 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "shared/hkStringMapOperations.h"
+#include "shared/hkCachedHashMap.h"
+#include "types/hkLocalFrame.h"
+#include "types/hkaMirroredSkeleton.h"
 
 // @f4 0x141986e40
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkaMirroredSkeleton_mirrorPairedBone {
 // src: layouts from PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout; function body rebuilt from the listing and PDB line map (hkaMirroredSkeleton.cpp lines 74-89), using the prelude's hkQuaternionf/hkVector4f inlines
 // Layout header for hkaMirroredSkeleton::mirrorPairedBone (0x141986e40, 453 bytes). Inline this text into the source; keep the shared include.
 //
@@ -62,10 +64,7 @@ namespace ns_hkaMirroredSkeleton_mirrorPairedBone {
 #endif
 
 template<class T0, class T1> class hkStringMap;
-template<class T0, class T1> class hkCachedHashMap;
-class hkLocalFrame;
 class hkaBone;
-class hkaMirroredSkeleton;
 class hkaSkeleton;
 // Havok/common/base/container/stringmap/hkcachedhashmap.h:14  (size 0x18)
 template<> class hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>
@@ -110,25 +109,6 @@ public:
     hkArray<hkStringPtr,hkContainerHeapAllocator> m_floatSlots;   // 0x58
     hkArray<hkaSkeleton::LocalFrameOnBone,hkContainerHeapAllocator> m_localFrames;   // 0x68
     hkArray<hkaSkeleton::Partition,hkContainerHeapAllocator> m_partitions;   // 0x78
-};
-// havok/source/animation/animation/animation/mirrored/hkamirroredskeleton.h:20  (size 0x68)
-class hkaMirroredSkeleton : public hkReferencedObject
-{
-public:
-    void mirrorPairedBone(hkQsTransformf & qInOut, int bone, bool isAdditive) const;   // the target
-private:
-    int getBoneParent(int bone) const;   // callee 0x141988090
-public:
-    hkQuaternionf const & getBoneInvariant(int bone) const;   // callee 0x1419875e0
-    short* m_bonePairMap;   // 0x10
-    short* m_partitionPairMap;   // 0x18
-    const hkaSkeleton* m_skeleton;   // 0x20
-    const short* m_parentIndices;   // 0x28
-    int m_numBones;   // 0x30
-    hkQuaternionf* m_boneInvariants;   // 0x38
-    hkStringMap<char const *,hkContainerHeapAllocator> m_annotationNameMap;   // 0x40
-    const hkaSkeleton::Partition* m_partitions;   // 0x58
-    short m_numPartitions;   // 0x60
 };
 // havok/source/animation/animation/rig/hkabone.h:17  (size 0x10)
 class hkaBone
@@ -198,5 +178,4 @@ void hkaMirroredSkeleton::mirrorPairedBone(hkQsTransformf& qInOut, int bone, boo
     qInOut.m_translation.setNeg<4>(t);
 }
 
-}   // namespace ns_hkaMirroredSkeleton_mirrorPairedBone
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

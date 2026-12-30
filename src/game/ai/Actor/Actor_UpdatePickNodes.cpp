@@ -18,6 +18,8 @@
 #include "NiPointer.h"
 #include "stddef.h"
 #include "shared/CFilter.h"
+#include "types/BaseExtraList.h"
+#include "types/BSAnimationGraphManager.h"
 
 class hknpCollisionFilter;
 struct hknpQueryFilterData {
@@ -134,12 +136,6 @@ class bhkNPCollisionObject {
 class bhkCharacterController : public bhkNPCollisionObject {};
 class bhkWorld;
 
-class BaseExtraList {
-  public:
-    BSExtraData *head;
-    BSExtraData **tail;
-    unsigned char *presence;
-};
 
 extern BSExtraData *BaseExtraList_GetExtraData(BaseExtraList const *self, unsigned char acType);
 extern NiPoint3 const &Actor_GetLocationOnActor(Actor const *self);
@@ -210,7 +206,6 @@ class ExtraDataList {
     }
 };
 
-class BSAnimationGraphManager : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted {};
 struct SetSubGraphFloatVariableFunctor {
     BSFixedString name;
     float value;

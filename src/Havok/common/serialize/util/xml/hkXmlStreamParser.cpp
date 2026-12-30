@@ -11,6 +11,7 @@
 #include "shared/hkStringMapOperations.h"
 #include "shared/hkSubString.h"
 #include "havok_base.h"
+#include "types/hkStreamReader.h"
 
 // @f4 0x141941f10
 namespace ns_hkXmlStreamParser_advance {
@@ -32,7 +33,6 @@ void hkXmlStreamParser_advance(Object* apArg1)
 
 // @f4 0x141941fd0
 namespace ns_hkXmlStreamParser_getBlockName {
-class hkStreamReader;
 
 // Havok 2014.1 hkSubString.h
 struct hkSubString
@@ -836,7 +836,6 @@ hkXmlStreamParser::Token hkXmlStreamParser::_parseBlock() {
 
 // @f4 0x141942bc0
 namespace ns_hkXmlStreamParser_parseQBlock {
-class hkStreamReader;
 
 // Havok 2014.1 hkSubString.h
 struct hkSubString

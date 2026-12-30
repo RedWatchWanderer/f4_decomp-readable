@@ -7,6 +7,7 @@
 #include "shared/HkReferencedObject.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkClass.h"
 
 // @f4 0x141748c50
 namespace ns_hkRootLevelContainer_ctor {
@@ -50,14 +51,8 @@ ParseNode* hkRootLevelContainer_NamedVariant_ctor_char(ParseNode* node, void* fi
 }   // namespace ns_hkRootLevelContainer_NamedVariant_ctor_hkClass
 
 // @f4 0x141748eb0
-namespace ns_hkRootLevelContainer_findObjectByType {
-class hkClass;
 class hkRootLevelContainer;
 namespace hkString { int strCmp(char const *, char const *); }
-class hkClass {
-public:
-    char const * getName() const;
-};
 class hkRootLevelContainer {
 public:
     void * findObjectByType(char const * typeName, void const * prevObject) const;
@@ -115,7 +110,6 @@ void * hkRootLevelContainer::findObjectByType(char const * typeName, void const 
     }
     return (void *)((uint8_t *)0x0);
 }
-}   // namespace ns_hkRootLevelContainer_findObjectByType
 
 // @f4 0x141748fd0
 namespace ns_hkRootLevelContainer_findObjectByName {

@@ -28,6 +28,7 @@
 #include <emmintrin.h>
 #include <DirectXMath.h>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "types/BGSLightingTemplate.h"
 
 class ScrapHeap {
 public:
@@ -641,7 +642,6 @@ extern bhkWorld** BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInsta
 class QueuedFile;
 struct EXTERIOR_DATA;
 class TESObjectLAND;
-class BGSLightingTemplate;
 namespace BGSCombinedCellGeometryDB {
 struct Entry;
 struct Handle { Entry* pEntry; };

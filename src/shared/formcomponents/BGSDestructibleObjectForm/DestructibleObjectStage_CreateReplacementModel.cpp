@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "types/BGSDebris.h"
 
 
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -26,7 +27,6 @@ private:
 
 // src: PC_PDB_2019 (DestructibleObjectStage), 48 bytes
 class BGSExplosion;
-class BGSDebris;
 class DestructibleObjectStage {
 public:
     void CreateReplacementModel();

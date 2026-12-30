@@ -19,6 +19,11 @@
 #include "shared/BSAutoLockWriteLockPolicy.h"
 #include "BSTSingletonSDM.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
+#include "types/CombatCoverEdgeSegment.h"
+#include "types/BSNavmeshEdgeHandle.h"
+#include "types/CombatCoverSegment.h"
+#include "types/CombatCoverEdge.h"
+#include "types/CombatCoverReservation.h"
 
 // @f4 0x141004670
 namespace ns_CombatCoverReservation_ReserveCover_CombatCoverLocation {
@@ -472,7 +477,6 @@ public:
     uint64_t unk50;
 };
 
-class CombatCoverEdgeSegment;
 class CombatCoverLocation;
 class CombatCoverSearch;
 
@@ -640,13 +644,6 @@ class CombatObject : public NiRefObject
 {
 };
 
-// Layout unknown beyond its 24-byte size.
-struct BSNavmeshEdgeHandle
-{
-    uint64_t uiUnknown00; // meaning unknown
-    uint64_t uiUnknown08; // meaning unknown
-    uint64_t uiUnknown10; // meaning unknown
-};
 
 class CombatCoverEdge
 {
@@ -692,7 +689,6 @@ public:
     }
 };
 
-class CombatCoverSegment;
 
 class CombatCoverReservation
 {
@@ -1056,18 +1052,6 @@ public:
     float fEnd;
 };
 
-class CombatCoverEdge {
-public:
-    uint64_t hEdge0;
-    uint64_t hEdge1;
-    uint64_t hEdge2;
-    NiPoint3 VertexArray[2];
-    NiPoint3 Normal;
-    NiPoint3 EdgeVector;
-    float fLength;
-    uint32_t uiCoverKey;
-    uint16_t usCoverEdgeIndexArray[2];
-};
 
 template <class Key, class Value>
 class BSTHashMap {
@@ -1153,21 +1137,7 @@ namespace BSCRC32 {
     void GenerateCRC(uint32_t& result, uint32_t data, uint32_t seed);   // src: PC_PDB_2019 0x141b107a0
 }
 
-// src: PC_PDB_2019 (CombatCoverEdge, 0x58 bytes; only the key is read here)
-class CombatCoverEdge {
-public:
-    uint8_t pad00[0x4c];
-    uint32_t uiCoverKey;                  // +0x4c
-    uint16_t usCoverEdgeIndexArray[2];    // +0x50
-    uint8_t pad54[4];
-};
 
-class CombatCoverReservation {
-public:
-    bool ValidateCoverEdge();             // src: PC_PDB_2019 0x141004900
-
-    CombatCoverEdge CoverEdge;
-};
 
 // src: PC_PDB_2019 BSTScatterTableEntry<unsigned int,CombatCoverReservation *,BSTScatterTableDefaultKVStorage>
 struct CoverMapEntry {

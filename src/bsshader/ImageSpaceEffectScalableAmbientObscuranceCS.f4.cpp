@@ -2,12 +2,19 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include "shared/ImageSpaceEffectParam.h"
+#include "types/BSTriShape.h"
+#include "types/ImageSpaceTexture.h"
+#include "types/ImageSpaceManager.h"
+#include "types/IUnknown.h"
+#include "types/ID3D11Device.h"
+#include "types/ID3D11DeviceChild.h"
+#include "types/ID3D11Resource.h"
+#include "types/ID3D11View.h"
+#include "types/ID3D11ShaderResourceView.h"
+#include "types/NV_GET_CURRENT_SLI_STATE.h"
 
 // @f4 0x14286c600
 namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_Render {
-class BSTriShape;
-class ImageSpaceTexture;
-class ImageSpaceManager;
 
 template <class T> struct NiTPrimitiveArray {
   virtual ~NiTPrimitiveArray();
@@ -56,29 +63,6 @@ public:
   unsigned iNbOutput;
   bool bUseDynamicResolution;
 };
-struct IUnknown {
-  virtual long QueryInterface(const void *, void **) = 0;
-  virtual unsigned long AddRef() = 0;
-  virtual unsigned long Release() = 0;
-};
-struct ID3D11Device : IUnknown {};
-struct ID3D11DeviceChild : IUnknown {
-  virtual void GetDevice(ID3D11Device **) = 0;
-  virtual long GetPrivateData(const void *, unsigned *, void *) = 0;
-  virtual long SetPrivateData(const void *, unsigned, const void *) = 0;
-  virtual long SetPrivateDataInterface(const void *, const IUnknown *) = 0;
-};
-struct ID3D11Resource : ID3D11DeviceChild {
-  void ReleaseReference() { Release(); }
-};
-struct ID3D11View : ID3D11DeviceChild {
-  virtual void GetResource(ID3D11Resource **) = 0;
-};
-struct ID3D11ShaderResourceView : ID3D11View {};
-struct NV_GET_CURRENT_SLI_STATE {
-  unsigned version, maxNumAFRGroups, numAFRGroups, currentAFRIndex,
-      nextFrameAFRIndex, previousFrameAFRIndex, bIsCurAFRGroupNew;
-};
 typedef struct NvResourceHandle__ *NvResourceHandle;
 extern "C" int NvAPI_D3D_GetCurrentSLIState(IUnknown *,
                                             NV_GET_CURRENT_SLI_STATE *);
@@ -90,7 +74,6 @@ extern "C" int NvAPI_D3D_BeginResourceRendering(IUnknown *, NvResourceHandle,
 extern "C" int NvAPI_D3D_EndResourceRendering(IUnknown *, NvResourceHandle,
                                               unsigned);
 
-class ImageSpaceTexture {};
 extern int ImageSpaceTexture_GetRenderTarget(const ImageSpaceTexture *);
 namespace BSShaderRenderTargets {
 unsigned GetSAOZMipCount();

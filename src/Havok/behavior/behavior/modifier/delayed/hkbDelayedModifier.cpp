@@ -409,7 +409,6 @@ void hkbDelayedModifier_modifySyncInfo(Object* apArg1, Object3* __restrict apArg
 }   // namespace ns_hkbDelayedModifier_modifySyncInfo
 
 // @f4 0x141ecf090
-namespace ns_hkbDelayedModifier_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141ecf090
 
 
@@ -441,7 +440,6 @@ hkbDelayedModifier::hkbDelayedModifier(hkFinishLoadedObjectFlag flag) : hkbNode(
         m_nodeType = 0x48;
     }
 }
-}   // namespace ns_hkbDelayedModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141ecf0d0
 namespace ns_hkbDelayedModifier_operator_new {

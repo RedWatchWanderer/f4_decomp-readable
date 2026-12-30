@@ -5,6 +5,7 @@
 #include "havok_base.h"
 #include <xmmintrin.h>
 #include "shared/hkpSolverResults.h"
+#include "types/hkpJacobianSchema.h"
 
 // @f4 0x1419e7d70
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
@@ -75,7 +76,6 @@ public:
     hkPadSpu<const hkpVelocityAccumulator*> m_bodyB;   // 0x38
 };
 
-class hkpJacobianSchema;
 
 class hkpConstraintQueryOut
 {
@@ -387,7 +387,6 @@ public:
 };
 
 // src: PDB 1.10.155 (class hkpJacobianSchema, declared only)
-class hkpJacobianSchema;
 
 // src: PDB 1.10.155 (class hkpConstraintQueryOut: m_jacobianSchemas at 0x00; the PDB's m_constraintRuntime and m_constraintRuntimeInMainMemory at 0x08 and 0x10 are left out)
 class hkpConstraintQueryOut
@@ -501,7 +500,6 @@ public:
     hkPadSpu<const hkpVelocityAccumulator*> m_bodyB;   // 0x38
 };
 
-class hkpJacobianSchema;
 
 class hkpConstraintQueryOut
 {
@@ -775,7 +773,6 @@ public:
     hkPadSpu<const hkpVelocityAccumulator*> m_bodyB;   // 0x38
 };
 
-class hkpJacobianSchema;
 
 class hkpConstraintQueryOut
 {

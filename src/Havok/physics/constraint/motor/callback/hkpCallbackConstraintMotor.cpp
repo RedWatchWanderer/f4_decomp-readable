@@ -4,6 +4,8 @@
 #include "havok_base.h"
 #include <stdint.h>
 #include <windows.h>
+#include "types/hkpConstraintMotor.h"
+#include "types/hkpLimitedForceConstraintMotor.h"
 
 // @f4 0x141f6fb90
 namespace ns_hkpCallbackConstraintMotor_clone {
@@ -11,18 +13,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
 
-class hkpConstraintMotor : public hkReferencedObject {
-public:
-    virtual ~hkpConstraintMotor() {}
-    virtual hkpConstraintMotor* clone() const;
-    signed char m_type;   // 10
-};
-class hkpLimitedForceConstraintMotor : public hkpConstraintMotor {
-public:
-    virtual ~hkpLimitedForceConstraintMotor() {}
-    float m_minForce;   // 18
-    float m_maxForce;   // 1c
-};
 class hkpCallbackConstraintMotor : public hkpLimitedForceConstraintMotor {
 public:
     virtual ~hkpCallbackConstraintMotor() {}

@@ -1,6 +1,7 @@
 // st_Utility_CallGlobalFunctionNoWait (BGSUtilityBindings.cpp); std::function is written out as stand-ins.
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "types/ScrapHeap.h"
 class BSFixedString
 {
 public:
@@ -11,12 +12,6 @@ public:
 #include <intrin.h>
 #include <new>
 
-// src: PC_PDB_2019 (class ScrapHeap; Allocate 0x141b13f70)
-class ScrapHeap
-{
-public:
-	void* Allocate(unsigned __int64 auiSize, unsigned __int64 auiAlignment);
-};
 
 template <class T> class BSScrapArray;
 namespace BSScript { class Variable; }

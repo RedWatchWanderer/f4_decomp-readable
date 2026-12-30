@@ -4,21 +4,13 @@
 #include "NiPoint3A.h"
 #include "NiPointer.h"
 #include <intrin.h>
+#include "types/BSNavmeshObstacleData.h"
 
 // @f4 0x140766a10
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 namespace ns_ObstacleTaskData_SortOperationsFunction {
 #define NIPOINT3A_SPECIAL_MEMBERS
 
-class BSNavmeshObstacleData
-{
-public:
-    unsigned char pad_0000[0xc0];
-    NiPoint3A BoxMin;         // 0xc0
-    NiPoint3A BoxMax;         // 0xd0
-    unsigned char pad_00e0[0x38];
-    unsigned int SourceFormID; // 0x118
-};
 
 class BSNavmesh
 {

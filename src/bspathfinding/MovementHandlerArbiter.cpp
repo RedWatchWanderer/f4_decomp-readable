@@ -18,6 +18,10 @@
 #include "BSTArray_inst.h"
 #include "shared/BSTDerivedCreator.h"
 #include "MemoryManager.h"
+#include "types/MovementHandlerUpdateDataSmallDelta.h"
+#include "shared/IMovementControllerRegisterInterface.h"
+#include "types/ScrapHeap.h"
+#include "types/NiNode.h"
 
 // @f4 0x1424e7d30
 namespace ns_MovementHandlerArbiter_ctor {
@@ -28,7 +32,6 @@ public:
     uint8_t data[0x18];
 };
 
-struct MovementHandlerUpdateDataSmallDelta;
 struct MovementHandlerOutputDataSmallDelta;
 
 template <class T, class U>
@@ -40,7 +43,6 @@ extern void BSTArrayBase_ctor(void* arrayBase);
 extern IMovementAgentDataTracker<IMovementHandlerAgent, MovementHandlerUpdateDataSmallDelta>* BSTSingletonImplicit_QInstance_MovementHandlerUpdateDataSmallDelta();
 extern IMovementAgentDataTracker<IMovementHandlerAgent, MovementHandlerOutputDataSmallDelta>* BSTSingletonImplicit_QInstance_MovementHandlerOutputDataSmallDelta();
 
-class IMovementControllerRegisterInterface;
 class MovementHandlerArbiter : public MovementArbiter {
 public:
     uint8_t State[0x2c];
@@ -263,7 +265,6 @@ public:
     const char* text;
 };
 
-class ScrapHeap;
 struct BSScrapArrayAllocator {
     void Deallocate() throw();
     ScrapHeap* heap;
@@ -656,8 +657,6 @@ public:
 	char pad08[0x10];
 };
 
-class IMovementControllerRegisterInterface;
-class NiNode;
 class MovementHandlerArbiter : public MovementArbiter
 {
 public:
@@ -1151,7 +1150,6 @@ AutoRegisterCreator<MovementHandlerArbiter, BSTCreateFactoryManager<BSFixedStrin
 
 // @f4 0x1424e8940
 namespace ns_AutoRegisterFactory_ctor_MovementHandlerArbiter {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class MovementArbiter;
@@ -1466,7 +1464,6 @@ IBSTCreator<MovementArbiter>* BSTDerivedCreator_MovementHandlerArbiter_ScalarDel
 }   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerArbiter
 
 // @f4 0x1424e8e10
-namespace ns_IBSTCreator_MovementArbiter_scalar_deleting_dtor {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1494,7 +1491,6 @@ IBSTCreator<MovementArbiter>* IBSTCreator_MovementArbiter_ScalarDeletingDestruct
     }
     return creator;
 }
-}   // namespace ns_IBSTCreator_MovementArbiter_scalar_deleting_dtor
 
 // @f4 0x1424e8e60
 namespace ns_IMovementAgentDataTracker_scalar_deleting_dtor_MovementHandlerOutputDataSmallDelta {

@@ -65,7 +65,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_memoryRouter (TLS index)
 
-class hkMemoryAllocator;
 
 class hkMemoryRouter
 {
@@ -429,7 +428,6 @@ unsigned char* hkBufferedStreamWriter_isBuffered(const void* context, unsigned c
 }
 
 // @f4 0x1418975a0
-namespace ns_hkBufferedStreamWriter_flushBuffer {
 // Push the accumulated write buffer out through the wrapped stream. The buffer is handed to the
 // stream in chunks, each chunk starting where the previous write stopped, until the whole buffer
 // has been accepted. A write that accepts nothing stops the flush and reports the partial count
@@ -437,16 +435,6 @@ namespace ns_hkBufferedStreamWriter_flushBuffer {
 // flushed buffer is reset to an empty length.
 // src: PC_PDB_2019 0x1418975a0
 
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual int calcNumSerializedBytes() const;
-    virtual void serialize(void* pStream);
-    virtual void serializeAll(void* pStream);
-    virtual const char* getClassName() const;
-
-    int m_referenceCount;
-};
 
 
 
@@ -481,7 +469,6 @@ int hkBufferedStreamWriter::flushBuffer() {
 
     return 0;
 }
-}   // namespace ns_hkBufferedStreamWriter_flushBuffer
 
 // @f4 0x141897610
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

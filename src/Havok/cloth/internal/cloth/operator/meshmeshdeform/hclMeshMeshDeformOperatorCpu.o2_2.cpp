@@ -2,6 +2,8 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclMeshMeshDeformOperatorCpu
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/BaseMeshMeshDeformOutput.h"
+#include "types/FloatMeshMeshDeformOutput.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hclMeshMeshDeformOperatorCpu[16 * 4]; }
 #include <xmmintrin.h>
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hclMeshMeshDeformOperatorCpu[16*4]; }
@@ -217,13 +219,7 @@ struct hclMeshMeshDeformParameters
     const unsigned short* m_influenceStartPerVertex;                    // 0x10
 };
 
-class BaseMeshMeshDeformOutput
-{
-};
 
-class FloatMeshMeshDeformOutput : public BaseMeshMeshDeformOutput
-{
-};
 
 template <class PositionOutput, class NormalOutput>
 void _meshMesDeformGeneric(const hclMeshMeshDeformParameters& parameters, const hclBuffer& buffer);

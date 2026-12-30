@@ -12,6 +12,11 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/TESObjectCELL.h"
+#include "TESForm.h"
+#include "shared/HandleManager.h"
+#include "shared/BSTScatterTableBase.h"
+#include "types/PipboyThrottleManager.h"
 
 // @f4 0x140c25940
 namespace ns_PipboyMapData_UpdatePlayerMarkerRotation {
@@ -42,10 +47,6 @@ public:
     T* GetMember(const BSFixedString& key);
 };
 
-class TESObjectCELL {
-public:
-    float GetNorthRotation();
-};
 
 struct PlayerCamera {
     char reserved[0x194];
@@ -128,14 +129,6 @@ public:
 
 
 
-// src: symbol map (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t unk08[3];          // not identified yet
-};
 
 // src: symbol map (TESObjectREFR)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -156,7 +149,6 @@ public:
     T* m_pObject;               // 00
 };
 
-class HandleManager;
 
 // src: symbol map (BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>)
 template <class T, class Manager>
@@ -285,8 +277,6 @@ template <class Key, class Value, class Storage, class Policy, class Allocator, 
 struct BSTScatterTableTraits;
 
 // src: symbol map (BSTScatterTableBase<...>)
-template <class Traits>
-class BSTScatterTableBase;
 
 template <class Key, class Value, class Storage, class Policy, class Allocator, int N>
 class BSTScatterTableBase<BSTScatterTableTraits<Key, Value, Storage, Policy, Allocator, N> >
@@ -689,11 +679,6 @@ namespace ns_PipboyPrimitiveThrottledValue_float_ctor {
 // src: PC_PDB_2019 0x140c2c0d0
 // Game/Interface/PipboyMapData.cpp
 
-class PipboyThrottleManager
-{
-public:
-	void Register(IPipboyThrottledValue* apValue, unsigned int auiId);
-};
 
 class BSPrecisionTimer
 {
@@ -889,7 +874,6 @@ public:
     __int64 iDelay;
 };
 
-class PipboyThrottleManager;
 
 class PipboyValue
 {
@@ -1069,7 +1053,6 @@ public:
     __int64 iDelay;
 };
 
-class PipboyThrottleManager;
 
 class PipboyValue
 {

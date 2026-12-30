@@ -4,10 +4,10 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 #include "shared/SaveSource.h"
+#include "types/BGSEquipSlot.h"
 
 // @f4 0x14007d340
 namespace ns_SpellItem_ctor {
-class BGSEquipSlot;
 class BGSPerk;
 
 class BaseFormComponent

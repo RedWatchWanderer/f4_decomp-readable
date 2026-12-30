@@ -12,6 +12,8 @@
 #include "shared/NiRefObj.h"
 #include "BSTEventSink.h"
 #include "BSSoundHandle.h"
+#include "types/ActiveEffect.h"
+#include "types/MenuOpenCloseEvent.h"
 
 // @f4 0x140c82f70
 namespace ns_SlowTimeEffect_lambda_3763db3e_ctor {
@@ -325,13 +327,6 @@ private:
 
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
 
-class ActiveEffect {
-public:
-    virtual void SaveGame(BGSSaveFormBuffer* buffer) const;
-
-private:
-    uint8_t effectData[0x98 - sizeof(void*)];
-};
 
 class ScriptEffect : public ActiveEffect {
 public:
@@ -341,7 +336,6 @@ private:
     uint8_t scriptData[0x10];
 };
 
-struct MenuOpenCloseEvent;
 
 
 

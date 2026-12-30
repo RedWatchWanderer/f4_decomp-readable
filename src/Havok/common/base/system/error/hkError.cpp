@@ -7,6 +7,7 @@
 #include <locale.h>
 #include "shared/hkObj.h"
 #include "havok_base.h"
+#include "types/hkClass.h"
 
 // @f4 0x1416ddf70
 namespace ns_hkError_messageReport {
@@ -107,7 +108,6 @@ void hkError_messageError(unsigned int auiArg0, unsigned __int64 auiArg1, unsign
 
 // @f4 0x1416de070
 namespace ns_hkErrStream_ctor {
-class hkClass;
 
 
 

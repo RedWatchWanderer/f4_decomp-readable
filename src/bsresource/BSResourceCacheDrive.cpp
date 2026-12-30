@@ -1727,7 +1727,6 @@ int BSResource_CacheDrive_CreateStreamInternal(EntryList* list, void* key, void*
 }   // namespace ns_BSResource_CacheDrive_CreateStreamInternal
 
 // @f4 0x141b8a740
-namespace ns_BSResource_MakeDirectoryTree {
 namespace BSSystemFile {
     enum ErrorCode {};
 }
@@ -1765,7 +1764,6 @@ void BSResource_MakeDirectoryTree(const BSFixedString& arPrefix, BSFixedString& 
         ++cursor.p;
     }
 }
-}   // namespace ns_BSResource_MakeDirectoryTree
 
 // @f4 0x141b8a810
 namespace ns_ArrayPartitionRecursive_BSResource {

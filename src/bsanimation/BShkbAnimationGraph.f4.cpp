@@ -35,6 +35,21 @@
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/ScrapHeap.h"
+#include "types/hkLocalFrame.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSFlattenedBoneRef.h"
+#include "types/BSBoneLODSetting.h"
+#include "types/hkbPhysicsInterface.h"
+#include "types/hkbAttachmentManager.h"
+#include "types/hkbCharacterSetup.h"
+#include "types/hkbSharedEventQueue.h"
+#include "types/hkbGeneratorOutputListener.h"
+#include "types/hkbEventPayload.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
+#include "types/BShkbAnimationGraphSwapData.h"
 
 // @f4 0x14161b790
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -145,12 +160,9 @@ public:
 };
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 class BSMovementDataChangedEvent;
 class BSSubGraphActivationUpdate;
 class BSTransformDeltaEvent;
-class BSFlattenedBoneRef;
-class BSBoneLODSetting;
 class hkbEventPayload : public hkReferencedObject
 {
 };
@@ -286,8 +298,6 @@ BShkbAnimationGraph::BShkbAnimationGraph(unsigned __int64 auiHolderID, bool abSe
 // @f4 0x14161ca50
 namespace ns_BShkbAnimationGraph_UpdateHavokState {
 class hkbCharacter;
-class hkbPhysicsInterface;
-class hkbAttachmentManager;
 class BShkbAnimationGraph;
 
 class BSBehaviorGraphSwapSingleton {
@@ -4061,7 +4071,6 @@ struct hknpBodyId {
   int value;
 };
 class hkbPhysicsInterface;
-class hkbAttachmentManager;
 class hkbCharacter;
 class hkbContext {
 public:
@@ -4428,10 +4437,6 @@ namespace ns_BShkbAnimationGraph_InitRagdollImpl {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-class ScrapHeap {
-public:
-    void Deallocate(void* apMemory);
-};
 
 class MemoryManager {
 public:
@@ -4508,9 +4513,6 @@ public:
 };
 
 class hkbBehaviorGraph;
-class hkbCharacterSetup;
-class hkbPhysicsInterface;
-class hkbAttachmentManager;
 class hkbContext;
 
 class hkbRagdollDriver {
@@ -4548,8 +4550,6 @@ public:
     void* pUnknownD0;                            // D0
 };
 
-class hkbSharedEventQueue;
-class hkbGeneratorOutputListener;
 class hkbSyncVariableSetup;
 class hkbContext {
 public:
@@ -4640,15 +4640,8 @@ public:
     virtual void InitRagdollImpl() = 0;                // 07
 };
 
-class hkbEventPayload;
-class BSFlattenedBoneRef;
-class BSBoneLODSetting;
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
-class BSMovementDataChangedEvent;
-class BSSubGraphActivationUpdate;
 class BSTransformDeltaEvent;
-class BShkbAnimationGraphSwapData;
 namespace BShkbHkxDB {
 class ProjectDBData;
 }
@@ -4736,7 +4729,6 @@ void BShkbAnimationGraph::InitRagdollImpl() {
 namespace ns_ReplaceRagdoll {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-class ScrapHeap;
 extern void ScrapHeap_Deallocate(ScrapHeap *self, void *apMem);
 extern void BSCRC32_GenerateCRC_2(unsigned &aiCRC, unsigned auiData, unsigned aInitialValue);
 extern bool BSTScatterTableKernel_SetAt_short_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(void *self, void *apTable, unsigned auiHashValue, const short &aKey, const short &aValue,
@@ -5253,12 +5245,6 @@ void PushedSpeedContourArray::BSTArray_ConditionalRemove_BShkbAnimationGraph(con
 // @f4 0x14162aa60
 namespace ns_BSTScatterTableBase_ForEachImpl_BShkbAnimationGraphInternal {
 
-class ScrapHeap;
-class BSTObjectArenaScrapAlloc {
-public:
-    void* Allocate(unsigned int auiSize) const;
-    ScrapHeap* reserved;
-};
 
 struct StringBlock {
     StringBlock() : next(0) {}
@@ -5632,7 +5618,6 @@ namespace ns_BSTArray_ctor_BShkbAnimationGraph {
 // src: PC_PDB_2019 0x14162fbb0 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 
-class ScrapHeap;
 
 // src: PDB 1.10.155 (members, the constructor, QAllocSize and QBuffer; the constructor and QBuffer with the bodies of
 // the game's own copies 0x140013d30 and 0x140036310); a private stand-in until include/ has it
@@ -5758,9 +5743,6 @@ public:
 
 
 
-class hkLocalFrame : public hkReferencedObject
-{
-};
 
 class hkVector4
 {
@@ -6114,7 +6096,6 @@ void NamePairArray::BSTArray_dtor_SavedIntervalTransitionInfo() {
 namespace ns_BSTObjectArena_dtor_SavedActiveTransitionInfo {
 // The page allocator of an object arena: pages from the scrap heap.  src: PC_PDB_2019 (class name)
 // Its base: holds the scrap heap.  src: PC_PDB_2019 (class name)
-class ScrapHeap;
 struct BSTObjectArenaScrapAllocBase {
     // BSTObjectArenaScrapAllocBase::~BSTObjectArenaScrapAllocBase  // src: PC_PDB_2019 0x141b13890
     ~BSTObjectArenaScrapAllocBase();
@@ -6536,13 +6517,6 @@ void GraphPhysicsStepListener::AddGraphToUpdate(BShkbAnimationGraph* apGraph)
 // @f4 0x14163f080
 namespace ns_BSTObjectArena_Clear_SavedActiveTransitionInfo {
 // The page allocator of an object arena: pages from the scrap heap.  src: PC_PDB_2019 (class name)
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc {
-    // BSTObjectArenaScrapAlloc::Deallocate  // src: PC_PDB_2019 0x141b138c0
-    void Deallocate(void* block) const;
-
-    ScrapHeap* heap;  // src: reasoned (8 bytes before the arena's fields)
-};
 
 
 namespace BShkbUtils {

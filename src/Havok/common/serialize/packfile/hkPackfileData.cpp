@@ -11,10 +11,12 @@
 #include "shared/hkObj.h"
 #include "shared/hkStringMapOperations.h"
 #include "fields/hkPackfileData.h"
+#include "types/hkClassNameRegistry.h"
+#include "shared/hkTypeInfo.h"
+#include "types/hkClass.h"
 
 // @f4 0x14193f590
 namespace ns_hkPackfileData_callDestructors {
-class hkClassNameRegistry;
 
 // Havok 2014.1 hkTypeInfo.h
 class hkTypeInfo
@@ -110,14 +112,11 @@ void hkPackfileData::callDestructors()
 }   // namespace ns_hkPackfileData_callDestructors
 
 // @f4 0x14193f690
-namespace ns_hkPackfileData_getImportsExports {
 // src: PC_PDB_2019 0x14193f690
 // virtual void hkPackfileData::getImportsExports(hkArray<hkResource::Import,hkContainerHeapAllocator>& impOut,
 //     hkArray<hkResource::Export,hkContainerHeapAllocator>& expOut) const
 // (Havok/Common/Serialize/Packfile/hkPackfileData.cpp): copies the packfile's imports and exports out.
 
-class hkClassNameRegistry;
-class hkTypeInfo;
 
 // src: Havok SDK (hkResource)
 class hkResource : public hkReferencedObject
@@ -168,7 +167,6 @@ void hkPackfileData::getImportsExports(hkArray<Import>& impOut, hkArray<Export>&
     impOut = m_imports;
     expOut = m_exports;
 }
-}   // namespace ns_hkPackfileData_getImportsExports
 
 // @f4 0x14193f840
 namespace ns_hkPackfileData_setName {
@@ -439,20 +437,7 @@ bool hkPackfileData_finishedObjects(Object* apArg1)
 // @f4 0x14193fd30
 namespace ns_baseOrSameClass_hkPackfileData {
 
-class hkClass {
-public:
-    hkBool isSuperClass(const hkClass& k) const;
-};
 
-class hkClassNameRegistry {
-public:
-    virtual ~hkClassNameRegistry();
-    virtual void pad1();
-    virtual void pad2();
-    virtual void pad3();
-    virtual void pad4();
-    virtual const hkClass* getClassByName(const char* className) const;
-};
 
 // src: PC_PDB_2019 0x14193fd30
 bool baseOrSameClass(const char* typeName, const char* topLevelClassName, const hkClassNameRegistry* classReg) {

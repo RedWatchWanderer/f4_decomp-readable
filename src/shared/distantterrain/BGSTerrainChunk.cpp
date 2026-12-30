@@ -37,6 +37,12 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "shared/Sink.h"
+#include "types/BGSTerrainNode.h"
+#include "types/BGSTerrainChunk.h"
+#include "types/BGSTerrainManager.h"
+#include "types/BSGeometry.h"
+#include "types/BSMultiBoundNode.h"
+#include "shared/EntryBase.h"
 
 // @f4 0x1407b86b0
 namespace ns_BGSTerrainChunk_lambda_3763db3e_ctor {
@@ -330,8 +336,6 @@ void NiStream_dtor(void* obj);
 // BSResourceNiBinaryStream::~BSResourceNiBinaryStream  // src: PDB 1.10.155
 void BSResourceNiBinaryStream_dtor(void* obj);
 
-struct BGSTerrainNode;
-struct BGSTerrainChunk;
 
 namespace BSResource { struct Stream; }
 
@@ -366,23 +370,7 @@ struct BGSBtrDB
 };
 
 // BGSTerrainNode  // src: PDB 1.10.155
-class BGSTerrainManager;
-struct BGSTerrainNode
-{
-    BGSTerrainManager* pManager;          // 0x00
-    char pad[0x40];
-    short sBaseCellX;        // 0x48
-    short sBaseCellY;        // 0x4A
-};
 
-// BGSTerrainChunk  // src: PDB 1.10.155
-struct BGSTerrainChunk
-{
-    BGSTerrainNode* pNode;   // 0x00
-    char pad[0x18];
-    bool bDoneLoading;       // 0x20
-    char pad2[7];
-};                           // 0x28
 
 // NiStream with its BSStream base subobject  // src: PDB 1.10.155
 struct StreamObject
@@ -834,9 +822,6 @@ int32_t BGSBtrDB::Demand(Context* context, Request* request,
 
 // @f4 0x1407b9370
 namespace ns_BGSTerrainChunk_dtor {
-class BGSTerrainNode;     // src: PDB 1.10.155
-class BSGeometry;         // src: PDB 1.10.155
-class BSMultiBoundNode;   // src: PDB 1.10.155
 class NiTexture;          // src: PDB 1.10.155
 
 // src: PDB 1.10.155 (NiPointer<T>: the engine's reference-counting pointer)
@@ -862,8 +847,6 @@ public:
     T* m_pObject;   // 0
 };
 
-class BSGeometry : public NiRefObject {};        // src: PDB 1.10.155
-class BSMultiBoundNode : public NiRefObject {};  // src: PDB 1.10.155
 
 namespace BSTextureDB
 {
@@ -1453,7 +1436,6 @@ extern "C" void BGSTerrainChunk_OnLoadFinished(BGSTerrainChunk_OnLoadFinished_St
 
 // @f4 0x1407b9780
 namespace ns_BGSTerrainChunk_Detach {
-class BSGeometry;
 class BSMultiBoundNode;
 class NiAVObject;
 class NiNode;
@@ -1952,9 +1934,7 @@ void BGSTerrainChunk_SetMapMode(bool abSet)
 
 // @f4 0x1407b9b80
 namespace ns_BGSTerrainChunk_GetManagerChunkCount {
-struct BGSTerrainManager;
 class BGSTerrainChunk;
-struct EntryBase;
 
 struct TerrainCountResult
 {
@@ -2101,9 +2081,7 @@ void BGSTerrainChunk_AllocateStaticData()
 }   // namespace ns_BGSTerrainChunk_AllocateStaticData
 
 // @f4 0x1407b9d60
-namespace ns_BGSTerrainChunk_DeallocateStaticData {
 class NiTexture;
-template <class T> class NiPointer;
 namespace BSTextureDB { struct DBTraits; }
 
 namespace BSResource {
@@ -2169,10 +2147,6 @@ private:
 extern BSResource::RHandleType<BSResource::TextureEntry, BSResource::TextureDB> NoiseTextureHandle;
 extern BSResource::RHandleType<BSResource::TextureEntry, BSResource::TextureDB> DetailNormalTextureHandle;
 
-class BGSTerrainChunk {
-public:
-    static void DeallocateStaticData(bool abShutdown);
-};
 
 // src: PC_PDB_2019 0x1407b9d60
 void BGSTerrainChunk::DeallocateStaticData(bool abShutdown)
@@ -2182,7 +2156,6 @@ void BGSTerrainChunk::DeallocateStaticData(bool abShutdown)
         DetailNormalTextureHandle.Reset();
     }
 }
-}   // namespace ns_BGSTerrainChunk_DeallocateStaticData
 
 // @f4 0x1407ba2a0
 namespace ns_BGSTerrainChunk_lambda_b4b86094_operator_call {
@@ -4432,7 +4405,7 @@ SlotTable::SlotTable()
 
 // @f4 0x1407bc630
 namespace ns_BSResource_Streamer_ctor_BGSTerrainChunk {
-class BGSTerrainChunk;class BGSTerrainNode;class NiTexture;
+class NiTexture;
 class BSFixedString {public: BSFixedString();const char* data;};
 namespace BSResource {
 template<class Traits> class EntryDB;
@@ -7367,7 +7340,6 @@ void BSResource_RHandleType_Release_BGSTerrainChunk(Entry* apEntry) // src: PDB 
 
 // @f4 0x1407bf750
 namespace ns_BSResource_Streamer_ReleaseRequest_BGSTerrainChunk {
-class BGSTerrainChunk;
 
 class BSFixedString {
 public:

@@ -16,9 +16,9 @@
 #include "fields/hkbBehaviorGraph.h"
 #include "fields/hkbNode.h"
 #include "fields/hkbGeneratorPartitionInfo.h"
+#include "types/hkbSymbolIdMap.h"
 
 // @f4 0x14173c7f0
-namespace ns_hkbBehaviorGraph_setRootGenerator {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
@@ -63,7 +63,6 @@ void hkbBehaviorGraph::setRootGenerator(hkbGenerator* rootGenerator)
 {
     m_rootGenerator = rootGenerator;
 }
-}   // namespace ns_hkbBehaviorGraph_setRootGenerator
 
 // @f4 0x14173ca50
 namespace ns_hkbBehaviorGraph_handleEvents {
@@ -285,9 +284,6 @@ typedef uint32_t hkUint32;
 
 
 
-class hkbSymbolIdMap : public hkReferencedObject
-{
-};
 
 class hkbBehaviorGraph : public hkReferencedObject
 {
@@ -1249,22 +1245,6 @@ struct Elem {
     uint64_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbGeneratorOutput_hkContainerHeapAllocator_clearAndDeallocate

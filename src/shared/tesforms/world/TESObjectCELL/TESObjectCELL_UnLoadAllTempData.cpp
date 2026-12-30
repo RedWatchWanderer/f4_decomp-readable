@@ -10,13 +10,14 @@
 #include <new>
 #include <utility>
 #include "shared/TESDataHandler.h"
-class BGSLocation;
-class BGSSaveLoadGame;
+#include "types/BGSLocation.h"
+#include "types/BGSSaveLoadGame.h"
+#include "types/BaseExtraList.h"
+#include "types/TESObjectLAND.h"
+#include "types/INTERIOR_DATA.h"
 
-class BaseExtraList;
 class NavMeshArray;
 class TESObjectCELL;
-class TESObjectLAND;
 extern class BGSLocation *TESObjectCELL_GetLocation(TESObjectCELL *self);
 extern void BGSLocation_UnloadLocation(BGSLocation *self);
 extern void TESObjectCELL_RemoveObstaclesAndDoors(TESObjectCELL *self);
@@ -75,7 +76,6 @@ struct UnloadFlag {
 inline bool hasBit(unsigned flags, unsigned bit) {
   return ((flags >> bit) & 1) != 0;
 }
-class TESObjectLAND : public TESForm {};
 struct CellReference {
   TESObjectREFR *ptr;
   CellReference(const CellReference &other) : ptr(other.ptr) {
@@ -143,11 +143,6 @@ struct ReferenceArena : BSTObjectArenaScrapAlloc {
 };
 
 extern bool bUseCombinedObjects_uValue_str;
-class BGSSaveLoadGame {
-public:
-  char state[0x360];
-  unsigned iGlobalFlags;
-};
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern BGSSaveLoadGame *pSaveLoadGame;
 struct ReferenceSet {
@@ -188,11 +183,6 @@ public:
     void *allocatorBase;
     ReferenceSet table;
   } CombinedRefSet;
-};
-class BaseExtraList {
-public:
-  BSExtraData *pHead, **ppTail;
-  unsigned char *pFlags;
 };
 struct ReadLock {
   BSReadWriteLock *lock;
@@ -346,7 +336,6 @@ struct DelayUnload {
     return Continue;
   }
 };
-class INTERIOR_DATA;
 class TESObjectCELL : public TESForm {
 public:
   char cellHeader[0x40 - sizeof(TESForm)];

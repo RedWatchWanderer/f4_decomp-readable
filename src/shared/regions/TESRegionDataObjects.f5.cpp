@@ -3,10 +3,10 @@
 #include "BSSimpleList.h"
 #include <math.h>
 #include <new>
+#include "types/TESRegionObject.h"
 
 // @f4 0x14028f280
 namespace ns_TESRegionDataObjects_BlendInto {
-class TESRegionObject;
 class TESRegionObjectList : public BSSimpleList<TESRegionObject *> {
 public:
   virtual ~TESRegionObjectList();

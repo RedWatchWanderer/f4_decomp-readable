@@ -15,6 +15,19 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSTScatterTableEntry.h"
+#include "types/NiControllerSequence.h"
+#include "types/NiAVObjectPalette.h"
+#include "types/NiTimeController.h"
+#include "types/NiTextKeyExtraData.h"
+#include "types/NiStream.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSFadeNode.h"
+#include "types/BSGeometry.h"
+#include "types/BSLines.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/BSAnimNoteListener.h"
 
 // @f4 0x141c0c660
 namespace ns_NiControllerManager_IsEqual {
@@ -39,7 +52,6 @@ public:
 };
 
 
-class NiControllerSequence;
 
 // A dynamic array of pointers: the block, the slot count and the used count, which is the
 // short the loops below walk.
@@ -170,11 +182,6 @@ public:
     unsigned char m_aucUnused[0x38];            // +0x10 .. +0x48
 };
 
-class NiControllerSequence : public NiObject
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31
-};
 
 class NiControllerManager : public NiTimeController
 {
@@ -260,10 +267,7 @@ protected:
 };
 
 
-class NiAVObject : public NiObjectNET {
-};
 
-class NiControllerSequence;
 
 class NiTimeController : public NiObject {
 public:
@@ -463,13 +467,7 @@ NiControllerManager::NiControllerManager(NiAVObject* pkTarget, bool bCumulativeA
 // @f4 0x141c0cb20
 namespace ns_NiControllerManager_dtor {
 
-class NiControllerSequence : public NiRefObject
-{
-};
 
-class NiAVObjectPalette : public NiRefObject
-{
-};
 
 template <class T>
 class NiPointer
@@ -555,12 +553,6 @@ inline void NiTObjectArray<T>::RemoveAll()
     this->m_usESize = 0;
 }
 
-class NiTimeController
-{
-public:
-    virtual ~NiTimeController();
-    char pad[0x40];
-};
 
 struct StringTable
 {
@@ -650,7 +642,6 @@ public:
 
 class NiControllerManager;
 
-class NiTextKeyExtraData;
 class NiControllerSequence : public NiObject {
 public:
     static void CreateSequenceFromFile(const char* pcFilename, unsigned int uiIndex, NiPointer<NiControllerSequence>& spSequence);
@@ -999,9 +990,7 @@ public:
 };
 
 class NiControllerManager;
-class NiStream;
 
-class NiTextKeyExtraData;
 class NiControllerSequence : public NiObject {
 public:
     static void CreateSequenceFromFile(const NiStream& kStream, unsigned int uiIndex, NiPointer<NiControllerSequence>& spSequence);
@@ -1352,7 +1341,6 @@ class NiControllerManager;
 template <class T>
 class NiTObjectArray;
 
-class NiTextKeyExtraData;
 class NiControllerSequence : public NiObject {
 public:
     static bool CreateAllSequencesFromFile(const char* pcFilename, NiTObjectArray<NiPointer<NiControllerSequence> >& kSequences);
@@ -1743,7 +1731,6 @@ public:
 
 class NiControllerManager;
 
-class NiTextKeyExtraData;
 class NiControllerSequence : public NiObject {
 public:
     bool StoreTargets(NiAVObject* pkRoot);
@@ -2113,7 +2100,6 @@ public:
 
 class NiControllerManager;
 
-class NiTextKeyExtraData;
 class NiControllerSequence : public NiObject {
 public:
     void ClearTargets();
@@ -2191,20 +2177,6 @@ public:
 };
 
 
-class NiTimeController : public NiObject {
-public:
-    unsigned short m_uFlags;
-    float m_fFrequency;
-    float m_fPhase;
-    float m_fLoKeyTime;
-    float m_fHiKeyTime;
-    float m_fStartTime;
-    float m_fLastTime;
-    float m_fWeightedLastTime;
-    float m_fScaledTime;
-    NiObjectNET* m_pkTarget;
-    NiTimeController* m_spNext;
-};
 
 template <class K>
 struct BSTScatterTableDefaultHashPolicy;
@@ -2402,13 +2374,6 @@ class bhkLimitedHingeConstraint;
 class bhkNiCollisionObject;
 class bhkNPCollisionObject;
 class bhkRigidBody;
-class BSDynamicTriShape;
-class BSFadeNode;
-class BSGeometry;
-class BSLines;
-class BSMultiBoundNode;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
 class BSTriShape;
 class NiControllerManager;
 class NiGeometry;
@@ -2562,7 +2527,6 @@ public:
   NiTimeController *next;
   void NiTimeController_ProcessClone(NiCloningProcess &);
 };
-class BSAnimNoteListener;
 class NiControllerManager : public NiTimeController {
 public:
   NiTObjectArray<NiPointer<NiControllerSequence>> m_kSequenceArray;
@@ -2606,9 +2570,6 @@ void NiControllerManager::ProcessClone(NiCloningProcess &kCloning) {
 // @f4 0x141c11b10
 namespace ns_NiTArray_SetSize_NiControllerSequence {
 
-// src: RTTI (class key)
-class NiControllerSequence : public NiRefObject {
-};
 
 
 // Gamebryo's array allocator that uses new and delete.  src: PC_PDB_2019 (class name)

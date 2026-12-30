@@ -4,6 +4,9 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include <stddef.h>
+#include "types/TESRegionObjectBase.h"
+#include "types/TESRegionObjectList.h"
+#include "types/TESRegionObject.h"
 
 // @f4 0x1402944a0
 namespace ns_TESRegionObject_ConvertOldToNew {
@@ -154,7 +157,6 @@ uint8_t TESRegionObject_SetMaximumZ(uint64_t self, float afMaximumZ)
 }
 
 // @f4 0x140295070
-namespace ns_TESRegionObject_GetDimension {
 // Last dimensions computed by TESRegionObject::GetDimension (all zero when nothing has been measured yet).
 extern float flastXDim;   // flastXDim
 extern float flastYDim;   // flastYDim
@@ -168,29 +170,8 @@ public:
 	virtual ~TESBoundObject();
 };
 
-class TESRegionObjectBase
-{
-public:
-	float	fUnknown00;
-};
 
-class TESRegionObjectList;
 
-class TESRegionObject : public TESRegionObjectBase
-{
-public:
-	struct REGION_OBJECT_DATA
-	{
-		uint32_t	uiData[12];
-	};
-
-	float	GetDimension(bool abX, bool abY) const;
-
-	TESForm				*pForm;
-	REGION_OBJECT_DATA	Data;
-	TESRegionObjectList	*pChildren;
-	TESRegionObject		*pParent;
-};
 
 // src: PC_PDB_2019 0x140295070
 float TESRegionObject::GetDimension(bool abX, bool abY) const
@@ -223,7 +204,6 @@ float TESRegionObject::GetDimension(bool abX, bool abY) const
 		return flastYDim;
 	return 0.0f;
 }
-}   // namespace ns_TESRegionObject_GetDimension
 
 // @f4 0x1402951e0
 namespace ns_TESRegionObject_Copy {

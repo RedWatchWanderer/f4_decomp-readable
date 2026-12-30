@@ -9,6 +9,33 @@
 #include "shared/NiQuaternion.h"
 #include "shared/NiColorA.h"
 #include "fields/NiPSysData.h"
+#include "types/NiNode.h"
+#include "types/NiSwitchNode.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSGeometry.h"
+#include "types/NiTriStrips.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/NiGeometry.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiParticles.h"
+#include "types/NiParticleSystem.h"
+#include "types/BSLines.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/NiControllerManager.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiStream.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiProperty.h"
+#include "types/NiRTTI.h"
+#include "types/IRendererResourceManager.h"
 
 // @f4 0x141c78380
 namespace ns_NiPSysRotationModifier_IsEqual {
@@ -116,39 +143,14 @@ bool NiPSysRotationModifier_Update(__int64 self, float fTime, __int64 pkData, Ta
 
 // @f4 0x141c786b0
 namespace ns_NiPSysRotationModifier_Initialize {
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
 class NiParticlesData;
 class NiPSysData;
 class NiPSysModifier;
 class NiLight;
-class BSLines;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiControllerManager;
-class NiCloningProcess;
-class NiStream;
-class NiObjectGroup;
-class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
-class NiProperty;
 class NiParticleInfo;
 namespace BSSkin
 {
@@ -159,15 +161,8 @@ namespace BSStringPool
 struct Entry;
 }
 
-// src: PC_PDB_2019 NiRTTI
-struct NiRTTI
-{
-    const char *m_pcName;
-    const NiRTTI *m_pkBaseRTTI;
-};
 
 // src: PC_PDB_2019 NiObject
-class IRendererResourceManager;
 namespace BSRandom
 {
 float Float(float aMin, float aMax);

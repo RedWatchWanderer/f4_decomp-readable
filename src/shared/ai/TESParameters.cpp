@@ -13,25 +13,13 @@
 #include "SCRIPT_PARAMETER.h"
 #include "BaseFormComponent.h"
 #include "TESForm.h"
+#include "types/SCRIPT_FUNCTION.h"
+#include "types/FOScriptFunctions.h"
+#include "types/TESParameters.h"
 
 // @f4 0x14072d4a0
 namespace ns_TESParameters_InitItem {
 
-// One 0x50-byte entry of the script function table.  src: modding community
-struct SCRIPT_FUNCTION {
-    const char* pFunctionName;
-    const char* pShortName;
-    uint32_t eOutput;
-    const char* pHelpString;
-    bool bReferenceFunction;
-    uint16_t sParamCount;
-    SCRIPT_PARAMETER* pParameters;
-    void* pExecuteFunction;
-    void* pCompileFunction;
-    void* pConditionFunction;
-    bool bEditorFilter;
-    bool bInvalidatesCellList;
-};
 
 // The condition function table (indexed by function id).
 extern SCRIPT_FUNCTION scriptFunctions_2[];
@@ -92,10 +80,6 @@ public:
 class MagicItem : public TESForm {
 };
 
-class FOScriptFunctions {
-public:
-    static bool GetParamIsTESForm(const FUNCTION_DATA& arFuncData, uint32_t aiParam);
-};
 
 class TESParameters {
 public:
@@ -189,21 +173,6 @@ void TESParameters::InitItem(TESForm* apOwner, FUNCTION_DATA* apFuncData, CONDIT
 // @f4 0x14072d830
 namespace ns_TESParameters_Copy {
 
-// One 0x50-byte entry of the script function table.  src: modding community
-struct SCRIPT_FUNCTION {
-    const char* pFunctionName;
-    const char* pShortName;
-    uint32_t eOutput;
-    const char* pHelpString;
-    bool bReferenceFunction;
-    uint16_t sParamCount;
-    SCRIPT_PARAMETER* pParameters;
-    void* pExecuteFunction;
-    void* pCompileFunction;
-    void* pConditionFunction;
-    bool bEditorFilter;
-    bool bInvalidatesCellList;
-};
 
 // The condition function table (indexed by function id).
 extern SCRIPT_FUNCTION scriptFunctions_2[];
@@ -250,10 +219,6 @@ public:
     const char* pData;
 };
 
-class FOScriptFunctions {
-public:
-    static bool GetParamIsTESForm(const FUNCTION_DATA& arFuncData, uint32_t aiParam);
-};
 
 class TESParameters {
 public:
@@ -352,7 +317,6 @@ void TESParameters::Copy(const FUNCTION_DATA& arFuncData, FUNCTION_DATA& arCopyT
 }   // namespace ns_TESParameters_Copy
 
 // @f4 0x14072da30
-namespace ns_TESParameters_Compare {
 // Layouts and names follow the 1.10.155 class data.  // src: PDB 1.10.155
 
 enum SCRIPT_PARAM_TYPE
@@ -363,30 +327,10 @@ enum SCRIPT_PARAM_TYPE
 };
 
 
-struct SCRIPT_FUNCTION
-{
-	const char* pFunctionName;
-	const char* pShortName;
-	int eOutput;
-	const char* pHelpString;
-	bool bReferenceFunction;
-	unsigned short sParamCount;
-	SCRIPT_PARAMETER* pParameters;
-	bool (*pExecuteFunction)(const SCRIPT_PARAMETER*, const char*, void*, void*, void*, void*, float*, unsigned int*);
-	bool (*pCompileFunction)(const unsigned short, const SCRIPT_PARAMETER*, void*, void*);
-	bool (*pConditionFunction)(void*, void*, void*, float*);
-	bool bEditorFilter;
-	bool bInvalidatesCellList;
-};
 
 
 extern "C" SCRIPT_FUNCTION scriptFunctions_2[];
 
-class TESParameters
-{
-public:
-	static bool Compare(const FUNCTION_DATA& arFuncData, const FUNCTION_DATA& arCompareToFuncData);
-};
 
 // src: PC_PDB_2019 0x14072da30
 bool TESParameters::Compare(const FUNCTION_DATA& arFuncData, const FUNCTION_DATA& arCompareToFuncData)
@@ -425,7 +369,6 @@ bool TESParameters::Compare(const FUNCTION_DATA& arFuncData, const FUNCTION_DATA
 	}
 	return true;
 }
-}   // namespace ns_TESParameters_Compare
 
 // @f4 0x14072db20
 namespace ns_TESParameters_GetParamCount {
@@ -442,21 +385,6 @@ uint32_t TESParameters_GetParamCount(uint64_t arFuncData)
 // @f4 0x14072db40
 namespace ns_TESParameters_GetParamDataIsRemapped {
 
-// One 0x50-byte entry of the script function table.  src: modding community
-struct SCRIPT_FUNCTION {
-    const char* pFunctionName;
-    const char* pShortName;
-    uint32_t eOutput;
-    const char* pHelpString;
-    bool bReferenceFunction;
-    uint16_t sParamCount;
-    SCRIPT_PARAMETER* pParameters;
-    void* pExecuteFunction;
-    void* pCompileFunction;
-    void* pConditionFunction;
-    bool bEditorFilter;
-    bool bInvalidatesCellList;
-};
 
 // The condition function table (indexed by function id).
 extern SCRIPT_FUNCTION scriptFunctions_2[];
@@ -476,10 +404,6 @@ enum CONDITION_PARAM_TYPE {
     CONDITION_PARAM_TYPE_2
 };
 
-class FOScriptFunctions {
-public:
-    static bool GetParamIsTESForm(const FUNCTION_DATA& arFuncData, uint32_t aiParam);
-};
 
 class TESParameters {
 public:
@@ -547,22 +471,6 @@ struct SCRIPT_PARAMETER_DEF
     bool bReferencedObject;
 };
 
-// src: PDB 1.10.155
-struct SCRIPT_FUNCTION
-{
-    const char* pFunctionName;
-    const char* pShortName;
-    int eOutput;
-    const char* pHelpString;
-    bool bReferenceFunction;
-    unsigned short sParamCount;
-    const SCRIPT_PARAMETER* pParameters;
-    void* pExecuteFunction;   // bool (__fastcall*)(const SCRIPT_PARAMETER*, const char*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, float*, unsigned int*)
-    void* pCompileFunction;   // bool (__fastcall*)(const unsigned short, const SCRIPT_PARAMETER*, SCRIPT_LINE*, ScriptCompileData*)
-    void* pConditionFunction; // bool (__fastcall*)(ConditionCheckParams*, void*, void*, float*)
-    bool bEditorFilter;
-    bool bInvalidatesCellList;
-};
 
 extern "C" char __ImageBase;
 bool __fastcall FOScriptFunctions_GetParamIsTESForm(const FUNCTION_DATA* arFuncData, unsigned int aiParam); // FOScriptFunctions::GetParamIsTESForm // src: PDB 1.10.155

@@ -11,6 +11,9 @@
 #include "ScriptLocals.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "types/IStringForwarder.h"
+#include "shared/NiBinaryStream.h"
+#include "types/SCRIPT_HEADER.h"
 
 // src: PC_PDB_2019 0x140042ee0 (operator new[])
 inline void* __cdecl operator new[](unsigned __int64 aSize)
@@ -24,8 +27,6 @@ inline void __cdecl operator delete[](void* apPtr)
     MemoryManager::Instance().Deallocate(apPtr, false);
 }
 
-class IStringForwarder;
-class NiBinaryStream;
 class Script;
 class TESObjectREFR;
 class ScriptCompiler;
@@ -175,16 +176,6 @@ public:
     BSSimpleList<SCRIPT_REFERENCED_OBJECT*>* m_pkNext;
 };
 
-struct SCRIPT_HEADER
-{
-    unsigned int variableCount;
-    unsigned int refObjectCount;
-    unsigned int dataSize;
-    unsigned int m_uiLastID;
-    bool bIsQuestScript;
-    bool bIsMagicEffectScript;
-    bool bIsCompiled;
-};
 
 enum COMPILER_NAME
 {
@@ -296,20 +287,7 @@ protected:
     void ClearAllReferenceObjects();
 };
 
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
 
-    unsigned __int64 GetLine(char* pBuffer, unsigned __int64 uiMaxBytes);
-};
-
-class IStringForwarder
-{
-public:
-    virtual ~IStringForwarder();
-    virtual void Forward(const char*) const = 0;
-};
 
 // src: PC_PDB_2019 0x1404e2b60
 void Script::ExecConsoleBatch(NiBinaryStream& arFile, ScriptCompiler& arCompiler,

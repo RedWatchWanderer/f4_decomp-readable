@@ -8,6 +8,7 @@
 #include "shared/hkObj.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkaFootstepAnalysisInfo.h"
 
 // @f4 0x141fa0220
 namespace ns_hkaFootstepAnalysisInfo_ctor_hkFinishLoadedObjectFlag {
@@ -46,53 +47,8 @@ public:
 // hkContainerHeapAllocator::s_alloc
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-// src: Havok (hkContainerHeapAllocator)
-struct hkContainerHeapAllocator
-{
-    hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
-// src: Havok (hkBaseObject)
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-// src: Havok (hkReferencedObject, reduced: 16-bit reference count in the low half of the word at +8, memory size
-// and flags in the high half; a size of 0 marks an object that is never freed)
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual ~hkReferencedObject() {}
-    virtual void Unk01();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject() const throw();   // slot 3
-
-    void removeReference() const
-    {
-        if (m_memSizeAndFlags != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_countAndSize;
-                newValue = ((oldValue - 1) ^ oldValue) & 0xffff ^ oldValue;
-            } while (_InterlockedCompareExchange(&m_countAndSize, newValue, oldValue) != oldValue);
-            if ((short)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union
-    {
-        mutable volatile long m_countAndSize;   // 08
-        struct
-        {
-            short m_referenceCount;             // 08
-            unsigned short m_memSizeAndFlags;   // 0a
-        };
-    };
-};
 
 
 // src: Havok (hkArrayUtil)
@@ -108,38 +64,7 @@ struct hkArrayUtil
     }
 };
 
-// src: Havok (hkArray<T, Allocator>)
-template <class T, class Allocator>
-class hkArray
-{
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
 
-    HK_FORCE_INLINE ~hkArray()
-    {
-        clearAndDeallocate();
-    }
-
-    HK_FORCE_INLINE void clearAndDeallocate()
-    {
-        hkArrayUtil::destruct<T>(m_data, m_size);
-        m_size = 0;
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        {
-            Allocator().get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T* m_data;                  // 00
-    int m_size;                 // 08
-    int m_capacityAndFlags;     // 0c
-};
-
-class hkaFootstepAnalysisInfo : public hkReferencedObject
-{
-};
 
 // src: PC_PDB_2019 (hkaFootstepAnalysisInfoContainer)
 class hkaFootstepAnalysisInfoContainer : public hkReferencedObject
@@ -372,38 +297,6 @@ template class hkArrayBase<hkRefPtr<hkaFootstepAnalysisInfo>>;
 
 // @f4 0x141fa0e30
 namespace ns_hkArray_pushBack_hkaFootstepAnalysisInfo {
-// src: PC_PDB_2019 0x141fa0e30
-class hkReferencedObject
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void getClassType();
-	virtual void DeleteThis() const;
-
-	union
-	{
-		mutable volatile long m_memSizeAndRefCount;
-		struct
-		{
-			unsigned short m_refCount;
-			unsigned short m_memSize;
-		};
-	};
-
-	void addReference() const
-	{
-		if (m_memSize == 0)
-			return;
-		for (;;)
-		{
-			long old = m_memSizeAndRefCount;
-			long value = (long)((((unsigned int)old + 1) ^ (unsigned int)old) & 0xFFFF) ^ old;
-			if (_InterlockedCompareExchange(&m_memSizeAndRefCount, value, old) == old)
-				break;
-		}
-	}
-};
 
 class hkMemoryAllocator
 {
@@ -418,9 +311,6 @@ class hkContainerHeapAllocator : public hkMemoryAllocator
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkaFootstepAnalysisInfo : public hkReferencedObject
-{
-};
 
 template <typename T>
 class hkRefPtr

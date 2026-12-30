@@ -4,6 +4,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x1419cd1d0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -27,8 +28,6 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 struct hkContainerHeapAllocator {
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
-// The result of a Havok operation.  src: modding community (Buffout 4 PDB)
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
 struct hkResult {
     hkResult(hkResultEnum b) : m_enum(b) {}
     hkResultEnum m_enum;
@@ -299,14 +298,6 @@ hkbSequence::hkbSequence(const hkbSequence& seq) :
 
 // @f4 0x1419cd5d0
 namespace ns_hkbSequence_dtor {
-class hkMemoryAllocator {
-public:
-    virtual void f00();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 extern "C" char hkContainerHeapAllocator_s_alloc[];
 

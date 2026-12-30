@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include <xmmintrin.h>
+#include "NiAVObject.h"
 
 // @f4 0x141256e10
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -132,7 +133,6 @@ public:
 };
 
 class CameraCollisionRigImpl;
-class NiAVObject;
 class VATSCameraState : public TESCameraState {
 public:
     virtual void GetRotation(NiQuaternion& arRotation) const;

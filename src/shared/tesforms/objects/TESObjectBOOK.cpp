@@ -22,6 +22,31 @@
 #include "shared/PoolState.h"
 #include "BSFixedString.h"
 #include "TESFileContainer.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSFeaturedItemMessage.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/BGSMessage.h"
+#include "types/BGSMessageIcon.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/BGSPerk.h"
+#include "types/BGSPickupPutdownSounds.h"
+#include "types/BGSPreviewTransform.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSSoundTagComponent.h"
+#include "types/BGSTransform.h"
+#include "types/BSFixedStringCS.h"
+#include "types/DestructibleObjectData.h"
+#include "types/NiNPShortPoint3.h"
+#include "types/TESDescription.h"
+#include "types/TESIcon.h"
+#include "types/TESTexture.h"
+#include "types/TESValueForm.h"
+#include "types/TESWeightForm.h"
+#include "types/OBJ_BOOK.h"
+#include "types/ExtraDataList.h"
+#include "types/TESFullName.h"
 
 // @f4 0x140335c80
 namespace ns_TESObjectBOOK_lambda_3917b636_operator_call {
@@ -286,65 +311,26 @@ Form* Form::TESObjectBOOK_ctor()
 // @f4 0x140336050
 namespace ns_TESObjectBOOK_dtor {
 struct ActorValueInfo;
-struct BGSDestructibleObjectForm;
-struct BGSFeaturedItemMessage;
-struct BGSKeyword;
-struct BGSKeywordForm;
 struct BGSLocalizedString;
-struct BGSMaterialSwap;
-struct BGSMessage;
-struct BGSMessageIcon;
 struct BGSMod__Template__Items;
-struct BGSModelMaterialSwap;
-struct BGSPerk;
-struct BGSPickupPutdownSounds;
-struct BGSPreviewTransform;
-struct BGSSoundDescriptorForm;
-struct BGSSoundTagComponent;
-struct BGSTransform;
-struct BSFixedStringCS;
 struct BSResource__ID;
 struct BSStringPool__Entry;
 struct BSTArray_BGSMod__Template__Item___BSTArrayHeapAllocator_;
-struct DestructibleObjectData;
-struct NiNPShortPoint3;
 struct OBJ_BOOK;
 union OBJ_BOOK__Teaches;
 struct SpellItem;
 struct TESBoundObject;
 struct TESBoundObject__BOUND_DATA;
-struct TESDescription;
 struct TESFileArray;
-struct TESIcon;
 struct TESObjectBOOK;
 struct TESObjectSTAT;
-struct TESTexture;
-struct TESValueForm;
-struct TESWeightForm;
-struct BGSDestructibleObjectForm {
-    uint8_t pad_0[8];
-    DestructibleObjectData *pData;
-};
 static_assert(sizeof(BGSDestructibleObjectForm) == 16, "size of BGSDestructibleObjectForm");
 static_assert(offsetof(BGSDestructibleObjectForm, pData) == 8, "pData offset");
-struct BGSFeaturedItemMessage {
-    uint8_t pad_0[8];
-    BGSMessage *pFeaturedItemMessage;
-};
 static_assert(sizeof(BGSFeaturedItemMessage) == 16, "size of BGSFeaturedItemMessage");
 static_assert(offsetof(BGSFeaturedItemMessage, pFeaturedItemMessage) == 8, "pFeaturedItemMessage offset");
-struct BGSKeywordForm {
-    uint8_t pad_0[16];
-    BGSKeyword **pKeywordsA;
-    uint32_t uiNumKeywords;
-    uint8_t pad_1c[4];
-};
 static_assert(sizeof(BGSKeywordForm) == 32, "size of BGSKeywordForm");
 static_assert(offsetof(BGSKeywordForm, pKeywordsA) == 16, "pKeywordsA offset");
 static_assert(offsetof(BGSKeywordForm, uiNumKeywords) == 24, "uiNumKeywords offset");
-struct BSFixedStringCS {
-    BSStringPool__Entry *pData;
-};
 static_assert(sizeof(BSFixedStringCS) == 8, "size of BSFixedStringCS");
 static_assert(offsetof(BSFixedStringCS, pData) == 0, "pData offset");
 struct BGSLocalizedString {
@@ -356,16 +342,8 @@ static_assert(sizeof(BGSLocalizedStringDL) == 4, "size of BGSLocalizedStringDL")
 static_assert(offsetof(BGSLocalizedStringDL, uiID) == 0, "uiID offset");
 static_assert(sizeof(BSFixedString) == 8, "size of BSFixedString");
 static_assert(offsetof(BSFixedString, pData) == 0, "pData offset");
-struct TESIcon {
-    uint8_t pad_0[8];
-    BSFixedString TextureName;
-};
 static_assert(sizeof(TESIcon) == 16, "size of TESIcon");
 static_assert(offsetof(TESIcon, TextureName) == 8, "TextureName offset");
-struct BGSMessageIcon {
-    uint8_t pad_0[8];
-    TESIcon Icon;
-};
 static_assert(sizeof(BGSMessageIcon) == 24, "size of BGSMessageIcon");
 static_assert(offsetof(BGSMessageIcon, Icon) == 8, "Icon offset");
 struct BSTArray_BGSMod__Template__Item___BSTArrayHeapAllocator_ {
@@ -382,22 +360,6 @@ struct BGSMod__Template__Items {
 };
 static_assert(sizeof(BGSMod__Template__Items) == 32, "size of BGSMod__Template__Items");
 static_assert(offsetof(BGSMod__Template__Items, ItemA) == 8, "ItemA offset");
-struct BGSModelMaterialSwap {
-    uint8_t pad_0[8];
-    BSFixedString cModel;
-    BSResource__ID *pTexturesA;
-    BSResource__ID *pMaterialsA;
-    uint32_t *pAddonsA;
-    uint8_t uiNumTextures;
-    uint8_t uiNumTexturesSRGB;
-    uint8_t uiNumAddons;
-    uint8_t NumMaterials;
-    uint8_t cFlags;
-    uint8_t pad_2d[3];
-    BGSMaterialSwap *pSwapForm;
-    float fColorRemappingIndex;
-    uint8_t pad_3c[4];
-};
 static_assert(sizeof(BGSModelMaterialSwap) == 64, "size of BGSModelMaterialSwap");
 static_assert(offsetof(BGSModelMaterialSwap, cModel) == 8, "cModel offset");
 static_assert(offsetof(BGSModelMaterialSwap, pTexturesA) == 16, "pTexturesA offset");
@@ -410,29 +372,12 @@ static_assert(offsetof(BGSModelMaterialSwap, NumMaterials) == 43, "NumMaterials 
 static_assert(offsetof(BGSModelMaterialSwap, cFlags) == 44, "cFlags offset");
 static_assert(offsetof(BGSModelMaterialSwap, pSwapForm) == 48, "pSwapForm offset");
 static_assert(offsetof(BGSModelMaterialSwap, fColorRemappingIndex) == 56, "fColorRemappingIndex offset");
-struct BGSPickupPutdownSounds {
-    uint8_t pad_0[8];
-    BGSSoundDescriptorForm *pPickupSound;
-    BGSSoundDescriptorForm *pPutdownSound;
-};
 static_assert(sizeof(BGSPickupPutdownSounds) == 24, "size of BGSPickupPutdownSounds");
 static_assert(offsetof(BGSPickupPutdownSounds, pPickupSound) == 8, "pPickupSound offset");
 static_assert(offsetof(BGSPickupPutdownSounds, pPutdownSound) == 16, "pPutdownSound offset");
-struct BGSPreviewTransform {
-    uint8_t pad_0[8];
-    BGSTransform *pTransform;
-};
 static_assert(sizeof(BGSPreviewTransform) == 16, "size of BGSPreviewTransform");
 static_assert(offsetof(BGSPreviewTransform, pTransform) == 8, "pTransform offset");
-struct BGSSoundTagComponent {
-    uint8_t pad_0[8];
-};
 static_assert(sizeof(BGSSoundTagComponent) == 8, "size of BGSSoundTagComponent");
-struct NiNPShortPoint3 {
-    int16_t x;
-    int16_t y;
-    int16_t z;
-};
 static_assert(sizeof(NiNPShortPoint3) == 6, "size of NiNPShortPoint3");
 static_assert(offsetof(NiNPShortPoint3, x) == 0, "x offset");
 static_assert(offsetof(NiNPShortPoint3, y) == 2, "y offset");
@@ -491,13 +436,6 @@ static_assert(offsetof(TESBoundObject, BoundData) == 32, "BoundData offset");
 static_assert(offsetof(TESBoundObject, ObjectTemplate) == 48, "ObjectTemplate offset");
 static_assert(offsetof(TESBoundObject, PreviewTransform) == 80, "PreviewTransform offset");
 static_assert(offsetof(TESBoundObject, SoundTagComponent) == 96, "SoundTagComponent offset");
-struct TESDescription {
-    uint8_t pad_0[8];
-    uint32_t uiFileOffset;
-    uint32_t uiChunkOffset;
-    BGSLocalizedStringDL DescriptionText;
-    uint8_t pad_14[4];
-};
 static_assert(sizeof(TESDescription) == 24, "size of TESDescription");
 static_assert(offsetof(TESDescription, uiFileOffset) == 8, "uiFileOffset offset");
 static_assert(offsetof(TESDescription, uiChunkOffset) == 12, "uiChunkOffset offset");
@@ -594,24 +532,10 @@ static_assert(offsetof(TESObjectBOOK, pFeaturedItemMessage) == 360, "pFeaturedIt
 static_assert(offsetof(TESObjectBOOK, Data) == 368, "Data offset");
 static_assert(offsetof(TESObjectBOOK, pInventoryModel) == 392, "pInventoryModel offset");
 static_assert(offsetof(TESObjectBOOK, ItemCardDescription) == 400, "ItemCardDescription offset");
-struct TESTexture {
-    uint8_t pad_0[8];
-    BSFixedString TextureName;
-};
 static_assert(sizeof(TESTexture) == 16, "size of TESTexture");
 static_assert(offsetof(TESTexture, TextureName) == 8, "TextureName offset");
-struct TESValueForm {
-    uint8_t pad_0[8];
-    int32_t iValue;
-    uint8_t pad_c[4];
-};
 static_assert(sizeof(TESValueForm) == 16, "size of TESValueForm");
 static_assert(offsetof(TESValueForm, iValue) == 8, "iValue offset");
-struct TESWeightForm {
-    uint8_t pad_0[8];
-    float fWeight;
-    uint8_t pad_c[4];
-};
 static_assert(sizeof(TESWeightForm) == 16, "size of TESWeightForm");
 static_assert(offsetof(TESWeightForm, fWeight) == 8, "fWeight offset");
 
@@ -683,23 +607,8 @@ namespace ns_TESObjectBOOK_InitializeData {
 // Private stand-ins until include/ has the types; fields after CommonLibF4 TESBoundObjects.h.
 class ActorValueInfo;
 class SpellItem;
-class BGSPerk;
 class TESObjectSTAT;
 
-struct OBJ_BOOK
-{
-    union Teaches
-    {
-        ActorValueInfo* actorValueToAdvance;
-        SpellItem* spell;
-        BGSPerk* perk;
-    };
-
-    int8_t flags;
-    Teaches teaches;
-    uint32_t textOffsetX;
-    uint32_t textOffsetY;
-};
 
 class TESForm
 {
@@ -1417,7 +1326,6 @@ void TESObjectBOOK_SetPerkToAdd(StateController* controller, void* target)
 namespace ns_TESObjectBOOK_Activate {
 class TESForm;
 class TESBoundObject;
-class ExtraDataList;
 class TESObjectBOOK;
 class TESObjectREFR;
 struct NiPoint3 {
@@ -1611,16 +1519,7 @@ uint64_t TESObjectBOOK_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 
 // @f4 0x1403371b0
 namespace ns_TESObjectBOOK_LoadGame {
-// Types not in shared headers (flagged: Q5)
-struct TESValueForm
-{
-    char pad_0000[0x18];
-};
 
-struct OBJ_BOOK
-{
-    char pad_0000[0x10];
-};
 
 struct BGSLoadFormBuffer;
 
@@ -1667,71 +1566,16 @@ public:
     uint64_t SoundTagComponent;
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint64_t strFullName_StringData_pData;
-};
 
-class BGSModelMaterialSwap : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-};
 
-class TESIcon : public BaseFormComponent
-{
-public:
-    uint64_t TextureName_pData;
-};
 
-class TESValueForm : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
 
-class TESWeightForm : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
 
-class TESDescription : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10;
-};
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    uint64_t pData;
-};
 
-class BGSMessageIcon : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10;
-};
 
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10;
-};
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    uint64_t unk10, unk18;
-};
 
-class BGSFeaturedItemMessage : public BaseFormComponent
-{
-public:
-    uint64_t pFeaturedItemMessage;
-};
 
 // The first part of the class: up to the components this function returns.
 class TESObjectBOOK :

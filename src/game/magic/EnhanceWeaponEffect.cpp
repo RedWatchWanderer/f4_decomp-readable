@@ -18,6 +18,7 @@
 #include "shared/PointerPair.h"
 #include "shared/BGSEquipIndex.h"
 #include "BSTEventSink.h"
+#include "types/BGSLoadFormBuffer.h"
 
 // @f4 0x140d22510
 namespace ns_EnhanceWeaponEffect_lambda_3917b636_operator_call {
@@ -1997,7 +1998,6 @@ public:
     AIProcess* GetCurrentProcess() const { return currentProcess; }
 };
 
-class BGSLoadFormBuffer;
 
 class ActiveEffect
 {

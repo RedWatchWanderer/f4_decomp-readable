@@ -6,6 +6,9 @@
 #include "NiTransform.h"
 #include <math.h>
 #include "shared/NiFrustum.h"
+#include "types/NiCamera.h"
+#include "types/ID3D11DeviceContext.h"
+#include "types/ID3D11ShaderResourceView.h"
 
 // @f4 0x1428785d0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -78,14 +81,6 @@ public:
   }
 };
 static inline NiPoint3 CameraAxis(const NiPoint4 &row) { return NiPoint3(row.v.x, row.v.y, row.v.z); }
-class NiCamera {
-public:
-  char sceneObject[0x70];
-  NiTransform m_kWorld;
-  char boundsAndPreviousTransform[0x120 - 0xb0];
-  float m_aafWorldToCam[4][4];
-  NiFrustum m_kViewFrustum;
-};
 namespace NVGodrays {
 struct MediumSettings {
   NiColor vScatterAir, vScatterFwd, vScatterBack;
@@ -94,9 +89,7 @@ struct MediumSettings {
 } // namespace NVGodrays
 
 struct GFSDK_GodraysLib_Ctx;
-struct ID3D11DeviceContext;
 struct ID3D11RenderTargetView;
-struct ID3D11ShaderResourceView;
 enum GFSDK_GodraysLib_Status { GFSDK_GODRAYS_STATUS_OK = 0 };
 enum GFSDK_GodraysLib_Technique { GFSDK_GODRAYS_TECHNIQUE_PHASE = 0 };
 enum GFSDK_GodraysLib_BufferSize { GFSDK_GODRAYS_BUFFER_SIZE_FULL = 0 };

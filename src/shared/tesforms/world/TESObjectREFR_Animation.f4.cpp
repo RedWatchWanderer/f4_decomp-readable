@@ -15,6 +15,15 @@
 #include "BSHandleRefObject.h"
 #include "BSTEventSink.h"
 #include "BSFixedString.h"
+#include "types/BSAnimationGraphManager.h"
+#include "types/BaseExtraList.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "TESFileContainer.h"
+#include "NiPoint3.h"
+#include "IPostAnimationChannelUpdateFunctor.h"
+#include "types/BIPOBJECT.h"
+#include "types/NiNode.h"
+#include "types/AnimationStreamSaveGame.h"
 
 // @f4 0x140430d30
 namespace ns_TESObjectREFR_CheckAndFixSkinAndBoneOrder {
@@ -184,7 +193,6 @@ namespace ns_TESObjectREFR_EventSuccessfullyProcessed {
 
 
 
-class BSAnimationGraphManager;
 class ExtraAnimGraphManager : public BSExtraData {
 public:
     enum { Type = 0x10 };
@@ -194,11 +202,6 @@ public:
     bool inactive;
 };
 
-class BaseExtraList {
-    char data[0x18];
-public:
-    BSExtraData* GetExtraData(unsigned char type) const;
-};
 
 class ExtraDataList {
     char header[8];
@@ -224,7 +227,6 @@ public:
 };
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 class IAnimationGraphManagerHolder {
 protected:
@@ -275,7 +277,6 @@ void TESObjectREFR::EventSuccessfullyProcessed() {
 
 // @f4 0x140431690
 namespace ns_TESObjectREFR_IsAnimationGraphInactive {
-struct BSAnimationGraphEvent;
 
 
 struct BSIntrusiveRefCounted
@@ -345,15 +346,6 @@ protected:
 };
 
 class TESFileArray;
-struct TESFileContainer { TESFileArray* array; };
-class TESForm : public BaseFormComponent
-{
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 struct BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { struct Event; }
 class TESObjectREFR : public TESForm, public BSHandleRefObject,
@@ -394,8 +386,6 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-class NiPoint3;
-class IPostAnimationChannelUpdateFunctor;
 struct BSAnimationUpdateData
 {
     BSAnimationUpdateData(float afTimeDelta)
@@ -420,10 +410,6 @@ enum BIPED_OBJECT
     BIPED_OBJECT_FIRST = 0
 };
 
-struct BIPOBJECT
-{
-    char pad[0x58];
-};
 
 class BipedAnim
 {
@@ -843,7 +829,6 @@ struct LoadBipedObjectsFunctor {
 };
 }
 
-class NiNode;
 class BipedAnim {
 public:
     enum { BIP_COUNT = 44 };
@@ -888,7 +873,6 @@ public:
     T* pObject;
 };
 
-class AnimationStreamSaveGame : public IAnimationStreamWrite {};
 
 class IAnimationGraphManagerHolder {
 public:
@@ -920,7 +904,6 @@ struct SaveBipedObjectsFunctor {
     }
 };
 
-class NiNode;
 class BipedAnim {
 public:
     enum { BIP_COUNT = 44 };

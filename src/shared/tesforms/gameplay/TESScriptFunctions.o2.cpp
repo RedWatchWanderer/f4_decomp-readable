@@ -48,6 +48,29 @@
 #include "shared/TESObjectWEAP.h"
 #include "AIProcess.h"
 #include "shared/FACTION_RANK.h"
+#include "types/BGSImpactManager.h"
+#include "types/Script.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSLocation.h"
+#include "types/QUEST_STAGE_DATA.h"
+#include "types/TESQuestStage.h"
+#include "types/ExtraDataList.h"
+#include "types/TaskQueueInterface.h"
+#include "types/TESObject.h"
+#include "types/TESValueForm.h"
+#include "types/TESObjectCELL.h"
+#include "types/TESFaction.h"
+#include "types/TESFullName.h"
+#include "types/BSTimer.h"
+#include "types/TESImageSpace.h"
+#include "types/BGSBaseAlias.h"
+#include "types/BGSQuestInstanceText.h"
+#include "types/BGSStoryManagerTreeForm.h"
+#include "types/BSAudioManager.h"
+#include "types/TBO_InstanceData.h"
+#include "types/QueuedPromoteQuestTask.h"
+#include "types/BGSShaderParticleGeometryData.h"
+#include "types/BGSStoryEvent.h"
 
 // @f4 0x140502f30
 namespace ns_Script_IsActorsAIOff {
@@ -291,7 +314,6 @@ bool Cmd_SetLevel_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptD
 
 // @f4 0x140503340
 namespace ns_Script_ResetFallDamageTimerFunction {
-class Script;
 
 // stand-in: the actor's AI process (only the fall timer is used here)
 struct AIProcess {
@@ -429,8 +451,6 @@ bool Cmd_GetNoRumors_Execute(const SCRIPT_PARAMETER* parameters, const char* com
 
 // @f4 0x1405035b0
 namespace ns_Script_SetNoRumorsFunction {
-class Script;
-class ExtraDataList;
 
 // stand-in: the base object of an actor (only the flags word is used here)
 struct TESNPC {
@@ -659,16 +679,7 @@ bool Script_AddAchievement()
 
 // @f4 0x140503900
 namespace ns_Script_SetRigidBodyMass {
-struct SCRIPT_PARAMETER;
-class Script;
-class ScriptLocals;
-class TESObjectREFR;
 
-// stand-in: the task queue the main thread runs
-class TaskQueueInterface {
-public:
-    void QueueScriptFunctionCall(uint32_t type, ...);     // queues a task
-};
 
 extern TaskQueueInterface* TaskQueueInterface_pInstance;   // the task queue singleton
 
@@ -974,21 +985,8 @@ bool Cmd_IsPlayersLastRiddenMount_Execute(const SCRIPT_PARAMETER* parameters, co
 
 // @f4 0x140504100
 namespace ns_Script_SetItemValueFunction {
-class Script;
 
-// stand-in: TESObject (a base object)
-class TESObject {
-public:
-    virtual ~TESObject();
-};
 
-// stand-in: TESValueForm (the gold value component of a base object)
-class TESValueForm {
-public:
-    virtual ~TESValueForm();
-
-    void SetFormValue(int32_t value);  // sets the value
-};
 
 // stand-in: TESObjectREFR (only the base object and the display name are used here)
 class TESObjectREFR {
@@ -1199,8 +1197,6 @@ bool Cmd_ShowQuestObjectives_Execute(const SCRIPT_PARAMETER* parameters, const c
 
 // @f4 0x1405044e0
 namespace ns_Script_SendCrimeAlarmFunction {
-class Script;
-class TESObjectCELL;
 
 // stand-in: TESObjectREFR (polymorphic, RTTI name used by dynamic_cast)
 class TESObjectREFR {
@@ -1501,9 +1497,7 @@ bool Cmd_IsTalkingActivatorActor_Execute(const SCRIPT_PARAMETER* parameters, con
 
 // @f4 0x140504af0
 namespace ns_Script_AddPerkFunction {
-class Script;
 
-class TESFaction;
 
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
@@ -1515,19 +1509,6 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes command results to the console
 
-// src: public modding-community layout of the full-name form component; slot 8 returns the name.
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual uint32_t GetFullNameLength() const;
-    virtual const char* GetFullName() const;  // slot 8
-};
 
 // A perk form; its full-name component follows the form header.
 struct BGSPerk {
@@ -1852,13 +1833,7 @@ bool Cmd_RemoveFromFaction_Execute(const SCRIPT_PARAMETER* parameters, const cha
 
 // @f4 0x1405050e0
 namespace ns_Script_SetGlobalTimeMultiplierFunction {
-class Script;
 
-// stand-in: BSTimer (the game clock)
-class BSTimer {
-public:
-    void SetGlobalTimeMultiplier(float multiplier, bool immediate);  // sets the global time multiplier
-};
 
 extern BSTimer appTimer;           // the game timer
 extern float appTimer_fDelta;             // the seconds the last frame took
@@ -2082,7 +2057,6 @@ bool ClearOptionalReferenceOwnership(void *context, void *argument,
 
 // @f4 0x1405054a0
 namespace ns_Script_PushActorAwayFunction {
-class Script;
 class Actor;
 
 // stand-in: TESObjectREFR (only the form type and the position are used here)
@@ -2360,17 +2334,7 @@ bool Cmd_RemoveImageSpaceModifierCrossFade_Execute(const SCRIPT_PARAMETER* param
 
 // @f4 0x1405058b0
 namespace ns_Script_SetCellImageSpace {
-class TESObjectREFR;
-class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
-class TESImageSpace;
 
-class TESObjectCELL {
-public:
-    void TESObjectCELL_SetDetachTime_uint(int32_t unk1, bool unk2);    // resets the interior cell
-    void SetImageSpace(TESImageSpace* imageSpace);  // sets the cell's image space
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -3478,9 +3442,6 @@ enum SCRIPT_PARAM_TYPE {
 
 
 class TESQuest;
-class BGSBaseAlias;
-class BGSQuestInstanceText;
-class BGSLocation;
 class TESGlobal;
 
 enum QUEST_OBJECTIVE_STATE {
@@ -3514,15 +3475,7 @@ public:
     uint8_t cState;
 };
 
-class BGSStoryManagerTreeForm : public TESForm {
-public:
-    uint32_t uiLastVisitorID;
-};
 
-class TESFullName : public BaseFormComponent {
-public:
-    BSFixedString fullName;
-};
 
 struct QUEST_DATA {
     float fQuestDelayTime;
@@ -3894,14 +3847,7 @@ bool Cmd_TriggerScreenBlood_Execute(const SCRIPT_PARAMETER* parameters, const ch
 
 // @f4 0x140506bf0
 namespace ns_Script_SetAudioMultiThreading {
-class Script;
 
-// src: reasoned name. The audio system manager; only its multithreading switches are used here.
-class BSAudioManager {
-public:
-    void ResumeAudioThread();  // turns audio multithreading on
-    void SuspendAudioThread();  // turns audio multithreading off
-};
 
 BSAudioManager* BSAudioManager_QInstance();  // the audio manager
 
@@ -3963,7 +3909,6 @@ bool Script_TriggerEnterFunction(const ScriptParameter* parameters, const uint8_
 
 // @f4 0x140506ce0
 namespace ns_Script_MarkForDeleteFunction {
-class Script;
 class TESFile;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;     // the heap
@@ -4464,15 +4409,7 @@ unsigned char Script_OpenActorContainerFunction(unsigned __int64 auiArg0, unsign
 
 // @f4 0x1405074f0
 namespace ns_Script_ClearFactionPlayerEnemyFunction {
-class TESObjectREFR;
-class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-class TESFaction {
-public:
-    void SetPCAnEnemy(bool playerEnemy, bool markChanged);  // sets or clears the faction's player-enemy flag
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -4943,14 +4880,6 @@ bool Script_GetPlayerName()
 // @f4 0x1405080a0
 namespace ns_Script_FireWeaponFunction {
 
-// src: PC_PDB_2019 (TBO_InstanceData: reference counted, the count after the virtual table)
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData() throw();
-
-    unsigned int uiRefCount;     // 0x08
-};
 
 inline void DeletePointer(TBO_InstanceData* apData) { delete apData; }
 
@@ -6796,7 +6725,6 @@ bool Cmd_IsInCriticalStage_Execute(const SCRIPT_PARAMETER* parameters, const cha
 
 // @f4 0x140509ab0
 namespace ns_Script_RemoveFromAllFactionsFunction {
-class TESFaction;
 class Script;
 typedef BSTArray<FACTION_RANK, BSTArrayHeapAllocator> FactionRanks;
 
@@ -6866,10 +6794,6 @@ public:
 };
 class TESNPC : public TESActorBase {};
 
-class ExtraDataList {
-public:
-  void AddFactionChangesExtra() throw();
-};
 class ExtraFactionChanges : public BSExtraData {
 public:
   void ExpelFromAllFactions(TESActorBase *apActorBase) throw();
@@ -6972,8 +6896,6 @@ bool Script_SetMinimalUseFunction(void* params,void* data,ReferenceView* object,
 // @f4 0x140509d80
 namespace ns_Script_ShowQuestStagesFunction {
 class Script;
-class TESQuestStage;
-class QueuedPromoteQuestTask;
 
 // src: PDB 1.10.155
 template <class T>
@@ -7512,7 +7434,6 @@ bool Script_StopSceneFunction(const ScriptParameter* parameters, const uint8_t* 
 
 // @f4 0x14050a950
 namespace ns_Script_GetSceneActiveFunction {
-class Script;
 
 // stand-in: TESForm
 class TESForm {
@@ -7547,7 +7468,6 @@ bool Cmd_IsScenePlaying_Execute(const SCRIPT_PARAMETER* paramInfo, const char* s
 
 // @f4 0x14050aa00
 namespace ns_Script_GetSceneActionCompletedFunction {
-class Script;
 
 // stand-in: TESForm (only the form id is used here)
 class TESForm {
@@ -7813,15 +7733,7 @@ bool Cmd_GetLocationCleared_Execute(const SCRIPT_PARAMETER* parameters, const ch
 
 // @f4 0x14050af20
 namespace ns_Script_SetLocationClearedFunction {
-class TESObjectREFR;
-class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-class BGSLocation {
-public:
-    void SetLocationCleared(bool cleared);  // marks the location cleared or not
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -9212,9 +9124,6 @@ bool Cmd_ModCrimeGold_Execute(const SCRIPT_PARAMETER* parameters, const char* co
 
 // @f4 0x14050c0d0
 namespace ns_Script_PayFineFunction {
-class Script;
-class Actor;
-class TESFaction;
 
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
@@ -9225,11 +9134,6 @@ public:
     uint8_t m_formType;                 // 1a
 };
 
-// stand-in: Actor
-class Actor : public TESObjectREFR {
-public:
-    TESFaction* GetCrimeTrackingFaction();        // the actor's crime faction
-};
 
 // stand-in: PlayerCharacter
 class PlayerCharacter {
@@ -9324,9 +9228,6 @@ bool Cmd_PayCrimeGold_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scr
 
 // @f4 0x14050c1b0
 namespace ns_Script_GoToJailFunction {
-class Script;
-class Actor;
-class TESFaction;
 
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
@@ -9337,11 +9238,6 @@ public:
     uint8_t m_formType;                 // 1a
 };
 
-// stand-in: Actor
-class Actor : public TESObjectREFR {
-public:
-    TESFaction* GetCrimeTrackingFaction();        // the actor's crime faction
-};
 
 // stand-in: PlayerCharacter
 class PlayerCharacter {
@@ -9434,7 +9330,6 @@ bool Cmd_GoToJail_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptD
 
 // @f4 0x14050c290
 namespace ns_Script_GetCanPayCrimeGoldFunction {
-class Script;
 class TESFile;
 
 // src: modding community (form header layout)
@@ -10013,15 +9908,8 @@ bool Script::CameraShakeFunction(const SCRIPT_PARAMETER* apParameters, const cha
 
 // @f4 0x14050cbd0
 namespace ns_Script_SetCrimeFactionFunction {
-class Script;
 
-class TESFaction;
 
-class Actor : public TESObjectREFR {
-public:
-    void SetCrimeTrackingFaction(TESFaction* faction);         // sets the actor's crime faction
-    void SetCommandState(bool commandable, bool unk);  // sets whether the actor accepts commands
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -10106,12 +9994,7 @@ void Script_GetDaysInJailFunction(void* owner, void* parent, void* source, void*
 
 // @f4 0x14050cd30
 namespace ns_Script_SetCommandStateFunction {
-class Script;
 
-class Actor : public TESObjectREFR {
-public:
-    void SetCommandState(bool commandable, bool unk);  // sets whether the actor accepts commands
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -10387,8 +10270,6 @@ bool Cmd_GetInSharedCrimeFaction_Execute(const SCRIPT_PARAMETER* parameters, con
 
 // @f4 0x14050d230
 namespace ns_Script_GetBribeAmountFunction {
-class Script;
-class Actor;
 
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
@@ -10399,11 +10280,6 @@ public:
     uint8_t m_formType;                 // 1a
 };
 
-// stand-in: Actor
-class Actor : public TESObjectREFR {
-public:
-    uint32_t CalculateBribeAmount();           // the gold it takes to bribe the actor
-};
 
 const char* TESFullName_GetFullName_TESForm(TESObjectREFR* ref);     // the name of a reference for console output
 
@@ -10513,12 +10389,6 @@ namespace ns_Script_ClearArrestStateFunction {
 
 class Actor;
 
-class AIProcess
-{
-public:
-    bool GetArrested();
-    void SetArrested(int a_unk);
-};
 
 class TESObjectREFR
 {
@@ -10765,12 +10635,7 @@ bool Cmd_StopReferenceEffect_Execute(const SCRIPT_PARAMETER* parameters, const c
 
 // @f4 0x14050d8e0
 namespace ns_Script_PlayShaderParticleGeometry {
-class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-class BGSShaderParticleGeometryData : public TESForm {
-};
 
 void BSTempEffectSPG_FadeInSPG(BGSShaderParticleGeometryData* data, float seconds);  // plays the shader particle geometry effect
 
@@ -10798,12 +10663,7 @@ bool Cmd_PlayShaderParticleGeometry_Execute(const SCRIPT_PARAMETER* parameters, 
 
 // @f4 0x14050d960
 namespace ns_Script_StopShaderParticleGeometry {
-class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-class BGSShaderParticleGeometryData : public TESForm {
-};
 
 void BSTempEffectSPG_FadeOutSPG(BGSShaderParticleGeometryData* data, float seconds);  // stops the shader particle geometry effect
 
@@ -11003,9 +10863,6 @@ namespace ns_Script_ShouldAttackKillFunction {
 
 // src: PDB 1.10.155
 class TESQuest;
-class BGSStoryEvent;
-class Actor;
-class BGSPackageDataList;
 struct ConditionCheckParams
 {
     TESObjectREFR* pActionRef;
@@ -11072,7 +10929,6 @@ bool Script::ShouldAttackKillFunction(const SCRIPT_PARAMETER* apParamInfo, const
 
 // @f4 0x14050e380
 namespace ns_Script_SendStealAlarmFunction {
-class Script;
 
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
@@ -11083,7 +10939,6 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
                    TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
                    ...);
 
-class ExtraDataList;
 
 // Shared, reference-counted instance data of an object (count at +8); the last release deletes it.
 class TBO_InstanceData {
@@ -11200,12 +11055,6 @@ public:
                                 ScriptLocals* scriptLocals, ...);
 };
 
-// src: PC_PDB_2019 0x140d1ae30
-class BGSImpactManager
-{
-public:
-    void KnockAreaEffect(TESObjectREFR* reference, float magnitude, float radius);
-};
 
 // src: PC_PDB_2019 0x141262e90
 class ConsoleLog
@@ -12069,7 +11918,6 @@ void Script_GetWeaponEquipIndexFunction(void* owner, void* parent, void* source,
 
 // @f4 0x14050f3b0
 namespace ns_Script_GetSceneActionPercentFunction {
-class Script;
 
 // stand-in: TESForm (only the form id is used here)
 class TESForm {
@@ -13181,16 +13029,7 @@ bool Cmd_GetKeywordDataForLocation_Execute(const SCRIPT_PARAMETER* parameters, c
 
 // @f4 0x140510db0
 namespace ns_Script_SetKeywordDataForLocationFunction {
-class TESObjectREFR;
-class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
-class BGSKeyword;
 
-class BGSLocation {
-public:
-    void SetKeywordData(BGSKeyword* keyword, float value);  // sets the location's keyword data
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -13253,16 +13092,7 @@ bool Cmd_GetKeywordDataForAlias_Execute(const SCRIPT_PARAMETER* parameters, cons
 
 // @f4 0x140510ef0
 namespace ns_Script_SetKeywordDataForLocAliasFunction {
-class TESObjectREFR;
-class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
-class BGSKeyword;
 
-class BGSLocation {
-public:
-    void SetKeywordData(BGSKeyword* keyword, float value);  // sets the location's keyword data
-};
 
 class TESQuest {
 public:
@@ -14678,19 +14508,7 @@ int TESScriptFunctions_lambda_37e87303_operator_call(Context* ctx, Param idx)
 namespace ns_TESScriptFunctions_lambda_be15c2ae_operator_call {
 struct TESQuest;
 
-// src: PDB 1.10.155
-struct QUEST_STAGE_DATA
-{
-    uint16_t usIndex;
-    uint8_t ucFlags;
-};
 
-// src: PDB 1.10.155
-struct TESQuestStage
-{
-    char pad00[0x18];
-    QUEST_STAGE_DATA m_Data;
-};
 
 // src: PDB 1.10.155
 struct BSStringT

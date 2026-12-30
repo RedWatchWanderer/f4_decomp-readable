@@ -1118,7 +1118,6 @@ hkgpConvexHullImpl::Edge hkgpConvexHullImpl::nextHorizon(const Edge& horizon) {
 }   // namespace ns_hkgpConvexHullImpl_nextHorizon
 
 // @f4 0x1419840c0
-namespace ns_hkgpConvexHullImpl_removeTriangle {
 class hkgpConvexHullImpl;
 class hkgpConvexHullImpl {
 public:
@@ -1209,7 +1208,6 @@ void hkgpConvexHullImpl::removeTriangle(hkgpConvexHullImpl::Triangle * t)
     }
     return;
 }
-}   // namespace ns_hkgpConvexHullImpl_removeTriangle
 
 // @f4 0x141984230
 void hkArray_hkgpConvexHullImpl_Vertex_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)

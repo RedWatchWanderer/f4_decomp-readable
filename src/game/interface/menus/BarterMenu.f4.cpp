@@ -30,10 +30,22 @@
 #include "Actor.h"
 #include "shared/BSTArrayConstIterator.h"
 #include "BSPointerHandle.h"
+#include "types/BGSInventoryItem.h"
+#include "types/UIMessage.h"
+#include "types/MenuOpenCloseEvent.h"
+#include "types/UI.h"
+#include "types/BSUIMessageData.h"
+#include "types/BGSLocation.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
+#include "types/TESWeightForm.h"
+#include "NiPointer.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSEntryPoint.h"
+#include "types/TESObject.h"
 
 // @f4 0x140af9a80
 namespace ns_BarterMenuTentativeInventoryUIInterface_RemoveEntry {
-class BGSInventoryItem;
 class BGSInventoryInterface {
 public:
     const BGSInventoryItem* RequestInventoryItem(const unsigned int&) const;
@@ -234,7 +246,6 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-class UIMessage;
 
 // A menu.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
@@ -255,7 +266,6 @@ public:
     uint8_t pad90[0x50];
 };
 
-class MenuOpenCloseEvent;
 
 // The base of the container and barter menus.  src: PC_PDB_2019 (class name and bases)
 class ContainerMenuBase : public GameMenuBase, public BSTEventSink<InvInterfaceStateChangeEvent>,
@@ -434,10 +444,6 @@ enum UI_MESSAGE_TYPE {
     kShow = 1
 };
 
-class UI {
-public:
-    bool GetMenuOpen(const BSFixedString& menu);
-};
 
 class UIMessageQueue {
 public:
@@ -779,19 +785,6 @@ class IUIMessageData : public UIMessage {
 
 class BSString;
 
-// A message that carries a string.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4
-// BSUIMessageData)
-class BSUIMessageData : public IUIMessageData {
-public:
-    BSString* string;              // +18
-    BSFixedString fixedString;     // +20
-    union {
-        unsigned int u;
-        bool b;
-        float f;
-        void* p;
-    } data;                        // +28
-};
 
 // The handle bits of a reference.  src: PC_PDB_2019 (class name)
 template <int IndexBits, int AgeBits>
@@ -819,8 +812,6 @@ public:
     BSPointerHandle<TESObjectREFR> GetHandle();
 };
 
-class BGSLocation;
-class BGSKeyword;
 
 // A counted pointer.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -1413,16 +1404,9 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 };
 
-class TBO_InstanceData;
 // The player's handle.  src: reasoned
 extern BSPointerHandle<TESObjectREFR> hPlayer_2;
 
-// The weight of a form.  src: PC_PDB_2019 (class name)
-class TESWeightForm {
-public:
-    // src: PC_PDB_2019 (bound name)
-    static float GetFormWeight(const TESForm* form, const TBO_InstanceData* instance);
-};
 
 class InventoryUserUIInterfaceEntry;
 
@@ -1580,7 +1564,6 @@ void BarterMenu::PopulateMenuObj(BSPointerHandle<TESObjectREFR> ahInventoryRef,
 
 // @f4 0x140afbed0
 namespace ns_BarterMenu_UpdateEncumbranceAndCaps {
-class TESObjectREFR;
 class BarterMenu;
 
 extern void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void *self, void *val, void *pobj) throw();
@@ -1620,40 +1603,11 @@ public:
   }
 };
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis() throw();
-  volatile long refCount;
-  void IncRef() { _InterlockedIncrement(&refCount); }
-  void DecRef() {
-    if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-      DeleteThis();
-  }
-};
 
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-public:
-  unsigned int GetGoldAmount() const throw();
-};
 
-class Actor : public TESObjectREFR {};
 class PlayerCharacter : public Actor {};
 
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  explicit NiPointer(T *p) : ptr(p) {
-    if (ptr)
-      ptr->IncRef();
-  }
-  ~NiPointer() {
-    if (ptr)
-      ptr->DecRef();
-  }
-  T *operator->() const { return ptr; }
-};
 
 extern PlayerCharacter *pPlayer_2;
 extern TESObjectREFR *TESDataHandler_spBarterContainer;
@@ -1947,12 +1901,6 @@ public:
     virtual ~TBO_InstanceData();
 };
 
-// src: PC_PDB_2019 0x14009bae0; src: PDB 1.10.155 (class, base)
-class ExtraDataList : public BSIntrusiveRefCounted
-{
-public:
-    unsigned int GetExtraInvestedGold() const;
-};
 
 // src: PC_PDB_2019 0x140411410, 0x1403fa8d0 (GetHandle, GetGoldAmount); src: PDB 1.10.155 (class, the first two bases, the
 // destructor, QExtra, member)
@@ -2084,13 +2032,6 @@ public:
 
 
 
-// Data that an instance of an object adds (the mods on a weapon).  src: PC_PDB_2019 (class name); layout src:
-// modding community (CommonLibF4: a counted object)
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    volatile long refCount;   // +08
-};
 // A counted pointer to an object with its own count.  src: PC_PDB_2019 (class name)
 template <class T>
 class BSTSmartPointer {
@@ -2106,13 +2047,6 @@ public:
 
 
 
-// The extra data of a reference.  src: PC_PDB_2019 (class name)
-class ExtraDataList {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TBO_InstanceData* GetInstanceData() const;
-    unsigned int GetExtraInvestedGold() const;
-};
 
 // A placed object.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class TESObjectREFR : public TESForm {
@@ -2167,17 +2101,6 @@ class PlayerCharacter : public Actor {
 // The player.  src: reasoned
 extern PlayerCharacter* pPlayer_2;
 
-// The perk entry points.  src: PC_PDB_2019 (class name)
-class BGSEntryPoint {
-public:
-    // The entry points.  src: PC_PDB_2019 (enum name); value src: reasoned (the Creation Kit's "Set Max Invest" style
-    // entry that gives the caps a merchant takes)
-    enum ENTRY_POINT {
-        kModInvestment = 0x81,
-    };
-    // src: PC_PDB_2019 (bound name)
-    static bool HandleEntryPoint(ENTRY_POINT entryPoint, Actor* perkOwner, ...);
-};
 
 // A menu.  src: PC_PDB_2019 (class name)
 class IMenu {
@@ -2657,7 +2580,6 @@ BSContainer::ForEachResult AppendLambda::BarterMenu_lambda_e5130195_operator_cal
 
 // @f4 0x140afd800
 namespace ns_BarterMenu_lambda_87787bd6_operator_call {
-class TESObject : public TESForm {};
 class TESBoundObject : public TESObject {};
 class TESNPC : public TESForm {};
 

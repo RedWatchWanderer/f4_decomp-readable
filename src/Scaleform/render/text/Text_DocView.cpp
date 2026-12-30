@@ -443,7 +443,6 @@ template __int64 TextFormatHashSetBase::findIndexCore<TextFormatHashNode::NodeRe
 }   // namespace ns_Scaleform_HashSetBase_findIndexCore_HashNode_Render_Text_Text_DocView_2
 
 // @f4 0x142281c90
-namespace ns_Scaleform_HashNode_ctor_Text_DocView {
 // src: PC_PDB_2019 0x142281c90
 
 namespace Scaleform {
@@ -481,7 +480,6 @@ HashNode::HashNode(HashNode const& src) {
         Scaleform_RefCountImpl_AddRef(src.value.p);
     value.p = src.value.p;
 }
-}   // namespace ns_Scaleform_HashNode_ctor_Text_DocView
 
 // @f4 0x142281cd0
 namespace ns_Scaleform_HashNode_ctor_Render_Text_TextFormat_Ptr_FontHandle_IdentityHash_NodeRef {

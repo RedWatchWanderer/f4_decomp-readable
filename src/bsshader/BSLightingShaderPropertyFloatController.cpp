@@ -6,6 +6,7 @@
 #include <new>
 #include <stdint.h>
 #include <intrin.h>
+#include "types/BSShaderMaterial.h"
 
 // @f4 0x1428c4710
 namespace ns_BSLightingShaderPropertyFloatController_CreateClone {
@@ -516,7 +517,6 @@ bool Controller::BSLightingShaderPropertyFloatController_InterpTargetIsCorrectTy
 }   // namespace ns_BSLightingShaderPropertyFloatController_InterpTargetIsCorrectType
 
 // @f4 0x1428c4cb0
-namespace ns_BSLightingShaderPropertyFloatController_GetTargetFloatValue {
 // Reads the value a lighting shader property's float controller drives: the controlled variable's float in the
 // target property's material, found through the table of each variable's place there.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -526,7 +526,6 @@ extern uint32_t BSLightingShaderPropertyFloatController_uiFloatOffsetTableA[];  
 
 // Private stand-ins until include/ has the types; target after CommonLibF4 NiTimeController.h, the controlled
 // variable as the NIF format names it (NifTools nif.xml).
-class BSShaderMaterial;
 
 // src: RTTI (BSShaderProperty)
 class BSShaderProperty
@@ -557,7 +556,6 @@ void BSLightingShaderPropertyFloatController::GetTargetFloatValue(float& value) 
     const float* floats = reinterpret_cast<const float*>(target->material);
     value = floats[index];
 }
-}   // namespace ns_BSLightingShaderPropertyFloatController_GetTargetFloatValue
 
 // @f4 0x1428c4ce0
 namespace ns_CreateNS_BSLightingShaderPropertyFloatController_Create {

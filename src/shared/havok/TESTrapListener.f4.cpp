@@ -26,6 +26,10 @@
 #include "NiPoint3A.h"
 #include "OBJ_REFR.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/hkCommand.h"
+#include "shared/BSPrecisionTimer.h"
+#include "types/BGSZoneTargetListener.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x1406409a0
 namespace ns_TrapTargetEntry_DataSetupFinished {
@@ -299,13 +303,6 @@ struct hknpEventHandlerInput
     unsigned int m_bodiesAreReversed;           // 20
 };
 
-// src: reasoned layout (Havok hkCommand header, 6 bytes)
-struct hkCommand
-{
-    uint16_t m_sizePaddedTo16;                  // 00
-    uint16_t m_filterBits;                      // 02
-    uint16_t m_primaryType;                     // 04
-};
 
 // src: PC_PDB_2019 0x140640ae0 (pdb layout: hkCommand base, 6 bytes)
 struct hknpEvent : public hkCommand
@@ -384,10 +381,6 @@ public:
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
-class BSPrecisionTimer {
-public:
-    static int64_t GetTimer();
-};
 
 class BSPrecisionTimeStamp {
 public:
@@ -495,10 +488,6 @@ public:
     bool operator==(const BSPointerHandle& other) const { return this->value == other.value; }
 };
 
-class BSPrecisionTimer {
-public:
-    static __int64 GetTimer();
-};
 
 class BSTSmallArrayHeapAllocatorCore {
 public:
@@ -864,13 +853,6 @@ public:
     bhkWorld* GetHavokWorld();
 };
 
-// Tells zone targets when references enter.  src: PC_PDB_2019 BGSZoneTargetListener
-class BGSZoneTargetListener {
-public:
-    virtual ~BGSZoneTargetListener();
-
-    ZoneEntry* pZones;
-};
 
 // Watches trap collisions in a physics world.  src: PC_PDB_2019 TESTrapListener
 class TESTrapListener : public BGSZoneTargetListener, public bhkTrapListener {
@@ -1327,11 +1309,6 @@ public:
     hknpBodyId m_id;
 };
 
-class BSPrecisionTimer
-{
-public:
-    static __int64 GetTimer();
-};
 
 struct BSPrecisionTimeStamp
 {
@@ -1441,9 +1418,6 @@ uint32_t Find(const BSTArray<TArrayItem, TArrayAllocator>& array, const TItem& i
 }
 
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
-{
-};
 
 template <class TArenaItem, class TArenaAllocator, uint32_t ArenaChunks>
 class BSTObjectArena : public TArenaAllocator

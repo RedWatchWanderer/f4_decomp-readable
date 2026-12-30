@@ -19,6 +19,19 @@
 #include "shared/BGSEquipIndex.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "ActorValueOwner.h"
+#include "AIProcess.h"
+#include "types/BSGFxShaderFXTarget.h"
+#include "types/BGSAnimationSequencer.h"
+#include "types/BGSEquipSlot.h"
+#include "types/ActorCause.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BGSEncounterZone.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSEquipType.h"
+#include "types/BGSBlockBashData.h"
+#include "types/BGSInstanceNamingRulesForm.h"
+#include "types/BGSFeaturedItemMessage.h"
 
 // @f4 0x1412668d0
 namespace ns_ContainerMenu_ShouldPlantExplosiveWeapon {
@@ -52,10 +65,6 @@ public:
   char refrData[0x100 - 0x30];
   ExtraDataList *extraList;
   char refrData2[0x110 - 0x108];
-};
-class AIProcess {
-public:
-  bool GetPlantedExplosive() const throw();
 };
 class MagicTarget {
 public:
@@ -180,7 +189,6 @@ public:
   BSPointerHandle<TESObjectREFR> hContainerRef;
   unsigned pad42c;
 };
-class BSGFxShaderFXTarget;
 class ContainerMenu : public ContainerMenuBase {
 public:
   BSGFxShaderFXTarget* pPickpocketInfo_mc;
@@ -234,16 +242,12 @@ namespace ns_nsContainerMenu_ValidFunc_operator_call {
 // argument names and the layouts of the stand-in types; untouched ranges are gaps named by their offset)
 
 class Actor;
-class BGSAnimationSequencer;
 class BGSLocation;
 class BGSObjectInstance;
 class BGSOutfit;
 class BGSScene;
-class BGSEquipSlot;
 class TESPackage;
 class TESTopicInfo;
-class ActorCause;
-class BGSDialogueBranch;
 class DialogueResponse;
 class NiAVObject;
 class TESActorBase;
@@ -277,8 +281,6 @@ enum MENU_RENDER_CONTEXT {};
 class ActorValueInfo;
 class TESFaction;
 class TESGlobal;
-class BGSEncounterZone;
-class BGSKeyword;
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount;
@@ -742,11 +744,6 @@ class TESEnchantableForm : public BaseFormComponent
     uint8_t unknown008[0x10];
 };
 
-// src: PDB 1.10.155 (class, base)
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (class, base)
 class BGSPickupPutdownSounds : public BaseFormComponent
@@ -760,11 +757,6 @@ class TESBipedModelForm : public BaseFormComponent
     uint8_t unknown008[0x100];
 };
 
-// src: PDB 1.10.155 (class, base)
-class BGSEquipType : public BaseFormComponent
-{
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (class, base)
 class BGSBipedObjectForm : public BaseFormComponent
@@ -776,11 +768,6 @@ private:
     uint8_t unknown008[0x8];
 };
 
-// src: PDB 1.10.155 (class, base)
-class BGSBlockBashData : public BaseFormComponent
-{
-    uint8_t unknown008[0x10];
-};
 
 // src: PDB 1.10.155 (bases, HasKeyword); a private stand-in until include/ has it
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
@@ -798,11 +785,6 @@ class TESDescription : public BaseFormComponent
     uint8_t unknown008[0x10];
 };
 
-// src: PDB 1.10.155 (class, base)
-class BGSInstanceNamingRulesForm : public BaseFormComponent
-{
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (class, base)
 class BGSModelMaterialSwap : public BaseFormComponent
@@ -828,11 +810,6 @@ class BGSMessageIcon : public BaseFormComponent
     uint8_t unknown008[0x10];
 };
 
-// src: PDB 1.10.155 (class, base)
-class BGSFeaturedItemMessage : public BaseFormComponent
-{
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (bases); a private stand-in until include/ has it
 class TESObjectARMO : public TESBoundObject,

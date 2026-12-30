@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkbBindableCollector.h"
+#include "types/hkbNodeInfo.h"
 
 // @f4 0x1418bb520
 namespace ns_hkbNode_ctor_hkbNodeType {
@@ -263,11 +265,6 @@ public:
     hkbVariableBindingSet* m_variableBindingSet;
 };
 
-// A visitor shown every bindable of a behavior graph.
-class hkbBindableCollector {
-public:
-    virtual void collectBindable(hkbBindable* bindable) = 0;
-};
 
 class hkbNode {
 public:
@@ -303,7 +300,6 @@ namespace ns_hkbNode_ctor_hkFinishLoadedObjectFlag {
 // field types, their members after offsets)
 
 class hkFinishLoadedObjectFlag { public: int unk00; };
-class hkbNodeInfo;
 
 extern char hkbNode_vftable[];
 

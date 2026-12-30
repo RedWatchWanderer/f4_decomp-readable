@@ -8,12 +8,12 @@
 #include <intrin.h>
 #include "shared/QueuedFile.h"
 #include "NiPointer.h"
+#include "types/BSGeometry.h"
+#include "types/BSFadeNode.h"
 
 // @f4 0x1403640e0
 namespace ns_BGSCombinedCellGeometryDB_LoadTask_ctor_ExtraCombinedRefs {
 class ExtraCombinedRefs;
-class BSGeometry;
-class BSFadeNode;
 enum IO_TASK_PRIORITY : int;
 
 namespace BGSCombinedCellGeometryDB {

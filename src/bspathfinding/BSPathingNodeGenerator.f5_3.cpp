@@ -10,6 +10,8 @@
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 #include <new>
+#include "types/BSPathingNode.h"
+#include "types/BSNavmeshTriangle.h"
 
 // @f4 0x142558eb0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -66,16 +68,7 @@ public:
     BSScrapArray() {}
 };
 
-class BSPathingNode;
 
-// A navmesh triangle, 0x18 bytes (layout from the bytes; reasoned field names).
-struct BSNavmeshTriangle {
-    unsigned short Vertices[3];        // 0x00
-    unsigned short Triangles[3];       // 0x06
-    unsigned int uiExtraInfo;          // 0x0C
-    unsigned int uiFlags;              // 0x10
-    unsigned char ucTraversalFlags;    // 0x14
-};
 
 struct BSFastNavmeshEdgeHandle;
 

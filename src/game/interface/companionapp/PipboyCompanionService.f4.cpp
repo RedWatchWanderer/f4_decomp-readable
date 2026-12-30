@@ -8,6 +8,8 @@
 #include <cstdint>
 #include "BSTSingletonSDM.h"
 #include "BSTEventSink.h"
+#include "types/BSFixedStringCS.h"
+#include "types/BSCompanionConnection.h"
 
 // @f4 0x1409fd380
 namespace ns_PipboyCompanionService_SendDataUpdate {
@@ -98,12 +100,6 @@ void PipboyCompanionService::SendDataUpdate()
 namespace ns_PipboyCompanionService_CreateCommand {
 extern void* AllocateDefaultAlignedBytes(size_t aSize);
 
-// src: PC_PDB_2019 0x1409fda70
-class BSFixedStringCS {
-public:
-    const char* data;
-    const char* QString() const;
-};
 
 extern "C" {
     extern BSFixedStringCS PipboyCompanionService_CommandIdKeySC;
@@ -292,7 +288,6 @@ template<class Traits>class BSTSingletonSDMBase:public Traits,public BSTSingleto
 template<class T,template<class>class Op>class BSTSingletonSDM:public BSTSingletonSDMBase<BSTSDMTraits<T,Op<T> > > {
 public:BSTSingletonSDM(){BSTSingletonSDMBase_pinstanceS_PipboyCompanionService=static_cast<T*>(this);}
 };namespace OnCompanionDisconnected {struct Event;}
-class BSCompanionConnection;
 class BSCompanionIListener {public:static BSCompanionIListener* Create();};
 unsigned char* InitializeBSCompanionThread(unsigned char*);
 class BSThread {

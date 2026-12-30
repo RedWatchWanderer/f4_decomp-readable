@@ -33,6 +33,8 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "shared/HandleManager.h"
+#include "types/TESObjectCELL.h"
+#include "types/NiNode.h"
 
 // @f4 0x140391250
 namespace ns_ExteriorCellLoader_lambda_3917b636_operator_call {
@@ -87,10 +89,6 @@ extern unsigned char CellLoaderTask_vftable[];
 extern void IOTask_ctor(void* self, int aePriority, bool bCreate);
 extern int BGSCombinedCellGeometryDB_RequestPreload(unsigned int aiFormID, int a2, int a3, void* apWorld, void* arTask, int aePriority);
 
-struct TESObjectCELL {
-    char pad_00[0x14];
-    unsigned int iFormID;
-};
 
 struct IOTask {
     IOTask(int aePriority, bool bCreate)
@@ -1090,7 +1088,6 @@ void ExteriorCellLoader_FinishLoadingAllQueuedCells(Self* self)
 namespace ns_ExteriorCellLoader_LoadCellData {
 // src: PC_PDB_2019 0x140392fd0
 
-class NiNode;
 class TESObjectLAND;
 class TESWorldSpace;
 class TESObjectCELL;
@@ -1295,7 +1292,6 @@ void ExteriorCellLoader::LoadCellData(CELL_LOAD_DATA& arCellData)
 
 // @f4 0x140393110
 namespace ns_ExteriorCellLoader_AttachLoadedCell {
-class NiNode;
 class ExteriorCellLoader;
 
 
@@ -3272,7 +3268,6 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-class QueuedFile;
 struct CellLoaderTask {
     void* vtable;
     uint64_t unk08[12];

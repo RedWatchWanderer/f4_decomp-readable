@@ -20,6 +20,9 @@
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "BSPathingLocation.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
+#include "types/BSPathingNode.h"
+#include "types/BSBezierCurve.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x14253fb90
 namespace ns_MovementAgentPathFollowerFlight_ctor {
@@ -330,7 +333,6 @@ bool Agent::MovementAgentPathFollowerFlight_CalculateAnticipatedLocation(float s
 
 // @f4 0x142540b00
 namespace ns_MovementAgentPathFollowerFlight_CalculateAnticipatedLocationAndDirection {
-class BSPathingNode;
 
 class IMovementState {
 public:
@@ -389,16 +391,6 @@ private:
     BSTArray<BSPathingNode> nodes;
 };
 
-class BSBezierCurve {
-public:
-    float QApproximateLength() const;
-    void GetPositionAtDistance(float distance, NiPoint3& position) const;
-    void GetTangentAtDistance(float distance, NiPoint3& tangent) const;
-
-private:
-    BSTArray<NiPoint3> controlPoints;
-    BSTArray<float> arcLengths;
-};
 
 class MovementAgentPathFollowerFlight : public MovementAgent,
                                        public IMovementSetState,
@@ -461,7 +453,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base);
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
 
 // The scrap-heap block of a BSTArray.  src: PC_PDB_2019 (class name)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : scrapHeap(0), data(0), capacity(0) {}

@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1427ad260
 namespace ns_BSPrecomputedVisibility_TomeCollection_ctor {
@@ -119,7 +120,6 @@ public:
     uint32_t ePrevious;
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : pScrapHeap(nullptr), data(nullptr), capacity(0) {}

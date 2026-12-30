@@ -10,6 +10,8 @@
 #include <hkPlanarPrelude.h>
 #include <hkcdRay.h>
 #include "hknpCollisionTypes.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hknpCollisionQueryDispatcherBase.h"
 
 // @f4 0x1414e4cf0
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -1065,7 +1067,6 @@ template <class T> class hkBlockStream {
   public:
     class Writer;
 };
-class hkRefCountedProperties;
 struct __declspec(align(16)) hknpShape : hkReferencedObject {
     enum ScaleMode { Surface, Vertices };
     unsigned short m_flags;
@@ -1328,7 +1329,6 @@ template <class T> class hkBlockStream {
 public:
   class Writer;
 };
-class hkRefCountedProperties;
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
 public:
   unsigned short m_flags;
@@ -2120,7 +2120,6 @@ public:
     virtual bool isCollisionEnabled(int queryType, bool targetShapeIsB, const FilterInput& shapeInputA, const FilterInput& shapeInputB) const;
 };
 
-class hknpCollisionQueryDispatcherBase;
 struct hknpCollisionQueryContext
 {
     hknpCollisionQueryDispatcherBase* m_dispatcher;
@@ -2714,7 +2713,6 @@ namespace hkAabbUtil
     void calcAabb(const hkTransformf& BtoA, const hkAabb& aabb, hkAabb& aabbOut);
 }
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:

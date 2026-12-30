@@ -3,11 +3,11 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkaSignedQuaternion
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkaSignedQuaternion.h"
 
 // @f4 0x141fbec60
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("hkVector4Comparison_maskToLastIndex")
-namespace ns_hkaSignedQuaternion_packSignedQuaternion24 {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkaSignedQuaternion
 #define hkVector4Comparison_maskToLastIndex hkVector4Comparison_maskToLastIndex_2
 
@@ -15,11 +15,6 @@ extern const float real_42b230df; // Scale from the retained component range to 
 extern const hkVector4f hkIntVector_setConvertF32toS32_two31; // Broadcast signed-integer overflow threshold.
 extern const hkIntVector xmm_0000003f0000003f0000003f0000003f; // Broadcast quantization bias for seven-bit components.
 
-class hkaSignedQuaternion
-{
-public:
-    static void __cdecl packSignedQuaternion24(const hkQuaternionf* quaternion, unsigned char* output);
-};
 
 // src: PC_PDB_2019 0x141fbec60
 void hkaSignedQuaternion::packSignedQuaternion24(const hkQuaternionf* quaternion, unsigned char* output)
@@ -55,21 +50,15 @@ void hkaSignedQuaternion::packSignedQuaternion24(const hkQuaternionf* quaternion
     const bool negative = droppedComponent.isLessZero() != 0;
     output[2] = static_cast<unsigned char>(third | (negative << 7));
 }
-}   // namespace ns_hkaSignedQuaternion_packSignedQuaternion24
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("hkVector4Comparison_maskToLastIndex")
 
 // @f4 0x141fbfa10
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkaSignedQuaternion_unpackSignedQuaternion40 {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkaSignedQuaternion
 #define HKMASKALIGN_SPECIAL_MEMBERS
 
-class hkaSignedQuaternion {
-public:
-    static void unpackSignedQuaternion40(const unsigned char* __restrict in, hkQuaternionf* __restrict out);
-};
 
 // src: PC_PDB_2019 0x141fbfa10
 void hkaSignedQuaternion::unpackSignedQuaternion40(const unsigned char* __restrict in, hkQuaternionf* __restrict out)
@@ -166,6 +155,5 @@ void hkaSignedQuaternion::unpackSignedQuaternion40(const unsigned char* __restri
     }
     quaternion = v;
 }
-}   // namespace ns_hkaSignedQuaternion_unpackSignedQuaternion40
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_MASKTOCMP_F")

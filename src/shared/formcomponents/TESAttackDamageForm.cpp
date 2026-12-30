@@ -5,6 +5,7 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include "BaseFormComponent.h"
+#include "types/TESAttackDamageForm.h"
 
 // @f4 0x14014d290
 namespace ns_TESAttackDamageForm_InitializeDataComponent {
@@ -27,7 +28,6 @@ void TESAttackDamageForm_ClearDataComponent()
 }
 
 // @f4 0x14014d2b0
-namespace ns_TESAttackDamageForm_CopyComponent {
 // Copies the attack damage value of another attack damage component.
 // Written from the game's code with CommonLibF4's names.
 
@@ -36,16 +36,6 @@ namespace ns_TESAttackDamageForm_CopyComponent {
 
 
 
-// src: RTTI (TESAttackDamageForm); its field is named by its offset
-class TESAttackDamageForm : public BaseFormComponent
-{
-public:
-    void InitializeDataComponent();
-    void ClearDataComponent();
-    void CopyComponent(BaseFormComponent* copy);   // src: CommonLibF4 FormComponents.h (BaseFormComponent slot 06; vtable from the f4decomp symbol map)
-
-    uint16_t usAttackDamage;   // 08
-};
 
 void TESAttackDamageForm::CopyComponent(BaseFormComponent* copy)
 {
@@ -53,7 +43,6 @@ void TESAttackDamageForm::CopyComponent(BaseFormComponent* copy)
     if (other)
         usAttackDamage = other->usAttackDamage;
 }
-}   // namespace ns_TESAttackDamageForm_CopyComponent
 
 // @f4 0x14014d2f0
 #pragma push_macro("BaseFormComponent_DESTRUCTOR_DECLARED")

@@ -25,13 +25,13 @@
 #include "BSIntrusiveRefCounted.h"
 #include "shared/HandleManager.h"
 #include "SEX.h"
+#include "types/BGSWorldLocation.h"
 
 // src: PC_PDB_2019 0x1410ce5f0 (function name and parameters)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and parameter names and the layouts of the stand-in types; untouched ranges are gaps named by their offset)
 
 class Actor;
 class BGSProjectile;
-class BGSWorldLocation;
 class CombatController;
 class CombatInventory;
 class CombatPath;
@@ -282,14 +282,6 @@ namespace InteractionUtils
     };
 }
 
-// src: PDB 1.10.155 (members at their offsets, the size, 0x18)
-class BGSWorldLocation
-{
-public:
-    NiPoint3 Point;
-    unsigned char unknown00c[0x4];
-    TESForm* pSpace;
-};
 
 // src: PDB 1.10.155 (class template, from its instance BSScrapArray<FindObjectIterator::ObjectData>, the constructors, members at their offsets, the size, 0x50)
 class FindObjectIterator

@@ -12,6 +12,7 @@
 #include "NiTransform.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "types/NiCollisionObject.h"
 
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& arCRC, unsigned int auiValue, unsigned int auiStart);
@@ -29,7 +30,6 @@ class BSFadeNode;
 class NiNode;
 class NiTimeController;
 class NiExtraDataContainer;
-class NiCollisionObject;
 class QueuedPromoteLargeReferencesTask;
 
 

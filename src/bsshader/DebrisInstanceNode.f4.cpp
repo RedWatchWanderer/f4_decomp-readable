@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x142834550
 namespace ns_NVFlex_DebrisInstanceNode_ctor_NiNode {
@@ -49,7 +50,6 @@ Object* NVFlex_DebrisInstanceNode_ctor_NiNode(Object* apThis, unsigned __int64 a
 
 // @f4 0x142834610
 namespace ns_NVFlex_DebrisInstanceNode_Interpose {
-class NiRTTI;
 class NiNode;
 extern NiRTTI BSLightingShaderProperty_ms_RTTI;
 

@@ -4,24 +4,25 @@
 #include "havok_base.h"
 #include "hkAabb16.h"
 #include "shared/hknpBroadPhase.h"
+#include "hknpCollisionTypes.h"
+#include "types/hknpSimulationContext.h"
+#include "types/hknpBroadPhaseConfig.h"
+#include "types/hknpBodyIdPair.h"
+#include "types/hkTask.h"
+#include "types/hknpHBPUpdateTreeTask.h"
+#include "types/hknpHBPTreeVsTreeTask.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "shared/hknpSimulation.h"
+#include "types/hknpSpaceSplitter.h"
+#include "types/hknpHybridBroadPhaseTaskContext.h"
 
 // @f4 0x14191acb0
 namespace ns_hknpHybridBroadPhaseTaskContext_buildTaskGraph {
 class hknpWorld;
-class hknpBody;
 class hknpMotionManager;
-class hknpSimulationContext;
-class hknpBroadPhaseConfig;
-struct hknpBodyIdPair;
 template<class T> class hkBlockStream;
 
-class hkTask : public hkReferencedObject {
-public:
-  virtual void process() = 0;
-};
 class hknpHBPUpdateDirtyBodiesTask : public hkTask {};
-class hknpHBPUpdateTreeTask : public hkTask {};
-class hknpHBPTreeVsTreeTask : public hkTask {};
 class hknpHBPFinishUpdateTask : public hkTask {};
 
 struct hkTaskGraph {
@@ -87,10 +88,6 @@ public:
   hkArray<hkAabb16> m_previousAabbs;
   char m_bodyPropertiesAndChanges[0xc8 - 0x38];
 };
-class hknpModifierManager;
-class hkBlockStreamAllocator;
-class hknpSimulation;
-class hknpSpaceSplitter;
 class hknpWorld : public hkReferencedObject {
 public:
   hknpBodyManager m_bodyManager;
@@ -255,11 +252,6 @@ class hkTask : public hkReferencedObject
 public:
 };
 
-struct hknpBodyIdPair
-{
-    uint32_t a;
-    uint32_t b;
-};
 
 
 template <typename T>
@@ -271,7 +263,6 @@ public:
     char pad30[0x100 - 0x30 - 0x0];
 };
 
-class hknpHybridBroadPhaseTaskContext;
 class hknpHBPTreeVsTreeTask : public hkTask
 {
 public:

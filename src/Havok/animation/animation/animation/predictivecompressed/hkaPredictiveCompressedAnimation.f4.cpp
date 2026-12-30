@@ -1,6 +1,7 @@
 // Functions of Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkaAnimatedReferenceFrame.h"
 
 // @f4 0x142016390
 namespace ns_hkaPredictiveCompressedAnimation_CompressionParams_ctor_float {
@@ -171,7 +172,6 @@ void hkaPredictiveCompressedAnimation::sampleTracks(
 // @f4 0x142019540
 namespace ns_hkaPredictiveCompressedAnimation_samplePartialWithDataChunks {
 
-class hkaAnimatedReferenceFrame;
 class hkaAnnotationTrack;
 class hkaSkeleton;
 

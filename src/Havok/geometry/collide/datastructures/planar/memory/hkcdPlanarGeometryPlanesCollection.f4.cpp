@@ -382,7 +382,6 @@ hkcdPlanarGeometryPlanesCollection::~hkcdPlanarGeometryPlanesCollection()
 
 // @f4 0x141f248e0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkcdPlanarGeometryPlanesCollection_createBoundaryPlanes {
 // src: PC_PDB_2019 0x141f248e0
 // src: Havok 2014.1 SDK (hk2014_1_0_r1), Source/Geometry/Collide/DataStructures/Planar/Memory/hkcdPlanarGeometryPlanesCollection.h
 // (class declaration; the SDK ships no body for createBoundaryPlanes). The body is the six world boundary planes, each set
@@ -432,5 +431,4 @@ void hkcdPlanarGeometryPlanesCollection::createBoundaryPlanes()
     iNrm.set(0, 0, 1, 0);   iOffset.setFromInt32(-iMax);  m_planes[BOUND_POS_Z].setExactEquation(iNrm, iOffset, true);
     iNrm.set(0, 0, -1, 0);  iOffset.setFromInt32(0);      m_planes[BOUND_NEG_Z].setExactEquation(iNrm, iOffset, true);
 }
-}   // namespace ns_hkcdPlanarGeometryPlanesCollection_createBoundaryPlanes
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

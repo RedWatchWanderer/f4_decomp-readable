@@ -7,6 +7,8 @@
 #include <windows.h>
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "types/BSLog.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x141cf37f0
 namespace ns_BSLog_ctor {
@@ -203,10 +205,7 @@ void BSLog::CycleLog() {
 }   // namespace ns_BSLog_CycleLog
 
 // @f4 0x141cf3d20
-namespace ns_BSLog_WriteEntry {
-class BSLog;
 class MemoryManager;
-class ScrapHeap;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
@@ -227,18 +226,6 @@ class BSLogLock {
 public:
     explicit BSLogLock(BSSpinLock& value) : lock(&value) { lock->Lock(); }
     ~BSLogLock() { if (lock) lock->Unlock(); }
-};
-class BSLog {
-    const char *sLogName, *sLogPath;
-    bool bAddTimestamps;
-    unsigned uiLogsToKeep;
-    BSSpinLock kBufferLock;
-    char *pBuffer;
-    const unsigned uiBufferSizeC;
-    char *pWritePos, *pReadPos;
-    bool bFolderExists, bFileOpen;
-public:
-    bool WriteEntry(const char *asEntry, bool abFlush);
 };
 
 // src: PC_PDB_2019 0x141cf3d20
@@ -270,7 +257,6 @@ bool BSLog::WriteEntry(const char *asEntry, bool abFlush) {
     }
     return false;
 }
-}   // namespace ns_BSLog_WriteEntry
 
 // @f4 0x141cf4480
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -307,7 +293,6 @@ public:
     char cUnk08[0x48];
 };
 
-class BSLog;
 
 struct WriteFlags
 {

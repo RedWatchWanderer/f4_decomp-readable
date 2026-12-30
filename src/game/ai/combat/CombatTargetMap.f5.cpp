@@ -26,6 +26,11 @@
 #include "shared/BSPathingSearchParameters.h"
 #include "shared/BSPathingActorAttributes.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
+#include "types/BSPathingSolution.h"
+#include "types/BSPathingStart.h"
+#include "types/BSPathingGoal.h"
+#include "types/BSPathingRestrictions.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x141092900
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -437,25 +442,7 @@ float CombatTargetLocationSearch_CalculateActorWidth(float afActorSize, float af
 // The private views below follow the PC_PDB_2019 layouts through the last field read.
 class BSPathingAvoidNodeArray;
 class IMovementParameters;
-class BSPathingSolution;
 class CombatPathingSearchArea;
-struct BSPathingStart {
-    BSPathingLocation Location;
-    float Tangent;
-};
-struct BSPathingGoal {
-    NiPoint3 TargetPoint;
-    float fTargetAngleTolerance;
-    BSPathingLocation Location;
-    float fZDelta, fGoalRadius, fNormalizedSpeedAtGoal;
-};
-struct BSPathingRestrictions {
-    NiPointer<BSPathingAvoidNodeArray> spAvoidNodeArray;
-    struct {
-        NiPoint3 Center;
-        float fRadius;
-    } AreaRestrictions;
-};
 struct MovementActorAvoidanceParameters {
     BSTArray<unsigned int, BSTSmallArrayHeapAllocator<4> > Actors;
     unsigned int uiFlags;
@@ -728,7 +715,6 @@ template <class K> struct BSTScatterTableDefaultHashPolicy
         return uiCRC;
     }
 };
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, template <class, class> class S, class Hash, class Alloc, unsigned int N>
 struct BSTScatterTableTraits
 {

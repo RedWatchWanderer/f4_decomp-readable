@@ -58,6 +58,35 @@
 #include "shared/FACTION_RANK.h"
 #include "BSTArray_inst.h"
 #include "fields/Actor.h"
+#include "shared/TESCondition.h"
+#include "types/PackageLocation.h"
+#include "types/BGSKeyword.h"
+#include "types/ExtraDataList.h"
+#include "types/RACE_DATA.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/ActorMover.h"
+#include "types/BGSSoundOutput.h"
+#include "types/DialogueResponse.h"
+#include "types/TESTopicInfo.h"
+#include "types/DialogueItem.h"
+#include "types/NiNode.h"
+#include "types/TESFaction.h"
+#include "types/ExtraFactionChanges.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
+#include "types/BSGeometrySegmentData.h"
+#include "types/BGSListForm.h"
+#include "types/BGSOutfit.h"
+#include "types/GROUP_REACTION.h"
+#include "types/TESFullName.h"
+#include "types/FACTION_DATA.h"
+#include "types/BSFixedStringCS.h"
+#include "types/SubtitleManager.h"
+#include "types/CombatUtilities.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BGSAction.h"
 
 // @f4 0x140d6e4c0
 namespace ns_ActorSounds_FadeAwakeSound {
@@ -419,19 +448,6 @@ const float NI_PI = 3.1415926535897932f;
 extern const float TWOPI_Actor;
 extern const float RAD_TO_DEG_Actor;
 
-// src: PDB 1.10.155 (members, the copy constructor it declares, GetUnclampedZAngleFromVector)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
-
-    float GetUnclampedZAngleFromVector() const;
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PDB 1.10.155 (base, constructors, the conversion to __m128, operator-); a point held in one SSE register,
 // 16-byte aligned, as its size and the game's aligned copies show
@@ -447,14 +463,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (members)
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;    // 00
-    NiPoint3 m_Translate;  // 30
-    float m_fScale;        // 3C
-};
 
 // src: PDB 1.10.155 (member, GetWorldTranslate, GetWorldRotate)
 class NiAVObject
@@ -534,13 +542,6 @@ class MovementControllerNPC : public MovementControllerAI
 {
 };
 
-// src: PDB 1.10.155 (member)
-struct RACE_DATA
-{
-    uint8_t unknown000[0x20];
-    int iFlags;  // 20
-    uint8_t unknown024[0xDC];
-};
 
 // src: PDB 1.10.155 (member, QUsesHeadTrackAnims): bit 15 of the race's flags, which the game's copy of the
 // accessor (0x1408a9890) tests
@@ -587,19 +588,9 @@ public:
     bool GetGraphVariable(const BSFixedString& name, bool& value) const { return GetGraphVariableImpl(name, value); }
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t unknown008[0x18];
-};
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 
 namespace BGSInventoryListEvent
 {
@@ -710,7 +701,6 @@ bool Actor::CalculateIsFacingActor(TESObjectREFR* apTarget) const
 namespace ns_Actor_SetParentCell {
 typedef uint64_t vfunc_t(...);
 
-class AIProcess;
 class Actor;
 class TES;
 class TESObjectCELL;
@@ -721,10 +711,6 @@ namespace hknpCharacterState {
 enum hknpCharacterStateType {};
 }
 namespace Workshop { bool IsMovingItem(TESObjectREFR &); }
-class AIProcess {
-public:
-    bhkCharacterController * GetCharController();
-};
 class Actor {
 public:
     virtual void SetParentCell(TESObjectCELL * apCell);
@@ -1131,7 +1117,6 @@ float PercentOwner::Actor_GetAnimationMult()
 // @f4 0x140d7a6c0
 namespace ns_Actor_Process {
 class Actor;
-class ActorMover;
 class ActorValueInfo;
 class BGSScene;
 class TESObjectCELL;
@@ -1853,20 +1838,7 @@ bool Actor_SettleActorAtLocation(Actor* self)
 // @f4 0x140d7dba0
 namespace ns_Actor_UpdateAnimation {
 class Actor;
-class BGSSoundOutput;
-class DialogueResponse;
 
-class TESTopicInfo {
-public:
-    bool QHasCustomOutputModel() const;
-    BGSSoundOutput* GetSoundOutputModel() const;
-};
-class DialogueItem {
-public:
-    char itemData[0x18];
-    TESTopicInfo* pInfo;
-    DialogueResponse* GetCurrentResponse() const;
-};
 struct ReplayDelayArray {
     char arrayData[0x18];
     unsigned size;
@@ -1886,7 +1858,6 @@ extern float appTimer_fDelta;
 extern ReplayDelayArray* AIProcess_GetReplayDelayArray(AIProcess* self);
 extern float AIProcess_GetPCapVoiceFailsafeTimer(const AIProcess* self);
 
-class NiNode;
 struct NiAVObject {
     char objectData[0x28];
     NiNode* pParent;
@@ -1955,14 +1926,7 @@ void Actor::UpdateAnimation(float afDelta)
 
 // @f4 0x140d7ef90
 namespace ns_Actor_CalculateCurrentVendorFaction {
-class TESFaction;
 typedef BSTArray<FACTION_RANK, BSTArrayHeapAllocator> FactionRanks;
-class ExtraDataList;
-class ExtraFactionChanges : public BSExtraData {
-public:
-  bool bRemoveCrimeFaction;
-  FactionRanks FactionChangesA;
-};
 BSExtraData *GetFactionChangesExtraData(const ExtraDataList *) throw();
 struct ActorBase {
   char formAndActorData[0xb8];
@@ -3405,12 +3369,8 @@ namespace ns_Actor_IsSkinnedToLimb {
 class NiRTTI;
 class NiNode;
 class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
 class BSGeometry;
 class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
 
 class NiObject : public NiRefObject {
 public:
@@ -3483,10 +3443,6 @@ public:
     NiAVObject* GetAt(unsigned int index) const { return children.GetAt(index).get(); }
 };
 
-class BSGeometrySegmentData {
-public:
-    unsigned int GetNumPrimitives(unsigned int segment, unsigned int subsegment) const;
-};
 
 class BSGeometry : public NiAVObject {
     struct SegmentDispatch {
@@ -3624,9 +3580,6 @@ bool Actor_IsAtPoint(Actor* pActor, const NiPoint3& aPoint, float afRadius, bool
 // @f4 0x140da4150
 namespace ns_Actor_CalculateCrimeGold {
 class TESNPC;
-class BGSListForm;
-class BGSOutfit;
-struct GROUP_REACTION;
 
 namespace PackageNS {
     enum CRIME_TYPE {
@@ -3640,11 +3593,6 @@ namespace PackageNS {
     };
 }
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    BSFixedString strFullName;   // 0x8
-};
 
 class TESReactionForm : public BaseFormComponent
 {
@@ -3653,10 +3601,6 @@ public:
     unsigned char cGroupFormType;                   // 0x18
 };
 
-struct FACTION_DATA
-{
-    unsigned int iFactionFlags;   // 0x0
-};
 
 struct FACTION_CRIME_DATA_VALUES
 {
@@ -3747,7 +3691,6 @@ class PlayerCharacter;
 class AIProcess;
 class ExtraDataList;
 class TESIdleForm;
-class BSFixedStringCS;
 enum ACTOR_SOUND_HANDLE { Voice };
 enum TOPIC_INFO_RESULT_SCRIPT { EndResult = 1 };
 struct Scene { char formData[0x28]; unsigned flags; };
@@ -3835,7 +3778,6 @@ inline bool ResolveHandle(const unsigned* handle, SmartPtr& out) {
     return false;
 }
 struct Conversation {char data[0x14]; unsigned speaker;};
-class SubtitleManager;
 extern Conversation* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern PlayerCharacter* pPlayer_2;
@@ -4457,15 +4399,6 @@ float Actor::CalculateAimDelta(const NiPoint3& arPoint) const
 }   // namespace ns_Actor_CalculateAimDelta
 
 // @f4 0x140dab940
-namespace ns_Actor_CanAimAtPoint {
-class Actor
-{
-public:
-    bool GetHeadingFixed() const;
-    bool IsPointInCurrentAimCone(const NiPoint3& arPoint) const;
-    float CalculateAimDelta(const NiPoint3& arPoint) const;
-    bool CanAimAtPoint(const NiPoint3& arPoint, float afMaxRotation) const;
-};
 
 // src: PC_PDB_2019 0x140dab940
 bool Actor::CanAimAtPoint(const NiPoint3& arPoint, float afMaxRotation) const
@@ -4477,7 +4410,6 @@ bool Actor::CanAimAtPoint(const NiPoint3& arPoint, float afMaxRotation) const
     }
     return false;
 }
-}   // namespace ns_Actor_CanAimAtPoint
 
 // @f4 0x140dab9f0
 namespace ns_Actor_IsPointInHeadingCone_2 {
@@ -5922,11 +5854,6 @@ public:
   float GetAimLooking() const;
 };
 
-class CombatUtilities {
-public:
-  static NiPoint3 &CalculateHeadingVector(float afAimHeadingAngle, float afAimLookingAngle,
-                                          const NiPoint3 &arActorRotation, NiPoint3 &arHeadingVector);
-};
 
 extern Actor *TESObjectREFR_pPlayerRefr;
 extern ReferenceVTable **pPlayer_2;
@@ -6236,7 +6163,6 @@ protected:
   virtual bool InitializeAnimationGraphVariables(const GraphPtr &) const;
 };
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 class Event;
 }
@@ -6277,10 +6203,6 @@ public:
   unsigned bReanimating : 1, nWeaponState : 3, bWantBlocking : 1,
       bFlightBlocked : 1, nRecoil : 2, bAllowFlying : 1, bStaggered : 1,
       bInWrongProcessLevel : 1, nStance : 3, nGunState : 4;
-};
-class AIProcess {
-public:
-  float GetPitch() const;
 };
 extern float AIProcess_GetDesiredSpeed(const AIProcess *);
 enum SEX { kMale, kFemale };
@@ -6565,7 +6487,6 @@ public:
   };
   NiAVObject* Get3D() { return (*reinterpret_cast<Methods**>(this))->Get3D(this); }
 };
-class BSMovementDataChangedEvent;
 class BSTransformDeltaEvent;
 class BSSubGraphActivationUpdate;
 class bhkCharacterMoveFinishEvent { public: const NiPoint3 PosNiC; };
@@ -7750,8 +7671,6 @@ namespace ns_Actor_StartFlightActionEntry {
 
 // Layouts the shared headers do not carry yet.  // src: PDB 1.10.155
 
-class BGSAction;
-class ActorMover;
 class BSPathingRequest;
 class PathingRequestFlyAction;
 class TESIdleForm;
@@ -8504,17 +8423,7 @@ float CalcFallingDamage(__int64 arActor, float afFallDistance, float afMinFallHe
 
 // @f4 0x140dcd290
 namespace ns_ValidateVendorFaction {
-class TESCondition
-{
-public:
-	bool IsTrue(TESObjectREFR* apActionRef, TESObjectREFR* apTargetRef) const;
-};
 
-class PackageLocation
-{
-public:
-	bool IsAtLocation(Actor* apActor, unsigned int auiRadius);
-};
 
 struct VENDOR_DATA
 {
@@ -8751,7 +8660,6 @@ void ProcessLists_ForHighProcessArray_FindHorsetoRideFunctor(ProcessLists* self,
 // @f4 0x140de60a0
 namespace ns_FindHorsetoRideFunctor_operator_call {
 struct Actor;
-struct BGSKeyword;
 
 // A reference-counted handle object; the virtual slot after the destructor frees the owner.
 class BSHandleRefObject
@@ -8857,7 +8765,6 @@ bool FindHorsetoRideFunctor::operator()(BSPointerHandle *ahActor)
 
 // @f4 0x140de6400
 namespace ns_GetClothingValueVisitor_operator_call {
-struct ExtraDataList;
 
 struct BGSInventoryItem
 {

@@ -7,6 +7,7 @@
 #include "shared/GameObject.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14176f440
 namespace ns_hknpBodyQualityLibraryCinfo_ctor {
@@ -88,31 +89,6 @@ Object* hknpBodyQualityLibrary_ctor(Object* apArg1)
 
 // @f4 0x14176f520
 namespace ns_hknpBodyQualityLibrary_initialize {
-class hknpBodyQuality
-{
-public:
-    enum FlagsEnum
-    {
-        FORCE_GSK_EXECUTION = 0x2,
-        ALLOW_INTERIOR_TRIANGLE_COLLISIONS = 0x8,
-        ENABLE_SILHOUETTE_MANIFOLDS = 0x10,
-        USE_HIGHER_QUALITY_CONTACT_SOLVING = 0x40,
-        ENABLE_NEIGHBOR_WELDING = 0x80,
-        ENABLE_MOTION_WELDING = 0x100,
-        ENABLE_TRIANGLE_WELDING = 0x200,
-        ENABLE_CONTACT_CACHING = 0x400,
-        REQUEST_LINEAR_ONLY_COLLISION_LOOK_AHEAD = 0x800,
-        FORCE_LINEAR_ONLY_COLLISION_LOOK_AHEAD = 0x1000,
-        CLIP_ANGULAR_VELOCITY = 0x10000,
-        USE_DISCRETE_AABB_EXPANSION = 0x20000,
-        MERGE_FRICTION_JACOBIANS = 0x40000
-    };
-    void initialize(float unitScale);
-    int m_priority;
-    hkFlags<FlagsEnum, hkUint32> m_supportedFlags;
-    hkFlags<FlagsEnum, hkUint32> m_requestedFlags;
-    float m_contactCachingRelativeMovementThreshold;
-};
 
 struct hknpBodyQualityLibraryCinfo;
 

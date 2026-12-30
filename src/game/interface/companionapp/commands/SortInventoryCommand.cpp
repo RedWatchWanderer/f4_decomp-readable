@@ -9,6 +9,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "types/PipboyCommandResult.h"
 
 // @f4 0x1409fac70
 namespace ns_SortInventoryCommand_lambda_3917b636_operator_call {
@@ -103,10 +104,6 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 extern "C" void MemoryManager_UpdateInitState(void* __restrict manager, int32_t* __restrict state);
 extern "C" void* MemoryManager_Allocate(void* manager, size_t size, uint64_t alignment, bool aligned);
 
-class PipboyCommandResult {
-public:
-    PipboyCommandResult(uint32_t commandId, bool succeeded, bool shouldReply);
-};
 
 class PipboyCommand {
 public:
@@ -141,7 +138,6 @@ PipboyCommandResult const* SortInventoryCommand::DoValidate() const
 }   // namespace ns_SortInventoryCommand_DoValidate
 
 // @f4 0x1409fae30
-namespace ns_SortInventoryCommand_DoExecute {
 struct MemoryManager;
 struct InventoryCommand;
 
@@ -180,7 +176,6 @@ InventoryCommand* SortInventoryCommand::DoExecute()
     void* memory = GameHeapAllocate(0x10);
     return memory ? PipboyCommandResult_ctor(memory, menuMode, true, 0) : 0;
 }
-}   // namespace ns_SortInventoryCommand_DoExecute
 
 // @f4 0x1409faeb0
 namespace ns_SortInventoryCommand_lambda_cb42747c_operator_call {

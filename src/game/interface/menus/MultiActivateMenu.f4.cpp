@@ -19,6 +19,15 @@
 #include "shared/BSStringT.h"
 #include "shared/BSTValueRequestEvent.h"
 #include "BSTEventSource.h"
+#include "types/MenuOpenCloseEvent.h"
+#include "types/PickRefUpdateEvent.h"
+#include "types/IMultiActivateUser.h"
+#include "types/UIMessage.h"
+#include "types/HUDModeType.h"
+#include "types/ControlMap.h"
+#include "types/MenuCursor.h"
+#include "types/CompanionMenuEnabled.h"
+#include "types/BGSEntryPointFunctionDataActivateChoice.h"
 
 // @f4 0x140b7a8a0
 namespace ns_MultiActivateManager_ctor {
@@ -129,8 +138,6 @@ public:
     // src: PC_PDB_2019 (bound name)
     void RegisterSink(BSTEventSink<Event>* sink);
 };
-class MenuOpenCloseEvent;
-struct PickRefUpdateEvent;
 class MultiActivateUseRolloverEvent;
 // The menus.  src: PC_PDB_2019 (class name); layout src: reasoned
 class UI {
@@ -633,10 +640,6 @@ private:
 template <class T, uint32_t N>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> > {};
 
-class IMultiActivateUser : public BSIntrusiveRefCounted {
-public:
-    virtual ~IMultiActivateUser();
-};
 
 class MultiActivateManager {
 public:
@@ -976,9 +979,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-class UIMessage;
 class IMenu;
-class HUDModeType;
 
 // Loads the menus' movies.  src: PC_PDB_2019 (class name)
 class BSScaleformManager {
@@ -1051,21 +1052,9 @@ namespace UserEvents {
         kContext_MultiActivate = 15,
     };
 }
-// The map of the game's controls.  src: PC_PDB_2019 (class name)
-class ControlMap {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void PushInputContext(UserEvents::INPUT_CONTEXT_ID context);
-};
 // The control map.  src: PC_PDB_2019 (ControlMap* pinstanceS)
 extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
-// The mouse cursor of the menus.  src: PC_PDB_2019 (class name)
-class MenuCursor {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void ForceCenterCursor();
-};
 // The menu cursor singleton.  src: PC_PDB_2019 (MenuCursor* pinstanceS)
 extern MenuCursor* BSTSingletonSDMBase_pinstanceS_MenuCursor;
 
@@ -1203,7 +1192,6 @@ public:
 };
 }
 
-class CompanionMenuEnabled;
 
 extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<CompanionMenuEnabled> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled;
 extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CompanionMenuEnabled[];
@@ -1285,7 +1273,6 @@ public:
     };
 };
 
-class BGSEntryPointFunctionDataActivateChoice;
 
 // BSTSmallArray<BGSEntryPointFunctionDataActivateChoice*, 4>
 struct ActivateChoiceArray : BSTSmallArrayHeapAllocatorCore, BSTArrayBase {
@@ -1382,7 +1369,6 @@ public:
     }
 };
 
-class BGSEntryPointFunctionDataActivateChoice;
 
 
 class IMultiActivateUser : public BSIntrusiveRefCounted

@@ -32,6 +32,14 @@
 #include "shared/NiColor.h"
 #include "shared/NiColorA.h"
 #include "fields/PlayerCharacter.h"
+#include "types/MenuTopicManager.h"
+#include "types/bhkCharacterController.h"
+#include "types/BGSMessage.h"
+#include "types/UI.h"
+#include "types/BGSScene.h"
+#include "types/MapMarkerData.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x140e9ea70
 namespace ns_PlayerCharacter_UpdateISM {
@@ -155,7 +163,6 @@ float NiPoint3_GetZAngleFromVector(NiPoint3* pkVector);
 float asinf_2(float fValue);   // arc sine
 
 // ---- data -------------------------------------------------------------------
-class MenuTopicManager;
 
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;   // MenuTopicManager::pinstanceS
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;       // TESObjectREFR::pPlayerRefr
@@ -177,12 +184,6 @@ extern float DialogueRotationInterp_fStartTime;                // DialogueRotati
 extern bool DialogueRotationInterp_bFinished;                 // DialogueRotationInterp.bFinished
 extern const NiPoint2 NiPoint2_ZERO;       // NiPoint2::ZERO
 
-// ---- types ------------------------------------------------------------------
-class MenuTopicManager {
-public:
-    unsigned char pad_0000[0x4c];
-    bool bMenuOpen;   // 0x4c
-};
 
 // ActorState.h leaves slot 36 (+0x120), the sit/sleep query, without a signature; it returns the
 // SIT_SLEEP_STATE as a 32-bit value.
@@ -506,7 +507,6 @@ namespace ns_PlayerCharacter_IsStandingOnFurniture {
 class Actor;
 class PlayerCharacter;
 class TESObjectREFR;
-class bhkCharacterController;
 
 class RefCountObject
 {
@@ -640,7 +640,6 @@ public:
 extern BSFixedString* BSFixedString_ctor_char(BSFixedString*, const char*);
 extern BSFixedString* BSFixedString_ctor_2(BSFixedString*, const BSFixedString&);
 extern void BSFixedString_dtor(BSFixedString*);
-class BGSMessage;
 class TutorialEvent {
 public:
     BSFixedString name;
@@ -773,10 +772,6 @@ bool PlayerCharacter_UpdateLowHealthIMod(void* object, float value)
 namespace ns_PlayerCharacter_CloseEnoughForPlayerToActivate {
 extern float fActivatePickLength_G_uValue_str;
 
-struct UI
-{
-    bool GetMenuOpen(const BSFixedString& name);
-};
 
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
@@ -825,10 +820,6 @@ bool PlayerCharacter::CloseEnoughForPlayerToActivate(const TESObjectREFR* apRef)
 
 // @f4 0x140eb91e0
 namespace ns_PlayerCharacter_UpdateDialogueMenuFOV {
-class BGSScene {
-public:
-  float GetMaxDialogueFOV(float &afChangeRate);
-};
 
 class PlayerCamera {
 public:
@@ -1341,7 +1332,6 @@ struct __declspec(align(16)) NiPoint3A : NiPoint3 {
   }
 };
 
-class MapMarkerData;
 class TESWorldSpace;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -1412,14 +1402,6 @@ struct Event {
 
 extern BSTEventSource<TravelMarkerStateChange::Event> &TravelMarkerStateChange_QEventSource() throw();
 
-class MapMarkerData {
-public:
-  bool GetVisible() const throw();
-  bool GetTravelLoc() const throw();
-  const char *GetLocationName() const throw();
-  void SetVisible(bool) throw();
-  void SetTravelLoc(bool) throw();
-};
 class Actor : public TESObjectREFR {
 public:
   void RewardExperience(float, bool, TESObjectREFR *, TESObjectWEAP *) throw();
@@ -1542,9 +1524,7 @@ extern "C" long _InterlockedDecrement(volatile long*);
 
 class Actor;
 class ActorValueInfo;
-class BGSSoundDescriptorForm;
 class PlayerCharacter;
-class TESObjectCELL;
 
 // src: reasoned names for the currently opaque parts of the object layouts
 template <size_t Size, size_t Alignment = 8>

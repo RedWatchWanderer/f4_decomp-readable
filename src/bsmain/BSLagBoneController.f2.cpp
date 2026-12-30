@@ -11,6 +11,11 @@
 #include <intrin.h>
 #include <math.h>
 #include "shared/NiQuaternion.h"
+#include "NiObject.h"
+#include "types/NiTimeController.h"
+#include "types/BSLagBoneController.h"
+#include "types/NiCamera.h"
+#include "types/NiUpdateData.h"
 
 // @f4 0x141cfe910
 namespace ns_BSLagBoneController_CopyMembers {
@@ -74,50 +79,11 @@ void BSLagBoneController_CopyMembers(PhysicsConstraintState* source, PhysicsCons
 }   // namespace ns_BSLagBoneController_CopyMembers
 
 // @f4 0x141cfeba0
-namespace ns_BSLagBoneController_IsEqual {
 // src: PC_PDB_2019 0x141cfeba0
 
-class NiObject
-{
-public:
-    virtual bool IsEqual(NiObject* apObject);
-};
-
-class NiTimeController : public NiObject
-{
-public:
-    virtual bool IsEqual(NiObject* apObject);
-
-    int m_uiRefCount;
-    int unk0C;
-    int unk10;
-    int m_fFrequency;
-    int m_fPhase;
-    int m_fLoKeyTime;
-    int m_fHiKeyTime;
-    int m_fStartTime;
-    int m_fLastTime;
-    int m_fWeightedLastTime;
-    int m_fScaledTime;
-    int unk34;
-    int unk38;
-    int unk3C;
-    int unk40;
-    int unk44;
-};
 
 
-class BSLagBoneController : public NiTimeController
-{
-public:
-    virtual bool IsEqual(NiObject* apObject);
 
-    NiQuaternion LocalRotation;   // 48
-    NiPoint3 LocalPosition;       // 58
-    float fLinVelocity;           // 64
-    float fRotVelocity;           // 68
-    float fMaxDistance;           // 6C
-};
 
 bool BSLagBoneController::IsEqual(NiObject* apObject)
 {
@@ -129,7 +95,6 @@ bool BSLagBoneController::IsEqual(NiObject* apObject)
                  fMaxDistance == pObject->fMaxDistance;
     return bEqual;
 }
-}   // namespace ns_BSLagBoneController_IsEqual
 
 // @f4 0x141cfed40
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -227,19 +192,8 @@ public:
         w *= inv; x *= inv; y *= inv; z *= inv;
     }
 };
-class NiCamera;
 class NiNode;
 
-// src: PC_PDB_2019 (class NiUpdateData, 0x20 bytes)
-class NiUpdateData
-{
-public:
-    float fTime;                  // 0x0
-    NiCamera* pCamera;            // 0x8
-    unsigned int Flags;           // 0x10
-    unsigned int RenderObjects;   // 0x14
-    unsigned int FadeNodeDepth;   // 0x18
-};
 
 // src: PC_PDB_2019 (NiAVObject; only the parts used here)
 class NiAVObject : public NiRefObject

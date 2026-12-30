@@ -15,15 +15,11 @@
 #include "shared/hkStringMapOperations.h"
 #include "havok_base.h"
 #include "shared/hkCachedHashMap.h"
+#include "types/hkClass.h"
 
 // @f4 0x1415054a0
 namespace ns_hkBuiltinTypeRegistry_addType {
 class hkTypeInfo { public: const char* m_typeName; const char* m_scopedName; void* m_finish; void* m_cleanup; const void* m_vtable; unsigned long long m_size; };
-class hkClass {
-public:
-    const char* getName() const;
-    int getNumInterfaces() const;
-};
 
 class hkClassNameRegistry_x {
 public:
@@ -183,7 +179,6 @@ hkDynamicClassNameRegistry::hkDynamicClassNameRegistry(char const* name)
 
 // @f4 0x141505820
 namespace ns_hkArray_hkClass_hkContainerHeapAllocator_dtor {
-class hkClass;
 
 class hkMemoryAllocator
 {
@@ -195,9 +190,6 @@ public:
     virtual void bufFree(void* p, int numBytes);
 };
 
-struct hkContainerHeapAllocator
-{
-};
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
@@ -796,9 +788,6 @@ public:
 	static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
 
-struct hkClass
-{
-};
 
 template <typename T>
 class hkArrayBase

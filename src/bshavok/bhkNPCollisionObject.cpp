@@ -12,6 +12,9 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "NiAVObject.h"
 #include "shared/NiTFlags.h"
+#include "types/NiCollisionObject.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/bhkPhysicsSystem.h"
 
 // @f4 0x141d80350
 namespace ns_bhkNPCollisionObject_SetTransform {
@@ -327,16 +330,11 @@ CFilter bhkNPCollisionObject::GetCollisionFilterInfo() const
 
 // @f4 0x141d80740
 namespace ns_bhkNPCollisionObject_SetCollisionFilterInfo {
-class NiCollisionObject : public NiObject {
-protected:
-    NiAVObject* m_pkSceneObject;
-};
 class bhkNPCollisionObjectBase : public NiCollisionObject {
 protected:
     NiTFlags<unsigned short, bhkNPCollisionObjectBase> flags;
 };
 
-struct hknpBodyIdBaseDiscriminant;
 struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant> {
     hknpBodyId() : hkHandle(InvalidValue) {}
 };
@@ -608,12 +606,6 @@ struct hknpBodyCinfo
     hknpMotionId m_motionId;
 };
 
-class bhkPhysicsSystem
-{
-public:
-    const hknpBSWorld* getWorld() const;
-
-};
 
 const hknpBodyCinfo* bhkPhysicsSystem_GetBodyCinfo(const bhkPhysicsSystem* apSystem, unsigned int auiIndex);
 unsigned int bhkPhysicsSystem_GetNumBodies(const bhkPhysicsSystem* apSystem);

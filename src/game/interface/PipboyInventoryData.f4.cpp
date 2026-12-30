@@ -28,6 +28,18 @@
 #include "BSTEventSource.h"
 #include "shared/FixedString.h"
 #include "BSScrapArray.h"
+#include "types/ScrapHeap.h"
+#include "types/BSBinarySerializer.h"
+#include "types/EffectItem.h"
+#include "types/TBO_InstanceData.h"
+#include "types/TESFullName.h"
+#include "types/BGSInventoryItem.h"
+#include "types/TESObject.h"
+#include "types/BGSTransform.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSPreviewTransform.h"
+#include "types/BGSSoundTagComponent.h"
+#include "types/BGSKeywordForm.h"
 
 // @f4 0x140c0b4a0
 namespace ns_PipboyInventoryUtils_GetEquipState {
@@ -1734,7 +1746,6 @@ PipboyObject& PipboyInventoryData::BaseAddItemCardInfoEntry(const BSFixedStringC
 // @f4 0x140c0fcb0
 namespace ns_PipboyInventoryData_PopulateComparisonInfoForItem {
 // The block of a BSScrapArray (scrap-heap backed).  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -2686,7 +2697,6 @@ class Handle {
 };
 }
 
-class BSBinarySerializer;
 namespace Json {
 class Value;
 }
@@ -3215,15 +3225,7 @@ namespace BSContainer
     };
 }
 
-class EffectItem;
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    volatile long uiRefCount;
-};
 
 template <class T>
 class BSTSmartPointer
@@ -3373,24 +3375,12 @@ class PipboyArray : public PipboyValue {
 public:
   PipboyArray(PipboyValue *owner);
 };
-struct TESFullName {
-  virtual void v0();
-  virtual void GetFormComponentType();
-  virtual void InitializeDataComponent();
-  virtual void ClearDataComponent();
-  virtual void InitComponent();
-  virtual void v5();
-  virtual void v6();
-  virtual void GetFullNameLength();
-  virtual const char *GetFullName() const;
-};
 struct BGSComponent {
   char formState[0x14];
   unsigned formID;
   char pad[0x68 - 0x18];
   TESFullName fullName;
 };
-struct BGSInventoryItem {};
 struct FavoritesManager {};
 
 extern void BSCRC32_GenerateCRC_uint64(unsigned &aiCRC, unsigned __int64 auiData,
@@ -3679,7 +3669,6 @@ extern PipboyArray *PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(PipboyObj
                                   const BSFixedString &arName);
 extern unsigned PipboyArray_GetSize(const PipboyArray *self);
 extern void PipboyArray_RemoveElement(PipboyArray *self, unsigned aiIndex);
-struct BGSInventoryItem;
 extern char const *BGSInventoryItem_GetDisplayFullName_uint(const BGSInventoryItem *self,
                                  unsigned auiStackID);
 extern "C" __declspec(dllimport) int memcpy_s(void *, unsigned __int64, const void *, unsigned __int64);
@@ -3928,16 +3917,8 @@ public:
 
 
 
-class TESFullName : public BaseFormComponent {
-    BGSLocalizedString cFullName;
-};
 
-class TESObject : public TESForm
-{
-};
 
-class BGSTransform;
-class BGSKeyword;
 
 namespace BGSMod
 {
@@ -3953,15 +3934,7 @@ namespace BGSMod
     }
 }
 
-class BGSPreviewTransform : public BaseFormComponent
-{
-public:
-    BGSTransform* pTransform;  // +08 guess
-};
 
-class BGSSoundTagComponent : public BaseFormComponent
-{
-};
 
 class TESBoundObject : public TESObject
 {
@@ -3983,14 +3956,7 @@ public:
 };
 
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    BGSKeyword** pKeywords;      // +10 guess
-    unsigned int uiNumKeywords;  // +18 guess
-};
 
-class EffectItem;
 class MagicItem : public TESBoundObject, public TESFullName, public BGSKeywordForm {
 public:
     BSTArray<EffectItem*> listOfEffects;

@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "shared/BGSEquipIndex.h"
+#include "shared/HandleManager.h"
 
 #define VSLOT(n) virtual void VirtualSlot##n();
 
@@ -267,7 +268,6 @@ public:
 // TESForm::GetFormByNumericID (static; the shared TESForm.h does not declare it)
 TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface

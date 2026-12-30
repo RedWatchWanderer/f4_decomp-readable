@@ -14,6 +14,7 @@
 #include "shared/PoolOwner.h"
 #include "shared/ScatterEntry.h"
 #include "fields/PipboyManager.h"
+#include "types/MapMarkerData.h"
 
 // @f4 0x140b97010
 namespace ns_PipboyMenu_lambda_11da5daa_helper_func_cdecl {
@@ -73,7 +74,6 @@ struct BSHandleRefObject {
     volatile long m_uiRefCount;
 };
 
-class MapMarkerData;
 
 struct LocalTESObjectREFR {
     char pad00[0x20];

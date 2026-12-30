@@ -12,6 +12,7 @@
 #include <new>
 #include "shared/BSTObjectArenaHeapAlloc.h"
 #include "shared/AStarSearchBase.h"
+#include "types/BSNavmeshTriangle.h"
 
 // @f4 0x14251a950
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -26,12 +27,6 @@ namespace ns_BSNavmeshSearch_GetNodeConnections {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 
-struct BSNavmeshTriangle {
-  unsigned short Vertices[3], Triangles[3];
-  float height;
-  unsigned flags;
-  unsigned char traversalFlags;
-};
 struct BSFastNavmeshEdgeHandle;
 struct BSFastNavmeshTriHandle;
 class BSNavmesh : public BSIntrusiveRefCounted {

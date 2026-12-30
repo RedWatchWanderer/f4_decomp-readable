@@ -9,6 +9,7 @@
 #include "shared/Handler.h"
 #include "shared/HkReferencedObject.h"
 #include "shared/ThreadData.h"
+#include "types/hkpAngFrictionConstraintAtom.h"
 
 // @f4 0x14192f9f0
 namespace ns_hkpRagdollConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag {
@@ -272,13 +273,6 @@ struct hkpRagdollMotorConstraintAtom : public hkpConstraintAtom {
     short m_previousTargetAnglesOffset;      // +06
     hkMatrix3f m_target_bRca;                // +10
     hkpConstraintMotor* m_motors[3];         // +40
-};
-struct hkpAngFrictionConstraintAtom : public hkpConstraintAtom {
-    unsigned char m_isEnabled;               // +02
-    unsigned char m_firstFrictionAxis;       // +03
-    unsigned char m_numFrictionAxes;         // +04
-    float m_maxFrictionTorque;               // +08
-    unsigned char m_padding[4];
 };
 struct hkpTwistLimitConstraintAtom : public hkpConstraintAtom {
     unsigned char m_isEnabled;               // +02

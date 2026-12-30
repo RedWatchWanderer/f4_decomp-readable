@@ -6,11 +6,11 @@
 #include <emmintrin.h>
 #include "shared/hknpThreadSafetyCheck.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
 
 // @f4 0x141f968d0
 namespace ns_hknpVehicleDefaultSuspension_calcSuspension {
 
-struct hknpBodyIdBaseDiscriminant;
 struct hknpMotionIdBaseDiscriminant;
 
 

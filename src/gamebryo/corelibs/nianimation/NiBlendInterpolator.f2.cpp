@@ -7,6 +7,7 @@
 #include <float.h>
 #include <cmath>
 #include "NiPointer.h"
+#include "types/NiInterpolator.h"
 
 // @f4 0x141c29f70
 namespace ns_NiBlendInterpolator_IsEqual {
@@ -160,11 +161,6 @@ void NiBlendInterpolator_ComputeNormalizedWeights(BlendInterpolator *blend) {
 }   // namespace ns_NiBlendInterpolator_ComputeNormalizedWeights
 
 // @f4 0x141c2ad10
-namespace ns_NiBlendInterpolator_ComputeNormalizedWeightsFor2 {
-class NiInterpolator : public NiObject {
-public:
-	float m_fLastTime;
-};
 
 class NiBlendInterpolator : public NiInterpolator {
 public:
@@ -269,7 +265,6 @@ void NiBlendInterpolator::ComputeNormalizedWeightsFor2()
 		}
 	}
 }
-}   // namespace ns_NiBlendInterpolator_ComputeNormalizedWeightsFor2
 
 // @f4 0x141c2b090
 namespace ns_NiBlendInterpolator_InterpArrayItem_IsEqual {
@@ -277,12 +272,6 @@ namespace ns_NiBlendInterpolator_InterpArrayItem_IsEqual {
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
 
 
-// src: PDB 1.10.155 (the destructor and slot 31, IsEqual, with its parameter); the slots this function does not call
-// are named by their vtable offsets
-// src: PDB 1.10.155 (base)
-class NiInterpolator : public NiObject
-{
-};
 
 // src: PDB 1.10.155 (the nested InterpArrayItem: members, IsEqual and its parameter)
 class NiBlendInterpolator

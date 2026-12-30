@@ -1,6 +1,9 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationCtlr in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c70290
 namespace ns_NiPSysEmitterDeclinationCtlr_CreateClone {
@@ -18,8 +21,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern void* NiPSysEmitterDeclinationCtlr_vftable;  // NiPSysEmitterDeclinationCtlr vtable
 
-struct NiObject;
-struct NiCloningProcess;
 
 struct ContextSave_NiPSysEmitterDeclinationCtlr_CreateClone
 {
@@ -407,7 +408,6 @@ void* NiPSysEmitterDeclinationCtlr_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x141c70620
 namespace ns_NiPSysEmitterDeclinationCtlr_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysEmitterDeclinationCtlr_ms_RTTI;
 
 class NiPSysEmitterDeclinationCtlr {

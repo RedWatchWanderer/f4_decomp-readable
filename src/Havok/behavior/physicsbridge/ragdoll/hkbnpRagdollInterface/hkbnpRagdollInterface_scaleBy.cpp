@@ -2,6 +2,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/hkbRagdollInterface.h"
 
 
 // Holds read access to a world for the scope.
@@ -136,11 +137,6 @@ public:
     hknpWorld* getWorld() const { return m_world; }
 };
 
-class hkbRagdollInterface : public hkReferencedObject
-{
-public:
-    virtual void scaleBy(float scale) = 0;
-};
 
 class hkbnpRagdollInterface : public hkbRagdollInterface
 {

@@ -5,6 +5,8 @@
 #include "shared/TESDataHandler.h"
 #include "shared/ProcessLists.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/UnloadedRefData.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 class TESFileArray {
 public:
@@ -12,9 +14,6 @@ public:
   unsigned uiNumElements;
 };
 
-struct UnloadedRefData {
-  unsigned iRefID, iParentSpaceID, uiCellKey;
-};
 template <class T> class NiPointer {
 public:
   T *m_pObject;
@@ -141,9 +140,6 @@ struct MemoryContext {
   unsigned previous;
   MemoryContext() : previous(etMemContextS) { etMemContextS = 100; }
   ~MemoryContext() { etMemContextS = previous; }
-};
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
-  void *Allocate(unsigned) const;
 };
 template <class T, class Alloc, unsigned N> class BSTObjectArena : private Alloc {
   struct Page {

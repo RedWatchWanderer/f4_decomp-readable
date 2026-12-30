@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include "NiPoint3.h"
+#include "types/NiCamera.h"
 
 // @f4 0x1402e0c80
 namespace ns_BGSTransform_ApplyTo3D {
@@ -37,7 +38,6 @@ public:
     float m_fScale;
 };
 
-class NiCamera;
 struct NiUpdateData
 {
     float fTime;

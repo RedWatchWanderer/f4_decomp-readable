@@ -5,6 +5,8 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkClass.h"
+#include "types/hkMeshVertexBuffer.h"
 
 // @f4 0x141f5f610
 namespace ns_hkMultipleVertexBuffer_ctor {
@@ -41,7 +43,6 @@ template<> struct hkIsPodType<hkMatrix4f>
 };
 
 
-class hkClass;
 
 class __declspec(novtable) hkReferencedObject : public hkBaseObject
 {
@@ -100,12 +101,6 @@ public:
 
 
 
-class __declspec(novtable) hkMeshVertexBuffer : public hkReferencedObject
-{
-public:
-    __forceinline hkMeshVertexBuffer() {}
-    virtual hkMeshVertexBuffer* clone() = 0;
-};
 
 class hkMemoryMeshVertexBuffer : public hkMeshVertexBuffer
 {
@@ -195,7 +190,6 @@ hkMultipleVertexBuffer::hkMultipleVertexBuffer(const hkMultipleVertexBuffer& rhs
 }   // namespace ns_hkMultipleVertexBuffer_ctor
 
 // @f4 0x141f5fa20
-namespace ns_hkMultipleVertexBuffer_clone {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_memoryRouter (TLS index)
@@ -203,14 +197,6 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_mem
 
 
 
-class hkMeshVertexBuffer : public hkReferencedObject
-{
-public:
-    virtual void v1();
-    virtual void isSharable();
-    virtual void getVertexFormat();
-    virtual hkMeshVertexBuffer* clone();
-};
 
 class hkMultipleVertexBuffer : public hkMeshVertexBuffer
 {
@@ -239,7 +225,6 @@ hkMeshVertexBuffer* hkMultipleVertexBuffer::clone()
     addReference();
     return this;
 }
-}   // namespace ns_hkMultipleVertexBuffer_clone
 
 // @f4 0x141f60120
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

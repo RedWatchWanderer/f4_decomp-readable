@@ -1,17 +1,12 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkcdPlanarEntityDebugger.h"
+#include "types/hkcdPlanarEntity.h"
 
 // Havok 2014.1 hkcdPlanarEntity.h, hkcdPlanarGeometryPrimitivesCollection.h, hkcdPlanarGeometryPolygonCollection.h,
 // hkcdPlanarGeometry.h, hkcdConvexCellsCollection.h, hkcdConvexCellsTree.h, hkcdConvexCellsTree3D.h, only what this function uses.
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometryPlanesCollection;
 
-class hkcdPlanarEntity : public hkReferencedObject
-{
-	public:
-
-		hkcdPlanarEntityDebugger* m_debugger;
-};
 
 namespace hkcdPlanarGeometryPrimitives
 {

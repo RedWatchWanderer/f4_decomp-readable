@@ -7,6 +7,9 @@
 #include "BSTAlignedHeapArrayAllocatorBase.h"
 #include <new>
 #include "hknpCollisionTypes.h"
+#include "types/hkCommand.h"
+#include "types/hknpApiCommand.h"
+#include "types/hknpSetBodyMassCommand.h"
 
 // @f4 0x141d741b0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -25,16 +28,6 @@ struct AllocationContextScope {
 };
 class hknpWorld : public hkReferencedObject { hkUint8 other[1728]; };
 class hknpBSWorld : public hknpWorld { hkUint8 worldFields[96]; };
-class hkCommand {
-public:
-    hkUint16 m_sizePaddedTo16;
-    hkUint8 m_filterBits,m_primaryType;
-    hkUint16 m_secondaryType;
-};
-class hknpApiCommand : public hkCommand {
-public:
-    hknpBodyId m_bodyId;
-};
 struct hknpSetBodyTransformCommand : hknpApiCommand {
     int m_activationBehavior;
     hkTransformf m_transform;
@@ -45,9 +38,6 @@ struct hknpSetBodyPositionCommand : hknpApiCommand {
 };
 struct hknpSetBodyVelocityCommand : hknpApiCommand {
     hkVector4f m_linVelocity,m_angVelocity;
-};
-struct hknpSetBodyMassCommand : hknpApiCommand {
-    float m_massOrNegativeDensity;
 };
 class hknpScaledConvexShapeBase : public hknpShape { hkUint8 scaleFields[48]; };
 class hknpScaledConvexShape : public hknpScaledConvexShapeBase { hkUint8 m_mutationSignals[16]; };

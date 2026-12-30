@@ -4,6 +4,10 @@
 #include "Scaleform_GFx_Value.h"
 #include "BSReadWriteLock.h"
 #include "TESObjectREFR.h"
+#include "types/BGSConstructibleObject.h"
+#include "types/BGSInventoryItem.h"
+#include "types/TESContainer.h"
+#include "types/TESFullName.h"
 
 using Scaleform::GFx::Value;
 typedef Value::ObjectInterface ObjectInterface;
@@ -87,7 +91,6 @@ struct ReadLock {
       lock->UnlockRead();
   }
 };
-class BGSConstructibleObject;
 struct Mod;
 struct ModChoiceData {
   Mod *mod;
@@ -99,11 +102,6 @@ struct ModChoiceData {
   unsigned char rank, index;
 };
 class TESBoundObject;
-class BGSInventoryItem {
-public:
-  TESBoundObject* object;
-  void *stack;
-};
 template <class T> struct EntryArray : BSTArrayHeapAllocator, BSTArrayBase {
   struct Iterator {
     T *current;
@@ -123,24 +121,12 @@ public:
   char listState[8];
   BSReadWriteLock rwLock;
 };
-class TESContainer;
 extern TESContainer *TESObjectREFR_HasContainer(const TESObjectREFR *);
 extern BGSInventoryItem &BGSInventoryItem_GetScratchItem();
 // Object creation passes a null class name, argument vector and count.
 extern void Scaleform_GFx_Movie_CreateObject(void *, Value *, const char *, const Value *,
                           unsigned);
 
-struct TESFullName {
-  virtual void NameSlot0();
-  virtual void NameSlot1();
-  virtual void NameSlot2();
-  virtual void NameSlot3();
-  virtual void NameSlot4();
-  virtual void NameSlot5();
-  virtual void NameSlot6();
-  virtual void NameSlot7();
-  virtual const char *GetFullName() const;
-};
 struct Mod {
   char form[0x20];
   TESFullName fullName;

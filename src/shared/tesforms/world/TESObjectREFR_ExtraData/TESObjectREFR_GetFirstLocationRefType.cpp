@@ -18,16 +18,18 @@
 #include "OBJ_REFR.h"
 #include "TESForm.h"
 #include "BSReadWriteLock.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BGSLocationRefType.h"
+#include "types/ExtraLocationRefType.h"
+#include "types/BaseExtraList.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
 }
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 struct LOADED_REF_DATA;
 class TESObjectCELL;
 class BGSInventoryList;
-class BGSLocationRefType;
 namespace BGSInventoryListEvent {
     struct Event;
 }
@@ -48,20 +50,7 @@ struct BSAutoReadLock {
 
 
 
-// src: PC_PDB_2019 ExtraLocationRefType (size 0x30)
-class ExtraLocationRefType : public BSExtraData {
-public:
-    BSTArray<BGSLocationRefType*, BSTArrayHeapAllocator> LocRefTypeA;   // 0x18
-};
 
-// src: PC_PDB_2019 BaseExtraList (size 0x18)
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(unsigned char aucType) const;   // src: PC_PDB_2019 (map 0x140080680)   // src: reasoned (local/parameter name)
-    BSExtraData* pHead;   // 0x0
-    BSExtraData** ppTail;   // 0x8
-    unsigned char* pFlags;   // 0x10
-};
 
 // src: PC_PDB_2019 ExtraDataList (size 0x28)
 class ExtraDataList : public BSIntrusiveRefCounted {

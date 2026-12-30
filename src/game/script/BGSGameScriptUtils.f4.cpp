@@ -25,6 +25,11 @@
 #include "shared/HandleManager.h"
 #include "NiAVObject.h"
 #include "MemoryManager.h"
+#include "types/BGSLocation.h"
+#include "types/BGSStoryEvent.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSStoryEventManager.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x141358f50
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -220,7 +225,6 @@ public:
 template <class T>
 class BSScrapArray;
 
-class ScrapHeap;
 void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, size_t alignment);
 
 class MemoryManager;
@@ -268,11 +272,6 @@ public:
     uint32_t index;
 };
 
-class BGSStoryEventManager
-{
-public:
-    uint32_t GetEventMemberIndex(uint32_t eventIndex, uint32_t memberID) const;
-};
 BGSStoryEventManager& BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 
 // The story event type indices, in the order the dispatcher tests them.
@@ -3441,9 +3440,6 @@ public:
     }
 };
 
-class BGSKeyword : public TESForm
-{
-};
 
 class BGSStoryEvent
 {
@@ -3794,15 +3790,7 @@ public:
     }
 };
 
-class BGSLocation : public TESForm
-{
-};
 
-class BGSStoryEvent
-{
-public:
-    TESForm* QForm(unsigned int auiIndex) const;
-};
 
 // BSScript::Internal::CreateVarFromValue<BGSLocation>
 BSScript::Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptUtils(BGSLocation* apValue, BSScript::IVirtualMachine& arVM);
@@ -4349,18 +4337,10 @@ public:
     }
 };
 
-class BGSLocation : public TESForm
-{
-};
 
 // BSScript::Internal::CreateVarFromValue<BGSLocation>
 BSScript::Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptUtils(BGSLocation* apValue, BSScript::IVirtualMachine& arVM);
 
-class BGSStoryEvent
-{
-public:
-    TESForm* QForm(unsigned int auiIndex) const;
-};
 
 // Stand-ins for the function-local `static BSScript::Variable noneVar;` (BSScript_Variable_QNoneValue_noneVar), its init guard (0x145a69260)
 // and its atexit destructor stub (0x142bd23c0): the guard and stub have no names in the shared symbol map.
@@ -4526,18 +4506,10 @@ public:
     }
 };
 
-class BGSLocation : public TESForm
-{
-};
 
 // BSScript::Internal::CreateVarFromValue<BGSLocation>
 BSScript::Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptUtils(BGSLocation* apValue, BSScript::IVirtualMachine& arVM);
 
-class BGSStoryEvent
-{
-public:
-    TESForm* QForm(unsigned int auiIndex) const;
-};
 
 // Stand-ins for the function-local `static BSScript::Variable noneVar;` (BSScript_Variable_QNoneValue_noneVar), its init guard (0x145a69260)
 // and its atexit destructor stub (0x142bd23c0): the guard and stub have no names in the shared symbol map.
@@ -4703,15 +4675,7 @@ public:
     }
 };
 
-class BGSLocation : public TESForm
-{
-};
 
-class BGSStoryEvent
-{
-public:
-    TESForm* QForm(unsigned int auiIndex) const;
-};
 
 // BSScript::Internal::CreateVarFromValue<BGSLocation>
 BSScript::Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptUtils(BGSLocation* apValue, BSScript::IVirtualMachine& arVM);
@@ -5170,18 +5134,10 @@ public:
     }
 };
 
-class BGSLocation : public TESForm
-{
-};
 
 // BSScript::Internal::CreateVarFromValue<BGSLocation>
 BSScript::Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptUtils(BGSLocation* apValue, BSScript::IVirtualMachine& arVM);
 
-class BGSStoryEvent
-{
-public:
-    TESForm* QForm(unsigned int auiIndex) const;
-};
 
 // Stand-ins for the function-local `static BSScript::Variable noneVar;` (BSScript_Variable_QNoneValue_noneVar), its init guard (0x145a69260)
 // and its atexit destructor stub (0x142bd23c0): the guard and stub have no names in the shared symbol map.
@@ -5561,7 +5517,6 @@ namespace GameScript
 
 // @f4 0x14136bcc0
 namespace ns_GameScript_BoolStoryEventArgConverter_ConvertVariable {
-class BGSStoryEvent {public:unsigned int uiID,uiIndex;unsigned __int64 MemberArray[6];unsigned int QValue(unsigned int)const;};
 namespace BSScript {
 class IVirtualMachine;
 class TypeInfo {
@@ -5824,7 +5779,6 @@ void RefStoryEventArgConverter::ConvertVariable(const BGSStoryEvent& aEvent, BSS
 
 // @f4 0x14136bfc0
 namespace ns_GameScript_UIntStoryEventArgConverter_ConvertVariable {
-class BGSStoryEvent {public:unsigned int uiID,uiIndex;unsigned __int64 MemberArray[6];unsigned int QValue(unsigned int)const;};
 namespace BSScript {
 class IVirtualMachine;
 class TypeInfo {

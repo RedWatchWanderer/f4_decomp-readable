@@ -1,9 +1,10 @@
 #include "f4_common.h"
 #include "BSTEventSink.h"
+#include "Actor.h"
+#include "types/BSInputEventReceiver.h"
 
 extern "C" int atexit(void (*)());
 
-class Actor;
 class InputEvent;
 class ButtonEvent;
 class MenuModeChangeEvent;
@@ -27,13 +28,6 @@ private:
     char pad0[0xa0];   // ValueModifierEffect occupies 0xa8 bytes
 };
 
-class BSInputEventReceiver {
-public:
-    virtual void PerformInputProcessing();
-    virtual void vf1();
-private:
-    char pad0[0x08];
-};
 
 class BSInputEventUser {
 public:

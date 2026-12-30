@@ -22,6 +22,16 @@
 #include <xmmintrin.h>
 #include <utility>
 #include "shared/TESChildCell.h"
+#include "types/BSNavmeshClosedDoorInfo.h"
+#include "types/BSNavmeshCoverEdge.h"
+#include "types/BSNavmeshWaypoint.h"
+#include "types/BSNavmeshVertex.h"
+#include "types/BSNavmeshObstacleUndoData.h"
+#include "types/BSPathingCell.h"
+#include "types/ExtraDataList.h"
+#include "types/INTERIOR_DATA.h"
+#include "types/LOADED_CELL_DATA.h"
+#include "types/BGSLightingTemplate.h"
 
 // @f4 0x14073f830
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -153,14 +163,8 @@ void BSTArray_BSNavmeshTriangleDoorPortal_BSTArrayHeapAllocator_RemoveFast(BSTAr
     portals->size -= aiHowMany;
 }
 
-struct BSNavmeshClosedDoorInfo;
-struct BSNavmeshCoverEdge;
-struct BSNavmeshWaypoint;
 class BSNavmeshInfo;
 class TESObjectCELL;
-struct BSNavmeshVertex { NiPoint3 Location; };
-class BSNavmeshObstacleUndoData;
-class BSPathingCell;
 
 // Our layout name for the 48-byte hash maps and sets.
 struct NavTable {
@@ -235,12 +239,8 @@ public:
 };
 
 class TESWorldSpace;
-class ExtraDataList;
-class INTERIOR_DATA;
 class TESObjectLAND;
 class NavMeshArray;
-class LOADED_CELL_DATA;
-class BGSLightingTemplate;
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
     TESWorldSpace* GetWorldSpace() const { return (sCellFlags & 1) ? nullptr : pWorldSpace; }

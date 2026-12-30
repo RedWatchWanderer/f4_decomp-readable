@@ -25,6 +25,15 @@
 #include "Actor.h"
 #include "shared/BGSLocalizedString.h"
 #include "shared/DynamicMemoryManagementPol.h"
+#include "types/TESContainer.h"
+#include "types/TESFullName.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/TESWeightForm.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSForcedLocRefType.h"
+#include "types/BGSPropertySheet.h"
+#include "types/BGSNativeTerminalForm.h"
 
 // @f4 0x140338c10
 namespace ns_TESObjectCONT_lambda_3917b636_operator_call {
@@ -877,59 +886,14 @@ public:
     uint64_t SoundTagComponent;
 };
 
-class TESContainer : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10;
-};
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint64_t strFullName_StringData_pData;
-};
 
-class BGSModelMaterialSwap : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-};
 
-class TESWeightForm : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    uint64_t pData;
-};
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    uint64_t unk10, unk18;
-};
 
-class BGSForcedLocRefType : public BaseFormComponent
-{
-public:
-    uint64_t pForcedType;
-};
 
-class BGSPropertySheet : public BaseFormComponent
-{
-public:
-    uint64_t pProperties;
-};
 
-class BGSNativeTerminalForm : public BaseFormComponent
-{
-public:
-    uint64_t pTerminal;
-};
 
 // The first part of the class: up to the components this function returns.
 class TESObjectCONT :

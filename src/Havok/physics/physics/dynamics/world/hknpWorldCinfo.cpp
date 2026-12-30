@@ -9,6 +9,11 @@
 #include "shared/SharedObject.h"
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hknpMaterialLibrary.h"
+#include "types/hknpMotionPropertiesLibrary.h"
+#include "types/hknpBroadPhaseConfig.h"
+#include "types/hknpShapeTagCodec.h"
 
 // @f4 0x1416a3c70
 #pragma push_macro("HK_FORCE_INLINE")
@@ -53,7 +58,6 @@ namespace hkString {
 
 
 class hknpConstraint;
-class hkBlockStreamAllocator;
 class hknpMaterialLibrary : public hkReferencedObject {
 };
 class hknpMotionPropertiesLibrary : public hkReferencedObject {
@@ -267,12 +271,8 @@ void Object_hknpWorldCinfo_dtor::hknpWorldCinfo_dtor() { Reset(pb0);Reset(pa8);R
 namespace ns_hknpWorldCinfo_operator_assign {
 // src: PC_PDB_2019 0x1416a4190
 
-class hknpMaterialLibrary : public hkReferencedObject {};
-class hknpMotionPropertiesLibrary : public hkReferencedObject {};
 class hknpBodyQualityLibrary : public hkReferencedObject {};
-class hknpBroadPhaseConfig : public hkReferencedObject {};
 class hknpCollisionFilter : public hkReferencedObject {};
-class hknpShapeTagCodec : public hkReferencedObject {};
 
 class hknpWorldCinfo {
 public:
@@ -301,7 +301,6 @@ void hknpWorldCinfo::operator=(const hknpWorldCinfo& other) {
 }   // namespace ns_hknpWorldCinfo_operator_assign
 
 // @f4 0x1416a44e0
-namespace ns_hknpWorldCinfo_setBroadPhaseSize {
 struct hknpWorldCinfo {
     __m128 kPad00[8];
     __m128 kBroadPhaseMin;
@@ -318,7 +317,6 @@ void hknpWorldCinfo::setBroadPhaseSize(float afSide)
     kBroadPhaseMin = _mm_setr_ps(fNegHalf, fNegHalf, fNegHalf, 0.0f);
     kBroadPhaseMax = _mm_setr_ps(fHalf, fHalf, fHalf, 0.0f);
 }
-}   // namespace ns_hknpWorldCinfo_setBroadPhaseSize
 
 // @f4 0x1416a4540
 namespace ns_hknpWorldCinfo_setSolverType {

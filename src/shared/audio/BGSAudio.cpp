@@ -28,6 +28,10 @@
 #include "BSTEventSource.h"
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/ScatterTableEntry.h"
+#include "types/ScrapHeap.h"
+#include "types/TESFullName.h"
+#include "types/BSAudioManager.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x14082f0a0
 namespace ns_BGSAudio_lambda_b4f61d57_operator_call {
@@ -253,7 +257,6 @@ void BGSAudio_ResolveSoundName(void* apArg1, void* apArg2)
 // @f4 0x14082f330
 namespace ns_BGSAudio_KeywordListToSoundData {
 // The block of a BSTArray on the scrap heap: the heap, then the data.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : scrapHeap(0), data(0), capacity(0) {}
@@ -1868,12 +1871,6 @@ public:
     bool IsDeleted() const { return ((formFlags >> 5) & 1) != 0; }
 };
 
-// src: RTTI
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    const char* fullName;
-};
 
 // src: RTTI and sound category volume accesses
 class BGSSoundCategory : public TESForm, public TESFullName, public BSISoundCategory {
@@ -1936,11 +1933,6 @@ public:
 // src: RTTI factory form ID for BGSSoundCategory
 enum { kSoundCategoryFormType = 0x86 };
 
-// src: PC_PDB_2019 0x141acbf50
-class BSAudioManager {
-public:
-    void VolumeChanged();
-};
 
 BSAudioManager* BSAudioManager_QInstance();
 
@@ -2553,7 +2545,6 @@ uint32_t ItemArray::BSTArray_BGSKeyword_BSScrapArrayAllocator_ForEach_lambda_6c0
 
 // @f4 0x140831190
 namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_ForEach_lambda_29b20eac {
-class BGSKeyword;
 struct KeywordNode;
 
 struct KeywordNodeArray
@@ -2606,7 +2597,6 @@ struct DescendKeywordTree
     }
 };
 
-class ScrapHeap;
 struct BSScrapArrayAllocator
 {
     ScrapHeap* allocator;

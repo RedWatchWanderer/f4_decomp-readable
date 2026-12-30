@@ -25,6 +25,18 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSTScatterTableBase.h"
+#include "types/ExtraDataList.h"
+#include "types/TESFullName.h"
+#include "types/TESObjectLAND.h"
+#include "types/NavMeshArray.h"
+#include "types/LOADED_CELL_DATA.h"
+#include "types/BGSLightingTemplate.h"
+#include "types/BGSTerrainVisibilityData.h"
+#include "types/EXTERIOR_DATA.h"
+#include "types/INTERIOR_DATA.h"
+#include "types/NiNode.h"
+#include "types/NiUpdateData.h"
+#include "types/NiCollisionObject.h"
 
 // @f4 0x1403ad0e0
 namespace ns_TESObjectCELL_Load {
@@ -96,7 +108,6 @@ struct ScrapBuffer
     char* data;
 };
 
-class ExtraDataList;
 
 class TESForm
 {
@@ -119,12 +130,6 @@ public:
     uint64_t unk08[3];
 };
 
-class TESFullName
-{
-public:
-    virtual void Unk00();
-    uint64_t name;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName
 {
@@ -753,37 +758,15 @@ bool Cell::TESObjectCELL_LineSegmentIntersectsCell(const NiPoint3& start, const 
 namespace ns_TESObjectCELL_GetDistanceFromPoint {
 // src: PC_PDB_2019 0x1403bc8e0
 
-class ExtraDataList;
-class TESObjectLAND;
-class NavMeshArray;
 class TESWorldSpace;
-class LOADED_CELL_DATA;
-class BGSLightingTemplate;
 
 namespace BGSWaterCollisionManager {
     class AutoWater;
     class BGSWaterUpdateI;
 }
 
-class TESFullName : public BaseFormComponent {
-public:
-    virtual ~TESFullName();
 
-    BSFixedString fullName;
-};
 
-class BGSTerrainVisibilityData;
-struct EXTERIOR_DATA {
-    int32_t iCellX;
-    int32_t iCellY;
-    uint32_t uiLandHideFlags;
-    BGSTerrainVisibilityData* pAttachPoints;
-    uint32_t uiExteriorFlags;
-    float fWorldX;
-    float fWorldY;
-};
-
-struct INTERIOR_DATA;
 
 struct BSTSmartPointerIntrusiveRefCount {
 };
@@ -1087,7 +1070,6 @@ struct NiMatrix3 {
   }
 };
 extern NiMatrix3 NiMatrix3_IDENTITY;
-class ExtraDataList;
 extern float ExtraDataList_GetNorthRotation(ExtraDataList *);
 class TESWorldSpace {
 public:
@@ -1502,15 +1484,8 @@ namespace
 
 // @f4 0x1403d6de0
 namespace ns_CELLJobs_TransUpdateFunctor_operator_call {
-struct NiNode;
 struct NiAVObject;
 
-// src: PDB 1.10.155 - NiUpdateData carries a flag word at +0x10.
-struct NiUpdateData
-{
-    char pad[0x10];
-    unsigned int Flags;
-};
 
 // src: PDB 1.10.155 - the animated-reference job data read by the functor.
 struct AnimatedRefJobData
@@ -1528,7 +1503,6 @@ struct NiTFlags
 };
 
 // src: PDB 1.10.155 - NiAVObject vtable slots used by the update pass.
-class NiCollisionObject;
 struct NiAVObject
 {
     virtual void V00() {}
@@ -1602,8 +1576,6 @@ struct NiAVObject
     unsigned char ucPreviousMeshLODLevel;
 };
 
-// src: PDB 1.10.155 - NiNode derives from NiAVObject and adds no data here.
-struct NiNode : NiAVObject {};
 
 // src: PDB 1.10.155 - CELLJobs::TransUpdateFunctor holds two references.
 struct TransUpdateFunctor

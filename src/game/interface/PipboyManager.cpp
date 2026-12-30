@@ -32,6 +32,19 @@
 #include "shared/BSTPointDefaultOps.h"
 #include "TESObjectREFR.h"
 #include "fields/PipboyManager.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/PlayerCamera.h"
+#include "BSTSingletonSDM.h"
+#include "NiPointer.h"
+#include "types/BSTriShape.h"
+#include "types/PipboyRadioController.h"
+#include "shared/BSISoundDescriptor.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BSAudioManager.h"
+#include "types/BSInputDeviceManager.h"
+#include "types/MenuCursor.h"
+#include "types/IsPipboyActiveEvent.h"
+#include "types/BSShaderProperty.h"
 
 // @f4 0x140c1ecc0
 namespace ns_PipboyManager_lambda_3917b636_operator_call {
@@ -68,7 +81,6 @@ bool PipboyManager_lambda_4b841932_operator_call(void* context, ManagedObject* c
 
 // @f4 0x140c1ed60
 namespace ns_PipboyManager_ctor {
-struct BSAnimationGraphEvent;
 
 class BSInputEventUser {
 public:
@@ -228,7 +240,6 @@ PipboyManager::PipboyManager()
 
 // @f4 0x140c1eef0
 namespace ns_PipboyManager_dtor {
-struct BSAnimationGraphEvent; // src: RTTI
 class InputEvent;             // src: PC_PDB_2019 0x1409f5280
 class ThumbstickEvent;        // src: PC_PDB_2019 0x140c20170
 class MouseMoveEvent;         // src: PC_PDB_2019 0x140c20210
@@ -240,8 +251,6 @@ class KinectEvent;            // src: modding community
 
 enum BSEventNotifyControl { kContinue, kStop }; // src: reasoned from event dispatch
 
-template <class Event>
-class BSTEventSource; // src: PC_PDB_2019 0x140c21820
 
 template <class Event>
 class BSTEventSink { // src: RTTI
@@ -819,11 +828,6 @@ inline const BSFixedString& BSFixedString::QEmptyString() throw() {
     return BSFixedString_QEmptyString_empty;
 }
 
-// src: PC_PDB_2019 0x14124a980
-class PlayerCamera {
-public:
-    void StopPipboyMode() throw();
-};
 
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
@@ -861,7 +865,6 @@ public:
     BSAnimationGraphManager* manager;
 };
 
-struct BSAnimationGraphEvent;
 struct BSActiveGraphIfInactiveEvent;
 
 namespace BGSInventoryListEvent {
@@ -905,14 +908,7 @@ class PlayerCharacter : public TESObjectREFR {};
 extern PlayerCharacter* pPlayer_2;
 
 
-// src: PC_PDB_2019 0x140c1f420
-struct BSTSingletonSDMOpStaticBuffer {};
 
-template <class T, class Storage>
-class BSTSingletonSDM : private Storage {
-private:
-    bool singletonInitialized;
-};
 
 
 
@@ -923,22 +919,11 @@ struct BSTPoint2 {
     T y;
 };
 
-// src: PC_PDB_2019 0x140c1f420
-template <class T>
-class NiPointer {
-private:
-    T* object;
-};
 
-class BSTriShape;
 class BGSNote;
 class BGSTerminal;
 class TESBoundObject;
 
-// src: PC_PDB_2019 0x140c1f420
-struct PipboyRadioController {
-    bool enabled;
-};
 
 // src: PC_PDB_2019 0x140c1f420
 template <unsigned int IndexBits, unsigned int AgeBits>
@@ -2244,27 +2229,9 @@ bool QActorInPowerArmor(const Actor &);
 namespace UIUtils {
 void PlayPipboySound(const char *);
 }
-class BSISoundDescriptor {
-  public:
-    struct ExtraResolutionData;
-    virtual ~BSISoundDescriptor();
-};
-class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor {};
 namespace BGSAudio {
 BGSSoundDescriptorForm *GetSoundDescriptor(const char *);
 }
-class BSSoundHandle {
-  public:
-    unsigned soundID;
-    bool assumeSuccess;
-    signed char state;
-    bool FadeInPlay(unsigned short);
-};
-class BSAudioManager {
-  public:
-    bool GetSoundHandle(BSSoundHandle &, const BSISoundDescriptor &, float, unsigned,
-                        BSISoundDescriptor::ExtraResolutionData *);
-};
 extern BSAudioManager &BSAudioManager_QInstance();
 namespace BSAudioUtil {
 unsigned short ClampFadeTimeSeconds(float);
@@ -2280,14 +2247,8 @@ class Inventory3DManager {
     void SetModelScreenPosition(const NiPoint3 &, bool);
     void SetModelScale(float);
 };
-class BSInputDeviceManager;
 extern BSInputDeviceManager *BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 extern bool BSInputDeviceManager_QUsingGamepad(const BSInputDeviceManager *);
-class MenuCursor {
-  public:
-    void SetCursorConstraintsRaw(unsigned, unsigned, unsigned, unsigned);
-    void ClearConstraints();
-};
 extern MenuCursor *BSTSingletonSDMBase_pinstanceS_MenuCursor;
 class ImageSpaceModifierInstanceForm {
   public:
@@ -2332,7 +2293,6 @@ struct MemoryContext {
     explicit MemoryContext(unsigned context) : saved(etMemContextS) { etMemContextS = context; }
     ~MemoryContext() { etMemContextS = saved; }
 };
-class IsPipboyActiveEvent;
 template <class T> class BSTValueEventSource {
   public:
     void *base;
@@ -3062,9 +3022,6 @@ extern BSFixedString standardScreenGeomName;
 extern BSFixedString stealthScreenGeomName;
 extern BSFixedString screenDustGeomName_PipboyManager;
 
-struct BSShaderProperty {
-    void SetFlag(uint32_t flag, bool enable);
-};
 
 struct Geometry;
 

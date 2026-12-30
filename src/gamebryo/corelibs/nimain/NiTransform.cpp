@@ -73,7 +73,6 @@ void NiTransform::MakeIdentity()
 }   // namespace ns_NiTransform_MakeIdentity
 
 // @f4 0x141b8ff80
-namespace ns_NiTransform_TransformPoints {
 class NiTransform {
 public:
     void TransformPoints(unsigned short count, const float* input, float* output) const;
@@ -96,7 +95,6 @@ void NiTransform::TransformPoints(unsigned short count, const float* input, floa
                      input[2] * m_rotation[2][2]) * m_scale + m_translation.z;
     }
 }
-}   // namespace ns_NiTransform_TransformPoints
 
 // @f4 0x141b90070
 namespace ns_NiTransform_LoadBinary {

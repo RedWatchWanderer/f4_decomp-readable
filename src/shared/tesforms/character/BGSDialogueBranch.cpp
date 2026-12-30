@@ -10,6 +10,7 @@
 #include "shared/TESModel.h"
 #include "TESForm.h"
 #include "shared/IFormFactory.h"
+#include "types/TESTopic.h"
 
 // @f4 0x1405601f0
 namespace ns_BGSDialogueBranch_ctor {
@@ -80,7 +81,6 @@ namespace ns_BGSDialogueBranch_InitializeData {
 
 // Private stand-ins until include/ has the types; fields after CommonLibF4 TESForms.h.
 class TESQuest;
-class TESTopic;
 
 // src: RTTI (BGSDialogueBranch)
 class BGSDialogueBranch

@@ -15,6 +15,11 @@
 #include "shared/hkFixedInplaceArray.h"
 #include "shared/hknpCollisionQueryContext.h"
 #include "shared/hknpQueryFilterData.h"
+#include "types/hknpCompositeShape.h"
+#include "types/hknpShapeKeyMask.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hknpShapeSignals.h"
+#include "types/hknpCollisionQuery.h"
 
 // @f4 0x141f92910
 extern "C" const volatile __m128i xmm_0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f;
@@ -188,11 +193,6 @@ struct hknpCdBody : public hknpCdBodyBase {
     char pad[16];
 };
 
-class hknpCompositeShape {
-public:
-    virtual ~hknpCompositeShape() {}
-    char pad[88];
-};
 
 class hknpLodShape : public hknpCompositeShape {
 public:
@@ -245,9 +245,6 @@ namespace ns_hknpLodShape_getShapeKeys {
 // hknpShapeKeyPath::getMask's table: entry n (0..32) has the top n bits set.
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[33];
 
-class hknpShapeKeyMask;
-class hkRefCountedProperties;
-class hknpShapeSignals;
 struct hkcdGsk;
 template <typename T> class hkBlockStream;
 
@@ -595,9 +592,7 @@ struct hknpShapeKeyPath {
     }
 };
 
-class hknpBody;
 class hkTransformf;
-class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
     const hknpBody* m_body;
     const hknpShape* m_rootShape;
@@ -614,11 +609,6 @@ struct hknpShapeQueryInfo {
 
 class hknpCollisionQueryCollector;
 
-struct hknpCollisionQuery {
-    uint8_t pad[0x18];
-    hkUint8 m_levelOfDetail;
-    uint8_t pad2[0x30];
-};
 
 
 
@@ -702,9 +692,7 @@ struct hknpShapeKeyPath {
     }
 };
 
-class hknpBody;
 class hkTransformf;
-class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
     const hknpBody* m_body;
     const hknpShape* m_rootShape;
@@ -721,11 +709,6 @@ struct hknpShapeQueryInfo {
 
 struct hknpCollisionQueryCollector;
 
-struct hknpCollisionQuery {
-    uint8_t pad[0x18];
-    hkUint8 m_levelOfDetail;
-    uint8_t pad2[0x30];
-};
 
 struct hknpRayCastQuery {
     hknpCollisionQuery base;

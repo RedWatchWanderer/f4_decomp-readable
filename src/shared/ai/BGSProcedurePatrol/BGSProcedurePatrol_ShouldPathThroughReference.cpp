@@ -14,6 +14,8 @@
 #include "shared/IProcedureTreeExecState.h"
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
+#include "types/ActorPackageData.h"
+#include "types/BGSIdleCollection.h"
 extern SettingT<GameSettingCollection> fAIPatrolHysteresisWidth;
 
 // src: PC_PDB_2019 0x1406edb40 (the function name, its parameters and the local)
@@ -25,7 +27,6 @@ class PackageTarget;
 class TESIdleForm;
 class TESQuest;
 class TESWorldSpace;
-class ActorPackageData;
 class PatrolActorPackageData;
 
 // src: PDB 1.10.155
@@ -100,14 +101,6 @@ public:
     unsigned __int16 sCellFlags;     // 0x40
 };
 
-// src: PDB 1.10.155 (size 0x18; the idle count at 0x9)
-class BGSIdleCollection : public BaseFormComponent
-{
-public:
-    unsigned __int8 cIdleFlags;   // 0x8
-    unsigned __int8 cIdleCount;   // 0x9
-    TESIdleForm** pIdleArray;     // 0x10
-};
 
 // src: PDB 1.10.155 (size 0xc)
 struct PACKAGE_DATA
@@ -167,12 +160,6 @@ public:
     BGSProcessParams* GetParams() const { return rParams; }
 };
 
-// src: PDB 1.10.155 (size 0x8)
-class ActorPackageData
-{
-public:
-    virtual ~ActorPackageData();
-};
 
 // src: PDB 1.10.155 (size 0x38; the references at 0x18)
 class PatrolActorPackageData : public ActorPackageData

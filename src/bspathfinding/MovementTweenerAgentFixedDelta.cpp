@@ -627,7 +627,6 @@ FixedDeltaCreator* FixedDeltaCreator::AutoRegisterCreator_ctor_MovementTweenerAg
 
 // @f4 0x1424f8ec0
 namespace ns_AutoRegisterFactory_ctor_MovementTweenerAgentFixedDelta {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class MovementAgent;
@@ -800,7 +799,6 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 }   // namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementTweenerAgentFixedDelta
 
 // @f4 0x1424f9110
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementTweenerAgentFixedDelta {
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -830,7 +828,6 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementTweenerAgentFixedDelta_Mov
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementTweenerAgentFixedDelta
 
 // @f4 0x1424f9160
 namespace ns_IMovementQueryTweenerState_scalar_deleting_dtor {

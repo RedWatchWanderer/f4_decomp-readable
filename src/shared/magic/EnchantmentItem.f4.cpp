@@ -6,17 +6,18 @@
 #include "BaseFormComponent.h"
 #include "TESForm.h"
 #include "IKeywordFormBase.h"
+#include "types/TESObject.h"
+#include "types/TESFullName.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSKeywordForm.h"
+#include "types/EffectSetting.h"
+#include "shared/QueuedFile.h"
+#include "types/BGSListForm.h"
 
 // @f4 0x140073440
 namespace ns_EnchantmentItem_ctor {
-class TESObject : public TESForm {};
 class TESBoundObject : public TESObject {unsigned char boundLayout[72];};
-class TESFullName {public: virtual ~TESFullName(); void* name;};
-class BGSKeyword;
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {BGSKeyword** pKeywordsA;unsigned int uiNumKeywords;};
 struct EffectArray : BSTArrayHeapAllocator, BSTArrayBase {};
-class EffectSetting;
-class QueuedFile;
 class MagicItem : public TESBoundObject, public TESFullName, public BGSKeywordForm
 {
     EffectArray listOfEffects;
@@ -29,7 +30,6 @@ public:
     MagicItem();
     virtual void InitializeData();
 };
-class BGSListForm;
 class EnchantmentItem : public MagicItem
 {
 public:

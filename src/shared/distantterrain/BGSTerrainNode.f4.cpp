@@ -10,6 +10,10 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiAVObject.h"
+#include "types/BGSTerrainManager.h"
+#include "types/BGSDistantTreeBlock.h"
+#include "types/TESObjectCELL.h"
+#include "types/BSGeometrySegmentData.h"
 
 // @f4 0x1407c4e50
 namespace ns_BGSTerrainNode_ctor {
@@ -856,16 +860,7 @@ bool BGSTerrainNode::UpdateBlocks(const NiPoint3& aViewPosition, bool abNodeVisi
 
 // @f4 0x1407c5790
 namespace ns_BGSTerrainNode_UpdateTrees {
-class NiPoint3;
 class BGSTerrainNode;
-struct BGSTerrainManager {
-  char terrainSettings[44];
-  int iTreeLevel;
-};
-struct BGSDistantTreeBlock {
-  char groupAndInstanceData[128];
-  bool bDoneLoading, bAttached, bAllVisible;
-};
 struct TreeEntry {
   char links[12];
   volatile unsigned control;
@@ -1123,25 +1118,6 @@ namespace ns_BGSTerrainNode_UpdateBlockVisibility {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class TESObjectCELL : public TESForm {
-public:
-  char cellComponents[0x24];
-  unsigned char cCellState;
-  bool QReadyToHideLOD();
-};
-class BSGeometrySegmentData {
-public:
-  char segmentStorage[0x2c];
-  unsigned uiNumSegments;
-  char drawData[13];
-  bool bIgnoreSegments;
-  bool GetSegmentEnabled(unsigned, unsigned) const;
-  bool GetSegmentEmpty(unsigned, unsigned) const;
-  void EnableSegment(unsigned, unsigned, bool);
-  void DisableSegment(unsigned, unsigned, bool);
-  void EnableAllSegments();
-  void UpdateDrawData();
-};
 class BSSubIndexTriShape {
 public:
   struct Methods {
@@ -1187,7 +1163,6 @@ struct TES {
 };
 extern TES *tes_2;
 extern bool BGSTerrainManager_bLoadScreen;
-class BGSTerrainManager;
 class BGSTerrainNode {
 public:
   BGSTerrainManager* pManager;

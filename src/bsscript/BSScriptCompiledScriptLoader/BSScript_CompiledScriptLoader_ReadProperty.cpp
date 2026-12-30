@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include <stdlib.h>
+#include "types/ScrapHeap.h"
 
 extern const char str_Error_reading_property_name_from_store[]; // Error reading property name from store.
 extern const char str_Error_reading_property_type_from_store[]; // Error reading property type from store.
@@ -22,10 +23,6 @@ static __forceinline const BSFixedString &EmptyDocString() {
     }
     return BSFixedString_QEmptyString_empty;
 }
-class ScrapHeap {
-  public:
-    void *Allocate(size_t, size_t);
-};
 class BSStorage {
   public:
     virtual ~BSStorage();

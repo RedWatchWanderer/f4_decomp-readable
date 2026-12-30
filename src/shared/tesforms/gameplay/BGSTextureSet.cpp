@@ -16,6 +16,7 @@
 #include "shared/VtableObject.h"
 #include "shared/TESModel.h"
 #include "fields/BGSTextureSet.h"
+#include "types/BSShaderData.h"
 
 // @f4 0x1404c2cc0
 namespace ns_BGSTextureSet_lambda_3917b636_ctor {
@@ -905,7 +906,6 @@ struct AllocationContextScope
 };
 
 namespace BSResource { enum ErrorCode { Okay = 0, Fail = 1 }; }
-class BSShaderData { public: char data[8]; };
 namespace BSMaterialDB
 {
     BSResource::ErrorCode Demand(const char* text, BSShaderData& data, bool flag);

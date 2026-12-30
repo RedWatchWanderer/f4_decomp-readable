@@ -10,18 +10,19 @@
 #include "TESFileContainer.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSPreviewTransform.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/BGSSoundTagComponent.h"
+#include "types/FORM.h"
+#include "types/FORM_GROUP.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSInventoryItem.h"
+#include "types/BGSLoadGameBuffer.h"
 
-class BGSLoadFormBuffer;
-class BGSPreviewTransform;
-class BGSSaveFormBuffer;
-class BGSSoundTagComponent;
-struct FORM;
-struct FORM_GROUP;
-class TBO_InstanceData;
 class TESBoundObject;
 class TESFile;
 class TESObjectREFR;
-class BGSInventoryItem;
 namespace BGSMod { namespace Template {
     class Items;
 }}
@@ -105,20 +106,8 @@ public:
     const BGSInventoryItem* GetInventoryItem(const TESBoundObject* apObject) const;   // src: PC_PDB_2019 (map)   // src: reasoned (parameter name)
 };
 
-// src: PC_PDB_2019 BGSInventoryItem (map ?GetInstanceData@BGSInventoryItem@@QEBAPEAVTBO_InstanceData@@I@Z)
-class BGSInventoryItem
-{
-public:
-    TBO_InstanceData* GetInstanceData(unsigned int auiStackID) const;   // src: reasoned (parameter name)
-};
 
 
-// src: PC_PDB_2019 TBO_InstanceData (shared/tesforms/objects/tesobject.h:160, size 0x10, BSIntrusiveRefCounted at 0x8)
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();   // slot 0: deleting destructor, called with 1 on the last release
-};
 
 template<class T0> struct BSTSmartPointerIntrusiveRefCount;
 
@@ -144,13 +133,6 @@ public:
     TBO_InstanceData* pPtr;   // 0x0
 };
 
-// src: PC_PDB_2019 BGSLoadGameBuffer (map names of its readers)
-class BGSLoadGameBuffer
-{
-public:
-    bool LoadFormID(unsigned int& aruiFormID);   // src: reasoned (parameter name)
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);   // src: reasoned (parameter names)
-};
 
 void SaveGameWarning(const char* apFormat, ...);   // src: PC_PDB_2019 (map ?SaveGameWarning@@YAXPEBDZZ)   // src: reasoned (parameter name)
 

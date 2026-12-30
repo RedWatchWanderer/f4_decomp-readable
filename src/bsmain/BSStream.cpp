@@ -17,6 +17,8 @@
 #include "shared/ScatterTableEntry.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "NiObjectNET.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
 
 // @f4 0x141cdfb40
 namespace ns_BSStream_ObjectRefRec {
@@ -59,8 +61,6 @@ public:
     }
 };
 
-class NiTimeController;
-class NiExtraDataContainer;
 
 class NiObjectNET : public NiObject {
 public:
@@ -1013,7 +1013,6 @@ public:
 
 
 class NiTimeController;
-class NiExtraDataContainer;
 
 // src: PC_PDB_2019 (NiObjectNET: the object's name at +0x10)
 class NiObjectNET : public NiObject

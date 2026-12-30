@@ -11,6 +11,9 @@
 #include "Setting.h"
 #include <stdlib.h>
 #include "fields/BSParentVelocityModifier.h"
+#include "types/NiPSysModifier.h"
+#include "types/NiRTTI.h"
+#include "types/BSParentVelocityModifier.h"
 
 // @f4 0x141cfbeb0
 namespace ns_BSParentVelocityModifier_CreateClone {
@@ -358,16 +361,6 @@ public:
 
 class NiPSysSystem;
 
-class NiPSysModifier
-{
-public:
-    virtual ~NiPSysModifier();
-    unsigned int m_uiRefCount;
-    const char* m_kName;
-    unsigned int m_uiOrder;
-    NiPSysSystem* m_pkTarget;
-    bool m_bActive;
-};
 
 class BSParentVelocityModifier : public NiPSysModifier
 {
@@ -457,21 +450,14 @@ void* BSParentVelocityModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_BSParentVelocityModifier_scalar_deleting_dtor
 
 // @f4 0x141cfc600
-namespace ns_BSParentVelocityModifier_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSParentVelocityModifier_ms_RTTI;
 
-class BSParentVelocityModifier {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* BSParentVelocityModifier::GetRTTI() const
 {
     return &BSParentVelocityModifier_ms_RTTI;
 }
-}   // namespace ns_BSParentVelocityModifier_GetRTTI
 
 // @f4 0x141cfc610
 // movss dword ptr [rcx + 0x38], xmm1. // src: reasoned name

@@ -4,6 +4,10 @@
 #include "TESObjectREFR.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "types/CombatInventory.h"
+#include "types/CombatController.h"
+#include "types/CombatUtilities.h"
+#include "types/CombatAIFormulas.h"
 
 // @f4 0x14123f570
 namespace ns_CombatAIFormulas_CalcRangedModifiedOffensiveMult {
@@ -18,23 +22,8 @@ extern "C" float CombatAIFormulas_CalcModifiedOffensiveMult(void* actor);
 extern "C" float CombatAIFormulas_Interpolate_2(float value, float min, float max, float weight, float base);
 extern "C" float CombatAIFormulas_Approach(float from, float to, float t);
 
-struct CombatInventory
-{
-    char pad0[0x1c4];
-    float fEffectiveDistanceMin;
-};
 
-struct CombatController
-{
-    char pad0[0x50];
-    CombatInventory* pCombatInventory;
-};
 
-struct Actor
-{
-    char pad0[0x328];
-    CombatController* pCombatController;
-};
 
 // CombatAIFormulas::CalcRangedModifiedOffensiveMult  // src: PDB 1.10.155
 float CombatAIFormulas_CalcRangedModifiedOffensiveMult(Actor* arActor)
@@ -56,18 +45,7 @@ float CombatAIFormulas_CalcRangedModifiedOffensiveMult(Actor* arActor)
 }   // namespace ns_CombatAIFormulas_CalcRangedModifiedOffensiveMult
 
 // @f4 0x14123f6b0
-namespace ns_CombatAIFormulas_CalcRangedBowAttackHoldTime {
-class CombatUtilities {
-public:
-    static float GetAttackerTargetExtents(const TESObjectREFR*, const TESObjectREFR*);
-    static float CalculateDistanceSquared(const TESObjectREFR*, const TESObjectREFR*);
-};
 
-class CombatAIFormulas {
-public:
-    static float CalcRangedModifiedOffensiveMult(Actor&);
-    static float CalcRangedBowAttackHoldTime(Actor* apActor, Actor* apTarget);
-};
 
 namespace BSRandom {
     float Float(float, float);
@@ -97,7 +75,6 @@ float CombatAIFormulas::CalcRangedBowAttackHoldTime(Actor* apActor, Actor* apTar
     float lerped = LerpByFactor(val, fCombatRangedBowAttackHoldTimeMax_uValue_str, fCombatRangedBowAttackHoldTimeMin_uValue_str);
     return BSRandom::Float(fCombatRangedBowAttackHoldTimeAbsoluteMin_uValue_str, lerped);
 }
-}   // namespace ns_CombatAIFormulas_CalcRangedBowAttackHoldTime
 
 // @f4 0x141240b20
 namespace ns_CombatAIFormulas_Ranged_lambda_c794d273_operator_call {

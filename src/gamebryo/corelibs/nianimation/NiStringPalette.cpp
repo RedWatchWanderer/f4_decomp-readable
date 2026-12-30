@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "NiObject.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c463f0
 namespace ns_NiStringPalette_LoadBinary {
@@ -323,7 +324,6 @@ void* NiStringPalette_scalar_deleting_dtor(Object* apArg1, int apArg2)
 
 // @f4 0x141c467a0
 namespace ns_NiStringPalette_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiStringPalette_ms_RTTI;
 
 class NiStringPalette {

@@ -8,6 +8,7 @@
 #include "shared/ManagedObject.h"
 #include "TESForm.h"
 #include "OBJ_REFR.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x141246010
 namespace ns_FurnitureCameraState_lambda_3917b636_operator_call {
@@ -695,7 +696,6 @@ extern SettingT<INISettingCollection> fWorkbenchCameraTranslateX_G;
 extern SettingT<INISettingCollection> fWorkbenchCameraTranslateY_G;
 extern SettingT<INISettingCollection> fWorkbenchCameraTranslateZ_G;
 
-class TESObjectREFR;
 
 class TESFurniture {
 public:
@@ -703,13 +703,6 @@ public:
 };
 
 
-class TESObjectREFR {
-public:
-    bool IsFurniture() const;
-
-    char beforeData[0xc0];
-    OBJ_REFR data;
-};
 
 class ThirdPersonState {
 protected:

@@ -6,6 +6,7 @@
 #include "havok_base.h"
 #include "MemoryManager.h"
 #include "shared/BSEventFlag.h"
+#include "types/hkThreadPool.h"
 
 // @f4 0x141db8f30
 namespace ns_bhkMultithreadedSystem_ctor {
@@ -62,10 +63,6 @@ public:
 };
 }
 
-class hkThreadPool : public hkReferencedObject {
-public:
-  char hkThreadPoolData[0x20 - 0x10];
-};
 
 class hkJobQueue {
 public:

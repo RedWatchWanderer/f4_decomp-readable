@@ -10,6 +10,7 @@
 #include <ctype.h>
 #include <new>
 #include "shared/DynamicMemoryManagementPol.h"
+#include "types/Script.h"
 
 // @f4 0x1404eaed0
 namespace ns_ScriptCompiler_MessageBoxCompile_bool {
@@ -252,7 +253,6 @@ bool ScriptCompiler::MessageBoxCompile(unsigned short, const SCRIPT_PARAMETER *a
 
 // @f4 0x1404eb9d0
 namespace ns_ScriptCompiler_CompileLine {
-class Script;
 class ScriptCompileData;
 struct SCRIPT_LINE;
 typedef bool (*SCRIPT_COMPILE_FUNCTION)(unsigned short ausParamCount, const SCRIPT_PARAMETER *apParameters, SCRIPT_LINE *apScriptLine, ScriptCompileData *apCompileData);
@@ -347,10 +347,6 @@ public:
   BSSimpleList<SCRIPT_REFERENCED_OBJECT *> listRefObjects;  // 0x60
   bool GetReferencedObject(SCRIPT_WORD *apCurrentWord, bool abAddRefVariable, bool abAllowUnknownRef);
   SCRIPT_REFERENCED_OBJECT *GetReferencedObject(unsigned int aiIndex);
-};
-class Script {
-public:
-  char FindVariable(const char *varName, unsigned int *auiID) const;
 };
 class CExpression {
 public:

@@ -8,8 +8,8 @@
 #include "NiPoint3.h"
 #include <new>
 #include "NiPointer.h"
+#include "types/BGSKeyword.h"
 
-class BGSKeyword;
 class TBO_InstanceData;
 
 template <class T, class Allocator>

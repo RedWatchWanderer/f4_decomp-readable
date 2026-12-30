@@ -3,12 +3,10 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSEquipType.h"
 
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 class TBO_InstanceData
 {
@@ -31,15 +29,7 @@ public:
     TBO_InstanceData* instanceData;
 };
 
-class BGSEquipSlot : public TESForm
-{
-};
 
-class BGSEquipType
-{
-public:
-    static const BGSEquipSlot* GetEquipSlot(const BGSObjectInstance& instance, unsigned int index);
-};
 
 namespace BSContainer
 {

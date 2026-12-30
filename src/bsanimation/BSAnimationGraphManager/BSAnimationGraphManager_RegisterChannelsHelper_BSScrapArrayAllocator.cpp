@@ -9,8 +9,10 @@
 #include <new>
 #include "BSScrapArray.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BShkbAnimationGraph.h"
+#include "types/BSAnimationGraphEvent.h"
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 template <class T, class Alloc, unsigned N> class BSTObjectArena : private Alloc {
   struct Page {
     T values[N];
@@ -118,7 +120,6 @@ static __forceinline void Remove(Channels &channels, unsigned i) {
 }
 
 typedef BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> Names;
-class BShkbAnimationGraph;
 extern void BShkbAnimationGraph_PublishChannelsImpl(BShkbAnimationGraph *, Names &);
 template <class T> class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
 public:
@@ -168,7 +169,6 @@ struct GraphArray {
   BShkbAnimationGraph *&operator[](unsigned i) { return ((capacity >> 31) ? &one : many)[i]; }
 };
 
-struct BSAnimationGraphEvent;
 class BSAnimationGraphManager : public BSTEventSink<BSAnimationGraphEvent>,
                                 public BSIntrusiveRefCounted {
   Channels spBoundChannelA, spBumpedChannelA;

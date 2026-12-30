@@ -13,6 +13,10 @@
 #include "BSFixedString.h"
 #include <xmmintrin.h>
 #include "shared/NiTObjectArray.h"
+#include "types/NiTimeController.h"
+#include "types/NiCamera.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiNode.h"
 
 // @f4 0x14082dbe0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -145,13 +149,7 @@ void ShakeCamera(float afMult, const NiPoint3& arPos, float afDuration, float af
 namespace ns_GetCameraShake {
 #define NIPOINT4_SPECIAL_MEMBERS
 
-class NiTimeController : public NiRefObject {
-  public:
-    unsigned short m_uFlags;
-    float m_fFrequency, m_fPhase, m_fLoKeyTime;
-};
 
-class NiCamera;
 class NiUpdateData {
   public:
     float fTime;
@@ -160,8 +158,6 @@ class NiUpdateData {
     NiUpdateData(float t) : fTime(t), pCamera(0), Flags(1), RenderObjects(0), FadeNodeDepth(0) {}
 };
 
-class NiExtraDataContainer;
-class NiNode;
 class NiAVObject : public NiRefObject {
   public:
     BSFixedString m_kName;

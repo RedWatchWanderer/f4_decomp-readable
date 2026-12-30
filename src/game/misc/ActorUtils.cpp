@@ -38,6 +38,10 @@
 #include "shared/HashEntry.h"
 #include "shared/HashTable.h"
 #include "NiPointer.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSDamageType.h"
 
 // @f4 0x140ca5280
 namespace ns_ActorUtils_lambda_3917b636_operator_call {
@@ -574,14 +578,7 @@ bool Reference::ActorUtils_HasRepairKits()
 
 // @f4 0x140ca57c0
 namespace ns_ActorUtils_HasHealObject {
-class BGSKeyword;
-class TBO_InstanceData;
 
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 class IKeywordFormBase
 {
@@ -882,7 +879,6 @@ int ActorUtils_GetAttackAction_Actor(void* self)
 
 // @f4 0x140ca5c10
 namespace ns_ActorUtils_GetAttackAction_BGSObjectInstanceT {
-class TBO_InstanceData;
 
 class BGSObjectInstance
 {
@@ -1207,9 +1203,7 @@ bool ActorUtils::ChangeAnimArchetype(Actor &arActor, const BGSKeyword *apKeyword
 namespace ns_ActorUtils_ChangeAnimFlavor {
 class Actor;
 class AIProcess;
-class TBO_InstanceData;
 
-class BGSKeyword : public TESForm {};
 
 class IKeywordFormBase {
 public:
@@ -1893,7 +1887,6 @@ bool MovableCharacter::ActorUtils_FixupCollisionForLandedFlyingActor()
 
 // @f4 0x140ca7130
 namespace ns_ActorUtils_ArmorRatingVisitorBase_operator_call {
-class ExtraDataList;
 
 class TBO_InstanceData {
 public:
@@ -3259,10 +3252,6 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_e417bb30_lambda_821a44ef(ItemList* 
 
 // @f4 0x140ca8940
 namespace ns_TESObjectARMO_InstanceData_ForEachDamageType_DamageResistanceCollector {
-// src: PC_PDB_2019 (BGSDamageType, a form of type 0xc)
-class BGSDamageType : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (BSTTuple<T1, T2>: a pair)
 template <class T1, class T2>
@@ -4677,7 +4666,6 @@ void BSTObjectArena<BSTTupleActorValueInfoFloatItem, BSTObjectArenaScrapAlloc, 3
 }   // namespace ns_BSTObjectArena_ClearFront_ActorValueInfo
 
 // @f4 0x140ca9f90
-namespace ns_BGSEquipSlot_ConditionRequired {
 class ActorValueInfo;
 namespace BSContainer {
     enum ForEachResult { kStop, kContinue };
@@ -4741,7 +4729,6 @@ bool BGSEquipSlot::ConditionRequired(const ActorValueInfo* apActorValue) const {
     const CheckSlotFunctor kCheck = {};
     return ForEachBaseSlot(this, kCheck, kVisit) == BSContainer::kStop;
 }
-}   // namespace ns_BGSEquipSlot_ConditionRequired
 
 // @f4 0x140caa040
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ConstructDefaultItems {

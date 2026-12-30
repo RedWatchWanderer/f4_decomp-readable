@@ -8,13 +8,13 @@
 #include <xmmintrin.h>
 
 #include "hkPlanarPrelude.h"
+#include "types/ActiveEffect.h"
+#include "types/BGSFootIkRaycastInterfaceDB.h"
 class hknpBSWorld;
 class hknpCharacterContext;
 class BSFadeNode;
 class NiCamera;
-class ActiveEffect;
 class VATSCommand;
-class BGSFootIkRaycastInterfaceDB;
 
 class CFilter {
 public:

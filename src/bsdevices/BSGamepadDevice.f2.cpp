@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include <math.h>
+#include "types/BSGamepadDevice.h"
 
 // @f4 0x141b2e020
 namespace ns_ThumbstickDirectionHandler_HandleThumbstickEvent {
@@ -188,15 +189,9 @@ void BSGamepadDevice::ProcessThumbstickValue(int aiXHardware, int aiYHardware, f
 }   // namespace ns_BSGamepadDevice_ProcessThumbstickValue
 
 // @f4 0x141b2e4d0
-namespace ns_BSGamepadDevice_ProcessThumbstickValueNormalized {
 template<class T> inline T Min(const T& a, const T& b) { return a < b ? a : b; }
 template<class T> inline T Max(const T& a, const T& b) { return a > b ? a : b; }
 
-class BSGamepadDevice
-{
-protected:
-    void ProcessThumbstickValueNormalized(float, float, float, float, float&, float&);
-};
 
 // src: PC_PDB_2019 0x141b2e4d0
 void BSGamepadDevice::ProcessThumbstickValueNormalized(float afXNormalized, float afYNormalized,
@@ -212,7 +207,6 @@ void BSGamepadDevice::ProcessThumbstickValueNormalized(float afXNormalized, floa
     arfXOut = scale * afXNormalized;
     arfYOut = scale * afYNormalized;
 }
-}   // namespace ns_BSGamepadDevice_ProcessThumbstickValueNormalized
 
 // @f4 0x141b2e560
 extern "C" float real_437f0000;

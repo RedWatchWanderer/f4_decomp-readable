@@ -20,6 +20,25 @@
 #include "shared/NiBinaryStream.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "NiObject.h"
+#include "types/NiNode.h"
+#include "types/NiSwitchNode.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSGeometry.h"
+#include "types/NiTriStrips.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/NiGeometry.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiParticles.h"
+#include "types/NiParticleSystem.h"
+#include "types/BSLines.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiStream.h"
 
 // @f4 0x141b94990
 namespace ns_NiObject_CreateClone {
@@ -162,30 +181,11 @@ public:
     const char* name;
     const NiRTTI* baseRTTI;
 };
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
-class NiStream;
 
 // Gamebryo's base object: its virtual slots 00-1F after CommonLibF4 NiObject.h and NiRefObject.h.
 class NiObject

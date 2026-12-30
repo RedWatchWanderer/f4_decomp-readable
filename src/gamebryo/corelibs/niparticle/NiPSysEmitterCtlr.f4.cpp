@@ -5,6 +5,8 @@
 #include "NiRefObject.h"
 #include <float.h>
 #include "MemoryManager.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiInterpolator.h"
 
 // @f4 0x141c5cf60
 namespace ns_NiPSysEmitterCtlr_CreateClone {
@@ -48,8 +50,6 @@ public:
     static void operator delete(void* memory);
 };
 
-class NiCloningProcess;
-class NiInterpolator;
 
 class NiPSysModifierCtlr : public NiObject
 {
@@ -117,7 +117,6 @@ public:
 };
 
 // src: PC_PDB_2019 0x141c5d4c0 (NiPSysEmitterCtlr)
-class NiInterpolator;
 class NiPSysEmitterCtlr : public NiPSysModifierCtlr {
 public:
     NiPSysEmitterCtlr(const char* pcModifierName);

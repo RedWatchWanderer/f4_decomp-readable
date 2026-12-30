@@ -260,7 +260,6 @@ bool BGSTalkingActivator_Load(BGSTalkingActivator* form, TESFile* file)
 }   // namespace ns_BGSTalkingActivator_Load
 
 // @f4 0x140306040
-namespace ns_BGSTalkingActivator_InitItemImpl {
 // Engine helpers.  src: reasoned name
 extern "C" void TESObjectACTI_InitActivatorData(void* self);
 extern "C" void* TESForm_GetFormByNumericID(uint32_t formID);
@@ -314,7 +313,6 @@ void BGSTalkingActivator_InitItemImpl(TESForm* self)
 
     TESForm_SetInitialized(self, true);
 }
-}   // namespace ns_BGSTalkingActivator_InitItemImpl
 
 // @f4 0x140306340
 namespace ns_BGSTalkingActivator_SetTempRef {

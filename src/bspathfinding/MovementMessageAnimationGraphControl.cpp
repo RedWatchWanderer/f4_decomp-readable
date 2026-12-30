@@ -410,7 +410,6 @@ FreezeDirectionCreator* FreezeDirectionCreator::AutoRegisterPathing_scalar_delet
 }   // namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessageFreezeDirection
 
 // @f4 0x1424f6340
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessageFreezeDirection {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -440,7 +439,6 @@ IBSTCreator<MovementMessage>* BSTDerivedCreator_MovementMessageFreezeDirection_S
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessageFreezeDirection
 
 // @f4 0x1424f6390
 namespace ns_MovementMessageFreezeDirection_scalar_deleting_dtor {

@@ -24,6 +24,8 @@
 #include "shared/hkBitFieldStorage.h"
 #include "shared/hkBitFieldBase.h"
 #include "hkAabb16.h"
+#include "types/hknpShapeKeyMask.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x1415df270
 namespace ns_hkcdSimdTree_clear {
@@ -789,13 +791,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_clearAndDeallocate_hknpCompressedMeshShapeTreeDataRun_hkContainerHeapAllocator {
 // src: PC_PDB_2019 0x140060630 (twin 0x1415dfb60)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -803,22 +798,6 @@ struct Elem {
     uint32_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hknpCompressedMeshShapeTreeDataRun_hkContainerHeapAllocator
@@ -2367,7 +2346,6 @@ struct hknpCompressedMeshShapeTree;
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator {};
 
 class hkArrayUtil
 {
@@ -2375,14 +2353,6 @@ public:
     static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
 };
 
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class Element, class Allocator>
 class hkArray : public hkArrayBase<Element>
@@ -2944,19 +2914,7 @@ bool hknpCompressedMeshShapeInternals_BaseBinaryQuery_filterPrimitiveKeyInA(cons
 
 // @f4 0x1415e4f30
 namespace ns_hknpCompressedMeshShapeInternals_BaseBinaryQuery_filterPrimitiveKeyInB {
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject();
-};
 
-struct hknpShapeKeyMask : public hkBaseObject
-{
-    virtual void v1();
-    virtual void setShapeKeyEnabled();
-    virtual void commitChanges();
-    virtual bool isShapeKeyEnabled(uint32_t key) const;     // slot 4
-};
 
 namespace hknpCompressedMeshShapeInternals
 {
@@ -4468,12 +4426,6 @@ public:
     const hknpCompressedMeshShapeTree* m_tree;
 };
 
-struct hknpShapeKeyMask : hkBaseObject {
-    virtual void setShapeKeyEnabled(hkUint32 key, bool enabled) = 0;
-    virtual bool commitChanges() = 0;
-    virtual bool isShapeKeyEnabled(hkUint32 key) const = 0;
-    virtual int calcSize() const = 0;
-};
 
 namespace hknpCompressedMeshShapeInternals {
 struct KeyMask : hknpShapeKeyMask {
@@ -5304,7 +5256,6 @@ extern "C" const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 
 class hknpBody;
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -5818,7 +5769,6 @@ extern "C" const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 
 class hknpBody;
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:

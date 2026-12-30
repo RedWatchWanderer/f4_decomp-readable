@@ -258,11 +258,7 @@ void* hkMemoryRouter_getEasyAllocStartAddress(void* unused, void* p)
 }   // namespace ns_hkMemoryRouter_getEasyAllocStartAddress
 
 // @f4 0x1414aea50
-namespace ns_hkMemoryRouter_easyFree {
 
-struct hkMemoryRouter {
-    static void easyFree(hkMemoryAllocator& b, void* p);
-};
 
 // src: PC_PDB_2019 0x1414aea50
 void hkMemoryRouter::easyFree(hkMemoryAllocator& b, void* p) {
@@ -274,7 +270,6 @@ void hkMemoryRouter::easyFree(hkMemoryAllocator& b, void* p) {
     Fn f = (Fn)((void**)*(void**)(&b))[2];
     f(&b, q, (int)(n + 0x10));
 }
-}   // namespace ns_hkMemoryRouter_easyFree
 
 // @f4 0x1414aea80
 uint32_t* hkThreadLocalData_hkMemoryRouter_ctor(uint32_t* index)

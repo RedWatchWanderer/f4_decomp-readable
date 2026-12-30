@@ -8,6 +8,9 @@
 #include <stdlib.h>
 #include "shared/OwnedRef.h"
 #include "fields/BSPSysScaleModifier.h"
+#include "types/BSTableCurve.h"
+#include "types/NiParticleSystem.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141cfe280
 namespace ns_BSPSysScaleModifier_CopyMembers {
@@ -136,7 +139,6 @@ void BSPSysScaleModifier_RegisterStreamables(void)
 namespace ns_BSPSysScaleModifier_SaveBinary {
 // The effect modifier that owns the emitter this virtual slot forwards to.
 // src: RTTI (BSPSysScaleModifier, virtual function slot 30)
-class BSTableCurve;
 struct BSPSysScaleModifier {
     char pad00[0x30];  // +0x00
     BSTableCurve* emitter;     // +0x30
@@ -338,7 +340,6 @@ class BSScaleCurve;
 float BSTableCurve_GetSample(BSScaleCurve* curve, float time);  // samples the scale curve
 
 // src: RTTI (.?AVBSPSysScaleModifier@@); fields from this function
-class NiParticleSystem;
 class BSPSysScaleModifier {
 public:
     virtual ~BSPSysScaleModifier();
@@ -515,7 +516,6 @@ void* BSPSysScaleModifier_scalar_deleting_dtor(ScaleModifier* object, uint32_t f
 
 // @f4 0x141cfe820
 namespace ns_BSPSysScaleModifier_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSPSysScaleModifier_ms_RTTI;
 
 class BSPSysScaleModifier {

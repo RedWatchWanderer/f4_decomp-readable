@@ -4,6 +4,8 @@
 #include "shared/NiTArray.h"
 #include "shared/NiTPrimitiveArray.h"
 #include "shared/BSShader.h"
+#include "types/ImageSpaceTexture.h"
+#include "types/ImageSpaceEffectParam.h"
 
 // @f4 0x1428d4ea0
 namespace ns_ImageSpaceEffectMap_Setup {
@@ -30,13 +32,7 @@ protected:
 
 
 class ImageSpaceManager;
-class ImageSpaceTexture;
 
-class ImageSpaceEffectParam
-{
-public:
-    virtual ~ImageSpaceEffectParam();
-};
 
 class ImageSpaceShaderParam : public ImageSpaceEffectParam
 {

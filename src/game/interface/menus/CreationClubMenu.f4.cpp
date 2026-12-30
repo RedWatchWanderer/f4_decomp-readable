@@ -26,6 +26,9 @@
 #include "shared/FixedString.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/BSStaticStringT.h"
+#include "types/ControlMap.h"
+#include "types/BSSystemFileStorage.h"
+#include "types/FileFinder.h"
 
 // @f4 0x140b46840
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -189,10 +192,6 @@ public:
   BSVirtualKeyboardDevice* QVkeyboard();
 };
 
-class ControlMap {
-public:
-  void SetTextEntryMode(bool abEnable);
-};
 
 extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
@@ -452,10 +451,6 @@ public:
     virtual int Read(size_t size, unsigned char* destination) const;
 };
 
-class BSSystemFileStorage : public BSStorage {
-public:
-    bool IsGood() const;
-};
 
 extern void** AssignStringHandle(void** handle, const char* value);
 
@@ -721,11 +716,6 @@ public:
     void CloseRegisteredArchive(const BSFixedString& arName);
 };
 
-class FileFinder {
-public:
-    enum FILE_LOCATION { kNotFound };   // other values unknown
-    FILE_LOCATION Exist(const char* apPath, char* apFullPath, unsigned int auiFlags, unsigned int auiLocations);
-};
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // TESDataHandler pinstanceS
 extern FileFinder* FileFinder_pFinder;       // FileFinder instance (real name unknown)
@@ -1720,8 +1710,6 @@ public:
     uint16_t sMaxLen;
 };
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
-template <class T, class Allocator>
-class BSTArray;
 
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 

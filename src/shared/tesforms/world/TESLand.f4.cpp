@@ -33,6 +33,19 @@
 #include "shared/TESDataHandler.h"
 #include "shared/hknpConstraintIdDiscriminant.h"
 #include "shared/hknpBodyIdDiscriminant.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCamera.h"
+#include "types/COORD_DATA.h"
+#include "types/TESObjectCELL.h"
+#include "types/OBJ_LAND.h"
+#include "types/NiProperty.h"
+#include "types/BSTriShape.h"
+#include "types/NiNode.h"
+#include "types/TESLandTexture.h"
+#include "types/FORM.h"
+#include "types/FORM_GROUP.h"
+#include "types/CHAR_NORM.h"
+#include "types/hknpBSMaterial.h"
 
 // @f4 0x14039ef40
 namespace ns_TESObjectLAND_OutputToFile {
@@ -456,7 +469,6 @@ public:
 };
 
 class NiTimeController;
-class NiExtraDataContainer;
 class NiObjectNET : public NiObject {
 protected:
   NiObjectNET();   // 0x141b97f10
@@ -490,7 +502,6 @@ public:
   unsigned char m_ucAlphaTestRef;  // 0x2a
 };
 
-class NiCamera;
 class NiUpdateData {
 public:
   float fTime;
@@ -571,9 +582,6 @@ public:
   TESWorldSpace *pWorldSpace;   // 0xc8
 };
 
-struct COORD_DATA {
-  char cData[0x48];
-};
 
 class QueuedFile;
 class TESObjectLAND {
@@ -761,18 +769,12 @@ extern __declspec(thread) int etMemContextS;
 extern uint8_t TES_bLoadingMenuOpen;
 
 class TESObjectLAND;
-class TESObjectCELL;
-class QueuedFile;
 
 extern "C" TESFile* TESForm_GetFile(void*, int);
 bool TESObjectLAND_CreateLandscape(TESObjectLAND*);
 bool TESObjectLAND_LoadVerticesIntoArrays(TESObjectLAND*);
 void TESObjectLAND_Attach3D(TESObjectLAND*, bool);
 
-struct OBJ_LAND
-{
-    unsigned int iFlags;
-};
 
 struct LoadedLandData
 {
@@ -862,23 +864,6 @@ public:
 };
 
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* apRhs) {
-        T* pOld = pObject;
-        if (pOld != apRhs) {
-            pObject = apRhs;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
-
-    T* pObject;
-};
 
 class NiAVObject : public NiRefObject {
 public:
@@ -1003,8 +988,6 @@ public:
     BSGeometry* pOwner;
 };
 
-class NiProperty : public NiRefObject {
-};
 
 namespace BSGraphics {
     class TriShape;
@@ -1211,13 +1194,8 @@ namespace ns_TESObjectLAND_CreateLandscape {
 
 
 // Private stand-ins until include/ has the types.
-class BSTriShape;
-class NiNode;
-class TESLandTexture;
 class TESObjectCELL;
 class TESWorldSpace;
-struct FORM;
-struct FORM_GROUP;
 
 // src: PDB 1.10.155 (the enumerator this function uses, with its literal value)
 enum MEM_CONTEXT
@@ -1250,19 +1228,7 @@ private:
     MEM_CONTEXT iOldMemContext;
 };
 
-// src: PDB 1.10.155 (members at their offsets, the size, 0x4)
-struct OBJ_LAND
-{
-    unsigned int iFlags;
-};
 
-// src: PDB 1.10.155 (members at their offsets, the size, 0x3)
-struct CHAR_NORM
-{
-    char cX;
-    char cY;
-    char cZ;
-};
 
 
 
@@ -1569,12 +1535,7 @@ struct MemoryContextScope
 };
 
 
-// src: PC_PDB_2019 (BSTriShape, a NiAVObject; only its reference count is used here)
-class BSTriShape : public NiRefObject
-{
-};
 
-class TESLandTexture;
 
 // src: PC_PDB_2019 (NiObjectGarbage: objects released later instead of at once)
 class NiObjectGarbage
@@ -1698,11 +1659,6 @@ typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpCon
 
 
 
-// One of Bethesda's physics materials.  src: PC_PDB_2019 (type name); fields not needed here
-struct hknpBSMaterial {
-    virtual ~hknpBSMaterial();
-    unsigned char pad08[0x10];
-};
 // Bethesda's table of physics materials.  src: PC_PDB_2019 0x1403a9ee0 (type, field name and type)
 struct hknpBSMaterialProperties : public hkReferencedObject {
     // src: PC_PDB_2019 (bound name)

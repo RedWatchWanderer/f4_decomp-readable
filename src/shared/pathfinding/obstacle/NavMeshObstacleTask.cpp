@@ -13,6 +13,9 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "shared/RefCounted.h"
+#include "types/ObstacleTaskNavMeshOperation.h"
+#include "types/BSNavmeshObstacleData.h"
+#include "types/BSNavmesh.h"
 
 // @f4 0x140766510
 namespace ns_NavMeshObstacleTask_lambda_3763db3e_ctor {
@@ -222,7 +225,6 @@ void ObstacleTaskData_dtor(Object2* obj)
 
 // @f4 0x140766ca0
 namespace ns_ObstacleTaskData_SortOperations {
-class ObstacleTaskNavMeshOperation { char pad[0x20]; };
 
 
 template <class T, class F, class A>
@@ -484,8 +486,6 @@ bool NavMeshObstacleTask_lambda_fb4f5246_helper_func_cdecl(void* const& item)
 
 // @f4 0x1407675c0
 namespace ns_ArrayPartitionRecursive_ObstacleTaskNavMeshOperation {
-class BSNavmeshObstacleData;
-class BSNavmesh;
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class Policy> class BSTSmartPointer { T* pPtr; };
 enum OBSTACLE_TASK_TYPE : int;
@@ -610,12 +610,6 @@ public:
 class BSNavmeshObstacleData : public NiRefObject {
 };
 
-class BSNavmesh {
-public:
-	virtual ~BSNavmesh();
-
-	uint32_t uiRefCount;
-};
 
 // Pointer member volatile so assign keeps DecRef of a prior null (L0345-style counted assign).
 template <class T>
@@ -704,13 +698,6 @@ public:
 	uint32_t m_uiRefCount;
 };
 
-// Navmesh: vtable at 0, intrusive count at +8.  src: PC_PDB_2019 0x1424aca20
-class BSNavmesh {
-public:
-	virtual ~BSNavmesh();
-
-	uint32_t uiRefCount;
-};
 
 class BSNavmeshObstacleData : public NiRefObject {
 };
@@ -1015,13 +1002,6 @@ public:
 	uint32_t m_uiRefCount;
 };
 
-// Navmesh: vtable at 0, intrusive count at +8.  src: PC_PDB_2019 0x1424aca20
-class BSNavmesh {
-public:
-	virtual ~BSNavmesh();
-
-	uint32_t uiRefCount;
-};
 
 class BSNavmeshObstacleData : public NiRefObject {
 };
@@ -1136,18 +1116,6 @@ void ObstacleTaskNavMeshOperationArray::MoveItems(uint32_t destIndex, uint32_t s
 
 // @f4 0x140767d40
 namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_Remove {
-class BSNavmeshObstacleData {
-public:
-    virtual ~BSNavmeshObstacleData() throw();
-    virtual void DeleteThis() throw();
-    long refCount;
-    unsigned DecRefCount() {
-        unsigned newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-        return newRefCount;
-    }
-};
 
 class BSNavmesh {
 public:

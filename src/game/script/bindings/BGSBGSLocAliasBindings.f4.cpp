@@ -13,6 +13,7 @@
 #include "shared/ScriptParameter.h"
 #include "shared/ScriptTypeInfo.h"
 #include "shared/ScriptVirtualMachine.h"
+#include "types/BGSLocation.h"
 
 // @f4 0x1413a9700
 namespace ns_GameScript_mem_LocationAlias_ForceLocationTo {
@@ -24,7 +25,6 @@ public:
     const char* data;
 };
 
-class BGSLocation;
 
 class TESQuest {
 public:

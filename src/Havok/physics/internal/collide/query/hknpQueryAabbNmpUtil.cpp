@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "types/hknpQueryAabbNmpUtil.h"
 
 // @f4 0x1417c4590
 namespace ns_hknpQueryAabbNmpUtil_resetNmp {
@@ -54,19 +55,13 @@ bool hknpQueryAabbNmpUtil_checkNmpStillValid(const Bounds* inner, const Bounds* 
 }   // namespace ns_hknpQueryAabbNmpUtil_checkNmpStillValid
 
 // @f4 0x1417c4600
-namespace ns_hknpQueryAabbNmpUtil_checkOverlapWithNmp {
 // src: PC_PDB_2019 0x1417c4600
 
-struct hknpQueryAabbNmpUtil
-{
-	static unsigned int checkOverlapWithNmp(const hkAabb& queryAabb, const hkAabb& targetAabb, hkAabb* nmpInOut);
-};
 
 unsigned int hknpQueryAabbNmpUtil::checkOverlapWithNmp(const hkAabb& queryAabb, const hkAabb& targetAabb, hkAabb* nmpInOut)
 {
 	return queryAabb.overlapsUpdateSmallestNonExtraHitAabb(targetAabb, *nmpInOut);
 }
-}   // namespace ns_hknpQueryAabbNmpUtil_checkOverlapWithNmp
 
 // @f4 0x1417c4670
 extern __m128 g_vectorfConstants_33_m128_f32_0;

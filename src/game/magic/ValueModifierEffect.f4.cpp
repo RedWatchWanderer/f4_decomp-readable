@@ -18,6 +18,7 @@
 #include "ActorState.h"
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
+#include "types/BGSLoadFormBuffer.h"
 
 // @f4 0x140c8a960
 namespace ns_ValueModifierEffect_Instantiate {
@@ -380,7 +381,6 @@ public:
         BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(ahHandle, *this);
     }
 };
-class BGSLoadFormBuffer;
 
 
 class ActiveEffect;

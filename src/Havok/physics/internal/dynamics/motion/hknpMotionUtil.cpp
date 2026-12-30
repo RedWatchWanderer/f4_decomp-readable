@@ -13,6 +13,11 @@
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "shared/hknpMaterialIdDiscriminant.h"
 #include "havok_base.h"
+#include "types/hknpSolverIdDiscriminant.h"
+#include "types/hknpMotionIdBaseDiscriminant.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x141750d10
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
@@ -22,7 +27,6 @@ namespace ns_hknpMotionUtil_calcSweepExpansion {
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 
 struct hknpMotionIdDiscriminant;
-struct hknpSolverIdDiscriminant;
 struct hknpBodyQualityIdDiscriminant;
 struct hknpMotionPropertiesIdDiscriminant;
 
@@ -278,7 +282,6 @@ void hknpMotionUtil::calcSweptBodyAabb(hknpBody* body, const hknpMotion& motion,
 
 // @f4 0x141751480
 namespace ns_hknpMotionUtil_gatherSolverVelocities {
-struct hknpMotionIdBaseDiscriminant;
 
 class hknpMotion
 {
@@ -979,7 +982,6 @@ void hknpMotionUtil::updateBodyAfterMotionIntegration(hknpWorld* world, hknpBody
 namespace ns_hknpMotionUtil_updateAllBodies {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hknpBodyIdBaseDiscriminant;
 struct hknpSolverIdDiscriminant;
 struct hknpMotionPropertiesIdBaseDiscriminant;
 struct hknpWorld;
@@ -988,11 +990,9 @@ class hknpDeactivationThreadData;
 class hknpSolverStepInfo;
 class hknpDeactivationStepInfo;
 class hknpSpaceSplitterData;
-class hkThreadLocalBlockStreamAllocator;
 class hknpCsContactJacInjector;
 class hknpCommandGrid;
 class hknpIdxRange;
-class hkRefCountedProperties;
 template <typename T> class hknpGrid;
 
 
@@ -2344,7 +2344,6 @@ void hknpMotionUtil::_sweepBodyAndCalcAabb(hknpBody* body, const hknpShape* shap
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1417548c0
-namespace ns_hknpSpaceSplitter_getCellIdx {
 // src: PC_PDB_2019 0x1417548c0
 class hkVector4f;
 
@@ -2391,7 +2390,6 @@ int hknpSpaceSplitter::getCellIdx(hkVector4f const& pos) const
     }
     return res;
 }
-}   // namespace ns_hknpSpaceSplitter_getCellIdx
 
 // @f4 0x141754b10
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -2506,29 +2504,8 @@ typedef unsigned int hkUint32;
 typedef hkUint32 hkBool32;
 
 // src: Havok (class name)
-struct hkContainerHeapAllocator;
 
-// src: Havok (class name)
-template <class T, class Allocator = hkContainerHeapAllocator>
-class hkArray {
-public:
-    T& operator[](int i) { return m_data[i]; }
-    const T& operator[](int i) const { return m_data[i]; }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// src: Havok (class name)
-struct hknpBodyId {
-    hknpBodyId() {}
-    explicit hknpBodyId(hkUint32 serialAndIndex) : m_serialAndIndex(serialAndIndex) {}
-
-    hkUint32 value() const { return m_serialAndIndex; }
-
-    hkUint32 m_serialAndIndex;  // src: Havok
-};
 
 // src: Havok (class name)
 class hknpBody {

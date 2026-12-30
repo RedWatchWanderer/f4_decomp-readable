@@ -24,6 +24,11 @@
 #include "NiAVObject.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSConstructibleObject.h"
+#include "types/TESFullName.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/TESConditionItem.h"
 
 // @f4 0x140b10bd0
 namespace ns_CookingMenu_lambda_3917b636_operator_call {
@@ -380,8 +385,6 @@ namespace BSContainer {
     };
 }
 
-class BGSKeyword;
-class BGSConstructibleObject;
 
 // A pair of values.  src: PC_PDB_2019 (class name)
 template <class A, class B>
@@ -761,13 +764,7 @@ int NameCompare::CookingMenu_lambda_67c4a64c_operator_call(const Named* a, const
 
 // @f4 0x140b11ec0
 namespace ns_CookingMenu_lambda_67c4a64c_helper_func_cdecl {
-class TESForm;
 
-class TESFullName
-{
-public:
-	static const char* GetFullName(const TESForm* apForm);
-};
 
 struct CookingMenuEntry
 {
@@ -1140,7 +1137,6 @@ bool CookingMenu_lambda_3ee5db9e_helper_func_cdecl(EventSink* sink)
 namespace ns_AddUnique_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator {
 // src: PC_PDB_2019 0x140b12ca0
 
-class BGSKeyword;
 
 template <class T, class U>
 struct BSTTuple
@@ -1213,30 +1209,8 @@ namespace ns_ArrayPartitionRecursive_BGSConstructibleObject {
 // src: PC_PDB_2019 0x140b12d60
 
 
-class TESFullName {
-public:
-	static const char* GetFullName(const TESForm* apForm);
-};
 
 class TESFileArray;
-class BGSSoundDescriptorForm;
-class TESConditionItem;
-class BGSConstructibleObject {
-public:
-	void* unk00;
-	TESFileArray* SourceFiles_pArray;
-	void* unk10;
-	void* unk18;
-	void* unk20;
-	BGSSoundDescriptorForm* pPickupSound;
-	BGSSoundDescriptorForm* pPutdownSound;
-	void* unk38;
-	void* unk40;
-	void* unk48;
-	void* pRequiredItemA;
-	TESConditionItem* Conditions_pHead;
-	TESForm* pCreatedItem;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -1300,10 +1274,6 @@ namespace ns_ArrayPartitionRecursive_lambda_49c371bf {
 // src: PC_PDB_2019 0x140b12eb0
 
 
-class BGSKeyword {
-public:
-	const char* GetDisplayName() const;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

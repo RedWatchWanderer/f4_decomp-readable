@@ -14,6 +14,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/BSGFxShaderFXTarget.h"
+#include "types/IMenu.h"
 
 // @f4 0x14126b0e0
 namespace ns_DialogueMenu_lambda_3917b636_operator_call {
@@ -178,26 +179,6 @@ struct Unknown_Array : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// The base of every menu (only the fields of GameMenuBase this function reaches are typed).  src: PC_PDB_2019 IMenu
-class IMenu {
-public:
-    void* vtable;
-    void* SWFToCodeFunctionHandlerData;
-    void* BSInputEventUserVtable;
-    bool bInputEventHandlingEnabled;
-    Scaleform::GFx::Value MenuObj;
-    void* pUIMovie;
-    const char* CustomRendererName;
-    const char* MenuName;
-    uint32_t uiMenuFlags;
-    uint32_t AdvanceWithoutRenderCount;
-    bool bPassesTopMenuTest;
-    bool bMenuCanBeVisible;
-    bool bHasQuadsForCumstomRenderer;
-    bool bHasDoneFirstAdvanceMovie;
-    uint8_t ucDepthPriority;
-    uint32_t eInputContext;
-};
 
 // src: PC_PDB_2019 GameMenuBase
 class ButtonHintBar;

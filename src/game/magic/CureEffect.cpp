@@ -7,6 +7,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "MagicTarget.h"
 
 // @f4 0x140c58f60
 namespace ns_CureEffect_lambda_3917b636_operator_call {
@@ -167,7 +168,6 @@ CureEffect* CureEffect_InstantiateCureAddiction(void* caster, void* target, void
 }   // namespace ns_CureEffect_InstantiateCureAddiction
 
 // @f4 0x140c59400
-namespace ns_CureEffect_Start {
 // Starts a cure: dispels from the target by the value at +0x98 when the value at +0x9C is -1, otherwise by the value at +0x9C.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -175,13 +175,6 @@ namespace ns_CureEffect_Start {
 // Private stand-ins until include/ has the types.
 
 
-// src: RTTI (MagicTarget; a base of Actor at +0x110)
-class MagicTarget
-{
-public:
-    void Dispel(int32_t value);              // dispels by one kind of value
-    void Dispel(int32_t value, bool option);   // dispels by another
-};
 
 // src: RTTI (ActiveEffect; BSIntrusiveRefCounted at +8); the effect item and target fields are named in our own words
 class ActiveEffect
@@ -211,7 +204,6 @@ void CureEffect::Start()
     else
         target->Dispel(eArchetypeID, false);
 }
-}   // namespace ns_CureEffect_Start
 
 // @f4 0x140c59430
 namespace ns_CureEffect_lambda_062d597c_ctor {

@@ -38,6 +38,15 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "shared/HandleManager.h"
+#include "Actor.h"
+#include "types/IVisitProcedures.h"
+#include "types/BSActorPathingMessageQueue.h"
+#include "types/IPackageDataAIWorldLocationHandle.h"
+#include "types/CustomActorPackageData.h"
+#include "types/CompanionWarpUtil.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "AIProcess.h"
+#include "types/IPackageDataTypeCheck.h"
 
 // @f4 0x1406da3c0
 namespace ns_BGSProcedureFollow_lambda_3763db3e_ctor {
@@ -315,14 +324,8 @@ extern "C" void BGSProcedureFollow_InitActorLocation(void* self, void* keyPtr, v
 
 // @f4 0x1406da7c0
 namespace ns_BGSProcedureFollow_InitActorAnimPose {
-class Actor {
-public:
-    bool CanUseMount() const;
-    void FindHorsetoRideOnLoad();
-};
 
 class TESQuest;
-class IVisitProcedures;
 
 class BGSProcessParams {
 public:
@@ -1436,7 +1439,6 @@ struct PathingStreamSaveGame {
 extern void PathingStreamSaveGame_ctor(PathingStreamSaveGame *, BGSSaveFormBuffer *);
 extern void PathingStreamSaveGame_dtor(PathingStreamSaveGame *);
 
-class BSActorPathingMessageQueue;
 struct BGSProcedureFollowExecState {
   void *methods;
   ReferenceHandle followHandle;
@@ -1570,20 +1572,8 @@ public:
     virtual ~IPackageDataAIWorldLocationHandleBase();
 };
 
-// src: RTTI (IPackageDataAIWorldLocationHandle)
-class IPackageDataAIWorldLocationHandle : public IPackageDataAIWorldLocationHandleBase, public IPackageData
-{
-};
 
 
-// src: PC_PDB_2019 (CustomActorPackageData)
-class CustomActorPackageData
-{
-public:
-    void* m_vtable;                     // 00 (ActorPackageData)
-    BGSPackageDataList PackageData;     // 08
-    void* pProcedureExecState;          // 20
-};
 
 // src: RTTI (IAIWorldLocation)
 class IAIWorldLocation
@@ -1803,11 +1793,6 @@ public:
 
 extern bool bUseTargetNotFollowingPathBehaviorS_uValue_str;      // allows the target-not-following path
 
-// src: PC_PDB_2019 (CompanionWarpUtil)
-struct CompanionWarpUtil
-{
-    uint8_t pad00[0x0c];
-};
 
 // src: PC_PDB_2019 (BGSProcedureFollowExecState)
 class BGSProcedureFollowExecState : public IProcedureTreeExecState
@@ -1952,14 +1937,6 @@ public:
     unsigned char actorState[0x300];
     ActorProcess* currentProcess;
 };
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual unsigned char GetVersion();
-private:
-    unsigned char loadState[0x20];
-};
 class BGSLoadFormData
 {
 public:
@@ -2000,12 +1977,6 @@ public:
     virtual void LoadGame();
     virtual void InitLoadGame(BGSLoadFormBuffer*) const;
 };
-class CompanionWarpUtil
-{
-public:
-    void Initialize(unsigned int, float, unsigned int, bool);
-    unsigned char state[12];
-};
 template<unsigned int IndexBits, unsigned int AgeBits> class BSUntypedPointerHandle
 {
 public:
@@ -2019,7 +1990,6 @@ extern float fFollowingCompanionFailsAtDistanceRatio_uValue_str;
 
 
 class PathingRequest;
-class BSActorPathingMessageQueue;
 class BSPathingSolution;
 class BGSProcedureFollowExecState : public BGSTypedItem<BGSProcedureFollowExecState, IProcedureTreeExecState>
 {
@@ -2929,12 +2899,6 @@ public:
 	unsigned long long unk18;
 };
 
-class Actor : public ActorBaseObject, public BSHandleRefObject
-{
-public:
-	bool IsInCombatantFaction() const;
-	bool AreCombatTargetsInCombatantFaction() const;
-};
 
 template <class T> class NiPointer
 {
@@ -2956,11 +2920,6 @@ public:
 	static bool __declspec(noalias) GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arSmartPointer);
 };
 
-class AIProcess
-{
-public:
-	bool EnterCombat(Actor* apTarget, Actor* apCombatant, Actor* apOther);
-};
 
 struct CombatMember
 {
@@ -3788,15 +3747,8 @@ void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureFollowToParamTyp
 
 // @f4 0x1406e0af0
 namespace ns_BGSPackageDataTypeCheck_QInstanceS_BGSPackageDataRef {
-class IPackageDataAIWorldLocationHandle;
 class BGSPackageDataRef;
 
-// src: RTTI
-class IPackageDataTypeCheck
-{
-public:
-    virtual ~IPackageDataTypeCheck();
-};
 
 // src: RTTI
 template <class Interface, class Data>

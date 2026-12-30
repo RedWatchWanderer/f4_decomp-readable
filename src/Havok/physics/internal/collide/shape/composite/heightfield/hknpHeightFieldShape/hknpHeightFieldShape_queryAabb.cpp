@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hkAabb16.h"
+#include "types/hknpCollisionQueryDispatcherBase.h"
 
 typedef hkUint16 hknpShapeTag;
 typedef hkUint32 hknpShapeKey;
@@ -176,7 +177,6 @@ public:
     virtual bool isCollisionEnabled(int queryType, bool targetShapeIsB, const FilterInput& shapeInputA, const FilterInput& shapeInputB) const;
 };
 
-class hknpCollisionQueryDispatcherBase;
 struct hknpCollisionQueryContext
 {
     hknpCollisionQueryDispatcherBase* m_dispatcher;

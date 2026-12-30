@@ -7,6 +7,8 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include "NiPoint3.h"
+#include "types/BSShaderProperty.h"
+#include "types/NiCamera.h"
 
 // @f4 0x14038f8c0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -37,11 +39,6 @@ public:
     float fDensity;
 };
 
-class BSShaderProperty {
-public:
-    unsigned char shaderState[0x70];
-    void ClearRenderPasses();
-};
 
 class BSEffectShaderProperty : public BSShaderProperty {
 public:
@@ -54,11 +51,6 @@ public:
     BSShaderProperty *spProperties[2];
 };
 
-class NiCamera {
-public:
-    unsigned char objectState[0x70];
-    NiTransform m_kWorld;
-};
 
 class BGSShaderParticleGeometryData {
 public:

@@ -7,6 +7,7 @@
 #include "hkcdRay.h"
 #include "Setting.h"
 #include "shared/CFilter.h"
+#include "types/bhkICharOrientationController.h"
 
 // @f4 0x141e173f0
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -333,13 +334,6 @@ public:
 	unsigned int iFlags;
 };
 
-// src: PDB 1.10.155 (base, members)
-class bhkICharOrientationController
-{
-public:
-	virtual ~bhkICharOrientationController();
-	uint64_t unk08;
-};
 
 // Q14: share the X and Y masks when reading the paired support. This follows
 // hkVector4f::getComponent(int) in the shared hkPlanarPrelude.h.

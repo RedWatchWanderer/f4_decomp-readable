@@ -39,6 +39,26 @@
 #include "fields/CombatInventoryItem.h"
 #include "fields/CombatInventoryItemShield.h"
 #include "fields/CombatInventoryItemThrown.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSSaveGameBuffer.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/TESWaterForm.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSPreviewTransform.h"
+#include "types/BGSSoundTagComponent.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "BSFixedString.h"
+#include "types/TBO_InstanceData.h"
+#include "NiAVObject.h"
+#include "Actor.h"
+#include "types/FORM.h"
+#include "types/FORM_GROUP.h"
+#include "shared/BSStringT.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "NiPointer.h"
+#include "types/EffectItem.h"
+#include "shared/Form.h"
+#include "types/CombatObjectSaveLoadManager.h"
 
 // @f4 0x14104d810
 namespace ns_CombatInventoryItem_lambda_3917b636_operator_call {
@@ -124,24 +144,9 @@ namespace ns_CombatInventoryItemSlot_SaveGame {
 // Writes an item's used and required slot counts into the save buffer.
 // 0x14104d8f0  CombatInventoryItemSlot::SaveGame  // src: PDB 1.10.155
 
-struct BGSEquipSlot;  // src: PDB 1.10.155
 
-struct BGSSaveLoadBuffer
-{
-  char* pBuffer;
-};
 
-struct BGSSaveGameBuffer
-{
-  void* __vftable;
-  BGSSaveLoadBuffer Buffer;
-  unsigned int iBufferSize;
-  unsigned int iBufferPosition;
-};
 
-struct BGSSaveFormBuffer : BGSSaveGameBuffer
-{
-};
 
 struct CombatInventoryItemSlot
 {
@@ -182,9 +187,6 @@ void __fastcall CombatInventoryItemSlot::SaveGame(BGSSaveFormBuffer* apSaveGameB
 
 // @f4 0x14104d980
 namespace ns_CombatInventoryItemSlot_LoadGame {
-class BGSEquipSlot : public TESForm
-{
-};
 
 class BGSLoadFormBuffer;
 
@@ -590,25 +592,10 @@ namespace ns_CombatInventoryItem_GetDescription {
 
 // Private stand-ins until include/ has the types.
 class TESFile;
-class TESForm;
-class TESObjectREFR;
 class TESBoundObject;
-class TESWaterForm;
-class BGSSaveFormBuffer;
-class BGSLoadFormBuffer;
-class BGSPreviewTransform;
-class BGSSoundTagComponent;
-class BGSSoundDescriptorForm;
 class BGSVoiceType;
-class BSFixedString;
-class TBO_InstanceData;
-class NiAVObject;
-class Actor;
-struct FORM;
-struct FORM_GROUP;
 template <class Key, class Value> class BSTHashMap;
 template <class T> class NiPointer;
-template <class CharT> class BSStringT;
 
 namespace BGSMod
 {
@@ -621,85 +608,6 @@ namespace BGSMod
 
 // src: RTTI (TESForm); slots and members after CommonLibF4 TESForms.h.
 class TESFileArray;
-class TESForm : public BaseFormComponent
-{
-public:
-    virtual void InitializeData();                                                         // 07
-    virtual void ClearData();                                                              // 08
-    virtual bool Load(TESFile* file);                                                      // 09
-    virtual bool LoadPartial(TESFile* file);                                               // 0A
-    virtual bool LoadEdit(TESFile* file);                                                  // 0B
-    virtual TESForm* CreateDuplicateForm(bool createEditorID, BSTHashMap<TESForm*, TESForm*>* copyMap);   // 0C
-    virtual bool AddChange(uint32_t changeFlags);                                          // 0D
-    virtual void RemoveChange(uint32_t changeFlags);                                       // 0E
-    virtual bool FindInFileFast(TESFile* file);                                            // 0F
-    virtual bool CheckSaveGame(BGSSaveFormBuffer* buffer) const;                           // 10
-    virtual void SaveGame(BGSSaveFormBuffer* buffer);                                      // 11
-    virtual void LoadGame(BGSLoadFormBuffer* buffer);                                      // 12
-    virtual void InitLoadGame(BGSLoadFormBuffer* buffer);                                  // 13
-    virtual void FinishLoadGame(BGSLoadFormBuffer* buffer);                                // 14
-    virtual void Revert(BGSLoadFormBuffer* buffer);                                        // 15
-    virtual void InitItemImpl();                                                           // 16
-    virtual TESFile* GetRevertFile() const;                                                // 17
-    virtual TESFile* GetDescriptionOwnerFile() const;                                      // 18
-    virtual uint8_t GetSavedFormType() const;                                              // 19 (ENUM_FORM_ID)
-    virtual void GetFormDetailedString(char* buffer, uint32_t size) const;                 // 1A
-    virtual bool GetKnown() const;                                                         // 1B
-    virtual bool GetRandomAnim() const;                                                    // 1C
-    virtual bool GetPlayable(const TBO_InstanceData* data) const;                          // 1D
-    virtual bool IsHeadingMarker() const;                                                  // 1E
-    virtual bool IsHeadtrackMarker() const;                                                // 1F
-    virtual bool GetDangerous() const;                                                     // 20
-    virtual bool QHasCurrents() const;                                                     // 21
-    virtual bool GetObstacle() const;                                                      // 22
-    virtual bool QIsLODLandObject() const;                                                 // 23
-    virtual bool GetOnLocalMap() const;                                                    // 24
-    virtual bool GetMustUpdate() const;                                                    // 25
-    virtual void SetOnLocalMap(bool value);                                                // 26
-    virtual bool GetIgnoredBySandbox() const;                                              // 27
-    virtual void SetDelete(bool deleted);                                                  // 28
-    virtual void SetAltered(bool altered);                                                 // 29
-    virtual void SaveObjectBound();                                                        // 2A
-    virtual void LoadObjectBound(TESFile* file);                                           // 2B
-    virtual void SavePreviewTransform(uint32_t chunkID);                                   // 2C (CHUNK_ID)
-    virtual void LoadPreviewTransform(TESFile* file);                                      // 2D
-    virtual bool IsBoundObject() const;                                                    // 2E
-    virtual bool IsObject() const;                                                         // 2F
-    virtual bool IsMagicItem() const;                                                      // 30
-    virtual bool IsWater() const;                                                          // 31
-    virtual TESObjectREFR* IsReference();                                                  // 33
-    virtual const TESObjectREFR* IsReference() const;                                      // 32
-    virtual uint32_t GetRefCount() const;                                                  // 34
-    virtual const char* GetTextForParsedSubTag(const BSFixedString& subTag) const;         // 35
-    virtual void Copy(TESForm* copy);                                                      // 36
-    virtual bool BelongsInGroup(FORM* groupFORM, bool allowParentGroups, bool currentOnly);   // 37
-    virtual void CreateGroupData(FORM* outGroupFORM, FORM_GROUP* parentGroup);             // 38
-    virtual uint32_t GetFormEditorIDLength() const;                                        // 39
-    virtual const char* GetFormEditorID() const;                                           // 3A
-    virtual bool SetFormEditorID(const char* editorID);                                    // 3B
-    virtual bool IsParentForm();                                                           // 3C
-    virtual bool IsParentFormTree();                                                       // 3D
-    virtual bool IsFormTypeChild(uint8_t type);                                            // 3E
-    virtual bool LoopingActivate(TESObjectREFR* itemActivated, TESObjectREFR* actionRef);  // 3F
-    virtual bool Activate(TESObjectREFR* itemActivated, TESObjectREFR* actionRef, TESBoundObject* objectToGet,
-                          int32_t count);                                                  // 40
-    virtual void SetFormID(uint32_t id, bool updateFile);                                  // 41
-    virtual const char* GetObjectTypeName() const;                                         // 42
-    virtual bool QAvailableInGame() const;                                                 // 43
-    virtual BGSMod::Template::Items* GetObjectTemplate();                                  // 44
-    virtual BGSPreviewTransform* GetPreviewTransform();                                    // 45
-    virtual BGSSoundTagComponent* GetSoundTagComponent();                                  // 46
-    virtual uint32_t GetFilledSlots() const;                                               // 47
-    virtual uint32_t GetFilledSlotsImpl() const;                                           // 48
-    virtual float GetDesirability(TBO_InstanceData* instanceData, const TESForm* user) const;   // 49
-
-    TESFileArray* sourceFiles;          // 08 (TESFileContainer)
-    uint32_t formFlags;         // 10
-    uint32_t formID;            // 14
-    uint16_t inGameFormFlags;   // 18
-    uint8_t formType;           // 1A (ENUM_FORM_ID)
-    unsigned char unknown01B[0x5];
-};
 
 // src: RTTI (CombatInventoryItem; bases CombatFormObject, CombatObjectBase); the item form is named by its offset
 class CombatInventoryItem : public NiRefObject
@@ -1267,7 +1175,6 @@ struct ActorRef {
 class TESAmmo;
 class TESCombatStyle;
 class TESObjectWEAP;
-template <class T> class BGSObjectInstanceT;
 class CombatFormulas {
 public:
   static float CalcCombatWeaponDPS(TESForm *apActorForm, TESForm *apTargetForm,
@@ -1334,7 +1241,6 @@ public:
     unsigned char pad08[0x18];
 };
 
-class BGSEquipSlot;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -1946,7 +1852,6 @@ public:
     unsigned char pad08[0x18];
 };
 
-class BGSEquipSlot;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -3930,19 +3835,6 @@ float LocalCombatInventoryItemMagic::CombatInventoryItemMagic_CalculateScore_Mag
 
 // @f4 0x1410503a0
 namespace ns_CombatInventoryItemMagic_CalculateScore_float {
-// src: modding community (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (TESCombatStyle, reduced to the general-data score multipliers it reads)
 class TESCombatStyle : public TESForm
@@ -3981,7 +3873,6 @@ public:
 };
 
 // src: RTTI (CombatMagicItemData)
-class EffectItem;
 class CombatMagicEffectData;
 class CombatMagicItemData
 {
@@ -4425,9 +4316,7 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 };
 
-class BGSLoadFormBuffer;
 
-class EffectItem;
 
 // src: PDB 1.10.155 (base, GetEffectItemIndex)
 class MagicItem : public TESForm
@@ -4913,14 +4802,6 @@ int CombatInventoryItem_lambda_574c384f_operator_call(void* apArg1)
 
 // @f4 0x141050e60
 namespace ns_CombatInventoryItem_lambda_e60a71fa_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -6324,9 +6205,6 @@ public:
 };
 
 class CombatFormObject;
-class CombatObjectSaveLoadManager;
-class BGSSaveFormBuffer;
-class BGSLoadFormBuffer;
 
 // src: RTTI
 template <class T, class Manager, class SaveBuffer, class LoadBuffer>
@@ -6344,7 +6222,6 @@ public:
 };
 
 // src: RTTI
-class BGSEquipSlot;
 class CombatInventoryItem : public CombatFormObject
 {
 public:
@@ -6440,7 +6317,6 @@ namespace ns_CombatInventoryItemMelee_ctor_2 {
 extern long NiRefObject_ms_uiObjects;  // live NiRefObject count
 
 class NiRefObject;
-class TESObjectREFR;
 
 // Sets up the owner/caster reference pair at the start of a combat inventory item.
 void* BGSObjectInstance_ctor_TESForm(void* a_pair, TESObjectREFR* a_owner, NiRefObject* a_caster) throw();
@@ -6534,7 +6410,6 @@ namespace ns_CombatInventoryItemOneHandedBlock_ctor_2 {
 extern long NiRefObject_ms_uiObjects;  // live NiRefObject count
 
 class NiRefObject;
-class TESObjectREFR;
 
 // Sets up the owner/caster reference pair at the start of a combat inventory item.
 void* BGSObjectInstance_ctor_TESForm(void* a_pair, TESObjectREFR* a_owner, NiRefObject* a_caster) throw();
@@ -6699,7 +6574,6 @@ namespace ns_CombatInventoryItemShield_ctor_2 {
 extern long NiRefObject_ms_uiObjects;  // live NiRefObject count
 
 class NiRefObject;
-class TESObjectREFR;
 
 // Sets up the owner/caster reference pair at the start of a combat inventory item.
 void* BGSObjectInstance_ctor_TESForm(void* a_pair, TESObjectREFR* a_owner, NiRefObject* a_caster) throw();
@@ -6888,7 +6762,6 @@ namespace ns_CombatInventoryItemTorch_ctor_2 {
 extern long NiRefObject_ms_uiObjects;  // live NiRefObject count
 
 class NiRefObject;
-class TESObjectREFR;
 
 // Sets up the owner/caster reference pair at the start of a combat inventory item.
 void* BGSObjectInstance_ctor_TESForm(void* a_pair, TESObjectREFR* a_owner, NiRefObject* a_caster) throw();

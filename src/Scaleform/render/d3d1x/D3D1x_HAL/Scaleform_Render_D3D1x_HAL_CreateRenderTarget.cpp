@@ -2,20 +2,8 @@
 // src: PC_PDB_2019 0x14214a190
 
 #include "f4_common.h"
+#include "types/D3D11_TEXTURE2D_DESC.h"
 
-struct D3D11_TEXTURE2D_DESC {
-    uint32_t Width;
-    uint32_t Height;
-    uint32_t MipLevels;
-    uint32_t ArraySize;
-    uint32_t Format;
-    uint32_t SampleDescCount;
-    uint32_t SampleDescQuality;
-    uint32_t Usage;
-    uint32_t BindFlags;
-    uint32_t CPUAccessFlags;
-    uint32_t MiscFlags;
-};
 
 struct IUnknown_D3D {
     virtual int32_t QueryInterface(const void* riid, void** ppvObject) = 0;

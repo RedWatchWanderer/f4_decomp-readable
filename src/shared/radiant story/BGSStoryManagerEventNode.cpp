@@ -9,7 +9,6 @@
 #include "BSTSingletonImplicit.h"
 
 // @f4 0x1407f1890
-namespace ns_BGSStoryManagerEventNode_InitializeData {
 // Sets a story manager event node's data to its defaults: the node's own defaults, then no event.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -38,7 +37,6 @@ void BGSStoryManagerEventNode::InitializeData()
     BGSStoryManagerNodeBase::InitializeData();
     event = 0;
 }
-}   // namespace ns_BGSStoryManagerEventNode_InitializeData
 
 // @f4 0x1407f18c0
 namespace ns_BGSStoryManagerEventNode_ClearData {

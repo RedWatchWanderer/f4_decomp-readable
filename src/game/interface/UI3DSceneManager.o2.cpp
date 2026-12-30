@@ -12,6 +12,7 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "types/ImageSpaceModifierInstance.h"
 
 // @f4 0x1412b5fd0
 namespace ns_UI3DSceneManager_ctor {
@@ -91,9 +92,6 @@ UI3DSceneManager::UI3DSceneManager()
 // @f4 0x1412b7bf0
 namespace ns_BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_Add {
 
-// src: RTTI (class key)
-class ImageSpaceModifierInstance : public NiRefObject {
-};
 
 
 // BSTArray<NiPointer<ImageSpaceModifierInstance>, BSTArrayHeapAllocator>

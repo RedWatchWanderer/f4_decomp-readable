@@ -11,6 +11,8 @@
 #include "NiExtraData.h"
 #include "BSFixedString.h"
 #include "NiObjectNET.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiAlphaProperty.h"
 
 // @f4 0x141bac250
 namespace ns_NiCamera_IsEqual {
@@ -30,11 +32,9 @@ namespace ns_NiCamera_LookAtWorldPoint {
 
 class NiRTTI;
 class NiNode;
-class NiCloningProcess;
 class NiStream;
 class NiObjectGroup;
 class NiControllerManager;
-class NiAlphaProperty;
 class NiCullingProcess;
 class NiTimeController;
 class PerformOpFunc;

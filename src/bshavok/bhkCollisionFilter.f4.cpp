@@ -6,7 +6,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141d88d10
-namespace ns_bhkCollisionFilter_ctor {
 // Private types: not yet in the shared headers.
 class BSFixedString {
 public:
@@ -87,4 +86,3 @@ bhkCollisionFilter::bhkCollisionFilter()
         BipPartNameA[i] = BSFixedString(pBipPartNameAS[i]);
     InitFlags();
 }
-}   // namespace ns_bhkCollisionFilter_ctor

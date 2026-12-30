@@ -10,6 +10,7 @@
 #include "shared/SortList.h"
 #include "shared/BSISoundOutputModel.h"
 #include "shared/BSISoundCategory.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x141af0270
 namespace ns_BSMultisound_QMasterID {
@@ -40,7 +41,6 @@ namespace ns_BSMultisound_GetForwardingList {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 (layout)
 class BSScrapArrayAllocator {

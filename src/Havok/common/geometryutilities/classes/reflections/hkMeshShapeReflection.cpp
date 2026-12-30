@@ -8,6 +8,8 @@
 #include <new>
 #include <math.h>
 #include <string.h>
+#include "types/hkMeshVertexBuffer.h"
+#include "types/hkMeshMaterial.h"
 
 // @f4 0x141ac18e0
 namespace ns_cleanupLoadedObjecthkMeshSection {
@@ -78,8 +80,6 @@ struct hkMeshBoneIndexMapping {
     int m_capacityAndFlags;
 };
 
-class hkMeshVertexBuffer;
-class hkMeshMaterial;
 struct hkMeshSectionCinfo {
     hkMeshVertexBuffer* m_vertexBuffer;
     hkMeshMaterial* m_material;

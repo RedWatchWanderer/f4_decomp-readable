@@ -1037,7 +1037,6 @@ void BSWaterShader::GeometrySetupConstantTextureProj(BSGraphics::ConstantGroup* 
 }   // namespace ns_BSWaterShader_GeometrySetupConstantTextureProj
 
 // @f4 0x14288eac0
-namespace ns_BSWaterShader_GeometrySetupConstantWorld {
 namespace DirectX
 {
     struct XMVECTORF32
@@ -1159,7 +1158,6 @@ void BSWaterShader::GeometrySetupConstantWorld(BSGraphics::ConstantGroup* apPerG
     pDest[1] = mT.r[1];
     pDest[2] = mT.r[2];
 }
-}   // namespace ns_BSWaterShader_GeometrySetupConstantWorld
 
 // @f4 0x14288eb90
 namespace ns_BSWaterShader_GetTechniqueCount {

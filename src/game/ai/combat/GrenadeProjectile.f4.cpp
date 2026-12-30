@@ -23,11 +23,21 @@
 #include "NiAVObject.h"
 #include "shared/HandleManager.h"
 #include "BSTEventSource.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/DECAL_CREATION_DATA.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpMotionIdBaseDiscriminant.h"
+#include "types/hknpBodyQualityIdBaseDiscriminant.h"
+#include "types/hknpMotionPropertiesLibrary.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/BGSDecalGroup.h"
+#include "types/ActorCause.h"
+#include "types/TESObjectCELL.h"
+#include "types/BGSProjectileData.h"
 
 // @f4 0x140fb8760
 namespace ns_GrenadeProjectile_ctor {
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 struct Event;
 }
@@ -53,7 +63,6 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
 extern void* MemoryManager_Allocate(MemoryManager* self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
 
-struct DECAL_CREATION_DATA;
 struct BGSDecalGroup {
     bool bPermanentGroup;
     bool bManualSaveLoad;
@@ -86,8 +95,6 @@ GrenadeProjectile::GrenadeProjectile() : bCollisionGroupReset(false) {
 // @f4 0x140fb8d80
 #pragma push_macro("VSLOT")
 namespace ns_GrenadeProjectile_InitHavok {
-struct hknpBodyIdBaseDiscriminant;
-struct hknpMotionIdBaseDiscriminant;
 
 
 
@@ -107,7 +114,6 @@ struct hknpMotionPropertiesId
 };
 
 
-struct hknpBodyQualityIdBaseDiscriminant;
 
 
 enum COL_LAYER
@@ -118,16 +124,6 @@ enum COL_LAYER
 struct bhkIAddToWorld;
 
 
-class hknpMotionPropertiesLibrary
-{
-public:
-    hknpMotionPropertiesId addEntry(const hknpMotionProperties& motionProperties);
-
-    __forceinline const hknpMotionProperties& getEntry(hknpMotionPropertiesId id) const { return m_entries[id.m_value]; }
-
-    hkUint8 m_pad00[0x28];
-    hknpMotionProperties* m_entries;         // 28
-};
 
 
 
@@ -276,11 +272,6 @@ public:
 };
 
 
-class bhkNPCollisionObject
-{
-public:
-    hknpBodyId GetBodyId() const;
-};
 
 namespace bhkUtilFunctions
 {
@@ -359,7 +350,6 @@ public:
     hkUint8 pad0f8[0x270 - 0xf8];
 };
 
-class BGSDecalGroup;
 class GrenadeProjectile : public Projectile
 {
 public:
@@ -413,7 +403,6 @@ class TESObjectCELL;
 class NiNode;
 class bhkNPCollisionObject;
 class NiLight;
-class ActorCause;
 
 class NiRefObject
 {
@@ -526,7 +515,6 @@ class BSTArray : public Allocator, public BSTArrayBase
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 
@@ -655,7 +643,6 @@ public:
 };
 
 class hknpBSWorld;
-class BGSDecalGroup;
 
 class bhkWorld
 {
@@ -841,7 +828,6 @@ void GrenadeProjectile::AddInitialVelocity()
 // @f4 0x140fb9db0
 namespace ns_GrenadeProjectile_Track {
 class MagicItem;
-class TESObjectCELL;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -1186,10 +1172,6 @@ public:
     bhkWorld* GetHavokWorld();
 };
 
-struct BGSProjectileData
-{
-    unsigned int iFlags;
-};
 
 class BGSProjectile
 {
@@ -1500,11 +1482,6 @@ public:
 };
 
 
-class bhkNPCollisionObject
-{
-public:
-    hknpBodyId GetBodyId() const;
-};
 
 namespace bhkUtilFunctions
 {

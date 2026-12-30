@@ -5,6 +5,14 @@
 #include "havok_base.h"
 #include <intrin.h>
 #include "shared/hkStringMapOperations.h"
+#include "types/hkClassNameRegistry.h"
+#include "types/hkSeekableStreamReader.h"
+#include "types/hkClass.h"
+#include "types/hkStreamReader.h"
+#include "types/hkDataWorld.h"
+#include "types/hkResource.h"
+#include "types/hkPackfileSectionHeader.h"
+#include "types/hkPackfileHeader.h"
 
 // @f4 0x141500810
 namespace ns_hkSerializeUtil_load_hkStreamReader {
@@ -17,7 +25,6 @@ private:
     T *m_data;
 };
 class hkResource;
-class hkClassNameRegistry;
 class hkTypeInfoRegistry;
 class hkStreamReader : public hkReferencedObject {
 public:
@@ -264,7 +271,6 @@ namespace ns_hkSerializeUtil_detectFormat_hkStreamReader_FormatDetails {
 
 class hkBinaryTagfileReader;
 class hkContentPredicate;
-class hkSeekableStreamReader;
 extern "C" void hkString_memSet(void* dst, int c, int n);
 namespace hkBinaryTagfile { struct Header; }
 namespace hkXmlTagfile { struct Header; }
@@ -658,10 +664,6 @@ void hkSerializeUtil::detectFormat(hkStreamReader* reader, hkSerializeUtil::Form
 
 // @f4 0x141501fb0
 namespace ns_checkTagfileWorld {
-class hkClass {
-public:
-    int getDescribedVersion() const;
-};
 
 struct hkDataClass {
     virtual ~hkDataClass();
@@ -683,14 +685,6 @@ struct hkDataWorld {
     virtual void findAllClasses(hkArrayBase<const hkDataClass*>& classesOut) const;
 };
 
-struct hkClassNameRegistry {
-    virtual ~hkClassNameRegistry();
-    virtual void getName() const;
-    virtual void registerClass() const;
-    virtual void registerList() const;
-    virtual void getClasses() const;
-    virtual const hkClass* getClassByName(const char* name) const;
-};
 
 struct hkVersionPatchManager {
     hkUint64 m_meta[5];
@@ -748,7 +742,6 @@ int checkVersionedClasses(
 namespace ns_loadBinaryTagfileIntoWorld {
 class hkStreamReader;
 class hkDataWorld;
-class hkClassNameRegistry : public hkReferencedObject {};
 
 struct hkDataObjectImpl {
     virtual ~hkDataObjectImpl() {}
@@ -837,9 +830,6 @@ hkResult loadBinaryTagfile(hkStreamReader* sr, hkDataWorld& world, hkSerializeEr
 
 // @f4 0x141502390
 namespace ns_loadXmlTagfileIntoWorld {
-class hkStreamReader;
-class hkDataWorld;
-class hkClassNameRegistry : public hkReferencedObject {};
 
 struct hkDataObjectImpl {
     virtual ~hkDataObjectImpl() {}
@@ -927,38 +917,12 @@ hkResult loadXmlTagfile(hkStreamReader* sr, hkDataWorld& world, hkSerializeError
 
 // @f4 0x141502580
 namespace ns_loadPackfile {
-class hkResource;
-class hkClassNameRegistry;
 class hkTypeInfoRegistry;
-class hkStreamReader : public hkReferencedObject {
-public:
-    virtual hkBool isOk() const;
-    virtual int read(void*, int);
-};
 class hkIstream : public hkReferencedObject {
 public:
     hkIstream(const void*, int);
     virtual ~hkIstream();
     hkRefPtr<hkStreamReader> m_streamReader;
-};
-class hkPackfileSectionHeader {
-public:
-    char m_sectionTag[19], m_nullByte;
-    int m_absoluteDataStart, m_localFixupsOffset, m_globalFixupsOffset;
-    int m_virtualFixupsOffset, m_exportsOffset, m_importsOffset, m_endOffset;
-    int m_pad[4];
-};
-class hkPackfileHeader {
-public:
-    int m_magic[2], m_userTag, m_fileVersion;
-    unsigned char m_layoutRules[4];
-    int m_numSections;
-    int m_contentsSectionIndex, m_contentsSectionOffset;
-    int m_contentsClassNameSectionIndex, m_contentsClassNameSectionOffset;
-    char m_contentsVersion[16];
-    int m_flags;
-    unsigned short m_maxpredicate, m_predicateArraySizePlusPadding;
-    hkPackfileSectionHeader* getSectionHeader(void*, int) const;
 };
 namespace hkSerializeUtil {
 struct FormatDetails {
@@ -1077,11 +1041,6 @@ public:
       m_map.insert(other.m_map.getKey(it), other.m_map.getValue(it));
   }
 };
-class hkClassNameRegistry : public hkReferencedObject {
-public:
-  virtual const char *getName() const;
-  virtual const hkClass *getClassByName(const char *) const;
-};
 class hkResource : public hkReferencedObject {
 public:
   virtual const char *getName() const;
@@ -1133,7 +1092,6 @@ hkObjectResource *toObjectWithRegistry(const hkDataObject &,
                                        const hkClassNameRegistry *,
                                        const hkTypeInfoRegistry *, unsigned);
 }
-class hkStreamReader;
 namespace hkSerializeUtil {
 struct FormatDetails;
 struct ErrorDetails;

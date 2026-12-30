@@ -87,7 +87,6 @@ void hknpMotion::setFromMassProperties(const hkMassProperties& mp, const hkTrans
 
 // @f4 0x14174f400
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_hknpMotion_buildEffMassMatrixAt {
 // Bind the reciprocal helper's SIMD constant to the original data symbol.
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #undef hkSse_floatTwo
@@ -137,5 +136,4 @@ void hknpMotion::buildEffMassMatrixAt(const hkVector4f& position, hkMatrix3f& ef
 
     effectiveMass._invertSymmetric();
 }
-}   // namespace ns_hknpMotion_buildEffMassMatrixAt
 #pragma pop_macro("hkSse_floatTwo")

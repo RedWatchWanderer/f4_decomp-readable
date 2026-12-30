@@ -37,6 +37,18 @@
 #include "BSTArray_inst.h"
 #include "shared/RefBase.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/TESObjectCELL.h"
+#include "types/TESConditionItem.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSPickupPutdownSounds.h"
+#include "types/TESDescription.h"
+#include "NiPoint3A.h"
+#include "OBJ_REFR.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x1401edcb0
 namespace ns_hkMath_quadAsin_Workshop {
@@ -1003,8 +1015,6 @@ bool DispatchToCurrentObserver(void *object) {
 #pragma push_macro("REFERENCE_VIRTUAL_SLOT")
 #pragma push_macro("REFERENCE_VIRTUAL_TEN")
 namespace ns_Workshop_WorkshopCanCreateRef {
-class BGSKeyword;
-class TBO_InstanceData;
 
 enum FormType : uint8_t { kActorReference = 0x41, kFormList = 0x5e };
 
@@ -1026,7 +1036,6 @@ class TESBoundObject : public TESForm {};
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 
@@ -1037,7 +1046,6 @@ public:
 };
 
 
-class TESObjectCELL;
 struct OBJ_REFR {
     __m128 angles;
     __m128 position;
@@ -1080,25 +1088,12 @@ class BGSListForm : public TESForm {
 public:
     int GetItemIndex(const TESForm*) const;
 };
-class TESConditionItem;
 class TESCondition {
 public:
     bool IsTrue(TESObjectREFR* actionRef, TESObjectREFR* targetRef) const;
 
 private:
     TESConditionItem* head;
-};
-class BGSSoundDescriptorForm;
-class BGSPickupPutdownSounds {
-protected:
-    virtual ~BGSPickupPutdownSounds();
-    BGSSoundDescriptorForm* pickupSound;
-    BGSSoundDescriptorForm* putdownSound;
-};
-class TESDescription {
-protected:
-    virtual ~TESDescription();
-    unsigned char descriptionData[0x10];
 };
 class BGSConstructibleObject : public TESForm, public BGSPickupPutdownSounds, public TESDescription {
 public:
@@ -1500,30 +1495,11 @@ public:
         return formType == T::FORM_ID ? static_cast<const T*>(this) : 0;
     }
 };
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T* begin() const { return size ? static_cast<const T*>(data) : 0; }
-    const T* end() const { return size ? static_cast<const T*>(data) + size : 0; }
-};
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
-class TESObjectCELL;
 class TESBoundObject;
-struct NiPoint3A { __m128 value; };
-struct OBJ_REFR {
-    NiPoint3A angle;
-    NiPoint3A location;
-    TESBoundObject* objectReference;
-};
-struct LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList {
-public:
-    bool HasAlias() const;
-};
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy> class BSTSmartPointer {
 public:
@@ -1596,7 +1572,6 @@ struct RefCountBase {
     long Decrement() { return _InterlockedDecrement(&refCount); }
 };
 
-class ExtraDataList;
 class TESObjectREFR {
 public:
     virtual void Slot000(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent(); virtual void Slot005(); virtual void Slot006(); virtual void InitializeData(); virtual void ClearData(); virtual void Load();
@@ -2480,7 +2455,6 @@ void Workshop_GetWorkshopContainer(TESObjectREFR* self, SmartPtr& out)
 
 // @f4 0x140212850
 namespace ns_Workshop_lambda_9f4fa36a_operator_call {
-class BGSKeyword;
 
 namespace BSContainer
 {
@@ -2535,21 +2509,7 @@ public:
 };
 
 // src: PC_PDB_2019 (class layouts)
-class BGSSoundDescriptorForm;
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-public:
-    BGSSoundDescriptorForm* pPickupSound;
-    BGSSoundDescriptorForm* pPutdownSound;
-};
 
-class TESDescription : public BaseFormComponent
-{
-public:
-    unsigned int uiFileOffset;
-    unsigned int uiChunkOffset;
-    unsigned int uiDescriptionID;
-};
 
 struct BGSConstructibleObjectData
 {
@@ -2557,7 +2517,6 @@ struct BGSConstructibleObjectData
     unsigned short usWorkshopPriority;
 };
 
-class TESConditionItem;
 class BGSConstructibleObject : public TESForm, public BGSPickupPutdownSounds, public TESDescription
 {
 public:

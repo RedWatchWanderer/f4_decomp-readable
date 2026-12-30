@@ -1,5 +1,6 @@
 // Functions of game/misc/MiscStatsSL in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x140d558e0
 namespace ns_MiscStatManager_LoadGame {
@@ -12,11 +13,6 @@ public:
     const char* pData;
 };
 
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-public:
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiEndianSize);
-};
 
 // BGSLoadGameBuffer::LoadStringA(BSFixedStringCS&).  src: PC_PDB_2019 0x140d06d40
 void BGSLoadGameBuffer_LoadStringA_BSFixedString(BGSLoadGameBuffer* apLoadGameBuffer, BSFixedString& arFixedString);

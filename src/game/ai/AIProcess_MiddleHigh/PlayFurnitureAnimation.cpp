@@ -8,9 +8,11 @@
 #include "BSTSingletonImplicit.h"
 #include <xmmintrin.h>
 #include "shared/SubgraphIdentifier.h"
+#include "types/BGSAction.h"
+#include "types/BGSAnimationSequencer.h"
+#include "types/BGSKeyword.h"
+#include "types/MiddleHighProcessData.h"
 
-class BGSAction;
-class BGSAnimationSequencer;
 struct ActionQueue;
 class ActionInput {
 public:
@@ -71,16 +73,11 @@ public:
         : BGSActionData(priority, source, action, target, data) {}
 };
 
-class BGSKeyword;
 class BSFurnitureMarker {
 public:
     NiPoint3 offset;
     BGSKeyword* actorMustHaveKeyword;
     float heading;
-};
-struct MiddleHighProcessData {
-    char processData[0x478];
-    unsigned iCurrentFurnitureMarkerId;
 };
 class TESIdleForm {
 public:

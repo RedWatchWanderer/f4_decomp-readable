@@ -18,6 +18,37 @@
 #include "hknpCollisionTypes.h"
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEventProperty.h"
+#include "types/NiNode.h"
+#include "types/BSGeometry.h"
+#include "types/hknpPhysicsSystem.h"
+#include "types/hkLocalFrame.h"
+#include "types/hkbnpPhysicsInterface.h"
+#include "hkAabb16.h"
+#include "types/hknpConstraint.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "shared/hknpSimulation.h"
+#include "types/hknpSpaceSplitter.h"
+#include "shared/hknpBroadPhase.h"
+#include "types/hknpCollisionCacheManager.h"
+#include "types/hknpCollisionDispatcher.h"
+#include "types/hknpCollisionQueryDispatcherBase.h"
+#include "types/hknpContactConstraintSolver.h"
+#include "types/hknpConstraintAtomSolver.h"
+#include "types/hknpDeactivationManager.h"
+#include "types/hkPrimaryCommandDispatcher.h"
+#include "types/hkSecondaryCommandDispatcher.h"
+#include "types/hknpMaterialLibrary.h"
+#include "types/hknpMotionPropertiesLibrary.h"
+#include "types/hknpShapeTagCodec.h"
+#include "types/hknpNullShapeTagCodec.h"
+#include "types/hknpEventDispatcher.h"
+#include "types/hknpInternalCommandProcessor.h"
+#include "types/hknpPostCollideTask.h"
+#include "types/hknpPostSolveTask.h"
+#include "types/hknpSimulationContext.h"
+#include "types/hknpActionManager.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141d83830
 namespace ns_bhkPhysicsSystem_CreateObject {
@@ -72,8 +103,6 @@ bhkPhysicsSystem* bhkPhysicsSystem_CreateObject() {
 namespace ns_bhkPhysicsSystem_CreateClone {
 class NiObject;
 class NiCloningProcess;
-class NiNode;
-class BSGeometry;
 
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiData, unsigned int auiSeed);
@@ -226,8 +255,6 @@ public:
 
 class hknpPhysicsSystemData : public hkReferencedObject {
 };
-class hknpPhysicsSystem : public hkReferencedObject {
-};
 
 // src: PC_PDB_2019 (class and member names)
 class bhkPhysicsSystem : public NiObject {
@@ -316,7 +343,6 @@ struct hknpMotionPropertiesId
       : hkHandle<hkUint16, 0xffff, hknpMotionPropertiesIdDiscriminant>(id) {}
 };
 
-class hkLocalFrame : public hkReferencedObject {};
 class hknpShape : public hkReferencedObject {};
 class hkpConstraintData;
 
@@ -670,8 +696,6 @@ bool bhkPhysicsSystem::RemoveSubSystemFromWorld(const hkLocalArray<hknpBodyId>& 
 namespace ns_bhkRagdollSystem_CreateClone {
 class NiObject;
 class NiCloningProcess;
-class NiNode;
-class BSGeometry;
 
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiData, unsigned int auiSeed);
@@ -824,8 +848,6 @@ public:
 
 class hknpPhysicsSystemData : public hkReferencedObject {
 };
-class hknpPhysicsSystem : public hkReferencedObject {
-};
 
 // src: PC_PDB_2019 (class and member names)
 class bhkPhysicsSystem : public NiObject {
@@ -865,7 +887,6 @@ NiObject* bhkRagdollSystem::CreateClone(NiCloningProcess& arCloning)
 
 // @f4 0x141d85d20
 namespace ns_bhkRagdollSystem_CreateRagdollInterface {
-class hkbnpPhysicsInterface;
 
 // Private views of the classes involved (layouts per the development-build symbols).
 class hknpWorld;
@@ -895,41 +916,11 @@ public:
 
 class bhkWorld;
 class hknpMotionManager;
-class hknpBody;
-class hkAabb16;
 class hkStringPtr;
-class hknpBodyId;
 class hknpBodyManager;
-class hknpMotion;
-class hknpConstraint;
-class hknpModifierManager;
-class hkBlockStreamAllocator;
-class hknpSimulation;
-class hknpSpaceSplitter;
-class hknpBroadPhase;
-class hknpCollisionCacheManager;
-class hknpCollisionDispatcher;
-class hknpCollisionQueryDispatcherBase;
-class hknpContactConstraintSolver;
-class hknpConstraintAtomSolver;
 class hknpSolverVelocity;
 class hknpSolverSumVelocity;
-class hknpDeactivationManager;
-class hkPrimaryCommandDispatcher;
-class hkSecondaryCommandDispatcher;
-class hkReferencedObject;
-class hknpMaterialLibrary;
-class hknpMotionPropertiesLibrary;
 class hknpBodyQualityLibrary;
-class hknpShapeTagCodec;
-class hknpNullShapeTagCodec;
-class hknpEventDispatcher;
-class hknpInternalCommandProcessor;
-class hknpPostCollideTask;
-class hknpPostSolveTask;
-class hknpSimulationContext;
-class hknpActionManager;
-class _RTL_CRITICAL_SECTION_DEBUG;
 class hknpWorld
 {
 public:
@@ -1290,9 +1281,6 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 
 
@@ -1433,9 +1421,6 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 
 

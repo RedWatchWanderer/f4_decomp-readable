@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include "shared/DispatchObject.h"
 #include "shared/BSFastNavmeshTriHandle.h"
+#include "types/BSNavmesh.h"
 
 // @f4 0x14251a590
 namespace ns_BSNavmeshSearch_ctor {
@@ -260,7 +261,6 @@ namespace ns_BSTBTreePolicy_IterateNode_AStarNode {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class BSNavmesh;
 class ScrapHeap;
 
 // A triangle of a navmesh.  src: PC_PDB_2019 (BSFastNavmeshTriHandle layout)

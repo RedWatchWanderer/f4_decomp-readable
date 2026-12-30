@@ -5,6 +5,7 @@
 #include <type_traits>
 #include "shared/hkbVariableBindingSet.h"
 #include "shared/hkbEvent.h"
+#include "types/hkbCustomIdSelector.h"
 
 namespace BSStringPool
 {
@@ -16,7 +17,6 @@ bool operator!=(const BSFixedString& string, const char* text);
 
 class hkbEventPayload;
 class hkbStateListener;
-class hkbCustomIdSelector;
 class hkbGenerator;
 
 // src: StateInfo and generator layouts in the behavior graph and PC_PDB_2019

@@ -16,6 +16,7 @@
 #include "Actor.h"
 #include "MagicTarget.h"
 #include "BSSoundHandle.h"
+#include "types/ActiveEffectReferenceEffectController.h"
 
 // @f4 0x140c79800
 namespace ns_PeakValueModifierEffect_ctor {
@@ -964,15 +965,6 @@ public:
 
 class ActiveEffect;
 
-// src: modding-community type names and reasoned names for the sound and hit-effect state.
-class ActiveEffectReferenceEffectController {
-public:
-    virtual ~ActiveEffectReferenceEffectController();
-
-    ActiveEffect* activeEffect;
-    NiNode* attachRoot;
-    ReferenceEffect* hitEffect;
-};
 
 
 // src: PC_PDB_2019 0x140c4eb80 for QEffectSetting, modding-community layout.

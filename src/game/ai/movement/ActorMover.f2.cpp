@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "BSPathingLocation.h"
 #include <intrin.h>
+#include "Actor.h"
+#include "types/ActorMover.h"
 
 // @f4 0x140f1f0d0
 namespace ns_ActorMover_SetGoalAndAngle_NiPoint3 {
@@ -9,12 +11,6 @@ struct Object2;
 struct Object3;
 struct Object4;
 
-class Actor;
-struct ActorMover
-{
-    void* pad0[1];
-    Actor* pActor;
-};
 
 struct Object2
 {

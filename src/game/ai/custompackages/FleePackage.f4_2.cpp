@@ -7,6 +7,8 @@
 #include "TESObjectREFR.h"
 #include "MemoryManager.h"
 #include "BSTArray_inst.h"
+#include "types/TESPackage.h"
+#include "types/PackageTarget.h"
 
 // @f4 0x140f53e90
 namespace ns_FleePackage_dtor {
@@ -51,13 +53,6 @@ public:
     unsigned int uiHandle;
 };
 
-class TESPackage
-{
-public:
-    virtual ~TESPackage();
-
-    char unk08[0xC8 - 0x08];
-};
 
 class FleePackage : public TESPackage
 {
@@ -94,10 +89,6 @@ extern void* MemoryManager_Allocate(MemoryManager* self, unsigned __int64 aSize,
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self) throw();
 extern void BSTArrayBase_ctor(BSTArrayBase* self) throw();
 
-class PackageTarget {
-public:
-    int GetTargValue() const throw();
-};
 
 struct BSPathingAvoidNodeArray {
     static void* operator new(size_t) {

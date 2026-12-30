@@ -24,6 +24,10 @@
 #include "shared/BSAutoLockWriteLockPolicy.h"
 #include "BSTArray_inst.h"
 #include "shared/HashEntry.h"
+#include "types/BSPathingSolution.h"
+#include "shared/IPathBuilder.h"
+#include "types/BSActorPathingMessageQueue.h"
+#include "types/PathingTaskData.h"
 
 // @f4 0x1424a4370
 namespace ns_BSPathManagerUtils_QIsTaskletThread {
@@ -663,9 +667,6 @@ extern uint32_t ActivePathingTaskDatas;
 
 // One path request and the state of its search.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 class BSPathingRequest;
-class BSPathingSolution;
-class IPathBuilder;
-class BSActorPathingMessageQueue;
 class PathingTaskData {
 public:
     PathingTaskData();
@@ -725,9 +726,6 @@ struct BSTSmartPointer {
 
 // One path request and the state of its search.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 class BSPathingRequest;
-class BSPathingSolution;
-class IPathBuilder;
-class BSActorPathingMessageQueue;
 class PathingTaskData {
 public:
     PathingTaskData();
@@ -3075,10 +3073,6 @@ extern "C" void PathManagerServer_dtor(PathManagerServer* self)
 // @f4 0x1424a9e80
 namespace ns_BSTSmartPointer_operator_assign_PathingTaskData_BSTSmartPointerIntrusiveRefCount_BSPathManager {
 
-// src: PDB 1.10.155
-struct PathingTaskData : BSIntrusiveRefCounted
-{
-};
 
 // src: PDB 1.10.155 (BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRefCount>)
 struct BSTSmartPointerPathingTaskData

@@ -5,20 +5,14 @@
 #include <new>
 #include <string.h>
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include "types/hkClass.h"
+#include "types/hkLocalFrame.h"
 
 // @f4 0x1418a7320
 namespace ns_hkbRagdollUtils_setAnimationSkeletonClone {
 static __forceinline void *hkAllocateThread(size_t);
 
-class hkMemoryAllocator
-{
-  public:
-    virtual ~hkMemoryAllocator();
-    virtual void *blockAlloc(int) = 0;
-    virtual void blockFree(void *, int) = 0;
-    virtual void *bufAlloc(int &) = 0;
-    virtual void bufFree(void *, int) = 0;
-};
 struct hkContainerHeapAllocator
 {
     struct Allocator;
@@ -97,15 +91,6 @@ struct hkArrayUtil
     }
 };
 
-class hkBaseObject
-{
-  public:
-    __forceinline virtual ~hkBaseObject()
-    {
-    }
-    virtual void __first_virtual_table_function__();
-};
-class hkClass;
 
 class __declspec(novtable) hkReferencedObject : public hkBaseObject
 {
@@ -379,23 +364,6 @@ template <class T, class Allocator = hkContainerHeapAllocator> class hkArray : p
 };
 
 extern DWORD hkMemoryRouter_s_memoryRouter;
-class hkLifoAllocator : public hkMemoryAllocator
-{
-  public:
-    virtual void *blockAlloc(int);
-    virtual void blockFree(void *, int);
-    virtual void *bufAlloc(int &);
-    virtual void bufFree(void *, int);
-    void *m_impl;
-    int m_slabSize;
-    void *m_cur;
-    void *m_end;
-    void *m_firstNonLifoEnd;
-    void *m_cachedEmptySlab;
-    hkMemoryAllocator *m_slabAllocator;
-    hkMemoryAllocator *m_largeAllocator;
-    hkMemoryAllocator *m_internalAllocator;
-};
 class hkMemoryRouter
 {
   public:
@@ -481,9 +449,6 @@ class hkaBone
         }
         return *this;
     }
-};
-class hkLocalFrame : public hkReferencedObject
-{
 };
 class hkaSkeleton : public hkReferencedObject
 {

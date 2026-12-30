@@ -3,6 +3,8 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "f4_common.h"
+#include "shared/CombatBlackboardKey.h"
+#include "NiPointer.h"
 
 class CombatCoverEdge {
 public:
@@ -28,7 +30,6 @@ public:
   }
   bool TestFlag(unsigned bit) const { return ((Flags >> bit) & 1) != 0; }
 };
-template <class T> class CombatBlackboardKey;
 class CombatBlackboard {
 public:
   template <class T>
@@ -53,7 +54,6 @@ struct ActionInput {
     Data(float value = 0.0f) : fData(value) {}
   };
 };
-template <class T> class NiPointer;
 template <> class NiPointer<CombatCoverLocation> {
 public:
   CombatCoverLocation *m_pObject;

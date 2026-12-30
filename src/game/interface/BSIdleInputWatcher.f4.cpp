@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include "BSTEventSink.h"
+#include "types/MenuOpenCloseEvent.h"
 
 // @f4 0x1409e5f40
 namespace ns_BSIdleInputWatcher_ctor {
@@ -25,7 +26,6 @@ public:
     BSInputEventReceiver() : uiCurrInputTimeCount(0xffffffff) {}
     virtual ~BSInputEventReceiver();
 };
-class MenuOpenCloseEvent;
 class IdleInputEvent;
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 extern void BSTArrayBase_ctor(BSTArrayBase*);

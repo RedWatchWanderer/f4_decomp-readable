@@ -3,10 +3,10 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hknpThreadSafetyCheck.h"
 #include "hknpCollisionTypes.h"
+#include "types/hkSecondaryCommandDispatcher.h"
 
 // @f4 0x1417733c0
 namespace ns_hknpEventDispatcher_ctor {
-class hkSecondaryCommandDispatcher : public hkReferencedObject {};
 class WorldReadAccess {hknpThreadSafetyCheck* check;public:WorldReadAccess(hknpThreadSafetyCheck& value) : check(&value) {check->acquireReadAccess();}~WorldReadAccess() {check->releaseReadAccess();}};
 struct hknpBodyManager {unsigned char prefix[16];hkArray<hknpBody> m_bodies;};
 class hknpWorld

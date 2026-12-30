@@ -20,6 +20,13 @@
 #include "fields/CstringArrayImplementation.h"
 #include "fields/hkDataClassDict.h"
 #include "fields/hkDataObjectDict.h"
+#include "types/hkDataObjectImpl.h"
+#include "types/hkDataObjectDict.h"
+#include "types/hkDataArrayImpl.h"
+#include "types/hkDataClassImpl.h"
+#include "types/hkDataObject_Value.h"
+#include "types/hkDataRefCounted.h"
+#include "types/hkDataWorld.h"
 
 // @f4 0x1417ca660
 namespace ns_hkDataWorldDict_ctor_hkMemoryAllocator {
@@ -6029,13 +6036,6 @@ struct InternedString
 };
 }
 
-class hkDataObjectImpl
-{
-public:
-    virtual ~hkDataObjectImpl() {}
-    int32_t m_memSizeAndFlags;
-    int32_t m_refCount;
-};
 
 class hkDataClassDict
 {
@@ -9561,7 +9561,6 @@ namespace ns_hkDataObjectDict_assign_float_int {
 #endif
 
 struct _hkDataObject_MemberHandle;
-class hkDataObjectImpl;
 class hkDataWorldDict;
 class hkDataArrayImpl;
 
@@ -9580,10 +9579,6 @@ public:
     mutable int m_count;   // 0xc
 };
 
-class hkDataObjectImpl : public hkDataRefCounted
-{
-public:
-};
 
 // Havok 2014 SDK hkDataObjectImpl.h hkDataArrayImpl virtual order: getType, clear, reserve, setSize (slot 4, +0x20)
 class hkDataArrayImpl : public hkDataRefCounted
@@ -14366,10 +14361,6 @@ int ArrayOfTuplesImplementation_View_getSize(const View* view)
 namespace ns_hkDataWorldDict_ObjectTracker_getTrackedStructArrays {
 // src: Havok 2013.2.0 SDK, Common/Serialize/Data/Dict/hkDataObjectDict.cpp
 
-class hkDataObjectDict;
-class hkDataObjectImpl;
-class hkDataArrayImpl;
-class hkDataClassImpl;
 class hkDataClassDict;
 class hkDataWorldDict;
 
@@ -14478,7 +14469,6 @@ struct _hkDataObject_MemberHandle;
 typedef const _hkDataObject_MemberHandle* hkDataObject_MemberHandle;
 typedef hkTypeManager::Type* hkDataObject_Type;
 
-class hkDataObject_Value;
 
 class hkDataObject
 {
@@ -14488,32 +14478,9 @@ public:
     typedef hkDataObject_MemberHandle MemberHandle;
 };
 
-// hkDataObjectImpl.h
-class hkDataRefCounted
-{
-public:
-    virtual ~hkDataRefCounted();
-    void addReference() const { ++m_count; }
 
-    mutable hkUint16 m_memSize;
-    mutable hkInt16 m_externalCount;
-    mutable hkInt32 m_count;
-};
 
-class hkDataClassImpl : public hkDataRefCounted
-{
-public:
-};
 
-class hkDataObjectImpl : public hkDataRefCounted
-{
-public:
-    typedef hkDataObject_MemberHandle MemberHandle;
-};
-
-class hkDataWorld : public hkReferencedObject
-{
-};
 
 class hkDataWorldDict : public hkDataWorld
 {
@@ -14569,16 +14536,6 @@ inline void Union::clear(hkDataObject::Type typeIn, hkBool32 destroyStructs)
     Union_clearArray(typeIn, this, 1, destroyStructs);
 }
 
-class hkDataArrayImpl : public hkDataRefCounted
-{
-public:
-    typedef hkDataObject_Type Type;
-
-    virtual Type getType() const = 0;
-    virtual void clear() = 0;
-    virtual void reserve(int n) = 0;
-    virtual void setSize(int size) = 0;
-};
 
 class hkDataClassDict : public hkDataClassImpl
 {

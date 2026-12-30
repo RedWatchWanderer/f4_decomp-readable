@@ -17,6 +17,8 @@
 #include "NiPointer.h"
 #include "shared/CombatTarget.h"
 #include "shared/CombatMember.h"
+#include "types/BGSWorldLocation.h"
+#include "types/BSPathingLOSGridMap.h"
 
 // @f4 0x14102d2e0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -81,21 +83,6 @@ public:
 extern class CombatThreatMap* BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 
 
-// src: PDB 1.10.155 (the constructors, members at their offsets, the size, 0x18)
-class BGSWorldLocation
-{
-public:
-    BGSWorldLocation(const BSPathingLocation& arPathingLocation);
-    BGSWorldLocation(const NiPoint3& arPoint, TESForm* apSpace);
-    BGSWorldLocation();
-
-    float GetModifiedDistanceSquared(const BGSWorldLocation& arOther, const NiPoint3& arMult) const;
-
-    static BGSWorldLocation INVALID;
-
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 // src: PDB 1.10.155 (the constructor, member)
 template <class T>
@@ -204,7 +191,6 @@ public:
 class CombatGroupDetectionListener;
 class CombatCluster;
 class CombatBlackboard;
-class BSPathingLOSGridMap;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 

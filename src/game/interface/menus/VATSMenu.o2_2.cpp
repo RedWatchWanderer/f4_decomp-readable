@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "Actor.h"
 #include "AIProcess.h"
+#include "types/bhkNPCollisionObject.h"
 
 // @f4 0x140bd4620
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -16,10 +17,6 @@ namespace ns_VATSMenuPrivate_GetTargetPosition {
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class bhkNPCollisionObject {
-public:
-  bool GetAabb(hkAabb &arAabbOut) const;
-};
 
 // GetPoseBound takes the process as its only argument and returns the bound object.
 extern bhkNPCollisionObject *AIProcess_GetPoseBound(const AIProcess *self);

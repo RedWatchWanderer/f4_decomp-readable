@@ -6,13 +6,14 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "types/NiParallelogram.h"
+#include "types/NiSqrDistance.h"
 
 // @f4 0x141c00e50
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_NiSqrDistance_Compute_NiSegment_NiParallelogram {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -29,26 +30,7 @@ public:
     NiPoint3 m_kDirection;
 };
 
-// src: Gamebryo 2.6 source (CoreLibs/NiCollision/NiParallelogram.h)
-class NiParallelogram
-{
-public:
-    NiPoint3 m_kOrigin;
-    NiPoint3 m_kEdge0;
-    NiPoint3 m_kEdge1;
-};
 
-// src: PC_PDB_2019 (NiSqrDistance)
-class NiSqrDistance
-{
-public:
-    static float Compute(const NiPoint3& kPoint, const NiParallelogram& kPgm,
-        float& fPgmParam0, float& fPgmParam1);
-    static float Compute(const NiSegment& kSeg0, const NiSegment& kSeg1,
-        float& fSeg0Param, float& fSeg1Param);
-    static float Compute(const NiSegment& kSeg, const NiParallelogram& kPgm,
-        float& fSegParam, float& fPgmParam0, float& fPgmParam1);
-};
 
 // src: Gamebryo 2.6 source (CoreLibs/NiMain/Win32/NiMath.inl)
 float NiAbs(float fValue)
@@ -789,7 +771,6 @@ float NiSqrDistance::Compute(const NiSegment& kSeg,
 
     return fMin;
 }
-}   // namespace ns_NiSqrDistance_Compute_NiSegment_NiParallelogram
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

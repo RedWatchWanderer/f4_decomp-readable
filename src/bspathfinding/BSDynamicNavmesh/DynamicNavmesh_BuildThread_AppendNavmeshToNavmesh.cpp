@@ -20,6 +20,9 @@
 #include "shared/TESChildCell.h"
 #include "shared/BSEventFlag.h"
 #include "shared/NavMeshInfo.h"
+#include "types/BSNavmeshVertex.h"
+#include "types/TESObjectCELL.h"
+#include "types/BSThread.h"
 
 extern const float BSNavmeshTriangle_fMinHeightS;
 extern const float real_3f7f069e;
@@ -27,10 +30,6 @@ extern const float real_41200000;
 
 extern const float real_3f800000;
 
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
-};
 
 class BSNavmeshTriangle
 {
@@ -230,7 +229,6 @@ public:
     BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> Triangles;
 };
 
-class TESObjectCELL;
 
 
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh
@@ -256,11 +254,6 @@ public:
     static float CalculateTriangleNormalAndArea(const NiPoint3& a, const NiPoint3& b, const NiPoint3& c, NiPoint3& normal);
 };
 
-class BSThread
-{
-public:
-    unsigned char gap_0x0000[0x50];
-};
 
 
 

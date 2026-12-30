@@ -8,6 +8,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
+#include "shared/IAIWorldLocation.h"
 
 // @f4 0x140716ca0
 namespace ns_BGSProcessContext_lambda_3763db3e_ctor {
@@ -231,7 +232,6 @@ void Visitor::BGSVisitProceduresInitActorLocation_Visit(Target* target, Ctx** ct
 // @f4 0x140716ee0
 namespace ns_BGSVisitProceduresInitActorLocation_SetInitialLocation {
 class BGSVisitProceduresInitActorLocation;
-class IAIWorldLocation;
 struct Owner;
 void * ScatterTableFindValue(Owner *, unsigned __int64 const &);
 class BGSVisitProceduresInitActorLocation {

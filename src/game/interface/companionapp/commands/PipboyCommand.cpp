@@ -8,6 +8,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "types/PipboyCommandResult.h"
 
 // @f4 0x1409f9470
 namespace ns_PipboyCommand_lambda_3917b636_operator_call {
@@ -80,7 +81,6 @@ Object* PipboyCommand_ctor(Object* apThis, unsigned int auiArg1)
 namespace ns_PipboyCommand_dtor {
 extern "C" void* PipboyCommand_vftable;
 
-class PipboyCommandResult;
 struct PipboyCommand {
     void* vtable;
     uint64_t unk08;

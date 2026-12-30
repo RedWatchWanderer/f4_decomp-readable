@@ -33,6 +33,12 @@
 #include "shared/Point3.h"
 #include "shared/BSPathingSolution.h"
 #include "NiPoint3A.h"
+#include "types/BSVirtualPathingNode.h"
+#include "types/BSPathingGoal.h"
+#include "types/BSPathingStreamWrite.h"
+#include "types/BSPathingNode.h"
+#include "types/BSPathingFaceTarget.h"
+#include "types/IMovementSelectIdle.h"
 
 // @f4 0x142503e40
 namespace ns_CheckGoalReachedFunctor_IsEndReached {
@@ -194,7 +200,6 @@ public:
     unsigned int unknown07c;
 };
 
-class BSVirtualPathingNode;
 
 // src: PDB 1.10.155 (the class, its members, the size, the methods used)
 class BSPathingSolution
@@ -221,17 +226,6 @@ public:
     unsigned short unknown0ae;
 };
 
-// src: PDB 1.10.155 (the class, its members, the size)
-class BSPathingGoal
-{
-public:
-    NiPoint3 TargetPoint;
-    float fTargetAngleTolerance;
-    BSPathingLocation Location;
-    float fZDelta;
-    float fGoalRadius;
-    float fNormalizedSpeedAtGoal;
-};
 
 // src: PDB 1.10.155 (the class, its members, the size)
 class BSPathingRequest
@@ -300,7 +294,6 @@ public:
     unsigned int unknown13c;
 };
 
-class BSPathingStreamWrite;
 
 // src: PDB 1.10.155 (the class, its base, virtual slots 0 to 5, the methods used)
 struct IMovementState
@@ -487,12 +480,6 @@ bool MovementAgentPathFollowerStandard_CalculateMaximumSpeedToFollowPath(FollowQ
 namespace ns_MovementAgentPathFollowerStandard_IterateOverNextNodes {
 // One node of a pathing solution (size 0x48).  // src: PDB 1.10.155
 class MovementMessage;
-struct BSPathingNode
-{
-    BSPathingLocation Location;     // +0x00
-    MovementMessage* spActionAtNode;           // +0x30
-    NiPoint3 Tangent;               // +0x38
-};
 
 // The node block of a pathing solution: BSTArray<BSPathingNode, BSTAlignedHeapArrayAllocator<16>>.  // src: PDB 1.10.155
 struct PathingNodeArray
@@ -799,7 +786,6 @@ public:
 };
 class PathIdleData;
 extern void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(PathIdleData *) throw();
-class IMovementControllerRegisterInterface;
 class MovementAgentPathFollowerStandard : public MovementAgent,
                                           public IMovementPlannerAgent,
                                           public IMovementPathManagerAgent,
@@ -981,7 +967,6 @@ namespace ns_MovementAgentPathFollowerStandard_EndIdleIsValid {
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class BSPathingFaceTarget;
 class IMovementControllerRegisterInterface {
 public:
     virtual ~IMovementControllerRegisterInterface();
@@ -1001,12 +986,6 @@ struct FaceTargetQuery : IMovementInterface {
     virtual bool IsFaceTargetDone() const;
 };
 
-struct BSPathingGoal {
-    NiPoint3 TargetPoint;
-    float fTargetAngleTolerance;
-    BSPathingLocation Location;
-    float fZDelta, fGoalRadius, fNormalizedSpeedAtGoal;
-};
 class BSPathingRequest {
 public:
     unsigned char requestBase[0x10], Start[0x38];
@@ -1316,7 +1295,6 @@ uint32_t MovementAgentPathFollowerStandard_StartRotateDuringPathState(MovementAg
 
 // @f4 0x1425098c0
 namespace ns_MovementAgentPathFollowerStandard_PickPathStartIdle {
-class IMovementSelectIdle;
 struct IMovementState {
   virtual ~IMovementState();
   virtual unsigned DoGetNumericID() const;

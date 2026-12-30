@@ -2,10 +2,11 @@
 #include "NiObject.h"
 #include "MemoryManager.h"
 #include "NiAVObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiBlendTransformInterpolator.h"
 
 // src: PC_PDB_2019 0x141c1c0e0 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, enumerators)
-class NiCloningProcess;
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -58,7 +59,6 @@ protected:
     uint8_t unknown010[0x38];
 };
 
-class NiBlendTransformInterpolator;
 
 // src: PDB 1.10.155 (base, members, the constructor, CreateClone, CopyMembers and their parameters)
 class NiMultiTargetTransformController : public NiInterpController

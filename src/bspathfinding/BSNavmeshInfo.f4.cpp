@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include <new>
 #include <intrin.h>
+#include "types/BSNavmeshBounds.h"
 
 // @f4 0x14250e890
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -282,11 +283,6 @@ protected:
     static void UpdateInitState(char* storage, unsigned int* state);
 };
 
-class BSNavmeshBounds
-{
-public:
-    uint64_t data[6];
-};
 
 class BSCompressedNavmeshBounds
 {

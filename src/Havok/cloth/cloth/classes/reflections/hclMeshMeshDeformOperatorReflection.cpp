@@ -31,7 +31,6 @@ void cleanupLoadedObjecthclMeshMeshDeformOperator(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthclMeshMeshDeformOperator
 
 // @f4 0x141dfc7b0
-namespace ns_hclMeshMeshDeformOperator_ctor_hkFinishLoadedObjectFlag {
 // The default constructor of hclMeshMeshDeformOperator: the hclOperator part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (5).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -67,7 +66,6 @@ hclMeshMeshDeformOperator::hclMeshMeshDeformOperator()
 {
     type = 5;
 }
-}   // namespace ns_hclMeshMeshDeformOperator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141dfc7f0
 namespace ns_hkArray_dtor_hclMeshMeshDeformOperator {

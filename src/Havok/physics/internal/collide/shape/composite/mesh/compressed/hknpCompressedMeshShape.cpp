@@ -57002,7 +57002,6 @@ LocalHashSlot* hkArrayBase_hkcdStaticMeshTreeBase_Connectivity_SectionHeader_res
 
 // @f4 0x1415db270
 namespace ns_hkArrayBase_hkGeometry_Triangle_reserve {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}

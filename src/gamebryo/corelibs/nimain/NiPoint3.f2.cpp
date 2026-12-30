@@ -5,22 +5,13 @@
 #include <stdio.h>
 #include <wchar.h>
 #include <xmmintrin.h>
+#include "NiPoint3.h"
 
 // @f4 0x141b8f6d0
-namespace ns_NiPoint3_IsOk {
 extern float real_7f7fffff;
 extern "C" __declspec(dllimport) int __cdecl _isnan(double);
 extern "C" __declspec(dllimport) int __cdecl _finite(double);
 
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-
-    bool IsOk() const;
-};
 
 // src: PC_PDB_2019 0x141b8f6d0
 bool NiPoint3::IsOk() const
@@ -31,7 +22,6 @@ bool NiPoint3::IsOk() const
         return true;
     return false;
 }
-}   // namespace ns_NiPoint3_IsOk
 
 // @f4 0x141b8f780
 namespace ns_NiPoint3_GetZAngleFromVector {
@@ -39,14 +29,6 @@ namespace ns_NiPoint3_GetZAngleFromVector {
 
 extern float DEG_360_NiPoint3;
 
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-
-    float GetUnclampedZAngleFromVector(void) const;
-};
 
 float NiPoint3_GetZAngleFromVector(NiPoint3* object)
 {
@@ -61,12 +43,6 @@ float NiPoint3_GetZAngleFromVector(NiPoint3* object)
 }   // namespace ns_NiPoint3_GetZAngleFromVector
 
 // @f4 0x141b8f7d0
-namespace ns_NiPoint3_GetUnclampedZAngleFromVector {
-class NiPoint3;
-class NiPoint3 {
-public:
-    float GetUnclampedZAngleFromVector() const;
-};
 
 extern float DEG_1_NiPoint3;
 extern float DEG_90_NiPoint3;
@@ -97,7 +73,6 @@ float NiPoint3::GetUnclampedZAngleFromVector() const
     }
     return v2;
 }
-}   // namespace ns_NiPoint3_GetUnclampedZAngleFromVector
 
 // @f4 0x141b8fa80
 extern void* NiMalloc_uint64(size_t bytes);

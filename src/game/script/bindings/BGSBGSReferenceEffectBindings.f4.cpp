@@ -5,6 +5,8 @@
 #include "BSFixedString.h"
 #include "Setting.h"
 #include "TESObjectREFR.h"
+#include "types/TESEffectShader.h"
+#include "types/BGSReferenceEffect.h"
 
 // @f4 0x1413b4b70
 namespace ns_GameScript_mem_VisualEffect_Stop {
@@ -124,7 +126,6 @@ void ProcessLists_FinishModelEffect(VisualEffectManager* manager, TESObjectREFR*
 void ProcessLists_FinishShaderEffect(VisualEffectManager* manager, TESObjectREFR* target, void* shader);
 
 class BGSArtObject;
-class TESEffectShader;
 struct BGSReferenceEffect {
     uint8_t unk00[0x20];
     BGSArtObject* artObject;
@@ -399,7 +400,6 @@ struct BSAutoMemContext {
 };
 
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
-class BGSReferenceEffect;
 
 namespace BSScript {
 

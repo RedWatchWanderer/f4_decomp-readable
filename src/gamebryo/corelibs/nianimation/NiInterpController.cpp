@@ -7,6 +7,7 @@
 #include "NiObject.h"
 #include "NiObjectNET.h"
 #include "NiPointer.h"
+#include "types/NiExtraDataContainer.h"
 
 // @f4 0x141c1b5f0
 void NiTimeController_CopyMembers();
@@ -207,7 +208,6 @@ inline bool NiIsKindOf(const NiRTTI* pkRTTI, const NiObject* pkObject)
 
 
 // src: PC_PDB_2019 (class and member names)
-class NiExtraDataContainer;
 class NiObjectNET : public NiObject {
 public:
     NiTimeController* GetControllers() const { return m_spControllers; }

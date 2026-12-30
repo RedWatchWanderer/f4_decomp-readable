@@ -60,7 +60,6 @@ hclObjectSpaceSkinOperator::hclObjectSpaceSkinOperator()
 }   // namespace ns_hclObjectSpaceSkinOperator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141dfea00
-namespace ns_hclObjectSpaceSkinPNOperator_ctor_hkFinishLoadedObjectFlag {
 // The default constructor of hclObjectSpaceSkinPNOperator: the hclOperator part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (23).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -96,19 +95,11 @@ hclObjectSpaceSkinPNOperator::hclObjectSpaceSkinPNOperator()
 {
     type = 23;
 }
-}   // namespace ns_hclObjectSpaceSkinPNOperator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141dfea50
 namespace ns_hclObjectSpaceSkinOperator_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 struct hkReferencedObject
 {

@@ -19,6 +19,11 @@
 #include "shared/NiBinaryStream.h"
 #include "shared/BGSLocalizedString.h"
 #include "NiPointer.h"
+#include "types/BGSHeadPart.h"
+#include "types/BGSListForm.h"
+#include "types/TESConditionItem.h"
+#include "shared/TESCondition.h"
+#include "types/BSFixedStringCS.h"
 
 // @f4 0x140cab620
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -27,8 +32,6 @@ namespace ns_BGSChargenUtils_Initialize {
 
 class Actor;
 class BGSColorForm;
-class BGSHeadPart;
-class BGSListForm;
 class BGSTextureSet;
 class BSResourceNiBinaryStream;
 class PlayerCharacter;
@@ -275,13 +278,6 @@ public:
 
 
 // ---- tints
-class TESConditionItem;
-class TESCondition
-{
-public:
-    bool IsTrue(TESObjectREFR* apSubject, TESObjectREFR* apTarget) const;
-    TESConditionItem* pHead;
-};
 namespace BGSCharacterTint
 {
 enum EntryType { kTypeNone = 0, kTypePalette = 1 };
@@ -349,12 +345,6 @@ extern char BSTScatterTableKernel_deadbeef_BGSCharacterTint_Template_Entry;     
 typedef BSTDefaultTraits<const TintEntryArray*, const BGSCharacterTint::Template::Group*>::type TintGroupTraits;
 template <> inline void* TintGroupTraits::Sentinel() { return &BSTScatterTableKernel_deadbeef_BGSCharacterTint_Template_Entry; }
 
-// ---- forms
-class BGSListForm
-{
-public:
-    int GetItemIndex(const TESForm* apForm) const;
-};
 class BGSColorForm
 {
 public:
@@ -973,10 +963,6 @@ namespace ns_ChargenUtils_lambda_5214f09a_operator_call {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
 class BGSTextureSet;
-class BSFixedStringCS {
-public:
-  BSStringPool::Entry *pData;
-};
 
 namespace BGSCharacterMorph {
 struct Preset {

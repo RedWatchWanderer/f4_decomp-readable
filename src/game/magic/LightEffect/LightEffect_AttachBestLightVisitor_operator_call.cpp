@@ -1,13 +1,8 @@
 #include "f4_common.h"
+#include "types/ActiveEffect.h"
+#include "types/EffectSetting.h"
 
-class ActiveEffect;
-class EffectSetting;
 uint32_t LightEffect_AttachBestLightVisitor_operator_call(uint8_t *self, uint8_t *a1);
-class ActiveEffect {
-public:
-    ::EffectSetting * QEffectSetting() const;
-    float GetMagnitude() const;
-};
 
 extern uint8_t ActiveEffect_RTTI_Type_Descriptor;
 extern uint8_t LightEffect_RTTI_Type_Descriptor;

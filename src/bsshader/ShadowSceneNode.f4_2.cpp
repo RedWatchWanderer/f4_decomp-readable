@@ -10,12 +10,17 @@
 #include "NiTransform.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "types/BSLight.h"
+#include "types/BSFogProperty.h"
+#include "types/BSShadowLight.h"
+#include "types/NiNode.h"
+#include "shared/NiColor.h"
+#include "types/BSBitFieldHeapAllocator.h"
+#include "types/BSOcclusionPlane.h"
 
 // @f4 0x14280ebb0
 namespace ns_ShadowSceneNode_dtor {
-class BSLight : public NiRefObject {};
 class BSShadowDirectionalLight : public BSLight {};
-class BSFogProperty : public NiRefObject {};
 class NiTexture : public NiRefObject {};
 namespace BSDeferredDecal { class BSDFDecal : public NiRefObject {}; }
 template<class T, class A = BSTArrayHeapAllocator> class BSTArray : public A, public BSTArrayBase {
@@ -32,7 +37,6 @@ public:
         }
     }
 };
-class BSShadowLight;
 extern void BSTArrayBase_dtor(BSTArrayBase *self);
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator *self);
 template<> inline BSTArray<BSShadowLight *>::~BSTArray() {
@@ -40,11 +44,6 @@ template<> inline BSTArray<BSShadowLight *>::~BSTArray() {
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-class NiNode {
-public:
-    virtual ~NiNode();
-    char nodeState[0x138];
-};
 class ShadowSceneNode : public NiNode {
 public:
     char visibleLightCounts[0x18];
@@ -90,7 +89,6 @@ union AlignedPoint {
     __m128 packed;
 };
 
-struct NiColor { float r, g, b; };
 
 class NiLight {
 public:
@@ -123,7 +121,6 @@ struct LightArray {
     Iterator end() const { return Iterator(!storage.size ? 0 : data() + storage.size); }
 };
 
-class BSBitFieldHeapAllocator;
 template<class Allocator>
 class BSBitField {
 public:
@@ -337,7 +334,6 @@ struct NiTPointerList {
 class NiCamera;
 class NiFrustumPlanes;
 class BSOcclusionShape;
-class BSOcclusionPlane;
 class BSMultiBoundRoom;
 class BSPortal;
 class BSCompoundFrustum;

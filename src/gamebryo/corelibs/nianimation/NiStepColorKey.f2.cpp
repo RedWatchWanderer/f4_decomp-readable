@@ -4,7 +4,6 @@
 #include "shared/NiColorA.h"
 
 // @f4 0x141c50b40
-namespace ns_NiStepColorKey_Interpolate {
 
 class NiColorKey : public NiAnimationKey
 {
@@ -25,4 +24,3 @@ void NiStepColorKey::Interpolate(float fraction, const NiAnimationKey* startKey,
     else
         *static_cast<NiColorA*>(result) = static_cast<const NiStepColorKey*>(endKey)->color;
 }
-}   // namespace ns_NiStepColorKey_Interpolate

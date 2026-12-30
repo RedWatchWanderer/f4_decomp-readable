@@ -9,6 +9,8 @@
 #include "MemoryManager.h"
 #include "shared/AlwaysMatchFunctor.h"
 #include "shared/ObjectPtr.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSRefAlias.h"
 
 extern __declspec(thread) unsigned etMemContextS;
 
@@ -18,10 +20,6 @@ extern bool TESObjectREFR_HasAlias(const TESObjectREFR *self);
 // The direct ForEachAlias call passes the alias visitor as the second argument.
 extern void TESObjectREFR_ForEachAlias(TESObjectREFR *self, IAliasFunctor *apFunctor);
 
-class ScrapHeap {
-public:
-  void *Allocate(unsigned __int64 size, unsigned __int64 alignment);
-};
 extern char std_Func_impl_vftable_HitRegistrationList[];
 
 namespace BSScript {
@@ -41,7 +39,6 @@ using BSScript::IObjectHandlePolicy;
 namespace BSContainer {
 enum ForEachResult : int { kStop = 0, kContinue = 1 };
 }
-class BGSRefAlias;
 class IAliasFunctor {
 public:
   virtual BSContainer::ForEachResult operator()(const BGSRefAlias &arRefAlias) = 0;

@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "shared/DynamicMemoryManagementPol.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140b4f1e0
 #pragma push_macro("SF_INLINE")
@@ -510,7 +511,6 @@ public:
     uint8_t pad08[0x38];
 };
 
-class ScrapHeap;
 // A BSTArray block taken from a scrap heap.  src: PC_PDB_2019 (class name and layout)
 class BSScrapArrayAllocator {
 public:

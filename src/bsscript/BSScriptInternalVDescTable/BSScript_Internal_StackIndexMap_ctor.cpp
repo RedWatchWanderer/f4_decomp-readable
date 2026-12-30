@@ -3,12 +3,8 @@
 #include "BSFixedString.h"
 #include <stdlib.h>
 #include <new>
+#include "types/ScrapHeap.h"
 
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-};
 
 void BSFixedString_ctor(BSFixedString* apThis);                 // BSFixedString::BSFixedString
 const char* BSFixedString_QString(const BSFixedString* apThis);    // BSFixedString::QString

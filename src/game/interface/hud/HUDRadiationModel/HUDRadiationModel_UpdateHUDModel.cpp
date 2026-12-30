@@ -2,11 +2,8 @@
 #include "BSTArray.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount.h"
+#include "types/ActiveEffect.h"
 
-class ActiveEffect : public BSIntrusiveRefCounted {
-public:
-    virtual ~ActiveEffect();
-};
 struct PlayerRadiationDamageData {
     BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> spEffect;
     ~PlayerRadiationDamageData() {

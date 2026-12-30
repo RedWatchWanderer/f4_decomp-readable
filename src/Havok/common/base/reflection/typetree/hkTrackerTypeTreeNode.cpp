@@ -72,7 +72,6 @@ hkBool hkTrackerTypeTreeNode::isNamedType(char const* name) const
 }   // namespace ns_hkTrackerTypeTreeNode_isNamedType_char
 
 // @f4 0x141ab9cd0
-namespace ns_hkTrackerTypeTreeNode_dumpType {
 hkOstream& operator<<(hkOstream&, const hkSubString&);
 class hkTrackerTypeTreeNode {
 public:
@@ -123,7 +122,6 @@ void hkTrackerTypeTreeNode::dumpType(hkOstream& stream) const
     case TYPE_INT_VALUE: stream << m_dimension; break;
     }
 }
-}   // namespace ns_hkTrackerTypeTreeNode_dumpType
 
 // @f4 0x141ab9fc0
 namespace ns_hkTrackerTypeTreeNode_ctor {

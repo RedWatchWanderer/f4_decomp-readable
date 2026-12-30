@@ -67,7 +67,6 @@ const void* const* getVtablehclCopyVerticesOperator()
 }   // namespace ns_getVtablehclCopyVerticesOperator
 
 // @f4 0x141dfb6e0
-namespace ns_hclCopyVerticesOperator_ctor_hkFinishLoadedObjectFlag {
 // The default constructor of hclCopyVerticesOperator: the hclOperator part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (4).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -103,7 +102,6 @@ hclCopyVerticesOperator::hclCopyVerticesOperator()
 {
     type = 4;
 }
-}   // namespace ns_hclCopyVerticesOperator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141dfb720
 namespace ns_hclCopyVerticesOperator_dtor {

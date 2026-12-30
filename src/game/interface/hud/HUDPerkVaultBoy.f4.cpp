@@ -12,11 +12,12 @@
 #include "shared/BSTValueRequestEvent.h"
 #include "BSTEventSink.h"
 #include "BSTSingletonSDM.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSPerk.h"
 
 // @f4 0x140a76600
 namespace ns_HUDPerkVaultBoy_dtor {
 class BSFixedString {const char* data;public:~BSFixedString();};
-class BGSSoundDescriptorForm;
 struct HUDPerkVaultBoyData {
     BSFixedString SwfName;
     const BGSSoundDescriptorForm* pSoundForm;
@@ -61,7 +62,6 @@ public:
     const char* pData;
 };
 
-class BGSSoundDescriptorForm;
 
 namespace UIUtils
 {
@@ -1071,7 +1071,6 @@ namespace BSTGlobalEvent
 
 // The value type's layout is from BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent>::BSTEventValueData's copy
 // constructor (0x140a780f0): a string, an 8-byte value and three bytes.  Its name and member names are placeholders (the real ones are not known).
-class BGSPerk;
 
 struct HUDPerkVaultBoySwfDisplayData
 {
@@ -1145,7 +1144,6 @@ public:
     void* data;
 };
 
-class BGSSoundDescriptorForm;
 
 struct HUDPerkVaultBoyData {
     BSFixedString SwfName;
@@ -1337,7 +1335,6 @@ public:
 };
 
 // The perk Vault-Boy data.  src: PC_PDB_2019
-class BGSSoundDescriptorForm;
 struct HUDPerkVaultBoyData
 {
     BSFixedString SwfName;             // 0x00

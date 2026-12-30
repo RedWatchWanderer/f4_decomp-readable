@@ -21,14 +21,16 @@
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
 #include "AITimer.h"
+#include "Actor.h"
+#include "types/CombatBlackboard.h"
+#include "types/CombatGroup.h"
+#include "types/TESCombatStyle.h"
+#include "shared/CombatViewController.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/BSNavmeshInfo.h"
 
 // @f4 0x1411b9cb0
 namespace ns_CombatBehaviorContextCover_Enter {
-class Actor : public TESObjectREFR
-{
-public:
-    bool CanUseCover() const;
-};
 
 template <class T>
 class NiPointer
@@ -940,7 +942,6 @@ class CombatGroup;
 class CombatBehaviorController;
 class TaskQueueInterface;
 enum PROCESS_TYPE { PROCESS_HIGH };
-class CombatBlackboard;
 class CombatController {
 public:
   char controllerState[0x40];
@@ -1018,10 +1019,6 @@ class BSPointerHandle : public Handle {
 
 
 
-class Actor : public TESObjectREFR {
-public:
-    bool IsMirrored() const;
-};
 
 
 template <class T, class Manager>
@@ -1068,12 +1065,8 @@ public:
     const NiPoint3& GetTargetLocation() const;
 };
 
-class CombatGroup;
 class CombatInventory;
-class CombatBlackboard;
-class TESCombatStyle;
 class CombatAimController;
-class CombatViewController;
 class CombatArea;
 class CombatTargetSelector;
 class CombatController {
@@ -1158,7 +1151,6 @@ public:
     CombatController* pCombatController;      // +0x68
 };
 
-class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     void* pUnknown000;
@@ -1213,7 +1205,6 @@ inline CombatController* CombatBehaviorController::GetCurrentCombatController()
     return CombatBehaviorController_pCurrentThread->pController->pCombatController;
 }
 
-class BSNavmeshInfo;
 class CombatCoverEdge {
 public:
     float GetHeadingDelta(const NiPoint3& arFrom, const NiPoint3& arTo) const;

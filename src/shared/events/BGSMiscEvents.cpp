@@ -12,6 +12,7 @@
 #include "shared/HandleManager.h"
 #include "fields/BGSChangeLocationEvent.h"
 #include "fields/TESObjectREFR.h"
+#include "types/BGSLocation.h"
 
 // @f4 0x1407e71d0
 namespace ns_BGSChangeLocationEvent_ctor {
@@ -157,7 +158,6 @@ Descriptor* BGSDialogueEvent_ctor(Descriptor* self, void* object, IndexSource* f
 
 // @f4 0x1407e7380
 namespace ns_BGSHelloEvent_ctor {
-class BGSLocation;
 
 template <int N, int M>
 class BSUntypedPointerHandle
@@ -287,7 +287,6 @@ class TESObjectREFR : public TESForm
 {
 };
 
-class BGSLocation;
 
 enum AQUIRE_TYPE
 {

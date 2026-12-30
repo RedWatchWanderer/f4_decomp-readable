@@ -13,6 +13,9 @@
 #include "shared/hkTypeIsClass.h"
 #include "shared/hkTypeIsPod.h"
 #include "fields/hkbEventsFromRangeModifier.h"
+#include "types/hkbEventRangeDataArray.h"
+#include "types/hkbEventRangeData.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141ed3f10
 extern uint8_t hkbEventsFromRangeModifier_vftable[];
@@ -98,9 +101,6 @@ template <> struct hkIsPodType<hkQsTransformf> { typedef hkTypeIsPod type; };
 template <> struct hkIsPodType<hkVector4f> { typedef hkTypeIsPod type; };
 
 
-// The ranges of an event-driven modifier.  src: PC_PDB_2019 (class name)
-class hkbEventRangeDataArray : public hkReferencedObject {
-};
 
 // Sends events when a value enters ranges.  src: PC_PDB_2019 (class name)
 class hkbEventsFromRangeModifier : public hkbModifier {
@@ -275,12 +275,6 @@ public:
 };
 
 
-// src: Havok (class name)
-class hkReferencedObject : public hkBaseObject {
-public:
-    uint32_t m_memSizeAndRefCount;
-    uint32_t unk0C;
-};
 
 // src: Havok (class name)
 class hkbContext;
@@ -312,7 +306,6 @@ public:
 };
 
 // src: Havok (class name)
-class hkbEventRangeData;
 
 // src: Havok (class name)
 class hkbEventRangeDataArray : public hkReferencedObject {
@@ -466,7 +459,6 @@ namespace ns_hkbEventsFromRangeModifier_isValid {
 extern const char str_The_first_range_s_upper_bound_must_be_la[];   // error: first upper bound below lower bound
 extern const char str_Each_range_s_upper_bound_must_be_larger[];   // error: upper bounds not increasing
 class hkbCharacter;
-struct hkbEventRangeData { float m_upperBound; uint32_t unk04; uint64_t unk08; uint64_t m_variableBindingSet_m_pntr; uint64_t m_cachedBindables_m_data; };
 class hkbEventRangeDataArray {
 public:
     uint64_t unk00;
@@ -534,7 +526,6 @@ void hkbEventsFromRangeModifier_cloneNode(uint64_t self)
 }   // namespace ns_hkbEventsFromRangeModifier_cloneNode
 
 // @f4 0x141ed4440
-namespace ns_hkbEventsFromRangeModifier_ctor_hkFinishLoadedObjectFlag {
 class hkbNode {
 public:
   virtual ~hkbNode();
@@ -567,16 +558,10 @@ hkbEventsFromRangeModifier::hkbEventsFromRangeModifier(hkFinishLoadedObjectFlag 
   m_wasActiveCap = 0x80000000;
   if (f.m_finishing) m_flagByte = 0x4a;
 }
-}   // namespace ns_hkbEventsFromRangeModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141ed4490
 namespace ns_hkArrayUtil_constructWithArray_hkbEventRangeData {
 
-class hkbEventPayload : public hkReferencedObject
-{
-public:
-    virtual ~hkbEventPayload();
-};
 
 struct hkbEventBase
 {
@@ -665,10 +650,6 @@ public:
     T* m_pntr;
 };
 
-// src: Havok (hkbEventPayload)
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 // src: Havok (hkbEventBase)
 class hkbEventBase
@@ -959,7 +940,6 @@ hkResult hkArrayStub::hkArrayBase_hkBool_reserveExactly(hkMemoryAllocator &alloc
 
 // @f4 0x141ed4b00
 namespace ns_hkArrayBase_hkBool_setSize_hkbEventsFromRangeModifier {
-class hkMemoryAllocator {};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };

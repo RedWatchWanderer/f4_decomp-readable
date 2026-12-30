@@ -10,6 +10,9 @@
 #include "AIProcess.h"
 #include "Actor.h"
 #include "BSTArray.h"
+#include "types/PackageLocation.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSEquipSlot.h"
 
 class TESWorldSpace;
 
@@ -41,7 +44,6 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 }
 
 class ActorEquipManager;
-class PackageLocation;
 class PlayerCharacter;
 extern const __m128 DirectX_g_XMInfinity;
 extern const float real_bf800000;
@@ -123,10 +125,6 @@ struct MiddleHighProcessData {
 };
 
 class EquippedRefObject : public NiRefObject {};
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-  virtual ~TBO_InstanceData();
-};
 struct BGSObjectInstance {
   TESBoundObject *object;
   TBO_InstanceData *instanceData;
@@ -136,7 +134,6 @@ struct BGSObjectInstance {
       delete instance;
   }
 };
-class BGSEquipSlot;
 class EquippedItem {
 public:
   BGSObjectInstance item;

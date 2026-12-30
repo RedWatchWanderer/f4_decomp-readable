@@ -19,6 +19,11 @@
 #include "shared/hknpConstraintIdDiscriminant.h"
 #include "shared/hknpThreadSafetyCheck.h"
 #include "shared/hkbnpRefCountedId.h"
+#include "types/hkbnpPhysicsInterface.h"
+#include "types/hknpRagdoll.h"
+#include "types/hkbPhysicsInterface.h"
+#include "types/hkbRagdollInterface.h"
+#include "types/hknpAction.h"
 
 // @f4 0x1417360a0
 namespace ns_hkbnpRagdollInterface_ctor_hknpRagdoll {
@@ -51,8 +56,6 @@ public:
         }
     }
 };
-class hkbnpPhysicsInterface : public hkReferencedObject { public: char pad[160 - 16]; };
-class hknpRagdoll : public hkReferencedObject { public: char pad[88 - 16]; };
 class hkbRagdollInterface : public hkReferencedObject {};
 template<class T> struct hkRefPtr_t {
     T* m_pntr;
@@ -123,11 +126,8 @@ void* hkbnpRagdollInterface_getRigidBodyOfBone(TableHolder* holder, int index)
 
 // @f4 0x141736a40
 namespace ns_hkbnpRagdollInterface_getConstraintOfBone {
-struct hknpConstraintIdDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffffu, hknpConstraintIdDiscriminant> ConstraintHandle;
 
-template<class T>
-struct hkbnpRefCountedId;
 
 struct hkbnpPhysicsInterface {
     hkbnpRefCountedId<ConstraintHandle>* createHandle(ConstraintHandle handle) const;
@@ -306,13 +306,10 @@ void hkbnpRagdollInterface_setPoseWorldSpace(Object* apArg1)
 
 // @f4 0x141736e00
 namespace ns_hkbnpRagdollInterface_addToWorld {
-class hkbPhysicsInterface {
-};
 
 class hkbRagdoll {
 };
 
-class hkbnpPhysicsInterface;
 class hkbnpRagdollInterface {
 public:
     virtual void addToWorld(hkbPhysicsInterface* physicsInterface) const;
@@ -586,16 +583,7 @@ struct hkBitField
     int m_numBits;
 };
 
-class hkbRagdollInterface
-{
-public:
-    virtual ~hkbRagdollInterface();
-    unsigned short m_memSizeAndFlags;
-    short m_referenceCount;
-};
 
-class hkbnpPhysicsInterface;
-class hknpRagdoll;
 class hkbnpRagdollInterface : public hkbRagdollInterface
 {
 public:
@@ -952,7 +940,6 @@ float hkbnpRagdollInterface_getOriginalMassOfBody(Ragdoll_x* self, int bodyId)
 }   // namespace ns_hkbnpRagdollInterface_getOriginalMassOfBody
 
 // @f4 0x1417374e0
-namespace ns_hkbnpRagdollInterface_setAddedToWorld {
 // src: PC_PDB_2019 0x1417374e0  hkbnpRagdollInterface::setAddedToWorld
 struct hkbnpRagdollInterface
 {
@@ -965,7 +952,6 @@ void hkbnpRagdollInterface::setAddedToWorld(bool addedToWorld)
 {
     this->addedToWorld = addedToWorld;
 }
-}   // namespace ns_hkbnpRagdollInterface_setAddedToWorld
 
 // @f4 0x141738080
 namespace ns_hkbnpRagdollInterface_cacheRigidBodyHandles {
@@ -1069,18 +1055,7 @@ public:
 };
 
 
-class hkbnpPhysicsInterface
-{
-public:
-    hkbnpRefCountedId<hknpBodyId>* createHandle(hknpBodyId bodyId) const;
-};
 
-class hkbRagdollInterface
-{
-public:
-    virtual ~hkbRagdollInterface();
-    void* m_pad;
-};
 
 class hkbnpRagdollInterface : public hkbRagdollInterface
 {
@@ -1791,9 +1766,6 @@ namespace ns_hkArrayBase_hkRefPtr_hkReferencedObject_clearAndDeallocate_hkbnpRag
 
 
 
-// src: RTTI (class key)
-class hknpAction : public hkReferencedObject {
-};
 
 // Type traits Havok's array code selects on.  src: modding community (Buffout 4 PDB)
 namespace hkTrait {
@@ -1953,61 +1925,10 @@ int32_t* hkArrayBase_hkReferencedObject_reserveExactly(hkArray8* self, int32_t* 
 namespace ns_hkArrayBase_hkRefPtr_hkReferencedObject_clear_hkbnpRagdollInterface {
 // The same machine code as hkArrayBase<hkRefPtr<hknpAction>>::clear(void) (0x1414d6ba0); the declarations below are named after that copy's types.
 
-// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
-class hkReferencedObject {
-public:
-    // Slot order: src: reasoned (deleteThisReferencedObject is slot 3)
-    virtual ~hkReferencedObject();
-    virtual void* getClassType();
-    virtual void* __first_virtual_table_function__();
-    virtual void deleteThisReferencedObject();
-
-    // Drops one reference (the count is the low 16 bits; objects with no size are static and never counted).
-    // src: reasoned
-    void removeReference()
-    {
-        if (m_memSize != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((newValue & 0xFFFF) == 0) {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    union {
-        long m_memSizeAndRefCount;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSize;
-        };
-    };
-};
 
 
-// A counted reference to a Havok object.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkRefPtr {
-public:
-    ~hkRefPtr()
-    {
-        if (m_pntr) {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-
-    T* m_pntr;
-};
 
 
-// src: RTTI (class key)
-class hknpAction : public hkReferencedObject {
-};
 
 // Type traits Havok's array code selects on.  src: modding community (Buffout 4 PDB)
 namespace hkTrait {
@@ -2027,16 +1948,6 @@ struct hkArrayUtil {
     }
 };
 
-// Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
-class hkMemoryAllocator {
-public:
-    // Slot order: src: reasoned (bufFree is slot 4)
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* block, int numBytes);
-    virtual void* bufAlloc(int& numBytes);
-    virtual void bufFree(void* buffer, int numBytes);
-};
 
 // The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
 template <class T>

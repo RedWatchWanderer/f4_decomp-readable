@@ -5,43 +5,21 @@
 #include "BSTArray_inst.h"
 #include "NiPoint3.h"
 #include "shared/CombatCoverEdgeLocation.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSNavmeshTriHandle.h"
+#include "types/BSNavmeshEdgeHandle.h"
+#include "types/CombatCoverEdge.h"
 
 // @f4 0x14100e6e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatCoverUtilities_CheckCoverEdgeSegment {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSNavmeshInfo;
 class CombatCoverMap;
 class CombatCoverSearch;
 
-// src: PDB 1.10.155
-class BSNavmeshTriHandle
-{
-public:
-    BSNavmeshInfo* pNavMeshInfo;
-    unsigned short usTriangle;
-};
 
-// src: PDB 1.10.155
-class BSNavmeshEdgeHandle : public BSNavmeshTriHandle
-{
-public:
-    int iEdgeIndex;
-};
 
-// src: PDB 1.10.155
-class CombatCoverEdge
-{
-public:
-    BSNavmeshEdgeHandle hEdge;
-    NiPoint3 VertexArray[2];
-    NiPoint3 Normal;
-    NiPoint3 EdgeVector;
-    float fLength;
-    unsigned int uiCoverKey;
-    unsigned short usCoverEdgeIndexArray[2];
-};
 
 enum COVER_TYPE : int
 {

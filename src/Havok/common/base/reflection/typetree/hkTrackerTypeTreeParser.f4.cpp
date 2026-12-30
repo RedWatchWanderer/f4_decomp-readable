@@ -1,6 +1,7 @@
 // Functions of Havok/common/base/reflection/typetree/hkTrackerTypeTreeParser in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkSubString.h"
 
 // @f4 0x141ac6df0
 namespace ns_hkTrackerTypeTreeParser_parseType_TokenRange {
@@ -22,15 +23,6 @@ extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
 
 
-// src: Havok (class name)
-class hkSubString {
-public:
-    // src: PC_PDB_2019 0x1419416f0
-    int getInt() const;
-
-    const char* m_start;  // src: Havok
-    const char* m_end;    // src: Havok
-};
 
 // src: Havok (class name)
 class hkTrackerTypeTreeNode {

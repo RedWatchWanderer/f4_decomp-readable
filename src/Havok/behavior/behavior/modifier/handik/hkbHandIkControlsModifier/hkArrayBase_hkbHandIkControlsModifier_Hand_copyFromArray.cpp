@@ -1,8 +1,8 @@
 // src: PC_PDB_2019 0x141ee0ed0
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkbHandle.h"
 
-class hkbHandle;
 
 struct hkbHandIkControlData {
     hkVector4f m_targetPosition;

@@ -7,6 +7,7 @@
 #endif
 #define HKVOLATILE_SPECIAL_MEMBERS
 #include "hkPlanarPrelude.h"
+#include "types/hkcdPlanarEntityDebugger.h"
 
 // --- hkFreeListArray (src: Havok 2014.1.0 hkFreeListArray.h, hkFreeListArray.inl:16) ---
 template <typename VALUE_TYPE>
@@ -113,7 +114,6 @@ public:
 
 // --- hkcdPlanarEntity / hkcdPlanarGeometry (src: Havok 2014.1.0 hkcdPlanarEntity.h, hkcdPlanarGeometry.h/.inl) ---
 class hkcdPlanarGeometryPlanesCollection;
-class hkcdPlanarEntityDebugger : public hkReferencedObject {};
 class hkcdConvexCellsTree2D;
 
 class hkcdPlanarEntity : public hkReferencedObject

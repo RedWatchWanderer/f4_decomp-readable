@@ -7,18 +7,19 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "types/BSLight.h"
+#include "types/TESObjectCELL.h"
+#include "types/BSShadowLight.h"
+#include "types/DetectionManager.h"
+#include "types/BSLightingShaderProperty.h"
+#include "types/MiddleHighProcessData.h"
+#include "types/MiddleLowProcessData.h"
 
 class NiLight : public NiRefObject {};
-class BSLight : public NiRefObject {};
 struct REFR_LIGHT {
   NiPointer<NiLight> spLight;
   NiPointer<BSLight> spBSLight;
   float fWantDimmer;
-};
-class TESObjectCELL {
-public:
-  char formData[0x40];
-  unsigned short sCellFlags;
 };
 // The location query dispatches through the primary actor table.
 struct ActorMethods {
@@ -70,7 +71,6 @@ public:
       (size == 1 ? local : words[word]) |= 1u << shift;
   }
 };
-class BSShadowLight;
 
 class ShadowSceneNode {
 public:
@@ -84,24 +84,12 @@ public:
 };
 extern ShadowSceneNode *BSShaderManager_St;
 extern BSShadowLight *ShadowSceneNode_GetShadowLight(const ShadowSceneNode *, unsigned);
-class DetectionManager {
-public:
-  bool CheckLightVisibility(BSShadowLight *, Actor *, const NiPoint3 &);
-};
 extern DetectionManager *pDetectionManager;
 struct LightingState {
   char state[0x98];
   float directionalScale;
 };
 extern LightingState *ImageSpaceManager_pInstance;
-class BSLightingShaderProperty;
-struct MiddleHighProcessData {
-  char state[0x218];
-  NiPointer<BSLightingShaderProperty> pLightingProperty;
-  char otherState[0x4ac - 0x220];
-  bool bCalcLight;
-};
-struct MiddleLowProcessData;
 class AIProcess;
 struct LightVisitor {
   float *value;

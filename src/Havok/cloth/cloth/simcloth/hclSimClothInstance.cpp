@@ -9,6 +9,7 @@
 #include "shared/ValueBuffer.h"
 #include "shared/RefCounted.h"
 #include "havok_base.h"
+#include "shared/hclCollidable.h"
 
 // @f4 0x141dda810
 namespace ns_hclSimClothInstance_createCurrentPositionsPlug {
@@ -513,7 +514,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkMemoryRouter_easyFree(void* heap, void* p);
 
-class hkMemoryAllocator;
 struct hkMemoryRouter {
     uint64_t unk00[11];
     hkMemoryAllocator* m_heap;
@@ -1144,7 +1144,6 @@ struct hclCollidableList_x
     int m_size; // 0x18
 };
 
-class hclCollidable;
 class hclSimClothInstance
 {
 public:

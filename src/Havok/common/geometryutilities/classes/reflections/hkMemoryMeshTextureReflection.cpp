@@ -6,6 +6,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141df0690
 // Same code as 0x141df8ec0 (matched). Original name unknown.
@@ -41,11 +42,6 @@ void cleanupLoadedObjecthkMemoryMeshTexture(Object* apArg1)
 
 // @f4 0x141df06d0
 namespace ns_getVtablehkMemoryMeshTexture {
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_flag;
-};
 
 struct Target
 {

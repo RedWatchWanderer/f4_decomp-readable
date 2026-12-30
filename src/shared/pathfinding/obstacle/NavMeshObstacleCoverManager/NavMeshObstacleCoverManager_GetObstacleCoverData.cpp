@@ -13,17 +13,13 @@ inline void operator delete(void* apPtr)
     MemoryManager::Instance().Deallocate(apPtr, false);
 }
 
-class BSNavmeshCoverEdge
-{
-public:
-    unsigned short usVertexArray[2];
-    unsigned int uiData;
-};
 
 #include "BSFixedString.h"
 
 
 #include "BSTArray_inst.h"
+#include "types/BSNavmeshCoverEdge.h"
+#include "types/BSNavmeshObstacleCoverData.h"
 
 template <class T, class TAllocator>
 class BSTArrayRefCounted : public BSTArray<T, TAllocator>
@@ -46,18 +42,11 @@ public:
     unsigned int m_uiRefCount;
 };
 
-class BSNavmeshObstacleCoverData;
 
 class BSNavmeshObstacleCoverDataArray : public BSTArrayRefCounted<NiPointer<BSNavmeshObstacleCoverData>, BSTArrayHeapAllocator>
 {
 };
 
-class BSNavmeshObstacleCoverData : public NiRefObject
-{
-public:
-    BSTArray<BSNavmeshCoverEdge, BSTArrayHeapAllocator> CoverEdgeArray;
-    unsigned int uiFlags;
-};
 
 template <class TLookupKey, class TMappedValue>
 struct BSTScatterTableDefaultKVStorage

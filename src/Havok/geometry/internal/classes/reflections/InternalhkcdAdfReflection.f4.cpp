@@ -3,6 +3,7 @@
 #include <xmmintrin.h>
 #include <new>
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141dea2b0
 namespace ns_hkcdAdf_dtor {
@@ -19,9 +20,6 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
 
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
@@ -43,21 +41,6 @@ public:
     hkMemoryAllocator* m_heap;   // 58
 };
 
-template <typename T, typename Allocator>
-class hkArray {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 struct hkcdAdf {
     ~hkcdAdf();
     float m_accuracy;                                       // 00

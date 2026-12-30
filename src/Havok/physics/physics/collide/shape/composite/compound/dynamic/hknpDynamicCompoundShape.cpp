@@ -22,6 +22,8 @@
 #include "shared/hknpShapeQueryInfo.h"
 #include "hknpSolverInfo.h"
 #include "shared/hkDiagonalizedMassProperties.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hknpShapeInstanceIdDiscriminant.h"
 
 // @f4 0x14165c610
 // Base constructor of the object.
@@ -97,7 +99,6 @@ namespace ns_hknpDynamicCompoundShape_addInstances {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 
-class hkRefCountedProperties;
 
 class hknpShape : public hkReferencedObject
 {
@@ -530,7 +531,6 @@ namespace ns_hknpDynamicCompoundShape_setInstanceTransforms {
 
 
 // src: PC_PDB_2019 (class name)
-struct hknpShapeInstanceIdDiscriminant;
 
 typedef hkHandle<short, 0x7fff, hknpShapeInstanceIdDiscriminant> hknpShapeInstanceId;
 
@@ -946,9 +946,6 @@ public:
 
 
 
-struct hknpShapeInstanceIdDiscriminant
-{
-};
 
 typedef hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant> hknpShapeInstanceId;
 

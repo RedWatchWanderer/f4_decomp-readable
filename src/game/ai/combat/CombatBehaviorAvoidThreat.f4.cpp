@@ -45,6 +45,22 @@
 #include "shared/OwnedObject.h"
 #include "shared/Handler.h"
 #include "shared/IBSTCreator.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "IMovementInterface.h"
+#include "IMovementState.h"
+#include "ActorState.h"
+#include "types/BSNavmeshEdgeHandle.h"
+#include "types/CombatCoverEdge.h"
+#include "types/CombatCoverEdgeSegment.h"
+#include "types/CombatState.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "shared/CombatPathController.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/CombatObjectSharedSaveLoadManager.h"
+#include "types/CombatBehaviorContextAvoidThreat.h"
 
 // @f4 0x1410e0190
 namespace ns_CombatBehaviorContextAvoidThreat_CheckShouldEvade {
@@ -760,8 +776,6 @@ struct ActorRef {
 
 extern void BSPathingLocation_ctor(void *);
 extern void BSPathingLocation_dtor(void *);
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingLocation {
 public:
   NiPoint3 Location;
@@ -1043,7 +1057,6 @@ extern const NiPoint3 NiPoint3_ZERO;
 float NiPoint3_GetZAngleFromVector(const NiPoint3* apVector);
 
 class Actor;
-class HandleManager;
 
 // src: PC_PDB_2019 BSUntypedPointerHandle<21,5>  (bscore/bspointerhandlemanager.h)
 template <unsigned int FREE_LIST_BITS, unsigned int AGE_SHIFT>
@@ -1093,34 +1106,8 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
 
-// src: PC_PDB_2019 IMovementState  (bspathfinding/imovementstate.h)
-class IMovementInterface
-{
-public:
-    virtual ~IMovementInterface();
-};
 
-class IMovementState : public IMovementInterface
-{
-};
 
-// src: PC_PDB_2019 ActorState  (game/ai/actorstate.h)
-class ActorState : public IMovementState
-{
-public:
-    bool IsHidingBehindCover() const;
-
-    unsigned int nMoveMode : 14;
-    unsigned int nFlyState : 3;
-    unsigned int nLifeState : 4;
-    unsigned int nKnockState : 4;
-    unsigned int nMeleeAttackState : 3;
-    unsigned int bTalkingToPlayer : 1;
-    unsigned int bForceRun : 1;
-    unsigned int bForceSneak : 1;
-    unsigned int bHeadTracking : 1;
-    unsigned int uiStateFlags;
-};
 
 // src: PC_PDB_2019 Actor  (game/ai/actor.h)
 class Actor : public TESObjectREFR
@@ -1203,38 +1190,8 @@ public:
 unsigned int CombatThreatProjectile_GetClassType();
 unsigned int CombatThreatExplosion_GetClassType();
 
-// src: PC_PDB_2019 BSNavmeshEdgeHandle  (bspathfinding/bsnavmesh.h)
-class BSNavmeshEdgeHandle
-{
-public:
-    uint64_t uiNavmeshID;                                       // +0x000
-    uint32_t uiTriangleIndex;                                   // +0x008
-    uint32_t uiEdgeIndex;                                       // +0x00c
-    uint64_t uiNavmeshInfo;                                     // +0x010
-};
 
-// src: PC_PDB_2019 CombatCoverEdge  (game/ai/combat/combatcoverutilities.h)
-class CombatCoverEdge
-{
-public:
-    bool CheckLocationBlocked(const NiPoint3& arLocation) const;
 
-    BSNavmeshEdgeHandle hEdge;                                  // +0x000
-    NiPoint3 VertexArray[2];                                    // +0x018
-    NiPoint3 Normal;                                            // +0x030
-    NiPoint3 EdgeVector;                                        // +0x03c
-    float fLength;                                              // +0x048
-    unsigned int uiCoverKey;                                    // +0x04c
-    unsigned short usCoverEdgeIndexArray[4];                    // +0x050
-};
-
-// src: PC_PDB_2019 CombatCoverEdgeSegment  (game/ai/combat/combatcoverutilities.h)
-class CombatCoverEdgeSegment
-{
-public:
-    NiPoint3 StartLocation;                                     // +0x000
-    NiPoint3 EndLocation;                                       // +0x00c
-};
 
 // src: PC_PDB_2019 ACTOR_STANCE  (game/ai/actorstate.h)
 typedef unsigned int ACTOR_STANCE;
@@ -1272,7 +1229,6 @@ public:
                                               NiPoint3& arImpactLocation);
 };
 
-class CombatState;
 class CombatBehaviorController;
 class TESCombatStyle;
 
@@ -1354,7 +1310,6 @@ public:
     unsigned int uiSize;
 };
 
-class CombatBehaviorTreeNode;
 
 // src: PC_PDB_2019 CombatBehaviorThread  (game/ai/combat/combatbehaviorthread.h)
 class CombatBehaviorThread
@@ -2153,7 +2108,6 @@ public:
     virtual ~CombatObjectBase();
     unsigned refCount;
 };
-class CombatPathController;
 class __declspec(novtable) CombatPath : public CombatObjectBase {
     unsigned hActor, eState, eLastState, eSpeed;
     AITimer RetryTimer, WaitTimer;
@@ -2244,7 +2198,6 @@ public:
     virtual ~CombatObjectBase();
     unsigned refCount;
 };
-class CombatPathController;
 class __declspec(novtable) CombatPath : public CombatObjectBase {
     unsigned hActor, eState, eLastState, eSpeed;
     AITimer RetryTimer, WaitTimer;
@@ -2341,7 +2294,6 @@ public:
 };
 
 // One running behavior tree.  src: RTTI
-class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -2443,15 +2395,6 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextAvoidThreat>::Ente
 
 // @f4 0x1410ef160
 namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextAvoidThreat {
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual uint8_t GetVersion();
-    void LoadDataEndian(void* apDst, uint32_t auiSize, uint32_t auiElemSize);
-    bool LoadFormID(uint32_t& aruiFormID);
-};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
-class CombatBehaviorTreeNode;
 
 
 
@@ -2462,8 +2405,6 @@ public:
     void LoadGame(BGSLoadGameBuffer* apBuffer);
 };
 
-class CombatObjectSaveLoadManager;
-class CombatObjectSharedSaveLoadManager;
 
 class CombatRefBase {
 public:
@@ -2525,14 +2466,6 @@ public:
     }
 };
 
-class CombatBehaviorStack {
-public:
-    uint8_t* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
-
-    void CheckBuffer(uint32_t auiNewSize);
-};
 
 class CombatBehaviorThread {
 public:
@@ -2586,13 +2519,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextAvoidThreat>::Load
 
 // @f4 0x1410ef470
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorDodgeThreat_LoadGame {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-};
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 
 
@@ -2606,7 +2533,6 @@ class CombatPath : public CombatObject {
 };
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -2718,7 +2644,6 @@ public:
 };
 
 // src: PC_PDB_2019 (CombatBehaviorContextAvoidThreat)
-class CombatBehaviorContextAvoidThreat;
 
 // The action base of a behavior with a context.  src: PC_PDB_2019 CombatBehaviorContextAction
 template <class Context>

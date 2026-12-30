@@ -12,12 +12,15 @@
 #include "Setting.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/NiTObjectArray.h"
+#include "types/NiCloningProcess.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSFadeNode.h"
 
 // @f4 0x1406851f0
 namespace ns_BSFaceGenNiNode_CreateClone {
 extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 // src: PC_PDB_2019 0x1406851f0
-class NiCloningProcess;class NiObject{public:virtual ~NiObject();virtual void DeleteThis();virtual void GetRTTI();virtual void slot3();virtual void slot4();virtual void IsSwitchNode();virtual void IsFadeNode();virtual void IsMultiBoundNode();virtual void IsGeometry();virtual void IsTriStrips();virtual void IsTriShape();virtual void IsDynamicTriShape();virtual void IsSegmentedTriShape();virtual void IsSubIndexTriShape();virtual void IsNiGeometry();virtual void IsNiTriBasedGeom();virtual void IsNiTriShape();virtual void IsParticlesGeom();virtual void IsParticleSystem();virtual void IsLinesGeom();virtual void IsLight();virtual void IsBhkNiCollisionObject();virtual void IsBhkBlendCollisionObject();virtual void IsBhkRigidBody();virtual void IsBhkLimitedHingeConstraint();virtual void IsbhkNPCollisionObject();virtual void CreateClone();virtual void LoadBinary();virtual void LinkObject();virtual void RegisterStreamables();virtual void SaveBinary();virtual void IsEqual();virtual void ProcessClone(NiCloningProcess&);long refs;unsigned fC;};class __declspec(align(16)) NiNode:public NiObject{public:void*f10;void*f18;void*f20;void*f28;void*f30;void*f38;void*f40;void*f48;void*f50;void*f58;void*f60;void*f68;void*f70;void*f78;void*f80;void*f88;void*f90;void*f98;void*fa0;void*fa8;void*fb0;void*fb8;void*fc0;void*fc8;void*fd0;void*fd8;void*fe0;void*fe8;void*ff0;void*ff8;void*f100;void*f108;void*f110;void*f118;void*f120;void*f128;void*f130;void*f138;};class BSFaceGenNiNode:public NiNode{public:NiMatrix3 BaseRotation;void*spAnimationData;float fLastTime;unsigned short usFlags;void*SourceModel;BSFaceGenNiNode();void CopyMembers(BSFaceGenNiNode*,NiCloningProcess&);virtual NiObject*CreateClone(NiCloningProcess&);};
+class NiObject{public:virtual ~NiObject();virtual void DeleteThis();virtual void GetRTTI();virtual void slot3();virtual void slot4();virtual void IsSwitchNode();virtual void IsFadeNode();virtual void IsMultiBoundNode();virtual void IsGeometry();virtual void IsTriStrips();virtual void IsTriShape();virtual void IsDynamicTriShape();virtual void IsSegmentedTriShape();virtual void IsSubIndexTriShape();virtual void IsNiGeometry();virtual void IsNiTriBasedGeom();virtual void IsNiTriShape();virtual void IsParticlesGeom();virtual void IsParticleSystem();virtual void IsLinesGeom();virtual void IsLight();virtual void IsBhkNiCollisionObject();virtual void IsBhkBlendCollisionObject();virtual void IsBhkRigidBody();virtual void IsBhkLimitedHingeConstraint();virtual void IsbhkNPCollisionObject();virtual void CreateClone();virtual void LoadBinary();virtual void LinkObject();virtual void RegisterStreamables();virtual void SaveBinary();virtual void IsEqual();virtual void ProcessClone(NiCloningProcess&);long refs;unsigned fC;};class __declspec(align(16)) NiNode:public NiObject{public:void*f10;void*f18;void*f20;void*f28;void*f30;void*f38;void*f40;void*f48;void*f50;void*f58;void*f60;void*f68;void*f70;void*f78;void*f80;void*f88;void*f90;void*f98;void*fa0;void*fa8;void*fb0;void*fb8;void*fc0;void*fc8;void*fd0;void*fd8;void*fe0;void*fe8;void*ff0;void*ff8;void*f100;void*f108;void*f110;void*f118;void*f120;void*f128;void*f130;void*f138;};class BSFaceGenNiNode:public NiNode{public:NiMatrix3 BaseRotation;void*spAnimationData;float fLastTime;unsigned short usFlags;void*SourceModel;BSFaceGenNiNode();void CopyMembers(BSFaceGenNiNode*,NiCloningProcess&);virtual NiObject*CreateClone(NiCloningProcess&);};
 NiObject* BSFaceGenNiNode::CreateClone(NiCloningProcess&arCloneData){Tag tag(0x4d);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void*memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(BSFaceGenNiNode),0x10,true);BSFaceGenNiNode*result=memory?new(memory)BSFaceGenNiNode:0;CopyMembers(result,arCloneData);ProcessClone(arCloneData);return result;}
 }   // namespace ns_BSFaceGenNiNode_CreateClone
 
@@ -200,7 +203,6 @@ class NiNode;
 class NiRTTI;
 class NiSwitchNode;
 class NiTriStrips;
-class BSMultiBoundNode;
 template <class T>
 class NiPointer
 {
@@ -401,12 +403,6 @@ public:
     unsigned short usFlags;
     unsigned char unknown17e[0x2];
     unsigned char unknown180[0x10];
-};
-class BSFadeNode : public NiNode
-{
-public:
-    bool IsVisible() const;
-    unsigned char unknown140[0x80];
 };
 class NiProperty : public NiObjectNET
 {

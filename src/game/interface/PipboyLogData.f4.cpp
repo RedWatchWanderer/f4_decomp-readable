@@ -5,6 +5,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
 
 // @f4 0x140c1d900
 namespace ns_PipboyLogData_PopulateStatsVisitor_Visit {
@@ -211,7 +212,6 @@ inline uint32_t GetStatCategoryIndex(MiscStatManager::MISC_STAT_TYPE aeType)
 	return static_cast<uint32_t>(-1);
 }
 
-class _RTL_CRITICAL_SECTION_DEBUG;
 class PipboyLogData
 {
 public:

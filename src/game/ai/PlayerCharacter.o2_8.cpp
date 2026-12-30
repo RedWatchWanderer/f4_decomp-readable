@@ -4,6 +4,9 @@
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/PlayerCamera.h"
+#include "types/TESWaterSystem.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_PlayerCharacter[16 * 4];
 
 // @f4 0x140e9a370
@@ -12,7 +15,6 @@ namespace ns_PlayerCharacter_ProcessInWater {
 
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_PlayerCharacter
 
-struct hknpBodyIdBaseDiscriminant;
 
 
 class hknpWorld;
@@ -74,16 +76,7 @@ public:
     virtual bool ProcessInWater(hknpBodyId bodyId, float waterHeight, float deltaTime);
 };
 
-class PlayerCamera {
-public:
-    char beforeCameraBodyId[0x148];
-    hknpBodyId CameraBodyId;
-};
 
-class TESWaterSystem {
-public:
-    void SetUnderwaterVariables(bool underwater, float waterHeight);
-};
 
 extern "C" PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern "C" TESWaterSystem* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;

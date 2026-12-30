@@ -10,6 +10,7 @@
 #include <cstdint>
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
+#include "BSTEventSink.h"
 
 // @f4 0x1403eb590
 namespace ns_TESObjectREFR_ctor {
@@ -43,10 +44,6 @@ class BSHandleRefObject : public NiRefObject {
 public:
   BSHandleRefObject() throw() { refs &= 0x3ff; }
   virtual ~BSHandleRefObject();
-};
-template <class E> class BSTEventSink {
-public:
-  virtual ~BSTEventSink() {}
 };
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -123,7 +120,6 @@ template <int A, int B> class BSUntypedPointerHandle {
 public:
   unsigned int value;
 };
-class HandleManager;
 class TESObjectREFR;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
@@ -198,10 +194,6 @@ public:
   BSHandleRefObject() throw() { refs &= 0x3ff; }
   virtual ~BSHandleRefObject();
 };
-template <class E> class BSTEventSink {
-public:
-  virtual ~BSTEventSink() {}
-};
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
@@ -265,10 +257,6 @@ public:
 template <int A, int B> class BSUntypedPointerHandle {
 public:
   unsigned int value;
-};
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() throw();
 };
 class HandleManager;
 class TESObjectREFR;

@@ -4,12 +4,12 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/hkDataObject_Handle.h"
+#include "types/hkDataWorld.h"
+#include "types/hkStridedBasicArray.h"
 
 // @f4 0x14193ce00
 namespace ns_hkDataWorldCloner_copyArray {
-class hkDataWorld;
 class hkDataClassImpl;
-struct hkStridedBasicArray;
 
 // Havok 2014.1 hkTypeManager.h
 class hkTypeManager : public hkReferencedObject
@@ -1596,7 +1596,6 @@ public:
     int m_index;                // 0x08
 };
 
-class hkDataWorld;
 
 class hkDataWorldCloner
 {

@@ -4,24 +4,13 @@
 #include <BSTArray.h>
 #include <math.h>
 #include "BSTArray_inst.h"
+#include "types/BSNavmeshGrid.h"
 
 // @f4 0x14250c420
-namespace ns_BSNavmeshGrid_GetTriangleData {
 // src: PC_PDB_2019 0x14250c420
 // BSPathfinding/BSNavmeshGrid.cpp
 
 
-struct BSNavmeshGrid
-{
-    void GetTriangleData(const NiPoint3& aLoc, BSTArray<unsigned short, BSTArrayHeapAllocator> const*& apArray) const;
-
-    unsigned int  iGridSize;          // +0x00
-    float         fColumnSectionLen;  // +0x04
-    float         fRowSectionLen;     // +0x08
-    NiPoint3      GridBoundsMin;      // +0x0c
-    NiPoint3      GridBoundsMax;      // +0x18
-    BSTArray<unsigned short, BSTArrayHeapAllocator>* GridData;  // +0x28
-};
 
 void BSNavmeshGrid::GetTriangleData(const NiPoint3& aLoc, BSTArray<unsigned short, BSTArrayHeapAllocator> const*& apArray) const
 {
@@ -43,4 +32,3 @@ void BSNavmeshGrid::GetTriangleData(const NiPoint3& aLoc, BSTArray<unsigned shor
 
     apArray = &GridData[iRow * iGridSize + iColumn];
 }
-}   // namespace ns_BSNavmeshGrid_GetTriangleData

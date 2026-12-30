@@ -27,6 +27,10 @@
 #include "TESForm.h"
 #include "shared/IBSTCreator.h"
 #include "shared/IAIWorldLocation.h"
+#include "types/PACKAGE_DATA.h"
+#include "types/BGSPackageDataNameMap.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/TESPackage.h"
 
 // @f4 0x14071fe20
 namespace ns_PackageDataCustom_lambda_3763db3e_ctor {
@@ -371,11 +375,6 @@ public:
     uint8_t cFormType;
 };
 
-// src: PC_PDB_2019
-struct PACKAGE_DATA {
-    uint32_t iPackFlags;
-    uint8_t cPackType;
-};
 
 // src: PC_PDB_2019
 class TESPackage : public TESForm {
@@ -435,7 +434,6 @@ public:
     void* pData[3];
 };
 
-class BGSPackageDataNameMap;
 struct BSTSmartPointerIntrusiveRefCount;
 
 // src: modding community
@@ -1091,7 +1089,6 @@ void TESCustomPackageData::BuildWarnToLeaveProcedureTree()
 // @f4 0x140720b50
 namespace ns_TESCustomPackageData_InitWarnToLeavePackageData {
 class TESFile;
-class BGSSaveFormBuffer;
 
 class BSFixedString
 {
@@ -1687,20 +1684,8 @@ extern const BSFixedString kPackageDataFloatTypeName;
 extern const BSFixedString kPackageDataBoolTypeName;
 extern const BSFixedString kPackageDataLocationTypeName;
 
-// src: PC_PDB_2019 (BGSPackageDataList)
-class BGSPackageDataList
-{
-public:
-    uint8_t Add(IPackageData* apData, uint8_t auiUID);
-    void DeleteData();
-
-    uint8_t pad00[0x18];
-};
 
 // src: PC_PDB_2019 (TESCustomPackageData)
-class IProcedureTreeItem;
-class BGSPackageDataNameMap;
-class TESPackage;
 class TESCustomPackageData : public TESPackageData
 {
 public:
@@ -1814,14 +1799,6 @@ public:
     static T& QInstance();
 };
 
-// src: PC_PDB_2019 (BGSPackageDataList)
-class BGSPackageDataList
-{
-public:
-    uint8_t Add(IPackageData* apData, uint8_t auiUID);
-
-    uint8_t pad00[0x18];
-};
 
 // stand-in: a package data holding a float at +0x10 (the radii)
 class PackageDataFloat : public IPackageData
@@ -2092,7 +2069,6 @@ extern const BSFixedString kPackageDataFloatTypeName;     // float data
 extern const BSFixedString kPackageDataBoolTypeName;     // flag data
 
 // src: PC_PDB_2019 (TESCustomPackageData)
-class BGSPackageDataNameMap;
 class TESCustomPackageData : public TESPackageData
 {
 public:

@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141ede050
-namespace ns_hkbGetHandleOnBoneModifier_ctor_hkFinishLoadedObjectFlag {
 
 
 class hkbNode
@@ -48,4 +47,3 @@ hkbGetHandleOnBoneModifier::hkbGetHandleOnBoneModifier(hkFinishLoadedObjectFlag 
         m_flagsByte = 0x5e;
     }
 }
-}   // namespace ns_hkbGetHandleOnBoneModifier_ctor_hkFinishLoadedObjectFlag

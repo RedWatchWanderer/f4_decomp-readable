@@ -11,6 +11,8 @@
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "hknpCollisionTypes.h"
 #include "hkAabb16.h"
+#include "types/hkDataClassImpl.h"
+#include "types/hkDataClass_MemberInfo.h"
 
 // @f4 0x141916910
 #pragma push_macro("HK_FORCE_INLINE")
@@ -88,15 +90,6 @@ extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 extern hkMemoryAllocator hkContainerDebugAllocator_s_alloc;
 template <> struct hkIsPodType<hkVector4f> { typedef hkTypeIsPod type; };
 template <> struct hkIsPodType<hkQsTransformf> { typedef hkTypeIsPod type; };
-class hkDataClassImpl;
-// What a data class says about one member.  src: modding community (Buffout 4 PDB); field names src: reasoned
-struct hkDataClass_MemberInfo {
-    HK_FORCE_INLINE hkDataClass_MemberInfo() : m_name(0), m_owner(0), m_type(0), m_valuePtr(0) {}
-    const char* m_name;               // +00
-    const hkDataClassImpl* m_owner;   // +08
-    void* m_type;                     // +10
-    const void* m_valuePtr;           // +18
-};
 // An array whose first block comes from the thread's stack allocator.  src: modding community (Havok headers)
 template <class T>
 class hkLocalArray : public hkArray<T> {

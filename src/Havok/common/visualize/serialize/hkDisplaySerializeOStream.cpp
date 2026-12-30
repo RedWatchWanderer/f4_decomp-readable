@@ -10,9 +10,9 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "havok_base.h"
+#include "types/hkGeometry.h"
 
 // @f4 0x141a90cf0
-namespace ns_hkDisplaySerializeOStream_ctor_hkStreamWriter {
 // src: PC_PDB_2019 0x141a90cf0
 
 extern "C" { extern unsigned char hkDisplaySerializeOStream_vftable; }
@@ -72,7 +72,6 @@ hkDisplaySerializeOStream::hkDisplaySerializeOStream(hkStreamWriter* writer) thr
     }
     m_writer = writer;
 }
-}   // namespace ns_hkDisplaySerializeOStream_ctor_hkStreamWriter
 
 // @f4 0x141a90e20
 namespace ns_hkDisplaySerializeOStream_ctor_hkArray {
@@ -244,7 +243,6 @@ public:
 extern "C" void hkOArchive_writeFloat32(hkOArchive* ar, float f);
 extern "C" void hkOArchive_write32(hkOArchive* ar, int v);
 
-struct hkGeometry {};
 
 class hkDisplayGeometry : public hkReferencedObject {
 public:
@@ -511,7 +509,6 @@ uint32_t hkDisplaySerializeOStream_computeBytesRequired_hkArrayBase(const Contai
 namespace ns_hkDisplaySerializeOStream_computeBytesRequired_hkDisplayGeometry {
 // src: PC_PDB_2019 0x141a91470
 
-class hkGeometry;
 
 
 

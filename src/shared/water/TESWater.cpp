@@ -54,6 +54,17 @@
 #include "fields/TESWaterReflections.h"
 #include "fields/TESWaterSystem.h"
 #include "fields/ImageSpaceEffectDepthOfField.h"
+#include "types/NiRTTI.h"
+#include "types/TESWaterForm.h"
+#include "types/TESObjectCELL.h"
+#include "types/ImageSpaceEffectParam.h"
+#include "BSFixedString.h"
+#include "types/NiNode.h"
+#include "types/TESWaterReflections.h"
+#include "types/TESWaterNormals.h"
+#include "types/TESWaterDisplacement.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
 
 // @f4 0x1407db450
 namespace ns_TESWater_lambda_3763db3e_ctor {
@@ -578,7 +589,6 @@ namespace ns_TESWaterDisplacement_SetPosition {
 // src: public symbol name, PC_PDB_2019 0x1407dc2e0
 
 
-struct NiRTTI;
 extern NiRTTI BSWaterShaderProperty_ms_RTTI;
 
 struct BSShaderProperty
@@ -1046,10 +1056,7 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-class Actor;
-class TESWaterForm;
 class TESWorldSpace;
-class TESObjectCELL;
 
 namespace BSGraphics {
     // How a render target is bound.  src: PC_PDB_2019 BSGraphics::SetRenderTargetMode
@@ -1073,7 +1080,6 @@ namespace BSGraphics {
     };
 }
 
-class ImageSpaceEffectParam;
 
 // The image space manager.  src: f4decomp_symbols.json
 class ImageSpaceManager {
@@ -1211,8 +1217,6 @@ struct Unknown_Singleton {
 };
 
 // The water system.  src: PC_PDB_2019 TESWaterSystem
-class BSFixedString;
-class NiNode;
 class TESWaterSystem : public Unknown_Singleton {
 public:
     void UpdateWaterDisplacementSimulation();
@@ -2463,15 +2467,6 @@ bool TESWaterSystem_EnableWaterSystem(Object* object)
 // @f4 0x1407e0260
 namespace ns_TESWaterSystem_DisableWaterSystem {
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  T *operator->() const { return m_pObject; }
-};
 
 template <class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
@@ -2488,66 +2483,15 @@ public:
   }
 };
 
-class NiAVObject : public NiRefObject {
-public:
-  virtual void GetRTTI();
-  virtual void Slot03();
-  virtual void Slot04();
-  virtual void IsSwitchNode();
-  virtual void IsFadeNode();
-  virtual void IsMultiBoundNode();
-  virtual void IsGeometry();
-  virtual void IsTriStrips();
-  virtual void IsTriShape();
-  virtual void IsDynamicTriShape();
-  virtual void IsSegmentedTriShape();
-  virtual void IsSubIndexTriShape();
-  virtual void IsNiGeometry();
-  virtual void IsNiTriBasedGeom();
-  virtual void IsNiTriShape();
-  virtual void IsParticlesGeom();
-  virtual void IsParticleSystem();
-  virtual void IsLinesGeom();
-  virtual void IsLight();
-  virtual void IsBhkNiCollisionObject();
-  virtual void IsBhkBlendCollisionObject();
-  virtual void IsBhkRigidBody();
-  virtual void IsBhkLimitedHingeConstraint();
-  virtual void IsbhkNPCollisionObject();
-  virtual void CreateClone();
-  virtual void LoadBinary();
-  virtual void LinkObject();
-  virtual void RegisterStreamables();
-  virtual void SaveBinary();
-  virtual void IsEqual();
-  virtual void ProcessClone();
-  virtual void PostLinkObject();
-  virtual void StreamCanSkip();
-  virtual void GetStreamableRTTI();
-  virtual void GetBlockAllocationSize();
-  virtual void GetGroup();
-  virtual void SetGroup();
-  virtual void IsNiControllerManager();
-  virtual void UpdateControllers();
-  virtual void PerformOp();
-  virtual void AttachProperty();
-  virtual void SetMaterialNeedsUpdate();
-  virtual void SetDefaultMaterialNeedsUpdateFlag();
-  virtual void SetAppCulled(bool abAppCulled);
-};
 
 class TESWaterObject : public NiRefObject {
 public:
   char pad10[0x10];
   NiPointer<NiAVObject> spWaterGeometry;  // +0x20
 };
-class TESWaterReflections : public NiRefObject {};
-class TESWaterNormals : public NiRefObject {};
-class TESWaterDisplacement : public NiRefObject {};
 
 extern bool BSWaterShaderProperty_bEnabled;
 
-class BSFixedString;
 class TESWaterSystem {
 public:
   void *vtbl;
@@ -3492,18 +3436,6 @@ struct hknpShapeKeyPath {
     int m_size;
 };
 
-// stand-in: hkPadSpu<T> (a plain wrapper on PC)
-template <class T>
-class hkPadSpu {
-public:
-    hkPadSpu() {}
-    hkPadSpu(T v) : m_storage(v) {}
-    operator T() const { return m_storage; }
-    T operator->() const { return m_storage; }
-
-private:
-    T m_storage;
-};
 
 // stand-in: hknpShapeQueryInfo
 struct hknpShapeQueryInfo {
@@ -3535,11 +3467,6 @@ struct hknpShapeQueryInfo {
     hkVector4 m_shapeScaleOffset;       // 50
 };
 
-// stand-in: the target of the query and its filter data
-struct hknpQueryFilterData {
-    uint64_t q0;
-    uint64_t q1;
-};
 
 struct QueryTarget {
     uint64_t q00;                       // 00
@@ -4572,8 +4499,6 @@ namespace ns_BSVisit_TraverseScenegraphGeometries_DoFadeWaterRipples {
 class NiRTTI;
 class NiNode;
 class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
 class BSGeometry;
 class BSShaderProperty;
 class NiAlphaProperty;
@@ -6025,16 +5950,6 @@ uint32_t NiAVObjectNiPtrArray::BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapA
 
 // @f4 0x1407e49a0
 namespace ns_BSTArray_NiPointer_TESWaterDisplacement_BSTArrayHeapAllocator_Add {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class TESWaterDisplacement : public NiRefObject {
@@ -8173,13 +8088,7 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : iBits(other.iBits) {}
 };
 
-class Actor;
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
 
 class WadingWaterData;
 
@@ -8618,15 +8527,7 @@ void InitINISetting_bForceHighDetailReflections_Water()
 
 // @f4 0x142a687b0
 namespace ns_init_TESWaterSystem_bForceLowDetailReflections {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -8827,15 +8728,7 @@ void InitINISetting_bUseBulletWaterDisplacements_Water()
 
 // @f4 0x142a68a50
 namespace ns_init_TESWaterSystem_bUseCubeMapReflections {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -8995,15 +8888,7 @@ void InitINISetting_bUseWaterHDR()
 
 // @f4 0x142a68c90
 namespace ns_init_TESWaterSystem_bUseWaterHiRes {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -9138,15 +9023,7 @@ void InitINIPrefSetting_bUseWaterRefractions_Water()
 
 // @f4 0x142a68e70
 namespace ns_init_TESWaterSystem_bUseWaterShader {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

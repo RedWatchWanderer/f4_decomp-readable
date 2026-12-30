@@ -10,6 +10,7 @@
 #include "shared/HashSlot.h"
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/hknpSolverIdDiscriminant.h"
 
 // @f4 0x141f94670
 namespace ns_hknpTyremarkPoint_ctor_hknpTyremarksInfo {
@@ -390,7 +391,6 @@ struct hkPackedUnitVector3 {
 };
 
 
-struct hknpSolverIdDiscriminant {};
 
 
 struct hknpMotionId {unsigned value;};

@@ -16,6 +16,15 @@
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "shared/hkpSolverResults.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpIslandIdDiscriminant.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "shared/hknpSimulation.h"
+#include "types/hkpConstraintData.h"
+#include "types/hkpConstraintAtom.h"
+#include "types/hknpConstraint.h"
+#include "types/hknpImmediateConstraintIdDiscriminant.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
 
 // @f4 0x1418f6eb0
 namespace ns_hknpConstraintAtomSolverSetup_ConstraintStates_ctor {
@@ -98,7 +107,6 @@ extern const char str_Et[];
 extern const unsigned char hknpSpaceSplitter_s_cellPairToLinkIdlookup[];
 extern "C" unsigned __int64 __rdtsc(void);
 
-struct hknpIslandIdDiscriminant {};
 typedef hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant> hknpIslandId;
 
 struct hknpBodyManager
@@ -208,9 +216,6 @@ extern const char str_Et[];  // "Et"
 extern const char str_TtSort[];  // "TtSort"
 extern unsigned hkMonitorStream_m_instance;
 
-class hkBlockStreamAllocator;
-class hknpModifierManager;
-class hknpSimulation;
 
 // The space splitter's link array holds the number of links at offset 0x20.
 class hknpSpaceSplitter : public hkReferencedObject
@@ -240,21 +245,8 @@ public:
     hknpSpaceSplitter* m_spaceSplitter;
 };
 
-class hkpConstraintData;
-struct hkpConstraintAtom;
 struct hkpConstraintRuntime;
 
-// The solver cost reads the atom and result counts near the end of a constraint.
-struct hknpConstraint
-{
-    char pad0[0x22];
-    unsigned short m_sizeOfSchemas;
-    unsigned char m_numSolverResults;
-    unsigned char m_numSolverElemTemps;
-    unsigned short m_runtimeSize;
-    hkpConstraintRuntime* m_runtime;
-    unsigned __int64 m_userData;
-};
 static_assert(sizeof(hknpConstraint) == 56, "constraint size");
 
 namespace hknpConstraintAtomSolverSetup
@@ -433,7 +425,6 @@ struct hknpBody {
 
 struct hkpConstraintAtom;
 struct hkpConstraintRuntime;
-struct hknpImmediateConstraintIdDiscriminant;
 typedef hkHandle<unsigned short, 0xffff, hknpImmediateConstraintIdDiscriminant> ImmediateConstraintId;
 struct hkpConstraintData;
 class hknpConstraint {
@@ -690,8 +681,6 @@ namespace ns_hknpConstraintAtomSolverSetup_buildJacobiansMt {
 #endif
 
 // Forward declarations (// src: PC_PDB_2019, Havok 2014.1.0)
-class hkBlockStreamAllocator;
-class hkThreadLocalBlockStreamAllocator;
 struct hkpConstraintAtom;
 struct hkpConstraintRuntime;
 class hkpConstraintInstance;
@@ -700,9 +689,7 @@ class hkpConstraintQueryOut;
 class hknpWorld;
 class hknpMotionManager;
 
-struct hknpBodyIdBaseDiscriminant;
 struct hknpMotionIdBaseDiscriminant;
-struct hknpImmediateConstraintIdDiscriminant;
 struct hknpSolverIdDiscriminant;
 
 typedef hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> hknpConstraintId;

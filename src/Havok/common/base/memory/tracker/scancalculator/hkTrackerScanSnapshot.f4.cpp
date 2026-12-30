@@ -1,25 +1,12 @@
 // Functions of Havok/common/base/memory/tracker/scancalculator/hkTrackerScanSnapshot in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include "types/hkTrackerLayoutCalculator.h"
 
 // @f4 0x141aba650
-namespace ns_hkTrackerScanSnapshot_ctor {
-class hkMemoryAllocator;
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject();
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    hkReferencedObject() : memSizeAndRefCount(0xffff0001) {}
-    virtual ~hkReferencedObject();
-
-    uint32_t memSizeAndRefCount;
-};
 
 
 
@@ -63,7 +50,6 @@ public:
     uint64_t m_numFreeElements;
 };
 
-class hkTrackerLayoutCalculator;
 
 class hkTrackerScanSnapshot : public hkReferencedObject
 {
@@ -99,4 +85,3 @@ hkTrackerScanSnapshot::hkTrackerScanSnapshot()
       m_layoutCalc(0)
 {
 }
-}   // namespace ns_hkTrackerScanSnapshot_ctor

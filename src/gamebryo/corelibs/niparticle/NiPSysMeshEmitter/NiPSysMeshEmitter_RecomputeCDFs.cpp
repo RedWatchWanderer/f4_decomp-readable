@@ -21,89 +21,23 @@
 #include "shared/NiTNewInterface.h"
 #include "shared/NiTArray.h"
 #include "shared/NiTObjectArray.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiBinaryExtraData.h"
+#include "NiObjectNET.h"
+#include "types/NiNode.h"
+#include "types/NiCollisionObject.h"
+#include "NiAVObject.h"
+#include "types/NiProperty.h"
+#include "types/BSGeometry.h"
+#include "types/BSTriShape.h"
+#include "types/NiParticleSystem.h"
+#include "types/NiPSysModifier.h"
+#include "types/NiPSysEmitter.h"
+#include "types/NiGeometry.h"
 
 
-class NiTimeController;
-class NiExtraDataContainer;
-class NiBinaryExtraData : public NiExtraData
-{
-public:
-    char* m_pcBinaryData;
-    unsigned int m_uiSize;
-};
-class NiObjectNET : public NiObject
-{
-public:
-    NiExtraData* GetExtraData(const BSFixedString& kKey) const;
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
-class NiNode;
-class NiCollisionObject;
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    NiTFlags<unsigned __int64, NiAVObject> m_uFlags;
-    unsigned __int64 uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType;
-    unsigned char cMeshLODFadingLevel;
-    unsigned char ucCurrentMeshLODLevel;
-    unsigned char ucPreviousMeshLODLevel;
-};
-class NiProperty;
 namespace BSSkin { class Instance; }
-class BSGeometry : public NiAVObject
-{
-public:
-    NiBound kModelBound;
-    NiPointer<NiProperty> spProperties[2];
-    NiPointer<BSSkin::Instance> spSkinInstance;
-    void* pRendererData;
-    unsigned __int64 uiVertexDesc;
-    unsigned char ucType;
-    bool Registered;
-};
-class BSTriShape : public BSGeometry
-{
-public:
-    unsigned int TriangleCount;
-    unsigned short VertexCount;
-};
-class NiParticleSystem;
-class NiPSysModifier : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    unsigned int m_uiOrder;
-    NiParticleSystem* m_pkTarget;
-    bool m_bActive;
-};
-class NiPSysEmitter : public NiPSysModifier
-{
-public:
-    float fEmissionRemainder;
-    float m_fSpeed;
-    float m_fSpeedVar;
-    float m_fDeclination;
-    float m_fDeclinationVar;
-    float m_fPlanarAngle;
-    float m_fPlanarAngleVar;
-    NiColorA m_kInitialColor;
-    float m_fInitialRadius;
-    float m_fRadiusVar;
-    float m_fLifeSpan;
-    float m_fLifeSpanVar;
-    float m_fScale;
-};
-class NiGeometry;
 class NiPSysMeshEmitter : public NiPSysEmitter
 {
 protected:

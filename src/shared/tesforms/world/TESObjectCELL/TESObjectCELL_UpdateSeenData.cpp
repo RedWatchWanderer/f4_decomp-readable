@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
+#include "types/INTERIOR_DATA.h"
 
 class SeenData;
 class ExtraDataList {
@@ -35,7 +36,6 @@ struct CellExteriorData {
   float worldX, worldY;
 };
 
-class INTERIOR_DATA;
 class TESObjectCELL : public TESForm {
 public:
   char fullName[0x10];

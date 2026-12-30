@@ -3,12 +3,12 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <xmmintrin.h>
+#include "types/hkpConstraintData.h"
 
 // @f4 0x1419e7d40
 namespace ns_hkpBridgeConstraintAtom_init {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-class hkpConstraintData;
 
 class hkpBridgeConstraintAtom
 {

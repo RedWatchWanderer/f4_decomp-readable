@@ -1,6 +1,7 @@
 // Functions of game/interface/BackgroundScreenModel in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1409e5950
 namespace ns_BackgroundScreenModel_ctor {
@@ -67,7 +68,6 @@ Screen* BackgroundScreenModel_ctor(Screen* self)
 
 // @f4 0x1409e5a10
 namespace ns_BackgroundScreenModel_dtor {
-struct BSFixedString;
 
 struct NiNode
 {

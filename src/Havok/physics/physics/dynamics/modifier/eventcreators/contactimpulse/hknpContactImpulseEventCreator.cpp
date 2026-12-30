@@ -7,6 +7,7 @@
 #include <emmintrin.h>
 #include <cstddef>
 #include "hknpCollisionTypes.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
 
 // @f4 0x14177e5f0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -18,7 +19,6 @@ namespace ns_hknpContactImpulseEventCreator_manifoldDestroyedCallback {
 //      vtable slot 0x20; the event is a 0x40-byte hkCommand of primary type 3 (physics events), sub type 3, laid out
 //      as in the sibling postContactSolve 0x14177e690)
 
-struct hknpBodyIdBaseDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant> hknpBodyIdBase;
 
 

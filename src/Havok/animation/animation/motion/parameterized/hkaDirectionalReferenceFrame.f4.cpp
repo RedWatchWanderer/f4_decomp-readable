@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include "havok_base.h"
+#include "types/hkaParameterizeAnimationUtil.h"
 
 // @f4 0x141f9f660
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -82,7 +83,6 @@ hkaDirectionalReferenceFrame::hkaDirectionalReferenceFrame(const MotionExtractio
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141f9f740
-namespace ns_hkaDirectionalReferenceFrame_ctor_hkaDefaultAnimatedReferenceFrame {
 // Havok 2014.1 hkaAnimatedReferenceFrame.h
 class hkaAnimatedReferenceFrame : public hkReferencedObject
 {
@@ -132,12 +132,6 @@ class hkaParameterizedReferenceFrame : public hkaDefaultAnimatedReferenceFrame
 		virtual hkReal getDistanceCovered() const = 0;
 };
 
-// Havok 2014.1 hkaParameterizeAnimationUtil.h
-class hkaParameterizeAnimationUtil
-{
-	public:
-		static void __cdecl computeMovementDisplacement( const hkaAnimatedReferenceFrame* referenceFrame, hkVector4fParameter rotationAxis, hkVector4f& outDirection );
-};
 
 // Havok 2014.1 hkaDirectionalReferenceFrame.h
 class hkaDirectionalReferenceFrame : public hkaParameterizedReferenceFrame
@@ -158,7 +152,6 @@ hkaDirectionalReferenceFrame::hkaDirectionalReferenceFrame( const hkaDefaultAnim
 {
 	hkaParameterizeAnimationUtil::computeMovementDisplacement( baseReferenceFrame, baseReferenceFrame->m_up, m_movementDir );
 }
-}   // namespace ns_hkaDirectionalReferenceFrame_ctor_hkaDefaultAnimatedReferenceFrame
 
 // @f4 0x141f9fc20
 namespace ns_hkaDirectionalReferenceFrame_scalar_deleting_dtor {

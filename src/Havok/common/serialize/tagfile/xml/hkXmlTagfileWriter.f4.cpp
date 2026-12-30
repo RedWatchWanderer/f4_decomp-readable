@@ -9,12 +9,15 @@
 #include "shared/hkDataClass.h"
 #include "shared/hkStringMapOperations.h"
 #include "shared/hkCachedHashMap.h"
+#include "types/hkDataObjectImpl.h"
+#include "types/hkDataClassImpl.h"
+#include "types/hkDataWorld.h"
+#include "types/hkFloatParseUtil.h"
 
 // @f4 0x1417f0bb0
 namespace ns_hkXmlTagfileWriter_save {
 // src: PC_PDB_2019 0x1417f0bb0
 
-class hkDataObjectImpl;
 
 
 class hkTagfileWriter : public hkReferencedObject
@@ -263,33 +266,8 @@ struct hkDataClass_MemberInfo {
     hkDataClass_MemberInfo() : m_name(0), m_owner(0), m_type(0), m_defaultVal(0) {}
 };
 
-class hkDataClassImpl;
 
-class hkDataWorld {
-public:
-    virtual ~hkDataWorld();
-    virtual void v1();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject();
-    virtual void newClass();
-    virtual void newObject();
-    virtual void newArray();
-    virtual void getType();
-    virtual void getContents();
-    virtual void findAllClasses();
-    virtual hkDataClassImpl* findClass(const char* name); // +0x50
-};
 
-class hkDataClassImpl {
-public:
-    virtual ~hkDataClassImpl();
-    virtual hkDataWorld* getWorld() const;         // +0x08
-    virtual const char* getName() const;           // +0x10
-    virtual int getVersion() const;                // +0x18
-    virtual hkDataClassImpl* getParent() const;    // +0x20
-    virtual void isSuperClass();
-    virtual int getNumDeclaredMembers() const;     // +0x30
-};
 
 class hkDataClass {
 public:
@@ -346,7 +324,6 @@ struct hkDataObject_Handle {
     void* p1;
 };
 
-class hkDataClassImpl;
 
 class hkDataClass {
 public:
@@ -941,8 +918,6 @@ void Context::writeFile(const hkDataObject& topObj, hkStreamWriter* stream)
 }   // namespace ns_Context_writeFile
 
 // @f4 0x1417f4540
-namespace ns_Context_writeFloat {
-class hkFloatParseUtil { public: static void calcFloatTextWithPoint(float,hkStringBuf&); };
 struct XmlWriterOptions { bool verbose,writeFloatsAsHex; };
 class Context { public: void writeFloat(hkOstream&,float); };
 // src: PC_PDB_2019 0x1417f4540
@@ -963,7 +938,6 @@ void Context::writeFloat(hkOstream& os,float r) {
     } else hkFloatParseUtil::calcFloatTextWithPoint(r,s);
     os.write(s.cString(),s.getLength());
 }
-}   // namespace ns_Context_writeFloat
 
 // @f4 0x1417f4790
 namespace ns_Context_writeObjectMembers {
@@ -1103,11 +1077,6 @@ void XmlWriter::writeObjectFields(const hkDataObject& obj, hkOstream& os) {
 
 // @f4 0x1417f4a30
 namespace ns_Context_writeReals {
-class hkFloatParseUtil
-{
-public:
-    static void calcFloatTextWithPoint(float value, hkStringBuf& text);
-};
 
 class hkTagfileWriter
 {

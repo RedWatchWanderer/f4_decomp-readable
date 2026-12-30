@@ -435,7 +435,6 @@ void hkThreadMemory::getMemoryStatistics(MemoryStatistics& u) const
 }   // namespace ns_hkThreadMemory_getMemoryStatistics
 
 // @f4 0x141e21460
-namespace ns_hkThreadMemory_getAllocatedSize {
 
 struct hkThreadMemory : hkMemoryAllocator
 {
@@ -475,7 +474,6 @@ int hkThreadMemory::getAllocatedSize(void const* obj, int numBytes) const
     }
     return m_memory->getAllocatedSize(obj, numBytes);
 }
-}   // namespace ns_hkThreadMemory_getAllocatedSize
 
 // @f4 0x141e214c0
 namespace ns_hkThreadMemory_onRowEmpty {

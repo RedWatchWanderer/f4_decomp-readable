@@ -40,6 +40,12 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableScrapAllocator.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
+#include "types/ScrapHeap.h"
+#include "types/ExtraDataList.h"
+#include "types/IMenu.h"
+#include "types/UIMessage.h"
 
 // @f4 0x140ba2d70
 namespace ns_PowerArmorModMenu_lambda_3917b636_operator_call {
@@ -537,7 +543,6 @@ char* PowerArmorModMenu_GetBuildConfirmButtonLabel(char* self)
 namespace ns_PowerArmorModMenu_GetBuildConfirmQuestion {
 // PowerArmorModMenu::GetBuildConfirmQuestion (PDB 1.10.155)
 
-class TESForm;
 
 struct TESFullName
 {
@@ -951,8 +956,6 @@ void Object::PowerArmorModMenu_GetCurrent3D()
 namespace ns_PowerArmorModMenu_GetIsValidInventoryItem {
 // src: PC_PDB_2019 0x140ba34e0
 
-class BGSKeyword;
-class TBO_InstanceData;
 
 class BGSKeywordForm {
 public:
@@ -2946,7 +2949,6 @@ extern "C" uint32_t PowerArmorModMenu_lambda_8a9ad0e5_operator_call(Cls* self, v
 // @f4 0x140ba5ea0
 namespace ns_AddUnique_BGSMod_Attachment_Mod_BSScrapArrayAllocator_PowerArmorModMenu {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* scrapHeap;      // 0x00
@@ -3879,7 +3881,6 @@ public:
     }
 };
 
-class ExtraDataList;
 class TESBoundObject;
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -4181,11 +4182,6 @@ namespace ns_BGSInventoryItem_ForEachStack_lambda_8a9ad0e5 {
 // BGSInventoryItem::ForEachStack<<lambda_8a9ad0e58934075848bbf27337d2ca79> > (src: PC_PDB_2019 0x140ba6f50)
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 
-class ExtraDataList
-{
-public:
-    bool CompareListForUI(const ExtraDataList& arOther) const;
-};
 
 struct IndexArray
 {
@@ -5065,14 +5061,6 @@ void** BSTSmartPointer_operator_assign_PowerArmorModMenu(void** self, long* rhs)
 namespace ns_PowerArmorModMenu_vector_deleting_dtor {
 
 
-// src: PC_PDB_2019 0x140ba7d3c
-// src: RTTI PowerArmorModMenu
-class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser
-{
-public:
-    IMenu();
-    virtual ~IMenu();
-};
 
 class PowerArmorModMenu : public IMenu
 {
@@ -5081,7 +5069,6 @@ public:
 };
 
 // src: PC_PDB_2019 0x140ba7f10
-class UIMessage;
 extern char* g_pPowerArmorModMenuNameA;
 
 template <class Menu, char** Name>

@@ -12,6 +12,9 @@
 #include "shared/ThreadData.h"
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
+#include "types/hkPackfileSectionHeader.h"
+#include "types/hkClassNameRegistry.h"
+#include "types/hkResource.h"
 
 // @f4 0x14174a0e0
 namespace ns_hkNativePackfileUtils_load {
@@ -710,11 +713,6 @@ public:
     virtual void registerTypeInfo();
     virtual const hkTypeInfo *finishLoadedObject(void *,const char *) const;
 };
-class hkClassNameRegistry : public hkReferencedObject {
-public:
-    virtual void getName();
-    virtual const hkClass *getClassByName(const char *) const;
-};
 // src: PC_PDB_2019 0x14174b150
 void _applyVirtualFixups(const hkPackfileSectionHeader &inSection,
                          const hkPackfileSectionHeader &outSection,
@@ -1056,10 +1054,6 @@ struct TrackedObjectsArray_Element
     uint8_t data[16];
 };
 
-struct hkPackfileSectionHeader
-{
-    uint8_t data[64];
-};
 
 template <typename T>
 struct hkArray
@@ -1572,19 +1566,12 @@ void LOCALNAMESPACE_hkNativeResource_callDestructors(Object* apArg1)
 }   // namespace ns_LOCALNAMESPACE_hkNativeResource_callDestructors
 
 // @f4 0x14174c0a0
-namespace ns_hkResource_callDestructors {
-// src: PC_PDB_2019 (hkResource), 16 bytes
-class hkResource {
-public:
-    virtual void callDestructors();
-};
 
 // A plain resource has no destructors to run.
 // src: PC_PDB_2019 0x14174c0a0
 void hkResource::callDestructors()
 {
 }
-}   // namespace ns_hkResource_callDestructors
 
 // @f4 0x14174c0b0
 namespace ns_hkArrayBase_hkPackfileSectionHeader_clear_hkNativePackfileUtils {
@@ -1973,20 +1960,6 @@ unsigned int hkPackfileSectionHeader_getImportsSize(const Record* record)
 
 // @f4 0x14174c3d0
 namespace ns_hkPackfileSectionHeader_getLocalSize {
-// src: PC_PDB_2019 0x14174c3d0
-struct hkPackfileSectionHeader
-{
-    char m_sectionTag[19];
-    char m_nullByte;
-    int m_absoluteDataStart;
-    int m_localFixupsOffset;
-    int m_globalFixupsOffset;
-    int m_virtualFixupsOffset;
-    int m_exportsOffset;
-    int m_importsOffset;
-    int m_endOffset;
-    char m_pad[16];
-};
 
 int hkPackfileSectionHeader_getLocalSize(const hkPackfileSectionHeader* header)
 {

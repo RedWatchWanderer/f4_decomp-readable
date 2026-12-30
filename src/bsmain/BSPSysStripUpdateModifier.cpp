@@ -9,6 +9,8 @@
 #include <string.h>
 #include "Setting.h"
 #include <stdlib.h>
+#include "types/NiParticleSystem.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141cfd590
 namespace ns_BSPSysStripUpdateModifier_CreateClone {
@@ -198,7 +200,6 @@ float BSStripPSysData_GetPointLastUpdateTime(StripParticleData* data, uint16_t i
 void BSStripPSysData_UpdatePoints(StripParticleData* data, uint16_t index, float time, void* system, void* transform);  // adds a strip point
 
 // src: RTTI (.?AVBSPSysStripUpdateModifier@@); fields from this function
-class NiParticleSystem;
 class BSPSysStripUpdateModifier {
 public:
     virtual ~BSPSysStripUpdateModifier();
@@ -327,7 +328,6 @@ void* BSPSysStripUpdateModifier::BSPSysStripUpdateModifier_scalar_deleting_dtor(
 
 // @f4 0x141cfda10
 namespace ns_BSPSysStripUpdateModifier_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSPSysStripUpdateModifier_ms_RTTI;
 
 class BSPSysStripUpdateModifier {

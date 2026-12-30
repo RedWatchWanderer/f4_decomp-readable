@@ -14,10 +14,10 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "SEX.h"
+#include "types/BGSAction.h"
 
 class Actor;
 class AIProcess;
-class BGSAction;
 class NiAVObject;
 class TESIdleForm;
 class TESObjectCELL;

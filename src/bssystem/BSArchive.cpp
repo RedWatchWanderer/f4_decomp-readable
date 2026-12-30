@@ -5,6 +5,7 @@
 #include <ctype.h>
 #include <stdint.h>
 #include <windows.h>
+#include "types/BSFileEntry.h"
 
 // @f4 0x141b68b70
 extern const unsigned long crc_table[8][256];
@@ -3126,8 +3127,6 @@ bool BSDirectoryEntry_IsFileEntryInDirectory(const Table* table, const Entry* en
 }   // namespace ns_BSDirectoryEntry_IsFileEntryInDirectory
 
 // @f4 0x141b69a90
-namespace ns_BSArchive_IsFileEntryInArchive {
-class BSFileEntry { public: uint64_t hash; unsigned iSize, iOffset; };
 struct BSDirectoryEntry { uint64_t hash; unsigned fileCount; BSFileEntry* files; };
 class BSArchive {
 public:
@@ -3148,7 +3147,6 @@ bool BSArchive::IsFileEntryInArchive(BSFileEntry* file) const {
     }
     return false;
 }
-}   // namespace ns_BSArchive_IsFileEntryInArchive
 
 // @f4 0x141b69ad0
 namespace ns_BSArchiveHeader_ArchiveFlag_ctor {

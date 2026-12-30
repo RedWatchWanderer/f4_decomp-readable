@@ -11,6 +11,7 @@
 #include "ENUM_FORM_ID.h"
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/BSISoundCategory.h"
+#include "types/TESFullName.h"
 
 namespace BSContainer
 {
@@ -55,12 +56,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (TESFullName: BaseFormComponent + BSFixedString, size 0x10)
-class TESFullName : public BaseFormComponent
-{
-public:
-    BSFixedString cFullName; // 0x08
-};
 
 // src: PC_PDB_2019 (BGSSoundCategory: TESForm + TESFullName + BSISoundCategory, uiAppFlags at 0x60)
 class BGSSoundCategory

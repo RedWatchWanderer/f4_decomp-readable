@@ -4,13 +4,12 @@
 #include "havok_base.h"
 #include <intrin.h>
 #include <new>
+#include "shared/hclCollidable.h"
+#include "shared/hclConstraintSet.h"
+#include "types/hclAction.h"
 
 // @f4 0x141ec1880
-namespace ns_hclSimClothData_ctor_char {
-class hclCollidable;
-class hclConstraintSet;
 class hclSimClothPose;
-class hclAction;
 
 class hclSimClothData : public hkReferencedObject {
 public:
@@ -103,7 +102,6 @@ hclSimClothData::hclSimClothData(const char *name, int numParticles)
     m_staticCollisionMasks.setSize(numParticles, 0);
     m_perParticlePinchDetectionEnabledFlags.setSize(numParticles, false);
 }
-}   // namespace ns_hclSimClothData_ctor_char
 
 // @f4 0x141ec1b40
 namespace ns_hclSimClothData_dtor {

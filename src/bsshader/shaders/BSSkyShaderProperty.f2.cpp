@@ -1,14 +1,14 @@
 // Functions of bsshader/shaders/BSSkyShaderProperty in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/BSGeometry.h"
+#include "types/BSSkyShader.h"
+#include "types/BSLight.h"
 
 // @f4 0x14287c400
 namespace ns_BSSkyShaderProperty_GetRenderPasses {
-struct BSGeometry;
 struct BSShaderAccumulator;
-struct BSSkyShader;
 struct BSSkyShaderProperty;
 struct NiTexture;
-struct BSLight;
 
 struct BSRenderPass {
   char passData[0x4c];

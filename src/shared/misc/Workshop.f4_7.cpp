@@ -9,6 +9,16 @@
 #include "MagicTarget.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
+#include "types/ActorCause.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSLocation.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/DialogueResponse.h"
+#include "types/MagicCaster.h"
+#include "NiAVObject.h"
+#include "types/FORM.h"
+#include "NiObjectNET.h"
 
 // @f4 0x1402003e0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -17,16 +27,7 @@ namespace ns_SplineUtils_GetClosestConnectionType {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
 extern "C" int atexit(void (*)(void));
-class ActorCause;
-class BGSEquipSlot;
-class BGSLoadFormBuffer;
-class BGSLocation;
-class BGSSaveFormBuffer;
-class DialogueResponse;
-class MagicCaster;
-class NiAVObject;
 class TESFile;
-struct FORM;
 struct TESBoundObject;
 
 class TESObjectREFR
@@ -176,16 +177,7 @@ public:
     void GetTransform(NiTransform& arTransform) const;
 };
 
-class NiObjectNET
-{
-public:
-    virtual ~NiObjectNET();
-    NiExtraData* GetExtraData(const BSFixedString& arName) const;
-};
 
-class NiAVObject : public NiObjectNET
-{
-};
 
 namespace BSConnectPoint
 {

@@ -14,6 +14,8 @@
 #include "NiAVObject.h"
 #include "BSTArray_inst.h"
 #include "shared/Vector3.h"
+#include "types/BSFadeNode.h"
+#include "types/BSLight.h"
 
 // @f4 0x14286e550
 namespace ns_BSDynamicObjectQueryManager_SetEnabled {
@@ -477,14 +479,7 @@ extern "C" void BSDynamicObjectQueryManager_WaitForJobs()
 
 // @f4 0x14286ecd0
 namespace ns_BSDynamicObjectQueryManager_ProcessDeferredAddFadeNodeToLightTasks {
-class BSFadeNode
-{
-};
 
-struct BSLight
-{
-    void AddFadeNode(BSFadeNode* node);
-};
 
 struct DeferredTask
 {
@@ -2621,10 +2616,6 @@ void JobData::Init()
 
 // @f4 0x142870730
 namespace ns_BSDynamicObjectQueryManager_DeferredTasks_Kill {
-class BSTObjectArenaHeapAlloc {
-public:
-  void Deallocate(void *apBlock) const;
-};
 
 template <class T, class Allocator, unsigned N>
 class BSTObjectArena : public Allocator {

@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "types/ENCOUNTER_ZONE_GAME_DATA.h"
 
 // @f4 0x140373020
 namespace ns_BGSEncounterZone_CreateNoZone {
@@ -32,10 +33,6 @@ struct ENCOUNTER_ZONE_DATA {
     uint8_t cMinLevel, cFlags, cMaxLevel;
 };
 
-struct ENCOUNTER_ZONE_GAME_DATA {
-    unsigned iDetachTime, iAttachTime, iResetTime;
-    uint16_t sZoneLevel;
-};
 
 extern const char str_NoZoneZone[];
 class BGSEncounterZone : public TESForm {

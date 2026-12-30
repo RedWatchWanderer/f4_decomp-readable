@@ -5,17 +5,14 @@
 #include "shared/hkStringMapOperations.h"
 #include "shared/hkbEvent.h"
 #include "hkbGeneratorOutput.h"
+#include "types/hkbCondition.h"
+#include "types/hkbAttachmentManager.h"
 
 // @f4 0x14198c940
 namespace ns_hkbCharacter_initializeLua {
 extern hkContainerTempAllocator::Allocator hkContainerTempAllocator_s_alloc;
 struct NodeInfoAllocator {
     hkMemoryAllocator& get(const void*) const { return hkContainerTempAllocator_s_alloc; }
-};
-class hkbCondition : public hkReferencedObject {
-public:
-    virtual bool isTrue() const;
-    virtual bool requiresLua() const;
 };
 struct TransitionInfo {
     char intervalsAndEffect[40];
@@ -109,7 +106,6 @@ void hkbCharacter::initializeLua() {
 namespace ns_hkbCharacter_initScriptFiles {
 class Dummy;
 class hkbPhysicsInterface;
-class hkbAttachmentManager;
 class hkbCharacter;
 
 extern hkContainerHeapAllocator::Allocator hkContainerTempAllocator_s_alloc;

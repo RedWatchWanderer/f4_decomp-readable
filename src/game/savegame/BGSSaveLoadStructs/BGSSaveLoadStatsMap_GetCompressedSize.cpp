@@ -1,11 +1,9 @@
 #include "MemoryManager.h"
 #include "shared/BGSSaveLoadBuffer.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSSaveGameBuffer.h"
+#include "types/BGSSaveFormBuffer.h"
 
-class ScrapHeap {
-public:
-    void *Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment) throw();
-    void Deallocate(void *apMem) throw();
-};
 
 // Game unit BGSSaveLoadStructs.obj builds without /EHsc (pdb.json unit_flags); throw() suppresses pack /EHsc unwind frame.
 template <unsigned SIZE> class ScrapBuffer {
@@ -32,18 +30,7 @@ unsigned int CompressBuffer(void *apInputBuffer, unsigned int auiInputBufferSize
 }
 
 
-class BGSSaveGameBuffer {
-public:
-    char header[8];
-    BGSSaveLoadBuffer Buffer;
-    unsigned int iBufferSize;
-    unsigned int iBufferPosition;
-};
 
-class BGSSaveFormBuffer : public BGSSaveGameBuffer {
-public:
-    char formHeader[0x30 - 0x18];
-};
 
 class BGSSaveLoadStatsMap {
 public:

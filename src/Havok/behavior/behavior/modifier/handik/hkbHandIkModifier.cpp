@@ -784,7 +784,6 @@ void hkbHandIkModifier::doArmIKModelSpace(int hand, float firstJointGain, float 
 // @f4 0x141ee39b0
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_hkbHandIkModifier_doArmIKWorldSpace {
 #define g_vectorfConstants g_vectorfConstants_2
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 
@@ -815,7 +814,6 @@ void hkbHandIkModifier::doArmIKWorldSpace(int hand, float firstJointGain, float 
     doArmIKModelSpace(hand, firstJointGain, secondJointGain, endJointGain, modelFromTarget.m_translation,
                       modelFromTarget.m_rotation, poseInOut);
 }
-}   // namespace ns_hkbHandIkModifier_doArmIKWorldSpace
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")
 

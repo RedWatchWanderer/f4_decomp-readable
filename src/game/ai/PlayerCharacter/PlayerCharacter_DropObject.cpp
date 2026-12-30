@@ -19,6 +19,7 @@
 #include "shared/BGSEquipIndex.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "shared/BGSObjectInstance.h"
+#include "types/AMMO_DATA.h"
 
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts,
 // virtual slots and template arguments of the stand-in types; template parameter names are ours as
@@ -798,16 +799,6 @@ public:
 // src: PDB 1.10.155 (member)
 class BGSProjectile;
 
-// src: PDB 1.10.155 (members, the size, 0x18)
-struct AMMO_DATA
-{
-    BGSProjectile* pProjectile;    // 00
-    unsigned int uiHealth;         // 08
-    unsigned char cFlags;          // 0C
-    uint8_t unknown00D[3];
-    float fDamage;                 // 10
-    uint8_t unknown014[4];
-};
 
 // src: PDB 1.10.155 (base, data, the size, 0x1B0)
 class TESAmmo : public TESBoundObject

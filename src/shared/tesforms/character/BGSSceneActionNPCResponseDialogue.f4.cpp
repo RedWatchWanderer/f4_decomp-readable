@@ -11,14 +11,17 @@
 #include "BSExtraData.h"
 #include "shared/HandleManager.h"
 #include "BSPointerHandle.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSSoundOutput.h"
+#include "types/BGSScenePhase.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSDialogueBranch.h"
 
 // @f4 0x1402c2af0
 namespace ns_BGSSceneActionNPCResponseDialogue_StartAction {
 class Actor;
 class AIProcess;
-class BGSLoadFormBuffer;
 class BGSScene;
-class BGSSoundOutput;
 class ExtraDataList;
 class TESFile;
 class TESObjectREFR;
@@ -1195,8 +1198,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-class BGSLoadFormBuffer;
-class BGSScenePhase;
 
 // A NiPointer that takes its object from a handle.  src: PC_PDB_2019 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR,HandleManager> >
 template <class Interface>
@@ -1247,8 +1248,6 @@ public:
 
 
 class TESTopic;
-class BGSKeyword;
-class BGSSoundOutput;
 
 // The shared part of the scene actions that run a conversation.  src: PC_PDB_2019 BGSSceneActionConversationBase
 class BGSSceneActionConversationBase : public BGSSceneAction {
@@ -1353,8 +1352,6 @@ private:
 };
 
 class TESTopic;
-class BGSKeyword;
-class BGSDialogueBranch;
 
 // src: PC_PDB_2019 (TESQuest)
 class TESQuest
@@ -1552,8 +1549,6 @@ private:
 };
 
 class TESTopicInfo;
-class BGSKeyword;
-class BGSDialogueBranch;
 
 // src: PC_PDB_2019 (TESQuest)
 class TESQuest
@@ -1859,7 +1854,6 @@ public:
 };
 
 class TESTopic;
-class BGSKeyword;
 
 // src: PC_PDB_2019 (BGSSceneActionConversationBase)
 // src: reasoned layout (one topic and one subtype keyword per player response)

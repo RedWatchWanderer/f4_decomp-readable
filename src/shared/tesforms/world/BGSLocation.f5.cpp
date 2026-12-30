@@ -5,6 +5,7 @@
 #include <new>
 #include "BSReadWriteLock.h"
 #include "shared/BSAutoLockWriteLockPolicy.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x14037fe10
 namespace ns_BGSLocation_SetKeywordData {
@@ -30,7 +31,6 @@ struct MemoryContextScope {
 
 };
 
-class BGSKeyword;
 
 // src: PC_PDB_2019 (class name)
 

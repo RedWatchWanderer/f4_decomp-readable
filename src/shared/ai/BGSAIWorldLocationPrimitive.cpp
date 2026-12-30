@@ -18,6 +18,7 @@
 #include "shared/RefCounted.h"
 #include "shared/BGSTypedItem.h"
 #include "BSPointerHandle.h"
+#include "types/BGSPrimitive.h"
 
 // @f4 0x1400089f0
 namespace ns_BGSAIWorldLocationPrimitive_ctor {
@@ -98,7 +99,6 @@ extern "C" {
     void BGSAIWorldLocationPrimitive_Setup(BGSAIWorldLocationPrimitive* self);
 }
 
-class BGSPrimitive;
 struct BGSAIWorldLocationPrimitive {
     const uintptr_t* vtable;
     void* reference;
@@ -411,7 +411,6 @@ public:
 
 class BGSAIWorldLocation : public IAIWorldLocation {};
 
-class BGSPrimitive;
 
 class BGSAIWorldLocationPrimitive : public BGSTypedItem<BGSAIWorldLocationPrimitive, BGSAIWorldLocation> {
 public:

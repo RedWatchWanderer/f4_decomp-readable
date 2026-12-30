@@ -18,6 +18,9 @@
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
 #include "shared/CombatInventory.h"
+#include "types/CombatState.h"
+#include "types/CombatGroup.h"
+#include "types/CombatBehavior.h"
 
 // @f4 0x14118b5a0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -76,12 +79,6 @@ struct ActorRef {
   }
 };
 
-struct CombatState {
-  char perception[0x21];
-  bool bTargetLost;
-  char detected[5];
-  bool bTarget360LOS;
-};
 
 class CombatController {
 public:
@@ -659,12 +656,7 @@ typedef BSPointerHandleManagerInterface<Actor, HandleManager>
     ActorHandleManager;
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
 extern float AITimer_fTimer;
-class CombatGroup;
 class CombatArea;
-class CombatState {
-public:
-  bool GetTargetLastSuspectedLocation(NiPoint3 &) const;
-};
 struct CombatController {
   char controllerData[0x40];
   CombatGroup *pCombatGroup;
@@ -724,10 +716,6 @@ public:
     return eState >= kFirstActive && eState <= kLastActive;
   }
   void Stop();
-};
-class CombatBehavior {
-protected:
-  bool CheckTargetChanged();
 };
 class CombatRange {
 public:

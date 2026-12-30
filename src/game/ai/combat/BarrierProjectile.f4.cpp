@@ -12,13 +12,14 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/ActiveEffect.h"
 
 // @f4 0x140fa2f20
 namespace ns_BarrierProjectile_dtor {
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 
 
@@ -85,11 +86,6 @@ BarrierProjectile::~BarrierProjectile()
 
 // @f4 0x140fa3560
 namespace ns_BarrierProjectile_OnLeaveBarrier {
-class ActiveEffect {
-public:
-    char pad_0000[0x84];
-    unsigned int uiFlags;   // 0x84
-};
 class EffectSetting {
 public:
     char pad_0000[0x70];

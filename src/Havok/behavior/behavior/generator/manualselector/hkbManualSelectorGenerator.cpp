@@ -701,7 +701,6 @@ void hkbManualSelectorGenerator_getSelectedGeneratorIndex(Data* owner, void* con
 }   // namespace ns_hkbManualSelectorGenerator_getSelectedGeneratorIndex
 
 // @f4 0x141eedf40
-namespace ns_hkbManualSelectorGenerator_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141eedf40
 
 extern char hkbGenerator_vftable[];
@@ -742,7 +741,6 @@ hkbManualSelectorGenerator::hkbManualSelectorGenerator(hkFinishLoadedObjectFlag 
     if (flag.m_finishing != 0)
         base.flags = 5;
 }
-}   // namespace ns_hkbManualSelectorGenerator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141eedfb0
 namespace ns_hkMemoryAllocator_bufAlloc_hkbGenerator {

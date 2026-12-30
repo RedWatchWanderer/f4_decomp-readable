@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "types/ContainerItemExtra.h"
 
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
 extern void *MemoryManager_Allocate(MemoryManager *self, size_t aSize, unsigned int auiAlignment, bool abAlignmentRequired);
@@ -26,7 +27,6 @@ struct MemoryContext
     ~MemoryContext() { etMemContextS = previous; }
 };
 class TESBoundObject;
-struct ContainerItemExtra;
 struct CONTAINER_OBJECT_FILE
 {
     unsigned objectID;

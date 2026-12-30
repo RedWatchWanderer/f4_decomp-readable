@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <emmintrin.h>
 #include <xmmintrin.h>
+#include "types/hkMemorySystem.h"
 
 // @f4 0x141a7ea00
 unsigned int* hkMemorySystem_FrameInfo_ctor(unsigned int* destination, unsigned int value)
@@ -72,19 +73,11 @@ bool Obj::hkMemorySystem_heapCanAllocTotal()
 }   // namespace ns_hkMemorySystem_heapCanAllocTotal
 
 // @f4 0x141a7ea70
-namespace ns_hkMemorySystem_garbageCollectThread {
-// hkMemorySystem is the owning class (virtual function slot 12). Only the
-// vtable pointer is needed here, so no fields are declared.
-class hkMemorySystem {
-public:
-    virtual void garbageCollectShared();
-};
 
 // src: PC_PDB_2019 0x141a7ea70
 void hkMemorySystem::garbageCollectShared()
 {
 }
-}   // namespace ns_hkMemorySystem_garbageCollectThread
 
 // @f4 0x141a7ea80
 namespace ns_hkMemorySystem_garbageCollectShared {

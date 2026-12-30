@@ -11,6 +11,11 @@
 #include "shared/HandleManager.h"
 #include "shared/CombatBlackboardKey.h"
 #include "shared/CombatBehaviorContext.h"
+#include "types/RACE_DATA.h"
+#include "types/CombatGroup.h"
+#include "types/CombatState.h"
+#include "types/CombatInventory.h"
+#include "types/BGSLoadedReferenceCollection.h"
 
 // @f4 0x1410cc7f0
 namespace ns_CombatBehaviorContextAcquireObject_Enter {
@@ -106,19 +111,6 @@ public:
     uint64_t unk108;
 };
 
-// src: PC_PDB_2019 RACE_DATA  (shared/tesforms/character/tesrace.h)
-struct RACE_DATA
-{
-    float fHeightMale;                              // +0x00
-    float fHeightFemale;                            // +0x04
-    float fWeightMaleX;                             // +0x08
-    float fWeightMaleY;
-    float fWeightMaleZ;
-    float fWeightFemaleX;                           // +0x14
-    float fWeightFemaleY;
-    float fWeightFemaleZ;
-    int iFlags;                                     // +0x20
-};
 
 // src: PC_PDB_2019 TESRace  (shared/tesforms/character/tesrace.h)
 class TESRace : public TESForm
@@ -316,7 +308,6 @@ public:
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
-class HandleManager;
 
 template <class T, class M>
 class BSPointerHandleManagerInterface
@@ -356,8 +347,6 @@ public:
 
 
 // src: PC_PDB_2019 CombatBlackboard  (game/ai/combat/combatblackboard.h)
-template <class T>
-class CombatBlackboardKey;
 
 class CombatBlackboard
 {
@@ -404,9 +393,6 @@ public:
     CombatController* pCombatController;            // +0x068
 };
 
-class CombatGroup;
-class CombatState;
-class CombatInventory;
 
 // src: PC_PDB_2019 CombatController  (game/ai/combat/combatcontroller.h)
 class CombatController
@@ -936,7 +922,6 @@ class Actor;
 class HandleManager;
 class TESObjectREFR;
 class TESBoundObject;
-class BGSLoadedReferenceCollection;
 
 class NiPoint3 {
 public:

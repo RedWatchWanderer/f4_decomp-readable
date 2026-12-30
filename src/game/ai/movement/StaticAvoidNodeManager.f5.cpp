@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include <math.h>
 #include <new>
+#include "types/BSNavmeshInfo.h"
 
 // @f4 0x140f4d4a0
 namespace ns_StaticAvoidNodeManager_AddAvoidNode {
@@ -11,7 +12,6 @@ struct NiPoint3 {
     float x, y, z;
     NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
 };
-class BSNavmeshInfo;
 class BSPathingLocation {
   public:
     NiPoint3 position;

@@ -6,13 +6,22 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "BSPointerHandle.h"
+#include "types/ExtraDataList.h"
+#include "types/INSTANCE_FILTER.h"
+#include "types/BGSLocation.h"
+#include "types/TESTopicInfo.h"
+#include "types/BGSAnimationSequencer.h"
+#include "types/TESPackage.h"
+#include "types/BGSScene.h"
+#include "types/DialogueResponse.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/ActorCause.h"
 
 // @f4 0x140b19080
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ExamineMenu_ScrapCurrentItem {
 #define BSTARRAY_SPECIAL_MEMBERS
 class TESBoundObject;
-class ExtraDataList;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <class T, template <class> class Policy> class BSTSmartPointer {
 public:
@@ -20,7 +29,6 @@ public:
   BSTSmartPointer() : ptr(0) {}
   BSTSmartPointer(const BSTSmartPointer &p) : ptr(p.ptr) {}
 };
-struct INSTANCE_FILTER;
 class TESObjectREFR;
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
@@ -95,14 +103,6 @@ struct RemoveItemData {
       stacks.Add(stack);
   }
 };
-class BGSLocation;
-class TESTopicInfo;
-class BGSAnimationSequencer;
-class TESPackage;
-class BGSScene;
-class DialogueResponse;
-class BGSDialogueBranch;
-class ActorCause;
 class TESObjectREFR : public TESForm {
 public:
   virtual void Predestroy();

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "shared/NiTMallocInterface.h"
 #include "shared/ImageSpaceEffectParam.h"
+#include "types/BSTriShape.h"
 
 // @f4 0x1428d1680
 namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_ctor {
@@ -34,7 +35,6 @@ public:
     virtual ~NiTPrimitiveArray();
 };
 
-class BSTriShape;
 class ImageSpaceManager;
 class ImageSpaceEffect;
 

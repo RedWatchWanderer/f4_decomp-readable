@@ -31,6 +31,11 @@
 #include "shared/RefCounted.h"
 #include "shared/Container.h"
 #include "BSIntrusiveRefCounted.h"
+#include "types/BGSAnimationSequencer.h"
+#include "types/BaseExtraList.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "shared/IBSTCreator.h"
 
 // @f4 0x140f1c550
 namespace ns_RefrInteraction_lambda_3917b636_operator_call {
@@ -648,7 +653,6 @@ struct ActionEventName : BSFixedString {
     ~ActionEventName() throw() { BSFixedString_dtor(this); }
 };
 class ActionQueue;
-class BGSAnimationSequencer;
 class ActionInput {
   public:
     enum ACTIONPRIORITY { Normal = 2 };
@@ -888,7 +892,6 @@ struct ActionEventName : BSFixedString {
 };
 class ActorState;
 class ActionQueue;
-class BGSAnimationSequencer;
 class ActionInput {
 public:
   enum ACTIONPRIORITY { Normal = 2 };
@@ -1266,12 +1269,7 @@ void RefrInteraction_Sync(ObjectReference* reference)
 
 // @f4 0x140f1d2d0
 namespace ns_RefrInteraction_Desync {
-class BaseExtraList;
 class RefrInteraction;
-class BaseExtraList {
-public:
-    bool HasExtra(unsigned char) const;
-};
 class RefrInteraction {
 public:
     static void Desync(TESObjectREFR const & arRef, bool aDeleting);
@@ -1371,18 +1369,7 @@ struct FormTypeScope
 // src: reasoned name (the invalid handle value a default handle copies)
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-// src: PC_PDB_2019
-class BGSLoadGameBuffer
-{
-public:
-    bool LoadFormID(uint32_t& arFormID);
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
 
-// src: PC_PDB_2019
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
 
 // src: PC_PDB_2019
 class TESForm
@@ -1571,13 +1558,6 @@ public:
     void SetInteraction(const BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount>& arInteraction);
 };
 
-// src: symbol map (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const;          // slot 1
-};
 
 // src: symbol map (BSTFactoryManager<Key, IBSTCreator<T>, N, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>

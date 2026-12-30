@@ -6,8 +6,8 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/QUEST_DATA.h"
 #include "shared/TESCondition.h"
+#include "types/BGSBaseAlias.h"
 
-class BGSBaseAlias;
 class BGSDialogueBranch;
 class BGSLocation;
 class BGSQuestInstanceText;

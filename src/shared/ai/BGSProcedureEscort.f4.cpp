@@ -17,6 +17,7 @@
 #include "shared/HandleManager.h"
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/BSActorPathingMessageQueue.h"
 
 // @f4 0x1406d0110
 namespace ns_BGSProcedureEscortExecState_ctor {
@@ -47,7 +48,6 @@ public:
 };
 
 class PathingRequest;
-class BSActorPathingMessageQueue;
 
 class AITimeStamp
 {

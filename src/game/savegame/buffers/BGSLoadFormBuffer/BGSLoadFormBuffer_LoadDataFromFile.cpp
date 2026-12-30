@@ -3,6 +3,10 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include "shared/BGSChangeFlags.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSSaveLoadFile.h"
+#include "types/BGSSaveLoadFormInfo.h"
+#include "types/BGSLoadFormData.h"
 
 enum MEM_CONTEXT
 {
@@ -26,12 +30,6 @@ public:
     MEM_CONTEXT iOldMemContext;
 };
 
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-    void Deallocate(void* apMem);
-};
 
 class BGSSaveLoadScrapBuffer
 {
@@ -63,16 +61,6 @@ public:
 
 class BSFile;
 
-class BGSSaveLoadFile
-{
-public:
-    unsigned __int64 Read(void* apBuffer, unsigned __int64 aiBytes);
-
-    char pSaveFileName[260];
-    BSFile* pFile;
-    unsigned int iSimulatedFileSize;
-    unsigned int iSimulatedFilePosition;
-};
 
 namespace BGSSaveLoadUtilities
 {
@@ -106,7 +94,6 @@ namespace BGSSaveLoadUtilities
     };
 }
 
-struct BGSSaveLoadFormInfo { unsigned char cData; };
 
 class BGSLoadGameBuffer
 {
@@ -119,19 +106,6 @@ public:
     unsigned int iBufferPosition;
 };
 
-class BGSLoadFormData
-{
-public:
-    unsigned int iFormID;
-    unsigned int uiDataSize;
-    unsigned int uiUncompressedSize;
-    TESForm* pForm;
-    BGSChangeFlags iChangeFlags;
-    BGSChangeFlags iOldChangeFlags;
-    unsigned short usFlags;
-    BGSSaveLoadFormInfo FormInfo;
-    unsigned char cVersion;
-};
 
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
 {

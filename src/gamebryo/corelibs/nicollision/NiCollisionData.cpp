@@ -9,6 +9,8 @@
 #include <stddef.h>
 #include "NiObject.h"
 #include "NiAVObject.h"
+#include "shared/NiBoundingVolume.h"
+#include "types/NiOBBRoot.h"
 
 // @f4 0x141bdffb0
 namespace ns_NiCollisionData_CopyMembers {
@@ -283,8 +285,6 @@ struct NiCollisionData;
 void NiCollisionObject_ctor_NiAVObject(NiCollisionData* self, NiAVObject* sceneObject);
 
 // NiCollisionData: an NiCollisionObject (0x18 bytes) with velocities, modes and bounding data.
-class NiBoundingVolume;
-class NiOBBRoot;
 struct NiCollisionData
 {
     const void* const* vtable;

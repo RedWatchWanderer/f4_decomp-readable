@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hknpExternMeshShapeGeometry.h"
 
 // @f4 0x141e25ae0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -26,12 +27,6 @@ struct hkGeometry : public hkReferencedObject {
 };
 #endif
 
-// src: PC_PDB_2019
-struct hknpExternMeshShapeGeometry : public hkReferencedObject {
-    virtual int getNumTriangles() const = 0;
-    virtual void getTriangleVertices(int triangleIndex, hkVector4f* verticesOut) const = 0;
-    virtual unsigned short getTriangleShapeTag(int triangleIndex) const = 0;
-};
 
 // src: PC_PDB_2019
 struct hknpDefaultExternMeshShapeGeometry : public hknpExternMeshShapeGeometry {

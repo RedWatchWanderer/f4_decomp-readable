@@ -17,6 +17,9 @@
 #include "shared/SetTable.h"
 #include "NiPointer.h"
 #include "shared/CombatBlackboardMemberBase.h"
+#include "types/CombatActor.h"
+#include "types/BGSSaveGameBuffer.h"
+#include "Actor.h"
 
 // @f4 0x14103b530
 namespace ns_CombatBlackboardMember_DestroyObject_Actor {
@@ -669,11 +672,6 @@ extern "C" long _InterlockedDecrement(long volatile* value);
 class CombatObject : public NiRefObject {};
 class CombatCluster : public CombatObject {};
 
-class CombatActor {
-    unsigned hActor;
-    float fWeightedDPS, fCombatStrength;
-    int Flags;
-};
 class CombatMember : public CombatActor {
     NiPointer<CombatCluster> spCluster;
 };
@@ -915,11 +913,6 @@ void* BSTObjectArena_Reserve_CombatMember(Queue* q) {
 
 // @f4 0x14103c580
 namespace ns_CombatBlackboardMember_SaveObject_Actor {
-// The save buffer.  src: traced callee header
-class BGSSaveGameBuffer {
-public:
-    void SaveVariableSizedValue(unsigned int auiSize);
-};
 
 // Saves each element of the set.  src: traced callee
 extern "C" void BSTScatterTableBase_ForEachImpl_lambda_39929875(void* set, void* context);
@@ -1514,10 +1507,6 @@ public:
     const T* end() const { const T* p = 0; if (m_size) p = m_data + m_size; return p; }
 };
 
-class Actor {
-public:
-    float GetDamagePerSecond(Actor* apTarget);
-};
 
 class CombatActor {
 public:

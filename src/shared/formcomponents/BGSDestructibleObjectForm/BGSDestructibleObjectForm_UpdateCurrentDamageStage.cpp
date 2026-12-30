@@ -1,23 +1,11 @@
 #include "BaseFormComponent.h"
 #include "TESObjectREFR.h"
+#include "NiAVObject.h"
+#include "types/ExtraDataList.h"
+#include "types/DestructibleObjectStage.h"
+#include "types/DestructibleObjectData.h"
 
-class NiAVObject;
-class ExtraDataList {
-public:
-  float GetObjectHealth();
-};
-class DestructibleObjectStage {
-public:
-  unsigned char cModelDamageStage, cHealthPercentage, cFlags;
-};
 class DamageTypeArray;
-class DestructibleObjectData {
-public:
-  unsigned iHealth;
-  unsigned char cNumStages, cFlags;
-  DestructibleObjectStage **pStagesArray;
-  DamageTypeArray *pDamageTypesA;
-};
 // TESObjectREFR virtual slot 140 (0x460): Get3D; the shared header omits the virtual table.
 struct TESObjectREFRSlots {
   char slots0to139[0x460];

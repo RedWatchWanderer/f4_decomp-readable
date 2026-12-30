@@ -8,11 +8,13 @@
 #include "shared/BGSEquipIndex.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/TESObjectWEAP.h"
+#include "types/TESObject.h"
+#include "types/BGSEquipSlot.h"
+#include "types/EquippedItemData.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x141240f90
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_0ace15a6 {
-// src: PC_PDB_2019 (TESObjectWEAP : TESBoundObject : TESObject : TESForm; only the form type is read here)
-class TESObject : public TESForm {};
 class TESBoundObject : public TESObject {};
 class TESObjectWEAP : public TESBoundObject {};
 
@@ -24,8 +26,6 @@ public:
     void* instanceData; // +0x08 BSTSmartPointer<TBO_InstanceData>, not used here
 };
 
-class BGSEquipSlot;
-class EquippedItemData;
 class EquippedItem { // src: PDB 1.10.155
 public:
     BGSObjectInstanceT<TESObjectWEAP> item; // +0x00
@@ -141,7 +141,6 @@ public:
 
 
 
-class TBO_InstanceData;
 class BGSObjectInstance {
 public:
     TESForm* pObject;
@@ -157,7 +156,6 @@ public:
     static float CalcTimeUntilReload(Actor* apActor, const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, BGSEquipIndex aEquipIndex);
 };
 
-class EquippedItemData;
 class EquippedItem {
 public:
     BGSObjectInstance kItem;

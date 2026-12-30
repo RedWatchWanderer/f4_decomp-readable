@@ -15,6 +15,10 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/TESChildCell.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
+#include "types/TESFullName.h"
+#include "types/INTERIOR_DATA.h"
+#include "types/TESObjectLAND.h"
+#include "types/BSPathingCell.h"
 
 class TESWorldSpace;
 class BSNavmeshInfo;
@@ -137,11 +141,6 @@ public:
     bool IsDeleted() const { return ((iFormFlags >> 5) & 1) != 0; }
 };
 
-// src: PC_PDB_2019 (class key)
-class TESFullName : public BaseFormComponent {
-public:
-    BSFixedString strFullName;
-};
 
 
 extern BSReadWriteLock NavMeshArray_ArrayAccessLock;
@@ -170,8 +169,6 @@ public:
 
 // src: PC_PDB_2019 (layout)
 class ExtraDataList;
-class INTERIOR_DATA;
-class TESObjectLAND;
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
     TESWorldSpace* GetWorldSpace() const;
@@ -211,11 +208,6 @@ public:
     TESObjectCELL* GetCellFromCoordinates(int16_t asX, int16_t asY) const { return GetCellFromKey((asX << 16) | static_cast<uint16_t>(asY)); }
 };
 
-// src: PC_PDB_2019 (class key)
-class BSPathingCell {
-public:
-    virtual ~BSPathingCell();
-};
 
 // src: PC_PDB_2019 (class key, GetCell)
 class PathingCell : public BSPathingCell {

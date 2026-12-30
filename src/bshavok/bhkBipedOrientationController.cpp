@@ -11,6 +11,27 @@
 #include <xmmintrin.h>
 #include <math.h>
 #include "shared/DispatchObject.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSFadeNode.h"
+#include "types/BSGeometry.h"
+#include "types/BSLines.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/BSTriShape.h"
+#include "NiAVObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiControllerManager.h"
+#include "types/NiGeometry.h"
+#include "types/NiNode.h"
+#include "NiObject.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiParticleSystem.h"
+#include "types/NiParticles.h"
+#include "types/NiRTTI.h"
+#include "types/NiStream.h"
+#include "types/NiSwitchNode.h"
+#include "shared/CFilter.h"
 
 // @f4 0x141dd5d30
 namespace ns_bhkBipedOrientationController_ctor {
@@ -87,27 +108,7 @@ namespace ns_bhkBipedOrientationController_AdjustMovingBumpedObjectImpl {
 // src: PDB 1.10.155 (class, member and virtual slot names and layouts of the stand-in types below); the vector code is
 // the Havok 2014.1.0 SDK's hkVector4f (the shared prelude)
 
-class BSDynamicTriShape;
-class BSFadeNode;
-class BSGeometry;
-class BSLines;
-class BSMultiBoundNode;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class BSTriShape;
-class NiAVObject;
-class NiCloningProcess;
-class NiControllerManager;
-class NiGeometry;
 class NiLight;
-class NiNode;
-class NiObject;
-class NiObjectGroup;
-class NiParticleSystem;
-class NiParticles;
-class NiRTTI;
-class NiStream;
-class NiSwitchNode;
 class NiTriBasedGeom;
 class NiTriShape;
 class NiTriStrips;
@@ -118,7 +119,6 @@ class bhkNPCollisionObject;
 class bhkNiCollisionObject;
 class bhkRigidBody;
 class bhkWorld;
-class CFilter;
 struct bhkCharacterControllerCinfo;
 
 // src: PDB 1.10.155 (virtual slots 2 to 51, members OutVelocity and fHeight); the controller's bases and other

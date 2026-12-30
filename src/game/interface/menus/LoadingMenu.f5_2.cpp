@@ -14,6 +14,14 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "types/InputEvent.h"
+#include "types/BSGFxShaderFXTarget.h"
+#include "types/ButtonHintBar.h"
+#include "types/TESLoadScreen.h"
+#include "types/BGSLocation.h"
+#include "NiAVObject.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/BGSMaterialSwap.h"
 
 // @f4 0x141297770
 namespace ns_LoadingMenu_HandleEvent_ButtonEvent {
@@ -27,7 +35,6 @@ public:
 };
 
 // One button of a device: the device, the id, its value and how long it has been held.
-class InputEvent;
 class ButtonEvent
 {
 public:
@@ -84,8 +91,6 @@ public:
 class LoadingMenu;
 
 // The part of the menu that receives the input events.
-class BSGFxShaderFXTarget;
-class ButtonHintBar;
 class GameMenuBase
 {
 public:
@@ -214,12 +219,6 @@ void LoadingMenu::HandleEvent(const ButtonEvent* apEvent)
 
 // @f4 0x1412985d0
 namespace ns_LoadingMenu_SendLoadingText {
-// A load screen: a form with the text it shows.
-class TESLoadScreen : public TESForm
-{
-public:
-    const char* GetLoadingText() const;            // 0x1404dffa0
-};
 
 // The dynamic array on a heap block: the block (with the buffer and its capacity) first, then the number of items
 template <class T, class Allocator>
@@ -331,8 +330,6 @@ public:
 };
 
 // The base of every menu: the movie it is drawn in and its input receiver.
-class BSGFxShaderFXTarget;
-class ButtonHintBar;
 class GameMenuBase
 {
 public:
@@ -364,11 +361,8 @@ public:
     void* unkD8;                          // 0xD8
 };
 
-class BGSLocation;
 
 class ProcessObjectsLocal;
-class NiAVObject;
-class BGSModelMaterialSwap;
 class LoadingMenu : public GameMenuBase
 {
 public:
@@ -528,7 +522,6 @@ namespace ns_LoadingMenu_InitModel {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
-class BGSMaterialSwap;
 class NiAVObject;
 class NiMatrix3;
 

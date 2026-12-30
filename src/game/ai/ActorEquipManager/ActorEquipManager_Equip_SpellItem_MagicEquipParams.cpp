@@ -11,11 +11,9 @@
 #include "AIProcess.h"
 #include "shared/BGSEquipIndex.h"
 #include "shared/BSTArrayIteratorBase.h"
+#include "types/TBO_InstanceData.h"
+#include "types/EquippedItemData.h"
 
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-  virtual ~TBO_InstanceData();
-};
 template <class T> class BGSInstanceDataPointer {
 public:
   T *ptr;
@@ -56,7 +54,6 @@ namespace MagicSystem {
 enum CastingSource {};
 }
 
-class EquippedItemData : public NiRefObject {};
 class EquippedItem {
 public:
   BGSObjectInstance Item;

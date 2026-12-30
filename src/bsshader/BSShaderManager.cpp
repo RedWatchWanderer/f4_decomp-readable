@@ -30,6 +30,10 @@
 #include "shared/NiColor.h"
 #include "NiPointer.h"
 #include "shared/OwnedObject.h"
+#include "types/BSGeometry.h"
+#include "NiAVObject.h"
+#include "types/NiRTTI.h"
+#include "types/BSLightingShaderProperty.h"
 
 // @f4 0x1427d4dd0
 namespace ns_BSShaderManager_GetShader {
@@ -1392,8 +1396,6 @@ struct Unknown_Functor {
 void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator) throw();
 
-class BSGeometry;
-class NiAVObject;
 
 // A group of geometry drawn as instances.  src: f4decomp_symbols.json (BSInstanceGroup)
 class BSInstanceGroup {
@@ -2740,9 +2742,7 @@ namespace BSVisit
     };
 }
 
-class NiColor;
 
-class NiRTTI;
 
 class BSShaderProperty
 {
@@ -2760,11 +2760,6 @@ public:
     NiColor* pEmitColor;                // 0x78
 };
 
-class BSLightingShaderProperty : public BSShaderProperty
-{
-public:
-    void ReplaceEmitColor(NiColor* apColor);
-};
 
 class BSGeometry
 {

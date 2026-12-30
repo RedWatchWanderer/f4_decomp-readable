@@ -12,6 +12,9 @@
 #include "shared/HasHUDMessagesEvent.h"
 #include "shared/XPChangeData.h"
 #include "BSTArray_inst.h"
+#include "types/HUDTutorialTextEvent.h"
+#include "types/HUDQuestVaultBoySwfName.h"
+#include "types/ShowingFeaturedItemVaultBoyEvent.h"
 
 // @f4 0x140a660f0
 namespace ns_HUDNotificationsModel_UpdateQuestVignette_QuestCompleted {
@@ -42,11 +45,8 @@ private:
 class HUDExperienceUpdateEvent;
 struct HUDNotificationEvent;
 struct HUDModeEvent;
-class HUDTutorialTextEvent;
 class HUDObjectiveDisplayEvent;
-class HUDQuestVaultBoySwfName;
 class HUDNotificationDisplayEvent;
-class ShowingFeaturedItemVaultBoyEvent;
 
 namespace nsHUDTypes
 {
@@ -348,7 +348,6 @@ public:
 };
 
 class HUDObjectiveDisplayEvent;
-class HUDQuestVaultBoySwfName;
 class HUDNotificationDisplayEvent;
 
 template <class T>

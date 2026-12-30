@@ -24,6 +24,13 @@
 #include "shared/NiTNewInterface.h"
 #include "shared/RefCounted.h"
 #include "fields/BSEffectShaderData.h"
+#include "types/NiRTTI.h"
+#include "types/NiTimeController.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCamera.h"
+#include "types/NiNode.h"
+#include "types/NiSwitchNode.h"
 
 // @f4 0x1401ce9f0
 namespace ns_GlobalFunc_lambda_3763db3e_ctor {
@@ -504,10 +511,6 @@ extern "C" void* GetCollisionObjectByIndexInSceneGraph(void* ctx, int32_t index,
 // @f4 0x1401cef00
 namespace ns_GetObjectCountInSceneGraph {
 class NiNode;
-class NiRTTI;
-class NiTimeController;
-class NiCollisionObject;
-class NiExtraDataContainer;
 
 class NiObject : public NiRefObject {
 public:
@@ -894,7 +897,6 @@ public:
     float radius;
 };
 
-class NiCamera;
 
 extern uint32_t S19_GlobalFunc;
 extern uint8_t cullPlanes[96];
@@ -3227,12 +3229,6 @@ RefCell42a* NiPointer_NiAVObjectPalette_operator_assign(RefCell42a* self, RefCou
 
 // @f4 0x1401d17b0
 namespace ns_CullChildMarkersFunctor_operator_call_GlobalFunc {
-struct NiRTTI;
-struct NiNode;
-struct NiSwitchNode;
-struct NiTimeController;
-struct NiExtraDataContainer;
-struct NiCollisionObject;
 
 
 

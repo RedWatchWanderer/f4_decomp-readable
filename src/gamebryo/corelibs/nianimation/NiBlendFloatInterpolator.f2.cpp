@@ -9,6 +9,7 @@
 #include "NiObject.h"
 #include "NiPointer.h"
 #include "NiObjectNET.h"
+#include "types/NiInterpolator.h"
 
 // @f4 0x141c252a0
 namespace ns_NiBlendFloatInterpolator_IsEqual {
@@ -166,61 +167,8 @@ extern const float NiInterpolator_INVALID_FLOAT;
 
 
 
-// src: PC_PDB_2019 (class name)
-class NiObject : public NiRefObject {
-public:
-    virtual void VirtualFunction02();
-    virtual void VirtualFunction03();
-    virtual void VirtualFunction04();
-    virtual void VirtualFunction05();
-    virtual void VirtualFunction06();
-    virtual void VirtualFunction07();
-    virtual void VirtualFunction08();
-    virtual void VirtualFunction09();
-    virtual void VirtualFunction10();
-    virtual void VirtualFunction11();
-    virtual void VirtualFunction12();
-    virtual void VirtualFunction13();
-    virtual void VirtualFunction14();
-    virtual void VirtualFunction15();
-    virtual void VirtualFunction16();
-    virtual void VirtualFunction17();
-    virtual void VirtualFunction18();
-    virtual void VirtualFunction19();
-    virtual void VirtualFunction20();
-    virtual void VirtualFunction21();
-    virtual void VirtualFunction22();
-    virtual void VirtualFunction23();
-    virtual void VirtualFunction24();
-    virtual void VirtualFunction25();
-    virtual void VirtualFunction26();
-    virtual void VirtualFunction27();
-    virtual void VirtualFunction28();
-    virtual void VirtualFunction29();
-    virtual void VirtualFunction30();
-    virtual void VirtualFunction31();
-    virtual void VirtualFunction32();
-    virtual void VirtualFunction33();
-    virtual void VirtualFunction34();
-    virtual void VirtualFunction35();
-    virtual void VirtualFunction36();
-    virtual void VirtualFunction37();
-    virtual void VirtualFunction38();
-    virtual void VirtualFunction39();
-    virtual void VirtualFunction40();
-    virtual void VirtualFunction41();
-    virtual void VirtualFunction42();
-    virtual void VirtualFunction43();
-};
 
 
-// src: PC_PDB_2019 (class and member names)
-class NiInterpolator : public NiObject {
-public:
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, float& fValue);   // slot 44
-
-    float m_fLastTime;
-};
 
 // src: PC_PDB_2019 (class name)
 template <class T, class OWNER>

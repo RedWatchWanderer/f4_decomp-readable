@@ -19,6 +19,12 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include "fields/TESQuestStageItem.h"
+#include "types/TESConditionItem.h"
+#include "types/TESQuestStageItem.h"
+#include "types/BGSLocation.h"
+#include "types/BGSStoryTeller.h"
+#include "types/TESQuestStage.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x1405f8d70
 namespace ns_TESQuestStage_lambda_3917b636_operator_call {
@@ -157,20 +163,7 @@ void* List::TESQuestStage_GetStageItemAt(uint32_t index) const
 
 // @f4 0x1405f8f10
 namespace ns_TESQuestStage_GetStageItem {
-class TESConditionItem;
 class TESQuest;
-class TESQuestStageItem
-{
-public:
-    TESConditionItem* objConditions;
-    TESQuest* m_pNextQuest;
-    uint32_t LogEntry;
-    unsigned char m_Data;
-    unsigned char ucIndex;
-    bool m_bHasLogEntry;
-    TESQuest* m_pOwner;
-    void* pOwningStage;
-};
 
 struct StageItemArray : BSTArrayHeapAllocator, BSTArrayBase
 {
@@ -375,7 +368,6 @@ struct QUEST_DATA
     int8_t cType;
 };
 
-class BGSLocation;
 class TESGlobal;
 class TESQuest : public TESForm
 {
@@ -401,7 +393,6 @@ public:
 };
 
 // One log entry of a quest stage.
-class TESConditionItem;
 class TESQuestStageItem
 {
 public:
@@ -414,11 +405,6 @@ public:
     uint8_t cItemIndex;
 };
 
-class BGSStoryTeller
-{
-public:
-    void AddWaitingStageForQuest(uint32_t auiQuestID, uint32_t auiStage, uint32_t auiItem);
-};
 
 // BGSStoryTeller::pinstanceS
 extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
@@ -670,7 +656,6 @@ namespace ns_TESQuestStageItem_Resolve {
 // src: PC_PDB_2019 0x1405f96b0
 
 class TESQuest;
-class TESQuestStage;
 class TESQuestStageItem;
 struct ConditionCheckParams;
 
@@ -1187,28 +1172,11 @@ uint32_t BSTArray_ForEach_TESQuestStageItem(ItemArray* items)
 namespace ns_BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_ForEach_lambda_aaceff5c {
 class TESFile;
 
-// src: PC_PDB_2019 0x140153690
-class TESForm {
-public:
-    virtual ~TESForm();
-    TESFile* GetFile(int index);
-    static void AddCompileIndex(uint32_t& formID, TESFile* file);
-    static TESForm* GetFormByNumericID(uint32_t formID);
-};
 
 // src: RTTI
 class TESQuest : public TESForm {};
 
-class TESQuestStage;
 
-// src: PC_PDB_2019 0x14072aae0
-class TESCondition {
-public:
-    void InitItem(TESForm* owner);
-
-    struct Item;
-    Item* head;
-};
 
 // src: reasoned from the traversal result
 namespace BSContainer {

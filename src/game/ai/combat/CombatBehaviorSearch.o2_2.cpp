@@ -30,6 +30,12 @@
 #include "shared/BehaviorFrame.h"
 #include "shared/BehaviorFrames.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/BSNavmesh.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/CombatBehaviorContextSearch.h"
+#include "types/CombatBehaviorTreeNode.h"
 
 // @f4 0x1411b6760
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchCenter_SaveGame {
@@ -60,7 +66,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 };
 
 // src: RTTI (class key)
-class BGSLoadGameBuffer;
 
 // class key unknown (no RTTI)
 class CombatBehaviorIdle {
@@ -74,7 +79,6 @@ public:
 // src: RTTI (class key)
 class CombatObject;
 // class key unknown (no RTTI)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by id.  src: modding community (Buffout 4 PDB)
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -1132,7 +1136,6 @@ public:
     void FinishedSearch();
 };
 
-class BSNavmesh;
 struct BSFastNavmeshTriLocation {
     BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -1148,9 +1151,6 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk1c;
 };
 
-struct BSFastNavmeshEdgeHandle {
-    uint64_t pNavMesh;
-};
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
 public:
@@ -1397,7 +1397,6 @@ public:
     void FinishedSearch();
 };
 
-class BSNavmesh;
 struct BSFastNavmeshTriLocation {
     BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -1413,9 +1412,6 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk1c;
 };
 
-struct BSFastNavmeshEdgeHandle {
-    uint64_t pNavMesh;
-};
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
 public:
@@ -1651,7 +1647,6 @@ public:
     }
 };
 
-class BSNavmesh;
 struct BSFastNavmeshTriLocation {
     BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -1667,9 +1662,6 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk1c;
 };
 
-struct BSFastNavmeshEdgeHandle {
-    uint64_t pNavMesh;
-};
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
 public:
@@ -1898,7 +1890,6 @@ public:
     }
 };
 
-class BSNavmesh;
 struct BSFastNavmeshTriLocation {
     BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -1914,9 +1905,6 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk1c;
 };
 
-struct BSFastNavmeshEdgeHandle {
-    uint64_t pNavMesh;
-};
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
 public:
@@ -2129,7 +2117,6 @@ namespace ns_CombatNavmeshSearchT_Search_CombatPathingGoalPolicySearchWander_Com
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
 
 
-class BSNavmesh;
 struct BSFastNavmeshTriLocation {
     BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -2145,9 +2132,6 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk1c;
 };
 
-struct BSFastNavmeshEdgeHandle {
-    uint64_t pNavMesh;
-};
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
 public:
@@ -2359,7 +2343,6 @@ namespace ns_CombatNavmeshSearchT_Search_CombatPathingGoalPolicySearchWander_Com
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
 
 
-class BSNavmesh;
 struct BSFastNavmeshTriLocation {
     BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -2375,9 +2358,6 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk1c;
 };
 
-struct BSFastNavmeshEdgeHandle {
-    uint64_t pNavMesh;
-};
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
 public:
@@ -2520,10 +2500,6 @@ public:
     bool GetGoalLocation(NiPoint3&) { return false; }
 };
 
-class CombatPathingSearchPolicyStandard {
-public:
-    uint8_t unk00[0x20];
-};
 
 template <class GoalPolicy, class SearchPolicy>
 class CombatNavmeshSearchT : public CombatNavmeshSearch, public GoalPolicy, public SearchPolicy {
@@ -2651,10 +2627,6 @@ struct CombatSearchContext
 extern __declspec(thread) CombatSearchContext* CombatBehaviorController_pCurrentThread;
 extern float AITimer_fTimer;
 
-struct CombatBehaviorContextSearch
-{
-    char unk000[1];
-};
 
 class CombatBehaviorSearchAction : public CombatBehaviorContextSearch
 {
@@ -3454,7 +3426,6 @@ bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicySearchWander(Obj* s
 
 // @f4 0x1411b96b0
 namespace ns_CombatBehaviorTreeNodeExecuteFunction_Update_CombatBehaviorContextSearch {
-struct CombatBehaviorTreeNode;
 struct CombatCoverLocation;
 
 struct TableEntry
@@ -3642,7 +3613,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchWand
 
 // @f4 0x1411b97a0
 namespace ns_CombatBehaviorTreeNodeUpdateFunction_Update {
-struct CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -3662,7 +3632,6 @@ public:
 };
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 inline CombatBehaviorThread* CombatBehaviorThread::Current(){return CombatBehaviorController_pCurrentThread;}
-class CombatBehaviorContextSearch {};
 template<class Context, class F> class CombatBehaviorMemberFunc {
 public:
     F Function;
@@ -3679,10 +3648,6 @@ template<class Context> inline Context* CurrentBehaviorContext() {
     CombatBehaviorThread::ObjectPtr c = CombatBehaviorThread::Current()->ContextPtr;
     return reinterpret_cast<Context*>(c.pThread->Stack.pBuffer + c.pThread->StackFrameArray.data()[c.uiStackIndex].offset);
 }
-struct CombatBehaviorTreeNode {
-    virtual ~CombatBehaviorTreeNode();
-    char pad08[0x20];
-};
 template<class E> class CombatBehaviorTreeNodeUpdateFunction : public CombatBehaviorTreeNode {
 public:
     E Value;

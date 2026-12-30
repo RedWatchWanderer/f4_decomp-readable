@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include <atomic>
 #include "hkPlanarPrelude.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
+#include "types/hkCriticalSection.h"
 
 // @f4 0x14175e520
 namespace ns_hkBlockStreamBase_Reader_setToStartOfStream {
@@ -145,7 +147,6 @@ void const* hkBlockStreamBase_Reader_advanceToNewBlock(Reader* reader)
 namespace ns_hkBlockStreamBase_Writer_setToStartOfStream {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-class hkThreadLocalBlockStreamAllocator;
 
 class hkBlockStreamBase
 {
@@ -608,11 +609,8 @@ void hkBlockStreamBase::Block::atomicDecreaseElementCount(int numElementsToFree)
 }   // namespace ns_hkBlockStreamBase_Block_atomicDecreaseElementCount
 
 // @f4 0x14175ea20
-namespace ns_hkCriticalSection_atomicExchangeAdd {
-class hkCriticalSection { public: static unsigned int atomicExchangeAdd(unsigned int* var, int increment); };
 // src: PC_PDB_2019 0x14175ea20
 unsigned int hkCriticalSection::atomicExchangeAdd(unsigned int* var, int increment) { return _InterlockedExchangeAdd(reinterpret_cast<long*>(var), increment); }
-}   // namespace ns_hkCriticalSection_atomicExchangeAdd
 
 // @f4 0x14175ea30
 namespace ns_hkBlockStreamBase_Block_begin {

@@ -71,7 +71,6 @@ hknpThreadSafetyCheck::hknpThreadSafetyCheck()
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1414b2640
-namespace ns_hknpThreadSafetyCheck_releaseReadAccess {
 class hkCriticalSection
 {
 public:
@@ -127,4 +126,3 @@ void hknpThreadSafetyCheck::releaseReadAccess()
         LeaveCriticalSection(&m_criticalSection.section);
     }
 }
-}   // namespace ns_hknpThreadSafetyCheck_releaseReadAccess

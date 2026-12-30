@@ -18,6 +18,10 @@
 #include "MemoryManager.h"
 #include "shared/NiTMapItem.h"
 #include "fields/TESObjectCELL.h"
+#include "types/TESFaction.h"
+#include "types/CrimeGoldStruct.h"
+#include "types/EaseOutInterpolator.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140ee02f0
 namespace ns_BSTArray_AddUninitialized_FatmanDeaths {
@@ -3618,14 +3622,7 @@ bool BSTScatterTableBase_GetAtImpl_QuestTargetArray(HashTable *table, const void
 
 // @f4 0x140ee2dd0
 namespace ns_BSTScatterTableBase_GetAtImpl_CrimeGoldStruct {
-struct TESFaction;
 
-struct CrimeGoldStruct {
-  int iViolent;
-  int iNonViolent;
-  int iTotalNonViolentAccumulated;
-  int iTotalViolentAccumulated;
-};
 
 struct ScatterEntry {
   const TESFaction* Key;
@@ -3801,10 +3798,6 @@ unsigned int CombatManager_GetCombatGroupCount(UnkObject* self) {
 // @f4 0x140ee3020
 namespace ns_BSTInterpolator_GetCurrent_NiPoint2 {
 
-struct EaseOutInterpolator
-{
-    uint8_t pad0[1];
-};
 
 struct GetCurrentPositionFunctor
 {
@@ -4355,7 +4348,6 @@ void PlayerCharacter_InitiateSpectator()
 // @f4 0x140ee3bf0
 namespace ns_BSTArray_TESObjectREFR_BSScrapArrayAllocator_Insert {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* scrapHeap;      // 0x00

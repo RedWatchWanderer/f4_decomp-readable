@@ -8,6 +8,9 @@
 #include "Actor.h"
 #include "AIProcess.h"
 #include "BSFaceGenAnimationData.h"
+#include "types/TESTopic.h"
+#include "types/TESTopicInfo.h"
+#include "types/DialogueItem.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 template <class T> class NiPointer {
@@ -59,8 +62,6 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 class BSPathingAvoidNodeArray;
 class GuardActorPackageData;
 class GuardPackageData;
-class TESTopic;
-class TESTopicInfo;
 class TESWorldSpace;
 extern bool IMovementState_RequestedMoving(IMovementState const *self);
 extern class BSFaceGenAnimationData *AIProcess_GetFaceAnimationData(AIProcess *self, class Actor &arActor);
@@ -138,7 +139,6 @@ static inline float Value(Actor &actor, ActorValueInfo *info) { return actor.Get
 
 static inline bool TestFlag(unsigned flags, unsigned bit) { return ((flags >> bit) & 1) != 0; }
 
-class DialogueItem;
 struct HighProcessData {
   char state[0x3e4];
   float alertTime;

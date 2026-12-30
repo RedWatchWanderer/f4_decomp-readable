@@ -11,6 +11,8 @@
 #include "shared/SubgraphIdentifier.h"
 #include "shared/SubgraphHandle.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 template <class T> inline T PassValue(T value) { return value; }
 
@@ -32,11 +34,6 @@ enum IO_TASK_PRIORITY
 
 
 // src: PC_PDB_2019 BSTObjectArenaScrapAlloc
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc
-{
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PC_PDB_2019 BSTObjectArena<BSFixedString,BSTObjectArenaScrapAlloc,32>
 template <class T, class Alloc, unsigned int PAGE_SIZE>

@@ -9,6 +9,8 @@
 #include "shared/ValueBuffer.h"
 #include "shared/hkDataObject_Handle.h"
 #include "shared/hkStringMapOperations.h"
+#include "types/hkDataObjectImpl.h"
+#include "types/hkDataClassImpl.h"
 
 // @f4 0x1417e81b0
 namespace ns_hkBinaryTagfileWriter_save {
@@ -278,20 +280,6 @@ extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
 
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 void* hkMap_operator_new_Writer()
 {
@@ -316,20 +304,6 @@ extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
 
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 void* hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_operator_new()
 {
@@ -438,12 +412,6 @@ inline bool operator==(const hkDataObject_Handle& a, const hkDataObject_Handle& 
     return b.p0 == a.p0 && b.p1 == a.p1;
 }
 
-class hkDataObjectImpl
-{
-public:
-    virtual ~hkDataObjectImpl();
-    virtual hkDataObject_Handle getHandle() const = 0;
-};
 
 class hkDataObject
 {
@@ -476,12 +444,6 @@ inline bool operator==(const hkDataObject_Handle& a, const hkDataObject_Handle& 
     return b.p0 == a.p0 && b.p1 == a.p1;
 }
 
-class hkDataObjectImpl
-{
-public:
-    virtual ~hkDataObjectImpl();
-    virtual hkDataObject_Handle getHandle() const = 0;
-};
 
 class hkDataObject
 {
@@ -1875,13 +1837,6 @@ struct LocalAlloc {
 struct Elem {
     uint8_t unk00[24];
 };
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
 public:
@@ -1917,13 +1872,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[24];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
@@ -2256,7 +2204,6 @@ void Writer_writeInt(void* writer, int64_t value)
 namespace ns_Writer_writeObjectReal {
 // src: PC_PDB_2019 0x1417ec920
 
-class hkDataClassImpl;
 class hkDataObjectImpl;
 
 class hkOArchive {
@@ -2316,12 +2263,6 @@ protected:
     int m_count;
 };
 
-class hkDataClassImpl {
-public:
-    virtual ~hkDataClassImpl() {}
-    virtual const void* getWorld();
-    virtual const char* getName() const;
-};
 
 class hkDataObjectImpl : public hkDataRefCounted {
 public:
@@ -2498,11 +2439,6 @@ void Writer_writeString(uint64_t self, uint64_t s, uint64_t a2)
 
 // @f4 0x1417ecd30
 namespace ns_Writer_writeStructReal {
-class hkDataObjectImpl {
-public:
-    virtual ~hkDataObjectImpl();
-    virtual hkDataObject_Handle getHandle() const = 0;
-};
 
 class hkDataObject {
 public:

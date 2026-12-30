@@ -10,6 +10,14 @@
 #include "shared/NiTObjectArray.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/BSTIteratorBase.h"
+#include "NiAVObject.h"
+#include "types/NiNode.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/ExtraDataList.h"
+#include "types/NavMeshObstacleManager.h"
+#include "types/BSPortalGraph.h"
+#include "types/Calendar.h"
+#include "types/EXTERIOR_DATA.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 extern __declspec(thread) unsigned etMemContextS;
@@ -22,78 +30,8 @@ struct MemoryContextScope {
 
 #include "NiPointer.h"
 
-class NiAVObject : public NiRefObject {
-  public:
-    char pad10[0x60];
-    NiTransform m_kWorld;
-    char padB0[0x70];
-};
 
 
-class NiNode : public NiAVObject {
-  public:
-    virtual void GetRTTI();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void UpdateControllers();
-    virtual void PerformOp();
-    virtual void AttachProperty();
-    virtual void SetMaterialNeedsUpdate();
-    virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void SetAppCulled();
-    virtual void GetObjectByName();
-    virtual void SetSelectiveUpdateFlags();
-    virtual void UpdateDownwardPass();
-    virtual void UpdateSelectedDownwardPass();
-    virtual void UpdateRigidDownwardPass();
-    virtual void UpdateWorldBound();
-    virtual void UpdateWorldData();
-    virtual void UpdateTransformAndBounds();
-    virtual void UpdateTransforms();
-    virtual void PreAttachUpdate();
-    virtual void PostAttachUpdate();
-    virtual void OnVisible();
-    virtual void AttachChild();
-    virtual void InsertChildAt();
-    virtual void vf60();
-    virtual void DetachChild(NiAVObject *pkChild);
-    NiTObjectArray<NiPointer<NiAVObject>> m_kChildren;
-};
 
 class AddCellGrassTask {
   public:
@@ -111,7 +49,6 @@ class AddCellGrassTask {
 
 extern bool TESForm_IsCreated(const TESForm *self);
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 template <class T, class Alloc, unsigned N> class BSTObjectArena : private Alloc {
     struct Page {
         T values[N];
@@ -183,12 +120,6 @@ class ModelLoader {
   public:
     void CancelReferencesForCell(TESObjectCELL *apCell);
 };
-class ExtraDataList {
-  public:
-    void GetAddGrassTask(NiPointer<AddCellGrassTask> &arTask);
-    unsigned GetDetachTime();
-    void SetDetachTime(unsigned aiTime);
-};
 class TES {
   public:
     char pad00[0x20];
@@ -202,11 +133,6 @@ class ProcessLists {
   public:
     void RemoveTempEffectsForCell(const TESObjectCELL *apCell);
     void ChangeProcessLevel(TESObjectCELL *apCell, bool abChangeLevel, bool abForceLastSeenTime);
-};
-class NavMeshObstacleManager {
-  public:
-    void RemoveObstacleForReference(TESObjectREFR *apRef);
-    void OnDoorRemove(TESObjectREFR *apDoorRef);
 };
 class TESDataHandler {
   public:
@@ -232,11 +158,6 @@ class BGSTerrainManager {
     enum UPDATE_TYPE { DetachCell = 3 };
     void Update(const NiPoint3 &aViewPos, const UPDATE_TYPE &aeUpdateType, bool abExteriorPreload);
 };
-class BSPortalGraph {
-  public:
-    void DetachQAlwaysRenderChild(NiAVObject *pkChild);
-    void RemoveUnboundNode(NiNode *apNode);
-};
 class TESWorldSpace {
   public:
     char pad000[0x88];
@@ -253,10 +174,6 @@ class MultiCellVisibilityData {
     void RemoveCellVisibilityData(unsigned aCellID);
 };
 }
-class Calendar {
-  public:
-    unsigned GetHoursPassed() const;
-};
 struct CameraOwner {
     char pad000[0x140];
     NiAVObject *pCameraNode;
@@ -270,10 +187,6 @@ struct VisibilityEntry {
     volatile unsigned uiState;
     char pad10[0x10];
     void *pData;
-};
-struct EXTERIOR_DATA {
-    int iCellX;
-    int iCellY;
 };
 struct LOADED_CELL_DATA {
     char pad000[0xd8];

@@ -20,6 +20,7 @@
 #include "shared/OwnerStandIn.h"
 #include "BSFixedString.h"
 #include "SEX.h"
+#include "BSSoundHandle.h"
 
 // @f4 0x140667cf0
 namespace ns_BSFaceGenAnimationData_lambda_3917b636_operator_call {
@@ -754,14 +755,6 @@ BSFaceGenAnimationUtils_UpdateChannelsFromLipFile_ctor_SEX_Result* BSFaceGenAnim
 
 // @f4 0x140669050
 namespace ns_BSFaceGenAnimationUtils_UpdateChannelsFromLip {
-class BSSoundHandle {
-public:
-  unsigned iSoundID;
-  bool bAssumeSuccess;
-  unsigned char eState;
-  bool IsPlaying() const;
-  unsigned GetPlaybackPosition() const;
-};
 extern unsigned char BSSoundHandle_IsValid(const BSSoundHandle *);
 class LipSynchAnim {
 public:

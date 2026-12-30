@@ -34,6 +34,10 @@
 #include "shared/hkCachedHashMap.h"
 #include "BSScrapArray.h"
 #include "fields/bhkPhysicsSystem.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/ScrapHeap.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/bhkNPCollisionObject.h"
 
 // @f4 0x141db5330
 namespace ns_hkMath_quadReciprocal_bhkRagdollPenetrationUtil {
@@ -467,9 +471,6 @@ namespace BSContainer
 }
 
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
-{
-};
 
 template <class T, class Alloc, unsigned int N>
 class BSTObjectArena : public Alloc
@@ -717,7 +718,6 @@ namespace ns_BSTObjectArena_CopyTo_bhkRagdollPenetrationUtil {
 namespace bhkRagdollPenetrationUtil {
 struct ConstrainedSystem;
 }
-class ScrapHeap;
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -767,9 +767,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 BSTObjectArenaScrapAlloc
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
-};
 
 // BSTObjectArena<bhkRagdollPenetrationUtil::ConstrainedSystem*, BSTObjectArenaScrapAlloc, 32>: objects kept in pages of 32.
 // src: PC_PDB_2019 0x141db6d50
@@ -1081,12 +1078,8 @@ void bhkPhysicsSystem_ForEachBody_lambda_f184a036(Self* self, Result* result)
 namespace ns_bhkRagdollSystem_ForEachBoneIdxAndBody_lambda_058319d3 {
 struct hknpBSWorld;
 
-struct hknpBodyIdBaseDiscriminant
-{
-};
 
 
-class bhkNPCollisionObject;
 
 struct ForEachBoneLambda
 {
@@ -1154,12 +1147,8 @@ namespace ns_bhkRagdollSystem_ForEachBoneIdxAndBody_lambda_b0ca7cc4 {
 
 struct hknpBSWorld;
 
-struct hknpBodyIdBaseDiscriminant
-{
-};
 
 
-class bhkNPCollisionObject;
 
 struct ForEachBoneLambda
 {
@@ -2596,10 +2585,6 @@ struct ConstrainedSystem
     ConstrainedSystem* unknown100;
 };
 
-struct BSTObjectArenaScrapAlloc
-{
-    void Deallocate(void* pointer) const;
-};
 
 struct Arena
 {
@@ -2653,10 +2638,6 @@ struct ConstrainedSystem
     ConstrainedSystem* unknown100;
 };
 
-struct BSTObjectArenaScrapAlloc
-{
-    void Deallocate(void* pointer) const;
-};
 
 struct Arena
 {

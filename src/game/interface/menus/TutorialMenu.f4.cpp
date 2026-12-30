@@ -8,6 +8,9 @@
 #include "BSFixedString.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "TESForm.h"
+#include "types/IUIMessageData.h"
+#include "types/TESFullName.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x1412b5300
 #pragma push_macro("SF_INLINE")
@@ -201,7 +204,6 @@ enum UI_MESSAGE_RESULTS {
     kMessageResult_PassOn = 2,
 };
 
-class IUIMessageData;
 
 // A message to a menu.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4 UIMessage)
 class UIMessage {
@@ -215,9 +217,6 @@ public:
     UI_MESSAGE_TYPE type;         // +10
 };
 
-// The data of a UI message.  src: PC_PDB_2019 (class name)
-class IUIMessageData : public UIMessage {
-};
 
 
 // The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name and virtual order)
@@ -282,21 +281,6 @@ class BSString : public BSStringT<char, -1, DynamicMemoryManagementPol> {
 };
 
 
-// The part of a form that has a name.  src: PC_PDB_2019 (class name); the earlier virtual functions are not named here
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    // src: modding community (CommonLibF4 TESFullName::GetFullName)
-    virtual const char* GetFullName() const;
-    void* pad08;
-};
 
 // The part of a form that has a description.  src: PC_PDB_2019 (class name)
 class TESDescription {
@@ -442,11 +426,6 @@ uint32_t SortedInsert(BSTArray<T, Allocator>& arArray, const T& arItem)
     return uiIndex;
 }
 
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiEndianSize);
-};
 
 class TutorialMenu
 {

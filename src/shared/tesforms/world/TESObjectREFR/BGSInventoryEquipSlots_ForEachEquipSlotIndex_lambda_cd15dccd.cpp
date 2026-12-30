@@ -3,6 +3,9 @@
 #include "TESForm.h"
 #include "BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount.h"
 #include "shared/TESObjectWEAP.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSEquipType.h"
+#include "types/BGSInventoryEquipSlots.h"
 
 extern const unsigned BGSEquipIndex_DEFAULT;
 class BGSEquipIndex {
@@ -34,14 +37,6 @@ static inline bool operator!=(const BGSObjectInstance &arLhs, const BGSObjectIns
   return !(arRhs.pObject == arLhs.pObject && arRhs.spInstanceData.pPtr == arLhs.spInstanceData.pPtr);
 }
 template <class T> class BGSObjectInstanceT : public BGSObjectInstance {};
-class BGSEquipSlot {
-public:
-  const BGSEquipSlot *GetBaseSlot(unsigned auiSlotIndex) const;
-};
-class BGSEquipType {
-public:
-  static const BGSEquipSlot *GetEquipSlot(const BGSObjectInstance &arObject, unsigned auiSlotIndex);
-};
 struct EquipSlotData {
   const BGSEquipSlot *pSlot;
   void *pSlotData;
@@ -182,10 +177,6 @@ struct InitWornWeaponSlot {
 namespace BSContainer {
 enum ForEachResult { kStop = 0, kContinue = 1 };
 }
-class BGSInventoryEquipSlots {
-public:
-  unsigned uiSlots;
-};
 // src: PC_PDB_2019 0x14041f340
 BSContainer::ForEachResult BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_cd15dccd(const BGSInventoryEquipSlots *self, const InitWornWeaponSlot &arFunctor) {
   for (unsigned i = 0, mask = 1; i < 3; ++i, mask = _rotl(mask, 1)) {

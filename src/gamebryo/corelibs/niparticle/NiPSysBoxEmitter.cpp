@@ -12,6 +12,9 @@
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include "shared/NiColorA.h"
+#include "NiAVObject.h"
+#include "types/NiPSysVolumeEmitter.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c6ca80
 namespace ns_NiPSysBoxEmitter_CopyMembers {
@@ -190,7 +193,6 @@ void SaveBinary(NiPSysBoxEmitterStreamView* object, PairStream& stream)
 
 // @f4 0x141c6cd10
 namespace ns_NiPSysBoxEmitter_ctor_char {
-class NiAVObject;
 
 class NiPSysVolumeEmitter
 {
@@ -291,11 +293,6 @@ namespace BSRandom {
 float Float0To1();
 }
 
-class NiPSysVolumeEmitter {
-protected:
-  virtual ~NiPSysVolumeEmitter();
-  unsigned char emitterData[112];
-};
 
 class NiPSysBoxEmitter : public NiPSysVolumeEmitter {
 protected:
@@ -385,7 +382,6 @@ void* NiPSysBoxEmitter_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c6d0c0
 namespace ns_NiPSysBoxEmitter_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysBoxEmitter_ms_RTTI;
 
 class NiPSysBoxEmitter {

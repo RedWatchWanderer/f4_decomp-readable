@@ -16,6 +16,8 @@
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "IMovementState.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "types/BSPathingFaceTarget.h"
+#include "types/MovementAgent.h"
 
 // @f4 0x140f3bd50
 namespace ns_MovementPlannerAgentDirectControl_ctor {
@@ -27,7 +29,6 @@ public:
     volatile uint32_t uiLock;
 };
 
-class IMovementState;
 class MovementAgent {
 public:
     virtual ~MovementAgent();
@@ -128,10 +129,6 @@ public:
 
 
 
-struct BSPathingFaceTarget
-{
-    void ComputeTargetAngle(const IMovementState& arState, NiPoint3& arAngle) const;
-};
 
 // A direction and the speed to move along it.
 struct MovementVector
@@ -224,7 +221,6 @@ void MovementPlannerAgentDirectControl::UpdateSmallDelta(const MovementPlannerUp
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
 // @f4 0x142aaf700
-namespace ns_init_autoRegisterMovementPlannerAgentDirectControl {
 class BSFixedString {
 public:
     const char* data;
@@ -235,10 +231,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
 }
 
-class MovementAgent {
-public:
-    static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
-};
 
 
 extern "C" {
@@ -287,4 +279,3 @@ int InitMovementPlannerAgentDirectControlCreator() {
     }
     return atexit(atexit_autoRegisterMovementPlannerAgentDirectControl);
 }
-}   // namespace ns_init_autoRegisterMovementPlannerAgentDirectControl

@@ -28,6 +28,10 @@
 #include "MemoryManager.h"
 #include "shared/BSTDerivedCreator.h"
 #include "Setting.h"
+#include "types/IMovementQueryTweener.h"
+#include "types/MovementCorrection.h"
+#include "types/MovementTweenerAgentOutputData.h"
+#include "types/MovementTweenerOutputData.h"
 
 // @f4 0x1424f6470
 namespace ns_MovementTweenerArbiter_ctor {
@@ -702,13 +706,7 @@ private:
 };
 
 
-struct IMovementQueryTweener {
-    virtual ~IMovementQueryTweener();
-};
 
-class MovementCorrection {
-    std::aligned_storage<144, 8>::type correctionData;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -723,7 +721,6 @@ public:
     }
 };
 
-struct MovementTweenerAgentOutputData;
 template <class Agent, class Output> class IMovementAgentDataTracker;
 
 // src: PC_PDB_2019 0x1424f6b30
@@ -924,11 +921,6 @@ public:
     const IMovementState* pMovementState;
 };
 
-// The interface that queries the tweener.  src: RTTI (IMovementQueryTweener)
-class IMovementQueryTweener {
-public:
-    virtual ~IMovementQueryTweener();
-};
 
 // How each type is read from a pathing stream.  src: f4decomp_symbols.json (BSPathingStream::Trait<float>::Read)
 namespace BSPathingStream {
@@ -951,24 +943,7 @@ namespace BSPathingStream {
     };
 }
 
-// A correction applied to a movement over time.  src: PC_PDB_2019 MovementCorrection
-class MovementCorrection {
-public:
-    enum CORRECTION_TYPE {
-    };
 
-    void Read(BSPathingStreamRead& arStream);
-
-    CORRECTION_TYPE eCorrectionType;
-    NiPoint3 Parameters[10];
-    float fCorrectionStartTime;
-    float fCorrectionEndTime;
-    float fCorrectionStartRotateTime;
-    float fCorrectionEndRotateTime;
-    float fTotalTime;
-};
-
-class MovementTweenerAgentOutputData;
 
 // The data tracker of the tweener agents.  src: PC_PDB_2019 IMovementAgentDataTracker
 template <class Agent, class Data>
@@ -1202,11 +1177,6 @@ struct MovementHandlerOutputDataSmallDelta : public MovementData
     uint64_t unk38;
 };
 
-struct MovementTweenerOutputData
-{
-    NiPoint3 Velocity;
-    NiPoint3 RotationSpeed;
-};
 
 struct MovementTweenerAgentOutputData
 {
@@ -1238,35 +1208,8 @@ public:
     const IMovementState* pMovementState;
 };
 
-class IMovementQueryTweener
-{
-public:
-    virtual ~IMovementQueryTweener();
-};
 
 
-class MovementCorrection
-{
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -1581,7 +1524,6 @@ AutoRegisterCreator<MovementTweenerArbiter, BSTCreateFactoryManager<BSFixedStrin
 
 // @f4 0x1424f7500
 namespace ns_AutoRegisterFactory_ctor_MovementTweenerArbiter {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class MovementArbiter;
@@ -1800,7 +1742,6 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterMovementArbiterCreator_scalar_de
 }   // namespace ns_AutoRegisterMovementArbiterCreator_scalar_deleting_dtor_MovementTweenerArbiter
 
 // @f4 0x1424f7950
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementTweenerArbiter {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1830,7 +1771,6 @@ IBSTCreator<MovementArbiter>* BSTDerivedCreator_MovementTweenerArbiter_ScalarDel
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementTweenerArbiter
 
 // @f4 0x1424f79a0
 namespace ns_IMovementAgentDataTracker_scalar_deleting_dtor_IMovementTweenerAgent {

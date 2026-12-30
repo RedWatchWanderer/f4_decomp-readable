@@ -10,7 +10,6 @@
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_sortParticleAabbs {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclLandscapeUtil
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -114,7 +113,6 @@ int sortParticleAabbs(const hkAabb& aabb_cloth, const hkAabb& collidableAabb,
     hclAabb16Sorter::sort(count, particleAabbs);
     return count;
 }
-}   // namespace ns_sortParticleAabbs
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")

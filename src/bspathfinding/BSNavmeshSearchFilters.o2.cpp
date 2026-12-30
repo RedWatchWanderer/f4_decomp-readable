@@ -6,6 +6,9 @@
 #include "BSScrapArray.h"
 #include "shared/INavmeshSearchFilterSet.h"
 #include "MemoryManager.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSNavmeshTriangle.h"
+#include "types/BSNavmesh.h"
 
 // @f4 0x142519db0
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
@@ -22,7 +25,6 @@ void INavmeshSearchFilterSet_dtor(void* self)
 // @f4 0x142519fe0
 namespace ns_BSNavmeshSearchFilters_CanCrossEdge {
 class BSNavmesh;
-class BSNavmeshInfo;
 
 // src: PC_PDB_2019 (BSFastNavmeshEdgeHandle, 24 bytes: the navmesh first)
 struct BSFastNavmeshEdgeHandle
@@ -38,12 +40,6 @@ struct BSFastNavmeshTriHandle
     char cTriData[0x08];
 };
 
-// src: reasoned (a navmesh triangle: its traversal flag index at 0x14)
-struct BSNavmeshTriangle
-{
-    char cTriangleData[0x14];
-    uint8_t ucTraversalFlags;   // 0x14
-};
 
 // src: PC_PDB_2019 (NavmeshSearchTraversalData, 88 bytes)
 struct NavmeshSearchTraversalData
@@ -307,7 +303,6 @@ struct NiPoint3Value {
     float x, y, z;
 };
 
-class BSNavmesh;
 struct BSFastNavmeshTriHandle {
     const BSNavmesh* mesh;
     unsigned short triangle;

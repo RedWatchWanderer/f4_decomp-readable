@@ -15,6 +15,10 @@
 #include "NiPointer.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "BSTSingletonSDM.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatThreatData.h"
+#include "types/BSPathingRequest.h"
+#include "types/CombatPathingRequest.h"
 
 // @f4 0x1410a6300
 namespace ns_CombatThreat_Update {
@@ -160,8 +164,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 
 
 
-class BGSLoadGameBuffer;
-class CombatThreatData;
 
 // A combat object.  src: PC_PDB_2019 CombatObject
 class CombatObject : public NiRefObject {
@@ -496,11 +498,6 @@ class CombatThreat;
 namespace BSPathingAvoidNode {
 enum AVOID_NODE_TYPE { kThreat = 4 };
 }
-class BSPathingRequest {
-public:
-  void RemoveAvoidNodes(BSPathingAvoidNode::AVOID_NODE_TYPE aeType);
-};
-class CombatPathingRequest : public BSPathingRequest {};
 
 namespace BSContainer {
 enum ForEachResult { kStop = 0, kContinue = 1 };

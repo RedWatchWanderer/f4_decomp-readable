@@ -98,7 +98,6 @@ void* hkVdbCommandWriter_isOk(Object* apArg1, void* apArg2)
 }   // namespace ns_hkVdbCommandWriter_isOk
 
 // @f4 0x141a9e0c0
-namespace ns_hkVdbCommandWriter_write {
 
 template <class T> static inline T min2(T a, T b) { return a < b ? a : b; }
 
@@ -136,7 +135,6 @@ int hkVdbCommandWriter::write(const void* buf, int nbytes)
     }
     return written;
 }
-}   // namespace ns_hkVdbCommandWriter_write
 
 // @f4 0x141a9e270
 namespace ns_hkArray_char_hkContainerDebugAllocator_dtor {

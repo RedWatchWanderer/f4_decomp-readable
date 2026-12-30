@@ -3,6 +3,11 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/hclClothInstance.h"
+#include "types/hclAction.h"
+#include "types/hclWorldListener.h"
+#include "shared/hclCollidable.h"
 
 // @f4 0x141dced70
 namespace ns_hclWorld_ctor {
@@ -66,17 +71,13 @@ hclWorld::hclWorld(hclWorld::Options const& options)
 
 // @f4 0x141dcee20
 namespace ns_hclWorld_dtor {
-struct _RTL_CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(_RTL_CRITICAL_SECTION *);
 class hkCriticalSection {
     __int64 m_section[5];
 public:
     ~hkCriticalSection() { DeleteCriticalSection(reinterpret_cast<_RTL_CRITICAL_SECTION *>(m_section)); }
 };
-class hclClothInstance : public hkReferencedObject {};
 class hclCollidable : public hkReferencedObject {};
-class hclAction : public hkReferencedObject {};
-class hclWorldListener;
 class hclWorld : public hkReferencedObject {
     hkArray<hclClothInstance *> m_clothInstances;
     hkArray<const hclCollidable *> m_worldCollidables;
@@ -102,9 +103,6 @@ hclWorld::~hclWorld() {
 
 // @f4 0x141dd0570
 namespace ns_hclWorld_operatorSequenceInitStep {
-class hclCollidable;
-class hclAction;
-class hclWorldListener;
 class hclClothInstance;
 
 enum hkJobType

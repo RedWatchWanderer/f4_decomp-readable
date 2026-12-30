@@ -2,17 +2,12 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkClass.h"
 
 // @f4 0x1417fa130
 namespace ns_computeMemberSize {
 // Havok: the size in bytes of one class member under a target platform's layout rules.
 
-// src: PC_PDB_2019 (class name)
-class hkClass {
-public:
-    // src: PC_PDB_2019 0x1414ffa80
-    int getObjectSize() const;
-};
 
 
 // The struct class of a struct member (hkClassMember::getStructClass in the Havok SDK).

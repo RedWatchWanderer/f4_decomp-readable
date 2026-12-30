@@ -13,6 +13,7 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
+#include "types/hkBinaryReal.h"
 
 // @f4 0x1419c0410
 namespace ns_hkbnpCharacterRigidBodyController_ctor {
@@ -96,7 +97,6 @@ void* hkbnpCharacterRigidBodyController_ctor(Object* apArg1, void* apArg2, Objec
 
 // @f4 0x1419c04d0
 namespace ns_hkbnpCharacterRigidBodyController_applyVelocityModifiers {
-struct hkBinaryReal { unsigned int m_value; };
 void hkbnpCharacterController_applyVelocityModifiers(void*, hkbContext const&, hkbGeneratorOutput const&,
     hkVector4f const&, hkBinaryReal, float, hkVector4f&);
 

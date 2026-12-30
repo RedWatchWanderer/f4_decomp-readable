@@ -755,7 +755,6 @@ void hkAlgorithm_insertionSort_short_hkAlgorithm_less_short(int64_t pArr,int siz
 }
 
 // @f4 0x14198a350
-namespace ns_hkaSkeleton_getPartitionIndexFromName {
 typedef int16_t hkInt16;
 
 namespace hkString
@@ -806,4 +805,3 @@ hkInt16 hkaSkeleton::getPartitionIndexFromName(const char* partitionName) const
     }
     return -1;
 }
-}   // namespace ns_hkaSkeleton_getPartitionIndexFromName

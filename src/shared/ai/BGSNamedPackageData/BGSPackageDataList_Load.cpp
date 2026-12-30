@@ -1,7 +1,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "types/ScrapHeap.h"
 
-class ScrapHeap;
 
 // The engine heap.  src: f4decomp_symbols.json (MemoryManager members)
 class MemoryManager {

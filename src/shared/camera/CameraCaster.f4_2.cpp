@@ -8,6 +8,8 @@
 #include "hkcdRay.h"
 #include "hknpCollisionTypes.h"
 #include "shared/CFilter.h"
+#include "types/hknpMaterialIdBaseDiscriminant.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
 
 // @f4 0x140822d90
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -42,9 +44,7 @@ struct hkcdRayQueryFlags
     enum Enum {};
 };
 
-struct hknpMaterialIdBaseDiscriminant {};
 
-struct hknpBodyIdBaseDiscriminant {};
 
 // src: PC_PDB_2019 (hknpQueryFilterData)
 struct hknpQueryFilterData

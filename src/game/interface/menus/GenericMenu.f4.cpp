@@ -15,6 +15,9 @@
 #include "shared/BSGFxShaderFXTarget.h"
 #include "BSTEventSink.h"
 #include "shared/DynamicMemoryManagementPol.h"
+#include "types/UIMessage.h"
+#include "types/HUDModeType.h"
+#include "types/IUIMessageData.h"
 
 // @f4 0x140b33280
 #pragma push_macro("SF_INLINE")
@@ -247,9 +250,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-class UIMessage;
 class IMenu;
-class HUDModeType;
 
 // Loads the menus' movies.  src: PC_PDB_2019 (class name)
 class BSScaleformManager {
@@ -517,7 +518,6 @@ enum UI_MESSAGE_RESULTS {
     kMessageResult_Ignore = 1,
 };
 
-class IUIMessageData;
 
 // A message to a menu.  src: PC_PDB_2019 (class name and layout)
 class UIMessage {

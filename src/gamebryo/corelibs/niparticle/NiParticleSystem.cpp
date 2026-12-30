@@ -14,6 +14,18 @@
 #include "NiPointer.h"
 #include "shared/RefCounted.h"
 #include "fields/NiParticleSystem.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiCamera.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiNode.h"
+#include "types/NiCollisionObject.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSFadeNode.h"
+#include "types/BSLines.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/BSTriShape.h"
 
 // @f4 0x141c56ec0
 namespace ns_NiParticleSystem_CreateClone {
@@ -37,7 +49,6 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-class NiCloningProcess;
 
 // neutral stand-in: NiParticleSystem (ctor 0x141c57f20)
 class ParticleSystem_NiParticleSystem_ctor
@@ -633,7 +644,6 @@ namespace ns_NiParticleSystem_UpdateSelectedDownwardPass {
 
 // Private stand-ins until include/ has the types.
 
-class NiCamera;
 
 // src: PDB 1.10.155 (type, member and method names)
 class NiUpdateData
@@ -761,7 +771,6 @@ void NiParticleSystem::UpdateSelectedDownwardPass(NiUpdateData& updateData, uint
 
 // @f4 0x141c57d40
 namespace ns_NiParticleSystem_UpdateRigidDownwardPass {
-class NiCamera;
 
 class NiUpdateData {
 public:
@@ -775,9 +784,6 @@ public:
 };
 
 class NiTimeController;
-class NiExtraDataContainer;
-class NiNode;
-class NiCollisionObject;
 class NiAVObject {
 public:
     virtual ~NiAVObject();
@@ -1140,14 +1146,7 @@ class bhkLimitedHingeConstraint;
 class bhkNiCollisionObject;
 class bhkNPCollisionObject;
 class bhkRigidBody;
-class BSDynamicTriShape;
-class BSFadeNode;
 class BSGeometry;
-class BSLines;
-class BSMultiBoundNode;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class BSTriShape;
 class NiBlendInterpolator;
 class NiCloningProcess;
 class NiControllerManager;

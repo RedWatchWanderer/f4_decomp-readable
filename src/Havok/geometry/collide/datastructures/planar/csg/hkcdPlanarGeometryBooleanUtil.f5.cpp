@@ -2,6 +2,9 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkCriticalSection.h"
+#include "types/hkcdPlanarEntity.h"
+#include "types/hkcdPlanarEntityDebugger.h"
 
 // @f4 0x141fea3e0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -103,9 +106,6 @@ namespace ns_hkcdPlanarGeometryBooleanUtil_addCoplanarPolygonsToMeshPairedInters
 namespace hkcdPlanarGeometryPrimitives {
     template<int V0> class Collection;
 }
-class hkCriticalSection;
-class hkcdPlanarEntity;
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometry;
 class hkcdPlanarGeometryBooleanUtil;
 class hkcdPlanarGeometryPlanesCollection;
@@ -170,13 +170,6 @@ class hkcdPlanarGeometryBooleanUtil
 public:
     static void addCoplanarPolygonsToMeshPairedIntersectionTest(hkcdPlanarGeometry & workingGeom, hkArray<hkHandle<unsigned int,0,hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>,hkContainerHeapAllocator> const & coplanarPolysIn, int numPolysOfA, hkArray<hkHandle<unsigned int,0,hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>,hkContainerHeapAllocator> & meshPolysOut);   // the target
 };
-// Havok/geometry/collide/datastructures/planar/hkcdplanarentity.h:45  (size 0x18)
-class hkcdPlanarEntity : public hkReferencedObject
-{
-public:
-    // virtual list not emitted: hkcdPlanarEntity adds slot 4 (+0x20), extractGeometry
-    hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;   // 0x10
-};
 // Havok/geometry/collide/datastructures/planar/geometry/hkcdplanargeometry.h:18  (size 0x30)
 class hkcdPlanarGeometry : public hkcdPlanarEntity
 {
@@ -195,11 +188,6 @@ public:
     hkRefPtr<hkcdPlanarGeometryPlanesCollection> m_planes;   // 0x18
     hkRefPtr<hkcdPlanarGeometryPolygonCollection> m_polys;   // 0x20
     hkRefPtr<hkcdPlanarGeometry::VertexStorage> m_vertices;   // 0x28
-};
-// Havok/geometry/collide/datastructures/planar/hkcdplanarentity.h:22  (size 0x10)
-class hkcdPlanarEntityDebugger : public hkReferencedObject
-{
-public:
 };
 // Havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometryplanescollection.h:21  (size 0x40)
 class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject

@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include <typeinfo>
+#include "types/BGSSoundDescriptorForm.h"
 
 // @f4 0x140049920
 namespace ns_BGSCraftingUseSound_ctor {
@@ -67,19 +68,9 @@ void BGSCraftingUseSound_CopyComponent(BSTArrayBase* dest, BSTArrayBase* src)
 }   // namespace ns_BGSCraftingUseSound_CopyComponent
 
 // @f4 0x1400499a0
-namespace ns_BGSCraftingUseSound_InitComponent {
 class TESFile;
 
-class TESForm
-{
-public:
-    TESFile* GetFile(int index);
-    static void AddCompileIndex(uint32_t& formId, TESFile* file);
 
-    virtual ~TESForm();
-};
-
-class BGSSoundDescriptorForm;
 
 TESForm* BGSAudio_GetSoundDescriptor_uint(uint32_t formId);
 
@@ -114,7 +105,6 @@ void BGSCraftingUseSound::InitComponent(TESForm* owner)
         sound = BGSAudio_GetSoundDescriptor_uint(id);
     }
 }
-}   // namespace ns_BGSCraftingUseSound_InitComponent
 
 // @f4 0x1400499f0
 extern "C" void* TESForm_GetFormComponent_2(void* a, uint32_t tag);

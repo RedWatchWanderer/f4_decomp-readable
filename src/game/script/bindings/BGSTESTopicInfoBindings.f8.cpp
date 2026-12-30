@@ -3,6 +3,7 @@
 #include "BSFixedString.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "types/TESTopicInfo.h"
 
 // @f4 0x14144ede0
 namespace ns_GameScript_BindTESTopicInfoToScript {
@@ -71,7 +72,6 @@ struct BSAutoMemContext {
     }
 };
 
-class TESTopicInfo;
 class TESQuest { public: enum { kTypeID = 0x50 }; };
 
 namespace BSScript {

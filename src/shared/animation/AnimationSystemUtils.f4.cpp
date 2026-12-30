@@ -25,10 +25,15 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/AnimationSpeedContour.h"
 #include "shared/BSStringT.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/ClipGeneratorData.h"
+#include "types/BoundAnimationData.h"
+#include "types/BGSBehaviorRootData.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BGSBehaviorGraphModel.h"
 
 // @f4 0x1407ff8f0
 namespace ns_AnimationSystemUtils_WillEventChangeState {
-struct BSAnimationGraphEvent;
 
 
 struct BSIntrusiveRefCounted
@@ -148,18 +153,8 @@ namespace BSContainer
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
-class ClipGeneratorData;
-class BoundAnimationData;
 
 
-// One behavior root of a reference, as TESObjectREFR::GetBehaviorRootData collects them (32 bytes).
-struct BGSBehaviorRootData
-{
-    BSFixedString IdleManagerRootToUse;
-    BSFixedString BehaviorRootFilename;
-    SubgraphIdentifier Identifier;
-    bool bFirstPerson;
-};
 
 
 // A scrap-heap array: the allocator's block, then the element count (BSTArray<T, BSScrapArrayAllocator>).
@@ -368,8 +363,6 @@ namespace AnimationSystemUtils
 // @f4 0x1407ffb70
 namespace ns_AnimationSystemUtils_GetClipInfo {
 
-class ClipGeneratorData;
-class BoundAnimationData;
 
 namespace AnimationGraphData {
 struct WeightedClipData {
@@ -385,8 +378,6 @@ struct WeightedClipData {
 }
 
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
-};
 
 // A paged arena: pages of N items linked through the pointer after the last item.
 template <class T, class Alloc, uint32_t N>
@@ -560,7 +551,6 @@ namespace AnimationSystemUtils {
     };
 }
 
-struct BSAnimationGraphEvent;
 
 class BSAnimationGraphManager : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted {
 public:
@@ -630,14 +620,6 @@ public:
     static const char* GetModel(TESForm* apForm);
 };
 
-class BGSBehaviorGraphModel : public TESModel {
-public:
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-    uint64_t uiUnknown20;   // meaning unknown
-    uint64_t uiUnknown28;   // meaning unknown
-};
 
 
 class TESNPC : public TESForm {
@@ -1240,8 +1222,6 @@ namespace ns_AnimationSystemUtils_GetDynamicAnimationFilenameForSubgraphOnly {
 // src: PC_PDB_2019 0x1408037f0
 
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
-};
 
 template <class T, class Allocator, unsigned int N>
 class BSTObjectArena : public Allocator {

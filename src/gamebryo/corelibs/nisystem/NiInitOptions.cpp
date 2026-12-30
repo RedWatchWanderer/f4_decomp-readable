@@ -128,7 +128,6 @@ void NiAllocator::NiStandardAllocator_dtor()
 }   // namespace ns_NiStandardAllocator_dtor
 
 // @f4 0x141b3f9b0
-namespace ns_NiStandardAllocator_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -159,4 +158,3 @@ void* ScalarDeletingDestructor(NiStandardAllocator* object, unsigned int flags)
     }
     return object;
 }
-}   // namespace ns_NiStandardAllocator_scalar_deleting_dtor

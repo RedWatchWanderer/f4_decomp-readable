@@ -9,11 +9,11 @@
 #include <string.h>
 #include <math.h>
 #include <type_traits>
+#include "types/ScrapHeap.h"
 
 // @f4 0x1424cd7d0
 namespace ns_BSPathSmootherPOVSearch_AddPOVForVert {
 class MemoryManager;
-class ScrapHeap;
 
 class NiPoint3 {
 public:
@@ -61,10 +61,6 @@ public:
       UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     return reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
   }
-};
-class ScrapHeap {
-public:
-  void *Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment);
 };
 
 struct BSFastNavmesh {
@@ -742,7 +738,6 @@ struct BSPathSmootherPOVNode {
     uint64_t value0;
     uint32_t value1;
 };
-class ScrapHeap;
 
 // BSTArray<BSPathSmootherPOVNode, BSScrapArrayAllocator>
 struct BSPathSmootherPOVNodeArrayScrap : BSScrapArrayAllocator, BSTArrayBase {

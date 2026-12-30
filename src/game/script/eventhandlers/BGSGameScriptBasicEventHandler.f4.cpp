@@ -24,6 +24,8 @@
 #include "shared/FixedString.h"
 #include "BSTEventSource.h"
 #include "BSFixedString.h"
+#include "types/ScrapHeap.h"
+#include "types/MemoryManager.h"
 
 // @f4 0x141458a60
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSLocationLoadedEvent {
@@ -553,13 +555,7 @@ uint32_t BasicEventHandler::ProcessEvent(const void* ev, void* source) {
 
 // @f4 0x141459cc0
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_RadioManager {
-class ScrapHeap;
 
-class MemoryManager
-{
-public:
-    ScrapHeap* GetThreadScrapHeap() throw();
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1774,7 +1770,6 @@ struct ScriptContext {
   ~ScriptContext() { etMemContextS = previous; }
 };
 
-class ScrapHeap;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void *, int *);
@@ -3988,7 +3983,6 @@ struct ScriptContext {
   ~ScriptContext() { etMemContextS = previous; }
 };
 
-class ScrapHeap;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void *, int *);

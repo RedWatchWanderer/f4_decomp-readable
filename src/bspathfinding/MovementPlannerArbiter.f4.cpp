@@ -3,16 +3,13 @@
 #include "NiPoint3.h"
 #include <float.h>
 #include "Setting.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x14253d020
 namespace ns_CheckVelocityAgainstPolygons {
 // src: PC_PDB_2019 0x14253d020
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc
-{
-	ScrapHeap* pUnknown00;
-};
 
 namespace VelocityObstacle
 {

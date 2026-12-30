@@ -7,7 +7,6 @@ extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToC
 
 // @f4 0x140e8da20
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_bhkCharacterController_GetLinearVelocity {
 
 
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_AIProcess_MiddleHigh
@@ -95,5 +94,4 @@ void bhkCharacterController::GetLinearVelocity(NiPoint3& arLinVel) const
 	hkFloat32 vz = (hkFloat32)hkp.getComponent(2);
 	arLinVel.z = vz * 69.99125f;
 }
-}   // namespace ns_bhkCharacterController_GetLinearVelocity
 #pragma pop_macro("HK_MASKTOCMP_F")

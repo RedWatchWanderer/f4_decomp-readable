@@ -5,6 +5,7 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "types/hkLocalFrameCollector.h"
 
 // @f4 0x14198bc80
 #pragma push_macro("g_vectorfConstants")
@@ -15,9 +16,6 @@ class hkLocalFrame;
 class hkLocalFrameGroup;
 class hkbCharacter;
 class hkbHandle;
-class hkLocalFrameCollector : public hkReferencedObject {
-public:
-};
 
 class hkbHandle : public hkReferencedObject {
 public:

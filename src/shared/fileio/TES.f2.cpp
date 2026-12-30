@@ -24,6 +24,18 @@
 #include "BSHandleRefObject.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "BSTEventSource.h"
+#include "types/BGSLocation.h"
+#include "types/BGSSaveLoadGame.h"
+#include "types/ExteriorCellLoader.h"
+#include "types/tagRECT.h"
+#include "types/TESLandTexture.h"
+#include "types/TESObjectLAND.h"
+#include "types/TESObjectCELL.h"
+#include "types/BGSGrassManager.h"
+#include "types/ImageSpaceModifierInstance.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x1400f5d60
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
@@ -33,7 +45,6 @@ namespace ns_TES_HandleQueuedLoadedAreaShift {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
 class TESWorldSpace;
-class BGSLocation;
 
 // src: PC_PDB_2019 (TESObjectCELL: TESForm at 0, TESFullName at 0x20; the members used here)
 class TESObjectCELL {
@@ -115,12 +126,6 @@ public:
     unsigned int iIOManagerThreadID;   // 0x1420
 };
 
-// src: PC_PDB_2019 (iGlobalFlags at 0x360)
-class BGSSaveLoadGame {
-public:
-    char pad00[0x360];
-    unsigned int iGlobalFlags;   // 0x360
-};
 
 class TESDataHandler {
 public:
@@ -128,12 +133,6 @@ public:
     void UnloadCell(TESObjectCELL* apCell);
 };
 
-class ExteriorCellLoader {
-public:
-    void PostProcessCompletedTasks();
-    unsigned int TryCancelTasks();
-    void WaitForTasks();
-};
 
 class BGSDynamicPersistenceManager {
 public:
@@ -447,9 +446,6 @@ void TES::HandleQueuedLoadedAreaShift()
 
 // @f4 0x1400f75a0
 namespace ns_TES_LineVsRect {
-struct tagRECT {
-  long left, top, right, bottom;
-};
 class NiPoint3 {
 public:
   float x, y, z;
@@ -621,7 +617,6 @@ bool TES::LineVsRect(const tagRECT &aTestRect, const NiPoint3 &aStartPt,
 namespace ns_TES_GetLandTexture {
 // src: PC_PDB_2019 0x1400fa2e0
 
-class TESLandTexture {};
 
 struct LandTextureCache {
     uint64_t unk00;
@@ -632,17 +627,7 @@ struct LandTextureCache {
 
 LandTextureCache* GetOptimizationData();
 
-// src: PC_PDB_2019 0x1400fa2e0
-class TESObjectLAND {
-public:
-    TESLandTexture* GetMainTexture(const NiPoint3& arPos);
-};
 
-// src: PC_PDB_2019 0x1400fa2e0
-class TESObjectCELL {
-public:
-    TESObjectLAND* GetLand();
-};
 
 // src: PC_PDB_2019 0x1400fa2e0
 class TES {
@@ -853,11 +838,6 @@ extern float BSFadeNode_pfFadeOutMultiplierA_10;
 extern void* pPlayer_2;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSGrassManager;
 
-class BGSGrassManager
-{
-public:
-    void UpdateGrassRadius();
-};
 
 struct FadeOutMultiplierSource
 {
@@ -919,7 +899,6 @@ class NiDirectionalLight;
 class NiFogProperty;
 class TESRegion;
 class Sky;
-class ImageSpaceModifierInstance;
 struct PositionPlayerEvent;
 namespace BSResource { namespace Archive2 { struct StreamOpenedEvent; } }
 
@@ -1147,7 +1126,6 @@ class NiDirectionalLight;
 class NiFogProperty;
 class TESRegion;
 class Sky;
-class ImageSpaceModifierInstance;
 struct PositionPlayerEvent;
 namespace BSResource { namespace Archive2 { struct StreamOpenedEvent; } }
 
@@ -1375,7 +1353,6 @@ class NiDirectionalLight;
 class NiFogProperty;
 class TESRegion;
 class Sky;
-class ImageSpaceModifierInstance;
 struct PositionPlayerEvent;
 namespace BSResource { namespace Archive2 { struct StreamOpenedEvent; } }
 
@@ -1603,7 +1580,6 @@ class NiDirectionalLight;
 class NiFogProperty;
 class TESRegion;
 class Sky;
-class ImageSpaceModifierInstance;
 struct PositionPlayerEvent;
 namespace BSResource { namespace Archive2 { struct StreamOpenedEvent; } }
 
@@ -1831,7 +1807,6 @@ class NiDirectionalLight;
 class NiFogProperty;
 class TESRegion;
 class Sky;
-class ImageSpaceModifierInstance;
 struct PositionPlayerEvent;
 namespace BSResource { namespace Archive2 { struct StreamOpenedEvent; } }
 
@@ -2059,7 +2034,6 @@ class NiDirectionalLight;
 class NiFogProperty;
 class TESRegion;
 class Sky;
-class ImageSpaceModifierInstance;
 struct PositionPlayerEvent;
 namespace BSResource { namespace Archive2 { struct StreamOpenedEvent; } }
 
@@ -2297,11 +2271,8 @@ static inline float SqrXYLength(const NiPoint3& point) {
     return point.x * point.x + point.y * point.y;
 }
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
-class BGSKeyword;
-class TBO_InstanceData;
 class IKeywordFormBase { public: virtual ~IKeywordFormBase(); virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const; };
 // The engine array: the count lives in the base, the elements are read through the allocator buffer.
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
@@ -2313,7 +2284,6 @@ struct OBJ_REFR {
     NiPoint3A Angle, Location;
     TESBoundObject* pObjectReference;
 };
-class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject,
     public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>,
     public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder,
@@ -2401,14 +2371,12 @@ static inline float SqrXYLength(const NiPoint3& point) {
 }
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 struct OBJ_REFR {
     NiPoint3A Angle, Location;
     TESBoundObject* pObjectReference;
 };
-class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject,
     public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>,
     public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder,
@@ -2517,7 +2485,6 @@ static inline float SqrXYLength(const NiPoint3& point) {
 
 struct BSActiveGraphIfInactiveEvent;
 
-struct BSAnimationGraphEvent;
 
 namespace BGSInventoryListEvent { struct Event; }
 
@@ -2536,7 +2503,6 @@ struct OBJ_REFR {
 
 };
 
-class TESObjectCELL;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject,
 
@@ -2695,7 +2661,6 @@ static inline float SqrXYLength(const NiPoint3& point) {
 
 struct BSActiveGraphIfInactiveEvent;
 
-struct BSAnimationGraphEvent;
 
 namespace BGSInventoryListEvent { struct Event; }
 
@@ -2714,7 +2679,6 @@ struct OBJ_REFR {
 
 };
 
-class TESObjectCELL;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject,
 
@@ -2873,7 +2837,6 @@ static inline float SqrXYLength(const NiPoint3& point) {
 
 struct BSActiveGraphIfInactiveEvent;
 
-struct BSAnimationGraphEvent;
 
 namespace BGSInventoryListEvent { struct Event; }
 
@@ -2892,7 +2855,6 @@ struct OBJ_REFR {
 
 };
 
-class TESObjectCELL;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject,
 
@@ -3028,14 +2990,12 @@ static inline float SqrXYLength(const NiPoint3& point) {
     return point.x * point.x + point.y * point.y;
 }
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 struct OBJ_REFR {
     NiPoint3A Angle, Location;
     TESBoundObject* pObjectReference;
 };
-class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject,
     public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>,
     public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder,

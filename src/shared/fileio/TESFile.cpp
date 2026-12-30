@@ -38,6 +38,10 @@
 #include "shared/NiBinaryStream.h"
 #include "ENUM_FORM_ID.h"
 #include "fields/TESFile.h"
+#include "types/TESObjectCELL.h"
+#include "types/FORM.h"
+#include "types/FILE_HEADER.h"
+#include "types/FORM_GROUP.h"
 
 // @f4 0x14012d650
 namespace ns_TESPageCache_ctor {
@@ -538,10 +542,6 @@ namespace ns_TESFile_SetInteriorOffsetForCell {
 // src: PC_PDB_2019 0x14012f600
 // src: reasoned from disassembly
 
-struct TESObjectCELL {
-    char pad0[0x14];
-    unsigned int iFormID;  // +0x14
-};
 
 struct InteriorCellOffsetDataStruct {
     unsigned int uiFormID;  // +0x00
@@ -1720,17 +1720,6 @@ public:
     unsigned __int64 uiTrueFilePos;  // +0x180  // src: PDB 1.10.155
 };
 
-// src: PDB 1.10.155
-struct FORM
-{
-    unsigned int form;
-    unsigned int length;
-    unsigned int flags;
-    unsigned int iFormID;
-    unsigned int iVersionControl;
-    unsigned __int16 sFormVersion;
-    unsigned __int16 sVCVersion;
-};
 
 class TESFile
 {
@@ -1968,17 +1957,6 @@ public:
     unsigned __int64 uiTrueFilePos;  // +0x180  // src: PDB 1.10.155
 };
 
-// src: PDB 1.10.155
-struct FORM
-{
-    unsigned int form;
-    unsigned int length;
-    unsigned int flags;
-    unsigned int iFormID;
-    unsigned int iVersionControl;
-    unsigned __int16 sFormVersion;
-    unsigned __int16 sVCVersion;
-};
 
 // src: PDB 1.10.155
 struct TESFile
@@ -2150,17 +2128,6 @@ public:
     uint64_t uiTrueFilePos;   // 180
 };
 
-// src: CommonLibF4 TESFile.h
-struct FORM
-{
-    uint32_t form;            // 00
-    uint32_t length;          // 04
-    uint32_t flags;           // 08
-    uint32_t formID;          // 0C
-    uint32_t versionControl;  // 10
-    uint16_t formVersion;     // 14
-    uint16_t vcVersion;       // 16
-};
 
 // src: RTTI (TESFile); the members after CommonLibF4 TESFile.h
 class TESFile
@@ -2388,14 +2355,6 @@ public:
     }
     unsigned __int64 uiAbsoluteCurrentPos;   // 08
 };
-struct FORM {
-    uint32_t form;       // 00
-    uint32_t length;     // 04
-    uint32_t flags;      // 08
-    uint32_t formID;     // 0c
-    uint32_t iVersionControl;        // 10
-    uint32_t vc2;        // 14
-};
 class TESFile {
 public:
     unsigned int CopyCurrentFormToBuffer(void* apBuffer, unsigned int aiBufferSize);
@@ -2573,17 +2532,6 @@ class BSFile : public NiFile
 {
 };
 
-// src: CommonLibF4 TESFile.h
-struct FORM
-{
-    uint32_t form;            // 00
-    uint32_t length;          // 04
-    uint32_t flags;           // 08
-    uint32_t formID;          // 0C
-    uint32_t versionControl;  // 10
-    uint16_t formVersion;     // 14
-    uint16_t vcVersion;       // 16
-};
 
 // src: RTTI (TESFile); the members after CommonLibF4 TESFile.h
 class TESFile
@@ -2821,15 +2769,7 @@ enum TES_RETURN_CODE : int
     TES_ERROR_WRITE_FAILURE = 10,
 };
 
-struct TESForm; // src: PDB 1.10.155
 
-// src: PDB 1.10.155
-struct FILE_HEADER
-{
-    float fVersion;        // +0x00
-    unsigned int iFormCount;   // +0x04
-    unsigned int iNextFormID;  // +0x08
-};
 
 // NiFile/BSFile virtual order // src: PDB 1.10.155
 class BSFile
@@ -3185,11 +3125,7 @@ class BSFile : public NiBinaryStream {
 };
 
 class TESBitArrayFile;
-class TESObjectCELL;
 
-struct FORM {
-    uint32_t fields[6];
-};
 
 class TESFile {
 public:
@@ -4126,8 +4062,6 @@ extern "C" void* TESFile_GetDecompressedBuffer(TESFile_GetDecompressedBuffer_Str
 namespace ns_TESFile_ReadFormHeader {
 class TESFile;
 class TESBitArrayFile;
-class TESObjectCELL;
-struct FORM_GROUP;
 union _ULARGE_INTEGER;
 
 enum TES_RETURN_CODE : int;
@@ -4162,12 +4096,6 @@ struct FORM {
 
 };
 
-// src: PC_PDB_2019. Field names describe the serialized file header.
-struct FILE_HEADER {
-    float version;
-    unsigned int recordCount;
-    unsigned int nextFormID;
-};
 
 // src: PC_PDB_2019 0x140132740
 class TESFile {

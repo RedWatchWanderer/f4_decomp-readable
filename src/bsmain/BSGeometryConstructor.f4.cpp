@@ -5,6 +5,8 @@
 #include "shared/BSShapeConstructor.h"
 #include "shared/NiColorA.h"
 #include "NiMatrix3.h"
+#include "types/BSGeometryConstructor.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x141ce2a50
 namespace ns_BSGeometryConstructor_AddOrientedWireBox {
@@ -86,7 +88,6 @@ void BSGeometryConstructor::AddWireArrow(const NiPoint3& arStart, const NiPoint3
 }   // namespace ns_BSGeometryConstructor_AddWireArrow
 
 // @f4 0x141ce2e00
-namespace ns_BSGeometryConstructor_AddDisk {
 
 
 extern float DEG_360_BSGeometryConstructor;
@@ -102,12 +103,6 @@ public:
     uint32_t uiSegments;
 };
 
-class BSGeometryConstructor
-{
-public:
-    void AddDisk(float afRadius, const NiPoint3& arCenter, const NiColorA& arColor, const NiMatrix3& arOrientation);
-    void AddShape(BSShapeConstructor& arShape, const NiPoint3& arCenter, const NiColorA& arColor, const NiMatrix3& arOrientation);
-};
 
 // src: PC_PDB_2019 0x141ce2e00
 void BSGeometryConstructor::AddDisk(float afRadius, const NiPoint3& arCenter, const NiColorA& arColor, const NiMatrix3& arOrientation)
@@ -115,12 +110,10 @@ void BSGeometryConstructor::AddDisk(float afRadius, const NiPoint3& arCenter, co
     BSDiskConstructor kDisk(afRadius);
     AddShape(kDisk, arCenter, arColor, arOrientation);
 }
-}   // namespace ns_BSGeometryConstructor_AddDisk
 
 // @f4 0x141ce2ee0
 namespace ns_BSGeometryConstructor_AddShape {
 
-class ScrapHeap;
 
 class BSScrapArrayAllocator
 {
@@ -220,7 +213,6 @@ namespace ns_BSGeometryConstructor_AddWireShape {
 // src: PC_PDB_2019 (class name)
 
 // src: PC_PDB_2019 (class name)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : allocator(0), data(0), capacity(0) {}

@@ -7,6 +7,9 @@
 #include "BSScrapArray.h"
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
 #include "shared/AngleSinCos.h"
+#include "types/Sphere.h"
+#include "types/GenerateNodeForArcParameters.h"
+#include "types/MovementMessage.h"
 
 enum ANGLE_DIRECTION
 {
@@ -65,11 +68,6 @@ struct AngleSinCosArc
     ANGLE_DIRECTION Dir;
 };
 
-struct Sphere
-{
-    NiPoint3 Center;
-    float fRadius;
-};
 
 struct BSFastNavmeshTriHandle
 {
@@ -129,13 +127,6 @@ struct BSPathSmootherPOV
     BSPathSmootherPOV* pAvoidNode;
 };
 
-struct GenerateNodeForArcParameters
-{
-    float fMinThresholdAngle;
-    float fMinThresholdRadius;
-    float fMaxThresholdAngle;
-    float fStepAngle;
-};
 
 class BSPathingLocation
 {
@@ -151,7 +142,6 @@ public:
     unsigned char uiClientData;
 };
 
-class MovementMessage;
 class BSPathingNode
 {
 public:

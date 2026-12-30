@@ -1,14 +1,10 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkcdPlanarEntityDebugger.h"
+#include "types/hkcdPlanarEntity.h"
 
 // Layouts: hkcdPlanarGeometry from PC_PDB_2019 (size 48, m_planes, m_polys, m_vertices); the collections and the
 // polygon record are reasoned from the accesses in this function.
-class hkcdPlanarEntityDebugger;
-class hkcdPlanarEntity : public hkReferencedObject
-{
-public:
-    hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;
-};
 
 namespace hkcdPlanarGeometryPrimitives
 {

@@ -1,6 +1,7 @@
 // Functions of bsmenu/BSScaleformTranslator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <string.h>
+#include "types/BSStreamParserData.h"
 
 // @f4 0x1422e72f0
 namespace ns_BSScaleformTranslator_dtor {
@@ -138,7 +139,6 @@ namespace ns_BSStreamParser_wchar_t_GetToken {
 // value, at offset 0x1570 of the thread's TLS block. The shared map does not name it, so it is bound by its address.
 extern __declspec(thread) unsigned int uiMatchTableG[2048];
 
-class BSStreamParserData;
 
 // src: PDB 1.10.155 (class template)
 template <class T, int MAXLEN>

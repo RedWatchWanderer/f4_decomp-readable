@@ -27,6 +27,14 @@
 #include "BSTEventSink.h"
 #include "ActorState.h"
 #include "shared/BGSObjectInstance.h"
+#include "types/ActorMover.h"
+#include "types/BGSKeyword.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
+#include "types/BGSLocation.h"
+#include "Actor.h"
+#include "types/CombatAIFormulas.h"
 
 // @f4 0x14123bfe0
 namespace ns_CombatAIFormulas_CloseMovement_lambda_3917b636_operator_call {
@@ -75,8 +83,6 @@ class CombatController;
 template<class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 class TESBoundObject;
-class ActorMover;
-class BGSKeyword;
 class MovementControllerNPC;
 class TESPackage;
 struct __declspec(align(16)) NiPoint3A : public NiPoint3
@@ -109,7 +115,6 @@ public:
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
@@ -153,16 +158,13 @@ public:
     virtual ~IPostAnimationChannelUpdateFunctor();
 };
 
-class BSMovementDataChangedEvent;
 class BSTransformDeltaEvent;
-class BSSubGraphActivationUpdate;
 class bhkCharacterMoveFinishEvent;
 class bhkNonSupportContactEvent;
 class bhkCharacterStateChangeEvent;
 class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;
-class BGSLocation;
 
 class Actor : public TESObjectREFR,
               public MagicTarget,
@@ -673,7 +675,6 @@ float Scaler::CombatAIFormulas_CalcDistractChance(Target* target)
 }   // namespace ns_CombatAIFormulas_CalcDistractChance
 
 // @f4 0x14123c540
-namespace ns_CombatAIFormulas_CalcDistractDistance {
 class TESCombatStyle
 {
 public:
@@ -683,18 +684,7 @@ public:
     float fDistractVariance;
 };
 
-class Actor
-{
-public:
-    TESCombatStyle* GetCombatStyle() const;
-    float GetRadius() const;
-};
 
-class CombatAIFormulas
-{
-public:
-    static float CalcDistractDistance(Actor* apActor, Actor* apTarget);
-};
 
 float LerpByFactor(float value, float min, float max);
 extern "C" float BSRandom_Float(float min, float max);
@@ -714,7 +704,6 @@ float CombatAIFormulas::CalcDistractDistance(Actor* apActor, Actor* apTarget)
     base *= BSRandom_Float(-spread, spread) + real_3f800000;
     return apTarget->GetRadius() + base;
 }
-}   // namespace ns_CombatAIFormulas_CalcDistractDistance
 
 // @f4 0x14123c5e0
 namespace ns_CombatAIFormulas_CalcStalkTime {
@@ -808,19 +797,12 @@ uint32_t CombatAIFormulas_CalcThrowMaxTargets(void* apActor)
 }
 
 // @f4 0x14123c6e0
-namespace ns_CombatAIFormulas_CalcRelentDistance {
 extern float fCombatChargingRelentDistancePadding_uValue_str;  // src: reasoned
 
-class Actor;  // src: PC_PDB_2019 0x14123c6e0
 
 // src: PC_PDB_2019 0x14123c6e0 (Actor::GetActorWidthOrRefDiameter, address-bound)
 float Actor_GetWidth(Actor* apActor);
 
-// src: PC_PDB_2019 0x14123c6e0
-class CombatAIFormulas {
-public:
-    static float CalcRelentDistance(Actor* apActor, Actor* apTarget);
-};
 
 // src: PC_PDB_2019 0x14123c6e0
 float CombatAIFormulas::CalcRelentDistance(Actor* apActor, Actor* apTarget) {
@@ -828,7 +810,6 @@ float CombatAIFormulas::CalcRelentDistance(Actor* apActor, Actor* apTarget) {
     float width = Actor_GetWidth(apActor) + Actor_GetWidth(apTarget);
     return width * 1.4142135f + base;
 }
-}   // namespace ns_CombatAIFormulas_CalcRelentDistance
 
 // @f4 0x14123c740
 namespace ns_CombatAIFormulas_CalcGoCloseIfNotHittingDistance {

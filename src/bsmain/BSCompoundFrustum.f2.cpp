@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <cmath>
 #include <smmintrin.h>
+#include "types/NiCamera.h"
 
 // @f4 0x141cf1450
 namespace ns_BSCompoundFrustum_AddPortal {
@@ -39,7 +40,6 @@ public:
 };
 
 class BSPortal : public BSOcclusionPlane {};
-class NiCamera;
 namespace BSCoreUtils { struct BSCPUFeatures; }
 
 class NiFrustumPlanesArray : public BSTArrayHeapAllocator, public BSTArrayBase {

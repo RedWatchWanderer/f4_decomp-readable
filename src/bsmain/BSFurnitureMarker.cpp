@@ -8,6 +8,9 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 #include "shared/StringHandle.h"
+#include "types/BGSKeyword.h"
+#include "types/NiRTTI.h"
+#include "types/BSFurnitureMarkerNode.h"
 
 // @f4 0x141cc6620
 namespace ns_BSFurnitureMarkerUtils_InitSDM {
@@ -429,7 +432,6 @@ public:
     float x, y, z;
     NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
 };
-class BGSKeyword;
 class BSFurnitureMarker {
 public:
     NiPoint3 position;
@@ -581,21 +583,14 @@ uint32_t Array::BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_AddUninitialize
 }   // namespace ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x141cc71a0
-namespace ns_BSFurnitureMarkerNode_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSFurnitureMarkerNode_ms_RTTI;
 
-class BSFurnitureMarkerNode {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* BSFurnitureMarkerNode::GetRTTI() const
 {
     return &BSFurnitureMarkerNode_ms_RTTI;
 }
-}   // namespace ns_BSFurnitureMarkerNode_GetRTTI
 
 // @f4 0x141cc71b0
 namespace ns_BSFurnitureMarkerNode_GetTag {

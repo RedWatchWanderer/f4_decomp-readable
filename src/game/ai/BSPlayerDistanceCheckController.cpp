@@ -10,6 +10,7 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "shared/TwoPointers.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x140e91230
 namespace ns_BSPlayerDistanceCheckController_lambda_3763db3e_ctor {
@@ -414,7 +415,6 @@ void* BSPlayerDistanceCheckController::BSPlayerDistanceCheckController_scalar_de
 
 // @f4 0x140e91970
 namespace ns_BSPlayerDistanceCheckController_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSPlayerDistanceCheckController_ms_RTTI;
 
 class BSPlayerDistanceCheckController {

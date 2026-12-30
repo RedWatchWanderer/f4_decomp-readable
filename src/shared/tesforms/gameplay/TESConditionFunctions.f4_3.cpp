@@ -1,11 +1,11 @@
 // Functions of shared/tesforms/gameplay/TESConditionFunctions in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1404d66a0
 namespace ns_Script_IsLastHostileActorConditionFunction {
 // The scrap-heap block of a BSScrapArray.  src: f4decomp_symbols.json (BSScrapArrayAllocator::Deallocate)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : pAllocator(nullptr), data(nullptr), capacity(0) {}

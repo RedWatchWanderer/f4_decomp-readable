@@ -4,6 +4,7 @@
 #include "hkcdRay.h"
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "shared/hknpCollisionQueryContext.h"
+#include "types/hkRefCountedProperties.h"
 
 // Havok 2014.1: hknpExternMeshShape.cpp (Physics/Collide/Shape/Composite/Mesh/Extern) queries.
 
@@ -26,7 +27,6 @@ struct hkRelArray
 
 class hknpBody;
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:

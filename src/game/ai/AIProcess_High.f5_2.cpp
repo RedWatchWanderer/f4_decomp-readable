@@ -31,6 +31,19 @@
 #include "BSFixedString.h"
 #include "shared/BSTArrayIterator.h"
 #include "BSHandleRefObject.h"
+#include "types/MiddleHighProcessData.h"
+#include "types/TESAIForm.h"
+#include "types/MiddleLowProcessData.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/BGSListForm.h"
+#include "types/CachedValues.h"
+#include "BSTArray_inst.h"
+#include "shared/BSPathingStreamRead.h"
+#include "types/BSPathingStreamWrite.h"
+#include "types/ExtraDataList.h"
+#include "shared/ProcessLists.h"
+#include "NiPoint3A.h"
 
 // @f4 0x140e4ac30
 namespace ns_AIProcess_CheckForGreetingIdleChatter {
@@ -281,7 +294,6 @@ float CalcRandomIdleChatterTime(Actor* apActor);
 bool BSSoundHandle_IsValid(const BSSoundHandle* apHandle);
 
 class MiddleLowProcessData;
-class MiddleHighProcessData;
 class AIProcess {
 public:
     void CheckForGreetingIdleChatter(Actor* apActor);
@@ -422,11 +434,6 @@ namespace ns_AIProcess_ComputeIsAggroRadiusViolated {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
 class Actor;
-class TESAIForm {
-public:
-  bool HasAnAggroRadius() const;
-  unsigned GetAggroRadius(unsigned type) const;
-};
 class TESActorBase {
 public:
   char actorBaseComponents[0xf8];
@@ -441,8 +448,6 @@ struct HighProcessData {
   char processState[0x4b8];
   DetectionEvent *detectionEvent;
 };
-class MiddleLowProcessData;
-class MiddleHighProcessData;
 class AIProcess {
 public:
   MiddleLowProcessData* pMiddleLow;
@@ -595,8 +600,6 @@ class TESPackage;
 class DialoguePackage;
 class Pathing;
 class BSPathingAvoidNodeArray;
-class BSNavmeshInfo;
-class BSPathingCell;
 class TESObjectCELL;
 class TESBoundObject;
 class BSPathingRequest;
@@ -608,8 +611,6 @@ struct MiddleLowProcessData;
 struct MiddleHighProcessData;
 struct HighProcessData;
 struct ObjectstoAcquire;
-class BGSListForm;
-class CachedValues;
 
 // src: PDB 1.10.155 (enumeration ACHR_ID)
 enum ENUM_FORM_ID
@@ -771,13 +772,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (class over the kit's allocator and base: operator[])
-template <class TElement, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    TElement& operator[](unsigned int auiIndex) { return static_cast<TElement*>(this->QBuffer())[auiIndex]; }
-};
 
 // src: PDB 1.10.155 (the class template, its nested class Entry: the members, IsValid, QAge and IsInUse); the
 // bodies as the game's own copies of the 21 / 5 instance have them
@@ -1421,8 +1415,6 @@ public:
     uint8_t unknown0bc[0xe8 - 0xbc];
 };
 
-class BSPathingStreamRead;
-class BSPathingStreamWrite;
 class IDebugText;
 
 // src: PDB 1.10.155 (class, members, the constructor, the destructor, SetClientByteMasked and its parameters;
@@ -1707,10 +1699,8 @@ __forceinline void free(void *memory) {
   MemoryManager::Instance().Deallocate(memory, false);
 }
 } // namespace RE
-class ExtraDataList;
 class Crime;
 class AIProcess;
-class ProcessLists;
 struct IMovementState {
   struct Methods {
     void *movementMethods[34];
@@ -1742,11 +1732,6 @@ public:
     if (!(count & 0x3ff))
       DeleteThis();
   }
-};
-class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
-struct OBJ_REFR {
-  NiPoint3A Angle, Location;
-  TESBoundObject *pObjectReference;
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -1809,8 +1794,6 @@ struct HighProcessData {
   char idleData[0x578 - 0x3e0];
   bool dialogueIdle;
 };
-class MiddleLowProcessData;
-class MiddleHighProcessData;
 class AIProcess {
   MiddleLowProcessData* pMiddleLow;
   MiddleHighProcessData* pMiddleHigh;

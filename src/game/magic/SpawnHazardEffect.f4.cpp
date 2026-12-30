@@ -3,6 +3,8 @@
 #include <intrin.h>
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
+#include "types/ActiveEffect.h"
+#include "types/ActorCause.h"
 
 // @f4 0x140d57b30
 namespace ns_SpawnHazardEffect_Finish {
@@ -166,20 +168,8 @@ public:
     void Kill();
 };
 
-// src: PC_PDB_2019 ActiveEffect (layout to +0x98)
-class ActiveEffect {
-public:
-    virtual ~ActiveEffect();
-    virtual void Finish();
-
-    uint8_t pad08[0x70];
-    float fElapsedSeconds;
-    float fDuration;
-    uint8_t pad80[0x18];
-};
 
 // src: PC_PDB_2019 SpawnHazardEffect
-class ActorCause;
 class SpawnHazardEffect : public ActiveEffect {
 public:
     virtual void Finish();

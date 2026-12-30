@@ -3,13 +3,14 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSSoundOutput.h"
+#include "types/DialogueItem.h"
+#include "types/DialogueResponse.h"
 class Actor;
 class AIProcess;
 class TESTopic;
 class BGSScene;
-class BGSKeyword;
-class BGSSoundOutput;
-class DialogueItem;
 class ExtraDataList;
 class BSInputEnableLayer;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
@@ -158,20 +159,6 @@ public:
   TESTopic *pTopic;
   char voiceData[0x31];
   bool bVoiceDone;
-};
-class DialogueResponse {
-public:
-  char responseData[0x3a];
-  bool bEndonSceneEnd;
-};
-class DialogueItem {
-public:
-  char responseList[0x20];
-  TESTopic *pTopic;
-  char responseState[0x15];
-  bool bCanSkip;
-  DialogueResponse *GetCurrentResponse() const throw();
-  bool QOnLastResponse() const throw();
 };
 class BSInputEnableLayer {
 public:

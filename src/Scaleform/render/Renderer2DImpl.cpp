@@ -8,6 +8,8 @@
 #include "shared/TableEntry.h"
 #include "shared/HandleManager.h"
 #include "shared/ScaleformHeap.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
 
 // @f4 0x142323070
 namespace ns_Scaleform_Render_Viewport_GetClippedRect_int {
@@ -2231,16 +2233,6 @@ void Scaleform_Render_VertexPath_Transform()
 // @f4 0x142325550
 namespace ns_Scaleform_Render_Renderer2DImpl_UpdateComplexMeshes {
 // Win32 critical section (40 bytes on x64).
-class _RTL_CRITICAL_SECTION_DEBUG;
-struct _RTL_CRITICAL_SECTION
-{
-    _RTL_CRITICAL_SECTION_DEBUG*    DebugInfo;
-    int32_t  LockCount;
-    int32_t  RecursionCount;
-    void*    OwningThread;
-    void*    LockSemaphore;
-    uint64_t SpinCount;
-};
 typedef _RTL_CRITICAL_SECTION CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* section) throw();
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION* section) throw();

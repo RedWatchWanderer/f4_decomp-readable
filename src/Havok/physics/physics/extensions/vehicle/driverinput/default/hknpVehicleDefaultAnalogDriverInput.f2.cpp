@@ -41,7 +41,6 @@ float hknpVehicleDefaultAnalogDriverInput_calcBrakeInput(FlagHolder2* a, void* u
 }   // namespace ns_hknpVehicleDefaultAnalogDriverInput_calcBrakeInput
 
 // @f4 0x141f96020
-namespace ns_hknpVehicleDefaultAnalogDriverInput_calcSteeringInput {
 // src: PC_PDB_2019 0x141f96020
 // hknpVehicleDefaultAnalogDriverInput::calcSteeringInput
 
@@ -96,4 +95,3 @@ float hknpVehicleDefaultAnalogDriverInput::calcSteeringInput(float deltaTime, co
     }
     return result;
 }
-}   // namespace ns_hknpVehicleDefaultAnalogDriverInput_calcSteeringInput

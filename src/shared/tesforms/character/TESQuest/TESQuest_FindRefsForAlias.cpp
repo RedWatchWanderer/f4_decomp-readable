@@ -26,17 +26,17 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSLocationRefType.h"
 
 class Actor;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent
 {
     struct Event;
 }
-class BGSKeyword;
 class BGSLocation;
-class BGSLocationRefType;
 class BGSStoryEvent;
 class ExtraDataList;
 class TESBoundObject;

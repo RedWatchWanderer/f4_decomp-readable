@@ -10,6 +10,7 @@
 #include <emmintrin.h>
 #include "shared/HandleOwner.h"
 #include "shared/ManagedObject.h"
+#include "types/BSStateMachineCallbackSingleton.h"
 
 // @f4 0x141710380
 namespace ns_BSStateMachineCallbackSingleton_ctor {
@@ -266,11 +267,6 @@ void* ScalarDeletingDestructor(IStateMachineCallbackSingleton* object, unsigned 
 
 // @f4 0x1417107a0
 namespace ns_BSTSingletonSDM_KillSDM_BSStateMachineCallbackSingleton {
-// BSStateMachineCallbackSingleton: the singleton object (destroyed through its virtual destructor).
-class BSStateMachineCallbackSingleton {
-public:
-    virtual ~BSStateMachineCallbackSingleton();
-};
 
 extern BSStateMachineCallbackSingleton* BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton_global;  // the singleton, constructed in a static buffer
 

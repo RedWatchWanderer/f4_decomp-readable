@@ -203,7 +203,6 @@ int hknpContactJacobianUtil_getManifoldType(int apArg1, Object* apArg2)
 }   // namespace ns_hknpContactJacobianUtil_getManifoldType
 
 // @f4 0x141894670
-namespace ns_hknpContactJacobianUtil_getTotalSize {
 struct hknpStreamContactJacobian;
 struct hknpContactJacobian;
 
@@ -219,7 +218,6 @@ int hknpContactJacobianUtil_getTotalSize(int solverType, const hknpContactJacobi
 		return 0x150;
 	return hknpStreamContactJacobianUtil::getTotalSize((const hknpStreamContactJacobian*)jac);
 }
-}   // namespace ns_hknpContactJacobianUtil_getTotalSize
 
 // @f4 0x141894690
 extern void hknpStreamContactJacobianUtil_disableContact(uint64_t);

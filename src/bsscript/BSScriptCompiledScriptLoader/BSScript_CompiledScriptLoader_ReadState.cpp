@@ -2,6 +2,7 @@
 #include "BSScript_ICachedErrorMessage.h"
 #include "BSScript_ErrorLogger.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "types/ScrapHeap.h"
 
 extern const char str_Error_reading_state_name_from_store[]; // State name read failed.
 extern const char str_Error_reading_state_function_count_from[]; // Function count read failed.
@@ -11,10 +12,6 @@ extern const char BSScript_Internal_CachedErrorMessageImpl_lambda_6d40ed7e_vftab
 extern const BSFixedString sEmptyStateNameC_BSScriptCompiledScriptLoader; // Empty state name.
 extern const BSFixedString sEmptyStatePrintableNameC; // Display name for the empty state.
 
-class ScrapHeap {
-  public:
-    void Deallocate(void*);
-};
 namespace BSCRC32 {
 void GenerateCRC(unsigned&, unsigned __int64, unsigned);
 }

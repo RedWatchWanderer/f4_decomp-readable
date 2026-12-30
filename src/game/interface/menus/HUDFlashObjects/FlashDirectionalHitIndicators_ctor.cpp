@@ -14,6 +14,7 @@
 #include "shared/NiColorA.h"
 #include "shared/UIShaderColors.h"
 #include "shared/UsesBSGFXFunctionHandler.h"
+#include "types/CountdownTimer.h"
 
 // src: PC_PDB_2019 0x140b35430 (function name, parameter names arFlashObject and apMemberName, the local SubObjectsInit)
 // src: PDB 1.10.155 (class, struct, union, enumeration, enumerator, member, method and template argument names and the layouts of
@@ -521,13 +522,6 @@ private:
 // src: PDB 1.10.155 (struct; its members are left out)
 struct HUDModeInitParams;
 
-// src: PDB 1.10.155 (class, members)
-class CountdownTimer
-{
-    unsigned __int64 StartTime;
-    unsigned __int64 EndTime;
-    bool IsActive;
-};
 
 
 

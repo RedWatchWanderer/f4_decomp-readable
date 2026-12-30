@@ -18,6 +18,10 @@
 #include "shared/TESObjectWEAP.h"
 #include "shared/BGSObjectInstanceT.h"
 #include "shared/CombatBehaviorEventSink.h"
+#include "Actor.h"
+#include "types/CombatUnreachableTarget.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatSuppressiveFireRequest.h"
 
 // @f4 0x140887fb0
 namespace ns_CombatBehaviorGrenadeFlushTarget_Enter {
@@ -45,12 +49,6 @@ public:
 
 
 
-// src: PC_PDB_2019 0x140d89f00
-class Actor : public TESObjectREFR
-{
-public:
-    bool CanThrow(BGSEquipIndex aEquipIndex) const;
-};
 
 // The current AI time, published once per AI update.
 extern const float AITimer_fTimer;
@@ -105,7 +103,6 @@ public:
 // The null actor handle (BSUntypedPointerHandle<21,5>::hNull).
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
 
-class CombatUnreachableTarget;
 class CombatController;
 
 // src: PC_PDB_2019 CombatState  (game/ai/combat/combatstate.h)
@@ -220,7 +217,6 @@ public:
     unsigned int uiSize;
 };
 
-class CombatBehaviorTreeNode;
 
 // src: PC_PDB_2019 CombatFlagsT<T>  (game/ai/combat/combatdefs.h)
 template <class T>
@@ -354,7 +350,6 @@ public:
 
 
 
-class CombatSuppressiveFireRequest;
 
 // src: PC_PDB_2019 CombatBehaviorContextGrenade  (game/ai/combat/combatbehaviorrangedgrenade.h)
 class CombatBehaviorContextGrenade :

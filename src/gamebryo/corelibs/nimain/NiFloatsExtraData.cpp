@@ -7,27 +7,17 @@
 #include <cstdint>
 #include <xmmintrin.h>
 #include "MemoryManager.h"
+#include "types/NiCloningProcess.h"
+#include "NiExtraData.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141bd16b0
-namespace ns_NiFloatsExtraData_CopyMembers {
 // src: PC_PDB_2019 0x141bd16b0
 // NiFloatsExtraData::CopyMembers (Gamebryo/CoreLibs/NiMain/NiFloatsExtraData.cpp): clones the float array.
 
 void* NiMalloc(size_t stSizeInBytes);
 
-class NiCloningProcess;
 
-// src: PC_PDB_2019 (NiExtraData, reduced)
-class NiExtraData
-{
-public:
-    void CopyMembers(NiExtraData* pDest, NiCloningProcess& kCloning);
-
-    virtual ~NiExtraData();
-
-    volatile long m_uiRefCount;
-    const char* m_kName;
-};
 
 // src: PC_PDB_2019 (NiFloatsExtraData)
 class NiFloatsExtraData : public NiExtraData
@@ -56,7 +46,6 @@ void NiFloatsExtraData::CopyMembers(NiFloatsExtraData* pDest, NiCloningProcess& 
         pDest->m_uiSize = 0;
     }
 }
-}   // namespace ns_NiFloatsExtraData_CopyMembers
 
 // @f4 0x141bd1740
 namespace ns_NiFloatsExtraData_LoadBinary {
@@ -432,7 +421,6 @@ void* NiFloatsExtraData_scalar_deleting_dtor(Object* apArg1, int apArg2)
 
 // @f4 0x141bd1c90
 namespace ns_NiFloatsExtraData_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiFloatsExtraData_ms_RTTI;
 
 class NiFloatsExtraData {

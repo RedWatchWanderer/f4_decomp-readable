@@ -51,6 +51,28 @@
 #include "hknpCollisionTypes.h"
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/BSPointerHandleManagerInterface.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSConstructibleObject.h"
+#include "types/ScrapHeap.h"
+#include "types/TESObjectCELL.h"
+#include "types/bhkPhysicsSystem.h"
+#include "types/Projectile.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BaseExtraList.h"
+#include "types/ExtraDataList.h"
+#include "types/TaskQueueInterface.h"
+#include "types/TBO_InstanceData.h"
+#include "types/TESConditionItem.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSPickupPutdownSounds.h"
+#include "types/TESDescription.h"
+#include "havok_base.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BGSLocation.h"
+#include "types/BGSLocationRefType.h"
+#include "types/GridCell.h"
+#include "types/BGSListForm.h"
 
 // @f4 0x1401ee170
 namespace ns_Workshop_ScrapAll {
@@ -392,7 +414,6 @@ extern const NiPoint3 NiPoint3_ZERO;  // a zero point
 extern const NiPoint3 NiPoint3_UNIT_Y;  // a zero angle
 
 class TESWorldSpace;
-class TESObjectCELL;
 
 // The position the player's query is built from.  Reasoned layout.
 struct PositionQuery {
@@ -725,15 +746,11 @@ void Workshop::GetLoadedCounts(unsigned int& arDrawCount, unsigned int& arTriang
 
 // @f4 0x1401ee5a0
 namespace ns_Workshop_GetAssignmentCategoryForActor {
-class BGSKeyword;
 class ActorValueInfo;
 class TESBoundObject;
-class TESObjectCELL;
-class LOADED_REF_DATA;
 class BGSInventoryList;
 class TESObjectREFR;
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 
 namespace ActorValueEvents {
     class ActorValueChangedEvent;
@@ -775,14 +792,6 @@ struct BSAutoReadLock {
 };
 
 
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(uint8_t acType) const;
-
-    BSExtraData* pHead;
-    BSExtraData** pTail;
-    uint8_t aPresence[8];
-};
 
 class ExtraDataList {
 public:
@@ -1128,7 +1137,6 @@ void UpdateItemPositions()
 
 // @f4 0x1401f2d20
 namespace ns_Workshop_CopyLinkedContainerContents {
-class BGSKeyword;
 class ExtraDataList;
 
 
@@ -1346,7 +1354,6 @@ struct OBJ_REFR {
 };
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 // src: PC_PDB_2019 BGSInventoryListEvent
 struct BGSInventoryListEvent {
     struct Event;
@@ -1366,7 +1373,6 @@ public:
 };
 
 
-class BGSKeyword;
 class TBO_InstanceData;
 
 // src: PC_PDB_2019 IKeywordFormBase
@@ -1535,21 +1541,11 @@ bool Workshop::FreeBuild()
 
 // @f4 0x1401f3ca0
 namespace ns_Workshop_HaveSharedPowerGrid {
-class BGSKeyword;
 class TESObjectREFR;
 
 
 
 
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(unsigned char type) const;
-
-private:
-    BSExtraData* head;
-    BSExtraData** tail;
-    unsigned char* presence;
-};
 
 namespace PowerUtils { class PowerGrid; }
 
@@ -1607,8 +1603,6 @@ bool HaveSharedPowerGrid(TESObjectREFR& first, TESObjectREFR& second) {
 
 // @f4 0x1401f4250
 namespace ns_Workshop_HandleLoad3DForSpline {
-class ExtraDataList;
-class TaskQueueInterface;
 class NiPoint3 {
 public:
   float x, y, z;
@@ -1801,7 +1795,6 @@ void Workshop::HandleLoad3DForSpline(TESObjectREFR &arSpline,
 
 // @f4 0x1401f47c0
 namespace ns_Workshop_IsLocationWithinBuildableArea {
-class BGSKeyword;
 
 
 class ExtraDataList {
@@ -1961,7 +1954,6 @@ public:
     }
 };
 
-class TESObjectCELL;
 class TESWorldSpace;
 
 // A placed reference.  src: PC_PDB_2019 (TESObjectREFR bases)
@@ -2174,11 +2166,9 @@ void Workshop::RequestStorePlacementItem(const ContextData& arContext)
 
 // @f4 0x1401f5a40
 namespace ns_Workshop_WorkshopCanShowRecipe {
-class BGSKeyword;
 class TESObjectREFR;
 
 class TESFile;
-class TBO_InstanceData;
 
 enum FormType : uint8_t { kFormList = 0x5e };
 
@@ -2249,7 +2239,6 @@ public:
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 struct Event;
 }
@@ -2306,7 +2295,6 @@ private:
     bool useAliases;
 };
 
-class TESConditionItem;
 class TESCondition {
 public:
     bool IsTrueForAllButFunction(ConditionCheckParams& params, unsigned int function) const;
@@ -2329,23 +2317,7 @@ public:
     union SharedVal;
 };
 
-class BGSSoundDescriptorForm;
-class BGSPickupPutdownSounds {
-public:
-    virtual ~BGSPickupPutdownSounds();
 
-private:
-    BGSSoundDescriptorForm* pickupSound;
-    BGSSoundDescriptorForm* putdownSound;
-};
-
-class TESDescription {
-public:
-    virtual ~TESDescription();
-
-private:
-    unsigned char descriptionData[0x10];
-};
 
 class BGSConstructibleObject : public TESForm, public BGSPickupPutdownSounds, public TESDescription {
 public:
@@ -2747,7 +2719,6 @@ struct OBJ_REFR {
 };
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 // src: PC_PDB_2019 BGSInventoryListEvent
 struct BGSInventoryListEvent {
     struct Event;
@@ -3351,7 +3322,6 @@ namespace
 namespace ns_SplineUtils_GetLinkTypes {
 // src: PC_PDB_2019 0x1402007d0
 
-class ExtraDataList;
 
 template <int ID, int Version>
 class BSUntypedPointerHandle {
@@ -3557,19 +3527,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
 }
 
 class TESFileArray;
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
-
-    TESFileArray* pSourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class ExtraDataList;
 
@@ -3630,11 +3587,6 @@ public:
 
 
 
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char aucType) const;
-};
 
 // One power link: the linked reference's form ID and the link's value.
 struct PowerLink
@@ -3824,19 +3776,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
 }
 
 class TESFileArray;
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
-
-    TESFileArray* pSourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class ExtraDataList;
 
@@ -3897,11 +3836,6 @@ public:
 
 
 
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char aucType) const;
-};
 
 // One power link: the linked reference's form ID and the link's value.
 struct PowerLink
@@ -4414,7 +4348,6 @@ uint32_t Context::Workshop_lambda_37f697e8_operator_call(ObjectRefHandle ahChild
 namespace ns_Workshop_Budget_AddObject {
 class NiAVObject;
 class ActorValueInfo;
-class HandleManager;
 
 template <uint32_t Bits1 = 21, uint32_t Bits2 = 5>
 class BSUntypedPointerHandle {
@@ -4753,8 +4686,6 @@ void SetSelectedEditItem(ObjectHandle ahRef) {
 
 // @f4 0x140208430
 namespace ns_Workshop_FindLocation {
-struct BGSLocation;
-struct BGSKeyword;
 struct TESObjectREFR;
 
 
@@ -4807,9 +4738,6 @@ const BGSLocation* Workshop::FindLocation()
 // @f4 0x1402084c0
 namespace ns_Workshop_ScrapReference {
 class ActorValueInfo;
-class BGSKeyword;
-class BGSLocation;
-class BGSLocationRefType;
 class ExtraDataList;
 class TESObjectREFR;
 class ActorValue {
@@ -5184,11 +5112,8 @@ public:
     uint32_t uiRefCount;
 };
 
-class TESObjectCELL;
 class TESBoundObject;
-class ExtraDataList;
 class BGSInventoryList;
-struct LOADED_REF_DATA;
 
 
 
@@ -5387,16 +5312,7 @@ public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& handle, NiPointer<T>& out);
 };
 
-struct GridCell;
-struct TESObjectCELL
-{
-    char pad000[0x40];
-    uint16_t sCellFlags;        // 0x40
-    uint16_t sCellGameFlags;
-    uint8_t cCellState;         // 0x44
-};
 
-struct GridCell { TESObjectCELL* pCell; };
 
 class GridCellArray
 {
@@ -5487,11 +5403,9 @@ public:
 
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefHandleManager;
 
-template <class T, class Allocator> class BSTArray;
 
 template <class T, class Allocator> uint32_t AddUnique(BSTArray<T, Allocator>& array, const T& item);
 
-class ExtraDataList;
 
 template <class T> class BSTSmartPointer {
 public:
@@ -5662,11 +5576,8 @@ public:
     uint32_t uiRefCount;
 };
 
-class TESObjectCELL;
 class TESBoundObject;
-class ExtraDataList;
 class BGSInventoryList;
-struct LOADED_REF_DATA;
 
 
 
@@ -6438,12 +6349,6 @@ namespace BSContainer {
 enum ForEachResult { Stop, Continue };
 }
 
-class BGSListForm : public TESForm {
-public:
-    // src: PC_PDB_2019
-    TESForm* GetItemAtIndex(unsigned int index);
-    unsigned int QSizeOfArray() const;
-};
 
 
 // src: RTTI and shared array layout
@@ -6495,7 +6400,6 @@ public:
     BSTArray<TESForm*> formArrays[ConstructibleObject + 1];
 };
 
-class BGSConstructibleObject;
 namespace Workshop {
 // src: PC_PDB_2019 class name, members named for their use in the menu tree
 class WorkshopMenuNode {
@@ -6630,8 +6534,6 @@ namespace ns_Workshop_BuildWorkShopMenuNodeTree {
 // Workshop::BuildWorkShopMenuNodeTree (0x1402122e0): rebuilds the workshop menu tree from the workshop menu form
 // list, keeping the selected node (by the crc of its row) when the menu is rebuilt for the same workshop.
 
-class TBO_InstanceData;
-class BGSKeyword;
 
 
 template <class T, class Allocator>
@@ -6672,14 +6574,6 @@ public:
     BSTArray<TESForm*, BSTArrayHeapAllocator> arrayOfForms;   // 20
 };
 
-// src: PC_PDB_2019 (BGSConstructibleObject, reduced)
-class BGSConstructibleObject : public TESForm
-{
-public:
-    char cPad20[0x60 - 0x20];
-    TESForm* pCreatedItem;          // 60
-    BGSKeyword* pBenchKeyword;      // 68
-};
 
 // src: PC_PDB_2019 (TESDataHandler, reduced: the constructible object form array)
 class TESDataHandler
@@ -7265,8 +7159,6 @@ struct MemoryContextScope
     unsigned int uiSaved;
 };
 
-class BGSKeyword;
-class BGSConstructibleObject;
 
 class TESDataHandler
 {
@@ -7551,7 +7443,6 @@ public:
     }
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -7961,10 +7852,7 @@ extern const float fCreatedScrapplePhysicsRadius_uValue_str;
 // ---------------------------------------------------------------------------------------------------------------
 // Scene graph and physics objects
 
-class TESObjectCELL;
 class bhkWorld;
-class bhkPhysicsSystem;
-class Projectile;
 
 class bhkNPCollisionObject {
 public:
@@ -10678,7 +10566,6 @@ void ExtraDataList_ForEachLinkedRefChild_RecalculateResourcesLinkedRefChildVisit
 
 // @f4 0x140226860
 namespace ns_ExtraDataList_ForEachLinkedRefChild_RunBedChecksLinkedRefChildVisitor {
-class BGSKeyword;
 
 template <uint32_t Bits1 = 21, uint32_t Bits2 = 5>
 class BSUntypedPointerHandle {
@@ -10812,14 +10699,6 @@ public:
     }
 };
 
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(uint8_t aType) const;
-
-    BSExtraData* m_head;
-    BSExtraData** m_tail;
-    void* m_presence;
-};
 
 namespace Workshop {
 
@@ -11010,17 +10889,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (BaseExtraList)
-// src: modding-community layout (head of the list, tail link, presence flags)
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(uint8_t aeType) const;    // src: PC_PDB_2019 0x140080680
-
-    BSExtraData* pHead;         // 00
-    BSExtraData** ppTail;       // 08
-    uint8_t* pFlags;            // 10
-};
 
 
 // src: PC_PDB_2019 (BSTArray<T,BSTArrayHeapAllocator>: the allocator at 0, BSTArrayBase with the count at 10)
@@ -11106,8 +10974,6 @@ public:
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
 // src: PC_PDB_2019 (the extra data list at 100)
-class TESObjectCELL;
-class LOADED_REF_DATA;
 class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -11412,13 +11278,6 @@ public:
     BSTArray<Element, BSTArrayHeapAllocator> PowerLinksA;
 };
 
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(unsigned char type) const;
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pPresenceBits;
-};
 
 
 // Capture names inferred from their use: fills the first two free slots.
@@ -12055,11 +11914,9 @@ int Workshop_IsLocationValidPrimitiveVisitor_operator_call(LocalIsLocationValidP
 // @f4 0x14023d2f0
 namespace ns_Workshop_UpdateAllSplinesFunc_operator_call {
 class TESObjectREFR;
-class TESObjectCELL;
 class TESBoundObject;
 class ExtraDataList;
 class BGSInventoryList;
-struct LOADED_REF_DATA;
 
 // src: PC_PDB_2019 (reference handle layout)
 template <int IndexBits, int AgeBits>
@@ -12112,7 +11969,6 @@ public:
 };
 
 // src: RTTI (reference event sink bases)
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 struct BSActiveGraphIfInactiveEvent;
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
@@ -12121,11 +11977,6 @@ namespace ActorValueEvents { struct ActorValueChangedEvent; }
 
 
 
-// src: modding community (event source layout)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 
 // src: RTTI (base classes); modding community (reference data layout)
@@ -12207,17 +12058,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (BaseExtraList)
-// src: modding-community layout (head of the list, tail link, presence flags)
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(uint8_t aeType) const;    // src: PC_PDB_2019 0x140080680
-
-    BSExtraData* pHead;         // 00
-    BSExtraData** ppTail;       // 08
-    uint8_t* pFlags;            // 10
-};
 
 // src: reasoned name (one power link of a reference: the form id of the linked reference, then the link index)
 struct PowerLinkEntry
@@ -12368,13 +12208,6 @@ BSContainer::ForEachResult Workshop::UpdateAllSplinesFunc::operator()(ObjectRefH
 namespace ns_Workshop_hknpWorkshopIntersectCollector_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
-// Havok's allocator interface: slot 0 is the destructor, slot 1 allocates a block, slot 2 frees one.
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
 // Each thread's allocators; heap() serves the class allocators of Havok objects.
 class hkMemoryRouter {
@@ -12390,10 +12223,6 @@ public:
     static unsigned long hkMemoryRouter_s_memoryRouter;
 };
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
 class hknpCollector : public hkBaseObject {
 public:
@@ -12406,8 +12235,6 @@ public:
 };
 
 
-struct BSTObjectArenaScrapAlloc {
-};
 
 template <class T, class Allocator, uint32_t N>
 class BSTObjectArena {
@@ -12987,7 +12814,6 @@ enum BSEventNotifyControl {
 
 
 
-class BGSKeyword;
 class TESObjectREFR;
 
 // A reference's extra data.  src: PC_PDB_2019 (ExtraDataList)
@@ -13137,7 +12963,6 @@ enum BSEventNotifyControl {
 
 
 
-class BGSKeyword;
 class TESObjectREFR;
 
 // A reference's extra data.  src: PC_PDB_2019 (ExtraDataList)

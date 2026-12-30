@@ -12,6 +12,10 @@
 #include "shared/TableEntry.h"
 #include "shared/TraversalChildren.h"
 #include "shared/TraversalNode.h"
+#include "NiAVObject.h"
+#include "types/BShkbAnimationGraph.h"
+#include "types/BGSGamebryoSequenceTrigger.h"
+#include "types/BGSGamebryoSequenceGenerator.h"
 
 // @f4 0x14080ae50
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_ctor {
@@ -61,9 +65,6 @@ extern "C" unsigned tls_index;                     // _tls_index
 extern "C" __declspec(thread) int etMemContextS;       // per-thread traversal tag
 extern "C" const unsigned char BSAnimationConstants_IgnorePrefixSC[];        // BSAnimationConstants::IgnorePrefixSC
 
-class NiAVObject;                                      // src: PC_PDB_2019 0x14080aec0
-class BShkbAnimationGraph;                             // src: PC_PDB_2019 0x14080aec0
-class BGSGamebryoSequenceTrigger;                      // src: PC_PDB_2019 0x14080aec0
 struct hkContainerHeapAllocator;                       // src: PC_PDB_2019 0x14080aec0
 template<typename T, typename A> class hkArray;
 
@@ -75,13 +76,6 @@ public:
     BShkbAnimationGraph* m_userData;                   // +0x30
 };
 
-// BGSGamebryoSequenceGenerator, as far as this function reads it.  src: PC_PDB_2019 0x14080aec0
-class BGSGamebryoSequenceGenerator
-{
-public:
-    char pad_00[0x88];                                 // +0x00 hkbGenerator part and settings
-    char* m_pSequence;                                 // +0x88
-};
 
 typedef hkArray<BGSGamebryoSequenceTrigger, hkContainerHeapAllocator> SequenceTriggerArray;
 

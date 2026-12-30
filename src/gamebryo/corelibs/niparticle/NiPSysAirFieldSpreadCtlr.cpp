@@ -5,6 +5,10 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include <new>
+#include "types/NiCloningProcess.h"
+#include "types/NiPSysModifier.h"
+#include "types/NiRTTI.h"
+#include "types/NiPSysAirFieldSpreadCtlr.h"
 
 // @f4 0x141c69b00
 namespace ns_NiPSysAirFieldSpreadCtlr_CreateClone {
@@ -22,7 +26,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern void* NiPSysAirFieldSpreadCtlr_vftable;  // NiPSysAirFieldSpreadCtlr vtable
 
-struct NiCloningProcess;
 
 struct ContextSave_NiPSysAirFieldSpreadCtlr_CreateClone
 {
@@ -296,14 +299,6 @@ namespace ns_NiPSysAirFieldSpreadCtlr_GetTargetFloatValue {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-// src: RTTI (NiPSysModifier); the field as the NIF format names it (src: nif.xml (NifTools), Active).
-class NiPSysModifier : public NiObject
-{
-public:
-    unsigned char unknown010[0x18];
-    bool active;   // 028
-};
 
 // src: RTTI (NiPSysFieldModifier); the field as the NIF format names it (src: nif.xml (NifTools), Max Distance), with
 // its square after it (our own words).
@@ -389,21 +384,14 @@ void* NiPSysAirFieldSpreadCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 
 // @f4 0x141c69ec0
-namespace ns_NiPSysAirFieldSpreadCtlr_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysAirFieldSpreadCtlr_ms_RTTI;
 
-class NiPSysAirFieldSpreadCtlr {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* NiPSysAirFieldSpreadCtlr::GetRTTI() const
 {
     return &NiPSysAirFieldSpreadCtlr_ms_RTTI;
 }
-}   // namespace ns_NiPSysAirFieldSpreadCtlr_GetRTTI
 
 // @f4 0x141c69ed0
 namespace ns_NiPSysAirFieldModifier_GetSpread {
@@ -440,12 +428,6 @@ float Object::NiPSysAirFieldModifier_GetSpread()
 
 // @f4 0x142af2ea0
 namespace ns_init_NiPSysAirFieldSpreadCtlr_ms_RTTI {
-// Runtime class information of the Ni object system (NiRTTI): name and parent.
-struct NiRTTI
-{
-    const char* name;
-    const NiRTTI* baseRTTI;
-};
 
 extern NiRTTI NiPSysAirFieldSpreadCtlr_ms_RTTI;
 extern NiRTTI NiPSysModifierFloatCtlr_ms_RTTI;

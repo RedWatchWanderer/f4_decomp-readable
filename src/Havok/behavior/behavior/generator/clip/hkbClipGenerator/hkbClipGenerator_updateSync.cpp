@@ -6,12 +6,12 @@
 #include "shared/hkbVariableBounds.h"
 #include "shared/hkbEventProperty.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
+#include "types/hkaAnimation.h"
+#include "types/hkaDefaultAnimationControlMapperData.h"
+#include "types/hkbBehaviorGraphStringData.h"
 
-class hkaAnimation;
 class hkaAnimationControlListener;
 class hkaDefaultAnimationControlListener;
-class hkaDefaultAnimationControlMapperData;
-class hkbBehaviorGraphStringData;
 class hkbEventPayload;
 class hkbGenerateNodesJob;
 class hkbNodeInfo;

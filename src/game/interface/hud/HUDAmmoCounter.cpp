@@ -33,6 +33,9 @@
 #include "WEAPON_STATE.h"
 #include "shared/BSTValueRequestEvent.h"
 #include "shared/BSGFxDisplayObject.h"
+#include "types/HUDComponentBase.h"
+#include "types/PlayerAmmoCounts.h"
+#include "types/PlayerSetWeaponStateEvent.h"
 
 // @f4 0x140a0e4d0
 namespace ns_HUDAmmoCounter_lambda_3763db3e_ctor {
@@ -115,11 +118,6 @@ public:
   bool IsWidgetDisplayEnabled() const;
   void EnableWidgetDisplayMS(unsigned);
   char componentState[0xf0];
-};
-class BSGFxDisplayObject {
-public:
-  bool SetText(const char *);
-  char displayState[0x50];
 };
 class HUDAmmoCounter : public HUDComponentBase {
 protected:
@@ -1284,11 +1282,6 @@ struct AmmoCountCalculation {
 };
 
 
-// Base HUD component (0xf8 bytes, verified from HUDAmmoCounter ctor 0x140a0e530).
-struct HUDComponentBase : public BSGFxDisplayObject {
-    void* applyColorSinkVftable;
-    uint64_t componentFields[20];
-};
 
 class HUDAmmoCounter : public HUDComponentBase {
 public:
@@ -1597,11 +1590,6 @@ struct ValueCalculation {
 };
 
 
-// Base HUD component (0xf8 bytes, verified from HUDAmmoCounter ctor 0x140a0e530).
-struct HUDComponentBase : public BSGFxDisplayObject {
-    void* applyColorSinkVftable;
-    uint64_t componentFields[20];
-};
 
 class HUDAmmoCounter : public HUDComponentBase {
 public:
@@ -6018,10 +6006,6 @@ CachedWord* BSTCachedCalculation_lambda_8a64afcb_operator_call(CachedWord* cache
 
 // @f4 0x140a14a80
 namespace ns_BSTCachedCalculation_lambda_a675ec88_operator_call {
-class HUDComponentBase {
-public:
-    bool IsWidgetDisplayEnabled() const;
-};
 
 struct InnerLambda;
 extern "C" bool HUDAmmoCounter_lambda_d6ba5849_operator_call(InnerLambda* self);
@@ -7677,10 +7661,6 @@ inline bool IsActionSet(CopyEventDataAction eActionFlag, CopyEventDataAction eFl
     return (static_cast<uint8_t>(eMasked) & static_cast<uint8_t>(eMasked)) != 0;
 }
 
-struct PlayerAmmoCounts {
-    uint32_t ClipAmmo;
-    uint32_t ReserveAmmo;
-};
 
 template <class T>
 class BSTOptional {
@@ -7854,7 +7834,6 @@ public:
 };
 
 
-class PlayerSetWeaponStateEvent : public BSTValueEvent<WEAPON_STATE> {};
 
 
 template <class T>

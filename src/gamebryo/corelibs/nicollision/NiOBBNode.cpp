@@ -12,6 +12,8 @@
 #include "NiAVObject.h"
 #include "NiPoint4.h"
 #include "fields/NiOBBox.h"
+#include "types/NiOBBRoot.h"
+#include "types/NiPick.h"
 
 // @f4 0x141c03560
 namespace ns_NiOBBNode_dtor {
@@ -636,8 +638,6 @@ uint32_t NiOBBNode_CollisionCallback(void* dispatcher, ContactEvent& event)
 namespace ns_NiOBBNode_ctor {
 // src: PC_PDB_2019 0x141c05190 (function name)
 // src: PDB 1.10.155 (class, member and parameter names, layouts, virtual slots)
-class NiOBBRoot;
-class NiPick;
 
 
 // NiPoint3::ZERO (src: PDB 1.10.155), a static member the shared map does not name

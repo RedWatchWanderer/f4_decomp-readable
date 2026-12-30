@@ -5,10 +5,10 @@
 #include "shared/hkbVariableBindingSet.h"
 #include "shared/hkbEvent.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
+#include "types/hkbBindableCollector.h"
 
 // src: PDB 1.10.155 for the behavior graph layouts and member names.
 class hkbBehaviorGraph;
-class hkbBindableCollector;
 class hkbCharacterControllerDriver;
 class hkbCharacterSetup;
 class hkbCustomIdSelector;

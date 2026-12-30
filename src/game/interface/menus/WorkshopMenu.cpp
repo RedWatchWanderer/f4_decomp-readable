@@ -37,6 +37,13 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "fields/TESForm.h"
+#include "TESFileContainer.h"
+#include "shared/BSTArrayIterator.h"
+#include "types/ControlMap.h"
+#include "types/BSGameDataSystemUtility.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSConstructibleObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x140beddf0
 namespace ns_WorkshopMenu_lambda_3917b636_operator_call {
@@ -555,11 +562,6 @@ const Actor* IsTurret(const TESObjectREFR* reference);
 namespace UserEvents {
 enum INPUT_CONTEXT_ID { kWorkshopPower = 0x14 };
 }
-class ControlMap {
-public:
-    bool PopInputContext(UserEvents::INPUT_CONTEXT_ID context);
-    void PushInputContext(UserEvents::INPUT_CONTEXT_ID context);
-};
 
 extern "C" ObjectRefHandle Workshop_hPlacementItem;
 extern "C" BSFixedString strUpdateButtons; // src: STRING "Update Buttons"
@@ -1102,22 +1104,8 @@ public:
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // the data handler singleton
 
-// src: PC_PDB_2019 (BSGameDataSystemUtility)
-class BSGameDataSystemUtility
-{
-public:
-    static bool IsCCFile(const char* apFilename);
-    static const char* GetDLCMasterFile(unsigned int auiIndex);
-};
 
-// src: PC_PDB_2019 (BGSKeyword, BGSConstructibleObject)
-class BGSKeyword : public TESForm
-{
-};
 
-class BGSConstructibleObject : public TESForm
-{
-};
 
 namespace Workshop
 {
@@ -4292,9 +4280,6 @@ private:
     T* ptr;
 };
 
-class NiPoint3 { public: float x, y, z;
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-};
 template<class First, class Second>
 struct BSTTuple {
     First first;
@@ -4325,9 +4310,7 @@ void BSTArray<LoadEntry, BSTArrayHeapAllocator>::ConstructItems<WorkshopTask*, N
 // @f4 0x140bfc030
 namespace ns_Find_lambda_09f6a210 {
 
-class TESForm;
 class TESBoundObject;
-class NiAVObject;
 struct BaseLoadedInventoryModel {
     BaseLoadedInventoryModel(const BaseLoadedInventoryModel&);
     ~BaseLoadedInventoryModel();
@@ -4393,9 +4376,7 @@ unsigned int Find_lambda_09f6a210(
 // @f4 0x140bfc110
 namespace ns_Find_lambda_75145c06 {
 
-class TESForm;
 class TESBoundObject;
-class NiAVObject;
 struct BaseLoadedInventoryModel {
     BaseLoadedInventoryModel(const BaseLoadedInventoryModel&);
     ~BaseLoadedInventoryModel();
@@ -4769,21 +4750,8 @@ enum ENUM_FORM_ID : int;
 
 class TESFile;
 
-struct TESFileContainer
-{
-    TESFile** files;
-};
 
 
-class TESForm : public BaseFormComponent
-{
-public:
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 template <unsigned int N>
 struct BGSTypedKeywordValueArray
@@ -4809,17 +4777,6 @@ public:
     BGSTypedKeywordValueArray<9> kKeywords;
 };
 
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    bool operator!=(const BSTArrayIterator& aRhs) const { return pEntry != aRhs.pEntry; }
-    BSTArrayIterator& operator++() { ++pEntry; return *this; }
-    T& operator*() const { return *pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -4960,21 +4917,8 @@ namespace ns_TESDataHandler_ForEachFormOfType_lambda_364e9d12 {
 enum ENUM_FORM_ID : int;
 
 class TESFile;
-struct TESFileContainer
-{
-    TESFile** files;
-};
 
 
-class TESForm : public BaseFormComponent
-{
-public:
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 template <unsigned int N>
 struct BGSTypedKeywordValueArray
@@ -5000,17 +4944,6 @@ public:
     BGSTypedKeywordValueArray<9> kKeywords;
 };
 
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    bool operator!=(const BSTArrayIterator& aRhs) const { return pEntry != aRhs.pEntry; }
-    BSTArrayIterator& operator++() { ++pEntry; return *this; }
-    T& operator*() const { return *pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase

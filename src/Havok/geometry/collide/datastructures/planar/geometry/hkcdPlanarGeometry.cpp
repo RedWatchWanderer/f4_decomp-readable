@@ -21,6 +21,8 @@
 #include "shared/hkObj.h"
 #include "shared/hkBitFieldStorage.h"
 #include "shared/HashTable.h"
+#include "types/hkcdPlanarEntityDebugger.h"
+#include "types/hkcdPlanarEntity.h"
 
 // @f4 0x141f064b0
 namespace ns_hkcdPlanarGeometry_ctor_hkcdPlanarGeometryPolygonCollection {
@@ -174,12 +176,6 @@ public:
 class hkcdPlanarGeometryPlanesCollection;
 
 // src: RTTI (class name)
-class hkcdPlanarEntityDebugger;
-class hkcdPlanarEntity : public hkReferencedObject
-{
-public:
-    hkcdPlanarEntityDebugger* m_debugger;   // src: reasoned name
-};
 
 // src: RTTI (class name)
 class hkcdPlanarGeometry : public hkcdPlanarEntity
@@ -255,12 +251,6 @@ public:
 
 struct hkcdPlanarGeometryPlanesCollection;
 
-class hkcdPlanarEntityDebugger;
-class hkcdPlanarEntity : public hkReferencedObject
-{
-public:
-    hkcdPlanarEntityDebugger* m_debugger;
-};
 
 class hkcdPlanarGeometry : public hkcdPlanarEntity
 {
@@ -360,14 +350,8 @@ public:
     }
 };
 
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometryPlanesCollection;
 
-class hkcdPlanarEntity : public hkReferencedObject
-{
-protected:
-    hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;
-};
 
 class hkcdPlanarGeometry : public hkcdPlanarEntity
 {
@@ -425,7 +409,6 @@ namespace ns_hkcdPlanarGeometry_collectUsedMaterialIds {
 
 typedef unsigned int hkUint32;
 
-class hkMemoryAllocator;
 
 // src: Havok (class name)
 
@@ -457,23 +440,8 @@ struct hkHandle
     TYPE m_value;
 };
 
-// src: Havok (class name)
-template <class T>
-class hkRefPtr
-{
-public:
-    T* operator->() const { return m_pntr; }
-
-    T* m_pntr;
-};
 
 
-// src: Havok (class name)
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    hkUint32 m_memSizeAndRefCount;
-};
 
 namespace hkcdPlanarGeometryPrimitives
 {
@@ -552,12 +520,6 @@ public:
 class hkcdPlanarGeometryPlanesCollection;
 
 // src: RTTI (class name)
-class hkcdPlanarEntityDebugger;
-class hkcdPlanarEntity : public hkReferencedObject
-{
-public:
-    hkcdPlanarEntityDebugger* m_debugger;   // src: reasoned name
-};
 
 // src: RTTI (class name)
 class hkcdPlanarGeometry : public hkcdPlanarEntity
@@ -586,14 +548,7 @@ void hkcdPlanarGeometry::collectUsedMaterialIds(hkBitField& usedMatIdsOut) const
 
 // @f4 0x141f10cf0
 namespace ns_hkcdPlanarGeometry_computePolygonApproxVertices {
-class hkcdPlanarEntityDebugger;
 
-// Planar entity base: keeps a debugger reference.
-// src: PDB 1.10.155
-struct hkcdPlanarEntity : public hkReferencedObject
-{
-	hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;
-};
 
 struct hkcdPlanarGeometryPlanesCollection;
 
@@ -744,16 +699,10 @@ void hkcdPlanarGeometry::computePolygonApproxVertices(const PolygonId& polyId)
 
 // @f4 0x141f13100
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkcdPlanarGeometry_transformVerticesCache {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometryPolygonCollection;
 
-class hkcdPlanarEntity : public hkReferencedObject
-{
-    hkRefPtr<hkcdPlanarEntityDebugger> uiUnknown10; // meaning unknown
-};
 
 class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject
 {
@@ -799,7 +748,6 @@ void hkcdPlanarGeometry::transformVerticesCache(const hkQTransform& transform, b
     hkArray<hkVector4d>& vertices = m_vertices->uiUnknown10;
     hkVector4dUtil::transformPoints(matrix, vertices.begin(), vertices.getSize(), vertices.begin()); // Q14: preserve separate source and destination address calculations
 }
-}   // namespace ns_hkcdPlanarGeometry_transformVerticesCache
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141f132d0

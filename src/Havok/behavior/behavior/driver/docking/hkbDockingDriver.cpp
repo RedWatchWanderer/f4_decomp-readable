@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include <emmintrin.h>
 #include "shared/Vector4.h"
+#include "types/hkbBlendCurveUtils.h"
 
 // @f4 0x141a6a750
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
@@ -27,12 +28,6 @@ __m128 hkMath_quadReciprocalSquareRoot_hkbDockingDriver(const Vector4* vector)
 }
 
 // @f4 0x141a6b510
-namespace ns_hkbDockingDriver_getError {
-class hkbBlendCurveUtils
-{
-public:
-    static float computeFractionOfRemaining(int curve, float lastBlendParam, float blendParam);
-};
 
 class hkbDockingDriver
 {
@@ -70,4 +65,3 @@ void hkbDockingDriver::getError(const hkQsTransformf& transformA, const hkQsTran
         error.m_translation.setZero();
     }
 }
-}   // namespace ns_hkbDockingDriver_getError

@@ -4,12 +4,12 @@
 #include "shared/RenderTargetManager.h"
 #include "shared/ImageSpaceEffectParam.h"
 #include "shared/BSShader.h"
+#include "types/BSTriShape.h"
+#include "types/ImageSpaceManager.h"
 
 // @f4 0x1428d7df0
 namespace ns_ImageSpaceEffectVLSLight_Render {
-class BSTriShape;
 class ImageSpaceEffectParam;
-class ImageSpaceManager;
 struct EffectDesc;
 class ImageSpaceTexture;
 void ImageSpaceTexture_dtor(ImageSpaceTexture*);

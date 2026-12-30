@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "BSTArray.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x141d9ab20
 #pragma push_macro("g_vectorfConstants")
@@ -201,7 +202,6 @@ struct hknpBody {
   unsigned m_flags, m_collisionFilterInfo;
   const hknpShape *m_shape;
 };
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
   ScrapHeap* scrapHeap;

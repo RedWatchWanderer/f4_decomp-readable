@@ -1,12 +1,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkxEnum.h"
 
 
-class hkxEnum
-{
-public:
-    hkResult getNameOfValue(int value, const char** nameOut) const;
-};
 
 class hkxSparselyAnimatedString : public hkReferencedObject
 {

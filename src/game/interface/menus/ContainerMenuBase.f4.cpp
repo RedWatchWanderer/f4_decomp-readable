@@ -34,6 +34,18 @@
 #include "shared/BSInputEventUser.h"
 #include "TESObjectREFR.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
+#include "types/TESObject.h"
+#include "types/InventoryUserUIInterfaceEntry.h"
+#include "types/ControlMap.h"
+#include "types/HUDModeType.h"
+#include "types/BGSInventoryItem.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BSGFxShaderFXTarget.h"
+#include "types/TESContainer.h"
+#include "types/ExtraDataList.h"
+#include "types/HUDModeInitParams.h"
+#include "types/HUDComponentBase.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // @f4 0x140b09790
 namespace ns_DisableHeavyItemsFunc_FindEncumbrance {
@@ -652,11 +664,6 @@ public:
         Scaleform::GFx::Movie::ScaleModeType aeScaleMode, float afBackgroundAlpha);
 };
 
-class ControlMap {
-public:
-    void PushInputContext(UserEvents::INPUT_CONTEXT_ID aeContext);
-    bool PopInputContext(UserEvents::INPUT_CONTEXT_ID aeContext);
-};
 
 class UIMessageQueue {
 public:
@@ -667,7 +674,6 @@ namespace InterfaceStrings {
 const BSFixedString& QVignetteMenu();
 }
 
-class HUDModeType;
 
 namespace HUDMode {
 const HUDModeType& QContainerMode();
@@ -1505,11 +1511,6 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-// An inventory entry as the menus show it (0x20 bytes).  src: PC_PDB_2019 (class name); layout src: reasoned
-class InventoryUserUIInterfaceEntry {
-public:
-    uint8_t pad00[0x20];
-};
 // The entry used for an index out of range.  src: reasoned
 extern InventoryUserUIInterfaceEntry InventoryUserUIInterface_INVALID_ENTRY;
 
@@ -1773,7 +1774,6 @@ namespace InventoryInterface {
     };
 }
 
-class BGSInventoryItem;
 
 // An inventory entry as the menus show it (0x20 bytes).  src: PC_PDB_2019 (class name); layout src: reasoned (the
 // handle +0, the stack indexes as a small array +8)
@@ -1962,7 +1962,6 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 };
 
-class TBO_InstanceData;
 // The player's handle.  src: reasoned
 extern BSPointerHandle<TESObjectREFR> hPlayer_2;
 
@@ -2156,12 +2155,6 @@ public:
 }  // namespace Scaleform
 
 
-// A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name)
-class BSGFxShaderFXTarget {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void SetBackgroundEnabled(bool abEnabled);
-};
 
 // The 3D model of the item a menu shows.  src: PC_PDB_2019 (class name)
 class Inventory3DManager {
@@ -2489,7 +2482,6 @@ public:
     const_iterator end() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(data) + size); }
 };
 
-class TESContainer;
 
 // src: PC_PDB_2019 (TESForm: the form type at 0x1a)
 class TESForm
@@ -2536,12 +2528,6 @@ public:
     ComponentList* pComponents;
 };
 
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    bool HasQuestObjectAlias() const;
-};
 
 // src: PC_PDB_2019 (BGSInventoryItem, 16 bytes; a stack's next stack at 0x10, its extra data list at 0x18)
 class BGSInventoryItem
@@ -2957,18 +2943,7 @@ public:
 };
 
 // The HUD modes a part shows in.  src: PC_PDB_2019 (struct name)
-struct HUDModeInitParams;
 
-// The base of the HUD's parts.  src: PC_PDB_2019 (class name and layout)
-class HUDComponentBase : public BSGFxShaderFXTarget {
-public:
-    // src: PC_PDB_2019 (bound name)
-    HUDComponentBase(const Scaleform::GFx::Value& arFlashObject, const char* apMemberName, const HUDModeInitParams& modes);
-    // HUDComponentBase::DisableWidgetDisplay  // src: modding community (Buffout 4 PDB) 0x140a22ce0
-    void HUDComponentBase_DisableWidgetDisplay();
-
-    uint8_t padB0[0x48];
-};
 
 // The alpha of the shaded objects.  src: reasoned
 extern float real_3f800000;
@@ -3758,7 +3733,6 @@ public:
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
@@ -4031,7 +4005,6 @@ public:
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
@@ -4616,19 +4589,11 @@ namespace BSContainer
     };
 }
 
-class TESObject
-{
-};
 
 class TESBoundObject : public TESObject
 {
 };
 
-class ExtraDataList
-{
-public:
-    bool CompareListForUI(const ExtraDataList& arOther) const;
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -4757,11 +4722,6 @@ namespace InventoryUserUIUtils
     bool IsValidItem(const BGSInventoryItem& arItem, uint32_t auiStackIndex);
 }
 
-class TESContainer
-{
-public:
-    static bool IsGold(const TESObject* apObject);
-};
 
 struct QuickContainerGroupedStack
 {
@@ -4984,9 +4944,6 @@ namespace ns_InventoryUserUIInterface_UpdateInventory_Partial_ContainerMenuBase 
 // src: PC_PDB_2019 0x140b0fab0 (function name, parameter and locals)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
-class TESObject : public TESForm
-{
-};
 
 class TESBoundObject : public TESObject
 {
@@ -5004,7 +4961,6 @@ public:
 };
 
 
-struct InventoryUserUIInterfaceEntry;
 
 struct BSPointerHandleStandIn
 {

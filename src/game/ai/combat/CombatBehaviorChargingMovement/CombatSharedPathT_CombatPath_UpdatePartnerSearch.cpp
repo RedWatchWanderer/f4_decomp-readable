@@ -13,6 +13,10 @@
 #include "MemoryManager.h"
 #include <float.h>
 #include "shared/HandleManager.h"
+#include "types/BSPathingAvoidNode.h"
+#include "types/BSVirtualPathingNode.h"
+#include "shared/BSPathingLockData.h"
+#include "types/IMovementParameters.h"
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 // Q14: The by-value actor handles have nontrivial copies at these call sites.
@@ -117,12 +121,6 @@ public:
     bool Lock();
 };
 
-class BSPathingAvoidNode {
-public:
-    NiPoint3 position, end;
-    float radius, cost;
-    unsigned type;
-};
 
 class BSPathingNode : public BSPathingLocation {
 public:
@@ -131,7 +129,6 @@ public:
     unsigned flags;
 };
 
-class BSVirtualPathingNode;
 class BSPathingSolution : public BSIntrusiveRefCounted {
 public:
     BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112> > virtualNodes;
@@ -227,8 +224,6 @@ public:
 };
 
 class BSPathingAvoidNodeArray;
-class BSPathingLockData;
-class IMovementParameters;
 class CombatPathingRequest {
 public:
     virtual ~CombatPathingRequest();

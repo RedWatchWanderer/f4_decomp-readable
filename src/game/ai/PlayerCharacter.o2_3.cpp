@@ -20,6 +20,7 @@
 #include "Actor.h"
 #include "BSPointerHandle.h"
 #include "Setting.h"
+#include "types/BGSQuestObjective.h"
 
 // @f4 0x140eee710
 namespace ns_BSTEventSource_DaysJailed_Event_RegisterSink {
@@ -6336,7 +6337,6 @@ bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* pAllocator, unsigne
 
 
 // src: PC_PDB_2019 (BGSInstancedQuestObjective, 16 bytes)
-class BGSQuestObjective;
 class BGSInstancedQuestObjective
 {
 public:

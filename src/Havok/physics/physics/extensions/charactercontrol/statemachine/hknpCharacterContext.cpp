@@ -12,6 +12,7 @@
 #include "BSTArray_inst.h"
 #include "shared/hkObj.h"
 #include "havok_base.h"
+#include "types/hknpCharacterStateManager.h"
 
 // @f4 0x1416a5fe0
 namespace ns_hknpCharacterContext_ctor {
@@ -73,12 +74,8 @@ hknpCharacterContext::hknpCharacterContext(hknpCharacterStateManager const* Mana
 }   // namespace ns_hknpCharacterContext_ctor
 
 // @f4 0x1416a6060
-namespace ns_hknpCharacterContext_dtor {
 
 
-class hknpCharacterStateManager : public hkReferencedObject
-{
-};
 
 class hknpCharacterContext : public hkReferencedObject
 {
@@ -94,7 +91,6 @@ hknpCharacterContext::~hknpCharacterContext() throw()
 {
     m_stateManager->removeReference();
 }
-}   // namespace ns_hknpCharacterContext_dtor
 
 // @f4 0x1416a60d0
 namespace ns_hknpCharacterContext_getState {

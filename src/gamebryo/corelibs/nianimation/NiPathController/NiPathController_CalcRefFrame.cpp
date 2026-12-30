@@ -11,6 +11,7 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include <DirectXMath.h>
+#include "types/NiFloatData.h"
 
 extern const NiMatrix3 NiMatrix3_IDENTITY;
 extern const float real_3fa2f983;
@@ -137,7 +138,6 @@ class NiPosData {
     }
 };
 
-class NiFloatData;
 
 class NiPathController {
   public:

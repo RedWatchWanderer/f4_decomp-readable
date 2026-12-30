@@ -7,15 +7,35 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiFloatData.h"
+#include "types/NiRTTI.h"
+#include "types/NiNode.h"
+#include "types/NiSwitchNode.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSGeometry.h"
+#include "types/NiTriStrips.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/NiGeometry.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiParticles.h"
+#include "types/NiParticleSystem.h"
+#include "types/BSLines.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/NiStream.h"
+#include "types/NiFloatKey.h"
 
 // @f4 0x141c1dbf0
 namespace ns_NiFloatInterpolator_CopyMembers {
-class NiCloningProcess;
 
 
 
 class NiFloatInterpolator;
-struct NiFloatData;
 
 class NiKeyBasedInterpolator
 {
@@ -36,9 +56,6 @@ public:
     uint32_t m_uiLastIdx;
 };
 
-struct NiFloatData : NiRefObject
-{
-};
 
 // src: PC_PDB_2019 0x141c1dbf0 (function name)
 // src: PDB 1.10.155 (parameter names, class names, member names, member types, base classes)
@@ -122,71 +139,12 @@ namespace ns_NiFloatInterpolator_RegisterStreamables {
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
-class NiStream;
 
-// Gamebryo's base object: its virtual slots 00-1F after CommonLibF4 NiObject.h and NiRefObject.h.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual NiTriStrips* IsTriStrips();
-    virtual BSTriShape* IsTriShape();
-    virtual BSDynamicTriShape* IsDynamicTriShape();
-    virtual BSSegmentedTriShape* IsSegmentedTriShape();
-    virtual BSSubIndexTriShape* IsSubIndexTriShape();
-    virtual NiGeometry* IsNiGeometry();
-    virtual NiTriBasedGeom* IsNiTriBasedGeom();
-    virtual NiTriShape* IsNiTriShape();
-    virtual NiParticles* IsParticlesGeom();
-    virtual NiParticleSystem* IsParticleSystem();
-    virtual BSLines* IsLinesGeom();
-    virtual NiLight* IsLight();
-    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
-    virtual NiObject* CreateClone(NiCloningProcess& cloneData);
-    virtual void LoadBinary(NiStream& stream);
-    virtual void LinkObject(NiStream& stream);
-    virtual bool RegisterStreamables(NiStream& stream);
-    virtual void SaveBinary(NiStream& stream);
-    virtual bool IsEqual(NiObject* object);
-
-    unsigned char unknown008[0x8];
-};
 
 // src: RTTI (NiKeyBasedInterpolator)
 class NiKeyBasedInterpolator : public NiObject
@@ -195,10 +153,6 @@ public:
     bool NiKeyBasedInterpolator_RegisterStreamables(NiStream& stream);   // NiKeyBasedInterpolator::RegisterStreamables, the base class's own
 };
 
-// src: RTTI (NiFloatData)
-class NiFloatData : public NiObject
-{
-};
 
 // src: RTTI (NiFloatInterpolator); the data field as the NIF format names it (NifTools nif.xml).
 class NiFloatInterpolator : public NiKeyBasedInterpolator
@@ -468,7 +422,6 @@ namespace ns_NiFloatInterpolator_GetKeyCount {
 
 // src: RTTI (NiFloatData); its key group as the NIF format describes it (NifTools nif.xml: Num Keys, Interpolation,
 // Keys), with the size in bytes of one key after them.
-class NiFloatKey;
 class NiFloatData : public NiObject
 {
 public:
@@ -506,7 +459,6 @@ namespace ns_NiFloatInterpolator_GetKeyType {
 
 // src: RTTI (NiFloatData); its key group as the NIF format describes it (NifTools nif.xml: Num Keys, Interpolation,
 // Keys), with the size in bytes of one key after them.
-class NiFloatKey;
 class NiFloatData : public NiObject
 {
 public:
@@ -551,7 +503,6 @@ namespace ns_NiFloatInterpolator_GetKeyArray {
 
 // src: RTTI (NiFloatData); its key group as the NIF format describes it (NifTools nif.xml: Num Keys, Interpolation,
 // Keys), with the size in bytes of one key after them.
-class NiFloatKey;
 class NiFloatData : public NiObject
 {
 public:
@@ -589,7 +540,6 @@ namespace ns_NiFloatInterpolator_GetKeyStride {
 
 // src: RTTI (NiFloatData); its key group as the NIF format describes it (NifTools nif.xml: Num Keys, Interpolation,
 // Keys), with the size in bytes of one key after them.
-class NiFloatKey;
 class NiFloatData : public NiObject
 {
 public:
@@ -627,15 +577,6 @@ namespace ns_NiFloatInterpolator_GuaranteeTimeRange {
 
 // src: RTTI (NiFloatData); its key group as the NIF format describes it (src: nif.xml (NifTools), KeyGroup: Num Keys,
 // Interpolation, Keys).
-class NiFloatKey;
-class NiFloatData : public NiObject
-{
-public:
-    uint32_t numKeys;
-    unsigned char unknown014[0x4];
-    NiFloatKey* keys;
-    uint32_t interpolation;
-};
 
 // Makes a float data's keys cover a time range.
 void NiFloatData_GuaranteeKeysAtStartAndEnd(NiFloatData* data, float start, float end);
@@ -838,7 +779,6 @@ void* ScalarDeletingDestructor(NiFloatInterpolatorDtorView* object, unsigned int
 
 // @f4 0x141c1e480
 namespace ns_NiFloatInterpolator_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiFloatInterpolator_ms_RTTI;
 
 class NiFloatInterpolator {

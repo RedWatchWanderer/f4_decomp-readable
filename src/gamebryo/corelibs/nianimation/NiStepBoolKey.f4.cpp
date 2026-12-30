@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include <string.h>
+#include "types/NiStream.h"
 
 // @f4 0x141c50030
 namespace ns_NiStepBoolKey_CreateFromStream {
@@ -12,7 +13,6 @@ extern "C" {
     void MemoryManager_UpdateInitState(char*, unsigned int*);
 }
 
-class NiStream {};
 
 class NiAnimationKey
 {

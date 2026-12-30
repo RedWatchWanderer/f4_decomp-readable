@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <string.h>
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
 
 // @f4 0x142531df0
 namespace ns_MovementNavmeshBoundsManager_AddOperation {
@@ -173,8 +175,6 @@ extern void MemoryManager_Deallocate(MemoryManager*, void*, bool);
 
 class BSPathingLocation;
 extern void BSPathingLocation_dtor(BSPathingLocation*);
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingLocation {
     float Location[3];
     const BSNavmeshInfo* pNavMesh;
@@ -244,8 +244,6 @@ extern void MemoryManager_Deallocate(MemoryManager*, void*, bool);
 
 class BSPathingLocation;
 extern void BSPathingLocation_dtor(BSPathingLocation*);
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingLocation {
     float Location[3];
     const BSNavmeshInfo* pNavMesh;

@@ -24,6 +24,12 @@
 #include "BSTEventSink.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "BSTSingletonImplicit.h"
+#include "types/MapMarkerData.h"
+#include "types/CombatGroup.h"
+#include "types/BGSKeyword.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/ExtraDataList.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x140a3c050
 namespace ns_CalculateCompassMarkersFunctor_CalculateCompassAngle {
@@ -165,7 +171,6 @@ namespace ns_CalculateCompassMarkersFunctor_UpdateLocationMarkers {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
 class TESWorldSpace;
-class MapMarkerData;
 class PlayerCharacter : public TESObjectREFR
 {
 };
@@ -564,7 +569,6 @@ public:
 };
 
 class NiAVObject;
-class CombatGroup;
 class PlayerCharacter : public Actor {
 public:
   template <class F> __forceinline void ForEachActorToDisplayOnTheHUD(F aFunctor) {
@@ -627,7 +631,6 @@ void CalculateCompassMarkersFunctor::UpdateEnemyMarkers() {
 namespace ns_HUDMarkerUtils_lambda_a1f1457e_operator_call {
 class TESObjectCELL;
 
-class BGSKeyword;
 class TBO_InstanceData;
 
 // src: RTTI (IKeywordFormBase)
@@ -695,7 +698,6 @@ public:
 };
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent
 {
     class Event;
@@ -706,7 +708,6 @@ namespace BGSInventoryListEvent
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 // src: modding-community layout (its own virtual functions fill slots 4a to c5 of the primary virtual table;
 // none of them is used here, each carries its slot number)
-class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject,
     public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>,
     public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder, public IKeywordFormBase
@@ -1007,7 +1008,6 @@ public:
 };
 
 
-class TESObjectCELL;
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

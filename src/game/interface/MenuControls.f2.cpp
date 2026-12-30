@@ -3,6 +3,11 @@
 #include "BSFixedString.h"
 #include "shared/BSInputEventUser.h"
 #include "fields/ButtonEvent.h"
+#include "types/IDEvent.h"
+#include "types/ButtonEvent.h"
+#include "types/BSInputEnableManager.h"
+#include "types/BGSKeyword.h"
+#include "types/BSInputEnableLayer.h"
 
 // @f4 0x1412aa4c0
 namespace ns_GFxConvertHandler_GetGFxKeyboardEvent {
@@ -51,22 +56,7 @@ enum INPUT_DEVICE
     ID_KEYBOARD = 0
 };
 
-// src: PDB 1.10.155
-class IDEvent
-{
-public:
-    char unk00[0x30];
-};
 
-// src: PDB 1.10.155
-class ButtonEvent : public IDEvent
-{
-public:
-    int iIDCode;          // 0x30
-    int unk34;            // 0x34
-    float fValue;         // 0x38
-    float fHeldDownSecs;  // 0x3c
-};
 
 class BSInputDeviceManager
 {
@@ -375,11 +365,6 @@ protected:
   bool bButtonHoldDebounce;
   bool bPressRegistered;
 };
-class BSInputEnableManager {
-public:
-  bool UserEventEnabled(unsigned) const;
-  bool OtherEventEnabled(unsigned) const;
-};
 class UI {
 public:
   bool GetMenuOpen(const BSFixedString &);
@@ -394,7 +379,6 @@ const BSFixedString &QPipboy();
 namespace SendHUDMessage {
 void ShowHUDMessage(const char *, const char *, bool, bool);
 }
-class BGSKeyword;
 class TESObjectREFR {
 public:
   bool WornHasKeyword(BGSKeyword *) const;
@@ -647,7 +631,6 @@ void MemoryManager_UpdateInitState(void*, void*);
 void MemoryManager_Deallocate(void*, void*, int);
 uint32_t BSInputEnableLayer_DecRef(void*);
 
-class BSInputEnableLayer;
 struct CameraZoomHandler {
     uint8_t pad0[0x10];
     float fDisablePipboyOnZoomTimer;

@@ -4,19 +4,12 @@
 #include "havok_base.h"
 #include <intrin.h>
 #include "shared/hkStringMapOperations.h"
+#include "types/hkStreamReader.h"
+#include "types/hkParserBuffer.h"
 
 // @f4 0x141941f30
 namespace ns_hkXmlStreamParser_ctor {
-class hkStreamReader : public hkReferencedObject {};
 
-class hkParserBuffer : public hkReferencedObject {
-    const char* m_bufferStart;
-    const char* m_current;
-    hkArray<char> m_buffer;
-    hkRefPtr<hkStreamReader> m_reader;
-    int m_startOffset;
-    int m_endOffset;
-};
 
 class hkXmlLexAnalyzer : public hkReferencedObject {
 public:

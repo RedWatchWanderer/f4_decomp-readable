@@ -1,17 +1,11 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include <stdarg.h>
+#include "types/BSTimer.h"
 
 // src: Windows SDK (winuser.h)
 extern "C" __declspec(dllimport) int __stdcall MessageBoxA(void* hWnd, const char* lpText, const char* lpCaption, unsigned int uType);
 
-// The game's clock.  src: PC_PDB_2019 (class name)
-class BSTimer {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void Disable();
-    void Enable();
-};
 // src: PC_PDB_2019 (class name)
 class IMessageBoxCallback;
 // src: PC_PDB_2019 (enum name)

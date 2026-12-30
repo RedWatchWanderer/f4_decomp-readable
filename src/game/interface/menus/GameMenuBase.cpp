@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "shared/AllocatorStub.h"
 #include "shared/ItemList.h"
+#include "types/IMenu.h"
 
 // @f4 0x140b325a0
 namespace ns_GameMenuBase_dtor {
@@ -328,13 +329,6 @@ public:
     virtual void AppendShaderFXInfos(ShaderFXInfoArray* apColorFXInfos, ShaderFXInfoArray* apBackgroundFXInfos);  // 0x08
 };
 
-class IMenu
-{
-public:
-    virtual void Unk00();
-
-    uint8_t unk08[0x68];  // 0x08
-};
 
 class GameMenuBase : public IMenu
 {

@@ -4,6 +4,7 @@
 #include "NiPointer.h"
 #include "Actor.h"
 #include "NiTransform.h"
+#include "types/BGSMaterialSwap.h"
 
 class NiAVObject;
 class PlayerCharacter;
@@ -65,7 +66,6 @@ class NiCloningProcess
 };
 
 class BGSModelMaterialSwap;
-class BGSMaterialSwap;
 class BGSObjectInstanceExtra;
 class TESModel : public BaseFormComponent
 {

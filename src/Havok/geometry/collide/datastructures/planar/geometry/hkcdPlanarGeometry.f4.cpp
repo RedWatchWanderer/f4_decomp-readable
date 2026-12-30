@@ -4,10 +4,15 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include "havok_base.h"
+#include "types/hkcdPlanarEntityDebugger.h"
+#include "types/hkcdPlanarEntity.h"
+#include "types/_LIST_ENTRY.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/hkCriticalSection.h"
 
 // @f4 0x141f062d0
 namespace ns_hkcdPlanarGeometry_ctor_int {
-class hkcdPlanarEntityDebugger : public hkReferencedObject {};
 class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject {};
 class hkcdPlanarEntity : public hkReferencedObject {
 public:
@@ -151,7 +156,6 @@ namespace ns_hkcdPlanarGeometry_clipPolygon {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 class hkCriticalSection;
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometryPolygonCollection;
 
 // src: Havok 2014.1.0 hkAlgorithm.h (hkSort.h)
@@ -205,12 +209,6 @@ class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject
 		hkCriticalSection* m_criticalAccess;
 };
 
-// src: Havok 2014.1.0 hkcdPlanarEntity.h
-class hkcdPlanarEntity : public hkReferencedObject
-{
-	protected:
-		hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;
-};
 
 // src: Havok 2013.2 hkcdPlanarGeometry.h, hkcdPlanarGeometry.inl
 class hkcdPlanarGeometry : public hkcdPlanarEntity
@@ -357,23 +355,12 @@ namespace ns_hkcdPlanarGeometry_weldPlanes {
 namespace hkcdPlanarGeometryPrimitives {
     template<int V0> class Collection;
 }
-struct _LIST_ENTRY;
-struct _RTL_CRITICAL_SECTION;
-struct _RTL_CRITICAL_SECTION_DEBUG;
-class hkCriticalSection;
-class hkcdPlanarEntity;
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometry;
 class hkcdPlanarGeometryPlanesCollection;
 class hkcdPlanarGeometryPolygonCollection;
 namespace hkcdPlanarGeometryPrimitives {
     struct hkcdPlanarGeometryPrimitives_Plane;
 }
-class hkcdPlanarEntity : public hkReferencedObject
-{
-public:
-    hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;   // 0x10
-};
 class hkcdPlanarGeometry : public hkcdPlanarEntity
 {
 public:
@@ -387,10 +374,6 @@ public:
     hkRefPtr<hkcdPlanarGeometryPlanesCollection> m_planes;   // 0x18
     hkRefPtr<hkcdPlanarGeometryPolygonCollection> m_polys;   // 0x20
     hkRefPtr<hkcdPlanarGeometry::VertexStorage> m_vertices;   // 0x28
-};
-class hkcdPlanarEntityDebugger : public hkReferencedObject
-{
-public:
 };
 class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject
 {
@@ -410,20 +393,6 @@ namespace hkcdPlanarGeometryPrimitives {
         hkVector4d m_dEqn;   // 0x20
     };
 }
-struct _RTL_CRITICAL_SECTION
-{
-    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;   // 0x0
-    long LockCount;   // 0x8
-    long RecursionCount;   // 0xc
-    void* OwningThread;   // 0x10
-    void* LockSemaphore;   // 0x18
-    unsigned __int64 SpinCount;   // 0x20
-};
-class hkCriticalSection
-{
-public:
-    _RTL_CRITICAL_SECTION m_section;   // 0x0
-};
 namespace hkcdPlanarGeometryPrimitives {
     template<> class Collection<28> : public hkReferencedObject
     {
@@ -437,23 +406,6 @@ namespace hkcdPlanarGeometryPrimitives {
 class hkcdPlanarGeometryPolygonCollection : public hkcdPlanarGeometryPrimitives::Collection<28>
 {
 public:
-};
-struct _LIST_ENTRY
-{
-    _LIST_ENTRY* Flink;   // 0x0
-    _LIST_ENTRY* Blink;   // 0x8
-};
-struct _RTL_CRITICAL_SECTION_DEBUG
-{
-    unsigned short Type;   // 0x0
-    unsigned short CreatorBackTraceIndex;   // 0x2
-    _RTL_CRITICAL_SECTION* CriticalSection;   // 0x8
-    _LIST_ENTRY ProcessLocksList;   // 0x10
-    unsigned long EntryCount;   // 0x20
-    unsigned long ContentionCount;   // 0x24
-    unsigned long Flags;   // 0x28
-    unsigned short CreatorBackTraceIndexHigh;   // 0x2c
-    unsigned short SpareWORD;   // 0x2e
 };
 
 // Local volatile-qualified refcount helpers (lever: the SDK declares the count volatile).

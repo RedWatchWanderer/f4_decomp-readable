@@ -1,11 +1,12 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "types/BGSDebris.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/DestructibleObjectStage.h"
 
 struct BSStringPoolEntry;  // src: PDB 1.10.155
 struct BGSExplosion;       // src: PDB 1.10.155
-struct BGSDebris;          // src: PDB 1.10.155
-struct BGSModelMaterialSwap; // src: PDB 1.10.155
-struct BGSDestructibleObjectForm; // src: PDB 1.10.155
 
 extern unsigned char MemoryManager_Instance_cbuffer[];  // MemoryManager cbuffer
 extern unsigned MemoryManager_Instance_uiinitFence;         // MemoryManager init fence
@@ -23,19 +24,6 @@ inline void* operator new[](size_t size)
 
 void BSFixedString_ctor(BSFixedString* self);  // BSFixedString::BSFixedString  // src: PDB 1.10.155
 
-// DestructibleObjectStage layout.  // src: PDB 1.10.155
-struct DestructibleObjectStage
-{
-    unsigned __int8 cModelDamageStage;
-    unsigned __int8 cHealthPercentage;
-    unsigned __int8 cFlags;
-    unsigned int iSelfDamagePerSecond;
-    BGSExplosion* pExplosion;
-    BGSDebris* pDebris;
-    unsigned int iDebrisCount;
-    BGSModelMaterialSwap* pReplacementModel;
-    BSFixedString cSequenceName;
-};
 
 // BGSDestructibleObjectForm::AllocateStages  // src: PDB 1.10.155
 DestructibleObjectStage** BGSDestructibleObjectForm_AllocateStages(BGSDestructibleObjectForm* this_ptr, unsigned __int8 acStagesCount)

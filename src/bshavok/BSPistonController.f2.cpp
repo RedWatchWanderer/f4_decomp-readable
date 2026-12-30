@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include "NiTransform.h"
 #include "BSFixedString.h"
+#include "types/NiUpdateData.h"
 
 // @f4 0x141dce550
 namespace ns_BSPistonController_ctor_NiAVObject {
@@ -309,7 +310,6 @@ class Parent {
 };
 }
 
-class NiUpdateData;
 class NiNode;
 class NiAVObject {
   public:

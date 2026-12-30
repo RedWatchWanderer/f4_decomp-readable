@@ -14,6 +14,7 @@
 #include <math.h>
 #include <intrin.h>
 #include "shared/NiColor.h"
+#include "types/NiBillboardNode.h"
 
 // @f4 0x140647ce0
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
@@ -135,9 +136,6 @@ class NiNode : public NiAVObject
 {
 };
 
-class NiBillboardNode : public NiNode
-{
-};
 
 class NiTexture : public NiObject
 {

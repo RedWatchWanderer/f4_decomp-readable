@@ -7,6 +7,9 @@
 #include "NiMatrix3.h"
 #include "NiTransform.h"
 #include "NiExtraData.h"
+#include "types/NiNode.h"
+#include "types/NiTimeController.h"
+#include "NiAVObject.h"
 
 namespace BSContainer
 {
@@ -17,20 +20,7 @@ namespace BSContainer
 	};
 }
 
-class NiNode;
-class NiTimeController;
 
-// Scene graph object: only the members this code reads.
-class NiAVObject : public NiRefObject
-{
-public:
-	const char* m_kName;                 // 0x10
-	NiTimeController* m_spControllers;   // 0x18
-	NiExtraData** m_ppkExtra;            // 0x20
-	NiAVObject* m_pkParent;              // 0x28
-	NiTransform m_kLocal;                // 0x30
-	NiTransform m_kWorld;                // 0x70
-};
 
 // Loads a matrix row into a vector register.
 inline DirectX::XMVECTOR LoadRow(const NiPoint4 arRow) { return _mm_load_ps(arRow.m_pt); }

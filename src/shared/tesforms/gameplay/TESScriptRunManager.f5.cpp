@@ -3,6 +3,9 @@
 #include "BSSpinLock.h"
 #include "ScriptLocals.h"
 #include "SCRIPT_PARAMETER.h"
+#include "types/TESFullName.h"
+#include "types/SCRIPT_HEADER.h"
+#include "types/TESObject.h"
 
 // @f4 0x140556a50
 namespace ns_ScriptRunner_EvaluateLine {
@@ -119,10 +122,6 @@ public:
     float value;
 };
 
-struct TESFullName {
-    void* vtable;
-    const char* fullName;
-};
 
 class TESObjectCELL : public TESForm {
 public:
@@ -140,15 +139,6 @@ public:
     TESObjectCELL* parentCell;
 };
 
-struct SCRIPT_HEADER {
-    uint32_t variableCount;
-    uint32_t refObjectCount;
-    uint32_t dataSize;
-    uint32_t lastID;
-    bool isQuestScript;
-    bool isMagicEffectScript;
-    bool isCompiled;
-};
 
 class Script : public TESForm {
 public:
@@ -202,7 +192,6 @@ struct CExpression {
     int m_iOperandTop;
 };
 
-class TESObject;
 struct ScriptRunner {
     TESObjectREFR* m_currentContainer;
     TESObject* m_currentObject;

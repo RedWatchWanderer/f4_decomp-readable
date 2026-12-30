@@ -23,6 +23,18 @@
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSPreviewTransform.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/ActorCause.h"
+#include "types/BGSAnimationSequencer.h"
+#include "types/BGSBehaviorRootData.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSLocation.h"
+#include "types/BGSOutfit.h"
+#include "types/BGSProcedureTravelExecState.h"
+#include "types/BSPathingAvoidNode.h"
 
 // @f4 0x1406d5e50
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -32,9 +44,6 @@ namespace ns_BGSProcedureFleeExecState_GetClosestAvoidedRef {
 // src: PC_PDB_2019 0x1406d5e50 (function name, parameter and the locals)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and layout names of the stand-in types; untouched ranges are gaps named by their offset)
 
-class BGSLoadFormBuffer;
-class BGSPreviewTransform;
-class BGSSaveFormBuffer;
 class BGSSoundTagComponent;
 class BGSInventoryList;
 class BSPathingRequest;
@@ -393,13 +402,6 @@ struct OBJ_REFR
     TESBoundObject* pObjectReference; // 0x20
 };
 
-class ActorCause;
-class BGSAnimationSequencer;
-class BGSBehaviorRootData;
-class BGSDialogueBranch;
-class BGSEquipSlot;
-class BGSLocation;
-class BGSOutfit;
 class BGSScene;
 class BSFaceGenNiNode;
 class BipedAnim;
@@ -652,7 +654,6 @@ public:
     }
 };
 
-class BGSProcedureTravelExecState;
 class IAIWorldLocation;
 struct IProcedureTreeExecState;
 
@@ -748,11 +749,6 @@ struct AvoidFunctor {
 
 extern bool BSTArrayBase_SetAllocSize(BSTArrayBase* self, const AvoidFunctor& arFunctor, unsigned auiAllocSize, unsigned auiNewAllocSize, unsigned auiElemSize);
 
-struct BSPathingAvoidNode {
-    NiPoint3 Point1, Point2;
-    float fRadius, fCost;
-    int eType;
-};
 
 struct BSPathingAvoidNodeArray {
     static void* operator new(size_t) {

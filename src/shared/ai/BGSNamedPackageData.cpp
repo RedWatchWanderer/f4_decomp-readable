@@ -806,7 +806,6 @@ void BGSPackageDataList_LoadGame(LoadedObjectOwner* owner, void* stream)
 }   // namespace ns_BGSPackageDataList_LoadGame
 
 // @f4 0x1406a7c20
-namespace ns_BGSPackageDataList_GetNextUID {
 // src: PC_PDB_2019 0x1406a7c20
 // Hands out the next package data id that no entry in the list uses yet (0xff when all are taken).
 
@@ -849,7 +848,6 @@ unsigned char BGSPackageDataList::GetNextUID()
         ucUID = 0xff;
     return ucUID;
 }
-}   // namespace ns_BGSPackageDataList_GetNextUID
 
 // @f4 0x1406a7d40
 namespace ns_BGSPackageDataNameMap_Remove {

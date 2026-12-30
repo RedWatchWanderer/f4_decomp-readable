@@ -3,13 +3,13 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "shared/hknpCollisionQueryContext.h"
+#include "types/hkRefCountedProperties.h"
 
 // hknpShapeKeyPath: masks of the bits already used, by path length
 extern "C" const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 
 class hknpBody;
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:

@@ -3,6 +3,8 @@
 #include "Setting.h"
 #include "MemoryManager.h"
 #include "TESForm.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSLoadFormData.h"
 
 class BGSSaveFormBuffer;
 
@@ -27,11 +29,6 @@ private:
     uint32_t iOldMemContext;
 };
 
-class ScrapHeap
-{
-public:
-    void* Allocate(unsigned __int64 auiSize, unsigned __int64 auiAlignment);
-};
 
 // Releases a block that came from the general heap.
 inline void BSFree(void* apMemory)
@@ -95,19 +92,6 @@ public:
     unsigned int iBufferPosition;
 };
 
-class BGSLoadFormData
-{
-public:
-    unsigned int iFormID;
-    unsigned int uiDataSize;
-    unsigned int uiUncompressedSize;
-    TESForm* pForm;
-    int iChangeFlags;
-    int iOldChangeFlags;
-    unsigned short usFlags;
-    unsigned char cFormInfo;
-    unsigned char cVersion;
-};
 
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
 {

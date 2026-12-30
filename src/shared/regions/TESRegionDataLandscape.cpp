@@ -242,7 +242,6 @@ TESRegionData* TESRegionDataLandscape::Blend(TESRegionData* source)
 }   // namespace ns_TESRegionDataLandscape_Blend
 
 // @f4 0x14028d300
-namespace ns_TESRegionDataLandscape_Validate {
 // Whether the landscape region data is loaded: it has a texture at +0x10 whose name QLength reports as set.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -276,7 +275,6 @@ bool TESRegionDataLandscape::Validate() const
         return true;
     return false;
 }
-}   // namespace ns_TESRegionDataLandscape_Validate
 
 // @f4 0x14028d340
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;

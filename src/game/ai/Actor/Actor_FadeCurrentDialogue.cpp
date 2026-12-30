@@ -1,13 +1,13 @@
 #include "f4_common.h"
+#include "BSSoundHandle.h"
+#include "types/DialogueItem.h"
+#include "types/DialogueResponse.h"
+#include "TESObjectREFR.h"
 typedef uint64_t vfunc_t(...);
 
 enum ACTOR_SOUND_HANDLE {};
 class AIProcess;
 class Actor;
-class BSSoundHandle;
-class DialogueItem;
-class DialogueResponse;
-class TESObjectREFR;
 namespace DialogueMenuUtils { void HideButtons(); }
 class AIProcess {
 public:
@@ -19,21 +19,6 @@ public:
 class Actor {
 public:
     virtual void FadeCurrentDialogue();
-};
-class BSSoundHandle {
-public:
-    bool IsPlaying() const;
-    bool IsPaused() const;
-    bool FadeOutAndRelease(unsigned short);
-};
-class DialogueItem {
-public:
-    void SetCurrentResponse(::DialogueResponse *);
-    bool QOnLastResponse() const;
-};
-class TESObjectREFR {
-public:
-    void SetSceneDialogueActionsComplete();
 };
 
 extern int iAIVoicefileFadeOut_uValue_str;

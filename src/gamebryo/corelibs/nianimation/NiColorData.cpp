@@ -194,7 +194,6 @@ bool NiColorData::NiColorData_IsEqual(NiColorData* other)
 }   // namespace ns_NiColorData_IsEqual
 
 // @f4 0x141c1e860
-namespace ns_NiColorData_ReplaceAnim {
 class NiColorData;
 class NiColorKey;
 namespace NiAnimationKey {
@@ -234,7 +233,6 @@ void NiColorData::ReplaceAnim(NiColorKey * pkKeys, unsigned int uiNumKeys, NiAni
     self[0x24] = w_NVar1.v;
     return;
 }
-}   // namespace ns_NiColorData_ReplaceAnim
 
 // @f4 0x141c1e930
 uint64_t NiAnimationKey_GuaranteeKeyAtStartAndEnd(uint32_t, uint32_t, uint64_t, uint64_t, float, float);

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkaMirroredSkeleton.h"
 
 // @f4 0x141fd2c40
 #pragma push_macro("g_vectorfConstants")
@@ -42,12 +43,6 @@ public:
     hkArray<Partition> m_partitions;          // 78
 };
 
-class hkaMirroredSkeleton {
-public:
-    hkInt16 getBonePair(hkInt16 bi) const;
-    void mirrorPairedBone(hkQsTransformf& qInOut, int bone, bool isAdditive) const;
-    void mirrorExtractedMotion(hkQsTransformf& qInOut) const;
-};
 
 class hkbGeneratorPartitionInfo {
 public:

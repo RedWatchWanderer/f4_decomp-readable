@@ -23,6 +23,11 @@
 #include "TESObjectREFR.h"
 #include "shared/BGSSaveLoadBuffer.h"
 #include "BSTSingletonImplicit.h"
+#include "types/InitActionI.h"
+#include "types/BaseExtraList.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x140044900
 namespace ns_InitActionI_SaveGame {
@@ -229,14 +234,6 @@ Node* List::ExtraInitActions_Find(uint32_t id)
 
 // @f4 0x140044b90
 namespace ns_ExtraInitActions_Append {
-// src: RTTI (InitActionI, the base of BGSConveyorBelt::ConveyorBelt and the other queued init actions)
-class InitActionI
-{
-public:
-    virtual ~InitActionI();
-
-    std::unique_ptr<InitActionI> next;  // 08 the following action in the queue
-};
 
 // Appends an action (and anything chained behind it) at the tail of a queue.
 void InitActionI_Append(std::unique_ptr<InitActionI>* queue, std::unique_ptr<InitActionI> action) throw();
@@ -355,17 +352,6 @@ enum EXTRA_DATA_TYPE
     kInitActions = 0x16
 };
 
-// src: PC_PDB_2019 (BaseExtraList)
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char aeType) const;
-    void RemoveExtra(BSExtraData* apExtra, bool abDelete);
-
-    BSExtraData* pHead;     // 00
-    BSExtraData** ppTail;   // 08
-    unsigned char* pFlags;  // 10
-};
 
 // src: PC_PDB_2019 (ExtraDataList)
 class ExtraDataList
@@ -448,7 +434,6 @@ void ExtraInitActions::RemoveAction(TESObjectREFR& arReference, InitActionI* apA
 
 // @f4 0x140044eb0
 namespace ns_ExtraInitActions_SaveGame {
-class BGSLoadFormBuffer;
 class ExtraInitActions;
 
 void BGSSaveGameBuffer_ExpandBuffer(void* apThis, unsigned int auiMinSize);
@@ -537,16 +522,9 @@ void ExtraInitActions::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // @f4 0x140044f50
 namespace ns_ExtraInitActions_LoadGame {
-class BGSSaveFormBuffer;
 class ExtraInitActions;
 
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiEndianSize);
-};
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 
 namespace BSCRC32
 {
@@ -1453,7 +1431,6 @@ namespace ns_BSTSingletonImplicit_QInstance_InitActionI {
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-class InitActionI;
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_InitActionI;

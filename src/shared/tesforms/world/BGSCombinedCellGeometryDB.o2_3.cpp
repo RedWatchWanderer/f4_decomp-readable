@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include "shared/QueuedFile.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x1403607b0
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_c1dcb444 {
@@ -211,7 +212,6 @@ public:
     OBJ_REFR data;   // +C0
 };
 
-struct BSTObjectArenaScrapAlloc;
 
 template <class K, class V, class E, class A, int N, int M>
 struct BSTBTreePolicy

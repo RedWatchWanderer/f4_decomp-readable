@@ -46,6 +46,7 @@
 #include "shared/BSStorage.h"
 #include "BSTArray_inst.h"
 #include "shared/ScatterEntry.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1426ab6d0
 namespace ns_std_vector_operator_assign_MediaLink {
@@ -10336,7 +10337,6 @@ namespace BSScript
     }
 }
 
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -11785,7 +11785,6 @@ void PointerKeyMap::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_B
 
 // @f4 0x1426e84a0
 namespace ns_BSScrapArray_ctor_BSTSmartPointer_BSScript_BoundScript_BSScriptObjectBindPolicy {
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     const ScrapHeap* vtable;
@@ -13368,7 +13367,6 @@ public:
 };
 
 typedef BSTSmartPointer<BSScript::PropertyGroupInfo, BSTSmartPointerIntrusiveRefCount> BSScript_PropertyGroupInfoPtr;
-class ScrapHeap;
 
 // BSTArray<BSTSmartPointer<BSScript::PropertyGroupInfo, BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>
 struct BSScript_PropertyGroupInfoPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {

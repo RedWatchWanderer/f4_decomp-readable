@@ -6,6 +6,10 @@
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "BSTArray.h"
 #include "NiAVObject.h"
+#include "types/ActiveEffect.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/BGSBlockBashData.h"
+#include "types/BGSKeywordForm.h"
 
 // src: PC_PDB_2019 0x1409ea9d0 (function name and parameter)
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, member, method and parameter names and the layouts of
@@ -25,10 +29,6 @@ namespace BSContainer
 class Actor;
 class EnchantmentItem;
 class MagicItem;
-class ActiveEffect;
-class BGSMaterialSwap;
-class BGSBlockBashData;
-class BGSKeywordForm;
 template <class TFirst, class TSecond> struct BSTTuple;
 namespace BGSTypedFormValuePair
 {

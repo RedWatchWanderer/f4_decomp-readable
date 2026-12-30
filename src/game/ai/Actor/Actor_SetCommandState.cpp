@@ -2,15 +2,15 @@
 #include "fields/Actor.h"
 #include "BSFixedString.h"
 #include "TESObjectREFR.h"
+#include "Actor.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/UI.h"
 typedef uint64_t vfunc_t(...);
 
 class AIProcess;
-class Actor;
-class BGSDialogueBranch;
 enum DIALOGUE_SUBTYPE {};
 enum DIALOGUE_TYPE {};
 class PlayerCharacter;
-class UI;
 bool HasOptionalByteAt10Offset576(unsigned char const *const *);
 namespace InterfaceStrings { ::BSFixedString const & QTerminalMenu(); }
 void Actor_SetCommandState(uint8_t *self,bool a1,bool a2);
@@ -23,20 +23,12 @@ public:
     void SetScriptHeadTrackTarget(::Actor *, ::TESObjectREFR *);
     void ClearScriptHeadTrackTarget(::Actor *);
 };
-class Actor {
-public:
-    void StopMoving(float);
-};
 class PlayerCharacter {
 public:
     void ClearCommandType();
     ::Actor * GetActorDoingPlayerCommand();
     void SetActorDoingPlayerCommand(::Actor *);
     void SayCommand();
-};
-class UI {
-public:
-    bool GetMenuOpen(::BSFixedString const &);
 };
 
 extern float fFavorRequestWaitTimer_uValue_str;

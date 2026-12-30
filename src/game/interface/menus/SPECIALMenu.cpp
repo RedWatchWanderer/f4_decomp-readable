@@ -15,6 +15,8 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "types/ControlMap.h"
+#include "types/TESFullName.h"
 
 // @f4 0x140bb85b0
 namespace ns_SPECIALMenu_lambda_3917b636_operator_call {
@@ -426,12 +428,6 @@ public:
 // The SPECIAL points a new character gets.  src: PC_PDB_2019 (bound name)
 extern SettingT<GameSettingCollection> uSPECIALPoints;
 
-// The input context map.  src: PC_PDB_2019 (class name)
-class ControlMap {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void SetTextEntryMode(bool enabled);
-};
 // The control map.  src: PC_PDB_2019 (ControlMap* pinstanceS)
 extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
@@ -488,20 +484,6 @@ public:
     virtual void SetBaseActorValue(const ActorValueInfo& info, float value);
 };
 
-// A form's name.  src: PC_PDB_2019 (class name); virtual order src: modding community (CommonLibF4 BaseFormComponent
-// and TESFullName)
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    virtual unsigned int GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void CopyComponent(TESFullName* component);
-    virtual void CopyComponentFrom(TESFullName* component, void* form);
-    virtual unsigned int GetFullNameLength() const;
-    virtual const char* GetFullName() const;
-};
 
 // A character form.  src: PC_PDB_2019 (class name); layout src: reasoned (the name component at +120)
 class TESNPC {

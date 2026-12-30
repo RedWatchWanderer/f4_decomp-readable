@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hknpSolverInfo.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpDeactivationStepInfo.h"
 
 // @f4 0x1417a2080
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -87,8 +88,6 @@ class hkBlockStreamCommandWriter { public: void* m_prefix0; void* m_prefix8; hkB
 struct __declspec(align(16)) OpaqueCommandBlockStream { unsigned char m_opaqueStreamStorage[256]; };
 // hkPadSpu stores the corresponding pointer directly on PC.
 class hknpWorld;
-class hknpMaterial;
-class hknpDeactivationStepInfo;
 class hknpSimulationThreadContext {
 public:
     hknpWorld* m_world; const void* m_qualities; unsigned int m_numQualities;

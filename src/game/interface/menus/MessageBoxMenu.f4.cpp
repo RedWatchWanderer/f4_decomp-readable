@@ -22,6 +22,11 @@
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
 #include "shared/DynamicMemoryManagementPol.h"
+#include "types/ScrapHeap.h"
+#include "types/UI.h"
+#include "types/UIMessage.h"
+#include "types/HUDModeType.h"
+#include "types/HUDModeInitParams.h"
 
 // @f4 0x1412ad0b0
 namespace ns_MessageMenuManager_dtor {
@@ -96,7 +101,6 @@ struct Unknown_ContextScope {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
 
 // The engine heap and its initialisation state.
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -436,7 +440,6 @@ int MessageDataCompare(const MessageBoxData *, const MessageBoxData *);
 // The button copy takes the destination array first and the scrap array by address.
 extern void BSTArray_ctor_MessageBoxMenu(BSTArray<BSString, BSTArrayHeapAllocator> *, const ButtonNames *);
 extern __declspec(thread) unsigned etMemContextS;
-class UI;
 extern UI *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 struct MenuState {
     char state[0xc5];
@@ -691,9 +694,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-class UIMessage;
 class IMenu;
-class HUDModeType;
 
 // Loads the menus' movies.  src: PC_PDB_2019 (class name)
 class BSScaleformManager {
@@ -1093,7 +1094,6 @@ public:
 };
 
 // The HUD modes a HUD part shows in.  src: PC_PDB_2019 (struct name)
-struct HUDModeInitParams;
 
 // One part of the HUD.  src: PC_PDB_2019 (class name); size src: reasoned (the first member of each part at +0xF8)
 class HUDComponentBase : public BSGFxShaderFXTarget {
@@ -1178,7 +1178,6 @@ public:
     T* item;
 };
 
-class ScrapHeap;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
 class Unknown_ScrapAllocator {

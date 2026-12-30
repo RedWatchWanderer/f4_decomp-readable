@@ -8,13 +8,14 @@
 #include "BSSpinLock.h"
 #include "NiAVObject.h"
 #include "fields/BSPistonController.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141dce330
 namespace ns_BSPistonController_CreateClone {
 // src: PC_PDB_2019 0x141dce330
 
 class NiObject;
-class NiCloningProcess;
 class BSPistonController;
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -267,7 +268,6 @@ void* BSPistonController_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141dced10
 namespace ns_BSPistonController_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSPistonController_ms_RTTI;
 
 class BSPistonController {

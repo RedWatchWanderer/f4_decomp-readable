@@ -5,6 +5,8 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include "shared/NiAnimationKey.h"
+#include "types/NiPosKey.h"
+#include "types/NiBezPosKey.h"
 
 // @f4 0x141c4b570
 namespace ns_NiBezPosKey_RegisterLoader {
@@ -282,22 +284,9 @@ void NiBezPosKey::Interpolate(float fraction, const NiAnimationKey* startKey, co
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x141c4c1c0
-namespace ns_NiBezPosKey_InterpolateD1 {
 
 
-class NiPosKey : public NiAnimationKey {
-public:
-    NiPoint3 m_Pos;
-};
 
-class NiBezPosKey : public NiPosKey {
-public:
-    static void InterpolateD1(float fTime, const NiAnimationKey* pKey0, const NiAnimationKey*, void* pResult);
-    NiPoint3 m_InTan;
-    NiPoint3 m_OutTan;
-    NiPoint3 m_A;
-    NiPoint3 m_B;
-};
 
 // src: PC_PDB_2019 0x141c4c1c0
 void NiBezPosKey::InterpolateD1(float fTime, const NiAnimationKey* pKey0, const NiAnimationKey*, void* pResult)
@@ -305,7 +294,6 @@ void NiBezPosKey::InterpolateD1(float fTime, const NiAnimationKey* pKey0, const 
     NiBezPosKey* pBez0 = (NiBezPosKey*)pKey0;
     *(NiPoint3*)pResult = (pBez0->m_A * 2.0f + pBez0->m_B * (3.0f * fTime)) * fTime + pBez0->m_OutTan;
 }
-}   // namespace ns_NiBezPosKey_InterpolateD1
 
 // @f4 0x141c4c260
 namespace ns_NiBezPosKey_InterpolateD2 {
@@ -320,10 +308,6 @@ public:
 };
 
 
-class NiPosKey : public NiAnimationKey {
-public:
-    NiPoint3 m_Pos;
-};
 
 class NiBezPosKey : public NiPosKey {
 public:

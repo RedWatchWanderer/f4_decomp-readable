@@ -644,7 +644,6 @@ bool TESRegionPointList::SelfIntersects(bool abClosePolygon) const
 }   // namespace ns_TESRegionPointList_SelfIntersects
 
 // @f4 0x140298800
-namespace ns_TESRegionPointList_SegmentIntersects {
 
 class TESRegionPoint {
 public:
@@ -684,7 +683,6 @@ bool TESRegionPointList::SegmentIntersects(const TESRegionPoint* start, const TE
     } while (node != this);
     return false;
 }
-}   // namespace ns_TESRegionPointList_SegmentIntersects
 
 // @f4 0x1402989e0
 namespace ns_TESRegionPointList_lambda_0e671296_operator_call {

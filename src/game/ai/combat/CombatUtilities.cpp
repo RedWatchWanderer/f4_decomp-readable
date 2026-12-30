@@ -61,6 +61,29 @@
 #include "shared/NavMeshInfo.h"
 #include "shared/Form.h"
 #include "fields/Actor.h"
+#include "types/BSPathingCell.h"
+#include "types/BSNavmesh.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSEquipSlot.h"
+#include "types/ScrapHeap.h"
+#include "types/FORM.h"
+#include "types/BGSBehaviorRootData.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSLocation.h"
+#include "NiTransform.h"
+#include "types/NiNode.h"
+#include "types/DialogueResponse.h"
+#include "types/ActorCause.h"
+#include "types/ExtraDataList.h"
+#include "types/MagicCaster.h"
+#include "types/TESModel.h"
+#include "types/BipedAnim.h"
+#include "shared/TESObjectWEAP.h"
+#include "types/TESContainer.h"
+#include "types/TESObjectCELL.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BGSWorldLocation.h"
 
 // @f4 0x1410ae0e0
 namespace ns_CombatUtilities_lambda_3917b636_operator_call {
@@ -3046,7 +3069,6 @@ bool CombatUtilities_CheckPathingLineOfSight(void* object, void* key, void* targ
 
 // @f4 0x1410b4950
 namespace ns_CombatUtilities_CheckStraightPath {
-class TESObjectREFR;
 class CombatUtilities {
 public:
     static bool CheckStraightPath(TESObjectREFR* apRef, const NiPoint3& arStartLocation, NiPoint3& arEndLocation, float afSpeed, float afMinDistance);
@@ -4222,28 +4244,11 @@ bool CombatUtilities_IsTargetIncapacitated(Obj134* self)
 
 // @f4 0x1410b7500
 namespace ns_CombatUtilities_CalculateRelativeVelocity {
-struct FORM;
 struct BSTDefaultScatterTable;
 struct BSTSmartPointerIntrusiveRefCount;
-struct BGSBehaviorRootData;
 class TESFile;
-class BGSSaveFormBuffer;
-class BGSLoadFormBuffer;
-class BGSLocation;
 class NiPoint3A;
-class NiTransform;
-class NiNode;
-class DialogueResponse;
-class ActorCause;
-class BGSEquipSlot;
 class TESBoundObject;
-class ExtraDataList;
-class MagicCaster;
-class TESModel;
-class BipedAnim;
-class TESObjectWEAP;
-class TESContainer;
-class TESObjectCELL;
 template <class Key, class Value, class Table> class BSTHashMap;
 template <class T, class RefManager> class BSTSmartPointer;
 template <class T> class BSScrapArray;
@@ -4354,10 +4359,8 @@ public:
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
-class TESObjectCELL;
 struct OBJ_REFR
 {
     NiPoint3A Angle;                    // +00 guess
@@ -5144,29 +5147,10 @@ float CombatUtilities_CalculateItemAttackRange(void* apAttacker, void* apTarget)
 }
 
 // @f4 0x1410b8420
-namespace ns_CombatUtilities_IsInAttackRange {
 class TESWorldSpace;
 
-class BGSWorldLocation
-{
-public:
-    float GetDistanceSquared(const BGSWorldLocation& akOther) const;
 
-    float fX;
-    float fY;
-    float fZ;
-    TESWorldSpace* pWorldSpace;
-};
 
-class TESObjectREFR : public TESForm
-{
-public:
-    BGSWorldLocation GetWorldLocation() const;
-};
-
-class Actor : public TESObjectREFR
-{
-};
 
 struct AttackRangeLambda1
 {
@@ -5227,7 +5211,6 @@ bool CombatUtilities::IsInAttackRange(Actor* apAttacker, TESObjectREFR* apTarget
     }
     return bResult;
 }
-}   // namespace ns_CombatUtilities_IsInAttackRange
 
 // @f4 0x1410b84e0
 namespace ns_CombatUtilities_CalculateDesiredAttackRange {
@@ -5859,7 +5842,6 @@ float CombatUtilities_lambda_ba5e8452_operator_call(ValueHolder** a_holder, void
 
 // @f4 0x1410ba260
 namespace ns_CombatUtilities_lambda_855d791c_operator_call {
-class TBO_InstanceData;
 
 class TESForm
 {
@@ -6787,7 +6769,6 @@ struct BSTTuple
     U second;
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -7720,7 +7701,6 @@ struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
         : BSFastNavmeshEdgeHandle(apNavmesh, ausTriangle, aiEdge), Location(arLoc) {}
 };
 
-class BSPathingCell;
 
 class BSPathingLocation {
 public:
@@ -8006,7 +7986,6 @@ struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
         : BSFastNavmeshEdgeHandle(apNavmesh, ausTriangle, aiEdge), Location(arLoc) {}
 };
 
-class BSPathingCell;
 
 class BSPathingLocation {
 public:
@@ -8162,7 +8141,6 @@ class BSTArray : public Allocator, public BSTArrayBase
 {
 };
 
-class BSNavmesh;
 struct BSFastNavmeshTriHandle
 {
     BSNavmesh* m_pData;                          // +0x00
@@ -8327,7 +8305,6 @@ unsigned int Find_lambda_a324ea0d(const BSTArray<BSFastNavmeshEdgeHandle, BSScra
 // @f4 0x1410bcef0
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_287b762c {
 
-class TBO_InstanceData;
 class BGSObjectInstance {
 public:
     TESForm* object;           // +0x00
@@ -8769,7 +8746,6 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_9985ecde(PointerL
 // @f4 0x1410bd2e0
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a25b16e5 {
 
-class TBO_InstanceData;
 class BGSObjectInstance {
 public:
     TESForm* object;           // +0x00
@@ -9105,7 +9081,6 @@ public:
 
 extern float real_7f7fffff;
 
-class BGSEquipSlot;
 struct EquippedItem
 {
     BGSObjectInstance kItem;
@@ -9617,7 +9592,6 @@ BSTTupleBSFastNavmeshEdgeHandleFloatScrapBSTArray* BSTTupleBSFastNavmeshEdgeHand
 
 // @f4 0x1410be100
 namespace ns_BSTArray_ctor_LineSegment {
-class ScrapHeap;
 
 // src: RTTI (class key)
 class BSScrapArrayAllocator
@@ -10039,7 +10013,6 @@ public:
     TBO_InstanceData* pInstanceData;
 };
 
-class BGSEquipSlot;
 class EquippedItemData;
 class EquippedItem
 {

@@ -22,11 +22,12 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/NameString.h"
 #include "MemoryManager.h"
+#include "types/NiDefaultAVObjectPalette.h"
+#include "types/NiAVObjectPalette.h"
 
 // @f4 0x141bbf9d0
 namespace ns_RecurseAndAddObjectsToPalette {
 class NiAVObject;
-class NiDefaultAVObjectPalette;
 
 class NiObjectNET
 {
@@ -45,19 +46,7 @@ public:
     uint8_t pad134[0x154];
 };
 
-class NiAVObjectPalette
-{
-public:
-    virtual ~NiAVObjectPalette();
-};
 
-class NiDefaultAVObjectPalette : public NiAVObjectPalette
-{
-public:
-    uint8_t pad08[8];
-    uint8_t m_kHash[0x30];
-    NiAVObject* m_pkScene;
-};
 
 extern "C" const char* BSFixedString_QString(void* name);
 void RecurseAndAddObjectsToPalette_NiAVObject_NiDefaultAVObjectPalette(NiAVObject* apObj3D, NiDefaultAVObjectPalette* apPalette);
@@ -1445,7 +1434,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BSFixedString_char(void*, void* blo
 
 // @f4 0x141bc1d30
 namespace ns_NiDefaultAVObjectPalette_GetAVObject {
-class NiAVObject;
 namespace BSStringPool { struct Entry; }
 namespace BSCRC32 { void GenerateCRC(uint32_t&, uint64_t, uint32_t); }
 
@@ -1486,7 +1474,6 @@ struct PaletteMap
     }
 };
 
-class NiAVObjectPalette : public NiRefObject {};
 class NiDefaultAVObjectPalette : public NiAVObjectPalette
 {
 public:

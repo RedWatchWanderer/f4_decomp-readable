@@ -1511,7 +1511,6 @@ AutoRegisterFactory<BSTDerivedCreator<RecoilStopHandler, IHandlerFunctor<Actor, 
 
 // @f4 0x140f775e0
 namespace ns_AutoRegisterFactory_ctor_ReevaluateGraphStateHandler {
-struct BSFixedString;   // src: PDB 1.10.155
 
 // BSTCreateFactoryManager<BSFixedString,IHandlerFunctor<Actor,BSFixedString>,256> // src: PDB 1.10.155
 struct FactoryManager

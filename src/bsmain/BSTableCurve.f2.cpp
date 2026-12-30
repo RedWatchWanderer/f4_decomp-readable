@@ -1,18 +1,9 @@
 // Functions of bsmain/BSTableCurve in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiRefObject.h"
+#include "types/BSTableCurve.h"
 
 // @f4 0x141d09570
-namespace ns_BSTableCurve_GetSample {
-// src: PC_PDB_2019 (BSTableCurve: a table of samples over [0, 1])
-class BSTableCurve : public NiRefObject
-{
-public:
-    float GetSample(float afWeight) const;
-
-    float* pfTableA;             // 0x10
-    unsigned int uiTableSize;    // 0x18
-};
 
 // Rounds down to a whole number.
 inline float Floor(float afValue)
@@ -37,4 +28,3 @@ float BSTableCurve::GetSample(float afWeight) const
     const float fLow = pfTableA[uiIndex];
     return (pfTableA[uiIndex + 1] - fLow) * fFraction + fLow;
 }
-}   // namespace ns_BSTableCurve_GetSample

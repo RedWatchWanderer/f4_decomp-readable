@@ -17,6 +17,33 @@
 #include "NiAVObject.h"
 #include "shared/NiColorA.h"
 #include "NiPoint3.h"
+#include "types/NiNode.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/NiGeometry.h"
+#include "types/BSLines.h"
+#include "types/NiControllerManager.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiParticleInfo.h"
+#include "types/NiSwitchNode.h"
+#include "types/BSGeometry.h"
+#include "types/NiTriStrips.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiParticles.h"
+#include "types/NiParticleSystem.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/NiStream.h"
+#include "types/NiTimeController.h"
+#include "types/NiProperty.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c6b950
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -25,17 +52,9 @@ namespace ns_NiPSysBoundUpdateModifier_Update {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 
-class NiNode;
 class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
 class BSGeometry;
 class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
 class NiTriBasedGeom;
 class NiTriShape;
 class NiParticles;
@@ -44,21 +63,14 @@ class NiParticlesData;
 class NiPSysData;
 class NiPSysModifier;
 class NiLight;
-class BSLines;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
-class NiControllerManager;
-class NiCloningProcess;
 class NiStream;
-class NiObjectGroup;
 class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
 class NiProperty;
-class NiParticleInfo;
 namespace BSSkin
 {
 class Instance;
@@ -437,40 +449,14 @@ void NiPSysBoundUpdateModifier::UpdateMeshBounds(float,
 
 // @f4 0x141c6c0e0
 namespace ns_NiPSysBoundUpdateModifier_UpdateStripBounds {
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
 class NiParticlesData;
 class NiPSysData;
 class NiPSysModifier;
 class NiLight;
-class BSLines;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiControllerManager;
-class NiCloningProcess;
-class NiStream;
-class NiObjectGroup;
-class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
-class NiProperty;
-class NiParticleInfo;
 namespace BSSkin
 {
 class Instance;
@@ -480,12 +466,6 @@ namespace BSStringPool
 struct Entry;
 }
 
-// src: PC_PDB_2019 NiRTTI
-struct NiRTTI
-{
-    const char *m_pcName;
-    const NiRTTI *m_pkBaseRTTI;
-};
 
 // src: PC_PDB_2019 NiObject
 // src: PC_PDB_2019 NiPoint3

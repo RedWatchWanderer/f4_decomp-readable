@@ -30,6 +30,13 @@
 #include "shared/ImageSpaceEffectParam.h"
 #include "shared/RenderTargetManager.h"
 #include "NiAVObject.h"
+#include "types/NiCamera.h"
+#include "types/NiAccumulator.h"
+#include "types/BSGeometry.h"
+#include "types/BSDistantObjectInstanceRenderer.h"
+#include "types/NiProperty.h"
+#include "types/BSShaderMaterial.h"
+#include "types/BSShaderProperty.h"
 
 // @f4 0x140ae57c0
 namespace ns_Interface3D_Renderer_InitSDM {
@@ -594,7 +601,6 @@ static inline NiMatrix3 ComposePitchAndHeading(const NiMatrix3 &pitch, const NiM
 extern const NiMatrix3 NiMatrix3_IDENTITY;
 
 
-class NiCamera;
 class NiUpdateData {
 public:
   float time;
@@ -1755,9 +1761,7 @@ void Renderer::DrawPostFX() {
 // @f4 0x140ae9020
 namespace ns_Interface3D_Renderer_DrawModel {
 class NiVisibleArray;
-class NiAccumulator;
 class NiDirectionalLight;
-class BSGeometry;
 
 class NiColor {
 public:
@@ -1943,11 +1947,6 @@ struct RenderTargetManager {
     float fWidthRatio;
 };
 
-class BSDistantObjectInstanceRenderer {
-public:
-    char pad00[0x70];
-    bool bEnabled;
-};
 
 struct GraphicsState;
 struct GraphicsRenderer;
@@ -2215,40 +2214,8 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-class NiProperty;
 
-// A material; its unique code is 0 until it has been registered.  src: PC_PDB_2019 BSShaderMaterial
-class BSShaderMaterial {
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint32_t uiUniqueCode;
-};
 
-// The shader of a geometry.  src: PC_PDB_2019 BSShaderProperty
-class BSShaderProperty {
-public:
-    void SetMaterial(BSShaderMaterial* apMaterial, bool abModifyFlags);
-    void SetFlag(uint32_t auiFlag, bool abValue);
-    void ClearRenderPasses();
-
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t m_kName_pData;
-    uint64_t m_spControllers_m_pObject;
-    uint64_t pExtra;
-    uint64_t unk28;
-    uint64_t ulFlags;
-    uint64_t kRenderPassList_pPassList;
-    uint64_t kDebugRenderPassList_pPassList;
-    uint64_t pFadeNode;
-    uint64_t pEffectData;
-    BSShaderMaterial* pMaterial;
-};
 
 // A renderable leaf of the scene graph.  src: PC_PDB_2019 BSGeometry
 class BSGeometry {

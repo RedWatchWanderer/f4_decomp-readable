@@ -5,6 +5,10 @@
 #include <type_traits>
 #include "TESForm.h"
 #include "shared/XPChangeData.h"
+#include "types/TESFullName.h"
+#include "types/BGSStoryManagerTreeForm.h"
+#include "types/BGSQuestObjective.h"
+#include "types/MapMarkerData.h"
 
 // @f4 0x140a645d0
 namespace ns_HUDNotificationEvent_ctor_TESQuest_XPChangeData {
@@ -102,25 +106,8 @@ public:
 };
 
 
-// src: PC_PDB_2019 (class key)
-class TESFullName : public BaseFormComponent
-{
-public:
-    // src: PC_PDB_2019 0x140052990
-    virtual uint32_t GetFullNameLength() const;
-    // src: PC_PDB_2019 0x140052980
-    virtual const char* GetFullName() const;
-
-    BSFixedString fullName;  // 08
-};
 
 
-// src: PC_PDB_2019 (class key)
-class BGSStoryManagerTreeForm : public TESForm
-{
-public:
-    uint64_t unk20;
-};
 
 // src: PC_PDB_2019 (class key)
 class TESQuest : public BGSStoryManagerTreeForm, public TESFullName
@@ -132,8 +119,6 @@ public:
     uint32_t uiCurrentInstanceID;  // src: reasoned name
 };
 
-class BGSQuestObjective;
-class MapMarkerData;
 
 // src: PC_PDB_2019 (class name)
 class BGSQuestInstanceText

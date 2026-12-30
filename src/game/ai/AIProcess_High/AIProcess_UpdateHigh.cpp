@@ -13,8 +13,10 @@
 #include "shared/TESPackageData.h"
 #include "shared/HandleManager.h"
 #include "shared/BSPointerHandleManagerInterface.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSAIOperationsMeter.h"
+#include "types/BGSKeyword.h"
 
-class BGSEquipSlot;
 class BGSScene;
 class BGSSoundOutput;
 class Calendar;
@@ -25,7 +27,6 @@ class PackageTarget;
 class TES;
 class TESTopic;
 class TESWorldSpace;
-class BGSAIOperationsMeter;
 
 // Stand-ins for types the kit does not carry: PDB names and offsets, only the fields the listing touches.
 class TESBoundObject : public TESForm {};
@@ -35,7 +36,6 @@ public:
     bool QHasCustomOutputModel() const;                  // TESTopicInfo::QHasCustomOutputModel
     BGSSoundOutput* GetSoundOutputModel() const;       // TESTopicInfo::GetSoundOutputModel
 };
-class BGSKeyword : public TESForm {};
 class TESFurniture : public TESBoundObject {
 public:
     char pad020[0x15c];

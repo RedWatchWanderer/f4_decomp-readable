@@ -44,7 +44,6 @@ int hkxIndexBuffer::getNumTriangles() const
 }   // namespace ns_hkxIndexBuffer_getNumTriangles
 
 // @f4 0x141ab9a90
-namespace ns_hkxIndexBuffer_getTriangleIndices {
 // src: PC_PDB_2019 0x141ab9a90
 // bool hkxIndexBuffer::getTriangleIndices(unsigned int, unsigned int&, unsigned int&, unsigned int&)
 // (Havok/Common/SceneData/Mesh/hkxIndexBuffer.cpp): the three vertex indices of a triangle of a list or strip buffer,
@@ -134,4 +133,3 @@ bool hkxIndexBuffer::getTriangleIndices(unsigned int triIndex, unsigned int& ind
     indexCOut = (unsigned int)-1;
     return false;
 }
-}   // namespace ns_hkxIndexBuffer_getTriangleIndices

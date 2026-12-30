@@ -16,6 +16,12 @@
 #include <new>
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEventProperty.h"
+#include "shared/DispatchField.h"
+#include "shared/DispatchSource.h"
+#include "types/hkRefCountedProperties.h"
+#include "shared/HeapAlloc.h"
+#include "shared/hkArr.h"
+#include "shared/HashSlot.h"
 
 // @f4 0x14165d190
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
@@ -1244,17 +1250,7 @@ void hknpClosestPointFuncs_compoundVsShape_hknpExternMeshShape(hknpCollisionQuer
 
 // @f4 0x14165fd40
 namespace ns_hknpClosestPointFuncs_compoundVsCompound_hknpExternMeshShape {
-struct DispatchField
-{
-    uint8_t unknown000[0x12];
-    uint8_t unknown012;
-};
 
-struct DispatchSource
-{
-    uint8_t unknown000[0x20];
-    DispatchField* unknown020;
-};
 
 void hknpClosestPointFuncs_getClosestPointsFlipped_hknpExternMeshShape(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_hknpExternMeshShape(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
@@ -4434,7 +4430,6 @@ struct hkRelArray
 
 class hknpBody;
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -10406,7 +10401,6 @@ extern "C" const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 
 class hknpBody;
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -17186,13 +17180,6 @@ hkcdDynamicTree::DynamicStorage<0, hkcdDynamicTree::AnisotropicMetric, hkcdDynam
 namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x14168d7b0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -18121,13 +18108,6 @@ namespace ns_hkcdDynamicTree_Tree_SAHTask_scalar_deleting_dtor_DynamicStorage32 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct HeapAlloc {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Free(void* p, uint32_t size);
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc[];
 
@@ -18142,11 +18122,6 @@ struct TlsBlock {
     TlsAlloc* alloc58;
 };
 
-struct hkArr {
-    void* data;
-    uint32_t size;
-    uint32_t capAndFlags;
-};
 
 hkArr* target(hkArr* self, uint32_t flags) {
     uint32_t cap = self->capAndFlags;
@@ -18820,10 +18795,6 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x14168e8e0
 namespace ns_hkArrayBase_hkcdDynamicTree_CodecRawUint_reserveExactly {
-struct HashSlot
-{
-    uint32_t value;
-};
 
 struct HashTable
 {
@@ -21236,7 +21207,6 @@ struct hkRelArray
 
 class hknpBody;
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:

@@ -14,6 +14,7 @@
 #include "shared/ScatterTableCounts.h"
 #include "shared/ScrapBuffer.h"
 #include "shared/ScatterEntry.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1404a6c00
 namespace ns_BGSCollisionLayer_ctor {
@@ -1326,7 +1327,6 @@ void* BGSCollisionLayer::ScalarDeletingDestructor(uint32_t flags)
 // @f4 0x1404a7e00
 namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

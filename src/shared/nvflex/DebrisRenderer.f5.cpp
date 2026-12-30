@@ -10,6 +10,8 @@
 #include <new>
 #include "NiPointer.h"
 #include "shared/NiTObjectArray.h"
+#include "types/NiCamera.h"
+#include "shared/NiQuaternion.h"
 
 // @f4 0x140266340
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -36,7 +38,6 @@ public:
     NiObject* Clone(NiCloningProcess& arCloning);
 };
 
-class NiCamera;
 class NiUpdateData
 {
 public:
@@ -82,15 +83,6 @@ public:
     NiTObjectArray<NiAVObject*> m_kChildren;
 };
 
-class NiQuaternion
-{
-public:
-    void ToRotation(NiMatrix3& arRot) const;
-    float m_fW;
-    float m_fX;
-    float m_fY;
-    float m_fZ;
-};
 
 namespace BSResource
 {

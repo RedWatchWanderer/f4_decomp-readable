@@ -4,6 +4,8 @@
 #include "havok_base.h"
 #include "hkAabb16.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpBodyIdPair.h"
+#include "types/hknpCollisionQueryDispatcherBase.h"
 
 // @f4 0x14179f0b0
 namespace ns_hkArray_BuildWorkStruct_hkContainerTempAllocator_reserve {
@@ -296,7 +298,6 @@ struct hknpCollisionQueryType {
     enum Enum { GET_CLOSEST_POINTS = 4 };
 };
 class hknpWorld;
-struct hknpBodyIdPair;
 class hknpCollisionFilter : public hkReferencedObject {
 public:
     struct FilterInput;
@@ -558,7 +559,6 @@ struct hknpShapeTagCodec {
                                                 const hknpShape &, hknpQueryFilterData &);
     } *vtable;
 };
-class hknpCollisionQueryDispatcherBase;
 struct hknpCollisionQueryContext {
     hknpCollisionQueryDispatcherBase* m_dispatcher;
     const hknpShapeTagCodec *m_shapeTagCodec;

@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "shared/NiColor.h"
+#include "types/BSLight.h"
 
 // @f4 0x140ae9fb0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -65,7 +66,6 @@ public:
     NiColor m_kAmb, m_kDiff;
     NiColor m_kSpec;
 };
-class BSLight;
 class ShadowSceneNode : public NiAVObject {
 public:
     // AttachChild follows 58 virtual entries, including the two from NiRefObject.

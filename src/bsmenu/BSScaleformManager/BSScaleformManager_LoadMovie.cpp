@@ -4,6 +4,7 @@
 #include "Setting.h"
 #include "Scaleform_GFx_Value.h"
 #include "shared/FixedLengthMemoryManagementPol.h"
+#include "types/SFRendererInitializedEvent.h"
 
 extern bool bFileUncacheOnMenuOpen_uValue_str;
 
@@ -227,7 +228,6 @@ public:
     void OnSetSafeRect();
 };
 
-struct SFRendererInitializedEvent;
 
 class BSScaleformManager : public BSTEventSink<SFRendererInitializedEvent>,
                            public BSTSingletonSDM<BSScaleformManager, BSTSingletonSDMOpStaticBuffer>

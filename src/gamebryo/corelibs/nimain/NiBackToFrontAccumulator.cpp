@@ -4,6 +4,8 @@
 #include "MemoryManager.h"
 #include "NiObject.h"
 #include "shared/SavedContext.h"
+#include "types/NiCamera.h"
+#include "types/BSGeometry.h"
 
 // @f4 0x141bda710
 namespace ns_NiBackToFrontAccumulator_CreateClone {
@@ -136,7 +138,6 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-class NiCamera;
 class NiAccumulator : public NiObject
 {
 public:
@@ -144,7 +145,6 @@ public:
     NiCamera* m_pkCamera;   // 0x10
 };
 
-class BSGeometry;
 
 struct NiTPointerList_NiBackToFrontAccumulator_CreateObject
 {

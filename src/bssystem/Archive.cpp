@@ -23,6 +23,10 @@
 #include "shared/SourceStruct.h"
 #include "shared/NiBinaryStream.h"
 #include "shared/BSStringT.h"
+#include "types/FileFinder.h"
+#include "types/BSHash.h"
+#include "types/internal_state.h"
+#include "types/z_stream_s.h"
 
 // @f4 0x141b59f10
 namespace ns_FindTexturePathOffset {
@@ -216,18 +220,11 @@ typedef uint64_t vfunc_t(...);
 
 class Archive;
 class ArchiveManager;
-class FileFinder;
 class MemoryManager;
 void * AllocateDefaultAlignedBytes(unsigned __int64);
 class ArchiveManager {
 public:
     static Archive * OpenArchive(char const * apArchiveName, unsigned short aiForceArchiveType, bool abInvalidateOtherArchives);
-};
-class FileFinder {
-public:
-    enum FILE_LOCATION {};
-public:
-    FileFinder::FILE_LOCATION Exist(char const *, char *, unsigned int, unsigned int);
 };
 class MemoryManager {
     friend class ArchiveManager;
@@ -379,10 +376,6 @@ struct ArchivePtr {
 struct ArchiveArray : BSTArrayHeapAllocator, BSTArrayBase {};
 extern void BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_dtor(ArchiveArray *);
 extern ArchiveArray *ArchiveManager_pArchiveList;
-struct BSHash {
-  unsigned char cLast, cLast2, cLength, cFirst;
-  unsigned iCRC;
-};
 struct HashArray : BSTArrayHeapAllocator, BSTArrayBase {
   BSHash *operator[](unsigned i) const {
     return static_cast<BSHash **>(data)[i];
@@ -1422,14 +1415,6 @@ BSFileEntry* Archive::GetFileEntryForFile(BSHash& arDirectoryHash, BSHash& arFil
 namespace ns_Archive_InvalidateFile_uint64 {
 // src: PC_PDB_2019 0x141b5de40
 
-class BSHash {
-public:
-    unsigned char cLast;
-    unsigned char cLast2;
-    unsigned char cLength;
-    unsigned char cFirst;
-    unsigned int iCRC;
-};
 
 class BSFileEntry {
 public:
@@ -2726,26 +2711,7 @@ void CompressedArchiveFile_RdNoSwap(void* self) {
 
 // @f4 0x141b5f3f0
 namespace ns_CompressedArchiveFile_StandardReadF {
-struct internal_state;
 
-// src: zlib 1.2.7 stream declaration and status constants
-struct z_stream_s
-{
-    unsigned char* next_in;
-    unsigned int avail_in;
-    unsigned long total_in;
-    unsigned char* next_out;
-    unsigned int avail_out;
-    unsigned long total_out;
-    char* msg;
-    internal_state* state;
-    void* (*zalloc)(void*, unsigned int, unsigned int);
-    void (*zfree)(void*, void*);
-    void* opaque;
-    int data_type;
-    unsigned long adler;
-    unsigned long reserved;
-};
 
 extern "C" int inflate(z_stream_s* stream, int flush);
 extern "C" int inflateEnd(z_stream_s* stream);

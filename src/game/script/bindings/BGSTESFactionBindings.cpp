@@ -14,6 +14,7 @@
 #include "shared/RefObject.h"
 #include "shared/Sink.h"
 #include "shared/Form.h"
+#include "types/TESFaction.h"
 
 // @f4 0x1413e9df0
 namespace ns_BGSTESFactionBindings_lambda_3917b636_operator_call {
@@ -1417,7 +1418,6 @@ void GameScript_BindTESFactionToScript(VirtualMachine*& machine)
 
 // @f4 0x1413eb5f0
 namespace ns_GameScript_BindTESFactionToScript_mem_Faction_IsFactionInCrimeGroup_Faction_IsFactionInCrimeGroup {
-class TESFaction { public: bool IsFactionInCrimeGroup(TESFaction*) const; };
 
 bool GameScript_BindTESFactionToScript_mem_Faction_IsFactionInCrimeGroup_Faction_IsFactionInCrimeGroup(void*, void*, const TESFaction* self, TESFaction* other)
 {
@@ -1453,7 +1453,6 @@ unsigned char GameScript_BindTESFactionToScript_mem_Faction_IsPlayerExpelled_Fac
 
 // @f4 0x1413eb630
 namespace ns_GameScript_BindTESFactionToScript_mem_Faction_SetPlayerEnemy_Faction_SetPlayerEnemy {
-class TESFaction { public: void SetPCAnEnemy(bool, bool); };
 
 void GameScript_BindTESFactionToScript_mem_Faction_SetPlayerEnemy_Faction_SetPlayerEnemy(void*, void*, TESFaction* faction, bool enabled)
 {

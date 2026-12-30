@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "shared/IFormFactory.h"
+#include "types/BSLensFlareSpriteRenderData.h"
 
 // @f4 0x1402ef740
 namespace ns_BGSLensFlare_ctor {
@@ -87,10 +88,6 @@ BGSLensFlare::BGSLensFlare()
 // @f4 0x1402ef7a0
 namespace ns_BGSLensFlare_dtor {
 
-class BSLensFlareSpriteRenderData : public NiRefObject {
-public:
-    uint64_t unk10;
-};
 
 
 template <class T, class Allocator>

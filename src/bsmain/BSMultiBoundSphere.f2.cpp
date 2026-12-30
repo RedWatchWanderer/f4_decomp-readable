@@ -2,20 +2,12 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "types/NiPlane.h"
+#include "types/NiFrustumPlanes.h"
 
 // @f4 0x141cc7430
 namespace ns_BSMultiBoundSphere_IsEqual {
-// src: modding community (NiPlane: normal and constant)
-struct NiPlane {
-    NiPoint3 normal;
-    float constant;
-};
 
-// src: modding community (Gamebryo NiFrustumPlanes: six culling planes and a bit mask of the active ones)
-struct NiFrustumPlanes {
-    NiPlane planes[6];      // 00
-    uint32_t activePlanes;  // 60
-};
 
 // src: RTTI (.?AVBSMultiBoundSphere@@); fields from these functions
 class BSMultiBoundSphere {

@@ -7,6 +7,7 @@
 #include "shared/PolymorphicObject.h"
 #include "TESForm.h"
 #include "BaseFormComponent.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x14015ac40
 namespace ns_TESHealthForm_InitializeDataComponent {
@@ -34,7 +35,6 @@ void TESHealthForm_ClearDataComponent()
 }   // namespace ns_TESHealthForm_ClearDataComponent
 
 // @f4 0x14015ac60
-namespace ns_TESHealthForm_CopyComponent {
 // Copies the health of another health component.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -60,7 +60,6 @@ void TESHealthForm::CopyComponent(BaseFormComponent* copy)
     if (other)
         health = other->health;
 }
-}   // namespace ns_TESHealthForm_CopyComponent
 
 // @f4 0x14015acb0
 namespace ns_TESHealthForm_GetFormHealth {
@@ -97,26 +96,6 @@ public:
     uint32_t health;  // +0x168
 };
 
-// src: RTTI
-class TBO_InstanceData {
-public:
-    virtual void Unk00();
-    virtual void GetKeywordData();
-    virtual void DeleteKeywordData();
-    virtual void CreateKeywordData();
-    virtual void GetBlockBashData();
-    virtual void DeleteBlockBashData();
-    virtual void CreateBlockBashData();
-    virtual void GetEnchantmentArray();
-    virtual void DeleteEnchantmentArray();
-    virtual void CreateEnchantmentArray();
-    virtual void GetMaterialSwapArray();
-    virtual void DeleteMaterialSwapArray();
-    virtual void CreateMaterialSwapArray();
-    virtual void GetWeight();
-    virtual void GetValue();
-    virtual uint32_t GetHealth();
-};
 
 uint32_t TESHealthForm_GetFormHealth(TESForm* form, TBO_InstanceData* instance) {
     uint32_t health = instance ? instance->GetHealth() : 0;

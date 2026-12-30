@@ -25,6 +25,7 @@
 #include "BSHandleRefObject.h"
 #include "shared/BGSSaveGameBuffer.h"
 #include "shared/CombatState.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x14114f0c0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -477,7 +478,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return MemoryManager_Instance_cbuffer;
 }
 
-class BGSLoadGameBuffer;
 
 // src: PC_PDB_2019 CombatObject  (game/ai/combat/combatobject.h)
 class CombatObject : public NiRefObject

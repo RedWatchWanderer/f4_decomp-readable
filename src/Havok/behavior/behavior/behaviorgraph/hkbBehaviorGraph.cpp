@@ -17,6 +17,8 @@
 #include "havok_base.h"
 #include "fields/hkbBehaviorGraph.h"
 #include "shared/ChildInfo.h"
+#include "hkbGeneratorOutput.h"
+#include "types/hkBool.h"
 
 // @f4 0x14173a860
 namespace ns_hkbBehaviorGraph_dtor {
@@ -914,21 +916,7 @@ public:
     unsigned long m_slotID;
 };
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
 template<typename T> class hkThreadLocalData;
 class hkMemoryRouter;
@@ -950,12 +938,6 @@ protected:
     hkUint32 m_refObjLocalStore;
 };
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -2325,7 +2307,6 @@ struct hkResult {
     hkResult(int e) : m_enum(e) {}
 };
 
-class hkMemoryAllocator;
 
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
@@ -2857,11 +2838,6 @@ template void hkArrayBase<hkbBehaviorGraph::GlobalTransitionData*>::_pushBack(hk
 
 // @f4 0x141746cb0
 namespace ns_hkArrayBase_hkbGeneratorOutput_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -2878,7 +2854,6 @@ public:
     }
 };
 
-class hkbGeneratorOutput;
 
 template<typename T>
 class hkArrayBase

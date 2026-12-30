@@ -13,6 +13,7 @@
 #include "shared/hkObj.h"
 #include "shared/hkRefObj.h"
 #include "fields/hkbGetHandleOnBoneModifier.h"
+#include "types/hkLocalFrameCollector.h"
 
 // @f4 0x141edd930
 namespace ns_hkbGetHandleOnBoneModifier_ctor {
@@ -132,9 +133,6 @@ class hkLocalFrame;
 class hkLocalFrameGroup;
 class hkbCharacter;
 
-class hkLocalFrameCollector : public hkReferencedObject {
-public:
-};
 
 class hkbHandle : public hkReferencedObject {
 public:

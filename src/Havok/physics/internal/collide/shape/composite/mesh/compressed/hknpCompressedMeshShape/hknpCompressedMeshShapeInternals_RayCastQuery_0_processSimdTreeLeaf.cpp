@@ -6,6 +6,7 @@
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #include "hkcdRay.h"
 #include "shared/hkBitFieldStorage.h"
+#include "types/hkRefCountedProperties.h"
 
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 extern const hkSimdFloat32 hkcdRayCastTriangle_g_tolerance;
@@ -854,7 +855,6 @@ namespace hkcdGsk
 	bool rayCast(const hkcdVertex* vertices, int numVertices, const RayCastInput& input, RayCastOutput& output);
 }
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:

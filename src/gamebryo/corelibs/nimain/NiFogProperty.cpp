@@ -15,6 +15,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "shared/NiTFlags.h"
+#include "types/NiStream.h"
 
 // @f4 0x141bd1ca0
 namespace ns_NiFogProperty_CreateClone {
@@ -309,13 +310,6 @@ void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiFogProperty(Stream* apThis, vo
 
 // @f4 0x141bd2110
 namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiFogProperty {
-// Reads and writes Gamebryo object files.  src: RTTI
-class NiStream {
-public:
-    uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
-};
 
 // src: RTTI (class key)
 class NiFogProperty;

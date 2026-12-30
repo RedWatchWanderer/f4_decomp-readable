@@ -6,6 +6,7 @@
 #include <new>
 #include <intrin.h>
 #include <stdint.h>
+#include "types/TESWeather.h"
 
 // @f4 0x14048f3c0
 namespace ns_TESWeatherList_ctor {
@@ -112,7 +113,6 @@ void* TESWeatherList_GetRandomWeather(Node* list)
 // @f4 0x14048f730
 namespace ns_TESWeatherList_GetWeatherOfType {
 // Weather type selection data, laid out as the game stores it.
-struct TESWeather;
 
 struct TESGlobal
 {
@@ -128,11 +128,6 @@ struct WeatherEntry
     TESGlobal* pChanceVar; // +0x10
 };
 
-struct TESWeather
-{
-    char pad0[0xA6C];
-    unsigned char ucWeatherData[12]; // +0xA6C; index 11 is the type flags at +0xA77
-};
 
 struct TESWeatherList
 {
@@ -216,7 +211,6 @@ public:
   char fileState[0x2b8];
   unsigned uiChunkSize;
 };
-class TESWeather : public TESForm {};
 class TESGlobal : public TESForm {};
 class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
@@ -339,7 +333,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_TESWeather_DEFINED
 #define F4_FORM_REFERENCE_TESWeather_DEFINED
-class TESWeather : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);
@@ -364,9 +357,6 @@ bool TESForm_InitItemTT_TESWeather_TESForm_DefaultFormIDResolver_TESWeather(Form
 
 // @f4 0x14048fb90
 namespace ns_TESForm_DefaultFormIDResolver_TESWeather_operator_call {
-// src: RTTI
-class TESWeather : public TESForm {
-};
 
 struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);

@@ -9,6 +9,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "types/ActiveEffect.h"
 
 // @f4 0x140c4c780
 namespace ns_AbsorbEffect_lambda_3763db3e_ctor {
@@ -154,15 +155,10 @@ void* CreateEffect(void* a, void* b, void* c) {
 // @f4 0x140c4c980
 namespace ns_AbsorbEffect_ModifyOnStart {
 class AbsorbEffect;
-class ActiveEffect;
 class ValueModifierEffect;
 class AbsorbEffect {
 protected:
     virtual void ModifyOnStart();
-};
-class ActiveEffect {
-public:
-    float GetMagnitude() const;
 };
 class ValueModifierEffect {
     friend class AbsorbEffect;

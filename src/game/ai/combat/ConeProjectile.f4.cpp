@@ -10,13 +10,15 @@
 #include "OBJ_REFR.h"
 #include "BSHandleRefObject.h"
 #include "hknpCollisionTypes.h"
+#include "types/NiUpdateData.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/TESObjectCELL.h"
+#include "Actor.h"
 
 // @f4 0x140fa7a20
 namespace ns_ConeProjectile_UpdateImpl {
-struct NiUpdateData;
 class Actor;
 class Explosion;
-class bhkNPCollisionObject;
 
 // src: modding community (form header and non-player actor form type)
 enum class FormType : uint8_t {
@@ -423,7 +425,6 @@ namespace ns_ConeProjectile_CheckLOS {
 
 class bhkWorld;
 class bhkCharacterController;
-class TESObjectCELL;
 class hknpBSWorld;
 
 extern const float fBS2HkScaleSC_ConeProjectile;
@@ -565,11 +566,6 @@ public:
     unsigned char unknown0f0[0x110 - 0xf0];
 };
 
-class Actor : public TESObjectREFR
-{
-public:
-    bhkCharacterController* GetCharController() const;
-};
 
 class ConeProjectile
 {

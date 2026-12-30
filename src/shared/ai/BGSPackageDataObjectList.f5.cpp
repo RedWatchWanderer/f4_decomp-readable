@@ -11,6 +11,7 @@
 #include "BSHandleRefObject.h"
 #include "NiRefObject.h"
 #include "TESObjectREFR.h"
+#include "types/IAITarget.h"
 
 // @f4 0x1406ae590
 namespace ns_ObjectListItem_AllocateLocation {
@@ -120,10 +121,6 @@ public:
 };
 
 
-// src: RTTI (IAITarget: IAIWorldLocationHandle at 0, IPackageData at 08)
-class IAITarget : public IAIWorldLocationHandle, public IPackageData
-{
-};
 
 // src: PC_PDB_2019 (ObjectListItem: its IAITarget base is at 0)
 class ObjectListItem : public IAITarget
@@ -217,7 +214,6 @@ NiPointer<T> BSPointerHandle<T, Handle>::Get() const
     return pointer;
 }
 
-class IAITarget : public IAIWorldLocationHandle, public IPackageData {};
 
 class ObjectListItem : public IAITarget {
 public:

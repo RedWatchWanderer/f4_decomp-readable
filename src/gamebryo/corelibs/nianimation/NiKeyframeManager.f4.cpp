@@ -11,6 +11,9 @@
 #include "shared/BSStreamHeader.h"
 #include "NiObjectNET.h"
 #include "NiPointer.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiSearchPath.h"
+#include "types/NiSequence.h"
 
 // @f4 0x141c3b1f0
 namespace ns_NiKeyframeManager_LoadBinary {
@@ -57,8 +60,6 @@ public:
 };
 
 
-class NiObjectGroup;
-class NiSearchPath;
 
 // stand-in for BSTSmallArray<NiObjectGroup*, 4>
 class NiObjectGroupSmallArray {
@@ -379,10 +380,6 @@ bool NiKeyframeManager::Add(const char* pcSequenceFile, const char* pcSequenceNa
 // @f4 0x141c3be70
 namespace ns_NiTStringTemplateMap_SetAt_NiPointer {
 
-// src: Gamebryo (NiSequence)
-class NiSequence : public NiRefObject
-{
-};
 
 // src: PC_PDB_2019 (BSPointerAllocator: the item allocator of the pointer maps, its count first)
 class BSPointerAllocator
@@ -456,12 +453,6 @@ namespace ns_NiTStringTemplateMap_SetValue_NiPointer {
 
 void* NiMalloc(size_t stSizeInBytes);
 
-class NiSequence : public NiRefObject
-{
-public:
-	void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-	void DecRefCount() { unsigned int uiCount = _InterlockedDecrement((long*)&m_uiRefCount); if (!uiCount) DeleteThis(); }
-};
 
 
 template <class T>

@@ -6,14 +6,16 @@
 #include "BSPathingLocation.h"
 #include <intrin.h>
 #include "shared/BGSDefaultObjectManager.h"
+#include "types/BGSAction.h"
+#include "types/BGSSynchronizedAnimationManager.h"
+#include "types/ActorPackageData.h"
+#include "types/BGSDialogueBranch.h"
 
 class TESIdleForm;
-class BGSAction;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 
 // The caller supplies handle storage after the reference and passes the returned pointer on.
 extern Handle *TESObjectREFR_GetHandle(TESObjectREFR *self, Handle *result);
-class BGSSynchronizedAnimationManager;
 // The synchronized scene lookup receives the address of the temporary handle.
 extern bool BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene(const BGSSynchronizedAnimationManager *self, const Handle *ahRef);
 
@@ -79,10 +81,6 @@ public:
   virtual void IsSpherical() = 0;
   // The virtual call takes a hidden destination for the handle and returns its address.
   virtual Handle *GetReferenceHandle(Handle *result) = 0;
-};
-class ActorPackageData {
-public:
-  virtual ~ActorPackageData();
 };
 class GuardPackageData : public ActorPackageData {
 public:
@@ -159,7 +157,6 @@ public:
       : BGSActionData(priority, source, action, target, data) {}
 };
 
-class BGSDialogueBranch;
 extern bool Actor_IsKnockedOut(Actor const *self);
 extern bool Actor_IsKnockedDown(Actor const *self);
 extern class BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();

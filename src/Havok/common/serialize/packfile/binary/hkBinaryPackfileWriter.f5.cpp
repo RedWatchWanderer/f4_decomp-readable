@@ -2,13 +2,16 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "shared/hkStringMapOperations.h"
+#include "types/hkRelocationInfo.h"
+#include "types/hkObjectWriter.h"
+#include "types/hkPackfileSectionHeader.h"
+#include "types/hkClass.h"
 
 // @f4 0x1417dfe70
 namespace ns_hkBinaryPackfileWriter_save {
 // src: PC_PDB_2019 0x1417dfe70
 // src: Havok 2013.2 hkBinaryPackfileWriter.cpp:494
 
-class hkRelocationInfo;
 template<class V, class A> class hkStorageStringMap;
 
 class hkObjectCopier
@@ -42,13 +45,6 @@ private:
 
 extern const hkStructureLayout::LayoutRules hkStructureLayout_HostLayoutRules; // hkStructureLayout::HostLayoutRules
 
-class hkObjectWriter : public hkReferencedObject
-{
-public:
-    virtual hkResult writeObject(hkStreamWriter* stream, const void* data,
-                                 const hkClass& klass, hkRelocationInfo& relocations) = 0;
-    virtual hkResult writeRaw(hkStreamWriter* stream, const void* data, int size) = 0;
-};
 
 class hkPlatformObjectWriter : public hkObjectWriter
 {
@@ -96,62 +92,8 @@ private:
     hkCachedHashMap<hkStringMapOperations, A> m_map;
 };
 
-class hkPackfileSectionHeader
-{
-public:
-    char m_sectionTag[19];
-    char m_nullByte;
-    int m_absoluteDataStart;
-    int m_localFixupsOffset;
-    int m_globalFixupsOffset;
-    int m_virtualFixupsOffset;
-    int m_exportsOffset;
-    int m_importsOffset;
-    int m_endOffset;
-    int m_pad[4];
-};
 
-class hkRelocationInfo
-{
-public:
-    struct Local
-    {
-        int m_fromOffset;
-        int m_toOffset;
-    };
-    struct Global
-    {
-        int m_fromOffset;
-        void* m_toAddress;
-        const hkClass* m_toClass;
-        hkBool32 m_related;
-    };
-    struct Finish
-    {
-        int m_fromOffset;
-        const char* m_className;
-    };
-    struct Import
-    {
-        int m_fromOffset;
-        const char* m_identifier;
-    };
 
-    hkRelocationInfo() : m_pool(0) {}
-    ~hkRelocationInfo();
-
-    hkArray<Local> m_local;
-    hkArray<Global> m_global;
-    hkArray<Finish> m_finish;
-    hkArray<Import> m_imports;
-    hkStorageStringMap<int, hkContainerHeapAllocator>* m_pool;
-};
-
-class hkClass
-{
-public:
-    const char* getName() const;
-};
 
 template<class K, class V, class M>
 class hkSerializeMultiMap

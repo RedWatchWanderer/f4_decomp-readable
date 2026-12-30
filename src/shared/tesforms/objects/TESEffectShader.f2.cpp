@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include <math.h>
+#include "types/BGSSoundDescriptorForm.h"
 
 // @f4 0x140311dd0
 namespace ns_TESEffectShader_AnimateEffectShader {
@@ -43,7 +44,6 @@ class BSEffectShaderData {
     unsigned char ucAlphaTestRef;
 };
 
-class BGSSoundDescriptorForm;
 struct EffectShaderData {
     unsigned eTextureBlendModeSource, eTextureBlendOperation, eTextureZTestFunction, uiFillColor1;
     float fFillAlphaFadeInTime, fFillAlphaFullTime, fFillAlphaFadeOutTime, fFillAlphaPersistentPercent;
@@ -193,7 +193,6 @@ void TESEffectShader::AnimateEffectShader(BSEffectShaderData* apData, float afTi
 }   // namespace ns_TESEffectShader_AnimateEffectShader
 
 // @f4 0x140312360
-namespace ns_TESEffectShader_AnimateValue {
 class TESEffectShader
 {
 public:
@@ -244,7 +243,6 @@ float TESEffectShader::AnimateValue(float afCurrentValue, float afTimeDelta, flo
     }
     return value;
 }
-}   // namespace ns_TESEffectShader_AnimateValue
 
 // @f4 0x140312b10
 namespace ns_AnimateValueT_NiColorA {

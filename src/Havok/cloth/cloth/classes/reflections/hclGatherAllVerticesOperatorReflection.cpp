@@ -50,7 +50,6 @@ const void* const* getVtablehclGatherAllVerticesOperator()
 }   // namespace ns_getVtablehclGatherAllVerticesOperator
 
 // @f4 0x141dfb8c0
-namespace ns_hclGatherAllVerticesOperator_ctor_hkFinishLoadedObjectFlag {
 // Trivial out-of-line constructor shared by the operator class hierarchy.
 extern "C" void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* object);
 
@@ -73,7 +72,6 @@ struct hclGatherAllVerticesOperator : hclOperator, OperatorStorage {
 };
 
 hclGatherAllVerticesOperator::hclGatherAllVerticesOperator() : m_type(2) {}
-}   // namespace ns_hclGatherAllVerticesOperator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141dfb990
 namespace ns_hclGatherAllVerticesOperator_operator_delete {

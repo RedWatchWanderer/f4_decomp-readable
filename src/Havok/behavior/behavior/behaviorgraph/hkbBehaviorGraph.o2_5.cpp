@@ -16,11 +16,11 @@
 #include "shared/hkbVariableBindingSet.h"
 #include "shared/hkbVariableBounds.h"
 #include "shared/hkbVariableValue.h"
+#include "types/hkbBindableCollector.h"
 
 // @f4 0x1417415d0
 namespace ns_hkbBehaviorGraph_copyVariablesToMembersRoot {
 class hkbBehaviorGraph;
-class hkbBindableCollector;
 class hkbCharacterSetup;
 class hkbVariableInfo;
 class hkbVariableValueSet;

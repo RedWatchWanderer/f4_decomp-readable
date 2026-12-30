@@ -5,6 +5,7 @@
 #include "hknpCollisionTypes.h"
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpShapeKeyPath.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x1417ba120
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -19,7 +20,6 @@ namespace ns_hknpShapeUtil_buildCapsuleMassProperties {
 struct hkDiagonalizedMassProperties;
 class hkInertiaTensorComputer;
 struct hkMassProperties;
-class hkRefCountedProperties;
 class hknpShape;
 class hknpShapeUtil;
 class hknpShape : public hkReferencedObject
@@ -219,7 +219,6 @@ struct hknpCollisionQuery {
     m_levelOfDetail = 0;
   }
 };
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
 public:
   virtual int getType() const;

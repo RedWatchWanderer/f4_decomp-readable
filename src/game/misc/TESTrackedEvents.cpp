@@ -22,6 +22,8 @@
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
 #include "Actor.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSConstructibleObject.h"
 
 // @f4 0x140d65af0
 namespace ns_TESTrackedEvents_lambda_3917b636_operator_call {
@@ -531,7 +533,6 @@ bool TESTrackedEvents_lambda_3b3b6907_helper_func_cdecl(ManagedObject* const& ob
 
 // @f4 0x140d66430
 namespace ns_BGSKeywordForm_ForEachKeyword_ActorKillToMiscStatHandler {
-class BGSKeyword;
 
 class BGSDefaultObjectManager {
 public:
@@ -617,7 +618,6 @@ class TESFile;
 
 
 
-class BGSKeyword : public TESForm {};
 class BGSDefaultObjectManager : public TESForm
 {
 public:
@@ -3554,7 +3554,6 @@ namespace MiscStatManager
     int Increment(const BSFixedString& statName, bool notify);
 }
 
-class TESForm;
 
 
 // Keyword interface of a form.  src: modding community
@@ -4230,12 +4229,6 @@ struct TESFurniture
 
 // BGSConstructibleObject recipe with created item at offset 0x60.
 // src: PDB 1.10.155
-class TESForm;
-struct BGSConstructibleObject
-{
-    char reserved[0x60];
-    TESForm* pCreatedItem;
-};
 
 // BGSKeywordForm has its keyword form base at offset 0x08.
 // src: PDB 1.10.155

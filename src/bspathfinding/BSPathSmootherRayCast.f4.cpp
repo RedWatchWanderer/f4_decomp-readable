@@ -3,6 +3,9 @@
 #include <intrin.h>
 #include "shared/FindMatchingEdgeFunctorUseHandles.h"
 #include "NiPoint3.h"
+#include "types/BSNavmesh.h"
+#include "types/IPathSmootherRayCast.h"
+#include "types/BSFastNavmeshEdgeLocation.h"
 
 // @f4 0x14252a4f0
 namespace ns_PathSmootherActorWidthCast_DoubleCheckArcAgainstNavMesh {
@@ -22,7 +25,6 @@ struct NiPoint3 {
     NiPoint3 operator+(const NiPoint2& arOff) const { return NiPoint3(x + arOff.x, y + arOff.y, z); }
 };
 
-class BSNavmesh;
 struct BSFastNavmeshEdgeHandle {
     void* pNavmesh;
     unsigned short usTriangle;
@@ -105,7 +107,6 @@ struct BSPathSmootherRayCastParams {
     unsigned int uiPad14;
 };
 
-class IPathSmootherRayCast;
 
 
 struct EdgeFilterFunctor {
@@ -209,7 +210,6 @@ bool PathSmootherActorWidthCast::DoubleCheckArcAgainstNavMesh(
 
 // @f4 0x14252afb0
 namespace ns_PathSmootherActorWidthCast_ArcCastFunctor_operator_call {
-struct BSFastNavmeshEdgeLocation;
 
 struct BSIntrusiveRefCounted {
     long refCount;

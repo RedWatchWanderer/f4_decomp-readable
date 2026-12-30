@@ -4,6 +4,8 @@
 #include "havok_base.h"
 #include <windows.h>
 #include <xmmintrin.h>
+#include "types/hkRelocationInfo.h"
+#include "types/hkClass.h"
 
 // @f4 0x1419c8e00
 namespace ns_hkObjectCopier_copyObject {
@@ -56,7 +58,6 @@ public:
   hkStreamWriter *m_writer;
   char archiveState[32 - 16];
 };
-class hkRelocationInfo;
 class hkObjectCopier {
 public:
   virtual ~hkObjectCopier();
@@ -147,12 +148,6 @@ protected:
 	LayoutRules m_rules;
 };
 
-// Havok 2014.1 hkClass.h
-class hkClass
-{
-public:
-	int getObjectSize() const;
-};
 
 // Havok 2014.1 hkOArchive.h
 class hkOArchive : public hkReferencedObject

@@ -11,13 +11,13 @@
 #include <new>
 #include "NiPointer.h"
 #include "shared/BSIntToType.h"
+#include "types/BSBinarySerializer.h"
 
 // src: PC_PDB_2019 0x140c287e0 (function name and locals)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method, virtual function and template argument names, the layouts
 // of the stand-in types and the names of the globals; untouched ranges are gaps named by their offset)
 
 class HandleManager;
-class BSBinarySerializer;
 class TeleportPath;
 class TESObjectREFR;
 class TESQuest;

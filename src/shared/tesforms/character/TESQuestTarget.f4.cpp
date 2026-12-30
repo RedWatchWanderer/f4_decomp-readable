@@ -14,6 +14,8 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/ActorLockData.h"
+#include "types/BSActorPathingMessage.h"
 
 // @f4 0x1405fb4a0
 #pragma push_macro("BSSPINLOCK_SPECIAL_MEMBERS")
@@ -117,14 +119,6 @@ public:
       Destroy(1);
   }
 };
-struct ActorLockData {
-  const class TESActorBase *pActorBase;
-  class TESKey *pKey1;
-  class TESKey *pKey2;
-  class TESKey **pOtherKeysA;
-  unsigned char cOtherKeyCount;
-  bool bHasLockPick, bIsAlarmed, bIsGuard;
-};
 class PathingLockData : public BSPathingLockData {
 public:
   ActorHandle hActor;
@@ -136,7 +130,6 @@ public:
 
 class BSActorPathingMessageQueue;
 extern void *BSActorPathingMessageQueue_scalar_deleting_dtor(BSActorPathingMessageQueue *, unsigned);
-class BSActorPathingMessage;
 // The first word selects inline storage before the array count is constructed.
 struct MessageAllocator : BSTSmallArrayHeapAllocator<24> {
   MessageAllocator() {

@@ -10,6 +10,7 @@
 #include "shared/BSTScatterTableTraits.h"
 #include "shared/Member38_Object.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x14251f740
 namespace ns_BSPathingLOSMap_ctor {
@@ -137,7 +138,6 @@ public:
   T *ptr;
 };
 typedef BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> MeshPtr;
-struct BSTObjectArenaScrapAlloc {};
 template <class T, class Alloc, int N> class BSTObjectArena {
 public:
   struct Page {

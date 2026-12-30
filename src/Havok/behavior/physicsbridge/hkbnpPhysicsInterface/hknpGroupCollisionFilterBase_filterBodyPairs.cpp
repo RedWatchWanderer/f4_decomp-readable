@@ -4,6 +4,7 @@
 #include "shared/hknpQueryFilterData.h"
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/hknpBodyIdPair.h"
 
 namespace hknpCollisionQueryType { enum Enum { QUERY_UNKNOWN = 0 }; }
 namespace hknpGroupCollisionFilterTypes { template <int L, int S, int D, int G> struct Config {}; }
@@ -11,10 +12,6 @@ namespace hknpGroupCollisionFilterTypes { template <int L, int S, int D, int G> 
 
 
 
-struct hknpBodyIdPair {
-    hknpBodyId m_bodyA;
-    hknpBodyId m_bodyB;
-};
 
 
 struct hknpReadAccessScope {

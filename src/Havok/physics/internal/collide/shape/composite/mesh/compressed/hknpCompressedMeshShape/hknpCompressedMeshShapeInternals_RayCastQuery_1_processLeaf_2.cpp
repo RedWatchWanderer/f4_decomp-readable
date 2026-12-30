@@ -8,6 +8,7 @@
 #include "hkAabb16.h"
 #include "shared/hkBitFieldStorage.h"
 #include "shared/hkBitFieldBase.h"
+#include "types/hkRefCountedProperties.h"
 
 // Compressed mesh shape raycast leaf processor: tests each leaf primitive (triangle, quad, or custom
 // sphere/capsule/convex) against the query ray, applies shape key mask, shape tag codec, and collision
@@ -536,7 +537,6 @@ namespace hkcdGsk
 }
 
 // src: PC_PDB_2019 (hknpShape, hknpConvexShape and hknpConvexPolytopeShape)
-class hkRefCountedProperties;
 struct hknpCollisionDispatchType
 {
 	enum Enum : int;

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include "havok_base.h"
+#include "types/hkClass.h"
 
 // @f4 0x141f9fcf0
 namespace ns_hkaFootstepAnalysisInfo_ctor_int {
@@ -48,7 +49,6 @@ template<> struct hkIsPodType<hkMatrix4f>
 };
 
 
-class hkClass;
 
 
 

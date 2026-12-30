@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include "shared/BSIntToType.h"
+#include "types/BSFixedStringCS.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -119,7 +120,6 @@ struct BSTScatterTableDefaultKVStorage;
 
 namespace BSStringPool { class Entry; }
 
-class BSFixedStringCS;
 
 // src: PDB 1.10.155 (the destructor, the constructors, the copy assignment, members at their offsets, the size, 0x8); a
 // private stand-in, because the shared header declares no members

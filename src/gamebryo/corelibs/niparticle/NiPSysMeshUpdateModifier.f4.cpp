@@ -11,10 +11,19 @@
 #include "NiAVObject.h"
 #include "shared/BSStreamHeader.h"
 #include "NiPointer.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiStream.h"
+#include "types/NiParticleSystem.h"
+#include "types/BSFadeNode.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSGeometry.h"
+#include "types/BSLines.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
 
 // @f4 0x141c65420
 namespace ns_NiPSysMeshUpdateModifier_CopyMembers {
-class NiCloningProcess;
 
 class NiRefObject {
 public:
@@ -215,15 +224,6 @@ class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> > {
 };
 
 
-// src: PDB 1.10.155 (NiStream: m_BSStreamHeader at +0x8)
-class NiStream {
-public:
-    virtual ~NiStream();
-    unsigned int GetNumberOfLinkIDs();
-    NiObject* GetObjectFromLinkID();
-
-    BSStreamHeader m_BSStreamHeader;
-};
 
 extern unsigned int NiTArray_local_static_guard_NiAVObject_NiTNewInterface;
 extern NiPointer<NiAVObject> NiTArray_tcmp_NiAVObject_NiTNewInterface;
@@ -329,7 +329,6 @@ private:
 };
 
 class NiObject : public NiRefObject {};
-class NiParticleSystem;
 class NiPSysModifier : public NiObject
 {
 protected:
@@ -473,14 +472,6 @@ public:
 };
 
 class NiNode;
-class BSFadeNode;
-class BSDynamicTriShape;
-class BSFadeNode;
-class BSGeometry;
-class BSLines;
-class BSMultiBoundNode;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
 class BSTriShape;
 class NiAVObject;
 class NiAlphaProperty;

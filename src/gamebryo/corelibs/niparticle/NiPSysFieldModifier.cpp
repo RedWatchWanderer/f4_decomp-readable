@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "shared/FixedString.h"
+#include "NiObject.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c802f0
 namespace ns_NiPSysFieldModifier_CopyMembers {
@@ -271,7 +273,6 @@ namespace ns_NiPSysFieldModifier_ProcessClone {
 // NiPSysFieldModifier::ProcessClone (vtable slot 32): the clone takes the
 // cloned field object when one was made, else keeps the original one.
 
-struct NiObject;
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 void NiPSysModifier_ProcessClone(NiObject* self, void* cloning);
@@ -391,7 +392,6 @@ void* NiPSysFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c80800
 namespace ns_NiPSysFieldModifier_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysFieldModifier_ms_RTTI;
 
 class NiPSysFieldModifier {

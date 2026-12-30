@@ -16,6 +16,8 @@
 #include "BSTArray_inst.h"
 #include "shared/SWFToCodeFunctionHandler.h"
 #include "shared/BSInputEventUser.h"
+#include "BSSoundHandle.h"
+#include "types/BSSystemUtility.h"
 
 // @f4 0x1412a07e0
 namespace ns_MainMenu_ProcessMessage {
@@ -136,14 +138,6 @@ public:
     BSISoundCategory* pCategory;
 };
 
-class BSSoundHandle {
-public:
-    bool FadeOutAndRelease(uint16_t aiMilliseconds);
-
-    uint32_t uiSoundID;
-    bool bAssumeSuccess;
-    uint32_t eState;
-};
 
 class BGSSoundCategory_BGSAudio_QMasterSoundCategory {
 public:
@@ -2431,7 +2425,6 @@ void LoginCallbackLambda::operator()(BSPlatform::BNetResult aeResult, void* apFo
 }   // namespace ns_MainMenu_lambda_a83b60c3_operator_call
 
 // @f4 0x1412a4a10
-namespace ns_MainMenu_lambda_6d435926_operator_call {
 // src: PDB 1.10.155 0x1412a4a10 (function name, parameters and locals; class, struct, enumeration, enumerator, member,
 // method and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
@@ -2441,17 +2434,6 @@ namespace LoginFunctions
     void SteamAuthLinkCallback(int);
 }
 
-// src: PC_PDB_2019 0x1414813f0, 0x14292c700, 0x14292c470
-class BSSystemUtility
-{
-public:
-    virtual ~BSSystemUtility();
-    static BSSystemUtility& QInstance();
-    void AuthenticateUser();
-
-    unsigned char unknown008[0xA0];
-    void (*pUserAuthNotificationCallback)(int);
-};
 
 namespace BSPlatform
 {
@@ -2624,7 +2606,6 @@ void lambda_6d4359260f667c5c02878b9918893e31::operator()(BSPlatform::BNetResult 
         LoginFunctions_LoginObj.Invoke("ShowNewAccountPage", 0, args, 2);
     }
 }
-}   // namespace ns_MainMenu_lambda_6d435926_operator_call
 
 // @f4 0x1412a5600
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

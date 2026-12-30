@@ -30,6 +30,13 @@
 #include "shared/ScatterTableEntry.h"
 #include "NiPointer.h"
 #include "Setting.h"
+#include "types/BSNavmeshObstacleUndoData.h"
+#include "types/BSNavmeshTriangle.h"
+#include "types/NavMeshWarningData.h"
+#include "types/BSPathingDoor.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/BSNavmeshObstacleData.h"
 
 // @f4 0x14073d9d0
 namespace ns_NavMesh_ctor {
@@ -673,8 +680,6 @@ namespace ns_NavMesh_FixPortalsFromNavMeshDeletion_NavMeshInfo {
 class NavMeshInfo;
 class BSNavmeshInfo;
 class TESFile;
-class BGSLoadFormBuffer;
-class BGSSaveFormBuffer;
 
 
 
@@ -1416,8 +1421,6 @@ public:
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
 
-class BSNavmeshObstacleData : public NiRefObject {
-};
 
 
 class NavMesh;
@@ -2757,15 +2760,6 @@ bool BSTArray<BSNavmeshEdgeExtraInfo, BSTArrayHeapAllocator>::CopyTo<BSNavmeshEd
 
 // @f4 0x140743280
 namespace ns_BSTArray_CopyTo_BSNavmeshTriangle {
-struct BSNavmeshTriangle
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t fHeight;
-    uint32_t TriangleFlags;
-    uint32_t unk14;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -5162,15 +5156,6 @@ uint32_t AddElement(ElementArray* self, const Element* value)
 
 // @f4 0x1407461b0
 namespace ns_BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_Add {
-// BSNavmeshTriangle
-struct BSNavmeshTriangle {
-    uint32_t value0;
-    uint32_t value1;
-    uint32_t value2;
-    uint32_t value3;
-    uint32_t value4;
-    uint32_t value5;
-};
 
 // BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator>
 struct BSNavmeshTriangleArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -5350,13 +5335,6 @@ uint32_t BSNavmesh_DisabledLinkArray::Add(const BSNavmesh_DisabledLink& item)
 
 // @f4 0x140746450
 namespace ns_BSTArray_NavMeshWarningData_BSTArrayHeapAllocator_Add {
-// NavMeshWarningData
-struct NavMeshWarningData {
-    uint32_t value0;
-    uint32_t value1;
-    uint32_t value2;
-    uint32_t value3;
-};
 
 // BSTArray<NavMeshWarningData, BSTArrayHeapAllocator>
 struct NavMeshWarningDataArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -5379,9 +5357,6 @@ uint32_t NavMeshWarningDataArray::Add(const NavMeshWarningData& item)
 // @f4 0x1407464d0
 namespace ns_BSTArray_NiPointer_BSNavmeshObstacleUndoData_BSTArrayHeapAllocator_Add {
 
-// src: RTTI (class key)
-class BSNavmeshObstacleUndoData : public NiRefObject {
-};
 
 
 // BSTArray<NiPointer<BSNavmeshObstacleUndoData>, BSTArrayHeapAllocator>
@@ -6156,7 +6131,6 @@ void BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_ConstructDefaultItems()
 // @f4 0x140746f10
 namespace ns_BSTArray_ConstructDefaultItems_BSNavmeshTriangleDoorPortal {
 // BSNavmeshTriangleDoorPortal  // src: PDB 1.10.155
-class BSPathingDoor;
 struct BSNavmeshTriangleDoorPortal
 {
     BSPathingDoor* spDoor;                   // src: PDB 1.10.155
@@ -8512,10 +8486,6 @@ bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t
 
 
 
-// src: PC_PDB_2019 (class name)
-class BSNavmeshObstacleUndoData : public NiRefObject
-{
-};
 
 // The engine's dynamic array: the allocator's block followed by the element count.  src: PC_PDB_2019 (class name)
 template <class T, class Allocator>

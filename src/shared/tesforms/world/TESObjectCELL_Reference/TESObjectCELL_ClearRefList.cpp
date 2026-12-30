@@ -24,6 +24,7 @@
 #include "BSNonReentrantSpinLock.h"
 #include "shared/HandleManager.h"
 #include "shared/TESDataHandler.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // src: PC_PDB_2019 0x1403df670 (function name); src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 // The kit ships TESObjectCELL's bases but no TESObjectCELL header: a private stand-in is used (flag-only debt;
@@ -37,7 +38,6 @@ class TESObjectCELL;
 class TESObjectREFR;
 class TESWorldSpace;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class NiAVObject;

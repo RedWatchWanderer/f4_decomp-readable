@@ -7,7 +7,6 @@ extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison
 
 // @f4 0x1420113b0
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hclVolumeConstraintMx_calculateSinglesOptimalRigidTransform {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclVolumeConstraintMx
    // float comparison mask table
 
@@ -62,5 +61,4 @@ void hclVolumeConstraintMx::_calculateSinglesOptimalRigidTransform(const hkTrans
     singlesRigidTransform.setCols(col0, col1, col2);
     hkMatrix3f_add(rigidTransform, singlesRigidTransform);
 }
-}   // namespace ns_hclVolumeConstraintMx_calculateSinglesOptimalRigidTransform
 #pragma pop_macro("HK_MASKTOCMP_F")

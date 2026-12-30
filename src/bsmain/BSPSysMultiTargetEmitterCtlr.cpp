@@ -9,6 +9,7 @@
 #include "NiObject.h"
 #include "NiPointer.h"
 #include "fields/NiPSysEmitter.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141ce51e0
 namespace ns_BSPSysMultiTargetEmitterCtlr_CopyMembers {
@@ -466,7 +467,6 @@ Object* BSPSysMultiTargetEmitterCtlr_scalar_deleting_dtor(Object* apThis, unsign
 
 // @f4 0x141ce5ba0
 namespace ns_BSPSysMultiTargetEmitterCtlr_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSPSysMultiTargetEmitterCtlr_ms_RTTI;
 
 class BSPSysMultiTargetEmitterCtlr {

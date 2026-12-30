@@ -8,18 +8,18 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #endif
 #include "hkPlanarPrelude.h"
+#include "types/hkCriticalSection.h"
+#include "types/hkcdPlanarEntity.h"
+#include "types/hkcdPlanarEntityDebugger.h"
 
 namespace hkcdPlanarGeometryPrimitives {
     template<int V0> class Collection;
 }
 
 template<class T0, class T1, class T2> class hkcdConvexCellsTree;
-class hkCriticalSection;
 class hkcdConvexCellsCollection;
 class hkcdConvexCellsTree3D;
 class hkcdPlanarCsgOperand;
-class hkcdPlanarEntity;
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometry;
 class hkcdPlanarGeometryBooleanUtil;
 class hkcdPlanarGeometryPlanesCollection;
@@ -56,17 +56,7 @@ protected:
     hkInt32 m_firstFree;
 };
 
-// src: Havok 2014.1.0 hkcdPlanarEntity.h:22,45
-class hkcdPlanarEntityDebugger : public hkReferencedObject
-{
-public:
-};
 
-class hkcdPlanarEntity : public hkReferencedObject
-{
-public:
-    hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;   // 0x10
-};
 
 // src: Havok 2014.1.0 hkcdPlanarGeometryPrimitivesCollection.h:19 (size 0xd90)
 namespace hkcdPlanarGeometryPrimitives {

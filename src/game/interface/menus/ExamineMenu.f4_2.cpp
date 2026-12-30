@@ -22,6 +22,15 @@
 #include "shared/BSTArrayConstIterator.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "types/IMenu.h"
+#include "types/HUDModeType.h"
+#include "types/ControlMap.h"
+#include "types/BGSKeyword.h"
+#include "types/BSInputEnableLayer.h"
+#include "types/BGSConstructibleObject.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x140b178e0
 namespace ns_ExamineMenu_ctor_WorkbenchMenuBase {
@@ -108,8 +117,6 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 class UIMessage;
-class IMenu;
-class HUDModeType;
 
 // Loads the menus' movies.  src: PC_PDB_2019 (class name)
 class BSScaleformManager {
@@ -140,23 +147,6 @@ extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 // The alpha of the shaded objects.  src: reasoned
 extern float real_3f800000;
 
-// A menu.  src: PC_PDB_2019 (class name, bases and field names)
-class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void SetMenuCanBeVisible(bool canBeVisible);
-
-    Scaleform::GFx::Value MenuObj;                         // +20
-    Scaleform::Ptr<Scaleform::GFx::Movie> pUIMovie;        // +40
-    BSFixedString CustomRendererName;                      // +48
-    BSFixedString MenuName;                                // +50
-    unsigned int uiMenuFlags;                              // +58
-    uint8_t pad5C[8];
-    unsigned char ucDepthPriority;                         // +64
-    uint8_t pad65[3];
-    unsigned int eInputContext;                            // +68
-    uint8_t pad6C[4];
-};
 // A menu with shader-effect objects and a button bar.  src: PC_PDB_2019 (class name)
 class GameMenuBase : public IMenu {
 protected:
@@ -285,12 +275,6 @@ namespace UserEvents {
         kContext_Menu = 3,
     };
 }
-// The map of the game's controls.  src: PC_PDB_2019 (class name)
-class ControlMap {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void PushInputContext(UserEvents::INPUT_CONTEXT_ID context);
-};
 // The control map.  src: PC_PDB_2019 (ControlMap* pinstanceS)
 extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
@@ -360,7 +344,6 @@ public:
 };
 
 class TESBoundObject;
-class BGSKeyword;
 class BGSComponent;
 
 // One item of an inventory.  src: PC_PDB_2019 (class name)
@@ -437,7 +420,6 @@ namespace BGSMod {
         class Mod;
     }
 }
-class BSInputEnableLayer;
 
 // The menu that examines and modifies an item.  src: PC_PDB_2019 (class name and field names)
 class ExamineMenu : public WorkbenchMenuBase {
@@ -730,7 +712,6 @@ public:
   char workbenchState[0x340 - 0x121];
   virtual ~WorkbenchMenuBase();
 };
-class BGSKeyword;
 class ExamineMenu : public WorkbenchMenuBase {
 public:
   MenuArray<void *> componentItems;
@@ -785,9 +766,7 @@ ExamineMenu::~ExamineMenu() {
 
 // @f4 0x140b19860
 namespace ns_ExamineMenu_CreateAutoBuildArray {
-class BGSConstructibleObject;
 class TESBoundObject;
-class ScrapHeap;
 class ExamineMenu;
 
 namespace Scaleform {
@@ -969,7 +948,6 @@ namespace BSContainer {
     };
 }
 
-class ScrapHeap;
 
 // A BSTArray in scrap memory.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -1020,7 +998,6 @@ public:
 
 
 class TESBoundObject;
-class BGSSoundDescriptorForm;
 
 // A pair of values.  src: PC_PDB_2019 (class name)
 template <class A, class B>
@@ -1339,7 +1316,6 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arInfoObj, const BGSInve
 
 void BGSObjectInstanceExtra_CreateBaseInstanceData(const void* apObject, TESBoundObject* apBase, void* apOut);
 
-class TESObjectREFR;
 class ExamineMenu {
 public:
     virtual void Unk00();
@@ -1460,7 +1436,6 @@ namespace ns_ExamineMenu_ShouldShowModSlot {
 
 
 
-class ScrapHeap;
 
 // BSTArrayBase::BSTArrayBase  // src: PC_PDB_2019 0x141b10d00 (called by placeholder: BSTArray.h does not declare it)
 void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -1510,7 +1485,6 @@ public:
     }
 };
 
-class BGSKeyword;
 
 // An item in an inventory.  src: PC_PDB_2019 (class name)
 class BGSInventoryItem {
@@ -1710,11 +1684,6 @@ struct Unknown_IndexArray {
 // BSTArray<unsigned short, BSTSmallArrayHeapAllocator<8> >::BSTArray(const BSTArray&).  src: f4decomp_symbols.json
 Unknown_IndexArray* BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_ctor_HUDQuickContainerDataModel(Unknown_IndexArray* array, const Unknown_IndexArray& aCopy);
 
-// src: f4decomp_symbols.json
-class ExtraDataList {
-public:
-    bool CompareListForUI(const ExtraDataList& other) const;
-};
 
 // A BSTSmartPointer<ExtraDataList>.
 class Unknown_ExtraPtr {

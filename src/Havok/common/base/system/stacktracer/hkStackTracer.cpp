@@ -587,7 +587,6 @@ void* hkStackTracer_dtor(Object* apArg1)
 }   // namespace ns_hkStackTracer_dtor
 
 // @f4 0x1418e4b60
-namespace ns_hkStackTracer_dumpStackTrace {
 // Layout of SYMBOL_INFO with the name storage that follows it.  src: PDB 1.10.155
 struct SymbolInfo
 {
@@ -698,7 +697,6 @@ void hkStackTracer::dumpStackTrace(const unsigned __int64* trace, int maxtrace,
         pfunc(traceBuffer, context);
     }
 }
-}   // namespace ns_hkStackTracer_dumpStackTrace
 
 // @f4 0x1418e4d50
 namespace ns_hkStackTracer_getStackTrace {
@@ -996,12 +994,6 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 
 // @f4 0x1418e50b0
 namespace ns_hkArrayBase_hkStackTracer_CallTree_Node_expandOne {
-// src: PC_PDB_2019 0x1418e50b0
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-};
 
 class hkArrayUtil
 {

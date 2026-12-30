@@ -17,6 +17,8 @@
 #include "shared/NiTFlags.h"
 #include "shared/NiTObjectArray.h"
 #include "BSTSingletonSDM.h"
+#include "types/NiCamera.h"
+#include "types/NiNode.h"
 
 // @f4 0x1407d1080
 namespace ns_BGSAutoWater_ctor {
@@ -192,9 +194,6 @@ public:
     uint32_t m_uiRefCount;      // 0x08
 };
 
-class NiAVObject : public NiObject
-{
-};
 
 class BSMultiBoundAABB : public NiObject
 {
@@ -355,7 +354,6 @@ public:
     T* m_pObject;
 };
 
-class NiCamera;
 struct NiUpdateData
 {
     NiUpdateData() : fTime(0.0f), pCamera(0), uiFlags(0), uiUnk18(0) {}
@@ -366,10 +364,6 @@ struct NiUpdateData
 };
 
 
-class NiNode : public NiAVObject
-{
-public:
-};
 
 class BSFadeNode
 {

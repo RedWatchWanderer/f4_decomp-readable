@@ -6,7 +6,6 @@
 #include <atomic>
 
 // @f4 0x141f8f200
-namespace ns_hclTransformSetDefinition_ctor {
 // src: RTTI (??_7hclTransformSetDefinition@@6B@ at 0x142e8ec08)
 extern "C" void hkStringPtr_ctor_char(void* string, const char* text);
 
@@ -26,7 +25,6 @@ hclTransformSetDefinition::hclTransformSetDefinition()
     hkStringPtr_ctor_char(&name, "Unnamed");
     memset(&link, 0, sizeof(link));
 }
-}   // namespace ns_hclTransformSetDefinition_ctor
 
 // @f4 0x141f8f240
 namespace ns_hclTransformSetDefinition_checkTransformSetValidity {

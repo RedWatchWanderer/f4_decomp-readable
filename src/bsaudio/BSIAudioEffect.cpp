@@ -16,6 +16,7 @@
 #include "shared/StreamBuffer.h"
 #include "BSTSingletonImplicit.h"
 #include "BSIntrusiveRefCounted.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x141aeb9b0
 namespace ns_BSIAudioEffectChain_dtor {
@@ -2823,12 +2824,6 @@ void BSTScatterTableBase_Rehash_BSIAudioEffectParameters(void* self)
 
 // @f4 0x141aedc40
 namespace ns_BSTScatterTableKernel_SetAt_BSIAudioEffect_2 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

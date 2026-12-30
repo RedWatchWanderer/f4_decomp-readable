@@ -19,6 +19,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/ScriptObjectRef.h"
 #include "shared/Sink.h"
+#include "types/TESActorBaseData.h"
 
 // @f4 0x1413f4080
 namespace ns_BGSTESNPCBindings_lambda_3917b636_operator_call {
@@ -278,18 +279,6 @@ public:
     uint64_t SoundTagComponent;
 };
 
-class TESActorBaseData : public BaseFormComponent
-{
-public:
-    virtual void CopyFromTemplateForms();   // slot 7
-    virtual bool GetIsGhost() const;        // slot 8
-    virtual bool GetInvulnerable() const;   // slot 9
-    void SetFlag(unsigned int auiFlag, bool abSet, bool abMarkChanged);
-
-    unsigned int uiActorBaseFlags;   // 0x8
-    short sUnk0C;                    // 0xc
-    unsigned short usLevel;          // 0xe
-};
 
 class TESNPC : public TESBoundAnimObject, public TESActorBaseData
 {

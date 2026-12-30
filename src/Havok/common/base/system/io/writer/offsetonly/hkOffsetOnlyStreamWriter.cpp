@@ -8,7 +8,6 @@
 #include "shared/hkObj.h"
 
 // @f4 0x1419347d0
-namespace ns_hkOffsetOnlyStreamWriter_ctor {
 // src: PC_PDB_2019 0x1419347d0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -26,7 +25,6 @@ hkOffsetOnlyStreamWriter::hkOffsetOnlyStreamWriter()
     : m_offset(0), m_eofOffset(0)
 {
 }
-}   // namespace ns_hkOffsetOnlyStreamWriter_ctor
 
 // @f4 0x141934800
 unsigned char* hkOffsetOnlyStreamWriter_isOk(const void* context, unsigned char* value)

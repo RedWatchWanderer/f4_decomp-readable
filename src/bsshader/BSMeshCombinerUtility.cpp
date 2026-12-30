@@ -6,6 +6,10 @@
 #include <intrin.h>
 #include <stdlib.h>
 #include <windows.h>
+#include "types/ScrapHeap.h"
+#include "types/MemoryManager.h"
+#include "shared/BSEventFlag.h"
+#include "types/BSComputeShader.h"
 
 // @f4 0x14285a090
 namespace ns_BSMeshCombinerUtility_TryScrapAlloc {
@@ -35,14 +39,7 @@ void* BSMeshCombinerUtility_TryScrapAlloc(uint32_t size)
 
 // @f4 0x14285a120
 namespace ns_BSMeshCombinerUtility_TryScrapFree {
-class ScrapHeap;
 
-class MemoryManager
-{
-public:
-	ScrapHeap* GetThreadScrapHeap();
-	void Deallocate(void* memory, bool aligned);
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -73,7 +70,6 @@ struct ID3D11Buffer;
 struct ID3D11ShaderResourceView;
 struct ID3D11UnorderedAccessView;
 struct ID3D11Query;
-class BSEventFlag;
 
 namespace BSGraphics
 {
@@ -112,13 +108,6 @@ namespace BSGraphics
 	};
 }
 
-class BSComputeShader
-{
-public:
-	virtual ~BSComputeShader();
-	virtual void UnknownVirtual08();   // placeholder, not used here
-	virtual void Run(unsigned int auiTechnique, unsigned int auiX, unsigned int auiY, unsigned int auiZ);
-};
 
 class BSMeshCombinerUtility
 {
@@ -286,12 +275,6 @@ public:
 };
 }
 
-class BSComputeShader {
-public:
-    virtual ~BSComputeShader();
-    virtual void DeleteThis();
-    virtual void Run(unsigned int technique, unsigned int groupsX, unsigned int groupsY, unsigned int groupsZ);
-};
 
 struct RendererThreadContext {
     BSGraphics::Context* context;

@@ -15,6 +15,18 @@
 #include "shared/NiBinaryStream.h"
 #include "shared/FixedString.h"
 #include "fields/NiPSysGravityModifier.h"
+#include "types/NiNode.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSGeometry.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/NiGeometry.h"
+#include "types/BSLines.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c5eeb0
 namespace ns_NiPSysGravityModifier_CreateClone {
@@ -208,29 +220,18 @@ namespace ns_NiPSysGravityModifier_LinkObject {
 
 // Private stand-ins until include/ has the types.
 class NiRTTI;
-class NiNode;
 class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
 class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
 class NiTriBasedGeom;
 class NiTriShape;
 class NiParticles;
 class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
-class NiCloningProcess;
 class NiStream;
 
 
@@ -656,7 +657,6 @@ void* NiPSysGravityModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c60470
 namespace ns_NiPSysGravityModifier_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysGravityModifier_ms_RTTI;
 
 class NiPSysGravityModifier {

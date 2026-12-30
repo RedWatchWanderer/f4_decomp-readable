@@ -15,6 +15,7 @@
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEventProperty.h"
 #include "fields/hkMultipleVertexBuffer.h"
+#include "types/hkMeshVertexBuffer.h"
 
 // @f4 0x141f5f4e0
 namespace ns_hkMultipleVertexBuffer_ctor_hkVertexFormat {
@@ -563,11 +564,6 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapA
 
 
 
-class hkMeshVertexBuffer {
-public:
-    virtual ~hkMeshVertexBuffer();
-    uint64_t m_refHeader;
-};
 
 class hkMultipleVertexBuffer : public hkMeshVertexBuffer {
 public:
@@ -1474,95 +1470,7 @@ public:
     const char* m_stringAndFlag;
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void __first_virtual_table_function__();
-    virtual const void* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
 
-    hkUint16 getMemorySizeAndFlags() const { return static_cast<hkUint16>(m_memSizeAndRefCount >> 16); }
-
-    // The low 16 bits are the reference count; objects without a memory size are not counted.
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline void addReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue + 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-        }
-    }
-
-    __forceinline void removeReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-            if ((newValue & 0xffff) == 0)
-            {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    mutable hkUint32 m_memSizeAndRefCount;
-};
-
-template<typename T>
-class hkRefPtr
-{
-public:
-    hkRefPtr() : m_pntr(0) {}
-
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline hkRefPtr(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr)
-        {
-            rp.m_pntr->addReference();
-        }
-        m_pntr = rp.m_pntr;
-    }
-
-    __forceinline ~hkRefPtr()
-    {
-        if (m_pntr)
-        {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-
-    __forceinline void operator=(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr)
-        {
-            rp.m_pntr->addReference();
-        }
-        if (m_pntr)
-        {
-            m_pntr->removeReference();
-        }
-        m_pntr = rp.m_pntr;
-    }
-
-    T* m_pntr;
-};
 
 template<typename T>
 class hkArrayBase
@@ -1998,11 +1906,6 @@ void hkArrayBase<hkMultipleVertexBuffer::VertexBufferInfo>::_clearAndDeallocate(
 
 // @f4 0x141f61710
 namespace ns_hkArrayBase_hkMultipleVertexBuffer_ElementInfo_expandOne {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {

@@ -1,24 +1,14 @@
 #include <memory>
 #include <intrin.h>
+#include "types/MemoryManager.h"
+#include "types/NiNode.h"
 
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
 extern void MemoryManager_Deallocate(MemoryManager*, void*, bool);
 extern void BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_dtor(void*);
 
-class NiNode {
-public:
-    virtual ~NiNode();
-    virtual void DeleteThis();
-    long refCount;
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-};
 
 namespace {
 class QueuedNodeAttaches {

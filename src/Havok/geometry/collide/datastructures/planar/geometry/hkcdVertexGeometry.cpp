@@ -19,6 +19,8 @@
 #include "shared/hkObj.h"
 #include "havok_base.h"
 #include "shared/hkFixedArray.h"
+#include "types/hkcdPlanarEntity.h"
+#include "types/hkcdPlanarEntityDebugger.h"
 
 // @f4 0x141fdd950
 namespace ns_hkcdVertexGeometry_VPolygonCollectionBase_ctor {
@@ -123,12 +125,6 @@ class hkArray : public hkArrayBase<T>
 class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometryPlanesCollection;
 
-// src: Havok (hkcdPlanarEntity)
-class hkcdPlanarEntity : public hkReferencedObject
-{
-public:
-    hkcdPlanarEntityDebugger* m_debugger;   // 10
-};
 
 class hkcdVertexGeometry : public hkcdPlanarEntity
 {
@@ -180,14 +176,8 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 
 
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometryPlanesCollection;
 
-// src: RTTI
-class hkcdPlanarEntity : public hkReferencedObject {
-public:
-    hkcdPlanarEntityDebugger* m_debugger;  // src: reasoned name
-};
 
 // src: RTTI
 class hkcdVertexGeometry : public hkcdPlanarEntity {
@@ -405,11 +395,7 @@ namespace hkcdVertexGeometryImpl
 
 // @f4 0x141fe2e30
 namespace ns_hkcdVertexGeometryImpl_computePolygonsAabbs {
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometryPlanesCollection;
-class hkcdPlanarEntity : public hkReferencedObject {
-  hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;
-};
 class hkcdVertexGeometry : public hkcdPlanarEntity {
 public:
   typedef hkHandle<unsigned, 0xffffffffu, struct EdgeIdDiscriminant> EdgeId;
@@ -1624,13 +1610,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 namespace ns_hkArrayBase_clearAndDeallocate_EdgeIdDiscriminant {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141fe7360)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 struct Elem {
     uint32_t f;
@@ -2419,7 +2398,6 @@ LocalHashSlot* hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair_reserve(LocalHa
 
 // @f4 0x141fe7b10
 namespace ns_hkArrayBase_setSize_EdgeIdDiscriminant {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -3354,25 +3332,8 @@ struct hkArrayUtil
 
 class hkcdVertexGeometry { public: struct EdgeIdDiscriminant; };
 
-template<class Value, Value Invalid, class Domain>
-struct hkHandle
-{
-    Value m_value;
-};
-struct hkContainerHeapAllocator;
 struct hkContainerTempAllocator;
 
-template<class T>
-class hkArrayBase
-{
-protected:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-public:
-    void _pushBack(hkMemoryAllocator& allocator, const T& item);
-};
 
 template<class T, class Allocator>
 class hkArray : public hkArrayBase<T>

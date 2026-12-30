@@ -35,6 +35,16 @@
 #include "BSTEventSource.h"
 #include "NiPoint3A.h"
 #include "TESObjectREFR.h"
+#include "types/bhkWorld.h"
+#include "types/TaskQueueInterface.h"
+#include "types/ExtraDataList.h"
+#include "types/NiControllerManager.h"
+#include "types/NiControllerSequence.h"
+#include "types/NiCamera.h"
+#include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/NiTextKeyExtraData.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // @f4 0x140142a40
 namespace ns_BGSOpenCloseForm_lambda_3917b636_operator_call {
@@ -449,7 +459,6 @@ void BGSOpenCloseForm_HandleAnimEnd_NiControllerSequence(void* self, void* other
 
 // @f4 0x1401433d0
 namespace ns_BGSOpenCloseForm_HandleAnimEndHavok {
-class bhkWorld;
 enum BIPED_PART;
 
 class BSFixedString {
@@ -465,10 +474,6 @@ extern BSFixedString FixedStrings_strCloseString;
 
 extern SettingT<INISettingCollection> bAnimateDoorPhysics;
 
-class TaskQueueInterface {
-public:
-    void QueueHavokAdd(NiAVObject* __restrict apObject, bhkWorld* apWorld, unsigned int auiFlags, BIPED_PART aePart);
-};
 
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
@@ -689,7 +694,6 @@ bool BGSOpenCloseForm::IsOpenCloseEvent(const BSFixedString& event, bool& open)
 
 // @f4 0x1401434c0
 namespace ns_BGSOpenCloseForm_HasOnlyOpenCloseAnims {
-class NiAVObject : public NiObjectNET {};
 
 class BSFixedString {
 public:
@@ -801,10 +805,7 @@ bool BGSOpenCloseForm::HasOnlyOpenCloseAnims(TESObjectREFR* reference)
 
 // @f4 0x140143720
 namespace ns_BGSOpenCloseForm_SetOpenState {
-class ExtraDataList;
 class NiAVObject;
-class NiControllerManager;
-class NiControllerSequence;
 class NiObjectNET;
 class NiTransform;
 class NiUpdateData;
@@ -843,7 +844,6 @@ public:
     char header[0x70];
     NiTransform m_kLocal;
 };
-class NiCamera;
 class NiUpdateData {
 public:
     float time;
@@ -1146,10 +1146,7 @@ void Owner::BGSOpenCloseForm_SnapHavokTo3D()
 namespace ns_BGSOpenCloseForm_IsAnimating {
 // src: PC_PDB_2019 0x140143b20
 
-class TESObjectCELL;
-class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
 
 extern "C" {
     extern BSFixedString FixedStrings_strOpenString;
@@ -1157,11 +1154,9 @@ extern "C" {
 }
 
 
-class NiAVObject : public NiObjectNET {};
 
 class NiControllerManager;
 
-class NiTextKeyExtraData;
 class NiControllerSequence : public NiRefObject {
 public:
     BSFixedString m_kName;
@@ -1193,7 +1188,6 @@ class TESBoundObject : public TESForm {};
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
     struct Event;
 }
@@ -2924,11 +2918,6 @@ typedef BSTScatterTableTraits<
 
 typedef BSTScatterTableBase<QueuedStateTableTraits> QueuedStateTable;
 
-class TaskQueueInterface
-{
-public:
-    void QueueSetOpenState(TESObjectREFR* apRef, bool abOpening, bool abSnap);
-};
 
 extern BSReadWriteLock QueuedStateLock;
 extern QueuedStateTable QueuedStateChanges_at_8;

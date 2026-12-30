@@ -13,6 +13,8 @@
 #include "BSIntrusiveRefCounted.h"
 #include <stdlib.h>
 #include <stdint.h>
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x142701ff0
 namespace ns_BSScript_StackFrame_PreSave {
@@ -193,11 +195,6 @@ void StackFrame::PreSave(IVMSaveLoadInterface &akSaveLoadInterface,
 
 // @f4 0x142704120
 namespace ns_BSScript_Stack_ConvertToStackTrace {
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc {
-  ScrapHeap* heap;
-  void *Allocate(unsigned) const;
-};
 
 template <class T, class Alloc, unsigned N>
 class BSTObjectArena : public Alloc {

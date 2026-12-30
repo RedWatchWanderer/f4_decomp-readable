@@ -5,9 +5,9 @@
 #include "shared/BSTFactoryManager.h"
 #include "shared/BSTScatterTable.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "types/MovementAgent.h"
 
 // @f4 0x142aaefe0
-namespace ns_init_autoRegisterMovementHandlerAgentSprintActionTrigger {
 class BSFixedString {
 public:
     const char* data;
@@ -18,10 +18,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
 }
 
-class MovementAgent {
-public:
-    static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
-};
 
 
 extern "C" {
@@ -70,7 +66,6 @@ int InitMovementHandlerAgentSprintActionTriggerCreator() {
     }
     return atexit(atexit_autoRegisterMovementHandlerAgentSprintActionTrigger);
 }
-}   // namespace ns_init_autoRegisterMovementHandlerAgentSprintActionTrigger
 
 // @f4 0x142be52f0
 // src: PC_PDB_2019 0x142aaf180: fSprintAccelerationMultSC. One definition, two functions: its dynamic initializer 0x142aaf180 and its atexit

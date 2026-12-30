@@ -10,6 +10,7 @@
 #include <atomic>
 #include "hknpSolverInfo.h"
 #include "hknpCollisionTypes.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
 
 // @f4 0x14177e8e0
 namespace ns_hkMath_quadFabs_hknpTriggerModifier {
@@ -833,7 +834,6 @@ class hknpDeactivationThreadData;
 class hknpSolverStepInfo;
 class hknpDeactivationStepInfo;
 class hknpSpaceSplitterData;
-class hkThreadLocalBlockStreamAllocator;
 class hknpSimulationThreadContext
 {
 public:

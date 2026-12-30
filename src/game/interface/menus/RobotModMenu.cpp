@@ -46,6 +46,14 @@
 #include "Actor.h"
 #include "BSTSingletonImplicit.h"
 #include "shared/Output.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSConstructibleObject.h"
+#include "types/ExtraDataList.h"
+#include "types/TESConditionItem.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSDamageType.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140ba9f90
 namespace ns_RobotModMenu_lambda_3917b636_operator_call {
@@ -654,8 +662,6 @@ RobotCustomizationData* RobotModMenu::GetItemExtraDataList()
 
 // @f4 0x140bacb70
 namespace ns_RobotModMenu_AddLooseModToModChoiceArray {
-class BGSKeyword;
-class BGSConstructibleObject;
 
 // A list of keywords of one type.  src: PC_PDB_2019 (class name)
 template <int TYPE>
@@ -1453,7 +1459,6 @@ extern "C" void* BuildABot_SelectionDirectionalExcludedMods_pTable;
 extern "C" unsigned int BuildABot_SelectionDirectionalExcludedMods_uiSize;
 extern "C" void* BuildABot_SelectionDirectionalExcludedMods_pTerminator;
 
-class ExtraDataList;
 class TESObjectMISC;
 
 class TESForm {
@@ -1576,7 +1581,6 @@ ForEachResult Lambda::operator()(BGSMod::Attachment::Mod* apForm) const
 
 // @f4 0x140baecd0
 namespace ns_RobotModMenu_lambda_c1e4ca27_operator_call {
-class BGSKeyword;
 class TESBoundObject : public TESForm {};
 namespace BGSMod { namespace Attachment {
 class Mod : public TESForm {
@@ -1591,7 +1595,6 @@ struct ConditionCheckParams {
     ConditionCheckParams(TESObjectREFR*, TESObjectREFR*, const TESForm*);
     char data[0x70];
 };
-class TESConditionItem;
 class TESCondition {
 public:
     TESConditionItem* head;
@@ -2117,7 +2120,6 @@ namespace BuildABot { class ModTreeNode; }
 struct FilterClosure;
 struct ModArena;
 
-struct BSTObjectArenaScrapAlloc {};
 
 template <class T, class A, unsigned N>
 struct BSTObjectArena : BSTObjectArenaScrapAllocBase {
@@ -2683,8 +2685,6 @@ int RobotModMenu_lambda_ffce3b7b_operator_call(__int64 self, __int64 apForm)
 
 // @f4 0x140bb0a60
 namespace ns_RobotModMenu_lambda_8f600430_operator_call {
-class TBO_InstanceData;
-class BGSDamageType;
 
 class BGSObjectInstance {
 public:
@@ -3543,7 +3543,6 @@ uint32_t BSTArray_Add_TESObjectWEAP(ArrayWrapper* array, void* a, uint32_t b)
 
 // @f4 0x140bb1d40
 namespace ns_BSTArray_ConstructItems_BSTTuple_RobotModMenu {
-class ScrapHeap;
 class BSScrapArrayAllocator {
 protected:
     ScrapHeap* pScrapHeap;
@@ -3796,7 +3795,6 @@ struct BSTTuple {
     Second second;
 };
 
-class ScrapHeap;
 
 // The block of a BSTArray that lives on a scrap heap.
 class BSScrapArrayAllocator {
@@ -5833,7 +5831,6 @@ void LocalBGSObjectInstanceExtra::BGSObjectInstanceExtra_ForEachModIndexData_lam
 
 // @f4 0x140bb3850
 namespace ns_BuildABot_ForEachModSlot_lambda_7eea1bc8 {
-class BGSKeyword;
 
 namespace BGSMod {
 namespace Attachment {

@@ -15,6 +15,8 @@
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "Setting.h"
 #include "shared/CFilter.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/NiNode.h"
 
 class bhkWorld;
 class BGSDecalGroup;
@@ -79,7 +81,6 @@ public:
     bhkWorld* GetHavokWorld();
 };
 
-class LOADED_REF_DATA;
 class BGSInventoryList;
 class TESObjectREFR : public TESForm
 {
@@ -163,7 +164,6 @@ private:
     uint64_t unk0; uint64_t unk8; uint64_t unk10; uint64_t unk18; uint64_t unk20; uint64_t unk28; uint64_t unk30;
 };
 
-class NiNode;
 class DECAL_CREATION_DATA
 {
 public:

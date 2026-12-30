@@ -11,6 +11,9 @@
 #include <intrin.h>
 #include <new>
 #include "shared/INavmeshSearchFilterSet.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSNavmeshTriangle.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x14078ce40
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -24,7 +27,6 @@ namespace ns_NavMeshSearchMultipleGoals_BuildNodePath {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 class BSNavmesh;
-class BSNavmeshInfo;
 
 // Q14: the engine's array template; its inline bodies decide the element and add code
 template <class T, class Allocator>
@@ -54,14 +56,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 };
 
-struct BSNavmeshTriangle
-{
-    unsigned short Vertices[3];
-    unsigned short Triangles[3];
-    float fHeight;
-    unsigned int TriangleFlags;
-    unsigned char ucTraversalFlags;
-};
 
 class BSNavmesh
 {
@@ -131,10 +125,6 @@ struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
     NiPoint3 Location;
 };
 
-struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle
-{
-    int iEdgeIndex;
-};
 
 namespace BSPathManagerUtils
 {

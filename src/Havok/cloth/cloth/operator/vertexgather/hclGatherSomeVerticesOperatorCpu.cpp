@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "shared/hclOperator.h"
+#include "types/hclBufferUsageTracker.h"
+#include "types/hclVectorBuffer.h"
 
 // @f4 0x141e267b0
 namespace ns_hclGatherSomeVerticesOperator_ctor_hclGatherSomeVerticesOperatorCpu {
@@ -73,8 +75,6 @@ FlagByte* hclGatherSomeVerticesOperator_spuSupported(void* unused, FlagByte* tar
 
 // @f4 0x141e26850
 namespace ns_hclGatherSomeVerticesOperator_getBufferUsage {
-struct hclBufferUsageTracker {
-};
 
 extern "C" void hclBufferUsageTracker_flagVertexRead(hclBufferUsageTracker* tracker, uint32_t bufferIdx, uint32_t vertexIdx, uint32_t component);
 extern "C" void hclBufferUsageTracker_flagVertexWritten(hclBufferUsageTracker* tracker, uint32_t bufferIdx, uint32_t vertexIdx, uint32_t component);
@@ -507,12 +507,6 @@ void hclGatherSomeVerticesOperator::_execute_simd_P(const hclBuffer& meshIn, con
 
 // @f4 0x141e26fe0
 namespace ns_hclGatherSomeVerticesOperator_execute_simd_PN {
-struct hclVectorBuffer {
-  void *m_bufferStart;
-  unsigned m_numElements;
-  hkUint8 m_stride;
-  unsigned m_flags;
-};
 struct hclTriangleBuffer {
   const void *m_bufferStart;
   unsigned m_numElements;

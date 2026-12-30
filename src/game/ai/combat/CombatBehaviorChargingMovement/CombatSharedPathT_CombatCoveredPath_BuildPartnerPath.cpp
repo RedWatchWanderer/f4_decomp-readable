@@ -15,6 +15,7 @@
 #include <new>
 #include "shared/BSPathingSearchParameters.h"
 #include "shared/BSPathingActorAttributes.h"
+#include "types/BSPathingGoal.h"
 
 // A handle to an Actor: the untyped pointer handle the engine stores.
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -93,15 +94,6 @@ struct BSPathingStart
     float Tangent;
 };
 
-struct BSPathingGoal
-{
-    NiPoint3 TargetPoint;
-    float fTargetAngleTolerance;
-    BSPathingLocation Location;
-    float fZDelta;
-    float fGoalRadius;
-    float fNormalizedSpeedAtGoal;
-};
 
 struct BSPathingSearchAreaRestrictions
 {

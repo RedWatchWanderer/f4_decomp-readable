@@ -21,6 +21,13 @@
 #include "BSHandleRefObject.h"
 #include "Actor.h"
 #include "shared/ProcessLists.h"
+#include "shared/HandleManager.h"
+#include "BSFixedString.h"
+#include "types/BSPathingRequest.h"
+#include "NiPointer.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSAIOperationsMeter.h"
+#include "types/BGSLoadedReferenceCollection.h"
 
 // @f4 0x1406f3170
 namespace ns_SandBoxTarget_ctor {
@@ -296,7 +303,6 @@ public:
 // instance of a class-template static the shared map does not name, read through its placeholder
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 
 // src: PDB 1.10.155 (GetSmartPointer and its parameters)
 template <class T, class Manager>
@@ -1030,7 +1036,6 @@ struct BSActorPathingMessageQueue : public BSIntrusiveRefCounted {
     BSReadWriteLock lock;    // +30
 };
 
-class BSFixedString;
 // The type name of package reference data.  src: PC_PDB_2019 (bound name)
 extern const BSFixedString kPackageDataRef2TypeName;
 class IAITarget;
@@ -1066,7 +1071,6 @@ public:
 };
 
 class IAIWorldLocation;
-class BSPathingRequest;
 namespace BGSSandbox {
     // The sandbox's state, procedure and activity.  src: PC_PDB_2019 (enum names); values src: reasoned
     enum STATE {
@@ -1915,7 +1919,6 @@ bool BGSProcedureSandboxExecState::MoveToNextLocation(Actor &arActor) {
 
 // @f4 0x1406f67c0
 namespace ns_BGSProcedureSandboxExecState_UpdateIsActorAtLocation {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int A, int B>
@@ -1955,17 +1958,6 @@ public:
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 class TESFileArray;
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    TESFileArray* pSourceFiles;         // 08
-    uint32_t uiFormFlags;       // 10
-    uint32_t uiFormID;          // 14
-    uint16_t usInGameFormFlags; // 18
-    uint8_t ucFormType;         // 1a
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -2020,35 +2012,6 @@ public:
     AIProcess* pCurrentProcess;     // 300
 };
 
-// src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // The handle manager's table entry, 0x10 bytes: the entry's handle bits, then the object.
 struct BSHandleEntry
@@ -2570,16 +2533,6 @@ public:
     bool IsReferenceRestored() const { return (static_cast<uint8_t>(flags >> 5) & 1) != 0; }
 };
 
-class BGSLoadGameBuffer
-{
-public:
-    void* vtable;
-    char* data;
-    uint32_t capacity;
-    uint32_t position;
-    void* reserved18;
-    void* reserved20;
-};
 
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
 {
@@ -3067,7 +3020,6 @@ void BGSProcedureSandboxExecState::ReleaseReservations()
 namespace ns_BGSProcedureSandboxExecState_ScanWorld {
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 
-class Actor;
 class TESFurniture;
 class TESObjectCELL;
 class TESObjectREFR;
@@ -3192,7 +3144,6 @@ public:
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
 };
-class Actor : public TESObjectREFR {};
 
 class BSActorPathingMessageQueue;
 class MemoryManager;
@@ -3340,12 +3291,10 @@ public:
 };
 extern Pathing *BSTSingletonSDMBase_pinstanceS_Pathing;
 extern float fSandBoxSearchRadius_uValue_str, fMinSandboxRescanSeconds_uValue_str, fMaxSandboxRescanSeconds_uValue_str, AITimer_fTimer;
-class BGSAIOperationsMeter;
 extern BGSAIOperationsMeter *BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;
 extern bool BGSAIOperationsMeter_CheckPermissionForEnumRefs(BGSAIOperationsMeter *) throw();
 extern void BGSAIOperationsMeter_LogEnumRefs(BGSAIOperationsMeter *) throw();
 extern float BSRandom_Float(float, float) throw();
-class BGSLoadedReferenceCollection;
 extern BGSLoadedReferenceCollection *pLoadedReferenceCollection;
 typedef bool (*EnumRef)(TESObjectREFR *, __int64);
 extern void BGSLoadedReferenceCollection_EnumIdleMarkersCloseToPoint(BGSLoadedReferenceCollection *, const NiPoint3 &,

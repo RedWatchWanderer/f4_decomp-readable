@@ -5,6 +5,8 @@
 #include <new>
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/CombatCoverEdgeSegment.h"
 
 // @f4 0x141004ef0
 namespace ns_CombatCoverMap_FindCoverReservations {
@@ -45,7 +47,6 @@ public:
 };
 template <class T, unsigned N> class BSTSmallArray;
 
-class BSNavmeshInfo;
 struct BSNavmeshTriangleHandle {
   const BSNavmeshInfo *meshInfo;
   unsigned short triangle;
@@ -71,7 +72,6 @@ public:
   unsigned int uiCoverKey;
   unsigned short usCoverEdgeIndexArray[2];
 };
-class CombatCoverEdgeSegment;
 class CombatCoverSearch;
 
 class CombatCoverReservation {

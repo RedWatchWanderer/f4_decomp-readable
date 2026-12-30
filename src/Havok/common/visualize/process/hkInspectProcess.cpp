@@ -10,6 +10,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "fields/hkInspectProcess.h"
+#include "types/hkClass.h"
 
 // @f4 0x141a8dab0
 namespace ns_hkInspectProcess_create {
@@ -272,11 +273,6 @@ void hkInspectProcess_init(__int64 self)
 
 // @f4 0x141a8e1c0
 namespace ns_hkInspectProcess_writeObject {
-class hkClass
-{
-public:
-    const char* getName() const;
-};
 
 namespace hkString { int strCmp(const char* left, const char* right); }
 
@@ -906,7 +902,6 @@ hkInspectProcess::ObjectPair& hkArray<hkInspectProcess::ObjectPair, hkContainerH
 }   // namespace ns_hkArray_hkInspectProcess_ObjectPair_hkContainerHeapAllocator_expandOne
 
 // @f4 0x141a8ec30
-namespace ns_hkInspectProcess_getProcessTag {
 extern "C" int hkInspectProcess_m_tag;
 
 class hkInspectProcess {
@@ -919,7 +914,6 @@ int hkInspectProcess::getProcessTag()
 {
     return hkInspectProcess_m_tag;
 }
-}   // namespace ns_hkInspectProcess_getProcessTag
 
 // @f4 0x141a8ec40
 namespace ns_hkArrayBase_hkInspectProcess_ObjectPair_getSize {

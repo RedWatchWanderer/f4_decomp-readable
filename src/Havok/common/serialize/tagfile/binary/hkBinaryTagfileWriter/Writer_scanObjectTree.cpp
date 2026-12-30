@@ -14,6 +14,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hkDataObject_Handle.h"
 #include "shared/hkStringMapOperations.h"
+#include "types/hkStridedBasicArray.h"
 
 // Private stand-ins until include/ has the classes (layouts from the game's offsets; the SDK's headers, trimmed to the members used).
 // src: Havok 2014.1.0 SDK, Common/Serialize/TypeManager/hkTypeManager.h (the members used)
@@ -110,7 +111,6 @@ class hkDataWorld;
 class hkDataClassImpl;
 class hkDataArrayImpl;
 class hkDataClass;
-struct hkStridedBasicArray;
 
 // src: Havok 2014.1.0 SDK, Common/Serialize/Data/hkDataObjectDeclarations.h
 struct hkDataClass_MemberInfo

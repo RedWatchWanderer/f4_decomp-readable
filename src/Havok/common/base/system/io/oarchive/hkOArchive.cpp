@@ -428,7 +428,6 @@ void hkOArchive_writeRaw(Object* apArg1)
 }   // namespace ns_hkOArchive_writeRaw
 
 // @f4 0x1417c5ec0
-namespace ns_hkOArchive_setByteSwap {
 // src: PC_PDB_2019 0x1417c5ec0  hkOArchive::setByteSwap
 struct hkOArchive
 {
@@ -441,7 +440,6 @@ void hkOArchive::setByteSwap(int on)
 {
     byteSwap = (uint8_t)on;
 }
-}   // namespace ns_hkOArchive_setByteSwap
 
 // @f4 0x1417c5ed0
 namespace ns_hkOArchive_getByteSwap {

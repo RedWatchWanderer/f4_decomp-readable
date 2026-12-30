@@ -3,6 +3,7 @@
 #include "BSFixedString.h"
 #include <string.h>
 #include "BSTSingletonImplicit.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x1410013b0
 namespace ns_CombatBlackboardFlag_ctor {
@@ -176,13 +177,6 @@ CombatBlackboard::~CombatBlackboard()
 
 // @f4 0x1410017d0
 namespace ns_CombatBlackboard_LoadGame {
-class BGSLoadGameBuffer {
-public:
-  unsigned LoadVariableSizedValue();
-  void LoadDataEndian(void *, unsigned, unsigned);
-  char buffer[0x20];
-  unsigned iBufferSize, iBufferPosition;
-};
 extern void BSFixedString_ctor(BSFixedString *);
 extern void BSFixedString_dtor(BSFixedString *);
 class BSFixedStringCS : public BSFixedString {

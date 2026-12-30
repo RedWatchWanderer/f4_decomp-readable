@@ -8,6 +8,8 @@
 #include "hkbContext.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
 #include "BSScrapArray.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x14161c1b0
 namespace ns_BShkbAnimationGraph_PushSpeedContour {
@@ -58,7 +60,6 @@ public:
     }
   }
 };
-struct BSMovementDataChangedEvent {};
 template <class E> class BSTEventSource {
 public:
   void Notify(const E &) throw();
@@ -128,10 +129,6 @@ public:
     void* pString;
 };
 
-class ScrapHeap {
-public:
-    void Deallocate(void* apMemory);
-};
 
 // The heap block of a scrap-heap array.
 class BSScrapArrayAllocator {
@@ -421,7 +418,6 @@ struct BSTArrayBaseOwner : BSTArrayBase
     ~BSTArrayBaseOwner() { BSTArrayBase_dtor(this); }
 };
 
-class ScrapHeap;
 
 
 template <class T>

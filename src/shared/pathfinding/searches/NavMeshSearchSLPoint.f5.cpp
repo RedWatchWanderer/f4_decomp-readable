@@ -18,11 +18,14 @@
 #include "shared/INavmeshSearchFilterSet.h"
 #include "shared/BSPathingLockData.h"
 #include "shared/BSPathingActorAttributes.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSNavmesh.h"
+#include "types/BSPathingGoal.h"
+#include "types/PathingRequestSafeStraightLine.h"
 
 // @f4 0x14078d480
 namespace ns_NavMeshSearchSLPoint_FindStraightLinePath {
-struct BSFastNavmeshEdgeHandle;
-class BSNavmeshInfo;
 class BSPathingAvoidNodeArray;
 class BSTSmallArrayHeapAllocatorCore;
 struct NiPoint3 {
@@ -269,19 +272,8 @@ namespace ns_NavMeshSearchSLPoint_CheckPointOnGoalCircle {
 #define NIPOINT2_SPECIAL_MEMBERS
 
 
-class BSNavmeshInfo;
 template <class T> class BSScrapArray;
-struct BSFastNavmeshEdgeHandle;
 
-// src: PC_PDB_2019
-class BSNavmesh : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~BSNavmesh();
-    virtual unsigned int QNavmeshID() = 0;
-
-    bool IsPointInsideTriangle(unsigned short ausTriangle, const NiPoint3& arPoint, float& arZDiff) const;
-};
 
 // src: PC_PDB_2019
 template <>
@@ -334,29 +326,8 @@ struct LocalPathingLocation : public BSPathingLocation
     }
 };
 
-// src: PC_PDB_2019
-class BSPathingGoal
-{
-public:
-    NiPoint3 TargetPoint;
-    float fTargetAngleTolerance;
-    BSPathingLocation Location;
-    float fZDelta;
-    float fGoalRadius;
-    float fNormalizedSpeedAtGoal;
-};
 
 
-// src: PC_PDB_2019
-class PathingRequestSafeStraightLine
-{
-public:
-    virtual ~PathingRequestSafeStraightLine();
-    char pad08[0x40];
-    BSPathingGoal Goal;
-    char pad98[0x28];
-    BSPathingActorAttributes ActorAttributes;
-};
 
 // src: PC_PDB_2019
 class BSNavmeshSearch

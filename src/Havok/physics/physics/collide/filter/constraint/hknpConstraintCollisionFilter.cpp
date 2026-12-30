@@ -11,6 +11,9 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "havok_base.h"
 #include "shared/hknpConstraintIdDiscriminant.h"
+#include "shared/hkPtrAndInt.h"
+#include "shared/hkSlot.h"
+#include "shared/hkSignal.h"
 
 // @f4 0x14176a8b0
 namespace ns_hknpConstraintCollisionFilter_ctor_hknpCollisionFilter {
@@ -624,32 +627,8 @@ namespace ns_hkSignal2_MemberSlot_call_hknpConstraintCollisionFilter {
 // those classes until include/ has them. The signal, slot, subscriber and argument types are named by the RTTI of
 // this slot's vtable.
 
-// src: Havok 2014.1.0 SDK, Common/Base/Types/hkPtrAndInt.h
-template <class PTYPE, class ITYPE = unsigned, ITYPE MASK = 0x3>
-class hkPtrAndInt
-{
-public:
-    uintptr_t m_ptrAndInt;
-};
 
-// src: Havok 2014.1.0 SDK, Common/Base/Types/hkSignalSlots.h
-struct hkSlot
-{
-    typedef hkPtrAndInt<hkSlot> SlotList;
 
-    virtual ~hkSlot() {}
-    virtual uint32_t matchMethod(const void* methodData, int methodLength) const = 0;
-
-    mutable SlotList m_next;
-    void* m_object;
-};
-
-struct hkSignal
-{
-    typedef hkPtrAndInt<hkSlot> SlotList;
-
-    mutable SlotList m_slots;
-};
 
 // src: Havok 2014.1.0 SDK, Common/Base/Types/hkSignalSlots.hxx (the two-argument signal)
 template <typename P0, typename P1>
@@ -673,14 +652,7 @@ struct hkSignal2 : hkSignal
 // src: RTTI (type names, from the slot vtable of this signal)
 class hknpWorld;  // src: RTTI
 
-// src: Havok 2014.1.0 SDK, Common/Base/Types/hkHandle.h
-template <typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
-struct hkHandle
-{
-    TYPE m_value;
-};
 
-struct hknpConstraintIdDiscriminant;  // src: RTTI
 typedef hkHandle<unsigned int, 0x7FFFFFFF, hknpConstraintIdDiscriminant> hknpConstraintId;
 
 class __single_inheritance hknpConstraintCollisionFilter;  // src: RTTI

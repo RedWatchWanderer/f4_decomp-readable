@@ -7,6 +7,9 @@
 #include <new>
 #include "TESForm.h"
 #include "BSTSingletonImplicit.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSListForm.h"
+#include "types/BGSStoryEvent.h"
 
 // @f4 0x1407ee320
 extern void* pEventDataFunctionNames[];
@@ -18,11 +21,8 @@ void* BGSStoryEventScriptFunctions_QFunctionName(int32_t index)
 
 // @f4 0x1407ee340
 namespace ns_BGSStoryEventScriptFunctions_GetEventData {
-class BGSKeyword;
-class BGSListForm { public: int GetItemIndex(const TESForm*) const; };
 class IKeywordFormBase { public: virtual ~IKeywordFormBase(); virtual bool HasKeyword(const BGSKeyword*,unsigned) const=0; };
 class BGSKeywordForm { public: virtual ~BGSKeywordForm(); IKeywordFormBase* Keywords() { return reinterpret_cast<IKeywordFormBase*>(reinterpret_cast<char*>(this)+8); } static BGSKeywordForm* GetFormAsKeywordForm(TESForm*); };
-class BGSStoryEvent { public: unsigned uiID, uiIndex; unsigned QValue(unsigned) const; };
 extern TESForm* BGSStoryEvent_QBaseForm(const BGSStoryEvent*,unsigned);
 class BGSStoryEventManager : public BSTSingletonImplicit<BGSStoryEventManager> { public: unsigned GetEventMemberIndex(unsigned,unsigned) const; };
 class BGSStoryEventScriptFunctions { public: enum FUNCTION { IsID, IsInList, GetValue, HasKeyword, Count }; static unsigned GetEventData(const BGSStoryEvent*, FUNCTION, unsigned, void*); };

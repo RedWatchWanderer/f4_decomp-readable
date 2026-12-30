@@ -20,6 +20,9 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include <new>
+#include "types/BSNavmeshVertex.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/BSNavmeshObstacleUndoData.h"
 
 // @f4 0x14255eaa0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -101,10 +104,6 @@ public:
     unsigned int uiFlags;       // 0x4
 };
 
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
-};
 
 struct BSNavmeshTriangle
 {
@@ -139,7 +138,6 @@ public:
     unsigned int uiEdgeFlags;                                          // 0x28
 };
 
-class bhkNPCollisionObject;
 class BSNavmeshObstacleData : public NiRefObject
 {
 public:
@@ -161,14 +159,6 @@ public:
     float SourceScale;                                    // 0x11c
 };
 
-class BSNavmeshObstacleUndoData : public NiRefObject
-{
-public:
-    uint64_t unk10;
-    uint64_t spObstacle_m_pObject;
-    uint64_t unk20;
-    unsigned int iFirstAddedTriangleIndex;   // the navmesh's triangle count before the cut
-};
 
 class BSNavmeshObstacleCutter
 {

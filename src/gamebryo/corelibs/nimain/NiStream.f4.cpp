@@ -20,6 +20,8 @@
 #include "NiPointer.h"
 #include "shared/NiBinaryStream.h"
 #include "shared/NiTMallocInterface.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiSearchPath.h"
 
 // @f4 0x141bb92f0
 namespace ns_NiStream_InsertObject {
@@ -235,8 +237,6 @@ public:
     virtual ~NiFile();
     virtual operator bool() const;
 };
-class NiObjectGroup;
-class NiSearchPath;
 
 // NiFile factory used to open a binary stream.
 // src: reasoned signature (path, mode, and buffer size)
@@ -1608,8 +1608,6 @@ public:
 };
 
 
-class NiObjectGroup;
-class NiSearchPath;
 
 class NiStream
 {

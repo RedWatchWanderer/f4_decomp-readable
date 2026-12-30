@@ -5,6 +5,7 @@
 #include "NiPoint3A.h"
 #include <xmmintrin.h>
 #include <cmath>
+#include "NiBound.h"
 
 // @f4 0x141bb1a90
 namespace ns_NiBound_ComputeFromData_NiPoint3 {
@@ -73,23 +74,11 @@ void NiBound::ComputeFromData(int count, const NiPoint3* points)
 
 // @f4 0x141bb1e80
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-namespace ns_NiBound_ComputeFromData_NiPoint3A {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 // src: reasoned (the unit's zero point, a dynamically set global NiPoint3)
 extern const NiPoint3 NiPoint3_ZERO;
 
-// src: PC_PDB_2019 NiBound (PDB class layout)
-class NiBound {
-public:
-    void ComputeFromData(int iQuantity, const NiPoint3A* pkData);
-
-    NiPoint3 m_kCenter;
-    union {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };
-};
 
 // Q14: the vector helpers take const references; by-value helpers or bare intrinsics leave the count in the other spare register
 // src: reasoned (lane-wise minimum)
@@ -144,7 +133,6 @@ void NiBound::ComputeFromData(int iQuantity, const NiPoint3A* pkData)
     m_kCenter.z = center.m128_f32[2];
     m_fRadius = sqrtf(fMaxSqr);
 }
-}   // namespace ns_NiBound_ComputeFromData_NiPoint3A
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
 // @f4 0x141bb2000

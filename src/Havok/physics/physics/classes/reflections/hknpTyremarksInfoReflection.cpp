@@ -163,7 +163,6 @@ void* Obj::hkArray_hknpTyremarkPoint_hkContainerHeapAllocator_ctor()
 }   // namespace ns_hkArray_hknpTyremarkPoint_hkContainerHeapAllocator_ctor
 
 // @f4 0x141e07280
-namespace ns_hkArrayBase_hknpTyremarksWheel_ctor {
 class hknpTyremarkPoint {
 public:
     hknpTyremarkPoint(class hkFinishLoadedObjectFlag);
@@ -172,7 +171,6 @@ public:
 hknpTyremarkPoint::hknpTyremarkPoint(class hkFinishLoadedObjectFlag)
 {
 }
-}   // namespace ns_hkArrayBase_hknpTyremarksWheel_ctor
 
 // @f4 0x141e07290
 namespace ns_hkArrayBase_hknpTyremarkPoint_ctor {

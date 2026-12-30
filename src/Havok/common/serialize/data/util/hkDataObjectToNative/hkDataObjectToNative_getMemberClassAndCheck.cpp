@@ -1,14 +1,13 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "shared/hkDataObject_Handle.h"
+#include "types/hkClass.h"
+#include "types/hkDataObjectTypeAttribute.h"
+#include "types/hkClassNameRegistry.h"
+#include "types/hkDataRefCounted.h"
+#include "types/hkDataClassImpl.h"
+#include "types/hkDataObjectImpl.h"
 
-// Havok 2014.1 hkClass.h
-class hkClass
-{
-	public:
-		const char* getName() const;
-		hkBool isSuperClass(const hkClass& other) const;
-};
 
 // hkClassMember::getAttribute(const char*) const (name missing from the shared map)
 const hkVariant* hkClassMember_getAttribute(const hkClassMember* member, const char* id);
@@ -16,44 +15,11 @@ const hkVariant* hkClassMember_getAttribute(const hkClassMember* member, const c
 // the string "hk.DataObjectType" (missing from the shared map)
 extern "C" const char str_hk_DataObjectType[];
 
-// Havok 2014.1 hkAttributes.h
-struct hkDataObjectTypeAttribute
-{
-	const char* m_typeName;
-};
-
-// Havok 2014.1 hkClassNameRegistry.h
-class hkClassNameRegistry : public hkReferencedObject
-{
-	public:
-		virtual const char* getName() const = 0;
-		virtual const hkClass* getClassByName(const char* className) const = 0;
-};
-
-// Havok 2014.1 hkDataObjectImpl.h
-class hkDataRefCounted
-{
-	public:
-		virtual ~hkDataRefCounted() {}
-		mutable int m_memSizeAndExternalCount;
-		mutable int m_count;
-};
-
-class hkDataClassImpl : public hkDataRefCounted
-{
-	public:
-		virtual const void* getWorld() const = 0;
-		virtual const char* getName() const = 0;
-};
 
 
-class hkDataObjectImpl : public hkDataRefCounted
-{
-	public:
-		typedef hkDataObject_Handle Handle;
-		virtual Handle getHandle() const = 0;
-		virtual const hkDataClassImpl* getClass() const = 0;
-};
+
+
+
 
 // Havok 2014.1 hkDataObject.h
 class hkDataClass

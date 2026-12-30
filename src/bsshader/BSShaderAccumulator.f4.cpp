@@ -8,6 +8,10 @@
 #include <new>
 #include <string.h>
 #include "NiPointer.h"
+#include "types/BSLight.h"
+#include "shared/BSShader.h"
+#include "types/BSShaderProperty.h"
+#include "types/BSGeometry.h"
 
 // @f4 0x14282cc00
 namespace ns_BSShaderAccumulator_ctor {
@@ -41,8 +45,6 @@ public:
 
 extern NiPoint3 NiPoint3_ZERO;
 
-class BSLight : public NiRefObject {
-};
 
 class ShadowSceneNode;
 
@@ -218,10 +220,6 @@ void BSShaderAccumulator::DoSunOcclusionQueury(BSGeometry * apSunGeometry, unsig
 
 // @f4 0x14282f480
 namespace ns_BSShaderAccumulator_RenderStencilAboveWater {
-class BSShader;
-class BSShaderProperty;
-class BSGeometry;
-class BSLight;
 
 class BSRenderPass
 {

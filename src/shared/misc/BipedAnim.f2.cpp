@@ -6,12 +6,12 @@
 #include <intrin.h>
 #include "NiExtraData.h"
 #include "NiPointer.h"
+#include "types/BSLight.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiNode.h"
 
 // @f4 0x1401c4b90
 namespace ns_BipedAnim_lambda_b5488091_operator_call {
-class BSLight;
-class NiCollisionObject;
-class NiNode;
 class NiTimeController;
 class TESObjectREFR;
 

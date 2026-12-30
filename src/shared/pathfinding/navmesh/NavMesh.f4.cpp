@@ -28,6 +28,13 @@
 #include "shared/HandleManager.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/BSNavmesh.h"
+#include "types/BSPathingDoor.h"
+#include "types/BSPathingCell.h"
+#include "types/BSCompressedNavmeshBounds.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BSNavmeshVertex.h"
+#include "types/BSNavmeshTriangle.h"
 
 // @f4 0x14073e2b0
 namespace ns_NavMesh_DeleteDoorPortalFromArray {
@@ -283,10 +290,6 @@ protected:
     static void UpdateInitState(char* storage, unsigned int* state);
 };
 
-class BSNavmesh;
-class BSPathingDoor;
-class BSPathingCell;
-class BSCompressedNavmeshBounds;
 class NavMesh;
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -402,13 +405,6 @@ public:
     T* pPtr;
 };
 
-class BSNavmesh : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~BSNavmesh();
-
-    bool GetBounds(NiPoint3& arMin, NiPoint3& arMax) const;
-};
 
 class NavMesh;
 class TESObjectCELL;
@@ -428,9 +424,6 @@ public:
 };
 
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
-{
-};
 
 template <class T, class Allocator, unsigned int N>
 class BSTObjectArena : public Allocator
@@ -598,8 +591,6 @@ struct BSNavmeshEdgeExtraInfo
     BSNavmeshTriangleEdgePortal Portal;
 };
 
-struct BSNavmeshVertex;
-struct BSNavmeshTriangle;
 class BSNavmeshInfo;
 
 class BSNavmesh : public BSIntrusiveRefCounted

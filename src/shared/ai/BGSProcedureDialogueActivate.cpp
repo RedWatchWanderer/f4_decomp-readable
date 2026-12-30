@@ -29,6 +29,9 @@
 #include "shared/BSPathingRequest.h"
 #include "MemoryManager.h"
 #include "fields/BGSProcedureDialogueActivateExecState.h"
+#include "types/TESPackage.h"
+#include "types/BGSProcedureDialogueExecState.h"
+#include "types/IPackageDataAIWorldLocationHandle.h"
 
 // @f4 0x1406c9460
 namespace ns_BGSProcedureDialogueActivate_lambda_3763db3e_ctor {
@@ -251,7 +254,6 @@ public:
   AIProcess *pCurrentProcess;
   ActorHandle GetActorHandle() throw();
 };
-class TESPackage;
 struct TargetContext {
   Actor *actor;
   TESPackage *package;
@@ -294,7 +296,6 @@ public:
   static void DestroySafe(const IAIWorldLocation *) throw();
 };
 class BSPathingRequest;
-class BGSProcedureDialogueExecState;
 class BGSProcedureDialogueActivateExecState {
 public:
   virtual ~BGSProcedureDialogueActivateExecState();
@@ -319,7 +320,6 @@ public:
   BGSProcedureDialogueActivateExecState *state;
   BGSPackageDataList &Data() const { return *package->data; }
 };
-class IPackageDataAIWorldLocationHandle;
 class BGSProcedureBase {
 public:
   struct ParameterArray {

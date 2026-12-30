@@ -18,6 +18,14 @@
 #include "Setting.h"
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSNavmeshCoverEdge.h"
+#include "types/BSNavmeshObstacleUndoData.h"
+#include "types/BSNavmeshClosedDoorInfo.h"
+#include "types/BSNavmeshTriangleDoorPortal.h"
+#include "types/BSNavmeshWaypoint.h"
+#include "types/BSNavmeshGrid.h"
+#include "types/BSNavmeshVertex.h"
 
 // @f4 0x1424dfe70
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -88,32 +96,9 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 };
 
 class BSPathingCell;
-class BSNavmeshInfo;
-class BSNavmeshCoverEdge;
-class BSNavmeshObstacleUndoData;
-struct BSNavmeshClosedDoorInfo;
-struct BSNavmeshTriangleDoorPortal;
-struct BSNavmeshWaypoint;
 class TESObjectCELL;
 
-// src: PDB 1.10.155 (the constructor, members at their offsets, the size, 0x30)
-struct BSNavmeshGrid
-{
-    BSNavmeshGrid();
 
-    unsigned int iGridSize;
-    float fColumnSectionLen;
-    float fRowSectionLen;
-    NiPoint3 GridBoundsMin;
-    NiPoint3 GridBoundsMax;
-    BSTArray<unsigned short, BSTArrayHeapAllocator>* GridData;
-};
-
-// src: PDB 1.10.155 (member at its offset, the size, 0xc)
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
-};
 
 // src: PDB 1.10.155 (static member, members at their offsets, GetFlag with its parameter, the size, 0x18)
 struct BSNavmeshTriangle

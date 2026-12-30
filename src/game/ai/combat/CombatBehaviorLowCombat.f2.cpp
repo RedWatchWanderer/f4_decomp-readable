@@ -5,6 +5,7 @@
 #include "shared/OpLessThan.h"
 #include "shared/OpNot.h"
 #include "shared/CombatState.h"
+#include "types/OpAnd.h"
 
 // @f4 0x14115cc40
 namespace ns_CombatBehaviorBinaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorFunc2 {
@@ -196,7 +197,6 @@ namespace CombatBehaviorTree
 
 CombatState* CombatBehaviorController_GetCurrentCombatState();
 
-struct OpAnd {};
 
 typedef bool (CombatState::*CombatStateTest)() const;
 typedef float (*ReferenceDistanceFunc)(const TESObjectREFR*, const TESObjectREFR*);

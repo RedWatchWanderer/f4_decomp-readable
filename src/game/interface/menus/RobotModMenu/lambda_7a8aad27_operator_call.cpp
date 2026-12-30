@@ -1,11 +1,11 @@
 #include "f4_common.h"
 #include "shared/ConditionCheckParams.h"
 #include "TESForm.h"
+#include "types/ExtraDataList.h"
+#include "shared/TESCondition.h"
 typedef uint64_t vfunc_t(...);
 
 class BGSConstructibleObject;
-class ExtraDataList;
-class TESCondition;
 namespace BGSMod {
 namespace Attachment {
 class Mod;
@@ -24,10 +24,6 @@ public:
 class BGSConstructibleObject {
 public:
     static ::BGSConstructibleObject * FindRecipe(::TESForm const *);
-};
-class TESCondition {
-public:
-    bool IsTrueForAllButFunction(::ConditionCheckParams &, unsigned int) const;
 };
 
 extern int BuildABot_SelectionDirectionalExcludedMods_uiSize;

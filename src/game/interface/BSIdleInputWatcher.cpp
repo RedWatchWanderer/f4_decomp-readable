@@ -10,6 +10,9 @@
 #include "shared/Member20_Object.h"
 #include "BSFixedString.h"
 #include "BSTEventSink.h"
+#include "types/BSInputEnableManager.h"
+#include "types/BSInputEventReceiver.h"
+#include "types/MenuOpenCloseEvent.h"
 
 // @f4 0x1409e6010
 namespace ns_BSIdleInputWatcher_ProcessEvent {
@@ -84,10 +87,6 @@ namespace ns_BSIdleInputWatcher_PerformInputProcessing {
 
 extern "C" __declspec(dllimport) uint64_t __stdcall GetTickCount64();
 
-class BSInputEnableManager {
-public:
-    bool UserEventEnabled(uint32_t auiFlags) const;
-};
 
 struct IdleInputEvent {
     bool bIdle;
@@ -111,15 +110,7 @@ public:
     uint64_t unk50;
 };
 
-class BSInputEventReceiver {
-public:
-    virtual ~BSInputEventReceiver();
-    virtual void PerformInputProcessing(const class InputEvent* apQueueHead);
 
-    bool bEnabled;
-};
-
-struct MenuOpenCloseEvent;
 
 
 class InputEvent {

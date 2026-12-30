@@ -1,10 +1,9 @@
 // Functions of Havok/cloth/cloth/simcloth/hclSimClothData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hclShape.h"
 
 // @f4 0x141ec2230
-namespace ns_hclSimClothData_addPerInstanceCollidable {
-class hclShape;
 class hclCollidable : public hkReferencedObject
 {
 public:
@@ -87,7 +86,6 @@ void hclSimClothData::addPerInstanceCollidable(hclCollidable const* templateColl
         }
     }
 }
-}   // namespace ns_hclSimClothData_addPerInstanceCollidable
 
 // @f4 0x141ec2700
 namespace ns_hclSimClothData_enableLandscapeCollision {

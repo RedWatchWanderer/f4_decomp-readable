@@ -6,6 +6,11 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
+#include "types/NiNode.h"
+#include "types/NiCamera.h"
+#include "types/VatsEffectControl.h"
+#include "types/BSCullingProcess.h"
 
 // @f4 0x1412b6330
 namespace ns_UI3DSceneManager_CreateUICamera {
@@ -188,72 +193,9 @@ void UI3DSceneManager::CreateUICamera() {
 
 // @f4 0x1412b6710
 namespace ns_UI3DSceneManager_AttachChild_INTERFACE_LIGHT_SCHEME {
-class NiAVObject;
 
 enum INTERFACE_LIGHT_SCHEME {};
 
-class NiNode {
-public:
-    virtual void Unk_00();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void UpdateControllers();
-    virtual void PerformOp();
-    virtual void AttachProperty();
-    virtual void SetMaterialNeedsUpdate();
-    virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void SetAppCulled();
-    virtual void GetObjectByName();
-    virtual void SetSelectiveUpdateFlags();
-    virtual void UpdateDownwardPass();
-    virtual void UpdateSelectedDownwardPass();
-    virtual void UpdateRigidDownwardPass();
-    virtual void UpdateWorldBound();
-    virtual void UpdateWorldData();
-    virtual void UpdateTransformAndBounds();
-    virtual void UpdateTransforms();
-    virtual void PreAttachUpdate();
-    virtual void PostAttachUpdate();
-    virtual void OnVisible();
-    virtual void AttachChild(NiAVObject* apChild, bool abFirstAvail);   // +0x1d0
-};
 
 class UI3DSceneManager {
 public:
@@ -277,22 +219,13 @@ void UI3DSceneManager::AttachChild(NiAVObject* apNewChild, INTERFACE_LIGHT_SCHEM
 }   // namespace ns_UI3DSceneManager_AttachChild_INTERFACE_LIGHT_SCHEME
 
 // @f4 0x1412b7170
-namespace ns_UI3DSceneManager_SetVatsEffectCamera {
 // src: PC_PDB_2019 0x1412b7170
 
 
-class NiCamera : public NiRefObject
-{
-};
 
 class BSShaderAccumulator;
 
 
-class VatsEffectControl
-{
-public:
-	static void SetCustomCamera(NiCamera* apCamera);
-};
 
 // The singleton base: the static buffer the manager is allocated in.
 class BSTSingletonSDMBase
@@ -303,7 +236,6 @@ public:
 
 // The manager that draws the interface: the culling process it owns, the
 // accumulator it renders through and the camera that accumulator looks from.
-class BSCullingProcess;
 class UI3DSceneManager : public BSTSingletonSDMBase
 {
 public:
@@ -318,7 +250,6 @@ void UI3DSceneManager::SetVatsEffectCamera(bool abReset)
 {
 	VatsEffectControl::SetCustomCamera(abReset ? NiPointer<NiCamera>() : m_spUICamera);
 }
-}   // namespace ns_UI3DSceneManager_SetVatsEffectCamera
 
 // @f4 0x142ad0290
 namespace ns_init_fBackgroundScreenLight3Z {

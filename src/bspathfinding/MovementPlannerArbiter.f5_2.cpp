@@ -9,6 +9,10 @@
 #include "IMovementState.h"
 #include <math.h>
 #include <new>
+#include "types/IMovementParameters.h"
+#include "types/ScrapHeap.h"
+#include "types/MovementArbiter.h"
+#include "types/IMovementPlannerSetArbitration.h"
 
 // @f4 0x14253b9f0
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -34,10 +38,6 @@ public:
   }
 };
 
-class IMovementParameters : public BSIntrusiveRefCounted {
-public:
-  virtual ~IMovementParameters();
-};
 template <class T> class BSTSmartPointer {
 public:
   T *ptr;
@@ -130,7 +130,6 @@ extern const void *WeightedModifierVisitor_NiPoint3_vftable[];
 extern const void *WeightedModifierVisitor_MovementVector_vftable[];
 extern const void *WeightedModifierVisitor_vftable[];
 
-class ScrapHeap;
 class BSTAlignedScrapArrayAllocatorBase {
 public:
   ScrapHeap* allocator;
@@ -259,16 +258,6 @@ static inline void ComputeEulerAngles(const NiPoint3 &arDirection, NiPoint3 &arA
   arAngles.z = atan2f_2(arDirection.x, arDirection.y);
 }
 
-class MovementArbiter {
-public:
-  virtual ~MovementArbiter();
-  void *unknown08;
-  IMovementState *pMovementState;
-};
-class IMovementPlannerSetArbitration {
-public:
-  virtual ~IMovementPlannerSetArbitration();
-};
 class MovementPlannerArbiter : public MovementArbiter, public IMovementPlannerSetArbitration {
   struct StateData {
     unsigned uiFlags;

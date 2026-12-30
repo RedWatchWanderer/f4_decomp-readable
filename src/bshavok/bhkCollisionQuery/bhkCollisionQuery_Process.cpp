@@ -10,6 +10,8 @@
 #include "shared/hkPtrAndInt.h"
 #include "shared/hkSignal.h"
 #include "shared/hkBitFieldStorage.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/hkCriticalSection.h"
 
 // bhkCollisionQuery::Process: runs the queued physics query batches (ray casts, shape casts and
 // closest-point queries) against the Havok world, under the query buffer write lock and a
@@ -437,18 +439,6 @@ extern QueryBuffer<hknpCollisionResult, 256> RayCastResultA;
 extern QueryBuffer<hknpCollisionResult, 256> ShapeCastResultA;
 extern QueryBuffer<hknpCollisionResult, 256> ClosestResultA;
 
-struct _RTL_CRITICAL_SECTION {
-    struct _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-    long LockCount;
-    long RecursionCount;
-    void* OwningThread;
-    void* LockSemaphore;
-    hkUint64 SpinCount;
-};
-class hkCriticalSection {
-public:
-    _RTL_CRITICAL_SECTION m_section;
-};
 
 class hknpThreadSafetyCheck {
 public:

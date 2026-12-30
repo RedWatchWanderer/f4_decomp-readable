@@ -2,14 +2,15 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "types/IDLE_ANIM_ROOT.h"
+#include "types/TESIdleManager.h"
+#include "types/TESConditionItem.h"
 
 // @f4 0x1405a8de0
 namespace ns_TESIdleForm_InitParents {
-class IDLE_ANIM_ROOT;
 class NiFormArray;
 class TESForm;
 class TESIdleForm;
-class TESIdleManager;
 extern class NiFormArray * TESIdleManager_GetLooseIdleArray(TESIdleManager const *self, class TESForm * apForm);
 extern class IDLE_ANIM_ROOT * TESIdleManager_AddIdleAnimRoot_TESIdleForm(TESIdleManager *self, class TESIdleForm * apForm);
 extern void NiFormArray_InsertFormAt(NiFormArray *self, unsigned int aiIndex, class TESForm * apForm);
@@ -40,7 +41,6 @@ public:
 struct IDLE_DATA {
     unsigned char loopMin, loopMax, flags;
 };
-class TESConditionItem;
 class TESIdleForm : public TESForm {
 public:
     TESConditionItem* Conditions;

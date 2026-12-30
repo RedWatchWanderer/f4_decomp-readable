@@ -6,6 +6,7 @@
 #include <new>
 #include "Setting.h"
 #include "fields/BSRenderPass.h"
+#include "types/BSLight.h"
 
 // @f4 0x14287d2a0
 namespace ns_BSRenderPass_ctor {
@@ -160,7 +161,6 @@ void BSRenderPass_dtor(uint8_t* self)
 
 // @f4 0x14287d430
 namespace ns_BSRenderPass_Set {
-class BSLight;
 
 struct BSRenderPass
 {

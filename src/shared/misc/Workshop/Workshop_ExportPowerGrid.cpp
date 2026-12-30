@@ -10,8 +10,10 @@
 #include "Workshop_ExtraData.h"
 #include "NiPointer.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/BGSKeyword.h"
+#include "types/BaseExtraList.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
-class BGSKeyword;
 
 class BSAutoReadLock {
 public:
@@ -20,13 +22,6 @@ public:
     BSReadWriteLock *pLock;
 };
 
-class BaseExtraList {
-public:
-    BSExtraData *GetExtraData(unsigned char acType) const;
-    BSExtraData *head;
-    BSExtraData **tail;
-    unsigned char *flags;
-};
 
 class ExtraDataList : public BSIntrusiveRefCounted {
 public:
@@ -125,7 +120,6 @@ public:
     char pad178[0x1b0 - 0x178];
 };
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Allocator, unsigned N>
 class BSTObjectArena : public Allocator {

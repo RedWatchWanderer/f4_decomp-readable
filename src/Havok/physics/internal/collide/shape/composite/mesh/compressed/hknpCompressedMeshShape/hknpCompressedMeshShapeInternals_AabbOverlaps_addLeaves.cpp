@@ -4,6 +4,7 @@
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "shared/hknpMaterialIdDiscriminant.h"
 #include "shared/hknpCollisionQueryContext.h"
+#include "types/hkRefCountedProperties.h"
 
 // Havok 2014.1 compressed mesh shape AABB query (hknpCompressedMeshShape.cpp): every primitive of a section whose
 // box overlaps the query AABB is reported, after the shape key mask and the collision filter, either as a key in an
@@ -240,7 +241,6 @@ struct hknpAabbQueryUtil
 	}
 };
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 	public:

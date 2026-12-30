@@ -11,6 +11,8 @@
 #include "shared/BGSLoadFormData.h"
 #include "shared/HandleManager.h"
 #include "NiPointer.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "shared/BGSObjectInstance.h"
 
 
 class BGSLoadGameBuffer
@@ -116,7 +118,6 @@ public:
 };
 
 class CombatObjectSaveLoadManager;
-class BGSSaveFormBuffer;
 
 template <class T, class Manager, class SaveBuffer, class LoadBuffer>
 class CombatObjectT
@@ -126,13 +127,6 @@ public:
 };
 
 class TBO_InstanceData;
-class BGSObjectInstance
-{
-public:
-    void LoadGame(BGSLoadFormBuffer* apBuffer);
-    TESForm* pObject;
-    TBO_InstanceData* pInstanceData;
-};
 
 class CombatEquippedItem
 {

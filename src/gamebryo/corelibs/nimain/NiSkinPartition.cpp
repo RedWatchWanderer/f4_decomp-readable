@@ -11,6 +11,7 @@
 #include <xmmintrin.h>
 #include "shared/NiBinaryStream.h"
 #include "NiPointer.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141bca800
 void NiObject_LinkObject();
@@ -670,7 +671,6 @@ void NiSkinPartition_ReplacePartitions(Owner* self, Element* data, int32_t count
 
 // @f4 0x141bcbc30
 namespace ns_NiSkinPartition_GetLevelActive {
-struct NiRTTI;
 
 namespace BSGraphics { class TriShape; }
 class NiSkinPartition : public NiObject {
@@ -1259,7 +1259,6 @@ void NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Add(U16Array* self,
 
 // @f4 0x141bcc6f0
 namespace ns_NiSkinPartition_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiSkinPartition_ms_RTTI;
 
 class NiSkinPartition {

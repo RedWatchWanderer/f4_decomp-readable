@@ -5,9 +5,9 @@
 #include <intrin.h>
 #include <new>
 #include "BSTArray_inst.h"
+#include "types/BSNavmeshCoverEdge.h"
 
 // @f4 0x1424fae00
-namespace ns_BSNavmeshObstacleData_ctor {
 // src: PC_PDB_2019 0x1424fae00
 extern "C" {
     extern long NiRefObject_ms_uiObjects;
@@ -58,7 +58,6 @@ BSNavmeshObstacleData::BSNavmeshObstacleData() {
     sp3DNode = 0;
     (void)nav;
 }
-}   // namespace ns_BSNavmeshObstacleData_ctor
 
 // @f4 0x1424faea0
 namespace ns_BSNavmeshObstacleData_dtor {
@@ -171,10 +170,6 @@ public:
     long m_uiRefCount;
 };
 
-struct BSNavmeshCoverEdge
-{
-    uint8_t data[8];
-};
 
 class CoverEdgeStorage
 {

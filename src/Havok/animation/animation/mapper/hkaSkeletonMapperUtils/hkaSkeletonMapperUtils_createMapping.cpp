@@ -3,8 +3,9 @@
 #define HK_SIMDFLOAT32_MEMBER_COMPARISONS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkLocalFrame.h"
+#include "types/Match.h"
 
-class hkLocalFrame;
 
 // src: Havok 2014.1.0 SDK, Animation/Animation/Rig/hkaBone.h
 class hkaBone
@@ -257,11 +258,6 @@ private:
 			hkaSkeletonMapperData& aToB, hkArray<hkInt16>& map_BtoA );
 };
 
-struct Match
-{
-	int m_indexA;
-	int m_indexB;
-};
 
 extern "C" hkError* hkSingleton_hkError_s_instance;   // hkSingleton<hkError>::s_instance
 // The library's hkSingleton<hkError>::getInstance, over the game's instance pointer.

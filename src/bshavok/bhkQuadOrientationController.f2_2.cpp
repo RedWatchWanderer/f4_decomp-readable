@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/bhkICharOrientationController.h"
 extern "C"
 {
     extern const __declspec(align(16)) int hkVector4fComparison_maskToComparison_bhkQuadOrientationController[16 * 4];   // comparison masks
@@ -21,15 +22,6 @@ namespace ns_bhkQuadOrientationController_AddToClosestSupportImpl {
 // src: PDB 1.10.155
 class bhkCharacterController;
 
-// The base only contributes the vtable pointer and the reference count, so the
-// support arrays of the derived controller start at offset 0x10.
-// src: PDB 1.10.155
-class bhkICharOrientationController : public hkReferencedObject
-{
-public:
-    virtual void UpdateSupportQueryLocationsImpl(bhkCharacterController* character);
-    virtual void AddToClosestSupportImpl(const hkVector4f& arPosC);
-};
 
 // src: PDB 1.10.155
 class bhkQuadOrientationController : public bhkICharOrientationController

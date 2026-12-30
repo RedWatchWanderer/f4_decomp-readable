@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "types/NiCamera.h"
 
 // @f4 0x140678580
 namespace ns_BSFaceGenManager_ctor {
@@ -83,7 +84,6 @@ struct TextureUpdateLock : BSSpinLock {
     TextureUpdateLock() { owningThread = 0; lockCount = 0; }
 };
 class TESNPC;
-class NiCamera;
 class BSFaceGenManager : FaceGenSingleton {
 public:
     struct PendingCustomizationData {

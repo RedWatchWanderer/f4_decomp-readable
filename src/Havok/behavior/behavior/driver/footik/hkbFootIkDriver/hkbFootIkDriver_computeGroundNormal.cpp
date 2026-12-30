@@ -2,11 +2,11 @@
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #include "f4_common.h"
 #include "hkbContext.h"
+#include "types/hkaMirroredSkeleton.h"
 
 class hkaFootPlacementIkSolver;
 class hkaSkeleton;
 class hkaSkeletonMapper;
-class hkaMirroredSkeleton;
 class hkbAnimationBindingSet;
 class hkbCharacterControllerDriver;
 class hkbCharacterControllerInstance;

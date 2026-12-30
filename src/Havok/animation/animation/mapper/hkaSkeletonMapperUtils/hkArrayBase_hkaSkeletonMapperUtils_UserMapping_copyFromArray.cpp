@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "havok_base.h"
+#include "types/hkArrayUtil.h"
 
 enum hkResultEnum
 {
@@ -17,11 +18,6 @@ struct hkResult
 };
 
 
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int elemSize);
-};
 
 class hkPlacementNewArg;
 inline void* operator new(size_t, hkPlacementNewArg* p) throw() { return p; }

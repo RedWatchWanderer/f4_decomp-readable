@@ -14,6 +14,8 @@
 #include "NiPoint2.h"
 #include "NiPoint4.h"
 #include "stddef.h"
+#include "types/NiRTTI.h"
+#include "types/BSOcclusionShape.h"
 
 // @f4 0x141cca4e0
 namespace ns_BSOcclusionPlane_WithinFrustum {
@@ -89,11 +91,6 @@ namespace ns_BSOcclusionPlane_WithinFrustumDistFirst {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
 
-class NiRTTI;
-class NiObject : public NiRefObject {
-public:
-    virtual const NiRTTI *GetRTTI() const;
-};
 
 class NiPlane {
 public:
@@ -111,13 +108,6 @@ public:
     unsigned int m_uiActivePlanes, m_uiBasePlaneStates, m_Pad[2];
 };
 
-class BSOcclusionShape : public NiObject {
-public:
-    NiPoint3A kCenter;
-    NiMatrix3 kRotation;
-    int kCullResult;
-    bool bDirtyVertices;
-};
 
 class BSOcclusionPlane : public BSOcclusionShape {
 public:
@@ -274,15 +264,6 @@ public:
     unsigned int m_Pad[2];
 };
 
-// src: PC_PDB_2019 (class BSOcclusionShape)
-class BSOcclusionShape : public NiObject
-{
-public:
-    NiPoint3A kCenter;
-    NiMatrix3 kRotation;
-    int kCullResult;
-    bool bDirtyVertices;
-};
 
 // src: PC_PDB_2019 (class BSOcclusionPlane, 304 bytes)
 class BSOcclusionPlane : public BSOcclusionShape

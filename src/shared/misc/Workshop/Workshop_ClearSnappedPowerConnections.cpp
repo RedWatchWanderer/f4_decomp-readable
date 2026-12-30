@@ -13,21 +13,10 @@
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
+#include "types/BaseExtraList.h"
+#include "types/ExtraDataList.h"
 extern void* WorkshopStackedItemParentObject_pForm;
 extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Workshop_hCurrentWorkshop;
-class BaseExtraList
-{
-public:
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
-};
-class ExtraDataList : public BSIntrusiveRefCounted
-{
-public:
-    BaseExtraList ExtraData;
-    BSReadWriteLock ExtraRWLock;
-};
 void BSReadWriteLock_LockForRead(BSReadWriteLock* apLock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* apLock);
 struct ExtraDataReadLock

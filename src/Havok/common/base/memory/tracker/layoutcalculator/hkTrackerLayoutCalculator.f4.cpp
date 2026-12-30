@@ -5,6 +5,11 @@
 #include <intrin.h>
 #include "shared/hkSubString.h"
 #include "shared/hkStringMapOperations.h"
+#include "types/hkTrackerLayoutHandler.h"
+#include "types/hkClass.h"
+#include "types/hkTrackerTypeTreeNode.h"
+#include "types/hkTrackerTypeTreeCache.h"
+#include "types/hkTrackerLayoutBlock.h"
 
 // @f4 0x141abce10
 namespace ns_hkTrackerLayoutCalculator_getHandler {
@@ -44,7 +49,6 @@ public:
     unsigned __int64 getWithDefault(unsigned __int64 key, unsigned __int64 def) const;
 };
 
-class hkTrackerLayoutHandler;
 
 struct hkLocalCharArray
 {
@@ -170,7 +174,6 @@ struct hkTrackerLayoutBlock {
 };
 
 class hkTrackerLayoutCalculator;
-class hkClass;
 class hkStatisticsCollector;
 
 // src: Havok (class name)
@@ -250,7 +253,6 @@ void hkTrackerLayoutCalculator::getReferencesRecursive(hkTrackerLayoutBlock* cur
 
 // @f4 0x141abd960
 namespace ns_hkTrackerLayoutCalculator_flattenTypes {
-class hkTrackerTypeTreeNode;
 class hkTrackerTypeLayout : public hkReferencedObject {
 public:
   struct Member {
@@ -308,10 +310,6 @@ void hkTrackerLayoutCalculator::flattenTypes() {
 // @f4 0x141abde70
 namespace ns_hkTrackerLayoutCalculator_ctor {
 // Havok 2014.1 hkTrackerTypeTreeCache.h
-class hkTrackerTypeTreeNode;
-class hkTrackerTypeTreeCache : public hkReferencedObject
-{
-};
 
 
 template <typename Operations, typename Allocator = hkContainerHeapAllocator>
@@ -354,7 +352,6 @@ public:
 };
 
 // Havok 2014.1 hkTrackerLayoutCalculator.h
-struct hkTrackerLayoutBlock;
 class hkTrackerLayoutCalculator;
 class hkTrackerTypeLayout;
 
@@ -570,11 +567,6 @@ class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;  // container heap allocator
 
 
-class hkBaseObject
-{
-public:
-	virtual ~hkBaseObject() {}
-};
 
 
 
@@ -594,7 +586,6 @@ public:
 	uint64_t unk10;
 };
 
-class hkTrackerLayoutHandler;
 
 template <class V, class Allocator>
 class hkStorageStringMap : public hkCachedHashMap<hkStringMapOperations, Allocator>
@@ -604,9 +595,6 @@ public:
 	void clear() throw();
 };
 
-class hkTrackerTypeTreeCache : public hkReferencedObject
-{
-};
 
 class hkTrackerLayoutCalculator : public hkReferencedObject
 {
@@ -788,7 +776,6 @@ extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
 
 
-struct hkTrackerTypeTreeNode;
 
 // One member of a tracked type layout.
 class hkTrackerTypeLayout : public hkReferencedObject

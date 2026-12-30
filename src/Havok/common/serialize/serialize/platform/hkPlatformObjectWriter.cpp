@@ -10,6 +10,8 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "havok_base.h"
+#include "types/hkStructureLayout.h"
+#include "types/hkPlatformObjectWriter.h"
 
 // @f4 0x141934e00
 namespace ns_hkPlatformObjectWriter_Cache_ctor {
@@ -208,20 +210,8 @@ hkResult* hkPlatformObjectWriter::writeRaw(hkResult* result, hkStreamWriter* wri
 }   // namespace ns_hkPlatformObjectWriter_writeRaw
 
 // @f4 0x141935440
-namespace ns_hkPlatformObjectWriter_getLayout {
 // src: PC_PDB_2019 0x141935440
 
-// The layout rules a structure is serialized with.
-class hkStructureLayout
-{
-public:
-    enum LayoutRules
-    {
-        RULES_UNKNOWN
-    };
-
-    LayoutRules m_rules; // 0x00
-};
 
 // Havok's object copier: it owns the layout the serializers ask it for.
 class hkObjectCopier
@@ -231,23 +221,12 @@ public:
     hkStructureLayout m_layout;     // 0x14
 };
 
-class hkPlatformObjectWriter
-{
-public:
-    hkStructureLayout const& getLayout() const;
-
-private:
-    unsigned char unknown_00[0x10]; // 0x00: writer base state
-    hkObjectCopier* m_copier;       // 0x10
-    void* m_cache;                  // 0x18
-};
 
 // The layout rules the writer's copier carries.
 hkStructureLayout const& hkPlatformObjectWriter::getLayout() const
 {
     return m_copier->m_layout;
 }
-}   // namespace ns_hkPlatformObjectWriter_getLayout
 
 // @f4 0x141935450
 namespace ns_hkObjectWriter_ctor {

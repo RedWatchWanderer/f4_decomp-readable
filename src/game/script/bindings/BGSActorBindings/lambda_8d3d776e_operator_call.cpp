@@ -1,11 +1,7 @@
 #include "f4_common.h"
+#include "types/ExtraDataList.h"
 
-class ExtraDataList;
 int BGSActorBindings_lambda_8d3d776e_operator_call(uint64_t *a1,int64_t a2);
-class ExtraDataList {
-public:
-    char GetQuickkeyIndex() const;
-};
 
 int BGSActorBindings_lambda_8d3d776e_operator_call(uint64_t *self,int64_t arItem)
 {

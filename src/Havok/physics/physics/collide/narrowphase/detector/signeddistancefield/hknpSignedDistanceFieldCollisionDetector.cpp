@@ -6,6 +6,10 @@
 #include <type_traits>
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpMaterialIdBaseDiscriminant.h"
 
 // @f4 0x141788830
 namespace ns_hknpCachedVertexReader_consumeRemaining {
@@ -194,8 +198,6 @@ namespace ns_hknpCachedVertexReader_readContactPointCache {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #endif
 
-class hkBlockStreamAllocator;
-class hkThreadLocalBlockStreamAllocator;
 namespace hkBlockStreamBase
 {
 	struct Block;
@@ -206,7 +208,6 @@ namespace hkcdGsk
 {
 	struct Cache;
 }
-struct hknpBodyIdBaseDiscriminant;
 struct hknpCollisionCache;
 struct hknpCollisionCacheType;
 struct hknpCollisionCacheDestructReason;
@@ -248,9 +249,6 @@ namespace hkcdGsk
 	};
 }
 
-struct hknpBodyIdBaseDiscriminant
-{
-};
 
 struct hknpMaterialIdBaseDiscriminant
 {
@@ -689,7 +687,6 @@ namespace ns_hknpManifoldCollisionCache_setNumContactPoints {
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
-class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
 	struct Block;
 }
@@ -699,9 +696,7 @@ namespace hkBlockStreamBase {
 namespace hkcdGsk {
 	struct Cache;
 }
-struct hknpBodyIdBaseDiscriminant;
 struct hknpManifoldCollisionCache;
-struct hknpMaterialIdBaseDiscriminant;
 namespace hkcdGsk {
 	struct Cache
 	{
@@ -724,12 +719,6 @@ struct hknpManifoldCollisionCache : public hknpGskCollisionCache
 	unsigned char m_numContactPoints;
 	__declspec(align(4)) unsigned char m_scratch2[0x4];
 	hkVector4f m_integratedFrictionRhs;
-};
-struct hknpBodyIdBaseDiscriminant
-{
-};
-struct hknpMaterialIdBaseDiscriminant
-{
 };
 extern const hkVector4f g_vectorfConstants_2_m128_f32_0;
 

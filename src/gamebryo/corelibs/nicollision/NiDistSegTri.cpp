@@ -6,13 +6,13 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "types/NiTrigon.h"
 
 // @f4 0x141bffdf0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_NiSqrDistance_Compute_NiSegment_NiTrigon {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
@@ -29,14 +29,6 @@ public:
     NiPoint3 m_kDirection;
 };
 
-// src: Gamebryo 2.6 source (NiTrigon.h); PC_PDB_2019 layout (size 0x24)
-class NiTrigon
-{
-public:
-    NiPoint3 m_kOrigin;
-    NiPoint3 m_kEdge0;
-    NiPoint3 m_kEdge1;
-};
 
 // src: PC_PDB_2019 (NiSqrDistance)
 class NiSqrDistance
@@ -643,7 +635,6 @@ float NiSqrDistance::Compute(const NiSegment& kSeg, const NiTrigon& kTri,
 
     return fMin;
 }
-}   // namespace ns_NiSqrDistance_Compute_NiSegment_NiTrigon
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSTEventSource.h"
 #include <intrin.h>
+#include "types/QueuedChildren.h"
 
 // @f4 0x141ca7bd0
 namespace ns_QueuedFile_ctor {
@@ -103,7 +104,6 @@ public:
 };
 
 // src: PDB 1.10.155
-class QueuedChildren;
 class QueuedFile : public IOTask
 {
 public:

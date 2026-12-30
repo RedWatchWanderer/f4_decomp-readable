@@ -3,6 +3,8 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkcdPlanarEntityDebugger.h"
+#include "types/hkcdPlanarEntity.h"
 
 // @f4 0x142037370
 namespace ns_hkcdConvexCellsTree2D_ctor {
@@ -28,13 +30,7 @@ public:
 
 
 class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject {};
-class hkcdPlanarEntityDebugger;
 
-class hkcdPlanarEntity : public hkReferencedObject
-{
-public:
-    hkcdPlanarEntityDebugger* m_debugger;       // 0x10
-};
 
 class hkcdPlanarGeometryPolygonCollection
 {

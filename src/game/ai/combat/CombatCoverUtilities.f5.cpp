@@ -25,6 +25,12 @@
 #include "shared/BGSEquipIndex.h"
 #include "shared/CombatInventory.h"
 #include "hknpCollisionTypes.h"
+#include "types/CombatBehaviorController.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSNavmeshCoverEdge.h"
+#include "types/BSNavmeshTriHandle.h"
+#include "types/BSNavmeshEdgeHandle.h"
+#include "types/CombatCoverEdge.h"
 
 // @f4 0x1410090e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -39,7 +45,6 @@ namespace ns_CombatCoverSearchData_ctor_CombatController {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class CombatBehaviorController;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 struct HandleEntry {
   unsigned iHandleEntryBits;
@@ -402,7 +407,6 @@ enum ACTOR_STANCE
 };
 
 
-class BSNavmeshInfo;
 class BSPathingLocation
 {
 public:
@@ -800,13 +804,6 @@ class CombatCoverLocation;
 template <class TSmartPointerObject> struct BSTSmartPointerIntrusiveRefCount;
 template <class TSmartPointerObject, template <class TSmartPointerTraitsObject> class TSmartPointerTraits> class BSTSmartPointer;
 
-// src: PDB 1.10.155 (the cover edge: the vertex indices and the data word)
-class BSNavmeshCoverEdge
-{
-public:
-    unsigned short usVertexArray[2];
-    unsigned int uiData;
-};
 
 
 // src: PDB 1.10.155 (the navmesh: the reference count base, QNavmeshID and QCoverEdge; the rest is a gap named by its offset)
@@ -1204,7 +1201,6 @@ struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle
     unsigned char pad14[0x4];
 };
 
-class BSNavmeshInfo;
 struct BSNavmeshTriHandle
 {
     BSNavmeshTriHandle& operator=(const BSNavmeshTriHandle& r)
@@ -1764,21 +1760,6 @@ struct hknpRayCastQuery : hknpCollisionQuery {
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 class CombatObject : public NiRefObject {};
-class BSNavmeshInfo;
-struct BSNavmeshTriHandle {
-  BSNavmeshInfo *pNavMeshInfo;
-  unsigned short usTriangle;
-};
-struct BSNavmeshEdgeHandle : BSNavmeshTriHandle {
-  int iEdgeIndex;
-};
-struct CombatCoverEdge {
-  BSNavmeshEdgeHandle hEdge;
-  NiPoint3 VertexArray[2], Normal, EdgeVector;
-  float fLength;
-  unsigned uiCoverKey;
-  unsigned short usCoverEdgeIndexArray[2];
-};
 struct CombatCoverLocation : CombatObject {
   CombatCoverEdge CoverEdge;
   char CoverEdgeSegment[24];

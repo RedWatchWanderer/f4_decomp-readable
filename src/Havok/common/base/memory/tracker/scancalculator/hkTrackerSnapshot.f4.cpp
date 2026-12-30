@@ -2,13 +2,11 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkClass.h"
+#include "types/hkMemorySnapshot.h"
 
 // @f4 0x141abb6f0
 namespace ns_hkTrackerSnapshot_init {
-class hkClass {
-public:
-    bool equals(const hkClass* other) const;
-};
 
 struct hkDefaultMemoryTracker {
     struct ClassAlloc {
@@ -29,12 +27,6 @@ struct hkDefaultMemoryTracker {
     hkMapBase<hkUlong, ClassAlloc*> m_classMap;
 };
 
-class hkMemorySnapshot {
-public:
-    hkUint8 m_pad[0x60];
-    void setAllocator(hkMemoryAllocator* a);
-    void sort();
-};
 
 class hkMemorySystem {
 public:

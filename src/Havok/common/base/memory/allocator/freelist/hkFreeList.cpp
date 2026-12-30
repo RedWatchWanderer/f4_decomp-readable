@@ -1011,7 +1011,6 @@ void hkFreeList_walkMemoryBlockList(RangeList* list, RangeNode* node, void (*cal
 }   // namespace ns_hkFreeList_walkMemoryBlockList
 
 // @f4 0x1419e99d0
-namespace ns_hkFreeList_checkFreeBlocks {
 
 
 class hkFreeList
@@ -1088,7 +1087,6 @@ hkBool hkFreeList::_checkFreeBlocks()
     }
     return true;
 }
-}   // namespace ns_hkFreeList_checkFreeBlocks
 
 // @f4 0x1419e9c50
 namespace ns_hkFreeList_moveTopToFree {

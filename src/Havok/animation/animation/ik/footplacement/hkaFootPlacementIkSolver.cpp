@@ -143,7 +143,6 @@ hkaFootPlacementIkSolver::Input::Input()
 
 // @f4 0x14171ec60
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkaFootPlacementIkSolver_ctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 class hkaSkeleton;
 class hkaFootPlacementIkSolver : public hkReferencedObject {
@@ -176,7 +175,6 @@ hkaFootPlacementIkSolver::hkaFootPlacementIkSolver(const Setup& setup)
       m_lockedFootPositionInWS(hkVector4f::getZero()), m_footLockUnlockFactor(0), m_firstTime(true),
       m_footUnlockingOffset(hkVector4f::getZero())
 {}
-}   // namespace ns_hkaFootPlacementIkSolver_ctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x14171f9f0

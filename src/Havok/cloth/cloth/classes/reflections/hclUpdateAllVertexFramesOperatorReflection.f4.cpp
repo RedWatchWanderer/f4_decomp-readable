@@ -5,6 +5,7 @@
 #include "shared/NameString.h"
 #include "shared/hclOperator.h"
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141e040e0
 namespace ns_finishLoadedObjecthclUpdateAllVertexFramesOperator {
@@ -48,14 +49,6 @@ const void* getVtablehclUpdateAllVertexFramesOperator()
 namespace ns_hclUpdateAllVertexFramesOperator_dtor {
 // src: PC_PDB_2019 0x141e041a0
 
-class hkMemoryAllocator {
-public:
-    virtual void f00();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 extern "C" char hkContainerHeapAllocator_s_alloc[];
 
@@ -65,19 +58,7 @@ struct hkContainerHeapAllocator {
     }
 };
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject {
-public:
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual void deleteThis() const;
-    uint32_t m_memAndRef;
-    uint32_t m_pad0C;
-};
 
 template <class T>
 struct hkPodArray {

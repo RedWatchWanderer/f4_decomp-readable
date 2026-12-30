@@ -14,6 +14,7 @@
 #include "havok_base.h"
 #include <intrin.h>
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 class TESObjectCELL;
 // src: PC_PDB_2019 hkcdRay (fields)
@@ -128,7 +129,6 @@ struct WarnedReferenceNode
     unsigned int count;
 };
 
-struct BSTObjectArenaScrapAlloc;
 
 template <class Key, class Value, class Entry, class Allocator, unsigned int PageSize, unsigned int Flags>
 class BSTBTreePolicy

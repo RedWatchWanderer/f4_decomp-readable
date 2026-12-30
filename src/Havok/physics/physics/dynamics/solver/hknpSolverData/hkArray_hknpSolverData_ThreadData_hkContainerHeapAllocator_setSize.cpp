@@ -1,8 +1,8 @@
 // src: PC_PDB_2019 0x1418f6a70
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkBlockStreamAllocator.h"
 
-class hkBlockStreamAllocator;
 struct hkBlockStreamBase {
     struct Block;
     class Stream {

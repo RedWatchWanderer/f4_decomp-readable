@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "shared/BGSPackageDataList.h"
+#include "types/ActorMover.h"
 
 typedef int COMMAND_TYPE;
 
@@ -26,10 +27,6 @@ public:
     BGSPackageDataList dataList;
 };
 
-class ActorMover {
-public:
-    void ClearPath() throw();
-};
 
 class MovementData {
 public:

@@ -12,6 +12,8 @@
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
 #include "TESObjectREFR.h"
+#include "types/TESObjectCELL.h"
+#include "types/ParentSpaceNode.h"
 
 // @f4 0x14077ff40
 namespace ns_TeleportPath_ctor {
@@ -283,13 +285,6 @@ bool TeleportPath_lambda_878b6190_helper_func_cdecl(void* const& item)
 // @f4 0x140780530
 namespace ns_BSTArray_CopyTo_ParentSpaceNode {
 class TESWorldSpace;
-class TESObjectCELL;
-struct ParentSpaceNode
-{
-    void* pNode;
-    TESWorldSpace* pParent;
-    TESObjectCELL* pSpace;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase

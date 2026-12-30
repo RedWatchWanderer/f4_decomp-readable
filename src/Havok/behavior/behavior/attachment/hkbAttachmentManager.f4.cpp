@@ -6,6 +6,10 @@
 #include <new>
 #include <xmmintrin.h>
 #include "shared/hkbGeneratorPartitionInfo.h"
+#include "types/hkbAttachmentSetup.h"
+#include "types/hkbPhysicsInterface.h"
+#include "types/hkCriticalSection.h"
+#include "types/hkLocalFrame.h"
 
 // @f4 0x1418c6a30
 namespace ns_hkbAttachmentManager_attach {
@@ -203,7 +207,6 @@ public:
     static void _reserveMore(hkMemoryAllocator& alloc, void* arr, int elemSize);
 };
 
-struct hkbAttachmentSetup;
 
 class hkbCharacter;
 struct hkbAttachmentInstance
@@ -222,8 +225,6 @@ struct hkCriticalSectionLock
     void*& m_section;
 };
 
-class hkbPhysicsInterface;
-class hkCriticalSection;
 class hkbAttachmentManager
 {
 public:
@@ -404,7 +405,6 @@ public:
     hkbGeneratorSyncInfo* m_syncInfo;                           // +78
     uint64_t pad80;
 };
-class hkLocalFrame;
 class hkbCharacter;
 class hkbRigidBody : public hkReferencedObject {
 };

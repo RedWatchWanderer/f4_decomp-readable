@@ -11,6 +11,9 @@
 #include "hknpSolverInfo.h"
 #include "shared/hkSignal.h"
 #include "havok_base.h"
+#include "types/hkGeometry.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hkSignal0.h"
 
 // @f4 0x1416df360
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -26,8 +29,6 @@ public:
 	class Writer;
 };
 class hkcdVertex;
-struct hkGeometry;
-class hkRefCountedProperties;
 namespace hkcdGsk {
 	struct Cache;
 }
@@ -39,9 +40,6 @@ class hknpShape;
 struct hknpShapeCollector;
 struct hknpShapeKeyMask;
 class hknpShapeSignals;
-struct hkSignal0 : public hkSignal
-{
-};
 template<class T0> struct hkSignal1;
 template<> struct hkSignal1<unsigned char> : public hkSignal
 {

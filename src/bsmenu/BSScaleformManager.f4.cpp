@@ -8,6 +8,8 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
+#include "types/SFRendererInitializedEvent.h"
+#include "types/BSScaleformRenderer.h"
 
 // @f4 0x142111000
 namespace ns_BSScaleformManager_ProcessEvent {
@@ -20,7 +22,6 @@ enum BSEventNotifyControl {
 
 
 // Sent once the Scaleform renderer exists.  src: PC_PDB_2019 (SFRendererInitializedEvent)
-struct SFRendererInitializedEvent;
 
 // The global Scaleform heap; the class is not identified yet.
 class Unknown_Heap {
@@ -430,7 +431,6 @@ bool BSStreamParser<T>::GetToken(BSStringT<T, -1, DynamicMemoryManagementPol>& a
 
 extern const char* sFontConfigFile_uValue_str;
 
-class BSScaleformRenderer;
 class BSScaleformImageLoader;
 class BSScaleformManager
 {

@@ -7,6 +7,9 @@
 #include <type_traits>
 #include "hkAabb16.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpShapeTagCodec.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hkTaskGraph.h"
 
 // @f4 0x14151f340
 namespace ns_hknpWorld_setShapeTagCodec {
@@ -39,9 +42,6 @@ struct hknpWriteAccessGuard
 
 
 
-class hknpShapeTagCodec : public hkReferencedObject
-{
-};
 
 class hknpWorld
 {
@@ -181,7 +181,6 @@ public:
 // src: PC_PDB_2019 (hknpBodyId, hknpMaterialId, hknpQueryFilterData, hknpCollisionQuery, hknpAabbQuery, hknpShapeKeyPath,
 //      hknpShapeQueryInfo, hknpCollisionQueryContext layouts). The hknp headers are not among our held SDKs: the trivial inline
 //      constructors below are written from those layouts, not transcribed.
-struct hknpBodyIdBaseDiscriminant;
 
 struct hknpMaterialIdBaseDiscriminant;
 
@@ -613,7 +612,6 @@ class hknpWorld;
 struct hknpBodyIdPair;
 class hknpCollisionQueryCollector;
 class hknpSimulationContext;
-struct hkTaskGraph;
 struct hknpRayCastQuery;
 class hknpSolverVelocity;
 class hknpSolverSumVelocity;

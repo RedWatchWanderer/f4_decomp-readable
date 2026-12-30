@@ -261,7 +261,6 @@ void hkRadixSort::sort32(SortData32 *data, int numObjects, SortData32 *buffer)
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_MIXED_FLOAT_DOUBLE_OPERATORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
-namespace ns_hkRadixSort_sort64 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_OLD_VECTOR4_INTERFACE
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
@@ -552,7 +551,6 @@ void hkRadixSort::sort64(hkRadixSort::SortData64 *data, int32_t numObjects,
         table7[bucket3] = slot3 + 1;
     }
 }
-}   // namespace ns_hkRadixSort_sort64
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_MIXED_FLOAT_DOUBLE_OPERATORS")

@@ -7,6 +7,8 @@
 #include <stddef.h>
 #include <new>
 #include <string.h>
+#include "types/NiRTTI.h"
+#include "types/NiBSplineBasisData.h"
 
 // @f4 0x141c34d30
 namespace ns_NiBSplineBasisData_LoadBinary {
@@ -414,21 +416,14 @@ void* DeleteNiBSplineBasisData(void* object, uint32_t flags) {
 }
 
 // @f4 0x141c351c0
-namespace ns_NiBSplineBasisData_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiBSplineBasisData_ms_RTTI;
 
-class NiBSplineBasisData {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* NiBSplineBasisData::GetRTTI() const
 {
     return &NiBSplineBasisData_ms_RTTI;
 }
-}   // namespace ns_NiBSplineBasisData_GetRTTI
 
 // @f4 0x141c351d0
 // src: REASONED compares the two referenced 32-bit values.
@@ -490,10 +485,6 @@ uint64_t NiBSplineBasis_float_3_SaveBinary(uint64_t self, uint64_t kStream)
 
 // @f4 0x142af15d0
 namespace ns_init_NiBSplineBasisData_ms_RTTI {
-struct NiRTTI {
-    const char* name;
-    const NiRTTI* base;
-};
 
 extern NiRTTI NiBSplineBasisData_ms_RTTI;
 extern const NiRTTI NiObject_ms_RTTI;

@@ -4,10 +4,10 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "types/NiNode.h"
 
 // @f4 0x14082e820
 namespace ns_TESCamera_Update {
-class NiNode;
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount

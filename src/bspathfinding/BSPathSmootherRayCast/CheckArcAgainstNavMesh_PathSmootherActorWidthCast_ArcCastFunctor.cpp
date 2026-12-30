@@ -10,6 +10,8 @@
 #include <intrin.h>
 #include <math.h>
 #include "shared/FindMatchingEdgeFunctorUseHandles.h"
+#include "types/IPathSmootherRayCast.h"
+#include "types/Sphere.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -24,7 +26,6 @@ inline void operator delete(void* apPtr)
 
 class BSPathingLockData;
 class BSNavmesh;
-class IPathSmootherRayCast;
 
 // src: PDB 1.10.155 (enumeration)
 enum ANGLE_DIRECTION
@@ -142,15 +143,6 @@ struct AngleSinCosArc
     ANGLE_DIRECTION Dir;
 };
 
-// src: PDB 1.10.155 (the constructor, parameter names, members at their offsets, the size, 0x10)
-struct Sphere
-{
-    Sphere(const NiPoint3& arCenter, float afRadius);
-    Sphere();
-
-    NiPoint3 Center;
-    float fRadius;
-};
 
 // src: PDB 1.10.155 (the constructors, the copy assignment, parameter names, members at their offsets, the size, 0x10)
 struct BSFastNavmeshTriHandle

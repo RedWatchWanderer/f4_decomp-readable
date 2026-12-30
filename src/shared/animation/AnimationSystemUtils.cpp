@@ -30,6 +30,14 @@
 #include "Actor.h"
 #include "TESForm.h"
 #include "shared/Filter.h"
+#include "types/BSAnimationGraphManager.h"
+#include "types/AnimationClipDataSingleton.h"
+#include "types/BGSGamebryoSequenceGeneratorHolderSingleton.h"
+#include "types/BGSSynchronizedAnimationManager.h"
+#include "types/BSLimbIKModifierUtility.h"
+#include "types/BSiStateTaggingListenerSingleton.h"
+#include "types/hkbCharacter.h"
+#include "types/BShkbAnimationGraph.h"
 
 // @f4 0x1407ff740
 namespace ns_AnimationSystemUtils_lambda_3917b636_operator_call {
@@ -892,7 +900,6 @@ public:
     void** vtable;
 };
 
-class BSAnimationGraphManager;
 
 struct ContourQueryParams
 {
@@ -3604,11 +3611,6 @@ enum ForEachResult
     FOREACH_CONTINUE = 1
 };
 
-class hkbCharacter
-{
-public:
-    char data[8];
-};
 
 namespace BShkbUtils
 {
@@ -3908,7 +3910,6 @@ enum ForEachResult {
 };
 }
 
-class BShkbAnimationGraph;
 
 struct SubgraphIdentifier {
     void* pData;
@@ -4878,11 +4879,6 @@ void BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_InitialReserve(SmallA
 
 // @f4 0x140806d80
 namespace ns_BSTSingletonSDM_KillSDM_AnimationClipDataSingleton {
-// AnimationClipDataSingleton: the singleton object (destroyed through its virtual destructor).
-class AnimationClipDataSingleton {
-public:
-    virtual ~AnimationClipDataSingleton();
-};
 
 extern AnimationClipDataSingleton* BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton_global;  // the singleton, constructed in a static buffer
 
@@ -4917,11 +4913,6 @@ void BSTSingletonSDM_KillSDM_BGSAnimationSubGraphDataSingleton()
 
 // @f4 0x140806de0
 namespace ns_BSTSingletonSDM_KillSDM_BGSGamebryoSequenceGeneratorHolderSingleton {
-// BGSGamebryoSequenceGeneratorHolderSingleton: the singleton object (destroyed through its virtual destructor).
-class BGSGamebryoSequenceGeneratorHolderSingleton {
-public:
-    virtual ~BGSGamebryoSequenceGeneratorHolderSingleton();
-};
 
 extern BGSGamebryoSequenceGeneratorHolderSingleton* BSTSingletonSDMBase_pinstanceS_BGSGamebryoSequenceGeneratorHolderSingleton_global;  // the singleton, constructed in a static buffer
 
@@ -4943,11 +4934,6 @@ void BGSGamebryoSequenceGeneratorHolderSingletonSingleton::KillSDM()
 
 // @f4 0x140806e10
 namespace ns_BSTSingletonSDM_KillSDM_BGSSynchronizedAnimationManager {
-// BGSSynchronizedAnimationManager: the singleton object (destroyed through its virtual destructor).
-class BGSSynchronizedAnimationManager {
-public:
-    virtual ~BGSSynchronizedAnimationManager();
-};
 
 extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager_global;  // the singleton, constructed in a static buffer
 
@@ -4969,11 +4955,6 @@ void BGSSynchronizedAnimationManagerSingleton::KillSDM()
 
 // @f4 0x140806e40
 namespace ns_BSTSingletonSDM_KillSDM_BSLimbIKModifierUtility {
-// BSLimbIKModifierUtility: the singleton object (destroyed through its virtual destructor).
-class BSLimbIKModifierUtility {
-public:
-    virtual ~BSLimbIKModifierUtility();
-};
 
 extern BSLimbIKModifierUtility* BSTSingletonSDMBase_pinstanceS_BSLimbIKModifierUtility_global;  // the singleton, constructed in a static buffer
 
@@ -4995,11 +4976,6 @@ void BSLimbIKModifierUtilitySingleton::KillSDM()
 
 // @f4 0x140806e70
 namespace ns_BSTSingletonSDM_KillSDM_BSiStateTaggingListenerSingleton {
-// BSiStateTaggingListenerSingleton: the singleton object (destroyed through its virtual destructor).
-class BSiStateTaggingListenerSingleton {
-public:
-    virtual ~BSiStateTaggingListenerSingleton();
-};
 
 extern BSiStateTaggingListenerSingleton* BSTSingletonSDMBase_pinstanceS_BSiStateTaggingListenerSingleton_global;  // the singleton, constructed in a static buffer
 
@@ -5021,11 +4997,6 @@ void BSiStateTaggingListenerSingletonSingleton::KillSDM()
 
 // @f4 0x140806ea0
 namespace ns_BSTSingletonSDMBase_KillSDM_AnimationClipDataSingleton {
-// AnimationClipDataSingleton: the singleton object (destroyed through its virtual destructor).
-class AnimationClipDataSingleton {
-public:
-    virtual ~AnimationClipDataSingleton();
-};
 
 extern AnimationClipDataSingleton* BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton_global;  // the singleton, constructed in a static buffer
 
@@ -5062,11 +5033,6 @@ void BSTSingletonSDMBase_KillSDM_BGSAnimationSubGraphDataSingleton()
 
 // @f4 0x140806f00
 namespace ns_BSTSingletonSDMBase_KillSDM_BGSGamebryoSequenceGeneratorHolderSingleton {
-// BGSGamebryoSequenceGeneratorHolderSingleton: the singleton object (destroyed through its virtual destructor).
-class BGSGamebryoSequenceGeneratorHolderSingleton {
-public:
-    virtual ~BGSGamebryoSequenceGeneratorHolderSingleton();
-};
 
 extern BGSGamebryoSequenceGeneratorHolderSingleton* BSTSingletonSDMBase_pinstanceS_BGSGamebryoSequenceGeneratorHolderSingleton_global;  // the singleton, constructed in a static buffer
 
@@ -5088,11 +5054,6 @@ void BGSGamebryoSequenceGeneratorHolderSingletonSDMBase::KillSDM()
 
 // @f4 0x140806f30
 namespace ns_BSTSingletonSDMBase_KillSDM_BGSSynchronizedAnimationManager {
-// BGSSynchronizedAnimationManager: the singleton object (destroyed through its virtual destructor).
-class BGSSynchronizedAnimationManager {
-public:
-    virtual ~BGSSynchronizedAnimationManager();
-};
 
 extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager_global;  // the singleton, constructed in a static buffer
 
@@ -5114,11 +5075,6 @@ void BGSSynchronizedAnimationManagerSDMBase::KillSDM()
 
 // @f4 0x140806f60
 namespace ns_BSTSingletonSDMBase_KillSDM_BSLimbIKModifierUtility {
-// BSLimbIKModifierUtility: the singleton object (destroyed through its virtual destructor).
-class BSLimbIKModifierUtility {
-public:
-    virtual ~BSLimbIKModifierUtility();
-};
 
 extern BSLimbIKModifierUtility* BSTSingletonSDMBase_pinstanceS_BSLimbIKModifierUtility_global;  // the singleton, constructed in a static buffer
 
@@ -5140,11 +5096,6 @@ void BSLimbIKModifierUtilitySDMBase::KillSDM()
 
 // @f4 0x140806f90
 namespace ns_BSTSingletonSDMBase_KillSDM_BSiStateTaggingListenerSingleton {
-// BSiStateTaggingListenerSingleton: the singleton object (destroyed through its virtual destructor).
-class BSiStateTaggingListenerSingleton {
-public:
-    virtual ~BSiStateTaggingListenerSingleton();
-};
 
 extern BSiStateTaggingListenerSingleton* BSTSingletonSDMBase_pinstanceS_BSiStateTaggingListenerSingleton_global;  // the singleton, constructed in a static buffer
 

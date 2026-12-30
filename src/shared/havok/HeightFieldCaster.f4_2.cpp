@@ -2,11 +2,13 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/TESObjectCELL.h"
+#include "types/hknpBSMaterialProperties.h"
 
 // @f4 0x140064bc0
 namespace ns_HeightFieldCaster_ctor {
-class ScrapHeap;
-class BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {public:void* Allocate(unsigned int bytes) const;};
 class WarnedReferenceSet : public BSTObjectArenaScrapAlloc
 {
     struct Node
@@ -27,8 +29,6 @@ public:
         pRoot=root;
     }
 };
-class TESObjectCELL;
-struct hknpBSMaterialProperties;
 class hknpSphereShape : public hkReferencedObject {public:static hknpSphereShape* createSphereShape(const hkVector4f&,float);};
 class TES {public:TESObjectCELL* GetSkyCell() const;};
 extern "C" TES* tes_2;   // the TES singleton

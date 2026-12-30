@@ -31,6 +31,22 @@
 #include "IMovementInterface.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/BSPathingSolution.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/MovementMessage.h"
+#include "types/BSVirtualPathingNode.h"
+#include "types/BSPathingStart.h"
+#include "types/BSPathingGoal.h"
+#include "types/BSPathingRestrictions.h"
+#include "shared/BSPathingSearchParameters.h"
+#include "types/CheckParameterReachedFunctor.h"
+#include "types/CheckGoalReachedFunctor.h"
+#include "types/CheckStoppedMovingFunctor.h"
+#include "shared/IPathFollowerState.h"
+#include "types/NiNode.h"
+#include "types/BSPathingNode.h"
+#include "types/IMovementSelectIdle.h"
+#include "types/MovementCorrection.h"
 
 // @f4 0x1425051d0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -39,8 +55,6 @@ namespace ns_MovementAgentPathFollowerStandard_SetNewPath {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 
-class BSNavmeshInfo;
-class BSPathingCell;
 class PathIdleData;
 class NiNode;
 
@@ -163,7 +177,6 @@ template <unsigned int N> class BSTSmallArrayHeapAllocator
 
 
 // One node of a built path: where it is and the navmesh triangle it lies on.
-class MovementMessage;
 class BSPathingNode
 {
   public:
@@ -173,12 +186,6 @@ class BSPathingNode
     unsigned __int64 unk40;
 };
 
-// src: PC_PDB_2019 BSVirtualPathingNode
-class BSVirtualPathingNode
-{
-  public:
-    BSPathingLocation Location;
-};
 
 // src: PC_PDB_2019 BSPathingSolution
 class BSPathingSolution : public BSIntrusiveRefCounted
@@ -205,41 +212,9 @@ class MovementParameters : public BSIntrusiveRefCounted
 };
 
 
-// src: PC_PDB_2019 BSPathingStart
-class BSPathingStart
-{
-  public:
-    BSPathingLocation Location;
-    float Tangent;
-};
 
-// src: PC_PDB_2019 BSPathingGoal
-class BSPathingGoal
-{
-  public:
-    NiPoint3 TargetPoint;
-    float fTargetAngleTolerance;
-    BSPathingLocation Location;
-    float fZDelta;
-    float fGoalRadius;
-    float fNormalizedSpeedAtGoal;
-};
 
-// src: PC_PDB_2019 BSPathingRestrictions
-class BSPathingRestrictions
-{
-  public:
-    void* pRestrictions[3];
-};
 
-// src: PC_PDB_2019 BSPathingSearchParameters
-class BSPathingSearchParameters
-{
-  public:
-    float fMaxDistance;
-    float fMaxCost;
-    void* pParameters;
-};
 
 
 // src: PC_PDB_2019 BSPathingRequest
@@ -325,7 +300,6 @@ class IMovementFormIDManager
 };
 extern IMovementFormIDManager* BSTSingletonExplicit_IMovementFormIDManager_QinstancePtr_pInstanceS;
 
-class IMovementInterface;
 class IMovementPlayIdleControl
 {
   public:
@@ -412,22 +386,8 @@ struct PathFollowerStateShortcut
     unsigned __int64 unk20;
 };
 
-struct CheckParameterReachedFunctor
-{
-    void* vtable;
-    unsigned __int64 unk08;
-};
 
-struct CheckGoalReachedFunctor
-{
-    void* vtable;
-    unsigned __int64 unk08;
-};
 
-struct CheckStoppedMovingFunctor
-{
-    void* vtable;
-};
 
 struct MovementTweenerAgentOutputData
 {
@@ -437,7 +397,6 @@ struct MovementTweenerAgentOutputData
     unsigned __int64 unk18;
 };
 
-class IPathFollowerState;
 
 class MovementAgentPathFollowerStandard : public MovementAgent,
                                           public IMovementPlannerAgent,
@@ -784,7 +743,6 @@ public:
     IMovementState* pMovementState;  // 0x10
 };
 
-class NiNode;
 class MovementAgentPathFollowerStandard : public MovementAgent,
     public IMovementPlannerAgent,
     public IMovementPathManagerAgent,
@@ -922,8 +880,6 @@ struct __declspec(align(16)) AlignedPoint : public NiPoint3A {
     }
 };
 
-class BSPathingNode;
-class IMovementSelectIdle;
 class MovementAgentPathFollowerStandard;
 
 namespace Movement {
@@ -1065,16 +1021,6 @@ struct __declspec(align(16)) IdleResultMovementData {
     }
 };
 
-class MovementCorrection {
-public:
-    int eCorrectionType;
-    NiPoint3 Parameters[10];
-    float fCorrectionStartTime;
-    float fCorrectionEndTime;
-    float fCorrectionStartRotateTime;
-    float fCorrectionEndRotateTime;
-    float fTotalTime;
-};
 
 class PathIdleData : public BSIntrusiveRefCounted {
 public:
@@ -1110,15 +1056,6 @@ public:
     }
 };
 
-class BSPathingGoal {
-public:
-    NiPoint3 TargetPoint;
-    float fTargetAngleTolerance;
-    BSPathingLocation Location;
-    float fZDelta;
-    float fGoalRadius;
-    float fNormalizedSpeedAtGoal;
-};
 
 class BSPathingRequest {
 public:

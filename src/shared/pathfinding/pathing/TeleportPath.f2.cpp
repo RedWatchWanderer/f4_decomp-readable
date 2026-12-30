@@ -7,6 +7,8 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include <xmmintrin.h>
+#include "types/TESObjectCELL.h"
+#include "types/ParentSpaceNode.h"
 
 // @f4 0x140780160
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -33,7 +35,6 @@ public:
 };
 
 class TESBoundObject;
-class TESObjectCELL;
 class TESObjectREFR;
 class TESWorldSpace;
 
@@ -105,14 +106,6 @@ struct TeleportLink
     NiPoint3 DoorTeleportLocation;     // 08
 };
 
-// src: PDB 1.10.155 (struct, members; the size, 0x18)
-struct ParentSpaceNode
-{
-    bool bWorldSpace;              // 00
-    unsigned char unknown001[0x7];
-    TESWorldSpace* pWorldSpace;    // 08
-    TESObjectCELL* pInteriorCell;  // 10
-};
 
 // src: PDB 1.10.155 (class, members; the size, 0x50)
 class TeleportPath

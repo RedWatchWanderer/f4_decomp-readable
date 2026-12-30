@@ -8,6 +8,9 @@
 #include "NiAVObject.h"
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSAnimationGraphManager.h"
+#include "types/NiNode.h"
 
 // @f4 0x140c74a20
 namespace ns_ModelReferenceEffect_dtor {
@@ -77,7 +80,6 @@ protected:
     char holderState[0x10];
 };
 
-struct BSAnimationGraphEvent;
 
 template <class Event>
 class BSTEventSink
@@ -366,7 +368,6 @@ public:
     bool bFinished;                         // +0x40
 };
 
-class BSAnimationGraphManager;
 class SimpleAnimationGraphManagerLoadingTask;
 struct SimpleAnimationGraphManagerHolder {
     const void* const* vtable; // +0x00
@@ -374,8 +375,6 @@ struct SimpleAnimationGraphManagerHolder {
     SimpleAnimationGraphManagerLoadingTask* spLoadingTask_m_pObject;               // +0x10
 };
 
-class NiNode;
-class NiAVObject;
 class TESRace;
 class bhkWorld;
 struct RefAttachTechniqueInput {

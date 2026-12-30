@@ -6,11 +6,11 @@
 #include <windows.h>
 #include <new>
 #include <intrin.h>
+#include "shared/hknpConstraintIdDiscriminant.h"
 
 // @f4 0x141761b30
 namespace ns_hknpConstraintManager_allocateConstraint {
 class hknpWorld;
-struct hknpConstraintIdDiscriminant;
 typedef hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> hknpConstraintId; // src: reasoned name
 
 // src: reasoned layout for the free slots in the constraint buffer

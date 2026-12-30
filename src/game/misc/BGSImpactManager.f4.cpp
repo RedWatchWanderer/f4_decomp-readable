@@ -25,6 +25,11 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include "shared/HandleManager.h"
+#include "types/BGSImpactDataSet.h"
+#include "types/BGSMaterialType.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSCollisionSoundEvent.h"
 
 // @f4 0x140d19120
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -95,14 +100,7 @@ namespace ns_BGSImpactManager_ProcessEvent_BGSCombatImpactEvent {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class BGSImpactDataSet;
-class BGSMaterialType;
 
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-  public:
-    virtual ~TBO_InstanceData();
-};
 class BGSObjectInstance
 {
   public:
@@ -227,7 +225,6 @@ struct ActorRef
 // Both material lookups pass the limb enum as a 32-bit integer after the receiver.
 extern BGSMaterialType* TESRace_GetBloodImpactMaterial(const TESRace*, int);
 extern BGSMaterialType* Actor_GetBloodImpactMaterial(Actor*, int);
-class BGSSoundDescriptorForm;
 class BGSImpactData
 {
   public:
@@ -413,13 +410,6 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const T0& arEvt, BSTEventSource<T0>* apSource) = 0;   // src: PC_PDB_2019 (overrides' declaration; apSource reasoned)
 };
 
-// src: PC_PDB_2019 BGSCollisionSoundEvent
-struct BGSCollisionSoundEvent {
-    const unsigned int Material1;   // 0x0
-    const unsigned int Material2;   // 0x4
-    const NiPoint3 Location;        // 0x8
-    const float fVelocity;          // 0x14
-};
 struct BGSFootstepEvent;
 struct BGSCombatImpactEvent;
 
@@ -652,9 +642,6 @@ public:
 
 
 
-class BGSImpactDataSet : public TESForm
-{
-};
 
 struct ImpactDataSetArray
 {

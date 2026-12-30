@@ -51,6 +51,30 @@
 #include "shared/TESObjectWEAP.h"
 #include "shared/BSTScatterTableBase.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/BGSAttackDataForm.h"
+#include "types/BGSListForm.h"
+#include "types/BGSOutfit.h"
+#include "types/BGSHeadPart.h"
+#include "types/BGSRelationship.h"
+#include "NiAVObject.h"
+#include "types/NiNode.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSGeometry.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/BSLines.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiControllerManager.h"
+#include "types/NiAlphaProperty.h"
+#include "types/NiCullingProcess.h"
+#include "types/TESModel.h"
+#include "types/BGSAttackDataMap.h"
+#include "types/BGSEquipSlot.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x1405ae800
 namespace ns_TESNPC_ctor {
@@ -167,14 +191,6 @@ public:
     // src: PC_PDB_2019 (bound name)
     BGSSkinForm();
     virtual ~BGSSkinForm();
-    uint8_t pad08[0x8];
-};
-// A form's attack data.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
-class BGSAttackDataForm : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSAttackDataForm();
-    virtual ~BGSAttackDataForm();
     uint8_t pad08[0x8];
 };
 // A form's perks.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
@@ -460,15 +476,11 @@ extern BGSLocalizedString BGSLocalizedString_QEmptyString_empty;
 void atexit_BGSLocalizedString_QEmptyString_empty();
 
 class TESClass;
-class BGSListForm;
 class TESCombatStyle;
 class TESRace;
 class TESObjectARMO;
 class TESFurniture;
-class BGSOutfit;
 class TESFaction;
-class BGSHeadPart;
-class BGSRelationship;
 
 // Q14: stand-in for the part of TESActorBase that lies before its BGSPropertySheet base
 class TESActorBaseStart {
@@ -589,7 +601,6 @@ void TESNPC::InitializeData()
 
 // @f4 0x1405b2250
 namespace ns_TESNPC_ScaleSkinBones_BSPointerHandle_TESObjectREFR {
-class NiAVObject;
 
 class NiPoint3 {
 public:
@@ -719,7 +730,6 @@ namespace ns_TESNPC_ScaleSkinBones_BSSkin {
 // The body builds on another contributor's attempt at this row, rewritten with the PDB's names and layouts.
 
 class NiAVObject;
-class NiNode;
 class NiObjectNET;
 class TESNPC;
 
@@ -888,9 +898,6 @@ public:
     int iBone;                          // 08
 };
 
-class NiNode : public NiAVObject
-{
-};
 
 // a .data global with no name in the shared map: the neck bone's name (cneckBoneName, src: PDB 1.10.155)
 extern BSFixedString cneckBoneName;
@@ -1002,34 +1009,22 @@ namespace ns_TESNPC_ScaleSkinBone {
 class NiAVObject;
 class NiNode;
 class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
 class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
 class NiGeometry;
 class NiTriBasedGeom;
 class NiTriShape;
 class NiParticles;
 class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
-class NiCloningProcess;
 class NiStream;
 class NiObjectGroup;
-class NiControllerManager;
 class NiUpdateData;
 class PerformOpFunc;
-class NiAlphaProperty;
-class NiCullingProcess;
 class NiRTTI;
 class NiTimeController;
 class NiExtraDataContainer;
@@ -1322,18 +1317,6 @@ void TESNPC::ScaleSkinBone(NiAVObject* apRoot, const char* apBoneName, NiPoint3&
 
 // @f4 0x1405b3000
 namespace ns_TESNPC_GetRootBehaviorGraphName_TESRace {
-class TESModel {
-public:
-  virtual ~TESModel();
-  virtual void GetFormComponentType();
-  virtual void InitializeDataComponent();
-  virtual void ClearDataComponent();
-  virtual void InitComponent();
-  virtual void v5();
-  virtual void v6();
-  virtual const char *GetModel() const;
-  char pad[0x28];
-};
 class TESRace {
 public:
   char pad[0x2e8];
@@ -1807,7 +1790,6 @@ class TESFurniture;
 class TESLevItem;
 class TESObjectARMO;
 class BGSVoiceType;
-class BGSAttackDataMap;
 class BGSOutfit;
 class BGSListForm;
 struct NPCHeadData;
@@ -2282,7 +2264,6 @@ public:
   BGSEquipIndex() : index(BGSEquipIndex_DEFAULT) {}
   BGSEquipIndex(unsigned value) : index(value) {}
 };
-class BGSEquipSlot;
 struct EquipSlotData {
   BGSEquipSlot *slot;
   void *slotData;
@@ -2601,7 +2582,6 @@ void TESNPC::RemoveHeadType(BGSHeadPart::HeadPartType aeType)
 namespace ns_TESNPC_ReplaceInvalidFacePresets {
 class TESNPC;
 class TESRace;
-class ScrapHeap;
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2638,9 +2618,6 @@ typedef BSTScatterTableTraits<unsigned, float, FacePresetStorage, BSTScatterTabl
                               BSTScatterTableHeapAllocator<FacePresetEntry>, 8> FacePresetTraits;
 
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
-    void* Allocate(unsigned bytes) const;
-};
 
 class BGSCharacterMorph {
 public:

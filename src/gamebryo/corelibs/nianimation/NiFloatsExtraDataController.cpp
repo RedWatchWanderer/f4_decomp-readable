@@ -9,6 +9,7 @@
 #include "shared/PoolState.h"
 #include "BSFixedString.h"
 #include "shared/NameString.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c3a370
 namespace ns_NiFloatsExtraDataController_CopyMembers {
@@ -580,7 +581,6 @@ NiFloatsExtraDataController* NiFloatsExtraDataController::NiFloatsExtraDataContr
 
 // @f4 0x141c3a9d0
 namespace ns_NiFloatsExtraDataController_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiFloatsExtraDataController_ms_RTTI;
 
 class NiFloatsExtraDataController {

@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <intrin.h>
 #include <stdint.h>
+#include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141de5ce0
 extern unsigned char hkbPoweredRagdollControlsModifierClass[];
@@ -39,11 +40,6 @@ void cleanupLoadedObjecthkbPoweredRagdollControlsModifier(Object* apArg1)
 
 // @f4 0x141de5d20
 namespace ns_getVtablehkbPoweredRagdollControlsModifier {
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_flag;
-};
 
 struct hkbPoweredRagdollControlsModifier
 {

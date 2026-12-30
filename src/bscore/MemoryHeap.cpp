@@ -7,6 +7,7 @@
 #include <Windows.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "types/HeapBlock.h"
 
 // @f4 0x141b1a1d0
 namespace ns_MemoryHeap_ctor_bool {
@@ -468,12 +469,6 @@ namespace ns_UnitTestMemoryHeap_DeallocateWithoutDefragment {
 extern "C" __declspec(dllimport) void EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(void* cs);
 
-struct HeapBlock {
-    uint64_t uiMemSize;      // 0x00
-    HeapBlock* pPrevious;    // 0x08
-    uint64_t FreeOrUsed;     // 0x10
-    HeapBlock* pNextFree;    // 0x18
-};
 
 struct UnitTestMemoryHeap;
 extern "C" void AbstractHeap_AddBlockToFreeList(UnitTestMemoryHeap* self, HeapBlock* block);

@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "shared/NiTFlags.h"
+#include "types/NiInterpolator.h"
 
 // @f4 0x141c29a90
 namespace ns_NiBlendInterpolator_LoadBinary {
@@ -35,9 +36,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int*);
 
-struct NiInterpolator {
-    uint8_t objectState[0x18];
-};
 void NiInterpolator_LoadBinary(NiInterpolator* object, NiStream& stream);
 
 struct InterpArrayItem {
@@ -219,11 +217,6 @@ public:
 };
 
 
-class NiInterpolator : public NiObject
-{
-protected:
-    float m_fLastTime;
-};
 
 
 // src: PC_PDB_2019 0x141c2ab00 (array growth setting read by ReallocateArrays).

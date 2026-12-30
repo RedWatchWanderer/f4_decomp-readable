@@ -22,6 +22,11 @@
 #include "shared/NiColor.h"
 #include "MemoryManager.h"
 #include "shared/HandleManager.h"
+#include "types/UIMessage.h"
+#include "types/HUDModeType.h"
+#include "types/BSInputDeviceManager.h"
+#include "types/BSInputEnableLayer.h"
+#include "types/UI.h"
 
 // @f4 0x1412b0ba0
 namespace ns_SleepWaitMenu_ctor {
@@ -113,9 +118,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-class UIMessage;
 class IMenu;
-class HUDModeType;
 
 // Loads the menus' movies.  src: PC_PDB_2019 (class name)
 class BSScaleformManager {
@@ -183,12 +186,6 @@ namespace HUDMode {
 // SendHUDMessage::PopHudMode  // src: PC_PDB_2019 0x140ae1ff0 (the Buffout 4 PDB calls it PushHudMode)
 void SendHUDMessage_PushHudMode(const HUDModeType& mode);
 
-// The input devices.  src: PC_PDB_2019 (class name)
-class BSInputDeviceManager {
-public:
-    // BSInputDeviceManager::IsGamepadConnected  // src: PC_PDB_2019 0x141b2bf40
-    bool QUsingGamepad();
-};
 // The input device manager singleton.  src: PC_PDB_2019 (BSInputDeviceManager* pinstanceS)
 extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 
@@ -239,7 +236,6 @@ struct ObjectHandle {
 // The empty handle.  src: reasoned
 extern const ObjectHandle BSUntypedPointerHandle_21_5_hNull;
 
-class BSInputEnableLayer;
 // A counted pointer.  src: PC_PDB_2019 (class name)
 template <class T>
 class BSTSmartPointer {
@@ -372,7 +368,6 @@ struct BSPauseRequester {
 };
 extern BSPauseRequester *BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent;
 class BSInputEnableLayer;
-class HUDModeType;
 extern void BSTEventSource_BGSAppPausedEvent_UnregisterSink(void *self, void *pSink);
 extern HUDModeType const &HUDMode_QSleepWaitMode();
 extern void SendHUDMessage_PopHudMode(HUDModeType const &arHUDMode);
@@ -853,10 +848,6 @@ const BSFixedString& QSleepWaitMenu();
 const BSFixedString& QWorkshopMenu();
 }
 
-class UI {
-public:
-    bool GetMenuOpen(const BSFixedString& menu);
-};
 
 class PlayerCharacter {
 public:

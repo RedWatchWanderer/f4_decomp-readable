@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include <intrin.h>
+#include "types/BSNavmeshInfo.h"
 
 // @f4 0x1425158c0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -156,7 +157,6 @@ bool ReversePath(const BSScrapNavmeshInfoPath& arPath, BSScrapNavmeshInfoPath& a
 namespace ns_BSPrecomputedNavmeshInfoPathUtils_MergePaths {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSNavmeshInfo;
 class BSPathingDoor {
 public:
   virtual ~BSPathingDoor();

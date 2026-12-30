@@ -5,6 +5,16 @@
 #include "havok_base.h"
 #include "shared/hkDataObject.h"
 #include "shared/hkDataObject_Handle.h"
+#include "types/hkDataArray_Value.h"
+#include "types/hkDataClassImpl.h"
+#include "types/hkStreamReader.h"
+#include "types/hkDataArrayImpl.h"
+#include "types/hkDataArray.h"
+#include "types/hkDataObjectImpl.h"
+#include "types/hkDataWorld.h"
+#include "types/hkStridedBasicArray.h"
+#include "types/hkDataRefCounted.h"
+#include "types/hkDataClass_MemberInfo.h"
 
 // @f4 0x1417e32b0
 namespace ns_Reader_readObjectIntoValue_hkDataObject_Value {
@@ -35,14 +45,12 @@ public:
     hkDataObjectImpl* m_impl;
     ~hkDataObject() { if (m_impl) m_impl->removeExternalReference(); }
 };
-class hkDataArray_Value { public: void* m_impl; int m_index; };
 class hkDataObject_Value {
 public:
     hkDataObjectImpl* m_impl;
     const void* m_handle;
     void operator=(const hkDataObject& obj) const { m_impl->assign(m_handle, obj.m_impl); }
 };
-class hkDataClassImpl;
 class hkIArchive {
 public:
     void readArrayGeneric(void*, int, int);
@@ -210,7 +218,6 @@ IntReader::IntReader(hkIArchive* archive, int size)
 namespace ns_Reader_ctor_hkBinaryTagfileReader {
 extern "C" const char str_empty[];
 
-class hkStreamReader;
 
 class hkIArchive {
 public:
@@ -308,7 +315,6 @@ hkLocalArray<const _hkDataObject_MemberHandle*>::~hkLocalArray()
 namespace ns_Reader_dtor_hkBinaryTagfileReader {
 // src: PC_PDB_2019 0x1417e4020
 
-class hkStreamReader;
 
 // Reads primitive values from a stream.
 class hkIArchive : public hkReferencedObject
@@ -356,13 +362,7 @@ class hkIArchive
 public:
     virtual ~hkIArchive();
 };
-struct hkDataArrayImpl;
 
-class hkDataArray
-{
-public:
-    hkDataArrayImpl* m_impl;
-};
 
 namespace {
 
@@ -422,10 +422,7 @@ namespace ns_Reader_readArrayItems {
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 
-class hkStreamReader;
-class hkDataObjectImpl;
 class hkDataClassImpl;
-class hkDataWorld;
 class hkOstreamLogger;
 
 // src: Havok 2013.2 Common/Base/System/Io/IArchive/hkIArchive.h + Havok 2014.1.0 hkIArchive.inl
@@ -533,15 +530,6 @@ public:
 extern "C" int __cdecl hkTypeManager_Type_getTupleSize(const hkTypeManager::Type*); // src: PC_PDB_1.10.155 0x141935b60 (hkTypeManager::Type::getTupleSize, out of line)
 __forceinline int hkTypeManager::Type::getTupleSize() const { return hkTypeManager_Type_getTupleSize(this); }
 
-// src: Havok 2013.2 Common/Base/Reflection/Util/hkVariantDataUtil.h
-struct hkStridedBasicArray
-{
-	hkClassMember::Type m_type;
-	int m_tupleSize;
-	void* m_data;
-	int m_size;
-	int m_stride;
-};
 
 // src: Havok 2014.1.0 Common/Serialize/Data/hkDataObjectDeclarations.h
 typedef hkTypeManager::Type* hkDataObject_Type;
@@ -1015,58 +1003,7 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (class hkDataRefCounted: the vtable pointer, m_memSizeAndExternalCount at 0x08 and m_count at 0x0c, the size 0x10)
-class hkDataRefCounted
-{
-public:
-    virtual ~hkDataRefCounted() {}
-    uint32_t m_memSizeAndExternalCount;
-    int m_count;
-};
 
-// src: PDB 1.10.155 (class hkDataArrayImpl: base hkDataRefCounted, virtual slots 1 to 38 in the PDB's order with the setAll group in descending slot order, setAll(const int*, int) at slot 32)
-class hkDataArrayImpl : public hkDataRefCounted
-{
-public:
-    virtual void* getType() const = 0;
-    virtual void clear() = 0;
-    virtual void reserve(int n) = 0;
-    virtual void setSize(int size) = 0;
-    virtual int getSize() const = 0;
-    virtual const void* getClass() const = 0;
-    virtual void* getWorld() const = 0;
-    virtual void asStridedBasicArray(void* arrOut) = 0;
-    virtual int getUnderlyingIntegerSize() const = 0;
-    virtual hkDataArrayImpl* swizzleObjectMember(const char* name) const = 0;
-    virtual const float* asVec(int index) const = 0;
-    virtual void setVec(int index, const float* val) = 0;
-    virtual const char* asString(int index) const = 0;
-    virtual void setString(int index, const char* val) = 0;
-    virtual float asReal(int index) const = 0;
-    virtual void setReal(int index, float val) = 0;
-    virtual int asInt(int index) const = 0;
-    virtual void setInt(int index, int val) = 0;
-    virtual __int64 asInt64(int index) const = 0;
-    virtual void setInt64(int index, __int64 val) = 0;
-    virtual void* asObject(int index) const = 0;
-    virtual void setObject(int index, void* val) = 0;
-    virtual hkDataArrayImpl* asArray(int index) const = 0;
-    virtual void setArray(int index, hkDataArrayImpl* val) = 0;
-    virtual hkHalf asHalf(int index) const = 0;
-    virtual void setHalf(int index, hkHalf val) = 0;
-    virtual void setAll(const bool* a, int n) = 0;
-    virtual void setAll(const char* a, int n) = 0;
-    virtual void setAll(const signed char* a, int n) = 0;
-    virtual void setAll(const unsigned char* a, int n) = 0;
-    virtual void setAll(const short* a, int n) = 0;
-    virtual void setAll(const unsigned short* a, int n) = 0;
-    virtual void setAll(const int* a, int n) = 0;
-    virtual void setAll(const unsigned int* a, int n) = 0;
-    virtual void setAll(const __int64* a, int n) = 0;
-    virtual void setAll(const unsigned __int64* a, int n) = 0;
-    virtual void setAll(const float* a, int n) = 0;
-    virtual void setAll(const hkHalf* a, int n) = 0;
-};
 
 // src: PDB 1.10.155 (class hkDataArray: m_impl at 0x00, the size 0x8)
 class hkDataArray
@@ -1166,24 +1103,8 @@ class hkTypeManager {
     Type *getType(hkLegacyType::Type type, const char *className, int tupleSize);
 };
 class hkDataWorld;
-class hkDataArrayImpl;
-class hkDataObjectImpl;
 struct _hkDataObject_MemberHandle;
-struct hkDataClass_MemberInfo;
 
-// src: PC_PDB_2019 hkDataRefCounted
-class hkDataRefCounted {
-  public:
-    virtual ~hkDataRefCounted();
-    unsigned int m_memSizeAndExternalCount;
-    int m_count;
-};
-// src: PC_PDB_2019 hkDataClassImpl
-class hkDataClassImpl : public hkDataRefCounted {
-  public:
-    virtual hkDataWorld *getWorld() const = 0;
-    virtual const char *getName() const = 0;
-};
 // src: PC_PDB_2019 hkDataClass::Cinfo
 class hkDataClass {
   public:
@@ -1217,7 +1138,6 @@ class hkDataWorld : public hkReferencedObject {
     virtual hkDataObject findObject(const hkDataObject_Handle &handle) const = 0;
     virtual hkTypeManager &getTypeManager() = 0;
 };
-class hkStreamReader;
 // src: PC_PDB_2019 hkIArchive
 class hkIArchive : public hkReferencedObject {
     hkRefPtr<hkStreamReader> m_streamReader;
@@ -1370,15 +1290,7 @@ namespace ns_Reader_readHeader_hkBinaryTagfile {
 
 int __cdecl hkError_messageWarning(int id, const char* description, const char* file, int line); // src: PC_PDB_2019 0x1416ddfb0 (hkError::messageWarning)
 
-// Havok/common/base/system/io/reader/hkstreamreader.h:20  (size 0x10)
-class hkStreamReader : public hkReferencedObject
-{
-public:
-};
 
-class hkDataObjectImpl;
-class hkDataClassImpl;
-class hkDataWorld;
 class hkOstreamLogger;
 
 // src: Havok 2013.2 Common/Base/System/Io/IArchive/hkIArchive.h + hkIArchive.inl

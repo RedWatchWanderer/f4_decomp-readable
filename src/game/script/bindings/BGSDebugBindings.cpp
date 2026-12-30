@@ -23,6 +23,7 @@
 #include "MemoryManager.h"
 #include "shared/Form.h"
 #include "shared/StringHandle.h"
+#include "types/Main.h"
 
 // @f4 0x1413b8f60
 namespace ns_BGSDebugBindings_lambda_3763db3e_ctor {
@@ -600,13 +601,6 @@ class IVirtualMachine;
 struct StaticFunctionTag;
 }
 
-class Main
-{
-public:
-    uint64_t unk00, unk08, unk10, unk18;
-    unsigned int uiLocalMapRenderDelay;
-    bool bQuitGame;   // 0x24
-};
 extern Main* appMain;   // the main program object
 
 namespace GameScript {

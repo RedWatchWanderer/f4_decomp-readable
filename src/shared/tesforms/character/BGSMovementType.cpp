@@ -803,7 +803,6 @@ LocalBGSMovementType* LocalBGSMovementType::BGSMovementType_GetMovementTypeFromI
 }   // namespace ns_BGSMovementType_GetMovementTypeFromID
 
 // @f4 0x14056cfe0
-namespace ns_BGSMovementType_GetDefaultMovementType {
 class BGSMovementType;
 
 class BGSDefaultObjectManager {
@@ -843,7 +842,6 @@ BGSMovementType* BGSMovementType::GetDefaultMovementType(BaseMoveType aeType) {
     }
     return result;
 }
-}   // namespace ns_BGSMovementType_GetDefaultMovementType
 
 // @f4 0x14056d040
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSMovementType {

@@ -4,6 +4,7 @@
 #include "havok_base.h"
 #include <stddef.h>
 #include <intrin.h>
+#include "types/hclShape.h"
 
 // @f4 0x141dd9d80
 #pragma push_macro("g_vectorfConstants")
@@ -619,8 +620,6 @@ void hclSimClothInstance::addLandscapeCollision(hclCollisionTriangles* landscape
 }   // namespace ns_hclSimClothInstance_addLandscapeCollision
 
 // @f4 0x141ddb650
-namespace ns_hclCollidable_ctor_hclShape {
-class hclShape : public hkReferencedObject { int m_type; };
 class hclCollidable : public hkReferencedObject {
 public:
     hkStringPtr m_name;
@@ -645,4 +644,3 @@ hclCollidable::hclCollidable(const hclShape* shape):m_shape(shape) {
     m_pinchDetectionPriority=0;
     m_pinchDetectionRadius=0.01f;
 }
-}   // namespace ns_hclCollidable_ctor_hclShape

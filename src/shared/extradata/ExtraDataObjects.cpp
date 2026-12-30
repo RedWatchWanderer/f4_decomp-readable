@@ -59,6 +59,25 @@
 #include "fields/ExtraRunOncePacks.h"
 #include "fields/ExtraEditorRef3DData.h"
 #include "fields/ExtraTextDisplayData.h"
+#include "types/ExtraActivateRef.h"
+#include "types/TESTopic.h"
+#include "types/DialogueItem.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BGSSoundOutput.h"
+#include "types/BGSSoundCategory.h"
+#include "types/NiControllerSequence.h"
+#include "types/BSFixedStringCS.h"
+#include "types/BGSMessage.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/TESRace.h"
+#include "types/MarkerUsedData.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/NiNode.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSSaveGameBuffer.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/BGSLightingTemplate.h"
+#include "types/TESImageSpace.h"
 
 // @f4 0x1400b7040
 namespace ns_ExtraDataObjects_lambda_3917b636_operator_call {
@@ -1315,7 +1334,6 @@ bool ExtraCellGodRays::ExtraTeleportName_CompareImpl(const BSExtraData& other) c
 }   // namespace ns_ExtraTeleportName_CompareImpl
 
 // @f4 0x1400b8240
-namespace ns_ExtraMapMarker_ctor {
 class ExtraMapMarker  // src: RTTI ??_7ExtraMapMarker@@6B@
 {
 public:
@@ -1337,7 +1355,6 @@ ExtraMapMarker* ExtraMapMarker_ctor(ExtraMapMarker* self, uint64_t a)
     self->ExtraMapMarker::ExtraMapMarker();
     return self;
 }
-}   // namespace ns_ExtraMapMarker_ctor
 
 // @f4 0x1400b8300
 namespace ns_ExtraMapMarker_CompareImpl {
@@ -1438,7 +1455,6 @@ ExtraAction* ExtraAction_ctor_TESObjectREFR(ExtraAction* self, uint64_t a)
 }   // namespace ns_ExtraAction_ctor_TESObjectREFR
 
 // @f4 0x1400b83b0
-namespace ns_ExtraAction_ctor_uchar_TESObjectREFR {
 class ExtraAction  // src: RTTI ??_7ExtraAction@@6B@
 {
 public:
@@ -1467,7 +1483,6 @@ ExtraAction* ExtraAction_ctor_uchar_TESObjectREFR(ExtraAction* self, uint8_t a, 
     self->unk20 = b;
     return self;
 }
-}   // namespace ns_ExtraAction_ctor_uchar_TESObjectREFR
 
 // @f4 0x1400b83e0
 namespace ns_ExtraAction_CompareImpl {
@@ -2172,7 +2187,6 @@ ExtraPackageStartLocation* ExtraPackageStartLocation_ctor_ExtraDataObjects(Extra
 }   // namespace ns_ExtraPackageStartLocation_ctor_ExtraDataObjects
 
 // @f4 0x1400b89e0
-namespace ns_ExtraPackageStartLocation_ctor_TESWorldSpace {
 class TESForm;
 struct ExtraPackageStartLocation {
     virtual void vf();
@@ -2201,7 +2215,6 @@ ExtraPackageStartLocation* ExtraPackageStartLocation_ctor_TESWorldSpace(ExtraPac
     self->unk2c = afzrotation;
     return self;
 }
-}   // namespace ns_ExtraPackageStartLocation_ctor_TESWorldSpace
 
 // @f4 0x1400b8a30
 namespace ns_ExtraPackageStartLocation_CompareImpl {
@@ -2424,7 +2437,6 @@ ExtraPackage::ExtraPackage(TESPackage* package, int32_t value, const PackageTag*
 }   // namespace ns_ExtraPackage_ctor_TESPackage
 
 // @f4 0x1400b8bc0
-namespace ns_ExtraTresPassPackage_ctor {
 struct ExtraTresPassPackage {
     virtual void vf();
     uint64_t unk08;
@@ -2444,7 +2456,6 @@ ExtraTresPassPackage* ExtraTresPassPackage_ctor(ExtraTresPassPackage* self, uint
     self->ExtraTresPassPackage::ExtraTresPassPackage();
     return self;
 }
-}   // namespace ns_ExtraTresPassPackage_ctor
 
 // @f4 0x1400b8bf0
 namespace ns_ExtraTresPassPackage_dtor {
@@ -2899,13 +2910,6 @@ namespace ns_ExtraUsedMarkers_GetMarkerUsed {
 template<unsigned IndexBits, unsigned FlagBits>
 class BSUntypedPointerHandle {
     unsigned iBits;
-};
-template<class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {};
-struct MarkerUsedData {
-    BSPointerHandle<Actor> hActorinMarker;
-    unsigned uiMarkerId;
-    AITimeStamp Expiration;
 };
 
 
@@ -4387,9 +4391,7 @@ ExtraActivateRef::ExtraActivateRef() : BSExtraData(0x52)
 }   // namespace ns_ExtraActivateRef_ctor
 
 // @f4 0x1400baaa0
-namespace ns_ExtraActivateRef_dtor {
 extern "C" { void FreeActivateList(void* a); void BSSimpleList_REF_ACTIVATE_DATA_dtor(void* a); }
-class ExtraActivateRef { public: virtual void f() {} char pad[8]; };
 void ExtraActivateRef_dtor(char* self)
 {
     ((ExtraActivateRef*)self)->ExtraActivateRef::ExtraActivateRef();
@@ -4397,7 +4399,6 @@ void ExtraActivateRef_dtor(char* self)
     BSSimpleList_REF_ACTIVATE_DATA_dtor(self + 0x20);
     ((BSExtraData*)self)->BSExtraData::BSExtraData();
 }
-}   // namespace ns_ExtraActivateRef_dtor
 
 // @f4 0x1400bac70
 namespace ns_ExtraActivateRef_GetData_ExtraDataObjects {
@@ -6429,7 +6430,6 @@ public:
 };
 
 // The world space or cell an actor starts in.  src: RTTI
-class TESForm;
 class ExtraStartingWorldOrCell : public BSExtraData {
 public:
     ExtraStartingWorldOrCell();
@@ -7573,13 +7573,11 @@ bool ExtraPatrolRefData::CompareImpl(const BSExtraData& compare) const
 }   // namespace ns_ExtraPatrolRefData_CompareImpl
 
 // @f4 0x1400bdd60
-namespace ns_ExtraPatrolRefInUseData_ctor {
 struct PatrolSrc_dd60 {
     char pad[0x14];
     uint32_t field14;
 };
 
-class BSExtraData;
 class ExtraPatrolRefInUseData {
 public:
     virtual ~ExtraPatrolRefInUseData();
@@ -7603,7 +7601,6 @@ ExtraPatrolRefInUseData* ExtraPatrolRefInUseData_ctor(ExtraPatrolRefInUseData* s
     self->field18 = 0;
     return self;
 }
-}   // namespace ns_ExtraPatrolRefInUseData_ctor
 
 // @f4 0x1400bdda0
 namespace ns_ExtraPatrolRefInUseData_GetCanBeUsedBy {
@@ -7945,10 +7942,6 @@ ExtraRoomRefData* ExtraRoomRefData_ctor_RoomRefData(ExtraRoomRefData* self, uint
 }   // namespace ns_ExtraRoomRefData_ctor_RoomRefData
 
 // @f4 0x1400bdfb0
-namespace ns_ExtraRoomRefData_CompareImpl {
-class BGSLightingTemplate;
-class TESImageSpace;
-class TESObjectREFR;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -8026,7 +8019,6 @@ bool ExtraRoomRefData::CompareImpl(const BSExtraData& arCompare) const
 
     return bDifferent;
 }
-}   // namespace ns_ExtraRoomRefData_CompareImpl
 
 // @f4 0x1400be080
 namespace ns_ExtraPackageData_dtor {
@@ -8482,12 +8474,6 @@ ExtraSayToTopicInfo::ExtraSayToTopicInfo()
 // @f4 0x1400be970
 namespace ns_ExtraSayToTopicInfo_ctor_DialogueItem {
 // src: PC_PDB_2019 0x1400be970 (class layouts from the same build)
-class TESTopic;
-class DialogueItem;
-class BGSDialogueBranch;
-class BGSSoundOutput;
-class BGSSoundCategory;
-class NiControllerSequence;
 
 class BSExtraData
 {
@@ -10090,10 +10076,6 @@ void ExtraTextDisplayData_ParseDisplayName(void* self, SourceArg* source, const 
 
 // @f4 0x1400c0a00
 namespace ns_ExtraTextDisplayData_GetDisplayName {
-// Forward declarations for types from PDB 1.10.155
-struct BSFixedStringCS {  // src: PDB 1.10.155
-    void* pData;
-};
 
 
 struct __declspec(align(8)) BSStringT : DynamicMemoryManagementPol {  // src: PDB 1.10.155
@@ -10102,7 +10084,6 @@ struct __declspec(align(8)) BSStringT : DynamicMemoryManagementPol {  // src: PD
     unsigned __int16 sMaxLen;
 };
 
-struct BGSMessage {};  // src: PDB 1.10.155
 struct TESQuest {};  // src: PDB 1.10.155
 struct TESBoundObject {};  // src: PDB 1.10.155
 
@@ -12130,16 +12111,6 @@ public:
     TESForm* pForm;         // 28
 };
 
-// src: RTTI (BSExtraData)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;     // 08
-    uint8_t ucType;         // 10
-    uint8_t pad11[0x18 - 0x11];
-};
 
 // src: PC_PDB_2019 (ExtraRefrPath)
 class ExtraRefrPath : public BSExtraData
@@ -12963,14 +12934,6 @@ struct Unknown_Functor {
 
 bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, Unknown_Functor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
-// The buffer a saved game is read from.  src: f4decomp_symbols.json (BGSLoadGameBuffer)
-class BGSLoadGameBuffer {
-public:
-    // src: f4decomp_symbols.json (BGSLoadGameBuffer::LoadDataEndian)
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiEndianSize);
-    // src: f4decomp_symbols.json (BGSLoadGameBuffer::LoadFormID)
-    bool LoadFormID(uint32_t& auiFormID);
-};
 
 // The base of every form.  src: RTTI (TESForm), modding community (layout)
 class TESFileArray;
@@ -13063,14 +13026,6 @@ public:
 // The value read with each reference.
 extern uint32_t uicount;
 
-// The base of the extra data of a reference.  src: PC_PDB_2019 ExtraScriptedAnimDependence (base BSExtraData)
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* next;
-    uint32_t type;
-};
 
 // src: PC_PDB_2019 0x1400c44a0
 class ExtraScriptedAnimDependence : public BSExtraData {
@@ -13724,14 +13679,6 @@ void* InitializeDefaultParameters(void* parameters)
 namespace ns_ExtraBendableSplineParams_LoadGame {
 extern NiPoint3 NiPoint3_ZERO;    // the default spline half extents (a global NiPoint3)
 
-// src: PC_PDB_2019 (class key); only what this function needs
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual unsigned char GetVersion() const;                                             // slot 1
-
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiCount);       // 0x140d06e20
-};
 
 class BGSLoadFormData {
 public:
@@ -13742,15 +13689,6 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData {
 };
 
-// src: RTTI; only what this function needs
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;           // 0x08
-    unsigned short usFlags;       // 0x10
-    unsigned char ucType;         // 0x12
-};
 
 // src: RTTI
 class ExtraBendableSplineParams : public BSExtraData {
@@ -14319,7 +14257,6 @@ struct ObjectRefHandle {
 };
 
 // The power armor frame a reference belongs to.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class TESRace;
 class ExtraPowerArmor : public BSExtraData {
 public:
     ExtraPowerArmor();
@@ -14946,15 +14883,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer
 {
 };
 
-// src: PC_PDB_2019
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;         // 08
-    uint8_t pad10[0x18 - 0x10];
-};
 
 // src: symbol map (BSTSmartPointerIntrusiveRefCount)
 struct BSTSmartPointerIntrusiveRefCount
@@ -15864,7 +15792,6 @@ bool ExtraObjectBreakable_ContainsBreakableData(I* self)
 
 // @f4 0x1400c6fd0
 namespace ns_ExtraObjectBreakable_DamageBodyHealth {
-class bhkNPCollisionObject;
 
 struct CollisionObject;
 struct CollisionVtbl
@@ -15885,11 +15812,6 @@ struct SceneVtbl
     NiAVObject* (*find)(NiAVObject*, const BSFixedString&);
 };
 
-struct NiNode
-{
-    void* pad0[2];
-    BSFixedString m_kName;
-};
 
 struct NiAVObject
 {
@@ -16704,17 +16626,8 @@ void ExtraObjectSavedUnrecoverableSubgraphs_StoreSavedActiveButReleasedSubgraphH
 
 // @f4 0x1400c8140
 namespace ns_ExtraIgnoredAttractKeywords_SaveGame {
-class TESForm;
-class BGSKeyword;
 
-class BGSSaveGameBuffer
-{
-public:
-    void SaveFormID(const TESForm* apForm, unsigned int auiFlags);
-    void SaveVariableSizedValue(unsigned int auiValue);
-};
 
-class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -16724,12 +16637,6 @@ public:
     T& operator[](uint32_t index) const { return ((T*)this->data)[index]; }
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    char pad08[0x10];
-};
 
 class ExtraIgnoredAttractKeywords : public BSExtraData
 {

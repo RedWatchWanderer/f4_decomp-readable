@@ -1,9 +1,9 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // Event and graph types used by the manager.  src: PC_PDB_2019
-class BSAnimationGraphEvent;
 class BShkbAnimationGraph;
 struct BSTSmartPointerIntrusiveRefCount {};
 

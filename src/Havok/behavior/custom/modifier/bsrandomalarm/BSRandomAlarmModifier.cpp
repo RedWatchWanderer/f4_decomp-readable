@@ -7,6 +7,9 @@
 #include "hkbGeneratorOutput.h"
 #include "shared/hkbVariableBindingSet.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
+#include "types/hkbBehaviorGraphData.h"
+#include "types/hkbCharacterSetup.h"
+#include "shared/hkPseudoRandomGenerator.h"
 
 // @f4 0x141f72670
 namespace ns_BSRandomAlarmModifier_ctor {
@@ -242,16 +245,9 @@ BSRandomAlarmModifier* BSRandomAlarmModifier_ctor_2(BSRandomAlarmModifier* self,
 namespace ns_BSRandomAlarmModifier_ChooseNewRandomNumber {
 extern const float real_3f800000;
 
-class hkbBehaviorGraphData;
-class hkbCharacterSetup;
 class hkbGeneratorSyncInfo;
 struct hkbNodeInfo;
 
-class hkPseudoRandomGenerator
-{
-public:
-    float getRandRange(float minimum, float maximum);
-};
 
 class hkbBindable : public hkReferencedObject
 {

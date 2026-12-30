@@ -2,6 +2,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "shared/BSIntToType.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -170,11 +171,6 @@ struct BSTScatterTableEntry : protected TKVStorage<TLookup, TStored>
     BSTScatterTableEntry* pNext;
 };
 
-// src: PDB 1.10.155 (struct template BSTScatterTableHeapAllocator)
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 // src: PDB 1.10.155 (struct template BSTScatterTableTraits: the type names)
 template <class TLookup, class TStored, template <class, class> class TKVStorage, class THashPolicy, class TAllocator, unsigned int uiMinSize>

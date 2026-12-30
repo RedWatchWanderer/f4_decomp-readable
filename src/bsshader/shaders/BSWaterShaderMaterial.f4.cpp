@@ -1,6 +1,7 @@
 // Functions of bsshader/shaders/BSWaterShaderMaterial in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "types/BSShaderMaterial.h"
 
 // @f4 0x142889ef0
 namespace ns_BSWaterShaderMaterial_dtor {
@@ -35,12 +36,6 @@ public:
     }
 };
 
-class BSShaderMaterial
-{
-public:
-    virtual ~BSShaderMaterial();
-    char pad08[0x30];
-};
 
 // src: PC_PDB_2019 0x142889ef0
 class BSWaterShaderMaterial : public BSShaderMaterial

@@ -14,6 +14,9 @@
 #include "shared/HandleManager.h"
 #include "ActorState.h"
 #include "shared/BGSSaveGameBuffer.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "BSPathingLocation.h"
+#include "types/BSPathingRequest.h"
 
 // @f4 0x1408ab9a0
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -512,7 +515,6 @@ public:
     virtual unsigned int GetObjectType() const = 0;
 };
 
-class BGSLoadGameBuffer;
 
 // src: PDB 1.10.155 (base, the save and load slots)
 class CombatObject : public CombatObjectBase
@@ -531,8 +533,6 @@ public:
 };
 
 class CombatPathController;
-class BSPathingLocation;
-class BSPathingRequest;
 class CombatPathingRequest;
 
 // src: PDB 1.10.155 (base, members, the enumerations, the path virtual functions in slots 5 to 22, QState and SetState)

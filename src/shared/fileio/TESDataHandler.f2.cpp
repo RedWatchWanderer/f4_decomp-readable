@@ -8,6 +8,8 @@
 #include "TESForm.h"
 #include "Setting.h"
 #include "NiAVObject.h"
+#include "types/BGSPrimitive.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x140113d40
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -17,8 +19,6 @@ namespace ns_TESDataHandler_CreateReferenceInLoadedArea {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
 extern void NiPoint3_Unitize(NiPoint3*) throw();
-class BGSPrimitive;
-class TESObjectCELL;
 class TESWorldSpace;
 template<class T> class NiPointer {
 public:

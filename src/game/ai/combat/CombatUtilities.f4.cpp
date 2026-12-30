@@ -22,6 +22,11 @@
 #include "shared/BSPathingRequest.h"
 #include "shared/BSPathingSolution.h"
 #include "shared/IMovementControllerRegisterInterface.h"
+#include "types/CombatFormulas.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSNavmesh.h"
+#include "types/EquippedItemData.h"
 
 // @f4 0x1410aeac0
 namespace ns_CombatUtilities_GetWeaponReach {
@@ -74,10 +79,6 @@ public:
     BGSObjectInstanceT<TESObjectWEAP> GetUnarmedWeapon() const;
 };
 
-class CombatFormulas {
-public:
-    static float CalcWeaponReach(float reach);
-};
 
 class CombatUtilities {
 public:
@@ -436,7 +437,6 @@ class BGSObjectInstanceT : public BGSObjectInstance
 {
 };
 
-class BGSEquipSlot;
 
 
 class BGSEquipType : public BaseFormComponent
@@ -509,7 +509,6 @@ bool CombatUtilities::CheckNavmeshLocation(const BSPathingLocation& arLocation, 
 
 // @f4 0x1410b4720
 namespace ns_CombatUtilities_CheckNavmeshLineOfSight {
-class BSNavmeshInfo;
 
 class BSPathingLocation
 {
@@ -524,7 +523,6 @@ public:
     char data[48];
 };
 
-class BSNavmesh;
 struct BSFastNavmeshEdgeLocation
 {
     BSNavmesh* pNavmesh;             // 0x00
@@ -1516,7 +1514,6 @@ public:
     int8_t cData2CF;  // +0x2CF
 };
 
-class EquippedItemData;
 class EquippedItem {
 public:
     TESForm* pObject;
@@ -1676,7 +1673,6 @@ public:
     int8_t cData2CF;  // +0x2CF
 };
 
-class EquippedItemData;
 class EquippedItem {
 public:
     TESForm* pObject;

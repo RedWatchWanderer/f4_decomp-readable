@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <new>
+#include "types/NiStream.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c65330
 namespace ns_NiPSysMeshUpdateModifier_CreateClone {
@@ -95,7 +97,6 @@ namespace ns_NiPSysMeshUpdateModifier_LoadBinary {
 // NiPSysMeshUpdateModifier::LoadBinary (vtable slot 27): loads the base
 // modifier data, sets the update order, then reads the mesh link array.
 
-struct NiStream;
 
 struct NiPSysMeshUpdateModifier
 {
@@ -736,7 +737,6 @@ void NiMeshPSysData_FillPool(Object* apArg1, int apArg2, void* apArg3)
 
 // @f4 0x141c65f80
 namespace ns_NiPSysMeshUpdateModifier_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysMeshUpdateModifier_ms_RTTI;
 
 class NiPSysMeshUpdateModifier {

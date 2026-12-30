@@ -18,6 +18,7 @@
 #include "BSTEventSink.h"
 #include "NiPointer.h"
 #include "ActorValue.h"
+#include "types/BSBinarySerializer.h"
 
 // @f4 0x140c3f7f0
 namespace ns_PipboySpecialData_lambda_3917b636_operator_call {
@@ -336,7 +337,6 @@ extern "C" const BSFixedString PipboySpecialData_SpecialModifierKeySC;
 namespace BSCRC32 { void GenerateCRC(unsigned int& crc, uint64_t key, unsigned int seed); }
 
 namespace Json { class Value; }
-class BSBinarySerializer;
 class PipboyValue {
 public:
     virtual ~PipboyValue();

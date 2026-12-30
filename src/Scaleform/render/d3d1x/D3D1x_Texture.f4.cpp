@@ -1,5 +1,8 @@
 // Functions of Scaleform/render/d3d1x/D3D1x_Texture in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/ID3D11Resource.h"
+#include "types/ID3D11Texture2D.h"
+#include "types/ID3D11DeviceContext.h"
 
 // @f4 0x1421426f0
 namespace ns_Scaleform_Render_DepthStencilSurface_ctor {
@@ -513,68 +516,8 @@ namespace ns_Scaleform_Render_D3D1x_MappedTexture_Unmap {
 //      CopySubresourceRegion, IUnknown::AddRef and Release)
 struct D3D11_BOX;
 
-struct ID3D11Resource
-{
-};
 
-struct ID3D11Texture2D : public ID3D11Resource
-{
-};
 
-// the device context: only the reference count, Unmap and CopySubresourceRegion are used here; the other slots
-// are named by their vtable offset
-struct ID3D11DeviceContext
-{
-    virtual long QueryInterface(const struct _GUID& riid, void** object);
-    virtual unsigned long AddRef();
-    virtual unsigned long Release();
-    virtual void GetDevice();
-    virtual void GetPrivateData();
-    virtual void SetPrivateData();
-    virtual void SetPrivateDataInterface();
-    virtual void VSSetConstantBuffers();
-    virtual void PSSetShaderResources();
-    virtual void PSSetShader();
-    virtual void PSSetSamplers();
-    virtual void VSSetShader();
-    virtual void DrawIndexed();
-    virtual void Draw();
-    virtual void Map();
-    virtual void Unmap(ID3D11Resource* resource, unsigned int subresource);
-    virtual void PSSetConstantBuffers();
-    virtual void IASetInputLayout();
-    virtual void IASetVertexBuffers();
-    virtual void IASetIndexBuffer();
-    virtual void DrawIndexedInstanced();
-    virtual void DrawInstanced();
-    virtual void GSSetConstantBuffers();
-    virtual void GSSetShader();
-    virtual void IASetPrimitiveTopology();
-    virtual void VSSetShaderResources();
-    virtual void VSSetSamplers();
-    virtual void Begin();
-    virtual void End();
-    virtual void GetData();
-    virtual void SetPredication();
-    virtual void GSSetShaderResources();
-    virtual void GSSetSamplers();
-    virtual void OMSetRenderTargets();
-    virtual void OMSetRenderTargetsAndUnorderedAccessViews();
-    virtual void OMSetBlendState();
-    virtual void OMSetDepthStencilState();
-    virtual void SOSetTargets();
-    virtual void DrawAuto();
-    virtual void DrawIndexedInstancedIndirect();
-    virtual void DrawInstancedIndirect();
-    virtual void Dispatch();
-    virtual void DispatchIndirect();
-    virtual void RSSetState();
-    virtual void RSSetViewports();
-    virtual void RSSetScissorRects();
-    virtual void CopySubresourceRegion(ID3D11Resource* destination, unsigned int destinationSubresource,
-                                       unsigned int x, unsigned int y, unsigned int z, ID3D11Resource* source,
-                                       unsigned int sourceSubresource, const D3D11_BOX* sourceBox);
-};
 
 namespace Scaleform
 {

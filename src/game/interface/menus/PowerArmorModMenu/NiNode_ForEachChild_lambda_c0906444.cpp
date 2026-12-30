@@ -4,6 +4,8 @@
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
 #include <intrin.h>
+#include "types/NiTimeController.h"
+#include "NiObjectNET.h"
 
 namespace BSContainer
 {
@@ -107,29 +109,7 @@ public:
     static BGSMod::Attachment::Mod* GetModFromID(uint32_t auiID);
 };
 
-class NiTimeController;
 class NiExtraDataContainer;
-class NiObjectNET
-{
-public:
-    virtual void vf00();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void* IsGeometry();
-
-    NiExtraData* GetExtraData(const BSFixedString& arKey) const;
-
-    uint32_t uiRefCount;
-    uint32_t unk0C;
-    BSFixedString kName;
-    NiTimeController* pControllers;
-    NiExtraDataContainer* pExtraData;
-};
 
 class NiAVObject : public NiObjectNET
 {

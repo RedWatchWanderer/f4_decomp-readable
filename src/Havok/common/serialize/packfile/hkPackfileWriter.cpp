@@ -12,6 +12,7 @@
 #include "shared/ValueBuffer.h"
 #include "havok_base.h"
 #include "shared/hkStringMapOperations.h"
+#include "types/hkClass.h"
 
 // @f4 0x1417c6800
 namespace ns_hkPackfileWriter_setContentsWithRegistry {
@@ -21,12 +22,6 @@ namespace ns_hkPackfileWriter_setContentsWithRegistry {
 // the contents pointer and of its class.
 
 
-// src: PC_PDB_2019 (hkClass, reduced)
-class hkClass
-{
-public:
-    hkBool hasVtable() const;
-};
 
 // src: PC_PDB_2019 (hkVtableClassRegistry, reduced)
 class hkVtableClassRegistry
@@ -334,12 +329,6 @@ void hkPackfileWriter_getCurrentVersion(void* apArg1, void* apArg2)
 
 // @f4 0x1417c6ac0
 namespace ns_hkPackfileWriter_findSectionFor {
-// Havok 2014.1 hkClass.h
-class hkClass
-{
-	public:
-		const char* getName() const;
-};
 
 // hkClass::getParent (not in the shared symbol map)
 extern "C" const hkClass* hkClass_getParent( const hkClass* klass );
@@ -463,7 +452,6 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 
 // src: Havok (class name)
-class hkClass;
 
 // The class descriptor of hkClass itself.
 extern const hkClass hkClassClass;
@@ -1453,12 +1441,6 @@ void hkArrayBase_clearAndDeallocate_hkPackfileWriter(ValueBuffer* buffer, Alloca
 
 // @f4 0x1417c8070
 namespace ns_hkArrayBase_expandOne_hkPackfileWriter {
-// src: PC_PDB_2019 0x1417c8070
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-};
 
 class hkArrayUtil
 {
@@ -1498,7 +1480,6 @@ template class hkArrayBase<Unnamed>;
 
 // @f4 0x1417c80c0
 namespace ns_hkArrayBase_char_pushBack_hkPackfileWriter {
-class hkMemoryAllocator;
 
 // src: PC_PDB_2019 (hkArrayUtil::_reserveMore)
 struct hkArrayUtil

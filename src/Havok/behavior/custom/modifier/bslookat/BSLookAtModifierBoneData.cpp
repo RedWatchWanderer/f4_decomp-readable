@@ -362,7 +362,6 @@ void BSLookAtModifierBoneData::GetUpAxisMS(const hkQsTransformf &arBoneMS, hkVec
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_BSLookAtModifierBoneData_GetSideAxisMS {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #define hkSse_floatThree hkMath_hkSse_floatThree
@@ -402,7 +401,6 @@ void BSLookAtModifierBoneData::GetSideAxisMS(const hkQsTransformf &arBoneMS, hkV
     arOut.setRotatedDir(arBoneMS.m_rotation, m_axisSideLS);
     arOut.normalize<3>();
 }
-}   // namespace ns_BSLookAtModifierBoneData_GetSideAxisMS
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")

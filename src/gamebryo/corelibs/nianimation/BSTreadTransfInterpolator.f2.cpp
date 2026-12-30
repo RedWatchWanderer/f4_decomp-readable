@@ -2,35 +2,15 @@
 #include "f4_common.h"
 #include <cmath>
 #include <math.h>
+#include "types/NiFloatKey.h"
+#include "types/NiFloatData.h"
+#include "types/NiKeyBasedInterpolator.h"
+#include "types/BSTreadTransfInterpolator.h"
 
 // @f4 0x141c4a3b0
 namespace ns_BSTreadTransfInterpolator_Update_NiQuatTransform {
-class NiFloatKey;
-struct NiFloatData // src: PDB 1.10.155
-{
-    char pad0[0x10];
-    unsigned int m_uiNumKeys;  // 0x10
-    NiFloatKey* m_pkKeys;            // 0x18
-    int m_eType;               // 0x20
-    unsigned char m_ucKeySize; // 0x24
-};
 
-struct NiKeyBasedInterpolator // src: PDB 1.10.155
-{
-    char pad0[0x10];
-    float m_fLastTime; // 0x10
-    char pad1[0x4];
-};
 
-struct BSTreadTransfInterpolator : NiKeyBasedInterpolator // src: PDB 1.10.155
-{
-    void* Links;                // 0x18
-    unsigned int uiNumLinks;    // 0x20
-    float fCurrLerp;            // 0x24
-    float fDiffLerp;            // 0x28
-    unsigned int uiLastLerpIdx; // 0x2c
-    NiFloatData* spLerpData;    // 0x30
-};
 
 extern const float real_3f800000;
 

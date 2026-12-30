@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "types/BSActorPathingMessage.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -117,7 +118,6 @@ inline void BSTArray<T, Allocator>::DestructItems(uint32_t auiFirst, uint32_t au
         pItem->~T();
 }
 
-class BSActorPathingMessage;
 
 template <>
 void BSTArray<BSActorPathingMessage, BSTSmallArrayHeapAllocator<24> >::DestructItems(uint32_t auiFirst, uint32_t auiCount);

@@ -8,6 +8,10 @@
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
 #include <new>
+#include "types/NiCloningProcess.h"
+#include "types/NiPSysModifier.h"
+#include "types/NiPSysAirFieldModifier.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c67e40
 namespace ns_NiPSysAirFieldInheritVelocityCtlr_CreateClone {
@@ -25,7 +29,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern void* NiPSysAirFieldInheritVelocityCtlr_vftable;  // NiPSysAirFieldInheritVelocityCtlr vtable
 
-struct NiCloningProcess;
 
 struct ContextSave_NiPSysAirFieldInheritVelocityCtlr_CreateClone
 {
@@ -300,14 +303,6 @@ namespace ns_NiPSysAirFieldInheritVelocityCtlr_GetTargetFloatValue {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-// src: RTTI (NiPSysModifier); the field as the NIF format names it (src: nif.xml (NifTools), Active).
-class NiPSysModifier : public NiObject
-{
-public:
-    unsigned char unknown010[0x18];
-    bool active;   // 028
-};
 
 // src: RTTI (NiPSysFieldModifier); the field as the NIF format names it (src: nif.xml (NifTools), Max Distance), with
 // its square after it (our own words).
@@ -355,12 +350,6 @@ void NiPSysAirFieldInheritVelocityCtlr::GetTargetFloatValue(float& value) const
 
 // @f4 0x141c68130
 namespace ns_NiPSysAirFieldInheritVelocityCtlr_SetTargetFloatValue {
-class NiPSysAirFieldModifier
-{
-public:
-    unsigned char m_unused_0000[0x7c];      // +0x00
-    float m_fInheritVelocity;               // +0x7c
-};
 
 class NiPSysAirFieldInheritVelocityCtlr
 {
@@ -423,7 +412,6 @@ void* NiPSysAirFieldInheritVelocityCtlr_scalar_deleting_dtor(void* apArg1, int a
 
 // @f4 0x141c681f0
 namespace ns_NiPSysAirFieldInheritVelocityCtlr_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysAirFieldInheritVelocityCtlr_ms_RTTI;
 
 class NiPSysAirFieldInheritVelocityCtlr {

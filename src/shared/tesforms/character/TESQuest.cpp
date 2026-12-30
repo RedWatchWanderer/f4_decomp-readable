@@ -69,6 +69,45 @@
 #include "shared/TESRegionList.h"
 #include "shared/TESCondition.h"
 #include "fields/TESQuest.h"
+#include "types/BGSQuestInstanceText.h"
+#include "types/BGSBaseAlias.h"
+#include "types/BGSLocation.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BGSScene.h"
+#include "types/BGSQuestObjective.h"
+#include "types/BGSStoryEvent.h"
+#include "types/BGSStoryManagerTreeForm.h"
+#include "types/TESFullName.h"
+#include "types/BGSStoryManagerBranchNode.h"
+#include "types/TESQuestStage.h"
+#include "types/TESQuestTarget.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/PeriodicUpdateTimer.h"
+#include "types/QueuedPromoteQuestTask.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/QueuedPromoteReferencesTask.h"
+#include "types/BGSSaveLoadGame.h"
+#include "types/TESTopicInfo.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/TESTopic.h"
+#include "types/BGSRefAlias.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSTransformDeltaEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
+#include "types/bhkCharacterMoveFinishEvent.h"
+#include "types/bhkCharacterStateChangeEvent.h"
+#include "types/MovementMessageUpdateRequestImmediate.h"
+#include "types/Calendar.h"
+#include "types/BGSKeyword.h"
+#include "types/TESObjectCELL.h"
+#include "types/NiNode.h"
+#include "types/NiFogProperty.h"
+#include "types/PositionPlayerEvent.h"
+#include "types/TESConditionItem.h"
+#include "types/BSFixedStringCS.h"
+#include "types/DIALOGUE_DATA.h"
 
 // @f4 0x1405d3f40
 namespace ns_TESQuest_lambda_3917b636_operator_call {
@@ -433,15 +472,9 @@ struct BSStringT : Storage<C> {
   unsigned short sLen, sMaxLen;
   BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
 };
-class BGSQuestInstanceText;
 class TESFile;
-class BGSBaseAlias;
-class BGSLocation;
-class BGSDialogueBranch;
 class TESTopic;
-class BGSScene;
 class TESQuestStage;
-class BGSQuestObjective;
 class TESGlobal;
 class BGSStoryEvent;
 class QueuedPromoteQuestTask;
@@ -521,9 +554,7 @@ namespace ns_TESQuest_InitializeData {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-class BGSLocation;
 class TESGlobal;
-class BGSStoryEvent;
 
 // Private stand-ins until include/ has the types; fields after CommonLibF4 BGSStoryManagerTreeForm.h.
 struct QUEST_DATA
@@ -1404,22 +1435,9 @@ public:
 
 };
 
-class BGSQuestInstanceText;
 
 
-// src: modding community
-class BGSStoryManagerTreeForm : public TESForm {
-    unsigned int lastVisitorID;
-};
 
-// src: PC_PDB_2019 0x1405d5e60
-class TESFullName {
-public:
-    virtual ~TESFullName();
-
-private:
-    const char* fullName;
-};
 
 // src: PC_PDB_2019 0x1405d5e60
 class TESQuest : public BGSStoryManagerTreeForm, public TESFullName {
@@ -1509,25 +1527,10 @@ bool TESQuest_GetHasStage(TESQuest* pQuest, unsigned short ausIndex)
 namespace ns_TESQuest_GetObjective {
 // src: PC_PDB_2019 and the quest member layout.
 class TESFile;
-class BGSStoryManagerBranchNode;
-class BGSQuestInstanceText;
-class BGSBaseAlias;
-class BGSLocation;
 class TESGlobal;
-class TESQuestStage;
-class TESQuestTarget;
 class TESQuest;
 
-class BGSStoryManagerTreeForm : public TESForm {
-    BGSStoryManagerBranchNode* parent;
-};
 
-class TESFullName {
-public:
-    virtual ~TESFullName();
-
-    const char* fullName;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -1881,13 +1884,6 @@ public:
 };
 
 // src: PC_PDB_2019 (BSTObjectArenaScrapAlloc)
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc
-{
-    void* Allocate(unsigned int auiSize) const;
-
-    ScrapHeap* pAllocator;
-};
 
 // Objects stored in pages of PAGE_SIZE, each page ending with the link to the next.
 // src: PC_PDB_2019 (BSTObjectArena<T, Allocator, PAGE_SIZE>)
@@ -2652,7 +2648,6 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // A reference.  src: RTTI
-class TESObjectREFR;
 
 // A scene of a quest.  src: RTTI
 class BGSScene {
@@ -2888,9 +2883,6 @@ void TESQuest_RestartSceneActionsOnForcedAliasRef(Parent* self, uint32_t arg)
 // @f4 0x1405d70c0
 namespace ns_TESQuest_EnsureQuestStarted {
 class TESQuest;
-class BGSStoryEvent;
-class PeriodicUpdateTimer;
-class QueuedPromoteQuestTask;
 
 struct QUEST_DATA {
     uint32_t delay;
@@ -3776,14 +3768,8 @@ changed:
 // @f4 0x1405d7f80
 namespace ns_TESQuest_GetStage {
 class TESQuestStageItem;
-class BGSQuestInstanceText;
-class BGSBaseAlias;
-class BGSQuestObjective;
-class BGSLocation;
 class TESGlobal;
 class TESTopic;
-class BGSScene;
-class BGSStoryEvent;
 
 struct QUEST_STAGE_DATA
 {
@@ -3885,7 +3871,6 @@ TESQuestStage* TESQuest::GetStage(unsigned short ausIndex) const
 namespace ns_TESQuest_FinishLoadGame {
 // src: PC_PDB_2019 0x1405d8f80
 
-class BGSLoadFormBuffer;
 class TESQuest;
 
 class TESForm
@@ -3931,15 +3916,7 @@ public:
     unsigned int uiFlags;   // +0x1c
 };
 
-class QueuedPromoteReferencesTask
-{
-public:
-    void QueueMe();   // Finish
-};
 
-class QueuedPromoteQuestTask : public QueuedPromoteReferencesTask
-{
-};
 
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -4109,14 +4086,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint32_t auiKey, uint32_t auiSeed);
 }
 
-// src: PC_PDB_2019
-class BGSLoadGameBuffer
-{
-public:
-    uint32_t LoadVariableSizedValue();
-    bool LoadFormID(uint32_t& arFormID);
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
 
 // src: symbol map
 template <class Key>
@@ -4288,14 +4257,7 @@ namespace ns_TESQuest_UpdateCurrentInstanceGlobal {
 // src: PC_PDB_2019 0x1405d96c0 (TESQuest::UpdateCurrentInstanceGlobal, apGlobal)
 // src: PC_PDB_2019 0x1405ebd30 (IsInArray<TESGlobal*, BSTArrayHeapAllocator, TESGlobal*>)
 
-class BGSBaseAlias;
-class BGSLocation;
 class TESFile;
-class TESQuestStage;
-class BGSQuestObjective;
-class BGSScene;
-class TESTopic;
-class BGSStoryEvent;
 class TESGlobal;
 template <class T, class U> struct BSTTuple;
 
@@ -4637,20 +4599,7 @@ public:
     T& operator[](unsigned int auiIndex) const { return static_cast<T*>(data)[auiIndex]; }
 };
 
-// src: PC_PDB_2019 (BGSBaseAlias: its type name from the fourth virtual)
-class BGSBaseAlias
-{
-public:
-    virtual ~BGSBaseAlias();
-    virtual bool Load(void* apFile);
-    virtual void InitItem(void* apForm);
-    virtual const BSFixedString& QType() const;
-};
 
-// src: PC_PDB_2019 (BGSRefAlias)
-class BGSRefAlias : public BGSBaseAlias
-{
-};
 
 // The alias returned for the special alias ID -2, and the type names of reference and reference collection aliases.
 extern BGSBaseAlias* TESQuest_pPlayerDefaultAlias;
@@ -4819,12 +4768,6 @@ void Owner::TESQuest_UpdateAliasForcedFromFlags()
 
 // @f4 0x1405da060
 namespace ns_TESQuest_ShutDown {
-// src: PC_PDB_2019 0x1405da060
-class BGSScene
-{
-public:
-    void SetSceneActive(bool abActive);
-};
 
 namespace TESObjectREFR_Events
 {
@@ -5478,14 +5421,7 @@ namespace PerkValueEvents {
     struct PerkValueChangedEvent;
 }
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
-struct BSMovementDataChangedEvent;
-class BSTransformDeltaEvent;
-struct BSSubGraphActivationUpdate;
-class bhkCharacterMoveFinishEvent;
 class bhkNonSupportContactEvent;
-class bhkCharacterStateChangeEvent;
-class MovementMessageUpdateRequestImmediate;
 struct ActorCPMEvent;
 // Base list as in the shared TESObjectREFR.h (shared/tesforms/world/tesobjectrefr.h); vtable from the exe vftable
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder, public IKeywordFormBase, public ActorValueOwner, public BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
@@ -5621,10 +5557,6 @@ class Actor : public TESObjectREFR, public MagicTarget, public ActorState, publi
 {
 public:
     bool ShouldReset(unsigned int auiCurrent, bool abIgnoreProcess) const;   // src: reasoned parameter names
-};
-class Calendar {
-public:
-    unsigned int GetHoursPassed() const;
 };
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 class TESQuest {
@@ -6666,10 +6598,6 @@ uint32_t MatchContext::TESQuest_GetAllMatchingInfosFunctor_operator_call(ObjectR
 
 // @f4 0x1405dda80
 namespace ns_TESQuest_GetAllMatchingInfos_DIALOGUE_TYPE {
-class BGSKeyword;
-class BGSDialogueBranch;
-class TESTopic;
-class TESTopicInfo;
 
 enum DIALOGUE_TYPE {
     kDialogueKeywordOverride = 7,
@@ -6790,9 +6718,6 @@ public:
     unsigned char ucPriority;   // +0x37
 };
 
-class TESTopicInfo;
-class BGSDialogueBranch;
-class BGSKeyword;
 
 
 template <class T, class A>
@@ -7264,7 +7189,6 @@ void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
 // BSTArrayBase constructor.  src: symbol map
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 
-class BGSDialogueBranch;
 
 // src: symbol map (BSTArray<T, Allocator>)
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -7575,7 +7499,6 @@ public:
 
 class TESTopic;
 class TESQuest;
-class BGSDialogueBranch;
 
 // src: symbol map (BSTArray<T, Allocator>)
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -7854,8 +7777,6 @@ public:
     }
 };
 
-class TESTopic;
-class BGSDialogueBranch;
 
 // src: symbol map
 
@@ -8193,8 +8114,6 @@ public:
     }
 };
 
-class TESTopic;
-class BGSDialogueBranch;
 
 
 typedef BSTScatterTableTraits<BGSDialogueBranch*, BSTArray<TESTopic*, BSTArrayHeapAllocator>*, BSTScatterTableDefaultKVStorage,
@@ -8343,11 +8262,6 @@ public:
   virtual void SetCurrentScene(BGSScene *scene) throw();
 };
 
-class BGSBaseAlias {
-public:
-  char nameAndQuest[24];
-  unsigned uiAliasID, uiFlags;
-};
 class BGSRefAlias : public BGSBaseAlias {
 public:
   void RemoveFromRef(RefHandle) const;
@@ -9304,7 +9218,6 @@ bool TESQuest_CheckIsRefAlreadyAliased(Object* object, uint32_t value)
 namespace ns_TESQuest_CheckIsLocAlreadyAliased {
 // src: PC_PDB_2019 0x1405e2af0
 
-class BGSLocation;
 
 template <class K, class V>
 struct BSTScatterTableEntry
@@ -9393,13 +9306,6 @@ bool TESQuest::CheckIsLocAlreadyAliased(BGSLocation* apLocation) const
 
 // @f4 0x1405e2ba0
 namespace ns_TESQuest_GetAliasIndex_uint {
-// src: PC_PDB_2019 (BGSBaseAlias: its id at 0x18)
-class BGSBaseAlias
-{
-public:
-    char cData00[0x18];
-    unsigned int uiAliasID;   // 0x18
-};
 
 // src: PC_PDB_2019 (BSTSmallIndexScatterTable<...BGSBaseAlias...>, 32 bytes: the quest's aliases by id; a slot per id
 // hash, each holding the alias's index in its high half and the next slot of the chain in its low half, 0xffff ending
@@ -9466,32 +9372,11 @@ unsigned int TESQuest::GetAliasIndex(unsigned int auiAliasID) const
 namespace ns_TESQuest_GetAliasIndex_BGSBaseAlias {
 class TESQuest;
 class TESFile;
-class BGSLocation;
-class BGSQuestInstanceText;
-class TESQuestStage;
-class BGSQuestObjective;
 class TESGlobal;
 
 // src: reasoned name for the quest form's inherited form data
 class TESFileArray;
-class BGSStoryManagerTreeForm {
-protected:
-    virtual ~BGSStoryManagerTreeForm();
 
-    const TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-    BGSStoryManagerTreeForm* parent;
-};
-
-class TESFullName {
-protected:
-    virtual ~TESFullName();
-
-    BSFixedString fullName;
-};
 
 // src: PC_PDB_2019 0x1405e2c50
 class BGSBaseAlias {
@@ -11346,11 +11231,6 @@ uint32_t TESQuest_lambda_bc51f26d_operator_call(Node* object, void* context, voi
 // @f4 0x1405e4e60
 namespace ns_TESQuest_lambda_f5e8f026_operator_call {
 
-class BGSSaveLoadGame
-{
-public:
-    bool LoadForm(TESForm* apForm);
-};
 
 extern BGSSaveLoadGame* pSaveLoadGame;
 
@@ -11416,11 +11296,6 @@ uint32_t TESQuest_lambda_2506c8c6_operator_call(Node* object, void* context, voi
 // @f4 0x1405e4f60
 namespace ns_TESQuest_lambda_fe8e86d2_operator_call {
 
-class BGSSaveLoadGame
-{
-public:
-    bool LoadForm(TESForm* apForm);
-};
 
 extern BGSSaveLoadGame* pSaveLoadGame;
 
@@ -11522,11 +11397,6 @@ uint32_t TESQuest_lambda_c61225d1_operator_call(uint32_t** resultPtr, ItemContai
 // @f4 0x1405e50e0
 namespace ns_TESQuest_lambda_2c8a76c0_operator_call {
 
-class BGSSaveLoadGame
-{
-public:
-    bool LoadForm(TESForm* apForm);
-};
 
 extern BGSSaveLoadGame* pSaveLoadGame;
 
@@ -13324,18 +13194,6 @@ namespace ns_FindFirstGreaterEqualSorted_BGSQuestObjective_lambda_c44eb92c_bool 
 
 // src: PC_PDB_2019 (BGSQuestObjective, reduced)
 class TESQuest;
-class BGSQuestObjective
-{
-public:
-    const char* strDisplayText;      // 00 (BGSLocalizedString)
-    TESQuest* pOwnerQuest;               // 08 (TESQuest*)
-    void* pTargetsA;                 // 10 (TESQuestTarget**)
-    unsigned int uiNumTargets;       // 18
-    unsigned short usIndex;          // 1C
-    bool bInitialized;               // 1E
-    char cState;                     // 1F
-    unsigned int uiFlags;            // 20
-};
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator>, reduced)
 template <class T, class Allocator>
@@ -13820,13 +13678,6 @@ namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach_SetForcedIntoFu
 // src: public symbol PC_PDB_2019 0x1405e76a0
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 
-class BGSBaseAlias
-{
-public:
-    char pad[0x18];
-    unsigned int uiAliasID;   // +0x18
-    unsigned int uiFlags;     // +0x1c
-};
 
 struct LocalFindForceIntoFunc
 {
@@ -13931,15 +13782,8 @@ namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_2c8a76c0 {
 // src: public symbol PC_PDB_2019 0x1405e77c0
 // BSTArray<TESTopic*>::ForEach with the lambda that reloads every info of a topic
 
-struct BGSSaveLoadGame;
 
 class TESFileArray;
-struct TESTopicInfo
-{
-    void* vtbl;                 // 0x00
-    TESFileArray* pSourceFiles;         // 0x08
-    uint32_t iFormFlags;        // 0x10
-};
 
 // BGSSaveLoadGame::LoadForm
 bool BGSSaveLoadGame_LoadForm(BGSSaveLoadGame* apSaveLoad, TESTopicInfo* apForm);
@@ -14233,15 +14077,8 @@ namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_72ddcbe0 {
 // src: public symbol PC_PDB_2019 0x1405e77c0
 // BSTArray<TESTopic*>::ForEach with the lambda that reloads every info of a topic
 
-struct BGSSaveLoadGame;
 
 class TESFileArray;
-struct TESTopicInfo
-{
-    void* vtbl;                 // 0x00
-    TESFileArray* pSourceFiles;         // 0x08
-    uint32_t iFormFlags;        // 0x10
-};
 
 // BGSSaveLoadGame::LoadForm
 bool BGSSaveLoadGame_LoadForm(BGSSaveLoadGame* apSaveLoad, TESTopicInfo* apForm);
@@ -14974,15 +14811,8 @@ namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_f5e8f026 {
 // src: public symbol PC_PDB_2019 0x1405e77c0
 // BSTArray<TESTopic*>::ForEach with the lambda that reloads every info of a topic
 
-struct BGSSaveLoadGame;
 
 class TESFileArray;
-struct TESTopicInfo
-{
-    void* vtbl;                 // 0x00
-    TESFileArray* pSourceFiles;         // 0x08
-    uint32_t iFormFlags;        // 0x10
-};
 
 // BGSSaveLoadGame::LoadForm
 bool BGSSaveLoadGame_LoadForm(BGSSaveLoadGame* apSaveLoad, TESTopicInfo* apForm);
@@ -15145,15 +14975,8 @@ namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_fe8e86d2 {
 // src: public symbol PC_PDB_2019 0x1405e77c0
 // BSTArray<TESTopic*>::ForEach with the lambda that reloads every info of a topic
 
-struct BGSSaveLoadGame;
 
 class TESFileArray;
-struct TESTopicInfo
-{
-    void* vtbl;                 // 0x00
-    TESFileArray* pSourceFiles;         // 0x08
-    uint32_t iFormFlags;        // 0x10
-};
 
 // BGSSaveLoadGame::LoadForm
 bool BGSSaveLoadGame_LoadForm(BGSSaveLoadGame* apSaveLoad, TESTopicInfo* apForm);
@@ -15338,7 +15161,6 @@ namespace BSContainer {
 enum ForEachResult { Stop, Continue };
 }
 
-class BGSDialogueBranch;
 struct DIALOGUE_DATA {
     uint8_t flags;
     uint8_t type;
@@ -15400,8 +15222,6 @@ template BSContainer::ForEachResult BSTArray<TESTopic*, BSTArrayHeapAllocator>::
 
 // @f4 0x1405e8820
 namespace ns_BSTArray_ForEach_ContainsKeywordDialogueFunctor {
-class BGSDialogueBranch;
-class BGSKeyword;
 class TESTopic
 {
 public:
@@ -15855,17 +15675,7 @@ struct BSTSmallArray {
     }
 };
 
-// src: reasoned names for the quest's preceding subobjects
-class BGSStoryManagerTreeForm : public TESForm {
-    void* storyManagerData;
-};
 
-class TESFullName {
-public:
-    virtual ~TESFullName();
-
-    const char* fullName;
-};
 
 struct AliasedLocationMap {
     void* allocator;
@@ -15879,8 +15689,6 @@ struct AliasedLocationMap {
 };
 
 struct FindAliasedRef;
-class BGSQuestInstanceText;
-class BGSBaseAlias;
 class TESFile;
 
 struct QuestFileOffset {
@@ -16154,9 +15962,7 @@ void TESQuest_ForEachAliasedRef_lambda_aef0cb91(UnkOwner* owner, UnkVisitor* vis
 
 // @f4 0x1405e8fc0
 namespace ns_TESQuest_ForEachAliasedRef_lambda_cd9b20f1 {
-class BGSQuestInstanceText;
 class TESFile;
-class BGSLocation;
 
 namespace BSContainer
 {
@@ -16257,20 +16063,7 @@ public:
     unsigned int uiAliasID;   // 0x18
 };
 
-// BGSStoryManagerTreeForm (not in include/ yet): TESForm with one more field, which its constructor 0x140123fe0 zeroes
-class BGSStoryManagerTreeForm : public TESForm
-{
-public:
-    unsigned int unk20;
-};
 
-// TESFullName (not in include/ yet): BaseFormComponent with the name; its constructor 0x1400524a0 builds a
-// BGSLocalizedString (8 bytes) at 0x8
-class TESFullName : public BaseFormComponent
-{
-public:
-    void* unk08;
-};
 
 class TESQuest : public BGSStoryManagerTreeForm, public TESFullName
 {
@@ -16883,16 +16676,8 @@ void TESDataHandler_ForEachFormOfType_lambda_9b9616e6(ListOwner* owner, int inde
 // @f4 0x1405e98a0
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_58603c1d {
 
-class BGSDialogueBranch;
 class TESQuest;
-// src: RTTI for the form type and its TESForm base.
-class TESTopicInfo : public TESForm {};
 
-// src: RTTI for the component and base classes, reasoned name for the localized text.
-class TESFullName : public BaseFormComponent {
-public:
-    BSFixedString fullName;
-};
 
 // src: RTTI for the form and its bases, reasoned names for the dialogue fields.
 class TESTopic : public TESForm, public TESFullName {
@@ -16911,11 +16696,6 @@ public:
     BSTArray<TESTopicInfo*, BSTArrayHeapAllocator> topicInfos;
 };
 
-class BGSSaveLoadGame {
-public:
-    // src: PC_PDB_2019 0x140cdc9d0
-    void UnloadForm(TESForm* form, bool remove);
-};
 
 // src: reasoned name for the save/load manager singleton.
 extern BGSSaveLoadGame* pSaveLoadGame;
@@ -17009,7 +16789,6 @@ void DialogueBranchTable::ForEachImpl(const UnloadTopicInfos& aFunctor) const
 
 // @f4 0x1405e99e0
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_5b4d7653 {
-class BGSLocation : public TESForm {};
 
 class BGSSaveGameBuffer
 {
@@ -17266,13 +17045,7 @@ void CountTable::BSTScatterTableBase_ForEachImpl_lambda_cfce8604<SaveCounts>(Sav
 
 // @f4 0x1405e9d10
 namespace ns_BSTScatterTableBase_ForEachImpl_ClearAllSaidOnceInfosFunctor {
-class BGSDialogueBranch;
 
-class TESTopic
-{
-public:
-    void ClearSaidOnceInfos();
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -17452,7 +17225,6 @@ void BSTScatterTableBase<BranchTopicTableTraits>::ForEachImpl<TESQuest::ForEachT
 
 // @f4 0x1405e9df0
 namespace ns_BSTScatterTableBase_ForEachImpl_ContainsDialogueOfSubtypeFunctor {
-class BGSDialogueBranch;  // src: RTTI
 
 // src: RTTI
 class TESFullName {
@@ -17678,8 +17450,6 @@ public:
     }
 };
 
-class BGSDialogueBranch;
-class BGSKeyword;
 
 // src: PC_PDB_2019 (TESTopic: the subtype at 0x32, the owning branch at 0x38, the keyword at 0x48)
 class TESTopic : public TESForm
@@ -17885,8 +17655,6 @@ public:
 	iterator end() const { return iterator(empty() ? 0 : static_cast<T*>(Allocator::data) + size); }
 };
 
-class BGSDialogueBranch;
-class TESTopic;
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -17999,7 +17767,6 @@ namespace ns_BSTScatterTableBase_ForEachImpl_HasGreetingsFunctor {
 // addr: 0x1405ea1a0
 // src: public symbol PC_PDB_2019 0x1405ea1a0
 
-struct BGSDialogueBranch;
 
 struct TESTopic
 {
@@ -18151,7 +17918,6 @@ namespace ns_BSTScatterTableBase_ForEachImpl_HasHellosFunctor {
 // addr: 0x1405ea1a0
 // src: public symbol PC_PDB_2019 0x1405ea1a0
 
-struct BGSDialogueBranch;
 
 struct TESTopic
 {
@@ -18370,7 +18136,6 @@ namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 
 namespace { struct CheckRefAgainstConditionsFunc { void* p; }; }
 
-class TESObjectCELL;
 BSContainer::ForEachResult TESObjectCELL_ForEachReference_CheckRefAgainstConditionsFunc(TESObjectCELL* apCell, CheckRefAgainstConditionsFunc& arFunc); // TESObjectCELL::ForEachReference<...>
 
 template <class F> struct ForEachReferenceFunc
@@ -18465,10 +18230,6 @@ namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_CheckRefAgainstCondition
 // addr: 0x14053fd70
 // src: Fallout4 PC_PDB_2019 0x14053fd70 TES::ForEachLoadedCell
 
-struct TESObjectCELL {
-    char pad[0x44];
-    unsigned char cCellState;
-};
 
 struct ForEachReferenceFunc {
     void* pLambda;
@@ -18504,9 +18265,7 @@ int TES_ForEachLoadedCell_ForEachReferenceFunc_CheckRefAgainstConditionsFunc(Loc
 // @f4 0x1405ea4d0
 namespace ns_TES_ForEachLoadedReference_CheckRefAgainstConditionsFunc {
 struct GridDistantArray;
-struct NiNode;
 struct NiDirectionalLight;
-struct NiFogProperty;
 class CheckRefAgainstConditionsFunc;
 typedef CheckRefAgainstConditionsFunc LoadedRefFunc;
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
@@ -18517,10 +18276,6 @@ public:
     ForEachResult GridCellArray_ForEachAttachedCell_CheckRefAgainstConditionsFunc(const ForEachReferenceFunc<LoadedRefFunc>& func);
 };
 
-struct TESFullName {
-    virtual ~TESFullName();
-    const char* cFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
@@ -18533,7 +18288,6 @@ public:
 };
 
 namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
-class PositionPlayerEvent;
 
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
 public:
@@ -19063,15 +18817,8 @@ void TESQuest_ForEachTopicArray_ClearAllSaidOnceInfosFunctor(Owner* self, void* 
 
 // @f4 0x1405eacb0
 namespace ns_TESQuest_ForEachTopicArray_ContainsDialogueOfSubtypeFunctor {
-class BGSDialogueBranch;
-class BGSQuestInstanceText;
-class BGSBaseAlias;
-class BGSLocation;
-class BGSQuestObjective;
 class TESFile;
 class TESGlobal;
-class TESQuestStage;
-struct TESConditionItem;
 
 namespace BSContainer
 {
@@ -19171,19 +18918,7 @@ public:
 
 
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
 
-    BSFixedString cFullName;   // meaning inferred
-};
-
-class BGSStoryManagerTreeForm : public TESForm
-{
-public:
-    uint64_t uiUnknown20;   // meaning unknown
-};
 
 class TESTopic : public TESForm, public TESFullName
 {
@@ -19276,8 +19011,6 @@ void TESQuest::ForEachTopicArray<TESQuest::ForEachTopicFunctor<TESQuest::Contain
 
 // @f4 0x1405ead80
 namespace ns_TESQuest_ForEachTopicArray_ContainsKeywordDialogueFunctor {
-class BGSDialogueBranch;
-class BGSKeyword;
 struct TESTopic {
     uint8_t pad00[0x32];
     uint16_t subtype;
@@ -19399,7 +19132,6 @@ public:
     unsigned short usSubtype;   // +0x32
 };
 
-class BGSDialogueBranch;
 
 
 template <class T, class A>
@@ -19514,7 +19246,6 @@ public:
     unsigned short usSubtype;   // +0x32
 };
 
-class BGSDialogueBranch;
 
 
 template <class T, class A>
@@ -21535,47 +21266,12 @@ namespace ns_TESTopic_VisitTopicInfos_lambda_58211eaf {
 
 
 
-struct BSFixedStringCS
-{
-    const char* data;
-};
 
-struct __declspec(align(8)) TESFullName
-{
-    void* __vftable;                  // BaseFormComponent
-    BSFixedStringCS strFullName;
-};
 
-struct DIALOGUE_DATA
-{
-    unsigned int uiFlags;
-};
 
-class TESTopic;
 class TESGlobal;
-struct TESTopicInfo : TESForm
-{
-    TESTopic* pParentTopic;
-    TESGlobal* pResetGlobal;
-    TESTopicInfo* pDataInfo;
-};
 
-class BGSDialogueBranch;
 class TESQuest;
-class BGSKeyword;
-struct __declspec(align(8)) TESTopic
-{
-    TESForm form;
-    TESFullName fullName;
-    DIALOGUE_DATA m_Data;
-    unsigned int m_uiPriorityAndJournalIndex;
-    BGSDialogueBranch* pOwnerBranch;
-    TESQuest* pOwnerQuest;
-    BGSKeyword* pSubtypeKeyword;
-    TESTopicInfo** pTopicInfosA;
-    void* pInfoTree;
-    unsigned int uiNumTopicInfos;
-};
 
 namespace BSContainer
 {
@@ -21677,12 +21373,7 @@ int32_t FormGroup::TESTopic_VisitTopicInfos_lambda_7d47fbdd()
 // @f4 0x1405ed180
 namespace ns_TESTopic_VisitTopicInfos_lambda_b1cbd501 {
 
-class TESForm;
 
-class BGSSaveLoadGame {
-public:
-    void UnloadForm(TESForm* form, bool flag);
-};
 
 extern BGSSaveLoadGame* pSaveLoadGame;
 

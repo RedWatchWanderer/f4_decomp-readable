@@ -4,6 +4,9 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "types/NiSegment.h"
+#include "types/NiStream.h"
+#include "types/NiSphere.h"
 
 // @f4 0x141bef770
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -25,10 +28,6 @@ public:
     float Distance(const NiPoint3& kPoint) const { return m_kNormal * kPoint - m_fConstant; }
 };
 
-class NiSegment {
-public:
-    NiPoint3 m_kOrigin, m_kDirection;
-};
 
 class NiCapsule {
 public:
@@ -36,7 +35,6 @@ public:
     float m_fRadius;
 };
 
-class NiStream;
 // src: PC_PDB_2019, Gamebryo 2.6 NiBoundingVolume.h:72
 class NiBoundingVolume {
 public:
@@ -76,11 +74,6 @@ public:
     const NiPoint3& GetCenter() const { return m_kCenter; }
 };
 
-class NiSphere {
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class NiSphereBV : public NiBoundingVolume {
 public:

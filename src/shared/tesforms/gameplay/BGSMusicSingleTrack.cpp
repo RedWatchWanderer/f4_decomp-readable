@@ -18,6 +18,7 @@
 #include "shared/BSISoundCategory.h"
 #include "shared/Less.h"
 #include "Setting.h"
+#include "BSSoundHandle.h"
 
 // @f4 0x1404b8df0
 extern int uiSingleClassKey;
@@ -332,14 +333,6 @@ public:
     T& operator[](uint32_t index) { return static_cast<T*>(QBuffer())[index]; }
 };
 
-class BSSoundHandle {
-public:
-    uint32_t GetPlaybackPosition() const;
-    void Seek(uint64_t position);
-    uint32_t iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
-};
 
 bool BSSoundHandle_IsValid(const BSSoundHandle* handle); // BSSoundHandle::GetSoundType
 void DoCrossFade(BSSoundHandle* track, BSSoundHandle* finale); // DoCrossFade
@@ -551,14 +544,6 @@ struct ID {
 }
 
 
-class BSSoundHandle {
-public:
-    unsigned int soundID;
-    unsigned int soundState;
-    unsigned int GetPlaybackPosition() const;
-    bool FadeOutAndRelease(unsigned short fadeMs);
-    void SetSoundCategory(const BSISoundCategory* category, unsigned short fadeMs);
-};
 
 class BSAudioManager {
 public:
@@ -732,16 +717,6 @@ namespace ns_BGSMusicSingleTrack_GetDurationImpl {
 
 extern float fSecondsPerMillisecondC_BGSMusicSingleTrack;   // milliseconds to seconds
 
-// src: CommonLibF4 BSSoundHandle.h
-class BSSoundHandle
-{
-public:
-    uint64_t GetDuration() const;   // the sound's duration in milliseconds
-
-    uint32_t soundID;
-    bool assumeSuccess;
-    int8_t state;
-};
 
 // src: RTTI (BSIMusicTrack); trackStatus after CommonLibF4 FormComponents.h
 class BSIMusicTrack

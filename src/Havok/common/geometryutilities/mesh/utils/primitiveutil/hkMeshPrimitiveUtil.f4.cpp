@@ -1,15 +1,15 @@
 // Functions of Havok/common/geometryutilities/mesh/utils/primitiveutil/hkMeshPrimitiveUtil in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkMeshVertexBuffer.h"
+#include "types/hkMeshMaterial.h"
+#include "types/hkMeshBoneIndexMapping.h"
 
 // @f4 0x141ffee70
 namespace ns_hkMeshPrimitiveUtil_appendTriangleIndices_hkMeshSection_ushort {
 // src: PC_PDB_2019 0x141ffee70
 // Havok/Common/GeometryUtilities/Mesh/Utils/PrimitiveUtil/hkMeshPrimitiveUtil.cpp
 
-class hkMeshVertexBuffer;
-class hkMeshMaterial;
-struct hkMeshBoneIndexMapping;
 
 struct hkMeshSection
 {
@@ -114,9 +114,6 @@ namespace ns_hkMeshPrimitiveUtil_appendTriangleIndices_hkMeshSection_uint {
 // src: PC_PDB_2019 0x141fff0c0
 // Havok/Common/GeometryUtilities/Mesh/Utils/PrimitiveUtil/hkMeshPrimitiveUtil.cpp
 
-class hkMeshVertexBuffer;
-class hkMeshMaterial;
-struct hkMeshBoneIndexMapping;
 
 struct hkMeshSection
 {

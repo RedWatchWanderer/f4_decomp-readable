@@ -171,7 +171,6 @@ void __cdecl hkaAdditiveAnimationUtility::computeDefaultAdditiveTransform( const
 
 // @f4 0x14198a850
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkaAdditiveAnimationUtility_applyAdditiveTransform {
 // hkaAdditiveAnimationUtility::applyAdditiveTransform  // src: PC_PDB_2019 0x14198a850
 // Written after the Havok 2014.1.0 SDK headers (Animation/Animation/Animation/Util/hkaAdditiveAnimationUtility.h and .inl).
 #define HK_DISABLE_MATH_CONSTRUCTORS   // this unit's own setting; the shared header asks such a unit to define it first
@@ -236,7 +235,6 @@ void hkaAdditiveAnimationUtility::applyAdditiveTransform(const hkQsTransformf& p
         }
     }
 }
-}   // namespace ns_hkaAdditiveAnimationUtility_applyAdditiveTransform
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x14198aa10

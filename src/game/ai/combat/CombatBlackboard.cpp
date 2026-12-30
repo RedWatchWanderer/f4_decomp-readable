@@ -22,6 +22,7 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/FixedString.h"
 #include "shared/CombatBlackboardMemberBase.h"
+#include "types/CombatBlackboardFlag.h"
 
 // @f4 0x141001360
 namespace ns_CombatBlackboardMemberBase_ctor {
@@ -423,13 +424,6 @@ void* ScatterTableFindValue(Owner* table, uint32_t key)
 
 // @f4 0x141001c90
 namespace ns_CombatBlackboardManager_AddFlag {
-// src: PDB 1.10.155
-class CombatBlackboardFlag
-{
-public:
-    char Name[8];
-    unsigned int uiFlag;
-};
 
 class FlagScatterTable
 {

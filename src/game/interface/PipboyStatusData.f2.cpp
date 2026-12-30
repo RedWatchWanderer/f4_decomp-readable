@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "Setting.h"
+#include "types/BSBinarySerializer.h"
 
 // @f4 0x140c452b0
 namespace ns_PipboyStatusData_Update {
@@ -65,7 +66,6 @@ private:
 };
 
 namespace Json { class Value; }
-class BSBinarySerializer;
 
 class PipboyValue {
 public:

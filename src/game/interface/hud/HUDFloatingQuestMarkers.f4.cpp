@@ -15,6 +15,10 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BSInputEventReceiver.h"
+#include "shared/BSGFxDisplayObject.h"
+#include "types/BSGFxShaderFXTarget.h"
 
 // @f4 0x140a36e10
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -570,11 +574,6 @@ private:
 };
 
 
-// src: PDB 1.10.155 (struct, base, the constructor)
-struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAlloc() {}
-};
 
 
 // src: PC_PDB_2019 0x140a1d620 (CopyTo), 0x140a1eb00 (the destructor); src: PDB 1.10.155 (class template, base, members, Page,
@@ -707,12 +706,6 @@ struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, TBuffer<T> >
 {
 };
 
-// src: PDB 1.10.155 (class, its size)
-class BSInputEventReceiver
-{
-private:
-    unsigned char unknown00[0x10];
-};
 
 // src: PDB 1.10.155 (class, bases, members, CopyOutHUDMarkerData; the size, 0x13a0)
 class HUDDataModel : public BSInputEventReceiver, public BSTSingletonSDM<HUDDataModel, BSTSingletonSDMOpStaticBuffer>
@@ -824,21 +817,7 @@ public:
     bool useAlternateColor;
 };
 
-class BSGFxDisplayObject {
-public:
-    bool GotoAndStop(const char* frame);  // GotoAndPlay
 
-private:
-    void* displayStorage[6];
-};
-
-class BSGFxShaderFXTarget : public BSGFxDisplayObject {
-public:
-    void SetToHUDColor(bool alternateColor);
-
-private:
-    unsigned char shaderStorage[0xb0 - sizeof(BSGFxDisplayObject)];
-};
 
 class BSGFxDisplayObjectScopedUpdate {
 public:

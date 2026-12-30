@@ -11,6 +11,8 @@
 #include <intrin.h>
 #include <math.h>
 #include <new>
+#include "types/TESObjectCELL.h"
+#include "types/NiCamera.h"
 
 // @f4 0x14026c370
 namespace ns_NVFlex_Simulation_step {
@@ -207,7 +209,6 @@ public:
     T* m_pObject;
 };
 
-class TESObjectCELL;
 struct NiUpdateData;
 
 // src: PDB 1.10.155 (the local transform at 0x30 and the virtual slots); a private stand-in until include/ has it
@@ -364,7 +365,6 @@ bool WithinTolerance(const float* pfA, const float* pfB, float fEps)
 }
 
 // The update data this function passes zeroed; the field names are ours.
-class NiCamera;
 struct NiUpdateData
 {
     NiUpdateData() : fTime(0.0f), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}

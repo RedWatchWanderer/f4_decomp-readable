@@ -7,9 +7,11 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "fields/hknpCsJacRange.h"
+#include "hknpCollisionTypes.h"
+#include "types/hknpIdxRange.h"
+#include "types/hknpConstraintSolver.h"
 
 // @f4 0x141764bd0
-namespace ns_hknpSolverStep_init {
 
 struct hknpSolverStep
 {
@@ -38,7 +40,6 @@ void hknpSolverStep::init(const hknpSolverInfo& solverInfo, int iStep, int iMicr
     m_flags |= (iStep == 0 && iMicroStep == 0) ? FIRST_STEP : 0;
     m_flags |= (iStep == solverInfo.m_numSteps - 1 && iMicroStep == solverInfo.m_numMicroSteps - 1) ? LAST_STEP : 0;
 }
-}   // namespace ns_hknpSolverStep_init
 
 // @f4 0x141764c50
 namespace ns_hknpConstraintSolver_allocateTemps {
@@ -79,11 +80,9 @@ hknpCsJacRange* hknpConstraintSolver_allocateTemps(hknpConstraintSolver* object,
 namespace ns_hknpConstraintSolver_solveJacobians {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
-struct hknpSimulationThreadContext;
 struct hknpSolverStepInfo;
 struct hknpSolverStep;
 struct hknpSolverVelocity;
-struct hknpIdxRange;
 
 struct hknpCsJacRange
 {
@@ -93,10 +92,6 @@ struct hknpCsJacRange
     uint8_t m_solverId;
 };
 
-struct hknpConstraintSolver
-{
-    uint8_t unknown000[0x10];
-};
 
 const hknpCsJacRange* hknpConstraintSolver_solveJacobians(hknpConstraintSolver* object, const hknpSimulationThreadContext& tl, const hknpSolverStepInfo& stepInfo, const hknpSolverStep& solverStep, const hknpCsJacRange* jacRange, hknpSolverVelocity* solverVelA, hknpSolverVelocity* solverVelB, const hknpIdxRange& motionEntryA, const hknpIdxRange& motionEntryB)
 {

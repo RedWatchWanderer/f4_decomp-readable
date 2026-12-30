@@ -137,7 +137,6 @@ uint8_t* InitializeFields0And8And10(uint8_t* fields) {
 
 // @f4 0x140729220
 namespace ns_PackageTarget_ctor_PACK_TARG_FILE {
-class TESForm;
 
 // src: PC_PDB_2019 (PACK_TARG_TYPE)
 enum PACK_TARG_TYPE
@@ -239,7 +238,6 @@ PackageTarget::PackageTarget(PACK_TARG_FILE* apPTFile)
 
 // @f4 0x140729300
 namespace ns_PackageTarget_ctor_PACK_TARG_FILE_ALT {
-class TESForm;
 
 // src: PC_PDB_2019 (PACK_TARG_TYPE)
 enum PACK_TARG_TYPE

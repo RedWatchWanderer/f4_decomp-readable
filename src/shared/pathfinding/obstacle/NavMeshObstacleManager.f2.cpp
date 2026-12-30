@@ -19,6 +19,9 @@
 #include <float.h>
 #include <DirectXMath.h>
 #include "hknpCollisionTypes.h"
+#include "types/BSNavmeshObstacleCoverData.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSDynamicTriShape.h"
 
 // @f4 0x14075bf80
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
@@ -51,9 +54,6 @@ public:
     const hknpBody* GetBody() const;
 };
 
-class BSNavmeshObstacleCoverData;
-class BSNavmeshInfo;
-class BSDynamicTriShape;
 
 class BSNavmeshObstacleData : public NiRefObject {
 public:

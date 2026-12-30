@@ -19,12 +19,14 @@
 #include "BSTEventSink.h"
 #include "shared/hkbVariableValue.h"
 #include "BSTSingletonImplicit.h"
+#include "types/ScrapHeap.h"
+#include "types/BSAnimationGraphChannel.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/AnimVariableCacheInfo.h"
+#include "types/BShkbAnimationGraph.h"
 
 // @f4 0x141607f80
 namespace ns_BSAnimationGraphManager_SetTargets {
-class ScrapHeap;
-class BSAnimationGraphChannel;
-class BSAnimationGraphEvent;
 class BSAnimationGraphManager;
 
 // src: PC_PDB_2019 0x141621bb0, 0x141622180
@@ -327,9 +329,6 @@ public:
     unsigned int size;
 };
 
-struct BSAnimationGraphEvent;
-class BSAnimationGraphChannel;
-struct AnimVariableCacheInfo;
 
 
 // src: PC_PDB_2019 layout and cache helper signatures
@@ -446,15 +445,7 @@ public:
     T* pPtr;
 };
 
-// src: PC_PDB_2019, channel type from the function signature.
-class BSAnimationGraphChannel : public BSIntrusiveRefCounted {
-public:
-    virtual ~BSAnimationGraphChannel();
-};
 
-// src: PC_PDB_2019, graph list element and event sink type.
-class BShkbAnimationGraph { public: virtual ~BShkbAnimationGraph(); unsigned int uiRefCount; };   // the count at 8, as this function counts it
-struct BSAnimationGraphEvent;
 
 // src: PC_PDB_2019, the event queue stores pairs of fixed strings.
 template <class First, class Second>
@@ -474,8 +465,6 @@ typedef BSTArray<ChannelPtr, BSScrapArrayAllocator> ScrapChannelArray;
 bool BSTArray_AppendTo_BSAnimationGraphChannel(const ChannelArray* source, ScrapChannelArray& destination);
 
 // src: PC_PDB_2019, animation variable cache layout.
-struct AnimVariableCacheInfo;
-struct hkbVariableValue;
 class BSAnimationGraphVariableCache {
 public:
     BSTArray<AnimVariableCacheInfo, BSTArrayHeapAllocator> VariableCacheA;
@@ -738,13 +727,6 @@ private:
     bool LoadImpl(IAnimationStreamRead& arReadFrom);
 };
 
-class BSAnimationGraphChannel
-{
-public:
-    virtual ~BSAnimationGraphChannel();
-    virtual void PollChannelUpdateImpl();
-    virtual void ResetImpl();
-};
 
 template <class T>
 struct BSTArrayIterator
@@ -942,7 +924,6 @@ struct BSIntrusiveRefCounted
 };
 
 
-struct BSAnimationGraphEvent;
 
 // src: PDB 1.10.155 (Acquire and Release and their parameter, with the bodies of the game's own copies 0x1400b07d0 and
 // 0x1400b3f80)
@@ -1310,15 +1291,6 @@ extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-// A channel of an animation graph, reference counted at 0x08.  src: PC_PDB_2019 (BSAnimationGraphChannel layout)
-class BSAnimationGraphChannel {
-public:
-    virtual ~BSAnimationGraphChannel();
-
-    uint32_t uiRefCount;
-    const BSFixedString ChannelName;
-    uint32_t iValue;
-};
 
 // A counted reference to a channel.  src: PC_PDB_2019 (BSTSmartPointer<BSAnimationGraphChannel,BSTSmartPointerIntrusiveRefCount>)
 class Unknown_ChannelPtr {
@@ -1476,15 +1448,6 @@ extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-// A channel of an animation graph, reference counted at 0x08.  src: PC_PDB_2019 (BSAnimationGraphChannel layout)
-class BSAnimationGraphChannel {
-public:
-    virtual ~BSAnimationGraphChannel();
-
-    uint32_t uiRefCount;
-    const BSFixedString ChannelName;
-    uint32_t iValue;
-};
 
 // A counted reference to a channel.  src: PC_PDB_2019 (BSTSmartPointer<BSAnimationGraphChannel,BSTSmartPointerIntrusiveRefCount>)
 class Unknown_ChannelPtr {

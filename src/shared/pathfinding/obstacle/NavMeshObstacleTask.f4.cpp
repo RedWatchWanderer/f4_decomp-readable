@@ -13,6 +13,10 @@
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
 #include "shared/TESChildCell.h"
 #include "NiPointer.h"
+#include "types/BSNavmeshObstacleData.h"
+#include "types/BSNavmesh.h"
+#include "types/BSPathingCell.h"
+#include "types/ObstacleTaskNavMeshOperation.h"
 
 // @f4 0x140766650
 namespace ns_ObstacleTaskData_ctor {
@@ -85,13 +89,6 @@ namespace ns_ObstacleTaskData_AddOperation {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
 
-// src: PDB 1.10.155
-class BSNavmeshObstacleData : public NiRefObject {};
-class BSNavmesh : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~BSNavmesh();
-};
 
 template <class T>
 class NiPointer
@@ -541,11 +538,6 @@ public:
 
 class TESFile;
 class TESObjectCELL;
-// src: RTTI for both vtables. The base conversion is inferred from the caller.
-class BSPathingCell {
-public:
-    virtual ~BSPathingCell();
-};
 class PathingCell : public BSPathingCell {
 public:
     TESObjectCELL* GetCell() const;
@@ -584,13 +576,6 @@ public:
     unsigned int uiID;
 };
 
-class BSNavmeshObstacleData;
-struct ObstacleTaskNavMeshOperation {
-    BSNavmeshObstacleData* spObstacle;
-    int eType;
-    int eResult;
-    uint64_t uiUnknown10;
-};
 
 namespace BSTaskJobber {
     class Task {

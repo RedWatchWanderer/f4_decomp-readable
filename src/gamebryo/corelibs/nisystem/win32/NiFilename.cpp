@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <windows.h>
+#include "types/NiFilename.h"
 
 // @f4 0x141b3eea0
 namespace ns_NiFilename_ctor {
@@ -50,18 +51,6 @@ void NiFilename_Splitpath(PathParts* parts, const char* path)
 }   // namespace ns_NiFilename_Splitpath
 
 // @f4 0x141b3ef80
-namespace ns_NiFilename_Makepath {
-class NiFilename
-{
-public:
-    bool Makepath(char* apcStr, unsigned __int64 auiStrLen) const;
-
-    char m_acDir[256];
-    char m_acDrive[3];
-    char m_acExt[256];
-    char m_acFname[256];
-    char m_acSubDir[256];
-};
 
 // src: PC_PDB_2019 0x141b3ef80
 bool NiFilename::Makepath(char* apcStr, unsigned __int64 auiStrLen) const
@@ -131,4 +120,3 @@ bool NiFilename::Makepath(char* apcStr, unsigned __int64 auiStrLen) const
     }
     return true;
 }
-}   // namespace ns_NiFilename_Makepath

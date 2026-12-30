@@ -7,11 +7,11 @@
 #include "BSTArray.h"
 #include "shared/IAIWorldLocation.h"
 #include "BSHandleRefObject.h"
+#include "types/ActorPackageData.h"
 
 // @f4 0x140e2bcb0
 namespace ns_AIProcess_LoadPackageFromExtraData {
 class TESPackage;
-class ActorPackageData;
 class MiddleLowProcessData;
 class MiddleHighProcessData;
 class HighProcessData;

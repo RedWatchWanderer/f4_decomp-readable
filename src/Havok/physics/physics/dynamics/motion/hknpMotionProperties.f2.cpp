@@ -83,7 +83,6 @@ void hknpMotionProperties::setSolverStabilization(SolverStabilizationType type, 
 
 // @f4 0x1417bf270
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hknpMotionProperties_setDeactivationParameters {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // target: ?setDeactivationParameters@hknpMotionProperties@@QEAAXMMW4DeactivationStrategy@1@@Z
 // unit:   -Zi -W4 -WX- -Ox -Ob1 -Oi -Ot -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -GR -YuPhysics/Physics/hknpPhysics.h -Gd -TP
@@ -137,5 +136,4 @@ void hknpMotionProperties::setDeactivationParameters(float referenceDistance, fl
     m_minimumPathingVelocityScaleSquare = (hkUint8)(*(hkUint32*)&sq >> 23);
     setAdvancedDeactivationParameters(minimumPathingVelocitySquare * 0.5f, 0.8125f, -0.8f, 3, 0.016f);
 }
-}   // namespace ns_hknpMotionProperties_setDeactivationParameters
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

@@ -5,6 +5,9 @@
 #include "NiPointer.h"
 #include <intrin.h>
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/BaseExtraList.h"
+#include "types/ExtraDataList.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 enum IO_TASK_PRIORITY {};
 class QueuedFile {
@@ -22,12 +25,6 @@ class QueuedFile {
     void QueueMe();
 };
 
-class BaseExtraList {
-  public:
-    BSExtraData *pHead, **ppTail;
-    unsigned char *pFlags;
-    BSExtraData *GetExtraData(unsigned char acType) const;
-};
 struct ReadGuard {
     BSReadWriteLock *held;
     ReadGuard(BSReadWriteLock *lock) : held(lock) { held->LockForRead(); }
@@ -35,12 +32,6 @@ struct ReadGuard {
         if (held)
             held->UnlockRead();
     }
-};
-class ExtraDataList {
-  public:
-    uint64_t referenceData;
-    BaseExtraList ExtraData;
-    BSReadWriteLock ExtraRWLock;
 };
 class ExtraCombinedRefs : public BSExtraData {
   public:
@@ -127,9 +118,6 @@ template <class T, class DB> class RHandleType {
 };
 }
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
-    void *Allocate(unsigned) const;
-};
 template <class K, class V, class E, class Alloc, int Size, int Flags> class BSTBTreePolicy : public Alloc {
   public:
     struct Node {

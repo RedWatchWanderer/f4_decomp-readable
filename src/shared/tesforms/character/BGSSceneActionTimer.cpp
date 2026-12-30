@@ -21,6 +21,8 @@
 #include "shared/PolymorphicObject.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "BSIntrusiveRefCounted.h"
+#include "types/BGSSceneActionTimer.h"
+#include "types/BGSScene.h"
 
 // @f4 0x14059cc60
 namespace ns_BGSSceneActionTimer_ctor {
@@ -304,9 +306,7 @@ void BGSSceneActionTimer_Copy(Object* apThis, Arg1* apArg1)
 }   // namespace ns_BGSSceneActionTimer_Copy
 
 // @f4 0x14059cfe0
-namespace ns_BGSSceneActionTimer_GetQuestStage {
 // src: RTTI (class key)
-class BGSSceneActionTimer;
 
 
 // The value returned when the table has no entry.  src: reasoned (a constant the game keeps in its data)
@@ -361,11 +361,6 @@ struct QuestStageMap {
 // The quest stage of each scene action timer.  src: reasoned (read by GetQuestStage)
 extern QuestStageMap AllQuestStageDataMap;
 
-// src: RTTI
-class BGSSceneActionTimer {
-public:
-    uint16_t GetQuestStage() const;
-};
 
 // The quest stage this timer action sets, or the no-stage value.  src: modding community (Buffout 4 PDB)
 uint16_t BGSSceneActionTimer::GetQuestStage() const
@@ -377,7 +372,6 @@ uint16_t BGSSceneActionTimer::GetQuestStage() const
     }
     return result;
 }
-}   // namespace ns_BGSSceneActionTimer_GetQuestStage
 
 // @f4 0x14059d080
 namespace ns_BGSSceneActionTimer_SetQuestStage {
@@ -656,13 +650,6 @@ namespace TESObjectREFR_Events
 
 class TESQuest;
 
-// src: PC_PDB_2019 (BGSScene: its parent quest at 0xa8)
-class BGSScene : public TESForm
-{
-public:
-    char cSceneData[0xa8 - 0x20];
-    TESQuest* pParentQuest;   // 0xa8
-};
 
 namespace
 {

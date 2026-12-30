@@ -36,6 +36,8 @@
 #include "shared/ScatterEntry.h"
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/BSIFootIkRaycastInterfaceDB.h"
+#include "types/CachedRaycastData.h"
 
 // @f4 0x140807640
 namespace ns_BGSFootIkRaycastInterfaceDB_lambda_3917b636_operator_call {
@@ -507,12 +509,6 @@ class BSTHashMap
     Entry* entries;
 };
 
-// src: RTTI
-class BSIFootIkRaycastInterfaceDB
-{
-public:
-    virtual ~BSIFootIkRaycastInterfaceDB();
-};
 
 
 
@@ -714,9 +710,6 @@ struct CharacterCastMap {
     CharacterCastTable table;
 };
 
-class BSIFootIkRaycastInterfaceDB {
-    virtual hkbSpatialQueryInterface* RequestImpl(const hkbCharacter*) = 0;
-};
 class BGSFootIkRaycastInterfaceDB : public BSIFootIkRaycastInterfaceDB,
                                   public BSTSingletonSDM<BGSFootIkRaycastInterfaceDB, BSTSingletonSDMOpStaticBuffer> {
     CharacterCastMap CharacterCastM;
@@ -3573,18 +3566,11 @@ unsigned char CachedRaycastData_QFree(Obj* p)
 }   // namespace ns_CachedRaycastData_QFree
 
 // @f4 0x14080a750
-namespace ns_CachedRaycastData_QGraphCastResults {
-// src: PC_PDB_2019 0x14080a750
-class CachedRaycastData {
-public:
-    bool QGraphCastResults() const;
-};
 
 bool CachedRaycastData::QGraphCastResults() const
 {
     return *reinterpret_cast<const bool*>(reinterpret_cast<const char*>(this) + 0x1f);
 }
-}   // namespace ns_CachedRaycastData_QGraphCastResults
 
 // @f4 0x14080a760
 namespace ns_BSTScatterTableDefaultKVStorage_QKey_hkbCharacter {

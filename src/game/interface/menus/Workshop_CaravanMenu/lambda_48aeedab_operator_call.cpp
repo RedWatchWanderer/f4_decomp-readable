@@ -10,12 +10,14 @@
 #include "TESObjectREFR.h"
 #include "shared/HandleManager.h"
 #include "shared/BSTArrayConstIterator.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSListForm.h"
 
 // src: PC_PDB_2019 0x140c02750 (function name, parameter and locals)
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, enumerator, member, method, virtual function and template
 // argument names and the layouts of the stand-in types; untouched ranges are gaps named by their offset)
 
-class BGSKeyword;
 class TESWorldSpace
 {
 public:
@@ -24,7 +26,6 @@ public:
 extern float fPotentialVassalDistance_uValue_str;
 class BGSLocation;
 class ActorValueInfo;
-class TBO_InstanceData;
 
 // src: PDB 1.10.155 (enumeration, the enumerators)
 namespace BSContainer
@@ -137,12 +138,6 @@ inline BSTArrayConstIterator<T> end(const BSTArray<T, BSTArrayHeapAllocator>& ar
     return BSTArrayConstIterator<T>(arArray.size == 0 ? 0 : static_cast<const T*>(arArray.data) + arArray.size);
 }
 
-// src: PDB 1.10.155 (class, base; the size, 0x28)
-class BGSKeyword : public TESForm
-{
-public:
-    uint64_t cFormEditorID_pData;  // 20
-};
 
 // src: PC_PDB_2019 0x14037f0b0, 0x140381530 (FindLocationWithKeyword, AreLocationsLinked)
 class BGSLocation
@@ -152,12 +147,6 @@ public:
     static bool AreLocationsLinked(const BGSLocation& arLocation1, const BGSLocation& arLocation2, const BGSKeyword& arKeyword);
 };
 
-// src: PDB 1.10.155 (class, base; the form array at +0x20; the size, 0x48)
-class BGSListForm : public TESForm
-{
-public:
-    BSTArray<TESForm*, BSTArrayHeapAllocator> ArrayOfForms;  // 20
-};
 
 struct KeywordFormBaseView
 {

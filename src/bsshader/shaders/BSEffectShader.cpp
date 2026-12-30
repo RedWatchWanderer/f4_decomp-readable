@@ -6,6 +6,8 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "types/BSShaderMaterial.h"
+#include "types/NiAlphaProperty.h"
 
 // @f4 0x142885410
 namespace ns_BSEffectShader_ctor {
@@ -450,7 +452,6 @@ struct BSFadeNode
     float value0BC;
 };
 
-class BSShaderMaterial;
 class BSShaderProperty
 {
 public:
@@ -468,14 +469,6 @@ public:
     uint64_t ClearRenderPassesLock;
 };
 
-class NiAlphaProperty
-{
-public:
-    uint8_t pad00[0x28];
-    uint16_t m_uFlags;
-    uint8_t m_ucAlphaTestRef;
-    uint8_t pad2B[5];
-};
 
 namespace BSGraphics
 {

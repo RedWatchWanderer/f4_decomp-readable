@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
+#include "types/PackageLocation.h"
 typedef uint64_t vfunc_t(...);
 
 class AIProcess;
@@ -8,7 +9,6 @@ class Actor;
 enum COMMAND_TYPE {};
 enum PACK_TARG_TYPE {};
 enum PTYPE {};
-class PackageLocation;
 class PackageTarget;
 class PlayerCharacter;
 class TESPackage;
@@ -27,10 +27,6 @@ public:
 class Actor {
 public:
     void InitiateStealWarning(::TESForm * apOwner);
-};
-class PackageLocation {
-public:
-    void SetLocReference(::TESObjectREFR *);
 };
 class PackageTarget {
 public:

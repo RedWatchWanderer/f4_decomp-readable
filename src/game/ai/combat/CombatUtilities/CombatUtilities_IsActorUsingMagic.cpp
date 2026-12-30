@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include "Actor.h"
+#include "types/TBO_InstanceData.h"
 
 // src: modding community (weapon instance data and staff type)
 class TESObjectWEAP : public TESForm
@@ -19,7 +20,6 @@ public:
     enum { kStaff = 8 };
 };
 
-class TBO_InstanceData;
 
 // src: PC_PDB_2019 (constructor); fields from the object instance layout
 class BGSObjectInstance

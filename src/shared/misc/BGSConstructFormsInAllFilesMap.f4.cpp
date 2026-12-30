@@ -13,6 +13,8 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include "TESObjectREFR.h"
+#include "types/TESObjectCELL.h"
+#include "types/FORM.h"
 
 // @f4 0x1401768e0
 namespace ns_BGSConstructCellsMap_AddCellForm_TESWorldSpace {
@@ -452,11 +454,6 @@ class TESWorldSpace;
 
 
 
-class TESObjectCELL : public TESForm {
-public:
-    unsigned int GetGroupBlockKey();
-    unsigned int GetGroupSubBlockKey();
-};
 
 class BGSConstructFormsMap;
 
@@ -987,10 +984,6 @@ public:
     bool GetPermanentlyPersistent() const;
 };
 
-class TESObjectCELL : public TESForm {
-public:
-    unsigned int GetGroupBlockKey();
-};
 
 class BGSConstructFormsMap : public BSTHashMap<unsigned int, TESForm*> {
 public:
@@ -2276,15 +2269,6 @@ void GenerateCRC(unsigned int &aiCRC, unsigned int auiData,
                  unsigned int aInitialValue);
 }
 
-struct FORM {
-  unsigned int form;
-  unsigned int length;
-  unsigned int flags; // a group header keeps its label here
-  unsigned int iFormID; // a group header keeps its group type here
-  unsigned int iVersionControl; // an optimized file keeps a child offset here
-  unsigned short sFormVersion;
-  unsigned short sVCVersion;
-};
 
 class TESFile {
 public:
@@ -3210,7 +3194,6 @@ public:
 
 class TESFile;
 
-class TESObjectCELL;
 class TESWorldSpace;
 
 class BGSConstructFormsMap;

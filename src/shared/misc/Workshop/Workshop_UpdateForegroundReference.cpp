@@ -5,6 +5,11 @@
 #include "BSPointerHandle.h"
 #include "Workshop_ContextData.h"
 #include "shared/hkDiagonalizedMassProperties.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSPrimitive.h"
+#include "types/ExtraDataList.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hkGeometry.h"
 
 enum COL_LAYER
 {
@@ -19,18 +24,11 @@ enum COL_LAYER
 static const unsigned char kFormTypeMSTT = 0x26;
 static const unsigned char kFormTypeFLOR = 0x29;
 
-class BGSKeyword;
-class BGSPrimitive;
 
 class TESBoundObject : public TESForm
 {
 };
 
-class ExtraDataList
-{
-public:
-    BGSPrimitive* GetPrimitive() const;
-};
 
 class hknpWorld;
 class hknpBSWorld;
@@ -43,7 +41,6 @@ class hknpShapeKeyMask;
 class hknpShapeCollector;
 class hknpSolverInfo;
 class hknpCdBody;
-class hkRefCountedProperties;
 struct hknpBodyIdPair;
 struct hknpCollisionQueryContext;
 struct hknpRayCastQuery;
@@ -52,7 +49,6 @@ struct hknpAabbQuery;
 struct hknpShapeQueryInfo;
 struct hknpQueryFilterData;
 struct hknpShapeCastQuery;
-struct hkGeometry;
 
 namespace hknpCollisionDispatchType
 {

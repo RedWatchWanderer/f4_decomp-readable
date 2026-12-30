@@ -23,6 +23,10 @@
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
 #include "BSTEventSink.h"
+#include "types/BSInputEnableLayer.h"
+#include "types/TESTopicInfo.h"
+#include "types/MenuOpenCloseEvent.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x140ca24c0
 namespace ns_MenuTopic_lambda_3917b636_operator_call {
@@ -64,7 +68,6 @@ namespace ns_MenuTopicManager_ctor {
 
 class MenuOpenCloseEvent;
 struct PositionPlayerEvent;
-struct BSInputEnableLayer;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull_global;
@@ -476,7 +479,6 @@ struct BSPointerHandleSmartPointer  // BSPointerHandleSmartPointer<...>  // src:
     TESObjectREFR* m_pObject;
 };
 
-struct BSInputEnableLayer;
 
 struct MenuTopicManager  // src: PDB 1.10.155
 {
@@ -574,7 +576,6 @@ public:
   char sceneData[0xb8];
   unsigned flags;
 };
-class TESTopicInfo;
 class TESIdleForm;
 class Actor;
 enum DEFAULT_OBJECT { kDialogueIdle = 0x59 };
@@ -1135,20 +1136,10 @@ inline void SaveRef(BGSSaveGameBuffer* buffer, const ObjectRefHandle& handle)
         ref.m_pointer->DecRefCount();
 }
 
-class MenuOpenCloseEvent;
 class PositionPlayerEvent;
-class BSInputEnableLayer;
 class BSTSmartPointerIntrusiveRefCount;
-class BSTSingletonSDMOpStaticBuffer;
 
 
-// src: symbol map (BSTSingletonSDM<T, BSTSingletonSDMOpStaticBuffer>)
-template <class T, class Op>
-class BSTSingletonSDM
-{
-public:
-    uint32_t pad00;
-};
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>

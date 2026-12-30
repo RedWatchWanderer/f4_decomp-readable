@@ -4,6 +4,8 @@
 #include "NiRefObject.h"
 #include <cmath>
 #include <math.h>
+#include "types/NiCamera.h"
+#include "types/NiUpdateData.h"
 
 // @f4 0x141c3cfc0
 #pragma push_macro("FOUR")
@@ -12,13 +14,6 @@ namespace ns_NiLightRadiusController_Update {
 extern const float NiInterpController_INVALID_TIME; // Invalid animation time (-FLT_MAX).
 
 class NiPointLight;
-class NiCamera;
-class NiUpdateData {
-public:
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags, RenderObjects, FadeNodeDepth;
-};
 
 #define RESERVED(n) virtual void Reserved##n();
 #define FOUR(a,b,c,d) RESERVED(a) RESERVED(b) RESERVED(c) RESERVED(d)

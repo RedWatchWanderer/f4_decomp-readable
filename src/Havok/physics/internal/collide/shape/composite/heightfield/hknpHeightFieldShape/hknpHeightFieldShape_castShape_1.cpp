@@ -5,6 +5,8 @@
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #include "hkcdRay.h"
 #include "shared/hkDiagonalizedMassProperties.h"
+#include "types/hkGeometry.h"
+#include "types/hkRefCountedProperties.h"
 
 // src: PC_PDB_2019 0x1414f6b50. The related unscaled traversal is at 0x1414f7840.
 // Shared ray and SIMD types come from hkcdRay.h. These partial query and
@@ -19,14 +21,12 @@ class hknpShapeTagCodec;
 class hknpCollisionFilter;
 
 struct hkcdVertex;
-struct hkGeometry;
 struct hknpCdBody;
 struct hknpShapeQueryInfo;
 struct hknpQueryFilterData;
 struct hknpAabbQuery;
 struct hknpPointQuery;
 struct hknpRayCastQuery;
-class hkRefCountedProperties;
 class hknpShapeSignals;
 class hknpShapeCollector;
 class hknpCollisionQueryCollector;

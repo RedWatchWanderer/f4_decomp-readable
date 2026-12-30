@@ -1,5 +1,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "types/BGSScene.h"
+#include "types/ActorMover.h"
 
 class BSHandleRefObject : public NiRefObject {
 public:
@@ -13,7 +15,6 @@ public:
 };
 class Actor;
 class NiAVObject;
-class BGSScene;
 struct ReferenceMethods {
   void *formAndRefMethods[92];
   BGSScene *(*GetCurrentScene)(const TESObjectREFR *) throw();
@@ -90,10 +91,6 @@ public:
   }
 };
 
-class ActorMover {
-public:
-  bool IsPathing() const throw();
-};
 class TESRace {
 public:
   char raceData[0x1a0];

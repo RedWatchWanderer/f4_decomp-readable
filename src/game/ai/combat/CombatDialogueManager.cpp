@@ -37,6 +37,14 @@
 #include "shared/NiTPrimitiveArray.h"
 #include "shared/CombatPathController.h"
 #include "shared/Form.h"
+#include "types/CombatDelegateBase.h"
+#include "types/CombatGroup.h"
+#include "types/CombatBlackboard.h"
+#include "types/CombatBehaviorController.h"
+#include "types/TESCombatStyle.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/CombatController.h"
+#include "types/CombatDialogueTopicData.h"
 
 // @f4 0x141022c60
 namespace ns_CombatDialogueManager_lambda_3917b636_operator_call {
@@ -155,7 +163,6 @@ private:
 };
 
 // src: reasoned names for the combat event delegate table
-class CombatDelegateBase;
 template <class Key, class Value>
 class BSTHashMap {
     struct Entry {
@@ -184,10 +191,6 @@ class CombatEventSource {
 template <class T>
 class BSTArray : private BSTArrayHeapAllocator, private BSTArrayBase {};
 
-class CombatGroup;
-class CombatBlackboard;
-class CombatBehaviorController;
-class TESCombatStyle;
 class CombatAimController;
 class CombatArea;
 class CombatTargetSelector;
@@ -282,7 +285,6 @@ bool CombatDialogueManager_StartDialogue_Actor_TESObjectREFR(void* object, void*
 
 // @f4 0x1410231b0
 namespace ns_CombatDialogueManager_FindDialogue {
-class BGSDialogueBranch;
 class TESTopic;
 class TESTopicInfo;
 
@@ -509,10 +511,7 @@ TESTopicInfo* CombatDialogueManager::FindDialogue(
 }   // namespace ns_CombatDialogueManager_FindDialogue
 
 // @f4 0x1410233b0
-namespace ns_CombatDialogueManager_CheckDialogueTimer_int {
 // src: PC_PDB_2019 0x1410233b0
-class CombatController;
-struct CombatDialogueTopicData { uint8_t data[0x38]; };
 extern CombatDialogueTopicData CombatDialogueTopicDataArray[];
 extern CombatDialogueTopicData DetectionDialogueTopicDataArray[];
 class CombatDialogueManager {
@@ -536,7 +535,6 @@ bool CombatDialogueManager::CheckDialogueTimer(CombatController* apCombatControl
     }
     return CheckDialogueTimer(apCombatController, pTopic, afOverrideTimer);
 }
-}   // namespace ns_CombatDialogueManager_CheckDialogueTimer_int
 
 // @f4 0x141023410
 namespace ns_CombatDialogueManager_SetDialogueTimer_CombatController_int {

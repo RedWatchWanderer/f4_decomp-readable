@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include <math.h>
 #include "shared/HandleManager.h"
+#include "types/IMovementSetSprinting.h"
 
 // @f4 0x140f398f0
 namespace ns_MovementHandlerAgentSprintActionTrigger_UpdateSmallDelta {
@@ -244,10 +245,6 @@ public:
 class MovementHandlerAgent : public MovementAgent, public IMovementHandlerAgent {
 };
 
-class IMovementSetSprinting {
-public:
-    virtual ~IMovementSetSprinting();
-};
 
 // Returns the squared length of an aligned point, read through its address as the engine's inline member does
 inline float SqrLength(const NiPoint3A& kPt)

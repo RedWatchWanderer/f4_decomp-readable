@@ -28,8 +28,11 @@
 #include "shared/HandleManager.h"
 #include "SEX.h"
 #include "shared/BSPathingActorAttributes.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingDoor.h"
+#include "types/BGSAction.h"
+#include "types/EVENT_COLLECT_FILTER.h"
 
-class BSNavmeshInfo;
 
 class BSPathingSpace : public BSIntrusiveRefCounted
 {
@@ -52,8 +55,6 @@ public:
     virtual void GetSpace(BSTSmartPointer<BSPathingSpace, BSTSmartPointerIntrusiveRefCount>& arspSpace) const;
 };
 
-class BSPathingDoor;
-class BGSAction;
 
 template<class T0> struct BSTSmartPointerIntrusiveRefCount
 {
@@ -282,7 +283,6 @@ inline float FlightACos(float fValue)
     return 3.1415927f;
 }
 
-struct EVENT_COLLECT_FILTER;
 struct MeasuredObject;
 struct Vec3;
 namespace BGSAnimationSubGraphDataSingleton { enum Role { ROLE_NONE = 0 }; }

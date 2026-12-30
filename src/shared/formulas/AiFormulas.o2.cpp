@@ -22,6 +22,7 @@
 #include "BSTSingletonImplicit.h"
 #include "ENUM_FORM_ID.h"
 #include "shared/Less.h"
+#include "types/BGSLightingTemplate.h"
 
 // @f4 0x14065c0c0
 namespace ns_AiFormulas_GetDetectionDistance {
@@ -83,7 +84,6 @@ float AiFormulas::GetDetectionDistance(RACE_SIZE aeTargetSize, bool abExterior, 
 // @f4 0x14065c160
 namespace ns_AiFormulas_CalculateDetectionDistanceAttenuation {
 class Actor;
-class BGSLightingTemplate;
 
 // src: PC_PDB_2019 0x1410287b0
 class CombatGroup

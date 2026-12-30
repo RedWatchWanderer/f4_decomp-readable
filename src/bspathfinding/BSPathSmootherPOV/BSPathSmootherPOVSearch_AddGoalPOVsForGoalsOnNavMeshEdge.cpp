@@ -13,6 +13,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include <new>
+#include "types/BSNavmesh.h"
 
 extern float fOnePlusEpsilonC;
 
@@ -37,11 +38,6 @@ public:
   }
 };
 
-class BSNavmesh : public BSIntrusiveRefCounted {
-public:
-  virtual ~BSNavmesh();
-  bool ComputeTriangleZForLocation(unsigned short ausTriangleIndex, const NiPoint3 &arLocation, float &arfRetZCoord) const;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {

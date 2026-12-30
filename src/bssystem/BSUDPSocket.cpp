@@ -6,6 +6,7 @@
 #include <ws2tcpip.h>
 #include <stdint.h>
 #include <stdlib.h>
+#include "types/BSUDPSocket.h"
 
 // @f4 0x141b67400
 namespace ns_BSUDPSocket_ctor {
@@ -126,14 +127,6 @@ void BSUDPSocket_Create(uintptr_t* handle)
 }
 
 // @f4 0x141b67580
-namespace ns_BSUDPSocket_SetOptions {
-class BSUDPSocket
-{
-private:
-    unsigned __int64 Socket;
-
-    void SetOptions() const;
-};
 
 // src: PC_PDB_2019 0x141b67580
 void BSUDPSocket::SetOptions() const
@@ -148,7 +141,6 @@ void BSUDPSocket::SetOptions() const
     setsockopt((SOCKET)Socket, SOL_SOCKET, 0x1006, (const char*)&ioptVal, sizeof(ioptVal));
     setsockopt((SOCKET)Socket, SOL_SOCKET, 0x1005, (const char*)&ioptVal, sizeof(ioptVal));
 }
-}   // namespace ns_BSUDPSocket_SetOptions
 
 // @f4 0x141b67630
 namespace ns_BSUDPSocket_Bind {

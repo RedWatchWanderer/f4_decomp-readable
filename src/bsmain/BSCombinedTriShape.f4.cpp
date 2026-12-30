@@ -14,6 +14,13 @@
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
 #include "NiPointer.h"
+#include "types/NiNode.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiProperty.h"
+#include "types/BSGeometry.h"
+#include "types/BSTriShape.h"
 
 // @f4 0x141cfff30
 namespace ns_BSCombinedTriShape_ctor_uint64 {
@@ -96,25 +103,9 @@ struct XMFLOAT4 {
 };
 }
 
-class NiNode;
-class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
-class NiProperty;
 
 
 
-// src: PC_PDB_2019 BSGeometry
-class BSGeometry : public NiAVObject {
-public:
-    NiBound kModelBound;
-    NiProperty* spProperties[2];
-    void* spSkinInstance;
-    void* pRendererData;
-    uint64_t uiVertexDesc;
-    uint8_t ucType;
-    bool Registered;
-};
 
 // src: PC_PDB_2019 BSTriShape, f4decomp_symbols.json (constructor)
 class BSTriShape : public BSGeometry {
@@ -397,12 +388,6 @@ namespace BSCombinedTriShapeUtil
     };
 }
 
-class BSTriShape
-{
-public:
-    virtual ~BSTriShape() throw();
-    char pad08[0x168];
-};
 
 class BSCombinedTriShape : public BSTriShape
 {

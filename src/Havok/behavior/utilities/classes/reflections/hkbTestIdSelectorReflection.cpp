@@ -7,6 +7,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkbCustomIdSelector.h"
 
 // @f4 0x141def510
 namespace ns_finishLoadedObjecthkbTestIdSelector {
@@ -159,14 +160,6 @@ enum hkbNodeType
     HKB_NODE_TYPE_Last = 0x3F
 };
 
-class hkbCustomIdSelector
-{
-public:
-    virtual ~hkbCustomIdSelector();
-
-private:
-    unsigned char m_state[8];       // 0x08, state of the base selector
-};
 
 class hkbTestIdSelector : public hkbCustomIdSelector
 {

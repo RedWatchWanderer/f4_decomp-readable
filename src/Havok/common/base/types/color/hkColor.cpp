@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include "havok_base.h"
+#include "shared/hkPseudoRandomGenerator.h"
 
 // @f4 0x1419cf0f0
 namespace ns_hkColor_rgbFromChars {
@@ -66,17 +67,8 @@ unsigned int hkColor::rgbFromHSV(float hue, float saturation, float value, float
 }   // namespace ns_hkColor_rgbFromHSV
 
 // @f4 0x1419cf220
-namespace ns_hkColor_getRandomColor {
 // src: PC_PDB_2019 0x1419cf220
 
-class hkPseudoRandomGenerator
-{
-public:
-    unsigned int m_seed;
-    unsigned int m_current;
-
-    float getRandReal01();
-};
 
 class hkColor
 {
@@ -92,7 +84,6 @@ unsigned int hkColor::getRandomColor(hkPseudoRandomGenerator& rand)
     float b = rand.getRandReal01();
     return rgbFromFloats(r, g, b, 1.0f);
 }
-}   // namespace ns_hkColor_getRandomColor
 
 // @f4 0x1419cf560
 float hkPseudoRandomGenerator_getRandReal01();

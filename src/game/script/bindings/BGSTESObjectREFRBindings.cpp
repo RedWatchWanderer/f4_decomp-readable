@@ -61,6 +61,22 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "hknpCollisionTypes.h"
 #include "fields/TESObjectREFR.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSSoundOutput.h"
+#include "types/ExtraDataList.h"
+#include "types/ScrapHeap.h"
+#include "types/TBO_InstanceData.h"
+#include "types/TESFaction.h"
+#include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/MapMarkerData.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BGSImpactManager.h"
+#include "types/BGSLocation.h"
+#include "types/BGSListForm.h"
+#include "types/BSAnimationGraphManager.h"
+#include "types/BSAnimationGraphChannel.h"
 
 // @f4 0x1413fb5d0
 namespace ns_BGSTESObjectREFRBindings_lambda_3917b636_operator_call {
@@ -170,10 +186,7 @@ class TESContainer {
 public:
     void ForEachContainerObject(const void* visitor);
 };
-class TESObjectCELL;
-struct LOADED_REF_DATA;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 
 namespace BGSInventoryListEvent {
     struct Event;
@@ -374,11 +387,6 @@ bool FindInventoryObj(const TESObjectREFR& arContainer, unsigned short ausUnique
 
 // @f4 0x1413fb990
 namespace ns_BGSTESObjectREFRBindings_lambda_e419f8ef_operator_call {
-class ExtraDataList
-{
-public:
-    void GetUniqueID(uint16_t& id, uint32_t& flags) const;
-};
 
 struct UniqueId { uint16_t id; uint32_t flags; };
 
@@ -4623,18 +4631,6 @@ namespace ns_GameScript_mem_ObjectReference_AddToMap {
 // announces newly added markers on the HUD.
 
 
-// src: PC_PDB_2019 (MapMarkerData, reduced)
-class MapMarkerData
-{
-public:
-    const char* GetLocationName() const;
-    bool GetVisible() const;
-    void SetVisible(bool abVisible);
-    bool GetTravelLoc() const;
-    void SetTravelLoc(bool abTravelLoc);
-    bool GetHidden() const;
-    void SetHidden(bool abHidden);
-};
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle / BSPointerHandle, reduced)
 template <int INDEX_BITS, int AGE_BITS>
@@ -6325,9 +6321,7 @@ extern "C" void BSTArrayBase_dtor(BSTArrayBase* base);
 extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern char GameScript_LinkParentFunctor_lambda_10580ac7_vftable[];
 
-struct BGSKeyword;
 
-class ExtraDataList;
 struct TESObjectREFR {
     uint8_t pad[0x100];
     ExtraDataList* extraList;
@@ -6502,9 +6496,7 @@ extern "C" void BSTArrayBase_dtor(BSTArrayBase* base);
 extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern char GameScript_LinkParentFunctor_lambda_e776a429_vftable[];
 
-struct BGSKeyword;
 
-class ExtraDataList;
 struct TESObjectREFR {
     uint8_t pad[0x100];
     ExtraDataList* extraList;
@@ -6778,7 +6770,6 @@ int FormatTextBuffer(char* apBuffer, size_t auiBufferSize, const char* apFormat,
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 struct BGSInventoryListEventEvent;
 
 // src: modding community (virtual function order)
@@ -8199,8 +8190,6 @@ void BGSTESObjectREFRBindings_lambda_ea0ff11a_operator_call(void* self, void* pa
 
 // @f4 0x141408480
 namespace ns_BGSTESObjectREFRBindings_lambda_15176b79_operator_call {
-class BGSKeyword;
-class TBO_InstanceData;
 
 // src: PC_PDB_2019 (TESBoundObject)
 class TESBoundObject : public TESForm
@@ -8274,10 +8263,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (BSTObjectArenaScrapAlloc)
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
-{
-};
 
 // src: PC_PDB_2019 (BSTObjectArena<const BGSKeyword*,BSTObjectArenaScrapAlloc,32>)
 template <class T, class Allocator, int N> class BSTObjectArena : public Allocator
@@ -8848,11 +8833,6 @@ bool GameScript_mem_ObjectReference_IsMapMarkerVisible(void* vm, uint32_t stackI
 // @f4 0x141408f10
 namespace ns_GameScript_mem_ObjectReference_IsOwnedBy {
 namespace BSScript { class IVirtualMachine; }
-class TESObjectREFR
-{
-public:
-    bool IsAnOwner(const Actor* apActor, bool abUseFaction, bool abRequiresOwner) const;
-};
 
 namespace GameScript {
 
@@ -8944,8 +8924,6 @@ bool GameScript_mem_ObjectReference_IsRadioOn(VirtualMachine* virtualMachine, un
 // @f4 0x141409050
 namespace ns_GameScript_mem_ObjectReference_IsRefInTransitionCell {
 struct VirtualMachine;
-struct TESObjectCELL;
-struct TESObjectREFR;
 struct PlayerCharacter;
 
 struct DoorTeleportData
@@ -9145,12 +9123,6 @@ bool GameScript_mem_ObjectReference_IsWithinBuildableArea(VirtualMachine* vm, un
 // @f4 0x1414094b0
 namespace ns_GameScript_mem_ObjectReference_KnockAreaEffect {
 namespace BSScript { class IVirtualMachine; }
-class TESObjectREFR;
-class BGSImpactManager
-{
-public:
-    void KnockAreaEffect(TESObjectREFR* apRef, float afMagnitude, float afRadius);
-};
 extern BGSImpactManager* BSTSingletonSDMBase_pinstanceS_BGSImpactManager;   // the impact manager
 
 namespace GameScript {
@@ -9416,9 +9388,6 @@ unsigned char GameScript_CanBeMovedByScript(Object* apThis)
 
 // @f4 0x14140a380
 namespace ns_GameScript_latentMem_ObjectReference_OpenWorkshopSettlementMenu {
-class BGSKeyword;
-class BGSLocation;
-class BGSListForm;
 template <int HandleType, int HandleBits>
 class BSUntypedPointerHandle {};
 
@@ -10040,7 +10009,6 @@ public:
 };
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent
 {
     struct Event;
@@ -10050,8 +10018,6 @@ namespace ActorValueEvents
     struct ActorValueChangedEvent;
 }
 
-class BSAnimationGraphManager;
-class BSAnimationGraphChannel;
 class BShkbAnimationGraph;
 template <class T> class BSScrapArray;
 template <class T, template <class> class TRefCountPolicy> class BSTSmartPointer;
@@ -10392,7 +10358,6 @@ void BSScript_ICachedErrorMessage_dtor(void* pError);
 }
 
 // src: PDB 1.10.155
-class ExtraDataList;
 struct TESObjectREFR
 {
     unsigned char pad[0x100];
@@ -11893,7 +11858,6 @@ namespace BSScript
 }
 
 class TESBoundObject;
-class ExtraDataList;
 
 // src: PC_PDB_2019 (TESObjectREFR, reduced)
 class TESObjectREFR
@@ -12686,12 +12650,6 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetItemHealthPerce
 // @f4 0x1414162d0
 namespace ns_GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetLinkedRef_ObjectReference_GetLinkedRef {
 namespace BSScript { class IVirtualMachine; }
-class BGSKeyword;
-class TESObjectREFR
-{
-public:
-    TESObjectREFR* GetLinkedRef(BGSKeyword* apKeyword);
-};
 
 namespace GameScript {
 
@@ -12845,12 +12803,6 @@ unsigned char GameScript_BindTESObjectREFRToScript_mem_ObjectReference_IsIgnorin
 // @f4 0x1414163b0
 namespace ns_GameScript_BindTESObjectREFRToScript_mem_ObjectReference_MakeRadioReceiver_ObjectReference_MakeRadioReceiver {
 namespace BSScript { class IVirtualMachine; }
-class BGSSoundOutput;
-class TESObjectREFR
-{
-public:
-    void MakeReceiver(float afFrequency, float afVolume, BGSSoundOutput* apOutputModel, bool abActive, bool abNoStatic);
-};
 
 namespace GameScript {
 
@@ -12898,15 +12850,7 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_ResumeAudio_Object
 // @f4 0x141416420
 namespace ns_GameScript_BindTESObjectREFRToScript_mem_ObjectReference_SetDestroyed_ObjectReference_SetDestroyed {
 namespace BSScript { class IVirtualMachine; }
-class TESForm
-{
-public:
-    void SetDestroyed(bool abDestroyed);
-};
 
-class TESObjectREFR : public TESForm
-{
-};
 
 namespace GameScript {
 
@@ -12922,12 +12866,6 @@ void mem_ObjectReference_SetDestroyed(BSScript::IVirtualMachine*, unsigned int, 
 // @f4 0x141416440
 namespace ns_GameScript_BindTESObjectREFRToScript_mem_ObjectReference_SetLinkedRef_ObjectReference_SetLinkedRef {
 namespace BSScript { class IVirtualMachine; }
-class BGSKeyword;
-class TESObjectREFR
-{
-public:
-    void SetLinkedRef(TESObjectREFR* apLinkedRef, BGSKeyword* apKeyword);
-};
 
 namespace GameScript {
 
@@ -12945,15 +12883,7 @@ namespace ns_GameScript_BindTESObjectREFRToScript_mem_ObjectReference_SetNoFavor
 namespace BSScript { class IVirtualMachine; }
 enum { IN_GAME_FORM_NO_FAVOR_ALLOWED = 0x10 };
 
-class TESForm
-{
-public:
-    void SetInGameFormFlags(unsigned short ausFlags, bool abSet);
-};
 
-class TESObjectREFR : public TESForm
-{
-};
 
 namespace GameScript {
 
@@ -14079,11 +14009,6 @@ namespace ns_BGSTESObjectREFRBindings_lambda_356215e0_operator_call {
 // BGSTESObjectREFRBindings_lambda_356215e0_operator_call: walks a linked list of extra-data holders and stops at the
 // first entry whose unique ID matches the captured one.
 
-class ExtraDataList
-{
-public:
-    void GetUniqueID(uint16_t& a_id, uint32_t& a_value) const;
-};
 
 struct ExtraDataNode
 {
@@ -15254,13 +15179,6 @@ enum ForEachResult
 class TESActorBase;
 
 
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    void GetUniqueID(unsigned short& ausUniqueID, unsigned int& auiContainerID) const;
-    TESActorBase* GetLevCreaOriginalBase() const;
-};
 
 // src: PC_PDB_2019 (BGSInventoryItem::Stack)
 class InventoryStack
@@ -15741,7 +15659,6 @@ struct TESForm
     uint8_t formType;
 };
 
-struct ExtraDataList;
 
 struct TESObjectREFRBindingCapture
 {
@@ -15822,13 +15739,6 @@ enum ForEachResult
 } // namespace BSContainer
 
 
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    void GetUniqueID(unsigned short& ausUniqueID, unsigned int& auiContainerID) const;
-    TESForm* GetOwner() const;
-};
 
 // src: PC_PDB_2019 (BGSInventoryItem::Stack)
 class InventoryStack
@@ -16299,7 +16209,6 @@ extern void* ScrapHeap_Allocate(void* a, uint32_t b, uint32_t c);
 extern char std_Func_impl_vftable_lambda_cb557151;
 }
 
-struct ExtraDataList;
 
 // The heap-allocated callable stored inside a std::function.
 struct CallbackImpl {
@@ -16430,7 +16339,6 @@ HandlePair::HandlePair(void* source, void* context) {
 
 // @f4 0x14141ba60
 namespace ns_BSTArray_BGSComponent_BSScrapArrayAllocator_Add_BGSComponent {
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* scrapHeap;
@@ -16515,7 +16423,6 @@ uint32_t BSTArray_Add_BGSTypedFormValuePair(FormValueArray* array, void* form, S
 // @f4 0x14141bb90
 namespace ns_AddUnique_TESBoundObject_BSScrapArrayAllocator {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* scrapHeap;      // 0x00
@@ -16713,15 +16620,8 @@ void EntryOwner::BGSInventoryList_ForEach_lambda_e8bbcd97(EntryVisitor& visitor)
 
 // @f4 0x14141c650
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ca0d0b9c {
-class Actor;
 class TESBoundObject;
 
-// src: callee symbols
-class ExtraDataList {
-public:
-    Actor* GetOwnerAsRef() const;
-    void GetUniqueID(uint16_t& uniqueID, uint32_t& ownerFormID) const;
-};
 
 // src: reasoned inventory stack layout
 struct InventoryStack {
@@ -18868,7 +18768,6 @@ namespace ns_BGSListForm_ForEachInList_lambda_f0f57a00 {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
 class Unknown_ScrapAllocator {
@@ -18884,61 +18783,6 @@ struct Unknown_Functor {
     Unknown_ScrapAllocator* allocator;
 };
 
-// A form; virtual function 46 (0x170) tells whether it is the kind of form the caller collects.
-class TESForm {
-public:
-    virtual ~TESForm();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual bool IsBoundObject() const;
-
-    uint64_t SourceFiles_pArray;
-    uint64_t unk10;
-    uint64_t unk18;
-};
 
 // A BSScrapArray<TESForm*>.
 class Unknown_ScrapArray : public Unknown_ScrapAllocator, public BSTArrayBase {
@@ -19391,7 +19235,6 @@ class TESForm;
 class TESBoundObject;
 
 // The instance data of a base object (its mods).  src: RTTI
-class TBO_InstanceData;
 
 // src: RTTI
 class ExtraDataList {
@@ -20396,7 +20239,6 @@ void GameScript_ReadExtraData_lambda_ea0ff11a(Obj* obj, Out* out)
 
 // @f4 0x14141f4e0
 namespace ns_GameScript_ReadExtraData_lambda_6569a06e {
-struct ExtraDataList;
 
 struct TESObjectREFR
 {
@@ -20405,11 +20247,6 @@ struct TESObjectREFR
     ExtraDataList* spExtraList;       // 0x100
 };
 
-struct TESFaction
-{
-    char pad[0x1a];
-    unsigned char cFormType;          // 0x1a
-};
 
 struct RefrOrInventoryObj
 {

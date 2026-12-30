@@ -13,6 +13,8 @@
 #include "shared/BSTObjectArenaHeapAlloc.h"
 #include "shared/DispatchObject.h"
 #include "shared/AStarNode.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingDoor.h"
 
 // @f4 0x1424fba90
 namespace ns_BSNavmeshInfoSearch_ctor {
@@ -393,7 +395,6 @@ CREATE_ASTARNODE_RESULT AStarSearch<const BSNavmeshInfo*, BSPathingDoorPtr, 22>:
 
 // @f4 0x1424fca10
 namespace ns_AStarSearch_GetPathToNode_BSNavmeshInfo {
-class BSNavmeshInfo;
 struct BSIntrusiveRefCounted {
   long uiRefCount;
 };
@@ -1898,8 +1899,6 @@ void BucketedList::AStarQueue_AddNode(SortedNode* a_node)
 
 // @f4 0x1424fdde0
 namespace ns_AStarSearch_AddNode {
-class BSNavmeshInfo;
-class BSPathingDoor;
 template <class T, class P> class BSTSmartPointer;
 struct BSTSmartPointerIntrusiveRefCount;
 

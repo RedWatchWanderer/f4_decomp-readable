@@ -11,6 +11,8 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "shared/VtableObject.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/PipboyValue.h"
 
 // @f4 0x140b994a0
 namespace ns_PipboyQuestMenu_lambda_3917b636_operator_call {
@@ -529,11 +531,6 @@ struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
     BSTScatterTableEntry* pNext;
 };
 
-// src: PDB 1.10.155 (struct template BSTScatterTableHeapAllocator)
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 namespace BSCRC32
 {
@@ -684,17 +681,6 @@ public:
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
 };
 
-// src: PDB 1.10.155 (class PipboyValue: layout and virtual destructor; size 0x18)
-class PipboyValue
-{
-public:
-    virtual ~PipboyValue();
-
-    unsigned int uiId;
-    bool IsDirtyToGame;
-    bool IsDirtyToCompanion;
-    PipboyValue* pParentValue;
-};
 
 // src: PDB 1.10.155 (class template PipboyPrimitiveValue: base, Value; size 0x20)
 template <class T>
@@ -867,11 +853,6 @@ struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
     BSTScatterTableEntry* pNext;
 };
 
-// src: PDB 1.10.155 (struct template BSTScatterTableHeapAllocator)
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 namespace BSCRC32
 {
@@ -1022,17 +1003,6 @@ public:
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
 };
 
-// src: PDB 1.10.155 (class PipboyValue: layout and virtual destructor; size 0x18)
-class PipboyValue
-{
-public:
-    virtual ~PipboyValue();
-
-    unsigned int uiId;
-    bool IsDirtyToGame;
-    bool IsDirtyToCompanion;
-    PipboyValue* pParentValue;
-};
 
 // src: PDB 1.10.155 (class template PipboyPrimitiveValue: base, Value; size 0x20)
 template <class T>

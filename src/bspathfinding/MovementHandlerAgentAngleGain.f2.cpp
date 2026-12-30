@@ -8,6 +8,7 @@
 #include <DirectXMath.h>
 #include <math.h>
 #include "NiPoint4.h"
+#include "shared/NiQuaternion.h"
 
 // @f4 0x142547090
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -24,14 +25,6 @@ public:
 
 
 
-class NiQuaternion
-{
-public:
-    void FromRotation(const NiMatrix3& arRotation);
-    void ToRotation(NiMatrix3& arRotation) const;
-
-    float m_fW, m_fX, m_fY, m_fZ;
-};
 
 namespace Movement
 {

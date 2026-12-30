@@ -16,6 +16,8 @@
 #include "shared/NiRefObj.h"
 #include "shared/IFormFactory.h"
 #include "shared/TESCondition.h"
+#include "types/TESConditionItem.h"
+#include "Actor.h"
 
 // @f4 0x140306cf0
 namespace ns_BGSTerminal_lambda_3763db3e_ctor {
@@ -525,7 +527,6 @@ public:
 };
 
 // src: PC_PDB_2019 (TESCondition: the head of the condition item list)
-class TESConditionItem;
 class TESCondition
 {
 public:
@@ -747,11 +748,6 @@ public:
     unsigned short GetCalcLevel(bool abAdjustLevel) const; // src: PC_PDB_2019 0x14047f570
 };
 
-class Actor
-{
-public:
-    unsigned short GetLevel() const; // src: PC_PDB_2019 0x140d79e90
-};
 
 extern SettingT<GameSettingCollection> fHackLevelMult; // src: PC_PDB_2019 0x1436e29f8
 extern Actor* pPlayer_2; // src: PDB 1.10.155 pPlayer
@@ -2205,7 +2201,6 @@ namespace ns_BSTArray_ConstructDefaultItems_BodyTextItem {
 class BGSLocalizedString {
     const char* data;
 };
-struct TESConditionItem;
 extern void BGSLocalizedString_ctor(BGSLocalizedString* text) throw();
 extern void TESCondition_ctor(TESCondition* conditions) throw();
 

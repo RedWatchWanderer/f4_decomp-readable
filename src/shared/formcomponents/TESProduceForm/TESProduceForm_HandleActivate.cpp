@@ -14,9 +14,13 @@
 #include "BSTEventSink.h"
 #include "BSHandleRefObject.h"
 #include "BSTSingletonImplicit.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "BSExtraData.h"
+#include "types/BGSPreviewTransform.h"
+#include "types/BGSSoundTagComponent.h"
 
 class Actor;
-class BGSSoundDescriptorForm;
 class NiAVObject;
 class TESObjectCELL;
 class TESLeveledList;
@@ -24,7 +28,6 @@ struct INSTANCE_FILTER;
 struct LOADED_REF_DATA;
 class BGSInventoryList;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 struct Event;
 }
@@ -131,7 +134,6 @@ public:
 };
 
 // The extra data of a reference or an inventory entry.  src: PC_PDB_2019 (members), size 0x28
-class BSExtraData;
 class ExtraDataList : public BSIntrusiveRefCounted {
 public:
     ExtraDataList();
@@ -356,12 +358,7 @@ public:
 };
 }}
 
-class BGSPreviewTransform : public BaseFormComponent {
-public:
-    TESForm* pTransform;
-};
 
-class BGSSoundTagComponent : public BaseFormComponent {};
 
 class TESBoundObject : public TESObject {
 public:

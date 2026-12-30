@@ -15,6 +15,7 @@
 #include "shared/VarType.h"
 #include "Actor.h"
 #include "TESForm.h"
+#include "types/BGSRefCollectionAlias.h"
 
 // @f4 0x1413b37e0
 namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSBGSRefCollectionAliasBindings {
@@ -274,7 +275,6 @@ struct BSAutoMemContext {
 };
 
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
-class BGSRefCollectionAlias;
 
 namespace BSScript {
 

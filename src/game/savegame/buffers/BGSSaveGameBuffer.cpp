@@ -10,6 +10,8 @@
 #include <cstdint>
 #include "shared/BGSSaveLoadManager.h"
 #include "shared/BGSSaveLoadBuffer.h"
+#include "types/BGSNumericIDIndex.h"
+#include "shared/NiQuaternion.h"
 
 // @f4 0x140d098b0
 namespace ns_BGSSaveGameBuffer_ctor {
@@ -120,13 +122,6 @@ public:
 
 extern BGSSaveLoadManager* pSaveLoadManager_global;
 
-struct BGSNumericIDIndex {
-	unsigned char cData1;
-	unsigned char cData2;
-	unsigned char cData3;
-
-	void SetNumericID(unsigned int aiNumericID);
-};
 
 class BGSSaveGameBuffer {
 public:
@@ -182,13 +177,6 @@ public:
 
 extern BGSSaveLoadManager* pSaveLoadManager_global;
 
-struct BGSNumericIDIndex {
-	unsigned char cData1;
-	unsigned char cData2;
-	unsigned char cData3;
-
-	void SetNumericID(unsigned int aiNumericID);
-};
 
 class TESForm {
 public:
@@ -524,15 +512,6 @@ void ByteBuffer::BGSSaveGameBuffer_SaveDataEndian(const void* source, uint32_t c
 namespace ns_BGSSaveGameBuffer_SaveData_NiMatrix3 {
 
 
-class NiQuaternion {
-public:
-    void FromRotation(const NiMatrix3& arRotation);
-
-    float m_fW;
-    float m_fX;
-    float m_fY;
-    float m_fZ;
-};
 
 class BGSSaveGameBuffer {
 public:

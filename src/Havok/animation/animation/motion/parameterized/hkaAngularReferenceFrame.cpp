@@ -8,6 +8,7 @@
 #include "shared/GameObject.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
+#include "types/hkaAnimatedReferenceFrame.h"
 
 // @f4 0x141f9dc90
 namespace ns_hkaAngularReferenceFrame_ctor_hkaDefaultAnimatedReferenceFrame {
@@ -73,13 +74,6 @@ Object* hkaAngularReferenceFrame_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
 
 // @f4 0x141f9dd20
 namespace ns_hkaAngularReferenceFrame_getParameters {
-class hkaAnimatedReferenceFrame:public hkReferencedObject {
-public:
- enum hkaReferenceFrameTypeEnum {REFERENCE_FRAME_DEFAULT};hkEnum<hkaReferenceFrameTypeEnum,signed char> m_frameType;
- virtual void getReferenceFrame(float,hkQsTransformf&)const=0;
- virtual void getDeltaReferenceFrame(float,float,int,hkQsTransformf&,float,float)const=0;
- virtual float getDuration()const=0;
-};
 class hkaDefaultAnimatedReferenceFrame:public hkaAnimatedReferenceFrame {
  hkVector4f m_up,m_forward;float m_duration;hkArray<hkVector4f,hkContainerHeapAllocator> m_referenceFrameSamples;
 public:virtual float getDuration()const;

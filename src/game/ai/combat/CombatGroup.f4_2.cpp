@@ -253,57 +253,12 @@ namespace ns_BSTArray_Add_CombatStrengthActorData_CombatMember {
 // BSTArray<CombatStrengthActorData,BSScrapArrayAllocator>::Add<CombatMember*,CombatHandlePtr<Actor> >
 // (Game/AI/Combat/CombatGroup.cpp): appends one entry built from a member and its actor handle.
 
-// src: RTTI (BSHandleRefObject: NiRefObject with the handle count in the upper bits of the refcount)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() throw() { _InterlockedIncrement(&refCount); }
-    void DecRefCount() throw()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long refCount;   // 08
-};
-
-// src: PC_PDB_2019 (reduced)
-class TESObjectREFR
-{
-public:
-    float GetHealth() const;
-
-    char unk00[0x20];
-    BSHandleRefObject handleRefObject;   // 20
-};
 
 class Actor : public TESObjectREFR
 {
 };
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer& aRHS)
-    {
-        T* pNew = aRHS.pObject;
-        if (pNew)
-            pNew->handleRefObject.IncRefCount();
-        pObject = pNew;
-    }
-    ~NiPointer()
-    {
-        if (pObject)
-            pObject->handleRefObject.DecRefCount();
-    }
-
-    T* pObject;
-};
 
 // src: PC_PDB_2019
 template <class T>
@@ -367,57 +322,12 @@ namespace ns_BSTArray_Add_CombatTarget {
 // BSTArray<CombatStrengthActorData,BSScrapArrayAllocator>::Add<CombatMember*,CombatHandlePtr<Actor> >
 // (Game/AI/Combat/CombatGroup.cpp): appends one entry built from a member and its actor handle.
 
-// src: RTTI (BSHandleRefObject: NiRefObject with the handle count in the upper bits of the refcount)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() throw() { _InterlockedIncrement(&refCount); }
-    void DecRefCount() throw()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long refCount;   // 08
-};
-
-// src: PC_PDB_2019 (reduced)
-class TESObjectREFR
-{
-public:
-    float GetHealth() const;
-
-    char unk00[0x20];
-    BSHandleRefObject handleRefObject;   // 20
-};
 
 class Actor : public TESObjectREFR
 {
 };
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer& aRHS)
-    {
-        T* pNew = aRHS.pObject;
-        if (pNew)
-            pNew->handleRefObject.IncRefCount();
-        pObject = pNew;
-    }
-    ~NiPointer()
-    {
-        if (pObject)
-            pObject->handleRefObject.DecRefCount();
-    }
-
-    T* pObject;
-};
 
 // src: PC_PDB_2019
 template <class T>

@@ -2,6 +2,9 @@
 #include "BSPointerHandle.h"
 #include "BSSpinLock.h"
 #include "shared/DynamicMemoryManagementPol.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
+#include "types/CompanionMenuEnabled.h"
 
 template <class T> class NiPointer
 {
@@ -85,8 +88,6 @@ template <class T, template <class> class RefManager = BSTSmartPointerIntrusiveR
     }
 };
 
-class BGSKeyword;
-class TBO_InstanceData;
 template <class CharT, int N, class Pol> class BSStringT
 {
   public:
@@ -151,7 +152,6 @@ class IMultiActivateUser
                               MultiActivateManager::ButtonInfo& aData) = 0;
 };
 
-struct CompanionMenuEnabled;
 template <class Event> class BSTValueEventSource
 {
   public:

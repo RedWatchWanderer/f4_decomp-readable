@@ -9,6 +9,7 @@
 #include "hknpCollisionTypes.h"
 #include "shared/hkFixedInplaceArray.h"
 #include "fields/hknpManifold.h"
+#include "types/hknpBackfaceCollisionModifier.h"
 
 // @f4 0x141dd7130
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
@@ -270,21 +271,14 @@ unsigned hknpBackfaceCollisionModifier::CheckBackface(const hknpCdBody *apCdBody
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141dd75f0
-namespace ns_hknpBackfaceCollisionModifier_getEnabledFunctions {
 // src: PC_PDB_2019 0x141dd75f0
 
 
-class hknpBackfaceCollisionModifier : public hknpModifier
-{
-public:
-    virtual int getEnabledFunctions();
-};
 
 int hknpBackfaceCollisionModifier::getEnabledFunctions()
 {
     return 2;
 }
-}   // namespace ns_hknpBackfaceCollisionModifier_getEnabledFunctions
 
 // @f4 0x141dd7600
 extern __m128 xmm_477fff00477fff00477fff00477fff00;

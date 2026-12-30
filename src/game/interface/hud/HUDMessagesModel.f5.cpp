@@ -3,6 +3,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "shared/HUDModes.h"
+#include "types/UI.h"
 
 // @f4 0x140a48bf0
 namespace ns_HUDMessagesModel_UpdateHUDModel {
@@ -112,7 +113,6 @@ public:
   HUDModes MessagesHUDModes;
   void UpdateHUDModel();
 };
-struct UI;
 extern UI *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern const BSFixedString &InterfaceStrings_QConsole();
 extern bool UI_GetMenuOpen_BSFixedString(UI *, const BSFixedString &);

@@ -2,6 +2,9 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 #include "f4_common.h"
+#include "types/FlexCollisionPlane.h"
+#include "types/FlexCollisionCapsule.h"
+#include "types/FlexCollisionSDF.h"
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_utility
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_utility[16 * 4]; }
 #include "hkPlanarPrelude.h"
@@ -47,11 +50,8 @@ static_assert(sizeof(hknpShape)==48,"shape");
 struct hknpBodyIdBaseDiscriminant;
 struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant> {};
 
-struct FlexCollisionPlane { float mPlane[4]; };
-struct FlexCollisionCapsule { float mRadius,mHalfHeight; };
 struct FlexCollisionSphere { float mRadius; };
 struct FlexCollisionTriangleMesh { struct FlexTriangleMesh* mMesh; float mScale; };
-struct FlexCollisionSDF { struct FlexSDF* mField; float mScale; };
 union FlexCollisionGeometry {
     FlexCollisionSphere mSphere;
     FlexCollisionCapsule mCapsule;

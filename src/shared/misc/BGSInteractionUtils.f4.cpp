@@ -16,6 +16,17 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "TESObjectREFR.h"
 #include "BSFixedString.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
+#include "types/TESRace.h"
+#include "types/EVENT_COLLECT_FILTER.h"
+#include "types/SubGraphData.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/IDLE_ANIM_ROOT.h"
+#include "types/ClipGeneratorData.h"
+#include "types/BoundAnimationData.h"
 
 // @f4 0x140198e80
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -64,8 +75,6 @@ public:
     explicit BSScrapArray(uint32_t auiReserve) : BSTArray<T, BSScrapArrayAllocator>(auiReserve) {}
 };
 
-class BGSKeyword;
-class TBO_InstanceData;
 
 // src: PC_PDB_2019 (IKeywordFormBase: the keyword holder interface of forms and references)
 class IKeywordFormBase
@@ -84,14 +93,8 @@ public:
     IKeywordFormBase kKeywordFormBase;   // 0x50
 };
 
-// src: PC_PDB_2019 (TESRace)
-class TESRace : public TESForm
-{
-};
 
 
-struct EVENT_COLLECT_FILTER;
-struct SubGraphData;
 
 namespace BSContainer
 {
@@ -253,8 +256,6 @@ public:
     explicit BSScrapArray(uint32_t auiReserve) : BSTArray<T, BSScrapArrayAllocator>(auiReserve) {}
 };
 
-class BGSKeyword;
-class TBO_InstanceData;
 
 // src: PC_PDB_2019 (IKeywordFormBase: the keyword holder interface of forms and references)
 class IKeywordFormBase
@@ -279,14 +280,8 @@ class TESObjectREFR : public TESForm, public TESObjectREFRBases, public IKeyword
 {
 };
 
-// src: PC_PDB_2019 (TESRace)
-class TESRace : public TESForm
-{
-};
 
 
-struct EVENT_COLLECT_FILTER;
-struct SubGraphData;
 
 namespace BSContainer
 {
@@ -411,7 +406,6 @@ namespace ns_InteractionUtils_GetFurnitureExitTranslation_TESFurniture {
 
 class TESObjectREFR { public: float GetScale() const; };
 class TESRace;
-class BGSKeyword : public TESForm {};
 class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();
@@ -468,7 +462,6 @@ class BGSModelMaterialSwap : public TESModel {
     class BGSMaterialSwap* pSwapForm;
     float fColorRemappingIndex;
 };
-class BGSDestructibleObjectForm : public BaseFormComponent { class DestructibleObjectData* pData; };
 class TESObjectACTI : public TESBoundObject, public TESFullName, public BGSModelMaterialSwap,
                       public BGSDestructibleObjectForm, public BGSOpenCloseForm, public BGSKeywordForm {};
 class TESFurniture : public TESObjectACTI {};
@@ -577,12 +570,8 @@ public:
     bool bFirstPerson;
 };
 
-class ScrapHeap;
 
 
-// src: PC_PDB_2019 BSTObjectArenaScrapAlloc
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
-};
 
 // Objects kept in pages of PageSize.  src: PC_PDB_2019 BSTObjectArena<BSFixedString,BSTObjectArenaScrapAlloc,32>
 template <class T, class Allocator, uint32_t PageSize>
@@ -612,13 +601,6 @@ extern BGSAnimationSubGraphDataSingleton* BSTSingletonSDMBase_pinstanceS_BGSAnim
 
 // A race.  src: PC_PDB_2019 TESForm (iFormID at 0x14)
 class TESFileArray;
-class TESRace {
-public:
-    void* vtable;
-    TESFileArray* SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-};
 
 
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -773,7 +755,6 @@ struct BGSBehaviorRootData
 };
 
 class TESIdleForm;
-class IDLE_ANIM_ROOT;
 class TESIdleManager;
 
 // src: PC_PDB_2019 (CollectQualifyingIdlesHelperData)
@@ -800,12 +781,6 @@ public:
     BSFixedString AnimFileName;     // 0x58
 };
 
-// src: PC_PDB_2019 (EVENT_COLLECT_FILTER)
-struct EVENT_COLLECT_FILTER
-{
-    unsigned int AnimationFilter;    // 0x0
-    bool bDefaultCheckConditions;    // 0x4
-};
 
 enum DEFAULT_OBJECT
 {
@@ -890,7 +865,6 @@ namespace ns_CreateRootIdleArray {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 (layout)
 class BSScrapArrayAllocator {
@@ -967,9 +941,6 @@ namespace ns_BSTArray_Add_InteractionCombatData {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
-class ClipGeneratorData;
-class BoundAnimationData;
 
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
@@ -1108,10 +1079,6 @@ struct Unknown_Functor {
     BSScrapArrayAllocator* allocator;
 };
 
-// Names a behavior subgraph.  src: PC_PDB_2019 SubgraphIdentifier
-struct SubgraphIdentifier {
-    uint64_t ulIdentifier;
-};
 
 // A behavior graph root and the idle manager root that goes with it.  src: PC_PDB_2019 BGSBehaviorRootData
 class BGSBehaviorRootData {
@@ -1154,7 +1121,6 @@ uint32_t Unknown_Array::BSTArray_Add_BGSInteractionUtils_2(const BSFixedString& 
 
 // @f4 0x14019eb30
 namespace ns_BSTArray_ConstructItems_InteractionCombatData {
-class ScrapHeap;
 class BSFixedString {
     const void* pData;
 public:
@@ -1209,7 +1175,6 @@ void BSTArray<InteractionUtils::InteractionCombatData, BSScrapArrayAllocator>::C
 // @f4 0x14019ee20
 namespace ns_BSTArray_ConstructItems_CollectQualifyingIdlesHelperData {
 class TESIdleForm;
-class ScrapHeap;
 class BSFixedString {
     const void* pData;
 public:

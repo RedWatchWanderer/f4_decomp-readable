@@ -1,5 +1,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 class BSFixedString
 {
@@ -8,11 +10,6 @@ public:
     const char* pData;
 };
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc
-{
-    ScrapHeap* pAllocator;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase

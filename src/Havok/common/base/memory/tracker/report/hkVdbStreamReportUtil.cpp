@@ -1,6 +1,7 @@
 // Functions of Havok/common/base/memory/tracker/report/hkVdbStreamReportUtil in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "havok_base.h"
+#include "types/hkTrackerScanSnapshot.h"
 
 // @f4 0x141a9d920
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
@@ -74,11 +75,6 @@ public:
     int write(const char* buf, int nbytes);
 };
 
-class hkTrackerScanSnapshot
-{
-public:
-    const char* getMemorySystemStatistics() const;
-};
 
 const char* hkString_strChr(const char* s, int c);   // hkString::strRchr
 

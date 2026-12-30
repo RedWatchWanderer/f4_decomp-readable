@@ -31,6 +31,11 @@
 #include "shared/TableEntry.h"
 #include "BSTSingletonImplicit.h"
 #include "fields/TESFurniture.h"
+#include "types/BGSKeyword.h"
+#include "types/BSFurnitureMarker.h"
+#include "types/TESContainer.h"
+#include "types/TESFullName.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140314140
 namespace ns_TESFurniture_lambda_3763db3e_ctor {
@@ -359,10 +364,8 @@ bool TESFurniture::Load(TESFile* file)
 namespace ns_TESFurniture_InitItemImpl {
 // src: PC_PDB_2019 0x140314fe0
 
-class BGSKeyword;
 class TESFile;
 class TESFurniture;
-class BSFurnitureMarker;
 
 extern "C" BGSKeyword* PowerArmor_GetFurnitureKeyword();
 extern "C" void BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_ForEach_lambda_cfdfa0f9(unsigned int* markers, void* visitor);
@@ -587,7 +590,6 @@ void SetDwordBitAt17CMask10000000(uint32_t* fields, bool enabled) {
 
 // @f4 0x1403151f0
 namespace ns_TESFurniture_IsWorkbench {
-class BGSKeyword;
 
 class IKeywordFormBase
 {
@@ -1402,15 +1404,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (class TESContainer, 24 bytes)
-class TESContainer : public BaseFormComponent
-{
-public:
-    struct ContainerObject;
-
-    ContainerObject** pContainerObjectsA;
-    unsigned int uiNumContainerObjects;
-};
 
 class TESFurniture;
 
@@ -2317,9 +2310,6 @@ public:
 	static TESForm* GetFormByNumericID(unsigned int auiFormID);
 };
 
-class BGSKeyword : public TESForm
-{
-};
 
 struct BSFurnitureMarker
 {
@@ -3549,11 +3539,6 @@ public:
     const void* soundTagTable;
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    BSFixedString* name;
-};
 
 static_assert(sizeof(TESBoundObject) == 0x68, "Furniture full name offset");
 
@@ -4178,7 +4163,6 @@ struct NiPoint3 {
 };
 
 extern NiPoint3 NiPoint3_ZERO;
-class BGSKeyword;
 
 class BSFurnitureMarker {
 public:
@@ -4872,7 +4856,6 @@ void ResetAndReserveScrapArrayFor14ByteEntries(uint8_t* fields, uint32_t minimum
 
 // @f4 0x14031a000
 namespace ns_BSTArray_char_BSScrapArrayAllocator_Insert {
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* scrapHeap;

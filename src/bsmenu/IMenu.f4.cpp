@@ -3,6 +3,8 @@
 #include "BSFixedString.h"
 #include "shared/SWFToCodeFunctionHandler.h"
 #include "shared/BSInputEventUser.h"
+#include "types/UI.h"
+#include "types/BSInputDeviceManager.h"
 
 // @f4 0x14210ecf0
 namespace ns_IMenu_ctor {
@@ -166,10 +168,8 @@ private:
 }
 
 namespace InterfaceStrings { const BSFixedString& QCursorMenu(); }
-class UI { public: bool GetMenuOpen(const BSFixedString&); };
 enum UI_MESSAGE_TYPE { kUpdate, kShow, kHide = 3 };
 class UIMessageQueue { public: void AddMessage(const BSFixedString&, UI_MESSAGE_TYPE); };
-class BSInputDeviceManager;
 bool BSInputDeviceManager_QUsingGamepad(BSInputDeviceManager*); // BSInputDeviceManager::IsGamepadConnected
 extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;

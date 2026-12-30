@@ -13,6 +13,26 @@
 #include "shared/NiBinaryStream.h"
 #include "NiPointer.h"
 #include "NiObjectNET.h"
+#include "types/NiRTTI.h"
+#include "types/NiNode.h"
+#include "types/NiSwitchNode.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSGeometry.h"
+#include "types/NiTriStrips.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/NiGeometry.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiParticles.h"
+#include "types/NiParticleSystem.h"
+#include "types/BSLines.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiInterpolator.h"
 
 // @f4 0x141c5d0f0
 // NiPSysEmitterCtlr::LoadBinary (vtable slot 27): loads the base modifier-controller data, then reads
@@ -102,30 +122,11 @@ namespace ns_NiPSysEmitterCtlr_SaveBinary {
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
 class NiStream;
 
 
@@ -159,10 +160,6 @@ public:
     void SaveBinary(NiStream& stream);   // NiPSysModifierCtlr::SaveBinary, the base class's own
 };
 
-// src: RTTI (NiInterpolator)
-class NiInterpolator : public NiObject
-{
-};
 
 // src: RTTI (NiPSysEmitterCtlr); the field as the NIF format names it (NifTools nif.xml).
 class NiPSysEmitterCtlr : public NiPSysModifierCtlr
@@ -252,16 +249,7 @@ public:
     uint64_t m_pkModifier;
 };
 
-// Counted pointer that starts out null.  src: Gamebryo naming
-template <class T>
-class NiPointer {
-public:
-    NiPointer() throw() : object(0) {}
 
-    T* object;
-};
-
-class NiInterpolator;
 
 // Controls when a particle emitter is active.  src: RTTI; member roles from Gamebryo naming
 class NiPSysEmitterCtlr : public NiPSysModifierCtlr {
@@ -417,11 +405,6 @@ void NiPSysEmitterCtlr_GuaranteeTimeRange(Object* apThis, float afArg1, float af
 
 // @f4 0x141c5df00
 namespace ns_NiPSysEmitterCtlr_ResetTimeExtrema {
-class NiInterpolator
-{
-public:
-    void GetActiveTimeRange(float& fBegin, float& fEnd, bool bFlag) const;
-};
 
 class NiPSysModifierCtlr_Base
 {
@@ -880,13 +863,6 @@ namespace ns_NiPSysEmitterCtlr_TargetIsRequiredType {
 // NiPSysEmitterCtlr::TargetIsRequiredType (Gamebryo/CoreLibs/NiParticle/NiPSysEmitterCtlr.cpp): the target must be
 // a particle system whose modifier of this controller's name is an emitter.
 
-// src: Gamebryo (NiRTTI)
-class NiRTTI
-{
-public:
-    const char* m_pcName;          // 00
-    const NiRTTI* m_pkBaseRTTI;    // 08
-};
 
 extern const NiRTTI NiPSysEmitter_ms_RTTI;   // NiPSysEmitter::ms_RTTI
 

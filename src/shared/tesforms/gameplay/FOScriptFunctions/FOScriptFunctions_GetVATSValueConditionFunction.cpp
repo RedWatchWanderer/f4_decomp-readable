@@ -4,6 +4,8 @@
 #include "TESObjectREFR.h"
 #include "shared/ConditionCheckParams.h"
 #include "shared/BGSEquipIndex.h"
+#include "types/BGSListForm.h"
+#include "types/TBO_InstanceData.h"
 
 template <class T> class NiPointer {
 public:
@@ -66,10 +68,6 @@ public:
   bool GetConditionFunctionAction(
       BSTSmartPointer<class VATSCommand, BSTSmartPointerIntrusiveRefCount> &);
 };
-class BGSListForm {
-public:
-  int GetItemIndex(const TESForm *) const;
-};
 class BGSProjectile;
 class EffectSetting {
 public:
@@ -129,7 +127,6 @@ extern MagicCaster *Actor_GetMagicCasterAt(Actor *, MagicSystem::CastingSource);
 static inline Actor *AsActor(TESObjectREFR *p) {
   return p->cFormType == 65 ? static_cast<Actor *>(p) : 0;
 }
-class TBO_InstanceData;
 struct BGSObjectInstance {
   TESForm *pObject;
   struct InstanceDataPointer {

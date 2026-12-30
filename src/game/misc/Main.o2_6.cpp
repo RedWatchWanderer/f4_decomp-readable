@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include <new>
 #include "shared/BSTPointDefaultOps.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x140d40eb0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -67,7 +68,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 };
 
-class TESObjectCELL;
 
 class TES
 {

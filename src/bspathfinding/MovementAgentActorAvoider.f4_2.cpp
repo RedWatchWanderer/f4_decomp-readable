@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include "shared/IMovementPlannerAgent.h"
 #include "shared/IMovementPathManagerAgent.h"
+#include "IMovementState.h"
+#include "types/MovementAgent.h"
 
 // @f4 0x142543c00
 namespace ns_MovementAgentActorAvoider_dtor {
@@ -77,15 +79,6 @@ public:
 };
 
 // src: PC_PDB_2019 (MovementAgent)
-class IMovementState;
-class MovementAgent
-{
-public:
-    virtual ~MovementAgent();
-
-    void* pUnk08;
-    IMovementState* pUnk10;
-};
 
 
 

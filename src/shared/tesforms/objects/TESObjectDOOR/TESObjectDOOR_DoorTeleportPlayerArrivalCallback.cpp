@@ -4,8 +4,8 @@
 #include "Actor.h"
 #include "NiAVObject.h"
 #include "NiPointer.h"
+#include "types/BGSSoundDescriptorForm.h"
 
-class BGSSoundDescriptorForm;
 class BGSTerrainManager;
 class TESWorldSpace;
 

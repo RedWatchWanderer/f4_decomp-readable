@@ -6,18 +6,14 @@
 #include "NiPoint2.h"
 #include "hknpCollisionTypes.h"
 #include "shared/NiColor.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTriShape.h"
 
 struct hkGeometry : hkReferencedObject {
     struct Triangle { int m_a, m_b, m_c, m_material; };
     hkArray<hkVector4f> m_vertices;
     hkArray<Triangle> m_triangles;
 };
-class ScrapHeap {
-public:
-    void* Allocate(size_t aSize, size_t aAlignment);
-    void Deallocate(void* apMem);
-};
-class BSTriShape;
 enum GeometryType { kStaticGeometry, kDynamicGeometry };
 struct NiColorA {
     float r, g, b, a;

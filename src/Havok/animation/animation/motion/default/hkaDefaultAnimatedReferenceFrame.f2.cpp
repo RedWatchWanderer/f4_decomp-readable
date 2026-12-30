@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141f9eb50
-namespace ns_hkaDefaultAnimatedReferenceFrame_getDeltaReferenceFrame {
 // src: Havok 2014.1.0 SDK, Animation/Animation/Motion/hkaAnimatedReferenceFrame.h
 class hkaAnimatedReferenceFrame : public hkReferencedObject
 {
@@ -105,4 +104,3 @@ void hkaDefaultAnimatedReferenceFrame::getDeltaReferenceFrame( float time, float
 	output.setMulInverseMul( curMotion, futMotion );
 	output.m_scale = hkVector4f::getConstant< HK_QUADREAL_1 >();
 }
-}   // namespace ns_hkaDefaultAnimatedReferenceFrame_getDeltaReferenceFrame

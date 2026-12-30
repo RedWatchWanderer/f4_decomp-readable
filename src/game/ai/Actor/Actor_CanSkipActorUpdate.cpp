@@ -20,9 +20,10 @@
 #include "TESForm.h"
 #include "NiTransform.h"
 #include "NiObjectNET.h"
+#include "types/BGSLocation.h"
+#include "types/BSAnimationGraphEvent.h"
 
 class BGSInventoryList;
-class BGSLocation;
 class BSFadeNode;
 class BSGeometry;
 class ExtraDataList;
@@ -36,7 +37,6 @@ class NiTimeController;
 class TESObjectCELL;
 struct ActorCPMEvent;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 struct BSMovementDataChangedEvent;
 struct BSSubGraphActivationUpdate;
 struct LOADED_REF_DATA;

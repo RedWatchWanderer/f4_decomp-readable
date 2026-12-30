@@ -16,6 +16,21 @@
 #include "NiPointer.h"
 #include "shared/NiBinaryStream.h"
 #include "shared/NiColorA.h"
+#include "types/NiNode.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSGeometry.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/NiGeometry.h"
+#include "types/BSLines.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiPSysModifier.h"
+#include "types/NiPSysMeshUpdateModifier.h"
+#include "types/NiCamera.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c605d0
 namespace ns_BSPSysHavokUpdateModifier_CopyMembers {
@@ -211,29 +226,18 @@ namespace ns_BSPSysHavokUpdateModifier_SaveBinary {
 
 // Private stand-ins until include/ has the types.
 class NiRTTI;
-class NiNode;
 class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
 class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
 class NiTriBasedGeom;
 class NiTriShape;
 class NiParticles;
 class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
-class NiCloningProcess;
 class NiStream;
 
 
@@ -291,29 +295,7 @@ void BSPSysHavokUpdateModifier::SaveBinary(NiStream& stream)
 
 // @f4 0x141c60760
 namespace ns_BSPSysHavokUpdateModifier_IsEqual {
-// Reference-counted root of the scene-graph objects; only its vtable and the reference count are needed here.
-// Base of every particle modifier: name, order, flags and the object it acts on.
-class NiPSysModifier : public NiObject
-{
-public:
-    virtual bool IsEqual(NiObject* apObject);
 
-    const char* m_pcName;        // 0x10
-    uint32_t m_uiOrder;          // 0x18
-    uint32_t m_uiFlags;          // 0x1C
-    NiObject* m_pkTarget;        // 0x20
-    void* m_pkUnk28;             // 0x28
-    void* m_pkUnk30;             // 0x30
-    void* m_pkUnk38;             // 0x38
-    void* m_pkUnk40;             // 0x40
-};
-
-// A modifier that keeps a set of meshes in step with the particle system.
-class NiPSysMeshUpdateModifier : public NiPSysModifier
-{
-public:
-    virtual bool IsEqual(NiObject* apObject);
-};
 
 // A modifier that rotates particles over their lifetime.
 class NiPSysRotationModifier : public NiPSysModifier
@@ -471,7 +453,6 @@ void BSPSysHavokUpdateModifier_SetCollisionObjectHandler(uint64_t self, uint64_t
 // @f4 0x141c60a00
 namespace ns_BSPSysHavokUpdateModifier_Update {
 // src: modding community (Gamebryo NiUpdateData: time, culler, flags)
-class NiCamera;
 struct NiUpdateData {
     float time;        // 00
     uint32_t unk04;
@@ -646,9 +627,7 @@ namespace ns_BSPSysHavokUpdateModifier_Initialize {
 
 class NiRTTI;
 class NiSwitchNode;
-class BSFadeNode;
 class BSMultiBoundNode;
-class BSGeometry;
 class NiCloningProcess;
 class NiStream;
 class NiNode;
@@ -1247,7 +1226,6 @@ void* BSPSysHavokUpdateModifier::BSPSysHavokUpdateModifier_scalar_deleting_dtor(
 
 // @f4 0x141c61080
 namespace ns_BSPSysHavokUpdateModifier_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSPSysHavokUpdateModifier_ms_RTTI;
 
 class BSPSysHavokUpdateModifier {

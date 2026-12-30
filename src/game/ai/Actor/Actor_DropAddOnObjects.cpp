@@ -6,11 +6,11 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "types/BGSEquipSlot.h"
 
 class Actor;
 class AIProcess;
 class BipedAnim;
-class BGSEquipSlot;
 class BSFadeNode;
 class TESObjectCELL;
 struct ActorVTable;

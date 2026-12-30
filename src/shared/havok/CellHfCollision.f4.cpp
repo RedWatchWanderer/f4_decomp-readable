@@ -24,6 +24,11 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEventProperty.h"
+#include "types/hknpBSMaterialProperties.h"
+#include "types/NiCollisionObject.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/hkLocalFrame.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x14005b7e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -243,8 +248,6 @@ public:
     char materialState[0x3a];
 };
 
-class hknpBSMaterialProperties : public hkReferencedObject {
-};
 
 class hknpPhysicsSystemData : public hkReferencedObject {
 public:
@@ -502,22 +505,7 @@ class bhkWorld;
 
 #define NIOBJ_VSLOT(n) virtual void VirtualSlot##n();
 
-// NiObject: slots 2..39 (0x10..0x138) are not modelled by name here.
-class NiCollisionObject : public NiObject
-{
-public:
-    virtual void SetSceneGraphObject(NiAVObject* apSceneObject);   // slot 40 (+0x140)
-    NIOBJ_VSLOT(41) NIOBJ_VSLOT(42) NIOBJ_VSLOT(43) NIOBJ_VSLOT(44) NIOBJ_VSLOT(45)
 
-    NiAVObject* pSceneObject;   // 10
-};
-
-class bhkNPCollisionObject : public NiCollisionObject
-{
-public:
-    virtual void AddToWorld(bhkWorld& arWorld);   // slot 46 (+0x170)
-    virtual void RemoveFromWorld();               // slot 47 (+0x178)
-};
 
 extern __declspec(thread) int etMemContextS;
 
@@ -1056,10 +1044,6 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;  // hkMemoryRouter::s_memory
 
 
 
-// src: Havok (hkLocalFrame)
-class hkLocalFrame : public hkReferencedObject
-{
-};
 
 
 
@@ -1161,9 +1145,6 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 
 
@@ -1259,9 +1240,6 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 
 

@@ -4,10 +4,12 @@
 #include <intrin.h>
 #include <math.h>
 #include "NiMatrix3.h"
+#include "types/NiRTTI.h"
+#include "types/Calendar.h"
+#include "types/TESWeather.h"
 
 // @f4 0x140658fd0
 namespace ns_Stars_Update {
-class NiRTTI;
 
 class NiRefObject {
 public:
@@ -133,10 +135,6 @@ struct ModelHandle {
 extern ModelHandle hStars;
 extern void *BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(void *self, void *apRhs);
 
-class Calendar {
-public:
-    unsigned GetDaysPassed() const;
-};
 extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
 
 struct NiPoint3 {
@@ -172,7 +170,6 @@ public:
     float r, g, b, a;
 };
 
-class TESWeather;
 class Sky {
 public:
     float GetSunsetBegin();

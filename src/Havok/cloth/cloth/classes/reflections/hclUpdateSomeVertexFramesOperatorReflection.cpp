@@ -27,7 +27,6 @@ void cleanupLoadedObjecthclUpdateSomeVertexFramesOperator(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthclUpdateSomeVertexFramesOperator
 
 // @f4 0x141e04610
-namespace ns_hclUpdateSomeVertexFramesOperator_ctor_hkFinishLoadedObjectFlag {
 // The default constructor of hclUpdateSomeVertexFramesOperator: the hclOperator part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (13).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -63,17 +62,9 @@ hclUpdateSomeVertexFramesOperator::hclUpdateSomeVertexFramesOperator()
 {
     type = 13;
 }
-}   // namespace ns_hclUpdateSomeVertexFramesOperator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141e04650
 namespace ns_hkArray_dtor_hclUpdateSomeVertexFramesOperator {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
 struct hkArray48 {
@@ -135,16 +126,6 @@ void hclUpdateSomeVertexFramesOperator_operator_delete(void* p, hk_size_t nbytes
 
 // @f4 0x141e049e0
 namespace ns_hkArrayBase_clearAndDeallocate_hclUpdateSomeVertexFramesOperator {
-// Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
-class hkMemoryAllocator {
-public:
-    // Slot order: src: reasoned (bufFree is slot 4)
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* block, int numBytes);
-    virtual void* bufAlloc(int& numBytes);
-    virtual void bufFree(void* buffer, int numBytes);
-};
 
 // src: RTTI (class key)
 class hclUpdateSomeVertexFramesOperator {

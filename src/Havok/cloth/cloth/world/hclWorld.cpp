@@ -10,6 +10,11 @@
 #include "BSTArray.h"
 #include "shared/MessageObject.h"
 #include "havok_base.h"
+#include "shared/hclCollidable.h"
+#include "types/hclAction.h"
+#include "types/hclTransformSet.h"
+#include "shared/hclOperator.h"
+#include "types/hclClothInstance.h"
 
 // @f4 0x141dced60
 namespace ns_hclWorld_Options_ctor {
@@ -112,10 +117,7 @@ void hclWorld::addClothInstance(hclClothInstance* clothInstance) {
 // @f4 0x141dcf340
 namespace ns_hclWorld_removeClothInstance {
 class hclClothData;
-class hclCollidable;
-class hclAction;
 class hclBuffer;
-class hclTransformSet;
 
 class hclSimClothInstance : public hkReferencedObject
 {
@@ -654,7 +656,6 @@ struct MonitorStream
     }
 };
 
-struct hclOperator;
 struct hclWorld;
 struct hclClothInstance;
 
@@ -1209,10 +1210,6 @@ bool hclWorld_useLockedCache(const char* object)
 }
 
 // @f4 0x141dd0400
-namespace ns_hclWorld_allocateBuffers {
-class hclClothInstance;
-class hclCollidable;
-class hclAction;
 class hclWorldListener;
 
 class hclWorld : public hkReferencedObject
@@ -1230,11 +1227,6 @@ private:
     void allocateBuffers(void* runtimeBuffer, int maxNumThreads);
 };
 
-class hclClothInstance
-{
-public:
-    void* _prepareTempBuffers(const hclWorld* world, void* buffer) const;
-};
 
 // src: PC_PDB_2019 0x141dd0400
 void hclWorld::allocateBuffers(void* runtimeBuffer, int maxNumThreads)
@@ -1264,7 +1256,6 @@ void hclWorld::allocateBuffers(void* runtimeBuffer, int maxNumThreads)
         m_buffers[i] = static_cast<char*>(runtimeBuffer) + (i * bufferSize) / maxNumThreads;
     }
 }
-}   // namespace ns_hclWorld_allocateBuffers
 
 // @f4 0x141dd0700
 #pragma push_macro("HK_NULL")
@@ -1281,7 +1272,6 @@ class hclBufferDefinition;
 class hclTransformSetDefinition;
 class hclOperator;
 class hclCollidable;
-class hclAction;
 class hclWorldListener;
 struct hclFullClothJob;
 

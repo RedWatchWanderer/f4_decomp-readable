@@ -52,6 +52,20 @@
 #include "BSHandleRefObject.h"
 #include "TESFileContainer.h"
 #include "shared/BGSLocalizedString.h"
+#include "types/TESObjectCELL.h"
+#include "types/FORM.h"
+#include "types/TESFullName.h"
+#include "types/TESTexture.h"
+#include "types/BGSTerrainManager.h"
+#include "types/TESClimate.h"
+#include "types/TESRegionDataList.h"
+#include "types/TESRegionPointList.h"
+#include "types/TESWeather.h"
+#include "types/WORLD_MAP_DATA.h"
+#include "types/BGSLocation.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "Actor.h"
 
 // @f4 0x140490160
 namespace ns_TESWorldSpace_lambda_3917b636_operator_call {
@@ -164,7 +178,6 @@ namespace ns_TESWorldSpace_InitializeData {
 // src: PC_PDB_2019 0x140490800 (stand-in layouts; offsets from PDB)
 struct PortalGraphStub { virtual void Slot0(); virtual void DeleteThis(); long refCount; void DecRefCount() { uint32_t n = _InterlockedDecrement(&refCount); if (n == 0) DeleteThis(); } }; // src: reasoned
 class FormBase { public: virtual void Slot0(); char pad[0x18]; };
-class TESForm : public FormBase { public: bool IsDefaultForm() const; };
 class TESTextureStub { public: virtual void Slot0(); virtual void Slot1(); virtual void Clear(); char pad[8]; }; // src: reasoned
 
 struct PortalPtr {
@@ -448,15 +461,6 @@ struct FileBlock64 {
     uint64_t Q7;
 };
 
-struct FORM {
-    uint32_t form;
-    uint32_t length;
-    uint32_t flags;
-    uint32_t iForm;
-    uint32_t iVersionControlID1;
-    uint16_t sFormVersion;
-    uint16_t sVCVersion;
-};
 
 struct FORM_GROUP {
     uint32_t form;
@@ -885,34 +889,8 @@ public:
     unsigned char unknown010[0x10];
 };
 
-// src: PDB 1.10.155 (base, virtual slots 7 to 8, the size, 0x10)
-class TESFullName : public BaseFormComponent
-{
-public:
-    virtual unsigned int GetFullNameLength() const;
-    virtual const char* GetFullName() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-
-    unsigned char unknown008[0x8];
-};
 
 
-// src: PDB 1.10.155 (base, the destructor, the constructor, virtual slots 7 to 9, the size, 0x10)
-class TESTexture : public BaseFormComponent
-{
-public:
-    TESTexture();
-
-    virtual ~TESTexture();
-    virtual unsigned int GetMaxAllowedSize();
-    virtual const char* GetAsNormalFile(BSStringT<char, -1, DynamicMemoryManagementPol>& aOutFilename) const;
-    virtual const char* GetDefaultPath() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-
-    unsigned char unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (the members used at their offsets, the constructor, methods GetOffset and
 // GetThreadSafeFile with their parameters, the size, 0x3c0)
@@ -1247,24 +1225,8 @@ namespace ns_TESWorldSpace_GetBorderRegion {
 // src: PC_PDB_2019 0x140493240
 
 // Types this unit uses that the shared headers do not declare yet (standards Q5 debt).
-struct TESObjectCELL;
-struct BGSTerrainManager;
-struct TESClimate;
-struct TESRegionDataList;
-struct TESRegionPointList;
-struct TESWeather;
 
-// TESFullName and TESTexture: the base classes of TESWorldSpace between offsets 32 and 64.
-// Their contents are not touched by this unit, so only their sizes are modelled.
-struct TESFullName {
-    void* unk00;
-    void* strFullName_StringData_pData;
-};
 
-struct TESTexture {
-    void* unk00;
-    void* TextureName_pData;
-};
 
 
 // The form-state bits of TESForm::flags, read one at a time.
@@ -1707,9 +1669,6 @@ namespace ns_TESWorldSpace_GetWorldMapData {
 // src: PC_PDB_2019 0x140493610
 // Returns this world's map data, or walks parent worldspaces that inherit map data.
 
-struct WORLD_MAP_DATA {
-	uint8_t _opaque[16];
-};
 
 // Q5: private type the shared headers lack; field offsets from the PDB.
 class TESWorldSpace {
@@ -1803,7 +1762,6 @@ const char* TESWorldSpace::GetWorldMapTextureName()
 // @f4 0x140493890
 namespace ns_TESWorldSpace_GetLocation {
 class TESFile;
-class BGSLocation;
 
 class TESForm {
 public:
@@ -2254,19 +2212,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 {
 };
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    const char* pName;
-};
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    const char* pTexture;
-};
-class TESObjectCELL;
 
 class TESWorldSpace : public TESForm, public TESFullName, public TESTexture
 {
@@ -2431,12 +2376,7 @@ uint64_t TESWorldSpace_UpdateLargeRefData(uint64_t self)
 
 // @f4 0x140494370
 namespace ns_TESWorldSpace_GetOverlappedMultiBoundRefs {
-class TESObjectREFR;
 
-class TESObjectCELL {
-public:
-    void GetDataXandY(int& aiX, int& aiY) const;
-};
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& arCRC, unsigned int auiData, unsigned int auiSeed);
@@ -2576,9 +2516,6 @@ protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apInitFence) throw();
 };
 
-class TESObjectCELL;
-class BGSTerrainManager;
-class TESClimate;
 
 template <class T>
 class LocalBSSimpleList;
@@ -2617,19 +2554,7 @@ struct ClearRefList {
 };
 
 
-class TESFullName {
-public:
-    virtual ~TESFullName();
 
-    const char* pFullName;
-};
-
-class TESTexture {
-public:
-    virtual ~TESTexture();
-
-    const char* pTextureName;
-};
 
 class LocalTESWorldSpace : public TESForm, public TESFullName, public TESTexture {
 public:
@@ -3176,11 +3101,6 @@ Created* Owner::TESWorldSpace_CreatePersistentCell()
 
 // @f4 0x140495f50
 namespace ns_TESWorldSpace_BuildTeleportDoorList {
-class TESObjectREFR;
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc {
-  ScrapHeap* allocator;
-};
 extern void *BSTObjectArenaScrapAlloc_Allocate(const BSTObjectArenaScrapAlloc *self,
                            unsigned auiSize);
 
@@ -3720,7 +3640,6 @@ struct FormTypeScope
     uint32_t m_saved;
 };
 
-class BGSLocation;
 
 typedef BSTScatterTableTraits<uint32_t, BGSLocation*, BSTScatterTableDefaultKVStorage,
                               BSTScatterTableDefaultHashPolicy<uint32_t>,
@@ -3972,12 +3891,6 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     T** end() { return empty() ? 0 : static_cast<T**>(data) + size; }
 };
 
-// A cell.  src: RTTI
-class TESObjectCELL {
-public:
-    // TESObjectCELL::AssignPersistentRefsToCell  // src: modding community (Buffout 4 PDB)
-    void AssignPersistentRefsToCell(TESObjectCELL* cell);
-};
 
 // A worldspace.  src: RTTI
 class TESWorldSpace {
@@ -4523,9 +4436,6 @@ bool TESWorldSpace::IsPointInBorderRegion(const NiPoint3& arPoint)
 namespace ns_TESWorldSpace_GetDefaultLevelForCell {
 // src: PC_PDB_2019 0x1404980d0
 
-struct Actor {
-    unsigned short GetLevel() const;
-};
 
 struct ZoneData {
     Setting* pMinimumLevel;
@@ -5660,12 +5570,6 @@ enum ENUM_FORM_ID {
     kLCTN = 0x6b
 };
 
-// A cell.  src: RTTI
-class TESObjectCELL {
-public:
-    // TESObjectCELL::AssignPersistentRefsToCell  // src: modding community (Buffout 4 PDB)
-    void AssignPersistentRefsToCell(TESObjectCELL* cell);
-};
 
 // A worldspace.  src: RTTI; layout src: modding community (CommonLibF4 TESWorldSpace, persistent cell at +0x70)
 class TESWorldSpace : public TESForm {
@@ -6400,11 +6304,6 @@ inline MemoryManager& MemoryManager::Instance()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: PC_PDB_2019
-class TESObjectCELL {
-public:
-    virtual ~TESObjectCELL();
-};
 
 // src: PC_PDB_2019
 template <class Key>
@@ -8049,8 +7948,6 @@ public:
     unsigned int iFormID;       // 0x14
 };
 
-class TESObjectCELL : public TESForm {
-};
 
 class TESWorldSpace : public TESForm {
 public:

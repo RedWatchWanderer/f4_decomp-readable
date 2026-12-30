@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "TESObjectREFR.h"
 #include "BSHandleRefObject.h"
+#include "types/BGSSaveLoadGame.h"
 
 // @f4 0x140109010
 namespace ns_BSResource_Streamer_AcquireEntry_BSShaderData {
@@ -964,23 +965,17 @@ void* Sun_GetSunLight(UnkObject* self) {
 }   // namespace ns_Sun_GetSunLight
 
 // @f4 0x140109fb0
-namespace ns_BGSSaveLoadGame_GetThreadAllowChanges {
 enum SaveLoadThreadFlags { kDisallowChanges = 1 };
 
 // This query uses only the low byte of the thread's save/load flags.
 extern __declspec(thread) unsigned char BGSSaveLoadGame_iThreadSpecificFlags;
 
-class BGSSaveLoadGame {
-public:
-    bool GetThreadAllowChanges() const;
-};
 
 // src: PC_PDB_2019 0x140109fb0
 bool BGSSaveLoadGame::GetThreadAllowChanges() const {
     const bool allowed = (BGSSaveLoadGame_iThreadSpecificFlags & kDisallowChanges) == 0;
     return allowed;
 }
-}   // namespace ns_BGSSaveLoadGame_GetThreadAllowChanges
 
 // @f4 0x140109fe0
 namespace ns_BSShaderManager_GetTimer {

@@ -12,6 +12,10 @@
 #include <float.h>
 #include <new>
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // Local declarations of the engine and hknp types the drop proxy touches (incomplete layouts inferred from their uses).
 class hknpBody;
@@ -74,7 +78,6 @@ public:
     hkMonitorStream* m_stream;
 };
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -795,12 +798,6 @@ public:
     unsigned int filter;
 };
 
-class bhkNPCollisionObject
-{
-public:
-    const hknpShape* GetShape() const;
-    CFilter GetCollisionFilterInfo() const;
-};
 
 // The engine array of drop proxies: the members this function uses.
 template <>
@@ -846,12 +843,8 @@ public:
     }
 };
 
-class ScrapHeap;
 
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase
-{
-};
 
 template <class T, class Alloc, unsigned N>
 class BSTObjectArena : public Alloc

@@ -127,7 +127,6 @@ float TESRegionNoiseFunction_GetValue_TESRegionPoint(void* owner, float* params,
 }
 
 // @f4 0x140293870
-namespace ns_TESRegionNoiseFunction_GetValue_float {
 extern "C" float TESRegionNoiseFunction_GetBasicNoise1(int x, int y);
 extern "C" float TESRegionNoiseFunction_GetBasicNoise2(int x, int y);
 extern "C" float TESRegionNoiseFunction_GetBasicNoise3(int x, int y);
@@ -362,7 +361,6 @@ float TESRegionNoiseFunction::GetValue(float x, float y, bool interpolate, bool 
     }
     return total / static_cast<float>(octaveCount);
 }
-}   // namespace ns_TESRegionNoiseFunction_GetValue_float
 
 // @f4 0x140294430
 // Heap singleton and its initialisation state.

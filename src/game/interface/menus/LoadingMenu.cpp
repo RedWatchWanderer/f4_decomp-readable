@@ -27,6 +27,15 @@
 #include "shared/QueuedFile.h"
 #include "NiPointer.h"
 #include "fields/LoadingMenu.h"
+#include "types/BGSLocation.h"
+#include "types/ControlMap.h"
+#include "types/BSScaleformRenderer.h"
+#include "shared/BSISoundDescriptor.h"
+#include "types/BSAudioManager.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/NiNode.h"
+#include "types/TESLoadScreen.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1412965f0
 namespace ns_LoadingMenu_lambda_3917b636_operator_call {
@@ -142,7 +151,6 @@ public:
 class IUIMessageData : public UIMessage {
 };
 
-class BGSLocation;
 
 // What the loading menu is told about the load.  src: reasoned (an event name, the location loaded, whether it is
 // an interior)
@@ -174,13 +182,6 @@ namespace UserEvents {
     };
 }
 
-// Maps input to user events.  src: PC_PDB_2019 (class name)
-class ControlMap {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void PushInputContext(UserEvents::INPUT_CONTEXT_ID context);
-    bool PopInputContext(UserEvents::INPUT_CONTEXT_ID context);
-};
 // The control map.  src: PC_PDB_2019 (ControlMap* pinstanceS)
 extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
@@ -209,7 +210,6 @@ public:
 class GameMenuBase : public IMenu {
 };
 
-class BGSLocation;
 class TESLoadScreen;
 
 // The loading screen.  src: PC_PDB_2019 (class name and layout)
@@ -368,7 +368,6 @@ public:
     virtual ~GameMenuBase();
 };
 
-class BGSLocation;
 class LoadingMenu : public GameMenuBase {
 public:
     virtual void AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime);
@@ -691,12 +690,6 @@ public:
   void EndRender();
   void ScreenSpace_RenderMenus();
 };
-class BSScaleformRenderer {
-public:
-  char rendererData[0x390];
-  bool bInitialized;
-  void Initialize();
-};
 struct BSScaleformManager {
   char managerData[0x18];
   BSScaleformRenderer *renderer;
@@ -910,16 +903,7 @@ void ConfigureLoadingMenuLights()
 // @f4 0x1412982d0
 namespace ns_LoadingMenu_InitializeSounds {
 
-class BSISoundDescriptor {
-public:
-    struct ExtraResolutionData;
-};
 
-class BSAudioManager {
-public:
-    void GetSoundHandleByName(BSSoundHandle& handle, const char* name, float volume, unsigned int flags,
-                              BSISoundDescriptor::ExtraResolutionData* extra);
-};
 
 extern "C" BSAudioManager* BSAudioManager_QInstance();
 
@@ -1018,7 +1002,6 @@ void LoadingMenu_ReleaseSounds(Object* apThis)
 
 // @f4 0x1412984b0
 namespace ns_LoadingMenu_SetForegroundModel {
-class BGSModelMaterialSwap;
 struct NodeWrapper;
 
 namespace BSResource {
@@ -1059,7 +1042,6 @@ namespace BSModelDB {
     };
 }
 
-class NiNode;
 
 
 namespace BSResource {
@@ -1096,8 +1078,6 @@ public:
 extern "C" __declspec(thread) unsigned int ModelLoader_uiTextureLoadLevel;
 extern "C" uint8_t LoadingMenu_bInitForegroundModel;
 
-class BGSLocation;
-class TESLoadScreen;
 class LoadingMenu : public GameMenuBase {
 public:
     BGSLocation* pLoadLocation;
@@ -2137,7 +2117,6 @@ void *ObjectStub::LoadingMenu_scalar_deleting_dtor(unsigned int flag)
 // @f4 0x14129b9f0
 namespace ns_BSTArray_TESLoadScreen_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

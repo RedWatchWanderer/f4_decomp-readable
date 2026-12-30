@@ -22,6 +22,8 @@
 #include "shared/IBSTCreator.h"
 #include "shared/OwnerStandIn.h"
 #include "BSFixedString.h"
+#include "types/NiRTTI.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x140666780
 namespace ns_BGShkPhonemeController_lambda_3917b636_operator_call {
@@ -135,16 +137,8 @@ public:
     const char* pData;
 };
 
-class NiRTTI;
 extern const NiRTTI BSFaceGenNiNode_ms_RTTI;   // BSFaceGenNiNode::ms_RTTI
 
-// The engine's runtime type record; IsKindOf walks the base chain.
-class NiRTTI  // src: CommonLibF4
-{
-public:
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 
 class NiObject : public NiRefObject  // src: CommonLibF4
 {
@@ -1189,7 +1183,6 @@ void* BGShkPhonemeController_QFaceGenNiNodeTarget(UnkObject* self) {
 }   // namespace ns_BGShkPhonemeController_QFaceGenNiNodeTarget
 
 // @f4 0x140667840
-namespace ns_BSTSingletonImplicit_QInstance_BShkNonTransformController {
 // src: PC_PDB_2019 0x140667840
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BShkNonTransformController>,64,BSTSingletonImplicit> >::QInstance
 
@@ -1219,12 +1212,6 @@ public:
     Entry* pEntries;                    // 620 (N = 64)
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<BShkNonTransformController>, 32, BSTSingletonImplicit> FactoryInstance;
 
@@ -1274,7 +1261,6 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
     }
     return BSTSingletonImplicit_instance_BShkNonTransformController;
 }
-}   // namespace ns_BSTSingletonImplicit_QInstance_BShkNonTransformController
 
 // @f4 0x140667980
 namespace ns_BSTFactoryManager_RegisterFactory_BShkNonTransformController {

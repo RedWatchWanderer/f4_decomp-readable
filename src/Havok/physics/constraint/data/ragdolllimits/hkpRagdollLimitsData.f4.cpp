@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x14192c350
 #pragma push_macro("HK_FORCE_INLINE")
@@ -9,14 +10,6 @@ namespace ns_hkpRagdollLimitsData_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
-// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    // A new object holds one reference and has no size of its own until the heap gives one.  src: reasoned
-    HK_FORCE_INLINE hkReferencedObject() : m_memSizeAndRefCount(0xffff0001) {}
-    long m_memSizeAndRefCount;
-};
 
 // Entries of Havok's vector constant table: the unit vectors along x, y and z.  src: reasoned (values read from the
 // game's data; the symbol map has no names for them)

@@ -2,6 +2,8 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "NiTransform.h"
 #include "TESObjectREFR.h"
+#include "types/TESObjectCELL.h"
+#include "types/TaskQueueInterface.h"
 
 extern __declspec(align(16)) const float DirectX_g_XMIdentityR3[4];
 extern const __m128 DirectX_g_XMOne;
@@ -95,10 +97,6 @@ class NiAVObject {
     NiTransform local, world;
 };
 class NiNode : public NiAVObject {};
-class TESObjectCELL {
-  public:
-    NiNode *DynamicNode() const;
-};
 // The primary table holds the two view queries and the visibility test.
 struct ReferenceMethods {
     void *base[139];
@@ -110,10 +108,6 @@ struct ReferenceMethods {
 static inline const ReferenceMethods *MethodsOf(TESObjectREFR *ref) {
     return *reinterpret_cast<const ReferenceMethods *const *>(ref);
 }
-class TaskQueueInterface {
-  public:
-    void QueueNodeAttach(NiAVObject *__restrict, NiNode *__restrict, bool, bool);
-};
 extern TaskQueueInterface *TaskQueueInterface_pInstance;
 namespace BSPrecomputedVisibility {
 class MultiCellVisibilityData {

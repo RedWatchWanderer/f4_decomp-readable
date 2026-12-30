@@ -28,6 +28,7 @@
 #include "shared/hknpShapeKeyPath.h"
 #include "shared/BSIntToType.h"
 #include "shared/ScatterEntry.h"
+#include "types/FlexCollisionGeometry.h"
 
 // @f4 0x1402745e0
 namespace ns_hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirectionH_utility {
@@ -171,19 +172,6 @@ public:
 	float m_convexRadius;
 };
 
-// src: PC_PDB_2019 FlexCollisionGeometry
-union FlexCollisionGeometry
-{
-	struct
-	{
-		float mRadius;
-	} mSphere;
-	struct
-	{
-		void* mMesh;
-		float mScale;
-	} mTriMesh;
-};
 
 // src: PC_PDB_2019 BSTArray<FlexCollisionGeometry,NVFlex::PinnedArrayAllocator>
 template <class T, class Allocator>

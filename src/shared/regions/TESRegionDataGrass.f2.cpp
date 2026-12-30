@@ -1,15 +1,10 @@
 // Functions of shared/regions/TESRegionDataGrass in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <math.h>
+#include "types/TESRegionGrassObjectList.h"
 
 // @f4 0x14028c9c0
 namespace ns_TESRegionDataGrass_BlendInto {
-class TESRegionGrassObjectList {
-public:
-  void Clear();
-  TESRegionGrassObjectList *Copy(TESRegionGrassObjectList *apCopyInto);
-  void MergeLists(float afPriority, TESRegionGrassObjectList *apOtherList, float afOtherPriority);
-};
 class TESRegionData;
 extern bool TESRegionData_SetPriority(TESRegionData *, unsigned char);
 class TESRegionData {

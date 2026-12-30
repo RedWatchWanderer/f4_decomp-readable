@@ -10,13 +10,12 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "types/hkGeometry.h"
 
 // @f4 0x141aaa700
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkDisplayPlane_ctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-class hkGeometry;
 class hkDisplayGeometry : public hkReferencedObject {
 public:
     hkDisplayGeometry(int type) : m_geometry(0), m_type(type) { m_transform.setIdentity(); }
@@ -42,7 +41,6 @@ hkDisplayPlane::hkDisplayPlane(const hkVector4f& normal, const hkVector4f& perpT
     const hkVector4f& center, const hkVector4f& extent)
     : hkDisplayGeometry(7), m_normal(normal), m_center(center), m_perpToNormal(perpToNormal), m_extent(extent) {}
 
-}   // namespace ns_hkDisplayPlane_ctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141aaa790

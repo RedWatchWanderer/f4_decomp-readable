@@ -4,6 +4,10 @@
 #include <new>
 #include "shared/TESDataHandler.h"
 #include "BSFixedString.h"
+#include "types/MessageMenuManager.h"
+#include "types/BGSSaveLoadGame.h"
+#include "types/ScrapHeap.h"
+#include "types/Main.h"
 
 // @f4 0x140ced6f0
 namespace ns_BGSSaveLoadManager_DoLoadGame {
@@ -13,8 +17,6 @@ extern "C" __declspec(dllimport) int __stdcall CreateDirectoryA(const char *, vo
 extern __declspec(thread) uint32_t etMemContextS;
 
 class MemoryManager;
-class MessageMenuManager;
-class BGSSaveLoadGame;
 class BGSSaveLoadFile;
 class BGSSaveLoadManager;
 class PlayerCharacter;
@@ -156,7 +158,6 @@ struct SavefileMetadata {
   }
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
   ScrapHeap* allocator;
@@ -482,11 +483,6 @@ namespace LoadGameJob
 	};
 }
 
-class Main
-{
-public:
-	static void ProcessWindowsMessages();
-};
 
 class SaveLoadMessageTypeEvent
 {

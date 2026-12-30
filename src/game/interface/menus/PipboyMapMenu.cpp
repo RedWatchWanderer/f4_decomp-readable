@@ -1903,22 +1903,6 @@ public:
     char cTableData[0x30];
 };
 
-class PipboyValue
-{
-public:
-    virtual ~PipboyValue();
-    virtual void ClearDirtyToGame();
-    virtual void Serialize();
-    virtual void SerializeChanges();
-    virtual void GetType();
-    virtual void SetDirtyToGame();      // 28
-
-    unsigned int GetId() const;
-
-    unsigned int uiID;
-    bool bDirtyToGame;
-    PipboyValue* pParent;
-};
 
 template <class T>
 class PipboyPrimitiveValue : public PipboyValue
@@ -2242,22 +2226,6 @@ public:
     char cTableData[0x30];
 };
 
-class PipboyValue
-{
-public:
-    virtual ~PipboyValue();
-    virtual void ClearDirtyToGame();
-    virtual void Serialize();
-    virtual void SerializeChanges();
-    virtual void GetType();
-    virtual void SetDirtyToGame();      // 28
-
-    unsigned int GetId() const;
-
-    unsigned int uiID;
-    bool bDirtyToGame;
-    PipboyValue* pParent;
-};
 
 template <class T>
 class PipboyPrimitiveValue : public PipboyValue

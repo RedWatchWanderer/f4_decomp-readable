@@ -6,6 +6,8 @@
 #include "NiObject.h"
 #include <stddef.h>
 #include "BSTArray.h"
+#include "NiAVObject.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c6ef50
 namespace ns_NiPSysDragModifier_CreateClone {
@@ -278,7 +280,6 @@ struct Vec3 {
     float z;
 };
 
-class NiAVObject;
 struct NiPSysDragModifier {
     void* vtbl;
     uint8_t pad8[0x28];
@@ -469,7 +470,6 @@ void* NiPSysDragModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c6fab0
 namespace ns_NiPSysDragModifier_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysDragModifier_ms_RTTI;
 
 class NiPSysDragModifier {

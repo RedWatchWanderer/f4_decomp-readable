@@ -3,6 +3,8 @@
 #include <new>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "types/NiSkinPartition.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141bd88f0
 namespace ns_BSLODTriShape_CopyMembers {
@@ -540,12 +542,6 @@ void BSLODTriShape_GetRenderableTris(void)
 
 // @f4 0x141bd8be0
 namespace ns_BSLODTriShape_GetRenderable {
-// src: PC_PDB_2019 0x141bd8be0
-class NiSkinPartition
-{
-public:
-    bool GetLevelActive(unsigned int partitionLevel, unsigned int lod);
-};
 
 class NiSkinInstance
 {
@@ -641,7 +637,6 @@ void* BSLODTriShape_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141bd8dd0
 namespace ns_BSLODTriShape_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSLODTriShape_ms_RTTI;
 
 class BSLODTriShape {

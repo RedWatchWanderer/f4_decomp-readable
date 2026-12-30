@@ -4,6 +4,7 @@
 #include <new>
 #include <intrin.h>
 #include <string.h>
+#include "types/NiBlendTransformInterpolator.h"
 
 // @f4 0x141c1c4a0
 namespace ns_NiMultiTargetTransformController_CreateObject {
@@ -49,7 +50,6 @@ protected:
 };
 
 // src: RTTI
-class NiBlendTransformInterpolator;
 class NiMultiTargetTransformController : public NiInterpController {
 public:
     NiMultiTargetTransformController() : m_pkBlendInterps(0), m_ppkTargets(0), m_usNumInterps(0) {}

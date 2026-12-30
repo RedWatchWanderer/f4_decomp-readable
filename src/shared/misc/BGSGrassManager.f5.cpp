@@ -10,6 +10,9 @@
 #include "NiMatrix3.h"
 #include "BSTSingletonSDM.h"
 #include "shared/NiColorA.h"
+#include "types/COORD_DATA.h"
+#include "types/TESObjectLAND.h"
+#include "types/GrassParam.h"
 
 // @f4 0x140191e10
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -22,19 +25,6 @@ namespace ns_BGSGrassManager_CreateGrass {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
-struct COORD_DATA {
-    NiPoint2 Cellpoint, Blockpoint;
-    // Both grid coordinates are pairs of signed 32-bit values.
-    struct GridPoint { long x, y; } Block;
-    int iBlock;
-    NiPoint2 Tilepoint;
-    GridPoint Tile;
-    int iShape;
-    NiPoint3 Vertcoord;
-    int iVertidx;
-    int iTrivertidx[3];
-    bool bTriright, bTriupper;
-};
 
 
 static inline void MakeZero(NiMatrix3 &rot)
@@ -89,12 +79,6 @@ static __forceinline NiMatrix3 Multiply(const NiMatrix3 &kMat, const NiMatrix3 &
     return result;
 }
 
-class TESObjectLAND {
-public:
-    bool GetCoordData(COORD_DATA *cdata, const NiPoint3 &coord, unsigned int auiFlags) const;
-    void GetLandData(const COORD_DATA &arData, float &arHeight, NiPoint3 &arLandNormal,
-                     NiPoint3 &arFaceNormal, NiColorA &arLandColor) const;
-};
 
 class TES {
 public:
@@ -103,16 +87,6 @@ public:
     bool GetLandColor(const NiPoint3 &acoord, NiColorA &acolor);
 };
 
-struct GrassParam {
-    const char *pcGeomFilename;
-    unsigned int iGrassID;
-    float fPositionRange;
-    float fHeightRange;
-    float fColorRange;
-    float fWaveOffsetRange, fWavePeriod;
-    bool bVertexLighting, bUniformScaing;
-    bool bFitToSlope;
-};
 
 struct CreateGrassParams {
     int iCellx;

@@ -48,6 +48,12 @@
 #include "shared/CombatCoveredPath.h"
 #include "shared/OwnedObject.h"
 #include "shared/Handler.h"
+#include "types/BSPathingLOSMap.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/CombatSearchLocation.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BSPathingLOSGridMap.h"
 
 // @f4 0x1411960d0
 namespace ns_CombatBehaviorContextSearch_FindSearchLocation {
@@ -811,10 +817,6 @@ void CombatBehaviorSearch::Enter() {
 
 // @f4 0x141198420
 namespace ns_CombatBehaviorSearchLocation_LoadGame {
-// src: PC_PDB_2019 (class name)
-class BGSLoadGameBuffer
-{
-};
 
 
 
@@ -824,7 +826,6 @@ class CombatObject : public NiRefObject
 };
 
 // src: PC_PDB_2019 (class name)
-class CombatObjectSaveLoadManager;
 
 // src: PC_PDB_2019 (class name)
 
@@ -837,31 +838,7 @@ public:
     static T* Load(LoadBuffer* buffer);
 };
 
-// src: PC_PDB_2019 (class name)
-class AITimer
-{
-public:
-    // src: PC_PDB_2019 0x140e8f110
-    void LoadGame(BGSLoadGameBuffer* buffer);
 
-    float startTime;
-    float endTime;
-};
-
-// src: PC_PDB_2019 (class name)
-class CombatSearchLocation
-{
-public:
-    // src: PC_PDB_2019 0x141024d30
-    void LoadGame(BGSLoadGameBuffer* buffer);
-
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t WorldLoc_pSpace;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-};
 
 
 // Reads pathing data out of a save game buffer.  src: PC_PDB_2019 (class name)
@@ -876,18 +853,7 @@ public:
     BGSLoadGameBuffer* buffer;
 };
 
-// src: PC_PDB_2019 (class name)
-class BSPathingLocation
-{
-public:
-    // src: PC_PDB_2019 0x14248b130
-    void Read(BSPathingStreamRead& stream);
-};
 
-// src: PC_PDB_2019 (class name)
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
 
 typedef CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> CombatObjectLoader;
 
@@ -2468,8 +2434,6 @@ struct BSTSmartPointerIntrusiveRefCount
 {
 };
 
-class BSPathingLOSGridMap;
-class BSPathingLOSMap;
 
 
 // src: PDB 1.10.155 (base, members, SaveGame; the size, 0x30)
@@ -3815,7 +3779,6 @@ public:
         _InterlockedIncrement(reinterpret_cast<long*>(count));
     }
 };
-class BSPathingLOSMap;
 template<class T,class Policy> class BSTSmartPointer {
 public:
     T* pObject;

@@ -1,6 +1,7 @@
 // Functions of game/ai/combat/CombatPath in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "types/CombatPathingRequest.h"
 
 // @f4 0x1411dcdf0
 namespace ns_CombatPathRequestLanding_SetupRequest {
@@ -8,7 +9,6 @@ extern float fFlightLandingSearchRadiusBaseDefault_uValue_str;
 
 class CombatPath;
 
-class CombatPathingRequest;
 class CombatPathRequestLanding
 {
 public:

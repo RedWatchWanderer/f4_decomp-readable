@@ -46,6 +46,10 @@
 #include "BSTArray_inst.h"
 #include "shared/BSTDerivedCreator.h"
 #include "fields/CombatProjectileAimController.h"
+#include "types/TESObjectCELL.h"
+#include "types/CombatState.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/Projectile.h"
 
 // @f4 0x140fef050
 namespace ns_CombatAimController_lambda_3917b636_operator_call {
@@ -368,7 +372,6 @@ public:
       DeleteThis();
   }
 };
-class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceState[0xb8 - 0x30];
@@ -574,11 +577,6 @@ struct AttackerState
     ActorHandle handle;
 };
 
-struct CombatState
-{
-    char pad0[0x28];
-    bool bTargetObstructed;  // src: PDB 1.10.155
-};
 
 struct CombatController
 {
@@ -1124,7 +1122,6 @@ public:
 };
 
 class CombatObjectSaveLoadManager;
-class BGSLoadGameBuffer;
 class CombatController;
 
 // src: symbol map (CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>)
@@ -2917,13 +2914,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0)
-class Actor : public TESObjectREFR
-{
-public:
-    // src: PC_PDB_2019 0x140e00a20
-    bool IsAttacking(BGSEquipIndex aEquipIndex) const;
-};
 
 // src: PC_PDB_2019 (NiPointer<Actor>)
 // Q14: this stand-in has no destructor; the reference it holds is dropped by hand where it is used.
@@ -3414,7 +3404,6 @@ ProjectileData::~ProjectileData() throw()
 // @f4 0x140ff5a60
 namespace ns_CombatProjectileDebugData_LoadGame {
 struct Reader;
-class Projectile { };
 struct CountedReference { virtual ~CountedReference(); virtual void Delete() = 0; long count; };
 static CountedReference* GetReference(Projectile* projectile)
 {
@@ -6562,7 +6551,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatAimCo
 }   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatAimController
 
 // @f4 0x140ff8260
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatDisableAimController {
 // AutoRegisterFactory_scalar_deleting_dtor_CombatDisableAimController: deleting destructor of the auto-registered creator for CombatDisableAimController
 // objects. Unwinds to IBSTCreator<CombatObjectBase>, then returns the object to its pool when
 // bit 0 of a_flags asks for it.
@@ -6599,7 +6587,6 @@ CombatDisableAimControllerCreator* CombatDisableAimControllerCreator::AutoRegist
     }
     return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatDisableAimController
 
 // @f4 0x140ff82b0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMatchTargetAimController {
@@ -8784,7 +8771,6 @@ unsigned int CombatState_QTargetSuspected(UnkObject* self) {
 }   // namespace ns_CombatState_QTargetSuspected
 
 // @f4 0x140ff92f0
-namespace ns_BGSSaveGameBuffer_SaveData_NiPoint2 {
 
 // src: PC_PDB_2019 0x140ff92f0
 class BGSSaveGameBuffer
@@ -8818,7 +8804,6 @@ void BGSSaveGameBuffer::SaveData(const NiPoint2* apData, unsigned int auiSize, u
         BGSSaveGameBuffer_SaveDataEndian(this, apData, auiSize, 4, aiUnusuedMetaDataArg);
     }
 }
-}   // namespace ns_BGSSaveGameBuffer_SaveData_NiPoint2
 
 // @f4 0x140ff9380
 namespace ns_BSTArray_SetSize_CombatProjectileDebugData {

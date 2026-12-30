@@ -5,8 +5,8 @@
 #include <intrin.h>
 #include "shared/ProcessLists.h"
 #include "shared/BGSEquipIndex.h"
+#include "types/BGSKeyword.h"
 class ExtraDataList;
-class BGSKeyword;
 class TESObjectCELL;
 class TESNPC : public TESForm {};
 class TESObject : public TESForm {};

@@ -143,7 +143,6 @@ void AxisAngleModifier::modify_impl()
 #pragma pop_macro("hkSse_floatThree")
 
 // @f4 0x141ece5e0
-namespace ns_hkbComputeRotationFromAxisAngleModifier_ctor_hkFinishLoadedObjectFlag {
 
 struct hkbNode {
   void* __ptr64 __pvtbl;
@@ -174,7 +173,6 @@ __fastcall hkbComputeRotationFromAxisAngleModifier::hkbComputeRotationFromAxisAn
     m_type.m_storage = 69;
   }
 }
-}   // namespace ns_hkbComputeRotationFromAxisAngleModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141ece620
 namespace ns_hkbComputeRotationFromAxisAngleModifier_operator_new {

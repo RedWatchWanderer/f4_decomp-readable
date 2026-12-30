@@ -5,20 +5,9 @@
 #include "NiObject.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "types/NiFloatsExtraData.h"
 
 // @f4 0x141bd1880
-namespace ns_NiFloatsExtraData_IsEqual {
-// Stand-in layouts for the NiMain base chain; only the members this function
-// touches are named, at their recorded offsets. The vtable pointer sits at
-// offset 0 of NiObject.
-class NiFloatsExtraData : public NiExtraData
-{
-public:
-    unsigned int m_uiSize;      // 0x18  number of stored floats
-    float* m_pfValue;           // 0x20  the stored float array
-
-    virtual bool IsEqual(NiObject* pObject);
-};
 
 // Compares count and contents of the float array against another extra-data
 // object. A null array on only one side is a difference; both null compares
@@ -49,4 +38,3 @@ bool NiFloatsExtraData::IsEqual(NiObject* pObject)
     }
     return true;
 }
-}   // namespace ns_NiFloatsExtraData_IsEqual

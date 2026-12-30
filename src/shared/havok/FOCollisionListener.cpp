@@ -18,6 +18,9 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "shared/HandleEntry.h"
+#include "types/ActorCause.h"
+#include "types/bhkNPCollisionObject.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140630aa0
 namespace ns_FOCollisionListener_lambda_3763db3e_ctor {
@@ -403,7 +406,6 @@ class bhkRigidBody : public NiRefObject
 };
 
 // The cause of a hit; its release is out of line.
-class ActorCause;
 void ActorCause_DecRefCount(ActorCause* apThis);
 
 // Releases the hit cause through the out of line routine.
@@ -695,15 +697,12 @@ void Owner::FOCollisionListener_ReportProjectileImpact(Actor* actor, void* a, vo
 }   // namespace ns_FOCollisionListener_ReportProjectileImpact
 
 // @f4 0x140631430
-namespace ns_FOCollisionListener_StoreObjectDamage {
 // src: PC_PDB_2019 0x140631430
 // FOCollisionListener::StoreObjectDamage: a collision fast enough to do damage records it for both sides (each
 // body/reference as the one hit by the other).
 
 extern float fPhysicsDamageSpeedMin_uValue_str;  // minimum projected speed for collision damage (500)
 
-class bhkNPCollisionObject;
-class TESObjectREFR;
 
 class FOCollisionListener
 {
@@ -725,7 +724,6 @@ void FOCollisionListener::StoreObjectDamage(float afProjectedVelocity, bhkNPColl
         StoreObjectDamageHelper(fSpeed, apBodyB, apBodyA, apRefB, apRefA);
     }
 }
-}   // namespace ns_FOCollisionListener_StoreObjectDamage
 
 // @f4 0x140631620
 namespace ns_FOCollisionListener_ObjectDamageImpactData_dtor {

@@ -27,6 +27,19 @@
 #include "BSTEventSink.h"
 #include "BSFixedString.h"
 #include "BSTSingletonSDM.h"
+#include "types/NiPlane.h"
+#include "types/BSCullingProcess.h"
+#include "types/BGSTerrainManager.h"
+#include "types/TESWaterForm.h"
+#include "types/TESWaterReflections.h"
+#include "types/TESWaterNormals.h"
+#include "types/TESObjectCELL.h"
+#include "NiAVObject.h"
+#include "types/NiNode.h"
+#include "NiObject.h"
+#include "NiObjectNET.h"
+#include "types/BSWaterShaderMaterial.h"
+#include "types/BSTempEffect.h"
 
 // @f4 0x1407db7b0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -99,12 +112,6 @@ public:
     T* pointer;
 };
 
-// A plane: its normal and its distance from the origin.  src: PC_PDB_2019 (class name); layout src: modding community (Gamebryo)
-class NiPlane {
-public:
-    NiPoint3 m_kNormal;
-    float m_fConstant;
-};
 // src: PC_PDB_2019 (class name)
 class NiTexture : public NiRefObject {
 };
@@ -155,7 +162,6 @@ class BSCubeMapCamera : public NiRefObject {
 class BSShaderAccumulator : public NiRefObject {
 };
 // src: PC_PDB_2019 (class name)
-class BSCullingProcess;
 
 // The reflection of the world in one water plane.  src: PC_PDB_2019 (class name, field names)
 class TESWaterReflections : public NiRefObject {
@@ -719,7 +725,6 @@ public:
 };
 
 class TESWorldSpace;
-class BGSTerrainManager;
 
 // src: PC_PDB_2019 (TES layout: pSky at 0x98)
 class TES
@@ -821,7 +826,6 @@ int SortCubeMapSides(const void* pA, const void* pB);   // qsort comparator of t
 
 // src: PC_PDB_2019 (TESWaterReflections layout)
 class BSShaderAccumulator;
-class BSCullingProcess;
 class BSWaterShaderMaterial;
 class TESWaterReflections : public NiRefObject
 {
@@ -1238,7 +1242,6 @@ namespace BSTextureDB {
 }
 
 // src: PC_PDB_2019 (class name)
-class TESWaterForm;
 // TESWaterForm::GetNoiseTextureName  // src: PC_PDB_2019
 const char* TESWaterForm_GetNoiseTextureName(TESWaterForm* form, unsigned int index);
 
@@ -1764,16 +1767,9 @@ TESWaterSystem::TESWaterSystem()
 // @f4 0x1407df1d0
 namespace ns_TESWaterSystem_RemoveWater {
 class TESWaterObject;
-class TESWaterReflections;
-class TESWaterNormals;
 class TESWaterDisplacement;
-class TESWaterForm;
-class TESObjectCELL;
 class TESWorldSpace;
-class NiAVObject;
-class NiNode;
 class BSMultiBoundAABB;
-class NiPlane {public:NiPoint3 m_kNormal;float m_fConstant;};
 
 template<class T>class NiPointer
 {
@@ -1808,79 +1804,6 @@ public:
 };
 template<>void BSTArray<NiPointer<TESWaterDisplacement>,BSTArrayHeapAllocator>::RemoveFast(unsigned int,unsigned int);
 
-class NiObject:public NiRefObject {};
-class NiObjectNET:public NiObject {};
-class NiAVObject:public NiObjectNET
-{
-public:
- virtual void ReservedSceneVirtual02();
- virtual void ReservedSceneVirtual03();
- virtual void ReservedSceneVirtual04();
- virtual void ReservedSceneVirtual05();
- virtual void ReservedSceneVirtual06();
- virtual void ReservedSceneVirtual07();
- virtual void ReservedSceneVirtual08();
- virtual void ReservedSceneVirtual09();
- virtual void ReservedSceneVirtual10();
- virtual void ReservedSceneVirtual11();
- virtual void ReservedSceneVirtual12();
- virtual void ReservedSceneVirtual13();
- virtual void ReservedSceneVirtual14();
- virtual void ReservedSceneVirtual15();
- virtual void ReservedSceneVirtual16();
- virtual void ReservedSceneVirtual17();
- virtual void ReservedSceneVirtual18();
- virtual void ReservedSceneVirtual19();
- virtual void ReservedSceneVirtual20();
- virtual void ReservedSceneVirtual21();
- virtual void ReservedSceneVirtual22();
- virtual void ReservedSceneVirtual23();
- virtual void ReservedSceneVirtual24();
- virtual void ReservedSceneVirtual25();
- virtual void ReservedSceneVirtual26();
- virtual void ReservedSceneVirtual27();
- virtual void ReservedSceneVirtual28();
- virtual void ReservedSceneVirtual29();
- virtual void ReservedSceneVirtual30();
- virtual void ReservedSceneVirtual31();
- virtual void ReservedSceneVirtual32();
- virtual void ReservedSceneVirtual33();
- virtual void ReservedSceneVirtual34();
- virtual void ReservedSceneVirtual35();
- virtual void ReservedSceneVirtual36();
- virtual void ReservedSceneVirtual37();
- virtual void ReservedSceneVirtual38();
- virtual void ReservedSceneVirtual39();
- virtual void ReservedSceneVirtual40();
- virtual void ReservedSceneVirtual41();
- virtual void ReservedSceneVirtual42();
- virtual void ReservedSceneVirtual43();
- virtual void ReservedSceneVirtual44();
- virtual void SetAppCulled(bool);
-};
-class NiNode:public NiAVObject
-{
-public:
- virtual void ReservedNodeVirtual46();
- virtual void ReservedNodeVirtual47();
- virtual void ReservedNodeVirtual48();
- virtual void ReservedNodeVirtual49();
- virtual void ReservedNodeVirtual50();
- virtual void ReservedNodeVirtual51();
- virtual void ReservedNodeVirtual52();
- virtual void ReservedNodeVirtual53();
- virtual void ReservedNodeVirtual54();
- virtual void ReservedNodeVirtual55();
- virtual void ReservedNodeVirtual56();
- virtual void ReservedNodeVirtual57();
- virtual void ReservedNodeVirtual58();
- virtual void ReservedNodeVirtual59();
- virtual void ReservedNodeVirtual60();
- virtual void DetachChild(NiAVObject*);
-};
-class TESWaterReflections:public NiRefObject {};
-class TESWaterNormals:public NiRefObject {};
-class BSWaterShaderMaterial;
 class TESWaterDisplacement:public NiRefObject
 {
 public:
@@ -2019,8 +1942,6 @@ namespace ns_BSTArray_AppendTo_BSMultiBoundAABB {
 #define BSTARRAY_SPECIAL_MEMBERS
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-2 (kylechoidev)
 
-class BSTempEffect : public NiRefObject {
-};
 
 
 typedef NiPointer<BSTempEffect> TempEffectPointer;

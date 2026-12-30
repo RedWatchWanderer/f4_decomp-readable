@@ -10,6 +10,9 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "types/BSNavmesh.h"
+#include "types/BSPathingNode.h"
+#include "types/CombatNavmeshSearchNode.h"
 
 // @f4 0x1411e46b0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -20,18 +23,11 @@ namespace ns_CombatPathBuilder_ConstructPath {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class BSNavmesh;
 extern BSNavmeshInfo *BSNavmesh_QNavmeshInfo(const BSNavmesh *);
 // The location constructors return their destination for the following copy and array insertion.
 extern BSPathingLocation *BSPathingLocation_ctor_NiPoint3_BSNavmeshInfo(BSPathingLocation *, const NiPoint3 &, const BSNavmeshInfo *);
 extern BSPathingLocation *BSPathingLocation_ctor_2(BSPathingLocation *, const BSPathingLocation &);
 extern void BSPathingLocation_dtor(BSPathingLocation *);
-class BSPathingNode {
-public:
-    BSPathingLocation Location;
-    void *spActionAtNode;
-    NiPoint3 Tangent;
-};
 struct BSFastNavmeshTriHandle {
     BSNavmesh *mesh;
     unsigned short triangle;
@@ -43,11 +39,6 @@ struct BSFastNavmeshEdgeHandle {
     BSNavmesh *mesh;
     unsigned short triangle;
     char edgeData[14];
-};
-class CombatNavmeshSearchNode {
-public:
-    BSFastNavmeshTriLocation location;
-    size_t flags;
 };
 extern void BSTArrayBase_dtor(BSTArrayBase *);
 typedef BSTArray<CombatNavmeshSearchNode, BSTArrayHeapAllocator> SearchNodes;

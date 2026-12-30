@@ -3,6 +3,9 @@
 #include "BSTArray.h"
 #include <new>
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "types/BGSMusicType.h"
+#include "types/TESRegionSound.h"
+#include "types/TESRegionData.h"
 
 // @f4 0x14028f7d0
 namespace ns_TESRegionDataSound_ctor {
@@ -29,7 +32,6 @@ public:
 };
 
 // The sounds of a region.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class BGSMusicType;
 class TESRegionDataSound : public TESRegionData {
 public:
     TESRegionDataSound();
@@ -180,17 +182,7 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 {
 };
 
-class BGSMusicType;
-class TESRegionSound;
 
-// src: PC_PDB_2019 (TESRegionData, reduced; its destructor is out of line)
-class TESRegionData
-{
-public:
-    virtual ~TESRegionData();
-
-    char unk08[0x10 - 0x08];
-};
 
 // src: PC_PDB_2019 (TESRegionDataSound)
 class TESRegionDataSound : public TESRegionData

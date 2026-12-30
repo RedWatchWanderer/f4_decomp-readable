@@ -10,6 +10,7 @@
 #include "shared/hknpConstraintIdDiscriminant.h"
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpRagdoll.h"
 
 // @f4 0x141a74ba0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -58,8 +59,6 @@ typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpCon
 
 
 
-class hknpRagdoll : public hkReferencedObject {
-};
 // Drives a ragdoll's bodies toward a pose.  src: PC_PDB_2019 0x141a74ba0 (class, field names and types)
 class hknpRagdollController : public hkReferencedObject {
 public:

@@ -19,6 +19,7 @@
 #include "MemoryManager.h"
 #include "shared/BSTDerivedCreator.h"
 #include "Setting.h"
+#include "IMovementState.h"
 
 // @f4 0x14254f480
 namespace ns_MovementTweenerAgentTargetPosAndVel_ctor {
@@ -451,7 +452,6 @@ inline void LoadPoint(BSPathingStreamRead& arStream, NiPoint3& arPoint)
 }
 
 
-class IMovementState;
 class MovementTweenerAgent
 {
 public:

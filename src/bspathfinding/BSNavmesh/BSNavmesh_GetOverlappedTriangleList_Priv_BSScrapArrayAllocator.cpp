@@ -11,6 +11,10 @@
 #include "BSIntrusiveRefCounted.h"
 #include <float.h>
 #include <math.h>
+#include "types/BSNavmeshVertex.h"
+#include "types/BSNavmeshTriangle.h"
+#include "types/BSNavmeshGrid.h"
+#include "types/BSNavmeshObstacleData.h"
 
 typedef __declspec(align(16)) NiPoint3A AlignedPoint;
 
@@ -79,38 +83,8 @@ struct UShortScrapSet : BSTObjectArenaScrapAlloc {
   void Add(const unsigned short &key) { BSTBTreePolicy_SetAtImpl_ushort_BSTScrapSet(this, key, key); }
 };
 
-struct BSNavmeshVertex {
-  NiPoint3 Location;
-};
 
-struct BSNavmeshTriangle {
-  unsigned short Vertices[3];
-  unsigned short Triangles[3];
-  float fHeight;
-  unsigned TriangleFlags;
-  unsigned char ucTraversalFlags;
-};
 
-struct BSNavmeshGrid {
-  unsigned iGridSize;       // 0xd0
-  float fColumnSectionLen;  // 0xd4
-  float fRowSectionLen;     // 0xd8
-  NiPoint3 GridBoundsMin;   // 0xdc
-  NiPoint3 GridBoundsMax;   // 0xe8
-  BSTArray<unsigned short, BSTArrayHeapAllocator> *GridData; // 0xf8
-};
-class BSNavmeshObstacleData : public NiRefObject {
-public:
-  char obstacleState[0x10];
-  NiPoint3A Center; // 0x20
-  char rotationAndOriginalOrientation[0x40];
-  NiMatrix3 Orientation;
-  NiPoint3A OriginalMin, OriginalMax;
-  NiPoint3A BoxMin;  // 0xc0
-  NiPoint3A BoxMax;  // 0xd0
-  NiPoint3A aabbMin;  // 0xe0
-  NiPoint3A aabbMax;  // 0xf0
-};
 
 class BSNavmesh : public BSIntrusiveRefCounted {
 public:

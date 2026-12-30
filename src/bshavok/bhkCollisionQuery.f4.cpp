@@ -4,6 +4,10 @@
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
 #include "havok_base.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hknpClosestPointsQuery.h"
+#include "types/hknpRayCastQuery.h"
+#include "types/hknpShapeCastQuery.h"
 
 // @f4 0x141dbf230
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -27,7 +31,6 @@ struct hkRelArray
 };
 
 // src: reasoned (hknp shape base layout from the stores below)
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -271,10 +274,6 @@ inline void hkDeallocateStackInline(T* elements, int numElements)
     hkStackAllocator().blockFree(elements, numBytes);
 }
 
-// class key unknown (no RTTI)
-struct hknpClosestPointsQuery {
-    uint8_t data[0x38];  // src: reasoned (the size the code uses)
-};
 
 // Havok's heap allocator for containers.  src: modding community (Buffout 4 PDB)
 class hkMemoryAllocator {
@@ -385,10 +384,6 @@ inline void hkDeallocateStackInline(T* elements, int numElements)
     hkStackAllocator().blockFree(elements, numBytes);
 }
 
-// class key unknown (no RTTI)
-struct hknpRayCastQuery {
-    uint8_t data[0x60];  // src: reasoned (the size the code uses)
-};
 
 // Havok's heap allocator for containers.  src: modding community (Buffout 4 PDB)
 class hkMemoryAllocator {
@@ -499,10 +494,6 @@ inline void hkDeallocateStackInline(T* elements, int numElements)
     hkStackAllocator().blockFree(elements, numBytes);
 }
 
-// class key unknown (no RTTI)
-struct hknpShapeCastQuery {
-    uint8_t data[0x80];  // src: reasoned (the size the code uses)
-};
 
 // Havok's heap allocator for containers.  src: modding community (Buffout 4 PDB)
 class hkMemoryAllocator {

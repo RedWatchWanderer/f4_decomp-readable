@@ -24,6 +24,10 @@
 #include "shared/NameString.h"
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
+#include "types/BSGFxFunctionBase.h"
+#include "types/BSGFxShaderFXTarget.h"
+#include "types/BSFixedStringCS.h"
+#include "types/ButtonHintBar.h"
 
 // @f4 0x140a89ff0
 namespace ns_HUDQuickContainer_lambda_3917b636_operator_call {
@@ -105,7 +109,6 @@ public:
 };
 }
 
-class BSGFxFunctionBase;
 
 class BSTSmallArrayHeapAllocatorCore {
 public:
@@ -231,11 +234,6 @@ public:
     uint8_t pad0A[14];
 };
 
-class BSGFxShaderFXTarget {
-public:
-    virtual ~BSGFxShaderFXTarget() throw();
-    uint8_t pad08[0xa8];
-};
 
 class ButtonHintBar : public BSGFxShaderFXTarget {
 public:
@@ -311,12 +309,6 @@ public:
 
 }} // namespace Scaleform::GFx
 
-// ---- BSFixedStringCS (private stand-in)
-class BSFixedStringCS {
-public:
-    unsigned QLength() const;
-    void* m_data;
-};
 
 // ---- engine types used by the calls (private stand-ins; sizes from the PDB field spans)
 class BSGFxObject : public Scaleform::GFx::Value {
@@ -330,17 +322,7 @@ public:
     char m_pad[0x18];   // sizeof(BSGFxObject) == 0x38
 };
 
-class BSGFxShaderFXTarget {
-public:
-    void SetToHUDColor(bool abValue);
-    void SetBackgroundEnabled(bool abValue);
-    char m_pad[0xb0];
-};
 
-class ButtonHintBar {
-public:
-    char m_pad[0xd8];
-};
 
 class ButtonHintData {
 public:
@@ -3763,9 +3745,6 @@ void BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_DestructItems(__int64 o
 
 // @f4 0x140a8df80
 namespace ns_BSTArray_DestructItems_InventoryItemDisplayData {
-class BSFixedStringCS {
-    const char* data;
-};
 extern void BSFixedStringCS_dtor(BSFixedStringCS* itemName);
 
 class InventoryItemDisplayData {

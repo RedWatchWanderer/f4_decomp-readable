@@ -16,6 +16,7 @@
 #include "NiAVObject.h"
 #include "TESForm.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/BGSAction.h"
 
 // @f4 0x140e83a60
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -28,7 +29,6 @@ namespace ns_AIProcess_DoKnockExplosion {
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
 class Actor;
-class BGSAction;
 class HitData;
 class NiCamera;
 class bhkCharacterController;

@@ -7,6 +7,7 @@
 #include "shared/IProcedureTreeExecState.h"
 #include "shared/IProcedureTreeItem.h"
 #include "BSTArray_inst.h"
+#include "types/TESConditionItem.h"
 
 // @f4 0x1406b8720
 namespace ns_BGSProcedureTreeRandomExecState_ctor {
@@ -73,7 +74,6 @@ public:
     BSTArrayBase base;
 };
 
-class TESConditionItem;
 class TESCondition
 {
 public:

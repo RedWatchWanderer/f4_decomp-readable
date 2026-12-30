@@ -25,6 +25,11 @@
 #include "shared/Resource.h"
 #include "havok_base.h"
 #include "shared/FixedLengthMemoryManagementPol.h"
+#include "types/BSAnimationGraphManager.h"
+#include "types/LoadingIdleAnimData.h"
+#include "types/hkbAnimationBindingWithTriggers.h"
+#include "types/IAnimationClipLoaderSingleton.h"
+#include "types/AnimationFileManagerSingleton.h"
 
 // @f4 0x1416a65b0
 namespace ns_AnimationFileManagerSingleton_ctor {
@@ -274,11 +279,6 @@ struct SmartPointer {
     void* p;
 };
 
-class BSAnimationGraphManager;
-struct LoadingIdleAnimData {
-    uint8_t pad0[0x20];
-    BSAnimationGraphManager* pManager;
-};
 
 extern unsigned char LoadedIdleLock[];
 extern unsigned char LoadingQueue[];
@@ -384,7 +384,6 @@ class BSAnimationGraphManager;
 typedef BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> BSAnimationGraphManagerPtr;
 
 // An idle animation that was loaded for one graph.
-class hkbAnimationBindingWithTriggers;
 struct LoadedIdleAnimData
 {
     ~LoadedIdleAnimData();
@@ -527,7 +526,6 @@ bool Target::Fn(const uint64_t* a, const uint64_t* b) {
 namespace ns_AnimationFileManagerSingleton_IsLoading {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-class BSAnimationGraphManager;
 
 // src: PC_PDB_2019 (layout)
 template <class T, template <class> class RefCount>
@@ -556,10 +554,6 @@ extern BSReadWriteLock LoadedIdleLock;                                          
 extern BSTArray<AnimationFileRequest, BSTArrayHeapAllocator> LoadingQueue;               // the requests being loaded
 extern BSTArray<AnimationFileRequest, BSTArrayHeapAllocator> WaitingForEventSendAS;               // the current request of each manager
 
-class IAnimationClipLoaderSingleton {
-public:
-    virtual ~IAnimationClipLoaderSingleton();
-};
 
 // src: PC_PDB_2019 (class key and bases); only what this function needs
 class AnimationFileManagerSingleton : public IAnimationClipLoaderSingleton {
@@ -1025,7 +1019,6 @@ struct ResourceEntry {
     }
 };
 
-class BSAnimationGraphManager;
 struct LoadingIdleAnimData {
     const char* kIdle;
     const char* kGraphProject;
@@ -1166,8 +1159,6 @@ uint64_t AnimationFileManagerSingleton_lambda_24438e4e_operator_call(uint64_t se
 namespace ns_AttachBindingAndTemplate {
 // src: PC_PDB_2019 (class names)
 class hkbNode;
-class hkbAnimationBindingWithTriggers : public hkReferencedObject {
-};
 
 
 // An idle animation loaded for the behaviour graphs: its handle, binding and template node.  Reasoned layout.
@@ -1495,7 +1486,6 @@ int BSTArray_Add_LoadingIdleAnimData(Object* apArg1, void* apArg2, void* apArg3,
 namespace ns_BSTArray_ConditionalRemove_lambda_669773bc {
 // src: PC_PDB_2019 0x1416aa090
 // Field names are inferred from the animation data and the invalid-handle test.
-class hkbAnimationBindingWithTriggers;
 struct LoadedIdleAnimData
 {
     const char* animationFilename;
@@ -2759,11 +2749,6 @@ bool LoadingHandleQueue::IsLoading(const BSFixedString& arAnimationFilename,
 
 // @f4 0x1416aac10
 namespace ns_BSTSingletonSDM_KillSDM_AnimationFileManagerSingleton {
-// AnimationFileManagerSingleton: the singleton object (destroyed through its virtual destructor).
-class AnimationFileManagerSingleton {
-public:
-    virtual ~AnimationFileManagerSingleton();
-};
 
 extern AnimationFileManagerSingleton* BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton_global;  // the singleton, constructed in a static buffer
 
@@ -2785,11 +2770,6 @@ void AnimationFileManagerSingletonSDM::KillSDM()
 
 // @f4 0x1416aac40
 namespace ns_BSTSingletonSDMBase_KillSDM_AnimationFileManagerSingleton {
-// AnimationFileManagerSingleton: the singleton object (destroyed through its virtual destructor).
-class AnimationFileManagerSingleton {
-public:
-    virtual ~AnimationFileManagerSingleton();
-};
 
 extern AnimationFileManagerSingleton* BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton_global;  // the singleton, constructed in a static buffer
 

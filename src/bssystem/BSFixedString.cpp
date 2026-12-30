@@ -1018,7 +1018,6 @@ Object* BSFixedStringCS_ctor_char(Object* object, void* source)
 }   // namespace ns_BSFixedStringCS_ctor_char
 
 // @f4 0x141b42770
-namespace ns_BSFixedStringCS_ctor_2 {
 namespace BSStringPool {
 struct Entry {
     Entry* next;
@@ -1054,7 +1053,6 @@ BSFixedStringCS::BSFixedStringCS(const BSFixedStringCS& other)
         value->Acquire();
     entry = value;
 }
-}   // namespace ns_BSFixedStringCS_ctor_2
 
 // @f4 0x141b427c0
 namespace ns_BSFixedStringCS_ctor_3 {

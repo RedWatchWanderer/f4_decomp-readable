@@ -7,6 +7,7 @@
 #include <math.h>
 #include "BSTArray.h"
 #include "shared/NiColor.h"
+#include "types/ImageSpaceEffectVatsTarget.h"
 
 // @f4 0x142833a40
 namespace ns_ImageSpaceEffectVatsTarget_ctor {
@@ -191,27 +192,16 @@ bool ViewSetup::ImageSpaceEffectVatsTarget_UpdateParams() {
 }   // namespace ns_ImageSpaceEffectVatsTarget_UpdateParams
 
 // @f4 0x142834060
-namespace ns_ImageSpaceEffectVatsTarget_ReturnTextures {
-class ImageSpaceEffectVatsTarget {
-public:
-    virtual void ReturnTextures();
-};
 
 // src: RTTI identifies the owner. The modding community documents this ImageSpaceEffect slot.
 void ImageSpaceEffectVatsTarget::ReturnTextures()
 {
 }
-}   // namespace ns_ImageSpaceEffectVatsTarget_ReturnTextures
 
 // @f4 0x142834070
-namespace ns_ImageSpaceEffectVatsTarget_SetVatsEffectColor {
 extern "C" float powf(float, float);
 
 
-class ImageSpaceEffectVatsTarget {
-public:
-    static void SetVatsEffectColor(const NiColor& arColor);
-};
 
 extern NiColor ImageSpaceEffectVatsTarget_VatsEffectColor_Linearized;
 
@@ -220,7 +210,6 @@ void ImageSpaceEffectVatsTarget::SetVatsEffectColor(const NiColor& arColor) {
     const NiColor linear = { powf(arColor.r, 2.2f), powf(arColor.g, 2.2f), powf(arColor.b, 2.2f) };
     ImageSpaceEffectVatsTarget_VatsEffectColor_Linearized = linear;
 }
-}   // namespace ns_ImageSpaceEffectVatsTarget_SetVatsEffectColor
 
 // @f4 0x1428340f0
 namespace ns_ImageSpaceEffectVatsTarget_SetOverrideColor {

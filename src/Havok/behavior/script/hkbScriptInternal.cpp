@@ -64,7 +64,6 @@ bool hkbLuaBase::isLuaDebuggerConnected(void* vL)
 }   // namespace ns_hkbLuaBase_initDebugger
 
 // @f4 0x141a02b70
-namespace ns_hkbLuaBase_closeLuaDebugger {
 // src: PC_PDB_2019 0x141a02b70
 struct hkbLuaBase
 {
@@ -75,7 +74,6 @@ struct hkbLuaBase
 void hkbLuaBase::closeLuaDebugger(void* vL)
 {
 }
-}   // namespace ns_hkbLuaBase_closeLuaDebugger
 
 // @f4 0x141a02b80
 namespace ns_hkbLuaBase_isLuaDebuggerConnected {

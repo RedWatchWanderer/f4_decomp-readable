@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <utility>
 #include <stdint.h>
+#include "types/hkaSignedQuaternion.h"
 
 // @f4 0x141fbe430
 namespace ns_hkMath_quadAtan_hkaSignedQuaternion {
@@ -388,7 +389,6 @@ void hkaSignedQuaternion::packSignedQuaternion16(const hkQuaternionf* in, unsign
 #pragma push_macro("hkSse_pi")
 #pragma push_macro("hkSse_piOver2")
 #pragma push_macro("hkSse_signMask")
-namespace ns_hkaSignedQuaternion_packSignedQuaternion32 {
 #define hkSse_signMask hkMath_hkSse_signMask
 #define hkSse_pi hkMath_hkSse_pi
 #define hkSse_piOver2 hkMath_hkSse_piOver2
@@ -396,10 +396,6 @@ namespace ns_hkaSignedQuaternion_packSignedQuaternion32 {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
-class hkaSignedQuaternion {
-public:
-    static void packSignedQuaternion32(const hkQuaternionf* in, unsigned char* out8);
-};
 
 // src: PC_PDB_2019 0x141fbeda0
 void hkaSignedQuaternion::packSignedQuaternion32(const hkQuaternionf* in, unsigned char* out8)
@@ -439,7 +435,6 @@ void hkaSignedQuaternion::packSignedQuaternion32(const hkQuaternionf* in, unsign
     (steps * root + hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>()).storeSaturateInt32(&quantizedW);
     *output |= static_cast<hkUint32>(quantizedW) << 18;
 }
-}   // namespace ns_hkaSignedQuaternion_packSignedQuaternion32
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatOne")
 #pragma pop_macro("hkSse_floatThree")
@@ -457,19 +452,12 @@ void hkaSignedQuaternion_packSignedQuaternion128(const float* src, float* dst)
 // @f4 0x141fbf4e0
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hkaSignedQuaternion_unpackSignedQuaternion16 {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
 extern const hkVector4f g_vectorfConstants_9_m128_f32_0;
 extern const hkVector4f g_vectorfConstants_23_m128_f32_0;
 
-// src: PC_PDB_2019 0x141fbf4e0
-class hkaSignedQuaternion
-{
-public:
-    static void unpackSignedQuaternion16(unsigned char const* in, hkQuaternionf* out);
-};
 
 void hkaSignedQuaternion::unpackSignedQuaternion16(unsigned char const* in, hkQuaternionf* out)
 {
@@ -482,7 +470,6 @@ void hkaSignedQuaternion::unpackSignedQuaternion16(unsigned char const* in, hkQu
     out->m_vec = v;
     out->normalize();
 }
-}   // namespace ns_hkaSignedQuaternion_unpackSignedQuaternion16
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 

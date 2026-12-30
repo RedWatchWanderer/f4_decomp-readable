@@ -3,13 +3,13 @@
 #include "havok_base.h"
 #include <limits.h>
 #include "hkcdRay.h"
+#include "types/hkRefCountedProperties.h"
 
 struct hknpBody;
 struct hknpBodyIdPair;
 struct hknpWorld;
 struct hknpCollisionQueryCollector;
 struct hknpShapeKeyMask;
-struct hkRefCountedProperties;
 
 struct hknpShapeType { enum Enum : int; };
 struct hknpCollisionQueryType { enum Enum { SHAPE_CAST = 2 }; };

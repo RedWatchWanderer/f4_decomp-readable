@@ -10,6 +10,7 @@
 #include "shared/IPathBuilderFactoryBase.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/RefCounted.h"
+#include "types/PathingRequestStopMoving.h"
 
 // @f4 0x140799960
 namespace ns_BuildZeroLengthPath {
@@ -184,7 +185,6 @@ PathingFactory* AutoRegisterPathBuilderFactory_ctor_PathingRequestRotate(Pathing
 namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestStopMoving {
 // src: PC_PDB_2019 0x140799c30
 
-class PathingRequestStopMoving {};
 
 class IPathBuilderFactoryBase {
 public:

@@ -7,9 +7,10 @@
 #include "havok_base.h"
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEventProperty.h"
+#include "types/hkbCustomIdSelector.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141f49a00
-namespace ns_hkbCustomTestGeneratorSimpleTypes_ctor_hkFinishLoadedObjectFlag {
 
 
 class hkbCustomTestGeneratorHiddenTypes_ctor_hkFinishLoadedObjectFlag_
@@ -36,7 +37,6 @@ hkbCustomTestGeneratorSimpleTypes::hkbCustomTestGeneratorSimpleTypes(hkFinishLoa
     : hkbCustomTestGeneratorHiddenTypes_ctor_hkFinishLoadedObjectFlag_(flag), m_simpleTypeHkStringPtr(flag)
 {
 }
-}   // namespace ns_hkbCustomTestGeneratorSimpleTypes_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f49b10
 namespace ns_hkbCustomTestGeneratorNestedTypesBase_ctor {
@@ -45,9 +45,6 @@ class hkbGenerator : public hkReferencedObject {
 };
 // A behavior graph node that changes a pose.  src: PC_PDB_2019 (class name)
 class hkbModifier : public hkReferencedObject {
-};
-// A custom id selector of the behavior tools.  src: PC_PDB_2019 (class name)
-class hkbCustomIdSelector : public hkReferencedObject {
 };
 // A test generator with members of many Havok types.  src: PC_PDB_2019 (class name)
 struct hkbCustomTestGeneratorComplexTypes : public hkReferencedObject {
@@ -166,8 +163,6 @@ protected:
     hkbModifier(const hkbModifier& other) : hkbNode(other), m_enable(other.m_enable) {}
 public:
     bool m_enable;          // +50
-};
-class hkbEventPayload : public hkReferencedObject {
 };
 // A test generator with pointer, counted-pointer and array members.  src: PC_PDB_2019 (class name)
 struct hkbCustomTestGeneratorNestedTypesBase : public hkReferencedObject {
@@ -436,7 +431,6 @@ struct hkContainerHeapAllocator {
 
 class hkbGenerator : public hkReferencedObject {};
 class hkbModifier : public hkReferencedObject {};
-class hkbCustomIdSelector : public hkReferencedObject {};
 
 
 template <class T>
@@ -556,7 +550,6 @@ struct hkContainerHeapAllocator {
 
 class hkbGenerator : public hkReferencedObject {};
 class hkbModifier : public hkReferencedObject {};
-class hkbCustomIdSelector : public hkReferencedObject {};
 
 
 template <class T>
@@ -859,14 +852,6 @@ void* hkbCustomTestGeneratorAnnotatedTypes::hkbCustomTestGeneratorAnnotatedTypes
 
 // @f4 0x141f50420
 namespace ns_hkArrayBase_hkbCustomTestGeneratorNestedTypesBase_copyFromArray {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int32_t numBytes) = 0;
-    virtual void blockFree(void* p, int32_t numBytes) = 0;
-    virtual void* bufAlloc(int32_t& reqNumBytesInOut) = 0;
-    virtual void bufFree(void* p, int32_t numBytes) = 0;
-};
 
 struct hkResult {
     int32_t m_enum;

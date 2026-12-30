@@ -1,17 +1,10 @@
 // Functions of Havok/common/base/system/io/istream/hkIStream in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkStreamReader.h"
 
 // @f4 0x1417c9aa0
 namespace ns_hkIstream_operator_shr_hkStringBuf {
-class hkStreamReader : public hkReferencedObject
-{
-public:
-    virtual int read(void* buf, int nbytes) = 0;
-    virtual int readChar();
-    virtual int skip(int nbytes);
-    virtual int peek(void* buf, int nbytes);
-};
 
 class hkIstream : public hkReferencedObject
 {

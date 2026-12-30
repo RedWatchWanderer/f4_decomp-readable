@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "hkbContext.h"
+#include "types/hkbNodeInfo.h"
 
 // @f4 0x141f42ed0
 namespace ns_hkbAnimatedSkeletonGenerator_ctor {
@@ -20,7 +21,6 @@ enum hkbNodeType
 
 // src: Havok (hkReferencedObject / hkbBindable / hkbNode layout)
 class hkbVariableBindingSet;
-class hkbNodeInfo;
 class hkbNode
 {
 public:

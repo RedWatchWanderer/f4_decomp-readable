@@ -16,6 +16,13 @@
 #include "BSFixedString.h"
 #include "BSPathingLocation.h"
 #include "shared/BGSObjectInstanceT.h"
+#include "types/ActiveEffectList.h"
+#include "types/ActorCause.h"
+#include "types/BGSAnimationSequencer.h"
+#include "types/BGSBehaviorRootData.h"
+#include "types/BGSDecalGroup.h"
+#include "types/BGSDialogueBranch.h"
+#include "ActorState.h"
 
 // src: PC_PDB_2019 0x140e9c1e0 (function name, parameters and the local)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -30,18 +37,12 @@
 enum ACTOR_LIFE_STATE;
 enum ACTOR_LOS_LOCATION;
 class AIProcess;
-class ActiveEffectList;
 class Actor;
 struct ActorCPMEvent;
-class ActorCause;
 struct ActorMotionFeedbackData;
 struct ActorMotionFeedbackOutput;
 class ActorValueInfo;
 class AlchemyItem;
-class BGSAnimationSequencer;
-struct BGSBehaviorRootData;
-class BGSDecalGroup;
-class BGSDialogueBranch;
 class BGSEquipSlot;
 class BGSKeyword;
 class BGSLocation;
@@ -249,17 +250,6 @@ public:
     uint8_t unknown011[0x7];
 };
 
-// src: PDB 1.10.155 (class ActorState: the destructor, DoGetMoveModeBits with its parameter, the size, 0x10)
-class ActorState
-{
-public:
-    virtual ~ActorState();
-
-protected:
-    bool DoGetMoveModeBits(unsigned short asBits) const;
-
-    uint8_t unknown008[0x8];
-};
 
 struct LOADED_REF_DATA;
 class BGSInventoryList;

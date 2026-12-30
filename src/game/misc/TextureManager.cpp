@@ -25,6 +25,8 @@
 #include "BSTArray_inst.h"
 #include "BSTSingletonImplicit.h"
 #include "Setting.h"
+#include "types/Main.h"
+#include "types/TextureUpdateStage.h"
 
 // @f4 0x140d69770
 namespace ns_TextureManager_lambda_3917b636_operator_call {
@@ -451,20 +453,7 @@ void Main::UpdateTextures(float afTime)
 }   // namespace ns_Main_UpdateTextures
 
 // @f4 0x140d69c40
-namespace ns_Main_ForceUpdateTextures {
-class Main
-{
-public:
-    static void ForceUpdateTextures();
-    static void UpdateTextures(float aDelta);
-};
 
-class TextureUpdateStage
-{
-public:
-    static void Reset();
-    static void WaitBatch();
-};
 
 namespace BSTextureStreamer
 {
@@ -542,7 +531,6 @@ void Main::ForceUpdateTextures()
     else
         _InterlockedDecrement(&TextureUpdateInProgress_uiLockCount);
 }
-}   // namespace ns_Main_ForceUpdateTextures
 
 // @f4 0x140d69d80
 namespace ns_Main_ForceDegradeAllTextures {

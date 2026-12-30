@@ -15,6 +15,9 @@
 #include "shared/BSTValueRequestEvent.h"
 #include "shared/UsesBSGFXFunctionHandler.h"
 #include "BSTSingletonSDM.h"
+#include "types/HUDModeInitParams.h"
+#include "types/BSGFxFunctionBase.h"
+#include "types/BSGFxShaderFXTarget.h"
 
 // @f4 0x140ad5170
 namespace ns_HUDSubtitleText_ctor {
@@ -58,7 +61,6 @@ public:
   float GetMemberFloat(const char *) const;
   FlashValue GetMember(const char *) const;
 };
-struct HUDModeInitParams;
 extern const HUDModeInitParams &nsHUDModes_QSubtitlesModesA();
 class BSGFxDisplayObject : public BSGFxObject {
 public:
@@ -228,7 +230,6 @@ private:
 }
 }
 
-class BSGFxFunctionBase;
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -846,11 +847,6 @@ public:
         bool EventReceived;
     } EventDataStruct;
     BSSpinLock DataLock;
-};
-class BSGFxShaderFXTarget {
-public:
-    virtual ~BSGFxShaderFXTarget();
-    unsigned char shaderState[168];
 };
 class HUDComponentBase : public BSGFxShaderFXTarget {
 public:

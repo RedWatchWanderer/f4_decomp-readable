@@ -21,6 +21,11 @@
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "types/MenuOpenCloseEvent.h"
+#include "types/TESContainer.h"
+#include "types/BSBinarySerializer.h"
+#include "types/VATS.h"
+#include "types/PipboyThrottleManager.h"
 
 // @f4 0x140c442d0
 namespace ns_PipboyStatusData_lambda_3917b636_operator_call {
@@ -1231,7 +1236,6 @@ struct Event {
 namespace PlayerInDialogueChanged {
 struct Event;
 }
-class MenuOpenCloseEvent;
 namespace BGSInventoryListEvent {
 struct Event;
 }
@@ -1417,7 +1421,6 @@ struct Event {
 };
 
 }
-class MenuOpenCloseEvent;
 namespace BGSInventoryListEvent {
 struct Event;
 }
@@ -1814,7 +1817,6 @@ struct Event;
 namespace PlayerInDialogueChanged {
 struct Event;
 }
-class MenuOpenCloseEvent;
 namespace BGSInventoryListEvent {
 struct Event;
 }
@@ -2147,7 +2149,6 @@ public:
 extern "C" PlayerCharacter* pPlayer_2;
 
 enum BIPED_OBJECT : int;
-class TESContainer;
 class PipboyStatusData;
 struct FindPipboy {
     PipboyStatusData* status;
@@ -2214,7 +2215,6 @@ private:
 };
 
 namespace Json { class Value; }
-class BSBinarySerializer;
 
 class PipboyValue {
 public:
@@ -2405,12 +2405,6 @@ public:
     }
 };
 
-struct VATS
-{
-    uint64_t unk00; uint64_t unk08; uint64_t unk10; uint64_t unk18;
-    uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38;
-    int32_t eMode;
-};
 
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 extern BSFixedString PipboyStatusData_IsInVatsPlaybackKeySC;
@@ -3365,7 +3359,6 @@ template void InstantiateVtable<PipboyStatusData>();
 // @f4 0x140c469c8
 namespace ns_PipboyStatusData_vector_deleting_dtor_5 {
 // src: RTTI and constructor signature for PipboyDataGroup
-class PipboyThrottleManager;
 struct PipboyValueChangedEvent;
 namespace LoadingStatusChanged { struct Event; }
 

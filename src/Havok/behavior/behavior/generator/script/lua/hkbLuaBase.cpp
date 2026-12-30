@@ -3472,7 +3472,6 @@ int hkbLuaBase_hkVector4_set(void* context)
 }   // namespace ns_hkbLuaBase_hkVector4_set
 
 // @f4 0x1419fbff0
-namespace ns_hkbLuaBase_hkVector4_setAll {
 namespace hkbInternal { struct lua_State; }
 
 float hkbLuaBase_hkReal_check(hkbInternal::lua_State* L, int narg);  // checked float arg
@@ -3495,7 +3494,6 @@ int hkbLuaBase::hkVector4_setAll(hkbInternal::lua_State* L)
 	hkVector4_check(L, 1).setAll(value);
 	return 0;
 }
-}   // namespace ns_hkbLuaBase_hkVector4_setAll
 
 // @f4 0x1419fc050
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

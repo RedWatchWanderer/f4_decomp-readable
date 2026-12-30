@@ -7,6 +7,14 @@
 #include "Actor.h"
 #include "AIProcess.h"
 #include <new>
+#include "NiAVObject.h"
+#include "types/TESWaterForm.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "NiPointer.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/BSStringT.h"
+#include "types/TESObject.h"
+#include "types/TESShout.h"
 
 // src: PC_PDB_2019 PACKAGE_OBJECT_TYPE, MagicSystem and MEM_CONTEXT
 enum PACKAGE_OBJECT_TYPE {
@@ -43,32 +51,9 @@ private:
     MEM_CONTEXT iOldMemContext;
 };
 
-class NiAVObject;
-class TESWaterForm;
 class BGSVoiceType;
-class BGSSoundDescriptorForm;
-template <class T> class NiPointer;
-template <class T, int N> class DynamicMemoryManagementPol;
-template <class T, int N, template <class, int> class Policy> class BSStringT;
 enum COMMAND_REFUSAL_TYPE : int;
 
-// src: PC_PDB_2019 TESObject and TESBoundObject; primary slots 74-102
-// in CommonLibF4 TESBoundObjects.h:41-52,84-100.
-class TESObject : public TESForm {
-public:
-    virtual bool IsBoundAnimObject();
-    virtual TESWaterForm* GetWaterType() const;
-    virtual bool IsAutoCalc() const;
-    virtual void SetAutoCalc(bool);
-    virtual void Clone3D(TESObjectREFR*, NiPointer<NiAVObject>&, bool);
-    virtual void UnClone3D(TESObjectREFR*);
-    virtual bool IsMarker();
-    virtual bool IsOcclusionMarker();
-    virtual bool ReplaceModel();
-    virtual unsigned int IncRef();
-    virtual unsigned int DecRef();
-    virtual NiAVObject* LoadGraphics(TESObjectREFR*);
-};
 
 class TESBoundObject : public TESObject {
 public:
@@ -112,7 +97,6 @@ public:
 };
 
 class TESLevSpell;
-class TESShout;
 
 // src: PC_PDB_2019 TESSpellList and TESSpellList::SpellData
 class TESSpellList : public BaseFormComponent {

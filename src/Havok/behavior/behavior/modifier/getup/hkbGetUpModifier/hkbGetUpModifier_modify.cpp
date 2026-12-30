@@ -3,6 +3,7 @@
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkbAnimationBindingSet.h"
 
 template <typename T> class hkLocalBuffer {
 public:
@@ -90,7 +91,6 @@ public:
     hkVector4f m_modelUpMS;   // 40
 };
 
-class hkbAnimationBindingSet;
 class hkbCharacterSetup {
 public:
     char m_pad[0x20];

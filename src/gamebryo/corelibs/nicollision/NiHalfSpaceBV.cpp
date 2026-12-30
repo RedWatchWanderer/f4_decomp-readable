@@ -8,6 +8,7 @@
 #include "shared/NiBoundingVolume.h"
 #include "shared/Point3.h"
 #include "NiPoint3.h"
+#include "types/NiPlane.h"
 
 // @f4 0x141bee4c0
 namespace ns_NiHalfSpaceBV_CreateFromStream {
@@ -104,12 +105,6 @@ namespace ns_NiHalfSpaceBV_Copy {
 
 // Private stand-ins until include/ has the types.
 
-// The plane as the NIF format names its type (src: nif.xml (NifTools), NiPlane).
-struct NiPlane
-{
-    float normal[3];
-    float constant;
-};
 
 // src: RTTI (NiHalfSpaceBV; base NiBoundingVolume); the field as the NIF format names it (src: nif.xml (NifTools),
 // HalfSpaceBV: Plane).

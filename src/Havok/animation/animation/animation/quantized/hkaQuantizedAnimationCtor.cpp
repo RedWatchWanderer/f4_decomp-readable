@@ -477,7 +477,6 @@ void hkaQuantizedAnimationBuilder_align_uint(uint32_t *numInOut,int size)
 }
 
 // @f4 0x141fa9f10
-namespace ns_hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor {
 // Havok 2014.1 hkaQuantizedAnimation.h
 class hkaQuantizedAnimationBuilder
 {
@@ -496,7 +495,6 @@ void hkaQuantizedAnimationBuilder::align( const int size )
 		m_data.pushBack( 0 );
 	}
 }
-}   // namespace ns_hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor
 
 // @f4 0x141fa9fa0
 namespace ns_hkaQuantizedAnimationBuilder_appendData_int {
@@ -1420,13 +1418,6 @@ template struct hkArrayBase<Elem>;
 namespace ns_hkArrayBase_clearAndDeallocate_hkaQuantizedAnimation {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141fab150)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 struct Elem {
     uint64_t f[2];

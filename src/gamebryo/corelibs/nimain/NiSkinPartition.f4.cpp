@@ -4,6 +4,7 @@
 #include <new>
 #include <intrin.h>
 #include "shared/NiBinaryStream.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x141bca550
 namespace ns_NiSkinPartition_LoadBinary {
@@ -49,12 +50,6 @@ public:
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t, size_t);
-    void Deallocate(void*);
-};
 class MemoryManager
 {
 public:

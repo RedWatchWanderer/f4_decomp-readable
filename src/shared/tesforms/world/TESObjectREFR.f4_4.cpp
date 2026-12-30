@@ -10,13 +10,10 @@
 #include <cstdint>
 #include "BSTArray.h"
 #include "hknpCollisionTypes.h"
+#include "types/BGSObjectInstanceExtra.h"
 
 // @f4 0x140402d50
 namespace ns_TESObjectREFR_InitModHavok_bhkWorld {
-class BGSObjectInstanceExtra {
-public:
-    unsigned int GetNumMods(bool includeDisabled) const;
-};
 
 class bhkNPWorld;
 class hknpBSWorld;

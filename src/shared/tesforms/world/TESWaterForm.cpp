@@ -21,6 +21,9 @@
 #include "shared/BGSLocalizedString.h"
 #include "shared/NiColorA.h"
 #include "shared/RefCounted.h"
+#include "types/BGSMaterialType.h"
+#include "types/TESFullName.h"
+#include "types/TESImageSpace.h"
 
 // @f4 0x1404883f0
 namespace ns_TESWaterForm_lambda_3763db3e_ctor {
@@ -1010,7 +1013,6 @@ public:
 
 class SpellItem : public TESForm {};
 class TESImageSpace : public TESForm {};
-class BGSMaterialType : public TESForm {};
 
 PluginFile* TESForm_GetFile(TESForm* form, int index);
 void TESForm_AddCompileIndex(uint32_t* id, PluginFile* file);
@@ -1246,9 +1248,6 @@ namespace ns_TESWaterForm_SetNoiseTextureName {
 
 
 
-class TESFullName : public BaseFormComponent {
-    BGSLocalizedString cFullName;
-};
 
 
 class BSFixedString {
@@ -1900,7 +1899,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_BGSMaterialType_DEFINED
 #define F4_FORM_REFERENCE_BGSMaterialType_DEFINED
-class BGSMaterialType : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);
@@ -1939,7 +1937,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_TESImageSpace_DEFINED
 #define F4_FORM_REFERENCE_TESImageSpace_DEFINED
-class TESImageSpace : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);
@@ -2014,9 +2011,6 @@ ConcreteFormFactory<TESWaterForm, 87>::~ConcreteFormFactory()
 
 // @f4 0x14048b7b0
 namespace ns_TESForm_DefaultFormIDResolver_BGSMaterialType_operator_call {
-// src: RTTI
-class BGSMaterialType : public TESForm {
-};
 
 struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
@@ -2030,9 +2024,6 @@ BGSMaterialType* TESForm_DefaultFormIDResolver_BGSMaterialType_operator_call(Con
 
 // @f4 0x14048b7e0
 namespace ns_TESForm_DefaultFormIDResolver_TESImageSpace_operator_call {
-// src: RTTI
-class TESImageSpace : public TESForm {
-};
 
 struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);

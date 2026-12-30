@@ -1,25 +1,21 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "NiAVObject.h"
+#include "types/BGSBodyPart.h"
+#include "types/BGSBodyPartData.h"
+#include "types/NiNode.h"
+#include "types/TESRace.h"
 typedef uint64_t vfunc_t(...);
 
 class Actor;
-class BGSBodyPart;
-class BGSBodyPartData;
 class BSUtilities;
-class NiNode;
 class TESObjectREFR;
-class TESRace;
 namespace BGSBodyPartDefs {
 enum LIMB_ENUM {};
 }
 class Actor {
 public:
     ::NiNode * GetNodeFromBodyPart(::BGSBodyPartDefs::LIMB_ENUM aeLimb);
-};
-class BGSBodyPartData {
-public:
-    ::BGSBodyPart * GetBodyPart(::BGSBodyPartDefs::LIMB_ENUM) const;
 };
 class BSUtilities {
 public:
@@ -28,10 +24,6 @@ public:
 class TESObjectREFR {
 public:
     virtual ::NiAVObject * Get3D() const;
-};
-class TESRace {
-public:
-    ::BGSBodyPartData * GetBodyPartData() const;
 };
 
 extern uint8_t * TESObjectREFR_pPlayerRefr;

@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "NiPoint3A.h"
+#include "types/BSPathingSolution.h"
 
 // @f4 0x1425499b0
 namespace ns_MovementPlannerAgentNavmeshBounds_CheckVelocity {
@@ -117,12 +118,6 @@ bool PathBoundary::MovementPlannerAgentNavmeshBounds_CheckVelocity(const PathPoi
 // @f4 0x14254a4b0
 namespace ns_CheckPathAgainstPolygonFunctor_ctor {
 
-// A path the pathing code found.  src: f4decomp_symbols.json (BSPathingSolution)
-class BSPathingSolution {
-public:
-    bool ComputeLocationFromParameter(float afParameter, NiPoint3A& arLocation) const;
-    bool FindPointOnPath(float afStartParameter, float afDistance, bool abForward, float& arParameter, NiPoint3A& arPoint, float afTolerance) const;
-};
 
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];

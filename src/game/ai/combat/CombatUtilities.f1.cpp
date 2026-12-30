@@ -9,13 +9,13 @@
 #include "TESObjectREFR.h"
 #include "Actor.h"
 #include <xmmintrin.h>
+#include "types/CombatUtilities.h"
 
 // @f4 0x1410b1800
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatUtilities_CalculateLOS {
 // Line of sight between two references: each side aims from its head when it is an actor and
 // from the centre of its bounding box otherwise, offset from the caller's start points.
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -240,12 +240,6 @@ public:
     virtual void unresolved_vfunc_274();
     virtual NiPoint3 CalculateLOSLocation(ACTOR_LOS_LOCATION aeLocation);
 };
-class CombatUtilities
-{
-public:
-    static bool CalculateLOS(Actor* apAttacker, TESObjectREFR* apTarget, const NiPoint3& arAttackerLocation, const NiPoint3& arTargetLocation, int aiCollisionLayer);
-    static bool CalculateExactLOS(Actor* apAttacker, TESObjectREFR* apTarget, const NiPoint3& arAttackerLocation, const NiPoint3& arTargetLocation, int aiCollisionLayer);
-};
 __forceinline NiPoint3 GetLOSOffset(TESObjectREFR* apRef)
 {
     LOSActor* pRef = static_cast<LOSActor*>(apRef);
@@ -373,7 +367,6 @@ bool CombatUtilities::CalculateLOS(Actor* apAttacker, TESObjectREFR* apTarget, c
     NiPoint3 targetLOSLocation = GetLOSLocation2(apTarget, arTargetLocation);
     return CalculateExactLOS(apAttacker, apTarget, attackerLOSLocation, targetLOSLocation, aiCollisionLayer);
 }
-}   // namespace ns_CombatUtilities_CalculateLOS
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

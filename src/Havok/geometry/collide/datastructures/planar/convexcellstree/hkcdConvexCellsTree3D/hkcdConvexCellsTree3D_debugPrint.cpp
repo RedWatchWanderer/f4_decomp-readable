@@ -4,16 +4,16 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #endif
 #include "hkPlanarPrelude.h"
+#include "types/hkCriticalSection.h"
+#include "types/hkcdPlanarEntity.h"
+#include "types/hkcdPlanarEntityDebugger.h"
 
 namespace hkcdPlanarGeometryPrimitives {
     template<int V0> class Collection;
 }
 template<class T0, class T1, class T2> class hkcdConvexCellsTree;
-class hkCriticalSection;
 class hkcdConvexCellsCollection;
 class hkcdConvexCellsTree3D;
-class hkcdPlanarEntity;
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometry;
 class hkcdPlanarGeometryPlanesCollection;
 class hkcdPlanarGeometryPolygonCollection;
@@ -86,11 +86,6 @@ public:
         return count - 1;
     }
 };
-class hkcdPlanarEntity : public hkReferencedObject
-{
-public:
-    hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;
-};
 template<> class hkcdConvexCellsTree<hkcdConvexCellsCollection::Cell,hkHandle<unsigned int,0,hkcdConvexCellsCollection::CellIdDiscriminant>,hkcdConvexCellsCollection> : public hkcdPlanarEntity
 {
 public:
@@ -131,10 +126,6 @@ public:
     void debugPrint() const;
     hkHandle<unsigned int,0,hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> m_boundingPolys[6];
     bool m_buildCellConnectivity;
-};
-class hkcdPlanarEntityDebugger : public hkReferencedObject
-{
-public:
 };
 class hkcdPlanarGeometry : public hkcdPlanarEntity
 {

@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include <stdint.h>
 #include "shared/BSFixedString_dtor_.h"
+#include "types/BSIOStreamTraits.h"
 
 // @f4 0x141cc5880
 namespace ns_BSIOStreamTraits_ctor_char {
@@ -447,7 +448,6 @@ public:
     const char* pData;
 };
 
-struct BSIOStreamTraits;
 
 namespace BSTIOStream {
 

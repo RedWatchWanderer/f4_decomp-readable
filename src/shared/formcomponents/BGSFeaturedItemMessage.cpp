@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include <typeinfo>
+#include "types/BGSMessage.h"
 
 // @f4 0x140049b10
 namespace ns_BGSFeaturedItemMessage_ctor {
@@ -124,7 +125,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_BGSMessage_DEFINED
 #define F4_FORM_REFERENCE_BGSMessage_DEFINED
-class BGSMessage : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);

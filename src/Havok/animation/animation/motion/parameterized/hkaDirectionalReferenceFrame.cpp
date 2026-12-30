@@ -92,7 +92,6 @@ void hkaDirectionalReferenceFrame::getParameters(
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hkaDirectionalReferenceFrame_getDistanceCovered {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
@@ -125,7 +124,6 @@ hkReal hkaDirectionalReferenceFrame::getDistanceCovered() const
     hkSimdFloat32 l = m_movementDir.length3();
     return _mm_cvtss_f32(_mm_add_ps(l.m_real, g_vectorfConstants[HK_QUADREAL_1]));
 }
-}   // namespace ns_hkaDirectionalReferenceFrame_getDistanceCovered
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")

@@ -14,6 +14,8 @@
 #include "shared/NavMeshInfo.h"
 #include "shared/TESChildCell.h"
 #include "shared/BSEventFlag.h"
+#include "types/BSNavmeshCoverEdge.h"
+#include "types/BSNavmeshClosedDoorInfo.h"
 
 // src: PC_PDB_2019 0x1400030d0 (the game's global new over the memory manager, and its parameter)
 inline void* operator new(unsigned __int64 aSize)
@@ -145,10 +147,8 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 };
 
 class BSNavmeshInfo;
-class BSNavmeshCoverEdge;
 class BSNavmeshObstacleData;
 class BSNavmeshObstacleUndoData;
-struct BSNavmeshClosedDoorInfo;
 struct BSNavmeshTriangleDoorPortal;
 struct BSNavmeshWaypoint;
 class TESObjectCELL;

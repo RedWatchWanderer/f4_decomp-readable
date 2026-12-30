@@ -14,13 +14,15 @@
 #include <intrin.h>
 #include "shared/DetectionLevels.h"
 #include "shared/HandleManager.h"
+#include "types/TESObjectCELL.h"
+#include "shared/TESPackageData.h"
+#include "types/BGSIdleCollection.h"
 
 // @f4 0x140f53c40
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_FleePackage_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class TESObjectCELL : public TESForm {};
 class PackageLocation {
 public:
     PackageLocation();
@@ -47,8 +49,6 @@ public:
     void operator delete(void* mem) { MemoryManager::Instance().Deallocate(mem, false); }
 };
 enum PTYPE { kFlee = 22 };
-class TESPackageData;
-class BGSIdleCollection;
 class TESPackage : public TESForm {
 public:
 protected:

@@ -1,13 +1,8 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/hclOperator.h"
+#include "types/hclVectorBuffer.h"
 
-struct hclVectorBuffer {
-  void *m_bufferStart;
-  unsigned m_numElements;
-  unsigned char m_stride;
-  unsigned m_flags;
-};
 class hclBlendSomeVerticesOperator : public hclOperator {
   struct BlendEntry {
     hkUint16 m_vertexIndex;

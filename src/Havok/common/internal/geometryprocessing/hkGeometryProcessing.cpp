@@ -24,6 +24,7 @@
 #include "shared/HeapAlloc.h"
 #include "shared/hkArr.h"
 #include "shared/Edge.h"
+#include "types/hkGeometryProcessing.h"
 
 // @f4 0x141803180
 namespace ns_hkMath_quadAtan_hkGeometryProcessing {
@@ -478,11 +479,6 @@ int SurfaceSampler::getSample(Prng& prng, hkVector4f& baryCenter) const {
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141803f40
-namespace ns_hkGeometryProcessing_squaredDistanceFromPointToLine_hkSimdFloat32 {
-struct hkGeometryProcessing
-{
-	static hkSimdFloat32 squaredDistanceFromPointToLine(hkVector4f const& p, hkVector4f const& p0, hkVector4f const& p1, hkSimdFloat32& toi);
-};
 
 // src: PC_PDB_2019 0x141803f40
 hkSimdFloat32 hkGeometryProcessing::squaredDistanceFromPointToLine(hkVector4f const& p, hkVector4f const& p0, hkVector4f const& p1, hkSimdFloat32& toi)
@@ -500,22 +496,13 @@ hkSimdFloat32 hkGeometryProcessing::squaredDistanceFromPointToLine(hkVector4f co
 	closest.setAddMul(diff, dir, toi);
 	return closest.lengthSquared<3>();
 }
-}   // namespace ns_hkGeometryProcessing_squaredDistanceFromPointToLine_hkSimdFloat32
 
 // @f4 0x141804000
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_hkGeometryProcessing_squaredDistanceFromPointToLine_float {
 #define g_vectorfConstants g_vectorfConstants_2
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 
-class hkGeometryProcessing
-{
-public:
-    static hkSimdFloat32 squaredDistanceFromPointToLine(const hkVector4f& point,
-                                                       const hkVector4f& start, const hkVector4f& end,
-                                                       hkVector4f& displacementOut, float* fractionOut);
-};
 
 // src: PC_PDB_2019 0x141804000
 hkSimdFloat32 hkGeometryProcessing::squaredDistanceFromPointToLine(const hkVector4f& point,
@@ -539,23 +526,15 @@ hkSimdFloat32 hkGeometryProcessing::squaredDistanceFromPointToLine(const hkVecto
         fraction.store<1>(fractionOut);
     return closestOffset.lengthSquared<3>();
 }
-}   // namespace ns_hkGeometryProcessing_squaredDistanceFromPointToLine_float
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")
 
 // @f4 0x141804100
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
-namespace ns_hkGeometryProcessing_squaredDistanceFromPointToTriangle {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define g_vectorfConstants g_vectorfConstants_2
 
-class hkGeometryProcessing {
-public:
-    static hkSimdFloat32 squaredDistanceFromPointToTriangle(const hkVector4f &p,
-        const hkVector4f &p0, const hkVector4f &p1, const hkVector4f &p2,
-        hkVector4f &normalOut, hkVector4f *baryOut);
-};
 
 // src: PC_PDB_2019 0x141804100
 hkSimdFloat32 hkGeometryProcessing::squaredDistanceFromPointToTriangle(
@@ -636,7 +615,6 @@ hkSimdFloat32 hkGeometryProcessing::squaredDistanceFromPointToTriangle(
     normalOut = direction;
     return closest;
 }
-}   // namespace ns_hkGeometryProcessing_squaredDistanceFromPointToTriangle
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")
 
@@ -691,13 +669,6 @@ hkSimdFloat32 hkGeometryProcessing_nearestDistanceBetweenLines(hkVector4f const 
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141804840
-namespace ns_hkGeometryProcessing_checkPointInsideTriangle {
-// src: PC_PDB_2019 0x141804840
-class hkGeometryProcessing
-{
-public:
-	static bool checkPointInsideTriangle(const hkVector4f& p, const hkVector4f& a, const hkVector4f& b, const hkVector4f& c, const hkSimdFloat32& epsilon);
-};
 
 // True when p lies on the inner side of all three edges of triangle abc (within epsilon).
 bool hkGeometryProcessing::checkPointInsideTriangle(const hkVector4f& p, const hkVector4f& a, const hkVector4f& b, const hkVector4f& c, const hkSimdFloat32& epsilon)
@@ -725,7 +696,6 @@ bool hkGeometryProcessing::checkPointInsideTriangle(const hkVector4f& p, const h
 		return n.dot<3>(normal) >= epsilon;
 	}
 }
-}   // namespace ns_hkGeometryProcessing_checkPointInsideTriangle
 
 // @f4 0x141804960
 namespace ns_hkGeometryProcessing_buildTransposedArray {
@@ -817,12 +787,6 @@ bool hkGeometryProcessing_generateRandomDistribution(const hkGeometry& geometry,
 }   // namespace ns_hkGeometryProcessing_generateRandomDistribution
 
 // @f4 0x141805a80
-namespace ns_hkGeometryProcessing_normalizeAspectRatio {
-class hkGeometryProcessing
-{
-public:
-    static void normalizeAspectRatio(hkAabb& aabb);
-};
 
 extern const __m128 g_vectorfConstants_18_m128_f32_0;
 
@@ -845,7 +809,6 @@ void hkGeometryProcessing::normalizeAspectRatio(hkAabb& aabb)
     aabb.m_min.setSub(center, cubeExtent);
     aabb.m_max.setAdd(center, cubeExtent);
 }
-}   // namespace ns_hkGeometryProcessing_normalizeAspectRatio
 
 // @f4 0x141805ae0
 namespace ns_hkGeometryProcessing_sampleAabb {
@@ -893,7 +856,6 @@ hkVector4f hkGeometryProcessing_sampleAabb(const hkAabb& aabb, const hkVector4f&
 #pragma push_macro("hkSse_sinCoeff0")
 #pragma push_macro("hkSse_sinCoeff1")
 #pragma push_macro("hkSse_sinCoeff2")
-namespace ns_hkGeometryProcessing_octahedronToNormal {
 // Bind the shared inline math to this unit's constant tables.
 #define g_vectorfConstants g_vectorfConstants_2
 #define hkSse_sinCoeff0 hkMath_hkSse_sinCoeff0
@@ -913,10 +875,6 @@ namespace ns_hkGeometryProcessing_octahedronToNormal {
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 #define hkSse_intOne hkMath_hkSse_intOne
 
-class hkGeometryProcessing {
-public:
-    static void octahedronToNormal(const hkVector4f& octahedron, hkVector4f& normal);
-};
 
 // src: PC_PDB_2019 0x141805b00
 void hkGeometryProcessing::octahedronToNormal(const hkVector4f& octahedron, hkVector4f& normal)
@@ -977,7 +935,6 @@ void hkGeometryProcessing::octahedronToNormal(const hkVector4f& octahedron, hkVe
     hkVector4Util::sinCos(sector, sine, cosine);
     normal.set(cosine * horizontal, sine * horizontal, (one - radiusSquared) * elevationSign, zero);
 }
-}   // namespace ns_hkGeometryProcessing_octahedronToNormal
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_DP1")
 #pragma pop_macro("hkSse_DP2")
@@ -997,12 +954,6 @@ void hkGeometryProcessing::octahedronToNormal(const hkVector4f& octahedron, hkVe
 #pragma pop_macro("hkSse_sinCoeff2")
 
 // @f4 0x141805f50
-namespace ns_hkGeometryProcessing_normalToOctahedron {
-// src: Havok 2014.1.0 SDK, Common/Internal/GeometryProcessing/hkGeometryProcessing.h (normalToOctahedron declaration)
-struct hkGeometryProcessing
-{
-    static void normalToOctahedron(const hkVector4f& normal, hkVector4f& uv);
-};
 
 // src: PC_PDB_2019 0x141805f50
 void hkGeometryProcessing::normalToOctahedron(const hkVector4f& normal, hkVector4f& uv)
@@ -1048,7 +999,6 @@ void hkGeometryProcessing::normalToOctahedron(const hkVector4f& normal, hkVector
     uv.set(u + one, v + one, zero, zero);
     uv.mul(hkSimdReal::getConstant<HK_QUADREAL_INV_2>());
 }
-}   // namespace ns_hkGeometryProcessing_normalToOctahedron
 
 // @f4 0x1418062f0
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
@@ -1805,39 +1755,9 @@ void hkArrayUtil_destruct_hkgpIndexedMesh(ItemList* lists, uint32_t count)
 
 // @f4 0x14180a1a0
 namespace ns_hkArrayUtil_destruct_hkGeometryProcessingInternals {
-// src: PC_PDB_2019 0x14180a1a0
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
-};
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	~hkArray()
-	{
-		m_size = 0;
-		if (m_capacityAndFlags >= 0)
-		{
-			hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-			alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-		}
-		m_data = 0;
-		m_capacityAndFlags = 0x80000000;
-	}
-};
 
 namespace hkTrait
 {
@@ -3440,13 +3360,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_dtor_ClusterQueueNode {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x14180c8e0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -3628,13 +3541,6 @@ void hkPointerMap_dtor_uint64_hkgpIndexedMeshDefinitions(void* apArg1)
 namespace ns_hkSortedTree_dtor_hkGeometryProcessingInternals {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x14180ccd0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -5571,13 +5477,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_clearAndDeallocate_ClusterQueueNode {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x14180e5b0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -5585,22 +5484,6 @@ struct Elem {
     uint32_t f[5];
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_ClusterQueueNode
@@ -8443,10 +8326,6 @@ namespace hkgpMeshBase
 	};
 }
 
-struct hkGeometryProcessing
-{
-	static hkSimdFloat32 __cdecl squaredDistanceFromPointToTriangle(const hkVector4f& point, const hkVector4f& a, const hkVector4f& b, const hkVector4f& c, hkVector4f& normalOut, hkVector4f* coordsOut);
-};
 
 namespace hkGeometryProcessingInternals
 {

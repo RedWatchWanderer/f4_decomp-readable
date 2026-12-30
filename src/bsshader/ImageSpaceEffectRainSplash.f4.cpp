@@ -3,6 +3,8 @@
 #include "Setting.h"
 #include "BSTArray.h"
 #include <xmmintrin.h>
+#include "types/ImageSpaceTexture.h"
+#include "types/ImageSpaceEffectParam.h"
 
 // @f4 0x14287c730
 namespace ns_ImageSpaceEffectRainSplash_ctor {
@@ -52,7 +54,6 @@ public:
     }
 };
 
-class ImageSpaceTexture;
 
 class ImageSpaceEffect
 {
@@ -179,12 +180,6 @@ public:
     ~BSTArray();
 };
 
-// src: RTTI
-class ImageSpaceEffectParam
-{
-public:
-    virtual ~ImageSpaceEffectParam();
-};
 
 class ImageSpaceTexture;
 

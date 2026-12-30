@@ -3,9 +3,9 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141f71f80
-namespace ns_BSRagdollContactListenerModifier_isValid {
 class hkbCharacter;
 class hkbVariableBindingSet;
 struct hkbBoneIndexArray {
@@ -89,7 +89,6 @@ bool BSRagdollContactListenerModifier::isValid(
   }
   return valid;
 }
-}   // namespace ns_BSRagdollContactListenerModifier_isValid
 
 // @f4 0x141f723a0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -130,8 +129,6 @@ protected:
     hkbModifier(const hkbModifier& other) : hkbNode(other), m_enable(other.m_enable) {}
 public:
     bool m_enable;          // +50
-};
-class hkbEventPayload : public hkReferencedObject {
 };
 // An event with its payload.  src: modding community (Buffout 4 PDB)
 class hkbEventBase {

@@ -1,5 +1,6 @@
 #include "shared/hknpQueryFilterData.h"
 #include "shared/BSPathingActorAttributes.h"
+#include "types/BGSObjectInstanceExtra.h"
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
@@ -304,7 +305,6 @@ public:
 
 class BGSPrimitive;
 class INSTANCE_FILTER;
-class BGSObjectInstanceExtra;
 struct NEW_REFR_DATA {
   virtual void HandlePre3D(TESObjectREFR *) {}
   NiPoint3 location, direction;

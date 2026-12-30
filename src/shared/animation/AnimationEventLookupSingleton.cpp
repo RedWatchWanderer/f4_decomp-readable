@@ -25,6 +25,8 @@
 #include "BSTArray_inst.h"
 #include "shared/Extra.h"
 #include "fields/ImportantEventData.h"
+#include "types/ImportantEventData.h"
+#include "types/IAnimationEventDataForEachFunctor.h"
 
 // @f4 0x14002acc0
 namespace ns_ImportantEventData_ctor_AnimationEventLookupSingleton {
@@ -494,7 +496,6 @@ public:
     const char* data;
 };
 
-struct ImportantEventData {};
 
 extern "C" void BSTArrayBase_dtor(BSTArrayBase* base);
 extern "C" void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* alloc);
@@ -713,13 +714,7 @@ namespace BSContainer
     enum ForEachResult { kContinue = 0, kStop = 1 };
 }
 
-struct ImportantEventData;
 
-class IAnimationEventDataForEachFunctor
-{
-public:
-    virtual ~IAnimationEventDataForEachFunctor();
-};
 
 template <class T, class A>
 class BSTArray : public A, public BSTArrayBase

@@ -8,6 +8,7 @@
 #include "BSPathingLocation.h"
 #include <emmintrin.h>
 #include <float.h>
+#include "types/BSVirtualPathingNode.h"
 
 // @f4 0x1424a1af0
 namespace ns_BSPathingSpline_FindPointOnSpline_SqrLengthFromPointFunctor {
@@ -206,7 +207,6 @@ public:
   uint64_t uiUnknown30;  // meaning unknown
   NiPoint3 kUnknown38;   // meaning unknown
 };
-class BSVirtualPathingNode;
 template <class T, int N> class BSTSmallArray;
 template <>
 class BSTSmallArray<BSVirtualPathingNode, 2>

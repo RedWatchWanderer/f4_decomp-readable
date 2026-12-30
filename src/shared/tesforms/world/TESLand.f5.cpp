@@ -20,6 +20,12 @@
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
 #include "shared/NiColorA.h"
+#include "types/CHAR_NORM.h"
+#include "types/OBJ_LAND.h"
+#include "types/BSGeometry.h"
+#include "types/BSShaderData.h"
+#include "types/BSShaderMaterial.h"
+#include "NiBound.h"
 
 // @f4 0x1403a09e0
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
@@ -119,9 +125,6 @@ extern void* ourMalloc(unsigned __int64 aSize);
 extern void ourFree(void* apPtr);
 extern TESLandTexture* pDefText; // the default land texture
 
-struct CHAR_NORM {
-    signed char x, y, z;
-};
 struct HEIGHT_DATA {
     float fOffset;
     signed char cData[33 * 33];
@@ -141,9 +144,6 @@ struct VERTEX_TEXTURE {
     unsigned short sPosition;
     unsigned short pad;
     float fOpacity;
-};
-struct OBJ_LAND {
-    unsigned int iFlags;
 };
 
 class TESObjectLAND : public TESForm, public TESChildCell {
@@ -387,9 +387,6 @@ namespace ns_TESObjectLAND_CreateGeometry {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
-class BSGeometry;
-class BSShaderData;
-class BSShaderMaterial;
 class BSTextureSet;
 class NiNode;
 extern __declspec(thread) unsigned etMemContextS;
@@ -442,12 +439,6 @@ public:
     static void SetLoadLevel(unsigned auiLevel);
 };
 extern NiPointer<NiTexture> BSGraphics_gState_pDefaultHeightMap_m_pObject;     // the texture a landscape material starts with
-class NiBound
-{
-public:
-    void ComputeFromData(int aiCount, const NiPoint3* apPoints);
-    float unknown000[4];
-};
 
 // ---- graphics
 namespace BSGraphics

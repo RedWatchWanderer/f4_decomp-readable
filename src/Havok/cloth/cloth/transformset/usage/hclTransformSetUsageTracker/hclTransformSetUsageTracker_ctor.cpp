@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "shared/hclOperator.h"
+#include "types/hclAction.h"
 
 // src: reasoned from the bit field member layout and resize routine.
 template <typename Words>
@@ -56,7 +57,6 @@ struct hclTransformSetUsage
 class hclSimClothData;
 class hclBufferDefinition;
 class hclClothState;
-class hclAction;
 
 // src: RTTI. Members describe the transform set definition.
 class hclTransformSetDefinition : public hkReferencedObject

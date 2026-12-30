@@ -10,6 +10,7 @@
 #include <stdexcept>
 #include "BSSimpleList.h"
 #include <emmintrin.h>
+#include "types/NiAllocator.h"
 
 // @f4 0x141b38b90
 namespace ns_std_Tree_clear_wchar_t {
@@ -2447,13 +2448,6 @@ void* _NiRealloc(void* a_memory, size_t a_size)
 
 // @f4 0x141b3d830
 namespace ns_NiAlignedRealloc {
-struct NiAllocator
-{
-    virtual ~NiAllocator() {}
-    virtual void* Allocate(uint64_t& stSizeInBytes, uint64_t& stAlignment, int32_t eEventType, bool bProvideAccurateSizeOnDeallocate, const char* pcFile, int32_t iLine, const char* pcFunction) = 0;
-    virtual void Deallocate(void* pvMemory, int32_t eEventType, uint64_t stSizeInBytes) = 0;
-    virtual void* Reallocate(void* pvMemory, uint64_t& stSizeInBytes, uint64_t& stAlignment, int32_t eEventType, bool bProvideAccurateSizeOnDeallocate, uint64_t stSizeCurrent, const char* pcFile, int32_t iLine, const int8_t* pcFunction) = 0;
-};
 
 extern NiAllocator** __restrict NiMemManager_ms_pkMemManager;
 

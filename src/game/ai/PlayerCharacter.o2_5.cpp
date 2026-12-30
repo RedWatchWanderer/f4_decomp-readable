@@ -52,6 +52,35 @@
 #include "shared/BGSObjectInstance.h"
 #include "shared/HandleRefObject.h"
 #include "fields/GridCellArray.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSTransformDeltaEvent.h"
+#include "types/BShkbAnimationGraph.h"
+#include "types/ActorMediator.h"
+#include "types/BGSBehaviorRootData.h"
+#include "types/HUDModeType.h"
+#include "types/PlayerControls.h"
+#include "types/VATS.h"
+#include "types/NiNode.h"
+#include "NiAVObject.h"
+#include "types/hknpCharacterContext.h"
+#include "types/PerkPointIncreaseEvent.h"
+#include "types/BGSEncounterZone.h"
+#include "types/Calendar.h"
+#include "types/TESObjectCELL.h"
+#include "types/UI.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSEquipSlot.h"
+#include "types/TESQuestTarget.h"
+#include "types/BGSQuestObjective.h"
+#include "types/BGSInstancedQuestObjective.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/ContainerItemExtra.h"
+#include "types/MuzzleFlash.h"
+#include "types/SayOnceTimeStampStruct.h"
 
 // @f4 0x140ebf760
 namespace ns_PlayerCharacter_ConstructAnimationGraph {
@@ -109,9 +138,6 @@ bool PlayerCharacter_ConstructAnimationGraph(void* base, PlayerCreatedPointer* r
 
 // @f4 0x140ebfe70
 namespace ns_PlayerCharacter_PostCreateAnimationGraphManager {
-struct BSAnimationGraphEvent;
-struct BSMovementDataChangedEvent;
-class BSTransformDeltaEvent;
 template <class Event> class BSTEventSource;
 enum BSEventNotifyControl : int;
 
@@ -147,7 +173,6 @@ struct VisithkbGraphFunctor {
 };
 }
 
-class BShkbAnimationGraph;
 
 class BSAnimationGraphManager : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted {
 public:
@@ -178,7 +203,6 @@ template <class Event>
 bool GetEventSourcePointerFromGraph(const ManagerPtr& manager, unsigned int graphIndex, BSTEventSource<Event>*& source);
 }
 
-class ActorMediator : public BSTEventSink<BSAnimationGraphEvent> {};
 extern ActorMediator* BSTSingletonSDMBase_pinstanceS_ActorMediator;
 
 class TESFileArray;
@@ -894,14 +918,6 @@ namespace ns_PlayerCharacter_GetBehaviorRootData {
 // Collects the actor's behavior roots, then (for active roots only) drops
 // those that do not belong to the current first or third person view.
 
-// One behavior graph root, 0x20 bytes.
-struct BGSBehaviorRootData
-{
-    void* pGraph;               // 00
-    void* pRoot;                // 08
-    void* pGraphManager;        // 10
-    bool bFirstPerson;          // 18
-};
 
 // Scrap array of behavior roots: allocator block followed by the element count.
 class BehaviorRootArray
@@ -1343,7 +1359,6 @@ public:
   }
 };
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
-class HUDModeType;
 namespace InterfaceStrings {
 BSFixedString const &QVATSMenu() throw();
 }
@@ -1353,7 +1368,6 @@ public:
   bool GetMenuOpen(BSFixedString const &) throw();
 };
 class PlayerCamera;
-class PlayerControls;
 class TESObjectREFR {
 public:
   virtual ~TESObjectREFR() throw();
@@ -1391,11 +1405,6 @@ public:
   void EnterIronSights() throw();
   void ExitIronSights() throw();
   void StopIronSightsImageSpace() throw();
-};
-class VATS {
-public:
-  char state[0x40];
-  unsigned eMode;
 };
 extern VATS *BSTSingletonSDMBase_pinstanceS_VATS;
 extern UI *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -1534,8 +1543,6 @@ void PlayerCharacter_SetReloadingImpl(void* base, bool flag)
 
 // @f4 0x140ec1450
 namespace ns_PlayerCharacter_ShowHidePipboyFX {
-class NiNode;
-class NiAVObject;
 template <class T> class NiPointer {
 public:
   T *object;
@@ -1553,12 +1560,6 @@ public:
   T *get() const { return object; }
 };
 
-class NiAVObject : public NiRefObject {
-public:
-  virtual const class NiRTTI *GetRTTI() const;
-  virtual NiNode *IsNode();
-  virtual const NiNode *IsNode() const;
-};
 
 class BipedAnim;
 struct BIPOBJECT {
@@ -1661,10 +1662,6 @@ namespace hknpCharacterState {
     enum hknpCharacterStateType { kInvalid = 0 };
 }
 
-class hknpCharacterContext {
-public:
-    hknpCharacterState::hknpCharacterStateType getState() const;
-};
 
 // The character controller; its context sits at +0x2a0.  src: reasoned name
 class bhkCharacterController {
@@ -2209,9 +2206,6 @@ public:
     BSTOptional<XPChangeData> XPChange;
 };
 
-struct PerkPointIncreaseEvent {
-    unsigned char ucPerkCount;
-};
 
 template <class T>
 class BSTEventSource {
@@ -4672,25 +4666,9 @@ void ClearAllWaterEffects()
 
 // @f4 0x140ec4e50
 namespace ns_SetZoneAttachDetachTimes {
-class BGSEncounterZone;
-class Calendar;
-class TESObjectCELL;
 class TESObjectREFR;
 class TESWorldSpace;
 void SetZoneAttachDetachTimes(uint8_t *a1);
-class BGSEncounterZone {
-public:
-    void SetDetachTime(unsigned int);
-    void SetAttachTime(unsigned int);
-};
-class Calendar {
-public:
-    unsigned int GetHoursPassed() const;
-};
-class TESObjectCELL {
-public:
-    BGSEncounterZone * GetEncounterZone();
-};
 class TESObjectREFR {
 public:
     TESWorldSpace * GetWorldSpace() const;
@@ -5213,7 +5191,6 @@ public:
     unsigned int uiValue; // +0x144
 };
 
-class NiNode;
 template <class T> class NiPointer
 {
 public:
@@ -5955,12 +5932,6 @@ namespace InterfaceStrings
     const BSFixedString& QVATSMenu();
 }
 
-class UI // src: RTTI
-{
-public:
-    // src: PC_PDB_2019 0x142042160
-    bool GetMenuOpen(const BSFixedString& menuName);
-};
 
 namespace Workshop
 {
@@ -7402,7 +7373,6 @@ namespace ns_BSTArray_Add_BSTEventSource_BSMovementDataChangedEvent {
 // BSTArray<BSTEventSource<BSMovementDataChangedEvent>*, BSScrapArrayAllocator>::Add<BShkbAnimationGraph*>(
 //     BShkbAnimationGraph* aP0) (Game/AI/PlayerCharacter.cpp): appends the graph's movement-data event source.
 
-class BSMovementDataChangedEvent;
 
 // src: PC_PDB_2019 (BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator>, layout only)
 class EventSinkArray : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -7412,17 +7382,7 @@ class EventSinkArray : public BSTArrayHeapAllocator, public BSTArrayBase
 
 class BSActiveGraphIfInactiveEvent;
 
-class BSAnimationGraphEvent;
 
-// src: PC_PDB_2019 (BShkbAnimationGraph), its bases up to the movement-data event source at +0xc0
-class BShkbAnimationGraph
-    : public BSIRagdollDriver
-    , public BSIntrusiveRefCounted
-    , public BSTEventSource<BSActiveGraphIfInactiveEvent>
-    , public BSTEventSource<BSAnimationGraphEvent>
-    , public BSTEventSource<BSMovementDataChangedEvent>
-{
-};
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator>)
 template <class T, class Allocator>
@@ -7447,16 +7407,13 @@ template unsigned int BSTArray<BSTEventSource<BSMovementDataChangedEvent>*, BSSc
 // @f4 0x140ec9ea0
 namespace ns_BSTArray_Add_BSTransformDeltaEvent {
 // Stand-ins for the game types used by this array's element conversion.
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* data;
 };
 
-class BSTransformDeltaEvent {};
 
 
-class BShkbAnimationGraph {};
 
 // The array object's fields at their observed offsets.
 struct EventSourceArray {
@@ -7692,7 +7649,6 @@ uint32_t AddUnique_MagicItem_BSTSmallArrayHeapAllocator_32(LocalBSTArray& arArra
 // @f4 0x140eca1d0
 namespace ns_AddUnique_TESQuest_BSScrapArrayAllocator {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* scrapHeap;      // 0x00
@@ -8312,7 +8268,6 @@ extern "C" void BSTHashMapBase_CopyTo_BSPointerHandle(void* self, void* other)
 
 // @f4 0x140ecbd00
 namespace ns_BSTArray_CopyTo_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator {
-class ScrapHeap;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
 class BSScrapArrayAllocator {
@@ -10147,13 +10102,12 @@ unsigned int FindFirstGreaterEqualSorted_TESObjectREFR_BSScrapArrayAllocator_lam
 // @f4 0x140ecdba0
 namespace ns_BSTArray_ForEach_lambda_247a5d98 {
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
-class BGSKeyword;class TBO_InstanceData;class IKeywordFormBase {public:virtual ~IKeywordFormBase();virtual bool HasKeyword(const BGSKeyword*,const TBO_InstanceData*)const=0;};
+class IKeywordFormBase {public:virtual ~IKeywordFormBase();virtual bool HasKeyword(const BGSKeyword*,const TBO_InstanceData*)const=0;};
 class MagicItem {public:const IKeywordFormBase& Keywords()const{return *reinterpret_cast<const IKeywordFormBase*>(reinterpret_cast<const char*>(this)+128);}};
 class ActiveEffect {public:
  MagicItem* Spell()const{return *reinterpret_cast<MagicItem*const*>(reinterpret_cast<const char*>(this)+72);}
  EffectSetting* QEffectSetting()const;
 };
-class ExtraDataList {public:TBO_InstanceData* GetInstanceData()const;};
 class TESObjectREFR {public:ExtraDataList* ExtraData()const{return *reinterpret_cast<ExtraDataList*const*>(reinterpret_cast<const char*>(this)+256);}};
 class MagicTarget {public:void Dispel(const EffectSetting*,Actor*);};
 class PlayerCharacter {public:MagicTarget& Target(){return *reinterpret_cast<MagicTarget*>(reinterpret_cast<char*>(this)+272);}};
@@ -10441,7 +10395,6 @@ namespace BSContainer
     };
 }
 
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -10450,7 +10403,6 @@ public:
     uint32_t uiCapacity;
 };
 
-class BGSEquipSlot;
 
 
 // One entry of the equipped item list (40 bytes).
@@ -10461,15 +10413,7 @@ struct EquippedItem
     uint8_t pad18[0x10];
 };
 
-class TESObjectREFR
-{
-public:
-    bool CanUnequipObject(const BGSObjectInstance& arItem, const BGSEquipSlot* apSlot) const;
-};
 
-class Actor : public TESObjectREFR
-{
-};
 
 class ActorEquipManager
 {
@@ -10752,28 +10696,8 @@ enum ForEachResult
 }
 
 class TESQuest;
-class TESQuestTarget;
-class ScrapHeap;
 
-// src: PC_PDB_2019 (BGSQuestObjective)
-class BGSQuestObjective
-{
-public:
-    const char* pDisplayText;        // 0x00
-    TESQuest* pOwnerQuest;           // 0x08
-    TESQuestTarget** pTargetsA;      // 0x10
-    unsigned int uiNumTargets;       // 0x18
-    unsigned short usIndex;          // 0x1c
-};
 
-// src: PC_PDB_2019 (BGSInstancedQuestObjective)
-class BGSInstancedQuestObjective
-{
-public:
-    BGSQuestObjective* pObjective;   // 0x00
-    unsigned int uiInstanceID;       // 0x08
-    unsigned int eInstanceState;     // 0x0c
-};
 
 // src: PC_PDB_2019 (BSTArray)
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -10790,12 +10714,6 @@ public:
     BSTArray<BGSInstancedQuestObjective> ObjectiveA;   // 0x7d8 (src: PC_PDB_2019 field offset 2008)
 };
 
-// src: PC_PDB_2019 (BSTObjectArenaScrapAlloc)
-class BSTObjectArenaScrapAlloc
-{
-public:
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PC_PDB_2019 (BSTObjectArena): pages of Count objects, each page followed by the next page's address
 template <class T, class Allocator, unsigned int Count>
@@ -10986,7 +10904,6 @@ public:
 };
 
 class TESBoundObject;
-class ExtraDataList;
 
 // src: PC_PDB_2019 (class and member names).  Reasoned layout of a stack.
 class BGSInventoryItem {
@@ -11639,7 +11556,6 @@ public:
     Stack* spStackData;
 };
 
-class ContainerItemExtra;
 struct ContainerObject
 {
     int i_count;
@@ -11726,12 +11642,6 @@ public:
     unsigned char formType;         // 1a
 };
 
-// src: PC_PDB_2019 (MuzzleFlash)
-class MuzzleFlash
-{
-public:
-    void Update(float afDelta, TESObjectREFR* apRef);
-};
 
 // src: PC_PDB_2019 (EquippedItemData, reduced)
 class EquippedItemData
@@ -11876,12 +11786,6 @@ public:
     unsigned char formType;         // 1a
 };
 
-// src: PC_PDB_2019 (MuzzleFlash)
-class MuzzleFlash
-{
-public:
-    void Update(float afDelta, TESObjectREFR* apRef);
-};
 
 // src: PC_PDB_2019 (EquippedItemData, reduced)
 class EquippedItemData
@@ -12355,10 +12259,6 @@ struct ArrayElementDeleter {
 }
 
 
-// When a say-once topic was last said.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (12 bytes)
-struct SayOnceTimeStampStruct {
-    uint32_t data[3];
-};
 
 // A hash table: topic ids to their last times.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)

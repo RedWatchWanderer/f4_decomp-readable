@@ -3,10 +3,12 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSScrapArray.h"
+#include "types/ScrapHeap.h"
+#include "types/EditorNavMeshBoundsVertex.h"
+#include "types/EditorNavMeshBoundsTriangle.h"
 
 // @f4 0x142511550
 namespace ns_EditorNavMeshBounds_dtor {
-struct ScrapHeap;
 
 // Block header of an array whose storage comes from the thread's scrap heap.
 // src: PDB 1.10.155
@@ -63,7 +65,6 @@ EditorNavMeshBounds::~EditorNavMeshBounds()
 // @f4 0x142511700
 namespace ns_EditorNavMeshBounds_MakeConvex {
 // The scrap-heap block of a BSTArray.  src: PC_PDB_2019 (class name)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : scrapHeap(0), data(0), capacity(0) {}
@@ -102,8 +103,6 @@ template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
 };
 
-struct EditorNavMeshBoundsVertex;
-struct EditorNavMeshBoundsTriangle;
 
 // src: PC_PDB_2019 (class name)
 class EditorNavMeshBounds {
@@ -170,11 +169,6 @@ public:
     float z;
 };
 
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-};
 
 class MemoryManager
 {
@@ -390,7 +384,6 @@ namespace ns_EditorNavMeshBounds_VertCollapse {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
 struct Unknown_Functor {
@@ -402,11 +395,6 @@ struct Unknown_Functor {
 void BSTArrayBase_ctor(BSTArrayBase* base) throw();
 void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 
-// A thread's scrap heap.  src: f4decomp_symbols.json
-class ScrapHeap {
-public:
-    void Deallocate(void* apMemory);
-};
 
 // The engine's memory manager.  src: f4decomp_symbols.json
 class MemoryManager {

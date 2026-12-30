@@ -26,6 +26,10 @@
 #include "MagicTarget.h"
 #include "BSSimpleList.h"
 #include "NiPointer.h"
+#include "types/NiNode.h"
+#include "types/EffectItem.h"
+#include "types/ReferenceEffect.h"
+#include "types/TESQuestTarget.h"
 
 // @f4 0x140c5d950
 namespace ns_GuideEffect_lambda_3917b636_operator_call {
@@ -1146,11 +1150,8 @@ public:
 };
 
 
-class NiNode;
 class MagicItem;
-class EffectItem;
 class TESBoundObject;
-class ReferenceEffect;
 
 
 // src: PC_PDB_2019 MagicSystem
@@ -1190,7 +1191,6 @@ public:
 };
 
 class TESQuest;
-class TESQuestTarget;
 
 // The quest target closest to the player.  src: PC_PDB_2019 ClosestQuestTarget
 class ClosestQuestTarget {

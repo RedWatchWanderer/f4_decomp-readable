@@ -13,24 +13,28 @@
 #include "NiPoint3.h"
 #include "Actor.h"
 #include "shared/BSTArrayConstIterator.h"
+#include "types/ButtonEvent.h"
+#include "types/CharacterEvent.h"
+#include "types/CursorMoveEvent.h"
+#include "types/DeviceConnectEvent.h"
+#include "types/KinectEvent.h"
+#include "types/MouseMoveEvent.h"
+#include "types/ThumbstickEvent.h"
+#include "types/MenuOpenCloseEvent.h"
+#include "types/UserEventEnabledEvent.h"
+#include "types/NiNode.h"
+#include "shared/TESCameraState.h"
+#include "types/TESCamera.h"
+#include "types/IMovementPlayerControls.h"
 
 // @f4 0x140f443b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_PlayerControls_PerformInputProcessing {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-class ButtonEvent;
-class CharacterEvent;
-class CursorMoveEvent;
-class DeviceConnectEvent;
-class KinectEvent;
-class MouseMoveEvent;
-class ThumbstickEvent;
 
-class MenuOpenCloseEvent;
 class MenuModeChangeEvent;
 class TESFurnitureEvent;
-class UserEventEnabledEvent;
 class QuickContainerStateEvent;
 
 class MovementHandler;
@@ -199,20 +203,6 @@ namespace PlayerControlsUtils
 }
 
 // src: PDB 1.10.155 (class TESCamera, size 0x38; fields from ctor 0x14082e640)
-class NiNode;
-class TESCameraState;
-class TESCamera
-{
-public:
-    virtual ~TESCamera();
-
-    NiPoint2 unk08;
-    NiPoint3 unk10;
-    uint32_t fZoomInput;
-    NiNode* pCameraRoot;
-    TESCameraState* pCurrentState;
-    bool bEnabled;
-};
 
 class PlayerCamera;
 
@@ -228,12 +218,6 @@ public:
     static PlayerCamera* QInstance() { return QInstancePtr(); }
 };
 
-// src: PDB 1.10.155 (IMovementPlayerControls interface base at +0x30 of PlayerControls)
-class IMovementPlayerControls
-{
-public:
-    virtual ~IMovementPlayerControls();
-};
 
 // NiPoint2::ZERO (unnamed in shared symbol map).
 extern NiPoint2 NiPoint2_ZERO;

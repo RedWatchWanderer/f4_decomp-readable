@@ -3,6 +3,7 @@
 #include "Actor.h"
 #include "AIProcess.h"
 #include "BSPointerHandle.h"
+#include "types/BGSDialogueEvent.h"
 
 class BGSLocation;
 class BGSScene;
@@ -90,13 +91,6 @@ public:
     IAIWorldLocationVTbl* vtable;   // 0x0
 };
 
-// src: PDB 1.10.155
-struct BGSDialogueEvent
-{
-    BGSLocation* pLocation;   // 0x0
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > hActor1;   // 0x8
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > hActor2;   // 0xc
-};
 
 extern Actor* pPlayer_2;          // pPlayer.m_pObject
 extern float fAISocialRadiusToTriggerConversation_uValue_str;           // fAISocialRadiusToTriggerConversation

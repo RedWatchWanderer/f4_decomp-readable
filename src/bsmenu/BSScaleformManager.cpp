@@ -13,6 +13,7 @@
 #include "shared/ObjectSlot.h"
 #include "shared/RefCounted.h"
 #include "BSTEventSink.h"
+#include "types/BSStreamParserData.h"
 
 // @f4 0x142110970
 namespace ns_BSScaleformManager_dtor {
@@ -1870,7 +1871,6 @@ namespace ns_BSStreamParser_char_GetToken {
 // value, at offset 0x1570 of the thread's TLS block. The shared map does not name it, so it is bound by its address.
 extern __declspec(thread) unsigned int uiMatchTableG[2048];
 
-class BSStreamParserData;
 
 // src: PDB 1.10.155 (class template)
 template <class T, int MAXLEN>

@@ -33,6 +33,18 @@
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/BSAnimationDBData.h"
+#include "types/ActorKnowledge.h"
+#include "types/HighProcessData.h"
+#include "types/MiddleHighProcessData.h"
+#include "types/ClearDetectionStatesFunctor.h"
+#include "types/BGSLocation.h"
+#include "types/BGSKeyword.h"
+#include "types/TESObjectCELL.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSAction.h"
+#include "types/TESContainer.h"
+#include "types/Script.h"
+#include "types/BGSBaseAlias.h"
 
 // @f4 0x1405186b0
 namespace ns_Script_TriggerPipboyEffect {
@@ -1140,7 +1152,6 @@ public:
   void PrintLine(const char *apFormat, ...) throw();
 };
 class Script;
-class BGSKeyword;
 
 #define VF1(n) virtual void vf##n();
 
@@ -1464,7 +1475,6 @@ extern NiRTTI NiTexture_ms_RTTI;
 extern char BSGraphics_gRenderer;
 extern void BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer(void *, void *, unsigned &, unsigned &);
 
-class TESObjectCELL;
 class TESForm;
 struct FormMethods {
   void *formOperations[58];
@@ -1486,14 +1496,9 @@ public:
 extern TES *tes_2;
 extern TESWorldSpace *TES_GetWorldSpace(const TES *);
 
-struct ScrapHeap;
 struct MemoryManager {
   void UpdateInitState(unsigned *);
   ScrapHeap *GetThreadScrapHeap();
-};
-struct ScrapHeap {
-  void *Allocate(unsigned __int64, unsigned __int64);
-  void Deallocate(void *);
 };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -1929,7 +1934,6 @@ static inline const char *EditorIDOf(const TESForm *apForm) throw() {
 }
 static inline Actor *AsActor(TESForm *p) { return p->formType == 0x41 ? (Actor *)p : 0; }
 class TESIdleForm;
-class BGSAction : public TESForm {};
 class TESObjectREFR : public TESForm {};
 
 class ActionInput {
@@ -2114,7 +2118,6 @@ inline GameVM *GameVM::GetSingleton() { return BSTSingletonSDMBase_pinstanceS_Ga
 
 class BGSInventoryItem;
 class TESBoundObject;
-class TESContainer;
 
 struct InventoryVarsFunctor {
     HandlePolicy &rPolicy;
@@ -2333,7 +2336,6 @@ bool Script_DumpInputEnableLayers(const void*, const char*, void*, void*, void*,
 
 // @f4 0x14052e170
 namespace ns_Script_StartPapyrusScriptProfile {
-class Script;
 
 class BSFixedString
 {
@@ -2416,8 +2418,6 @@ inline const BSFixedString& QEmptyString()
     return BSFixedString_QEmptyString_empty;
 }
 
-class Script;
-class BGSBaseAlias;
 
 // src: PC_PDB_2019 (TESQuest::GetAlias)
 class TESQuest : public TESForm
@@ -2722,19 +2722,7 @@ int TESScriptFunctions_Console_lambda_700a3085_operator_call(Lambda* lambda, ArS
 namespace ns_TESScriptFunctions_Console_lambda_209a4227_operator_call {
 
 
-class TESObjectREFR
-{
-public:
-	virtual ~TESObjectREFR();
-	char pad08[0x18];
-	BSHandleRefObject handleRefObject;
-	void DecRefCount() { handleRefObject.DecRefCount(); }
-	float GetDistanceSqFromReference(const TESObjectREFR* apRef, bool a, bool b, bool c) const;
-};
 
-class Actor : public TESObjectREFR
-{
-};
 
 
 template<int A, int B>
@@ -2902,7 +2890,6 @@ template <class T, class HANDLE = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public HANDLE {
 };
 
-class HandleManager;
 
 template <class T, class MANAGER>
 class BSPointerHandleManagerInterface {
@@ -4365,16 +4352,9 @@ struct BSTTuple
 };
 
 
-// src: PDB 1.10.155 (ClearDetectionState); a private stand-in until include/ has it
-class ActorKnowledge
-{
-public:
-    void ClearDetectionState();
-};
 
 
 
-class HighProcessData;
 
 // src: PDB 1.10.155 (pHigh, QKnowledgeLock, QKnowledgeArray, the member template ForEachActorKnowledge with its
 // parameter); a private stand-in until include/ has it
@@ -4860,12 +4840,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
 
-// src: PC_PDB_2019 (ActorKnowledge)
-class ActorKnowledge
-{
-public:
-    void ClearDetectionState();
-};
 
 // An actor's knowledge of another actor, keyed by that actor's handle.
 struct KnowledgeEntry
@@ -4874,11 +4848,9 @@ struct KnowledgeEntry
     ActorKnowledge* pKnowledge;                 // 0x08
 };
 
-struct HighProcessData;
 
 // src: PC_PDB_2019 (AIProcess: the high process data at 0x10)
 class MiddleLowProcessData;
-class MiddleHighProcessData;
 class AIProcess
 {
 public:
@@ -4898,11 +4870,6 @@ public:
     AIProcess* pCurrentProcess;   // 0x300
 };
 
-// Clears what every high process actor knows about being detected; its work is written out in the
-// ProcessLists::ForHighProcessArray specialization below, where the game has it inline.
-struct ClearDetectionStatesFunctor
-{
-};
 
 // src: PC_PDB_2019 (ProcessLists: the high process actor handles at 0x40)
 class ProcessLists
@@ -5325,10 +5292,6 @@ public:
     explicit ReadGuard(BSReadWriteLock* value) : lock(value) { lock->LockForRead(); }
     ~ReadGuard() { if (lock) lock->UnlockRead(); }
 };
-class ActorKnowledge {
-public:
-    void ClearDetectionState();   // src: PC_PDB_2019 0x140f5d870
-};
 
 struct KnowledgeEntry {
     uint64_t key;                 // 0x0
@@ -5393,7 +5356,6 @@ public:
     }
 };
 
-class BGSLocation;
 class Actor : public TESForm, public BSHandleRefObject
 {
 public:

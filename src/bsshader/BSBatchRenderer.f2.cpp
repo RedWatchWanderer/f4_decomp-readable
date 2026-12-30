@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "NiBound.h"
 #include "NiPoint3.h"
+#include "types/BSGeometry.h"
 
 // @f4 0x14287d8f0
 namespace ns_PersistentPassList_AlphaSort {
@@ -18,8 +19,6 @@ public:
 class NiCamera : public NiAVObject {
 };
 
-class BSGeometry : public NiAVObject {
-};
 
 class BSRenderPass {
 public:

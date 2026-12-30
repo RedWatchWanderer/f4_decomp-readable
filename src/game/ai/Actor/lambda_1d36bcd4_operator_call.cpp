@@ -3,6 +3,7 @@
 #include "BSPointerHandle.h"
 #include "shared/BGSEquipIndex.h"
 #include "shared/HandleManager.h"
+#include "types/BGSEquipSlot.h"
 
 class NiAVObject : public NiRefObject {};
 template<class T> class NiPointer {
@@ -33,7 +34,6 @@ public:
     TESBoundObject* object;
     TBO_InstanceData* instanceData;
 };
-class BGSEquipSlot;
 struct EquippedItem {
     BGSObjectInstance item;
     BGSEquipSlot* equipSlot;

@@ -19,6 +19,10 @@
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
 #include "BSTEventSource.h"
 #include "shared/ArrayEqualFunctor.h"
+#include "types/PlayerActiveEffectData.h"
+#include "types/ActiveEffect.h"
+#include "TESObjectREFR.h"
+#include "NiPointer.h"
 
 // @f4 0x140a0a030
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -88,12 +92,6 @@ void PlayerActiveEffectIcons::GetIconArray(BSScrapArray<ActiveEffectIcon>& arIco
 
 // @f4 0x140a0a2c0
 namespace ns_HUDActiveEffectsModel_UpdateHUDModel {
-struct PlayerActiveEffectData
-{
-    BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> spEffect;
-    int eEffectID;
-    int eColor;
-};
 struct EffectArray;
 struct EffectIterator
 {
@@ -296,7 +294,6 @@ private:
     } ExtendedBuffer;
 };
 
-class ActiveEffect;
 
 // src: PDB 1.10.155 (class template BSTArray over the kit's allocator and base: begin, end and the member template ForEach)
 template <class T, class TAllocator>
@@ -310,16 +307,6 @@ public:
     BSContainer::ForEachResult ForEach(TCallback& functor);
 };
 
-// src: PDB 1.10.155 (class ActiveEffect: its reference-counted base and flags)
-class ActiveEffect : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~ActiveEffect();
-
-private:
-    uint8_t unknown00c[0x78];
-    unsigned int uiFlags;   // 84
-};
 
 // src: PDB 1.10.155 (class ActiveEffectList: members and the member template ForEach)
 class ActiveEffectList
@@ -338,7 +325,6 @@ private:
     unsigned char ucIterating;                                                                               // 18
 };
 
-class TESObjectREFR;
 
 // src: PDB 1.10.155 (class MagicTarget: virtual slots and the member template ForEachActiveEffect)
 class MagicTarget
@@ -367,15 +353,6 @@ private:
     uint8_t unknown08[0x10];
 };
 
-// src: PDB 1.10.155 (base; the size, 0x110)
-class TESObjectREFR : public TESForm
-{
-protected:
-    virtual ~TESObjectREFR();
-
-private:
-    uint8_t unknown020[0xf0];
-};
 
 // src: PDB 1.10.155 (bases)
 class Actor : public TESObjectREFR, public MagicTarget
@@ -391,17 +368,6 @@ public:
     virtual ~PlayerCharacter();
 };
 
-// src: PDB 1.10.155 (member, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-protected:
-    T* m_pObject;
-};
 
 // a .data global with no name in the shared map: the player (pPlayer, src: PDB 1.10.155)
 extern NiPointer<PlayerCharacter> pPlayer_2;
@@ -533,7 +499,6 @@ uint32_t Find(const BSTArray<T, Allocator>& arArray, const Value& arValue, uint3
 }
 
 // src: PC_PDB_2019 (struct name)
-class ActiveEffect;
 struct PlayerActiveEffectData {
     bool operator==(const PlayerActiveEffectData& other) const { return effect == other.effect; }
 
@@ -765,11 +730,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (PlayerActiveEffectData, 0x10 bytes; its fields are not used here)
-struct PlayerActiveEffectData
-{
-    void* pData[2];
-};
 
 // The lambda HUDActiveEffectsModel.cpp hands to ConditionalRemove (the map names its type
 // lambda_f09adf5ee9c8e1133c65616dc07da57a; its operator() has no decorated name there, so it is declared under its

@@ -1159,7 +1159,6 @@ hkTypeManager::Type* hkTypeManager::replaceParent(Type* typeIn, Type* parent)
 }   // namespace ns_hkTypeManager_replaceParent
 
 // @f4 0x141936b50
-namespace ns_hkTypeManager_parseTypeExpression {
 class hkTypeManager : public hkReferencedObject {
 public:
     struct Type;
@@ -1217,7 +1216,6 @@ hkTypeManager::Type *hkTypeManager::parseTypeExpression(const char *typeExpressi
         return 0;
     }
 }
-}   // namespace ns_hkTypeManager_parseTypeExpression
 
 // @f4 0x141936e10
 namespace ns_hkTypeManager_appendTypeExpression {
@@ -1684,22 +1682,6 @@ struct Elem {
     uint64_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkTypeManager_Type_hkContainerHeapAllocator_dtor

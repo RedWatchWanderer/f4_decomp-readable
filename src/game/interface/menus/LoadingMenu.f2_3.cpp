@@ -1,16 +1,12 @@
 // Functions of game/interface/menus/LoadingMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "types/NiCamera.h"
 
 // @f4 0x14129aef0
 namespace ns_BinarySearch_lambda_b87e4430 {
 extern float fLoadingModel_MaxScreenThresholdY_uValue_str;
 
-class NiCamera
-{
-public:
-    void WorldPtToScreenPtNoClip(const NiPoint3& arWorldPt, float& arOutX, float& arOutY, float afZeroTolerance = 1e-5f) const;
-};
 
 struct CameraData
 {

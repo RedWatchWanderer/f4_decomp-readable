@@ -35,6 +35,9 @@
 #include "shared/HashTable.h"
 #include "shared/NoOpFunctor.h"
 #include "shared/BSStorage.h"
+#include "types/ScrapHeap.h"
+#include "types/ExtraDataList.h"
+#include "TESForm.h"
 
 // @f4 0x14131be20
 namespace ns_BGSGameScriptObjectBindPolicy_lambda_3763db3e_ctor {
@@ -276,10 +279,6 @@ public:
     void Clear();
 };
 
-class TESForm {
-public:
-    bool IsCreated() const;
-};
 
 class BSScrapArrayAllocator {
 public:
@@ -473,7 +472,6 @@ public:
     const char* data;
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void Deallocate() throw();
@@ -4900,7 +4898,6 @@ Entry* BSTScatterTableBase_ctor_BSFixedString_BSScript_BoundScript_BGSGameScript
 
 // @f4 0x141322f20
 namespace ns_BSTScatterTableBase_ctor_BSFixedString_BSScript_Variable_BGSGameScriptObjectBindPolicy {
-class ScrapHeap;
 struct MemoryManager {
     ScrapHeap* GetThreadScrapHeap();
 };
@@ -7080,11 +7077,6 @@ void Container::BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject_Cle
 
 // @f4 0x141324eb0
 namespace ns_GameScript_UniqueIDCompareFunctor_CompareData_BGSGameScriptObjectBindPolicy {
-// The extra-data list of an inventory stack.
-class ExtraDataList {
-public:
-    void GetUniqueID(uint16_t& uniqueID, uint32_t& baseID) const;
-};
 
 // One stack of an inventory item.
 struct InventoryStack {

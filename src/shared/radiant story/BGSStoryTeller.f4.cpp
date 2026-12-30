@@ -22,6 +22,10 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 #include "shared/TESCondition.h"
+#include "types/BGSStoryEvent.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/DialogueItem.h"
+#include "types/TESConditionItem.h"
 
 // @f4 0x1407f8d40
 namespace ns_BGSStoryTeller_AddStoryEvent {
@@ -39,12 +43,6 @@ public:
     unsigned int Add(const T& arItem);
 };
 
-class BGSStoryEvent {
-public:
-    unsigned int uiID;
-    unsigned int uiIndex;
-    unsigned __int64 MemberArray[6];
-};
 
 // How the story manager registered an event type.
 class BGSRegisteredStoryEvent {
@@ -427,18 +425,6 @@ struct QuestArray : BSTArrayHeapAllocator, BSTArrayBase {
         *out = value;
     }
   }
-};
-class BGSLoadGameBuffer {
-public:
-  void LoadDataEndian(void *, unsigned, unsigned);
-  unsigned LoadVariableSizedValue();
-  bool LoadFormID(unsigned &);
-};
-class BGSStoryEvent {
-  char eventData[56];
-
-public:
-  void LoadGame(BGSLoadGameBuffer *);
 };
 class BGSStoryEventArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
@@ -1170,8 +1156,6 @@ public:
 
 class TESTopic;
 class TESGlobal;
-class DialogueItem;
-struct TESConditionItem;
 
 // Partial layout. Private member names describe their observed uses.
 class TESTopicInfo : public TESForm {

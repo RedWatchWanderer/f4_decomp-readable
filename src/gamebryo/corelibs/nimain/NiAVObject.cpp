@@ -20,6 +20,28 @@
 #include "NiAVObject.h"
 #include "NiObjectNET.h"
 #include "fields/NiAVObject.h"
+#include "types/NiNode.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiRTTI.h"
+#include "types/NiSwitchNode.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSGeometry.h"
+#include "types/NiTriStrips.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/NiGeometry.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiParticles.h"
+#include "types/NiParticleSystem.h"
+#include "types/BSLines.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiStream.h"
+#include "types/NiCamera.h"
 
 // @f4 0x141ba3730
 // src: PC_PDB_2019 0x141ba3730 (declaration types; members are read and written at byte offsets)
@@ -173,8 +195,6 @@ public:
     unsigned char pad_08[0x28 - 0x08];     // +0x08
 };
 
-class NiNode;
-class NiCollisionObject;
 class NiAVObject : public NiObjectNET
 {
 public:
@@ -300,95 +320,15 @@ namespace ns_NiAVObject_RegisterStreamables {
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
-class NiStream;
-
-// Gamebryo's base object: its virtual slots 00-1F after CommonLibF4 NiObject.h and NiRefObject.h.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual NiTriStrips* IsTriStrips();
-    virtual BSTriShape* IsTriShape();
-    virtual BSDynamicTriShape* IsDynamicTriShape();
-    virtual BSSegmentedTriShape* IsSegmentedTriShape();
-    virtual BSSubIndexTriShape* IsSubIndexTriShape();
-    virtual NiGeometry* IsNiGeometry();
-    virtual NiTriBasedGeom* IsNiTriBasedGeom();
-    virtual NiTriShape* IsNiTriShape();
-    virtual NiParticles* IsParticlesGeom();
-    virtual NiParticleSystem* IsParticleSystem();
-    virtual BSLines* IsLinesGeom();
-    virtual NiLight* IsLight();
-    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
-    virtual NiObject* CreateClone(NiCloningProcess& cloneData);
-    virtual void LoadBinary(NiStream& stream);
-    virtual void LinkObject(NiStream& stream);
-    virtual bool RegisterStreamables(NiStream& stream);
-    virtual void SaveBinary(NiStream& stream);
-    virtual bool IsEqual(NiObject* object);
-
-    unsigned char unknown008[0x8];
-};
 
 
 
-// Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
-// declared in reverse, the order Visual C++ gives their slots).
-class NiStream
-{
-public:
-    virtual ~NiStream();
-    virtual bool Load(const char* fileName);
-    virtual bool Load(char* buffer, uint64_t bufferSize);
-    virtual bool Load(NiBinaryStream* input);
-    virtual bool Save(const char* fileName);
-    virtual bool Save(char*& buffer, uint64_t& bufferSize);
-    virtual bool Save(NiBinaryStream* output);
-    virtual bool RegisterFixedString(const BSFixedString& string);
-    virtual bool RegisterSaveObject(NiObject* object);
-    virtual void ChangeObject(NiObject* newObject);
-    virtual uint32_t GetLinkIDFromObject(const NiObject* object) const;
-    virtual void SaveLinkID(const NiObject* object);
 
-    unsigned char unknown008[0x398];
-    NiBinaryStream* ostr;        // src: CommonLibF4 NiStream.h
-};
 
 // src: RTTI (NiObjectNET)
 class NiObjectNET : public NiObject
@@ -397,10 +337,6 @@ public:
     bool NiObjectNET_RegisterStreamables(NiStream& stream);   // NiObjectNET::RegisterStreamables, the base class's own
 };
 
-// src: RTTI (NiCollisionObject)
-class NiCollisionObject : public NiObject
-{
-};
 
 // src: RTTI (NiAVObject); collisionObject after CommonLibF4 NiAVObject.h.
 class NiAVObject : public NiObjectNET
@@ -481,11 +417,7 @@ public:
     char data[0x40];
 };
 
-class NiCollisionObject : public NiObject
-{
-};
 
-class NiNode;
 class NiAVObject : public NiObjectNET
 {
 public:
@@ -1202,7 +1134,6 @@ struct NiTransform {
     NiTransform NiTransform_operator_mul_BGSInteractionUtils(const NiTransform& rhs) const;
 };
 
-class NiCamera;
 struct NiUpdateData {
     float time;
     NiCamera* camera;
@@ -1288,7 +1219,6 @@ public:
 };
 
 
-class NiNode;
 class NiAVObject : public NiObjectNET
 {
 public:

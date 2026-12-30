@@ -9,6 +9,11 @@
 #include <stddef.h>
 #include "hknpCollisionTypes.h"
 #include "shared/hknpDeactivationState.h"
+#include "types/hknpIdxRange.h"
+#include "types/hknpConstraint.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hkBlockStreamAllocator.h"
 
 // @f4 0x141a7b0d0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -124,9 +129,6 @@ class hknpSolverVelocity {
   public:
     hkVector4f m_linearVelocity, m_angularVelocity;
 };
-struct hknpIdxRange {
-    int m_start, m_numElements;
-};
 class hknpSimulationThreadContext;
 class hknpSolverStepInfo;
 class hknpConstraintSolver : public hkReferencedObject {
@@ -151,7 +153,6 @@ class hknpCsAbstractJacGrid {
         return reinterpret_cast<const hknpCsJacRange *>(m_ranges + index * m_stride);
     }
 };
-class hknpConstraint;
 class hknpSolverStepInfo {
   public:
     char m_simulationState[0x28];
@@ -274,11 +275,9 @@ class hknpDeactivationThreadData;
 class hknpSolverStepInfo;
 class hknpDeactivationStepInfo;
 class hknpSpaceSplitterData;
-class hkThreadLocalBlockStreamAllocator;
 class hknpCsContactJacInjector;
 class hknpCommandGrid;
 class hknpIdxRange;
-class hkRefCountedProperties;
 template <typename T> class hknpGrid;
 
 
@@ -566,7 +565,6 @@ static_assert(sizeof(hknpShape) == 48, "Shape layout");
 static_assert(sizeof(hknpBodyQuality) == 16, "Quality layout");
 static_assert(sizeof(hknpSimulationThreadContext) == 992, "Thread context layout");
 
-class hkBlockStreamAllocator;
 class hknpSimulationContext;
 class hknpSolverData;
 class hknpSolverVelocity;

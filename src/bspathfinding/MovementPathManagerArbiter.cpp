@@ -20,6 +20,12 @@
 #include "BSFixedString.h"
 #include "shared/BSTDerivedCreator.h"
 #include "fields/MovementPathManagerArbiter.h"
+#include "shared/IMovementControllerRegisterInterface.h"
+#include "types/IMovementSetGoal.h"
+#include "shared/IMovementPathManagerAgent.h"
+#include "IMovementState.h"
+#include "types/BSActorPathingMessageQueue.h"
+#include "types/MovementPathManagerAgent.h"
 
 // @f4 0x1424fee20
 namespace ns_IMovementPathManagerAgent_AddRestrictionsForRepath {
@@ -237,7 +243,6 @@ public:
     T* pObject;
 };
 
-class IMovementControllerRegisterInterface;
 
 // src: PC_PDB_2019
 class MovementArbiter
@@ -250,12 +255,6 @@ public:
     uint32_t uiFlags;              // 10
 };
 
-// src: PC_PDB_2019
-class IMovementSetGoal
-{
-public:
-    virtual ~IMovementSetGoal();
-};
 
 // src: PC_PDB_2019
 class IMovementPathManagerDataTracker
@@ -277,7 +276,6 @@ public:
     static T& QInstance() throw();
 };
 
-class IMovementPathManagerAgent;
 
 // src: PC_PDB_2019
 class MovementPathManagerArbiter : public MovementArbiter, public IMovementSetGoal, public IMovementQueryPathingState
@@ -876,8 +874,6 @@ struct BSAutoReadLock {
 };
 
 // src: RTTI (.?AVMovementPathManagerArbiter@@); fields from these functions
-class IMovementState;
-class IMovementControllerRegisterInterface;
 class MovementPathManagerArbiter {
 public:
     virtual ~MovementPathManagerArbiter();
@@ -1027,8 +1023,6 @@ struct PathRequestHandle {
 };
 
 // src: RTTI (.?AVMovementPathManagerArbiter@@); fields from these functions
-class IMovementState;
-class IMovementControllerRegisterInterface;
 class MovementPathManagerArbiter {
 public:
     virtual ~MovementPathManagerArbiter();
@@ -1611,7 +1605,6 @@ struct BSActorPathingMessage
 };
 
 // MovementPathManagerArbiter  // src: PDB 1.10.155
-class BSActorPathingMessageQueue;
 struct MovementPathManagerArbiter
 {
     char pad0[0x50];
@@ -2390,7 +2383,6 @@ AutoRegisterCreator<MovementPathManagerArbiter, BSTCreateFactoryManager<BSFixedS
 
 // @f4 0x1425012c0
 namespace ns_AutoRegisterFactory_ctor_MovementPathManagerArbiter {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class MovementArbiter;
@@ -2797,11 +2789,6 @@ struct MovementPathManagerAgentSecondaryBase {
     virtual ~MovementPathManagerAgentSecondaryBase();
 };
 
-class MovementPathManagerAgent : public MovementPathManagerAgentPrimaryBase, public MovementPathManagerAgentSecondaryBase {
-public:
-    // src: RTTI 0x14250192c
-    virtual ~MovementPathManagerAgent();
-};
 
 
 template <class T>

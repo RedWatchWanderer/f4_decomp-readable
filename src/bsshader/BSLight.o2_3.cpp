@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include <new>
+#include "types/BSMultiBoundNode.h"
 
 // @f4 0x14285b010
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -69,9 +70,6 @@ public:
   char occlusionPlane[0x130];
   BSMultiBoundRoom *pMultiBoundRoom[2];
   BSPortalSharedNode *spSharedGeometry;
-};
-class BSMultiBoundNode {
-  char nodeState[0x150];
 };
 class BSMultiBoundRoom : public BSMultiBoundNode {
 public:

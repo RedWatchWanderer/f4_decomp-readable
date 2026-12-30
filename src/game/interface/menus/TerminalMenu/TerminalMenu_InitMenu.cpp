@@ -10,10 +10,12 @@
 #include "shared/BSAudio.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "types/BGSKeyword.h"
+#include "types/TESContainer.h"
+#include "types/IUIMessageData.h"
 using Scaleform::GFx::Movie;
 using Scaleform::GFx::Value;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
-class BGSKeyword;
 class TESBoundObject : public TESForm {};
 class TESFurniture : public TESBoundObject {};
 class BGSTerminal : public TESFurniture {
@@ -41,7 +43,6 @@ public:
 };
 class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor {};
 class PipboyManager;
-class TESContainer;
 class TerminalMenu;
 extern BGSSoundDescriptorForm *BGSAudio_GetSoundDescriptor_char(char const *apFormName);
 extern BSAudio &BSAudioManager_QInstance();
@@ -91,11 +92,6 @@ extern bool Scaleform_GFx_Value_ObjectInterface_Invoke(Value::ObjectInterface *s
 extern void TerminalMenu_SetMode(TerminalMenu *self, int aeNewMode);
 extern void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Value::ObjectInterface *self, Value *val, void *pobj);
 
-class IUIMessageData {
-public:
-  virtual ~IUIMessageData();
-  char message[16];
-};
 class RefHandleUIData : public IUIMessageData {
 public:
   RefHandle handle;

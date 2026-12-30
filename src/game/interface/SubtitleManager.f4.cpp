@@ -23,6 +23,12 @@
 #include "shared/BSTValueRequestEvent.h"
 #include "shared/BSTValueEvent.h"
 #include "BSTEventSource.h"
+#include "types/TESTopic.h"
+#include "types/TESConditionItem.h"
+#include "types/TESTopicInfo.h"
+#include "types/BGSWorldLocation.h"
+#include "types/BSFixedStringCS.h"
+#include "types/HUDSubtitleDisplayData.h"
 
 // @f4 0x1412b2f70
 namespace ns_SubtitleManager_ShowSubtitle {
@@ -79,20 +85,8 @@ public:
 namespace BSStringUtilities { bool IsWhitespaceString(const char*); }
 
 class TESQuest;
-class TESTopic;
 class TESGlobal;
 // src: PC_PDB_2019 0x1412b2f70. Only the prefix through bSaidOnce is used.
-class TESConditionItem;
-class TESTopicInfo : public TESForm {
-public:
-    TESTopic* pParentTopic;       // 0x20
-    TESGlobal* pResetGlobal;       // 0x28
-    TESTopicInfo* pDataInfo;  // 0x30
-    TESConditionItem* objConditions;      // 0x38
-    unsigned short iInfoIndex;          // 0x40
-    unsigned char ucSubtitlePriority;   // 0x42
-    bool bSaidOnce;                     // 0x43
-};
 
 namespace BSContainer {
     enum ForEachResult {
@@ -487,17 +481,7 @@ template<class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {}
 
 extern BSReadWriteLock nsSubtitleMgr_SubtitleLock;
 
-class BGSWorldLocation {
-public:
-    NiPoint3 Point;
-    TESForm* pSpace;
-    float GetDistanceSquared(const BGSWorldLocation&) const;
-};
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-public:
-    BGSWorldLocation GetWorldLocation() const;
-};
 extern TESObjectREFR* pPlayer_2;
 
 template <class T>
@@ -592,7 +576,6 @@ public:
 
 extern BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull;
 
-class BSFixedStringCS { BSStringPool::Entry* pData; };
 struct SubtitleInfo {
     BSPointerHandle<TESObjectREFR> hSpeaker; // name inferred
     BSFixedStringCS text; // name inferred
@@ -681,7 +664,6 @@ namespace ns_BSTArray_ConditionalRemove_lambda_a9ed18cf {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 
-class TESTopicInfo;
 
 
 
@@ -1003,7 +985,6 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-class TESTopicInfo;
 
 // A case-sensitive pooled string.  src: f4decomp_symbols.json (BSFixedStringCS)
 class BSFixedStringCS {
@@ -1264,30 +1245,7 @@ class HUDSubtitleDisplayEvent;
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
 struct BSTValueEventValue;
-// A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
-    ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
 
-    // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
-
-    // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
-    // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_dtor();
-
-    void* data;
-};
-
-// The value of HUDSubtitleDisplayEvent: two strings.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (a
-// BSFixedStringCS, then a BSFixedStringCS)
-struct HUDSubtitleDisplayData {
-    BSFixedStringCS first;
-    BSFixedStringCS second;
-};
 template <>
 struct BSTValueEventValue<HUDSubtitleDisplayEvent> {
     typedef HUDSubtitleDisplayData Type;

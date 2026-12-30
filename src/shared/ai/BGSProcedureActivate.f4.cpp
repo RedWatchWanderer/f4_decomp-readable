@@ -20,6 +20,15 @@
 #include "BSPointerHandle.h"
 #include "shared/BGSTypedItem.h"
 #include "BSTEventSource.h"
+#include "types/BGSKeyword.h"
+#include "AIProcess.h"
+#include "types/BGSDeferredPathHelper.h"
+#include "types/AIWorldLocationContext.h"
+#include "NiAVObject.h"
+#include "ENUM_FORM_ID.h"
+#include "types/IAITarget.h"
+#include "types/BSActorPathingMessageQueue.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x1406c3e30
 namespace ns_BGSProcedureActivateExecState_RecycleChildren {
@@ -141,7 +150,6 @@ void BGSProcedureActivateExecState::RecycleChildren()
 // @f4 0x1406c62d0
 namespace ns_BGSProcedureActivateExecState_ProcessLow {
 class TESBoundObject;
-class BGSKeyword;
 class TBO_InstanceData;
 class BSPathingAvoidNodeArray;
 struct BSTSmartPointerIntrusiveRefCount;
@@ -322,10 +330,6 @@ public:
     TESBoundObject* pObjectReference;   // e0
 };
 
-class AIProcess {
-public:
-    void SetTargetActivated(bool abActivated);
-};
 
 class Actor : public TESObjectREFR {
 public:
@@ -435,12 +439,6 @@ static __forceinline ObjectRefHandle GetTarget(const IAITarget* apTarget, const 
     return ObjectRefHandle();
 }
 
-class BGSDeferredPathHelper {
-public:
-    void* spMessageQueue_pPtr;
-    void* spRequest_pPtr;
-    void* unk10;
-};
 
 class BGSProcedureActivateExecState {
 public:
@@ -590,7 +588,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-class TESObjectREFR;
 
 template <class T, class M> class BSPointerHandleManagerInterface {
 public:
@@ -598,10 +595,6 @@ public:
                               NiPointer<T> &spSmartPointerOut);
 };
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-public:
-  float GetRadius() const;
-};
 
 class IAIWorldLocation {
 public:
@@ -744,7 +737,6 @@ void BGSProcedureActivateExecState::SetLocationFromTarget(
 namespace ns_BGSProcedureActivateExecState_AdvanceToNextTargetOrSetProcedureComplete {
 class TESBoundObject;
 class TESQuest;
-class AIWorldLocationContext;
 class Actor;
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -928,11 +920,6 @@ public:
   T *operator->() const throw() { return ptr; }
 };
 
-class NiAVObject;
-class AIProcess {
-public:
-  void SetTargetActivated(bool abFlag) throw();
-};
 
 class TESBoundObject {
 public:
@@ -963,7 +950,6 @@ public:
                    bool abDefaultProcessingOnly, bool abFromScript, bool abLooping) throw();
 };
 
-enum ENUM_FORM_ID {};
 
 class Actor : public TESObjectREFR {
 public:
@@ -977,7 +963,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > H;
@@ -1009,7 +994,6 @@ struct ScopedMemoryContext {
 extern void operator_delete_BGSAIWorldLocation(void *apPtr) throw();
 
 enum BSEventNotifyControl { BSEVENT_CONTINUE, BSEVENT_STOP };
-template <class Event> class BSTEventSource;
 template <class Event> class BSTEventSink {
 public:
   virtual ~BSTEventSink() throw();
@@ -1024,13 +1008,7 @@ struct Event {
 }
 extern void AttachReference_UnregisterSink(BSTEventSink<AttachReference::Event> *apSink) throw();
 
-class IProcedureTreeExecState {
-public:
-  virtual ~IProcedureTreeExecState() throw();
-};
 
-class IAITarget;
-class IAIWorldLocation;
 class BSPathingRequest;
 class BGSProcedureActivateExecState
     : public BGSTypedItem<BGSProcedureActivateExecState, IProcedureTreeExecState>,
@@ -1227,20 +1205,10 @@ namespace AttachReference
 void TESObjectREFR_Events_UnregisterForFurniture(BSTEventSink<TESFurnitureEvent>* apSink);
 
 // src: PC_PDB_2019 (BGSDeferredPathHelper; 0x18 bytes, its members are not used here)
-class BSActorPathingMessageQueue;
 class BSPathingRequest;
-class BGSDeferredPathHelper
-{
-public:
-    BSActorPathingMessageQueue* pData0;   // 00
-    BSPathingRequest* pData1;   // 08
-    void* pData2;   // 10
-};
 
 // src: PC_PDB_2019 (BGSProcedureActivateExecState; 0x68 bytes, the members up to the activation count)
-class IAITarget;
 class TESBoundObject;
-class IAIWorldLocation;
 class BGSProcedureActivateExecState : public IProcedureTreeExecState,
     public BSTEventSink<AttachReference::Event>,
     public BSTEventSink<TESFurnitureEvent>
@@ -1298,8 +1266,6 @@ BSEventNotifyControl BGSProcedureActivateExecState::ProcessEvent(const TESFurnit
 
 // @f4 0x1406c7250
 namespace ns_ShouldExitPowerArmor {
-class BGSKeyword;
-class TBO_InstanceData;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>

@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include <float.h>
+#include "types/NiIntersector.h"
 
 // @f4 0x141bfbc10
 namespace ns_NiIntersector_ctor {
@@ -49,19 +50,12 @@ Object* NiIntersector_ctor(Object* apArg1, float apArg2, float apArg3, float apA
 }   // namespace ns_NiIntersector_ctor
 
 // @f4 0x141bfbc90
-namespace ns_NiIntersector_dtor {
 // The destructor of NiIntersector: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
-// src: RTTI
-class NiIntersector {
-public:
-    virtual ~NiIntersector();
-};
 
 NiIntersector::~NiIntersector()
 {
 }
-}   // namespace ns_NiIntersector_dtor
 
 // @f4 0x141bfbcb0
 namespace ns_NiIntersector_Test {
@@ -143,17 +137,11 @@ void* NiIntersector_GetContactNormal(UnkObject* self) {
 }   // namespace ns_NiIntersector_GetContactNormal
 
 // @f4 0x141bfbf50
-namespace ns_NiIntersector_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: RTTI (.?AVNiIntersector@@)
-class NiIntersector {
-public:
-    virtual ~NiIntersector() {}
-};
 
 // src: RTTI (slot 0 of NiIntersector's vtable: its scalar deleting destructor, written out). Runs the destructor
 // chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
@@ -168,4 +156,3 @@ void* ScalarDeletingDestructor(NiIntersector* object, unsigned int flags)
     }
     return object;
 }
-}   // namespace ns_NiIntersector_scalar_deleting_dtor

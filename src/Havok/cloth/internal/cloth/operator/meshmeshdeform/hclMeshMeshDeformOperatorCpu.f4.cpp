@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "shared/hclOperator.h"
+#include "types/hclVectorBuffer.h"
+#include "types/FloatMeshMeshDeformOutput.h"
 
 // @f4 0x141eb2270
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -74,16 +76,6 @@ public:
     int m_initialCapacity;
 };
 
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkUint8 m_unk0d;
-    hkUint16 m_unk0e;
-    hkUint32 m_flags;
-    hkUint32 m_unk14;
-};
 
 struct hclTriangleBuffer
 {
@@ -132,7 +124,6 @@ struct MethodINVERT
 };
 
 class SimdMeshMeshDeformOutput {};
-class FloatMeshMeshDeformOutput {};
 class EmptyMeshMeshDeformOutput {};
 
 template <class PositionOutput, class NormalOutput>

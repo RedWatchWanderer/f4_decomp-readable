@@ -9,10 +9,11 @@
 #include "BSReadWriteLock.h"
 #include "Setting.h"
 #include <DirectXMath.h>
+#include "NiAVObject.h"
+#include "types/BGSAction.h"
 
 class Actor;
 class TESObjectREFR;
-class NiAVObject;
 class bhkCharacterController;
 
 template<class T> inline T& Member(void* owner, size_t offset) {
@@ -408,7 +409,6 @@ extern void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPr
 struct ActionTarget { Actor* target; bool secondary, queued, force; };
 extern void Actor_RagdollInstant(Actor*, ActionTarget*);
 extern void* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-class BGSAction;
 class TESIdleForm;
 class TESActionData {
 public:

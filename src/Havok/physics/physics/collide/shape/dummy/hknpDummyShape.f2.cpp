@@ -1,16 +1,12 @@
 // Functions of Havok/physics/physics/collide/shape/dummy/hknpDummyShape in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hknpShapeSignals.h"
 
 // @f4 0x141e25170
 namespace ns_hknpDummyShape_setAabb {
 extern void hkSignal1_unsigned_char_fire(void* signal, unsigned char value);
 
-// Signal slots of a shape; the mutated signal object starts at offset zero.
-struct hknpShapeSignals
-{
-    unsigned char slots[0x10];
-};
 
 // hknpShape base fields occupy the first 0x30 bytes; the convex radius lives
 // at 0x14, the axis-aligned box at 0x30 and the signals at 0x50.

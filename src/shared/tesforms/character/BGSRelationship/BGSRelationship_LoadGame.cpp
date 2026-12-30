@@ -1,6 +1,7 @@
 #include "TESForm.h"
 #include "Setting.h"
 #include <typeinfo>
+#include "types/BGSAssociationType.h"
 
 // src: PC_PDB_2019 0x140588df0
 
@@ -17,8 +18,6 @@ void GenerateCRC(unsigned int& aruiCRC, unsigned __int64 aulValue, unsigned int 
 }
 
 class TESNPC;
-class BGSAssociationType : public TESForm {
-};
 
 class BGSLoadGameBuffer {
 public:

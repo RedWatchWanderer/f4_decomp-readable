@@ -6,7 +6,6 @@
 #include <new>
 
 // @f4 0x141c613c0
-namespace ns_NiMeshParticleSystem_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
 public:
@@ -72,4 +71,3 @@ NiObject* NiMeshParticleSystem::CreateObject()
     }
     return 0;
 }
-}   // namespace ns_NiMeshParticleSystem_CreateObject

@@ -4,6 +4,7 @@
 #include "NiRefObject.h"
 #include "shared/NiColorA.h"
 #include "NiObjectNET.h"
+#include "types/NiInterpolator.h"
 
 // @f4 0x141c31b00
 namespace ns_NiBlendColorInterpolator_LoadBinary {
@@ -136,58 +137,6 @@ public:
     T Flags;
 };
 
-// src: PDB 1.10.155 (the destructor and slot 41, the colour Update, members); the slots this function does not call
-// are named by their vtable offsets (the one at 0x008 as unknownVirtual008, beside the field of that name)
-class NiInterpolator
-{
-public:
-    virtual ~NiInterpolator();
-    virtual void unknownVirtual008();
-    virtual void GetRTTI();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void unknown140();
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, NiColorA& kValue);
-
-protected:
-    uint8_t unknown008[0x8];
-    float m_fLastTime;
-};
 
 // src: PDB 1.10.155 (members, GetManagerControlled, GetSingleUpdateTime)
 class NiBlendInterpolator : public NiInterpolator

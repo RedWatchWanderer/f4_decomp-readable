@@ -26,16 +26,26 @@
 #include "BSTSingletonImplicit.h"
 #include "BSHandleRefObject.h"
 #include "TESFileContainer.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSMusicType.h"
+#include "types/TESFaction.h"
+#include "types/TESFullName.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSEncounterZone.h"
+#include "types/SpecialRefData.h"
+#include "types/UniqueNPCData.h"
+#include "types/BGSLocationRefType.h"
+#include "types/SpecialRefMetaData.h"
+#include "types/BGSKeyword.h"
+#include "Actor.h"
+#include "types/Calendar.h"
+#include "types/BGSListForm.h"
 
 // @f4 0x14037eb30
 namespace ns_BGSLocation_InitItemImpl {
 class TESFile;
 class TESObjectREFR;
 class BGSLocationRefType;
-class ExtraDataList {
-public:
-  bool HasLocationRefType(const BGSLocationRefType *) const;
-};
 class BGSLocation;
 class TESFileArray;
 class TESForm {
@@ -57,8 +67,6 @@ public:
     return (*reinterpret_cast<FormTable **>(this))->AsReference(this);
   }
 };
-class BGSMusicType : public TESForm {};
-class TESFaction : public TESForm {};
 class BGSLocationRefType : public TESForm {};
 class TESNPC : public TESForm {};
 class BSHandleRefObject {
@@ -252,19 +260,6 @@ class TESFile {
     char fileState[0x2b8];
     unsigned uiChunkSize;
 };
-class TESFullName : public BaseFormComponent {
-  public:
-    void *strFullName;
-};
-class BGSKeywordForm : public BaseFormComponent {
-  public:
-    char keywordData[0x18];
-};
-class TESFaction;
-class BGSMusicType;
-class BGSEncounterZone;
-struct SpecialRefData;
-struct UniqueNPCData;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 struct UnloadedRefData {
     unsigned uiRefID, uiParentSpaceID, uiCellKey;
@@ -490,10 +485,7 @@ extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // TESDa
 struct SpecialRefData;
 struct UniqueNPCData;
 struct OverrideData;
-struct BGSLocationRefType;
 class TESFaction;
-class BGSMusicType;
-class BGSEncounterZone;
 class TESObjectREFR;
 
 class BGSLocation
@@ -944,7 +936,6 @@ struct Unknown_Functor {
 };
 
 class TESFile;
-class BGSLocationRefType;
 
 // The base of every form.  src: PC_PDB_2019 TESForm, f4decomp_symbols.json (GetFile)
 class TESFileArray;
@@ -1064,8 +1055,6 @@ void BSTArray_ConditionalRemove_SpecialRefData(SpecialRefDataArray* apArray, con
 
 // A location.  src: PC_PDB_2019 BGSLocation
 class TESFaction;
-class BGSMusicType;
-class BGSEncounterZone;
 class BGSLocation {
 public:
     static void FillUnloadedRefDataForRef(TESObjectREFR* apRef, UnloadedRefData& arData);
@@ -1265,7 +1254,6 @@ public:
 };
 
 class BGSLocation;
-class BGSLocationRefType;
 
 class ExtraDataList {
 public:
@@ -1441,11 +1429,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-struct SpecialRefMetaData
-{
-    unsigned int uiFlags;
-    unsigned int uiLastSeenTime;
-};
 
 struct SpecialRefMetaEntry;
 
@@ -1718,10 +1701,6 @@ public:
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
 
-class BGSKeyword : public TESForm {
-public:
-    unsigned int GetFormID() const { return iFormID; }
-};
 
 class BGSLocation;
 
@@ -2026,8 +2005,6 @@ public:
 };
 
 
-class BGSKeyword : public TESForm {
-};
 
 class BGSLocation;
 
@@ -2196,25 +2173,13 @@ struct SpecialRefMetaData {
     unsigned int uiLastSeenTime;
 };
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-public:
-    bool GetRefRespawns() const;
-};
 
-class Actor : public TESObjectREFR {
-public:
-    bool ShouldReset(unsigned int auiHours, bool abForce) const;
-};
 
 class TESObjectCELL {
 public:
     static bool CheckShouldReset(unsigned int auiHours, unsigned int auiLastSeen, bool abForce);
 };
 
-class Calendar {
-public:
-    unsigned int GetHoursPassed() const;
-};
 
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);
@@ -2660,7 +2625,6 @@ struct BSAutoReadLockPolicy {
     static void Unlock(T& lock) { lock.UnlockRead(); }
 };
 
-class BGSLocationRefType;
 class TESFile;
 
 class TESForm {
@@ -3065,17 +3029,12 @@ public:
     T* m_pObject;
 };
 
-class BGSLocationRefType;
 
 class BGSLocation {
 public:
     static bool IsRefDisabled(unsigned int auiRefID);
 };
 
-class BGSListForm {
-public:
-    int GetItemIndex(const TESForm* apForm) const;
-};
 
 namespace BSContainer {
 enum ForEachResult {
@@ -3118,10 +3077,6 @@ public:
     bool GetRefRespawns() const;
 };
 
-class Actor : public TESObjectREFR {
-public:
-    bool ShouldReset(unsigned int auiHours, bool abForce) const;
-};
 
 class TESObjectCELL {
 public:

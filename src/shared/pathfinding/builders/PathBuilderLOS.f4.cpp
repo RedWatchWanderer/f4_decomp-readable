@@ -12,6 +12,11 @@
 #include "BSPathingLocation.h"
 #include "MemoryManager.h"
 #include "shared/BSPathingActorAttributes.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSNavmeshTriangle.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BSPathingStart.h"
+#include "types/BSPathingLOSMap.h"
 
 // @f4 0x1407a4f60
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -27,15 +32,9 @@ class BSNavmesh;
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 
-class BSNavmeshInfo;
 
 extern BSNavmeshInfo *BSNavmesh_QNavmeshInfo(const class BSNavmesh *);
 
-struct BSNavmeshTriangle {
-  unsigned short Vertices[3], Triangles[3];
-  float fHeight;
-  unsigned TriangleFlags, traversal;
-};
 class BSNavmesh : public BSIntrusiveRefCounted {
 public:
   virtual ~BSNavmesh();
@@ -78,9 +77,6 @@ struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
   BSFastNavmeshTriLocation(const BSFastNavmeshTriLocation &o) : BSFastNavmeshTriHandle(o), center(o.center) {}
 };
 static_assert(sizeof(BSFastNavmeshTriLocation) == 32, "node stride");
-struct BSFastNavmeshEdgeHandle {
-  char edgeData[24];
-};
 template <class T> struct NodeArray : BSTArray<T, BSTArrayHeapAllocator> {
   NodeArray(unsigned count) {
 
@@ -139,10 +135,6 @@ struct BSPathingGoal {
   BSPathingLocation Location;
   float fZDelta, fGoalRadius, fNormalizedSpeedAtGoal;
 };
-struct BSPathingStart {
-  BSPathingLocation Location;
-  float Tangent;
-};
 class BSPathingRequest : public BSIntrusiveRefCounted {
 public:
   virtual ~BSPathingRequest();
@@ -186,7 +178,6 @@ public:
 };
 static_assert(offsetof(BSPathingSolution, iLastLoadedVirtualNodeIndex) == 0x8c, "node index");
 extern unsigned BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo(VirtualNodes *, NiPoint3, const BSNavmeshInfo *);
-class BSPathingLOSMap;
 extern bool BSPathingLOSMap_GetUnseenNavMeshAndTriangle(const BSPathingLOSMap *, BSTSmartPointer<BSNavmesh> &, unsigned short &);
 class NavMeshSearchLOS {
 public:

@@ -30,6 +30,11 @@
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
 #include "shared/HashEntry.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiNode.h"
+#include "types/NiTimeController.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1427acf10
 namespace ns_BSPrecomputedVisibility_InitSDM {
@@ -784,10 +789,6 @@ bool IsAABBVisible_Umbra_OcclusionBuffer(void* a, void* b, void* c)
 
 // @f4 0x1427b0630
 namespace ns_BSPrecomputedVisibility_SetupUmbraCameraTransform {
-class NiCollisionObject;
-class NiExtraDataContainer;
-class NiNode;
-class NiTimeController;
 
 
 
@@ -1468,7 +1469,6 @@ bool lambda_c57c01cdcf7597103e6d09a2b57f4430::operator()(const VisibilityRenderD
 // @f4 0x1427b1150
 namespace ns_AddUnique_Umbra_Tome_BSScrapArrayAllocator {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* scrapHeap;      // 0x00

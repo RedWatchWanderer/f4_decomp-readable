@@ -33,6 +33,13 @@
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/BSAutoLockWriteLockPolicy.h"
+#include "types/BSPerformanceTimer.h"
+#include "types/BSPathingStart.h"
+#include "types/BSPathingGoal.h"
+#include "types/BSActorPathingMessageQueue.h"
+#include "types/BSPathingNode.h"
+#include "types/NiCamera.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x1424a4660
 namespace ns_BSActorPathingMessageQueue_Pop {
@@ -208,7 +215,6 @@ public:
     char unknown_00bc[0x5b80 - 0xbc];
 };
 
-struct BSPerformanceTimer { char unknown_0000[1]; };
 
 // src: PC_PDB_2019 (BSPathManager)
 class BSPathManager
@@ -311,17 +317,7 @@ struct CellRef {
   }
 };
 
-struct BSPathingStart {
-  BSPathingLocation Location;
-  float Tangent;
-};
 
-struct BSPathingGoal {
-  NiPoint3 TargetPoint;
-  float fTargetAngleTolerance;
-  BSPathingLocation Location;
-  float fZDelta, fGoalRadius, fNormalizedSpeedAtGoal;
-};
 
 struct BSPathingSearchParameters {
   float fPreferredCostFactor, fTangentSmoothingFactor;
@@ -427,7 +423,6 @@ typedef BSTSmartPointer<BSPathingSolution> SolutionPtr;
 extern const SolutionPtr &BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(SolutionPtr *self, const SolutionPtr &aRhs);
 
 
-struct BSPerformanceTimer {};
 
 class BSPathManager {
 public:
@@ -878,8 +873,6 @@ void PathingTaskData::Process() {
 namespace ns_PathingTaskData_ProcessPhysicsPathingTask {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-class BSActorPathingMessageQueue;
-class BSPathingNode;
 class PathManagerImpl;
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -965,10 +958,6 @@ public:
     __int64 iTargetTime;
 };
 
-struct BSPerformanceTimer
-{
-    uint8_t unknown000;
-};
 
 class BSPathManager
 {
@@ -1152,7 +1141,6 @@ public:
     }
   }
 };
-class BSPathingNode;
 template <class T> class BSScrapArray;
 class BSPathingRequest {
 public:
@@ -1184,7 +1172,6 @@ template <class T> inline T *allocatePathObject() {
                           sizeof(T), 0, false);
   return p ? new (p) T : 0;
 }
-class BSActorPathingMessageQueue;
 class PathingTaskData {
 public:
   unsigned refCount;
@@ -1290,7 +1277,6 @@ public:
     }
   }
 };
-class BSPathingNode;
 template <class T> class BSScrapArray;
 class BSPathingRequest {
 public:
@@ -1323,7 +1309,6 @@ template <class T> inline T *allocatePathObject() {
                           sizeof(T), 0, false);
   return p ? new (p) T : 0;
 }
-class BSActorPathingMessageQueue;
 class PathingTaskData {
 public:
   unsigned refCount;
@@ -1701,10 +1686,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class BSPrecisionTimer {
-public:
-    static __int64 GetTimer();
-};
 
 extern float BSPrecisionTimer_fFrequencyMS;
 
@@ -1733,7 +1714,6 @@ extern BSPathManager BSPathManager_QInstance_instance;
 void atexit_BSPathManager_QInstance_instance();
 
 
-class NiCamera;
 
 class NiUpdateData {
 public:
@@ -3273,11 +3253,6 @@ public:
 };
 
 
-// src: reasoned
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase
-{
-    void* Allocate(unsigned int auiBytes) const throw();   // 0x141b138a0
-};
 
 // A container of N-slot pages, each page kept until the container dies.
 // src: reasoned (member names Reserve, Add, begin and Iterator from the game's symbols)

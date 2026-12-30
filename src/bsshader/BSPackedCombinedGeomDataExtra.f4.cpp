@@ -18,6 +18,10 @@
 #include <xmmintrin.h>
 #include "NiObject.h"
 #include "shared/NiColorA.h"
+#include "types/BSFadeNode.h"
+#include "types/NiRTTI.h"
+#include "types/ScrapHeap.h"
+#include "types/BSLightingShaderMaterialBase.h"
 
 // @f4 0x142843460
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -242,7 +246,6 @@ public:
     uint16_t VertexCount;
 };
 
-class BSFadeNode;
 
 static inline uint32_t VertexSize(const BSGeometry* geom) { return (uint32_t)(geom->vertexDesc << 2) & 0x3C; }
 static inline uint32_t AttributeOffset(uint64_t desc, uint32_t shift) { return (uint32_t)(desc >> shift) & 0x3C; }
@@ -682,7 +685,6 @@ struct NiBound {
     };
 };
 
-struct NiRTTI;
 
 class BSShaderMaterial {
   public:
@@ -779,7 +781,6 @@ extern const BSFixedString BSPackedCombinedGeomDataExtra_TagS;
 extern const NiRTTI BSLightingShaderProperty_ms_RTTI;
 extern const NiPoint3 NiPoint3_ZERO;
 
-class ScrapHeap;
 struct BSTObjectArenaScrapAllocBase {
     ScrapHeap* pArena;
     BSTObjectArenaScrapAllocBase();
@@ -1180,10 +1181,6 @@ struct NiBound {
     float m_fRadius;
     int m_iRadiusAsInt;
   };
-};
-struct BSLightingShaderMaterialBase {
-  char materialData[0xb8];
-  float fLookupScale;
 };
 struct BSShaderProperty {
   char propertyData[0x58];

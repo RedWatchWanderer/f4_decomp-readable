@@ -10,6 +10,9 @@
 #include "BSFixedString.h"
 #include "NiAVObject.h"
 #include "NiObjectNET.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
 
 // @f4 0x140265bd0
 namespace ns_NVFlex_DebrisNode_ctor {
@@ -61,9 +64,6 @@ Object* NVFlex_DebrisNode_ctor(Object* apThis)
 
 // @f4 0x140265cb0
 namespace ns_NVFlex_DebrisNode_dtor {
-class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
 class NiNode;
 
 

@@ -4,6 +4,8 @@
 #include "ENUM_FORM_ID.h"
 #include "shared/IMemoryStoreBase.h"
 #include "shared/IMemoryStore.h"
+#include "types/ScrapHeap.h"
+#include "shared/BGSSaveLoadBuffer.h"
 
 // src: PC_PDB_2019 0x140d0ad50 (function name and the parameter and local compressedBuffer names)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and parameter names, layouts and template
@@ -29,48 +31,6 @@ void SaveGameSizeToBuffer(char* apBuffer, unsigned int aiSize, SIZE_TYPE aeSizeT
 
 
 
-// src: PDB 1.10.155 (the base, the destructor and its overrides, Allocate and Deallocate with their parameters,
-// the static members, members at their offsets, the size, 0x90)
-class ScrapHeap : public IMemoryStore
-{
-public:
-    struct Block;
-    struct FreeBlock;
-    struct FreeTreeNode;
-
-    ScrapHeap(unsigned __int64 aReserveSize, unsigned __int64 aMinCommit);
-
-    virtual ~ScrapHeap();
-    virtual unsigned __int64 Size(const void* apMem) const;
-    virtual void GetMemoryStats(struct MemoryStats* apStats);
-    virtual bool ContainsBlockImpl(const void* apBlock) const;
-    virtual void* AllocateAlignImpl(unsigned __int64 aSize, unsigned int aAlignment);
-    virtual void DeallocateAlignImpl(void*& apBlock);
-
-    void* Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment);
-    void Deallocate(void* apMem);
-
-    static const unsigned __int64 BlockAlignC;
-    static const unsigned __int64 BlockMinSizeC;
-    static const unsigned __int64 MaxSmallBlockSizeC;
-    static const unsigned __int64 MaxSmallBlockC;
-    static const unsigned __int64 PhysPageSizeC;
-
-    ScrapHeap::FreeBlock* pSmallBlockA[6];   // 08
-    ScrapHeap::FreeTreeNode* pFreeList;       // 38
-    ScrapHeap::Block* pLastBlock;             // 40
-    void* pBaseAddress;                       // 48
-    char* pEndAddress;                        // 50
-    char* pCommitEnd;                         // 58
-    unsigned __int64 ReserveSize;             // 60
-    unsigned __int64 MinCommit;               // 68
-    unsigned __int64 TotalAllocated;          // 70
-    unsigned int KeepPagesRequest;            // 78
-    unsigned int TotalFreeBlocks;             // 7c
-    unsigned int FreeSmallBlocks;             // 80
-    unsigned int TotalAllocatedBlocks;        // 84
-    unsigned int PMPBarrier;                  // 88
-};
 
 namespace BGSSaveLoadUtilities
 {
@@ -123,21 +83,6 @@ struct BGSSaveLoadFormInfo
     unsigned char cData;   // 00
 };
 
-// src: PDB 1.10.155 (the class, the constructor, AllocateBuffer and the other methods with their parameters,
-// the member, the size, 0x8)
-class BGSSaveLoadBuffer
-{
-public:
-    BGSSaveLoadBuffer();
-
-    void CopyBuffer(const char* apBuffer, unsigned int auiSize);
-    void AllocateBuffer(unsigned int auiSize);
-    void DeleteBuffer();
-    void ReleaseBuffer();
-    bool QEmpty() const;
-
-    char* pBuffer;   // 00
-};
 
 class BGSSaveFormBuffer;
 

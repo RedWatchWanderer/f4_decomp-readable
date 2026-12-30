@@ -12,6 +12,8 @@
 #include "shared/NiRefObj.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/MessageData.h"
+#include "types/IUIMessageData.h"
+#include "types/ControlMap.h"
 
 // @f4 0x140bc58b0
 namespace ns_StreamingInstallMenu_dtor {
@@ -105,7 +107,6 @@ enum UI_MESSAGE_RESULTS {
     kMessageResult_Handled = 0,
 };
 
-class IUIMessageData;
 
 // A message to a menu.  src: PC_PDB_2019 (class name and layout)
 class UIMessage {
@@ -119,9 +120,6 @@ public:
     UI_MESSAGE_TYPE eType;        // +10
 };
 
-// The data of a UI message.  src: PC_PDB_2019 (class name)
-class IUIMessageData : public UIMessage {
-};
 
 // The engine's string.  src: PC_PDB_2019 (class name and layout)
 template <class C, int N, class Policy>
@@ -160,12 +158,6 @@ namespace UserEvents {
     };
 }
 
-// Maps input to user events.  src: PC_PDB_2019 (class name)
-class ControlMap {
-public:
-    // src: PC_PDB_2019 (bound name)
-    bool PopInputContext(UserEvents::INPUT_CONTEXT_ID context);
-};
 // The control map.  src: PC_PDB_2019 (ControlMap* pinstanceS)
 extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 

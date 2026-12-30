@@ -495,7 +495,6 @@ BSContainer::ForEachResult lambda_8b297e853be91dc3c22f6b8186142a5b::operator()(c
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1402d7c80
-namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BGSMaterialSwap_Entry_ctor {
 struct BSStringPool_Entry;
 
 
@@ -522,7 +521,6 @@ BSTScatterTableDefaultKVStorage<BSFixedString, BGSMaterialSwap::Entry>::BSTScatt
     : Key(aKey), Value(aValue)
 {
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BGSMaterialSwap_Entry_ctor
 
 // @f4 0x1402d7d80
 namespace ns_ConcreteObjectFormFactory_BGSMaterialSwap_145_111_4_ctor {

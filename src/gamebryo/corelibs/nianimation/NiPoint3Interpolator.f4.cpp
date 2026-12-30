@@ -5,6 +5,8 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiPosData.h"
 
 // @f4 0x141c428b0
 namespace ns_NiPoint3Interpolator_CreateClone {
@@ -73,7 +75,6 @@ public:
     static void operator delete(void* memory);
 };
 
-class NiCloningProcess;
 
 template <class T>
 class NiPointer
@@ -160,12 +161,6 @@ namespace ns_NiPoint3Interpolator_GetSequenceInterpolator {
 
 
 
-// src: PDB 1.10.155 (base, GetSequenceData and its parameters)
-class NiPosData : public NiRefObject
-{
-public:
-    void GetSequenceData(float fStartTime, float fEndTime, NiPointer<NiPosData>& aspPosData);
-};
 
 // src: PDB 1.10.155 (members, the virtual destructor, GetSequenceInterpolator and its parameters)
 class NiInterpolator

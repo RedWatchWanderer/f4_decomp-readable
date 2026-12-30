@@ -5,6 +5,8 @@
 #include "shared/BSISoundCategory.h"
 #include "TESForm.h"
 #include "ENUM_FORM_ID.h"
+#include "BaseFormComponent.h"
+#include "types/TESFullName.h"
 
 // @f4 0x140bc3700
 #pragma push_macro("SF_INLINE")
@@ -433,27 +435,8 @@ public:
 }  // namespace Scaleform
 
 class TESFile;
-// A part of a form.  src: PC_PDB_2019 (class name); virtual functions src: modding community (CommonLibF4)
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual unsigned int GetFormComponentType() const;
-    virtual void InitializeDataComponent() = 0;
-    virtual void ClearDataComponent() = 0;
-    virtual void InitializeDataComponent(TESFile* file);
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent* component);
-    virtual void CopyComponent(BaseFormComponent* component, TESForm* owner);
-};
 
 
-// A form's name.  src: PC_PDB_2019 (class name); virtual functions src: modding community (CommonLibF4)
-class TESFullName : public BaseFormComponent {
-public:
-    virtual const char* GetFullName() const;
-    virtual unsigned int GetFullNameLength() const;
-    uint8_t pad08[0x8];
-};
 
 // A sound category, with its volume and whether the settings menu shows it.  src: PC_PDB_2019 (class name and bases);
 // layout src: reasoned (the volume, the flags and the default menu volume the settings menu reads)

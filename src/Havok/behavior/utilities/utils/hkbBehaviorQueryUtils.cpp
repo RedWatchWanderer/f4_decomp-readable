@@ -10,6 +10,8 @@
 #include "shared/HashSlot.h"
 #include "shared/hkStringMapOperations.h"
 #include "shared/hkCachedHashMap.h"
+#include "types/hkbBehaviorQueryUtils.h"
+#include "types/hkbAnimationBindingWithTriggers.h"
 
 // @f4 0x141a7f5f0
 namespace ns_hkbBehaviorQueryUtils_getLoadedAnimations {
@@ -348,7 +350,6 @@ int hkbBehaviorQueryUtils_getReferencedAnimations(Object2* behavior, Object* ref
 }   // namespace ns_hkbBehaviorQueryUtils_getReferencedAnimations
 
 // @f4 0x141a7ffb0
-namespace ns_hkbBehaviorQueryUtils_isNodeActive {
 // hkbBehaviorQueryUtils::isNodeActive
 // src: PC_PDB_2019 0x141a7ffb0
 
@@ -371,10 +372,6 @@ public:
     hkBool m_isActive;                    // 1AA
 };
 
-class hkbBehaviorQueryUtils {
-public:
-    static bool isNodeActive(const hkbBehaviorGraph* behavior, const char* nodeName);
-};
 
 bool hkbBehaviorQueryUtils::isNodeActive(const hkbBehaviorGraph* behavior, const char* nodeName)
 {
@@ -389,7 +386,6 @@ bool hkbBehaviorQueryUtils::isNodeActive(const hkbBehaviorGraph* behavior, const
     }
     return false;
 }
-}   // namespace ns_hkbBehaviorQueryUtils_isNodeActive
 
 // @f4 0x141a80050
 namespace ns_hkbBehaviorQueryUtils_isStateActive {
@@ -864,11 +860,6 @@ Element* hkArrayBase_hkbHandIkTransforms_expandOne(Object* array, void* lock)
 
 // @f4 0x141a81770
 namespace ns_hkArrayBase_hkbAnimationBindingWithTriggers_pushBack_hkbBehaviorQueryUtils {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -885,7 +876,6 @@ public:
     }
 };
 
-class hkbAnimationBindingWithTriggers;
 
 template<typename T>
 class hkArrayBase
@@ -1069,7 +1059,6 @@ LocalHashSlot* hkArrayBase_hkbHandIkTransforms_reserve(LocalHashTable* table, Lo
 
 // @f4 0x141a81900
 namespace ns_hkArrayBase_hkbAnimationBindingWithTriggers_reserveExactly {
-class hkbAnimationBindingWithTriggers;
 
 struct hkResult
 {

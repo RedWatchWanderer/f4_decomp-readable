@@ -23,6 +23,11 @@
 #include "fields/MagicItem.h"
 #include "fields/EffectItem.h"
 #include "fields/FindNonExcludedDeliveryFunctor.h"
+#include "types/EffectItem.h"
+#include "types/TESFullName.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x1400775e0
 namespace ns_MagicItem_lambda_3917b636_operator_call {
@@ -146,7 +151,6 @@ float MagicItem_GetRange()
 
 // @f4 0x140077870
 namespace ns_MagicItem_CanBeTrap {
-class EffectItem;
 
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 namespace MagicSystem { enum Delivery { kSelf = 0, kTouch = 1, kAimed = 2, kTargetActor = 3, kTargetLocation = 4 }; }
@@ -2015,7 +2019,6 @@ namespace ns_MagicItem_RemoveAllEffects {
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-struct EffectItem;
 
 extern void EffectItem_dtor(EffectItem* effect);
 extern void MemoryManager_UpdateInitState(char* buffer, uint32_t* initFence);
@@ -2057,19 +2060,7 @@ struct TESBoundObject
     uint64_t SoundTagComponent;
 };
 
-struct TESFullName
-{
-    uint64_t unk00;
-    uint64_t strFullName_StringData_pData;
-};
 
-struct BGSKeywordForm
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t pKeywordsA;
-    uint64_t unk18;
-};
 
 class MagicItem : public TESBoundObject, public TESFullName, public BGSKeywordForm
 {
@@ -2342,9 +2333,6 @@ void* FindEntryForCurrentIdentity(void* owner)
 
 // @f4 0x140079130
 namespace ns_MagicItem_HasKeyword {
-class BGSKeyword;
-class TBO_InstanceData;
-class EffectItem;
 
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer
@@ -2408,14 +2396,6 @@ public:
     char unk08[0x68 - 0x08];
 };
 
-// src: PC_PDB_2019 (TESFullName, reduced)
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-
-    const char* pFullName;  // 08
-};
 
 
 // src: PC_PDB_2019 (IKeywordFormBase)
@@ -4521,7 +4501,6 @@ false_ret:
 // @f4 0x14007b440
 namespace ns_MagicItemFindKeywordFunctor_MatchCondition {
 class EffectSetting;
-class BGSKeyword;
 struct Effect {
     EffectItemData data;
     EffectSetting* baseEffect;

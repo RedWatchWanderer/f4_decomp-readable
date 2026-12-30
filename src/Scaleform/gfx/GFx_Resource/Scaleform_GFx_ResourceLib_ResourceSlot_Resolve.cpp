@@ -1,17 +1,9 @@
 #include "f4_common.h"
 #include <intrin.h>
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
 
 // Win32 (declared by hand: the build has no Windows SDK headers)
-class _RTL_CRITICAL_SECTION_DEBUG;
-struct _RTL_CRITICAL_SECTION
-{
-    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-    long LockCount;
-    long RecursionCount;
-    void* OwningThread;
-    void* LockSemaphore;
-    unsigned __int64 SpinCount;
-};
 typedef _RTL_CRITICAL_SECTION CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);

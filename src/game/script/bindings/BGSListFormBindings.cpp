@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include <utility>
 #include "shared/PapyrusVariable.h"
+#include "TESForm.h"
+#include "types/BGSListForm.h"
 
 // @f4 0x1413d35c0
 namespace ns_GameScript_BindListFormTypeToScript {
@@ -228,14 +230,6 @@ void GameScript_BindListFormToScript(PapyrusVM** machine) {
 namespace ns_GameScript_BindListFormToScript_mem_FormList_AddForm_FormList_AddForm {
 #ifndef F4_BGS_LIST_FORM_DECL
 #define F4_BGS_LIST_FORM_DECL
-class TESForm;
-class BGSListForm
-{
-public:
-    void AddScriptAddedForm(TESForm*);
-    TESForm* GetItemAtIndex(unsigned);
-    void RemoveScriptAddedForm(TESForm*);
-};
 #endif
 
 void GameScript_BindListFormToScript_mem_FormList_AddForm_FormList_AddForm(void*, void*, BGSListForm* list, TESForm* form)
@@ -250,14 +244,6 @@ void GameScript_BindListFormToScript_mem_FormList_AddForm_FormList_AddForm(void*
 namespace ns_GameScript_BindListFormToScript_mem_FormList_GetAt_FormList_GetAt {
 #ifndef F4_BGS_LIST_FORM_DECL
 #define F4_BGS_LIST_FORM_DECL
-class TESForm;
-class BGSListForm
-{
-public:
-    void AddScriptAddedForm(TESForm*);
-    TESForm* GetItemAtIndex(unsigned);
-    void RemoveScriptAddedForm(TESForm*);
-};
 #endif
 
 TESForm* GameScript_BindListFormToScript_mem_FormList_GetAt_FormList_GetAt(void*, void*, BGSListForm* list, unsigned index)
@@ -282,14 +268,6 @@ bool GameScript_BindListFormToScript_mem_FormList_HasForm_FormList_HasForm(void*
 namespace ns_GameScript_BindListFormToScript_mem_FormList_RemoveAddedForm_FormList_RemoveAddedForm {
 #ifndef F4_BGS_LIST_FORM_DECL
 #define F4_BGS_LIST_FORM_DECL
-class TESForm;
-class BGSListForm
-{
-public:
-    void AddScriptAddedForm(TESForm*);
-    TESForm* GetItemAtIndex(unsigned);
-    void RemoveScriptAddedForm(TESForm*);
-};
 #endif
 
 void GameScript_BindListFormToScript_mem_FormList_RemoveAddedForm_FormList_RemoveAddedForm(void*, void*, BGSListForm* list, TESForm* form)

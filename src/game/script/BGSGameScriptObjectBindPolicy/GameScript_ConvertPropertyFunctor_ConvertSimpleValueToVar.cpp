@@ -15,6 +15,8 @@
 #include <utility>
 #include "shared/BSTArrayIteratorBase.h"
 #include "BSTEventSink.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 extern "C" void BSScript_ICachedErrorMessage_ctor(void*);
 extern "C" void BSScript_ICachedErrorMessage_dtor(void*);
@@ -175,7 +177,6 @@ struct BSTScatterTableDefaultHashPolicy
 {
 };
 
-class ScrapHeap;
 
 // src: PDB 1.10.155 (class template scrap allocator: its heap member, the size, 0x8, and the constructor)
 template <class TEntry>
@@ -326,7 +327,6 @@ class BSTScrapHashMap : public BSTHashMapBase<BSTHashMapTraits<TKey, TValue, BST
 template <class T0, template <class> class T1> class BSTSet;
 template <class T0, class T1, unsigned int T2> class BSTObjectArena;
 template <class T0> class BSTThreadScrapFunction;
-struct BSTObjectArenaScrapAlloc;
 namespace BSJobs { class JobList; }
 
 namespace BSScript

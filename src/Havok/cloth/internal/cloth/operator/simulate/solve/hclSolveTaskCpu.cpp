@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "havok_base.h"
+#include "types/hclClothInstance.h"
+#include "types/hclAntiPinchConstraintInstanceData.h"
 
 // @f4 0x141fb73c0
 namespace ns_hclSimulateOperator_solveTaskCpu {
@@ -150,7 +152,6 @@ struct hkMonitorStream {
     return *static_cast<hkMonitorStream *>(TlsGetValue(hkMonitorStream_m_instance));
   }
 };
-class hclClothInstance;
 class hclSimClothInstance;
 class hclConstraintSet {
 public:
@@ -164,10 +165,6 @@ public:
     reinterpret_cast<Solve>(vtable[9])(this, sim, cloth, index, stiffness,
                                        adapt);
   }
-};
-class hclAntiPinchConstraintInstanceData {
-public:
-  void step(float);
 };
 struct hclSimClothData {
   struct OverridableSimulationInfo {

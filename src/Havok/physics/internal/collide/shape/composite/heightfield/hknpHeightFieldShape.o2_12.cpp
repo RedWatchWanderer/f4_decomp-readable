@@ -6,6 +6,7 @@
 #include "havok_base.h"
 #include "hkcdRay.h"
 #include "hknpCollisionTypes.h"
+#include "types/hkRefCountedProperties.h"
 extern "C" {
 extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hknpHeightFieldShape[64];
 }
@@ -26,7 +27,6 @@ namespace hknpShapeType { enum Enum : int; }
 class hknpShapeSignals;
 struct hkcdGsk { struct Cache; };
 template<class T> class hkBlockStream { public: class Writer; };
-class hkRefCountedProperties;
 struct __declspec(align(16)) hknpShape : hkReferencedObject {
     enum ScaleMode { Surface, Vertices };
     unsigned short m_flags;

@@ -10,6 +10,8 @@
 #include "shared/BSTArrayIteratorBase.h"
 #include "NiPointer.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/bhkTrapListener.h"
 
 // @f4 0x141d6ec00
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -99,7 +101,6 @@ private:
     BSReadWriteLock* pLock;
 };
 
-class bhkNPCollisionObject : public NiRefObject {};
 
 
 
@@ -203,10 +204,6 @@ public:
     char managerState[0x60];
 };
 
-class bhkTrapListener {
-public:
-    virtual void Update(float afTime);
-};
 
 class hkbnpPhysicsInterface {
 public:

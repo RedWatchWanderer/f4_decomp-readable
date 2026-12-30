@@ -7,11 +7,11 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "ScriptLocals.h"
+#include "types/Script.h"
 
 inline void* operator new(size_t, void* p) { return p; }
 inline void operator delete(void*, void*) {}
 
-class Script;
 struct BSTSmartPointerIntrusiveRefCount;
 
 struct ConsoleLog {

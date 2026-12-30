@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "types/hkKeyPair.h"
 
 namespace hk1AxisSweep
 {
@@ -11,11 +12,6 @@ struct AabbInt  // src: PDB 1.10.155
 };
 }
 
-struct hkKeyPair  // src: PDB 1.10.155
-{
-    unsigned int m_keyA;
-    unsigned int m_keyB;
-};
 
 template <class T>
 struct hkPadSpu  // src: PDB 1.10.155

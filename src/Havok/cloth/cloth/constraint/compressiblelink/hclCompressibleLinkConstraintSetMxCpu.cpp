@@ -6,6 +6,7 @@
 #include <emmintrin.h>
 #include "havok_base.h"
 #include "shared/hclConstraintSet.h"
+#include "types/hclClothInstance.h"
 
 // @f4 0x141f81780
 namespace ns_hclCompressibleLinkConstraintSetMx_ctor_hclCompressibleLinkConstraintSetMxCpu {
@@ -111,7 +112,6 @@ struct hkMonitorStream {
 template <class T>
 struct hclMxBatchReaderCpu {};
 
-class hclClothInstance;
 
 class hclSimClothInstance {
 public:

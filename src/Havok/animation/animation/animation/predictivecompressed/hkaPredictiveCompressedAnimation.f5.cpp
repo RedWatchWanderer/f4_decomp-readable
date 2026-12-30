@@ -2,6 +2,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkaAnimatedReferenceFrame.h"
 
 // @f4 0x142016d10
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -83,7 +84,6 @@ const hkUint8* hkaPredictiveBlockCompression_decodeSingleFrame(const hkUint8* da
 
 class hkaSkeleton;
 class hkaAnimationBinding;
-class hkaAnimatedReferenceFrame;
 class hkaAnnotationTrack;
 
 // src: Havok 2014.1.0 SDK, Animation/Animation/Animation/hkaAnimation.h

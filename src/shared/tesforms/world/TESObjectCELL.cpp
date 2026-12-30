@@ -66,6 +66,24 @@
 #include "shared/BSTArrayIterator.h"
 #include "fields/TESObjectCELL.h"
 #include "fields/EXTERIOR_DATA.h"
+#include "NiAVObject.h"
+#include "types/BGSLightingTemplate.h"
+#include "types/NiNode.h"
+#include "types/NiRTTI.h"
+#include "types/Main.h"
+#include "types/LOADED_CELL_DATA.h"
+#include "types/BGSEncounterZone.h"
+#include "types/BGSLoadedReferenceCollection.h"
+#include "types/BGSObjectVisibilityManager.h"
+#include "types/ExtraDataList.h"
+#include "shared/HandleManager.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiCamera.h"
+#include "types/TESObjectLAND.h"
+#include "types/NavMeshArray.h"
+#include "types/ImageSpaceData.h"
 
 // @f4 0x1403ac1f0
 namespace ns_TESObjectCELL_lambda_3917b636_operator_call {
@@ -2601,12 +2619,6 @@ uint32_t ValueHolder::TESObjectCELL_GetDataFogFar()
 namespace ns_TESObjectCELL_GetDataFogNearColor {
 // src: PC_PDB_2019 0x1403b0440 (TESObjectCELL::GetDataFogNearColor, Shared/TESForms/World/TESObjectCELL.cpp)
 
-struct NiColor
-{
-	float r;
-	float g;
-	float b;
-};
 
 union Color
 {
@@ -2631,14 +2643,6 @@ struct INTERIOR_DATA
 	float fFogHighNearScale;             // 70
 };
 
-class BGSLightingTemplate
-{
-public:
-	float GetDataFogHighNearColorScale();
-
-	uint8_t pad00[0x28];
-	Color FogColorNear;                  // 28
-};
 
 uint32_t BGSLightingTemplate_GetDataFogNear(const BGSLightingTemplate* apTemplate);
 
@@ -4666,15 +4670,6 @@ void TESObjectCELL_AttachToPortalGraph(TESObjectCELL *cell) {
 
 // @f4 0x1403b2140
 namespace ns_TESObjectCELL_Load3D {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
 struct __declspec(align(16)) NiRow {
     float x, y, z, w;
     void Set(float newX, float newY, float newZ, float newW) {
@@ -4761,9 +4756,6 @@ struct SceneFlags {
         else value &= ~static_cast<unsigned __int64>(flag);
     }
 };
-class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
 struct NiNode : NiRefObject {
     void SetAppCulled(bool culled) { methods->setAppCulled(this, culled); }
     void AttachChild(NiNode* child, bool firstAvailable) { methods->attachChild(this, child, firstAvailable); }
@@ -4814,7 +4806,6 @@ struct BSMultiBoundNode : NiNode {
     NiPointer<BSMultiBound> bound;
     unsigned cullMode, lastAccumulatedTime;
 };
-class NiCamera;
 struct NiUpdateData {
     NiUpdateData() : time(0.0f), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
     float time;
@@ -4847,9 +4838,6 @@ enum CellCullMask {
     CullSoundMarkers = 1u << 10
 };
 
-class ExtraDataList;
-class TESObjectLAND;
-class NavMeshArray;
 struct TESObjectCELL {
     enum CellState : unsigned char { Loading = 3, Loaded = 4 };
     void CreateLoadedData();
@@ -7367,9 +7355,6 @@ public:
     virtual ~TESForm();
 };
 
-struct ImageSpaceData {
-    uint64_t unk;
-};
 
 class TESImageSpace : public TESForm {
 public:
@@ -8723,11 +8708,7 @@ class TESObjectREFR;
 class TESObjectCELL;
 class TESForm;
 class Actor;
-class BGSEncounterZone;
-class BGSLoadedReferenceCollection;
-class BGSObjectVisibilityManager;
 class TESWorldSpace;
-class ExtraDataList;
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
@@ -8829,7 +8810,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool
@@ -12154,12 +12134,6 @@ namespace ns_TESObjectCELL_SkipVisibleDistantFadeForLoadedCells {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
-class TESObjectREFR;
-template <class T>
-class NiPointer {
-public:
-  T *ptr;
-};
 
 class TESObjectCELL;
 class TES {
@@ -12170,12 +12144,6 @@ public:
 extern TES *tes_2;
 extern unsigned int TES_GetExteriorBufferSize(TES const *self); // TES::GetInteriorBufferSize
 
-struct LOADED_CELL_DATA {
-  char pad00[0x1f8];
-  unsigned __int64 uiVisibleDistantFadeInTime;
-  char pad200[8];
-  int iQueuedDistantRefCount;
-};
 
 extern int SkipVisibleDistantFadeFunc(NiPointer<TESObjectREFR> &aspRef);
 
@@ -17362,8 +17330,6 @@ void hknpCastShapeFuncs_castShapeConvex_hknpStaticCompoundShape(
 
 // @f4 0x1403c78f0
 namespace ns_ShouldUpdateFadeNode {
-class NiNode;
-class NiRTTI;
 class NiTimeController;
 class BSFadeNode;
 class TESObjectREFR;
@@ -17374,11 +17340,6 @@ public:
     NiTimeController* GetController(const NiRTTI* apRTTI) const;
 };
 
-class Main
-{
-public:
-    bool IsRoomVisible(NiNode* apRoom);
-};
 
 class BSFadeNode : public NiObjectNET
 {
@@ -22212,33 +22173,8 @@ int BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_5848695d(Entr
 namespace ns_BSTArray_ForEach_lambda_6544b12f {
 // TESObjectCELL::CullChildrenOfMultibounds  // src: PDB 1.10.155
 
-struct NiAVObject;
 
-// NiAVObject vtable prefix  // src: CommonLibF4
-struct NiAVObject
-{
-    virtual ~NiAVObject();
-    virtual void DeleteThis();
-};
 
-// BSHandleRefObject : NiRefObject  // src: CommonLibF4
-struct BSHandleRefObject
-{
-    virtual ~BSHandleRefObject(); // 0x00
-    virtual void DeleteThis();    // 0x08
-    unsigned int m_uiRefCount;    // 0x08
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 // TESObjectREFR  // src: PDB 1.10.155
 struct TESObjectREFR

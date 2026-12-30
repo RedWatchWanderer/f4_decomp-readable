@@ -31,6 +31,15 @@
 #include "hkcdRay.h"
 #include "shared/hknpQueryFilterData.h"
 #include "BSPointerHandle.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/ProjectileLaunchData.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/Projectile.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "shared/TESObjectWEAP.h"
+#include "types/BGSProjectileData.h"
+#include "NiAVObject.h"
+#include "types/ConeProjectile.h"
 
 // @f4 0x140fa7660
 namespace ns_ConeProjectile_lambda_3917b636_operator_call {
@@ -140,15 +149,8 @@ namespace ns_ConeProjectile_ctor_ProjectileLaunchData {
 // src: PC_PDB_2019 0x140fa77b0
 
 struct BSActiveGraphIfInactiveEvent {};
-struct BSAnimationGraphEvent {};
 namespace BGSInventoryListEvent { struct Event {}; }
 
-class ProjectileLaunchData
-{
-public:
-    NiPoint3 Origin;            // +0x00
-    char     m_pad0[160 - 12];
-};
 
 class TESForm
 {
@@ -547,38 +549,11 @@ void ConeProjectile_FinishLoadGame(void)
 
 // @f4 0x140fa7ed0
 namespace ns_ConeProjectile_Revert {
-struct BGSLoadFormBuffer;
 
-// Persisted projectile state that a load game restores.  src: PDB 1.10.155
-struct Projectile {
-    unsigned char m_base[0x270];
-};
 
 // The projectile-form data a cone projectile re-reads on revert.  src: PDB 1.10.155
 class TESObjectLIGH;
 class BGSExplosion;
-class BGSSoundDescriptorForm;
-class TESObjectWEAP;
-struct BGSProjectileData {
-    uint32_t iFlags;                // 0x00
-    float fGravity;                 // 0x04
-    float fSpeed;                   // 0x08
-    float fRange;                   // 0x0C
-    TESObjectLIGH* pLight;                   // 0x10
-    TESObjectLIGH* pMuzzleFlashLight;        // 0x18
-    float fExplosionProximity;      // 0x20
-    float fExplosionTimer;          // 0x24
-    BGSExplosion* pExplosionType;           // 0x28
-    BGSSoundDescriptorForm* pActiveSoundLoop;         // 0x30
-    float fMuzzleFlashDuration;     // 0x38
-    float fFadeOutTime;             // 0x3C
-    float fForce;                   // 0x40
-    BGSSoundDescriptorForm* pCountdownSound;          // 0x48
-    BGSSoundDescriptorForm* pDeactivateSound;         // 0x50
-    TESObjectWEAP* pDefaultWeaponSource;     // 0x58
-    float fConeSpread;              // 0x60
-    float fCollisionRadius;         // 0x64
-};
 
 struct BGSProjectile {
     unsigned char m_base[0xC0];
@@ -848,7 +823,6 @@ void ConeProjectile::Handle3DLoaded()
 // @f4 0x140fa8f40
 #pragma push_macro("g_vectorfConstants")
 namespace ns_ConeProjectile_DoPick {
-class NiAVObject;
 #define g_vectorfConstants g_vectorfConstants_2
 typedef hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> hknpBodyId;
 typedef hkHandle<unsigned short, 0xffff, struct hknpMaterialIdBaseDiscriminant> hknpMaterialId;
@@ -1271,7 +1245,6 @@ template void InstantiateVtable<ConeProjectile>();
 }   // namespace ns_ConeProjectile_vector_deleting_dtor_4
 
 // @f4 0x140fa9944
-namespace ns_ConeProjectile_vector_deleting_dtor_5 {
 // src: Reasoned from the TESObjectREFR base order.
 // Only the animation graph interface needs independent virtual dispatch here.
 // The preceding handle and event sinks occupy their usual positions.
@@ -1286,26 +1259,12 @@ public:
     BSTEventSink<BGSInventoryListEvent::Event> inventorySink;
 };
 
-// src: PC_PDB_2019 0x140fa9944
-// Partial Projectile layout through the animation graph interface.
-class Projectile : public ProjectileFormPrefix, public IAnimationGraphManagerHolder
-{
-public:
-    virtual ~Projectile();
-};
 
-// src: RTTI ConeProjectile
-class ConeProjectile : public Projectile
-{
-public:
-    virtual ~ConeProjectile();
-};
 
 // src: RTTI ConeProjectile, animation graph destructor override
 ConeProjectile::~ConeProjectile()
 {
 }
-}   // namespace ns_ConeProjectile_vector_deleting_dtor_5
 
 // @f4 0x140fa9950
 namespace ns_ConeProjectile_vector_deleting_dtor_6 {

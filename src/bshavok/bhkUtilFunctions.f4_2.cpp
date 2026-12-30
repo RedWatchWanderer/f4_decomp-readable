@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hknpShapeInstanceIdDiscriminant.h"
 
 // @f4 0x141d8eca0
 namespace ns_bhkUtilFunctions_ScaleShape {
@@ -278,7 +280,6 @@ template <class T> class hkRelArray {
     hkUint16 m_offset;
 };
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
   public:
     virtual int getType() const;
@@ -343,7 +344,6 @@ struct hknpShapeInstance {
     };
 };
 
-struct hknpShapeInstanceIdDiscriminant;
 typedef hkHandle<hkInt16, 0x7fff, hknpShapeInstanceIdDiscriminant> hknpShapeInstanceId;
 
 class hknpCompoundShape : public hknpShape {

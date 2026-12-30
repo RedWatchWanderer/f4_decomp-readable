@@ -19,6 +19,13 @@
 #include "shared/FindMatchingEdgeFunctorUseHandles.h"
 #include "TESForm.h"
 #include "shared/IProcedureTreeExecState.h"
+#include "types/BSActorPathingMessageQueue.h"
+#include "types/ActorMagicCaster.h"
+#include "types/ActorMover.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSLocation.h"
+#include "types/BSMovementDataChangedEvent.h"
 class Actor;
 // Q14: The actor handle needs a nontrivial copy for the two by-address formation arguments.
 template <> class BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > : public BSUntypedPointerHandle<21, 5>
@@ -353,7 +360,6 @@ public:
     bool bRequestGoalUnused;
 };
 
-class BSActorPathingMessageQueue;
 typedef BSTSmartPointer<BSPathingRequest> BSPathingRequestPtr;
 typedef BSTSmartPointer<BSPathingSolution> BSPathingSolutionPtr;
 typedef BSTSmartPointer<BSActorPathingMessageQueue> BSActorPathingMessageQueuePtr;
@@ -370,11 +376,6 @@ public:
     BSPathingSolutionPtr spSolution;
 };
 
-class BSActorPathingMessageQueue : public RefCountedPathObject
-{
-public:
-    bool TryPop(BSActorPathingMessage& arMessage);
-};
 
 class BSPathManager
 {
@@ -549,12 +550,6 @@ public:
 };
 
 struct ActorCPMEvent;
-class ActorMagicCaster;
-class ActorMover;
-class BGSDialogueBranch;
-class BGSKeyword;
-class BGSLocation;
-struct BSMovementDataChangedEvent;
 struct BSSubGraphActivationUpdate;
 class BSTransformDeltaEvent;
 class BipedAnim;

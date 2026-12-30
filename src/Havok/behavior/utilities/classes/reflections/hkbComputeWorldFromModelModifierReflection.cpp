@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141dede50
 // Same code as 0x1414d8440 (matched). Original name unknown.
@@ -37,11 +38,6 @@ void cleanupLoadedObjecthkbComputeWorldFromModelModifier(Object* apArg1)
 namespace ns_getVtablehkbComputeWorldFromModelModifier {
 // src: PC_PDB_2019 0x141dede80
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_i;
-};
 
 class hkbComputeWorldFromModelModifier
 {

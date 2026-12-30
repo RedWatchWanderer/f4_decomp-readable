@@ -1,5 +1,6 @@
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "shared/hknpCollisionQueryContext.h"
+#include "types/hkRefCountedProperties.h"
 // flags: /O2 /GS- /MD /GR
 // src: PC_PDB_2019 0x141661890 (port of matched sibling 0x14184bfa0)
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -215,7 +216,6 @@ struct hknpCollisionQueryType
 
 class hknpBody;
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:

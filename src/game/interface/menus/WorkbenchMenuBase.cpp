@@ -18,6 +18,8 @@
 #include "shared/BSAudioManager.h"
 #include "TESObjectREFR.h"
 #include "BSHandleRefObject.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x140be9ff0
 namespace ns_WorkbenchMenuBase_lambda_3917b636_operator_call {
@@ -475,7 +477,6 @@ void WorkbenchMenuBase_PreDisplay(Object* apArg1)
 
 // @f4 0x140beafb0
 namespace ns_WorkbenchMenuBase_PlayCraftingUseSound {
-class BGSSoundDescriptorForm;
 struct ExtraResolutionData;
 
 struct BSSoundHandle {
@@ -598,7 +599,6 @@ void WorkbenchMenuBase_StartCraftingSoundLoop(Object* apArg1, Object2* apArg2)
 // @f4 0x140beba10
 namespace ns_WorkbenchMenuBase_ModChoiceData_ctor_BGSConstructibleObject_TESBoundObject_uchar {
 class TESBoundObject;
-class TESForm;
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a_allocator);
 void BSTArrayBase_ctor(BSTArrayBase* a_base);
@@ -875,7 +875,6 @@ public:
 	unsigned char pad[0x80];
 };
 
-class ExtraDataList;
 template <class T, class RefCount>
 class BSTSmartPointer
 {

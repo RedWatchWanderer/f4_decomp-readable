@@ -18,7 +18,6 @@
 #include "shared/ThreadScrapAllocatorCopy.h"
 
 // @f4 0x1426ebfa0
-namespace ns_BSScript_Object_dtor {
 // BSScript_Object_dtor: destructor body of a script struct instance. When its variables were
 // constructed, clears each of them (the count comes from the struct type) and drops the
 // constructed flags; then releases the lock handle, the name and the type.
@@ -110,7 +109,6 @@ void ScriptStructInstance::BSScript_Object_dtor()
     name.~NameString();
     type.~TypeRef();
 }
-}   // namespace ns_BSScript_Object_dtor
 
 // @f4 0x1426ec040
 namespace ns_BSScript_Object_CastToString {

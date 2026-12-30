@@ -17,11 +17,12 @@
 #include "TESForm.h"
 #include "shared/HandleManager.h"
 #include "ActorPackage.h"
+#include "types/BGSKeyword.h"
+#include "types/ActorPackageData.h"
 
 // Private stand-ins for types without complete shared headers (layouts from the PDB facts; unproven where noted).
 
 class Actor;
-class BGSKeyword;
 class BGSListForm;
 class ExtraDataList;
 struct ObjectstoAcquire;
@@ -172,9 +173,6 @@ public:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetTargetOfConversation();
 };
 
-class ActorPackageData
-{
-};
 
 // src: PDB 1.10.155 (the patrol package data and its reference accessors)
 class PatrolActorPackageData : public ActorPackageData
@@ -314,7 +312,6 @@ namespace AIProcessPriv
     bool EvaluateReferenceforAcquire(TESObjectREFR* apRef, __int64 aiData);
 }
 
-class ActorPackageData;
 class CachedValues;
 
 

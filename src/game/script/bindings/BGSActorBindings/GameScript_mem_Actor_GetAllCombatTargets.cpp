@@ -1,4 +1,5 @@
 #include "BSTArray.h"
+#include "types/ScrapHeap.h"
 
 // BSScript::ArrayWrapper<Actor*> GameScript::`anonymous namespace'::mem_Actor_GetAllCombatTargets
 // src: PC_PDB_2019 0x1413887f0
@@ -6,7 +7,6 @@ void BSTArrayBase_ctor(BSTArrayBase* apThis); // BSTArrayBase::BSTArrayBase
 void BSTArrayBase_dtor(BSTArrayBase* apThis); // BSTArrayBase::~BSTArrayBase
 bool BSTArrayBase_InitialReserve(BSTArrayBase* apThis, const BSTArrayBase::IAllocatorFunctor& arFunctor, uint32_t auiCount, uint32_t auiItemSize); // BSTArrayBase::InitialReserve
 
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

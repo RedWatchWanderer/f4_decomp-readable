@@ -4,6 +4,8 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "fields/hkaInterleavedUncompressedAnimation.h"
+#include "types/hkaAnimatedReferenceFrame.h"
+#include "types/hkaAnimation.h"
 
 // @f4 0x141fa0f70
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -440,21 +442,10 @@ void hkaInterleavedUncompressedAnimation::sampleIndividualFloatTracks(float time
 // @f4 0x141fa1ad0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
-namespace ns_hkaInterleavedUncompressedAnimation_transformTrack {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define g_vectorfConstants g_vectorfConstants_2
 
-class hkaAnimatedReferenceFrame;
 class hkaAnnotationTrack;
-class hkaAnimation : public hkReferencedObject {
-public:
-    int m_type;
-    float m_duration;
-    int m_numberOfTransformTracks;
-    int m_numberOfFloatTracks;
-    const hkaAnimatedReferenceFrame* m_extractedMotion;
-    hkArray<hkaAnnotationTrack> m_annotationTracks;
-};
 class hkaInterleavedUncompressedAnimation : public hkaAnimation {
 public:
     hkArray<hkQsTransformf> m_transforms;
@@ -474,7 +465,6 @@ void hkaInterleavedUncompressedAnimation::transformTrack(int track, const hkQsTr
         samples[writeIndex].setMul(transform, original);
     }
 }
-}   // namespace ns_hkaInterleavedUncompressedAnimation_transformTrack
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")
 

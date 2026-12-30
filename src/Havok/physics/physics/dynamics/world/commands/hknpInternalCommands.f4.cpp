@@ -1,6 +1,7 @@
 // Functions of Havok/physics/physics/dynamics/world/commands/hknpInternalCommands in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
 
 // @f4 0x141772a50
 namespace ns_hknpInternalCommandProcessor_exec {
@@ -8,7 +9,6 @@ namespace ns_hknpInternalCommandProcessor_exec {
 // (change motion properties, apply a contact impulse event, handle a time-of-impact event, add a contact constraint).
 
 
-class hkThreadLocalBlockStreamAllocator;
 
 class hkBlockStreamBase
 {

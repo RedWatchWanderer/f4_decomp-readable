@@ -3,6 +3,9 @@
 #include <string.h>
 #include <math.h>
 #include "shared/FixedLengthMemoryManagementPol.h"
+#include "shared/BSGFxDisplayObject.h"
+#include "types/BSGFxShaderFXTarget.h"
+#include "types/HUDComponentBase.h"
 
 // @f4 0x140aa76e0
 namespace ns_HUDRadiationMeter_OnDamagedByRadiation {
@@ -41,74 +44,8 @@ class BSStaticStringT : public BSStringT<char, N, FixedLengthMemoryManagementPol
 {
 };
 
-class BSGFxDisplayObject
-{
-public:
-    bool SetText(const char* apText);
 
-    uint64_t unk0;
-    uint64_t pObjectInterface;
-    uint64_t unk10;
-    uint64_t mValue;
-    uint64_t DataAux;
-    uint64_t pFunctionsA_pBuffer;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t pParentDisplayObject;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
-};
 
-class BSGFxShaderFXTarget : public BSGFxDisplayObject
-{
-};
-
-class HUDComponentBase
-{
-public:
-    uint64_t unk0;
-    uint64_t pObjectInterface;
-    uint64_t unk10;
-    uint64_t mValue;
-    uint64_t DataAux;
-    uint64_t pFunctionsA_pBuffer;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t pParentDisplayObject;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t ShaderFXObjectsA_pBuffer;
-    uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
-    uint64_t FadeOutTimer_StartTime;
-    uint64_t FadeOutTimer_EndTime;
-    uint64_t unkc0;
-    uint64_t ValidHUDModes_ValidHUDModesA_pBuffer;
-    uint64_t unkd0;
-    uint64_t unkd8;
-    uint64_t unke0;
-    uint64_t unke8;
-    uint64_t unkf0;
-};
 
 class HUDRadiationMeter : public HUDComponentBase
 {

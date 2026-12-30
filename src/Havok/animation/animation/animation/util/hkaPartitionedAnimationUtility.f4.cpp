@@ -383,11 +383,6 @@ template hkLocalArray<hkStringPtr>::~hkLocalArray();
 
 // @f4 0x14198a290
 namespace ns_hkArrayBase_hkStringPtr_setSize_hkaPartitionedAnimationUtility {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
 struct hkResult
 {

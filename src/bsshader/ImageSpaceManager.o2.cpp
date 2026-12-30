@@ -17,6 +17,12 @@
 #include "shared/ImageSpaceEffectParam.h"
 #include "fields/BSImagespaceShaderCopyScaleBias.h"
 #include "fields/BSImagespaceShaderCopyVisAlpha.h"
+#include "types/BSImagespaceShader.h"
+#include "types/BSGeometry.h"
+#include "types/BSTriShape.h"
+#include "types/BSShaderProperty.h"
+#include "types/BSLight.h"
+#include "types/BSRenderPass.h"
 
 // @f4 0x142803280
 namespace ns_BSImagespaceShaderHUDGlassCopy_GetImagespaceFXMacros {
@@ -1728,12 +1734,6 @@ struct ImageSpacePreRenderContext
 extern __declspec(thread) ImageSpacePreRenderContext* BSGraphics_pCurContext;
 extern ImageSpacePreRenderContext* BSGraphics_pDefaultContext;
 
-class BSImagespaceShader
-{
-public:
-    virtual ~BSImagespaceShader();
-    virtual void PreRender();
-};
 
 class BSImagespaceShaderNoiseNormalmap : public BSImagespaceShader
 {
@@ -1775,10 +1775,6 @@ struct ImageSpaceContext
 extern __declspec(thread) ImageSpaceContext* BSGraphics_pCurContext;
 extern ImageSpaceContext* BSGraphics_pDefaultContext;
 
-struct BSImagespaceShader
-{
-    char pad0000[0x240];
-};
 
 struct BSImagespaceShaderNoiseScrollAndBlend : BSImagespaceShader
 {
@@ -2318,12 +2314,7 @@ void BSImagespaceShaderCopyWaterMask::Render(BSTriShape* apGeometry, ImageSpaceE
 namespace ns_BSImagespaceShaderDownsampleDepth_Render {
 // src: PC_PDB_2019 0x1428049d0
 
-class BSGeometry;
-class BSTriShape;
-class BSShaderProperty;
-class BSLight;
 
-struct BSRenderPass { unsigned char data[0x60]; };
 
 struct RenderTargetState
 {
@@ -2350,12 +2341,6 @@ void BSRenderPass_ctor_BSShader(BSRenderPass*, BSShader*, BSShaderProperty*, BSG
 void BSRenderPass_dtor(BSRenderPass*);
 bool BSBatchRenderer_RenderPassImmediately(BSRenderPass*, unsigned int, bool);
 
-class BSImagespaceShader
-{
-public:
-    virtual ~BSImagespaceShader();
-    virtual void Render(BSTriShape*, ImageSpaceEffectParam*);
-};
 class BSImagespaceShaderDownsampleDepth : public BSImagespaceShader
 {
 public:
@@ -3266,14 +3251,6 @@ inline RenderFlags* GetRenderFlags()
     return (RenderFlags*)(BSGraphics_pDefaultContext + 0x1b70);
 }
 
-class BSShader
-{
-public:
-    virtual ~BSShader() {}
-
-protected:
-    void EndTechnique() const;
-};
 
 class BSImagespaceShaderCopyWaterMask : public BSShader
 {
@@ -4432,7 +4409,6 @@ struct BSShadowFrustumLight {
     float fNearClip, fFarClip;
 };
 
-class BSRenderPass;
 struct BSImagespaceShaderVLSScatterAccum {
     virtual void SetupGeometry(BSRenderPass *__formal);
     char shaderState[0x238];
@@ -4829,7 +4805,6 @@ struct BSShadowFrustumLight {
     float fNearClip, fFarClip;
 };
 
-class BSRenderPass;
 struct BSImagespaceShaderVLSSliceScatterRay {
     virtual void SetupGeometry(BSRenderPass *__formal);
     char shaderState[0x238];
@@ -5273,10 +5248,6 @@ extern unsigned int BSGraphics_RenderTargetManager_QCurrentRenderTargetWidth(voi
 extern unsigned int BSGraphics_RenderTargetManager_QCurrentRenderTargetHeight(void* self);
 extern void BSGraphics_CheckCurrentThread();
 
-class BSImagespaceShader : public BSShader {
-public:
-    unsigned char effectData[0x118];
-};
 class BSImagespaceShaderSSLRBlurH : public BSImagespaceShader {
 public:
     virtual bool SetupTechnique(unsigned int);
@@ -5394,10 +5365,6 @@ extern RenderTargetManager BSGraphics_gRenderTargetManager;
 extern bool BSShader_BeginTechnique(BSShader* self, unsigned int auiVsID, unsigned int auiHsID, unsigned int auiDsID, unsigned int auiPsID);
 extern void BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(void* self, unsigned int aStage, int aRenderTarget, bool aCopy);
 
-class BSImagespaceShader : public BSShader {
-public:
-    unsigned char effectData[0x118];
-};
 class BSImagespaceShaderSSLRBlurV : public BSImagespaceShader {
 public:
     virtual bool SetupTechnique(unsigned int);

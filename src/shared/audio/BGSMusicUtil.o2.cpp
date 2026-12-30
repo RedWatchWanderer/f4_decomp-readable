@@ -8,6 +8,8 @@
 #include <math.h>
 #include <new>
 #include "BSScrapArray.h"
+#include "types/ScrapHeap.h"
+#include "types/BSIMusicTrack.h"
 
 // @f4 0x140832510
 namespace ns_BGSMusicUtil_QualifyTracks {
@@ -15,7 +17,6 @@ namespace ns_BGSMusicUtil_QualifyTracks {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
 
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
@@ -65,20 +66,6 @@ public:
     }
 };
 
-// A music track.  src: PC_PDB_2019 BSIMusicTrack
-class BSIMusicTrack {
-public:
-    virtual ~BSIMusicTrack();
-    virtual void DoUpdate();
-    virtual void DoPlay();
-    virtual void DoPause();
-    virtual void DoFinish();
-    virtual void GetDurationImpl();
-    virtual void GetType();
-    virtual bool TestCanPlay();
-
-    int32_t eTrackStatus;
-};
 
 namespace BGSMusicUtil {
     bool QualifyTracks(const BSTArray<BSIMusicTrack*>& arSourceTracksA, BSScrapArray<uint32_t>& arQualifiedIndexesA, bool abExcludeIndex, uint32_t auiExcludedIndex);

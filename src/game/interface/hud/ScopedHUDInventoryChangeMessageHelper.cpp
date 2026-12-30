@@ -8,6 +8,8 @@
 #include "shared/Member8_Object.h"
 #include "shared/Part.h"
 #include "BSTArray_inst.h"
+#include "types/BSFixedStringCS.h"
+#include "types/HUDInventoryChangeMessageEvent.h"
 
 // @f4 0x140ae1160
 namespace ns_HUDInventoryChangeMessageEvent_HandlePlayerItemAdded {
@@ -453,22 +455,12 @@ SmallArray60* BSTSmallArray_HUDInventoryChangeMessageEvent_4_ctor(SmallArray60* 
 
 // @f4 0x140ae1670
 namespace ns_HUDInventoryChangeMessageEvent_ctor_ScopedHUDInventoryChangeMessageHelper {
-// A fixed game string holds one pointer to its character data.
-struct BSFixedStringCS {
-    const char* data;
-};
 
 // Defined in another unit.
 void BSFixedStringCS_ctor_2(BSFixedStringCS* dest, const BSFixedStringCS* src);
 
 // src: PDB 1.10.155 - HUDInventoryChangeMessageEvent
 class TESBoundObject;
-struct HUDInventoryChangeMessageEvent {
-    TESBoundObject* pBoundObject;               // 0x00
-    BSFixedStringCS FullDisplayName;  // 0x08
-    int Count;                        // 0x10
-    int eChangeType;                  // 0x14
-};
 
 // src: PDB 1.10.155 - HUDInventoryChangeMessageEvent::HUDInventoryChangeMessageEvent
 HUDInventoryChangeMessageEvent* HUDInventoryChangeMessageEvent_ctor_ScopedHUDInventoryChangeMessageHelper(

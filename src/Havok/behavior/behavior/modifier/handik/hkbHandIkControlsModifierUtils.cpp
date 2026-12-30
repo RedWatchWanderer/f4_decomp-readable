@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkbHandle.h"
 
 // @f4 0x141fcc030
 namespace ns_hkbHandIkControlsModifierUtils_modifyInternal {
@@ -28,7 +29,6 @@ public:
   }
 };
 
-class hkbHandle;
 struct hkbHandIkControlData {
   hkVector4f m_targetPosition;
   hkVector4f m_targetRotation;

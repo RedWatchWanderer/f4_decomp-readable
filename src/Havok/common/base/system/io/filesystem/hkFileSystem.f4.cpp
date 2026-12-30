@@ -4,6 +4,7 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkStreamReader.h"
 
 // @f4 0x1416de5a0
 namespace ns_hkFileSystem_Iterator_ctor {
@@ -165,10 +166,6 @@ uint32_t* hkFileSystem_listDirectory(void* source, uint32_t* result, void* extra
 
 // @f4 0x1416de920
 namespace ns_hkFileSystem_handleFlags_hkStreamReader {
-// src: PC_PDB_2019 (hkStreamReader)
-class hkStreamReader : public hkReferencedObject
-{
-};
 
 // src: PC_PDB_2019 (hkBufferedStreamReader)
 class hkBufferedStreamReader : public hkStreamReader
@@ -213,7 +210,6 @@ hkStreamReader* hkFileSystem::_handleFlags(hkStreamReader* sr, OpenFlags flags)
 
 // @f4 0x1416de9c0
 namespace ns_hkFileSystem_handleFlags_hkStreamWriter {
-class hkStreamReader;
 
 // Havok 2014.1 hkBufferedStreamWriter.h
 class hkBufferedStreamWriter : public hkStreamWriter

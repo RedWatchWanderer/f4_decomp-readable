@@ -22,6 +22,10 @@
 #include "shared/SubgraphIdentifier.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/RefCounted.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSEquipSlot.h"
+#include "types/AttackData.h"
+#include "types/BoundAnimationData.h"
 
 // @f4 0x1406a3670
 namespace ns_BGSAttackData_lambda_3917b636_operator_call {
@@ -141,7 +145,6 @@ struct Member_BSFixedString_ctor
 struct Pair2 { Pair2() throw() : a(0), b(0) {} void* a; void* b; };
 
 class SpellItem;
-class BGSKeyword;
 class BGSAttackData : public NiRefObject
 {
 public:
@@ -198,15 +201,7 @@ namespace ns_BGSAttackData_Compare {
 
 int memcmp_2(const void* first, const void* second, uint64_t count);
 
-class BGSEquipSlot
-{
-};
 
-class AttackData
-{
-public:
-    uint8_t unknown000[0x38];
-};
 
 class BGSAttackData
 {
@@ -238,10 +233,6 @@ bool BGSAttackData::BGSAttackData_Compare(BGSAttackData* apCompare)
 // @f4 0x1406a3b90
 namespace ns_BGSAttackData_GetAttackClipData_char {
 class AnimationClipDataSingleton;
-class BSFixedString;
-class BoundAnimationData;
-class NiPoint3;
-struct SubgraphIdentifier;
 namespace BSSubBehaviorUtils { bool CreateID(char const *, SubgraphIdentifier &); }
 bool BGSAttackData_GetAttackClipData_char(char *a1,uint8_t *a2,float *a3,uint8_t *a4, uint8_t *a5);
 class AnimationClipDataSingleton {
@@ -253,10 +244,6 @@ public:
     };
 public:
     bool GetClipInformation(SubgraphIdentifier const &, BSFixedString const &, AnimationClipDataSingleton::AnimationClipData &) const;
-};
-class BoundAnimationData {
-public:
-    void GetTranslationAtTime(float, NiPoint3 &) const;
 };
 
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
@@ -572,12 +559,7 @@ namespace BSCRC32 {
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-// src: PC_PDB_2019 (layout)
-struct AttackData {
-    uint8_t pad00[0x38];
-};
 
-class BGSEquipSlot;
 class TESRace;
 
 // src: PC_PDB_2019 (layout)
@@ -1549,9 +1531,6 @@ RefCell42a* NiPointer_BGSAttackData_operator_assign_2(RefCell42a* self, RefCount
 
 // @f4 0x1406a5c10
 namespace ns_TESForm_DefaultFormIDResolver_BGSEquipSlot_operator_call {
-// src: RTTI
-class BGSEquipSlot : public TESForm {
-};
 
 struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);

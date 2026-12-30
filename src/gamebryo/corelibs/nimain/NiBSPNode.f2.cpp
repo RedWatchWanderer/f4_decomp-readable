@@ -121,7 +121,6 @@ struct Data{void* p0;void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;
 }   // namespace ns_NiBSPNode_OnVisible
 
 // @f4 0x141bd0d30
-namespace ns_NiPlane_WhichSide {
 struct NiPlane
 {
     NiPoint3 m_kNormal;
@@ -139,7 +138,6 @@ __int64 NiPlane::WhichSide(const NiPoint3* point)
         return 2;
     return side > 0.0f;
 }
-}   // namespace ns_NiPlane_WhichSide
 
 // @f4 0x142aefe90
 extern "C" float real_3f758559;

@@ -4,6 +4,8 @@
 #include "shared/IAIWorldLocationHandle.h"
 #include "shared/IPackageData.h"
 #include "shared/IAIWorldLocation.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/AIWorldLocationContext.h"
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 template<int V0, int V1> class BSUntypedPointerHandle;
@@ -226,7 +228,6 @@ namespace BGSInventoryListEvent {
 }
 class BGSInventoryList;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 struct LOADED_REF_DATA;
 
 // src: include/TESObjectREFR.h (bases and fields; its virtual list is not in the shared header)
@@ -304,7 +305,6 @@ public:
     PackageTarget *pTarget;   // 0x18: name inferred
 };
 
-class AIWorldLocationContext;
 class PackageLocation;
 class IAITarget {
 public:

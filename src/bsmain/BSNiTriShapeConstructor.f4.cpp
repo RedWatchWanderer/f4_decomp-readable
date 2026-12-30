@@ -7,6 +7,7 @@
 #include "NiPointer.h"
 #include "NiPoint3.h"
 #include "shared/NiColorA.h"
+#include "types/NiNode.h"
 
 // @f4 0x141d02f40
 namespace ns_BSNiTriShapeConstructor_dtor {
@@ -35,8 +36,6 @@ protected:
 };
 
 
-class NiNode : public NiRefObject {
-};
 
 
 

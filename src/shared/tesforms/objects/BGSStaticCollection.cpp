@@ -53,6 +53,10 @@
 #include "Setting.h"
 #include "shared/TESModel.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/NiNode.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x1402fc770
 namespace ns_BGSStaticCollection_lambda_3917b636_operator_call {
@@ -973,7 +977,6 @@ class TESModel : public BaseFormComponent
     unsigned int modelFlags;
 };
 
-class BGSMaterialSwap;
 
 class BGSModelMaterialSwap : public TESModel
 {
@@ -1980,11 +1983,6 @@ template <class Traits> struct REntryCache {
   template <class F> ResourceEntry *Acquire(const ID &, const F &);
 };
 } // namespace BSResource
-class NiNode;
-template <class T> struct NiPointer {
-  T *ptr;
-  NiPointer() : ptr(0) {}
-};
 namespace BSModelDB {
 struct DBTraits;
 }
@@ -2199,7 +2197,6 @@ uint32_t BSTArray_ForEach_lambda_2e21cd35(ItemArray* items, Context* context)
 
 // @f4 0x140300ba0
 namespace ns_BSTObjectArena_ForEach_bhkNPCollisionObject {
-class ScrapHeap;
 
 // The collision layer and group bits of a collision object.  src: PC_PDB_2019 (CFilter layout)
 class CFilter {
@@ -2270,9 +2267,6 @@ struct Unknown_Lambda {
 };
 
 
-// src: PC_PDB_2019 BSTObjectArenaScrapAlloc
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
-};
 
 // BSTObjectArena<bhkNPCollisionObject*, BSTObjectArenaScrapAlloc, 32>: objects kept in pages of 32.
 // src: PC_PDB_2019 0x140300ba0

@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpCharacterProxyListener.h"
 
 // @f4 0x141a8bde0
 namespace ns_hknpCharacterProxy_addListener {
@@ -66,7 +67,6 @@ template <class T> __forceinline void hkMemUtil_memCpyOneAligned(void* dst, cons
 }
 
 
-class hknpCharacterProxyListener : public hkReferencedObject {};
 
 class hknpCharacterProxy : public hkReferencedObject
 {

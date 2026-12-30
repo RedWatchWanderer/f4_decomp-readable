@@ -10,6 +10,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "BaseFormComponent.h"
+#include "types/BGSAttackDataMap.h"
 
 // @f4 0x140138050
 namespace ns_BGSAttackDataForm_lambda_3917b636_operator_call {
@@ -107,10 +108,6 @@ namespace ns_BGSAttackDataForm_ClearDataComponent {
 
 
 
-// src: RTTI (BGSAttackDataMap)
-class BGSAttackDataMap : public NiRefObject
-{
-};
 
 // src: RTTI (BGSAttackDataForm); attackDataMap after CommonLibF4 FormComponents.h.
 class BGSAttackDataForm

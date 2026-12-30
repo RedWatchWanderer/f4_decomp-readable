@@ -11,6 +11,9 @@
 #include "hknpCollisionTypes.h"
 #include "shared/hknpConstraintIdDiscriminant.h"
 #include "shared/hknpBodyIdDiscriminant.h"
+#include "types/hknpFirstPersonGunBulletListener.h"
+#include "types/hkLocalFrame.h"
+#include "types/hknpMaterialLibrary.h"
 
 // @f4 0x141f8aaa0
 namespace ns_hknpBallGun_ctor_int {
@@ -205,12 +208,6 @@ public:
     int m_elementsInUse;    // +14
 };
 class hknpWorld;
-// Hears about a gun's bullets.  src: modding community (Buffout 4 PDB); slot order src: reasoned
-class hknpFirstPersonGunBulletListener : public hkReferencedObject {
-public:
-    virtual void bulletCreatedCallback(hknpBodyId bullet, hknpWorld* world);
-    virtual void bulletDeletedCallback(hknpBodyId bullet, hknpWorld* world);
-};
 // The base of the demo guns.  src: modding community (Buffout 4 PDB); fields before the listeners src: reasoned
 class hknpFirstPersonGun : public hkReferencedObject {
 public:
@@ -523,7 +520,6 @@ class hknpSphereShape : public hknpShape {
 public:
   static hknpSphereShape *createSphereShape(const hkVector4f &, float);
 };
-class hkLocalFrame : public hkReferencedObject {};
 struct hknpMotionPropertiesId
     : hkHandle<unsigned short, 0xffff, struct hknpMotionPropertiesIdDiscriminant> {
   enum Preset { DYNAMIC = 1 };
@@ -576,10 +572,6 @@ public:
     setPreset(preset, 9.81f, 1.0f);
   }
   void setPreset(hknpMotionPropertiesId::Preset, float, float);
-};
-class hknpMaterialLibrary : public hkReferencedObject {
-public:
-  hknpMaterialId addEntry(const hknpMaterial &);
 };
 class hknpMotionPropertiesLibrary : public hkReferencedObject {
 public:

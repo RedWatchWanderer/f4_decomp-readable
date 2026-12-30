@@ -17,10 +17,11 @@
 #include "BSTEventSink.h"
 #include "shared/BSTValueEvent.h"
 #include "BSTEventSource.h"
+#include "types/UIMessage.h"
+#include "types/FaderMenuDisplayState.h"
 
 // @f4 0x14126d330
 namespace ns_FaderMenu_ctor {
-class UIMessage;
 
 inline float NiAbs(float fValue)
 {
@@ -488,10 +489,6 @@ struct FaderData
     bool bBlockPlayerInput;
 };
 
-// src: PC_PDB_2019 (FaderMenuDisplayState)
-class FaderMenuDisplayState
-{
-};
 
 // src: PC_PDB_2019 (BSTValueEventSource<FaderMenuDisplayState>)
 template <class T> class BSTValueEventSource

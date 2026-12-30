@@ -11,6 +11,7 @@
 #include "BSScrapArray.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140b65b70
 namespace ns_ModManager_PopulateModData {
@@ -544,7 +545,6 @@ public:
     uint8_t pad08[0x38];
 };
 
-class ScrapHeap;
 // A BSTArray block taken from a scrap heap.  src: PC_PDB_2019 (class name and layout)
 class BSScrapArrayAllocator {
 public:
@@ -1918,7 +1918,6 @@ namespace ns_ModManager_ReportMod_ConfirmCallback_operator_call {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
 
 // The engine heap and its initialisation state.
 extern MemoryManager MemoryManager_Instance_cbuffer;

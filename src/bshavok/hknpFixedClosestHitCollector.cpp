@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include <emmintrin.h>
+#include "types/hknpFixedClosestHitCollector.h"
 
 // @f4 0x141e1a950
 namespace ns_hknpFixedClosestHitCollector_hasHit {
@@ -24,18 +25,11 @@ bool hknpFixedClosestHitCollector_hasHit(Object* apArg1)
 }   // namespace ns_hknpFixedClosestHitCollector_hasHit
 
 // @f4 0x141e1a960
-namespace ns_hknpFixedClosestHitCollector_getNumHits {
-// src: PC_PDB_2019 0x141e1a960
-class hknpFixedClosestHitCollector {
-public:
-    virtual int getNumHits() const;
-};
 
 int hknpFixedClosestHitCollector::getNumHits() const
 {
     return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + 0x28);
 }
-}   // namespace ns_hknpFixedClosestHitCollector_getNumHits
 
 // @f4 0x141e1a970
 namespace ns_hknpFixedClosestHitCollector_getHits {

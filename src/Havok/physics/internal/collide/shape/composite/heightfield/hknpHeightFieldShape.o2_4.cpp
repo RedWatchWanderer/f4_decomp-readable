@@ -7,6 +7,7 @@
 #include "shared/hknpCollisionQueryContext.h"
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpShapeKeyPath.h"
+#include "types/hknpCollisionQuery.h"
 
 // @f4 0x1414e7230
 namespace ns_hknpHeightFieldShape_getClosestPointsToHeightfieldImpl {
@@ -16,12 +17,6 @@ class hknpShapeKeyMask;
 
 
 
-struct hknpCollisionQuery
-{
-    const hknpCollisionFilter* m_filter;
-    hknpQueryFilterData m_filterData;
-    hkUint8 m_levelOfDetail;
-};
 
 struct hknpClosestPointsQuery : hknpCollisionQuery
 {

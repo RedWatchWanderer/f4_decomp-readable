@@ -9,6 +9,9 @@
 #include <stddef.h>
 #include <new>
 #include "fields/NiPSysData.h"
+#include "shared/NiQuaternion.h"
+#include "shared/NiColorA.h"
+#include "types/NiParticleInfo.h"
 
 // @f4 0x141c637d0
 namespace ns_NiPSysData_CreateClone {
@@ -282,9 +285,6 @@ struct NiParticleInfo {
 };
 
 // src: RTTI (.?AVNiPSysData@@); fields from this function, names from the modding community (Gamebryo)
-class NiQuaternion;
-class NiPoint3;
-class NiColorA;
 class NiPSysData {
 public:
     virtual ~NiPSysData();
@@ -407,7 +407,6 @@ private:
     char m_vertexAndParticleArrays[0x50];
 };
 
-class NiParticleInfo;
 class NiPSysData : public NiParticlesData {
 public:
     virtual void ResolveAddedParticles();

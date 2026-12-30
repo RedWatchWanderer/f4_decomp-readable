@@ -9,6 +9,8 @@
 #include "havok_base.h"
 #include "shared/hclFloatVectorAccessor.h"
 #include "shared/hclConstraintSet.h"
+#include "types/hclSimdVectorAccessor.h"
+#include "shared/hclCollidable.h"
 
 // @f4 0x141f78360
 extern "C" {
@@ -232,7 +234,6 @@ public:
     }
 };
 
-struct hclSimdVectorAccessor;
 
 
 class hclAntiPinchConstraintSet : public hclConstraintSet {
@@ -483,7 +484,6 @@ public:
     int32_t m_numContactPoints;
 };
 
-class hclCollidable;
 class hclCollisionTriangles;
 class hclCollisionConvexes;
 class hclSimClothInstance : public hkReferencedObject {
@@ -887,7 +887,6 @@ public:
     int32_t m_numContactPoints;
 };
 
-class hclCollidable;
 class hclCollisionTriangles;
 class hclCollisionConvexes;
 class hclSimClothInstance : public hkReferencedObject {

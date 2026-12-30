@@ -18,6 +18,9 @@
 #include "shared/OwnedObject.h"
 #include "shared/PoolEntry.h"
 #include "shared/PoolOwner.h"
+#include "shared/PipboyDataGroup.h"
+#include "types/PipboyDataManager.h"
+#include "types/ActiveEffect.h"
 
 // @f4 0x140c05ae0
 namespace ns_PipboyDataManager_lambda_3917b636_operator_call {
@@ -1272,17 +1275,10 @@ extern "C" void PipboyDataManager_ForEachDataGroup_lambda_f8f713aa(void* self, v
 // @f4 0x140c06b70
 namespace ns_PipboyDataManager_ForEachDataGroupReverse_lambda_9c385617 {
 // src: PDB 1.10.155
-struct PipboyDataGroup;
 
 // src: PDB 1.10.155 - PipboyDataGroup::Clear
 void PipboyDataGroup_Clear(PipboyDataGroup* apGroup);
 
-// src: PDB 1.10.155 - PipboyDataManager (DataGroups follows the data blocks)
-struct PipboyDataManager
-{
-	unsigned char pad_0000[0xcc0];
-	PipboyDataGroup* DataGroups[11];
-};
 
 // PipboyDataManager::ForEachDataGroupReverse<lambda>  // src: PDB 1.10.155
 void PipboyDataManager_ForEachDataGroupReverse_lambda_9c385617(PipboyDataManager* apManager)
@@ -1595,7 +1591,6 @@ void BSTScatterTableBase_KillTable_BSPointerHandle_PipboyObject(Table* table, vo
 
 // @f4 0x140c070f0
 namespace ns_BSTScatterTableBase_KillTable_ActiveEffect {
-struct ActiveEffect;
 struct PipboyObject;
 
 struct BSTSmartPointerIntrusiveRefCount;

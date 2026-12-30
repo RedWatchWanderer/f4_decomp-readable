@@ -269,7 +269,6 @@ void BSReverseSpineTwistModifier_predictiveModify(Object* apArg1)
 }   // namespace ns_BSReverseSpineTwistModifier_predictiveModify
 
 // @f4 0x141f742f0
-namespace ns_BSReverseSpineTwistModifier_ctor_hkFinishLoadedObjectFlag {
 
 class hkbNode {
 public:
@@ -311,7 +310,6 @@ BSReverseSpineTwistModifier::BSReverseSpineTwistModifier(hkFinishLoadedObjectFla
     if (flag.m_finishing)
         m_nodeFlags = 0x78;
 }
-}   // namespace ns_BSReverseSpineTwistModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f74370
 namespace ns_BSReverseSpineTwistModifier_dtor {

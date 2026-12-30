@@ -6,6 +6,7 @@
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
 #include "shared/PipboyDataGroup.h"
+#include "types/PipboyThrottleManager.h"
 
 // @f4 0x140c40690
 namespace ns_PipboyStatsData_Populate {
@@ -292,7 +293,6 @@ class PlayerCharacter : public PlayerCharacterBase, public ActorValueOwner {};
 
 extern PlayerCharacter* pPlayer_2;
 
-class PipboyThrottleManager;
 
 class PipboyValue {
 public:

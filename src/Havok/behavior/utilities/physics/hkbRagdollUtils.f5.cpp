@@ -1,6 +1,7 @@
 // Functions of Havok/behavior/utilities/physics/hkbRagdollUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkbPhysicsInterface.h"
 
 // @f4 0x1418a8610
 namespace ns_hkbRagdollUtils_computeRagdollSubtreeCenterOfMassFromModelPose {
@@ -14,7 +15,6 @@ public:
     hkArray<hkaBone> m_bones;
 };
 
-class hkbPhysicsInterface;
 void getThisMass(const hkbPhysicsInterface& physicsInterface, float& mass, const hkReferencedObject* rigidBody, int type);
 void getCenterOfMass(const hkbPhysicsInterface& physicsInterface, const hkReferencedObject* rigidBody, hkVector4f& com);
 

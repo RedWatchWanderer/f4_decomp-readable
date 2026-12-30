@@ -66,6 +66,28 @@
 #include "shared/Part.h"
 #include "fields/Actor.h"
 #include "stddef.h"
+#include "types/TBO_InstanceData.h"
+#include "types/ExtraDataList.h"
+#include "types/TESObjectCELL.h"
+#include "types/CombatGroup.h"
+#include "types/CombatBlackboard.h"
+#include "types/CombatBehaviorController.h"
+#include "types/CombatAnimationEvent.h"
+#include "types/BGSListForm.h"
+#include "types/NiRTTI.h"
+#include "types/NiNode.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/EquippedItemData.h"
+#include "types/TaskQueueInterface.h"
+#include "types/MuzzleFlash.h"
+#include "types/ScrapHeap.h"
+#include "types/TESObject.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BipedAnim.h"
+#include "types/AimModel.h"
+#include "types/EquippedWeaponData.h"
+#include "types/BGSSoundDescriptorForm.h"
 
 // @f4 0x140dc9270
 namespace ns_Actor_lambda_0b9c2137_operator_call {
@@ -472,9 +494,7 @@ extern "C" uint32_t Actor_lambda_670f62c2_helper_func_cdecl(void* self)
 
 // @f4 0x140dca3e0
 namespace ns_Actor_lambda_bc9255b1_operator_call {
-class Actor;
 class ActorValueInfo;
-class BGSObjectInstance;
 class HitData;
 
 // src: PC_PDB_2019 0x140dc9790
@@ -1928,12 +1948,7 @@ int Actor_lambda_1f3cc53e_operator_call(void*, EffectHolder* holder)
 
 // @f4 0x140dcd1a0
 namespace ns_Actor_lambda_3c5f421d_operator_call {
-class TESForm;
 
-class BGSListForm {
-public:
-    int GetItemIndex(const TESForm* form) const;
-};
 
 struct SubData {
     uint8_t pad00[0xc8];
@@ -2428,26 +2443,7 @@ namespace ns_Actor_lambda_16f6f5d8_operator_call {
 
 extern BSFixedString FXPickEndBaseName;  // FXPickEndNode prefix
 
-class NiRTTI;
-class NiNode;
-class NiTimeController;
-class NiExtraDataContainer;
-class NiAVObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
 
-    BSFixedString m_kName;
-    NiTimeController* m_spControllers;
-    NiExtraDataContainer* m_pExtra;
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-};
-
-class NiNode : public NiAVObject {};
 
 namespace BSContainer
 {
@@ -3884,8 +3880,6 @@ int VisitEquippedWeapon::operator()(const EquippedWeapon& arEquippedWeapon) cons
 
 // @f4 0x140dcec50
 namespace ns_Actor_lambda_b991f485_operator_call {
-class EquippedItemData;
-class TBO_InstanceData;
 
 
 // src: reasoned layout of an equipped weapon and its instance data
@@ -3898,13 +3892,6 @@ public:
     BGSEquipIndex equipIndex;
 };
 
-// src: PC_PDB_2019 0x140d5b120
-class TaskQueueInterface
-{
-public:
-    void QueueReparentWeapon(Actor* actor, const TESObjectWEAP* weapon, BGSEquipIndex equipIndex,
-                             bool firstPerson);
-};
 
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
@@ -4075,10 +4062,6 @@ struct Source
     ReferenceHolder* referenceHolder;
 };
 
-struct MuzzleFlash
-{
-    void Update(float delta, TESObjectREFR* reference);
-};
 
 struct FlashHolder
 {
@@ -4914,7 +4897,6 @@ struct ObjectReference
     }
 };
 
-struct ScrapHeap;
 struct AllocatorFunctorVTable;
 
 struct ScrapStorage
@@ -5026,7 +5008,6 @@ uint32_t BSTArray_Add_ActorTurnDeltaChannel(ScrapArray<RefPointer>* array, RefCo
 // @f4 0x140dd01c0
 namespace ns_BSTArray_Add_ActorTurnDeltaSmoothedChannel {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* scrapHeap;
@@ -6201,7 +6182,6 @@ struct FormArray {
 };
 
 struct ActorEquipManager;
-struct BGSEquipSlot;
 
 extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 
@@ -6389,10 +6369,8 @@ namespace BSContainer {
     };
 }
 
-class BipedAnim {};
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class R> class BSTSmartPointer {};
-class NiNode {};
 
 struct TESObjectWEAP {
     char pad[0x1a];
@@ -7757,9 +7735,6 @@ struct EquippedItemObject {
 struct AimBase {
 };
 
-struct AimModel : AimBase {
-    void Update(float);
-};
 
 struct EquippedItemComponent {
     char pad[0x20];
@@ -8145,7 +8120,6 @@ struct BGSObjectInstance {
 };
 
 // One entry of an actor's equipped-item array.  src: PDB 1.10.155
-class BGSEquipSlot;
 class EquippedItemData;
 struct EquippedItem {
     BGSObjectInstance Item;     // +0x00
@@ -8581,7 +8555,6 @@ public:
 };
 
 
-class EquippedWeaponData {};
 
 class EquippedItem {
 public:
@@ -9382,10 +9355,8 @@ public:
 };
 
 // The instance data of a base object (its mods).  src: RTTI
-class TBO_InstanceData;
 
 // An equip slot form.  src: RTTI
-class BGSEquipSlot;
 
 // An object with its instance data.  src: modding community (CommonLibF4, name); layout src: reasoned
 struct BGSObjectInstance {
@@ -9393,9 +9364,6 @@ struct BGSObjectInstance {
     TBO_InstanceData* instanceData;
 };
 
-// The data an equipped item carries.  src: RTTI
-class EquippedItemData {
-};
 
 // The reference count policy of a smart pointer.  src: modding community (Buffout 4 PDB, name)
 struct BSTSmartPointerIntrusiveRefCount;
@@ -9587,16 +9555,13 @@ BSContainer::ForEachResult EquippedItemArray::BSTArray_EquippedItem_BSTArrayHeap
 // @f4 0x140dd3c80
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_dee7d91d {
 namespace BSContainer{enum ForEachResult{Stop,Continue};}
-class TBO_InstanceData;class EquippedItemData;class ActorValueInfo;class BGSSoundDescriptorForm;
-class TESBoundObject:public TESForm{};
+class ActorValueInfo;class TESBoundObject:public TESForm{};
 template<class T>class NiPointer{public:T* pObject;};
-class BGSEquipSlot;
 template<class T>class BSTArrayConstIterator{const T* item;public:BSTArrayConstIterator():item(0){}explicit BSTArrayConstIterator(const T* p):item(p){}const T& operator*()const{return *item;}bool operator!=(const T* end)const{return item!=end;}BSTArrayConstIterator& operator++(){++item;return *this;}};
 template<class T,class A>class BSTArray:public A,public BSTArrayBase{public:BSTArrayConstIterator<T> begin()const{if(size==0)return BSTArrayConstIterator<T>();return BSTArrayConstIterator<T>(static_cast<const T*>(this->data));}const T* end()const{if(size==0)return 0;return static_cast<const T*>(this->data)+size;}template<class F>BSContainer::ForEachResult ForEach(const F& functor)const{BSTArrayConstIterator<T> current=begin();const T* finish=end();BSContainer::ForEachResult result=BSContainer::Continue;for(;current!=finish;++current){result=functor(*current);if(result!=BSContainer::Continue)break;}return result;}};
 class BGSObjectInstance{public:TESBoundObject* object;TBO_InstanceData* data;};class EquippedItem{public:BGSObjectInstance Item;const BGSEquipSlot* pEquipSlot;BGSEquipIndex EquipIndex;NiPointer<EquippedItemData> spData;};
 class TESObjectWEAP:public TESBoundObject{public:class InstanceData{public:unsigned char precedingInstanceData[48];BGSSoundDescriptorForm* pIdleSound;};BGSSoundDescriptorForm* GetIdleSound()const{return *reinterpret_cast<BGSSoundDescriptorForm*const*>(reinterpret_cast<const char*>(this)+456);}};
 template<class T>class BGSObjectInstanceT:public BGSObjectInstance{};
-class EquippedItemData{};
 class EquippedWeaponData:public EquippedItemData{public:void PreloadWeapon(Actor*,const BGSObjectInstanceT<TESObjectWEAP>&);void SetupFireSounds(const Actor&,const BGSObjectInstanceT<TESObjectWEAP>&);};
 namespace ActorSounds{void PlayWeaponIdleSound(const Actor&,BGSEquipIndex,const BGSSoundDescriptorForm&);}
 struct WeaponSetupAction{Actor* actor;const bool& playIdle;
@@ -11375,13 +11340,6 @@ void Object::IAnimationGraphManagerHolder_ForEachAnimationGraph_RemoveRagdollFro
 
 // @f4 0x140dd5520
 namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_SetRagdollGraphSyncFunctor {
-// A reference-counted object: virtual destructor, count at +8.
-struct RefCountedObject
-{
-	virtual ~RefCountedObject();
-
-	volatile long refCount;
-};
 
 struct Provider
 {
@@ -12228,10 +12186,8 @@ template<>BSContainer::ForEachResult TESContainer::ForEachContainerObject<Contai
 // @f4 0x140dd6500
 namespace ns_TESContainer_ForEachContainerObject_lambda_5b78de36 {
 namespace BSContainer {enum ForEachResult {kStop,kContinue};}
-class ExtraDataList;
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;};
-class TESObject:public TESForm {};
 class TESBoundObject:public TESObject {};
 class BGSInventoryItem {
 public:
@@ -12671,7 +12627,6 @@ public:
     Enchantment* enchantment;
 };
 
-struct ExtraDataList;
 struct EnchantmentList
 {
     Enchantment** entries;
@@ -13441,9 +13396,6 @@ protected:
 };
 
 // src: PC_PDB_2019 (EquippedItem)
-class TBO_InstanceData;
-class BGSEquipSlot;
-class EquippedItemData;
 struct EquippedItem
 {
     TESForm* pObject;                  // 00 BGSObjectInstance::pObject
@@ -16151,14 +16103,7 @@ struct ArrayElementDeleter {
 class TESBoundObject;
 
 // The instance data of a base object (its mods).  src: RTTI
-class TBO_InstanceData;
 
-// src: RTTI
-class ExtraDataList {
-public:
-    // ExtraDataList::GetInstanceData  // src: modding community (Buffout 4 PDB)
-    TBO_InstanceData* GetInstanceData();
-};
 
 // The state of one inventory stack.  src: modding community (Buffout 4 PDB, name)
 struct InventoryStackState {
@@ -16227,7 +16172,6 @@ BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambd
 
 // @f4 0x140dda020
 namespace ns_CombatGroup_ForEachTargetT_lambda_ffaa2836 {
-class TESObjectCELL;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -17700,9 +17644,6 @@ void* BSTGlobalEvent_Notify_PlayerCommandTypeEvent(void* context)
 namespace ns_CombatController_QueueNotify_CombatAnimationEvent {
 // src: PC_PDB_2019 0x140ddc1f0
 
-class CombatGroup;
-class CombatBlackboard;
-class CombatBehaviorController;
 
 class CombatQueuedEvent {
 public:
@@ -17724,12 +17665,6 @@ public:
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
-class CombatAnimationEvent : public CombatEventT<CombatAnimationEvent> {
-public:
-    Actor& rActor;
-    BSFixedString Event;
-    BSFixedString Payload;
-};
 
 template <class T>
 class CombatQueuedEventT : public CombatQueuedEvent {

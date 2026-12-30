@@ -15,6 +15,11 @@
 #include "shared/hknpBroadPhase.h"
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hkPrimaryCommandDispatcher.h"
+#include "types/hkSecondaryCommandDispatcher.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpBodyIdPair.h"
 
 // @f4 0x141d88e60
 namespace ns_bhkCollisionFilter_IsCollisionEnabled {
@@ -208,7 +213,6 @@ public:
     };
 };
 
-class hkBlockStreamAllocator;
 class hknpSpaceSplitter;
 class hknpCollisionCacheManager;
 class hknpCollisionDispatcher;
@@ -218,8 +222,6 @@ class hknpConstraintAtomSolver;
 class hknpSolverVelocity;
 class hknpSolverSumVelocity;
 class hknpDeactivationManager;
-class hkPrimaryCommandDispatcher;
-class hkSecondaryCommandDispatcher;
 class hknpMaterialLibrary;
 class hknpMotionPropertiesLibrary;
 class hknpBodyQualityLibrary;
@@ -1147,14 +1149,8 @@ static __forceinline CFilter SelectFilter(CFilter aFilterA, CFilter aFilterB)
 }
 
 
-struct hknpBodyIdBaseDiscriminant;
 
 
-struct hknpBodyIdPair
-{
-    hknpBodyId m_bodyA;
-    hknpBodyId m_bodyB;
-};
 
 
 

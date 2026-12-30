@@ -36,10 +36,25 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/QueuedFile.h"
 #include "TESFileContainer.h"
+#include "types/BGSKeyword.h"
+#include "Actor.h"
+#include "types/NiNode.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BGSPrimitive.h"
+#include "types/AttachDistant3DTask.h"
+#include "types/ScrapHeap.h"
+#include "types/BSThread.h"
+#include "types/TESObjectCELL.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BSTreeNode.h"
+#include "types/BSLeafAnimNode.h"
+#include "types/BSTreeManager.h"
+#include "types/ExtraDataList.h"
+#include "types/QueuedHead.h"
+#include "types/BSFaceGenNiNode.h"
 
 // @f4 0x1400e1500
 namespace ns_QueuedReference_GetRequestedHandle3D {
-class NiNode : public NiAVObject {};
 
 
 struct ModelEntry
@@ -427,7 +442,6 @@ public:
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 
 
@@ -860,7 +874,6 @@ public:
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 
 
@@ -1252,7 +1265,6 @@ class TESObjectCELL;
 class TESObjectREFR;
 class TESBoundObject;
 class TESWorldSpace;
-class NiNode;
 class QueuedReference;
 
 class TESForm {
@@ -1503,7 +1515,6 @@ public:
 };
 
 class TESObjectCELL;
-class BGSPrimitive;
 class ExtraDataList {
 public:
   BGSPrimitive *GetPrimitive() const;
@@ -1651,7 +1662,6 @@ public:
   const ModelEntry *GetModels() const { return uiModelCapacity & 0x80000000 ? ModelsLocal : pModels; }
 };
 
-class AttachDistant3DTask;
 
 class QueuedReference : public QueuedModel {
 public:
@@ -1718,7 +1728,6 @@ template <unsigned N>
 class BSStaticStringT : public BSStringT<char, N, FixedLengthMemoryManagementPol> {
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* heap;
@@ -1755,11 +1764,6 @@ public:
     T &operator[](uint32_t i) { return static_cast<T *>(data)[i]; }
 };
 
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-    bool HasAnimationGraphManager() const throw();
-};
 class TESObjectREFRBase {
 public:
     virtual void Slot1();
@@ -2079,7 +2083,6 @@ public:
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 
 class IAnimationGraphManagerHolder
@@ -2357,12 +2360,6 @@ public:
 };
 extern IOManager *pIOManager_2;
 
-class BSThread {
-public:
-  char threadData[0x48];
-  virtual ~BSThread();
-  virtual unsigned ThreadProc() = 0;
-};
 
 class BSTaskThread : public BSThread {
 public:
@@ -2739,25 +2736,10 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class TESForm {
-public:
-    virtual void Slot00();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    uint8_t pad08[0x18];
-};
 
 
-class TESObjectCELL {
-public:
-};
 uint32_t TESObjectCELL_GetQueuedRefCount(TESObjectCELL*);
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-public:
-    uint8_t pad30[0x88];
-    TESObjectCELL* pParentCell;
-};
 
 class QueuedReference {
 public:
@@ -2973,10 +2955,6 @@ BSTScatterTableBase<BSTScatterTableTraits<K, V, KVS, H, A, N> >::RemoveAtImpl(co
 typedef BSTScatterTableBase<BSTScatterTableTraits<RefHandle, NiPointer<QueuedReference>, BSTScatterTableDefaultKVStorage,
     BSTScatterTableDefaultHashPolicy<RefHandle>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<RefHandle, NiPointer<QueuedReference>, BSTScatterTableDefaultKVStorage> >, 8> > RefTable;
 
-class BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
-public:
-    void* Allocate(unsigned int auiSize) const;
-};
 
 template <class T, class Alloc, int N>
 class BSTObjectArena : public Alloc {
@@ -4249,8 +4227,6 @@ void QueuedTree::QueueModels()
 
 // @f4 0x1400e5be0
 namespace ns_QueuedTree_DoAttach {
-class BSTreeNode;
-class BSLeafAnimNode;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -4342,13 +4318,6 @@ class NiAVObject : public NiObject
 {
 };
 
-// src: PC_PDB_2019 (BSTreeManager)
-class BSTreeManager
-{
-public:
-    void AddSkinnedTree(BSTreeNode* apNode);        // src: PC_PDB_2019 0x140695000
-    void AddTree(BSLeafAnimNode* apNode);           // src: PC_PDB_2019 0x1406956d0
-};
 
 // The tree manager singleton.
 extern BSTreeManager* BSTSingletonSDMBase_pinstanceS_BSTreeManager;   // src: PC_PDB_2019 (BSTreeManager::pinstanceS)
@@ -4515,7 +4484,6 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
 {
 };
-class ExtraDataList;
 
 
 
@@ -4958,7 +4926,6 @@ public:
 
 class TESNPC;
 class QueuedReference;
-class QueuedHead;
 
 enum IO_TASK_PRIORITY {};
 enum RESET_3D_FLAGS {};
@@ -5040,11 +5007,6 @@ struct ActorRuntimeData {
     bool QSkinFlag() const { return (uiFlags >> 13) & 1; }
 };
 
-class Actor : public TESObjectREFR {
-public:
-    bool UpdateSkyCellSkin();
-    char pade8[0xb8 - 0xe8 + 0x100];
-};
 
 struct RaceData {
     char pad00[0x1a0];
@@ -5259,7 +5221,6 @@ int BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Add_char(FixedString
 
 // @f4 0x1400e7490
 namespace ns_BSTScatterTableBase_ForEachImpl_QueuedReference {
-class TESObjectCELL;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -5837,14 +5798,9 @@ BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::~BSTObjectArena()
 
 // @f4 0x1400eaa30
 namespace ns_BSFaceGenPendingHeadData_dtor {
-class NiNode;
 class TESNPC;
 
 
-class BSFaceGenNiNode : public NiRefObject {
-public:
-    uint8_t unk010[0x100];
-};
 
 
 namespace BSModelDB {
@@ -6017,7 +5973,6 @@ BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 2>::Handl
 
 // @f4 0x1400ebb00
 namespace ns_PriorityUpdater_operator_call {
-class TESObjectCELL;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -7256,7 +7211,6 @@ struct EntryDBTraits {
 
 }  // namespace BSResource
 
-class NiNode;
 
 namespace BGSCombinedCellGeometryDB {
 class LoadTask;
@@ -8066,7 +8020,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
 
-class BGSKeyword;
 class TBO_InstanceData;
 
 class IKeywordFormBase
@@ -8085,11 +8038,6 @@ public:
 };
 
 
-class Actor
-{
-public:
-    SEX GetSex() const throw();
-};
 
 extern const TESNPC* TESNPC_GetRootFaceNPC(const TESNPC* self) throw();  // TESNPC::GetRootFaceNPC
 

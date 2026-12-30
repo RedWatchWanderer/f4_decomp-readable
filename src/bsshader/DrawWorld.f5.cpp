@@ -19,6 +19,14 @@
 #include "shared/NiColor.h"
 #include "shared/BSShader.h"
 #include "shared/NiTPrimitiveArray.h"
+#include "types/BSPortalGraphEntry.h"
+#include "types/BSLensFlareRenderData.h"
+#include "types/BSComputeShader.h"
+#include "types/NiCamera.h"
+#include "types/BSShaderProperty.h"
+#include "types/BSGeometry.h"
+#include "types/BSLight.h"
+#include "types/BSTriShape.h"
 
 // @f4 0x1428529b0
 #pragma push_macro("ClearComputeTexture")
@@ -189,10 +197,6 @@ public:
     void Cleanup(bool, bool);
 };
 
-class BSPortalGraphEntry {
-public:
-    bool GetHasSharedVisibleRoom(BSPortalGraphEntry*) const;
-};
 
 struct PortalObject {
     unsigned char sceneData[0x150];
@@ -214,7 +218,6 @@ struct ShadowLightMap {
 };
 
 class NiTexture;
-class BSLensFlareRenderData;
 class BSLight : public NiRefObject {
 public:
     unsigned char sceneData[8];
@@ -391,10 +394,6 @@ static_assert(offsetof(RendererShadowState, viewProjection) == 0x720, "Shadow st
 
 }
 
-class BSComputeShader : public NiRefObject {
-public:
-    virtual void Run(unsigned int technique, unsigned int x, unsigned int y, unsigned int z);
-};
 
 #pragma pack(push, 4)
 class ImageSpaceTexture {
@@ -1225,14 +1224,9 @@ void DeferredLightsImpl() {
 
 // @f4 0x142855e60
 namespace ns_DrawWorld_DeferredComposite {
-class NiCamera;
-class BSShaderProperty;
-class BSGeometry;
-class BSLight;
 class ImageSpaceManager;
 
 
-class BSTriShape : public NiRefObject {};
 
 
 // Offsets below are the ones this function reads; the names of the last two fields are inferred.

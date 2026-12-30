@@ -1087,7 +1087,6 @@ void hkMeshVertexBufferUtil_copy(FormatDesc* src, DestDesc* dst, uint32_t count)
 }   // namespace ns_hkMeshVertexBufferUtil_copy_Buffer
 
 // @f4 0x142001ab0
-namespace ns_hkMeshVertexBufferUtil_convert_LockedVertices {
 // src: PC_PDB_2019 0x142001ab0
 
 struct hkMeshVertexBuffer {
@@ -1126,7 +1125,6 @@ void hkMeshVertexBufferUtil::convert(const hkMeshVertexBuffer::LockedVertices& s
         convert(src[i], dst[i], numVertices);
     }
 }
-}   // namespace ns_hkMeshVertexBufferUtil_convert_LockedVertices
 
 // @f4 0x142001b30
 namespace ns_hkMeshVertexBufferUtil_convert {

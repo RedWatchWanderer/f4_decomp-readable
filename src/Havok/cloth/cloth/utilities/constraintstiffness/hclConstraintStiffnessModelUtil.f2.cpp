@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x141dd9bb0
-namespace ns_hclConstraintStiffnessModelUtil_getStiffness {
 enum hclConstraintSetType
 {
 };
@@ -57,4 +56,3 @@ float hclConstraintStiffnessModelUtil::getStiffness(hclConstraintSet const* cons
     }
     return stiffness;
 }
-}   // namespace ns_hclConstraintStiffnessModelUtil_getStiffness

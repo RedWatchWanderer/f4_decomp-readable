@@ -28,6 +28,13 @@
 #include "BSTEventSource.h"
 #include "shared/IMenu.h"
 #include "shared/FixedStr.h"
+#include "types/ControlMap.h"
+#include "types/BSGFxEventBuffer.h"
+#include "types/BSInputEventReceiver.h"
+#include "types/MenuOpenCloseEvent.h"
+#include "types/MenuModeCounterChangedEvent.h"
+#include "types/UIMessage.h"
+#include "types/TutorialEvent.h"
 
 // @f4 0x142041d60
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -476,12 +483,6 @@ enum UI_MESSAGE_TYPE { UIM_UPDATE = 0, UIM_SHOW = 1, UIM_RESHOW = 2, UIM_HIDE = 
 enum UI_MESSAGE_RESULTS { UIR_PASS_ON = 2, UIR_HANDLED = 0, UIR_IGNORE = 1 };
 enum UI_DEPTH_PRIORITY {};
 namespace UserEvents { enum INPUT_CONTEXT_ID { CONTEXT_NONE = 0x22 }; }
-class ControlMap
-{
-public:
-    void PushInputContext(UserEvents::INPUT_CONTEXT_ID aeContext);
-    bool PopInputContext(UserEvents::INPUT_CONTEXT_ID aeContext);
-};
 class UIMessage
 {
 public:
@@ -794,7 +795,6 @@ public:
     static BSSystemUtility& QInstance();
     void RequireMinimumProcessorResources(bool abRequire);
 };
-class BSGFxEventBuffer { public: void ClearEventBuffers(); };
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 extern BSGFxEventBuffer* BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer;
@@ -1237,12 +1237,6 @@ public:
     iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data) + size); }
 };
 
-class BSInputEventReceiver {
-protected:
-    virtual void PerformInputProcessing(const void* apQueueHead) = 0;
-private:
-    unsigned int uiUnknown08;       // meaning unknown
-};
 
 template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
@@ -1263,9 +1257,7 @@ private:
 };
 
 
-struct MenuOpenCloseEvent;
 struct MenuModeChangeEvent;
-struct MenuModeCounterChangedEvent;
 struct TutorialEvent;
 struct UIAdvanceMenusFunctionCompleteEvent {
 };
@@ -1467,7 +1459,6 @@ private:
 }
 
 class IMenu : public Scaleform::RefCountVImpl {};
-class UIMessage;
 typedef IMenu* (*CreateMenu)(const UIMessage&);
 typedef void (*UpdateMenu)();
 
@@ -1986,22 +1977,12 @@ public:
 extern BSReadWriteLock MenuStackRWLock;   // MenuStackRWLock
 extern BSSpinLock GFxStateChangeLock;        // GFxStateChangeLock
 
-// Its vtable has one slot, the pure PerformInputProcessing.  src: RTTI (vtable)
-class BSInputEventReceiver {
-protected:
-    virtual void PerformInputProcessing(const InputEvent* apQueueHead) = 0;
-private:
-    unsigned int uiUnknown08;       // meaning unknown
-};
 
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
 
 
 
-struct MenuOpenCloseEvent;
 struct MenuModeChangeEvent;
-struct MenuModeCounterChangedEvent;
-struct TutorialEvent;
 
 class UI : public BSInputEventReceiver,
            public BSTSingletonSDM<UI, BSTSingletonSDMOpStaticBuffer>,
@@ -2991,22 +2972,12 @@ public:
 // the menu stack's lock (a static of the UI, no name in the map)
 extern BSReadWriteLock MenuStackRWLock;
 
-// The UI's bases (PC_PDB_2019 offsets), not used here.
-class BSInputEventReceiver
-{
-public:
-    void* unk00;   // 0x00
-    void* unk08;   // 0x08
-};
 
 
 
 
 
-struct MenuOpenCloseEvent;
 struct MenuModeChangeEvent;
-struct MenuModeCounterChangedEvent;
-struct TutorialEvent;
 
 // src: PC_PDB_2019 (UI; only the menu stack is used here)
 class UI : public BSInputEventReceiver, public BSTSingletonSDM<UI, BSTSingletonSDMOpStaticBuffer>, public BSTEventSource<MenuOpenCloseEvent>,

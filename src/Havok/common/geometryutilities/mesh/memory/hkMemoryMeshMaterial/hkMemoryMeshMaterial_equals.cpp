@@ -1,11 +1,9 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkClass.h"
+#include "types/hkMeshVertexBuffer.h"
+#include "types/hkMeshMaterial.h"
 
-class hkClass
-{
-public:
-    bool equals(const hkClass* other) const;
-};
 
 extern const hkClass hkMemoryMeshMaterialClass;
 
@@ -36,30 +34,6 @@ public:
 };
 
 struct hkVertexFormat;
-class hkMeshVertexBuffer;
-class hkMeshMaterial : public hkReferencedObject
-{
-public:
-    virtual hkResult createCompatibleVertexFormat(const hkVertexFormat& format, hkVertexFormat& compatible) = 0;
-    virtual hkMeshVertexBuffer* createCompatibleVertexBuffer(hkMeshVertexBuffer* buffer) = 0;
-    virtual bool isCompatible(const hkMeshVertexBuffer* buffer) = 0;
-    virtual bool equals(const hkMeshMaterial* other) = 0;
-    virtual void setName(const char* name) = 0;
-    virtual const char* getName() const = 0;
-    virtual int getNumTextures() const = 0;
-    virtual hkMeshTexture* getTexture(int index) const = 0;
-    virtual void addTexture(hkMeshTexture* texture) = 0;
-    virtual void setTexture(int index, hkMeshTexture* texture) = 0;
-    virtual void getColors(hkVector4f& diffuse, hkVector4f& ambient, hkVector4f& specular, hkVector4f& emissive) const = 0;
-    virtual void setColors(const hkVector4f& diffuse, const hkVector4f& ambient, const hkVector4f& specular,
-                           const hkVector4f& emissive) = 0;
-    virtual hkUlong getUserData() const = 0;
-    virtual void setUserData(hkUlong data) = 0;
-    virtual hkReal getTesselationFactor() const;
-    virtual void setTesselationFactor(hkReal factor) = 0;
-    virtual hkReal getDisplacementAmount() const;
-    virtual void setDisplacementAmount(hkReal amount) = 0;
-};
 
 class hkMemoryMeshMaterial : public hkMeshMaterial
 {

@@ -69,6 +69,24 @@
 #include "BSHandleRefObject.h"
 #include "shared/HandleManager.h"
 #include "fields/GridCellArray.h"
+#include "types/NiNode.h"
+#include "types/NiFogProperty.h"
+#include "types/TESObjectCELL.h"
+#include "types/TESFullName.h"
+#include "types/PositionPlayerEvent.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/ActorCause.h"
+#include "types/FORM.h"
+#include "types/BGSEquipSlot.h"
+#include "types/TESRace.h"
+#include "types/BGSBodyPartData.h"
+#include "types/ScrapHeap.h"
+#include "types/TESContainer.h"
+#include "types/BGSBodyPart.h"
+#include "types/BGSScene.h"
+#include "types/BGSStoryManagerBranchNode.h"
+#include "types/BGSStoryManagerQuestNode.h"
+#include "types/BGSStoryManagerEventNode.h"
 
 // @f4 0x14010dfe0
 namespace ns_TESDataHandler_lambda_3917b636_operator_call {
@@ -1204,13 +1222,6 @@ int64_t TESDataHandler_GetCellFromCellCoord(uint64_t self,int aiX,uint32_t aiY,i
 namespace ns_TESDataHandler_GetWorldSpaceForCell {
 class TESWorldSpace;
 
-// src: PC_PDB_2019 (TESObjectCELL)
-class TESObjectCELL
-{
-public:
-    bool GetPersistentCell() const;
-    void GetDataXandY(int& arX, int& arY) const;
-};
 
 // src: PC_PDB_2019 (TESWorldSpace)
 class TESWorldSpace
@@ -1433,7 +1444,6 @@ class ExtraDataList;
 class TESObjectLAND;
 class NavMeshArray;
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 namespace BGSWaterCollisionManager { class AutoWater; class BGSWaterUpdateI; }
@@ -1703,7 +1713,6 @@ public:
 };
 class BGSHazard;
 class TESWorldSpace;
-class ActorCause;
 class PlayerCharacter;
 extern TESObjectREFR *pPlayer_2;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
@@ -2758,16 +2767,6 @@ extern "C" void TESDataHandler_CloseAllTES(void* self, uint8_t flag)
 
 // @f4 0x140118750
 namespace ns_TESDataHandler_ConstructObjectList {
-// Record header of a file being read.  src: CommonLibF4
-struct FORM {
-    unsigned int form;              // 00
-    unsigned int length;            // 04
-    unsigned int flags;             // 08
-    unsigned int iFormID;           // 0C
-    unsigned int versionControl;    // 10
-    unsigned short formVersion;     // 14
-    unsigned short vcVersion;       // 16
-};
 
 struct TESFile {
     char pad_0000[0x29C];
@@ -2778,10 +2777,6 @@ struct TESFile {
 
 struct TESWorldSpace;
 
-struct TESObjectCELL {
-    char pad_00[0x40];
-    unsigned short sCellFlags;      // 40  src: PDB 1.10.155
-};
 
 
 struct TESDataHandler {
@@ -5041,10 +5036,6 @@ uint32_t TESDataHandler_lambda_e042c936_operator_call(uint64_t self, uint64_t ap
 namespace ns_TESDataHandler_lambda_f8d35099_operator_call {
 // src: PC_PDB_2019 0x14011e700
 
-class BGSEquipSlot;
-class TESRace;
-class BGSBodyPartData;
-class ScrapHeap;
 
 namespace BGSMod
 {
@@ -5061,13 +5052,6 @@ struct BSScrapArray {
     BSTArrayBase base;
 };
 
-class TESContainer {
-public:
-    uint8_t unk00[8];
-    void* data;
-    uint32_t count;
-    uint32_t unk14;
-};
 
 class TESNPC {
 public:
@@ -5077,20 +5061,8 @@ public:
     TESRace* race;
 };
 
-class TESRace {
-public:
-    uint8_t unk00[0x1b8];
-    BGSBodyPartData* bodyPartData;
-};
 
-class BGSBodyPart {
-public:
-    uint8_t unk00[0x100];
-    BGSEquipSlot* equipSlot;
-};
 
-class BGSBodyPartData {
-};
 
 struct ModEntry {
     BGSMod::Attachment::Mod* mod;
@@ -5605,13 +5577,6 @@ struct TESForm {
     void* vtable;
 };
 
-struct TESObjectCELL {
-    void* vtable;
-    char pad_8[0x12];
-    unsigned char cFormType; // offset 0x1a
-    char pad_1b[0xd2];
-    unsigned short usPreCombineDate; // offset 0xee
-};
 
 class TESFileArray;
 struct TESObjectREFR {
@@ -6150,7 +6115,6 @@ template unsigned int AddUnique<unsigned int, BSScrapArrayAllocator>(
 // @f4 0x14011f7a0
 namespace ns_AddUnique_TESFile_BSScrapArrayAllocator {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* scrapHeap;      // 0x00
@@ -8158,39 +8122,19 @@ BSContainer::ForEachResult TES::ForEachLoadedCell<ObstacleRemover>(const Obstacl
 // @f4 0x140121380
 namespace ns_TES_ForEachLoadedCell_lambda_48af346b {
 struct GridDistantArray;
-struct NiNode;
 struct NiDirectionalLight;
-struct NiFogProperty;
-class TESObjectCELL;
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
 class Lambda48af346b { public: BSContainer::ForEachResult TESDataHandler_lambda_48af346b_operator_call(TESObjectCELL* apCell) const; };
 typedef Lambda48af346b LoadedRefFunc;
 using BSContainer::ForEachResult;
-class TESObjectCELL;
 class GridCellArray {
 public:
     ForEachResult ForEachAttachedCell(LoadedRefFunc const& arFunc);
 };
 
-struct TESFullName {
-    virtual ~TESFullName();
-    const char* cFullName;
-};
 
-class TESObjectCELL : public TESForm, public TESFullName {
-public:
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-    unsigned short sCellGameFlags;
-    unsigned char cCellState;
-    void AttachToWorld(NiNode* apRoot);
-    void AttachModels(bool abArg);
-};
 
 namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
-class PositionPlayerEvent;
-template<class Event> class BSTEventSink { public: virtual ~BSTEventSink(); };
 
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
 public:
@@ -11947,7 +11891,6 @@ void NiTPointerListBase_DFALL_NiTListItem_TESForm_TESForm_dtor(void* self) { NiT
 }   // namespace ns_NiTPointerListBase_DFALL_NiTListItem_TESForm_TESForm_dtor
 
 // @f4 0x140124d80
-namespace ns_NiTPrimitiveArray_BGSAddonNode_dtor {
 // src: RTTI (the class key names NiTArray<BGSAddonNode*, NiTMallocInterface<BGSAddonNode*>>)
 class BGSAddonNode;
 
@@ -11971,7 +11914,6 @@ NiTArray<T, Alloc>::~NiTArray()
 }
 
 template class NiTArray<BGSAddonNode*, NiTMallocInterface<BGSAddonNode*> >;
-}   // namespace ns_NiTPrimitiveArray_BGSAddonNode_dtor
 
 // @f4 0x140124da0
 namespace ns_NiTPrimitiveArray_TESObjectCELL_dtor {
@@ -13626,7 +13568,6 @@ uint32_t BSTEventSinkTESDataHandlerPostBuildFileListEventPtrArray::BSTArray_Add_
 // @f4 0x1401266a0
 namespace ns_BSTArray_NavMesh_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -15346,9 +15287,6 @@ struct SceneBase {
     char pad[1];
 };
 
-struct BGSScene : public SceneBase {
-    void CopyInheritedPhasesAndActions();
-};
 
 struct InitJLPhaseList {
     char pad_0000[0xc38];
@@ -15384,11 +15322,6 @@ void InitJL_DoCopyPhasesAndActions(void*)
 
 // @f4 0x1401282f0
 namespace ns_InitJL_DoExtInit {
-// src: PC_PDB_2019 0x140152bc0
-class TESForm {
-public:
-    void InitItem();
-};
 
 // src: PC_PDB_2019 0x1404969b0
 class TESWorldSpace {
@@ -15535,16 +15468,7 @@ public:
     }
 };
 
-// src: PC_PDB_2019
-class TESForm
-{
-public:
-    void InitItem();
-};
 
-class BGSStoryManagerBranchNode : public TESForm {};
-class BGSStoryManagerQuestNode : public TESForm {};
-class BGSStoryManagerEventNode : public TESForm {};
 
 // src: PC_PDB_2019 (TESDataHandler, reduced to the story manager node arrays)
 class TESDataHandler

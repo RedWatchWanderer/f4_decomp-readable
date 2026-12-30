@@ -7,13 +7,11 @@
 #include "shared/PolymorphicObject.h"
 
 // @f4 0x14028c480
-namespace ns_TESRegionData_ctor {
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 // src: RTTI
 struct TESRegionData { virtual ~TESRegionData(); unsigned char m8; unsigned char m9; unsigned char ma; TESRegionData(); };
 // src: RTTI
 TESRegionData::TESRegionData() : m8(0), m9(0), ma(50) {}
-}   // namespace ns_TESRegionData_ctor
 
 // @f4 0x14028c4a0
 namespace ns_TESRegionData_ctor_2 {

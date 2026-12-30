@@ -1,21 +1,16 @@
 // Functions of Havok/physics/physics/collide/shape/convex/triangle/hknpTriangleShape in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14151e720
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hknpTriangleShape_setVertices {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 #undef hkSse_floatThree
 #undef hkSse_floatHalf
 
-class hknpTriangleShape
-{
-public:
-    void setVertices(const hkVector4f& a, const hkVector4f& b, const hkVector4f& c);
-};
 
 // src: PC_PDB_2019 0x14151e720
 void hknpTriangleShape::setVertices(const hkVector4f& a, const hkVector4f& b, const hkVector4f& c)
@@ -51,6 +46,5 @@ void hknpTriangleShape::setVertices(const hkVector4f& a, const hkVector4f& b, co
     planes[3] = plane;
     planes[1].setNeg<4>(plane);
 }
-}   // namespace ns_hknpTriangleShape_setVertices
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")

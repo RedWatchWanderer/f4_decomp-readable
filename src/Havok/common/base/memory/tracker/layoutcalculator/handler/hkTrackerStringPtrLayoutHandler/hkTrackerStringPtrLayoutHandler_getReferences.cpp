@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkTrackerTypeTreeCache.h"
 
 class hkTrackerTypeTreeNode
 {
@@ -11,12 +12,6 @@ public:
     };
 };
 
-class hkTrackerTypeTreeCache
-{
-public:
-    const hkTrackerTypeTreeNode* newNamedNode(hkTrackerTypeTreeNode::Type type,
-                                             const char* name, hkBool copyName);
-};
 
 class hkTrackerLayoutCalculator : public hkReferencedObject
 {

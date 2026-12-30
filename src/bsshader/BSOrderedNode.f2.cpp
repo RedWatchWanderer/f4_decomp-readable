@@ -4,6 +4,8 @@
 #include "NiObject.h"
 #include "NiObjectNET.h"
 #include "NiExtraData.h"
+#include "types/NiNode.h"
+#include "types/BSNiNode.h"
 
 // @f4 0x1428be740
 namespace ns_BSOrderedNode_LoadBinary {
@@ -126,23 +128,8 @@ void BSOrderedNode::LoadBinary(NiStream& kStream)
 
 // @f4 0x1428be880
 namespace ns_BSOrderedNode_IsEqual {
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual bool IsEqual(NiObject* pkObject);
-};
 
-class NiNode : public NiObject
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);
-    char pad08[0x138];
-};
 
-class BSNiNode : public NiNode
-{
-};
 
 class NiPoint3
 {

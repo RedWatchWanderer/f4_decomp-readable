@@ -8,12 +8,11 @@
 #include "NiRefObject.h"
 #include "Setting.h"
 #include "NiPointer.h"
+#include "types/NiNode.h"
+#include "types/SkyObject.h"
+#include "types/Stars.h"
 
 // @f4 0x140658ef0
-namespace ns_Stars_dtor {
-class NiNode : public NiRefObject
-{
-};
 
 
 namespace BSModelDB
@@ -119,20 +118,7 @@ inline void BSResource::RHandleType<ModelEntry, ModelEntryDB>::Release()
     }
 }
 
-class SkyObject
-{
-public:
-    virtual ~SkyObject();
-    NiPointer<NiNode> spRoot;
-};
 
-class Stars : public SkyObject
-{
-public:
-    virtual ~Stars();
-    NiPointer<NiNode> spStars;
-    float fAlpha;
-};
 
 // src: PC_PDB_2019 0x140658ef0
 Stars::~Stars()
@@ -140,7 +126,6 @@ Stars::~Stars()
     spStars = 0;
     hStars.Release();
 }
-}   // namespace ns_Stars_dtor
 
 // @f4 0x1429db920
 namespace ns_init_fStarsRotateDays {

@@ -14,6 +14,11 @@
 #include "shared/NiTFlags.h"
 #include "NiPointer.h"
 #include "NiExtraData.h"
+#include "types/NiCollisionObject.h"
+#include "types/bhkNPCollisionObjectBase.h"
+#include "types/hknpPhysicsSystemData.h"
+#include "types/hknpPhysicsSystem.h"
+#include "types/bhkPhysicsSystem.h"
 
 // @f4 0x141d810a0
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
@@ -124,16 +129,8 @@ bool bhkNPCollisionObject_RemoveProperty(Object* self, uint16_t flags)
 
 // @f4 0x141d81840
 namespace ns_bhkNPCollisionObject_ReleaseSystemInstance {
-class NiCollisionObject : public NiObject {
-    NiAVObject* m_pkSceneObject;
-};
-class bhkNPCollisionObjectBase : public NiCollisionObject {
-    NiTFlags<uint16_t, bhkNPCollisionObjectBase> flags;
-};
 
 
-class hknpPhysicsSystemData;
-class hknpPhysicsSystem;
 class bhkPhysicsSystem : public NiObject {
 public:
     bool HasInstance() const { return instance != 0; }
@@ -363,15 +360,6 @@ public:
 };
 
 // src: PC_PDB_2019 (bhkPhysicsSystem layout)
-class hknpPhysicsSystemData;
-class hknpPhysicsSystem;
-class bhkPhysicsSystem : public NiObject
-{
-public:
-    hknpPhysicsSystemData* spSystemData;      // 10 hkRefPtr<hknpPhysicsSystemData>
-    hknpPhysicsSystem* spSystemInstance;  // 18 hkRefPtr<hknpPhysicsSystem>
-    bool ActivateOnAdd;      // 20
-};
 
 // A 16-bit flag set.
 struct Flags16

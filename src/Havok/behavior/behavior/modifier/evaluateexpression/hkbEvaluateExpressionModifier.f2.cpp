@@ -1,6 +1,7 @@
 // Functions of Havok/behavior/behavior/modifier/evaluateexpression/hkbEvaluateExpressionModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "types/hkbRoleAttribute.h"
 
 // @f4 0x141ed1ac0
 namespace ns_hkbEvaluateExpressionModifier_setVariableValue {
@@ -35,11 +36,6 @@ struct hkArray
     bool isEmpty() const { return m_size == 0; }
 };
 
-struct hkbRoleAttribute
-{
-    short m_role;
-    short m_flags;
-};
 
 class hkbVariableInfo
 {

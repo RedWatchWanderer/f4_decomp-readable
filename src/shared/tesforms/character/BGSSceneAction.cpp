@@ -18,6 +18,13 @@
 #include "shared/PolymorphicObject.h"
 #include "shared/VtableObject.h"
 #include "fields/BGSSceneActionDialogue.h"
+#include "types/TESTopic.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSSoundOutput.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSScene.h"
+#include "types/BSInputEnableLayer.h"
 
 // @f4 0x140597410
 namespace ns_BGSSceneAction_CreateAction {
@@ -33,10 +40,6 @@ struct ScopedMemoryContext {
 
 void *AllocateDefaultAlignedBytes(unsigned __int64 aSize) throw();
 
-class TESTopic;
-class BGSSoundDescriptorForm;
-class BGSSoundOutput;
-class BGSKeyword;
 
 enum SCENE_ACTION_TYPE {
   SCENE_ACTION_DIALOGUE,
@@ -374,7 +377,6 @@ namespace ns_BGSSceneAction_SaveGame {
 // src: PC_PDB_2019 0x140597830 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and parameter names, bases, slots, layouts, the save helpers' layering)
 
-class BGSLoadFormBuffer;
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, the SaveData overload used here
 // and SaveSimpleData, with their parameters); SaveData writes a value of its own size directly and hands any other
@@ -419,7 +421,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 };
 
-class BGSScene;
 
 // src: PDB 1.10.155 (the virtual destructor, slots 1 to 11, SaveGame in slot 12, members and bit fields; the size,
 // 0x20)
@@ -872,10 +873,6 @@ public:
 };
 
 // Dialogue scene action.  src: RTTI
-class TESTopic;
-class BGSKeyword;
-class BGSSoundOutput;
-class BSInputEnableLayer;
 class BGSSceneActionDialogue : public BGSSceneAction {
 public:
     BGSSceneActionDialogue();

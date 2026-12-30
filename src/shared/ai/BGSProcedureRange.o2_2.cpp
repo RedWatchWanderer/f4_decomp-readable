@@ -15,6 +15,7 @@
 #include <string.h>
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "types/BSNavmeshWaypoint.h"
 
 // @f4 0x140018810
 namespace ns_BGSProcedureRangeExecState_AddInvalidWaypoint {
@@ -30,12 +31,6 @@ struct NiPoint3
     NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
 };
 
-struct BSNavmeshWaypoint
-{
-    NiPoint3 Position;
-    unsigned short usTriangleIndex;
-    unsigned int uiFlags;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase

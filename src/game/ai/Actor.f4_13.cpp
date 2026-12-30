@@ -11,6 +11,7 @@
 #include "shared/BGSDefaultObjectManager.h"
 #include "BSTEventSource.h"
 #include "ActorState.h"
+#include "types/BSMovementDataChangedEvent.h"
 
 // @f4 0x140dbe530
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -171,7 +172,6 @@ protected:
   template <class T> bool NotifyInternal(T &) throw();
 };
 class CombatController : public CombatEventSource {};
-class BSMovementDataChangedEvent;
 class BSTransformDeltaEvent;
 class BSSubGraphActivationUpdate;
 class bhkCharacterMoveFinishEvent;

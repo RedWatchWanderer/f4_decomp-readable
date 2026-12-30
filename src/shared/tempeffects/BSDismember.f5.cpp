@@ -14,6 +14,9 @@
 #include <float.h>
 #include "shared/BSTArrayIteratorBase.h"
 #include "Actor.h"
+#include "types/NiNode.h"
+#include "types/BSGeometrySegmentData.h"
+#include "types/DISMEMBERMENT_CREATION_DATA.h"
 
 // @f4 0x1402b1020
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -26,11 +29,6 @@ namespace ns_BGSDismembermentManager_DoCut {
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 
-class NiNode : public NiRefObject {
-public:
-    BSFixedString m_kName;
-};
-class BSGeometrySegmentData;
 class BSSubIndexTriShape : public NiRefObject {
 public:
     const BSGeometrySegmentData* GetSegmentData() {
@@ -71,21 +69,6 @@ public:
     }
 };
 
-struct DISMEMBERMENT_CREATION_DATA {
-    NiTransform ReferencePose;
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> > hActor;
-    NiPointer<NiNode> spModelRoot;
-    NiPointer<NiNode> spDismemberBone;
-    unsigned char texturesAndLocation[0x28];
-    float fCutOffset;
-    float fCutRadius;
-    float fTessellationFactor;
-    int eLimb;
-    int eDismemberCause;
-    unsigned uiSeg;
-    bool bAlreadyDismembered, bBodyBloodSpray, bSpawnEffects, bExplode;
-    bool bBloodyMess, bModelSwapDismemberment, bNoBodyStump, bFindFirstValidChildBone;
-};
 
 class BGSDismembermentManager {
 public:

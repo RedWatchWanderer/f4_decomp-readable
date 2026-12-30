@@ -1,5 +1,6 @@
 // Functions of Havok/animation/physicsbridge/ragdoll/controller/keyframehierarchy/hknpRagdollKeyFrameHierarchyController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/hknpRagdoll.h"
 
 // @f4 0x141a766e0
 namespace ns_hknpRagdollKeyFrameHierarchyController_ctor_hknpRagdollKeyFrameHierarchyUtility_ControlData {
@@ -12,7 +13,6 @@ struct hkArrayBase {
 };
 
 struct hknpWorld;
-struct hknpRagdoll;
 struct ControllerSetup;
 class hknpRagdollController;
 void hknpRagdollController_ctor(hknpRagdollController* controller, hknpWorld* world, bool active);

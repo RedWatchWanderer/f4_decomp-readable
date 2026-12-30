@@ -1,6 +1,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <intrin.h>
+#include "types/hkSemaphore.h"
 extern "C" {
 __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
@@ -20,11 +21,6 @@ struct hkMonitorStream {
       m_end = reinterpret_cast<char *>(command + 1);
     }
   }
-};
-class hkSemaphore {
-public:
-  void *handle;
-  void release(int);
 };
 extern void hkSemaphore_acquire_hkWin32Semaphore(hkSemaphore *);
 class hkTaskGraph {

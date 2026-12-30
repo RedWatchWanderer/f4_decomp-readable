@@ -10,6 +10,9 @@
 #include "BSTEventSink.h"
 #include "shared/BSTOptional.h"
 #include "shared/BSTValueRequestEvent.h"
+#include "types/HUDModeInitParams.h"
+#include "types/ControlsRemappedEvent.h"
+#include "types/BSFixedStringCS.h"
 
 // @f4 0x140ab1500
 namespace ns_HUDRollover_ctor {
@@ -165,7 +168,6 @@ public:
 };
 
 // The HUD modes a HUD part shows in.  src: PC_PDB_2019 (struct name)
-struct HUDModeInitParams;
 
 // One part of the HUD.  src: PC_PDB_2019 (class name); size src: reasoned (the first member of each part at +0xF8)
 class HUDComponentBase : public BSGFxShaderFXTarget {
@@ -224,7 +226,6 @@ public:
     BSTValueEventSink_HUDRolloverIsCrime();
     uint8_t pad00[0x18];
 };
-class ControlsRemappedEvent;
 class BSTValueEventSink_MultiActivateUseRolloverEvent {
 public:
     BSTValueEventSink_MultiActivateUseRolloverEvent();
@@ -726,23 +727,6 @@ public:
 
     // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
     BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
-
-    void* data;
-};
-// A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
-    ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
-
-    // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
-
-    // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
-    // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_dtor();
 
     void* data;
 };

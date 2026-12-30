@@ -7,13 +7,18 @@
 #include "NiAVObject.h"
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
+#include "types/BaseExtraList.h"
+#include "types/NiNode.h"
+#include "types/NiCamera.h"
+#include "types/ScrapHeap.h"
+#include "types/ExtraDataList.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x1409cf570
 namespace ns_PowerArmor_SyncFurnitureVisualsToInventory {
 class BGSInventoryItem;
 class BSExtraData;
 class BSScrapArrayAllocator;
-class BaseExtraList;
 class NiAVObject;
 class NiUpdateData;
 class TESContainer;
@@ -43,7 +48,6 @@ struct WriteGuard {
     explicit WriteGuard(BSReadWriteLock& r) : lock(&r) { BSReadWriteLock_LockForWrite(lock); }
     ~WriteGuard() { if (lock) BSReadWriteLock_UnlockWrite(lock); }
 };
-class BaseExtraList { public: void* entries[3]; };
 struct ExtraDataList {
     void* references;
     BaseExtraList ExtraData;
@@ -279,9 +283,7 @@ void SyncFurnitureVisualsToInventory(TESObjectREFR& arFurniture, bool abForce3dU
 
 // @f4 0x1409d3700
 namespace ns_PowerArmor_lambda_14c69e20_operator_call {
-struct NiNode : NiAVObject {};
 
-class NiCamera;
 struct NiUpdateData {
     float time;
     NiCamera* parent;
@@ -291,7 +293,6 @@ struct NiUpdateData {
     NiUpdateData() : time(0.0f), parent(0), camera(0), flags(0) {}
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* allocator;
@@ -324,7 +325,6 @@ public:
 }
 }
 
-struct ExtraDataList;
 struct BSExtraData {
     BSExtraData(uint8_t extraType) : next(0), flags(0), type(extraType) {}
     virtual void Unk_00();
@@ -339,7 +339,6 @@ public:
     void* data;
     char pad[8];
 };
-struct TBO_InstanceData;
 
 struct LoadedRefData {
     char pad[0x168];

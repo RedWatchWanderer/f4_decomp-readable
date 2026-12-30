@@ -12,11 +12,11 @@
 #include "shared/ManagedObject.h"
 #include "shared/Writer.h"
 #include "shared/IAIWorldLocation.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x140007d40
 namespace ns_BGSAIWorldLocationPointRadius_ctor {
 // src: PC_PDB_2019 0x140007d40 (class layout from the same build)
-class TESObjectCELL;
 class TESWorldSpace;
 
 class NiPoint3
@@ -54,7 +54,6 @@ BGSAIWorldLocationPointRadius::BGSAIWorldLocationPointRadius()
 namespace ns_BGSAIWorldLocationPointRadius_Clone {
 struct BGSAIWorldLocationPointRadius;
 
-class TESObjectCELL;
 class TESWorldSpace;
 struct BGSAIWorldLocationPointRadius
 {
@@ -167,7 +166,6 @@ bool LocalBGSAIWorldLocationPointRadius::BGSAIWorldLocationPointRadius_IsRefAt(A
 }   // namespace ns_BGSAIWorldLocationPointRadius_IsRefAt
 
 // @f4 0x140007f10
-namespace ns_BGSAIWorldLocationPointRadius_GetOrientation {
 // BGSAIWorldLocationPointRadius, virtual function slot 6 (src: RTTI):
 // returns the float member at offset 0x2c.
 class BGSAIWorldLocationPointRadius
@@ -193,7 +191,6 @@ float BGSAIWorldLocationPointRadius::GetOrientation(void)
 {
     return fOrientation;
 }
-}   // namespace ns_BGSAIWorldLocationPointRadius_GetOrientation
 
 // @f4 0x140007f20
 namespace ns_BGSAIWorldLocationPointRadius_GetLocationCoord {
@@ -495,7 +492,6 @@ BGSAIWorldLocationPointRadius* BGSAIWorldLocationPointRadius::Allocate(const NiP
 // @f4 0x140008180
 namespace ns_BGSAIWorldLocationPointRadius_SaveGame {
 // src: RTTI; the class whose virtual slot 24 this is.
-class TESObjectCELL;
 class TESWorldSpace;
 class BGSAIWorldLocationPointRadius
 {

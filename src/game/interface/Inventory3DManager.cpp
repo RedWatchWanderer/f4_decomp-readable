@@ -51,6 +51,21 @@
 #include "shared/ScatterTableEntry.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "fields/Inventory3DManager.h"
+#include "types/ExtraDataList.h"
+#include "types/EaseInEaseOutInterpolator.h"
+#include "types/RotationPositionInfo.h"
+#include "types/NiCamera.h"
+#include "types/BaseLoadedInventoryModel.h"
+#include "types/BGSCreatedObjectManager.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiNode.h"
+#include "types/LoadedInventoryModel.h"
+#include "types/BSFadeNode.h"
+#include "types/BSTriShape.h"
+#include "types/BSLightingShaderProperty.h"
+#include "types/BSLines.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141289b70
 namespace ns_Inventory3DManager_lambda_3917b636_operator_call {
@@ -262,7 +277,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
 class TESBoundObject;
-class NiCamera;
 
 
 // src: RTTI (class name)
@@ -329,18 +343,12 @@ LoadedInventoryModel::LoadedInventoryModel(TESForm* apItemBase, TESBoundObject* 
 
 // @f4 0x141289e70
 namespace ns_LoadedInventoryModel_Update {
-struct NiQuaternion
-{
-    float w, x, y, z;
-    void ToRotation(NiMatrix3& rot) const;
-};
 struct NiTransform
 {
     NiMatrix3 rotate;       // 0x00
     NiPoint3 translate;     // 0x30
     float scale;
 };
-class NiCamera;
 class NiUpdateData
 {
 public:
@@ -368,7 +376,6 @@ struct RotationPositionInfo
     NiQuaternion rotation;
 };
 
-class EaseInEaseOutInterpolator {};
 class GetCurrentRotationPositionFunctor {};
 template <class T, class I, class F>
 struct BSTInterpolator
@@ -377,12 +384,6 @@ struct BSTInterpolator
     void GetCurrent(T& out);
 };
 
-class TESForm;
-struct BaseLoadedInventoryModel
-{
-    TESForm* vtbl;
-    NiNode* pModelNode;     // 0x08?
-};
 
 class TESBoundObject;
 struct LoadedInventoryModel
@@ -604,7 +605,6 @@ struct InventoryItemStack
     unsigned int uiCount;
 };
 
-struct ExtraDataList;
 struct TESForm;
 struct NiAVObject;
 
@@ -825,10 +825,6 @@ namespace DeferredDeleter {
 void Add(const RefHandle &ahRef);
 }
 
-class BGSCreatedObjectManager {
-public:
-    void DecrementRef(class AlchemyItem *apAlchItem);
-};
 extern BGSCreatedObjectManager *BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 extern bool TESForm_IsCreated(const TESForm *self);
 
@@ -1102,8 +1098,6 @@ public:
 };
 
 // A node of the scene graph that has a transform of its own.
-class NiTimeController;
-class NiExtraDataContainer;
 class NiAVObject
 {
 public:
@@ -1132,8 +1126,6 @@ public:
 // One item the inventory's 3D view has loaded.
 class TESForm;
 class TESBoundObject;
-class NiNode;
-class NiCamera;
 class LoadedInventoryModel
 {
 public:
@@ -1263,8 +1255,6 @@ public:
 };
 
 // A node of the scene graph that has a transform of its own.
-class NiTimeController;
-class NiExtraDataContainer;
 class NiAVObject
 {
 public:
@@ -1293,8 +1283,6 @@ public:
 // One item the inventory's 3D view has loaded.
 class TESForm;
 class TESBoundObject;
-class NiNode;
-class NiCamera;
 class LoadedInventoryModel
 {
 public:
@@ -1531,7 +1519,6 @@ public:
 };
 
 
-struct LoadedInventoryModel;
 
 
 
@@ -1983,11 +1970,6 @@ public:
 };
 
 
-struct LoadedInventoryModel {
-    uint8_t pad00[0x10];
-    NiAVObject* spModel;
-    uint8_t pad18[0x88];
-};
 
 
 class Inventory3DManager : public BSInputEventUser {
@@ -2185,7 +2167,6 @@ public:
 class NiNode;
 
 class NiTimeController;
-class NiExtraDataContainer;
 class NiAVObject
 {
 public:
@@ -2550,14 +2531,10 @@ extern const NiRTTI NiBillboardNode_ms_RTTI;
 class NiNode;
 class NiSwitchNode;
 class NiFadeNode;
-class BSFadeNode;
-class BSTriShape;
-class BSLightingShaderProperty;
 class NiGeometry;
 class NiParticleSystem;
 class NiParticles;
 class NiLight;
-class BSLines;
 class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
@@ -3018,19 +2995,11 @@ int Inventory3DManager_lambda_97904d57_helper_func_cdecl(const uint64_t& value, 
 
 // @f4 0x14128f020
 namespace ns_Inventory3DManager_lambda_c6c95ac0_operator_call {
-// A runtime type information node; the base-type chain hangs off it.  // src: PDB 1.10.155
-struct NiRTTI {
-    const char* m_pcName;       // 0x00
-    const NiRTTI* m_pkBaseRTTI; // 0x08
-};
 
 
-struct NiTimeController;
-struct NiNode;
 struct NiAVObject;
 
 // A scene-graph object: reference count at 0x08, name at 0x10, parent node at 0x28.  // src: PDB 1.10.155
-class NiExtraDataContainer;
 struct NiAVObject {
     void** m_pVtbl;                    // 0x00  ReleaseRef, DeleteThis, ...
     volatile long m_uiRefCount;        // 0x08
@@ -3937,12 +3906,6 @@ public:
     NiPoint3 operator*(float f) const { return NiPoint3(x * f, y * f, z * f); }
 };
 
-class NiQuaternion
-{
-public:
-    float w, x, y, z;
-    void Slerp(float t, const NiQuaternion& p, const NiQuaternion& q);
-};
 
 struct RotationPositionInfo
 {
@@ -4266,7 +4229,6 @@ void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_925c7cc0(void* obje
 
 // @f4 0x141291170
 namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_f1effe48 {
-class ExtraDataList;
 
 // One inventory item: the object and its list of stacks.
 class TESBoundObject;
@@ -8381,8 +8343,6 @@ struct RotationPositionInfo {
     NiQuaternion Rotation;
 };
 
-// src: PC_PDB_2019 0x1412952f0
-class EaseInEaseOutInterpolator {};
 
 // src: PC_PDB_2019 0x141290610
 template <class T>
@@ -8425,10 +8385,6 @@ void BSTInterpolator<RotationPositionInfo, EaseInEaseOutInterpolator,
 namespace ns_BSTInterpolator_GetInterpolationValue_RotationPositionInfo {
 extern uint64_t appTimer_uiLastTime;
 
-struct RotationPositionInfo {
-    float rotation[4];
-    NiPoint3 position;
-};
 class GetCurrentRotationPositionFunctor {};
 class EaseInEaseOutInterpolator {
 public:

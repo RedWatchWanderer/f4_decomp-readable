@@ -30,6 +30,7 @@
 #include "shared/Visitor.h"
 #include "shared/OwnedObject.h"
 #include "fields/BSPackedCombinedSharedGeomDataExtra.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x142843080
 namespace ns_BSPackedCombinedGeomDataExtra_LinkObject {
@@ -1130,10 +1131,6 @@ struct MeshInsertCount {
 };
 struct MeshIndex;
 class ScrapHeap;
-struct BSTObjectArenaScrapAlloc {
-  ScrapHeap* arena;
-  void *Allocate(unsigned size) const;
-};
 // Insertion receives the mesh tree node, split accumulator and previous offset
 // by reference or address.
 extern bool BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_PreviousValueInvokedDetect(MeshIndex *, MeshIndexNode *, unsigned &,

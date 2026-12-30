@@ -10,6 +10,31 @@
 #include "NiObject.h"
 #include "NiPointer.h"
 #include "NiObjectNET.h"
+#include "types/NiRTTI.h"
+#include "types/NiNode.h"
+#include "types/NiSwitchNode.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSGeometry.h"
+#include "types/NiTriStrips.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/NiGeometry.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiParticles.h"
+#include "types/NiParticleSystem.h"
+#include "types/BSLines.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiInterpolator.h"
+#include "types/NiTimeController.h"
+#include "types/NiStream.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiControllerManager.h"
+#include "types/NiInterpController.h"
 
 // @f4 0x141c1f7e0
 namespace ns_NiSingleInterpController_CopyMembers {
@@ -65,30 +90,11 @@ namespace ns_NiSingleInterpController_LoadBinary {
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
 class NiStream;
 
 
@@ -106,10 +112,6 @@ public:
     void NiInterpController_LoadBinary(NiStream& stream);   // NiInterpController::LoadBinary, the base class's own
 };
 
-// src: RTTI (NiInterpolator)
-class NiInterpolator : public NiObject
-{
-};
 
 // src: RTTI (NiSingleInterpController); the field as the NIF format names it (NifTools nif.xml).
 class NiSingleInterpController : public NiInterpController
@@ -217,46 +219,8 @@ bool NiSingleInterpController::NiSingleInterpController_SaveBinary(NiStream_141c
 
 // @f4 0x141c1f950
 namespace ns_NiSingleInterpController_IsEqual {
-// src: modding community (Gamebryo NiObject: IsEqual is vtable slot 31)
-class NiInterpolator {
-public:
-    virtual ~NiInterpolator();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual bool IsEqual(NiInterpolator* other);
-};
 
 // src: RTTI (.?AVNiSingleInterpController@@); fields from this function, names from the modding community (Gamebryo)
-class NiObjectNET;
-class NiTimeController;
 class NiSingleInterpController {
 public:
     virtual ~NiSingleInterpController();
@@ -394,40 +358,14 @@ namespace ns_NiSingleInterpController_SetInterpolator {
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
-class NiStream;
-class NiObjectGroup;
-class NiControllerManager;
 
 
 
-// src: RTTI (NiInterpolator)
-class NiInterpolator : public NiObject
-{
-};
 
 // src: RTTI (NiSingleInterpController; bases NiInterpController, NiTimeController); the interpolator field as the
 // NIF format names it (src: nif.xml (NifTools), Interpolator).
@@ -546,69 +484,16 @@ namespace ns_NiSingleInterpController_GuaranteeTimeRange {
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
-class NiStream;
-class NiObjectGroup;
-class NiControllerManager;
 
 
-// src: RTTI (NiInterpolator); slots after NiObject's by their vtable offset
-class NiInterpolator : public NiObject
-{
-public:
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void IsBoolValueSupported();
-    virtual void IsFloatValueSupported();
-    virtual void IsQuaternionValueSupported();
-    virtual void IsPoint3ValueSupported();
-    virtual void IsColorAValueSupported();
-    virtual void IsTransformValueSupported();
-    virtual void Collapse();
-    virtual void GuaranteeTimeRange(float start, float end);
-};
 
 
-// src: RTTI (NiTimeController); fields after CommonLibF4 NiTimeController.h and NiFlags.h
-class NiTimeController : public NiObject
-{
-public:
-    unsigned char unknown010[0x28];
-    NiObjectNET* target;   // 038
-    unsigned char unknown040[0x8];
-};
 
-// src: RTTI (NiInterpController)
-class NiInterpController : public NiTimeController
-{
-};
 
 // src: RTTI (NiSingleInterpController); the interpolator field as the NIF format names it (src: nif.xml (NifTools), Interpolator).
 class NiSingleInterpController : public NiInterpController
@@ -633,72 +518,12 @@ namespace ns_NiSingleInterpController_ProcessClone {
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
-class NiStream;
 
-// Gamebryo's base object: its virtual slots 00-20 after CommonLibF4 NiObject.h and NiRefObject.h.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual NiTriStrips* IsTriStrips();
-    virtual BSTriShape* IsTriShape();
-    virtual BSDynamicTriShape* IsDynamicTriShape();
-    virtual BSSegmentedTriShape* IsSegmentedTriShape();
-    virtual BSSubIndexTriShape* IsSubIndexTriShape();
-    virtual NiGeometry* IsNiGeometry();
-    virtual NiTriBasedGeom* IsNiTriBasedGeom();
-    virtual NiTriShape* IsNiTriShape();
-    virtual NiParticles* IsParticlesGeom();
-    virtual NiParticleSystem* IsParticleSystem();
-    virtual BSLines* IsLinesGeom();
-    virtual NiLight* IsLight();
-    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
-    virtual NiObject* CreateClone(NiCloningProcess& cloneData);
-    virtual void LoadBinary(NiStream& stream);
-    virtual void LinkObject(NiStream& stream);
-    virtual bool RegisterStreamables(NiStream& stream);
-    virtual void SaveBinary(NiStream& stream);
-    virtual bool IsEqual(NiObject* object);
-    virtual void ProcessClone(NiCloningProcess& cloning);
-
-    unsigned char unknown008[0x8];
-};
 
 // src: RTTI (NiTimeController)
 class NiTimeController : public NiObject
@@ -707,10 +532,6 @@ public:
     void NiTimeController_ProcessClone(NiCloningProcess& cloning);   // NiTimeController::ProcessClone, the base class's own
 };
 
-// src: RTTI (NiInterpolator)
-class NiInterpolator : public NiObject
-{
-};
 
 // src: RTTI (NiSingleInterpController); the field as the NIF format names it (NifTools nif.xml).
 class NiSingleInterpController : public NiTimeController
@@ -900,8 +721,6 @@ public:
 };
 
 // src: RTTI (.?AVNiSingleInterpController@@); fields from this function, names from the modding community (Gamebryo)
-class NiObjectNET;
-class NiTimeController;
 class NiSingleInterpController {
 public:
     virtual ~NiSingleInterpController();
@@ -917,7 +736,6 @@ public:
     NiInterpolator* interpolator;  // 48
 };
 
-class NiInterpController;
 
 void NiTimeController_dtor(NiInterpController* object);  // NiInterpController's destructor
 
@@ -949,7 +767,6 @@ void* ScalarDeletingDestructor(NiSingleInterpController* object, unsigned int fl
 
 // @f4 0x141c1fbf0
 namespace ns_NiSingleInterpController_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiSingleInterpController_ms_RTTI;
 
 class NiSingleInterpController {

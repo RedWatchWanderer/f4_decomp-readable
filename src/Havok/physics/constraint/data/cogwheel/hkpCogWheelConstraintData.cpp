@@ -4,6 +4,8 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "types/hkpConstraintAtom.h"
+#include "types/hkpConstraintData.h"
 
 // @f4 0x141f70e50
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -15,15 +17,7 @@ namespace ns_hkpCogWheelConstraintData_setInWorldSpace {
 
 struct hkpCogWheelConstraintAtom;
 class hkpCogWheelConstraintData;
-struct hkpConstraintAtom;
-class hkpConstraintData;
 struct hkpSetLocalTransformsConstraintAtom;
-// havok/source/physics/constraint/atom/hkpconstraintatom.h:32  (size 0x2)
-struct hkpConstraintAtom
-{
-    enum AtomType {};   // enumerators are not in the PDB facts
-    hkEnum<hkpConstraintAtom::AtomType,unsigned short> m_type;   // 0x0
-};
 // havok/source/physics/constraint/atom/hkpconstraintatom.h:1301  (size 0x10)
 struct hkpCogWheelConstraintAtom : public hkpConstraintAtom
 {
@@ -33,12 +27,6 @@ struct hkpCogWheelConstraintAtom : public hkpConstraintAtom
     char m_memOffsetToInitialAngleOffset;   // 0xd
     char m_memOffsetToPrevAngle;   // 0xe
     char m_memOffsetToRevolutionCounter;   // 0xf
-};
-// havok/source/physics/constraint/data/hkpconstraintdata.h:33  (size 0x18)
-class hkpConstraintData : public hkReferencedObject
-{
-public:
-    unsigned __int64 m_userData;   // 0x10
 };
 // havok/source/physics/constraint/atom/hkpconstraintatom.h:507  (size 0x90)
 struct hkpSetLocalTransformsConstraintAtom : public hkpConstraintAtom
@@ -130,14 +118,7 @@ namespace ns_hkpCogWheelConstraintData_setInBodySpace {
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 struct hkpCogWheelConstraintAtom;
 class hkpCogWheelConstraintData;
-struct hkpConstraintAtom;
-class hkpConstraintData;
 struct hkpSetLocalTransformsConstraintAtom;
-struct hkpConstraintAtom
-{
-	enum AtomType {};
-	hkEnum<hkpConstraintAtom::AtomType,unsigned short> m_type;
-};
 struct hkpCogWheelConstraintAtom : public hkpConstraintAtom
 {
 	float m_cogWheelRadiusA;
@@ -146,11 +127,6 @@ struct hkpCogWheelConstraintAtom : public hkpConstraintAtom
 	char m_memOffsetToInitialAngleOffset;
 	char m_memOffsetToPrevAngle;
 	char m_memOffsetToRevolutionCounter;
-};
-class hkpConstraintData : public hkReferencedObject
-{
-public:
-	unsigned __int64 m_userData;
 };
 struct hkpSetLocalTransformsConstraintAtom : public hkpConstraintAtom
 {

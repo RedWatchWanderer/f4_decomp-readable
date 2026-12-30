@@ -4,13 +4,10 @@
 #include <functional>
 #include <new>
 #include <intrin.h>
+#include "types/ScrapHeap.h"
 
 // src: PC_PDB_2019 0x142796430
 
-class ScrapHeap {
-public:
-    void* Allocate(uint64_t size, uint64_t alignment);
-};
 
 namespace BSStringPool {
     class Entry;

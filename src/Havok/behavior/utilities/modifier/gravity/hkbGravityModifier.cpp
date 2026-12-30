@@ -11,6 +11,8 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "hkbContext.h"
+#include "types/hkbNodeInfo.h"
 
 // @f4 0x141f50b40
 namespace ns_hkbGravityModifier_ctor {
@@ -51,7 +53,6 @@ void* hkbGravityModifier_ctor(Object* apArg1)
 namespace ns_hkbGravityModifier_activate {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-class hkbContext;
 
 class hkbGravityModifier
 {
@@ -92,11 +93,6 @@ namespace ns_hkbGravityModifier_modify {
 // src: PC_PDB_2019 0x141f50be0
 // hkbGravityModifier::modify
 
-class hkbContext
-{
-public:
-	const hkVector4f& getWorldUpWS() const;
-};
 
 class hkbGeneratorOutput
 {
@@ -141,7 +137,6 @@ public:
 };
 
 class hkbVariableBindingSet;
-class hkbNodeInfo;
 class hkbModifier
 {
 public:
@@ -196,7 +191,6 @@ void hkbGravityModifier::modify(const hkbContext& context, hkbGeneratorOutput& i
 }   // namespace ns_hkbGravityModifier_modify
 
 // @f4 0x141f50cc0
-namespace ns_hkbGravityModifier_ctor_hkFinishLoadedObjectFlag {
 class hkbNode {
 public:
   virtual ~hkbNode();
@@ -221,7 +215,6 @@ hkbGravityModifier::hkbGravityModifier(hkFinishLoadedObjectFlag f)
 {
   if (f.m_finishing) m_flagByte = 0x67;
 }
-}   // namespace ns_hkbGravityModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f50d00
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

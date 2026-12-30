@@ -3,34 +3,16 @@
 #include "NiPoint3.h"
 #include <float.h>
 #include "shared/CombatRange.h"
+#include "types/CombatInventory.h"
+#include "types/CombatController.h"
+#include "Actor.h"
+#include "types/CombatAIFormulas.h"
 
 // @f4 0x141241570
-namespace ns_CombatAIFormulas_CalcOptimalRanges {
 
-struct CombatInventory
-{
-    char pad_000[0x1B0];
-    float fMaxRange;
-    char pad_1B4[0x28];
-    float fDetectionRange;
-};
 
-struct CombatController
-{
-    char pad_000[0x50];
-    CombatInventory* pCombatInventory;
-};
 
-struct Actor
-{
-    char pad_000[0x328];
-    CombatController* pCombatController;
-};
 
-struct CombatAIFormulas
-{
-    static void CalcOptimalRanges(Actor* apActor, const NiPoint3& arTargetLocation, CombatRange& arOptimalRange);
-};
 
 extern "C" {
     extern float fCombatOptimalMinRangeOffsetMultMin_uValue_str;
@@ -106,7 +88,6 @@ void CombatAIFormulas::CalcOptimalRanges(Actor* apActor, const NiPoint3& arTarge
     else
         arOptimalRange.fMinRange = adjustedMaxRange;
 }
-}   // namespace ns_CombatAIFormulas_CalcOptimalRanges
 
 // @f4 0x1412416b0
 namespace ns_CombatAIFormulas_CalcActiveOptimalRanges {

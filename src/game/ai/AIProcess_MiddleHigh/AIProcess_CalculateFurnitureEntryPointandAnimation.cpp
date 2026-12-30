@@ -13,6 +13,7 @@
 #include <math.h>
 #include <float.h>
 #include "SEX.h"
+#include "types/ExtraDataList.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 
@@ -121,11 +122,6 @@ struct MarkerData {
 };
 }
 
-class ExtraDataList {
-public:
-    char extraData[0x20];
-    BSReadWriteLock ExtraRWLock;
-};
 struct ReferenceMethods {
     void* baseMethods[140];
     void* (*GetFurniture)(TESObjectREFR*);

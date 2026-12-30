@@ -10,6 +10,8 @@
 #include <xmmintrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "types/BoneData.h"
+#include "types/OBJ_TREE.h"
 
 // @f4 0x140695000
 namespace ns_BSTreeManager_AddSkinnedTree {
@@ -48,11 +50,6 @@ static inline void TransposeRotation(NiMatrix3 &result, const NiMatrix3 &m) {
   _mm_store_ps(result.m_pEntry[1].m_pt, _mm_shuffle_ps(ab, cd, 0xdd));
   _mm_store_ps(result.m_pEntry[2].m_pt, _mm_shuffle_ps(abHigh, cdHigh, 0x88));
 }
-struct BoneData {
-  NiMatrix3 kLocalBoneRotation;
-  NiPoint3 kWorldBoneDir;
-  unsigned uiParentWorldBoneRotationIndex;
-};
 extern const NiMatrix3 NiMatrix3_IDENTITY;
 extern char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[], BSTArrayBase_IAllocatorFunctor_vftable[];
 struct ArrayFunctor {
@@ -87,11 +84,6 @@ static inline unsigned Append(BSTArray<NiMatrix3, BSTArrayHeapAllocator> &array,
   return i;
 }
 extern unsigned BSTArray_NiMatrix3_BSTArrayHeapAllocator_Add(BSTArray<NiMatrix3, BSTArrayHeapAllocator> *, const NiMatrix3 &);
-struct OBJ_TREE {
-  float fTrunkFlexibility, fBranchFlexibility, fTrunkAmplitude, fFrontAmplitude, fBackAmplitude,
-      fSideAmplitude, fFrontFrequency, fBackFrequency, fSideFrequency, fLeafFlexibility,
-      fLeafAmplitude, fLeafFrequency;
-};
 class BaseTreeData {
 public:
   long refCount;

@@ -31,6 +31,11 @@
 #include "NiPoint3A.h"
 #include "TESObjectREFR.h"
 #include "shared/CombatTarget.h"
+#include "types/BSTimer.h"
+#include "types/TESObjectCELL.h"
+#include "types/BGSCameraPath.h"
+#include "types/ImageSpaceModifierInstanceForm.h"
+#include "types/ImageSpaceModifierInstanceRB.h"
 
 // @f4 0x140fe3670
 namespace ns_VATS_GetTargetPos {
@@ -140,11 +145,6 @@ void VATS_GetTargetPos(Object* object, Object2* out)
 
 // @f4 0x140fe39f0
 namespace ns_VATS_SetMagicTimeSlowdown {
-class BSTimer
-{
-public:
-    void SetGlobalTimeMultiplier(float afMult, bool abReset);
-};
 
 extern BSTimer appTimer;
 
@@ -1208,7 +1208,6 @@ extern "C" {
     extern NiPoint3 VATSUtils_DeferredPathLoc;
 }
 
-class Actor;
 
 template <class T>
 class NiPointer {
@@ -1216,11 +1215,6 @@ public:
     T* m_pObject;
 };
 
-class Actor {
-public:
-    void SetHeading(TESObjectREFR* target);
-    bool SettleActorAtLocation();
-};
 
 namespace VATSUtils {
     void ApplyPathStraightLine(NiPointer<Actor> const& attacker,
@@ -1282,7 +1276,6 @@ public:
 };
 
 
-class TESObjectCELL;
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -1630,9 +1623,6 @@ inline bool ResolveHandle(const unsigned int* apHandle, SmartPtr& arOut) {
     return false;
 }
 
-class BGSCameraPath;
-class ImageSpaceModifierInstanceForm;
-class ImageSpaceModifierInstanceRB;
 
 class BGSCameraShot {
 public:

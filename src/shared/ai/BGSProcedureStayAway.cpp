@@ -28,6 +28,8 @@
 #include "AITimeStamp.h"
 #include "shared/Form.h"
 #include "shared/BGSProcedureParamInfo.h"
+#include "types/IPackageDataAIWorldLocationHandle.h"
+#include "types/CustomActorPackageData.h"
 
 // @f4 0x1400275f0
 namespace ns_BGSProcedureStayAway_lambda_3917b636_operator_call {
@@ -700,20 +702,8 @@ public:
     virtual ~IPackageDataAIWorldLocationHandleBase();
 };
 
-// src: RTTI (IPackageDataAIWorldLocationHandle)
-class IPackageDataAIWorldLocationHandle : public IPackageDataAIWorldLocationHandleBase, public IPackageData
-{
-};
 
 
-// src: PC_PDB_2019 (CustomActorPackageData)
-class CustomActorPackageData
-{
-public:
-    void* m_vtable;                     // 00 (ActorPackageData)
-    BGSPackageDataList PackageData;     // 08
-    void* pProcedureExecState;          // 20
-};
 
 
 

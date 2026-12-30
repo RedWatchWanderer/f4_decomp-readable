@@ -7,6 +7,9 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEventProperty.h"
+#include "types/hkbEventPayload.h"
+#include "types/hkbCustomIdSelector.h"
+#include "havok_base.h"
 
 // @f4 0x141eecc60
 #pragma push_macro("HK_FORCE_INLINE")
@@ -30,8 +33,6 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 struct hkContainerHeapAllocator {
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
-// The result of a Havok operation.  src: modding community (Buffout 4 PDB)
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
 struct hkResult {
     hkResult(hkResultEnum b) : m_enum(b) {}
     hkResultEnum m_enum;
@@ -277,19 +278,6 @@ public:
 };
 class hkbCustomIdSelector : public hkReferencedObject {
 };
-// The storage of Havok's hash map.  src: modding community (Buffout 4 PDB)
-template <typename KEY, typename VAL, typename Allocator = hkContainerHeapAllocator>
-class hkMap {
-public:
-    struct Pair {
-        KEY key;
-        VAL val;
-    };
-    HK_FORCE_INLINE hkMap() : m_elem(0), m_numElems(0), m_hashMod(-1) {}
-    Pair* m_elem;
-    int m_numElems;
-    int m_hashMod;
-};
 // Havok's hash map from pointer-sized keys.  src: modding community (Buffout 4 PDB)
 template <typename K, typename V, typename Allocator = hkContainerHeapAllocator>
 class hkPointerMap {
@@ -478,8 +466,6 @@ protected:
 public:
     bool m_enable;          // +50
 };
-class hkbEventPayload : public hkReferencedObject {
-};
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
 class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode {
@@ -491,8 +477,6 @@ public:
     uint64_t pad80;
 };
 class hkbTransitionEffect : public hkReferencedObject {
-};
-class hkbCustomIdSelector : public hkReferencedObject {
 };
 // The state machine.  src: PC_PDB_2019 (class name)
 class hkbStateMachine {
@@ -541,14 +525,6 @@ hkbManualSelectorGenerator::hkbManualSelectorGenerator(const hkbManualSelectorGe
 namespace ns_hkbManualSelectorGenerator_dtor {
 // src: PC_PDB_2019 0x141eecef0
 
-class hkMemoryAllocator {
-public:
-    virtual void f00();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 extern "C" char hkContainerHeapAllocator_s_alloc[];
 

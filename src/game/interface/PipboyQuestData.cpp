@@ -30,6 +30,8 @@
 #include "shared/PipboyValue.h"
 #include "shared/BSIntToType.h"
 #include "BSTArray_inst.h"
+#include "types/PipboyThrottleManager.h"
+#include "types/BGSInstancedQuestObjective.h"
 
 // @f4 0x140c35000
 namespace ns_PipboyQuestData_lambda_3917b636_operator_call {
@@ -2036,7 +2038,6 @@ namespace PlayerCharacterQuestEvent
     struct Event;
 }
 
-class PipboyThrottleManager;
 class PipboyArray;
 
 // src: RTTI PipboyDataGroup
@@ -2479,7 +2480,6 @@ void GenerateCRC(unsigned int& aCRC, const void* __restrict apData, unsigned int
 }  // namespace BSCRC32
 
 class TESQuest;
-class BGSInstancedQuestObjective;
 
 
 template <class T1, class T2>

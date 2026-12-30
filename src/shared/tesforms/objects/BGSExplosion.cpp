@@ -11,6 +11,8 @@
 #include "shared/ManagedObject.h"
 #include "shared/ScrapBuffer.h"
 #include "fields/BGSExplosion.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSImpactDataSet.h"
 
 // @f4 0x1402eca60
 namespace ns_BGSExplosion_lambda_3917b636_operator_call {
@@ -476,8 +478,6 @@ class TESFile;
 class TESForm;
 class TESBoundObject;
 class TESObjectLIGH;
-class BGSSoundDescriptorForm;
-class BGSImpactDataSet;
 class BGSProjectile;
 
 extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
@@ -519,7 +519,6 @@ public:
 
 class TESBoundObject : public TESForm {};
 class TESObjectLIGH : public TESForm {};
-class BGSImpactDataSet : public TESForm {};
 class BGSProjectile : public TESForm {};
 
 struct BGSExplosionData {

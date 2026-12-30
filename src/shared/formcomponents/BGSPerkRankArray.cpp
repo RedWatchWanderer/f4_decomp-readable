@@ -7,6 +7,8 @@
 #include <string.h>
 #include <intrin.h>
 #include "BaseFormComponent.h"
+#include "types/BGSPerk.h"
+#include "types/BGSPerkRankArray.h"
 
 // @f4 0x1401463e0
 namespace ns_BGSPerkRankArray_ctor {
@@ -73,11 +75,9 @@ void Object::BGSPerkRankArray_ClearDataComponent()
 }   // namespace ns_BGSPerkRankArray_ClearDataComponent
 
 // @f4 0x140146450
-namespace ns_BGSPerkRankArray_CopyComponent {
 // src: PC_PDB_2019 0x140146450
 // Shared/FormComponents/BGSPerkRankArray.cpp
 
-class BGSPerk;
 
 
 struct PerkRankData
@@ -86,21 +86,6 @@ struct PerkRankData
     uint8_t rank;     // 0x08
 };
 
-class BGSPerkRankArray : public BaseFormComponent
-{
-public:
-    virtual void CopyComponent(BaseFormComponent* apCopyFC);
-
-protected:
-    void ClearPerks(bool abUnk);
-
-private:
-    void AllocatePerkRankArray(unsigned int auiCount);
-
-public:
-    PerkRankData* pPerksA;     // 0x08
-    unsigned int uiPerkCount;  // 0x10
-};
 
 void BGSPerkRankArray::CopyComponent(BaseFormComponent* apCopyFC)
 {
@@ -125,7 +110,6 @@ void BGSPerkRankArray::CopyComponent(BaseFormComponent* apCopyFC)
         }
     }
 }
-}   // namespace ns_BGSPerkRankArray_CopyComponent
 
 // @f4 0x140146500
 namespace ns_BGSPerkRankArray_Load {

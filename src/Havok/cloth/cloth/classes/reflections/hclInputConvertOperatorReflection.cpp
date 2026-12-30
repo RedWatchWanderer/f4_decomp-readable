@@ -24,7 +24,6 @@ void cleanupLoadedObjecthclInputConvertOperator(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthclInputConvertOperator
 
 // @f4 0x141dfbea0
-namespace ns_hclInputConvertOperator_ctor_hkFinishLoadedObjectFlag {
 // The default constructor of hclInputConvertOperator: the hclOperator part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (14).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -60,7 +59,6 @@ hclInputConvertOperator::hclInputConvertOperator()
 {
     type = 14;
 }
-}   // namespace ns_hclInputConvertOperator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141dfbf00
 namespace ns_hclInputConvertOperator_operator_delete {

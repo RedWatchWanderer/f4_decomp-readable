@@ -15,6 +15,7 @@
 #include "NiPointer.h"
 #include "NiObject.h"
 #include "shared/NiTFlags.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c21070
 namespace ns_NiPathInterpolator_CreateClone {
@@ -2049,8 +2050,6 @@ const NiRTTI* NiPathInterpolator::GetRTTI() const
 }   // namespace ns_NiPathInterpolator_GetRTTI
 
 // @f4 0x141c23a60
-namespace ns_NiPosData_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPosData_ms_RTTI;
 
 class NiPosData {
@@ -2063,7 +2062,6 @@ const NiRTTI* NiPosData::GetRTTI() const
 {
     return &NiPosData_ms_RTTI;
 }
-}   // namespace ns_NiPosData_GetRTTI
 
 // @f4 0x141c23a70
 namespace ns_NiPathInterpolator_GetSmoothing {

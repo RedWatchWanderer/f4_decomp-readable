@@ -8,6 +8,7 @@
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "shared/IBSTCreator.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "types/MovementAgent.h"
 
 // @f4 0x140282210
 namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentAnimationDriven {
@@ -70,7 +71,6 @@ MovementAgent* BSTDerivedCreator<MovementHandlerAgentAnimationDriven, MovementAg
 }   // namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentAnimationDriven
 
 // @f4 0x1429be800
-namespace ns_init_autoRegisterMovementHandlerAgentAnimationDriven {
 class BSFixedString {
 public:
     const char* data;
@@ -81,10 +81,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
 }
 
-class MovementAgent {
-public:
-    static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
-};
 
 
 extern "C" {
@@ -133,4 +129,3 @@ int InitMovementHandlerAgentAnimationDrivenCreator() {
     }
     return atexit(atexit_autoRegisterMovementHandlerAgentAnimationDriven);
 }
-}   // namespace ns_init_autoRegisterMovementHandlerAgentAnimationDriven

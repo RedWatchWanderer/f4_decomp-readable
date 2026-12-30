@@ -8,13 +8,10 @@
 #include "MemoryManager.h"
 #include <new>
 #include <intrin.h>
+#include "types/ScrapHeap.h"
+#include "types/BSNavmeshVertex.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
-// src: PC_PDB_2019 ScrapHeap (methods from the map)
-class ScrapHeap {
-public:
-    void* Allocate(unsigned __int64 auiSize, unsigned __int64 auiAlignment);   // parameter names src: reasoned
-    void Deallocate(void* apMem);                                                // parameter name src: reasoned
-};
 
 namespace BSContainer {
 // src: PC_PDB_2019 BSContainer::ForEachResult (enumerator names src: reasoned; the visitor returns 1 to keep going)
@@ -22,10 +19,6 @@ enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 
-// src: PC_PDB_2019 BSNavmeshVertex
-struct BSNavmeshVertex {
-    NiPoint3 Location;
-};
 
 // src: PC_PDB_2019 bscore/bstarray.h:255 (BSTArray<T, Allocator> : Allocator, BSTArrayBase; flag-only copy of BSTArray_inst.h)
 template <class T, class Allocator>
@@ -144,10 +137,6 @@ public:
     BSNavmesh* pPtr;
 };
 
-// src: PC_PDB_2019 BSTObjectArenaScrapAlloc
-struct BSTObjectArenaScrapAlloc {
-    ScrapHeap* pScrapHeap;   // src: reasoned (8 bytes in the PDB)
-};
 
 // src: PC_PDB_2019 BSTObjectArena (64 bytes)
 template <class T, class ALLOC, int SIZE>

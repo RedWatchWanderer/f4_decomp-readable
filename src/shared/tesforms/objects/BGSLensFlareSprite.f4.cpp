@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "types/BSLensFlareSpriteData.h"
 
 // @f4 0x1402f06b0
 namespace ns_BSLensFlareSpriteRenderData_ctor {
@@ -165,9 +166,6 @@ namespace BSResource {
     }
 }
 
-struct BSLensFlareSpriteData {
-    uint8_t pad[0x28];
-};
 
 class __declspec(novtable) BSLensFlareSpriteRenderData : public NiRefObject {
 public:

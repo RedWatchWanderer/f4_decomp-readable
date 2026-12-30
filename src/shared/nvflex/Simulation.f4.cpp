@@ -13,6 +13,8 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "NiAVObject.h"
+#include "types/TESObjectCELL.h"
+#include "types/FlexParams.h"
 
 // @f4 0x14026bb10
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -26,7 +28,6 @@ namespace ns_NVFlex_Simulation_addRigid {
 #define NIPOINT4_SPECIAL_MEMBERS
 
 
-class TESObjectCELL;
 
 class PlayerCharacter {
 public:
@@ -60,12 +61,6 @@ struct FlexExtAsset {
     int mNumParticles;
 };
 
-struct FlexParams {
-    int mNumIterations;
-    float mGravity[3];
-    float mRadius;
-    unsigned char pad_0014[0x134];
-};
 
 template <class T, class Allocator>
 class BSTArray : protected Allocator, public BSTArrayBase {

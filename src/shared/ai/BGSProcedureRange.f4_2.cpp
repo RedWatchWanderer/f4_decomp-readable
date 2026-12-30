@@ -17,6 +17,7 @@
 #include "Actor.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "BSTSingletonSDM.h"
+#include "types/RangeFollowerInfo.h"
 
 // @f4 0x140017bb0
 namespace ns_BGSProcedureRangeExecState_ctor {
@@ -490,7 +491,6 @@ template <class T>
 struct BSTArray : BSTArrayHeapAllocatorPart, BSTArrayBasePart {
 };
 
-struct RangeFollowerInfo;
 
 class RangeLeaderInfo {
 public:

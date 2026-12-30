@@ -3,6 +3,10 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "shared/hkStringMapOperations.h"
+#include "types/hkStreamReader.h"
+#include "types/hkCriticalSection.h"
+#include "types/hkClass.h"
+#include "types/hkLocalFrame.h"
 
 // @f4 0x14198e890
 #pragma push_macro("HKB_DECLARE_NON_REF_ALLOCATOR")
@@ -12,8 +16,6 @@ namespace ns_hkbProjectAssetManager_loadProject {
 #define HKVOLATILE_SPECIAL_MEMBERS
 
 class Dummy;
-class hkStreamReader;
-class hkCriticalSection;
 class hkbAnimationBindingWithTriggers;
 class hkbAssetBundle : public hkReferencedObject {};
 class hkaMirroredSkeleton;
@@ -26,13 +28,6 @@ class hkaMeshBinding;
 
 #define HKB_DECLARE_NON_REF_ALLOCATOR(Type) __forceinline void* __cdecl operator new(hk_size_t) { return hkMemoryRouter::getInstance().heap().blockAlloc(sizeof(Type)); } __forceinline void __cdecl operator delete(void* p, hk_size_t) { if (p) { hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(Type)); } } __forceinline void* __cdecl operator new(hk_size_t, void* p) { return p; } __forceinline void __cdecl operator delete(void*, void*) {}
 
-class hkClass
-{
-public:
-    const char* __cdecl getName() const;
-private:
-    char _pad[80];
-};
 
 extern "C" const hkClass hkbProjectDataClass;
 extern "C" const hkClass hkRootLevelContainerClass;
@@ -122,9 +117,6 @@ public:
     void* __cdecl findObjectByType(const char* typeName, const void* prevObject = 0) const;
 };
 
-class hkLocalFrame : public hkReferencedObject
-{
-};
 
 class hkaBone
 {

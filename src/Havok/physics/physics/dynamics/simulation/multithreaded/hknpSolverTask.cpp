@@ -14,6 +14,10 @@
 #include "havok_base.h"
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEventProperty.h"
+#include "types/hkTask.h"
+#include "types/hknpSolverSchedulerTaskData.h"
+#include "types/hknpSpaceSplitterData.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x1418fe7b0
 namespace ns_hknpSolverTask_process {
@@ -52,18 +56,9 @@ void hkArrayUtil_destruct_hknpIdxRange()
 // @f4 0x1418fe7f0
 namespace ns_hkArrayUtil_destruct_hknpSolverSchedulerTask {
 
-class hkTask : public hkReferencedObject
-{
-public:
-    virtual void process() = 0;
-};
 
 class hknpSolverStepInfo;
 
-struct hknpSolverSchedulerTaskData
-{
-    unsigned long long m_value;
-};
 
 struct __declspec(align(16)) hknpSolverSchedulerTask : hkTask
 {
@@ -132,7 +127,6 @@ namespace ns_hkAllocateChunk_hknpSpaceSplitterData {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-struct hknpSpaceSplitterData { uint8_t m_data[0x200]; };
 template <typename T>
 T* hkAllocateChunk(int numberOfObjects, int cl) {
     (void)cl;
@@ -614,44 +608,7 @@ namespace ns_hkArrayBase_hknpSolverSchedulerTask_clearAndDeallocate {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual void __first_virtual_table_function__();
-    virtual const void* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
-
-    hkUint16 getMemorySizeAndFlags() const { return static_cast<hkUint16>(m_memSizeAndRefCount >> 16); }
-
-    // The low 16 bits are the reference count; objects without a memory size are not counted.
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void removeReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-            if ((newValue & 0xffff) == 0)
-            {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    mutable hkUint32 m_memSizeAndRefCount;
-};
 
 
 
@@ -707,15 +664,9 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 
 
-class hkTask : public hkReferencedObject
-{
-};
 
 class hknpSolverSchedulerTask : public hkTask
 {
@@ -785,7 +736,6 @@ struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
     static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
-struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
 template <typename T>
 class hkArrayBase {
 public:
@@ -812,11 +762,6 @@ hkResult hkArrayBase<hknpSolverSchedulerTask>::_reserve(hkMemoryAllocator& alloc
 
 // @f4 0x1418ff0c0
 namespace ns_hkArrayBase_setSize_hknpSolverTask {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
 struct hkResult
 {
@@ -825,11 +770,6 @@ struct hkResult
     hkResultEnum m_enum;
 };
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -881,11 +821,6 @@ public:
     int m_capacityAndFlags;
 };
 
-template<typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
-struct hkHandle
-{
-    TYPE m_value;
-};
 
 class hkTaskGraph
 {

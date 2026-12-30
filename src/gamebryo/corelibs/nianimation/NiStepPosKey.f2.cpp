@@ -6,7 +6,6 @@
 
 // @f4 0x141c518b0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-namespace ns_NiStepPosKey_Interpolate {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 class NiPosKey : public NiAnimationKey
@@ -28,5 +27,4 @@ void NiStepPosKey::Interpolate(float fraction, const NiAnimationKey* startKey, c
     else
         *static_cast<NiPoint3*>(result) = static_cast<const NiStepPosKey*>(endKey)->position;
 }
-}   // namespace ns_NiStepPosKey_Interpolate
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

@@ -19,17 +19,22 @@
 #include <new>
 #include "AIProcess.h"
 #include "shared/ProcessLists.h"
+#include "types/TESObjectCELL.h"
+#include "types/CombatGroup.h"
+#include "types/BipedAnim.h"
+#include "types/ActorMover.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BGSKeyword.h"
+#include "types/TESPackage.h"
+#include "types/TESFaction.h"
+#include "types/CastPowerItem.h"
 
 class TESNPC;
-class TESObjectCELL;
 class MovementControllerNPC;
-class CombatGroup;
 class BGSEncounterZone;
-class BipedAnim;
 class BGSLoadGameBuffer;
 class BGSLoadFormBuffer;
 class Actor;
-class ActorMover;
 
 // Forms the load casts to (RTTI only).
 class MagicItem : public TESForm {
@@ -39,14 +44,6 @@ public:
 class SpellItem : public MagicItem {
 public:
   virtual ~SpellItem();
-};
-class BGSDialogueBranch : public TESForm {
-public:
-  virtual ~BGSDialogueBranch();
-};
-class BGSKeyword : public TESForm {
-public:
-  virtual ~BGSKeyword();
 };
 
 extern void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer *self, void *apData, unsigned int auiSize,
@@ -274,9 +271,6 @@ struct ActorLoadState : ActorState {
   bool IsFlying() const { return nFlyState != 0 && nFlyState != 5; }
 };
 // The load override and its primary virtual calls require the extended actor table.
-class TESPackage;
-class TESFaction;
-class CastPowerItem;
 class Actor : public TESObjectREFR, public MagicTarget, public ActorLoadState {
 public:
   virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);

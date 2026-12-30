@@ -7,6 +7,7 @@
 #include <memory>
 #include "BSFixedString.h"
 #include "shared/DynamicMemoryManagementPol.h"
+#include "types/IUIMessageData.h"
 
 // @f4 0x141262f50
 namespace ns_ConsoleLog_AddString {
@@ -31,7 +32,6 @@ public:
   void *menu;
   UI_MESSAGE_TYPE type;
 };
-class IUIMessageData : public UIMessage {};
 class ConsoleData : public IUIMessageData {
 public:
   int eDataType;

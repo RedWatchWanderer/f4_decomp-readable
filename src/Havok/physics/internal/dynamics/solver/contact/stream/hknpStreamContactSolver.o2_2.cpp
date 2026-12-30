@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "hknpCollisionTypes.h"
+#include "types/hknpSolverIdDiscriminant.h"
 
 // @f4 0x1416b2ae0
 namespace ns_hknpStreamContactJacobianUtil_getProjVelDiff {
@@ -18,7 +19,6 @@ struct hkPackedUnitVector3 {
 };
 
 
-struct hknpSolverIdDiscriminant {};
 
 
 struct hknpStreamContactJacobian {

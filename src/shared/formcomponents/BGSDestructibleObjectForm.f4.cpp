@@ -14,6 +14,9 @@
 #include "shared/HandleManager.h"
 #include "shared/TESModel.h"
 #include "shared/NiTMapItem.h"
+#include "types/TaskQueueInterface.h"
+#include "types/TESObject.h"
+#include "types/DestructibleObjectData.h"
 
 // @f4 0x140139650
 namespace ns_BGSDestructibleObjectForm_LoadChunk {
@@ -281,7 +284,6 @@ public:
     pos = 0;
   }
 };
-class TaskQueueInterface;
 class ActorValueInfo;
 extern void *Destructible_QDestructibleObjects();
 extern void TaskQueueInterface_QueueUpdateDestructibleObject(TaskQueueInterface *, TESObjectREFR *, float,
@@ -395,10 +397,6 @@ enum ENUM_LOD_MULT {
     LOD_MULT_NONE
 };
 
-class TESObject {
-public:
-    virtual ~TESObject();
-};
 
 class TESBoundObject : public TESObject {
 };
@@ -633,7 +631,6 @@ public:
     uint32_t m_uiPrevContext;
 };
 
-class DestructibleObjectData;
 
 class BGSDestructibleObjectForm : public BaseFormComponent {
 public:

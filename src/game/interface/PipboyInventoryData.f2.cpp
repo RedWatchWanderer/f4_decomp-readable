@@ -14,6 +14,8 @@
 #include "shared/BSTArrayIterator.h"
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
+#include "types/BSBinarySerializer.h"
+#include "types/BSFixedStringCS.h"
 
 // @f4 0x140c0b750
 namespace ns_PipboyInventoryUtils_GetComparisonDiff {
@@ -69,7 +71,6 @@ namespace ns_PipboyInventoryData_PopulateComparisonInfo {
 // src: PDB 1.10.155 (class, struct, member, method and template argument names, the layouts of the stand-in types and
 // the names of the globals; untouched ranges are gaps named by their offset)
 
-class BSBinarySerializer;
 
 namespace Json
 {
@@ -967,12 +968,6 @@ namespace BSStringPool
     struct Entry;
 }
 
-// src: PC_PDB_2019 (BSFixedStringCS: one pool entry pointer)
-class BSFixedStringCS
-{
-public:
-    BSStringPool::Entry* pData;   // 00
-};
 
 typedef BSFixedStringCS BSFixedString;
 
@@ -1160,7 +1155,6 @@ namespace ns_ItemEntrySorter_ItemCardValueSorter {
 // function keeps its address placeholder.
 
 struct PipboyObject;
-struct BSFixedStringCS { void* pData; };
 
 struct PipboyIntValue { uint8_t pad[0x18]; int value; };
 struct PipboyFloatValue { uint8_t pad[0x18]; float value; };

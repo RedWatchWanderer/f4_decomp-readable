@@ -6,8 +6,8 @@
 #define negateMask1 hkVector4UtilImpl_float_convertQuaternionToRotation_negateMask1
 #include "hkPlanarPrelude.h"
 #include "hkAabb16.h"
+#include "types/hkRefCountedProperties.h"
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:

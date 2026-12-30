@@ -11,6 +11,10 @@
 #include "NiPointer.h"
 #include "NiAVObject.h"
 #include "shared/IOTask.h"
+#include "types/BSTempEffect.h"
+#include "types/BGSImpactData.h"
+#include "types/BGSDecalEmitter.h"
+#include "types/NiNode.h"
 
 // @f4 0x140734410
 namespace ns_BSTempEffectParticle_dtor {
@@ -92,13 +96,6 @@ struct ModelHandleType {
     }
   }
 };
-class BSTempEffect {
-public:
-  virtual ~BSTempEffect();
-  char effectState[40];
-};
-class BGSImpactData;
-class BGSDecalEmitter;
 class BSTempEffectParticle : public BSTempEffect {
   NiPointer<NiAVObject> spParticleObject;
   NiPointer<BGSParticleObjectCloneTask> spCloneTask;
@@ -167,14 +164,6 @@ public:
 };
 
 
-class BSTempEffect
-{
-public:
-    virtual ~BSTempEffect();
-    char pad08[0x08];
-    float fLifetime; // +0x10
-    char pad14[0x1c];
-};
 
 class BSTempEffectParticle : public BSTempEffect
 {
@@ -290,9 +279,7 @@ void LocalBSResource::BSResource_Replicate_NiPointer(RHandle& arDest, const RHan
 }   // namespace ns_BSResource_Replicate_NiNode
 
 // @f4 0x1407368e0
-namespace ns_BGSParticleObjectCloneTask_dtor {
 
-class NiNode;
 
 
 namespace BSModelDB {
@@ -372,4 +359,3 @@ public:
 // src: PC_PDB_2019 0x1407368e0
 BGSParticleObjectCloneTask::~BGSParticleObjectCloneTask() {
 }
-}   // namespace ns_BGSParticleObjectCloneTask_dtor

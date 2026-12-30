@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include <cmath>
 #include "TESForm.h"
+#include "types/BGSPerk.h"
 
 // @f4 0x140b39340
 #pragma push_macro("SF_INLINE")
@@ -169,7 +170,6 @@ namespace BSContainer {
     };
 }
 
-class BGSPerk;
 
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator, BSTArrayBase::BSTArrayBase and their destructors, called by
 // placeholder as BSTArray.h says.  src: modding community (Buffout 4 PDB)

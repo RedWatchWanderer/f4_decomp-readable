@@ -10,6 +10,7 @@
 #include "shared/NiFrustum.h"
 #include "NiPointer.h"
 #include "NiObjectNET.h"
+#include "types/NiCollisionObject.h"
 
 // @f4 0x141cde2d0
 namespace ns_BSSceneGraph_ctor {
@@ -112,7 +113,6 @@ public:
 };
 
 
-class NiCollisionObject;
 class NiAVObject : public NiObjectNET
 {
 public:

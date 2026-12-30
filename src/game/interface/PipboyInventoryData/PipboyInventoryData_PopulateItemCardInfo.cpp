@@ -15,6 +15,8 @@
 #include <new>
 #include <string.h>
 #include "shared/BSTArrayIteratorBase.h"
+#include "types/BGSKeyword.h"
+#include "TESObjectREFR.h"
 
 // The engine routes every heap allocation through its memory manager.
 inline void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
@@ -160,7 +162,6 @@ public:
 void* FindEntryInType35Collection(void* apExtraList);
 float GetScaledCount(void* apExtraList, void* apObject);
 
-class BGSKeyword;
 // The keyword component of a form (stand-in).
 class BGSKeywordForm
 {
@@ -292,7 +293,6 @@ public:
     BGSObjectInstanceT(TESForm* apObject, TBO_InstanceData* apData) : BGSObjectInstance(apObject, apData) {}
 };
 
-class TESObjectREFR;
 class PlayerCharacter : public Actor
 {
 public:

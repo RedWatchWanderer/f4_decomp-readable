@@ -9,6 +9,9 @@
 #include "NiPointer_NiTexture.h"
 #include "NiRefObject.h"
 #include "hknpCollisionTypes.h"
+#include "types/BSNavmeshObstacleCoverData.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSDynamicTriShape.h"
 
 // @f4 0x1424faf60
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -36,9 +39,6 @@ public:
     hknpBodyId GetBodyId() const;
 };
 
-class BSNavmeshObstacleCoverData;
-class BSNavmeshInfo;
-class BSDynamicTriShape;
 
 // src: PC_PDB_2019 0x1424faf60
 class BSNavmeshObstacleData : public NiRefObject

@@ -24,6 +24,7 @@
 #include "TESObjectREFR.h"
 #include "shared/HandleManager.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/BGSAction.h"
 
 // @f4 0x140012c70
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -48,7 +49,6 @@ extern float fDefaultAngleTolerance_uValue_str;
 
 class Actor;
 class AIProcess;
-class BGSAction;
 class NiAVObject;
 class PackageTarget;
 class TESIdleForm;
@@ -232,9 +232,6 @@ public:
     uint8_t unknown020[0x28];
 };
 
-class BGSAction : public TESForm
-{
-};
 
 class ActionInput
 {

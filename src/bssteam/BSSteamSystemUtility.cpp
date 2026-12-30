@@ -3,6 +3,9 @@
 #include <string.h>
 #include <new>
 #include <windows.h>
+#include "types/GameOverlayActivated_t.h"
+#include "types/ISteamApps.h"
+#include "types/BSSystemUtility.h"
 
 // @f4 0x1414816b0
 namespace ns_BSSteamSystemUtility_ctor {
@@ -102,10 +105,6 @@ BSSteamSystemUtility::BSSteamSystemUtility()
 
 // @f4 0x1414817b0
 namespace ns_BSSteamSystemUtility_OnOverlayActivated {
-struct GameOverlayActivated_t
-{
-    unsigned char m_bActive;   // not zero while the overlay is open
-};
 
 class BSSystemUtility
 {
@@ -319,14 +318,6 @@ void BSSteamSystemUtility::DoAuthenticateUser()
 
 // @f4 0x1414819d0
 namespace ns_BSSteamSystemUtility_DoDisplayMarketplaceDialog {
-// src: Steamworks SDK (ISteamApps: slot 6 BIsDlcInstalled, slot 11 BGetDLCDataByIndex)
-class ISteamApps {
-public:
-    virtual void BIsSubscribed(); virtual void BIsLowViolence(); virtual void BIsCybercafe(); virtual void BIsVACBanned(); virtual void GetCurrentGameLanguage(); virtual void GetAvailableGameLanguages();
-    virtual bool BIsDlcInstalled(uint32_t appID);
-    virtual void v07(); virtual void GetEarliestPurchaseUnixTime(); virtual void BIsSubscribedFromFreeWeekend(); virtual void GetDLCCount();
-    virtual bool BGetDLCDataByIndex(int32_t index, uint32_t* appID, bool* available, char* name, int32_t nameSize);
-};
 
 extern "C" __declspec(dllimport) ISteamApps* __cdecl SteamApps();   // Steamworks SDK
 
@@ -413,10 +404,6 @@ __declspec(dllimport) ISteamApps* SteamApps();
 __declspec(dllimport) ISteamUser* SteamUser();
 }
 
-class BSSystemUtility {
-public:
-    virtual ~BSSystemUtility();
-};
 
 class BSSteamSystemUtility : public BSSystemUtility {
 public:
@@ -447,22 +434,6 @@ namespace ns_BSSteamSystemUtility_DoGetAdditionalContentIsInstalled {
 
 typedef uint32_t AppId_t;
 
-class ISteamApps
-{
-public:
-    virtual bool BIsSubscribed() = 0;
-    virtual bool BIsLowViolence() = 0;
-    virtual bool BIsCybercafe() = 0;
-    virtual bool BIsVACBanned() = 0;
-    virtual const char* GetCurrentGameLanguage() = 0;
-    virtual const char* GetAvailableGameLanguages() = 0;
-    virtual bool BIsSubscribedApp(AppId_t appID) = 0;
-    virtual bool BIsDlcInstalled(AppId_t appID) = 0;
-    virtual uint32_t GetEarliestPurchaseUnixTime(AppId_t nAppID) = 0;
-    virtual bool BIsSubscribedFromFreeWeekend() = 0;
-    virtual int GetDLCCount() = 0;
-    virtual bool BGetDLCDataByIndex(int iDLC, AppId_t* pAppID, bool* pbAvailable, char* pchName, int cchNameBufferSize) = 0;
-};
 
 class ISteamUser;
 
@@ -495,14 +466,6 @@ bool BSSteamSystemUtility::DoGetAdditionalContentIsInstalled(unsigned int aDLCIn
 
 // @f4 0x141481c10
 namespace ns_BSSteamSystemUtility_DoGetAdditionalContentIsAvailable {
-// src: Steamworks SDK (ISteamApps: slot 6 BIsDlcInstalled, slot 11 BGetDLCDataByIndex)
-class ISteamApps {
-public:
-    virtual void BIsSubscribed(); virtual void BIsLowViolence(); virtual void BIsCybercafe(); virtual void BIsVACBanned(); virtual void GetCurrentGameLanguage(); virtual void GetAvailableGameLanguages();
-    virtual bool BIsDlcInstalled(uint32_t appID);
-    virtual void v07(); virtual void GetEarliestPurchaseUnixTime(); virtual void BIsSubscribedFromFreeWeekend(); virtual void GetDLCCount();
-    virtual bool BGetDLCDataByIndex(int32_t index, uint32_t* appID, bool* available, char* name, int32_t nameSize);
-};
 
 extern "C" __declspec(dllimport) ISteamApps* __cdecl SteamApps();   // Steamworks SDK
 

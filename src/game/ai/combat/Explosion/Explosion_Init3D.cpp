@@ -14,6 +14,7 @@
 #include <float.h>
 #include <math.h>
 #include "NiObjectNET.h"
+#include "types/NiControllerSequence.h"
 
 class NiNode;
 class NiSwitchNode;
@@ -21,7 +22,6 @@ class BSFadeNode;
 class NiCamera;
 class bhkWorld;
 struct bhkIAddToWorld;
-class NiControllerSequence;
 
 
 class NiAVObject : public NiObjectNET {
@@ -102,16 +102,6 @@ public:
     unsigned char pad_0012[0x36];
 };
 
-class NiControllerSequence : public NiObject {
-public:
-    bool Activate(char acPriority, bool abStartOver, float afWeight, float afEaseInTime, NiControllerSequence* apTimeSyncSeq, bool abTransition);
-
-    unsigned char pad_0010[0x3c];
-    float m_fEndKeyTime;
-    unsigned char pad_0050[0x1c];
-    float m_fOffset;
-    unsigned char pad_0070[0x48];
-};
 
 class NiControllerManager : public NiTimeController {
 public:

@@ -19,6 +19,18 @@
 #include "BSTArray_inst.h"
 #include "BSTEventSource.h"
 #include "NiPoint3A.h"
+#include "types/FORM_ENUM_STRING.h"
+#include "types/BGSSaveLoadFile.h"
+#include "types/BGSSaveLoadFormIDMap.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/BGSPreviewTransform.h"
+#include "types/BGSSoundTagComponent.h"
+#include "types/FORM.h"
+#include "types/FORM_GROUP.h"
+#include "types/TBO_InstanceData.h"
+#include "types/TESObjectCELL.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // @f4 0x140cddf70
 namespace ns_BGSSaveLoadGame_ClearForm {
@@ -26,11 +38,6 @@ void SaveGameWarning(const char* apFormat, ...);
 extern const char str_FORMS_Form_08X_with_form_type_i_s_was_re[];   // "FORMS: Form %08X with form type %i %s was re-numbered by BGSSaveLoadGame::ClearForm()"
 extern const char str_empty[];   // ""
 
-struct FORM_ENUM_STRING {
-    const char* pFormString;
-    uint64_t unk08;
-    uint64_t unk10;
-};
 extern FORM_ENUM_STRING formEnumString_0_pFormString[];   // TESForm::FormEnumString
 
 class TESForm {
@@ -345,7 +352,6 @@ public:
     void* pBuffer;
 };
 
-class BGSSaveLoadFile;
 
 class BGSSaveLoadInitialData {
 public:
@@ -377,12 +383,6 @@ public:
     unsigned char cVersion;
 };
 
-class BGSSaveLoadFormIDMap {
-public:
-    void Swap(BGSSaveLoadFormIDMap& arMap);
-
-    char pad00[0x68];
-};
 
 class BGSSaveLoadChangesMap {
 public:
@@ -557,18 +557,10 @@ unsigned int BGSSaveLoadGame::CheckInitialData(BGSSaveLoadFile* apFile, BGSLoadF
 // @f4 0x140ce0020
 namespace ns_BGSSaveLoadGame_HandleUnrevertibleChanges {
 class Actor;
-class BGSLoadFormBuffer;
-class BGSSaveFormBuffer;
 class BGSSaveLoadChangesMap;
-class BGSPreviewTransform;
-class BGSSoundTagComponent;
-struct FORM;
-struct FORM_GROUP;
-class TBO_InstanceData;
 class TESBoundObject;
 class TESDataHandler;
 class TESFile;
-class TESObjectCELL;
 class TESObjectREFR;
 
 namespace BGSMod {
@@ -673,12 +665,6 @@ public:
     int iFlags;
 };
 
-struct FORM_ENUM_STRING {
-    const char* pFormString;
-    unsigned int eFormID;
-    unsigned int uiUNK;
-    unsigned __int64 uiNameHash;
-};
 
 extern TESForm* pPlayer_2;
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -695,7 +681,6 @@ public:
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 
 namespace BGSInventoryListEvent {
     class Event;

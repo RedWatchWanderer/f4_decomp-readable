@@ -9,6 +9,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "BSTArray.h"
+#include "types/hkMallocAllocator.h"
 
 // @f4 0x1417fb100
 namespace ns_hkMallocAllocator_blockAlloc {
@@ -79,17 +80,11 @@ void hkMallocAllocator::getMemoryStatistics(MemoryStatistics& u) const
 }   // namespace ns_hkMallocAllocator_getMemoryStatistics
 
 // @f4 0x1417fb170
-namespace ns_hkMallocAllocator_getAllocatedSize {
-class hkMallocAllocator {
-public:
-    virtual int getAllocatedSize(void const *, int) const;
-};
 
 int hkMallocAllocator::getAllocatedSize(void const *, int arg1) const
 {
     return arg1;
 }
-}   // namespace ns_hkMallocAllocator_getAllocatedSize
 
 // @f4 0x1417fb180
 namespace ns_hkMallocAllocator_resetPeakMemoryStatistics {

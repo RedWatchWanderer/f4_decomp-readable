@@ -2,6 +2,7 @@
 #include "BSSimpleList.h"
 #include "Actor.h"
 #include "AIProcess.h"
+#include "types/BSInputEnableManager.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 template <class T> class NiPointer {
@@ -152,10 +153,6 @@ static inline bool HasFlag(Actor *apActor, unsigned bit) {
 }
 
 static inline bool IsTrespassing(const Actor *actor) { return ((actor->uiFlags >> 12) & 1) != 0; }
-class BSInputEnableManager {
-public:
-  bool UserEventEnabled(unsigned flags) const;
-};
 class TaskQueueInterface {
 public:
   void QueueCallForHelp(Actor *, Crime *);

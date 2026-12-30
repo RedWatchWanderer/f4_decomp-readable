@@ -14,6 +14,8 @@
 #include "shared/hknpCollisionQueryContext.h"
 #include "shared/hknpShapeKeyPath.h"
 #include "shared/hkDiagonalizedMassProperties.h"
+#include "types/hknpCollisionQuery.h"
+#include "types/hknpShapeKeyMask.h"
 
 // @f4 0x14164caf0
 namespace ns_hkMath_quadSin_hknpConvexShape {
@@ -673,7 +675,6 @@ int hknpConvexShape::getLeafShapes(unsigned int const* keys, int numKeys, hknpSh
 
 // @f4 0x141650e10
 namespace ns_hknpConvexShape_queryAabbImpl_hkArray {
-struct hknpCollisionQuery { unsigned char pad[0x20]; };
 struct hknpAabbQuery : hknpCollisionQuery { hkAabb m_aabb; };
 struct hknpShapeQueryInfo { unsigned char pad[0x18]; unsigned int m_key; };
 
@@ -789,7 +790,6 @@ struct hknpQueryFilterData
     hkPadSpu<hkUint64> m_userData;           // 08
 };
 
-class hknpShapeKeyMask;
 
 struct hknpShapeQueryInfo
 {

@@ -8,8 +8,9 @@
 #include "hknpSolverInfo.h"
 #include "shared/hkpSolverResults.h"
 #include "shared/hknpConstraintIdDiscriminant.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
+#include "types/hknpImmediateConstraintIdDiscriminant.h"
 
-class hkThreadLocalBlockStreamAllocator;
 class hknpSimulationThreadContext;
 
 
@@ -165,7 +166,6 @@ public:
 };
 
 struct hknpSolverIdDiscriminant {};
-struct hknpImmediateConstraintIdDiscriminant {};
 class hknpJacobianHeaderSchema
 {
 public:

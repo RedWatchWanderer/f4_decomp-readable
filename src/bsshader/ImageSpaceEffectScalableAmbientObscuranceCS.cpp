@@ -14,10 +14,13 @@
 #include "shared/ImageSpaceEffectParam.h"
 #include "shared/ImageSpaceEffect.h"
 #include "shared/NiColorA.h"
+#include "types/ImageSpaceTexture.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiCamera.h"
 
 // @f4 0x14286b020
 namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_ctor {
-class ImageSpaceTexture;
 class ImageSpaceEffect {
 public:
     virtual ~ImageSpaceEffect();
@@ -383,15 +386,8 @@ void ImageSpaceEffectScalableAmbientObscuranceCS::Setup(ImageSpaceManager* apMan
 // @f4 0x14286c140
 namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_UpdateParams {
 class NiTimeController;
-class NiExtraDataContainer;
 class NiNode;
-class NiCollisionObject;
 
-class NiCamera : public NiAVObject {
-public:
-  float m_aafWorldToCam[4][4];
-  NiFrustum m_kViewFrustum;
-};
 
 template <class T> class NiTMallocInterface;
 template <class T> class NiTNewInterface;
@@ -411,7 +407,6 @@ class ImageSpaceEffectParam {
 public:
   virtual ~ImageSpaceEffectParam();
 };
-class ImageSpaceTexture;
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {
 public:
   unsigned iFiltermode;

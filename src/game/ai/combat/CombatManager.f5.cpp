@@ -16,6 +16,10 @@
 #include <new>
 #include "shared/HandleManager.h"
 #include "shared/BGSSaveLoadScrapBuffer.h"
+#include "types/CombatBlackboard.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatThreatMap.h"
+#include "types/CombatPositionMap.h"
 
 // @f4 0x1410866a0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -26,18 +30,7 @@ namespace ns_CombatManager_LoadGame {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 
-class CombatBlackboard;
 
-class BGSLoadGameBuffer {
-public:
-  virtual ~BGSLoadGameBuffer();
-  virtual unsigned char GetVersion();
-  BGSSaveLoadScrapBuffer Buffer;
-  unsigned iBufferSize, iBufferPosition;
-  void LoadDataEndian(void *apData, unsigned auiSize, unsigned auiElementSize);
-  unsigned LoadVariableSizedValue();
-  bool LoadFormID(unsigned &aiFormID);
-};
 
 extern TESForm *TESForm_GetFormByNumericID(unsigned aiSearchID);
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -272,8 +265,6 @@ struct TargetMap {
   void *policy;
   ActorTargetTable table;
 };
-class CombatThreatMap;
-class CombatPositionMap;
 extern CombatThreatMap *BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 extern CombatPositionMap *BSTSingletonSDMBase_pinstanceS_CombatPositionMap;
 extern const float real_ff7fffff;

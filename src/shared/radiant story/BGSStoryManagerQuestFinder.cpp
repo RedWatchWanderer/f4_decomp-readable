@@ -19,6 +19,13 @@
 #include "shared/BSTSetKeyValuePolicy.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/BGSStoryEvent.h"
+#include "types/BGSStoryManagerQuestNode.h"
+#include "types/PeriodicUpdateTimer.h"
+#include "types/TESConditionItem.h"
+#include "types/BGSStoryManagerTreeForm.h"
+#include "types/BGSStoryManagerEventNode.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1407f23a0
 namespace ns_BGSStoryManagerQuestFinder_lambda_3917b636_operator_call {
@@ -140,11 +147,8 @@ public:
     bool IsDeleted() const { return (iFormFlags >> 5) & 1; }
 };
 
-class BGSStoryEvent;
 class BGSStoryManagerBranchNode;
-class BGSStoryManagerQuestNode;
 class TESQuest;
-class PeriodicUpdateTimer;
 class BGSStoryManagerNodeBase;
 class BGSStoryManagerTreeForm;
 
@@ -157,7 +161,6 @@ struct ConditionCheckParams {
     ConditionCheckParams(TESObjectREFR *a, TESObjectREFR *b, const TESForm *c);
 };
 
-class TESConditionItem;
 class TESCondition {
 public:
     bool IsTrue(ConditionCheckParams &aParamData) const;
@@ -298,7 +301,6 @@ extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 class ScrapHeap;
 class TESQuest;
-class BGSStoryEvent;
 class PeriodicUpdateTimer;
 class BGSStoryManagerBranchNode;
 
@@ -349,7 +351,6 @@ public:
     }
 };
 
-class BGSStoryManagerTreeForm;
 
 // A BSTArray<BGSStoryManagerTreeForm*> on the heap allocator.  src: PC_PDB_2019 (BSTArray layout)
 class Unknown_TreeFormArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -394,11 +395,6 @@ public:
 };
 
 
-// A form in the story manager tree.  src: PC_PDB_2019 BGSStoryManagerTreeForm
-class BGSStoryManagerTreeForm : public TESForm {
-public:
-    uint32_t iLastVisitorID;
-};
 
 // A node of the story manager tree.  src: PC_PDB_2019 BGSStoryManagerNodeBase
 class BGSStoryManagerNodeBase : public BGSStoryManagerTreeForm {
@@ -566,10 +562,6 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuest(
 // @f4 0x1407f34f0
 namespace ns_BGSStoryManagerQuestFinder_Revert {
 class BGSRegisteredStoryEvent;
-class BGSStoryManagerEventNode;
-class BGSStoryManagerQuestNode;
-class BGSStoryManagerTreeForm;
-class BGSStoryEvent;
 class TESQuest;
 template <class T> class BSScrapArray;
 
@@ -1251,7 +1243,6 @@ void BSTScatterTableBase_SetAtImpl_TESQuest_BSTSetKeyValuePolicy_BSTScatterTable
 // @f4 0x1407f4000
 namespace ns_BSTArray_TESQuest_BSScrapArrayAllocator_Add_BGSStoryManagerQuestFinder {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

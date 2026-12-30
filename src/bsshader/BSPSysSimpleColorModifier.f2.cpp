@@ -1,6 +1,7 @@
 // Functions of bsshader/BSPSysSimpleColorModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiObject.h"
+#include "types/NiPSysModifier.h"
 
 // @f4 0x1428c6ef0
 namespace ns_BSPSysSimpleColorModifier_IsEqual {
@@ -14,10 +15,6 @@ public:
     bool NiColorA_operator_eq(const NiColorA* pkOther) const;
 };
 
-class NiPSysModifier : public NiObject {
-private:
-    unsigned char m_aucPad[0x20];
-};
 
 class BSPSysSimpleColorModifier : public NiPSysModifier {
 public:

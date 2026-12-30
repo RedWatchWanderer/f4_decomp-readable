@@ -15,6 +15,7 @@
 #include <cmath>
 #include <math.h>
 #include "NiObjectNET.h"
+#include "shared/NiQuaternion.h"
 
 // @f4 0x141c3e760
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -61,11 +62,6 @@ static inline __m128 TransformRow(const __m128 &kRow, const __m128 &kA, const __
     return _mm_add_ps(_mm_add_ps(kX, kY), kZ);
 }
 
-class NiQuaternion {
-public:
-    float w, x, y, z;
-    void FromRotation(const NiMatrix3 &kRot);
-};
 
 class NiQuatTransform {
 public:

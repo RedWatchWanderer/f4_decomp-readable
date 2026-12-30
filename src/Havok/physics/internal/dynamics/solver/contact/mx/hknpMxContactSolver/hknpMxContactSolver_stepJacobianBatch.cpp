@@ -4,6 +4,7 @@
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #include "hkPlanarPrelude.h"
 #include "hknpSolverInfo.h"
+#include "types/hkBlockStreamCommandWriter.h"
 
 class hknpSimulationThreadContext;
 struct hknpManifoldCollisionCache;
@@ -26,15 +27,6 @@ public:
 	hkUint16 m_secondaryType;
 };
 
-class hkBlockStreamCommandWriter
-{
-public:
-	virtual ~hkBlockStreamCommandWriter();
-	virtual void beginWrite();
-	virtual void endWrite();
-	virtual void flush();
-	virtual void exec(const hkCommand& command);
-};
 
 // Contact cache the solver reports the applied impulses into.
 struct hknpManifoldCollisionCache

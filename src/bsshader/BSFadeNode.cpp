@@ -18,6 +18,12 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "fields/BSFadeNode.h"
+#include "types/NiCamera.h"
+#include "types/NiUpdateData.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
+#include "types/BSGeometry.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x1427d0380
 namespace ns_BSFadeNode_CreateClone {
@@ -407,14 +413,6 @@ void RootFacade::BSFadeNode_UpdateDownwardPass(VisitState* state)
 
 // @f4 0x1427d1b60
 namespace ns_BSFadeNode_UpdateTransformAndBounds {
-class NiCamera;
-struct NiUpdateData {
-    float fTime;              // 0x00
-    NiCamera* pCamera;            // 0x08
-    unsigned int Flags;       // 0x10
-    unsigned int RenderObjects; // 0x14
-    unsigned int FadeNodeDepth; // 0x18
-};
 
 struct NiFlags {
     unsigned __int64 Flags;
@@ -751,8 +749,6 @@ class BSFadeNode;
 class NiNode;
 class NiSwitchNode;
 class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
 struct NiRTTI;
 namespace BSStringPool { struct Entry; }
 
@@ -1642,7 +1638,6 @@ struct NiPoint3 {
 };
 
 extern const NiPoint3 NiPoint3_ZERO;
-class BSGeometry;
 
 class BSFadeNode {
 public:
@@ -1678,7 +1673,6 @@ extern "C" long _InterlockedDecrement(long volatile* value);
 
 
 
-class BSGeometry : public NiRefObject {};
 
 class BSFadeNode {
 public:
@@ -1706,8 +1700,6 @@ void BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::Destruc
 }   // namespace ns_BSTArray_DestructItems_BSFadeNode
 
 // @f4 0x1427d3290
-namespace ns_BSFadeNode_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSFadeNode_ms_RTTI;
 
 class BSFadeNode {
@@ -1720,7 +1712,6 @@ const NiRTTI* BSFadeNode::GetRTTI() const
 {
     return &BSFadeNode_ms_RTTI;
 }
-}   // namespace ns_BSFadeNode_GetRTTI
 
 // @f4 0x1427d32a0
 namespace ns_ShadowSceneNode_QAlwaysUpdateLights {

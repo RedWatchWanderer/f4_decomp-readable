@@ -459,7 +459,6 @@ AutoRegisterCreator<MovementHandlerAgentPlayerControlsActionTrigger, BSTCreateFa
 
 // @f4 0x140f39190
 namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentPlayerControlsActionTrigger {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class MovementAgent;

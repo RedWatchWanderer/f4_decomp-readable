@@ -29,6 +29,17 @@
 #include "BSTEventSource.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "OBJ_REFR.h"
+#include "types/AIWorldLocationContext.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/TESObjectCELL.h"
+#include "types/BGSPrimitive.h"
+#include "types/ExtraDataList.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/IAITarget.h"
+#include "types/AITargetContext.h"
+#include "types/IPackageDataAIWorldLocationHandle.h"
 
 // @f4 0x1406aef50
 namespace ns_BGSPackageDataObjectList_GetDescription {
@@ -86,10 +97,7 @@ public:
 };
 
 // src: PDB 1.10.155, package data bases and object list item layout.
-class AIWorldLocationContext;
 class BGSPackageDataValidationContext;
-class BGSSaveFormBuffer;
-class BGSLoadFormBuffer;
 class PackageLocation;
 enum PACK_INTERRUPT_TARGET : int;
 enum PACK_INTERRUPT_LOCATION : int;
@@ -273,17 +281,10 @@ class BSTArray : public Allocator, public BSTArrayBase
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
-class TESObjectCELL;
 class TESBoundObject;
 
-class BGSPrimitive;
-class ExtraDataList {
-public:
-    BGSPrimitive* GetPrimitive() const;
-};
 
 class BSTSmartPointerIntrusiveRefCount;
 template<class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -293,7 +294,6 @@ public:
     T* pPtr;
 };
 
-struct LOADED_REF_DATA;
 class BGSInventoryList;
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
@@ -325,7 +325,6 @@ class AIWorldLocationContext {
 public:
     TESObjectREFR& rUser;
 };
-class IAITarget : public IAIWorldLocationHandle, public IPackageData {};
 struct BSStringPool { struct Entry; };
 class ObjectListItem : public IAITarget {
 public:
@@ -415,7 +414,6 @@ struct MemoryContextGuard {
     }
 };
 
-class AIWorldLocationContext;
 
 class ObjectListItem {
 public:
@@ -460,7 +458,6 @@ bool BGSPackageDataObjectList::IsRefAtLocation(
 
 // @f4 0x1406af390
 namespace ns_BGSPackageDataObjectList_GetObjectA {
-class AITargetContext;
 
 
 template <class T>
@@ -519,8 +516,6 @@ TESBoundObject* BGSPackageDataObjectList::GetObjectA(AITargetContext&) const
 // @f4 0x1406b0470
 namespace ns_BGSPackageDataObjectList_ctor {
 class BSFixedString { public: BSFixedString(); const char* data; };
-class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public IPackageData {};
-class IAITarget : public IPackageDataAIWorldLocationHandle {};
 template<class Base> class BGSNamedPackageData : public Base {
 public:
     uint64_t NameAndFlags;

@@ -5,6 +5,9 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <new>
+#include "types/NiCloningProcess.h"
+#include "types/NiPSysModifier.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c67a40
 namespace ns_NiPSysAirFieldAirFrictionCtlr_CreateClone {
@@ -22,7 +25,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern void* NiPSysAirFieldAirFrictionCtlr_vftable;  // NiPSysAirFieldAirFrictionCtlr vtable
 
-struct NiCloningProcess;
 
 struct ContextSave_NiPSysAirFieldAirFrictionCtlr_CreateClone
 {
@@ -359,14 +361,6 @@ namespace ns_NiPSysAirFieldAirFrictionCtlr_GetTargetFloatValue {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-// src: RTTI (NiPSysModifier); the field as the NIF format names it (src: nif.xml (NifTools), Active).
-class NiPSysModifier : public NiObject
-{
-public:
-    unsigned char unknown010[0x18];
-    bool active;   // 028
-};
 
 // src: RTTI (NiPSysFieldModifier); the field as the NIF format names it (src: nif.xml (NifTools), Max Distance), with
 // its square after it (our own words).
@@ -462,7 +456,6 @@ void* NiPSysAirFieldAirFrictionCtlr_scalar_deleting_dtor(void* apArg1, int apArg
 
 // @f4 0x141c67e00
 namespace ns_NiPSysAirFieldAirFrictionCtlr_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysAirFieldAirFrictionCtlr_ms_RTTI;
 
 class NiPSysAirFieldAirFrictionCtlr {

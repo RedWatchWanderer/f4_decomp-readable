@@ -4,6 +4,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
+#include "types/hkLocalFrame.h"
+#include "types/hkpConstraintData.h"
 
 // @f4 0x1419c2220
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
@@ -14,12 +16,6 @@ namespace ns_hknpRagdollUtils_reorderPhysicsSystem {
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION 1
 #define HK_DISABLE_OLD_VECTOR4_INTERFACE 1
 
-class hkLocalFrame : public hkReferencedObject
-{
-};
-class hkpConstraintData : public hkReferencedObject
-{
-};
 
 int hkError_messageWarning(int id, const char* description, const char* file, int line);
 void hkQueue_hknpRagdollUtils_ConstraintTreeNode_ctor(void* q);

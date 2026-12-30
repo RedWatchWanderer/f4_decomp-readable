@@ -53,6 +53,30 @@
 #include "TESFileContainer.h"
 #include "ENUM_FORM_ID.h"
 #include "Setting.h"
+#include "types/BaseExtraList.h"
+#include "types/ExtraDataList.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/bhkCharacterController.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSPickupPutdownSounds.h"
+#include "types/TESDescription.h"
+#include "types/ScrapHeap.h"
+#include "types/TESObjectCELL.h"
+#include "types/BGSBipedObjectForm.h"
+#include "types/BGSKeyword.h"
+#include "types/NiNode.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSImpactDataSet.h"
+#include "types/BGSInstanceNamingRules.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSEquipType.h"
+#include "types/BGSBlockBashData.h"
+#include "types/BGSInstanceNamingRulesForm.h"
+#include "types/BGSInventoryItem.h"
+#include "types/BSGeometry.h"
+#include "types/TESConditionItem.h"
 
 // @f4 0x1409cb090
 namespace ns_PowerArmor_lambda_3917b636_operator_call {
@@ -691,11 +715,6 @@ struct BSAutoWriteLock {
       lock->UnlockWrite();
   }
 };
-class BaseExtraList {
-public:
-  void *entries[3];
-  bool RemoveExtra(unsigned char acType) throw();
-};
 class ExtraDataList {
 public:
   void *references;
@@ -771,11 +790,6 @@ public:
     bool GetHasBorderRegion() const;
 };
 
-class ExtraDataList
-{
-public:
-    bool GetCanExitPowerArmor() const;
-};
 
 template <class T>
 class BSTSmartPointer
@@ -915,17 +929,7 @@ public:
     BSTSmartPointer<ExtraDataList> spExtraList;
 };
 
-class bhkNPCollisionObject
-{
-public:
-    bool IsBodyKeyframed() const;
-};
 
-class bhkCharacterController
-{
-public:
-    bhkNPCollisionObject* GetSupportBody() const;
-};
 
 class Actor : public TESObjectREFR
 {
@@ -1474,7 +1478,6 @@ public:
   unsigned value;
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle,
@@ -1538,10 +1541,6 @@ struct RemoveItemData {
       : object(apObject), count(aiCount), reason(aeReason), otherContainer(apOther), dropLoc(0), rotate(0) {}
 };
 
-class BaseExtraList {
-public:
-  void *entries[3];
-};
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock *self) throw();
 extern void BSReadWriteLock_UnlockWrite(BSReadWriteLock *self) throw();
 extern bool BaseExtraList_RemoveExtra_uchar(BaseExtraList *self, unsigned char acType) throw();
@@ -1960,13 +1959,6 @@ public:
 
 typedef BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> DamageTypeArray;
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    unsigned int uiRefCount;
-};
 
 class TESObjectARMO
 {
@@ -2230,23 +2222,7 @@ namespace ns_PowerArmor_GetFirstRequiredItem {
 // src: PC_PDB_2019 0x1409d1400
 
 
-class BGSSoundDescriptorForm;
-class BGSPickupPutdownSounds
-{
-public:
-    void* vtable;
-    BGSSoundDescriptorForm* pickupSound;
-    BGSSoundDescriptorForm* putdownSound;
-};
 
-class TESDescription
-{
-public:
-    void* vtable;
-    uint32_t fileOffset;
-    uint32_t pad0C;
-    void* descriptionText;
-};
 
 namespace BGSTypedFormValuePair
 {
@@ -2616,7 +2592,6 @@ uint32_t PowerArmor_lambda_0eff4c80_operator_call(Lambda* self, void* apKeyword)
 
 // @f4 0x1409d18c0
 namespace ns_PowerArmor_GetBatteryObject {
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void Deallocate() throw();
@@ -2824,7 +2799,6 @@ public:
 };
 
 class TESWorldSpace;
-class TESObjectCELL;
 
 class NiAVObject {
 public:
@@ -3102,7 +3076,6 @@ namespace ns_PowerArmor_InitializeBatteryValue {
 
 class TESObjectREFR;
 class TESBoundObject;
-class ExtraDataList;
 class ActorValue;
 
 
@@ -3130,10 +3103,6 @@ class TESBoundObject {
 extern float PowerArmor_fNewBatteryCapacity_uValue_str;
 extern const float real_bf800000;
 
-class ExtraDataList {
-public:
-    float GetHealthPerc() const;
-};
 
 class TESForm {
 public:
@@ -3248,13 +3217,7 @@ enum BSEventNotifyControl {
 
 
 
-class TBO_InstanceData;
 
-// src: PC_PDB_2019 (ExtraDataList::SetCanExitPowerArmor)
-class ExtraDataList {
-public:
-    void SetCanExitPowerArmor(bool abCanExit);
-};
 
 // The form part of a reference: the form type lies at 0x1a.  src: PC_PDB_2019 (TESForm)
 class Unknown_Form {
@@ -4681,7 +4644,6 @@ uint32_t PowerArmor_lambda_b13e0143_operator_call(uint8_t* self, uint8_t* arMod)
 
 // @f4 0x1409d3dc0
 namespace ns_PowerArmor_lambda_c7ee205f_operator_call {
-class BGSKeyword;
 
 // src: PDB 1.10.155
 BGSKeyword* BGSKeyword_GetTypedKeywordByIndex(int aeKeywordType, unsigned short ausIndex);
@@ -5079,9 +5041,6 @@ struct TESModel : BaseFormComponent
     virtual const char* GetModel();
 };
 
-struct NiNode : NiRefObject
-{
-};
 
 struct ModelArgs
 {
@@ -5709,7 +5668,6 @@ struct Form
     uint8_t type;
 };
 
-class BSExtraData;
 struct ExtraDataList
 {
     void* records;
@@ -7285,7 +7243,6 @@ uint32_t ScrapPairArray::BSTArray_Add_TESObjectARMO(void* a_first, uint32_t a_se
 // @f4 0x1409d7410
 namespace ns_AddUnique_NiAVObject_BSScrapArrayAllocator {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* scrapHeap;      // 0x00
@@ -7810,17 +7767,12 @@ namespace BSContainer
     };
 }
 
-class BGSKeyword;
 class TESRace;
 class EnchantmentItem;
 class DestructibleObjectData;
-class BGSEquipSlot;
 class BGSSoundDescriptorForm;
-class BGSImpactDataSet;
 class BGSMaterialType;
-class BGSInstanceNamingRules;
 class BGSTransform;
-class BGSMaterialSwap;
 
 // PowerArmor::GetFrameKeyword (unbound in f4decomp_symbols.json)
 extern "C" BGSKeyword* PowerArmor_GetFrameKeyword();
@@ -7901,11 +7853,6 @@ public:
     uint16_t usCastingType;
 };
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    DestructibleObjectData* pData;
-};
 
 class BGSPickupPutdownSounds : public BaseFormComponent
 {
@@ -7965,25 +7912,8 @@ public:
     TESModelRDT ConstraintTemplate;
 };
 
-class BGSEquipType : public BaseFormComponent
-{
-public:
-    BGSEquipSlot* pEquipSlot;
-};
 
-class BGSBipedObjectForm : public BaseFormComponent
-{
-public:
-    uint32_t uiBipedObjectSlots;
-    uint32_t uiArmorType;
-};
 
-class BGSBlockBashData : public BaseFormComponent
-{
-public:
-    BGSImpactDataSet* pBlockBashImpactDataSet;
-    BGSMaterialType* pAltBlockMaterialType;
-};
 
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
@@ -8013,11 +7943,6 @@ public:
     BGSLocalizedStringDL DescriptionText;
 };
 
-class BGSInstanceNamingRulesForm : public BaseFormComponent
-{
-public:
-    BGSInstanceNamingRules* pInstanceNamingRules;
-};
 
 class TESObjectARMO :
     public TESBoundObject,
@@ -8742,10 +8667,6 @@ void BGSInventoryList_ForEach_lambda_41933b2e(LockedContainerOwner* owner, Locke
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_9b45627d {
 // One inventory entry: the object and its stack of extra data.  src: PDB 1.10.155
 class TESBoundObject;
-struct BGSInventoryItem {
-    TESBoundObject* pObject;
-    void* spStackData;
-};
 
 // The visitor a caller hands to the array iteration.  src: PDB 1.10.155
 struct InventoryItemVisitor;
@@ -10389,7 +10310,6 @@ public:
     const char* data;
 };
 
-class BSGeometry;
 
 enum ForEachResult
 {
@@ -10510,7 +10430,6 @@ ForEachResult LocalNiNode::NiNode_ForEachChild_lambda_0c6a0be4(const CollectModG
 
 // @f4 0x1409d92c0
 namespace ns_NiNode_ForEachChild_lambda_e35733d4 {
-class BSGeometry;
 
 namespace BSContainer
 {
@@ -10752,7 +10671,6 @@ enum ForEachResult { kStop, kContinue };
 }
 
 class TBO_InstanceData;
-class BGSKeyword;
 class ExtraDataList;
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -10798,10 +10716,6 @@ public:
     uint64_t uiUnknown10;  // meaning unknown
 };
 
-class BGSDestructibleObjectForm : public BaseFormComponent {
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-};
 
 class BGSPickupPutdownSounds : public BaseFormComponent {
 public:
@@ -10845,21 +10759,8 @@ public:
     uint64_t uiUnknown100;  // meaning unknown
 };
 
-class BGSEquipType : public BaseFormComponent {
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-};
 
-class BGSBipedObjectForm : public BaseFormComponent {
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-};
 
-class BGSBlockBashData : public BaseFormComponent {
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-};
 
 class TESDescription : public BaseFormComponent {
 public:
@@ -10867,10 +10768,6 @@ public:
     uint64_t uiUnknown10;  // meaning unknown
 };
 
-class BGSInstanceNamingRulesForm : public BaseFormComponent {
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-};
 
 class IKeywordFormBase {
 public:
@@ -11419,7 +11316,6 @@ enum ForEachResult { kStop, kContinue };
 }
 
 class TBO_InstanceData;
-class BGSKeyword;
 class ExtraDataList;
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -11465,10 +11361,6 @@ public:
     uint64_t uiUnknown10;  // meaning unknown
 };
 
-class BGSDestructibleObjectForm : public BaseFormComponent {
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-};
 
 class BGSPickupPutdownSounds : public BaseFormComponent {
 public:
@@ -11512,21 +11404,8 @@ public:
     uint64_t uiUnknown100;  // meaning unknown
 };
 
-class BGSEquipType : public BaseFormComponent {
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-};
 
-class BGSBipedObjectForm : public BaseFormComponent {
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-};
 
-class BGSBlockBashData : public BaseFormComponent {
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-};
 
 class TESDescription : public BaseFormComponent {
 public:
@@ -11534,10 +11413,6 @@ public:
     uint64_t uiUnknown10;  // meaning unknown
 };
 
-class BGSInstanceNamingRulesForm : public BaseFormComponent {
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-};
 
 class IKeywordFormBase {
 public:
@@ -12440,7 +12315,6 @@ struct RequiredItem
 };
 
 // src: PC_PDB_2019 (BGSConstructibleObject: its required items at 0x50, its created item at 0x60)
-class TESConditionItem;
 class BGSConstructibleObject : public TESForm
 {
 public:
@@ -12779,8 +12653,6 @@ void TESObjectREFR_ForEachInventoryItem_lambda_9fb7a8de(TESObjectREFR* apRefr, c
 
 // @f4 0x1409dacf0
 namespace ns_BGSKeywordForm_ForEachKeyword_lambda_0eff4c80 {
-class BGSKeyword;
-class TBO_InstanceData;
 
 namespace BSContainer
 {
@@ -13687,10 +13559,6 @@ class TESEnchantableForm : public BaseFormComponent
     uint8_t unknown008[0x10];
 };
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-    uint8_t unknown008[0x8];
-};
 
 class BGSPickupPutdownSounds : public BaseFormComponent
 {
@@ -13702,20 +13570,8 @@ class TESBipedModelForm : public BaseFormComponent
     uint8_t unknown008[0x100];
 };
 
-class BGSEquipType : public BaseFormComponent
-{
-    uint8_t unknown008[0x8];
-};
 
-class BGSBipedObjectForm : public BaseFormComponent
-{
-    uint8_t unknown008[0x8];
-};
 
-class BGSBlockBashData : public BaseFormComponent
-{
-    uint8_t unknown008[0x10];
-};
 
 // src: PDB 1.10.155 (bases, HasKeyword); a private stand-in until include/ has it
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
@@ -13732,10 +13588,6 @@ class TESDescription : public BaseFormComponent
     uint8_t unknown008[0x10];
 };
 
-class BGSInstanceNamingRulesForm : public BaseFormComponent
-{
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (bases, the nested addon type, ModelArray, GetModelArray); a private stand-in until include/ has it
 class TESObjectARMO : public TESBoundObject,
@@ -13979,10 +13831,6 @@ class TESEnchantableForm : public BaseFormComponent
     uint8_t unknown008[0x10];
 };
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-    uint8_t unknown008[0x8];
-};
 
 class BGSPickupPutdownSounds : public BaseFormComponent
 {
@@ -13994,20 +13842,8 @@ class TESBipedModelForm : public BaseFormComponent
     uint8_t unknown008[0x100];
 };
 
-class BGSEquipType : public BaseFormComponent
-{
-    uint8_t unknown008[0x8];
-};
 
-class BGSBipedObjectForm : public BaseFormComponent
-{
-    uint8_t unknown008[0x8];
-};
 
-class BGSBlockBashData : public BaseFormComponent
-{
-    uint8_t unknown008[0x10];
-};
 
 // src: PDB 1.10.155 (bases, HasKeyword); a private stand-in until include/ has it
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
@@ -14024,10 +13860,6 @@ class TESDescription : public BaseFormComponent
     uint8_t unknown008[0x10];
 };
 
-class BGSInstanceNamingRulesForm : public BaseFormComponent
-{
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (bases, the nested addon type, ModelArray, GetModelArray); a private stand-in until include/ has it
 class TESObjectARMO : public TESBoundObject,
@@ -14141,7 +13973,6 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<ReequipAddonDegradeSet
 
 // @f4 0x1409dbbd0
 namespace ns_BGSInventoryItem_ForEachStack_lambda_9e61a92d {
-class TBO_InstanceData;
 class BGSMod;
 
 
@@ -14158,7 +13989,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class BSExtraData;
 class BaseExtraList
 {
 public:
@@ -14184,13 +14014,6 @@ public:
     BSReadWriteLock ExtraLock;
 };
 
-class BGSBipedObjectForm
-{
-public:
-    bool FillsMatchingBipedSlots(BGSBipedObjectForm* apOther);
-    void* vtable;
-    uint32_t uiSlots;
-};
 
 class TESObjectARMOPad
 {

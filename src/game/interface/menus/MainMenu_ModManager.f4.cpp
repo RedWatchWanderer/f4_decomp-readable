@@ -21,6 +21,9 @@
 #include "BSScaleformExternalTexture.h"
 #include "shared/FixedLengthMemoryManagementPol.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/FileFinder.h"
+#include "shared/BSSystemFile.h"
+#include "types/ControlMap.h"
 
 // @f4 0x140b64670
 namespace ns_ModManagerPluginUtility_GetPluginFilesFromManifest {
@@ -343,11 +346,6 @@ public:
     void CloseRegisteredArchive(const BSFixedString& arName);
 };
 
-class FileFinder {
-public:
-    enum FILE_LOCATION { kNotFound };   // other values unknown
-    FILE_LOCATION Exist(const char* apPath, char* apFullPath, unsigned int auiFlags, unsigned int auiLocations);
-};
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // TESDataHandler pinstanceS
 extern FileFinder* FileFinder_pFinder;       // FileFinder instance (real name unknown)
@@ -3417,14 +3415,6 @@ public:
     void* data;
 };
 
-// The game's file functions.  src: PC_PDB_2019 (class name)
-class BSSystemFile {
-public:
-    // The result of a file call.  src: PC_PDB_2019 (enum name)
-    enum ErrorCode {};
-    // src: PC_PDB_2019 (bound name)
-    static ErrorCode DeleteFileA(const char* path);
-};
 
 // The plugin files of downloaded mods.  src: PC_PDB_2019 (namespace name)
 namespace ModManagerPluginUtility {
@@ -4003,17 +3993,6 @@ public:
     void* data;
 };
 
-// The system's file calls.  src: PC_PDB_2019 (class name)
-class BSSystemFile {
-public:
-    // The result of a file call.  src: PC_PDB_2019 (enum name)
-    enum ErrorCode {
-        kErrorNone = 0,
-    };
-    // BSSystemFile::DeleteFile (named DeleteFileA by the Windows header's macro, as in the game).  src: PC_PDB_2019
-    // (bound name)
-    static ErrorCode DeleteFileA(const char* path);
-};
 
 // The mod manager's plugin helpers.  src: PC_PDB_2019 (namespace name)
 namespace ModManagerPluginUtility {
@@ -6241,12 +6220,6 @@ namespace BSPlatform {
 // The Bethesda.net service object.  src: PC_PDB_2019 (BSPlatform::BSBethesdaPlatform* pinstanceS)
 extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 
-// The game's input map.  src: PC_PDB_2019 (class name)
-class ControlMap {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void SetTextEntryMode(bool enable);
-};
 // The input map singleton.  src: PC_PDB_2019 (ControlMap* pinstanceS)
 extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 

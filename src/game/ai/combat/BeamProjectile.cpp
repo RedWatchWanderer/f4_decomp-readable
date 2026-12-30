@@ -28,6 +28,9 @@
 #include "BSTEventSource.h"
 #include "NiTransform.h"
 #include "Setting.h"
+#include "types/NiRTTI.h"
+#include "types/NiTimeController.h"
+#include "types/NiNode.h"
 
 // @f4 0x140fa4180
 namespace ns_BeamProjectile_lambda_3917b636_operator_call {
@@ -706,29 +709,10 @@ float BeamProjectile::FindBeamLength(NiAVObject* __formal)
 
 // @f4 0x140fa5920
 namespace ns_BeamProjectile_lambda_bd5d6023_operator_call {
-struct NiRTTI {
-    const char* name;
-    const NiRTTI* baseRTTI;
-};
-
-class NiTimeController;
 
 
 
-class NiTimeController : public NiRefObject {
-public:
-    uint16_t flags;
-    float frequency;
-    float phase;
-    float loKeyTime;
-    float hiKeyTime;
-    float startTime;
-    float lastTime;
-    float weightedTime;
-    float scaledTime;
-    NiObjectNET* target;
-    NiTimeController* next;
-};
+
 
 struct BSProceduralGeomEvent;
 
@@ -1244,8 +1228,6 @@ BSVisitControl TraverseScenegraphGeometries<ScaleBeamUtil::UpdateGeometryBoundFu
 namespace ns_BSVisit_TraverseScenegraphNodes_lambda_bd5d6023 {
 // src: PC_PDB_2019 0x140fa61e0
 
-class NiRTTI;
-class NiTimeController;
 class NiNode;
 
 class NiAVObject {
@@ -1678,29 +1660,10 @@ void hkRefPtr_hknpBSWorld_operator_assign_BeamProjectile(SharedObject** slot, Sh
 
 // @f4 0x140fa6ac0
 namespace ns_RegisterProceduralGeomFunctor_operator_call {
-struct NiRTTI {
-    const char* name;
-    const NiRTTI* baseRTTI;
-};
-
-class NiTimeController;
 
 
 
-class NiTimeController : public NiRefObject {
-public:
-    uint16_t flags;
-    float frequency;
-    float phase;
-    float loKeyTime;
-    float hiKeyTime;
-    float startTime;
-    float lastTime;
-    float weightedTime;
-    float scaledTime;
-    NiObjectNET* target;
-    NiTimeController* next;
-};
+
 
 struct BSProceduralGeomEvent;
 
@@ -1749,8 +1712,6 @@ extern const NiRTTI BSProceduralLightningController_ms_RTTI;  // BSProceduralLig
 BSProceduralLightningController* NiObjectNET_GetController(NiObjectNET* obj, const NiRTTI* rtti);
 void BSTEventSource_BSProceduralGeomEvent_RegisterSink(BSTEventSource<BSProceduralGeomEvent>* source, BSTEventSink<BSProceduralGeomEvent>* sink);
 
-class NiNode : public NiAVObject {
-};
 
 namespace BSVisit {
 enum BSVisitControl {

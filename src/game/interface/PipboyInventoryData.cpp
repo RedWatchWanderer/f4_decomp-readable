@@ -59,6 +59,11 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "fields/EffectItem.h"
+#include "types/BSFixedStringCS.h"
+#include "types/TBO_InstanceData.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSKeyword.h"
+#include "types/EffectItem.h"
 
 // @f4 0x140c0a670
 namespace ns_PipboyInventoryData_lambda_3917b636_operator_call {
@@ -234,8 +239,6 @@ bool MatchesSlot(TESObjectARMO const* apArmor, unsigned int aSlot)
 
 // @f4 0x140c0a960
 namespace ns_PipboyInventoryUtils_GetNumSlotMatches {
-class BGSKeyword;
-class TBO_InstanceData;
 class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();
@@ -1149,13 +1152,6 @@ struct ActorValueInfo;
 
 
 
-struct EffectItem
-{
-    EffectItemData data;
-    EffectSetting* pEffectSetting;
-    float fRawCost;
-    TESCondition Conditions;
-};
 
 struct BSStringT
 {
@@ -2863,7 +2859,6 @@ struct TESAmmo : TESBoundObject {
   char formData[0x178 - sizeof(TESBoundObject)];
   BGSLocalizedString shortDesc;
 };
-class TESObjectREFR;
 struct PlayerCharacter {
   char playerData[0xd80];
   TESObjectREFR* weaponAmmoRef;
@@ -4557,10 +4552,6 @@ uint64_t Context::PipboyInventoryData_lambda_4ce1469b_operator_call(uint8_t *a2,
 // @f4 0x140c13b70
 namespace ns_PipboyInventoryData_lambda_5333a19a_operator_call {
 
-struct __declspec(align(8)) BSFixedStringCS  // src: PDB 1.10.155
-{
-	void* pData;
-};
 
 struct __declspec(align(8)) BSStringT : DynamicMemoryManagementPol  // src: PDB 1.10.155
 {
@@ -5929,11 +5920,6 @@ extern int MemoryManager_Instance_uiinitFence;       // its initialization state
 
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
-class BSFixedStringCS
-{
-public:
-    const char* data;
-};
 
 class StrBase_BSFixedStringCS_dtor
 {
@@ -7600,12 +7586,7 @@ struct ArrayElementDeleter {
 class TESBoundObject;
 
 // The instance data of a base object (its mods).  src: RTTI
-class TBO_InstanceData;
 
-// src: RTTI
-class ExtraDataList {
-public:
-};
 
 // The state of one inventory stack.  src: modding community (Buffout 4 PDB, name)
 struct InventoryStackState {
@@ -7809,12 +7790,7 @@ struct ArrayElementDeleter {
 class TESBoundObject;
 
 // The instance data of a base object (its mods).  src: RTTI
-class TBO_InstanceData;
 
-// src: RTTI
-class ExtraDataList {
-public:
-};
 
 // The state of one inventory stack.  src: modding community (Buffout 4 PDB, name)
 struct InventoryStackState {
@@ -9190,7 +9166,6 @@ void BSTScatterTableBase_dtor_BGSInventoryItem(Container* container)
 
 // @f4 0x140c18a30
 namespace ns_PipboyPrimitiveValue_BSFixedStringCS_dtor {
-class BSFixedStringCS;
 
 struct LocalBSFixedStringCS
 {
@@ -9469,13 +9444,6 @@ PipboyPrimitiveValue<float>* PipboyPrimitiveValue<float>::PipboyPrimitiveValue_f
 
 // @f4 0x140c19380
 namespace ns_PipboyPrimitiveValue_BSFixedStringCS_scalar_deleting_dtor {
-// src: RTTI (?$PipboyPrimitiveValue@VBSFixedStringCS virtual function slot 0)
-// Stand-in for the string value held by the primitive.
-class BSFixedStringCS {
-public:
-    const char* data;
-    uint32_t length;
-};
 
 void BSFixedStringCS_dtor(void* p);
 void PipboyValue_dtor(void* p);

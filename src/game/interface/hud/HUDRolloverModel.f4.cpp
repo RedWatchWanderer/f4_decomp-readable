@@ -23,6 +23,10 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "BSHandleRefObject.h"
 #include "BSTEventSource.h"
+#include "types/CompanionMenuEnabled.h"
+#include "types/ShowRolloverParameters.h"
+#include "types/BSFixedStringCS.h"
+#include "types/IMultiActivateUser.h"
 
 // @f4 0x140ab6100
 namespace ns_HUDRolloverModel_ctor {
@@ -62,7 +66,6 @@ struct PickRefStateChangedEvent;
 class QuickContainerStateEvent;
 struct HUDReinitializedEvent;
 class PlayerCommandTypeEvent;
-class CompanionMenuEnabled;
 class QuickContainerStateRequiresUpdate;
 class IsPipboyActiveEvent;
 class PlayerCrosshairModeEvent;
@@ -915,18 +918,6 @@ public:
     virtual const BSFixedString& QUserEvent() const;
 };
 
-struct ShowRolloverParameters
-{
-    BSFixedString RolloverNoun;
-    BSFixedString ActivateButtonText;
-    BSFixedString ActivateButtonTextSecondary;
-    bool ActivateButtonEnabled;
-    bool SecondaryButtonEnabled;
-    bool Holotape;
-    bool Legendary;
-    bool TaggedForSearch;
-    int InputContextOverride;
-};
 
 template <class T>
 class BSTOptional
@@ -2237,23 +2228,6 @@ public:
 
     void* data;
 };
-// A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
-    ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
-
-    // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
-
-    // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
-    // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_dtor();
-
-    void* data;
-};
 
 // The value of HUDRolloverStateEvent: three strings and 16 bytes of plain data.  src: modding community (Buffout 4
 // PDB, name); layout src: reasoned (three BSFixedString destroyed, 40 bytes before the flag)
@@ -2503,12 +2477,6 @@ namespace ns_BSTCachedCalculation_lambda_2b8d0fee_operator_call {
 // src: PC_PDB_2019 0x140ac6c10 (function name)
 // src: PDB 1.10.155 (class, struct, member, method, enumerator and layout of the stand-in types)
 
-// src: PDB 1.10.155 (class, virtual destructor): BSIntrusiveRefCounted base sits at 0x8 in this class
-class IMultiActivateUser : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~IMultiActivateUser();
-};
 
 // src: PDB 1.10.155 (policy, Acquire and Release)
 template <class T>
@@ -2813,12 +2781,6 @@ namespace ns_BSTCachedCalculation_lambda_9752f469_operator_call {
 // src: PC_PDB_2019 0x140ac7b10 (function name)
 // src: PDB 1.10.155 (class, struct, member, method, enumerator and layout of the stand-in types)
 
-// src: PDB 1.10.155 (class, virtual destructor): BSIntrusiveRefCounted base sits at 0x8 in this class
-class IMultiActivateUser : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~IMultiActivateUser();
-};
 
 // src: PDB 1.10.155 (policy, Acquire and Release)
 template <class T>
@@ -3520,23 +3482,6 @@ public:
 
     void* data;
 };
-// A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
-    ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
-
-    // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
-
-    // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
-    // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_dtor();
-
-    void* data;
-};
 
 // The value of HUDRolloverStateEvent: three strings and 16 bytes of plain data.  src: modding community (Buffout 4
 // PDB, name); layout src: reasoned (three BSFixedString destroyed, 40 bytes before the flag)
@@ -3668,23 +3613,6 @@ public:
 
     // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
     BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
-
-    void* data;
-};
-// A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
-    ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
-
-    // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
-
-    // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
-    // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_dtor();
 
     void* data;
 };

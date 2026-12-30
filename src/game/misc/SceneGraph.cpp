@@ -14,6 +14,9 @@
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "types/SceneGraph.h"
+#include "types/BGSTerrainNode.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x140d55d60
 namespace ns_SceneGraph_ctor {
@@ -37,14 +40,6 @@ uint64_t SceneGraph_ctor(uint64_t self)
 
 // @f4 0x140d55e40
 namespace ns_SceneGraph_GetNearDistance {
-// SceneGraph // src: RTTI (class, vtable slot 68); field names and offsets // src: PDB 1.10.155
-struct SceneGraph {
-    char pad[0x160];                // BSSceneGraph base (fallback near distance lives there)
-    float fCustomNearDistance;      // src: PDB 1.10.155
-    float fCustomFarDistance;       // src: PDB 1.10.155
-    bool bCustomNearDistanceActive; // src: PDB 1.10.155
-    bool bCustomFarDistanceActive;  // src: PDB 1.10.155
-};
 
 // BSSceneGraph::GetNearDistance // src: PDB 1.10.155
 float BSSceneGraph_GetNearDistance(SceneGraph* graph);
@@ -67,7 +62,6 @@ public:
     float GetDataClipDist();
 };
 
-class BGSTerrainNode;
 class BGSTerrainManager
 {
 public:
@@ -285,21 +279,14 @@ void* SceneGraph_scalar_deleting_dtor(Object* apArg1, int apArg2)
 }   // namespace ns_SceneGraph_scalar_deleting_dtor
 
 // @f4 0x140d56240
-namespace ns_SceneGraph_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI SceneGraph_ms_RTTI;
 
-class SceneGraph {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* SceneGraph::GetRTTI() const
 {
     return &SceneGraph_ms_RTTI;
 }
-}   // namespace ns_SceneGraph_GetRTTI
 
 // @f4 0x142aa38d0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SceneGraph {

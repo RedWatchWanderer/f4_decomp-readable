@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include "shared/BSStorage.h"
 #include "BSTEventSink.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t aSize)
@@ -137,7 +138,6 @@ template<class T0, class T1, unsigned int T2> class BSTObjectArena;
 template<class T0, class T1> class BSTScrapHashMap;
 template<class T0> class BSTThreadScrapFunction;
 struct BSTScatterTableDefaultHashPolicy;
-struct BSTObjectArenaScrapAlloc;
 namespace BSContainer { enum ForEachResult : int; }
 namespace BSJobs { class JobList; }
 

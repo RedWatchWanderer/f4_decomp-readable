@@ -21,6 +21,9 @@
 #include "shared/NiTMallocInterface.h"
 #include "shared/TargetStruct.h"
 #include "fields/BGSCameraPath.h"
+#include "types/TESConditionItem.h"
+#include "types/BGSCameraPath.h"
+#include "types/PATH_DATA.h"
 
 // @f4 0x14049f320
 namespace ns_BGSCameraPath_ctor {
@@ -125,13 +128,6 @@ public:
     int GetIndexForForm(TESForm* form);
 };
 
-class TESConditionItem;
-class TESCondition
-{
-public:
-    void ClearAllConditionItems();
-    TESConditionItem* head;
-};
 
 class BGSCameraPath : public TESForm
 {
@@ -257,7 +253,6 @@ public:
     }
 };
 
-class TESConditionItem;
 class BGSCameraPath : public TESForm {
 public:
     TESConditionItem* Conditions;
@@ -740,7 +735,6 @@ public:
     unsigned char cSubTypeID;
 };
 
-class TESConditionItem;
 class TESCondition {
 public:
     void InitItem(TESForm *apOwner);
@@ -1168,9 +1162,6 @@ void SetSecondAndClearFirstFlag(Record* record)
 
 // @f4 0x1404a06e0
 namespace ns_BGSCameraPath_GetChildByIndex {
-class BGSCameraPath : public TESForm
-{
-};
 
 TESForm* NiFormArray_GetFormAt(void* p);
 
@@ -1246,11 +1237,6 @@ public:
 
 class BGSCameraShot;
 
-// src: PC_PDB_2019 (PATH_DATA)
-struct PATH_DATA
-{
-    unsigned char cFlags;        // 00
-};
 
 // src: PC_PDB_2019 (BGSCameraPath, 88 bytes)
 class BGSCameraPath : public TESForm
@@ -2169,7 +2155,6 @@ extern "C" void TESCondition_ctor(void* subobject);
 
 // A camera path form: the form header, a subobject at +0x20 and the path data.
 // src: RTTI (??_7BGSCameraPath@@6B@)
-class TESConditionItem;
 class BGSCameraShot;
 class NiFormArray;
 struct BGSCameraPath

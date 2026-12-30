@@ -27,6 +27,7 @@
 #include "shared/BGSObjectInstance.h"
 #include "BSFixedString.h"
 #include "Actor.h"
+#include "types/CombatBehaviorContextGrenade.h"
 
 // @f4 0x140886f80
 namespace ns_CombatBehaviorContextGrenade_ctor_CombatInventoryItem {
@@ -806,7 +807,6 @@ bool CombatBehaviorContextGrenade::StartThrow()
 
 // @f4 0x140887850
 namespace ns_CombatBehaviorContextGrenade_ProcessEvent {
-class Actor;
 
 
 template <class T> class NiPointer {
@@ -866,10 +866,6 @@ public:
 };
 
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
-class Actor : public TESObjectREFR {
-public:
-  bool CanThrow(BGSEquipIndex) const;
-};
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
 // @f4-second-body 0x140023870
 template <>
@@ -1719,9 +1715,6 @@ class CombatBehaviorContextGrenadeSecondBase
 {
 };
 
-class CombatBehaviorContextGrenade : public CombatBehaviorContextGrenadeFirstBase, public CombatBehaviorContextGrenadeSecondBase
-{
-};
 
 // The chance: an expression that calls a float const member function of the context.
 struct GrenadeConstChanceExpression

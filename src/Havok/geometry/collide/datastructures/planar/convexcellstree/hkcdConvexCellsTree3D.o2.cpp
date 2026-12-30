@@ -2,6 +2,8 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdConvexCellsTree3D
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkcdPlanarEntityDebugger.h"
+#include "types/hkcdPlanarEntity.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkcdConvexCellsTree3D[16 * 4];
 
 // @f4 0x141fdc600
@@ -19,14 +21,8 @@ using hkcdPlanarGeometryPrimitives::PLANE_ID_MASK;
 using hkcdPlanarGeometryPrimitives::Plane;
 using hkcdPlanarGeometryPrimitives::PlaneId;
 
-class hkcdPlanarEntityDebugger;
 class hkcdConvexCellsCollection;
 
-class hkcdPlanarEntity : public hkReferencedObject
-{
-protected:
-    hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;
-};
 
 class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject
 {

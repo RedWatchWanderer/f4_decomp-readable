@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include <memory>
 #include <intrin.h>
+#include "types/BSThread.h"
 
 // @f4 0x141cb30c0
 namespace ns_BSTextureStreamer_Manager_dtor {
@@ -21,11 +22,6 @@ extern void BSTArray_dtor_Stream(void *);
 extern void BSTSmallIndexScatterTableUtil_DeleteTable(unsigned *);
 extern void BSFixedString_dtor(BSFixedString *);
 extern bool BSTextureStreamer_HasAManager;
-class BSThread {
-    unsigned char threadData[72];
-public:
-    virtual ~BSThread();
-};
 namespace BSResource {
     struct NameFoundEvent;
     namespace Archive2 { class RegisteredEvent; struct ClearRegistryEvent; }

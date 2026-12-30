@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <new>
+#include "types/hkgpConvexHull.h"
 extern "C" {
 extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkgpConvexHull[16 * 4];
 }
@@ -10,7 +11,6 @@ extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkg
 // @f4 0x14181a3d0
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("hkVector4Comparison_maskToFirstIndex")
-namespace ns_hkgpConvexHull_getMajorPlane {
 
 
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkgpConvexHull
@@ -30,15 +30,6 @@ struct hkgpConvexHullImpl
     hkBool m_hasMassProperties;
 };
 
-class hkgpConvexHull : public hkReferencedObject
-{
-public:
-    void getLocalInertia(hkTransformf& localFrame, hkVector4f& principalInertia) const;
-    hkVector4f getMajorPlane() const;
-
-private:
-    hkgpConvexHullImpl* m_data;
-};
 
 // src: PC_PDB_2019 0x14181a3d0
 hkVector4f hkgpConvexHull::getMajorPlane() const
@@ -73,6 +64,5 @@ hkVector4f hkgpConvexHull::getMajorPlane() const
     plane.setPlaneConstant(workspace.localFrame.getTranslation());
     return plane;
 }
-}   // namespace ns_hkgpConvexHull_getMajorPlane
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("hkVector4Comparison_maskToFirstIndex")

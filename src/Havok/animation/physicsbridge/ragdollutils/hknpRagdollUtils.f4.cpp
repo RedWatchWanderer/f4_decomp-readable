@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include <new>
 #include "havok_base.h"
+#include "types/hkpConstraintData.h"
 
 // @f4 0x1419c2eb0
 namespace ns_hknpRagdollUtils_createSkeletonFromPhysicsSystem {
@@ -101,7 +102,6 @@ hkaSkeleton* createSkeletonFromPhysicsSystem(const hknpPhysicsSystemData* system
 
 // @f4 0x1419c3930
 namespace ns_hknpRagdollUtils_ConstraintTree_createConstraintTree {
-class hkpConstraintData;
 struct hknpConstraintCinfo
 {
     hkpConstraintData* m_constraintData;

@@ -4,6 +4,8 @@
 #include "Setting.h"
 #include "BSTEventSource.h"
 #include "shared/BSSemaphore.h"
+#include "types/BINKTEXTURESET.h"
+#include "types/BSSemaphoreBase.h"
 
 
 inline void* operator new(size_t aSize)
@@ -18,7 +20,6 @@ inline void operator delete(void* apPtr)
 }
 
 struct BINK;
-struct BINKTEXTURESET;
 
 enum BSEventNotifyControl
 {
@@ -101,16 +102,6 @@ public:
 };
 
 
-class BSSemaphoreBase
-{
-public:
-    BSSemaphoreBase(int aiCount, int aiMaxCount);
-    ~BSSemaphoreBase();
-
-    static const int NO_TIMEOUT;
-
-    void* hSemaphore;
-};
 
 
 

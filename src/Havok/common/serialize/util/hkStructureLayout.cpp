@@ -9,6 +9,7 @@
 #include <emmintrin.h>
 #include "shared/ValueBuffer.h"
 #include "havok_base.h"
+#include "types/hkClass.h"
 
 // @f4 0x1417fa0a0
 namespace ns_hkStructureLayout_ctor {
@@ -68,12 +69,6 @@ void hkStructureLayout_computeMemberOffsetsInplace(uint8_t* self, uint8_t* klass
 
 // @f4 0x1417fa330
 namespace ns_getLayoutAlignment {
-// src: Havok SDK (hkClass.h)
-class hkClass {
-public:
-    int getNumMembers() const;
-    const hkClassMember& getMember(int memberIndex) const;
-};
 
 const hkClass& hkClassMember_getStructClass(const hkClassMember& member);   // hkClassMember::getStructClass
 
@@ -212,7 +207,6 @@ namespace ns_hkArrayBase_hkClass_insertAt_hkStructureLayout {
 // Inserts one element at the given index by forwarding to the counted overload.
 
 
-class hkClass;
 
 template <class T>
 class hkArrayBase
@@ -237,7 +231,6 @@ namespace ns_hkArrayBase_hkClass_insertAt_hkStructureLayout_2 {
 // No name is bound to this address in the shared symbol map, so the entry keeps
 // its placeholder name.
 
-class hkClass;
 
 // The engine's dynamic array base: the storage, its size and its capacity with
 // flags.
@@ -377,7 +370,6 @@ template void hkArrayBase<hkClass*>::_spliceInto(hkMemoryAllocator& alloc, int i
 
 // @f4 0x1417fab00
 namespace ns_hkArray_hkClass_hkContainerTempAllocator_clearAndDeallocate {
-class hkClass;
 
 class hkMemoryAllocator
 {
@@ -491,7 +483,6 @@ public:
         this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
     }
 };
-class hkClass;
 
 // src: PC_PDB_2019 0x1417fac10
 template <>

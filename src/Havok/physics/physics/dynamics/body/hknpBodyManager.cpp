@@ -33,6 +33,14 @@
 #include "shared/hknpStepInput.h"
 #include "shared/hknpThreadSafetyCheck.h"
 #include "shared/Vector4.h"
+#include "types/hknpMotionIdBaseDiscriminant.h"
+#include "types/hknpMaterialIdBaseDiscriminant.h"
+#include "types/hknpBodyQualityIdBaseDiscriminant.h"
+#include "types/_LIST_ENTRY.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
 
 // @f4 0x1416e36f0
 namespace ns_hknpBodyManager_PropertyBuffer_construct {
@@ -141,9 +149,7 @@ namespace ns_hknpBodyManager_allocateBody_hknpBodyId {
 #endif
 class hknpWorld;
 class hknpMotionManager;
-struct hknpBodyIdBaseDiscriminant; struct hknpMotionIdBaseDiscriminant; struct hknpMaterialIdBaseDiscriminant; struct hknpBodyQualityIdBaseDiscriminant;
-struct hknpBodyIdBaseDiscriminant {}; struct hknpMotionIdBaseDiscriminant {}; struct hknpMaterialIdBaseDiscriminant {}; struct hknpBodyQualityIdBaseDiscriminant {};
-class hknpBodyManager
+struct hknpBodyIdBaseDiscriminant; struct hknpBodyIdBaseDiscriminant {}; class hknpBodyManager
 {
 public:
     hkResult allocateBody(hknpBodyId bodyId);
@@ -199,11 +205,7 @@ template<class T0> struct hkFreeListArrayElement;
 template<class T0> struct hkSignal1;
 template<class T0, class T1, class T2> struct hkSignal3;
 template<class T0> class hknpGrid;
-struct _LIST_ENTRY;
-struct _RTL_CRITICAL_SECTION;
-struct _RTL_CRITICAL_SECTION_DEBUG;
 class hkBitField;
-class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
 	struct Block;
 }
@@ -413,11 +415,7 @@ template<class T0> struct hkFreeListArrayElement;
 template<class T0> struct hkSignal1;
 template<class T0, class T1, class T2> struct hkSignal3;
 template<class T0> class hknpGrid;
-struct _LIST_ENTRY;
-struct _RTL_CRITICAL_SECTION;
-struct _RTL_CRITICAL_SECTION_DEBUG;
 class hkBitField;
-class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
 	struct Block;
 }
@@ -1590,7 +1588,6 @@ void hknpBodyManager::removeActiveBodyGroup(hknpBodyId firstId)
 
 // @f4 0x1416e4f10
 namespace ns_hknpBodyManager_addSingleBodyToActiveGroup {
-struct hknpBodyIdBaseDiscriminant {};
 
 
 struct hknpBody
@@ -1780,7 +1777,6 @@ void hknpBodyManager::removeSingleBodyFromActiveList(hknpBodyId bodyId)
 // @f4 0x1416e5090
 namespace ns_hknpBodyManager_appendToPendingAddList {
 // src: PC_PDB_2019 (hknpBodyId)
-struct hknpBodyIdBaseDiscriminant;
 
 // src: PC_PDB_2019 (hknpBody, the fields used here)
 class hknpBody
@@ -2102,7 +2098,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkMemoryRouter_alignedFree(void* heap, void* p);
 
-class hkMemoryAllocator;
 struct hkMemoryRouter {
     uint64_t unk00[11];
     hkMemoryAllocator* m_heap;

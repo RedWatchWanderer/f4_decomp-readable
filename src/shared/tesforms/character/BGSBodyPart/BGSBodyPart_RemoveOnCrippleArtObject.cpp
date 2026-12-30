@@ -2,14 +2,11 @@
 #include "MemoryManager.h"
 #include "BSTArray_inst.h"
 #include "Actor.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTempEffect.h"
 
-class ScrapHeap {
-public:
-    void Deallocate(void* apMem);
-};
 
 class BGSArtObject;
-class BSTempEffect;
 
 class ProcessLists {
 public:

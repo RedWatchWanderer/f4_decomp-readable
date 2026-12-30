@@ -10,6 +10,8 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "NiExtraData.h"
+#include "types/NiStringsExtraData.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141bd4bf0
 namespace ns_NiStringsExtraData_CopyMembers {
@@ -376,20 +378,12 @@ Object* NiStringsExtraData_ctor_uint(Object* apThis, unsigned int auiArg1, unsig
 }   // namespace ns_NiStringsExtraData_ctor_uint
 
 // @f4 0x141bd5060
-namespace ns_NiStringsExtraData_SetArray {
 // src: PC_PDB_2019 0x141bd5060
 
 extern void* NiMalloc(size_t stSizeInBytes);
 extern void NiFree(void* pvMem);
 
 
-class NiStringsExtraData : public NiExtraData {
-public:
-    uint32_t m_uiSize;
-    char** m_ppcValue;
-
-    void SetArray(uint32_t uiSize, const char** ppcValue);
-};
 
 void NiStringsExtraData::SetArray(uint32_t uiSize, const char** ppcValue) {
     for (uint32_t i = 0; i < m_uiSize; ++i) {
@@ -414,7 +408,6 @@ void NiStringsExtraData::SetArray(uint32_t uiSize, const char** ppcValue) {
         m_ppcValue = 0;
     }
 }
-}   // namespace ns_NiStringsExtraData_SetArray
 
 // @f4 0x141bd5160
 namespace ns_NiStringsExtraData_SetValue {
@@ -543,7 +536,6 @@ NiStringsExtraData* NiStringsExtraData::NiStringsExtraData_scalar_deleting_dtor(
 
 // @f4 0x141bd5390
 namespace ns_NiStringsExtraData_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiStringsExtraData_ms_RTTI;
 
 class NiStringsExtraData {

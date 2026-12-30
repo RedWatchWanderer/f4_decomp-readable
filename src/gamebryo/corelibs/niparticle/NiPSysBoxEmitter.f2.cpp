@@ -6,19 +6,13 @@
 #include <float.h>
 #include <math.h>
 #include <cmath>
+#include "types/NiPSysBoxEmitter.h"
 
 // @f4 0x141c6cc00
 namespace ns_NiPSysBoxEmitter_IsEqual {
 // NiPSysBoxEmitter::IsEqual (vtable slot 31): equal when the base class data matches and
 // the NiPSysBoxEmitter fields are the same.
 
-struct NiPSysBoxEmitter
-{
-	char pad00[0x78];
-	float m_fEmitterWidth;  // +0x78
-	float m_fEmitterHeight;  // +0x7C
-	float m_fEmitterDepth;  // +0x80
-};
 
 bool NiPSysVolumeEmitter_IsEqual(NiPSysBoxEmitter* self, NiPSysBoxEmitter* other);
 

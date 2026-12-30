@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "shared/HandleManager.h"
+#include "types/BGSInventoryItem.h"
 
 
 template <int IndexBits, int AgeBits>
@@ -39,12 +40,6 @@ private:
 };
 
 class TESBoundObject;
-class BGSInventoryItem
-{
-    class Stack;
-    TESBoundObject* pObject;
-    Stack* pStackData;
-};
 
 namespace BSContainer
 {

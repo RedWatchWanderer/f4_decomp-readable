@@ -5,6 +5,9 @@
 #include "BSFixedString.h"
 #include "NiPoint2.h"
 #include "shared/BGSEquipIndex.h"
+#include "types/BSFixedStringCS.h"
+#include "types/BSSceneGraph.h"
+#include "types/AimModel.h"
 
 // @f4 0x140a23a10
 namespace ns_HUDCrosshair_ctor {
@@ -18,10 +21,6 @@ public:
     uint8_t unk18[0x8];
 };
 
-struct BSFixedStringCS
-{
-    uint64_t pData;
-};
 
 struct FXCrosshairBase
 {
@@ -253,18 +252,8 @@ extern "C" void HUDCrosshair_UpdateCrosshairAlpha(Cls* self)
 
 // @f4 0x140a24010
 namespace ns_HUDCrosshair_UpdateSpreadReticleRadius {
-// src: PDB 1.10.155
-struct BSSceneGraph
-{
-    char pad_0000[0x15c];
-    float fCurrentFOV;                      // 0x15c
-};
 
 
-// src: PC_PDB_2019 0x140a24010
-class BSFixedStringCS : public BSFixedString
-{
-};
 
 class BSGFxObject
 {
@@ -274,12 +263,6 @@ public:
     char pad_0000[8];
 };
 
-class AimModel
-{
-public:
-    void GetFireConeRadiusExtents(float& fMaxRadius, float& fMinRadius) const;
-    float GetFireConeRadius() const;
-};
 
 // src: PC_PDB_2019 0x140a24010
 class HUDCrosshair

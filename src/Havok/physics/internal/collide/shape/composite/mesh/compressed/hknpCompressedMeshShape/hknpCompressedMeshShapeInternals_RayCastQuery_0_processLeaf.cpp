@@ -1,3 +1,4 @@
+#include "types/hkRefCountedProperties.h"
 // Q14: original assertion source text bound by its pack data address.
 extern "C" const char str_P_P4_Other_DevRel_Clients_Bethesda_Insti[];
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
@@ -496,7 +497,6 @@ namespace hkcdGsk
 	bool rayCast(const hkcdVertex* vertices, int numVertices, const RayCastInput& input, RayCastOutput& output);
 }
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 	public:

@@ -17,6 +17,12 @@
 #include "BSTEventSink.h"
 #include "shared/BSTValueEventSink.h"
 #include "shared/BSTOptional.h"
+#include "types/UIMessage.h"
+#include "types/HUDModeType.h"
+#include "types/MenuOpenCloseEvent.h"
+#include "types/IPromptMenuRequest.h"
+#include "types/BSFixedStringCS.h"
+#include "types/IUIMessageData.h"
 
 // @f4 0x140ba8b40
 namespace ns_PromptMenu_ctor {
@@ -108,9 +114,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-class UIMessage;
 class IMenu;
-class HUDModeType;
 
 // Loads the menus' movies.  src: PC_PDB_2019 (class name)
 class BSScaleformManager {
@@ -215,7 +219,6 @@ public:
     BSTArrayBase base;
 };
 
-class MenuOpenCloseEvent;
 // A source of one event.  src: PC_PDB_2019 (class name)
 template <class Event>
 class BSTEventSource {
@@ -240,7 +243,6 @@ public:
     T* ptr;
 };
 // What the prompt menu was asked to show.  src: PC_PDB_2019 (class name)
-class IPromptMenuRequest;
 
 // A timer counted down by hand.  src: PC_PDB_2019 (class name); layout src: reasoned
 class ManualCountdownTimer {
@@ -577,13 +579,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The engine's case-sensitive shared string.  src: PC_PDB_2019 (class name)
-class BSFixedStringCS {
-public:
-    // src: PC_PDB_2019 (bound name)
-    const char* QString() const;
-    const char* data;
-};
 
 // What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {
@@ -597,7 +592,6 @@ enum UI_MESSAGE_RESULTS {
     kMessageResult_Handled = 0,
 };
 
-class IUIMessageData;
 
 // A message to a menu.  src: PC_PDB_2019 (class name and layout)
 class UIMessage {

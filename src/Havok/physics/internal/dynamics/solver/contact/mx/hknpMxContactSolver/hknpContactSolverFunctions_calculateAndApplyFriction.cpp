@@ -3,8 +3,9 @@
 #define HK_SIMDFLOAT32_MEMBER_COMPARISONS
 #include "hkPlanarPrelude.h"
 #include "f4_common.h"
+#include "hknpCollisionTypes.h"
+#include "types/hknpContactSolverTemp.h"
 
-struct hknpManifoldSolverInfo;
 
 namespace hknpContactJacobianTypes
 {
@@ -32,10 +33,6 @@ struct hknpMxContactJacobianBase
     hknpContactJacobianTypes::HeaderData m_manifoldData[M];
 };
 
-struct hknpContactSolverTemp
-{
-    float m_impulseApplied[4];
-};
 
 struct hknpContactFrictionJacobian
 {

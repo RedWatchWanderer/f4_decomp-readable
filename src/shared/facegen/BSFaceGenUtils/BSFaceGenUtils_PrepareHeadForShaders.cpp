@@ -2,10 +2,11 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "BSScrapArray.h"
+#include "types/BGSHeadPart.h"
+#include "types/BSFaceGenPendingHeadData.h"
+#include "NiAVObject.h"
 
-class BGSHeadPart;
 class TESNPC;
-class BSFaceGenPendingHeadData;
 
 // A head part list on the scrap heap
 template <class T>
@@ -45,10 +46,6 @@ public:
     unsigned int FadeNodeDepth;
 };
 
-class NiAVObject {
-public:
-    void Update(NiUpdateData& arData);
-};
 
 class BSFaceGenNiNode : public NiAVObject {};
 

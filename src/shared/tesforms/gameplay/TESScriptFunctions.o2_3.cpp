@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "ScriptLocals.h"
 #include "SCRIPT_PARAMETER.h"
+#include "types/bhkWorld.h"
 
 // @f4 0x14050e120
 namespace ns_Script_PlayImpactEffectFunction {
@@ -15,7 +16,6 @@ class NiPoint3A;
 class Script;
 class TESObjectCELL;
 class TESObjectREFR;
-class bhkWorld;
 
 class TESObjectCELL {
 public:

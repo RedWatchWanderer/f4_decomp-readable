@@ -14,6 +14,9 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/FlexCollisionGeometry.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x140255670
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -23,7 +26,6 @@ namespace ns_NVFlex_CollisionGeometryCache_Add {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
 // src: PC_PDB_2019 0x141736ea0
-struct hknpBodyIdBaseDiscriminant;
 static_assert(sizeof(hknpBodyId) == 4, "body handle");
 
 namespace BSCRC32 {
@@ -111,10 +113,6 @@ private:
     void Rehash();
 };
 
-union FlexCollisionGeometry
-{
-    uint8_t unknown000[0x10];
-};
 
 namespace NVFlex {
 
@@ -487,7 +485,6 @@ enum Enum {
   SCALED_CONVEX
 };
 }
-class hkRefCountedProperties;
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
 public:
   unsigned short m_flags;
@@ -544,7 +541,6 @@ template <class T> struct hkLocalArray : hkArray<T> {
 
 extern const char *NVFlex_shapeString(hknpShapeType::Enum);
 extern float fHk2BSScaleSC_CollisionGeometryCache;
-union FlexCollisionGeometry;
 
 namespace NVFlex {
 namespace timer {

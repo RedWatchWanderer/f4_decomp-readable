@@ -11,6 +11,8 @@
 #include "shared/HkReferencedObject.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "types/hkLocalFrame.h"
+#include "types/hkLocalFrameCollector.h"
 
 // @f4 0x14198b590
 namespace ns_hkLocalFrame_getTransformToRoot {
@@ -223,25 +225,14 @@ void hkSimpleLocalFrame::getLocalPosition(hkVector4f& position) const
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hkSimpleLocalFrame_getNearbyFrames {
 // src: rebuilt from the listing and PDB layouts; virtual names and order follow SDK Common/Base/Types/Geometry/LocalFrame/hkLocalFrame.h:46-57 and :145-154 (declarations only)
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #endif
-class hkLocalFrame;
-class hkLocalFrameCollector;
 class hkLocalFrameGroup;
 class hkSimpleLocalFrame;
-class hkLocalFrame : public hkReferencedObject
-{
-public:
-    virtual void getLocalTransform(hkTransformf& transform) const = 0;
-    virtual void setLocalTransform(const hkTransformf& transform) = 0;
-    virtual void getLocalPosition(hkVector4f& position) const;
-    virtual void getNearbyFrames(hkVector4f const & target, float maxDistance, hkLocalFrameCollector & collector) const = 0;
-};
 class hkSimpleLocalFrame : public hkLocalFrame
 {
 public:
@@ -254,11 +245,6 @@ public:
     const hkLocalFrame* m_parentFrame;   // 0x60
     const hkLocalFrameGroup* m_group;   // 0x68
     hkStringPtr m_name;   // 0x70
-};
-class hkLocalFrameCollector : public hkReferencedObject
-{
-public:
-    virtual void addFrame(const hkLocalFrame* frame, float distance) = 0;
 };
 
 void hkSimpleLocalFrame::getNearbyFrames(hkVector4f const & target, float maxDistance, hkLocalFrameCollector & collector) const
@@ -275,7 +261,6 @@ void hkSimpleLocalFrame::getNearbyFrames(hkVector4f const & target, float maxDis
             m_children[i]->getNearbyFrames(localTarget, maxDistance, collector);
     }
 }
-}   // namespace ns_hkSimpleLocalFrame_getNearbyFrames
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
@@ -423,11 +408,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x14198bbe0
 namespace ns_hkArrayBase_hkLocalFrame_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -444,7 +424,6 @@ public:
     }
 };
 
-class hkLocalFrame;
 
 template<typename T>
 class hkArrayBase

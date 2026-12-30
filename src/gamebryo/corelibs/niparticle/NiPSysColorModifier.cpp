@@ -11,6 +11,29 @@
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include "shared/NiBinaryStream.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiColorData.h"
+#include "types/NiRTTI.h"
+#include "types/NiNode.h"
+#include "types/NiSwitchNode.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSGeometry.h"
+#include "types/NiTriStrips.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/NiGeometry.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiParticles.h"
+#include "types/NiParticleSystem.h"
+#include "types/BSLines.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/NiParticleInfo.h"
+#include "shared/NiQuaternion.h"
+#include "types/NiPSysModifier.h"
 
 // @f4 0x141c6d910
 namespace ns_NiPSysColorModifier_CreateClone {
@@ -34,7 +57,6 @@ struct ScopedMemoryContext_141c6d910
     uint32_t saved;
 };
 
-class NiCloningProcess;
 
 // base class NiPSysModifier (ctor at 0x141c65180)
 class NiPSysModifier_ctor_
@@ -54,7 +76,6 @@ public:
 };
 
 // src: RTTI
-class NiColorData;
 class NiPSysColorModifier : public NiPSysModifier_ctor_
 {
 public:
@@ -302,30 +323,11 @@ namespace ns_NiPSysColorModifier_SaveBinary {
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
 class NiStream;
 
 
@@ -360,10 +362,6 @@ public:
     void NiPSysModifier_SaveBinary(NiStream& stream);   // NiPSysModifier::SaveBinary, the base class's own
 };
 
-// src: RTTI (NiColorData)
-class NiColorData : public NiObject
-{
-};
 
 // src: RTTI (NiPSysColorModifier); the field as the NIF format names it (NifTools nif.xml).
 class NiPSysColorModifier : public NiPSysModifier
@@ -387,18 +385,6 @@ namespace ns_NiPSysColorModifier_IsEqual {
 // NiPSysColorModifier::IsEqual (vtable slot 31): equal when the base modifier
 // data matches and the color data objects are equal.
 
-struct NiColorData
-{
-	virtual void v00(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void v03();
-	virtual void v04(); virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode();
-	virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape();
-	virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom();
-	virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
-	virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody();
-	virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject(); virtual void CreateClone(); virtual void LoadBinary();
-	virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary();
-	virtual bool IsEqual(NiColorData* other);  // slot 31
-};
 
 struct NiPSysColorModifier
 {
@@ -539,17 +525,6 @@ public:
 	NiColorA m_Color;  // 04
 };
 
-struct NiParticleInfo
-{
-	NiPoint3       m_kVelocity;         // 00
-	float          m_fAge;              // 0C
-	float          m_fLifeSpan;         // 10
-	float          m_fLastUpdate;       // 14
-	unsigned short m_usGeneration;      // 18
-	unsigned short m_usCode;            // 1A
-	short          sSubTexFrame;        // 1C
-	unsigned short sSubTexFrameCount;   // 1E
-};
 
 
 class NiColorData : public NiObject
@@ -562,7 +537,6 @@ public:
 };
 
 
-class NiQuaternion;
 class NiParticlesData : public NiObject
 {
 public:
@@ -594,16 +568,7 @@ public:
 	NiParticleInfo* m_pkParticleInfo;  // 90
 };
 
-class NiParticleSystem;
 
-class NiPSysModifier : public NiObject
-{
-public:
-	void*              m_kName;    // 10
-	unsigned int       m_uiOrder;  // 18
-	NiParticleSystem*  m_pkTarget; // 20
-	bool               m_bActive;  // 28
-};
 
 class NiPSysColorModifier : public NiPSysModifier
 {

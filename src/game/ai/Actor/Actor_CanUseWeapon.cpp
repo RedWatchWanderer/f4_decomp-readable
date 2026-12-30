@@ -7,8 +7,9 @@
 #include "TESObjectREFR.h"
 #include "Actor.h"
 #include "BSTArray_inst.h"
+#include "types/BGSKeywordForm.h"
+#include "types/TBO_InstanceData.h"
 
-class BGSKeywordForm;
 
 template<> class BSTArray<const IKeywordFormBase*, BSScrapArrayAllocator> : public BSScrapArrayAllocator, public BSTArrayBase
 {
@@ -55,11 +56,6 @@ struct WeaponFlags
     unsigned int bCantDrop : 1;
 };
 
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 class WeaponInstanceData : public TBO_InstanceData
 {
@@ -70,12 +66,6 @@ public:
     WeaponFlags flags;
 };
 
-// src: PC_PDB_2019 0x1401412e0
-class BGSKeywordForm : public IKeywordFormBase
-{
-public:
-    const BGSKeywordForm* GetInstanceKeywordData(const TBO_InstanceData*) const;
-};
 
 class TESObjectWEAP
 {

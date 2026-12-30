@@ -13,6 +13,7 @@
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "hknpCollisionTypes.h"
 #include "shared/hkCachedHashMap.h"
+#include "types/hkResourceHandle.h"
 
 // @f4 0x141ef7c80
 namespace ns_hkMemoryResourceHandle_ctor_hkFinishLoadedObjectFlag {
@@ -200,11 +201,6 @@ void hkMemoryResourceHandle::removeExternalLink(char const* memberName)
 }   // namespace ns_hkMemoryResourceHandle_removeExternalLink
 
 // @f4 0x141ef8250
-namespace ns_hkMemoryResourceHandle_clearExternalLinks {
-class hkResourceHandle : public hkReferencedObject {
-public:
-    virtual void clearExternalLinks() = 0;
-};
 
 class hkMemoryResourceHandle : public hkResourceHandle {
 public:
@@ -226,7 +222,6 @@ void hkMemoryResourceHandle::clearExternalLinks()
 {
     m_externalLinks.clear();
 }
-}   // namespace ns_hkMemoryResourceHandle_clearExternalLinks
 
 // @f4 0x141ef8310
 namespace ns_hkMemoryResourceContainer_ctor_hkFinishLoadedObjectFlag {
@@ -592,15 +587,6 @@ public:
 };
 
 
-class hkResourceHandle {
-public:
-    virtual void v0() {}
-    virtual void v1() {}
-    virtual void getClassType() {}
-    virtual void deleteThisReferencedObject() {}
-    virtual void getType() {}
-    virtual const char* getName(hkStringBuf& buf) const = 0;
-};
 
 template <typename T, typename Alloc = hkContainerHeapAllocator>
 class hkArray {

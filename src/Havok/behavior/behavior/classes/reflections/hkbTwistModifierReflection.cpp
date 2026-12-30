@@ -1,6 +1,7 @@
 // Functions of Havok/behavior/behavior/classes/reflections/hkbTwistModifierReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <cstdint>
+#include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141de89c0
 // Same code as 0x1414d8440 (matched). Original name unknown.
@@ -35,11 +36,6 @@ namespace ns_getVtablehkbTwistModifier {
 // src: REASONED - constructs an hkbTwistModifier on the stack (zeroed finish flag) and returns the
 // pointer-sized field at its start.
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    unsigned char m_flag;   // 0x00
-};
 
 class hkbTwistModifier
 {

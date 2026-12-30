@@ -63,7 +63,6 @@ const void* const* getVtablehclBendLinkConstraintSetMx()
 }   // namespace ns_getVtablehclBendLinkConstraintSetMx
 
 // @f4 0x141df4890
-namespace ns_hclBendLinkConstraintSetMx_ctor_hkFinishLoadedObjectFlag {
 // The default constructor of hclBendLinkConstraintSetMx: the hclConstraintSet part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (14).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -99,7 +98,6 @@ hclBendLinkConstraintSetMx::hclBendLinkConstraintSetMx()
 {
     type = 14;
 }
-}   // namespace ns_hclBendLinkConstraintSetMx_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141df48d0
 namespace ns_hkArray_hclBendLinkConstraintSetMx_Batch_hkContainerHeapAllocator_dtor {
@@ -325,13 +323,6 @@ void Array::ClearAndDeallocate() {
 
 // @f4 0x141df4c70
 namespace ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSetMx_Single {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
 struct hkArray48 {

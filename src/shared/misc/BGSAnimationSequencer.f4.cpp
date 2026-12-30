@@ -6,6 +6,9 @@
 #include "ActorState.h"
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
+#include "types/BGSAction.h"
+#include "types/BGSLocation.h"
+#include "types/ActionOutput.h"
 
 // @f4 0x14016af20
 namespace ns_BGSAnimationSequencer_TriggerNextAnim {
@@ -14,10 +17,8 @@ namespace ns_BGSAnimationSequencer_TriggerNextAnim {
 // untouched ranges are gaps named by their offset)
 
 class ActionQueue;
-class BGSAction;
 class BGSActionData;
 class BGSAnimationSequencer;
-class BGSLocation;
 class NiPoint3;
 class TESIdleForm;
 class TESObjectREFR;
@@ -316,35 +317,6 @@ public:
     Data ActionData;
 };
 
-// src: PDB 1.10.155 (class, the constructor, methods and members; the size, 0x30)
-class ActionOutput
-{
-public:
-    ActionOutput();
-
-    void SetAnimEvent(const BSFixedString& arAnimEvent);
-    const BSFixedString& QAnimEvent() const;
-    void SetTargetAnimEvent(const BSFixedString& arTargetAnimEvent);
-    const BSFixedString& QTargetAnimEvent() const;
-    void ClearAnimEvent();
-    void SetResult(int aiResult);
-    int QResult() const;
-    bool IsSequence() const;
-    TESIdleForm* QSequence() const;
-    unsigned int QSequenceIndex() const;
-    unsigned int NextSequenceIndex();
-    void SetAnimObjIdle(const TESIdleForm* apAnimObjIdle);
-    const TESIdleForm* QAnimObjIdle() const;
-    void SetSequence(TESIdleForm* apSequence, unsigned int auiSequenceIndex);
-    void CopyTo(ActionOutput& arOutput) const;
-
-    BSFixedString AnimEvent;
-    BSFixedString TargetAnimEvent;
-    int iResult;
-    TESIdleForm* pSequence;
-    const TESIdleForm* pAnimObjIdle;
-    unsigned int uiSequenceIndex;
-};
 
 // src: PDB 1.10.155 (class, bases, the destructor, the constructors, virtual slots 4 to 5, methods and the member; the size, 0x60)
 class BGSActionData : public ActionInput, public ActionOutput

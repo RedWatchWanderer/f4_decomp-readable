@@ -3,6 +3,7 @@
 #include "BSNonReentrantSpinLock.h"
 #include "BSFixedString.h"
 #include "shared/BSTAtomicValue.h"
+#include "types/BSShaderData.h"
 
 // Layouts: PC_PDB_2019 class facts (credit mathisto), names and offsets as the PDB gives them.
 
@@ -228,7 +229,6 @@ namespace BSResource {
     struct EntryDBBase;
 }
 
-class BSShaderData;
 
 namespace BSMaterialDB {
     struct DBTraits {
@@ -317,10 +317,6 @@ namespace BSResource {
 extern unsigned int BSMaterialDB_MaterialIDBGEM_uiExt;   // the effect material file extension id
 void BSResource_REntryCache_NoOpFunctor_BSShaderData(const BSResource::EntryDBBase<BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits> > >::EntryType& arEntry);   // the cache entry init callback
 
-class BSShaderData {
-public:
-    void CopyTemplateData(const BSShaderData& arTemplate);   // src: map (exe symbol name); parameter name src: reasoned
-};
 
 namespace BSMaterialDB {
     typedef BSResource::EntryDBBase<BSResource::EntryDBTraits<DBTraits, BSResource::EntryDB<DBTraits> > >::EntryType EntryType;   // src: reasoned

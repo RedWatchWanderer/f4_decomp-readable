@@ -79,6 +79,27 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "fields/Actor.h"
 #include "fields/TESObjectREFR.h"
+#include "types/ActorPackageData.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSTopicSubtypeUnion.h"
+#include "types/ExtraDataList.h"
+#include "types/TESPackage.h"
+#include "types/TESTopic.h"
+#include "types/TESTopicInfo.h"
+#include "types/BGSBodyPart.h"
+#include "types/NiNode.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/BGSAttackDataMap.h"
+#include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/BGSLocation.h"
+#include "types/ActorMover.h"
+#include "types/CombatController.h"
+#include "types/TESFaction.h"
+#include "types/CastPowerItem.h"
+#include "types/PackageTarget.h"
 
 // @f4 0x140d6d930
 namespace ns_Actor_lambda_3917b636_operator_call {
@@ -4679,23 +4700,10 @@ void Actor_ForceGreetPlayer(Object* apThis, Arg1* apArg1)
 namespace ns_Actor_GetForceGreetTopic {
 typedef uint64_t vfunc_t(...);
 
-class AIProcess;
 class Actor;
-class ActorPackageData;
-class BGSDialogueBranch;
-class BGSKeyword;
 class BGSStoryTeller;
-class BGSTopicSubtypeUnion;
 enum DIALOGUE_SUBTYPE {};
 enum DIALOGUE_TYPE {};
-class ExtraDataList;
-class TESPackage;
-class TESTopic;
-class TESTopicInfo;
-class AIProcess {
-public:
-    ActorPackage * GetActorPackageThatIsRunning();
-};
 class Actor {
 public:
     TESTopicInfo * GetForceGreetTopic();
@@ -4704,14 +4712,6 @@ public:
 class BGSStoryTeller {
 public:
     TESTopicInfo * GetRunningQuestTopicInfo(DIALOGUE_TYPE, DIALOGUE_SUBTYPE, TESObjectREFR *, TESObjectREFR *, TESTopic *, BGSDialogueBranch *, BGSKeyword *);
-};
-class BGSTopicSubtypeUnion {
-public:
-    TESTopicInfo * GetTopicInfo(TESObjectREFR *, TESObjectREFR *, bool &) const;
-};
-class ExtraDataList {
-public:
-    ActorPackageData * GetActorPackageData();
 };
 
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
@@ -15346,11 +15346,6 @@ public:
     uint32_t v;
 };
 
-class AIProcess
-{
-public:
-    bool IsRunningRunOnce() const;
-};
 void AIProcess_GetTarget(AIProcess* process, BSPointerHandle* out);
 extern BSPointerHandle BSUntypedPointerHandle_21_5_hNull;
 
@@ -18775,7 +18770,6 @@ namespace ns_Actor_GetEyeAngles {
 // src: PC_PDB_2019 (TESRace: only the head-forward axis word this function reads is known)
 class TESFileArray;
 class TESObjectARMO;
-class BGSAttackDataMap;
 class TESRace
 {
 public:
@@ -18851,21 +18845,9 @@ public:
 NiAVObject* AIProcess_GetHeadNode(AIProcess* apProcess);   // src: PC_PDB_2019 (AIProcess::GetTorsoNode)
 
 // src: PC_PDB_2019 (Actor: the members this function uses at their offsets; the virtual is the target)
-class TESObjectCELL;
 class TESBoundObject;
-class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
-class TESForm;
-class BGSLocation;
-class ActorMover;
-class BGSKeyword;
 class MovementControllerNPC;
-class TESPackage;
-class CombatController;
-class TESFaction;
-class BGSDialogueBranch;
-class CastPowerItem;
 class Actor
 {
 public:
@@ -25182,7 +25164,6 @@ extern "C" __declspec(thread) unsigned int etMemContextS;
 
 struct TESPackage;
 struct PackageLocation;
-struct PackageTarget;
 
 enum PTYPE : int;
 enum PACK_TARG_TYPE : int;
@@ -25205,7 +25186,6 @@ extern "C" {
 }
 
 struct PackageLocation { unsigned char data[0x28]; };
-struct PackageTarget { unsigned char data[0x18]; };
 
 struct Actor {
     char pad00[0x300];
@@ -28795,13 +28775,9 @@ bool Actor::RestoreDismemberedLimb(BGSBodyPartDefs::LIMB_ENUM aeLimb)
 namespace ns_Actor_SetupDismembermentGoreTransform {
 #define NIPOINT3_SPECIAL_MEMBERS
 
-class BGSBodyPart;
 
-class NiNode;
 
-class NiTimeController;
 
-class NiExtraDataContainer;
 
 // src: PC_PDB_2019 NiPoint4::NiPoint4Struct
 
@@ -28885,15 +28861,6 @@ public:
 
 // src: PC_PDB_2019 NiPointer<NiTimeController>
 
-template <class T>
-
-class NiPointer {
-
-public:
-
-    T* m_pObject;   // 0x0
-
-};
 
 // src: PC_PDB_2019 NiObject (NiRefObject base, no fields)
 
@@ -30241,7 +30208,6 @@ struct Crime
     TESFaction* unknown060;
 };
 
-class ExtraDataList;
 struct Actor
 {
     void AddBackCrime(Crime*);

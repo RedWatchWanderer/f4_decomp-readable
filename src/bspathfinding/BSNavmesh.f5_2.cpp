@@ -11,6 +11,16 @@
 #include <new>
 #include "shared/BSNavmeshEdgeExtraInfo.h"
 #include "NiPointer.h"
+#include "types/BSNavmeshClosedDoorInfo.h"
+#include "types/BSNavmeshCoverEdge.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSNavmeshObstacleData.h"
+#include "types/BSNavmeshObstacleUndoData.h"
+#include "types/BSNavmeshTriangle.h"
+#include "types/BSNavmeshTriangleDoorPortal.h"
+#include "types/BSNavmeshVertex.h"
+#include "types/BSNavmeshWaypoint.h"
+#include "types/BSPathingCell.h"
 
 // @f4 0x1424b1450
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -112,16 +122,6 @@ public:
 };
 
 
-struct BSNavmeshClosedDoorInfo;
-class BSNavmeshCoverEdge;
-class BSNavmeshInfo;
-class BSNavmeshObstacleData;
-class BSNavmeshObstacleUndoData;
-struct BSNavmeshTriangle;
-struct BSNavmeshTriangleDoorPortal;
-struct BSNavmeshVertex;
-struct BSNavmeshWaypoint;
-class BSPathingCell;
 template <class T0, class T1, template <class, class> class T2> class BSTHashMap;
 template <class T0> struct BSTSmartPointerIntrusiveRefCount;
 template <class TA, class TB> struct BSTDefaultScatterTable;
@@ -170,22 +170,7 @@ struct BSNavmeshGrid
     BSTArray<unsigned short, BSTArrayHeapAllocator>* GridData;
 };
 
-// src: PDB 1.10.155 (member; the size, 0xc)
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
-};
 
-// src: PDB 1.10.155 (members; the size, 0x18)
-struct BSNavmeshTriangle
-{
-    unsigned short Vertices[3];
-    unsigned short Triangles[3];
-    float fHeight;
-    unsigned int TriangleFlags;
-    unsigned char ucTraversalFlags;
-    uint8_t unknown015[0x3];
-};
 
 // src: PDB 1.10.155 (base, the destructor, the constructor, virtual slot 1, the members used, at their offsets, the
 // size, 0x208, gaps named by their offset)

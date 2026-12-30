@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include <math.h>
 #include "shared/ImageSpaceEffectParam.h"
+#include "types/ImageSpaceTexture.h"
 
 // @f4 0x142897b10
 namespace ns_ImageSpaceEffectBlur_UpdateParams {
@@ -13,10 +14,6 @@ public:
   void SetBlurClearMode();
   void SetPixelConstant(int, float, float, float, float);
   void SetPixelConstant(int, float*, int);
-};
-class ImageSpaceTexture {
-public:
-  void GetDimensions(int&, int&) const;
 };
 extern float ImageSpaceEffectBlur_fBrightPassThresh, ImageSpaceEffectBlur_fBrightPassOffset, ImageSpaceEffectBlur_fBlurRadius;
 extern float aBlurWeights[7][60];
@@ -224,11 +221,6 @@ namespace ns_ImageSpaceEffectFullScreenBlur_UpdateParams {
 // src: PC_PDB_2019 0x142898f80
 // ImageSpaceEffectFullScreenBlur::UpdateParams: sets the texel sizes and blur amount for the two blur passes.
 
-class ImageSpaceTexture
-{
-public:
-    void GetDimensions(int& aiWidth, int& aiHeight) const;
-};
 
 class ImageSpaceShaderParam
 {

@@ -1,16 +1,12 @@
 // Functions of Havok/common/scenedata/material/hkxMaterial in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkxAttributeHolder.h"
 
 // @f4 0x141ab60a0
 namespace ns_hkxMaterial_equals {
 struct hkxAttributeGroup;
 
-class hkxAttributeHolder : public hkReferencedObject
-{
-public:
-    hkArray<hkxAttributeGroup, hkContainerHeapAllocator> m_attributeGroups;   // src: reasoned name (Havok SDK hkxAttributeHolder)
-};
 
 class hkxMaterial : public hkxAttributeHolder
 {

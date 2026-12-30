@@ -9,6 +9,8 @@
 #include "NiRefObject.h"
 #include "TESObjectREFR.h"
 #include "NiAVObject.h"
+#include "types/NiNode.h"
+#include "types/NiCamera.h"
 
 // @f4 0x140bf3410
 namespace ns_WorkshopMenu_LoadDisplay3D {
@@ -74,68 +76,6 @@ public:
 };
 class TESBoundObject;
 
-class NiNode {
-public:
-  virtual void Unk_00();
-  virtual void DeleteThis();
-  virtual void GetRTTI();
-  virtual void Unk_03();
-  virtual void Unk_04();
-  virtual void IsSwitchNode();
-  virtual void IsFadeNode();
-  virtual void IsMultiBoundNode();
-  virtual void IsGeometry();
-  virtual void IsTriStrips();
-  virtual void IsTriShape();
-  virtual void IsDynamicTriShape();
-  virtual void IsSegmentedTriShape();
-  virtual void IsSubIndexTriShape();
-  virtual void IsNiGeometry();
-  virtual void IsNiTriBasedGeom();
-  virtual void IsNiTriShape();
-  virtual void IsParticlesGeom();
-  virtual void IsParticleSystem();
-  virtual void IsLinesGeom();
-  virtual void IsLight();
-  virtual void IsBhkNiCollisionObject();
-  virtual void IsBhkBlendCollisionObject();
-  virtual void IsBhkRigidBody();
-  virtual void IsBhkLimitedHingeConstraint();
-  virtual void IsbhkNPCollisionObject();
-  virtual void CreateClone();
-  virtual void LoadBinary();
-  virtual void LinkObject();
-  virtual void RegisterStreamables();
-  virtual void SaveBinary();
-  virtual void IsEqual();
-  virtual void ProcessClone();
-  virtual void PostLinkObject();
-  virtual void StreamCanSkip();
-  virtual void GetStreamableRTTI();
-  virtual void GetBlockAllocationSize();
-  virtual void GetGroup();
-  virtual void SetGroup();
-  virtual void IsNiControllerManager();
-  virtual void UpdateControllers();
-  virtual void PerformOp();
-  virtual void AttachProperty();
-  virtual void SetMaterialNeedsUpdate();
-  virtual void SetDefaultMaterialNeedsUpdateFlag();
-  virtual void SetAppCulled();
-  virtual void GetObjectByName();
-  virtual void SetSelectiveUpdateFlags();
-  virtual void UpdateDownwardPass();
-  virtual void UpdateSelectedDownwardPass();
-  virtual void UpdateRigidDownwardPass();
-  virtual void UpdateWorldBound();
-  virtual void UpdateWorldData();
-  virtual void UpdateTransformAndBounds();
-  virtual void UpdateTransforms();
-  virtual void PreAttachUpdate();
-  virtual void PostAttachUpdate();
-  virtual void OnVisible();
-  virtual void AttachChild(NiAVObject *child, bool firstAvail);
-};
 extern void NiNode_DetachAllChildren(NiNode *self);
 
 struct WorkshopMenuGeometry {
@@ -552,7 +492,6 @@ public:
   float r, g, b;
   NiColor(float red, float green, float blue) : r(red), g(green), b(blue) {}
 };
-class NiCamera;
 class NiUpdateData {
 public:
   float time;

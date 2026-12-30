@@ -2,9 +2,9 @@
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
+#include "types/NiRotKey.h"
 
 // @f4 0x141c44840
-namespace ns_NiRotData_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
 public:
@@ -48,7 +48,6 @@ protected:
 };
 
 // src: RTTI
-class NiRotKey;
 class NiRotData : public NiObject {
 public:
     NiRotData() : m_uiNumKeys(0), m_pkKeys(0), m_eType(0), m_ucKeySize(0) {}
@@ -74,4 +73,3 @@ NiObject* NiRotData::CreateObject()
     }
     return 0;
 }
-}   // namespace ns_NiRotData_CreateObject

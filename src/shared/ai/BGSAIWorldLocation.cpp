@@ -33,6 +33,10 @@
 #include "MemoryManager.h"
 #include "shared/HashEntry.h"
 #include "shared/IAIWorldLocation.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/BGSWorldLocation.h"
 
 // @f4 0x140001060
 namespace ns_BGSAIWorldLocation_dtor {
@@ -378,23 +382,12 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& result, unsigned __int64 data, unsigned int seed);
 }
 
-// src: PC_PDB_2019 (BGSLoadGameBuffer, reduced)
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiCount);
-};
 
 // BGSLoadGameBuffer::LoadString (src: PC_PDB_2019)
 void BGSLoadGameBuffer_LoadStringA_BSFixedString(BGSLoadGameBuffer* apBuffer, BSFixedString& arString);
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
 
-class BGSSaveFormBuffer;
 class TESWorldSpace;
-class BGSWorldLocation;
 
 // src: PC_PDB_2019 (IAIWorldLocation; slot names from the BGSAIWorldLocationRefRadius vtable)
 class IAIWorldLocation
@@ -3859,7 +3852,6 @@ void BSResource_EntryQueue_Push_BSPrecomputedVisibility(LinkQueue* queue, LinkNo
 }   // namespace ns_BSResource_EntryQueue_Push_BSPrecomputedVisibility
 
 // @f4 0x140005480
-namespace ns_BSTSingletonImplicit_QInstance_IAIWorldLocation {
 // src: PC_PDB_2019 0x140005480
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<IAIWorldLocation>,64,BSTSingletonImplicit> >::QInstance
 
@@ -3889,12 +3881,6 @@ public:
     Entry* pEntries;                    // 620 (N = 64)
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IAIWorldLocation>, 16, BSTSingletonImplicit> WorldLocationFactory;
 
@@ -3944,7 +3930,6 @@ WorldLocationFactory& BSTSingletonImplicit<WorldLocationFactory>::QInstance()
     }
     return BSTSingletonImplicit_instance_IAIWorldLocation;
 }
-}   // namespace ns_BSTSingletonImplicit_QInstance_IAIWorldLocation
 
 // @f4 0x1400058f0
 namespace ns_BSTSmartPointerIntrusiveRefCount_Release_CellVisibilityData {

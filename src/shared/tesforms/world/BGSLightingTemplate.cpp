@@ -10,6 +10,7 @@
 #include <new>
 #include "shared/IFormFactory.h"
 #include "shared/NiColor.h"
+#include "types/BGSGodRays.h"
 
 // @f4 0x140378bb0
 namespace ns_BGSLightingTemplate_ctor {
@@ -891,7 +892,6 @@ float BGSLightingTemplate_GetDataAmbientFresnel(const void* self)
 // @f4 0x1403794c0
 namespace ns_BGSLightingTemplate_InitItemImpl {
 class TESFile;
-class BGSGodRays;
 
 class TESForm
 {
@@ -911,9 +911,6 @@ public:
     bool IsDeleted() const { return (flags >> 3) & 1; }
 };
 
-class BGSGodRays : public TESForm
-{
-};
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formId);
 void TESForm_SetInitialized(void* self, bool flag);

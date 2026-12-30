@@ -2,14 +2,11 @@
 // src: PC_PDB_2019 0x1417c4730
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkClass.h"
 
 // The size, alignment and name of every member type, indexed by hkClassMember::Type.
 extern const hkClassMember::TypeProperties ClassMemberProperties[];
 
-class hkClass {
-public:
-    int getObjectSize() const;
-};
 
 // hkClassMember::getStructClass
 const hkClass& hkClassMember_getStructClass(const hkClassMember* member);

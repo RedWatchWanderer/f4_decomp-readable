@@ -2,6 +2,7 @@
 #include "Actor.h"
 #include "MagicTarget.h"
 #include "BSTSingletonImplicit.h"
+#include "types/ActiveEffect.h"
 
 // MagicTarget::GetTargetAsActor (0x140c6cc60); the shared MagicTarget header does not declare it.
 Actor* MagicTarget_GetTargetAsActor(MagicTarget* pThis);
@@ -23,18 +24,6 @@ public:
 };
 
 
-class ActiveEffect
-{
-public:
-    virtual ~ActiveEffect();
-
-protected:
-    unsigned char pad_0008[0x58 - 0x8];
-    MagicTarget* pTarget;           // +0x58
-    unsigned char pad_0060[0x84 - 0x60];
-    unsigned int uiFlags;           // +0x84 bit 7: the effect is inactive
-    unsigned char pad_0088[0x98 - 0x88];
-};
 
 // src: PC_PDB_2019 (ValueModifierEffect, 0xa8 bytes)
 class ValueModifierEffect : public ActiveEffect

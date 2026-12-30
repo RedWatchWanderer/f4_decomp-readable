@@ -45,6 +45,16 @@
 #include "shared/CombatBehaviorStaticBlackboardBase.h"
 #include "BSTSingletonImplicit.h"
 #include "fields/CombatMovementRequestFollowActor.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/CombatObjectSharedSaveLoadManager.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/CombatBlackboardFlag.h"
+#include "types/CombatBlackboard.h"
+#include "types/CombatBehaviorTreeCreateContextNodeBase.h"
+#include "types/CombatBehaviorContextFlee.h"
 
 // @f4 0x140882380
 namespace ns_CombatBehaviorMovementRequest_lambda_3763db3e_ctor {
@@ -288,7 +298,6 @@ void CombatBehaviorContextMovementRequest_LoadGame(Owner* self, void* arg)
 // @f4 0x140882600
 namespace ns_CombatBehaviorWaitForMovementRequest_ProcessEvent {
 
-class CombatBehaviorTreeNode;
 
 // A BSTTuple<const CombatBehaviorTreeNode*, unsigned int>: a node and the stack position of its object.
 // src: PC_PDB_2019 BSTTuple
@@ -686,22 +695,11 @@ void LocalCombatBehaviorMovementRequest::CombatBehaviorMovementRequest_Exit()
 
 // @f4 0x140882930
 namespace ns_CombatBehaviorMovementRequest_LoadGame {
-// The combat behavior thread that runs the current actor's behavior tree.  src: PC_PDB_2019 (CombatBehaviorThread)
-class CombatBehaviorThread {
-public:
-    void Abort();
-};
 
 // The behavior thread of the current OS thread.
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-};
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 
 
@@ -715,7 +713,6 @@ class CombatMovementRequest : public CombatSharedObject {
 };
 
 // src: PC_PDB_2019 (CombatObjectSharedSaveLoadManager)
-class CombatObjectSharedSaveLoadManager;
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -1036,10 +1033,8 @@ public:
 };
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
-class CombatObjectSaveLoadManager;
 
 // src: PC_PDB_2019 (CombatObjectSharedSaveLoadManager)
-class CombatObjectSharedSaveLoadManager;
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> {
@@ -1757,13 +1752,7 @@ public:
     char pad08[0x28 - 0x8];
 };
 
-class CombatBlackboardFlag
-{
-};
 
-class CombatBlackboard
-{
-};
 
 template <class Context, class Function, class Argument>
 class CombatBehaviorMemberFunc1
@@ -4199,13 +4188,7 @@ public:
     char pad08[0x28 - 0x8];
 };
 
-class CombatBlackboardFlag
-{
-};
 
-class CombatBlackboard
-{
-};
 
 struct NodeContext
 {
@@ -4502,7 +4485,6 @@ void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorWaitForMovementR
 
 // @f4 0x140885ce0
 namespace ns_CombatBehaviorTreeCreateContextNode_Exit_CombatBehaviorContextMovementRequest {
-class CombatBehaviorTreeNode;
 
 class CombatBehaviorContextMovementRequest
 {
@@ -4585,14 +4567,6 @@ public:
     ObjectPtr ContextPtr;                       // 0x128
 };
 
-class CombatBehaviorTreeCreateContextNodeBase
-{
-public:
-    virtual void v0();
-    virtual void GetName();
-    virtual void Enter();
-    char pad08[0x28 - 0x8];
-};
 
 template <class Context>
 class CombatBehaviorTreeCreateContextNode : public CombatBehaviorTreeCreateContextNodeBase
@@ -5518,14 +5492,7 @@ namespace ns_CombatBehaviorTreeNodeEvaluateFunction_Update_CombatBehaviorContext
 // The game keeps the active behavior context holder in a thread-local pointer (its .tls offset is 0x8f0).
 extern "C" __declspec(thread) void* CombatBehaviorController_pCurrentThread_global;
 
-class CombatBehaviorThread;
-class CombatBehaviorTreeNode;
 
-// The context the expression evaluates: an empty base is enough, the code only calls a stored member function on it.
-class CombatBehaviorContextFlee {
-public:
-    bool IsFleeing() const;
-};
 
 // One entry of the context table: the low dword pair is unused here, the offset at +8 locates the context.
 struct ContextEntry {
@@ -5574,20 +5541,7 @@ public:
     TMemberFunc m_MemberFunc;
 };
 
-class CombatBehaviorThread {
-public:
-    void Ascend();
 
-    uint8_t unk00[0x138];
-    const CombatBehaviorTreeNode* pCurrentNode;   // 0x138
-    const CombatBehaviorTreeNode* pPreviousNode;  // 0x140
-    uint32_t eStatus;                             // 0x148
-};
-
-class CombatBehaviorTreeNode {
-public:
-    uint8_t unk00[0x20];
-};
 
 template <class TExpression>
 class CombatBehaviorTreeNodeEvaluateFunction : public CombatBehaviorTreeNode {

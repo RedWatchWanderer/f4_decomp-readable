@@ -27,6 +27,9 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/NiTObjectArray.h"
+#include "NiObjectNET.h"
+#include "types/NiNode.h"
+#include "types/BSFlattenedBoneRef.h"
 
 // @f4 0x141d66b40
 namespace ns_BSConnectPoint_Parent_ctor {
@@ -413,17 +416,7 @@ public:
     T* pPtr;
 };
 
-// src: PC_PDB_2019 NiObjectNET
-class NiObjectNET
-{
-public:
-    NiExtraData* GetExtraData(const BSFixedString& arKey) const;
-};
 
-// src: PC_PDB_2019 NiNode
-class NiNode : public NiObjectNET
-{
-};
 
 namespace BSConnectPoint
 {
@@ -1062,13 +1055,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 };
 
-// src: PDB 1.10.155 (members)
-class BSFlattenedBoneRef
-{
-public:
-    NiPointer<NiAVObject> spBaseObj;
-    int iBone;
-};
 
 // src: PDB 1.10.155 (the hash policy instance, Hash and its parameter): an object pointer's hash is the CRC of the
 // smart pointer's eight bytes read as one integer, through the key's address, as the game's own copy of this policy

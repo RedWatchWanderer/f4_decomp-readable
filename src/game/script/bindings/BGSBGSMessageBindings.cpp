@@ -17,6 +17,8 @@
 #include "shared/NiRefObj.h"
 #include "shared/PapyrusVariable.h"
 #include "shared/ScriptObjectRef.h"
+#include "types/BGSBaseAlias.h"
+#include "types/HelpMessageManager.h"
 
 // @f4 0x1413aef10
 namespace ns_BGSBGSMessageBindings_lambda_3763db3e_ctor {
@@ -123,18 +125,6 @@ int BGSBGSMessageBindings_lambda_b36daa5a_operator_call(void* self, Closable21e*
 
 // @f4 0x1413af050
 namespace ns_BGSBGSMessageBindings_lambda_b36daa5a_helper_func_cdecl {
-// BGSBaseAlias vtable; UpdateFromExternalAlias sits at slot 6 (offset 0x30). // src: PDB 1.10.155
-struct BGSBaseAlias
-{
-    virtual void dtor() = 0;
-    virtual bool Load(void* file) = 0;
-    virtual void InitItem(void* form) = 0;
-    virtual void* QType() = 0;
-    virtual void* QExternalQuest() = 0;
-    virtual void ClearExternalQuest() = 0;
-    virtual void UpdateFromExternalAlias() = 0; // src: PDB 1.10.155
-    virtual void* GetLinkedAlias() = 0;
-};
 
 // Lambda helper: refresh a message alias from its external source, then report success.
 int BGSBGSMessageBindings_lambda_b36daa5a_helper_func_cdecl(BGSBaseAlias* apAlias) // src: PDB 1.10.155
@@ -384,11 +374,6 @@ class IVirtualMachine;
 struct StaticFunctionTag;
 }
 
-class HelpMessageManager
-{
-public:
-    void ResetHelpMessage(const BSFixedString& arEventName);
-};
 extern HelpMessageManager* BSTSingletonSDMBase_pinstanceS_HelpMessageManager;   // the help message manager
 
 namespace GameScript {

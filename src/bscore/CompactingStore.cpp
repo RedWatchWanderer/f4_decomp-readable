@@ -24,6 +24,7 @@
 #include "shared/TwoPointers.h"
 #include "shared/RefCounted.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/HeapStats.h"
 
 // @f4 0x141b16bb0
 namespace ns_CompactingStore_HandleType_Access {
@@ -1202,23 +1203,6 @@ void CompactingStore_Store_GetMemoryStats(CompactingStore* store, MemoryStats* s
 
 // @f4 0x141b17d30
 namespace ns_CompactingStore_Store_GetHeapStats {
-struct HeapStats
-{
-    const char* pHeapName;
-    uint64_t MemHeapSize;
-    uint64_t MemHeapCommitted;
-    uint64_t iMemAllocatedToBlocks;
-    int iNumBlocks;
-    int iNumFreeBlocks;
-    uint64_t iMemFreeInBlocks;
-    uint64_t iMemUsedInBlocks;
-    uint64_t iSmallestFreeBlock;
-    uint64_t iLargestFreeBlock;
-    uint64_t iHeapOverhead;
-    uint64_t iFreeListOverhead;
-    uint64_t iBlockOverhead;
-    uint64_t iTotalFree;
-};
 
 namespace CompactingStore
 {

@@ -17,6 +17,7 @@
 #include "shared/AllocInfo.h"
 #include "shared/RefCounted.h"
 #include "shared/ASStringNode.h"
+#include "shared/RefPtr.h"
 
 // @f4 0x142050370
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Class_1358 {
@@ -13027,11 +13028,6 @@ Object* Scaleform_HashsetNodeEntry_ctor_ASString_Value_ASStringHashFunctor_NodeR
 
 // @f4 0x14205bf40
 namespace ns_Scaleform_HashsetNodeEntry_ctor_GFx_ASString_AS3_All {
-// Reference-counted pointer member: its assignment operator keeps the count in
-// the header ahead of the pointee.
-struct RefPtr {
-    void* pointee;
-};
 
 // Assigns the reference-counted pointer member at offset 8 from another object.
 void Scaleform_HashNode_ctor_GFx_ASString_AS3_AS3_All(RefPtr* self, const RefPtr* rhs);

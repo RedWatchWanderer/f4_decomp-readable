@@ -7,6 +7,7 @@
 #include "Actor.h"
 #include <intrin.h>
 #include "shared/HandleManager.h"
+#include "types/DoorTeleportData.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -82,7 +83,6 @@ static __forceinline bool ResolveActor(const ActorHandle& arHandle, NiPointer<Ac
 }
 
 class TBO_InstanceData;
-class DoorTeleportData;
 class TESWorldSpace;
 class BSPathingAvoidNodeArray;
 class TESBoundObject : public TESForm {};

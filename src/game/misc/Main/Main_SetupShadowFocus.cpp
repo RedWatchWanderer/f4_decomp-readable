@@ -18,31 +18,11 @@
 #include "shared/HandleManager.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/BSTArrayIterator.h"
+#include "NiPointer.h"
+#include "IMovementState.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/PositionPlayerEvent.h"
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-protected:
-    T* Acquire(T* apObject) { if (apObject) apObject->IncRefCount(); return apObject; }
-    void Release(T* apObject) { if (apObject) apObject->DecRefCount(); }
-    T* m_pObject;
-};
 
 class BSFadeNode;
 
@@ -249,12 +229,6 @@ public:
     unsigned int uiRaceFlags;
 };
 
-class IMovementState
-{
-public:
-    virtual ~IMovementState();
-    void GetDirectionVector(NiPoint3& arRotation, bool abNormalized) const;
-};
 
 class Actor : public TESObjectREFR
 {
@@ -431,10 +405,6 @@ struct BSTTuple
 };
 
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
-{
-    void* Allocate(unsigned int auiSize) const;
-};
 
 template <class T, class Allocator, unsigned int N>
 class BSTObjectArena : public Allocator
@@ -651,7 +621,6 @@ BSTArrayIterator<T> end(BSTArray<T, BSTArrayHeapAllocator>& arArray)
     return BSTArrayIterator<T>(!arArray.size ? 0 : static_cast<T*>(arArray.data) + arArray.size);
 }
 
-struct PositionPlayerEvent;
 class Main : public BSTEventSink<PositionPlayerEvent>
 {
 protected:

@@ -6,6 +6,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "shared/NiBoundingVolume.h"
+#include "types/NiSphere.h"
 
 // @f4 0x141bf1540
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -18,11 +19,6 @@ namespace ns_NiSphereBV_SphereTriFindIntersect {
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class NiSphere {
-public:
-  NiPoint3 m_kCenter;
-  float m_fRadius;
-};
 
 class NiSphereBV : public NiBoundingVolume {
 public:

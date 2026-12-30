@@ -11,6 +11,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/SavedContext.h"
 #include "shared/BGSAIWorldLocation.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x140007240
 namespace ns_BGSAIWorldLocationCell_lambda_3763db3e_ctor {
@@ -260,8 +261,6 @@ void BGSAIWorldLocationInteriorCell_SaveGame(const void* self, void* buffer)
 }   // namespace ns_BGSAIWorldLocationInteriorCell_SaveGame
 
 // @f4 0x1400074b0
-namespace ns_BGSAIWorldLocationInteriorCell_LoadGame {
-class TESObjectCELL : public TESForm { };
 
 TESForm* TESForm_GetFormByNumericID(uint32_t id);
 void BGSLoadGameBuffer_LoadFormID(void* stream, uint32_t* out);
@@ -287,7 +286,6 @@ void BGSAIWorldLocationInteriorCell::LoadGame(void* stream)
     cell = dynamic_cast<TESObjectCELL*>(TESForm_GetFormByNumericID(ReadFormID(stream)));
     BGSLoadGameBuffer_LoadDataEndian(stream, data, 12, 4);
 }
-}   // namespace ns_BGSAIWorldLocationInteriorCell_LoadGame
 
 // @f4 0x140007530
 // Empty function: does nothing and returns.

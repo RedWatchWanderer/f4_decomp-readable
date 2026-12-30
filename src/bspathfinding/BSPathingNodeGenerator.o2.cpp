@@ -9,6 +9,12 @@
 #include <math.h>
 #include <float.h>
 #include "shared/AngleSinCos.h"
+#include "types/ScrapHeap.h"
+#include "types/BSPathingNode.h"
+#include "types/BSFastNavmeshEdgeLocation.h"
+#include "types/GenerateNodeForArcParameters.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSNavmesh.h"
 
 // @f4 0x142557c50
 namespace ns_PathSmootherAddNodeForLargeZDeltaFunctor_ctor {
@@ -101,7 +107,6 @@ struct Element
 typedef Element Request;
 
 // The scrap-heap array allocator (src: RTTI, ??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@).
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -137,7 +142,6 @@ bool ScrapArray::PathSmootherAddNodeForLargeZDeltaFunctor_operator_call(const Re
 // @f4 0x142557e70
 namespace ns_PathSmootherAddNodeForWaterPath_ctor {
 // The scrap-heap array allocator (src: RTTI, ??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@).
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -172,17 +176,7 @@ public:
     ArrayBase_BSTArrayBase_ctor base;   // 0x18
 };
 
-class BSPathingNode
-{
-public:
-    char data[0x28];
-};
 
-struct BSFastNavmeshEdgeLocation
-{
-    uint64_t handle[3];
-    NiPoint3 Location;      // 0x18
-};
 
 extern const float fMaxDistanceFromNavmeshMultSC_uValue_str;
 
@@ -220,8 +214,6 @@ PathSmootherAddNodeForWaterPath::PathSmootherAddNodeForWaterPath(const NiPoint3&
 // @f4 0x142558460
 namespace ns_WaterPathPathingNodeGenerator_AddPathingNode {
 struct BSFastNavmeshEdgeLocation;
-struct GenerateNodeForArcParameters;
-class BSNavmeshInfo;
 
 // src: PC_PDB_2019 0x142488f30
 class BSPathingLocation {
@@ -340,7 +332,6 @@ bool WaterPathPathingNodeGenerator::AddPathingNode(const BSFastNavmeshEdgeLocati
 namespace ns_NodeAndTangentFunctor_WaterNodeAndTangentModifyFunctor_operator_call {
 extern "C" const float NiPoint3_ZERO_z;
 
-class BSNavmesh;
 struct BSFastNavmeshEdgeHandle
 {
     const BSNavmesh* pNavmesh;

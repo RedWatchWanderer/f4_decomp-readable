@@ -1,8 +1,8 @@
 #include "f4_common.h"
 #include "TESForm.h"
+#include "types/TESLeveledList.h"
 typedef uint64_t vfunc_t(...);
 
-class TESLeveledList;
 namespace BSScript {
 class IVirtualMachine;
 namespace ErrorLogger {
@@ -11,10 +11,6 @@ enum Severity {};
 }
 namespace GameScript { void LogFormError(::TESForm const *, char const *, ::BSScript::IVirtualMachine *, unsigned int, ::BSScript::ErrorLogger::Severity); }
 void GameScript_mem_LeveledItem_AddForm(uint8_t *a1,uint32_t a2,uint8_t *a3,uint8_t *a4, uint16_t a5,uint16_t a6);
-class TESLeveledList {
-public:
-    void AddScriptAddedLeveledObject(::TESForm *, unsigned short, unsigned short, ::TESForm *);
-};
 
 extern uint8_t BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 

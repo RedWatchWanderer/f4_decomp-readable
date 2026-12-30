@@ -12,6 +12,7 @@
 #include "TESObjectREFR.h"
 #include "Actor.h"
 #include "shared/BSPointerHandleManagerInterface.h"
+#include "types/Calendar.h"
 
 // @f4 0x140f04b50
 namespace ns_ProcessLists_UpdateMiddleLowList {
@@ -253,7 +254,6 @@ struct AIProcess {
   float fLastUpdate;
 };
 
-struct Calendar;
 struct ProcessLists;
 extern int Actor_GetCurrentProcessType(Actor const *self) throw();
 extern float Calendar_GetTimeScale(Calendar const *self) throw();
@@ -415,7 +415,6 @@ ActorAndProcess::ActorAndProcess(const BSPointerHandleSmartPointer<BSPointerHand
 // @f4 0x140f11650
 namespace ns_ProcessLists_DoUpdateLowList {
 class Actor;
-struct AIProcess;
 
 
 // Movement and animation state of an actor.  src: CommonLibF4
@@ -465,14 +464,6 @@ public:
     AIProcess* currentProcess;          // 0x300  src: CommonLibF4
 };
 
-// The AI of one actor.  src: PDB 1.10.155
-struct AIProcess
-{
-    bool CheckCombatDelayTimer() const;  // src: PC_PDB_2019
-
-    char pad000[0x48];         // 0x00
-    float fHourLastProcessed;  // 0x48  src: PDB 1.10.155
-};
 
 // A handle to an actor, stored in the process lists.  src: PDB 1.10.155
 struct BSPointerHandle
@@ -502,12 +493,6 @@ inline void ReleaseActor(Actor* apActor)
     }
 }
 
-// The calendar singleton.  src: CommonLibF4
-class Calendar
-{
-public:
-    float GetTimeScale() const;  // src: PC_PDB_2019
-};
 
 // The rotating index of a process list.  src: PDB 1.10.155
 struct LowListIndexWrapper
@@ -660,14 +645,6 @@ public:
 };
 
 
-class TESObjectREFR
-{
-public:
-    float GetDistanceSqFromReference(const TESObjectREFR* apRef,
-                                     bool abDisabled,
-                                     bool abSameSpace,
-                                     bool abDiffZHeight) const;
-};
 
 class Actor : public TESObjectREFR
 {

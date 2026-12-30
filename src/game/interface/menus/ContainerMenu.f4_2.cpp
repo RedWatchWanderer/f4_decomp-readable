@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x141266150
 namespace ns_ContainerMenu_TakeAllItems {
@@ -21,7 +22,6 @@ namespace BSContainer {
     };
 }
 
-class ScrapHeap;
 
 // A BSTArray in scrap memory.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -348,7 +348,6 @@ struct InventoryUserUIInterfaceEntry {
     BSTSmallArray<uint32_t, 2> stackIndex;
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : pScrapHeap(0), data(0), capacity(0) {}
@@ -661,7 +660,6 @@ namespace ns_BSTArray_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator_Clear_
 void BSTArrayBase_dtor(BSTArrayBase* base);
 
 // src: PC_PDB_2019 (BSScrapArrayAllocator)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -762,7 +760,6 @@ template void BSTArray<InventoryUserUIInterfaceEntry, BSScrapArrayAllocator>::Cl
 
 // @f4 0x141269ba0
 namespace ns_BSTArray_DestructItems_ContainerMenu {
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pScrapHeap;

@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "Setting.h"
+#include "types/NiCamera.h"
+#include "types/SkyObject.h"
 
 // @f4 0x1406599a0
 namespace ns_Sun_ctor {
@@ -82,7 +84,6 @@ struct ScopedMemoryContext
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 inline long AtomicIncrement(volatile long* v) { long count = _InterlockedIncrement(v); return count; }
 
-class NiCamera;
 
 class BSGeometry
 {
@@ -166,12 +167,6 @@ struct NiPointer_BSShaderAccumulator
     }
 };
 
-class SkyObject
-{
-public:
-    virtual ~SkyObject();
-    char pad08[0x10 - 0x8];
-};
 
 class Sun : public SkyObject
 {

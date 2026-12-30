@@ -6,6 +6,9 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
+#include "types/ExtraDataList.h"
+#include "types/TESFaction.h"
+#include "types/PositionPlayerEvent.h"
 
 // Collects the crimes whose yield window has passed: each one is taken off
 // its global list and the victim's player crime list, the victim and the
@@ -24,17 +27,7 @@ inline void operator delete(void* apPtr)
 
 class Crime;
 
-class ExtraDataList
-{
-public:
-    BSSimpleList<Crime*>* GetPlayerCrimeList();
-};
 
-class TESFaction
-{
-public:
-    void SetPCAnEnemy(bool abEnemy, bool abResetCrime);
-};
 
 void Actor_SetAngryAtPlayer(Actor* apActor, bool abAngry);
 void BSSimpleList_Crime_dtor(BSSimpleList<Crime*>* apNode);
@@ -193,7 +186,6 @@ struct CrimeList : public BSSimpleList<Crime*>
     }
 };
 
-struct PositionPlayerEvent;
 
 class ProcessLists
     : public BSTEventSink<PositionPlayerEvent>

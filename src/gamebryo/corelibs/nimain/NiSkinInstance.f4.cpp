@@ -6,6 +6,13 @@
 #include "NiTransform.h"
 #include "NiPointer.h"
 #include "NiObjectNET.h"
+#include "types/NiTimeController.h"
+#include "types/NiNode.h"
+#include "types/NiSkinData.h"
+#include "types/NiSkinPartition.h"
+#include "NiAVObject.h"
+#include "types/BSFlattenedBoneRef.h"
+#include "types/NiSkinInstance.h"
 
 // @f4 0x141bcdf40
 namespace ns_NiSkinInstance_CreateObject {
@@ -64,30 +71,11 @@ NiObject* NiSkinInstance::CreateObject()
 }   // namespace ns_NiSkinInstance_CreateObject
 
 // @f4 0x141bce090
-namespace ns_NiSkinInstance_GetFlattenedBoneReference {
-class NiTimeController;
-class NiNode;
-class NiSkinData;
-class NiSkinPartition;
 
 
 
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-};
 
-class NiNode : public NiAVObject
-{
-};
 
-class BSFlattenedBoneRef
-{
-public:
-    NiPointer<NiAVObject> spBaseObj;
-    int iBone;
-};
 
 // src: PC_PDB_2019 (anonymous namespace) FindFlattenedBoneReferenceFromWorldPointer
 struct FindFlattenedBoneReferenceFromWorldPointer
@@ -100,17 +88,6 @@ struct FindFlattenedBoneReferenceFromWorldPointer
 // BSVisit::TraverseScenegraphAVObjects<(anonymous namespace)::FindFlattenedBoneReferenceFromWorldPointer>
 int BSVisit_TraverseScenegraphAVObjects_FindFlattenedBoneReferenceFromWorldPointer(NiAVObject* apObject, FindFlattenedBoneReferenceFromWorldPointer& arVisitor);
 
-class NiSkinInstance : public NiObject
-{
-public:
-    bool GetFlattenedBoneReference(unsigned int auiBone, BSFlattenedBoneRef& arOutBoneRef) const;
-
-    NiPointer<NiSkinData> m_spSkinData;
-    NiPointer<NiSkinPartition> m_spSkinPartition;
-    NiAVObject* m_pkRootParent;
-    NiAVObject** m_ppkBones;
-    const NiTransform** m_ppkBoneWorldTransforms;
-};
 
 // src: PC_PDB_2019 0x141bce090
 bool NiSkinInstance::GetFlattenedBoneReference(unsigned int auiBone, BSFlattenedBoneRef& arOutBoneRef) const
@@ -144,4 +121,3 @@ bool NiSkinInstance::GetFlattenedBoneReference(unsigned int auiBone, BSFlattened
     }
     return bFound;
 }
-}   // namespace ns_NiSkinInstance_GetFlattenedBoneReference

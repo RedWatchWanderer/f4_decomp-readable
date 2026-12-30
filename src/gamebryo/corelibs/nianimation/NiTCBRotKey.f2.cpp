@@ -3,6 +3,7 @@
 #include <cmath>
 #include <math.h>
 #include "shared/NiAnimationKey.h"
+#include "types/NiRotKey.h"
 
 // @f4 0x141c54860
 namespace ns_NiTCBRotKey_Equal {
@@ -18,12 +19,6 @@ public:
 bool NiQuaternion_operator_eq(const NiQuaternion& q0, const NiQuaternion& q1);
 
 
-class NiRotKey : public NiAnimationKey {
-protected:
-    static bool Equal(const NiAnimationKey& key0, const NiAnimationKey& key1);
-public:
-    NiQuaternion m_quat;
-};
 
 class NiTCBRotKey : public NiRotKey {
 protected:

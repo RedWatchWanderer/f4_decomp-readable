@@ -29,6 +29,10 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "fields/DynamicNavmesh.h"
+#include "types/BSNavmeshObstacleData.h"
+#include "types/BSThread.h"
+#include "types/ScrapHeap.h"
+#include "types/BSNavmesh.h"
 
 // @f4 0x1424d6bb0
 namespace ns_DynamicNavmesh_Shutdown {
@@ -461,15 +465,6 @@ namespace DynamicNavmesh
 
 // @f4 0x1424da1f0
 namespace ns_DynamicNavmesh_BuildThread_GetNavmeshReplacementRecord_uint {
-// src: RTTI
-class BSThread {
-public:
-    virtual ~BSThread();
-
-private:
-    // The derived class layout gives the extent of the thread state.
-    std::aligned_storage<0x48, 8>::type threadState;
-};
 
 class TESFile;
 
@@ -491,7 +486,6 @@ private:
     unsigned int navmeshID;
 };
 
-class BSNavmeshObstacleData;
 
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -644,7 +638,6 @@ namespace ns_GatherOpenEdges_BSTSmartPointer {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
 class BSScrapArrayAllocator {
@@ -1521,7 +1514,6 @@ void ArrayBuildHeap_InjectNewNavmeshes(HeapStorage* self, uint32_t index, uint32
 namespace ns_ArrayBuildHeap_ConnectExternalPortals {
 // src: PC_PDB_2019 0x1424e19a0
 
-class BSNavmesh;
 
 struct BSFastNavmeshTriHandle {
 	BSFastNavmeshTriHandle() {}
@@ -3434,7 +3426,6 @@ struct OrientedBoundingBox { NiTransform Transform; NiPoint3 MinLocalPos, MaxLoc
 struct AxisAlignedBoundingBox { NiPoint3 min, max; };
 }
 class NavMesh;
-class BSNavmeshObstacleData;
 template<class T> struct NiPointer {
     T* ptr;
     NiPointer() : ptr(0) {}
@@ -4477,10 +4468,6 @@ bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t
 
 
 
-// src: PC_PDB_2019 (class name)
-class BSNavmeshObstacleData : public NiRefObject
-{
-};
 
 // The engine's dynamic array: the allocator's block followed by the element count.  src: PC_PDB_2019 (class name)
 template <class T, class Allocator>

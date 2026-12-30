@@ -674,11 +674,6 @@ struct ObjectArena_BSTObjectArena_dtor_Builder
     char pad[0x38];
 };
 
-class BSTObjectArenaHeapAlloc
-{
-public:
-    void Deallocate(void* apObject) const throw();      // 0x141b137e0
-};
 
 struct DataListNode
 {
@@ -2152,11 +2147,6 @@ void PGFSEDL<BSStaticTriShapeDB::Index::Entry, BSResource::ID, 4096>::ClearEach<
 
 // @f4 0x141c84d70
 namespace ns_BSTHashMapBase_ClearEach_BSSHA1 {
-class BSTObjectArenaHeapAlloc
-{
-public:
-    void Deallocate(void* apMemory) const;
-};
 
 struct ClearFunctor
 {

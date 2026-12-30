@@ -4,12 +4,12 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "types/hclVolumeConstraintMx.h"
 
 // @f4 0x141f91670
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hclVolumeConstraintMx_extractFrameRotation {
 #define g_vectorfConstants g_vectorfConstants_2
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
@@ -19,11 +19,6 @@ namespace ns_hclVolumeConstraintMx_extractFrameRotation {
 
 extern const hkFloat32 real_34000000;
 
-class hclVolumeConstraintMx
-{
-protected:
-    void _extractFrameRotation(hkTransformf& frame, hkMatrix3f& deformation, hkMatrix3f& eigenvectors) const;
-};
 
 // src: PC_PDB_2019 0x141f91670
 void hclVolumeConstraintMx::_extractFrameRotation(hkTransformf& frame, hkMatrix3f& deformation,
@@ -66,7 +61,6 @@ void hclVolumeConstraintMx::_extractFrameRotation(hkTransformf& frame, hkMatrix3
     rotation.setMul(deformation, stretch);
     frame.setRotation(rotation);
 }
-}   // namespace ns_hclVolumeConstraintMx_extractFrameRotation
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")

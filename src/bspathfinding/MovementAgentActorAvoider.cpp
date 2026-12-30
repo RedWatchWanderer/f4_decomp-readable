@@ -22,6 +22,10 @@
 #include "shared/BSPathingRequest.h"
 #include "BSFixedString.h"
 #include "shared/BSTDerivedCreator.h"
+#include "types/MovementAvoidancePriority.h"
+#include "types/AvoidActorInfo.h"
+#include "types/MovementPathManagerUpdateData.h"
+#include "types/MovementPathManagerAgentReturnData.h"
 
 // @f4 0x142543b50
 namespace ns_IMovementQueryActorAvoidance_dtor {
@@ -365,11 +369,6 @@ public:
   char pad0[0x18];
   unsigned Flags;
 };
-class MovementAvoidancePriority {
-public:
-  int iPriority;
-  unsigned uiFlags;
-};
 
 extern MovementActorAvoidanceParameters &BSPathingRequest_QActorAvoidanceParameters(BSPathingRequest *self) throw();
 extern bool MovementActorAvoidanceParameters_ShouldAvoidActor(const MovementActorAvoidanceParameters *self, unsigned int aiThisActorID,
@@ -381,13 +380,6 @@ extern float fMaxTimeBlockedByActorsSC_uValue_str;
 extern char IMovementQueryPathFollowing_TypeString[];
 extern char IMovementPlannerSetArbitration_TypeString[];
 
-struct AvoidActorInfo {
-  NiPoint3 CurrentLocation, AvoidNodeLocation, MovementDirection;
-  MovementAvoidancePriority Priority;
-  unsigned iActorID;
-  float fActorRadius, fTimeSinceLastCheck, fMovementSpeed;
-  bool bTriggerRepath;
-};
 
 class IMovementPathManager {
 public:
@@ -456,12 +448,6 @@ public:
   virtual bool IsMoving() const;
 };
 
-struct MovementPathManagerUpdateData {
-  float fTimeDelta;
-};
-struct MovementPathManagerAgentReturnData {
-  int eResult;
-};
 
 class MovementAgent {
 public:
@@ -675,17 +661,11 @@ struct BSPathingStreamWrite {
     BSPathingStreamWriteVtbl* vtable;
 };
 
-struct AvoidActorInfo;   // src: PDB 1.10.155
 
 // BSTArray<AvoidActorInfo,BSTArrayHeapAllocator>  // src: PDB 1.10.155
 struct AvoidActorInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
-// src: PDB 1.10.155
-struct MovementAvoidancePriority {
-    unsigned int iPriority;
-    unsigned int iTieBreaker;
-};
 
 // The members of MovementAgentActorAvoider this function touches.  // src: PDB 1.10.155
 struct MovementAgentActorAvoider {
@@ -1395,7 +1375,6 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 }   // namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementAgentActorAvoider
 
 // @f4 0x1425463e0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementAgentActorAvoider {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1425,7 +1404,6 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementAgentActorAvoider_ScalarDe
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementAgentActorAvoider
 
 // @f4 0x142546430
 extern int MemoryManager_Instance_uiinitFence;

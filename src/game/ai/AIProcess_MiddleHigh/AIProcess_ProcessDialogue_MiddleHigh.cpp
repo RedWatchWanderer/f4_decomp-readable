@@ -4,6 +4,7 @@
 #include "AIProcess.h"
 #include "ActorPackage.h"
 #include "BSPointerHandle.h"
+#include "types/MenuTopicManager.h"
 
 // AIProcess::ProcessDialogue_MiddleHigh (AIProcess_MiddleHigh.obj)  // src: PC_PDB_2019 0x140e83100
 // One middle-high dialogue step: when the actor's dialogue target is another actor, it resolves both
@@ -21,12 +22,6 @@ extern unsigned int hPlayer_2;   // hPlayer.iBits
 extern const float real_00800000;    // the rotation speed the player-facing turn uses  // src: reasoned
 extern float fSandBoxExtraDialogueRange_uValue_str;          // fSandBoxExtraDialogueRange
 
-// src: PDB 1.10.155 (only the flag the player-facing branch reads)
-struct MenuTopicManager
-{
-    unsigned char pad_0000[0x4c];
-    bool bMenuOpen;   // 0x4c
-};
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 
 // src: PDB 1.10.155

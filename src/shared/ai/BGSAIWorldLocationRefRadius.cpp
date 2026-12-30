@@ -25,6 +25,16 @@
 #include "BSTEventSource.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "shared/IBSTCreator.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/TBO_InstanceData.h"
+#include "shared/HandleManager.h"
+#include "types/BGSWorldLocation.h"
+#include "TESFileContainer.h"
+#include "NiPoint3A.h"
+#include "BSTArray_inst.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x14000b220
 namespace ns_BGSAIWorldLocationRefRadius_lambda_3763db3e_ctor {
@@ -239,9 +249,6 @@ BGSAIWorldLocationRefRadius::BGSAIWorldLocationRefRadius(const NiPointer<TESObje
 // @f4 0x14000b400
 namespace ns_BGSAIWorldLocationRefRadius_ctor_NiPointer_TESObjectREFR_float_2 {
 class TESFile;
-class BGSSaveFormBuffer;
-class BGSLoadFormBuffer;
-class TBO_InstanceData;
 
 // A form with a size in the world.  src: PC_PDB_2019 (class name)
 class TESBoundObject : public TESForm {
@@ -785,7 +792,6 @@ struct HandleEntry {
 
 extern "C" HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
     static bool IsValid(const BSPointerHandle<T>& handle)
@@ -803,7 +809,6 @@ class TESObjectREFR;
 class TESObjectCELL;
 class TESWorldSpace;
 class NiPoint3;
-class BGSWorldLocation;
 
 // Interface prefix through IsValid. The unnamed accessors are identified by
 // their implementations in the two reference-backed location classes.
@@ -1112,7 +1117,6 @@ class BSPointerHandle : public H {};
 
 class TESFile;
 
-struct TESFileContainer { TESFile** pFiles; };
 
 class TESForm
 {
@@ -1159,14 +1163,7 @@ public:
 };
 
 
-class __declspec(align(16)) NiPoint3A : public NiPoint3
-{
-};
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 
 
@@ -1174,10 +1171,8 @@ class BSTArray : public Allocator, public BSTArrayBase
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
-class TESObjectCELL;
 class TESBoundObject : public TESForm {};
 struct OBJ_REFR
 {

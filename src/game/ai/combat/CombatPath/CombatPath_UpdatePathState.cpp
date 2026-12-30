@@ -9,6 +9,7 @@
 #include "shared/CombatPathController.h"
 #include "NiPointer.h"
 #include "shared/BGSSaveGameBuffer.h"
+#include "types/BGSLoadGameBuffer.h"
 class BSPathingRequest;
 // src: reasoned layout (an entry of the HandleManager table: handle bits, then the object), as in the verified 0x14000aef0
 class BSPointerHandleManagerEntry
@@ -128,7 +129,6 @@ BSTSmartPointer<MovementControllerNPC, BSTSmartPointerIntrusiveRefCount>& Actor_
 extern const BSFixedString IMovementQueryPathingState_TypeString;
 class CombatObjectBase : public NiRefObject {};
 class CombatObjectSaveLoadManager;
-class BGSLoadGameBuffer;
 class CombatObject;
 template<class T, class Manager, class SaveBuffer, class LoadBuffer>
 class CombatObjectT : public CombatObjectBase {};

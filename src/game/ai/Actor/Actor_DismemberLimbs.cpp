@@ -7,18 +7,18 @@
 #include "TESForm.h"
 #include "NiAVObject.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSBodyPartData.h"
 
 namespace BGSBodyPartDefs {
 enum CAUSE_OF_DEATH : int;
 }
 using BGSBodyPartDefs::CAUSE_OF_DEATH;
 class TESRace;
-class TBO_InstanceData;
 class SpellItem;
 class TESBoundObject;
 class Explosion;
 class ActorValueInfo;
-class BGSBodyPartData;
 class BGSObjectInstance;
 class HitData;
 
@@ -112,10 +112,6 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
     return spSmartPointerOut != 0;
 }
 
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-  public:
-    virtual ~TBO_InstanceData();
-};
 class BGSObjectInstance {
   public:
     TESForm *object;

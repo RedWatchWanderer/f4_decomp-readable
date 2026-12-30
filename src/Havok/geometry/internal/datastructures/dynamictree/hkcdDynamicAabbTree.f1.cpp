@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141f35840
-namespace ns_hkcdDynamicAabbTree_update {
 namespace hkcdDynamicTree {
 
 struct AnisotropicMetric {
@@ -174,4 +173,3 @@ void hkcdDynamicAabbTree::update(unsigned int handle, const hkAabb& aabb)
         tree->m_nodes.begin()[handle].m_parent = 0;
     }
 }
-}   // namespace ns_hkcdDynamicAabbTree_update

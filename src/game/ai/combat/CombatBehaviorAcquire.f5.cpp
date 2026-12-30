@@ -18,6 +18,11 @@
 #include "BSTArray_inst.h"
 #include "shared/HandleManager.h"
 #include "NiPointer.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatBehavior.h"
+#include "types/BGSAction.h"
+#include "types/ActionOutput.h"
+#include "types/BGSActionData.h"
 
 // @f4 0x1410cf900
 namespace ns_CombatBehaviorAcquireItem_Update {
@@ -195,7 +200,6 @@ class AITimer {
 class CombatObjectBase : public NiRefObject {};
 class CombatObject;
 class CombatObjectSaveLoadManager;
-class BGSLoadGameBuffer;
 template <class C, class M, class S, class L> class CombatObjectT : public CombatObjectBase {};
 class CombatObject : public CombatObjectT<CombatObject, CombatObjectSaveLoadManager,
                                           BGSSaveGameBuffer, BGSLoadGameBuffer> {};
@@ -233,7 +237,6 @@ class CombatAcquireObject {
     NiPoint3 Location;
     float fAngle;
 };
-class CombatBehavior {};
 template <class C, class Base> class CombatBehaviorContextChild : public Base {
   public:
     C *GetContext() const;
@@ -290,7 +293,6 @@ class CombatBehaviorAccessors {
     static void Fail();
 };
 extern "C" BSFixedString FixedStrings_strPickup;
-class BGSAction;
 class ActionInput {
   public:
     struct Data {
@@ -310,19 +312,6 @@ class ActionInput {
     Data ActionData;
 };
 class TESIdleForm;
-class ActionOutput {
-  public:
-    BSFixedString AnimEvent;
-    BSFixedString TargetAnimEvent;
-    int iResult;
-    TESIdleForm *pSequence;
-    const TESIdleForm *pAnimObjIdle;
-    unsigned int uiSequenceIndex;
-};
-class BGSActionData : public ActionInput, public ActionOutput {
-  public:
-    unsigned int uiFlags;
-};
 class TESActionData : public BGSActionData {};
 class ScrapHeap;
 template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};

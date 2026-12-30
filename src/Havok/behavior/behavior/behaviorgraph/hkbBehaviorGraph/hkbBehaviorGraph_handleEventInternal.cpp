@@ -1,7 +1,7 @@
 #include "hkbContext.h"
 #include "havok_base.h"
+#include "types/hkbEventPayload.h"
 
-class hkbEventPayload;
 class hkbCharacterSetup;
 
 extern const unsigned char hkbContextConstants_cEventTriggeredTransitionFlagC;

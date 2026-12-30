@@ -22,6 +22,29 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "NiObject.h"
 #include "fields/NiSkinInstance.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiSkinData.h"
+#include "types/NiSkinPartition.h"
+#include "types/NiRTTI.h"
+#include "types/NiNode.h"
+#include "types/NiSwitchNode.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSGeometry.h"
+#include "types/NiTriStrips.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/NiGeometry.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiParticles.h"
+#include "types/NiParticleSystem.h"
+#include "types/BSLines.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/NiStream.h"
+#include "types/BSGeometrySegmentFlagData.h"
 
 // @f4 0x141bcdab0
 namespace ns_NiSkinInstance_CreateClone {
@@ -63,14 +86,11 @@ unsigned __int64 NiSkinInstance_CreateClone(unsigned __int64 auiArg0, unsigned _
 
 // @f4 0x141bcdb60
 namespace ns_NiSkinInstance_CopyMembers {
-class NiCloningProcess;
 class NiObject;
 
 
 
 class NiSkinInstance;
-struct NiSkinData;
-struct NiSkinPartition;
 
 class NiObject
 {
@@ -90,13 +110,7 @@ public:
     NiPointer<NiSkinPartition> m_spSkinPartition;
 };
 
-struct NiSkinData : NiRefObject
-{
-};
 
-struct NiSkinPartition : NiRefObject
-{
-};
 
 // src: PC_PDB_2019 0x141bcdb60 (function name)
 // src: PDB 1.10.155 (parameter names, class names, member names, member types, base classes)
@@ -244,31 +258,11 @@ namespace ns_NiSkinInstance_RegisterStreamables {
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
-class NiStream;
 
 // Gamebryo's base object: its virtual slots 00-1F after CommonLibF4 NiObject.h and NiRefObject.h.
 class NiObject
@@ -312,9 +306,6 @@ public:
     unsigned char unknown008[0x8];
 };
 
-class NiAVObject : public NiObject
-{
-};
 
 // src: RTTI (NiSkinData); the bone count at +0x58.
 class NiSkinData : public NiObject
@@ -359,30 +350,11 @@ namespace ns_NiSkinInstance_SaveBinary {
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
 class NiStream;
 
 // Gamebryo's base object: its virtual slots 00-1F after CommonLibF4 NiObject.h and NiRefObject.h.
@@ -775,7 +747,6 @@ public:
 };
 
 
-class NiSkinPartition;
 
 class NiSkinInstance {
 public:
@@ -1007,12 +978,8 @@ namespace ns_NiSkinInstance_NeedClone {
 class NiRTTI;
 class NiNode;
 class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
 class NiTriStrips;
 class BSTriShape;
-class BSDynamicTriShape;
 class BSSegmentedTriShape;
 class BSSubIndexTriShape;
 class NiGeometry;
@@ -1020,7 +987,6 @@ class NiTriBasedGeom;
 class NiTriShape;
 class NiParticles;
 class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
@@ -1108,21 +1074,6 @@ public:
 class NiSkinPartition;
 class NiTransform;
 
-// src: PDB 1.10.155 (class BSGeometrySegmentFlagData: the constructors, the copy assignment, the static
-// members, the size, 0x38, gaps named by their offset)
-class BSGeometrySegmentFlagData
-{
-public:
-    BSGeometrySegmentFlagData(const BSGeometrySegmentFlagData& arOther);
-    BSGeometrySegmentFlagData();
-    BSGeometrySegmentFlagData& operator=(const BSGeometrySegmentFlagData& arOther);
-
-    static const BSFixedString SegmentBoneDefaultC;
-    static const BSFixedString SegmentBoneDisabledC;
-
-    unsigned char unknown000[0x30];
-    BSFixedString BaseBoneName;
-};
 
 // src: PDB 1.10.155 (class NiSkinData: base, the members at their offsets, the size, 0x60, and GetBoneCount)
 class NiSkinData : public NiObject
@@ -1382,22 +1333,7 @@ public:
 };
 
 
-class NiSkinData : public NiObject
-{
-public:
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t m_pkBoneData;
-    unsigned int m_uiBones;  // +0x58
-};
 
-class NiSkinPartition;
 
 // Clone map of NiCloningProcess: entries {key, value, next} of 0x18 bytes, ended by a sentinel.
 class NiCloneMap
@@ -1536,7 +1472,6 @@ void NiSkinInstance_BuildBoneWorldTranformArray(Owner_NiSkinInstance_BuildBoneWo
 // @f4 0x141bceb20
 namespace ns_BSVisit_TraverseScenegraphAVObjects_FindFlattenedBoneReferenceFromWorldPointer {
 
-class NiRTTI;
 extern const NiRTTI BSFlattenedBoneTree_ms_RTTI;
 
 class NiNode;
@@ -1700,15 +1635,6 @@ public:
 extern const BSFixedString BSGeometrySegmentFlagData_SegmentBoneDisabledC;   // an empty string shared by the segment data
 extern const unsigned int BSTScatterTableKernel_deadbeef_uint_BSFixedString;    // 0xdeadbeef, the end-of-chain sentinel of empty scatter tables
 
-// src: PC_PDB_2019 (NiPointer<T>, reduced to its null construction)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (NiObject, reduced)
 class NiObject
@@ -1722,8 +1648,6 @@ public:
     unsigned int m_uiRefCount;   // 08
 };
 
-class NiSkinData;
-class NiSkinPartition;
 
 // src: PC_PDB_2019 (BSTScatterTable header: the slot counts, the sentinel and the entry block)
 struct SegmentFlagTable

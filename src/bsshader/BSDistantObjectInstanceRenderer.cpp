@@ -12,6 +12,11 @@
 #include "NiMatrix3.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "types/BSRenderPass.h"
+#include "types/BSLightingShaderMaterial.h"
+#include "types/BSTriShape.h"
+#include "types/ScrapHeap.h"
+#include "types/BSGeometry.h"
 
 // @f4 0x14282fb00
 namespace ns_BSDistantObjectInstanceRenderer_ctor {
@@ -39,8 +44,6 @@ struct ScopedMemoryContext {
     uint32_t saved;
 };
 
-class BSRenderPass;
-class BSLightingShaderMaterial;
 class BSDistantObjectInstanceRenderer {
 public:
     BSDistantObjectInstanceRenderer();
@@ -372,10 +375,6 @@ public:
   iterator end() const { return iterator(empty() ? 0 : static_cast<T *>(data) + size); }
   T &operator[](unsigned i) const { return static_cast<T *>(data)[i]; }
 };
-class BSTriShape;
-class BSRenderPass;
-class BSLightingShaderMaterial;
-class ScrapHeap;
 namespace BSGraphics {
 class StructuredBuffer;
 class Renderer;
@@ -477,8 +476,6 @@ public:
   T &operator[](unsigned i) const { return static_cast<T *>(data)[i]; }
 };
 class BSTriShape;
-class BSRenderPass;
-class BSLightingShaderMaterial;
 namespace BSGraphics {
 class StructuredBuffer;
 class Renderer;
@@ -846,11 +843,6 @@ namespace ns_BSDistantObjectInstanceRenderer_CreateVisibilityBuffer {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 
-class ScrapHeap {
-public:
-    void* Allocate(size_t size, size_t alignment);
-    void Deallocate(void* memory);
-};
 
 class MemoryManager {
 public:
@@ -990,7 +982,6 @@ public:
     template<class P0> void ConstructItems(unsigned aiStartIndex, unsigned aiCount, P0 aP0);
 };
 
-class BSGeometry : public NiRefObject {};
 
 
 class BSDistantObjectInstanceRenderer {

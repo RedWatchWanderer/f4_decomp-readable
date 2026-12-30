@@ -14,6 +14,12 @@
 #include <stdlib.h>
 #include "BSTArray_inst.h"
 #include "fields/BSCompoundFrustum.h"
+#include "types/NiCamera.h"
+#include "types/NiPlane.h"
+#include "types/NiRTTI.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiStream.h"
+#include "types/NiFrustumPlanes.h"
 
 // @f4 0x141cf06f0
 namespace ns_BSCompoundFrustum_ctor {
@@ -45,7 +51,6 @@ extern const NiPoint3 NiPoint3_ZERO;
 
 namespace BSCoreUtils { struct BSCPUFeatures; }
 extern const BSCoreUtils::BSCPUFeatures *BSGetCPUFeatures();
-class NiCamera;
 
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *) throw();
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
@@ -424,13 +429,6 @@ bool BSCompoundFrustum_Process_NiAVObject(void* a, Object* object)
 // @f4 0x141cf0ed0
 namespace ns_BSCompoundFrustum_Process_NiBound {
 
-// src: PC_PDB_2019
-class NiPlane
-{
-public:
-    NiPoint3 m_kNormal;
-    float m_fConstant;
-};
 
 // src: PC_PDB_2019, with plane storage and active mask inferred from their use
 class __declspec(align(16)) NiFrustumPlanes
@@ -448,7 +446,6 @@ public:
     T* Items() { return static_cast<T*>(this->data); }
 };
 
-class NiCamera;
 namespace BSCoreUtils
 {
 struct BSCPUFeatures;
@@ -986,24 +983,13 @@ void Manager::BSCompoundFrustum_AddOcclusionShapeIfVisible(Object* object, Filte
 
 // @f4 0x141cf1660
 namespace ns_BSCompoundFrustum_AddOcclusionShapeIfBaseVisible {
-class NiRTTI;
-class NiCloningProcess;
-class NiStream;
 class NiCamera {
     unsigned char spatialState[0xa0];
 public:
     NiPoint3 worldTranslation;
 };
 
-class NiPlane {
-    __m128 equation;
-};
 
-class NiFrustumPlanes {
-    NiPlane planes[6];
-    unsigned int activePlanes;
-    unsigned int planeMask;
-};
 
 class BSOcclusionShape : public NiObject {
     unsigned char shapeState[0x50 - sizeof(NiObject)];
@@ -1260,23 +1246,11 @@ struct BSCompoundFrustum_FunctionOpArray : BSTArrayHeapAllocator, BSTArrayBase {
     BSCompoundFrustum_FunctionOp& operator[](unsigned int i) { return static_cast<BSCompoundFrustum_FunctionOp*>(data)[i]; }
 };
 
-struct NiPlane {
-    NiPoint3 m_kNormal;
-    float m_fConstant;
-};
 
-struct NiFrustumPlanes {
-    NiPlane m_akCullingPlanes[6];
-    unsigned int m_uiActivePlanes;
-    unsigned int m_uiBasePlaneStates;
-    unsigned int m_uiPad0;
-    unsigned int m_uiPad1;
-};
 
 struct NiFrustumPlanesArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
-class NiCamera;
 struct BSCompoundFrustum {
     NiFrustumPlanesArray kPlanes;
     BSCompoundFrustum_FunctionOpArray kFunctionOperators;
@@ -1323,17 +1297,8 @@ void BSCompoundFrustum::ShiftOps(int aiShift, bool abFillNoop)
 
 // @f4 0x141cf22a0
 namespace ns_BSCompoundFrustum_MakeIntoUnion {
-class NiPlane {
-    __m128 equation;
-};
 
-class NiFrustumPlanes {
-    NiPlane planes[6];
-    unsigned int activePlanes;
-    unsigned int planeMask;
-};
 
-class NiCamera;
 namespace BSCoreUtils { struct BSCPUFeatures; }
 
 class NiFrustumPlanesArray : public BSTArrayHeapAllocator, public BSTArrayBase {};

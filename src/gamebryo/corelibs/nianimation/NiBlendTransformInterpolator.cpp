@@ -6,6 +6,8 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "shared/ConstructedObject.h"
+#include "NiObjectNET.h"
+#include "types/NiBlendInterpolator.h"
 
 // @f4 0x141c24620
 namespace ns_NiBlendTransformInterpolator_CreateClone {
@@ -380,7 +382,6 @@ void NiQuaternion_SetValues(Vector4* object, float x, float y, float z, float w)
 // @f4 0x141c25080
 namespace ns_NiBlendTransformInterpolator_Update {
 // src: PC_PDB_2019 0x141c25080
-class NiObjectNET;
 
 class NiInterpolator
 {
@@ -388,9 +389,6 @@ public:
     virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, float& kValue);
 };
 
-class NiBlendInterpolator : public NiInterpolator
-{
-};
 
 class NiBlendTransformInterpolator : public NiBlendInterpolator
 {

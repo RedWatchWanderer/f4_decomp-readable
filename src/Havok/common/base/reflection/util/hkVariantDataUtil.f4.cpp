@@ -2,10 +2,9 @@
 #include "f4_common.h"
 #include <new>
 #include "hkPlanarPrelude.h"
+#include "types/hkClass.h"
 
 // @f4 0x141932bc0
-namespace ns_hkVariantDataUtil_newArray_hkClassMember {
-class hkClass;
 class hkTypeInfoRegistry;
 
 
@@ -49,4 +48,3 @@ void hkVariantDataUtil::newArray(const hkTypeInfoRegistry* infoReg, hkClassMembe
         break;
     }
 }
-}   // namespace ns_hkVariantDataUtil_newArray_hkClassMember

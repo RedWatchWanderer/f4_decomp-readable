@@ -12,6 +12,11 @@
 #include "BSFixedString.h"
 #include <new>
 #include <string.h>
+#include "types/ScrapHeap.h"
+#include "types/BGSSaveLoadFormInfo.h"
+#include "types/TESFileCollection.h"
+#include "types/ShadowSceneNode.h"
+#include "types/TaskQueueInterface.h"
 
 template <class T> class BSScrapArray;
 
@@ -45,10 +50,6 @@ inline void ArrayAdd(BSTArray<T, Allocator>& arArray, const T& arItem)
 		new (&static_cast<T*>(arArray.data)[uiIndex]) T(arItem);
 }
 
-class ScrapHeap {
-public:
-	void Deallocate(void* pMemory);
-};
 
 class BSFile;
 class BGSSaveLoadFile {
@@ -71,11 +72,6 @@ public:
 	unsigned int iFlags;
 };
 
-struct BGSSaveLoadFormInfo {
-	ENUM_FORM_ID GetFormType();
-
-	unsigned char cData;
-};
 
 class BGSLoadFormData {
 public:
@@ -235,11 +231,6 @@ public:
 	HashMapStandIn unk60;
 };
 
-class TESFileCollection {
-public:
-	BSTArray<void*, BSTArrayHeapAllocator> FileA;
-	BSTArray<void*, BSTArrayHeapAllocator> SmallFileA;
-};
 
 class TES {
 public:
@@ -277,15 +268,7 @@ public:
 	void Pause();
 };
 
-class ShadowSceneNode {
-public:
-	void ProcessQueuedRemovals();
-};
 
-class TaskQueueInterface {
-public:
-	void ForceFlushQueues();
-};
 
 namespace BSPrecomputedVisibility {
 	class MultiCellVisibilityData {

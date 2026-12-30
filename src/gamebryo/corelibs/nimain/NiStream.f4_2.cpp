@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "shared/NiBinaryStream.h"
+#include "types/NiSearchPath.h"
 
 // @f4 0x141bb8f90
 namespace ns_NiStream_ctor {
@@ -84,7 +85,6 @@ struct BSStreamHeader {
 extern uint32_t NiStream_ms_uiNifMaxVersion, NiStream_ms_uiNifMaxUserDefinedVersion;
 extern bool NiStream_bUseDefaultPath;
 
-class NiSearchPath;
 class NiStream {
 public:
     virtual ~NiStream();
@@ -141,7 +141,6 @@ NiStream::NiStream() : objects(1024), objectSizes(1), topObjects(1), fixedString
 
 // @f4 0x141bb91c0
 namespace ns_NiStream_dtor {
-class BSFixedString;
 
 void NiFree(void* ptr);
 void ClearResourceBucketChains(void* map);
@@ -260,7 +259,6 @@ public:
     BSTArrayBase base;
 };
 
-class NiSearchPath;
 class NiStream {
 public:
     virtual ~NiStream();

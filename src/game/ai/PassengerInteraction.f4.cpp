@@ -21,6 +21,10 @@
 #include "BSTEventSink.h"
 #include "BSFixedString.h"
 #include "shared/Visitor.h"
+#include "types/bhkCharacterController.h"
+#include "types/BGSKeyword.h"
+#include "types/NiNode.h"
+#include "types/TaskQueueInterface.h"
 
 // @f4 0x1409c5600
 namespace ns_PassengerInteraction_InitHavok {
@@ -43,7 +47,6 @@ public:
 
 
 
-class bhkCharacterController;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
 template <class T, class Manager>
@@ -63,12 +66,6 @@ public:
     unsigned int uiFilter;
 };
 
-// src: PC_PDB_2019 (bhkCharacterController::SetNoSim)
-class bhkCharacterController
-{
-public:
-    void SetNoSim(bool abNoSim) throw();
-};
 
 // src: PC_PDB_2019 (Actor: its BSHandleRefObject at 0x20; slot 140 gives its 3D)
 class Actor
@@ -250,7 +247,6 @@ public:
     BSPointerHandle<Actor> hActor;   // 0x10
 };
 
-class BGSKeyword;
 
 // src: PC_PDB_2019 (PassengerInteraction, 40 bytes: pSeatKeyword at 0x20)
 class PassengerInteraction : public RefrInteraction
@@ -418,7 +414,6 @@ extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 enum INTERACTION_EXIT { INTERACTION_EXIT_0, INTERACTION_EXIT_1, INTERACTION_EXIT_CANCEL };
 
-class BGSKeyword;
 class RefrInteraction : public SyncQueueObj {
 public:
     bool GetTargetAsActor(NiPointer<Actor>& arspActor) const;
@@ -602,7 +597,6 @@ public:
     virtual bool Process();
 };
 
-class BGSKeyword;
 class RefrInteraction : public SyncQueueObj {
 public:
     bool GetTargetAsActor(NiPointer<Actor>& arspActor) const;
@@ -665,7 +659,6 @@ bool PassengerInteraction::EndInteractionImpl(TESActionData& arActionData, bool 
 
 // @f4 0x1409c60c0
 namespace ns_PassengerInteraction_QueuedSync {
-class BGSKeyword;
 struct BSTSmartPointerIntrusiveRefCount;
 
 template <int IndexBits, int AgeBits>
@@ -845,9 +838,7 @@ public:
 };
 
 
-struct NiNode;
 struct CFilter { uint16_t lo; uint16_t group; };
-struct TaskQueueInterface;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern NiTransform NiTransform_IDENTITY;
 void PassengerInteraction_SyncWithMount_qhc(TaskQueueInterface*, NiAVObject*, int, unsigned int);
@@ -1050,7 +1041,6 @@ public:
     void AddInteraction(const BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount>& arspInteraction);
 };
 
-class BGSKeyword;
 class RefrInteraction {
 public:
     virtual ~RefrInteraction();
@@ -1398,19 +1388,8 @@ void PassengerInteraction::EndMountState()
 
 // @f4 0x1409c6870
 namespace ns_PassengerInteraction_lambda_1f95e83f_operator_call {
-class NiNode;
 
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
-    virtual void DeleteThis();
-    virtual void* GetRTTI() const;
-    virtual NiNode* IsNodeConst() const;
-    virtual NiNode* IsNode();
-};
 
-class NiNode : public NiAVObject {
-};
 
 class BSFixedString {
 public:

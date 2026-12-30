@@ -7,6 +7,7 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "TESObjectREFR.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x140242160
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -362,11 +363,6 @@ public:
     static void AddCompileIndex(uint32_t& auiFormID, TESFile* apFile);
 };
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
-{
-public:
-    void* Allocate(uint32_t auiSize) const;
-};
 
 struct PoweredCollector
 {

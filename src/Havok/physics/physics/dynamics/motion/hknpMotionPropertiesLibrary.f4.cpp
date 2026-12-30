@@ -3,10 +3,10 @@
 #include "hkPlanarPrelude.h"
 #include <new>
 #include "havok_base.h"
+#include "types/hknpMotionPropertiesIdBaseDiscriminant.h"
 
 // @f4 0x1416e73e0
 namespace ns_hknpMotionPropertiesLibrary_removeEntry {
-struct hknpMotionPropertiesIdBaseDiscriminant;
 struct hknpMotionPropertiesId : hkHandle<hkUint16, 65535, hknpMotionPropertiesIdBaseDiscriminant> {
     enum Preset { STATIC, DYNAMIC };
 };

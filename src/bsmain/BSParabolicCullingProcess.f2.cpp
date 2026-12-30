@@ -6,6 +6,9 @@
 #include "NiBound.h"
 #include <math.h>
 #include "NiPoint3.h"
+#include "types/NiAccumulator.h"
+#include "types/NiCamera.h"
+#include "types/BSCullingProcess.h"
 
 // @f4 0x1429777b0
 namespace ns_BSParabolicCullingProcess_TestBaseVisibility_NiBound {
@@ -22,7 +25,6 @@ struct NiPlane {
     float Distance(const NiPoint3& point) const { return normal.Dot(point) - constant; }
 };
 
-class NiAccumulator;
 class BSParabolicCullingProcess {
 public:
     bool TestBaseVisibility(const NiBound& bound);
@@ -65,8 +67,6 @@ public:
     float m_fConstant;
 };
 
-class NiAccumulator;
-class NiCamera;
 
 // A pointer to an object (layout only: the data member this function reads).
 template <class T>
@@ -75,10 +75,6 @@ public:
     T* m_pObject;
 };
 
-class BSCullingProcess {
-public:
-    uint8_t unk000[0x1A0];   // layout not known yet; the first field of the derived class is at 0x1A0
-};
 
 class BSParabolicCullingProcess : public BSCullingProcess {
 public:

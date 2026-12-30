@@ -20,6 +20,7 @@
 #include "MemoryManager.h"
 #include "BSTEventSource.h"
 #include "shared/BSTValueRequestEvent.h"
+#include "types/HUDExplosiveIndicatorData.h"
 
 // @f4 0x140a30900
 namespace ns_HUDExplosivesDataModel_lambda_3917b636_operator_call {
@@ -1832,12 +1833,6 @@ uint32_t BSTArray_Add_BSTEventSink_ExplosiveIndicatorResultEvent(PointerArray* a
 
 // @f4 0x140a334f0
 namespace ns_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_Add {
-// HUDExplosiveIndicatorData
-struct HUDExplosiveIndicatorData {
-    uint32_t value0;
-    uint32_t value1;
-    uint32_t value2;
-};
 
 // BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator>
 struct HUDExplosiveIndicatorDataArray : BSTArrayHeapAllocator, BSTArrayBase {

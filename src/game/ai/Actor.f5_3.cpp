@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "shared/DetectionFormulaData.h"
+#include "types/CombatController.h"
 
 // @f4 0x140dabb50
 namespace ns_Actor_CalculateDetectionFormula {
@@ -96,7 +97,6 @@ public:
     T* m_pObject;
 };
 
-class CombatController;
 class Actor : public TESObjectREFR {
 public:
     uint64_t data_pObjectReference;

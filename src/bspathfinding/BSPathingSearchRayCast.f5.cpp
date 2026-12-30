@@ -20,6 +20,8 @@
 #include "shared/FindTriangleForLocationFilter.h"
 #include "shared/BSPathingRequest.h"
 #include "shared/BSPrecisionTimer.h"
+#include "types/BSPathingNode.h"
+#include "types/MovementMessage.h"
 
 // @f4 0x142555720
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -356,13 +358,8 @@ namespace ns_BSPathingSearchRayCast_RayCastRecurse {
 
 // src: PC_PDB_2019 edec9b8. Pathing and jump message layouts.
 extern const float fJumpMoveDistanceC, fJumpStartDistanceC;
-class BSPathingNode;
 template<class T, int N> class BSTSmallArray;
 typedef BSTSmallArray<BSPathingNode,8> NodeArray;
-class MovementMessage : public BSIntrusiveRefCounted {
-public:
-    virtual ~MovementMessage();
-};
 class MovementMessageJump : public MovementMessage, public IPathFollowerAction {
 public:
     MovementMessageJump(float afJumpHeight);

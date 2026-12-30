@@ -7,6 +7,8 @@
 #include <d3d11.h>
 #include <DirectXMath.h>
 #include "NiPoint3A.h"
+#include "types/NiCloningProcess.h"
+#include "types/BSRenderPass.h"
 
 // @f4 0x142888ef0
 namespace ns_BSDistantTreeShaderProperty_CreateClone {
@@ -14,7 +16,6 @@ namespace ns_BSDistantTreeShaderProperty_CreateClone {
 // src: PC_PDB_2019 0x142888ef0
 
 
-class NiCloningProcess;
 
 template <class T>
 class NiPointer {
@@ -99,7 +100,6 @@ public:
     uint8_t pad_10[0x60];
 };
 
-class BSRenderPass;
 class BSDistantTreeShaderProperty : public BSShaderProperty {
 public:
     BSDistantTreeShaderProperty() throw() { // Q14:
@@ -264,10 +264,6 @@ bool BSDistantTreeShaderProperty_SetupGeometry(const BSDistantTreeShaderProperty
 
 // @f4 0x142889140
 namespace ns_BSDistantTreeShaderProperty_GetRenderPasses {
-struct BSRenderPass {
-    uint8_t unk00[0x4c];
-    uint8_t eAccumulationHint;
-};
 
 struct RenderPassList {
     BSRenderPass* head;

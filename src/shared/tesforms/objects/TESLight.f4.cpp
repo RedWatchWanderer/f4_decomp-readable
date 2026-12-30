@@ -24,6 +24,17 @@
 #include "NiPointer.h"
 #include "NiTransform.h"
 #include "shared/NiTObjectArray.h"
+#include "types/BSLight.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/NiNode.h"
+#include "types/NiRTTI.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
+#include "NiObject.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x14031fa70
 namespace ns_TESObjectLIGH_ctor {
@@ -267,28 +278,6 @@ public:
 
 
 
-template<class T> class NiPointer
-{
-public:
-    NiPointer(T* apObject) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 template<class K> struct BSTScatterTableDefaultHashPolicy;
 template<class K, class V, class S, class H, class A, int N> struct BSTScatterTableTraits;
@@ -392,11 +381,6 @@ public:
     uint8_t unk110[0xb0];
 };
 
-class TESObjectREFR
-{
-public:
-    float GetScale() const;
-};
 
 namespace Workshop
 {
@@ -411,7 +395,6 @@ public:
 };
 
 class NiLight;
-class BSLight;
 
 class TESObjectLIGH
 {
@@ -675,12 +658,6 @@ struct TESModel : BaseFormComponent
 };
 
 // BGSModelMaterialSwap  // src: PDB 1.10.155
-class BGSMaterialSwap;
-struct BGSModelMaterialSwap : TESModel
-{
-    BGSMaterialSwap* pSwapForm;                // 0x30
-    float fColorRemappingIndex;     // 0x38
-};
 
 // Stand-in for TESBoundAnimObject and the rest of the primary base chain; the
 // BGSModelMaterialSwap base sits at +0x68.  // src: PDB 1.10.155
@@ -759,60 +736,17 @@ done:
 
 // @f4 0x140322320
 namespace ns_FindLight {
-class NiNode;
-class NiRTTI
-{
-public:
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 extern const NiRTTI NiLight_ms_RTTI;
-class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
 
 
 
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-};
-
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* m_pkExtraData;
-};
-
-
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    uint64_t m_uFlags;
-    uint64_t uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
-};
 
 
 
-class NiNode : public NiAVObject
-{
-public:
-    NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;
-};
+
+
+
 
 class NiLight : public NiAVObject {};
 

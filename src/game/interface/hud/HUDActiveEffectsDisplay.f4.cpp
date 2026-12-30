@@ -11,6 +11,8 @@
 #include "shared/ScaleformHeap.h"
 #include "BSTEventSink.h"
 #include "shared/BSTValueEvent.h"
+#include "types/HUDModeInitParams.h"
+#include "types/BSGFxShaderFXTarget.h"
 
 // @f4 0x140a06c00
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -152,7 +154,6 @@ public:
   }
 };
 
-struct HUDModeInitParams;
 namespace nsHUDModes {
 const HUDModeInitParams &QActiveEffectsWidgetModesA();
 }
@@ -401,12 +402,6 @@ public:
     const char* data;
 };
 
-class BSGFxShaderFXTarget {
-public:
-    virtual ~BSGFxShaderFXTarget();
-
-    uint8_t pad08[0xA8];
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray {

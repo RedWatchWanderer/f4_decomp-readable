@@ -6,19 +6,22 @@
 #include "Setting.h"
 #include "shared/HandleManager.h"
 #include "TESForm.h"
+#include "Actor.h"
+#include "types/EffectItem.h"
+#include "types/TESObjectCELL.h"
+#include "types/bhkWorld.h"
+#include "types/ActiveEffect.h"
 
 // @f4 0x140c8a270
 namespace ns_TelekinesisEffect_Instantiate {
 extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 // src: PC_PDB_2019 0x140c8a270
-class Actor;class MagicItem;class EffectItem;class ActiveEffect{public:virtual ~ActiveEffect();void*f8;void*f10;void*f18;void*f20;void*f28;void*f30;void*f38;void*f40;void*f48;void*f50;void*f58;void*f60;void*f68;void*f70;void*f78;void*f80;void*f88;void*f90;ActiveEffect(Actor*,MagicItem*,EffectItem*);};class TelekinesisEffect:public ActiveEffect{public:float fMoveVelocity,fThrowVelocity;unsigned hTargetRef;int eState;bool bThrow,bFirstUpdate;TelekinesisEffect(Actor*c,MagicItem*s,EffectItem*e):ActiveEffect(c,s,e),fMoveVelocity(0),fThrowVelocity(0),hTargetRef(0),eState(0),bThrow(false),bFirstUpdate(false){}virtual ~TelekinesisEffect();static ActiveEffect*Instantiate(Actor*,MagicItem*,EffectItem*);};
+class MagicItem;class ActiveEffect{public:virtual ~ActiveEffect();void*f8;void*f10;void*f18;void*f20;void*f28;void*f30;void*f38;void*f40;void*f48;void*f50;void*f58;void*f60;void*f68;void*f70;void*f78;void*f80;void*f88;void*f90;ActiveEffect(Actor*,MagicItem*,EffectItem*);};class TelekinesisEffect:public ActiveEffect{public:float fMoveVelocity,fThrowVelocity;unsigned hTargetRef;int eState;bool bThrow,bFirstUpdate;TelekinesisEffect(Actor*c,MagicItem*s,EffectItem*e):ActiveEffect(c,s,e),fMoveVelocity(0),fThrowVelocity(0),hTargetRef(0),eState(0),bThrow(false),bFirstUpdate(false){}virtual ~TelekinesisEffect();static ActiveEffect*Instantiate(Actor*,MagicItem*,EffectItem*);};
 ActiveEffect* TelekinesisEffect::Instantiate(Actor*apCaster,MagicItem*apSpell,EffectItem*apEffect){Tag tag(0x5c);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void*memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(TelekinesisEffect),0,false);return memory?new(memory)TelekinesisEffect(apCaster,apSpell,apEffect):0;}
 }   // namespace ns_TelekinesisEffect_Instantiate
 
 // @f4 0x140c8a470
 namespace ns_TelekinesisEffect_Update {
-class TESObjectCELL;
-class bhkWorld;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 template <int Bits, int Age> class BSUntypedPointerHandle {
 public:
@@ -152,15 +155,6 @@ extern float fMagicTelekinesisDistanceMin_uValue_str, fMagicTelekinesiDistanceMu
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(BSPointerHandle<TESObjectREFR> &,
                           NiPointer<TESObjectREFR> &);
 extern bhkWorld *TESObjectCELL_GetbhkWorld(const TESObjectCELL *);
-class ActiveEffect {
-public:
-  virtual ~ActiveEffect();
-  char effectState[144];
-  void Dispel(bool);
-
-protected:
-  void DoStandardCustomSkillUsage(float);
-};
 class TelekinesisEffect : public ActiveEffect {
   float fMoveVelocity, fThrowVelocity;
   BSPointerHandle<TESObjectREFR> hTargetRef;

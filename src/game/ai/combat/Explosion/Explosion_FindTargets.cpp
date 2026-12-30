@@ -5,6 +5,7 @@
 #include <new>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "AIProcess.h"
 
 namespace DirectX {
 struct XMVECTORI32 {
@@ -481,7 +482,6 @@ public:
     static TESObjectREFR* FindReferenceFor3D(NiAVObject* apObj) throw();
 };
 
-class AIProcess;
 class Actor : public TESObjectREFR {
 public:
     uint8_t pad110[0x300 - 0x110];

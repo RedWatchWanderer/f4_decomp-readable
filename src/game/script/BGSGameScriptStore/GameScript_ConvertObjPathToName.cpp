@@ -2,6 +2,7 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include <ctype.h>
+#include "types/ScrapHeap.h"
 
 // src: PC_PDB_2019 (BSFixedString: the interned string handle; assignment from text bound in the map)
 class BSFixedString
@@ -12,13 +13,6 @@ public:
     void* pData;
 };
 
-// src: PC_PDB_2019 (ScrapHeap: the thread's scratch allocator; Allocate and Deallocate bound in the map)
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-    void Deallocate(void* apMemory);
-};
 
 extern const uint64_t uiSubFolderNamespaceLenC;   // the length of "scripts:" (a file static of the unit, no map name)
 

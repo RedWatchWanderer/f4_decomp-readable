@@ -11,6 +11,9 @@
 #include <new>
 #include "shared/BSPathingLockData.h"
 #include "shared/AStarSearchBase.h"
+#include "types/BSNavmeshTriangle.h"
+#include "types/BSNavmeshVertex.h"
+#include "types/BSPathingLOSMap.h"
 
 // @f4 0x14078aed0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -25,15 +28,6 @@ namespace ns_NavMeshSearchLOS_GetNodeConnections {
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-struct BSNavmeshTriangle {
-  unsigned short Vertices[3], Triangles[3];
-  float fHeight;
-  unsigned TriangleFlags;
-  unsigned char ucTraversalFlags;
-};
-struct BSNavmeshVertex {
-  NiPoint3 Location;
-};
 enum EDGE_EXTRA_INFO_TYPE : int;
 struct BSFastNavmeshEdgeHandle;
 class BSNavmesh : public BSIntrusiveRefCounted {
@@ -185,10 +179,6 @@ struct NodeIndex {
 class BSPathingAvoidNodeArray {
 public:
   float GetCostForPoint(const NiPoint3 &arPoint) const;
-};
-class BSPathingLOSMap {
-public:
-  bool IsNavMeshInMap(unsigned aiNavMeshID) const;
 };
 struct BSPathingRestrictions {
   BSPathingAvoidNodeArray *spAvoidNodeArray;

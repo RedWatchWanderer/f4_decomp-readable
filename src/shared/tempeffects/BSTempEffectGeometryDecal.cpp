@@ -16,6 +16,12 @@
 #include "NiPointer.h"
 #include "NiAVObject.h"
 #include "fields/BSTempEffectGeometryDecal.h"
+#include "types/BSGeometrySegmentData.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/ScrapHeap.h"
+#include "types/MemoryManager.h"
+#include "types/NiRTTI.h"
+#include "types/BSTempEffectGeometryDecal.h"
 
 // @f4 0x1407305a0
 namespace ns_BSTempEffectGeometryDecal_lambda_3917b636_operator_call {
@@ -803,11 +809,6 @@ void BSTempEffectGeometryDecal_lambda_319744d8_operator_call(RemapState* state, 
 namespace ns_BSTempEffectGeometryDecal_lambda_984cb5f7_operator_call {
 extern const __m128 DirectX_g_XMMask3;
 
-struct BSGeometrySegmentData
-{
-    uint32_t GetStartIndex(uint32_t, uint32_t) const;
-    uint32_t GetNumPrimitives(uint32_t, uint32_t) const;
-};
 
 struct GeometryDecalSegment
 {
@@ -1026,7 +1027,6 @@ namespace ns_BSLoadGameAVObject_BSTriShape_NiPointer {
 // BGSLoadGameBuffer, NiPointer with m_pObject, NiRefObject with m_uiRefCount and DeleteThis; class names also from
 // RTTI. The Ni types are private stand-ins until include/ has them.
 
-class BGSLoadGameBuffer;   // src: RTTI
 
 // src: RTTI; members and slots from PDB 1.10.155
 class NiRefObject
@@ -1193,13 +1193,7 @@ uint8_t * BSTEAutoScrapPtr_unsigned_short_ctor(uint8_t *self,uint32_t auiCount)
 
 // @f4 0x140733b40
 namespace ns_BSTEAutoScrapPtr_unsigned_int_ctor {
-class ScrapHeap;
 
-class MemoryManager
-{
-public:
-    ScrapHeap* GetThreadScrapHeap();
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1468,21 +1462,14 @@ BSTempEffectGeometryDecal* ConcreteTempEffectFactory<BSTempEffectGeometryDecal, 
 }   // namespace ns_ConcreteTempEffectFactory_BSTempEffectGeometryDecal_3_Create
 
 // @f4 0x140733f40
-namespace ns_BSTempEffectGeometryDecal_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSTempEffectGeometryDecal_ms_RTTI;
 
-class BSTempEffectGeometryDecal {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* BSTempEffectGeometryDecal::GetRTTI() const
 {
     return &BSTempEffectGeometryDecal_ms_RTTI;
 }
-}   // namespace ns_BSTempEffectGeometryDecal_GetRTTI
 
 // @f4 0x140733f50
 namespace ns_BSTempEffectGeometryDecal_GetType {

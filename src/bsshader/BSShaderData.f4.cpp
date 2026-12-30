@@ -3,6 +3,8 @@
 #include <stddef.h>
 #include <new>
 #include "shared/NiColor.h"
+#include "types/BSShaderMaterial.h"
+#include "types/BSShaderProperty.h"
 
 // @f4 0x1427bdcc0
 namespace ns_BSShaderData_AddAlphaProperty {
@@ -592,11 +594,6 @@ public:
     NiColorA(float fR, float fG, float fB, float fA) : r(fR), g(fG), b(fB), a(fA) {}
 };
 
-class BSShaderMaterial {
-public:
-    virtual ~BSShaderMaterial();
-    char materialState[0x30];
-};
 
 class BSEffectShaderMaterial : public BSShaderMaterial {
 public:
@@ -636,10 +633,6 @@ public:
     virtual const char* GetTexturePath(unsigned int auiIndex);
 };
 
-class BSShaderProperty {
-public:
-    void SetMaterial(BSShaderMaterial* apMaterial, bool abUnique);
-};
 class BSEffectShaderProperty : public BSShaderProperty {};
 
 class BSShaderData {

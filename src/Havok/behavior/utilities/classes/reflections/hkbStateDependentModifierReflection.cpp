@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <intrin.h>
 #include <windows.h>
+#include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141def4a0
 // Same code as 0x1414d8440 (matched). Original name unknown.
@@ -36,11 +37,6 @@ void cleanupLoadedObjecthkbStateDependentModifier(Object* apArg1)
 namespace ns_getVtablehkbStateDependentModifier {
 // src: PC_PDB_2019 0x141def4d0
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_i;
-};
 
 class hkbStateDependentModifier
 {

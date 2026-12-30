@@ -17,6 +17,7 @@
 #include "shared/ManagedObject.h"
 #include "Actor.h"
 #include "NiPointer.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140c57080
 namespace ns_CloakEffect_lambda_3917b636_operator_call {
@@ -399,7 +400,6 @@ public:
 	unsigned int uiSize;
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -571,7 +571,6 @@ namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_DestructItems {
 
 
 // src: PC_PDB_2019 (BSScrapArrayAllocator, reduced)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

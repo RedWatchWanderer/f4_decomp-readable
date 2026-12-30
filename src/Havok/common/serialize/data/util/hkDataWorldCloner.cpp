@@ -13,6 +13,8 @@
 #include "shared/hkDataObject.h"
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEventProperty.h"
+#include "types/hkDataWorld.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x14193cd40
 namespace ns_hkDataWorldCloner_ctor {
@@ -41,7 +43,6 @@ Object* hkDataWorldCloner_ctor(Object* apArg1, void* apArg2, void* apArg3)
 
 // @f4 0x14193cd70
 namespace ns_hkDataWorldCloner_clone {
-struct hkDataWorld;
 
 struct hkResult
 {
@@ -814,9 +815,6 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 
 
@@ -1693,13 +1691,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[40];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {

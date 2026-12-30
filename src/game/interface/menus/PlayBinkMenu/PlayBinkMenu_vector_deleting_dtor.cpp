@@ -7,23 +7,11 @@
 #include "shared/SWFToCodeFunctionHandler.h"
 #include "shared/BSInputEventUser.h"
 #include "shared/BSGFxShaderFXTarget.h"
+#include "types/IMenu.h"
+#include "types/UIMessage.h"
 
 
 
-class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser
-{
-public:
-    virtual ~IMenu();
-    Scaleform::GFx::Value menuObj;
-    Scaleform::GFx::Movie* uiMovie;
-    BSFixedString customRendererName;
-    BSFixedString menuName;
-    unsigned int menuFlags;
-    unsigned int advanceWithoutRenderCount;
-    unsigned int inputContext;
-    unsigned int depthPriority;
-    uint64_t lastAdvanceTime;
-};
 
 class BSGFxShaderFXTargetContainer;
 struct UIShaderFXInfo;
@@ -54,5 +42,4 @@ public:
     virtual ~PlayBinkMenu();
 };
 
-class UIMessage;
 template PlayBinkMenu::PlayBinkMenu(UIMessage&);

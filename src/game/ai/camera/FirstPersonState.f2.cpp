@@ -5,6 +5,7 @@
 #include "Setting.h"
 #include "BSFixedString.h"
 #include <float.h>
+#include "types/VATS.h"
 
 // @f4 0x141244140
 namespace ns_FirstPersonState_GetCameraPitchFromNode {
@@ -249,10 +250,6 @@ float FirstPersonState::GetInitialPitchOffsetMult() {
 
 // @f4 0x141244940
 namespace ns_FirstPersonState_CalculatePitchOffsetMult {
-class VATS {
-public:
-    float GetPlayerUpdateMult() const;
-};
 
 extern "C" VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 extern "C" float appTimer_fDelta;

@@ -26,6 +26,9 @@
 #include "shared/hkbEventProperty.h"
 #include "fields/hkcdPlanarCsgOperand.h"
 #include "fields/hkcdConvexCellsCollection.h"
+#include "types/hkcdPlanarGeometry.h"
+#include "types/hkcdPlanarSolid.h"
+#include "types/hkDataObjectImpl.h"
 
 // @f4 0x141efb600
 namespace ns_hkcdPlanarCsgOperand_GeomSource_ctor_int {
@@ -457,13 +460,7 @@ struct ContainerHeap
     hkMemoryAllocator& get(const void*) { return hkContainerHeapAllocator_s_alloc; }
 };
 
-class hkcdPlanarGeometry : public hkReferencedObject
-{
-};
 
-class hkcdPlanarSolid : public hkReferencedObject
-{
-};
 
 class hkcdConvexCellsTree3D : public hkReferencedObject
 {
@@ -892,13 +889,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_dtor_VPolygonCollectionBase {
 // src: PC_PDB_2019 0x140060630 (twin 0x141f01030)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -906,22 +896,6 @@ struct Elem {
     uint32_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_VPolygonCollectionBase
@@ -3237,10 +3211,6 @@ namespace ns_hkArrayBase_hkcdPlanarCsgOperand_GeomSource_pushBack {
 
 
 
-// src: Havok (hkcdPlanarGeometry)
-class hkcdPlanarGeometry : public hkReferencedObject
-{
-};
 
 // src: PC_PDB_2019 (hkcdPlanarCsgOperand::GeomSource)
 class hkcdPlanarCsgOperand
@@ -4350,51 +4320,8 @@ struct hkContainerHeapAllocator
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject() const;
 
-    void removeReference() const
-    {
-        if ((m_memSizeAndRefCount >> 16) & 0xffff)
-        {
-            long expected;
-            long desired;
-            do
-            {
-                expected = m_memSizeAndRefCount;
-                desired = (expected & ~0xffff) | ((expected - 1) & 0xffff);
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, desired, expected) != expected);
-            if ((desired & 0xffff) == 0)
-                deleteThisReferencedObject();
-        }
-    }
 
-    mutable long m_memSizeAndRefCount;
-};
-
-template <class T>
-class hkRefPtr
-{
-public:
-    ~hkRefPtr()
-    {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-
-    T* m_pntr;
-};
-
-// A reference to any referenced object (it also keeps its class, not used here).
-class hkRefVariant : public hkRefPtr<hkReferencedObject>
-{
-};
 
 namespace hkArrayUtil
 {
@@ -4442,9 +4369,6 @@ __forceinline void hkArray<T, Allocator>::clearAndDeallocate()
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
 }
 
-class hkcdPlanarSolid : public hkReferencedObject
-{
-};
 
 // src: PC_PDB_2019 0x141f03ef0
 template <>
@@ -4557,7 +4481,6 @@ namespace ns_hkArray_expandOne_hkRefPtr_hkcdConvexCellsCollection {
 // Common/Base/Container/hkContainerAllocators.h
 // src: PC_PDB_2019 0x1417f2aa0 (the real name: class hkDataObject & hkArray<class hkDataObject,struct hkContainerHeapAllocator>::expandOne(void)); 0x1414d7200 (hkArrayUtil::_reserveMore)
 
-class hkDataObjectImpl;
 
 // src: Havok 2014.1.0 SDK, Common/Serialize/Data/hkDataObject.h and hkDataObject.inl (the null constructor)
 class hkDataObject
@@ -4990,7 +4913,6 @@ struct hkArrayUtil
 };
 
 
-class hkcdPlanarGeometry : public hkReferencedObject {};
 
 
 struct hkcdPlanarCsgOperand
@@ -5261,15 +5183,11 @@ void hkcdPlanarCsgOperand::setDanglingGeometry(hkcdPlanarGeometry* geom)
 }   // namespace ns_hkcdPlanarCsgOperand_setDanglingGeometry
 
 // @f4 0x141f054d0
-namespace ns_hkcdPlanarCsgOperand_setGeometry {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
 
 
-class hkcdPlanarGeometry : public hkReferencedObject
-{
-};
 
 class hkcdPlanarCsgOperand : public hkReferencedObject
 {
@@ -5285,7 +5203,6 @@ void hkcdPlanarCsgOperand::setGeometry(hkcdPlanarGeometry* geom)
 {
     m_geometry = geom;
 }
-}   // namespace ns_hkcdPlanarCsgOperand_setGeometry
 
 // @f4 0x141f05580
 namespace ns_hkcdPlanarCsgOperand_setRegions {

@@ -18,6 +18,7 @@
 #include "shared/SortedRange.h"
 #include "NiPointer.h"
 #include "shared/Form.h"
+#include "types/SubtitleInfo.h"
 
 // @f4 0x1412b2ed0
 namespace ns_SubtitleManager_lambda_3917b636_operator_call {
@@ -659,14 +660,6 @@ void ElementArray::BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Remove(uint32_t i
 
 // @f4 0x1412b48f0
 namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_RemoveAt {
-// An element of the array; its fields are not identified yet.  src: PC_PDB_2019 (class name)
-struct SubtitleInfo
-{
-    uint64_t unk00;
-    uint64_t strSubtitleText_pData;
-    uint64_t pTopicInfo;
-    uint64_t unk18;
-};
 
 // Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -708,14 +701,6 @@ template BSTArrayIterator<SubtitleInfo> BSTArray<SubtitleInfo, BSTArrayHeapAlloc
 
 // @f4 0x1412b4960
 namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
-// An element of the array; its fields are not identified yet.  src: PC_PDB_2019 (struct name)
-struct SubtitleInfo
-{
-    uint64_t unk00;
-    uint64_t strSubtitleText_pData;
-    uint64_t pTopicInfo;
-    uint64_t unk18;
-};
 
 // Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
 template <class T>

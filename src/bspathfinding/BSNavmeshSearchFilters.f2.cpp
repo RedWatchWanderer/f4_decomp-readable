@@ -8,6 +8,8 @@
 #include <intrin.h>
 #include <math.h>
 #include "shared/NavmeshSearchLedgeFilter.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x142519dd0
 namespace ns_BSNavmeshSearchFilters_ctor {
@@ -23,11 +25,7 @@ static inline float GetSettingFloat(const Setting& arSetting) {
     return arSetting.uValue.f;
 }
 
-class BSNavmeshInfo;
 
-struct BSFastNavmeshEdgeHandle {
-    uint64_t handle;
-};
 
 template <typename T>
 class BSScrapArray {

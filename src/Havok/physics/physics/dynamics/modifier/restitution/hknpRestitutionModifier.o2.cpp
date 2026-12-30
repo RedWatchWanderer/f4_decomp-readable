@@ -17,7 +17,6 @@ namespace ns_hknpRestitutionModifier_postContactJacobianSetup {
 namespace hknpContactSolverType {
 enum Enum { SOLVER_DEFAULT = 0 };
 }
-class hknpMaterial;
 struct hknpSimulationThreadContext {
   const void *m_world, *m_qualities;
   unsigned m_numQualities;
@@ -25,10 +24,6 @@ struct hknpSimulationThreadContext {
   unsigned m_numMaterials;
   const void *m_motionProperties, *m_modifierManager, *m_shapeTagCodec;
   hknpContactSolverType::Enum m_contactSolverType;
-};
-struct hknpCdBodyBase {
-  const void *m_body, *m_quality;
-  const hknpMotion *m_motion;
 };
 struct hknpManifold {
   int m_numPoints;

@@ -6,6 +6,8 @@
 #include <cstdint>
 #include <intrin.h>
 #include "Setting.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
 
 // @f4 0x1425309f0
 namespace ns_MovementAvoidBoxManager_ctor {
@@ -292,7 +294,6 @@ MovementAvoidBoxOperation::MovementAvoidBoxOperation(MovementAvoidBoxOperation c
 }   // namespace ns_MovementAvoidBoxOperation_ctor_MovementAvoidBoxManager
 
 // @f4 0x142531780
-namespace ns_MovementAvoidBoxOperation_ctor_uint {
 class BSPathingLocation
 {
 public:
@@ -336,7 +337,6 @@ MovementAvoidBoxOperation::MovementAvoidBoxOperation(unsigned int aiSenderID, Mo
     , pResult(&arResult)
 {
 }
-}   // namespace ns_MovementAvoidBoxOperation_ctor_uint
 
 // @f4 0x1425317e0
 namespace ns_MovementAvoidBoxQuery_ctor_MovementAvoidBoxManager {
@@ -566,8 +566,6 @@ void MoveHeapArrayItemsOfSize50(uint8_t* array, uint32_t dest, uint32_t source, 
 namespace ns_BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_Remove {
 class MovementAvoidBoxResultSignal;
 
-struct BSNavmeshInfo;
-struct BSPathingCell;
 struct BSPathingLocation {
     float Location[3];
     const BSNavmeshInfo* pNavMesh;

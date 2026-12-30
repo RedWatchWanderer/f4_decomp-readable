@@ -10,6 +10,8 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "shared/hkpConstraintInfo.h"
+#include "types/hkpConstraintData.h"
+#include "types/hkpWrappedConstraintData.h"
 
 // @f4 0x141f93370
 namespace ns_hknpBridgeConstraintAtom_ctor {
@@ -452,7 +454,6 @@ void hknpMalleableConstraintData::buildJacobian(const hkpConstraintQueryIn& in, 
 }   // namespace ns_hknpMalleableConstraintData_buildJacobian
 
 // @f4 0x141f93680
-namespace ns_hknpMalleableConstraintData_deepClone {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter TLS index
@@ -462,31 +463,6 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter TLS in
 
 
 
-class __declspec(novtable) hkpConstraintData : public hkReferencedObject
-{
-public:
-    virtual void getType();
-    virtual void getConstraintInfo();
-    virtual void isValid();
-    virtual void setMaximumLinearImpulse();
-    virtual void setMaximumAngularImpulse();
-    virtual void setBreachImpulse();
-    virtual void getMaximumLinearImpulse();
-    virtual void getMaximumAngularImpulse();
-    virtual void getBreachImpulse();
-    virtual void setBodyToNotify();
-    virtual void getNotifiedBodyIndex();
-    virtual void setSolvingMethod();
-    virtual void setInertiaStabilizationFactor();
-    virtual void getInertiaStabilizationFactor();
-    virtual void getRuntimeInfo();
-    virtual void getSolverResults();
-    virtual void addInstance();
-    virtual void buildJacobian();
-    virtual void isBuildJacobianCallbackRequired();
-    virtual void buildJacobianCallback();
-    char pad10[8];                      // 0x10
-};
 
 
 namespace hkpConstraintDataUtils
@@ -494,15 +470,6 @@ namespace hkpConstraintDataUtils
 hkpConstraintData* deepClone(const hkpConstraintData* data);
 }
 
-class hkpWrappedConstraintData : public hkpConstraintData
-{
-public:
-    virtual hkpConstraintData* getWrappedConstraintData() const;    // 0xc0
-    virtual void accessWrappedConstraintData();
-    virtual hkpWrappedConstraintData* deepClone() const;            // 0xd0
-
-    hkRefPtr<hkpConstraintData> m_constraintData;   // 0x18
-};
 
 class hknpMalleableConstraintData : public hkpWrappedConstraintData
 {
@@ -533,7 +500,6 @@ hkpWrappedConstraintData* hknpMalleableConstraintData::deepClone() const
     hknpMalleableConstraintData_setStrength(clone, getStrength());
     return clone;
 }
-}   // namespace ns_hknpMalleableConstraintData_deepClone
 
 // @f4 0x141f93740
 namespace ns_hknpMalleableConstraintData_operator_new {

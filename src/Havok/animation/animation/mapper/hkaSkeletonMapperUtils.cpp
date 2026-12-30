@@ -9,6 +9,8 @@
 #include <intrin.h>
 #include "shared/HashSlot.h"
 #include "shared/ValueBuffer.h"
+#include "types/hkaSkeletonMapperUtils.h"
+#include "types/Match.h"
 
 // @f4 0x1419a47e0
 #pragma push_macro("g_vectorfConstants")
@@ -206,7 +208,6 @@ void hkaSkeletonMapperUtils::computeChainMapping(hkaSkeletonMapperData::MappingT
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hkaSkeletonMapperUtils_computeChainLengthAndPosition {
 // Bind the stock Havok math constants used in this unit.
 #define g_vectorfConstants g_vectorfConstants_2
 #define hkSse_floatThree hkMath_hkSse_floatThree
@@ -233,12 +234,6 @@ public:
     hkArray<Partition> m_partitions;
 };
 
-class hkaSkeletonMapperUtils
-{
-    static void computeChainLengthAndPosition(const hkaSkeleton* skeleton, const hkQsTransformf* localPose,
-                                              short startBone, short endBone, float& chainLength,
-                                              hkVector4f& chainPosition);
-};
 
 // src: PC_PDB_2019 0x1419a9280
 void hkaSkeletonMapperUtils::computeChainLengthAndPosition(const hkaSkeleton* skeleton,
@@ -269,7 +264,6 @@ void hkaSkeletonMapperUtils::computeChainLengthAndPosition(const hkaSkeleton* sk
     }
     chainLength = length.getReal();
 }
-}   // namespace ns_hkaSkeletonMapperUtils_computeChainLengthAndPosition
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
@@ -1124,7 +1118,6 @@ public:
         this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
     }
 };
-struct Match { int m_a; int m_b; };
 
 // src: PC_PDB_2019 0x1419aa420
 template <>
@@ -1176,13 +1169,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_hkaSkeletonMapperUtils_UserMapping_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419aa4e0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1518,10 +1504,6 @@ public:
 	static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
 
-struct Match
-{
-	char m_pad[8];
-};
 
 template <typename T>
 class hkArrayBase
@@ -2104,25 +2086,6 @@ namespace hkMemUtil
     void memMove(void* dst, const void* src, int nbytes);
 }
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-
-    template<typename T>
-    T* _bufAlloc(int& reqNumInOut)
-    {
-        const int SIZE_ELEM = sizeof(T);
-        int n = reqNumInOut * SIZE_ELEM;
-        void* p = bufAlloc(n);
-        reqNumInOut = n / SIZE_ELEM;
-        return static_cast<T*>(p);
-    }
-};
 
 namespace hkTrait
 {

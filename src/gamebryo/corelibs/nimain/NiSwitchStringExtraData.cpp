@@ -350,7 +350,6 @@ NiSwitchStringExtraData::NiSwitchStringExtraData(uint32_t count, char** strings,
 }   // namespace ns_NiSwitchStringExtraData_ctor_uint
 
 // @f4 0x141bd5950
-namespace ns_NiSwitchStringExtraData_SetValue {
 // src: PC_PDB_2019 0x141bd5950
 
 void* NiMalloc(size_t stSizeInBytes);
@@ -398,7 +397,6 @@ void NiSwitchStringExtraData::SetValue(unsigned int uiSize, const char** ppcData
         m_iIndex = -1;
     }
 }
-}   // namespace ns_NiSwitchStringExtraData_SetValue
 
 // @f4 0x141bd5a80
 namespace ns_NiSwitchStringExtraData_ctor {

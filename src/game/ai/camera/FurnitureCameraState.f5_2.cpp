@@ -13,6 +13,7 @@
 #include <stdlib.h>
 #include <new>
 #include "NiPointer.h"
+#include "types/NiCamera.h"
 
 // @f4 0x1412461e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -171,7 +172,6 @@ struct NiTransform {
 };
 
 class NiNode;
-class NiCamera;
 
 class NiUpdateData {
 public:

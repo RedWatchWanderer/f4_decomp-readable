@@ -16,6 +16,34 @@
 #include "shared/NiFrustum.h"
 #include "shared/NiTFlags.h"
 #include "shared/NiRect.h"
+#include "types/NiNode.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiStream.h"
+#include "types/NiControllerManager.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/BSMultiBound.h"
+#include "types/NiSwitchNode.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSGeometry.h"
+#include "types/NiTriStrips.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/NiGeometry.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiParticles.h"
+#include "types/NiParticleSystem.h"
+#include "types/BSLines.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/NiRTTI.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiCamera.h"
+#include "types/BSOcclusionShape.h"
 
 // @f4 0x141cc8a50
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -26,47 +54,14 @@ namespace ns_BSOcclusionBox_WithinFrustum {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 // src: PC_PDB_2019 0x141cc8a50 (Mathisto edec9b8); WithinFrustum geometry, PC 1.10.163.
-class NiNode;
-class NiObjectGroup;
-class NiStream;
-class NiControllerManager;
-class NiCollisionObject;
-class NiTimeController;
-class NiExtraDataContainer;
-class BSMultiBound;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
 // src: CommonLibF4 NiObject family; PC OBB and sphere tables independently place GetPointWithin at slot 0x2F.
-struct NiRTTI; struct NiCloningProcess;
 // src: NiAVObject, PC PDB; fields after m_kWorld also determine the camera-frustum offset.
 static_assert(sizeof(NiBound)==0x10 && sizeof(NiAVObject)==0x120,"PC base scene layout");
-class NiCamera : public NiAVObject {
-public:
-    float m_aafWorldToCam[4][4];
-    NiFrustum m_kViewFrustum;
-    float m_fMinNearPlaneDist, m_fMaxFarNearRatio;
-    NiRect<float> m_kPort;
-    float m_fLODAdjust;
-};
 class NiPlane {
 public:
     NiPoint3 m_kNormal;
@@ -102,13 +97,6 @@ public:
     BSMBCullResult kCullResult;
 };
 static_assert(sizeof(BSMultiBoundShape)==0x18, "PC bound shape");
-class BSOcclusionShape : public NiObject {
-public:
-    NiPoint3A kCenter;
-    NiMatrix3 kRotation;
-    int kCullResult;
-    bool bDirtyVertices;
-};
 class BSOcclusionBox : public BSOcclusionShape {
 public:
     NiPoint3A kHalfExtents;

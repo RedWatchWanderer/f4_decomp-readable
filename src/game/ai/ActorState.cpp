@@ -262,7 +262,6 @@ bool ActorState::DoSetMoveModeBits(uint16_t bits)
 }   // namespace ns_ActorState_DoSetMoveModeBits
 
 // @f4 0x140e23020
-namespace ns_ActorState_DoClearMoveModeBits {
 // Clears the given bits of the move mode.
 // Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
 
@@ -292,7 +291,6 @@ bool ActorState::DoClearMoveModeBits(uint16_t bits)
     moveMode &= ~bits;
     return true;
 }
-}   // namespace ns_ActorState_DoClearMoveModeBits
 
 // @f4 0x140e23040
 namespace ns_ActorState_DoGetMoveMode {

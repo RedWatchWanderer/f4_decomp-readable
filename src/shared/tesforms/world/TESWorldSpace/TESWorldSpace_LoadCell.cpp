@@ -1,10 +1,11 @@
 #include "TESForm.h"
 #include "MemoryManager.h"
 #include <new>
+#include "types/BGSLocation.h"
+#include "types/FORM.h"
 
 class TESWorldSpace;
 class TESObjectCELL;
-class BGSLocation;
 class IOManager;
 
 enum MEM_CONTEXT {
@@ -60,15 +61,6 @@ struct Block512 {
     Block64 B7;
 };
 
-struct FORM {
-    uint32_t form;
-    uint32_t length;
-    uint32_t flags;
-    uint32_t iForm;
-    uint32_t iVersionControlID1;
-    uint16_t sFormVersion;
-    uint16_t sVCVersion;
-};
 
 class TESFileArray {
 public:
@@ -96,10 +88,6 @@ public:
     static bool LoadForm(TESForm* apForm, TESFile* apFile);
 };
 
-class BGSLocation {
-public:
-    void LoadLocation();
-};
 
 class IOManager {
 public:

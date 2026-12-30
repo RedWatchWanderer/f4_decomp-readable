@@ -15,6 +15,9 @@
 #include "BSTSingletonImplicit.h"
 #include "shared/CombatStaticBlackboard.h"
 #include "shared/BGSSaveGameBuffer.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
 
 // @f4 0x1410d9b30
 namespace ns_CombatBehaviorTreeActionEquipmentSelector_Initialize {
@@ -706,7 +709,6 @@ public:
 };
 
 // One running behavior tree.  src: RTTI
-class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -810,14 +812,6 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorEquipContext>::Enter(Comb
 
 // @f4 0x1410df830
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorEquipContext_LoadGame {
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual uint8_t GetVersion();
-    void LoadDataEndian(void* apDst, uint32_t auiSize, uint32_t auiElemSize);
-    bool LoadFormID(uint32_t& aruiFormID);
-};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
 
 

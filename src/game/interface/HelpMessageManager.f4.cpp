@@ -7,6 +7,9 @@
 #include <memory>
 #include "BSTEventSink.h"
 #include "BSTSingletonSDM.h"
+#include "types/BSInputEventQueue.h"
+#include "types/BSInputDeviceManager.h"
+#include "types/BGSMessage.h"
 
 // @f4 0x141276800
 namespace ns_HelpMessageManager_AddHelpMessage {
@@ -24,8 +27,6 @@ public:
   bool TestFlag(unsigned bit) const { return ((flags >> bit) & 1) != 0; }
 };
 class BSInputEventReceiver {};
-class BSInputEventQueue;
-class BSInputDeviceManager;
 class BSKeyboardDevice {
 public:
   bool IsActive() {
@@ -258,7 +259,6 @@ public:
     const char* data;
 };
 
-class BGSMessage;
 
 // src: PC_PDB_2019 (class name)
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -477,7 +477,6 @@ public:
     const void* pData;              // 0x00
 };
 
-class BGSMessage;
 
 // src: PC_PDB_2019 0x14204bb50
 namespace InterfaceStrings
@@ -604,7 +603,6 @@ bool HelpMessageManager::Data::IsInContext() const
 
 // @f4 0x141277960
 namespace ns_BSTArray_ConstructItems_HelpMessageManager {
-class BGSMessage;
 class BSFixedString {
     const char* data;
 public:

@@ -15,6 +15,7 @@
 #include "TESForm.h"
 #include "BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount.h"
 #include "AIProcess.h"
+#include "types/BGSKeyword.h"
 
 // Thread-local engine state: a work marker at .tls + 0x9c0 and the physics
 // world lock flag at .tls + 0x1539.
@@ -35,7 +36,6 @@ class bhkCharacterController;
 class TESObjectLIGH;
 class NiCamera;
 class BSFadeNode;
-class BGSKeyword;
 class BSFlattenedBoneTree;
 class PlayerCamera;
 

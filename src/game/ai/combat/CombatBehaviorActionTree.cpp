@@ -30,6 +30,11 @@
 #include "NiPointer.h"
 #include "fields/CombatBehaviorThread.h"
 #include "fields/CombatBehaviorTreeNode.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatBehaviorContextFlee.h"
+#include "types/CombatBehaviorEquipContext.h"
+#include "types/CombatBehaviorSpawnParallel.h"
+#include "types/CombatBehaviorTreeCreateContextNodeBase.h"
 
 // @f4 0x1410d9590
 namespace ns_CombatBehaviorActionTree_lambda_3763db3e_ctor {
@@ -1774,7 +1779,6 @@ void Buffer::CombatBehaviorStack_Deallocate_CombatBehaviorSpawnParallel()
 
 // @f4 0x1410dced0
 namespace ns_CombatBehaviorTree_EvaluateFunction_CombatBehaviorEquipContext {
-class CombatBehaviorEquipContext {};
 struct MemoryManager;
 struct StringEntry;
 struct BehaviorNode;
@@ -1889,10 +1893,6 @@ void* CombatBehaviorStaticBlackboard_ctor_CombatBehaviorEquipContext(void* apThi
 
 // @f4 0x1410dd260
 namespace ns_CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorEquipContext {
-// src: RTTI (complete, so member-function pointers to it are 8 bytes)
-class CombatBehaviorEquipContext
-{
-};
 
 // src: RTTI
 template <class Context, class Function>
@@ -3756,17 +3756,7 @@ void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorEquipContext(int64_t 
 
 // @f4 0x1410dead0
 namespace ns_CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorSpawnParallel {
-class CombatBehaviorSpawnParallel;
-class CombatBehaviorStack;
 void CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorSpawnParallel(uint8_t *self,uint8_t *a1);
-class CombatBehaviorSpawnParallel {
-public:
-    void Enter();
-};
-class CombatBehaviorStack {
-public:
-    void CheckBuffer(unsigned int);
-};
 
 uint64_t CombatBehaviorController_GetCurrentCombatInventory();
 
@@ -4117,14 +4107,6 @@ public:
     ObjectPtr ContextPtr;               // 0x128
 };
 
-class CombatBehaviorTreeCreateContextNodeBase
-{
-public:
-    virtual void v0();
-    virtual void GetName();
-    virtual void Enter();
-    char pad08[0x28 - 0x8];
-};
 
 template <class Context>
 class CombatBehaviorTreeCreateContextNode : public CombatBehaviorTreeCreateContextNodeBase
@@ -4891,7 +4873,6 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 inline CombatBehaviorThread* CombatBehaviorThread::Current(){return CombatBehaviorController_pCurrentThread;}
 enum COMBAT_WEAPON_TYPE { kCOMBAT_WEAPON_TYPE };
 class CombatInventoryItem;
-class CombatBehaviorEquipContext {};
 template<class Context, class FunctionType> class CombatBehaviorMemberFunc {
 public:
     FunctionType Function;
@@ -4945,7 +4926,6 @@ public:
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 inline CombatBehaviorThread* CombatBehaviorThread::Current(){return CombatBehaviorController_pCurrentThread;}
 struct CombatInventoryItem { public: enum TYPE { kTYPE }; };
-class CombatBehaviorEquipContext {};
 template<class Context, class FunctionType> class CombatBehaviorMemberFunc {
 public:
     FunctionType Function;
@@ -4997,7 +4977,6 @@ public:
 };
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 inline CombatBehaviorThread* CombatBehaviorThread::Current(){return CombatBehaviorController_pCurrentThread;}
-class CombatBehaviorEquipContext {};
 template<class Context, class FunctionType> class CombatBehaviorMemberFunc {
 public:
     FunctionType Function;
@@ -5388,13 +5367,7 @@ namespace ns_CombatBehaviorTreeNodeEvaluateFunction_Update_CombatBehaviorEquipCo
 extern "C" __declspec(thread) void* CombatBehaviorController_pCurrentThread_global;
 
 class CombatBehaviorThread;
-class CombatBehaviorTreeNode;
 
-// The context the expression evaluates: an empty base is enough, the code only calls a stored member function on it.
-class CombatBehaviorContextFlee {
-public:
-    bool IsFleeing() const;
-};
 
 // One entry of the context table: the low dword pair is unused here, the offset at +8 locates the context.
 struct ContextEntry {
@@ -5453,10 +5426,6 @@ public:
     uint32_t eStatus;                             // 0x148
 };
 
-class CombatBehaviorTreeNode {
-public:
-    uint8_t unk00[0x20];
-};
 
 template <class TExpression>
 class CombatBehaviorTreeNodeEvaluateFunction : public CombatBehaviorTreeNode {

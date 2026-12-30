@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include <new>
 #include <limits.h>
+#include "types/GridCellArray.h"
 
 class NiNode;
 class TESObjectCELL;
@@ -19,7 +20,6 @@ class TESWorldSpace;
 class TESRegion;
 class NavMeshInfoMap;
 class GridDistantArray;
-class GridCellArray;
 class bhkNPCollisionObject;
 class bhkNPCollisionObjectBase;
 namespace bhkWorldNS {

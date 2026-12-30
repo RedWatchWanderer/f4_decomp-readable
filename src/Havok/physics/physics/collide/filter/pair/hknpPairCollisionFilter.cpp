@@ -16,6 +16,27 @@
 #include "shared/hknpBroadPhase.h"
 #include "shared/hknpSimulation.h"
 #include "shared/hknpQueryFilterData.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hkPrimaryCommandDispatcher.h"
+#include "types/hkSecondaryCommandDispatcher.h"
+#include "types/hknpActionManager.h"
+#include "types/hknpCollisionCacheManager.h"
+#include "types/hknpCollisionDispatcher.h"
+#include "types/hknpCollisionQueryDispatcherBase.h"
+#include "types/hknpConstraintAtomSolver.h"
+#include "types/hknpContactConstraintSolver.h"
+#include "types/hknpDeactivationManager.h"
+#include "types/hknpEventDispatcher.h"
+#include "types/hknpInternalCommandProcessor.h"
+#include "types/hknpMaterialLibrary.h"
+#include "types/hknpMotionPropertiesLibrary.h"
+#include "types/hknpNullShapeTagCodec.h"
+#include "types/hknpPostCollideTask.h"
+#include "types/hknpPostSolveTask.h"
+#include "types/hknpShapeTagCodec.h"
+#include "types/hknpSimulationContext.h"
+#include "types/hknpSpaceSplitter.h"
 
 // @f4 0x1418ebb10
 int hkMath_max2_int_int_hknpPairCollisionFilter(int apArg1, int apArg2)
@@ -279,7 +300,6 @@ namespace ns_hknpPairCollisionFilter_enableCollisionsBetween {
 class hknpWorld;
 
 // src: PC_PDB_2019, hknpBodyId base and invalid value
-struct hknpBodyIdBaseDiscriminant;
 struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>
 {
     int getIndex() const { return static_cast<int>(m_value); }
@@ -359,27 +379,7 @@ private:
     std::aligned_storage<64, 8>::type m_state;
 };
 
-class hkBlockStreamAllocator;
-class hkPrimaryCommandDispatcher;
-class hkSecondaryCommandDispatcher;
-class hknpActionManager;
 class hknpBodyQualityLibrary;
-class hknpCollisionCacheManager;
-class hknpCollisionDispatcher;
-class hknpCollisionQueryDispatcherBase;
-class hknpConstraintAtomSolver;
-class hknpContactConstraintSolver;
-class hknpDeactivationManager;
-class hknpEventDispatcher;
-class hknpInternalCommandProcessor;
-class hknpMaterialLibrary;
-class hknpMotionPropertiesLibrary;
-class hknpNullShapeTagCodec;
-class hknpPostCollideTask;
-class hknpPostSolveTask;
-class hknpShapeTagCodec;
-class hknpSimulationContext;
-class hknpSpaceSplitter;
 
 class hknpSolverVelocity;
 class hknpSolverSumVelocity;
@@ -778,20 +778,6 @@ extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
 
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 void* hkMapBase_operator_new_hknpPairCollisionFilter()
 {

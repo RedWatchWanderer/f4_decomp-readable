@@ -18,6 +18,18 @@
 #include "ActorState.h"
 #include "IPostAnimationChannelUpdateFunctor.h"
 #include "BSTSingletonSDM.h"
+#include "NiPoint3A.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/ExtraDataList.h"
+#include "OBJ_REFR.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSTransformDeltaEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
+#include "types/MovementMessageUpdateRequestImmediate.h"
+#include "types/BGSLocation.h"
+#include "types/ProjectileBeginUpdateEvent.h"
+#include "types/Projectile.h"
 
 // @f4 0x1409dd880
 namespace ns_VATSFaceEmotionManager_ProcessEvent_VATSCommand {
@@ -76,9 +88,6 @@ public:
 template<class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 class TESBoundObject;
-struct __declspec(align(16)) NiPoint3A : public NiPoint3
-{
-};
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
@@ -93,20 +102,11 @@ public:
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
-class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
 
-struct OBJ_REFR
-{
-    NiPoint3A Angle;                    // +00 guess
-    NiPoint3A Location;                 // +10 guess
-    TESBoundObject* pObjectReference;   // +20 guess
-};
 
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
@@ -132,16 +132,11 @@ public:
 
 
 
-class BSMovementDataChangedEvent;
-class BSTransformDeltaEvent;
-class BSSubGraphActivationUpdate;
 class bhkCharacterMoveFinishEvent;
 class bhkNonSupportContactEvent;
 class bhkCharacterStateChangeEvent;
-class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;
-class BGSLocation;
 
 class Actor : public TESObjectREFR,
               public MagicTarget,
@@ -176,12 +171,10 @@ public:
 };
 
 class WeaponFiredEvent;
-class ProjectileBeginUpdateEvent;
 class TESHitEvent;
 struct TESDeathEvent;
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
 class VATSCameraContext;
-class Projectile;
 
 class VATS : public BSTEventSink<WeaponFiredEvent>,
              public BSTEventSink<ProjectileBeginUpdateEvent>,

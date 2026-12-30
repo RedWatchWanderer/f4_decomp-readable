@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
+#include "types/hkLocalFrame.h"
 
 // @f4 0x1418a6340
 namespace ns_hkbLodUtils_initPoseFromPartialPoseLocal_hkbGeneratorOutput {
@@ -40,7 +41,6 @@ namespace ns_hkbLodUtils_initPoseFromPartialPoseLocal_hkbGeneratorOutput {
 // Every field below is at its PDB offset; the checks at the end generate no code.
 
 
-class hkLocalFrame;
 class hkaBone;
 class hkaSkeleton;
 class hkbGeneratorOutput;
@@ -359,7 +359,6 @@ void hkbLodUtils_fillWeights(int count, float* dest)
 }
 
 // @f4 0x1418a6f90
-namespace ns_hkbLodUtils_clearWeights {
 class hkbLodUtils
 {
 public:
@@ -374,7 +373,6 @@ void hkbLodUtils::clearWeights(int numWeightsBones, float* weightsInOut)
     for (int n = (int)(bytes >> 2) - 1; n >= 0; --n)
         *p++ = 0.0f;
 }
-}   // namespace ns_hkbLodUtils_clearWeights
 
 // @f4 0x1418a6fd0
 namespace ns_hkLocalArray_float_ctor {

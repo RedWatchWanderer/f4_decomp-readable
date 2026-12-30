@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "types/hkSemaphore.h"
 
 // @f4 0x1418e7290
 namespace ns_hkSemaphore_ctor {
@@ -58,26 +59,16 @@ void hkSemaphore_acquire_hkWin32Semaphore(void** handleHolder)
 }
 
 // @f4 0x1418e72f0
-namespace ns_hkSemaphore_release_hkWin32Semaphore {
 // src: PC_PDB_2019 0x1418e72f0
 // hkSemaphore::release
 
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* semaphore, long releaseCount, long* previousCount);
 
-class hkSemaphore
-{
-public:
-    void release(int count);
-
-private:
-    void* m_semaphore;      // 0x00
-};
 
 void hkSemaphore::release(int count)
 {
     ReleaseSemaphore(m_semaphore, count, 0);
 }
-}   // namespace ns_hkSemaphore_release_hkWin32Semaphore
 
 // @f4 0x1418e7310
 void hkSemaphore_acquire_hkWin32Semaphore();

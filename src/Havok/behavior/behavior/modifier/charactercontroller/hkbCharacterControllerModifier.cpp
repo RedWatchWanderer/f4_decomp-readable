@@ -268,7 +268,6 @@ void hkbCharacterControllerModifier::modify(const hkbContext& context, hkbGenera
 }   // namespace ns_hkbCharacterControllerModifier_modify
 
 // @f4 0x141ecdcf0
-namespace ns_hkbCharacterControllerModifier_ctor_hkFinishLoadedObjectFlag {
 // hkbCharacterControllerModifier's finish-loading constructor.
 // src: symbol map (??0hkbCharacterControllerModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z)
 
@@ -301,7 +300,6 @@ hkbCharacterControllerModifier::hkbCharacterControllerModifier(hkFinishLoadedObj
     if (flag.m_finishing)
         m_type = 0x42;
 }
-}   // namespace ns_hkbCharacterControllerModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141ecdd90
 namespace ns_hkbCharacterControllerModifier_operator_new {

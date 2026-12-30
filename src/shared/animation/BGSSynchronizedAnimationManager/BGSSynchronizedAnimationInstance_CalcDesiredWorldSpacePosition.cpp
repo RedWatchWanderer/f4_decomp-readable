@@ -26,6 +26,7 @@
 #include <xmmintrin.h>
 #include "shared/HandleManager.h"
 #include "BSTEventSource.h"
+#include "Actor.h"
 
 // A row of a matrix.
 // src: PDB 1.10.155 (NiPoint4, its members, constructor, Set and operator=)
@@ -200,12 +201,6 @@ public:
     bhkNPCollisionObject* GetSupportBody() const;
 };
 
-// src: PDB 1.10.155 (Actor::GetCharController)
-class Actor : public TESObjectREFR
-{
-public:
-    bhkCharacterController* GetCharController() const;
-};
 
 // src: PDB 1.10.155 (BSPointerHandleManager::Entry and its members)
 template <class Handle> class BSPointerHandleManager;

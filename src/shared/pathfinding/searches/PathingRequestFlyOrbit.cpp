@@ -14,7 +14,6 @@
 #include "shared/BSPathingRequest.h"
 
 // @f4 0x140795a60
-namespace ns_PathingRequestFlyOrbit_ctor {
 // src: PC_PDB_2019 0x140795a60
 
 class PathingRequestFly {
@@ -41,7 +40,6 @@ PathingRequestFlyOrbit::PathingRequestFlyOrbit()
     : PathingRequestFly()
     , fRadius(0.0f)
     , eDirection(kDirection_Default) {}
-}   // namespace ns_PathingRequestFlyOrbit_ctor
 
 // @f4 0x140795a90
 namespace ns_PathingRequestFlyOrbit_ctor_float {
@@ -457,7 +455,6 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 }   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequestFlyOrbit
 
 // @f4 0x140795f60
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PathingRequestFlyOrbit {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -487,7 +484,6 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestFlyOrbit_ScalarDe
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PathingRequestFlyOrbit
 
 // @f4 0x140795fb0
 namespace ns_PathingRequestFlyOrbit_scalar_deleting_dtor {

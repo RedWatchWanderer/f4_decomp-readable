@@ -86,7 +86,6 @@ const void* const* getVtablehclLocalRangeConstraintSet()
 }   // namespace ns_getVtablehclLocalRangeConstraintSet
 
 // @f4 0x141dfc0a0
-namespace ns_hclLocalRangeConstraintSet_ctor_hkFinishLoadedObjectFlag {
 // The default constructor of hclLocalRangeConstraintSet: the hclConstraintSet part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (5).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -122,7 +121,6 @@ hclLocalRangeConstraintSet::hclLocalRangeConstraintSet()
 {
     type = 5;
 }
-}   // namespace ns_hclLocalRangeConstraintSet_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141dfc0e0
 namespace ns_hkArray_dtor_hclLocalRangeConstraintSet {

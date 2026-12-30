@@ -5,10 +5,11 @@
 #include "BSTEventSink.h"
 #include "Scaleform_GFx_Value.h"
 #include "TESObjectREFR.h"
+#include "types/MapMarkerData.h"
+#include "shared/PipboyValue.h"
 
 // src: PC_PDB_2019 PipboyMapMenu::GetCenterMarker 0x140b87be0 (PipboyMapMenu.obj)
 
-struct MapMarkerData;
 struct PipboyValueChangedEvent;
 class PipboyDataManager;
 class PipboyMapData;
@@ -178,18 +179,6 @@ public:
     Entry* pEntries;         // 0x28
 };
 
-// src: PC_PDB_2019 class PipboyValue (size 0x18)
-class PipboyValue
-{
-public:
-    virtual ~PipboyValue();
-    unsigned int GetId() const;
-
-    unsigned int uiId;            // 0x08
-    bool bIsDirtyToGame;          // 0x0c
-    bool bIsDirtyToCompanion;     // 0x0d
-    PipboyValue* pParentValue;    // 0x10
-};
 
 // src: PC_PDB_2019 class PipboyPrimitiveValue<T> (size 0x20)
 template <class T>

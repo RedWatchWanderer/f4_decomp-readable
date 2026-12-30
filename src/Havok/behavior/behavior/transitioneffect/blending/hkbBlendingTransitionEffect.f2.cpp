@@ -150,7 +150,6 @@ void hkbBlendingTransitionEffect::update(const hkbContext &context,
 }   // namespace ns_hkbBlendingTransitionEffect_update_hkbGenerator
 
 // @f4 0x141ecd6b0
-namespace ns_hkbBlendingTransitionEffect_updateTimeRemaining {
 class hkbGeneratorSyncInfo {
 public:
     unsigned char m_syncPoints[128];
@@ -212,7 +211,6 @@ void hkbBlendingTransitionEffect::updateTimeRemaining(float transitionDuration, 
         break;
     }
 }
-}   // namespace ns_hkbBlendingTransitionEffect_updateTimeRemaining
 
 // @f4 0x141ecd770
 namespace ns_hkbBlendingTransitionEffect_isSyncable {

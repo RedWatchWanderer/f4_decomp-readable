@@ -7,6 +7,8 @@
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include <intrin.h>
 #include "shared/TESLeveledList.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSEquipSlot.h"
 
 // @f4 0x1409d5820
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -46,7 +48,6 @@ public:
   } conditional;
   float healthMult;
 };
-class BGSKeyword;
 struct KeywordChance {
   BGSKeyword *keyword;
   unsigned chance;
@@ -91,7 +92,6 @@ public:
   TBO_InstanceData *instanceData;
 };
 class ActorEquipManager;
-class BGSEquipSlot;
 extern ActorEquipManager *BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern unsigned short TESObjectREFR_GetCalcLevel_bool(TESObjectREFR const *self,
                                     bool abAllowShift) throw();

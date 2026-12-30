@@ -8,6 +8,7 @@
 #include <new>
 #include "shared/ManagedObject.h"
 #include "shared/PolymorphicObject.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x1400f41d0
 namespace ns_TES_lambda_3763db3e_ctor {
@@ -499,10 +500,6 @@ struct SceneObject;
 struct WorldReference;
 struct LinkedReference;
 
-struct ExtraDataList
-{
-    LinkedReference* GetPrimitive();
-};
 
 struct SceneVTable
 {

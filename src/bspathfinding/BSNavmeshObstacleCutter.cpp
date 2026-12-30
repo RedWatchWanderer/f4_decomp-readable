@@ -19,6 +19,15 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/ScatterTable.h"
 #include "NiPointer.h"
+#include "types/BSNavmeshObstacleData.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSNavmeshTriHandle.h"
+#include "types/BSNavmeshEdgeHandle.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "types/BSNavmeshObstacleUndoData.h"
+#include "types/BSNavmeshVertex.h"
+#include "types/BSNavmesh.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x14255b100
 namespace ns_BSNavmeshObstacleCutter_ctor {
@@ -158,21 +167,8 @@ public:
     Object<8> CoverArray;
 };
 
-// src: RTTI
-class BSNavmeshObstacleUndoData {
-public:
-    unsigned char _00[0x10];
-    int eState;
-    unsigned char _14[0x20 - 0x14];
-    int iFirstAddedVertexIndex;
-    int iAddedVertexCount;
-    int iFirstAddedTriangleIndex;
-    int iAddedTriangleCount;
-    int iFirstAddedCoverEdgeIndex;
-};
 
 // src: PC_PDB_2019 BSNavmeshObstacleCutter
-class BSNavmeshObstacleData;
 class BSNavmeshObstacleCutter {
 public:
     bool ResetNavmesh(BSNavmesh& arNavmesh, BSNavmeshObstacleUndoData& arUndoData, bool abUpdateState);
@@ -499,9 +495,6 @@ void BSNavmeshObstacleCutter::SplitEdge(BSNavmesh &arNavmesh, TriangleIndex ausP
 
 // @f4 0x14255dae0
 namespace ns_BSNavmeshObstacleCutter_BreakTriangleAlongEdge {
-struct BSNavmeshVertex { NiPoint3 Location; };
-class BSNavmeshObstacleData;
-class BSNavmeshObstacleUndoData;
 template<class T> class NiPointer;
 template<> class NiPointer<BSNavmeshObstacleData>
 {
@@ -859,7 +852,6 @@ namespace ns_BSNavmeshObstacleCutter_DisableTriangle {
 // src: PC_PDB_2019 0x14255e4b0
 
 class BSNavmesh;
-class BSNavmeshVertex;
 class BSNavmeshObstacleUndoData;
 
 class BSNavmeshTriangle
@@ -912,7 +904,6 @@ public:
     BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> Triangles;    // 0x28
 };
 
-class BSNavmeshObstacleData;
 class BSNavmeshObstacleUndoData
 {
 public:
@@ -960,11 +951,6 @@ namespace ns_BSNavmeshObstacleCutter_AddCoverToEdge {
 // BSNavmeshObstacleCutter::AddCoverToEdge: before giving an edge of an original triangle new cover, remember the
 // cover index it had (first write wins) so that undoing the cut can restore it.
 
-class BSNavmesh {
-public:
-    unsigned short GetCoverIndexForEdge(unsigned short aTriIndex, int aEdgeIndex) const;
-    void AddCoverToEdge(unsigned short aTriIndex, int aEdgeIndex, unsigned short aCoverIndex);
-};
 
 // src: PC_PDB_2019 (BSNavmeshTriangleHandle / BSNavmeshEdgeHandle)
 struct BSNavmeshTriangleHandle {
@@ -1024,7 +1010,6 @@ struct BSNavmeshObstacleUndoData {
     BSNavmeshEdgeCoverMap OriginalCoverMap;
 };
 
-class BSNavmeshObstacleData;
 class BSNavmeshObstacleCutter {
     void AddCoverToEdge(BSNavmesh& arNavmesh, unsigned short aTriIndex, int aEdgeIndex, unsigned short aCoverIndex);
 
@@ -1046,8 +1031,6 @@ void BSNavmeshObstacleCutter::AddCoverToEdge(BSNavmesh& arNavmesh, unsigned shor
 // @f4 0x14255e680
 namespace ns_BSNavmeshObstacleCutter_SetEdge {
 class BSNavmesh;
-class BSNavmeshInfo;
-class BSNavmeshObstacleData;
 struct BSNavmeshVertex;
 
 // src: PDB 1.10.155 (struct BSNavmeshTriangle, size 0x18)
@@ -1688,7 +1671,6 @@ template bool ObstacleKernel::ConditionalRemoveAt<ObstacleKernel::AlwaysMatchFun
 
 // @f4 0x1425601d0
 namespace ns_FindFirstGreaterEqualSorted_BSNavmeshObstacleCutter {
-class ScrapHeap; // src: reasoned name, allocator backing heap
 
 // src: PC_PDB_2019 0x1425601d0
 template <class T, class Allocator>
@@ -1858,7 +1840,6 @@ unsigned int FindFirstGreaterEqualSorted<ObstacleCoverEdgeSegment, ArrayQuickSor
 
 // @f4 0x142560300
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_20d549fb {
-class BSNavmeshObstacleData;
 
 
 namespace BSCRC32 {
@@ -2083,7 +2064,6 @@ public:
 
 // One edge of a navmesh triangle.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (the triangle
 // at +8, the edge at +0x10)
-class BSNavmeshInfo;
 struct BSNavmeshEdgeHandle {
     BSNavmeshInfo* navmesh;
     uint16_t triangle;
@@ -2198,18 +2178,9 @@ struct ArrayElementDeleter {
 }
 
 
-// A navmesh.  src: modding community (Buffout 4 PDB, name)
-class BSNavmesh {
-public:
-    // BSNavmesh::AddCoverToEdge  // src: modding community (Buffout 4 PDB)
-    void AddCoverToEdge(uint16_t triangle, int32_t edge, uint16_t cover);
-    // BSNavmesh::RemoveCoverFromEdge  // src: modding community (Buffout 4 PDB)
-    void RemoveCoverFromEdge(uint16_t triangle, int32_t edge);
-};
 
 // One edge of a navmesh triangle.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (the triangle
 // at +8, the edge at +0x10)
-class BSNavmeshInfo;
 struct BSNavmeshEdgeHandle {
     BSNavmeshInfo* navmesh;
     uint16_t triangle;
@@ -2703,7 +2674,6 @@ struct ObstacleCoverEdgeSegment {
     bool operator>(const ObstacleCoverEdgeSegment& other) const { return start > other.start; }
 };
 
-class ScrapHeap;
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
     T& operator[](unsigned i) { return static_cast<T*>(this->data)[i]; }
@@ -2848,7 +2818,6 @@ public:
     uint32_t refCount;
 };
 
-class BSNavmeshObstacleData;
 
 // A counted pointer to an obstacle.  src: PC_PDB_2019
 template <class T>
@@ -3299,7 +3268,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BSNavmeshEdgeHandle(void*, void* bl
 
 // @f4 0x142561700
 namespace ns_BSTScatterTableKernel_GetAt_BSNavmeshEdgeHandle_ushort_BSTScatterTableHeapAllocator {
-class BSNavmeshInfo;
 
 // src: PDB (BSNavmeshTriHandle)
 struct BSNavmeshTriHandle
@@ -3892,18 +3860,8 @@ bool BSTScatterTableBase_SetAtIfNotPresentImpl_BSNavmeshEdgeHandle_ushort_BSTSca
 namespace ns_BSTScatterTableBase_SetAtImpl_BSNavmeshEdgeHandle_ushort_BSTScatterTableHeapAllocator {
 // Forward declarations of types used by this function // src: PDB 1.10.155
 
-struct BSNavmeshInfo {
-    unsigned int NavMeshID;
-};
 
-struct BSNavmeshTriHandle {
-    BSNavmeshInfo* pNavMeshInfo;
-    unsigned short usTriangle;
-};
 
-struct BSNavmeshEdgeHandle : BSNavmeshTriHandle {
-    int iEdgeIndex;
-};
 
 // The scatter table base for this specialization // src: PDB 1.10.155
 struct LocalBSTScatterTableBase {
@@ -3916,10 +3874,6 @@ struct LocalBSTScatterTableBase {
     void* pTable;
 };
 
-// BSTScatterTableKernel<...>::NoOpPreviousValueFunctor  // src: PDB 1.10.155
-struct NoOpPreviousValueFunctor
-{
-};
 
 // Callees // src: PDB 1.10.155
 extern "C" {

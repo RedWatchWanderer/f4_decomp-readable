@@ -61,7 +61,6 @@ void* getVtablehclPlaneShape()
 }   // namespace ns_getVtablehclPlaneShape
 
 // @f4 0x141dff440
-namespace ns_hclPlaneShape_ctor_hkFinishLoadedObjectFlag {
 // src: RTTI — the executable's vtable symbol ??_7hclPlaneShape@@6B@
 class hclPlaneShape {
 public:
@@ -77,7 +76,6 @@ void* hclPlaneShape_ctor_hkFinishLoadedObjectFlag(void* p) {
     s->hclPlaneShape::hclPlaneShape();
     return s;
 }
-}   // namespace ns_hclPlaneShape_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141dff460
 extern void* hkBaseObject_vftable[];

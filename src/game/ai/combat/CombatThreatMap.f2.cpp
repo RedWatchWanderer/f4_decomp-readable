@@ -10,6 +10,7 @@
 #include "AITimer.h"
 #include "BSPointerHandle.h"
 #include "BSTArray.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1410a6580
 namespace ns_CombatThreat_GetThreatHeading {
@@ -363,7 +364,6 @@ bool CombatThreatMelee_CheckValid(Self* self, Obj* apThreat)
 
 // @f4 0x1410aae30
 namespace ns_FindFirstGreaterEqualSorted_NiPointer_CombatThreat_SortThreatFunctor_BSScrapArrayAllocator_bool {
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     // Field names inferred from the allocator layout.

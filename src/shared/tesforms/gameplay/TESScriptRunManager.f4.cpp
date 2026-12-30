@@ -3,6 +3,7 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "types/TESObject.h"
 
 // @f4 0x1405567e0
 namespace ns_ScriptRunner_Endian {
@@ -11,7 +12,6 @@ public:
     ~ScriptLocals();
     void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
 };
-class TESObject;
 class TESGlobal;
 struct SCRIPT_REFERENCED_OBJECT {
     char referenceName[16];

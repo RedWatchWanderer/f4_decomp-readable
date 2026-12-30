@@ -9,6 +9,7 @@
 #include "shared/hkFixedArray.h"
 #include "hkbContext.h"
 #include "hkbGeneratorOutput.h"
+#include "types/hkbSceneModifier.h"
 
 // @f4 0x1419b76a0
 namespace ns_hkbSceneCharacters_ctor {
@@ -55,7 +56,6 @@ namespace ns_hkbGenerateUtils_generateWithSceneModifiers {
 // hkbGenerateUtils::generateWithSceneModifiers (Havok/Behavior/Behavior/Utils/hkbGenerateUtils.cpp): generates every
 // scene character's behavior graph, then applies the scene modifiers, inside a Havok timer list.
 
-class hkbSceneModifier;
 class hkbCharacter;
 
 // src: Havok (hkMonitorStream, reduced: the timer list commands)

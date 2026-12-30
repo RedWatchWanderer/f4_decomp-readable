@@ -8,6 +8,7 @@
 #include "BSScript_ICachedErrorMessage.h"
 #include <new>
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 inline BSFixedString::operator const char*() const { return QString(); }
 inline bool operator==(const BSFixedString& lhs, const BSFixedString& rhs) { return lhs.pData == rhs.pData; }
 inline const BSFixedString& BSShaderDataEmptyPath() {
@@ -96,9 +97,6 @@ public:
 };
 template <>
 BSScrapArray<BSFixedString>::~BSScrapArray();
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
-    void* Allocate(unsigned int size) const;
-};
 template <class T>
 class BSTScrapSet;
 template <class Key, class Value, class Entry, class Allocator, int NodeSize, unsigned int Policy>

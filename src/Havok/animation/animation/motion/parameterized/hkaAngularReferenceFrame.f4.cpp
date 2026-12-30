@@ -44,7 +44,6 @@ hkaAngularReferenceFrame::hkaAngularReferenceFrame(const MotionExtractionOptions
 }   // namespace ns_hkaAngularReferenceFrame_ctor_MotionExtractionOptions
 
 // @f4 0x141f9dfd0
-namespace ns_hkaParameterizedReferenceFrame_ctor_hkaAngularReferenceFrame {
 class hkaAnimatedReferenceFrame : public hkReferencedObject
 {
 public:
@@ -96,7 +95,6 @@ hkaParameterizedReferenceFrame::hkaParameterizedReferenceFrame(const hkaDefaultA
     hkaDefaultAnimatedReferenceFrame::operator=(*other);
     m_frameType = REFERENCE_FRAME_PARAMETRIC;
 }
-}   // namespace ns_hkaParameterizedReferenceFrame_ctor_hkaAngularReferenceFrame
 
 // @f4 0x141f9e0a0
 namespace ns_hkaParameterizedReferenceFrame_dtor {

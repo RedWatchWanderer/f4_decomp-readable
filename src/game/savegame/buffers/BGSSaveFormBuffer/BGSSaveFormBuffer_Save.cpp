@@ -2,14 +2,11 @@
 #include "TESForm.h"
 #include "shared/BGSSaveLoadBuffer.h"
 #include "shared/BGSChangeFlags.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSSaveLoadFile.h"
+#include "types/BGSNumericIDIndex.h"
 
 
-// src: PC_PDB_2019 0x141b13f70, 0x141b14580
-class ScrapHeap {
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-    void Deallocate(void* apMemory);
-};
 
 // src: PC_PDB_2019
 enum SIZE_TYPE {
@@ -18,11 +15,6 @@ enum SIZE_TYPE {
     SIZE_TYPE_32 = 2
 };
 
-// src: PC_PDB_2019 0x140cda410
-class BGSSaveLoadFile {
-public:
-    uint64_t Write(const void* apBuffer, uint64_t aiBytes);
-};
 
 // src: PC_PDB_2019
 class BGSSaveLoadManager {
@@ -89,12 +81,6 @@ protected:
 };
 
 #pragma pack(push, 1)
-// src: PC_PDB_2019
-struct BGSNumericIDIndex {
-    unsigned char cData1;
-    unsigned char cData2;
-    unsigned char cData3;
-};
 
 
 // src: PC_PDB_2019 0x140d098a0

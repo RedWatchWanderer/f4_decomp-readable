@@ -3,6 +3,9 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include "types/hkpAngFrictionConstraintAtom.h"
+#include "types/hkpConstraintMotor.h"
 
 // @f4 0x14192fa20
 #pragma push_macro("HK_FORCE_INLINE")
@@ -10,14 +13,6 @@ namespace ns_hkpRagdollConstraintData_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
-// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    // A new object holds one reference and has no size of its own until the heap gives one.  src: reasoned
-    HK_FORCE_INLINE hkReferencedObject() : m_memSizeAndRefCount(0xffff0001) {}
-    long m_memSizeAndRefCount;
-};
 
 // Entries of Havok's vector constant table: the unit vectors along x, y and z.  src: reasoned (values read from the
 // game's data; the symbol map has no names for them)
@@ -45,13 +40,6 @@ struct hkpRagdollMotorConstraintAtom : public hkpConstraintAtom {
     short m_previousTargetAnglesOffset;      // +06
     hkMatrix3f m_target_bRca;                // +10
     hkpConstraintMotor* m_motors[3];         // +40
-};
-struct hkpAngFrictionConstraintAtom : public hkpConstraintAtom {
-    unsigned char m_isEnabled;               // +02
-    unsigned char m_firstFrictionAxis;       // +03
-    unsigned char m_numFrictionAxes;         // +04
-    float m_maxFrictionTorque;               // +08
-    unsigned char m_padding[4];
 };
 struct hkpTwistLimitConstraintAtom : public hkpConstraintAtom {
     unsigned char m_isEnabled;               // +02
@@ -181,7 +169,6 @@ public:
         struct { uint16_t m_referenceCount; uint16_t m_memSizeAndFlags; };
     };
 };
-class hkpConstraintMotor : public hkReferencedObject {};
 class __declspec(novtable) hkpConstraintData : public hkReferencedObject {
 public:
     virtual ~hkpConstraintData() {}

@@ -5,7 +5,6 @@
 #include <new>
 
 // @f4 0x141d02700
-namespace ns_BSDistantObjectInstanceDataBlock_dtor {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
@@ -42,7 +41,6 @@ BSDistantObjectInstanceDataBlock::~BSDistantObjectInstanceDataBlock() {
     void* oldTransforms = transforms;
     GetMemoryManager().Deallocate(oldTransforms, false);
 }
-}   // namespace ns_BSDistantObjectInstanceDataBlock_dtor
 
 // @f4 0x141d02c40
 namespace ns_BSDistantObjectInstanceDataBlock_CreateObject {

@@ -26,6 +26,12 @@
 #include "Actor.h"
 #include "BSFixedString.h"
 #include "shared/BGSObjectInstance.h"
+#include "types/BGSEquipSlot.h"
+#include "types/MagicEquipParams.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSKeyword.h"
+#include "types/ExtraDataList.h"
+#include "types/EquippedItem.h"
 
 // @f4 0x140e1b9b0
 namespace ns_ActorEquipManager_lambda_3917b636_operator_call {
@@ -121,7 +127,7 @@ void ObjectEquipParams_SaveGame(Object* location, Writer* writer)
 
 // @f4 0x140e1bb80
 namespace ns_ObjectEquipParams_LoadGame {
-class BGSEquipSlot:public TESForm{};TESForm* TESForm_GetFormByNumericID(unsigned);struct Buffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID(unsigned*);};struct Object{unsigned f0,f4;BGSEquipSlot* p8;BGSEquipSlot* p10;unsigned char f18,f19,f1a,f1b,f1c,f1d;void ObjectEquipParams_LoadGame(Buffer*);};
+TESForm* TESForm_GetFormByNumericID(unsigned);struct Buffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID(unsigned*);};struct Object{unsigned f0,f4;BGSEquipSlot* p8;BGSEquipSlot* p10;unsigned char f18,f19,f1a,f1b,f1c,f1d;void ObjectEquipParams_LoadGame(Buffer*);};
 BGSEquipSlot* ReadSlot(Buffer*b){unsigned id=0;b->BGSLoadGameBuffer_LoadFormID(&id);return dynamic_cast<BGSEquipSlot*>(TESForm_GetFormByNumericID(id));}
 void Object::ObjectEquipParams_LoadGame(Buffer*b){b->BGSLoadGameBuffer_LoadDataEndian(&f4,4,4);p8=ReadSlot(b);p10=ReadSlot(b);b->BGSLoadGameBuffer_LoadDataEndian(&f18,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f19,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f1a,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f1b,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f1d,1,1);}
 }   // namespace ns_ObjectEquipParams_LoadGame
@@ -129,7 +135,6 @@ void Object::ObjectEquipParams_LoadGame(Buffer*b){b->BGSLoadGameBuffer_LoadDataE
 // @f4 0x140e1bf80
 namespace ns_ActorEquipManager_EquipSpell_BGSEquipSlot {
 class SpellItem;
-class BGSEquipSlot;
 
 class TBO_InstanceData
 {
@@ -159,12 +164,6 @@ public:
     }
 };
 
-struct MagicEquipParams
-{
-    const BGSEquipSlot* pEquipSlot;
-    bool bQueueEquip;
-    bool bForceEquip;
-};
 
 class ActorEquipManager
 {
@@ -343,9 +342,6 @@ void ActorEquipManager_ToggleEquipSpell(unsigned __int64 auiArg0, Arg1* apArg1, 
 namespace ns_ActorEquipManager_IsSlotCurrentlyBeingReplaced {
 // src: PC_PDB_2019 0x140e1cc90
 
-class TESForm;
-class TBO_InstanceData;
-class BGSEquipSlot;
 
 class BGSEquipType
 {
@@ -362,11 +358,6 @@ public:
     static BGSEquipType* GetFormAsEquipType(TESForm* apForm);
 };
 
-class BGSEquipSlot
-{
-public:
-    bool CheckForSlotConflict(BGSEquipSlot const* apOther) const;
-};
 
 extern "C" __declspec(thread) BGSEquipSlot const* pSlotCurrentlyBeingReplaced;
 
@@ -392,9 +383,6 @@ bool ActorEquipManager::IsSlotCurrentlyBeingReplaced(TESForm* apForm, TBO_Instan
 // @f4 0x140e1cd00
 namespace ns_ActorEquipManager_CanEquip {
 class ActorValueInfo;
-class BGSKeyword;
-class ExtraDataList;
-class TBO_InstanceData;
 
 class TESFileArray;
 class TESForm {
@@ -938,7 +926,6 @@ uint64_t ActorEquipManager_GetDesiredUnequipSlot(uint64_t self, uint64_t apEquip
 // @f4 0x140e1d100
 namespace ns_ActorEquipManager_UseObject {
 class TESForm;
-class BGSKeyword;
 class TBO_InstanceData;
 
 class IKeywordFormBase
@@ -1259,14 +1246,12 @@ struct TESForm
     uint8_t formType;  // 0x1a
 };
 
-class TBO_InstanceData;
 struct BGSObjectInstance
 {
     TESForm* object;  // 0x00
     TBO_InstanceData* instanceData;         // 0x08
 };
 
-class BGSEquipSlot;
 struct EquippedItem
 {
     BGSObjectInstance item;  // 0x00
@@ -2174,7 +2159,6 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_0ca8c5cb(PointerL
 
 // @f4 0x140e1f200
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_1b1d7206 {
-class EquippedItem { public: char data[0x28]; };
 
 class PlayerCharacter
 {
@@ -2213,8 +2197,6 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_3891cba9
 // addr: 0x140e1f260
 // src: reasoned from PC_PDB_2019 0x140e1f260
 
-class TBO_InstanceData;
-class BGSEquipSlot;
 
 enum ForEachResult {
     kStop = 0,
@@ -2627,7 +2609,6 @@ int ElementArray::BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_910
 // @f4 0x140e1f740
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_bcb6ee27 {
 // src: PC_PDB_2019 0x140e1f740
-struct TESObjectREFR;
 struct EquippedItem { char instance[0x10]; const void* slot; char pad[0x10]; };
 struct EquipArray { void* pad; EquippedItem* data; char pad2[8]; unsigned int size; };
 struct Holder { TESObjectREFR* ref; };
@@ -3492,9 +3473,6 @@ const TBO_InstanceData* ObjectEquipParams::GetInstanceData(const BGSObjectInstan
 
 // @f4 0x140e20000
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSEquipSlot {
-// src: RTTI
-class BGSEquipSlot : public TESForm {
-};
 
 struct Reader;
 bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);

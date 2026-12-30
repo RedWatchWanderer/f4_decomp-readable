@@ -1,6 +1,9 @@
 #include "Actor.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSPointerHandle.h"
+#include "types/BSGeometrySegmentData.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSObjectInstanceExtra.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
@@ -56,16 +59,6 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 
 enum BIPED_OBJECT { BIPED_NONE = -1 };
 
-class BSGeometrySegmentData {
-public:
-  unsigned GetSubSegmentCount(unsigned segment) const;
-  unsigned GetUserIndex(unsigned segment, unsigned subSegment) const;
-  unsigned GetSubSegmentIndex(unsigned segment, unsigned userIndex) const;
-  void SetSegmentDisableCount(unsigned segment, unsigned subSegment,
-                              unsigned char count);
-  void EnableSegment(unsigned segment, unsigned subSegment, bool childrenToo);
-  void DisableSegment(unsigned segment, unsigned subSegment, bool childrenToo);
-};
 
 class BSTriShape {
 public:
@@ -109,8 +102,6 @@ public:
 
 class TESObjectARMA : public TESForm {};
 
-class TBO_InstanceData;
-class BGSObjectInstanceExtra;
 struct BIPOBJECT {
   TESForm *parentObject;
   TBO_InstanceData* instanceData;

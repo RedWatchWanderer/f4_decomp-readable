@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include "shared/BSPathingStreamRead.h"
+#include "types/BSPathingSpace.h"
 
 // @f4 0x14248a8d0
 namespace ns_BSPathingLocation_GetIsValid {
@@ -64,7 +65,6 @@ private:
 };
 
 class bhkWorld;
-class BSPathingSpace;
 class BSPathingStreamWrite;
 struct PathingCellHandle;
 

@@ -10,6 +10,7 @@
 #include "shared/EntryManager.h"
 #include "shared/HandleOwner.h"
 #include "shared/ManagedObject.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x141883f70
 namespace ns_AnimationSpeedInformationUtils_SetupGraphForSpeedInformation {
@@ -81,7 +82,6 @@ class hkbBehaviorGraph : public hkbGenerator
 {
 };
 
-struct BSTObjectArenaScrapAlloc;
 template <class T> struct BSTScrapSet { struct Entry; };
 
 template <class K, class V, class E, class A, int N, int M> class BSTBTreePolicy

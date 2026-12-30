@@ -15,6 +15,7 @@
 #include "NiPoint3A.h"
 #include "OBJ_REFR.h"
 #include "shared/BSPathingRequest.h"
+#include "types/SandboxFurnitureInfo.h"
 // src: PC_PDB_2019 0x1406f72b0 (function name, parameter names and locals)
 // src: PDB 1.10.155 (class, struct, member and layout names of the stand-in types; untouched ranges are gaps named by their offset)
 namespace BGSSandbox
@@ -259,14 +260,6 @@ public:
     int iBaseScore;
     unsigned int iFurnitureIndex;
     mutable int iCachedScore;
-};
-// src: PDB 1.10.155 (the marker at its offset, the size, 0x50)
-class SandboxFurnitureInfo
-{
-public:
-    uint8_t unknown000[0x40];
-    unsigned int uiCurrentPathToMarkerID;
-    uint8_t unknown044[0xc];
 };
 // src: PDB 1.10.155 (members at their offsets, the static procedures table, IsActivityActive and SelectNextProcedure, the size, 0xf0)
 extern int BGSProcedureSandboxExecState_ProceduresForActivities[];

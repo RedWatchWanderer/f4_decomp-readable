@@ -347,7 +347,6 @@ void hkMemorySnapshot_dtor(Object* apArg1)
 }   // namespace ns_hkMemorySnapshot_dtor
 
 // @f4 0x141a7c9a0
-namespace ns_hkMemorySnapshot_addProvider {
 // Havok 2014.1 hkMemorySnapshot.h, reduced: the call tree member is left out
 class hkMemorySnapshot
 {
@@ -390,7 +389,6 @@ hkMemorySnapshot::ProviderId hkMemorySnapshot::addProvider(const char* name, Pro
 	}
 	return id;
 }
-}   // namespace ns_hkMemorySnapshot_addProvider
 
 // @f4 0x141a7ca90
 namespace ns_hkMemorySnapshot_addParentProvider {

@@ -16,19 +16,19 @@
 #include "shared/SWFToCodeFunctionHandler.h"
 #include "shared/BSInputEventUser.h"
 #include "NiPointer.h"
+#include "types/BackgroundScreenModel.h"
+#include "types/ControlMap.h"
+#include "types/HUDModeType.h"
+#include "types/BGSLocation.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/BSFixedStringCS.h"
 
 using Scaleform::GFx::Value;
 using Scaleform::GFx::Movie;
 class BSScaleformManager;
-class BackgroundScreenModel;
 class ImageSpaceManager;
-class ControlMap;
-class HUDModeType;
 class UIMessage;
-class BGSLocation;
 class TESLoadScreen;
-class BGSModelMaterialSwap;
-class BSFixedStringCS;
 
 namespace Scaleform {
     template<class T> class Ptr {

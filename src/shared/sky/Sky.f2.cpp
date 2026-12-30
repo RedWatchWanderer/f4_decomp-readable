@@ -19,6 +19,7 @@
 #include "shared/BSISoundDescriptor.h"
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
+#include "BSSoundHandle.h"
 
 // @f4 0x14064bf20
 namespace ns_SkySound_Play {
@@ -1361,14 +1362,6 @@ public:
     uint8_t lightningFrequency;
 };
 
-class BSSoundHandle {
-public:
-    bool IsPlaying() const;
-    bool Release(bool);
-
-private:
-    uint8_t pad00[8];
-};
 
 class SkySound : public BSSoundHandle {
 public:

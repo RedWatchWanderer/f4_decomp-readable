@@ -2,10 +2,7 @@
 
 #include "havok_base.h"
 #include <new>
-class hkClass {
-public:
-  int getObjectSize() const;
-};
+#include "types/hkClass.h"
 class hkClassMemberAccessor {
 public:
   hkClassMemberAccessor(void *, const hkClassMember *);

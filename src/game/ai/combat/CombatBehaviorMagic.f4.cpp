@@ -29,6 +29,22 @@
 #include "shared/CombatBehaviorIdle.h"
 #include "BSTSingletonImplicit.h"
 #include "shared/CombatStaticBlackboard.h"
+#include "types/BGSEquipSlot.h"
+#include "Actor.h"
+#include "types/CombatGroup.h"
+#include "types/CombatState.h"
+#include "types/CombatInventory.h"
+#include "types/CombatBlackboard.h"
+#include "types/TESCombatStyle.h"
+#include "shared/CombatViewController.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/ActorMagicCaster.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/ActorCause.h"
+#include "types/CombatBehaviorRepeat.h"
+#include "types/CombatBehaviorContextMagic.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x14115e800
 namespace ns_CombatBehaviorContextMagic_ctor_CombatInventoryItem {
@@ -577,7 +593,6 @@ public:
     virtual void SetAimController(CombatProjectileAimController* apController);  // src: reasoned
 };
 
-class BGSEquipSlot;
 class CombatInventoryItem
 {
 public:
@@ -615,12 +630,6 @@ extern float fCombatMagicConcentrationAimVariance_uValue_str;
 extern float fCombatMagicImmediateAimVariance_uValue_str;
 extern float AITimer_fTimer;
 
-template <class T>
-class CombatStaticBlackboard
-{
-public:
-    CombatStaticBlackboard();
-};
 template <class T>
 class CombatBehaviorContext
     : public CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<T, CombatBehaviorContextBase> >
@@ -1016,11 +1025,6 @@ namespace MagicSystem {
     };
 }
 
-class Actor : public TESObjectREFR {
-public:
-    bool CanCast(MagicSystem::CastingSource aeSource) const;
-    bool GetIsDualCasting() const;
-};
 
 
 template <class T, class Manager>
@@ -1064,13 +1068,7 @@ public:
     T* pPtr;
 };
 
-class CombatGroup;
-class CombatState;
-class CombatInventory;
-class CombatBlackboard;
-class TESCombatStyle;
 class CombatAimController;
-class CombatViewController;
 class CombatArea;
 class CombatTargetSelector;
 class CombatController {
@@ -1151,7 +1149,6 @@ public:
     static CombatController* GetCurrentCombatController();
 };
 
-class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     void* pUnknown000;
@@ -1286,7 +1283,6 @@ bool CombatBehaviorContextMagic::CheckStartCast() const
 // @f4 0x14115f680
 namespace ns_CombatBehaviorContextMagic_CheckDualCastSpells {
 class MagicItem;
-class ActorMagicCaster;
 class CombatMagicCaster;
 class CombatProjectileAimController;
 
@@ -1655,7 +1651,6 @@ public:
 };
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 struct Event;
 }
@@ -1822,7 +1817,6 @@ public:
     static CombatController* GetCurrentCombatController();
 };
 
-class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     void* pUnknown000;
@@ -2498,11 +2492,9 @@ class HandleManager;
 class BaseFormComponent;
 class TESFile;
 class BGSSaveFormBuffer;
-class BGSLoadFormBuffer;
 class BGSLocation;
 class NiPoint3;
 class DialogueResponse;
-class ActorCause;
 struct FORM;
 template <class Key, class Value> class BSTHashMap;
 
@@ -3299,7 +3291,6 @@ static inline CombatController *GetCombatController() {
   return CombatBehaviorController_pCurrentThread->pController->pCombatController;
 }
 extern float fCombatMagicDualCastInterruptTime_uValue_str;
-class ActorMagicCaster;
 class CombatBehaviorContextMagic {
 public:
   ActorMagicCaster* pad00;
@@ -3408,7 +3399,6 @@ typedef CombatBehaviorTreeNode_ctor_ TreeNode;
 class CombatBehaviorCastConcentrationSpell;
 class CombatBehaviorCastImmediateSpell;
 class CombatBehaviorPrepareDualCast;
-class CombatBehaviorRepeat;
 class NextChildSelector;
 class ValueChildSelector;
 template <class S> class CombatBehaviorFallbackSelector;
@@ -3609,10 +3599,6 @@ int FormatTextBuffer(char* a_buffer, size_t a_size, const char* a_format, ...);
 // CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorContextMagic, the vtable installed here).
 extern const void* const CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorContextMagic;
 
-// The magic context of the combat behaviour (its members are not used here).
-class CombatBehaviorContextMagic
-{
-};
 
 // The chance: an expression that calls a const float member function of the magic context.
 struct ChanceExpression
@@ -3763,7 +3749,6 @@ public:
 };
 
 // One running behavior tree.  src: RTTI
-class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -3868,14 +3853,6 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMagic>::Enter(Comb
 
 // @f4 0x141164030
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_LoadGame {
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual uint8_t GetVersion();
-    void LoadDataEndian(void* apDst, uint32_t auiSize, uint32_t auiElemSize);
-    bool LoadFormID(uint32_t& aruiFormID);
-};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
 
 

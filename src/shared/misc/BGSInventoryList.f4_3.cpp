@@ -8,6 +8,7 @@
 #include "BSReadWriteLock.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "BSTEventSource.h"
+#include "types/BGSInventoryItem.h"
 
 // @f4 0x1401abb40
 namespace ns_BGSInventoryList_GetCount {
@@ -16,15 +17,6 @@ namespace ns_BGSInventoryList_GetCount {
 // src: PC_PDB_2019 (class TESBoundObject, 104 bytes, base TESObject)
 class TESBoundObject;
 
-// One entry of an actor's inventory.  src: PC_PDB_2019 (class BGSInventoryItem, 16 bytes)
-class BGSInventoryItem {
-public:
-    unsigned int SumStackCounts() const;  // 0x1401a61d0
-
-    class TESBoundObject* object;
-    uint32_t count;
-    uint32_t flags;
-};
 
 // The engine's dynamic array: the allocator's block first, then the shared element count.
 // src: PC_PDB_2019 (class BSTArray<T, Allocator>, base BSTArrayHeapAllocator at 0, BSTArrayBase at 0x10)

@@ -10,6 +10,8 @@
 #include "shared/NavMeshInfo.h"
 #include "shared/TESChildCell.h"
 #include "NiPointer.h"
+#include "types/BSNavmeshObstacleData.h"
+#include "types/BSThread.h"
 
 // @f4 0x1424da2c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -68,7 +70,6 @@ public:
     return MemoryManager::Instance().Allocate(n, 0, false);
   }
 };
-class BSNavmeshObstacleData : public NiRefObject {};
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -101,11 +102,6 @@ public:
   char cuttingState[0x28];
   BSNavmeshObstacleCutter();
   ~BSNavmeshObstacleCutter();
-};
-class BSThread {
-public:
-  virtual ~BSThread();
-  char threadState[72];
 };
 class AutoMemoryContext {
 public:

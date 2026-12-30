@@ -1,8 +1,8 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "types/BGSKeyword.h"
 
 class Actor;
-class BGSKeyword;
 class TESPackage;
 enum PACK_LOC_TYPE {
   nearReference = 0,

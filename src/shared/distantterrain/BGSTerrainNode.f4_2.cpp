@@ -5,10 +5,12 @@
 #include <new>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "types/ScrapHeap.h"
+#include "types/TESObjectCELL.h"
+#include "types/BGSTerrainManager.h"
 
 // @f4 0x1407c6370
 namespace ns_BGSTerrainNode_UpdateWaterVisibility {
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -45,9 +47,6 @@ public:
     T& operator[](uint32_t auiIndex) { return ((T*)pBuffer)[auiIndex]; }
 };
 
-class TESObjectCELL : public TESForm
-{
-};
 
 class TES
 {
@@ -188,7 +187,6 @@ public:
     NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;   // 120
 };
 
-class BGSTerrainManager;
 
 class BGSTerrainNode
 {
@@ -249,7 +247,6 @@ void BGSTerrainNode::UpdateWaterVisibility(NiNode* apWaterNode)
 namespace ns_BGSTerrainNode_BuildCellCache {
 class TES;
 class TESWorldSpace;
-class TESObjectCELL;
 
 
 extern TES* tes_2;
@@ -260,7 +257,6 @@ extern void BSTArrayBase_ctor(BSTArrayBase* self);
 extern void BSTArrayBase_dtor(BSTArrayBase* self);
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase* self, BSTArrayAllocatorFunctor<class BSScrapArrayAllocator>& arFunctor, unsigned int auiReserveSize, unsigned int auiElemSize);
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* allocator;
@@ -322,7 +318,6 @@ struct CellCoord {
     int x;
 };
 
-class BGSTerrainManager;
 class BGSTerrainNode {
 public:
     BGSTerrainManager* pManager;

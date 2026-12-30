@@ -2,17 +2,10 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "types/BGSQuestObjective.h"
+#include "types/BGSInstancedQuestObjective.h"
 
-class BGSQuestObjective;
 
-// An instanced quest objective.
-class BGSInstancedQuestObjective
-{
-public:
-    BGSQuestObjective* pObjective;   // 0x00
-    unsigned int uiInstanceID;       // 0x08
-    int eInstanceState;              // 0x0C
-};
 
 // A read-only position in a BSTArray: the address of an element, or of the end of the buffer.
 // src: PC_PDB_2019 (base of BSTArrayIterator, size 8)

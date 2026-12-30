@@ -6,6 +6,21 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "BSTEventSource.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSFadeNode.h"
+#include "types/BSGeometry.h"
+#include "types/BSLines.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "BSTArray.h"
+#include "types/BSTriShape.h"
+#include "shared/CFilter.h"
+#include "Setting.h"
+#include "NiAVObject.h"
+#include "types/NiCloningProcess.h"
+#include "BSTArray_inst.h"
+#include "BSTEventSink.h"
 
 // @f4 0x141e155b0
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -17,20 +32,7 @@ namespace ns_bhkCharacterStateJumping_Update {
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes no
 // member names are gaps named by their offset)
-class BSDynamicTriShape;
-class BSFadeNode;
-class BSGeometry;
-class BSLines;
-class BSMultiBoundNode;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class BSTArrayHeapAllocator;
-class BSTriShape;
-class CFilter;
-class INISettingCollection;
 struct MoveData;
-class NiAVObject;
-class NiCloningProcess;
 class NiCollisionObject;
 class NiControllerManager;
 class NiGeometry;
@@ -69,8 +71,6 @@ class hknpBody;
 struct hknpBodyId;
 class hknpShape;
 template <class T> class BSScrapArray;
-template <class T, class TAllocator> class BSTArray;
-template <class T> class BSTEventSink;
 template <class T> class NiPointer;
 template <class T> class SettingT;
 

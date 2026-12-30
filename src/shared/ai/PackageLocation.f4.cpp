@@ -15,6 +15,9 @@
 #include "shared/HandleManager.h"
 #include "BSFixedString.h"
 #include "BSPointerHandle.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSPrimitive.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x140727110
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -24,10 +27,7 @@ namespace ns_PackageLocation_AllocateLocation {
 #define NIPOINT3_SPECIAL_MEMBERS
 
 struct AITargetContext;
-class BGSKeyword;
 class BGSLocation;
-class BGSPrimitive;
-class TESObjectCELL;
 class TESWorldSpace;
 
 // The editor query follows three additional reference slots after the form methods.
@@ -270,7 +270,6 @@ const IAIWorldLocation* PackageLocation::AllocateLocation(AIWorldLocationContext
 namespace ns_PackageLocation_IsRefAtLocation {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class BGSPackageDataList;
 
 // src: PC_PDB_2019 (the thread's current memory context, TLS offset 0x9c0)
 extern __declspec(thread) uint32_t etMemContextS;
@@ -311,12 +310,7 @@ struct BSHandleEntry
 };
 extern BSHandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class BGSKeyword;
 
-// src: PC_PDB_2019 (BGSKeyword: a form)
-class BGSKeyword : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (TESWorldSpace: a form)
 class TESWorldSpace : public TESForm
@@ -425,12 +419,6 @@ public:
     const TESQuest* pQuest;    // 08
 };
 
-// src: PC_PDB_2019 (BGSPackageDataList)
-class BGSPackageDataList
-{
-public:
-    IPackageData* GetByUID(unsigned char aucUID) const;   // 0x1406a7120
-};
 
 
 // src: PC_PDB_2019 (IAIWorldLocationHandle: four slots)

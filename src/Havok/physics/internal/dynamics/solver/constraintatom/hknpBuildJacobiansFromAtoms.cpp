@@ -7,6 +7,9 @@
 #include <intrin.h>
 #include <float.h>
 #include "shared/hkpSolverResults.h"
+#include "types/hkpConstraintAtom.h"
+#include "types/hkpLinFrictionConstraintAtom.h"
+#include "types/hkpJacobianSchema.h"
 
 // @f4 0x1419d2900
 namespace ns_hkMath_quadAtan_hknpBuildJacobiansFromAtoms {
@@ -1077,9 +1080,6 @@ class hkpJacobianSchema;
 struct hkpConstraintQueryOut {
   hkPadSpu<hkpJacobianSchema *> m_jacobianSchemas;
 };
-struct hkpConstraintAtom {
-  hkUint16 m_type;
-};
 struct hkpPulleyConstraintAtom : hkpConstraintAtom {
   hkVector4f m_fixedPivotAinWorld, m_fixedPivotBinWorld;
   hkReal m_ropeLength, m_leverageOnBodyB;
@@ -1616,14 +1616,6 @@ public:
     hkUint8 m_pad[11];
 };
 
-class hkpLinFrictionConstraintAtom
-{
-public:
-    hkUint16 m_type;
-    hkUint8 m_isEnabled;
-    hkUint8 m_frictionAxis;
-    hkReal m_maxFrictionForce;
-};
 
 namespace NpJacobianBuilder
 {
@@ -1853,7 +1845,6 @@ public:
     hkPadSpu<const hkpVelocityAccumulator*> m_bodyB;   // 0x38
 };
 
-class hkpJacobianSchema;
 
 class hkpConstraintQueryOut
 {

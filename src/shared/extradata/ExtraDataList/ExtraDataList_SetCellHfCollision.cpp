@@ -5,6 +5,8 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "types/bhkWorld.h"
+#include "types/CellHfCollision.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -53,14 +55,7 @@ enum EXTRA_DATA_TYPE
 };
 
 
-class bhkWorld;
 
-// src: PDB 1.10.155 (the base and its size, 0x28; the array of collision objects stands unread here)
-class CellHfCollision : public NiRefObject
-{
-private:
-    uint8_t unknown010[0x18];
-};
 
 
 // src: PDB 1.10.155 (members, the constructor from a height field; the size, 0x28)

@@ -802,7 +802,6 @@ void hkbModifierGenerator::setGenerator(hkbGenerator* gen)
 }   // namespace ns_hkbModifierGenerator_setGenerator
 
 // @f4 0x141ef00c0
-namespace ns_hkbModifierGenerator_ctor_hkFinishLoadedObjectFlag {
 
 extern "C" void hkbNode_ctor_hkFinishLoadedObjectFlag(void* object);
 extern "C" void hkbGeneratorPartitionInfo_ctor(void* object);
@@ -833,7 +832,6 @@ hkbModifierGenerator::hkbModifierGenerator(hkFinishLoadedObjectFlag flag)
         m_type = 6;
     m_flags |= 1;
 }
-}   // namespace ns_hkbModifierGenerator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141ef01b0
 namespace ns_hkbModifierGenerator_operator_new {

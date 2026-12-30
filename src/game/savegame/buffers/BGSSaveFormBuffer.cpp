@@ -16,6 +16,13 @@
 #include "Actor.h"
 #include "NiPointer.h"
 #include "shared/BSStringT.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSPreviewTransform.h"
+#include "types/BGSSoundTagComponent.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/FORM.h"
+#include "types/FORM_GROUP.h"
+#include "types/BGSSaveGameBuffer.h"
 
 // @f4 0x140d09300
 namespace ns_BGSSaveFormBuffer_ctor {
@@ -89,14 +96,8 @@ namespace ns_BGSSaveFormBuffer_GetReference {
 class TESFile;
 class TESWaterForm;
 class BGSSaveFormBuffer;
-class BGSLoadFormBuffer;
-class BGSPreviewTransform;
-class BGSSoundTagComponent;
-class BGSSoundDescriptorForm;
 class BGSVoiceType;
 class TBO_InstanceData;
-struct FORM;
-struct FORM_GROUP;
 template <class Key, class Value> class BSTHashMap;
 
 namespace BGSMod
@@ -109,12 +110,6 @@ namespace BGSMod
 
 
 
-// src: RTTI (BGSSaveGameBuffer)
-class BGSSaveGameBuffer
-{
-public:
-    virtual ~BGSSaveGameBuffer();
-};
 
 // src: RTTI (BGSSaveFormBuffer); its vtable has four slots (f4decomp symbol map), 01 named by its offset
 class BGSSaveFormBuffer : public BGSSaveGameBuffer

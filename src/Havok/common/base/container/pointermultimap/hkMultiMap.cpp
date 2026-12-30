@@ -33,10 +33,6 @@ struct hkContainerHeapAllocator
 
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 
-template <typename KEY>
-struct hkMultiMapOperations
-{
-};
 
 template <typename KEY, typename VAL, typename OPS, typename ALLOC>
 class hkMultiMap
@@ -230,20 +226,6 @@ extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
 
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 void* hkMultiMap_operator_new_hkMultiMapOperations()
 {
@@ -268,20 +250,6 @@ extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
 
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 void* hkMultiMap_operator_new_hkMultiMapIntegralOperations()
 {
@@ -1816,7 +1784,6 @@ int hkMultiMap_removeAll(__int64 self, __int64 key)
 }
 
 // @f4 0x1419eb4a0
-namespace ns_hkMultiMap_removeAll_hkMultiMapIntegralOperations {
 // src: PC_PDB_2019 0x1419eb4a0
 // hkMultiMap<hkUint64, hkUint64>::removeAll: removes every value stored under a key and returns how many went.
 // The probe restarts from the key's home slot after each removal, since remove() shifts later entries back.
@@ -1830,26 +1797,6 @@ class Dummy;
 
 // src: Havok (hkContainerHeapAllocator)
 
-// src: PC_PDB_2019 (hkMultiMap)
-template <typename KEY, typename VAL, typename OPS, typename Allocator>
-class hkMultiMap
-{
-public:
-    typedef class Dummy* Iterator;
-
-    struct Pair
-    {
-        KEY key;
-        VAL value;
-    };
-
-    void remove(Iterator it);
-    int removeAll(KEY key);
-
-    Pair* m_elem;       // 00
-    int m_numElems;     // 08
-    int m_hashMod;      // 0c
-};
 
 template <typename KEY, typename VAL, typename OPS, typename Allocator>
 int hkMultiMap<KEY, VAL, OPS, Allocator>::removeAll(KEY key)
@@ -1874,7 +1821,6 @@ int hkMultiMap<KEY, VAL, OPS, Allocator>::removeAll(KEY key)
 }
 
 template int hkMultiMap<hkUint64, hkUint64, hkMultiMapIntegralOperations, hkContainerHeapAllocator>::removeAll(hkUint64);
-}   // namespace ns_hkMultiMap_removeAll_hkMultiMapIntegralOperations
 
 // @f4 0x1419eb530
 namespace ns_hkMultiMap_reserve_hkMultiMapOperations {

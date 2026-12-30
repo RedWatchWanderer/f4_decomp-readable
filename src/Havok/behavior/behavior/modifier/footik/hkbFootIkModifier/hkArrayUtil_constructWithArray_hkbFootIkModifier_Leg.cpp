@@ -1,11 +1,9 @@
 #include "hkPlanarPrelude.h"
+#include "types/hkbEventPayload.h"
 
 // src: PC_PDB_2019 0x141edc7c0
 // src: Havok 2014.1.0 (Source/Common/Base/Container/Array/hkArrayUtil.inl:50-57)
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 class hkbEventBase
 {

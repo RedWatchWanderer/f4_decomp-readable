@@ -26,6 +26,8 @@
 #include "shared/HandleManager.h"
 #include "BSPointerHandle.h"
 #include "shared/SmartPtr.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/PackageTarget.h"
 
 // @f4 0x1406a2100
 namespace ns_BGSAIGuardUtils_lambda_3917b636_operator_call {
@@ -173,7 +175,6 @@ class TBO_InstanceData;
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 
 namespace BGSInventoryListEvent
 {
@@ -334,7 +335,6 @@ class Actor : public TESObjectREFR
 };
 
 class TESQuest;
-class PackageTarget;
 
 class IAIWorldLocation
 {

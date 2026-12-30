@@ -19,6 +19,7 @@
 #include "shared/BGSEquipIndex.h"
 #include "shared/TESObjectWEAP.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x140267d70
 namespace ns_NVFlex_Initialize {
@@ -463,7 +464,6 @@ void NVFlex_SpawnDebrisFromCreature(const BGSObjectInstance& weapon, Actor& acto
 
 // @f4 0x140268950
 namespace ns_NVFlex_SpawnExplosion {
-class TESObjectCELL;
 
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -762,7 +762,6 @@ void ProcessDebrisEvents() {
 
 // @f4 0x1402692f0
 namespace ns_NVFlex_ProcessCreatureEvents {
-class TESObjectCELL;
 extern struct CreatureTemplate *NVFlex_GetCreatureTemplate(char const *creatureName);
 extern int BSRandom_Int_2(int aMin, int aMax);
 extern void NVFlex_Simulation_beginAddDebris(void *self, class TESObjectCELL *cell);

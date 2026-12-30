@@ -1,3 +1,4 @@
+#include "types/BGSObjectInstanceExtra.h"
 #define g_vectorfConstants g_vectorfConstants_2
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_TESScriptFunctions
@@ -157,7 +158,6 @@ class TES;
 extern void *TES_Pick(TES *, bhkPickData &);
 class BGSPrimitive;
 class INSTANCE_FILTER;
-class BGSObjectInstanceExtra;
 struct NEW_REFR_DATA {
   virtual void HandlePre3D(TESObjectREFR *) {}
   NiPoint3 location, direction;

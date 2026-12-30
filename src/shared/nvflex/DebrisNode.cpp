@@ -13,6 +13,9 @@
 #include <new>
 #include "shared/NiTObjectArray.h"
 #include "shared/NiColorA.h"
+#include "NiAVObject.h"
+#include "types/NiNode.h"
+#include "types/TaskQueueInterface.h"
 
 // @f4 0x140265b30
 namespace ns_NVFlex_DebrisNode_CreateClone {
@@ -97,19 +100,8 @@ namespace NVFlex
 
 // @f4 0x140265d30
 namespace ns_NVFlex_DebrisNode_AttachRigidBody {
-class NiAVObject;
 
-class NiNode
-{
-public:
-    uint64_t m_nodeFields[40];
-};
 
-class TaskQueueInterface
-{
-public:
-    void QueueNodeAttach(NiAVObject* __restrict apObject, NiNode* __restrict apParent, bool abAttachToRoot, bool abKeepWorldTransform);
-};
 
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 

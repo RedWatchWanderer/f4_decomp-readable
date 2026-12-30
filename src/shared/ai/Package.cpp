@@ -19,6 +19,9 @@
 #include "shared/Form.h"
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
+#include "types/PACKAGE_DATA.h"
+#include "types/TESTopic.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x140717500
 namespace ns_Package_lambda_3917b636_operator_call {
@@ -1831,20 +1834,7 @@ __forceinline MemoryManager& GetMemoryManager()
 void* AllocateDefaultAlignedBytes(size_t size);
 
 
-// src: PC_PDB_2019 (PACKAGE_DATA)
-struct PACKAGE_DATA
-{
-    uint32_t iPackFlags;            // 00
-    char cPackType;                 // 04
-    char cInterruptOverrideType;    // 05
-    char cMaxSpeed;                 // 06
-    uint8_t pad07;
-    uint16_t wFOBehaviorFlags;      // 08
-    uint16_t wPackageSpecificFlags; // 0a
-    uint8_t pad0c[0x10 - 0x0c];
-};
 
-class TESTopic;
 
 // src: symbol map (TESDialoguePackageData)
 class TESDialoguePackageData : public TESPackageData
@@ -4183,7 +4173,6 @@ public:
 class TESFile;
 
 
-class BGSKeyword;
 class TESPackage;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -7388,7 +7377,6 @@ unsigned char IsFlagTwentyEightClear(const Record* record)
 }   // namespace ns_TESPackage_GetGuardWarnBehavior
 
 // @f4 0x14071f4f0
-namespace ns_PackageCreator_GetObjectCategory {
 // src: RTTI .?AVPackageCreator@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class PackageCreator {
@@ -7403,7 +7391,6 @@ uint32_t PackageCreator::GetObjectCategory()
 {
     return 5;
 }
-}   // namespace ns_PackageCreator_GetObjectCategory
 
 // @f4 0x14071f500
 namespace ns_PackageCreator_GetObjectName {

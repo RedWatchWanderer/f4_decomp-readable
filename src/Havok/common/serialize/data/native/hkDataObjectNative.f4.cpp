@@ -10,6 +10,8 @@
 #include "shared/hknpConstraintIdDiscriminant.h"
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "hknpCollisionTypes.h"
+#include "types/hkClass.h"
+#include "havok_base.h"
 
 // @f4 0x1417d8860
 #pragma push_macro("HK_FORCE_INLINE")
@@ -455,7 +457,6 @@ public:
     HK_FORCE_INLINE hkBool isValid(Iterator it) const { return m_map.isValid(it); }
     hkCachedHashMap<hkStringMapOperations, Allocator> m_map;
 };
-class hkClass;
 class hkClassNameRegistry : public hkReferencedObject {
 };
 class hkVtableClassRegistry : public hkReferencedObject {
@@ -522,10 +523,6 @@ public:
 };
 // hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator hkArray grows through)
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 // Havok's stack-like allocator for short-lived blocks.  src: modding community (Buffout 4 PDB)
 class hkLifoAllocator : public hkMemoryAllocator {
 protected:
@@ -661,7 +658,6 @@ typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpCon
 
 
 
-class hkClass;
 // Reads and writes the members of an object through its class.  src: modding community (Buffout 4 PDB)
 class hkClassAccessor {
 public:

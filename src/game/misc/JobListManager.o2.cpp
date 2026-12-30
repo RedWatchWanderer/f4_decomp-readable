@@ -6,6 +6,8 @@
 #include "BSFixedString.h"
 #include "shared/EntryManager.h"
 #include "shared/ManagedObject.h"
+#include "types/TESObjectCELL.h"
+#include "types/PlayerCamera.h"
 
 // @f4 0x140cbe130
 namespace ns_JobListManager_FinishClothStep {
@@ -63,7 +65,6 @@ void JobListManager_UpdateProcessListsMagicEffects() {
 
 // @f4 0x140cbe1b0
 #pragma push_macro("_VARIADIC_MAX")
-namespace ns_JobListManager_UpdatePartialBGSTerrainManager {
 #define _VARIADIC_MAX 10
 
 // src: PC_PDB_2019 0x140cbe1b0
@@ -84,11 +85,6 @@ public:
 	unsigned char uiFlags88;   // 0x88
 };
 
-class TESObjectCELL
-{
-public:
-	char pad_0000[8];
-};
 
 class TES
 {
@@ -100,11 +96,6 @@ public:
 	TESObjectCELL* m_pField58;   // 0x58
 };
 
-class PlayerCamera
-{
-public:
-	char pad_0000[8];
-};
 
 class BGSTerrainManager
 {
@@ -161,7 +152,6 @@ void JobListManager::UpdatePartialBGSTerrainManager(void* __formal)
 		BGSTerrainManager::Hide();
 	}
 }
-}   // namespace ns_JobListManager_UpdatePartialBGSTerrainManager
 #pragma pop_macro("_VARIADIC_MAX")
 
 // @f4 0x140cbe290

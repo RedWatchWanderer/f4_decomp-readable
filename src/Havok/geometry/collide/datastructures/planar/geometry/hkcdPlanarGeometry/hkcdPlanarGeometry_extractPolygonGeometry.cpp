@@ -74,26 +74,20 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 #include "hkPlanarPrelude.h"
+#include "types/_LIST_ENTRY.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/hkCriticalSection.h"
+#include "types/hkcdPlanarEntity.h"
+#include "types/hkcdPlanarEntityDebugger.h"
 
 namespace hkcdPlanarGeometryPrimitives {
     template<int V0> class Collection;
 }
-struct _LIST_ENTRY;
-struct _RTL_CRITICAL_SECTION;
-struct _RTL_CRITICAL_SECTION_DEBUG;
-class hkCriticalSection;
 struct hkGeometry;
-class hkcdPlanarEntity;
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometry;
 class hkcdPlanarGeometryPlanesCollection;
 class hkcdPlanarGeometryPolygonCollection;
-// Havok/geometry/collide/datastructures/planar/hkcdplanarentity.h:45  (size 0x18)
-class hkcdPlanarEntity : public hkReferencedObject
-{
-public:
-    hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;   // 0x10
-};
 namespace hkcdPlanarGeometryPrimitives {
     // Havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometryprimitivescollection.h:19  (size 0xd90)
     template<> class Collection<28> : public hkReferencedObject
@@ -160,11 +154,6 @@ public:
     hkRefPtr<hkcdPlanarGeometryPolygonCollection> m_polys;   // 0x20
     hkRefPtr<hkcdPlanarGeometry::VertexStorage> m_vertices;   // 0x28
 };
-// Havok/geometry/collide/datastructures/planar/hkcdplanarentity.h:22  (size 0x10)
-class hkcdPlanarEntityDebugger : public hkReferencedObject
-{
-public:
-};
 // Havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometryplanescollection.h:21  (size 0x40)
 class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject
 {
@@ -194,41 +183,6 @@ public:
         v.mul(invScale);
         vDst.setAdd(v, m_offsetAndScale);
     }};
-// winnt.h:17231  (size 0x28)
-struct _RTL_CRITICAL_SECTION
-{
-    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;   // 0x0
-    long LockCount;   // 0x8
-    long RecursionCount;   // 0xc
-    void* OwningThread;   // 0x10
-    void* LockSemaphore;   // 0x18
-    unsigned __int64 SpinCount;   // 0x20
-};
-// havok/source/common/base/thread/criticalsection/hkcriticalsection.h:56  (size 0x28)
-class hkCriticalSection
-{
-public:
-    _RTL_CRITICAL_SECTION m_section;   // 0x0
-};
-// winnt.h:993  (size 0x10)
-struct _LIST_ENTRY
-{
-    _LIST_ENTRY* Flink;   // 0x0
-    _LIST_ENTRY* Blink;   // 0x8
-};
-// winnt.h:17198  (size 0x30)
-struct _RTL_CRITICAL_SECTION_DEBUG
-{
-    unsigned short Type;   // 0x0
-    unsigned short CreatorBackTraceIndex;   // 0x2
-    _RTL_CRITICAL_SECTION* CriticalSection;   // 0x8
-    _LIST_ENTRY ProcessLocksList;   // 0x10
-    unsigned long EntryCount;   // 0x20
-    unsigned long ContentionCount;   // 0x24
-    unsigned long Flags;   // 0x28
-    unsigned short CreatorBackTraceIndexHigh;   // 0x2c
-    unsigned short SpareWORD;   // 0x2e
-};
 // Havok/common/base/types/geometry/hkgeometry.h:19  (size 0x30)
 struct hkGeometry : public hkReferencedObject
 {

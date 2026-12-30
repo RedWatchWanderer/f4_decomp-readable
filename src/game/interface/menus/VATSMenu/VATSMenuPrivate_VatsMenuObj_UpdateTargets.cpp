@@ -12,13 +12,14 @@
 #include <memory>
 #include "NiPointer.h"
 #include "OBJ_REFR.h"
+#include "NiAVObject.h"
+#include "types/BGSBodyPart.h"
 
 // src: PC_PDB_2019 0x140bda210 (function name, parameter and the locals)
 // src: PDB 1.10.155 (class, struct, enumeration, enumerator, member, method and parameter names, the layouts of the
 // stand-in types; untouched ranges are gaps named by their offset)
 // src: f4decomp symbol map (fVATSTargetUpdateSec)
 
-class NiAVObject;
 class TESBoundObject;
 
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
@@ -62,7 +63,6 @@ namespace VATSMenuPrivate
 }
 
 // src: PDB 1.10.155 (BGSBodyPart)
-class BGSBodyPart;
 
 // src: PDB 1.10.155 (ActionPoints::Action)
 namespace ActionPoints

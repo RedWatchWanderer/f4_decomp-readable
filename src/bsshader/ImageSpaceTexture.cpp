@@ -3,6 +3,7 @@
 #include <emmintrin.h>
 #include "MemoryManager.h"
 #include "shared/Texture.h"
+#include "types/ImageSpaceTexture.h"
 
 // @f4 0x1428cd910
 void ImageSpaceTexture_dtor(void* rcx)
@@ -1565,7 +1566,6 @@ void ImageSpaceTexture::SetVSTextureToDevice(uint32_t auiStage)
 }   // namespace ns_ImageSpaceTexture_SetVSTextureToDevice
 
 // @f4 0x1428cdd90
-namespace ns_ImageSpaceTexture_ClearFromDevice {
 // src: PC_PDB_2019 0x1428cdd90
 
 extern "C" __declspec(thread) char* BSGraphics_pCurContext;
@@ -1579,21 +1579,6 @@ enum TextureAddressMode : int {};
 } // namespace BSGraphics
 
 class NiTexture;
-class ImageSpaceTexture
-{
-public:
-    void ClearFromDevice(unsigned int auiStage);
-private:
-    bool bForceAniso;                          // +0x00
-    char pad01[0x07];
-    NiTexture* pTexture;                            // +0x08
-    int iRenderTarget;                         // +0x10
-    int iDepthBuffer;                          // +0x14
-    int iStencilBuffer;                        // +0x18
-    BSGraphics::TextureFilterMode iFilterMode; // +0x1c
-    BSGraphics::TextureAddressMode iClampMode; // +0x20
-    bool AcquiredTarget;                       // +0x24
-};
 
 typedef struct
 {
@@ -1653,7 +1638,6 @@ void ImageSpaceTexture::ClearFromDevice(unsigned int auiStage)
         }
     }
 }
-}   // namespace ns_ImageSpaceTexture_ClearFromDevice
 
 // @f4 0x1428cded0
 namespace ns_ImageSpaceTexture_operator_assign {

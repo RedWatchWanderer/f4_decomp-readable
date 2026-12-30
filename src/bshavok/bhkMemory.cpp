@@ -51,7 +51,6 @@ extern "C" void hkMemoryAllocator_dtor(void* self);
 extern "C" void hkThreadMemory_releaseCachedMemory(void* self);
 extern "C" void* hkThreadMemory_vftable;
 
-class hkMemoryAllocator;
 struct hkThreadMemory {
     uint8_t unk00[8];
     void* vtable;

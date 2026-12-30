@@ -57,6 +57,15 @@
 #include "NiPoint3A.h"
 #include "havok_base.h"
 #include "shared/PointerEntry.h"
+#include "types/hknpEventHandlerInput.h"
+#include "types/hknpEvent.h"
+#include "types/ScrapHeap.h"
+#include "types/BSNavmeshObstacleCoverData.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/NiCollisionObject.h"
+#include "types/BSNavmeshReferenceObstacleArray.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/bhkPhysicsSystem.h"
 
 // @f4 0x140756860
 namespace ns_NavMeshObstacleManager_ctor {
@@ -332,10 +341,8 @@ NavMeshObstacleManager::~NavMeshObstacleManager()
 // @f4 0x140756d80
 namespace ns_NavMeshObstacleManager_ClearAllObstacles {
 template <class T> struct NiPointer;
-class BSNavmeshReferenceObstacleArray;
 class BSNavmeshObstacleData;
 class NavMeshObstacleManager;
-class bhkNPCollisionObject;
 class ObstacleTaskData;
 extern void NavMeshObstacleManager_ForceUpdateAllObstacles(NavMeshObstacleManager *self) throw();
 extern int ClearObstaclesFtor_operator_call(void *self, unsigned int __formal,
@@ -355,7 +362,6 @@ extern BSReadWriteLock UpdateLock;
 extern unsigned __declspec(thread) etMemContextS;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
-class BSNavmeshReferenceObstacleArray : public NiRefObject {};
 class BSNavmeshObstacleData : public NiRefObject {};
 template <class T> struct NiPointer {
   T *ptr;
@@ -545,7 +551,6 @@ public:
   char formData[0x14];
   unsigned formID;
 };
-class bhkNPCollisionObject;
 
 struct BSAutoWriteLock {
   BSReadWriteLock *lock;
@@ -1322,7 +1327,6 @@ public:
     float GetScale() const;
 };
 
-class bhkNPCollisionObject;
 
 class BSNavmeshObstacleData : public NiRefObject {
 public:
@@ -1410,7 +1414,6 @@ bool NavMeshObstacleManager::AddObstaclesForReference(TESObjectREFR* apRef, NiPo
 // @f4 0x140758a50
 namespace ns_NavMeshObstacleManager_AddObstaclesFor3D {
 class TESObjectREFR;
-class bhkNPCollisionObject;
 
 
 template <class T>
@@ -1717,12 +1720,10 @@ namespace ns_NavMeshObstacleManager_ProcessLostCollisionObjects {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 
-class bhkNPCollisionObject;
 
 extern void BSTArrayBase_ctor(BSTArrayBase*) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase*) throw();
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* heap;
@@ -1860,7 +1861,6 @@ void NavMeshObstacleManager::ProcessLostCollisionObjects()
 
 // @f4 0x140759a50
 namespace ns_NavMeshObstacleManager_ProcessAllClosedDoors {
-class BSNavmeshReferenceObstacleArray;
 class BSNavmeshObstacleData;
 class bhkNPCollisionObject;
 
@@ -2679,12 +2679,6 @@ extern "C" unsigned int BSCRC32_GenerateCRC_uint64(unsigned int* auiHash, const 
 extern "C" __declspec(dllimport) int memcpy_s(void* apDestination, size_t auiDestinationSize,
                                               const void* apSource, size_t auiCount);
 
-class bhkPhysicsSystem;
-struct bhkNPCollisionObject  // src: PDB 1.10.155
-{
-    unsigned char pad00[0x20];
-    bhkPhysicsSystem* spSystem;                                            // +0x20, physics system
-};
 
 struct hknpBSWorld
 {
@@ -2906,7 +2900,6 @@ void NavMeshObstacleManager::onBodyRemovedSignal(hknpWorld* world, hknpBodyId bo
 namespace ns_NavMeshObstacleManager_UpdateObstacleActiveStatus {
 // src: PC_PDB_2019 0x14075ce50
 
-class bhkNPCollisionObject;
 
 struct hkVector4f
 {
@@ -3436,7 +3429,6 @@ bool GetCurrentOrPendingNavmeshAndTask(BSNavmeshInfo* apNavmeshInfo, BSTScrapHas
 // @f4 0x14075d310
 namespace ns_HasNavmmeshObstacleCollider_Recursive {
 class NiNode;
-class NiCollisionObject;
 class NiTimeController;
 struct NiRTTI;
 
@@ -3698,7 +3690,6 @@ public:
 
 
 class bhkNPCollisionObject;
-class BSNavmeshObstacleCoverData;
 
 // An obstacle on the navmeshes; only the fields up to the bounds.  src: PC_PDB_2019 BSNavmeshObstacleData
 class BSNavmeshObstacleData : public NiRefObject {
@@ -4056,7 +4047,6 @@ public:
 
 class bhkNPCollisionObject;
 class BSNavmeshObstacleCoverData;
-class BSDynamicTriShape;
 
 // An obstacle on the navmeshes.  src: PC_PDB_2019 BSNavmeshObstacleData
 class BSNavmeshObstacleData : public NiRefObject {
@@ -5298,7 +5288,6 @@ struct ArrayElementDeleter {
 
 
 // The collision object of a scene-graph object.  src: RTTI
-class NiCollisionObject;
 
 // A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
 template <class T>
@@ -5346,7 +5335,6 @@ public:
 // A navmesh obstacle.  src: RTTI
 class BSNavmeshObstacleData;
 
-class ScrapHeap;
 
 // src: RTTI
 class NavMeshObstacleManager {
@@ -5428,7 +5416,6 @@ struct ArrayElementDeleter {
 
 
 // The collision object of a scene-graph object.  src: RTTI
-class NiCollisionObject;
 
 // A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
 template <class T>
@@ -5476,7 +5463,6 @@ public:
 // A navmesh obstacle.  src: RTTI
 class BSNavmeshObstacleData;
 
-class ScrapHeap;
 
 // src: RTTI
 class NavMeshObstacleManager {
@@ -5735,9 +5721,6 @@ struct ArrayElementDeleter {
 
 
 
-// The obstacles of the references on one navmesh.  src: RTTI
-class BSNavmeshReferenceObstacleArray : public NiRefObject {
-};
 
 // A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
 template <class T>
@@ -7716,14 +7699,6 @@ namespace ns_hkSignal2_subscribe_hknpEventHandlerInput_NavMeshObstacleManager {
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-// src: Havok 2014.1.0 SDK, Common/Base/Memory/Allocator/hkMemoryAllocator.h
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 
 // src: Havok 2014.1.0 SDK, Common/Base/Memory/Router/hkMemoryRouter.h
@@ -7820,8 +7795,6 @@ struct hkSignal2 : hkSignal
     }
 };
 
-struct hknpEventHandlerInput;
-struct hknpEvent;
 
 // src: RTTI (class name)
 class __multiple_inheritance NavMeshObstacleManager;
@@ -9209,7 +9182,6 @@ namespace ns_BSTArray_NiPointer_BSNavmeshObstacleData_BSScrapArrayAllocator_Add 
 class BSNavmeshObstacleData : public NiRefObject {
 };
 
-class ScrapHeap;
 
 // BSTArray<NiPointer<BSNavmeshObstacleData>, BSScrapArrayAllocator>
 struct BSNavmeshObstacleDataNiPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
@@ -9682,7 +9654,6 @@ public:
     T* ptr;
 };
 
-class ScrapHeap;
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
     void DestructItems(unsigned aiStartIndex, unsigned aiCount);
@@ -10405,7 +10376,6 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_bhkNPCollisionObject_BSNavmesh
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_bhkNPCollisionObject_BSNavmeshObstacleData
 
 // @f4 0x140764760
-namespace ns_NavMeshObstacleManager_GetProcessedTaskCount {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -10476,7 +10446,6 @@ unsigned int NavMeshObstacleManager::GetProcessedTaskCount()
     ProcessedTaskLock.Unlock();
     return result;
 }
-}   // namespace ns_NavMeshObstacleManager_GetProcessedTaskCount
 
 // @f4 0x140764910
 namespace ns_BSTScatterTableDefaultHashPolicy_bhkNPCollisionObject_Hash_NavMeshObstacleManager {

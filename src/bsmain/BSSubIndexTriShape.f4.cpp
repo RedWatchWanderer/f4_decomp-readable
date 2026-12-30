@@ -8,6 +8,9 @@
 #include <new>
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "types/NiCloningProcess.h"
+#include "types/BSGeometrySegmentData.h"
+#include "types/BSTriShape.h"
 
 // @f4 0x141cd4b70
 namespace ns_BSSubIndexTriShape_CreateClone {
@@ -58,12 +61,8 @@ public:
     NiObject* Clone();
 };
 
-class NiCloningProcess;
 
 
-class BSGeometrySegmentData : public NiObject
-{
-};
 
 class BSGeometry : public NiObject
 {
@@ -234,11 +233,7 @@ BSSubIndexTriShape::BSSubIndexTriShape(void* apRendererData, unsigned __int64 au
 }   // namespace ns_BSSubIndexTriShape_ctor_uint64
 
 // @f4 0x141cd5090
-namespace ns_BSSubIndexTriShape_dtor {
 
-class BSGeometrySegmentData : public NiRefObject
-{
-};
 
 
 namespace BSGraphics
@@ -253,12 +248,6 @@ namespace BSGraphics
 
 extern BSGraphics::Renderer BSGraphics_gRenderer;
 
-class BSTriShape
-{
-public:
-    virtual ~BSTriShape();
-    char pad08[0x170 - 8];
-};
 
 // src: RTTI (class name)
 class BSSubIndexTriShape : public BSTriShape
@@ -281,7 +270,6 @@ BSSubIndexTriShape::~BSSubIndexTriShape()
         uiNumCustomIndices = 0;
     }
 }
-}   // namespace ns_BSSubIndexTriShape_dtor
 
 // @f4 0x141cd53a0
 namespace ns_BSSubIndexTriShape_lambda_015c1785_operator_call {

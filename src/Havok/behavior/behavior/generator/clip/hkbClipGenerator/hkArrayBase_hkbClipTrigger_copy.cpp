@@ -1,7 +1,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
-class hkbEventPayload:public hkReferencedObject {};
+#include "types/hkbEventPayload.h"
 class hkbEventProperty {public:int m_id;hkRefPtr<hkbEventPayload> m_payload;
  __forceinline void operator=(hkbEventProperty const& rhs){m_id=rhs.m_id;m_payload=rhs.m_payload.val();}
 };

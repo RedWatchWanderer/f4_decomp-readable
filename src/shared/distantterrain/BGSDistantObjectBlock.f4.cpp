@@ -20,6 +20,20 @@
 #include "NiPointer.h"
 #include "BSNonReentrantSpinLock.h"
 #include "shared/NiTNewInterface.h"
+#include "types/BGSTerrainNode.h"
+#include "types/NiNode.h"
+#include "types/BSTriShape.h"
+#include "types/BSDistantObjectInstanceDataBlock.h"
+#include "NiAVObject.h"
+#include "types/NiCamera.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSGeometry.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSMeshLODTriShape.h"
+#include "types/BSGeometrySegmentData.h"
+#include "types/NiShadeProperty.h"
+#include "types/BGSDistantObjectBlock.h"
 
 // @f4 0x1407a7010
 namespace ns_BGSBtoDB_DBTraits_Create {
@@ -101,7 +115,6 @@ public:
 };
 
 class NiTexture;
-class BGSTerrainNode;
 class BSDistantObjectInstanceRenderer {
 public:
   static BSDistantObjectInstanceRenderer &QInstance();
@@ -345,11 +358,7 @@ struct MemoryContextScope {
     uint32_t uiPrevious;
 };
 
-class NiNode;
 
-class NiNode : public NiObject {};
-class BSTriShape : public NiObject {};
-class BSDistantObjectInstanceDataBlock : public NiObject {};
 
 
 template <class T>
@@ -401,7 +410,6 @@ public:
 extern int uiTotalBlocksCreated;
 extern int uiTotalAdds;
 
-class BGSTerrainNode;
 
 class BGSDistantObjectBlock {
 public:
@@ -445,8 +453,6 @@ struct ScopedMemoryContext
     ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 };
 
-class NiAVObject;
-class NiNode;
 
 struct BGSTerrainNode
 {
@@ -582,7 +588,6 @@ struct BSTTuple
     T2 second;
 };
 
-class NiCamera;
 class NiUpdateData
 {
 public:
@@ -692,12 +697,7 @@ namespace ns_BGSDistantObjectBlock_UpdateToggles {
 class NiRTTI;
 class NiNode;
 class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
 class BSTriShape;
-class BSDynamicTriShape;
-class BSMeshLODTriShape;
 class BSSubIndexTriShape;
 class NiStream;
 class NiCloningProcess;
@@ -873,7 +873,6 @@ namespace BSCoreMessage
 void Assert(const char* format, ...);
 }
 
-class BGSTerrainNode;
 
 class BGSDistantObjectBlock
 {
@@ -936,7 +935,6 @@ struct MemoryContext {
   ~MemoryContext() { etMemContextS = previous; }
 };
 
-class NiCamera;
 class NiUpdateData {
 public:
   NiUpdateData()
@@ -946,11 +944,6 @@ public:
   unsigned flags, renderObjects, fadeNodeDepth;
 };
 
-class BSGeometrySegmentData {
-public:
-  void EnableAllSegments();
-};
-class NiShadeProperty;
 class BSGeometry;
 class BSShaderProperty;
 class BSFadeNode;
@@ -1337,7 +1330,6 @@ public:
     ~BSFixedString();
 };
 
-class BGSDistantObjectBlock;
 namespace BGSBtoDB {
 struct DBTraits {
     struct ArgsType {
@@ -1436,8 +1428,6 @@ public:
     ~BSFixedString();
 };
 
-class BGSDistantObjectBlock;
-class BGSTerrainNode;
 namespace BGSBtoDB {
     struct DBTraits {
         class ArgsType {
@@ -1698,8 +1688,6 @@ struct EntryDBTraits {
 
 }  // namespace BSResource
 
-class BGSTerrainNode;
-class BGSDistantObjectBlock;
 
 namespace BGSBtoDB {
 struct DBTraits {
@@ -1919,8 +1907,6 @@ public:
     const char* data;
 };
 
-class BGSTerrainNode;
-class BGSDistantObjectBlock;
 class NiTexture;
 
 
@@ -2441,7 +2427,6 @@ NiTexture* BGSBtoDB::DBTraits::ArgsType::QSpecular() const
 
 // @f4 0x1407adf00
 namespace ns_BSResource_Streamer_ReleaseRequest_BGSDistantObjectBlock {
-class BGSDistantObjectBlock;
 class BSFixedString {
 public:
     const char* data;
@@ -2552,7 +2537,6 @@ void BSResource::Streamer<BSResource::TargetHandle, 512>::ReleaseRequest(
 
 // @f4 0x1407adfc0
 namespace ns_BSResource_Streamer_ReleaseRequestList_BGSDistantObjectBlock {
-class BGSDistantObjectBlock;
 class BSFixedString {
 public:
     const char* data;

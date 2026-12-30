@@ -6,6 +6,10 @@
 #include <xmmintrin.h>
 #include "TESObjectREFR.h"
 #include "shared/TESCondition.h"
+#include "types/BGSKeyword.h"
+#include "types/TeleportPath.h"
+#include "types/TESConditionItem.h"
+#include "types/ActorCause.h"
 
 // @f4 0x140c5da70
 namespace ns_GuideEffect_lambda_536608b6_operator_call {
@@ -147,20 +151,13 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-class BGSKeyword;
 class TESQuest
 {
 public:
     bool GetActive() const;
 };
 
-class TeleportPath
-{
-public:
-    float ComputeLength();
-};
 
-struct TESConditionItem;
 
 // The field names below are inferred from construction, loading and use.
 class TESQuestTarget
@@ -334,7 +331,6 @@ class ActiveEffect {
     char effectState[0x98];
     EffectSetting *QEffectSetting() const throw();
 };
-class ActorCause;
 struct SpawnData {
     BGSHazard *pHazard;
     TESObjectCELL *pCell;

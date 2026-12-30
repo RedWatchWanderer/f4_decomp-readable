@@ -5,6 +5,7 @@
 #include <new>
 #include "NiAVObject.h"
 #include "shared/NiColorA.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c62270
 namespace ns_NiPSysCylinderEmitter_CopyMembers {
@@ -291,7 +292,6 @@ void* NiPSysCylinderEmitter_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c62880
 namespace ns_NiPSysCylinderEmitter_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysCylinderEmitter_ms_RTTI;
 
 class NiPSysCylinderEmitter {

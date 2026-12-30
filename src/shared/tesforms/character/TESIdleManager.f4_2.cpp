@@ -9,6 +9,10 @@
 #include "shared/NiTMapItem.h"
 #include "shared/DFALL.h"
 #include "TESObjectREFR.h"
+#include "types/IDLE_ANIM_ROOT.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSAction.h"
 
 // @f4 0x1405aa120
 namespace ns_TESIdleManager_ctor {
@@ -80,7 +84,6 @@ namespace ns_TESIdleManager_dtor {
 // src: PC_PDB_2019 0x1405aa1b0
 // TESIdleManager::~TESIdleManager
 
-class IDLE_ANIM_ROOT;
 
 extern "C" void* BSTSingletonSDMBase_pinstanceS_TESIdleManager;
 
@@ -257,7 +260,6 @@ public:
     }
 };
 
-class IDLE_ANIM_ROOT;
 
 // A placed reference.  src: RTTI
 class TESObjectREFR {
@@ -443,7 +445,6 @@ bool TESIdleManager::GetIdleAnimRootOverrides(const TESObjectREFR& arRefr, BSScr
 
 // @f4 0x1405ab380
 namespace ns_TESIdleManager_HasAction {
-class ScrapHeap;      // src: PDB 1.10.155
 
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>::`vftable`  // src: PDB 1.10.155
 extern const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -476,17 +477,7 @@ struct IDLE_ANIM_ROOT
     void* BehaviorGraphName; // +0x40
 };
 
-// BGSKeyword: the form half of an action.  // src: PDB 1.10.155
-struct BGSKeyword
-{
-    char form[0x28]; // TESForm base, not modelled here
-};
 
-// BGSAction: an actor action; uiIndex selects its entry in the animation tables.  // src: PDB 1.10.155
-struct BGSAction : BGSKeyword
-{
-    uint32_t uiIndex; // +0x28
-};
 
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>  // src: PDB 1.10.155
 struct ScrapAllocatorFunctor

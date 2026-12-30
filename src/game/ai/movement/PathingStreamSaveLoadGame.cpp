@@ -18,6 +18,7 @@
 #include "shared/BSPathingSolution.h"
 #include "shared/BSPathingStreamRead.h"
 #include "shared/IMovementPlayIdleResult.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x140f3fa20
 namespace ns_PathingStreamLoadGame_ctor {
@@ -1743,7 +1744,6 @@ void BSTScatterTableKernel_NoOpFunctor_BSPathingSolution()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPathingSolution
 
 // @f4 0x140f413a0
-namespace ns_BSTSingletonImplicit_QInstance_BSPathingSolution {
 // src: PC_PDB_2019 0x140f413a0
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSPathingSolution>,64,BSTSingletonImplicit> >::QInstance
 
@@ -1773,12 +1773,6 @@ public:
     Entry* pEntries;                    // 620 (N = 64)
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 typedef BSTFactoryManager<unsigned int, IBSTCreator<BSPathingSolution>, 64, BSTSingletonImplicit> FactoryInstance;
 
@@ -1828,7 +1822,6 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
     }
     return BSTSingletonImplicit_instance_BSPathingSolution;
 }
-}   // namespace ns_BSTSingletonImplicit_QInstance_BSPathingSolution
 
 // @f4 0x140f414f0
 namespace ns_BSTPathingFactoryManager_Read_BSPathingRequest {

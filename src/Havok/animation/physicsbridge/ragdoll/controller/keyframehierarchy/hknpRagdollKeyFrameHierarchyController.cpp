@@ -8,6 +8,8 @@
 #include "shared/HashSlot.h"
 #include "shared/hkObj.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpRagdoll.h"
+#include "types/hknpRagdollController.h"
 
 // @f4 0x141a767a0
 namespace ns_hknpRagdollKeyFrameHierarchyController_ctor_hkArrayBase {
@@ -107,7 +109,6 @@ int32_t* hknpRagdollKeyFrameHierarchyController_getOutput(Container* container, 
 namespace ns_hknpRagdollKeyFrameHierarchyController_updateControlData {
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 
-class hknpRagdoll;
 class hknpWorld;
 
 namespace hknpRagdollKeyFrameHierarchyUtility {
@@ -135,13 +136,6 @@ struct RagdollControl {
 };
 }
 
-class hknpRagdollController : public hkReferencedObject {
-protected:
-    hkRefPtr<hknpRagdoll> m_ragdoll;
-    float m_weight;
-    hkArray<hkQsTransformf> m_desiredPoseLocalSpace;
-    hkArray<float> m_boneWeights;
-};
 
 class hknpRagdollKeyFrameHierarchyController : public hknpRagdollController {
     hkArray<hknpRagdollKeyFrameHierarchyUtility::ControlData> m_controlDatas;
@@ -165,7 +159,6 @@ void hknpRagdollKeyFrameHierarchyController::updateControlData(
 namespace ns_hknpRagdollKeyFrameHierarchyController_updateControlData_hkArrayBase {
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 
-class hknpRagdoll;
 class hknpWorld;
 
 namespace hknpRagdollKeyFrameHierarchyUtility
@@ -196,14 +189,6 @@ struct RagdollControl
 };
 }
 
-class hknpRagdollController : public hkReferencedObject
-{
-protected:
-    hkRefPtr<hknpRagdoll> m_ragdoll;
-    float m_weight;
-    hkArray<hkQsTransformf> m_desiredPoseLocalSpace;
-    hkArray<float> m_boneWeights;
-};
 
 class hknpRagdollKeyFrameHierarchyController : public hknpRagdollController
 {
@@ -246,12 +231,6 @@ struct hknpRagdoll
     int* m_boneToBodyMap;       // 0x48
 };
 
-class hknpRagdollController
-{
-public:
-    virtual ~hknpRagdollController();
-    char pad08[0x38];
-};
 
 class hknpRagdollKeyFrameHierarchyController : public hknpRagdollController
 {
@@ -551,7 +530,6 @@ HashSlot* hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_Output_reserve(HashTab
 
 // @f4 0x141a77120
 namespace ns_hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_Output_setSize {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -618,14 +596,6 @@ struct hknpRagdollKeyFrameHierarchyUtility
     };
 };
 
-template <typename T>
-class hkArrayBase
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <typename T, typename A>
 class hkArray : public hkArrayBase<T>

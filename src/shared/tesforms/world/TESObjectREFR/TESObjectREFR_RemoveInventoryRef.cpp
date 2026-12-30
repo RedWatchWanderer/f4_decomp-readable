@@ -6,6 +6,7 @@
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "NiPoint3.h"
 #include "OBJ_REFR.h"
+#include "types/LOADED_REF_DATA.h"
 
 class TESBoundObject : public TESForm {};
 template <unsigned Bits, unsigned Age> class BSUntypedPointerHandle {
@@ -80,7 +81,6 @@ struct StackIndices : StackIndexAllocator, BSTArrayBase {
 };
 enum ITEM_REMOVE_REASON { RemoveNone, DropInWorld = 3, MoveToContainer = 4 };
 class TESObjectCELL;
-struct LOADED_REF_DATA;
 class TESObjectREFR : public TESForm {
 public:
   struct RemoveItemData {

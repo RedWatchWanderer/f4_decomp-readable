@@ -28,6 +28,9 @@
 #include "shared/ScatterEntry.h"
 #include "BSFixedString.h"
 #include "fields/BSPathingSolution.h"
+#include "types/BSPathingStreamWrite.h"
+#include "types/BSVirtualPathingNode.h"
+#include "types/BSPathingNode.h"
 
 // @f4 0x14249c410
 namespace ns_BSPathingSolution_ctor {
@@ -125,15 +128,7 @@ public:
     BSTArrayBase base;
 };
 
-class BSVirtualPathingNode {
-public:
-    uint64_t unk00[7];
-};
 
-class BSPathingNode {
-public:
-    uint64_t unk00[9];
-};
 
 class BSPathingSolution : public BSIntrusiveRefCounted {
 public:
@@ -751,14 +746,7 @@ namespace ns_BSPathingSolution_FindTangentOnPath {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-class BSVirtualPathingNode;
 
-class BSPathingNode {
-public:
-  BSPathingLocation Location;
-  MovementMessage *spActionAtNode;
-  NiPoint3 Tangent;
-};
 
 class BSPathingSpline {
 public:
@@ -1217,12 +1205,6 @@ template bool BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112> >::
 namespace ns_BSPathingSolution_FindPointOnPathImpl_BSPathingSpline {
 
 class MovementMessage;
-class BSPathingNode {
-public:
-    BSPathingLocation Location;
-    MovementMessage* spActionAtNode;
-    NiPoint3 Tangent;
-};
 static_assert(sizeof(BSPathingNode) == 0x48, "BSPathingNode must be 0x48");
 
 class BSPathingSpline {
@@ -1427,12 +1409,6 @@ bool BSPathingSolution::FindPointOnPathImpl<BSPathingSpline::SqrLengthFromPointF
 namespace ns_BSPathingSolution_FindPointOnPathImpl_SqrLengthFromVerticalSegmentFunctor {
 
 class MovementMessage;
-class BSPathingNode {
-public:
-    BSPathingLocation Location;
-    MovementMessage* spActionAtNode;
-    NiPoint3 Tangent;
-};
 static_assert(sizeof(BSPathingNode) == 0x48, "BSPathingNode must be 0x48");
 
 class SqrLengthFromVerticalSegmentFunctor {
@@ -3406,15 +3382,6 @@ bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSTArrayHeapAllocator_Write(Ou
 
 // @f4 0x1424a4230
 namespace ns_BSPathingStream_Trait_Write_BSVirtualPathingNode {
-class BSPathingStreamWrite {
-public:
-    // The count overload writes four bytes in PathingStreamSaveGame (0x140f400d0).
-    virtual bool DoWrite(uint32_t value) = 0;
-    virtual bool DoWrite(int64_t value) = 0;
-    virtual bool DoWrite(uint64_t value) = 0;
-    virtual bool DoWrite(float value) = 0;
-    virtual bool DoWrite(const BSFixedString& value) = 0;
-};
 
 template <unsigned Bytes> class BSTSmallArrayHeapAllocator {
     uint32_t capacityAndLocalFlag;

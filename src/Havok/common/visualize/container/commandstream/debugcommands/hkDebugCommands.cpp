@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "types/hkCommand.h"
 
 // @f4 0x141769bf0
 namespace ns_hkDebugCommandProcessor_exec {
@@ -43,27 +44,6 @@ public:
     typedef hkUint32 Argb;
 };
 
-// Havok 2014.1 hkCommandStream.h
-class hkCommand
-{
-public:
-    enum PrimaryType
-    {
-        TYPE_DEBUG_DISPLAY,
-        TYPE_PHYSICS_API,
-        TYPE_PHYSICS_INTERNAL,
-        TYPE_PHYSICS_EVENTS,
-        TYPE_DESTRUCTION_API,
-        TYPE_DESTRUCTION_INTERNAL,
-        TYPE_DESTRUCTION_EVENTS,
-        TYPE_MAX
-    };
-
-    hkUint16 m_sizePaddedTo16;
-    hkUint8  m_filterBits;
-    hkEnum<PrimaryType, hkUint8> m_primaryType;
-    hkUint16 m_secondaryType;
-};
 
 class hkSecondaryCommandDispatcher : public hkReferencedObject
 {

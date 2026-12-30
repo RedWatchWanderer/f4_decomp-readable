@@ -5,18 +5,13 @@
 #include "TESForm.h"
 #include "Setting.h"
 #include <emmintrin.h>
+#include "types/Calendar.h"
 
 // @f4 0x140d1d850
-namespace ns_Calendar_Update {
 class BSTEventSource;
 class LocalBSTEventSource;
-class Calendar;
 BSTEventSource * GetEventSource();
 LocalBSTEventSource * LocalGetEventSource();
-class Calendar {
-public:
-    void Update(float afSeconds);
-};
 
 uint16_t Date_GetDaysInMonth(int);
 
@@ -68,7 +63,6 @@ void Calendar::Update(float afSeconds)
     BSTEventSource_HourPassed_Event_Notify((uint8_t *)this_01,(uint8_t *)&home_10);
     return;
 }
-}   // namespace ns_Calendar_Update
 
 // @f4 0x140d1db40
 namespace ns_Calendar_GetHoursPassed {

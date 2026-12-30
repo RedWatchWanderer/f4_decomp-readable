@@ -10,6 +10,8 @@
 #include "TESObjectREFR.h"
 #include "hknpCollisionTypes.h"
 #include "shared/hknpMaterialIdDiscriminant.h"
+#include "types/NiCamera.h"
+#include "types/BGSPrimitive.h"
 
 // @f4 0x1404070d0
 namespace ns_TESObjectREFR_InitHavokForAcousticSpace {
@@ -150,7 +152,6 @@ struct NiAVObject : NiObjectNET
     char transform[0x6c];
     float scale;
 };
-class NiCamera;
 struct NiUpdateData
 {
     float time;
@@ -159,18 +160,6 @@ struct NiUpdateData
     NiUpdateData() : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
 };
 
-struct BGSPrimitive
-{
-    enum PrimitiveType
-    {
-        None,
-        Box,
-        Sphere
-    };
-    void* methods;
-    PrimitiveType eType;
-    NiPoint3 Radii;
-};
 class hknpConvexShape : public hknpShape
 {
   public:

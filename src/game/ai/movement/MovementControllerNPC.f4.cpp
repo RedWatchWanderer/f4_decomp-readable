@@ -22,6 +22,16 @@
 #include "BSTSingletonImplicit.h"
 #include "IMovementInterface.h"
 #include "TESForm.h"
+#include "types/BGSAction.h"
+#include "types/BGSSaveGameBuffer.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/IMovementMotionDrivenControl.h"
+#include "types/MovementMessage.h"
+#include "types/IMovementControllerDataTracker.h"
 
 // @f4 0x140f27f00
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -137,7 +147,6 @@ public:
     ~BSFixedString();
     void* pData;
 };
-class BGSAction;
 class TESIdleForm;
 class ActionInput {
 public:
@@ -417,14 +426,6 @@ namespace ns_MovementControllerNPC_SaveGame {
 // The animation test takes the actor returned by the buffer as its only argument.
 extern bool Actor_ShouldSaveAnimationData(const Actor *self);
 
-class BGSSaveGameBuffer {
-public:
-  virtual ~BGSSaveGameBuffer();
-  virtual TESForm *GetForm();
-  virtual TESObjectREFR *GetReference();
-  virtual Actor *GetActor();
-};
-class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
 
 namespace BSPathingStream { template <class T> struct Trait; }
 class BSPathingStreamWrite {
@@ -714,8 +715,6 @@ void MovementControllerNPC::SaveGame(BGSSaveFormBuffer &arStream) const {
 
 // @f4 0x140f29510
 namespace ns_MovementControllerNPC_LoadGame {
-class BGSLoadGameBuffer {};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BSPathingStreamRead {
 public:
   void Read(unsigned &value) { DoRead(value); }
@@ -789,8 +788,6 @@ public:
   bool SetSize(unsigned count);
   T &operator[](unsigned i) { return static_cast<T *>(this->data)[i]; }
 };
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingLocation {
 public:
   NiPoint3 Location;
@@ -810,12 +807,6 @@ struct OptWarpToMessage {
     stream.Read(Angle);
     stream.Read(uiMessageCount);
   }
-};
-class IMovementMotionDrivenControl : public IMovementInterface {
-public:
-  virtual ~IMovementMotionDrivenControl();
-  virtual void SetAnimationDriven();
-  virtual void SetMotionDriven();
 };
 class MovementControllerNPC {
 public:
@@ -932,14 +923,6 @@ unsigned int GenerateCRC(unsigned int& arCRC, const char* __restrict apString, F
 // MovementMessageNewPath::GetClassType's lazily computed type CRC (bss, runtime-initialized).
 extern unsigned int MovementMessageNewPath_GetClassType_icrc;
 
-class MovementMessage {
-public:
-    virtual ~MovementMessage();
-    virtual unsigned int GetMessageType() const;  // forwards to GetType
-    virtual unsigned int GetType() const = 0;
-
-    volatile long iRefCount;
-};
 
 class MovementMessageNewPath : public MovementMessage {
 public:
@@ -963,7 +946,6 @@ public:
     const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
 };
 
-class IMovementControllerDataTracker;
 class MovementControllerNPC {
 public:
     bool HasNewPathMessage() const;
@@ -1040,11 +1022,9 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-class BSNavmeshInfo;
 
 
 // A point on a navmesh.  src: PC_PDB_2019 BSPathingLocation
-class BSPathingCell;
 class BSPathingLocation {
 public:
     BSPathingLocation(const BSPathingLocation& arLocation);

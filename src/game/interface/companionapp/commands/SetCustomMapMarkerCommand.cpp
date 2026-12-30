@@ -10,6 +10,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "types/PipboyCommandResult.h"
 
 // @f4 0x1409f9f30
 namespace ns_SetCustomMapMarkerCommand_lambda_3917b636_operator_call {
@@ -81,7 +82,6 @@ SetCustomMapMarkerCommand::SetCustomMapMarkerCommand(unsigned int auiId)
 }   // namespace ns_SetCustomMapMarkerCommand_ctor
 
 // @f4 0x1409fa000
-namespace ns_SetCustomMapMarkerCommand_Init {
 namespace Json {
 
 // A JSON value: array element access and conversions.
@@ -96,7 +96,6 @@ public:
 }  // namespace Json
 
 // Places a custom map marker: two coordinates and an optional flag.  src: RTTI (class name)
-class PipboyCommandResult;
 struct SetCustomMapMarkerCommand {
     const void* const* vtable;
     void* unk08;
@@ -119,7 +118,6 @@ void SetCustomMapMarkerCommand::Init(Json::Value& arguments)
         isLocalMap = arguments.Json_Value_operator_index_uint_jsoncpp(2).asBool();
     }
 }
-}   // namespace ns_SetCustomMapMarkerCommand_Init
 
 // @f4 0x1409fa1a0
 namespace ns_SetCustomMapMarkerCommand_lambda_a4363942_operator_call {

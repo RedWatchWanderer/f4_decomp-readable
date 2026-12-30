@@ -7,6 +7,7 @@
 #include "shared/HandleManager.h"
 #include "Actor.h"
 #include "shared/BGSPackageDataList.h"
+#include "types/BGSVisitProceduresInitActorLocation.h"
 
 // @f4 0x1406dae30
 namespace ns_BGSProcedureFollowTo_Process {
@@ -133,7 +134,6 @@ public:
 };
 
 class TESQuest;
-class BGSVisitProceduresInitActorLocation;
 
 class BGSPackageDataBool : public IPackageData
 {

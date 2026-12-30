@@ -9,6 +9,9 @@
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
 #include "WEAPON_STATE.h"
+#include "types/HUDModeInitParams.h"
+#include "types/PlayerWeaponReloadEvent.h"
+#include "types/PlayerSetWeaponStateEvent.h"
 
 // @f4 0x140a0e530
 namespace ns_HUDAmmoCounter_ctor {
@@ -207,7 +210,6 @@ public:
 };
 
 // The HUD modes a HUD part shows in.  src: PC_PDB_2019 (struct name)
-struct HUDModeInitParams;
 
 // One part of the HUD.  src: PC_PDB_2019 (class name); size src: reasoned (the first member of each part at +0xF8)
 class HUDComponentBase : public BSGFxShaderFXTarget {
@@ -236,9 +238,7 @@ const HUDModeInitParams& nsHUDModes_QExperienceMeterModesA();
 const HUDModeInitParams& nsHUDModes_QQuestUpdateModesA();
 
 
-class PlayerWeaponReloadEvent;
 class PlayerCrosshairModeEvent;
-class PlayerSetWeaponStateEvent;
 // The crosshair mode sink holds a larger value.  src: reasoned (0x20 between the sinks)
 template <>
 class BSTValueEventSink<PlayerCrosshairModeEvent> {
@@ -503,7 +503,6 @@ public:
 };
 
 // The HUD modes a HUD part shows in.  src: PC_PDB_2019 (struct name)
-struct HUDModeInitParams;
 
 // One part of the HUD.  src: PC_PDB_2019 (class name); size src: reasoned (the first member of each part at +0xF8)
 class HUDComponentBase : public BSGFxShaderFXTarget {

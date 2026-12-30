@@ -18,7 +18,6 @@ struct hknpShapeCastQuery {
     hkcdRay m_ray;
     hkPadSpu<float> m_accuracy, m_startTolerance, m_hitTolerance;
 };
-class hknpBody;
 struct hknpShapeQueryInfo {
     const hknpBody* m_body;
     const hknpShape *m_rootShape, *m_parentShape;

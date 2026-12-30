@@ -43,6 +43,15 @@
 #include "BSFixedString.h"
 #include "BSPathingLocation.h"
 #include "shared/CombatState.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BGSLocation.h"
+#include "types/ActorMover.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/ActorMagicCaster.h"
+#include "types/ActionInput.h"
+#include "types/CombatPathingGoalPolicyReturnToCombatArea.h"
 
 // @f4 0x14116d0c0
 namespace ns_CombatBehaviorFaceAngle_ctor {
@@ -649,7 +658,6 @@ UnreachableTargetAddedSink::~UnreachableTargetAddedSink()
 
 // @f4 0x14116e420
 namespace ns_CombatBehaviorCheckUnreachableTarget_SaveGame {
-class BGSLoadGameBuffer;
 class CombatObjectSaveLoadManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -1682,7 +1690,6 @@ public:
 };
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
@@ -1723,14 +1730,9 @@ class bhkCharacterStateChangeEvent;
 struct MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { struct PerkValueChangedEvent; struct PerkEntryUpdatedEvent; }
 struct ActorCPMEvent;
-class BGSLocation;
-class ActorMover;
-class BGSKeyword;
 class TESPackage;
 class CombatController;
 class TESFaction;
-class BGSDialogueBranch;
-class ActorMagicCaster;
 class MagicItem;
 class CastPowerItem;
 class TESRace;
@@ -2722,15 +2724,6 @@ public:
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
 
-class ActionInput
-{
-public:
-	struct Data
-	{
-		BGSEquipIndex kEquipIndex;
-		Data(BGSEquipIndex akEquipIndex) { kEquipIndex = akEquipIndex; }
-	};
-};
 
 extern const float real_7f7fffff;
 extern const float CombatPath_DEFAULT_RADIUS;
@@ -3410,8 +3403,6 @@ public:
     static void operator delete(void* p);
     char pad[0x110];
 };
-// src: RTTI
-class CombatPathingGoalPolicyReturnToCombatArea {};
 // src: RTTI
 template<class B, class G, class S> class CombatPathBuilderT : public B {
 public:
@@ -4579,7 +4570,6 @@ struct SaveWrapper {
     __forceinline ~SaveWrapper() { PathingStreamSaveGame_dtor(this); }
 };
 
-class CombatPathingGoalPolicyReturnToCombatArea {};
 
 template <class GoalT, class SearchT>
 class CombatPathRequestGeneric {

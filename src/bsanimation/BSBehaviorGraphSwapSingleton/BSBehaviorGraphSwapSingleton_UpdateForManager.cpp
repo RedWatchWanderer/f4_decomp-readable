@@ -6,6 +6,10 @@
 #include <intrin.h>
 #include "shared/SubgraphHandle.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/BSAnimationGraphManager.h"
+#include "types/BSSubBehaviorGraphSingleton.h"
+#include "types/SharedBehaviorGraphData.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 extern "C" {
 extern __declspec(thread) int etMemContextS;
@@ -13,8 +17,6 @@ __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
 
-class BSAnimationGraphManager;
-class BSSubBehaviorGraphSingleton;
 class BShkbAnimationGraph;
 class hkbStateMachine;
 class hkbGenerator;
@@ -68,10 +70,6 @@ public:
     hkStringPtr m_name;
 };
 
-struct SharedBehaviorGraphData {
-    char cBindingData[0xc0];
-    hkbBehaviorGraph* pRootSubGraph;
-};
 
 struct BehaviorGraphSwapData {
     SubgraphHandle SubgraphHandle;
@@ -82,7 +80,6 @@ struct BehaviorGraphSwapData {
     bool IsInUse() const { return ucUseCount > 0 || bWaitingForRemove; } // src: reasoned (inline test the code repeats)
 };
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Allocator, unsigned int Count>
 class BSTObjectArena : public Allocator {

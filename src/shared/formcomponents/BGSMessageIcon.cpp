@@ -7,6 +7,7 @@
 #include "shared/ManagedObject.h"
 #include "TESForm.h"
 #include "BaseFormComponent.h"
+#include "types/TESIcon.h"
 
 // @f4 0x140142540
 namespace ns_BGSMessageIcon_ctor {
@@ -31,14 +32,6 @@ extern "C" BGSMessageIcon_140142540* BGSMessageIcon_ctor(BGSMessageIcon_14014254
 
 // @f4 0x140142580
 namespace ns_BGSMessageIcon_dtor {
-class TESIcon {
-public:
-    virtual ~TESIcon();
-    virtual uint32_t GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    const void* textureName;
-};
 
 struct BGSMessageIcon {
     const void* dispatch;
@@ -68,11 +61,6 @@ namespace ns_BGSMessageIcon_InitializeDataComponent {
 // Private stand-ins until include/ has the types; members after CommonLibF4 FormComponents.h.
 
 
-class TESIcon : public BaseFormComponent
-{
-public:
-    unsigned char unknown008[0x8];
-};
 
 // src: RTTI (BGSMessageIcon)
 class BGSMessageIcon : public BaseFormComponent
@@ -98,11 +86,6 @@ namespace ns_BGSMessageIcon_ClearDataComponent {
 // Private stand-ins until include/ has the types; members after CommonLibF4 FormComponents.h.
 
 
-class TESIcon : public BaseFormComponent
-{
-public:
-    unsigned char unknown008[0x8];
-};
 
 // src: RTTI (BGSMessageIcon)
 class BGSMessageIcon : public BaseFormComponent

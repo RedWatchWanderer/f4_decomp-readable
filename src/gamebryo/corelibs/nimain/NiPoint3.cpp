@@ -11,6 +11,7 @@
 #include "shared/NiBinaryStream.h"
 #include "NiPoint4.h"
 #include "shared/Writer.h"
+#include "types/NiStream.h"
 
 // @f4 0x141b8f880
 namespace ns_NiPoint3_TransformPoint {
@@ -174,13 +175,6 @@ uint64_t NiPoint3_SaveBinary(uint64_t self, uint64_t stream)
 
 // @f4 0x141b8fd30
 namespace ns_NiBinaryStreamSave_float {
-// Reads and writes Gamebryo object files.  src: RTTI
-class NiStream {
-public:
-    uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
-};
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>

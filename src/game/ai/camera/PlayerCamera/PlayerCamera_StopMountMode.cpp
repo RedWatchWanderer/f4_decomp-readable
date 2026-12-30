@@ -3,12 +3,8 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "shared/HandleManager.h"
+#include "types/BSInputEventReceiver.h"
 
-class BSInputEventReceiver {
-public:
-    virtual ~BSInputEventReceiver();
-    bool bEnabled;
-};
 
 struct IdleInputEvent;
 class UserEventEnabledEvent;

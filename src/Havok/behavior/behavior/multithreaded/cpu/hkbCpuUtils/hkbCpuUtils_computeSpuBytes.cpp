@@ -2,6 +2,7 @@
 #include "hkbGeneratorOutput.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkaAnimation.h"
 
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
@@ -61,23 +62,6 @@ class hkbClipGenerator;
 
 #define ROUND_UP_FOR_SPU(x) HK_NEXT_MULTIPLE_OF(128, x)
 
-class hkaAnimation : public hkReferencedObject {
-public:
-  struct DataChunk;
-  virtual void sampleTracks(float time, hkQsTransformf *transforms, float *floats) const = 0;
-  virtual void samplePartialTracks(float time, unsigned maxTransforms, hkQsTransformf *transforms,
-                                   unsigned maxFloats, float *floats) const;
-  virtual void sampleIndividualTransformTracks(float time, const short *tracks, unsigned count,
-                                               hkQsTransformf *transforms) const = 0;
-  virtual void sampleIndividualFloatTracks(float time, const short *tracks, unsigned count,
-                                           float *floats) const = 0;
-  virtual int getSizeInBytes() const = 0;
-  virtual int getNumOriginalFrames() const = 0;
-  virtual int getNumDataChunks(unsigned frame, float delta) const;
-  virtual void getDataChunks(unsigned frame, float delta, DataChunk *chunks, int count) const;
-  virtual int getMaxSizeOfCombinedDataChunks() const;
-  virtual int getMaxDecompressionTempBytes() const;
-};
 
 class hkaAnimationBinding : public hkReferencedObject {
 public:

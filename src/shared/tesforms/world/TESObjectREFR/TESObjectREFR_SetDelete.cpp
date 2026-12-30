@@ -6,21 +6,15 @@
 #include "BSReadWriteLock.h"
 #include "BSPointerHandle.h"
 #include "shared/TESDataHandler.h"
+#include "types/TESContainer.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSSaveLoadGame.h"
 
 class TESBoundObject;
-class TESContainer;
-class ExtraDataList;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
 
-// the save/load manager's global flags (src: PC_PDB_2019 layout)
-class BGSSaveLoadGame
-{
-public:
-	unsigned char pad_0000[0x360];
-	unsigned int iGlobalFlags;
-};
 
 // src: PC_PDB_2019 layouts of the inventory item, its stacks and the stack functors
 class BGSInventoryItem

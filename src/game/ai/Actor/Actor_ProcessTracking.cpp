@@ -9,12 +9,12 @@
 #include "BSFaceGenAnimationData.h"
 #include "BSFixedString.h"
 #include "NiAVObject.h"
+#include "types/ActorKnowledge.h"
+#include "types/BGSScene.h"
+#include "types/BGSStoryEventManager.h"
+#include "types/BSPathingFaceTarget.h"
+#include "types/PlayerCamera.h"
 
-class ActorKnowledge;
-class BGSScene;
-class BGSStoryEventManager;
-class BSPathingFaceTarget;
-class PlayerCamera;
 class UI;
 class bhkCharacterController;
 

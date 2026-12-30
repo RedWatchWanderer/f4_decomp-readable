@@ -14,6 +14,10 @@
 #include "shared/TESModel.h"
 #include "NiObjectNET.h"
 #include "shared/ProcessLists.h"
+#include "types/BGSAnimationSequencer.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/ActorCause.h"
+#include "types/BGSEquipSlot.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 typedef NiPointer<TESObjectREFR> RefPointer;
@@ -50,15 +54,11 @@ class TESTopicInfo;
 class TESPackage;
 class DialogueResponse;
 class BGSScene;
-class BGSAnimationSequencer;
-class BGSDialogueBranch;
-class ActorCause;
 class BGSOutfit;
 class ExtraDataList;
 class TrapData;
 class TESBoundObject;
 class BGSObjectInstance;
-class BGSEquipSlot;
 class MagicCaster;
 class TESActorBase;
 class BSFaceGenNiNode;

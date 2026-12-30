@@ -1,6 +1,7 @@
 #include "hkPlanarPrelude.h"
 #include "hkbContext.h"
 #include "hkbGeneratorOutput.h"
+#include "types/hkCriticalSection.h"
 
 class hkaBone;
 class hkaSkeletonMapper;
@@ -8,7 +9,6 @@ class hkaMirroredSkeleton;
 class hkbAnimationBindingSet;
 class hkbCharacterData;
 class hkbSymbolIdMap;
-class hkCriticalSection;
 class hkbRagdollDriver;
 class hkbRagdollInterface;
 class hkbRagdollController;

@@ -3,6 +3,8 @@
 #include "Setting.h"
 #include "shared/BSAudio.h"
 #include "shared/BSISoundCategory.h"
+#include "types/BSSoundCategoryHandle.h"
+#include "types/BGSGrassManager.h"
 
 // @f4 0x140bc1170
 namespace ns_StartMenuBase_SendGameplayOptions {
@@ -384,11 +386,6 @@ class BSAudioManager {
 public:
     void SetMasterVolume(float afNewVol);
 };
-class BSSoundCategoryHandle {
-public:
-    void SetVolume(float afVolume);
-    unsigned long long h;
-};
 class TESForm {
 public:
     static TESForm *GetFormByNumericID(unsigned int aiSearchID);
@@ -406,7 +403,6 @@ namespace SettingHandlerMap { void SettingUpdated(const Setting &arSetting); }
 namespace Rumble { void SetRumble(bool abOn); }
 namespace SendHUDMessage { void UpdateHUDOpacity(); }
 class TES { public: static void InitFadeOutMultipliers(); };
-class BGSGrassManager { public: void UpdateGrassRadius(); };
 void UpdateMeshLODFadeSettings();
 namespace BSAudioUtil { float AudioSliderToVolume(float f); }
 namespace TESAudio { SettingT<INIPrefSettingCollection> &QMasterAudioVolumeSetting(); }

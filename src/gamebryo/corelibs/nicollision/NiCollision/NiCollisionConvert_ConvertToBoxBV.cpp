@@ -2,10 +2,10 @@
 #include <string.h>
 #include "MemoryManager.h"
 #include "shared/NiBoundingVolume.h"
+#include "types/NiStream.h"
 
 // src: PC_PDB_2019 0x141bf3380 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts)
-class NiStream;
 class NiTransform;
 
 extern char MemoryManager_Instance_cbuffer[];

@@ -7,6 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/Vector4.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpSolverIdDiscriminant.h"
 
 // @f4 0x14174e8b0
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
@@ -403,9 +404,6 @@ namespace ns_hknpMotion_getPointVelocity_2 {
 #define g_vectorfConstants g_vectorfConstants_2
 
 
-struct hknpSolverIdDiscriminant
-{
-};
 
 
 class hknpMotion

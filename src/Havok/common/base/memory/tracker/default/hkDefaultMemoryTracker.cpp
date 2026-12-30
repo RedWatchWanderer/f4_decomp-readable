@@ -1122,8 +1122,6 @@ uint64_t hkCachedHashMap_getValue(int64_t *self,int it)
 // @f4 0x141ac4590
 namespace ns_hkStringMap_getValue {
 class Dummy;
-struct hkStringMapOperations;
-struct hkDefaultMemoryTrackerAllocator;
 
 class hkMemoryTracker
 {

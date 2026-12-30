@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "TESFileContainer.h"
 #include "TESForm.h"
+#include "types/BSNavmeshObstacleData.h"
 
 // @f4 0x1424d6ab0
 namespace ns_DynamicNavmesh_dtor {
@@ -224,7 +225,6 @@ public:
 };
 
 
-class BSNavmeshObstacleData : public NiRefObject {};
 
 class BSNavmesh {
 public:

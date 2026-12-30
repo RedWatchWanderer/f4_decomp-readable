@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include <new>
+#include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141dee590
 namespace ns_finishLoadedObjecthkbGravityModifier {
@@ -39,11 +40,6 @@ void cleanupLoadedObjecthkbGravityModifier(Object* apArg1)
 namespace ns_getVtablehkbGravityModifier {
 // src: PC_PDB_2019 0x141dee5c0
 
-class hkFinishLoadedObjectFlag
-{
-public:
-	int m_i;
-};
 
 class hkbGravityModifier
 {

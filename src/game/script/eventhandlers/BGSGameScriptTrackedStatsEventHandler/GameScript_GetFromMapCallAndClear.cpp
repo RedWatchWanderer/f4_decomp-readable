@@ -7,6 +7,7 @@
 #include "BSTEventSink.h"
 #include <intrin.h>
 #include "shared/BSIntToType.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // src: PDB 1.10.155 (GameScript::GetFromMapCallAndClear<BSFixedString, GameScript::Internal::StatsEventList, <lambda_a46d6316c232e61a5baa923f7276f6a7> >, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -141,11 +142,6 @@ struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
     BSTScatterTableEntry* pNext;
 };
 
-// src: PDB 1.10.155 (struct template BSTScatterTableHeapAllocator)
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 // src: PDB 1.10.155 (struct template BSTScatterTableTraits; typedef names are ours)
 template <class TLookup, class TStored, template <class, class> class TStorage, class THashPolicy, class TAllocator, unsigned int CHUNK>

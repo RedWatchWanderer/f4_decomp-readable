@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "types/NiRTTI.h"
 
 // @f4 0x141c2b5c0
 void NiBlendInterpolator_LoadBinary();
@@ -268,7 +269,6 @@ void* BSBlendTreadTransfInterpolator::BSBlendTreadTransfInterpolator_scalar_dele
 
 // @f4 0x141c2bc50
 namespace ns_BSBlendTreadTransfInterpolator_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSBlendTreadTransfInterpolator_ms_RTTI;
 
 class BSBlendTreadTransfInterpolator {

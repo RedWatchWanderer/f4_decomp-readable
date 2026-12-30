@@ -88,7 +88,6 @@ Object* TESRegionDataMap_ctor_2(Object* apThis, Arg1* apArg1)
 }   // namespace ns_TESRegionDataMap_ctor_2
 
 // @f4 0x14028e6d0
-namespace ns_TESRegionDataMap_ctor_TESRegionData {
 // The base subobject lives at offset zero of the map and supplies its vtable.
 namespace TESRegionData_ctor_2 {
 struct Base {
@@ -122,7 +121,6 @@ TESRegionDataMap::TESRegionDataMap(const TESRegionDataMap& other)
     if (other.GetType() == 4)
         BSFixedStringCS_operator_assign(&entries, &other.entries);
 }
-}   // namespace ns_TESRegionDataMap_ctor_TESRegionData
 
 // @f4 0x14028e740
 namespace ns_TESRegionDataMap_dtor {

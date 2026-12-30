@@ -23,6 +23,9 @@
 #include "shared/QueuedPromoteReferencesTask.h"
 #include "shared/IOTask.h"
 #include "shared/TreeNode.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/UnloadedRefData.h"
 
 // @f4 0x14018b5e0
 namespace ns_BGSDynamicPersistenceManager_lambda_3917b636_operator_call {
@@ -1363,10 +1366,6 @@ bool UInt32ScrapTree::InsertEntry(
 
 // @f4 0x14018d9e0
 namespace ns_BSTBTreePolicy_InsertEntry_uint_BSTScrapSet {
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc {
-    ScrapHeap* arena;
-};
 template <class Key> class BSTScrapSet {
 public:
     struct Entry { Key key; Entry() {} Entry(const Entry& rhs) : key(rhs.key) {} };
@@ -2171,12 +2170,6 @@ void* QueuedPromoteReferencesTask_scalar_deleting_dtor(void* object, uint32_t fl
 
 // @f4 0x14018e690
 namespace ns_BSTArray_UnloadedRefData_BSTArrayHeapAllocator_Add {
-// UnloadedRefData
-struct UnloadedRefData {
-    uint32_t value0;
-    uint32_t value1;
-    uint32_t value2;
-};
 
 // BSTArray<UnloadedRefData, BSTArrayHeapAllocator>
 struct UnloadedRefDataArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -2560,16 +2553,6 @@ public:
     T* object;
 };
 
-// The block of a BSTArray taken from a thread's scrap heap.  src: PC_PDB_2019 (class name)
-class BSScrapArrayAllocator
-{
-public:
-    void Deallocate();
-
-    uint64_t pScrapHeap;
-    void* data;
-    uint32_t capacity;
-};
 
 // The engine's dynamic array: the allocator's block followed by the element count.  src: PC_PDB_2019 (class name)
 template <class T, class Allocator>

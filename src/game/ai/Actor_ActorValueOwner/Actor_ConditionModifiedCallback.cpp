@@ -5,13 +5,13 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "types/BGSBodyPartData.h"
+#include "types/BGSObjectInstanceExtra.h"
+#include "types/BaseExtraList.h"
+#include "types/TBO_InstanceData.h"
 
 class BGSBodyPart;
-class BGSBodyPartData;
-class BGSObjectInstanceExtra;
-class BaseExtraList;
 class IFormFactory;
-class TBO_InstanceData;
 
 extern void PerceptionConditionModified(class Actor *apActor, bool abCrippleStatusChanged,
                           float afNewValue);
@@ -64,12 +64,6 @@ template <class T> struct WritePolicy {
   static void Unlock(T &l) { l.UnlockWrite(); }
 };
 
-class BaseExtraList {
-public:
-  BSExtraData *pHead;
-  BSExtraData **ppTail;
-  unsigned char *pFlags;
-};
 class ExtraDataList : public BSIntrusiveRefCounted {
 public:
   BaseExtraList ExtraData;

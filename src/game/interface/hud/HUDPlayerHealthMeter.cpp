@@ -20,6 +20,7 @@
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
 #include "shared/BSTValueRequestEvent.h"
+#include "types/BSGFxShaderFXTarget.h"
 
 // @f4 0x140a816a0
 namespace ns_HUDPlayerHealthMeter_lambda_3917b636_operator_call {
@@ -1299,10 +1300,6 @@ extern const unsigned char BSTValueEventSink_CurrentRadsPercentOfLethal_vftable[
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal;
 
-struct BSGFxShaderFXTarget { // src: PC_PDB_2019 0x140a82a40
-    void* __vftable;
-    unsigned char body[0xA8];
-};
 
 struct BSTValueEventSink_ShowingWideSubtitleEvent { // src: PC_PDB_2019 0x140a82a40
     void* __vftable;

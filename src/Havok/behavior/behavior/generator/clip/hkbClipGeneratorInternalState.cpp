@@ -10,7 +10,6 @@
 #include "shared/ThreadData.h"
 
 // @f4 0x1419ac2c0
-namespace ns_hkbClipGenerator_createInternalState {
 // src: PC_PDB_2019 0x1419ac2c0
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -50,7 +49,6 @@ hkReferencedObject* hkbClipGenerator::createInternalState()
 {
     return new hkbClipGeneratorInternalState();
 }
-}   // namespace ns_hkbClipGenerator_createInternalState
 
 // @f4 0x1419ac320
 namespace ns_hkbClipGenerator_getInternalState {

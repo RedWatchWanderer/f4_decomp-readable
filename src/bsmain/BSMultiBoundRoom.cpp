@@ -12,6 +12,11 @@
 #include <DirectXMath.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "types/BSMultiBound.h"
+#include "types/BSPortal.h"
+#include "types/BSOcclusionShape.h"
+#include "types/BSLight.h"
+#include "types/BSMultiBoundNode.h"
 
 // @f4 0x141caaa20
 class BSMultiBoundRoom;
@@ -182,20 +187,11 @@ public:
 };
 
 
-class BSMultiBound;
-class BSPortal;
-class BSOcclusionShape;
-class BSLight;
 
 template<> void NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<BSMultiBound> >::RemoveAll() throw();
 
 template<class T> class NiTPointerList : public NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, T> {};
 
-class BSMultiBoundNode {
-public:
-    virtual ~BSMultiBoundNode() throw();
-    char pad08[0x148];
-};
 
 class BSMultiBoundRoom : public BSMultiBoundNode {
 public:
@@ -385,10 +381,6 @@ void KeyedListOwner168::BSMultiBoundRoom_RemoveOccluder(uint64_t key) {
 
 // @f4 0x141caaef0
 namespace ns_BSMultiBoundRoom_QPointWithin {
-class BSMultiBound {
-public:
-    bool GetPointWithin(const NiPoint3& point) const;
-};
 
 
 class BSMultiBoundRoom {
@@ -863,9 +855,6 @@ public:
         return value;
     }
 };
-class BSPortal;
-class BSOcclusionShape;
-class BSLight;
 class BSMultiBoundRoom : public BSMultiBoundNode
 {
 public:
@@ -1490,7 +1479,6 @@ ListItem* PointerList::NiTPointerListBase_RemoveHead_BSOcclusionShape()
 
 // @f4 0x141cab840
 namespace ns_NiTPointerListBase_RemovePos_BSOcclusionShape {
-class BSOcclusionShape;
 
 typedef void* NiTListIterator;
 

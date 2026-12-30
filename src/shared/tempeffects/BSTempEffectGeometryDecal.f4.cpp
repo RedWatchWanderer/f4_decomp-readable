@@ -7,6 +7,10 @@
 #include "MemoryManager.h"
 #include "NiAVObject.h"
 #include "NiPointer.h"
+#include "types/BSTriShape.h"
+#include "types/BSTempEffect.h"
+#include "types/NiNode.h"
+#include "types/NiCamera.h"
 
 // @f4 0x140730ab0
 namespace ns_BSTempEffectGeometryDecal_dtor {
@@ -87,7 +91,6 @@ public:
     NiNode *GetParent() const { return parent; }
 };
 class BSGeometry : public NiAVObject {};
-class BSTriShape : public BSGeometry {};
 class NiNode : public NiAVObject {
 public:
     void RemoveChild(NiAVObject *child) {
@@ -102,11 +105,6 @@ class BSFadeNode : public NiNode {
 public:
     char nodeState[0xd8];
     unsigned __int64 flags;
-};
-class BSTempEffect {
-public:
-    virtual ~BSTempEffect();
-    char effectState[0x28];
 };
 class BSTempEffectGeometryDecal : public BSTempEffect {
 public:
@@ -187,15 +185,7 @@ class BSTriShape : public BSGeometry {
 public:
   unsigned int uiRequiredCount;
 };
-class NiNode : public NiAVObject {};
 
-class BSTempEffect {
-public:
-  virtual ~BSTempEffect();
-  char pad08[0x1c];
-  bool bInitialized;
-  char pad25[0x0b];
-};
 class SkinnedDecalCSData;
 class BSTempEffectGeometryDecal : public BSTempEffect {
 public:
@@ -246,7 +236,6 @@ namespace ns_BSTempEffectGeometryDecal_Attach {
 extern __declspec(thread) int32_t etMemContextS;
 extern uint64_t appTimer_uiLastTime;
 
-class NiCamera;
 class NiUpdateData
 {
 public:
@@ -304,9 +293,6 @@ class BSGeometry : public NiAVObject
 {
 };
 
-class BSTriShape : public BSGeometry
-{
-};
 
 
 class BSTempEffect : public NiObject

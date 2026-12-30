@@ -15,30 +15,7 @@ class hknpMotion;
 class hknpShape;
 struct hknpContactJacobian;
 
-// src: reasoned partial material layout and contact impulse fields
-class hknpMaterial {
-public:
-    hkStringPtr m_name;
-    hkUlong m_userData;
-    hkUint32 m_flags;
-    hkHalf m_dynamicFriction;
-    hkHalf m_staticFriction;
-    hkHalf m_restitution;
-    hkHalf m_weldingTolerance;
-    float m_maxContactImpulse;
-    float m_fractionOfClippedImpulseToApply;
-};
 
-// src: reasoned collision body prefix and material member
-struct hknpCdBodyBase {
-    const hknpBody* m_body;
-    const hknpMotion* m_motion;
-    const hknpShape* m_rootShape;
-    const hknpBodyQuality* m_quality;
-    const hknpMaterial* m_material;
-    hkUint32 m_shapeKey;
-    hkUint32 m_collisionFilterInfo;
-};
 
 // src: PC_PDB_2019
 struct hknpCdBody : hknpCdBodyBase {

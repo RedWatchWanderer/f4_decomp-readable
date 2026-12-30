@@ -255,7 +255,6 @@ FixedString* MovementHandlerAgentGraphDrivenAnimationDriven_QClassAgentType()
 }   // namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_QClassAgentType
 
 // @f4 0x140282d70
-namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_GetAgentSaveType {
 // Graph-driven, animation-driven movement agent handler (RTTI).
 class MovementHandlerAgentGraphDrivenAnimationDriven
 {
@@ -268,7 +267,6 @@ unsigned char MovementHandlerAgentGraphDrivenAnimationDriven::GetAgentSaveType()
 {
     return 0x83;
 }
-}   // namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_GetAgentSaveType
 
 // @f4 0x140282d80
 namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_QClassAgentSaveType {

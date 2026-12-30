@@ -3,24 +3,13 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "NiPoint3.h"
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
+#include "types/TESObjectCELL.h"
+#include "types/BSPathingCell.h"
+#include "types/PathingCell.h"
 
 class TESWorldSpace;
-class TESObjectCELL;
 
-// src: PC_PDB_2019 (BSPathingCell: the pathing system's cell interface)
-class BSPathingCell
-{
-public:
-    virtual ~BSPathingCell();
-};
 
-// src: PC_PDB_2019 (PathingCell: the game's pathing cell)
-class PathingCell : public BSPathingCell
-{
-public:
-    TESWorldSpace* GetWorldSpace() const;
-    TESObjectCELL* GetInteriorCell() const;
-};
 
 typedef BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> PathingCellPointer;
 

@@ -28,12 +28,16 @@
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/hclClothInstance.h"
+#include "types/bhkBipedOrientationController.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "shared/hknpStepInput.h"
+#include "types/hkTask.h"
 
 // @f4 0x141d6c590
 namespace ns_hclBSWorld_AddClothInstances {
 // hclBSWorld::AddClothInstances: adds every cloth instance the world does not hold yet, under the world's write lock.
 
-class hclClothInstance;
 
 
 
@@ -1340,10 +1344,6 @@ class hknpBSShapeCodec {
 public:
   virtual ~hknpBSShapeCodec();
 };
-class bhkBipedOrientationController {
-public:
-  virtual ~bhkBipedOrientationController();
-};
 class bhkCollisionFilter {
 public:
   virtual ~bhkCollisionFilter();
@@ -1835,9 +1835,6 @@ private:
 };
 
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
-{
-};
 
 template <class T, class Alloc, unsigned int N>
 class BSTObjectArena : public Alloc
@@ -2985,7 +2982,6 @@ extern bhkCollisionFilter *BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
 extern bool bhkWorld_bInitGroupDuringAdd;
 extern const __m128 vBS2HkScaleSC_bhkWorld;
 
-struct BSTObjectArenaScrapAlloc;
 
 template <class T, class Alloc, unsigned int N> class BSTObjectArena {
 private:
@@ -3095,7 +3091,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(voi
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* hSemaphore, long lReleaseCount, long* lpPreviousCount);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* hHandle, unsigned long dwMilliseconds, int bAlertable);
 
-struct hknpStepInput;
 class hknpSolverData;
 
 class hknpWorld
@@ -3104,11 +3099,6 @@ public:
     void generateCollideTasks(const hknpStepInput& stepInput, struct hkTaskGraph* taskGraph, hknpSolverData*& solverData);
 };
 
-class hkTask : public hkReferencedObject
-{
-public:
-    virtual void process() = 0;
-};
 
 struct hkTaskGraph
 {

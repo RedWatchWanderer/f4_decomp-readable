@@ -13,12 +13,13 @@
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "shared/HandleManager.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "IMovementState.h"
+#include "types/MovementAgent.h"
 
 // @f4 0x140f3eee0
 namespace ns_MovementTweenerAgentNodeFollower_ctor {
 extern const uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-class IMovementState;
 class MovementAgent {
 public:
     virtual ~MovementAgent();
@@ -405,7 +406,6 @@ void MovementTweenerAgentNodeFollower::SetFollowNode(RefObj** pNew)
 }   // namespace ns_MovementTweenerAgentNodeFollower_SetFollowNode
 
 // @f4 0x142aafee0
-namespace ns_init_autoRegisterMovementTweenerAgentNodeFollower {
 class BSFixedString {
 public:
     const char* data;
@@ -416,10 +416,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
 }
 
-class MovementAgent {
-public:
-    static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
-};
 
 
 extern "C" {
@@ -468,4 +464,3 @@ int InitMovementTweenerAgentNodeFollowerCreator() {
     }
     return atexit(atexit_autoRegisterMovementTweenerAgentNodeFollower);
 }
-}   // namespace ns_init_autoRegisterMovementTweenerAgentNodeFollower

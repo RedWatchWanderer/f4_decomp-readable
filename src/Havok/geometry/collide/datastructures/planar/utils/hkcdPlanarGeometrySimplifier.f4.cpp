@@ -4,11 +4,14 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hkPseudoRandomGenerator.h"
 #include "havok_base.h"
+#include "types/hkcdPlanarGeometry.h"
+#include "types/hkcdVertexGeometry.h"
+#include "types/hkcdPlanarGeometrySimplifier.h"
+#include "types/hkcdPlanarSolid.h"
+#include "types/hkcdPlanarEntityDebugger.h"
+#include "types/hkcdPlanarEntity.h"
 
 // @f4 0x141fee9a0
-namespace ns_hkcdPlanarGeometrySimplifier_execute {
-class hkcdPlanarGeometry;
-class hkcdVertexGeometry;
 
 namespace hkndPlanarSimplificationImpl {
     struct Simplifier {
@@ -20,22 +23,15 @@ namespace hkndPlanarSimplificationImpl {
     };
 }
 
-class hkcdPlanarGeometrySimplifier {
-public:
-    static void execute(hkcdPlanarGeometry* planarGeometry, hkcdVertexGeometry const* vertexGeometry);
-};
 
 // src: PC_PDB_2019 0x141fee9a0
 void hkcdPlanarGeometrySimplifier::execute(hkcdPlanarGeometry* planarGeometry, hkcdVertexGeometry const* vertexGeometry) {
     hkndPlanarSimplificationImpl::Simplifier s(planarGeometry, vertexGeometry);
     s.execute();
 }
-}   // namespace ns_hkcdPlanarGeometrySimplifier_execute
 
 // @f4 0x141fee9e0
 namespace ns_hkcdPlanarGeometrySimplifier_buildSimplifyingSolidForPolygonGroup {
-class hkcdPlanarGeometry;
-class hkcdPlanarSolid;
 
 class hkcdVertexGeometry {
 public:
@@ -124,11 +120,7 @@ void hkcdPlanarGeometrySimplifier::buildSimplifyingSolidForPolygonGroup(
 
 // @f4 0x141feec70
 namespace ns_hkndPlanarSimplificationImpl_Simplifier_execute {
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometryPlanesCollection;
-class hkcdPlanarEntity : public hkReferencedObject {
-  hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;
-};
 class hkcdVertexGeometry : public hkcdPlanarEntity {
 public:
   typedef hkHandle<unsigned, 0, struct VPolygonIdDiscriminant> VPolygonId;
@@ -175,7 +167,6 @@ public:
   VPolygonCollection m_polys;
 };
 
-class hkcdPlanarGeometry;
 namespace hkndPlanarSimplificationImpl {
 struct PolyMtlPair {
   unsigned m_materialId;
@@ -271,7 +262,6 @@ public:
 
 typedef hkcdPlanarGeometryPolygonCollection::PolygonId PolygonId;
 
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometryPlanesCollection;
 class hkcdPlanarEntity : public hkReferencedObject
 {
@@ -861,17 +851,8 @@ private:
     int m_initialCapacity;
 };
 
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometryPlanesCollection;
 
-class hkcdPlanarEntity : public hkReferencedObject
-{
-public:
-    virtual ~hkcdPlanarEntity();
-
-protected:
-    hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;
-};
 
 class hkcdPlanarGeometry : public hkcdPlanarEntity
 {

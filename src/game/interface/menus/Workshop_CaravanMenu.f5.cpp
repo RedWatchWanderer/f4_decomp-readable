@@ -6,6 +6,13 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <xmmintrin.h>
+#include "types/BGSKeyword.h"
+#include "BSTEventSink.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "BSTArray_inst.h"
+#include "BSTEventSource.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x140c02dc0
 namespace ns_Workshop_CaravanMenu_lambda_ab131299_operator_call {
@@ -14,7 +21,6 @@ public:
     TESWorldSpace* GetParentWorldSimple() const;
 };
 class ActorValueInfo;
-class BGSKeyword;
 class TESObjectCELL;
 class BSHandleRefObject : public NiRefObject {
 public:
@@ -23,12 +29,7 @@ public:
             DeleteThis();
     }
 };
-template<class Event> class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 class IAnimationGraphManagerHolder {
 public:
@@ -43,12 +44,6 @@ class ActorValueOwner {
 public:
     virtual ~ActorValueOwner();
     virtual float GetValue(const ActorValueInfo&) const;
-};
-template<class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {};
-template<class Event> class BSTEventSource {
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA, pPendingRegistersA, pPendingUnregistersA;
-    unsigned char cNotifying;
 };
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
@@ -84,10 +79,6 @@ public:
     TESObjectCELL* pParentCell;
     OBJ_REFR data;
 };
-template<class T> class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 class ActorValue : public BSTSingletonImplicit<ActorValue> {
 public:
     unsigned char field_0000[0x3a0];
@@ -99,7 +90,6 @@ struct PlayerCharacter {
 };
 extern PlayerCharacter* pPlayer_2;
 extern float fPotentialVassalDistance_uValue_str;
-class HandleManager;
 template<class T, class Manager> struct BSPointerHandleManagerInterface {
     typedef T Object;
 };
@@ -157,7 +147,6 @@ public:
     TESWorldSpace* GetParentWorldSimple() const;
 };
 class ActorValueInfo;
-class BGSKeyword;
 class TESObjectCELL;
 class BSHandleRefObject : public NiRefObject {
 public:
@@ -166,12 +155,7 @@ public:
             DeleteThis();
     }
 };
-template<class Event> class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 class IAnimationGraphManagerHolder {
 public:
@@ -186,12 +170,6 @@ class ActorValueOwner {
 public:
     virtual ~ActorValueOwner();
     virtual float GetValue(const ActorValueInfo&) const;
-};
-template<class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {};
-template<class Event> class BSTEventSource {
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA, pPendingRegistersA, pPendingUnregistersA;
-    unsigned char cNotifying;
 };
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
@@ -227,10 +205,6 @@ public:
     TESObjectCELL* pParentCell;
     OBJ_REFR data;
 };
-template<class T> class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 class ActorValue : public BSTSingletonImplicit<ActorValue> {
 public:
     unsigned char field_0000[0x3a0];
@@ -242,7 +216,6 @@ struct PlayerCharacter {
 };
 extern PlayerCharacter* pPlayer_2;
 extern float fPotentialVassalDistance_uValue_str;
-class HandleManager;
 template<class T, class Manager> struct BSPointerHandleManagerInterface {
     typedef T Object;
 };

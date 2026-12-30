@@ -11,6 +11,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "Actor.h"
+#include "types/EffectItem.h"
 
 // @f4 0x140c5c9a0
 namespace ns_DualValueModifierEffect_lambda_3917b636_operator_call {
@@ -56,7 +57,6 @@ bool DualValueModifierEffect_lambda_4b841932_operator_call(void* context, Entry*
 namespace ns_DualValueModifierEffect_ctor {
 // src: PDB 1.10.155
 struct MagicItem;
-struct EffectItem;
 struct ActorValueInfo;
 
 // src: PDB 1.10.155
@@ -404,7 +404,6 @@ float Object::DualValueModifierEffect_GetSecondaryAVWeight()
 }   // namespace ns_DualValueModifierEffect_GetSecondaryAVWeight
 
 // @f4 0x140c5cf60
-namespace ns_DualValueModifierEffect_ModifyActorValue {
 struct DualValueModifierEffect;
 
 struct DualValueModifierEffect
@@ -469,7 +468,6 @@ void DualValueModifierEffect::ModifyActorValue(void* actor, float modifier, void
         }
     }
 }
-}   // namespace ns_DualValueModifierEffect_ModifyActorValue
 
 // @f4 0x140c5cff0
 namespace ns_DualValueModifierEffect_lambda_518bb6ba_operator_call {

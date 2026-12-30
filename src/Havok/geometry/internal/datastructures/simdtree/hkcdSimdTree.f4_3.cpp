@@ -2,21 +2,17 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkcdSimdTree.h"
 
 // @f4 0x141838820
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("g_vectorfConstants")
-namespace ns_hkcdSimdTree_runDiagnostics {
 #define g_vectorfConstants g_vectorfConstants_2
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
 
 extern const int hkcdSimdTreeUtils_Tables_g_maskToBitCount[16];
 extern const int masks[4];
 
-class hkcdSimdTree {
-public:
-    static void runDiagnostics();
-};
 
 // src: PC_PDB_2019 0x141838820
 void hkcdSimdTree::runDiagnostics()
@@ -97,6 +93,5 @@ void hkcdSimdTree::runDiagnostics()
         }
     }
 }
-}   // namespace ns_hkcdSimdTree_runDiagnostics
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("g_vectorfConstants")

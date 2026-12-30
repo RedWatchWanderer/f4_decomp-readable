@@ -7,6 +7,8 @@
 #include "shared/hkbVariableBounds.h"
 #include "shared/hkbVariableValue.h"
 #include "fields/hkbSyncVariableSetup.h"
+#include "types/hkCriticalSection.h"
+#include "types/hkbVariableValueSet.h"
 
 // @f4 0x1418d1690
 void hkbSyncVariableSetup_setRootBehavior(uint64_t *self,int64_t rootBehavior)
@@ -55,7 +57,6 @@ class hkaSkeleton;
 class hkbAnimationBindingSet;
 class hkaMirroredSkeleton;
 class hkbSymbolIdMap;
-class hkCriticalSection;
 
 template <typename T>
 struct hkRefPtr {
@@ -138,7 +139,6 @@ struct hkbVariableValueSet : public hkReferencedObject {
   void setObject(int variableIndex, hkReferencedObject *obj) throw();
 };
 
-class hkbVariableBounds;
 struct hkbSyncVariableSetup {
   hkbVariableValueSet *m_variableValues;
   hkbVariableValueSet *m_characterPropertyValues;
@@ -792,10 +792,6 @@ void Obj::hkbVariableValue_set_short(short v) { f = v; }
 namespace ns_hkbVariableValueSet_accessObject {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-struct hkRefVariant
-{
-    uint8_t unknown000[8];
-};
 
 struct hkbVariableValueSet
 {
@@ -1332,7 +1328,6 @@ struct hkbVariableBounds
     hkbVariableValue m_max;
 };
 
-class hkbVariableValueSet;
 class hkbVariableInfo;
 struct hkbSyncVariableSetup
 {
@@ -1610,7 +1605,6 @@ struct hkbVariableBounds
     hkbVariableValue m_max;
 };
 
-class hkbVariableValueSet;
 struct hkbVariableInfo;
 
 struct __declspec(align(16)) hkbSyncVariableSetup
@@ -1854,7 +1848,6 @@ struct hkbVariableBounds
     hkbVariableValue m_max;
 };
 
-class hkbVariableValueSet;
 class hkbVariableInfo;
 struct hkbSyncVariableSetup
 {

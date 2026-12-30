@@ -25,6 +25,11 @@
 #include "shared/BGSObjectInstance.h"
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/TESFaction.h"
+#include "types/TrespassPackage.h"
+#include "types/BGSEquipSlot.h"
+#include "types/EquippedItemData.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // @f4 0x140d84a60
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -36,7 +41,6 @@ class Crime;
 class PlayerCharacter;
 class ProcessLists;
 class TESNPC;
-class TESFaction;
 
 // The caller passes a separate copy of each handle by address.
 template <class T> class CrimeHandle : public BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> {
@@ -144,7 +148,6 @@ extern Actor *TESObjectREFR_pPlayerRefr;
 namespace PackageNS {
 enum CRIME_TYPE { CRIME_TRESPASS = 2 };
 }
-class TESFaction : public TESForm {};
 class TESActorBaseData {
 public:
   void *vtable;
@@ -211,11 +214,6 @@ public:
   // Both overloads fill a handle in caller storage after the receiver.
   ActorHandle GetActorRefInHigh(TESFaction *, bool, bool);
   ActorHandle GetActorRefInHigh(TESNPC *, bool);
-};
-class TrespassPackage {
-public:
-  char packageData[0xd8];
-  int iCrimeNumber;
 };
 struct FindActorsToRespondToCrimeinHighListVisitor {
   FindActorsToRespondToCrimeinHighListVisitor(ActorHandleScrapArray &actors, Crime *crime)
@@ -424,7 +422,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 };
 
-class BGSEquipSlot;
 
 // src: PC_PDB_2019 (TESForm: the form type at 0x1a)
 class TESForm
@@ -443,10 +440,6 @@ public:
     long uiRefCount;
 };
 
-// src: RTTI (EquippedItemData)
-class EquippedItemData : public NiRefObject
-{
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -900,7 +893,6 @@ struct TypeData
 }
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent
 {
 struct Event;

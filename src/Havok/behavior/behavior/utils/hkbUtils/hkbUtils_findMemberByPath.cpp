@@ -1,12 +1,6 @@
 #include "hkPlanarPrelude.h"
+#include "types/hkClass.h"
 
-class hkClass
-{
-public:
-    hkBool hasVtable() const;
-    int getNumMembers() const;
-    const hkClassMember& getMember(int index) const;
-};
 
 class hkVtableClassRegistry
 {

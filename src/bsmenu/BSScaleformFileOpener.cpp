@@ -21,6 +21,7 @@
 #include "shared/StreamRequestKey.h"
 #include "shared/VolInt.h"
 #include "NiPointer.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x142114650
 namespace ns_BSScaleformFileOpener_ctor {
@@ -3061,8 +3062,6 @@ template <class ElemT, class ArgsT>
 class Entry;
 }  // namespace BSResource
 
-struct BSTObjectArenaScrapAlloc {
-};
 
 template <class T, class Alloc, unsigned int PageSize>
 class BSTObjectArena {

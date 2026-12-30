@@ -6,14 +6,10 @@
 #include "BSScript_IVirtualMachine.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "types/BSLog.h"
+#include "types/ScrapHeap.h"
 
-class BSLog;
 
-class ScrapHeap
-{
-public:
-    void Deallocate(void* apMemory);
-};
 
 namespace BSCRC32
 {

@@ -15,6 +15,7 @@
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "shared/IMovementSetState.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "types/MovementAgent.h"
 
 // @f4 0x142502960
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -330,7 +331,6 @@ void MovementAgentActorState::SetFaceTarget(const BSPathingFaceTarget& target, f
 }   // namespace ns_MovementAgentActorState_SetFaceTarget_float
 
 // @f4 0x142b3ab10
-namespace ns_init_autoRegisterMovementAgentActorState {
 class BSFixedString {
 public:
     const char* data;
@@ -341,10 +341,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
 }
 
-class MovementAgent {
-public:
-    static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
-};
 
 
 extern "C" {
@@ -393,7 +389,6 @@ int InitMovementAgentActorStateCreator() {
     }
     return atexit(atexit_autoRegisterMovementAgentActorState);
 }
-}   // namespace ns_init_autoRegisterMovementAgentActorState
 
 // @f4 0x142c027d0
 // src: PC_PDB_2019 0x142b3ac30: fBackPedalAngle. One definition, two functions: its dynamic initializer 0x142b3ac30 and its atexit

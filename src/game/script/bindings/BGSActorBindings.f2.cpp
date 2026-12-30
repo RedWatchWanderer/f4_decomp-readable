@@ -1,6 +1,7 @@
 // Functions of game/script/bindings/BGSActorBindings in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "TESForm.h"
+#include "AIProcess.h"
 
 // @f4 0x14138a870
 namespace ns_GameScript_mem_Actor_SetAlpha {
@@ -15,11 +16,6 @@ namespace GameScript
 
 extern const char str_has_no_AI_process_and_so_cannot_have_its[];  // "has no AI process and so cannot have its alpha set"
 
-class AIProcess
-{
-public:
-	void SetAlphaMult(float afAlpha);  // SetScriptRefractionPower
-};
 
 class Actor
 {

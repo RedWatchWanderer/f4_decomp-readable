@@ -18,6 +18,10 @@
 #include "BSTArray_inst.h"
 #include "TESObjectREFR.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
+#include "types/TESObjectCELL.h"
+#include "types/WORLD_MAP_DATA.h"
+#include "types/ParentSpaceNode.h"
+#include "types/TeleportLink.h"
 
 // @f4 0x14077c8a0
 namespace ns_TeleportDoorSearch_ctor {
@@ -79,7 +83,6 @@ namespace ns_TeleportDoorSearch_BuildNodePath {
 // Seeds the A* search with the parent space (worldspace or interior cell) of the start location and runs it.
 
 class TESWorldSpace;
-class TESObjectCELL;
 
 class PathingCell {
 public:
@@ -202,16 +205,11 @@ namespace ns_TeleportDoorSearch_IsGoalNode {
 // src: PC_PDB_2019 0x14077d090
 // src: reasoned
 
-struct WORLD_MAP_DATA {
-    int iUsableWidth;
-    int iUsableHeight;
-};
 
 // TESWorldSpace::GetWorldMapData
 extern "C" WORLD_MAP_DATA* TESWorldSpace_GetWorldMapData(void* apWorldSpace);
 
 class TESWorldSpace;
-class TESObjectCELL;
 struct ParentSpaceNode {
     bool bInterior;
     TESWorldSpace* pSpace;
@@ -445,10 +443,6 @@ public:
     T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
 };
 
-struct ParentSpaceNode
-{
-    char pad00[0x18];
-};
 
 namespace BSTArrayInternal
 {
@@ -472,10 +466,6 @@ template void ArrayReverse<ParentSpaceNode, BSTArrayHeapAllocator>(BSTArray<Pare
 // @f4 0x14077d610
 namespace ns_ArrayReverse_TeleportLink_BSTArrayHeapAllocator {
 
-struct TeleportLink
-{
-    char data[0x18];
-};
 
 extern "C" void BSTArrayInternal_SwapElements(void* element1, void* element2, void* temp, unsigned int elemSize);
 
@@ -703,7 +693,6 @@ struct Unknown_Functor {
 bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, Unknown_Functor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 class TESWorldSpace;
-class TESObjectCELL;
 
 // A point in space.  src: PC_PDB_2019 NiPoint3
 class NiPoint3 {
@@ -715,12 +704,6 @@ public:
     float z;
 };
 
-// A worldspace or an interior cell the search passes through.  src: PC_PDB_2019 ParentSpaceNode
-struct ParentSpaceNode {
-    bool bWorldSpace;
-    TESWorldSpace* pWorldSpace;
-    TESObjectCELL* pInteriorCell;
-};
 
 // The door that leads from one parent space to the next.  src: PC_PDB_2019 TeleportLink
 struct TeleportLink {
@@ -1327,14 +1310,7 @@ void* AStarQueue_ParentSpaceNode_TeleportLink_ctor(void* self) {
 // @f4 0x14077e3c0
 namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_ctor {
 struct BSTArrayBase_ctor_ : BSTArrayBase { BSTArrayBase_ctor_() throw(); };
-struct ParentSpaceNode;
-struct TeleportLink;
 
-class BSTObjectArenaHeapAlloc
-{
-public:
-    void* Allocate(uint32_t size) const;
-};
 
 // AStarNodeHeap<..., 512>
 struct NodeHeapType
@@ -2216,15 +2192,7 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_ParentSpaceNode(Dest* object, Sour
 namespace ns_BSTObjectArena_Allocate_AStarNode_ParentSpaceNode_TeleportLink_TeleportDoorSearch_2 {
 // src: PC_PDB_2019 0x14077ef50
 
-struct ParentSpaceNode
-{
-    char m_kUnknown[24];
-};
 
-struct TeleportLink
-{
-    char m_kUnknown[24];
-};
 
 template <class Data, class Link>
 class AStarNode
@@ -2324,15 +2292,7 @@ CreateNodeFromPointerTriple(void *owner, const SourcePointerTriple *source) {
 namespace ns_AStarNodeHeap_ParentSpaceNode_TeleportLink_512_AllocateNode_TeleportDoorSearch_2 {
 // src: PC_PDB_2019 0x14077efe0
 
-struct ParentSpaceNode
-{
-    char m_kUnknown[24];
-};
 
-struct TeleportLink
-{
-    char m_kUnknown[24];
-};
 
 template <class Data, class Link>
 class AStarNode

@@ -38,12 +38,16 @@
 #include "shared/CombatPathingGoalPolicyStandard.h"
 #include "shared/CombatPathingGoalPolicy.h"
 #include "BSScrapArray.h"
+#include "types/MovementMessage.h"
+#include "shared/CombatPathController.h"
+#include "types/CombatPathManager.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/CombatPathingGoalPolicyCovered.h"
 
 // @f4 0x1408ac420
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_CombatCoveredPath_UpdateQueuedPath {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
-class MovementMessage;
 struct BSPathingNode {
   NiPoint3 Position;
   char locationData[0x24];
@@ -79,7 +83,6 @@ struct CombatCoverLocation {
   char CoverEdgeData[0x80];
   NiPoint3 CoverLocation;
 };
-class CombatPathController;
 struct CombatPath : NiRefObject {
   unsigned hActor, eState, eLastState, eSpeed;
   float RetryTimer[2], WaitTimer[2];
@@ -130,7 +133,6 @@ struct Cone : Shape {
   }
 };
 } // namespace CombatMathUtilities
-class CombatPathManager;
 extern CombatPathManager *BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 extern float fCombatCoveredPathUpdatePathDistanceThreshold_uValue_str, fCombatCoveredPathCoverSearchRadius_uValue_str, fCombatCoveredPathUpdateStartDistanceThreshold_uValue_str;
 extern int CombatPathManager_UpdatePath(CombatPathManager *, const CombatPath *);
@@ -438,10 +440,6 @@ public:
     char Flags;
 };
 
-struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle {
-    int iEdgeIndex;
-    int reserved;
-};
 
 class CombatPathingSearchPolicyStandard {
 public:
@@ -3215,9 +3213,6 @@ public:
                                            CombatFlagsT<char>) throw();
 };
 class CombatCoverSearch;
-class CombatPathingGoalPolicyCovered : public CombatPathingGoalPolicy {
-  CombatCoverSearch *pCoverSearch;
-};
 class CombatPathingSearchPolicyStandard {
 public:
   CombatNavmeshSearch *search;
@@ -5713,7 +5708,6 @@ void BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Insert(Array<Item24>
 void BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(void* arr1a8, Item40* item);
 }
 
-struct CombatPathingGoalPolicyCovered {};
 template <class T0, class T1>
 struct CombatNavmeshSearchTunnel {
     uint8_t pad000[0x178];

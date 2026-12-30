@@ -14,6 +14,9 @@
 #include "BSExtraData.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/HandleManager.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 class TESObjectREFR;
 #include "BSPointerHandle.h"
 template <>
@@ -159,23 +162,7 @@ struct LOADED_REF_DATA
     bool IsKillVelocities() const { return bKillVelocities != 0; }
 };
 
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual unsigned char GetVersion() const;
 
-    unsigned char pad08[0x20];
-
-    unsigned int LoadVariableSizedValue();
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
-};
-
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-public:
-    unsigned char pad28[0x28];
-};
 
 struct hknpMotionPropertiesId
 {
@@ -327,10 +314,6 @@ public:
 };
 
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
-{
-    void* Allocate(unsigned int auiSize) const;
-};
 
 template <class T, class Allocator, unsigned int PageCount>
 class BSTObjectArena : public Allocator

@@ -13,6 +13,11 @@
 #include "shared/Member38_Object.h"
 #include "shared/Scratch.h"
 #include "shared/NiColorA.h"
+#include "types/NiCamera.h"
+#include "types/BSFadeNode.h"
+#include "types/NiRTTI.h"
+#include "types/BSMultiIndexTriShape.h"
+#include "NiObject.h"
 
 // @f4 0x142841790
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -34,7 +39,6 @@ public:
     float m_fScale;
 };
 
-class NiCamera;
 
 class NiUpdateData
 {
@@ -286,7 +290,6 @@ bool BSMultiIndexTriShapeUtils_lambda_5b987494_helper_func_cdecl(void* apArg)
 
 // @f4 0x142841c40
 namespace ns_BSTArray_ForEach_NiProperty {
-class BSFadeNode;
 class BSShaderProperty
 {
 public:
@@ -375,7 +378,6 @@ void BSMaterialObject_ForEachProperty(Object* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x142841d20
 namespace ns_BSVisit_TraverseScenegraphAVObjectsPostOrder_BSMultiIndexTriShapeUtils {
-struct NiRTTI;
 extern const NiRTTI BSTriShape_ms_RTTI, BSMultiIndexTriShape_ms_RTTI, BSMeshLODTriShape_ms_RTTI, BSLODMultiIndexTriShape_ms_RTTI,
     BSLightingShaderProperty_ms_RTTI;
 // The enclosing geometry query selects this category.
@@ -1014,17 +1016,9 @@ namespace ns_BSMultiIndexTriShapeUtils_DoProcessShaderProperty_operator_call {
 
 void BSTArray_ForEach_NiProperty(void* array, void* functor);
 
-struct BSMultiIndexTriShape;
-struct BSFadeNode;
 struct BSGeometry;
 
 
-struct BSMultiIndexTriShape {
-    char padding[0x1cc];
-    NiColorA fMaterialParams;
-    float fMaterialScale;
-    float fNormalDampener;
-};
 
 struct BSGeometryVTbl {
     void* reserved[0x40];
@@ -1097,19 +1091,9 @@ int BSMultiIndexTriShapeUtils_DoProcessShaderProperty_operator_call(DoProcessSha
 
 // @f4 0x142842800
 namespace ns_BSMultiIndexTriShapeUtils_DoSetShaderProperty_operator_call {
-struct NiRTTI;
 
-// src: RTTI and the virtual type query.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: RTTI and the shader flag setter.
-class BSFadeNode;
 struct BSShaderProperty
 {
     void SetFlag(unsigned int flag, bool enabled);

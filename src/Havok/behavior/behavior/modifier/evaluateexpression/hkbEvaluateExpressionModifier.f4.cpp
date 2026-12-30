@@ -7,6 +7,7 @@
 #include "havok_base.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "hkbContext.h"
+#include "types/hkbCompiledExpressionSet.h"
 
 // @f4 0x141ed07f0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -180,8 +181,6 @@ public:
     // src: PC_PDB_2019 (bound name)
     hkbExpressionDataArray(const hkbExpressionDataArray& that);
     uint8_t pad10[0x10];
-};
-class hkbCompiledExpressionSet : public hkReferencedObject {
 };
 
 // Evaluates expressions and writes the results to variables or events.  src: PC_PDB_2019 (class name, field names and types of 0x141ed0a90)
@@ -406,14 +405,6 @@ hkArray<hkbExpressionData,hkContainerHeapAllocator>& hkArray_hkbExpressionData_h
 
 // @f4 0x141ed27c0
 namespace ns_hkArrayBase_hkbExpressionData_copyFromArray {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int32_t numBytes) = 0;
-    virtual void blockFree(void* p, int32_t numBytes) = 0;
-    virtual void* bufAlloc(int32_t& reqNumBytesInOut) = 0;
-    virtual void bufFree(void* p, int32_t numBytes) = 0;
-};
 
 struct hkResult {
     int32_t m_enum;

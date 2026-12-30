@@ -5,6 +5,9 @@
 #include "hkPlanarPrelude.h"
 #include <new>
 #include "shared/hkStringMapOperations.h"
+#include "types/hkClass.h"
+#include "types/hkClassEnum.h"
+#include "types/hkObjectWriter.h"
 
 // @f4 0x1417e0110
 namespace ns_hkBinaryPackfileWriter_fillSectionTags {
@@ -240,8 +243,6 @@ template<class T0, class T1, class T2> class hkSerializeMultiMap;
 template<class T0, class T1> class hkStorageStringMap;
 class Dummy;
 class hkBinaryPackfileWriter;
-class hkClass;
-class hkClassEnum;
 class hkCustomAttributes;
 class hkOArchive;
 class hkObjectCopier;
@@ -414,37 +415,6 @@ private:
     void writeClassName(hkBinaryPackfileWriter::SaveContext & context, hkClass const & k, int absoluteDataStart);   // callee 0x1417e0040
 public:
     hkBool m_writeSerializeIgnore;   // 0x138
-};
-// Havok/common/base/reflection/hkclass.h:32  (size 0x50)
-class hkClass
-{
-public:
-    enum FlagValues {};   // enumerators are not in the PDB facts
-    char const * getName() const;   // callee 0x1414ff3b0
-    const char* m_name;   // 0x0
-    const hkClass* m_parent;   // 0x8
-    int m_objectSize;   // 0x10
-    int m_numImplementedInterfaces;   // 0x14
-    const hkClassEnum* m_declaredEnums;   // 0x18
-    int m_numDeclaredEnums;   // 0x20
-    const hkClassMember* m_declaredMembers;   // 0x28
-    int m_numDeclaredMembers;   // 0x30
-    const void* m_defaults;   // 0x38
-    const hkCustomAttributes* m_attributes;   // 0x40
-    hkFlags<hkClass::FlagValues,unsigned int> m_flags;   // 0x48
-    int m_describedVersion;   // 0x4c
-};
-// Havok/common/base/reflection/hkclassenum.h:21  (size 0x28)
-class hkClassEnum
-{
-public:
-    class Item;
-    enum FlagValues {};   // enumerators are not in the PDB facts
-    const char* m_name;   // 0x0
-    const hkClassEnum::Item* m_items;   // 0x8
-    int m_numItems;   // 0x10
-    hkCustomAttributes* m_attributes;   // 0x18
-    hkFlags<hkClassEnum::FlagValues,unsigned int> m_flags;   // 0x20
 };
 // Havok/common/base/reflection/hkcustomattributes.h:17  (size 0x10)
 class hkCustomAttributes
@@ -790,10 +760,6 @@ public:
 	typedef hkFlags<ObjectCopierFlagBits, hkUint32> ObjectCopierFlags;
 };
 
-// Havok 2014.1 hkObjectWriter.h
-class hkObjectWriter : public hkReferencedObject
-{
-};
 
 // Havok 2014.1 hkPlatformObjectWriter.h
 class hkPlatformObjectWriter : public hkObjectWriter

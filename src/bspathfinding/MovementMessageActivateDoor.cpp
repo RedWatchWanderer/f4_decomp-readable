@@ -15,6 +15,8 @@
 #include "shared/BSPathingRequest.h"
 #include "BSFixedString.h"
 #include "shared/BSTDerivedCreator.h"
+#include "types/BSPathingSolution.h"
+#include "shared/IMovementControllerRegisterInterface.h"
 
 // @f4 0x142534ac0
 namespace ns_MovementMessageDoor_dtor {
@@ -372,12 +374,6 @@ extern const float NiPoint3_ZERO_z;
 extern const float real_3f800000;
 
 
-class BSPathingSolution
-{
-public:
-	bool FindPointOnPath(float afParameter, float afDistance, bool abFromStart,
-	                     float& arfParameter, NiPoint3A& arPoint, float afTime) const;
-};
 
 
 template <class T>
@@ -397,7 +393,6 @@ public:
 	T* m_pObject;   // +0x0
 };
 
-class IMovementControllerRegisterInterface;
 struct PathFollowerStateUpdateData
 {
 	NiPoint3A CurrentLocation;                              // +0x00

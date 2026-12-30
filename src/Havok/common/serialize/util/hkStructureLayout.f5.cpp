@@ -1,6 +1,7 @@
 // Functions of Havok/common/serialize/util/hkStructureLayout in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkClass.h"
 
 // @f4 0x1417fa4b0
 namespace ns_retargetClassInplace {
@@ -13,14 +14,6 @@ struct hkStructureLayout {
     };
 };
 
-class hkClass {
-public:
-    int getNumMembers() const;
-    hkClassMember& getMember(int i);
-    int getNumDeclaredInterfaces() const;
-    const hkClassMember& getDeclaredMember(int i) const;
-    int getObjectSize() const;
-};
 
 extern "C" hkClass* hkClassMember_getStructClass(const hkClassMember* m);
 extern "C" hkClass* hkClass_getParent(hkClass* c);

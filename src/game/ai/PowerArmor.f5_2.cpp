@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x1409cbfb0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -294,7 +295,6 @@ public:
     uint8_t uiObjectFlags;                  // 130  bit 1 tested here
 };
 
-class TESObjectCELL;
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

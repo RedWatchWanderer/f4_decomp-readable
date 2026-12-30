@@ -3,14 +3,14 @@
 #include "hkbContext.h"
 #include "hkbGeneratorOutput.h"
 #include "shared/hkbVariableBindingSet.h"
+#include "types/hkaMirroredSkeleton.h"
+#include "types/hkCriticalSection.h"
 
 class hkaSkeleton;
 class hkbNodeInfo;
 class hkbCharacterData;
 class hkaSkeletonMapper;
-class hkaMirroredSkeleton;
 class hkbSymbolIdMap;
-class hkCriticalSection;
 class hkbRagdollDriver;
 class hkbRagdollInterface;
 class hkbCharacterControllerDriver;

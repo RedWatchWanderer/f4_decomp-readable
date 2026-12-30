@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "shared/TESDataHandler.h"
 #include "NiPointer.h"
+#include "types/BGSLightingTemplate.h"
 
 inline BaseFormComponent::~BaseFormComponent() {}
 class BSFixedStringCS : public BSFixedString {
@@ -121,7 +122,6 @@ struct MemoryContext {
 };
 class INTERIOR_DATA;
 class LOADED_CELL_DATA;
-class BGSLightingTemplate;
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
   ~TESObjectCELL();

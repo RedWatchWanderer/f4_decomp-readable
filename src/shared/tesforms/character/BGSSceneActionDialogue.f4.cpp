@@ -26,6 +26,17 @@
 #include "ACTOR_CRITICAL_STAGE.h"
 #include "ActorValueStorage.h"
 #include "shared/BGSSceneAction.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSSoundOutput.h"
+#include "types/BSInputEnableLayer.h"
+#include "types/BGSSoundCategory.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/ExtraDataList.h"
+#include "types/ExtraSayToTopicInfo.h"
+#include "types/ActorMover.h"
+#include "types/BGSLocation.h"
+#include "types/BGSScenePhase.h"
 
 // @f4 0x140598b30
 namespace ns_BGSSceneActionDialogue_QFaceHeadTrackTarget {
@@ -246,10 +257,8 @@ bool BGSSceneActionDialogue::QFaceHeadTrackTarget(const BGSScene* apParentScene)
 // @f4 0x140598c10
 namespace ns_BGSSceneActionDialogue_StartAction {
 class Actor;
-class BGSKeyword;
 class BGSScene;
 class BGSSceneActionDialogue;
-class BGSSoundOutput;
 class BSInputEnableManager;
 class ExtraDataList;
 class MenuTopicManager;
@@ -452,10 +461,6 @@ public:
   bool bMenuOpen;
   char menuState[8];
   bool bCanSkipOverride;
-};
-class BSInputEnableLayer {
-public:
-  unsigned uiLayerID;
 };
 extern const void *BSInputEnableManager_DebugNameFunctor_lambda_2633b694_vftable[];
 class BSInputEnableManager {
@@ -669,15 +674,8 @@ class TESTopic;
 class TESTopicInfo;
 class DialogueItem;
 class TESQuest;
-class BGSKeyword;
-class BGSSoundOutput;
-class BGSSoundCategory;
-class BGSDialogueBranch;
 class TESFile;
-class BGSLoadFormBuffer;
 class TESPackage;
-class ExtraDataList;
-class ExtraSayToTopicInfo;
 class TESFurniture;
 class ModelLoader;
 class BGSStoryTeller;
@@ -853,11 +851,6 @@ struct ActorMiddleGap
     uint8_t unknown138[0x198];
 };
 
-class ExtraDataList
-{
-public:
-    ExtraSayToTopicInfo* GetSayToExtra() const;
-};
 
 class LOADED_REF_DATA;
 class BGSInventoryList;
@@ -1686,13 +1679,10 @@ class AIProcess {
 public:
     void SetScriptHeadTrackTarget(Actor*, TESObjectREFR*);
 };
-class ActorMover;
-class BGSKeyword;
 class MovementControllerNPC;
 class TESPackage;
 class CombatController;
 class TESFaction;
-class BGSDialogueBranch;
 template<class A, class B> struct BSTTuple;
 struct Modifiers;
 class BSMovementDataChangedEvent;
@@ -1708,7 +1698,6 @@ public:
 class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;
-class BGSLocation;
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState,
     public BSTEventSink<BSMovementDataChangedEvent>, public BSTEventSink<BSTransformDeltaEvent>,
     public BSTEventSink<BSSubGraphActivationUpdate>, public BSTEventSink<bhkCharacterMoveFinishEvent>,
@@ -1950,8 +1939,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-class BGSLoadFormBuffer;
-class BGSScenePhase;
 
 // A NiPointer that takes its object from a handle.  src: PC_PDB_2019 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR,HandleManager> >
 template <class Interface>
@@ -2002,8 +1989,6 @@ public:
 
 
 class TESTopic;
-class BGSKeyword;
-class BGSSoundOutput;
 
 // The shared part of the scene actions that run a conversation.  src: PC_PDB_2019 BGSSceneActionConversationBase
 class BGSSceneActionConversationBase : public BGSSceneAction {

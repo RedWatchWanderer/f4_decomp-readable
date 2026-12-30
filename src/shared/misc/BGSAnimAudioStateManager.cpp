@@ -35,6 +35,8 @@
 #include "shared/FixedString.h"
 #include "BSTArray_inst.h"
 #include "TESObjectREFR.h"
+#include "BSSoundHandle.h"
+#include "types/BGSSoundDescriptorForm.h"
 
 // @f4 0x14016c090
 namespace ns_BGSAnimAudioStateManager_lambda_3917b636_operator_call {
@@ -1285,14 +1287,6 @@ struct ArrayElementDeleter {
 }
 
 
-// A handle to a playing sound.  src: modding community (Buffout 4 PDB, name)
-class BSSoundHandle {
-public:
-    // BSSoundHandle::Release  // src: modding community (Buffout 4 PDB)
-    void Release(bool stop);
-
-    uint32_t soundID;
-};
 
 // The reference count policy of a smart pointer.  src: modding community (Buffout 4 PDB, name)
 struct BSTSmartPointerIntrusiveRefCount;
@@ -2072,7 +2066,6 @@ public:
     void* pData;
 };
 
-class BGSSoundDescriptorForm;
 
 class BSSoundHandle
 {
@@ -3953,14 +3946,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 {
 };
 
-class BSSoundHandle
-{
-public:
-    bool Release(bool abImmediate);
-    unsigned int uiSoundID;
-    bool bAssumeSuccess;
-    unsigned int eState;
-};
 
 // The game's RefAnimSounds is in an anonymous namespace, which cannot be named in a matching symbol.
 namespace AnimAudio

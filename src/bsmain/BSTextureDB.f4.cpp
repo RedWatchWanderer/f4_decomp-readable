@@ -1611,13 +1611,6 @@ template class BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>;
 // @f4 0x141c9a720
 namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BSTextureDB_DBTraits_2_Add {
 class NiTexture;
-template <class T> class NiPointer { public: T* m_pObject; };
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString(BSFixedString&& arOther);
-    ~BSFixedString();
-};
 
 namespace BSTextureDB { struct DBTraits {}; }
 

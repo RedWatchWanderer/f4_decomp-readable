@@ -18,6 +18,12 @@
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/BSTValueRequestEvent.h"
+#include "TESObjectREFR.h"
+#include "NiPointer.h"
+#include "types/PlayerRadiationDamageData.h"
+#include "types/ActiveEffect.h"
+#include "types/CurrentRadsPercentOfLethal.h"
+#include "types/CurrentRadiationSourceCount.h"
 
 // @f4 0x140aaa6c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -647,12 +653,6 @@ public:
     bool operator==(const ActorValueInfo* apInfo) const { return this == apInfo; }
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class ActorValue : public BSTSingletonImplicit<ActorValue>
 {
@@ -748,14 +748,6 @@ private:
     uint8_t unknown08[0x10];
 };
 
-class TESObjectREFR : public TESForm
-{
-protected:
-    virtual ~TESObjectREFR();
-
-private:
-    uint8_t unknown020[0xf0];
-};
 
 class Actor : public TESObjectREFR, public MagicTarget
 {
@@ -769,16 +761,6 @@ public:
     virtual ~PlayerCharacter();
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-protected:
-    T* m_pObject;
-};
 
 class BSTimer
 {
@@ -1079,14 +1061,6 @@ public:
     };
 };
 
-class PlayerRadiationDamageData
-{
-public:
-    float GetDamageAmount() const;
-
-    float fAmount;
-    uint32_t uiStartTime;
-};
 
 class RadiationDamageArray : public BSTSmallArrayHeapAllocator<0x80>, public BSTArrayBase
 {
@@ -1150,12 +1124,6 @@ namespace PowerArmor
 extern PlayerCharacter* pPlayer_2;
 extern const float fPowerArmorEnvironmentalRadsMultiplier_uValue_str;
 
-class ActiveEffect
-{
-public:
-    char pad00[0x84];
-    unsigned int uiFlags;
-};
 
 struct PlayerRadiationDamageData
 {
@@ -1509,12 +1477,6 @@ public:
     bool operator==(const ActorValueInfo* apInfo) const { return this == apInfo; }
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class ActorValue : public BSTSingletonImplicit<ActorValue>
 {
@@ -1610,14 +1572,6 @@ private:
     uint8_t unknown08[0x10];
 };
 
-class TESObjectREFR : public TESForm
-{
-protected:
-    virtual ~TESObjectREFR();
-
-private:
-    uint8_t unknown020[0xf0];
-};
 
 
 class PlayerCharacter : public Actor
@@ -1626,16 +1580,6 @@ public:
     virtual ~PlayerCharacter();
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-protected:
-    T* m_pObject;
-};
 
 class BSTimer
 {
@@ -1974,7 +1918,6 @@ public:
 };
 }
 
-struct CurrentRadsPercentOfLethal;
 
 extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsPercentOfLethal> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal;
 extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CurrentRadsPercentOfLethal[];
@@ -2331,7 +2274,6 @@ struct BSTOptional {
 };
 
 // src: modding community (Buffout 4 PDB)
-class CurrentRadiationSourceCount;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>

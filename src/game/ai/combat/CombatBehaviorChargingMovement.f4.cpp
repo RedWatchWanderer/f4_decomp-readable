@@ -60,6 +60,36 @@
 #include "shared/CombatStaticBlackboardMemberArray.h"
 #include "shared/CombatStaticBlackboard.h"
 #include "shared/ActorHandle.h"
+#include "types/CombatController.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatGroup.h"
+#include "types/CombatState.h"
+#include "types/CombatInventory.h"
+#include "types/CombatBlackboard.h"
+#include "types/TESCombatStyle.h"
+#include "shared/CombatViewController.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatBehaviorContextCloseMovement.h"
+#include "types/CombatActorHitEvent.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/CombatNonSupportContactEvent.h"
+#include "shared/CombatBehaviorStack.h"
+#include "shared/CombatBehaviorContext.h"
+#include "types/CombatBehaviorContextChargingMovement.h"
+#include "types/CombatBlackboardFlag.h"
+#include "types/CombatBehaviorSequence.h"
+#include "types/CombatBehaviorRepeat.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/CombatNavmeshSearchNode.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BSPathingStart.h"
+#include "types/BSPathingGoal.h"
+#include "types/BSPathingSearchAreaRestrictions.h"
+#include "types/BSNavmesh.h"
+#include "types/BSFastNavmeshTriLocation.h"
+#include "types/ActionInput.h"
+#include "shared/CombatTargetLocationSearch.h"
+#include "types/ConditionalChildSelector.h"
 
 // @f4 0x1408460d0
 namespace ns_CombatProblematicTargets_Update {
@@ -202,10 +232,6 @@ public:
 };
 
 
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; its own members are not used here)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 // src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
@@ -754,13 +780,7 @@ public:
     T* pPtr;
 };
 
-class CombatGroup;
-class CombatState;
-class CombatInventory;
-class CombatBlackboard;
-class TESCombatStyle;
 class CombatAimController;
-class CombatViewController;
 class CombatArea;
 class CombatTargetSelector;
 class CombatController {
@@ -841,7 +861,6 @@ public:
     static CombatController* GetCurrentCombatController();
 };
 
-class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     void* pUnknown000;
@@ -918,14 +937,8 @@ float CombatAIFormulas_CalcSprintChargeProbability(Actor* apActor);
 float CombatAIFormulas_CalcSideswipeProbability(Actor* apActor);
 
 class CombatTrackTargetAimController;
-class CombatBehaviorContextCloseMovement {
-public:
-    CombatTrackTargetAimController* pUnknown00;
-    void* pUnknown08;
-};
 
 
-class CombatActorHitEvent;
 class CombatMeleeAttackEvent;
 class CombatTargetLocation;
 class CombatTargetSelectorPreferred;
@@ -998,7 +1011,6 @@ public:
   unsigned uiBufferPosition;
 };
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
-class BGSLoadGameBuffer;
 
 template <class T> class NiPointer {
 public:
@@ -1070,7 +1082,6 @@ public:
 };
 class CombatTargetLocation : public CombatObject {};
 class CombatTargetSelectorPreferred : public CombatObject {};
-class CombatObjectSaveLoadManager;
 template <class T, class Manager, class Save, class Load> class CombatObjectT {
 public:
   static void Save(Save *apSaveGameBuffer, T *apCombatObject);
@@ -1298,7 +1309,6 @@ class CombatBehaviorController { public: char state[0x68]; CombatController* con
 class CombatBehaviorThread { public: char state[0x148]; unsigned status; char threadState[12]; CombatBehaviorController* behavior; };
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 class CombatPath { public: void Stop(); };
-class CombatNonSupportContactEvent;
 class CombatBehaviorAccessors { public: static void Fail(); };
 bool ShouldStopForContactEvent(Actor*);
 class CombatBehaviorWithdraw {
@@ -1949,7 +1959,6 @@ public:
 
 
 
-class BGSLoadGameBuffer;
 
 // src: PC_PDB_2019 CombatObject  (game/ai/combat/combatobject.h)
 class CombatObject : public NiRefObject
@@ -1962,7 +1971,6 @@ public:
     virtual void Queue();
 };
 
-class CombatPathController;
 
 // src: PC_PDB_2019 CombatPath  (game/ai/combat/combatpath.h)
 class CombatPath : public CombatObject
@@ -2024,14 +2032,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 CombatBehaviorStack  (game/ai/combat/combatbehaviorstack.h)
-class CombatBehaviorStack
-{
-public:
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize;
-    unsigned int uiSize;
-};
 
 // src: PC_PDB_2019 BSTTuple<T1,T2>  (bscore/bsttuple.h)
 template <class T1, class T2>
@@ -2071,7 +2071,6 @@ public:
     unsigned int uiSize;
 };
 
-class CombatBehaviorTreeNode;
 
 // src: PC_PDB_2019 CombatBehaviorThread  (game/ai/combat/combatbehaviorthread.h)
 class CombatBehaviorThread
@@ -2168,41 +2167,15 @@ class CombatBehaviorContextAction
 {
 };
 
-template <class TContext, class TEvent>
-class CombatBehaviorEventSink
-{
-};
 
-template <class TContext>
-class CombatBehaviorContext
-{
-};
 
 class CombatTargetLocation;
 class CombatTrackTargetAimController;
 class CombatTargetSelectorPreferred;
-class CombatActorHitEvent;
 class CombatMeleeAttackEvent;
-class CombatNonSupportContactEvent;
 class CombatAimController;
 
-// src: PC_PDB_2019 CombatProblematicTargets  (game/ai/combat/combatutilities.h)
-class CombatProblematicTargets
-{
-public:
-    uint64_t Targets000;
-    uint64_t Targets008;
-    uint64_t Targets010;
-};
 
-// src: PC_PDB_2019 CombatBehaviorContextCloseMovement  (game/ai/combat/combatbehaviorclosemovement.h)
-class CombatBehaviorContextCloseMovement
-    : public CombatBehaviorContext<CombatBehaviorContextCloseMovement>
-{
-public:
-    NiPointer<CombatTrackTargetAimController> spAimController;      // +0x000
-    NiPointer<CombatTargetLocation> spTargetLocation;               // +0x008
-};
 
 // src: PC_PDB_2019 CombatBehaviorContextChargingMovement
 class CombatBehaviorContextChargingMovement
@@ -2471,7 +2444,6 @@ public:
   virtual void UnresolvedSlot16();
   virtual BSPathingRequest *GetRequest();
 };
-class CombatBehaviorContextChargingMovement;
 class CombatBehaviorAOEAttack;
 // GetContext receives the action itself because its context base begins at
 // offset zero.
@@ -2686,10 +2658,6 @@ struct CombatBehaviorController {
   char state[0x68];
   CombatController *pCombatController;
 };
-class CombatBehaviorContextChargingMovement {
-public:
-  char movementState[0x38];
-};
 struct ContextEntry {
   unsigned __int64 node;
   unsigned offset, size;
@@ -2841,7 +2809,6 @@ public:
 // instance of a class-template static the shared map does not name, read through its placeholder
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 
 // src: PDB 1.10.155 (GetSmartPointer and its parameters)
 template <class T, class Manager>
@@ -3048,16 +3015,11 @@ namespace CombatPath {
         kSpeedSprint = 7
     };
 }
-class CombatBlackboardFlag;
 extern CombatBlackboardFlag InitialFlourishBlackboardFlag;
 
 // Time between roars.
 extern float fCombatChargingChargePastRoarDelay_uValue_str;
 
-class CombatBehaviorContextCloseMovement {
-public:
-    bool CombatBehaviorContextCloseMovement_CheckOutOfPosition() const;
-};
 
 // A second base, so that pointers to members of the charging context carry an adjustment.
 class CombatBehaviorContextChargingTimer {
@@ -3111,14 +3073,12 @@ typedef CombatBehaviorTreeNode_ctor_ TreeNode;
 
 class CombatBehaviorAnimate;
 class CombatBehaviorWithdraw;
-class CombatBehaviorSequence;
 class CombatBehaviorSprintAway;
 class CombatBehaviorSideswipe;
 class CombatBehaviorChargePast;
 class CombatBehaviorAOEAttack;
 class CombatBehaviorFlipDynamicObject;
 class CombatBehaviorSetBlackboardFlag;
-class CombatBehaviorRepeat;
 class NextChildSelector;
 template <class S> class CombatBehaviorFallbackSelector;
 
@@ -3521,9 +3481,6 @@ class CombatBehaviorContextChargingMovementSecondBase
 {
 };
 
-class CombatBehaviorContextChargingMovement : public CombatBehaviorContextChargingMovementFirstBase, public CombatBehaviorContextChargingMovementSecondBase
-{
-};
 
 // The chance: an expression that calls a float const member function of the context with one bool argument, and
 // that argument.
@@ -3647,9 +3604,6 @@ class CombatBehaviorContextChargingMovementSecondBase
 {
 };
 
-class CombatBehaviorContextChargingMovement : public CombatBehaviorContextChargingMovementFirstBase, public CombatBehaviorContextChargingMovementSecondBase
-{
-};
 
 // The chance: an expression that calls a float member function of the context.
 struct ChargingMovementChanceExpression
@@ -3771,9 +3725,6 @@ class CombatBehaviorContextChargingMovementSecondBase
 {
 };
 
-class CombatBehaviorContextChargingMovement : public CombatBehaviorContextChargingMovementFirstBase, public CombatBehaviorContextChargingMovementSecondBase
-{
-};
 
 // The chance: an expression that calls a float const member function of the context.
 struct ChargingMovementConstChanceExpression
@@ -3895,9 +3846,6 @@ class CombatBehaviorContextChargingMovementSecondBase
 {
 };
 
-class CombatBehaviorContextChargingMovement : public CombatBehaviorContextChargingMovementFirstBase, public CombatBehaviorContextChargingMovementSecondBase
-{
-};
 
 // The chance: an expression that calls a float const member function of the context.
 struct ChargingMovementConstChanceExpression
@@ -4105,9 +4053,6 @@ class CombatBehaviorContextChargingMovementSecondBase
 {
 };
 
-class CombatBehaviorContextChargingMovement : public CombatBehaviorContextChargingMovementFirstBase, public CombatBehaviorContextChargingMovementSecondBase
-{
-};
 
 // The value expression: context.Function(argument), a bool member function of the context taking one bool, and
 // that argument.
@@ -4292,7 +4237,6 @@ struct CombatPointer {
 };
 
 // src: RTTI (class key)
-class CombatNonSupportContactEvent;
 
 // The empty first base of a behavior (the event sink sits at offset 1).  src: reasoned
 class CombatBehaviorBase {
@@ -4380,10 +4324,8 @@ public:
 };
 
 // A buffer a saved game is read from.  src: RTTI
-class BGSLoadFormBuffer;
 
 // One running behavior tree.  src: RTTI
-class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -4409,9 +4351,7 @@ public:
 };
 
 // src: modding community (Buffout 4 PDB)
-class CombatBehaviorContextBase;
 // src: RTTI (class key)
-class CombatBehaviorContextCloseMovement;
 
 // src: modding community (Buffout 4 PDB)
 
@@ -4519,7 +4459,6 @@ struct CombatPointer {
 };
 
 // src: RTTI (class key)
-class CombatNonSupportContactEvent;
 
 // The empty first base of a behavior (the event sink sits at offset 1).  src: reasoned
 class CombatBehaviorBase {
@@ -4942,9 +4881,6 @@ public:
     void* b;
 };
 
-class CombatBehaviorContextChargingMovement : public ContextBaseA, public ContextBaseB
-{
-};
 
 template <class Context, class Function>
 class CombatBehaviorMemberFunc
@@ -4953,7 +4889,6 @@ public:
     Function function;
 };
 
-class CombatBehaviorTreeNode;
 
 template <class Expression>
 class CombatBehaviorTreeConditionalNode : public CombatBehaviorTreeNode_ctor_
@@ -5126,8 +5061,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey&
 // @f4 0x14085eb20
 namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyCharge {
 class CombatNavmeshSearch;
-class CombatNavmeshSearchNode;
-class BSFastNavmeshEdgeHandle;
 template<class T> struct RequestPointer { T* pObject; };
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 void BSTArrayBase_ctor(BSTArrayBase*);
@@ -5137,15 +5070,7 @@ public:
     BSTArrayBase base;
     RequestArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
 };
-struct BSPathingStart { BSPathingLocation Location; float Tangent; };
-struct BSPathingGoal {
-    NiPoint3 TargetPoint;
-    float fTargetAngleTolerance;
-    BSPathingLocation Location;
-    float fZDelta, fGoalRadius, fNormalizedSpeedAtGoal;
-};
 class BSPathingAvoidNodeArray;
-struct BSPathingSearchAreaRestrictions { NiPoint3 Center; float fRadius; };
 struct BSPathingRestrictions { RequestPointer<BSPathingAvoidNodeArray> spAvoidNodeArray; BSPathingSearchAreaRestrictions AreaRestrictions; };
 struct RequestSmallArrayAllocator {
     union { void* pHeap; unsigned int inlineActor; } data;
@@ -5229,8 +5154,6 @@ public:
  CombatPathingSearchPolicyStandard():pRequest(0),bBackwardSearch(false),bLargeActor(false),bCanWalk(true),bCanSwim(false),bCanFloat(false) {}
  void Setup(CombatNavmeshSearch*);
 };
-class BSNavmesh;
-struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle { NiPoint3 Location; };
 class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy { public: BSFastNavmeshTriLocation Goal; };
 class CombatPathingGoalPolicyStandard : public CombatPathingGoalPolicyLocation {};
 class CombatObject : public NiRefObject {};
@@ -5709,13 +5632,6 @@ public:
     void* pData;
 };
 
-class ActionInput
-{
-public:
-    virtual ~ActionInput();
-
-    char inputState[0x20];
-};
 
 class BGSActionData : public ActionInput
 {
@@ -6730,7 +6646,6 @@ struct CombatPointer {
 };
 
 // src: RTTI (class key)
-class CombatNonSupportContactEvent;
 
 // The empty first base of a behavior (the event sink sits at offset 1).  src: reasoned
 class CombatBehaviorBase {
@@ -6841,7 +6756,6 @@ struct CombatPointer {
 };
 
 // src: RTTI (class key)
-class CombatNonSupportContactEvent;
 
 // The empty first base of a behavior (the event sink sits at offset 1).  src: reasoned
 class CombatBehaviorBase {
@@ -6938,7 +6852,6 @@ public:
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
 // src: RTTI (class key)
-class CombatNonSupportContactEvent;
 
 // The empty first base of a behavior (the event sink sits at offset 1).  src: reasoned
 class CombatBehaviorBase {
@@ -6957,7 +6870,6 @@ public:
 // A behavior that sideswipes a target.  src: RTTI (name); layout src: reasoned
 class CombatPath;
 class CombatDisableAimController;
-class CombatTargetLocationSearch;
 class CombatTargetLocationSearchResult;
 class CombatChargingSearchData;
 class CombatBehaviorSideswipe : public CombatBehaviorBase, public CombatBehaviorEventSink<CombatBehaviorSideswipe, CombatNonSupportContactEvent> {
@@ -7040,7 +6952,6 @@ public:
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
 // src: RTTI (class key)
-class CombatNonSupportContactEvent;
 
 // The empty first base of a behavior (the event sink sits at offset 1).  src: reasoned
 class CombatBehaviorBase {
@@ -7148,7 +7059,6 @@ struct CombatPointer {
 };
 
 // src: RTTI (class key)
-class CombatNonSupportContactEvent;
 
 // The empty first base of a behavior (the event sink sits at offset 1).  src: reasoned
 class CombatBehaviorBase {
@@ -7372,14 +7282,6 @@ const BSFixedString& CombatBehaviorTreeValueNode<float>::GetClassType()
 
 // @f4 0x140876fd0
 namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextChargingMovement {
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual uint8_t GetVersion();
-    void LoadDataEndian(void* apDst, uint32_t auiSize, uint32_t auiElemSize);
-    bool LoadFormID(uint32_t& aruiFormID);
-};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
 
 
@@ -7426,7 +7328,6 @@ public:
     }
 };
 
-class CombatBehaviorContextCloseMovement : public CombatBehaviorContextBase {};
 class CombatBehaviorContextChargingMovement {
 public:
     uint32_t aBody[0x6c / 4];
@@ -7496,13 +7397,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextChargingMovement>:
 
 // @f4 0x1408770f0
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorDynamicSelector {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-};
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 
 
@@ -7516,7 +7411,6 @@ class CombatPath : public CombatObject {
 };
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -7620,9 +7514,6 @@ public:
     float fTargetTime;
 };
 
-// src: PC_PDB_2019 (ConditionalChildSelector)
-class ConditionalChildSelector {
-};
 
 // A selector that re-picks its child on an interval.  src: PC_PDB_2019 CombatBehaviorDynamicSelector
 template <class Selector>
@@ -7674,7 +7565,6 @@ public:
 };
 
 // A buffer a saved game is read from.  src: RTTI
-class BGSLoadFormBuffer;
 
 // One running behavior tree.  src: RTTI
 class CombatBehaviorThread {
@@ -7713,7 +7603,6 @@ struct CombatPointer {
 };
 
 // src: RTTI (class key)
-class CombatNonSupportContactEvent;
 
 // The empty first base of a behavior (the event sink sits at offset 1).  src: reasoned
 class CombatBehaviorBase {
@@ -7791,7 +7680,6 @@ public:
 };
 
 // A buffer a saved game is read from.  src: RTTI
-class BGSLoadFormBuffer;
 
 // One running behavior tree.  src: RTTI
 class CombatBehaviorThread {
@@ -7830,7 +7718,6 @@ struct CombatPointer {
 };
 
 // src: RTTI (class key)
-class CombatNonSupportContactEvent;
 
 // The empty first base of a behavior (the event sink sits at offset 1).  src: reasoned
 class CombatBehaviorBase {
@@ -7908,7 +7795,6 @@ public:
 };
 
 // A buffer a saved game is read from.  src: RTTI
-class BGSLoadFormBuffer;
 
 // One running behavior tree.  src: RTTI
 class CombatBehaviorThread {
@@ -7933,7 +7819,6 @@ public:
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
 // src: RTTI (class key)
-class CombatNonSupportContactEvent;
 
 // The empty first base of a behavior (the event sink sits at offset 1).  src: reasoned
 class CombatBehaviorBase {
@@ -7952,7 +7837,6 @@ public:
 // A behavior that sideswipes a target.  src: RTTI (name); layout src: reasoned
 class CombatPath;
 class CombatDisableAimController;
-class CombatTargetLocationSearch;
 class CombatTargetLocationSearchResult;
 class CombatChargingSearchData;
 class CombatBehaviorSideswipe : public CombatBehaviorBase, public CombatBehaviorEventSink<CombatBehaviorSideswipe, CombatNonSupportContactEvent> {
@@ -8016,7 +7900,6 @@ public:
 };
 
 // A buffer a saved game is read from.  src: RTTI
-class BGSLoadFormBuffer;
 
 // One running behavior tree.  src: RTTI
 class CombatBehaviorThread {
@@ -8055,7 +7938,6 @@ struct CombatPointer {
 };
 
 // src: RTTI (class key)
-class CombatNonSupportContactEvent;
 
 // The empty first base of a behavior (the event sink sits at offset 1).  src: reasoned
 class CombatBehaviorBase {
@@ -8272,7 +8154,6 @@ void CombatPathRequest_LoadGame_CombatPathingGoalPolicyWithdraw(RefPtr* destinat
 
 // @f4 0x140878840
 namespace ns_CombatSharedPathT_CombatCoveredPath_LoadGame {
-class BGSLoadGameBuffer;
 class CombatSharedObject;
 
 class CombatObject : public NiRefObject {};
@@ -8379,7 +8260,6 @@ void CombatSharedPathT<CombatCoveredPath>::LoadGame(BGSLoadGameBuffer *apLoadGam
 
 // @f4 0x140878a10
 namespace ns_CombatSharedPathT_CombatPath_LoadGame {
-class BGSLoadGameBuffer;
 class CombatSharedObject;
 
 class CombatObject : public NiRefObject {};
@@ -8540,7 +8420,6 @@ public:
     }
 };
 
-class CombatTargetLocationSearch;
 class CombatPathingSearchPolicyCharge {
 public:
     uint8_t base[0x18];
@@ -9702,7 +9581,6 @@ public:
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
-class CombatController;
 template <class T> class CombatHandlePtr {
 public:
   NiPointer<T> spObject;
@@ -9717,7 +9595,6 @@ public:
     spObject = 0;
   }
 };
-class BGSLoadGameBuffer;
 struct AcquirePartnerLock {
   BSSpinLock *actorLock, *partnerLock;
   CombatHandlePtr<Actor> spActor, spPartner;
@@ -9916,7 +9793,6 @@ public:
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
-class CombatController;
 template <class T> class CombatHandlePtr {
 public:
   NiPointer<T> spObject;
@@ -9931,7 +9807,6 @@ public:
     spObject = 0;
   }
 };
-class BGSLoadGameBuffer;
 struct AcquirePartnerLock {
   BSSpinLock *actorLock, *partnerLock;
   CombatHandlePtr<Actor> spActor, spPartner;

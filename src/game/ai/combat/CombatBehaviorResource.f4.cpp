@@ -9,6 +9,10 @@
 #include "NiPointer.h"
 #include "shared/BGSLoadFormData.h"
 #include "shared/CombatBehaviorStack.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatBehaviorResource.h"
 
 // @f4 0x1410c5810
 namespace ns_CombatBehaviorResource_ctor {
@@ -61,7 +65,6 @@ struct BSTTuple
     T2 second;
 };
 
-class CombatBehaviorThread;
 class CombatBehaviorResource;
 
 class CombatBehaviorController
@@ -94,7 +97,6 @@ namespace ns_CombatBehaviorAcquireResource_LoadGame {
 // src: PC_PDB_2019 0x1410c6740
 // CombatBehaviorAcquireResource::LoadGame
 
-class BGSLoadGameBuffer;
 class BGSLoadFormBuffer;
 class CombatBehaviorResource;
 class CombatBehaviorThread;
@@ -111,10 +113,6 @@ public:
 
 extern void BGSLoadGameBuffer_LoadStringA_BSFixedString(BGSLoadGameBuffer* buffer, BSFixedString* out);
 
-class BGSLoadGameBuffer {
-public:
-    void LoadDataEndian(void* data, unsigned int size, unsigned int count);
-};
 
 
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData {
@@ -217,7 +215,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 
 
 
-class CombatBehaviorTreeNode;
 
 // A BSTTuple<const CombatBehaviorTreeNode*, unsigned int>.  src: PC_PDB_2019 BSTTuple
 struct Unknown_FrameTuple {
@@ -264,9 +261,6 @@ public:
 // The behavior thread of the current OS thread.
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-// src: PC_PDB_2019 (CombatBehaviorResource)
-class CombatBehaviorResource : public NiRefObject {
-};
 
 // Runs the behavior trees of one actor.  src: PC_PDB_2019 CombatBehaviorController
 class CombatBehaviorController {

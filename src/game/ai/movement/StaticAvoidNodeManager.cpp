@@ -23,6 +23,11 @@
 #include "BSTEventSource.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/CellAttachDetachEvent.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/StaticAvoidNodeArray.h"
+#include "types/StaticAvoidNode.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140f4d2e0
 namespace ns_StaticAvoidNodeManager_ctor {
@@ -83,8 +88,6 @@ StaticAvoidNodeManager::StaticAvoidNodeManager() : AvoidNodeMap(&BSTScatterTable
 
 // @f4 0x140f4d380
 namespace ns_StaticAvoidNodeManager_dtor {
-// src: RTTI - StaticAvoidNodeManager / BSTEventSink<CellAttachDetachEvent>
-struct CellAttachDetachEvent {};
 
 template <class T>
 struct BSTEventSink {
@@ -129,8 +132,6 @@ void StaticAvoidNodeManager_dtor(StaticAvoidNodeManager* self) {
 namespace ns_StaticAvoidNodeManager_ProcessEvent {
 enum BSEventNotifyControl { kContinue, kStop };
 class TESObjectCELL;
-class BSNavmeshInfo;
-struct StaticAvoidNodeArray;
 
 struct CellAttachDetachEvent {
     enum EVENT_TYPE { kDetach = 2 };
@@ -360,10 +361,7 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiData, unsigned int auiStart);
 }
 
-class BSNavmeshInfo;
 
-// One avoid node: a spot a navmesh's avoidance data keeps its agents away from.
-struct StaticAvoidNode {};
 
 // A dynamic array of T; CopyTo hands the elements to an array with another allocator.
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -624,7 +622,6 @@ struct StaticAvoidNode {
         : x(other.x), y(other.y), z(other.z), radius(other.radius), flags(other.flags) {}
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pScrapHeap;
@@ -1241,7 +1238,6 @@ struct StaticAvoidNode {
     uint32_t value3;
     uint32_t value4;
 };
-class ScrapHeap;
 
 // BSTArray<StaticAvoidNode, BSScrapArrayAllocator>
 struct StaticAvoidNodeArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
@@ -1302,14 +1298,6 @@ uint32_t RecordArray::BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_Add(const A
 // @f4 0x140f4f2d0
 namespace ns_BSTArray_StaticAvoidNode_BSScrapArrayAllocator_AddUninitialized {
 // The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class ScrapHeap;
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -1815,14 +1803,6 @@ void BSTScatterTableBase_RemoveAtImpl_StaticAvoidNodeArray(LookupOwner* self, co
 // @f4 0x140f4faf0
 namespace ns_BSTArray_StaticAvoidNode_BSScrapArrayAllocator_SetAllocSize {
 // The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class ScrapHeap;
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {

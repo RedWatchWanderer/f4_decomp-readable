@@ -61,6 +61,8 @@
 #include "BSTEventSink.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/BGSProcessParams.h"
+#include "AIProcess.h"
 
 // @f4 0x140014a00
 namespace ns_BGSProcedureRange_lambda_3763db3e_ctor {
@@ -411,7 +413,6 @@ extern float DefaultRotationSpeedMultS_z_BGSProcedureRange;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 
-class BGSProcessParams;
 class TESWorldSpace;
 class PathingRequest;
 
@@ -1698,11 +1699,6 @@ void BGSProcedureRangeExecState::InitLoadGame(BGSLoadFormBuffer*)
 
 // @f4 0x140018b60
 namespace ns_BGSProcedureRangeExecState_ShouldIdle {
-class AIProcess
-{
-public:
-    bool CheckRangeWaypointIdleTimer() const;
-};
 
 
 class Actor

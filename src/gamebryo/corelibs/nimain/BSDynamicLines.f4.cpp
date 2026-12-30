@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "NiObject.h"
+#include "types/NiCloningProcess.h"
 
 // @f4 0x142976810
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -35,7 +36,6 @@ public:
     uint32_t uiPrevious;
 };
 
-class NiCloningProcess;
 
 
 
@@ -115,7 +115,6 @@ public:
     uint32_t uiPrevious;
 };
 
-class NiCloningProcess;
 
 
 

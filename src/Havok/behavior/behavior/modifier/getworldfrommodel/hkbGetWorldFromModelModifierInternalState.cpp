@@ -57,7 +57,6 @@ void hkbGetWorldFromModelModifier_getInternalState(const CopySource* pSource, Co
 }   // namespace ns_hkbGetWorldFromModelModifier_getInternalState
 
 // @f4 0x141fcbfc0
-namespace ns_hkbGetWorldFromModelModifier_setInternalState {
 
 
 
@@ -90,7 +89,6 @@ void hkbGetWorldFromModelModifier::setInternalState(const hkReferencedObject& in
     m_translationOut = internalState.m_translationOut;
     m_rotationOut = internalState.m_rotationOut;
 }
-}   // namespace ns_hkbGetWorldFromModelModifier_setInternalState
 
 // @f4 0x141fcbfe0
 namespace ns_hkbGetWorldFromModelModifierInternalState_ctor {

@@ -32,6 +32,11 @@
 #include "shared/IProcedureTreeExecState.h"
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
+#include "types/CustomActorPackageData.h"
+#include "AIProcess.h"
+#include "types/BGSScene.h"
+#include "types/BSFadeNode.h"
+#include "types/MenuTopicManager.h"
 
 // @f4 0x1406c81b0
 namespace ns_BGSProcedureDialogue_lambda_3763db3e_ctor {
@@ -433,7 +438,6 @@ public:
     uint8_t pad18[0x30 - 0x18];
 };
 
-class CustomActorPackageData;
 
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
@@ -598,15 +602,6 @@ void BGSProcedureDialogueExecState::InitLoadGame()
 namespace ns_BGSProcedureDialogueExecState_ProcessHigh {
 extern const unsigned BSUntypedPointerHandle_21_5_hNull;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
-class AIProcess {
-public:
-  void SetTalkingtoPC(bool);
-};
-class BGSScene;
-class BSFadeNode {
-public:
-  bool IsFullyVisible() const;
-};
 class NiAVObject {
 public:
   struct Methods {
@@ -650,11 +645,6 @@ public:
   unsigned char bSayingHello : 1;
   bool IsImportantConversationRunning();
   bool GetCanForceGreet();
-};
-class MenuTopicManager {
-public:
-  char topicState[0x4c];
-  bool bMenuOpen;
 };
 class TESTopicInfo;
 class BGSTopicSubtypeUnion {
@@ -1399,7 +1389,6 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureDialogueParamTypes(void* 
 }   // namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureDialogueParamTypes
 
 // @f4 0x1406c91a0
-namespace ns_BSTDerivedCreator_BGSProcedureDialogue_IProcedure_scalar_deleting_dtor {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1429,7 +1418,6 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureDialogue_ScalarDeletingDe
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedureDialogue_IProcedure_scalar_deleting_dtor
 
 // @f4 0x1406c91f0
 namespace ns_BGSProcedureDialogue_scalar_deleting_dtor {

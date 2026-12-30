@@ -18,6 +18,7 @@
 #include "NiPointer.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "BSTEventSink.h"
+#include "types/BSThread.h"
 
 // @f4 0x141cb0360
 namespace ns_BSTextureStreamer_lambda_b91db845_operator_call {
@@ -1797,12 +1798,6 @@ typedef BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> St
 template <class T> class ArchiveEventSink : public BSTEventSink<T> {
   public:
     virtual BSEventNotifyControl ProcessEvent(const T &, BSTEventSource<T> *) = 0;
-};
-class BSThread {
-    unsigned char threadState[72];
-
-  public:
-    virtual ~BSThread();
 };
 namespace BSResource {
 enum ErrorCode { kNone };

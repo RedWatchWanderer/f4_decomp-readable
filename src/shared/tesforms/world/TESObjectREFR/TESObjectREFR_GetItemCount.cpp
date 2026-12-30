@@ -21,26 +21,28 @@
 #include "TESForm.h"
 #include "BSPointerHandle.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSPreviewTransform.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/BGSSoundTagComponent.h"
+#include "types/FORM.h"
+#include "types/FORM_GROUP.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSListForm.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
 }
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
-struct LOADED_REF_DATA;
 class TESObjectCELL;
 class TESContainer;
 template <class T> class BSScrapArray;
 namespace BGSInventoryListEvent {
     struct Event;
 }
-class BGSLoadFormBuffer;
-class BGSPreviewTransform;
-class BGSSaveFormBuffer;
-class BGSSoundTagComponent;
-struct FORM;
-struct FORM_GROUP;
-class TBO_InstanceData;
 class TESFile;
 class TESObjectREFR;
 namespace BGSMod { namespace Template {
@@ -59,9 +61,7 @@ enum {
 };
 
 class TESBoundObject : public TESForm {};
-class BGSKeyword : public TESForm {};
 class BGSComponent : public TESForm {};
-class BGSListForm : public TESForm {};
 
 
 template<class T0, template<class> class T1> class BSTSmartPointer

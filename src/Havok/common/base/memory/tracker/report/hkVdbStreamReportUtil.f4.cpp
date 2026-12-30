@@ -2,10 +2,11 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hkMultiMap.h"
+#include "types/hkTrackerLayoutCalculator.h"
+#include "types/hkFreeList.h"
 
 // @f4 0x141a9cfa0
 namespace ns_hkVdbStreamReportUtil_generateReport {
-class hkTrackerLayoutCalculator;
 
 // Havok 2014.1: hkTrackerTypeTreeNode.h
 class hkTrackerTypeTreeNode
@@ -88,31 +89,6 @@ class hkMemorySnapshot
 		hkStackTracer::CallTree m_callTree;
 };
 
-// Havok 2014.1: hkFreeList.h
-class hkFreeList
-{
-	public:
-		struct Element;
-		struct Block;
-
-	protected:
-		Element* m_free;
-		hk_size_t m_elementSize;
-		Block* m_lastIncrementalBlock;
-		Block* m_activeBlocks;
-		Block* m_freeBlocks;
-		hk_size_t m_blockSize;
-		hk_size_t m_align;
-		hk_size_t m_numBlockElements;
-		hkUint8* m_top;
-		hkUint8* m_blockEnd;
-		hkMemoryAllocator* m_elementAllocator;
-		hkMemoryAllocator* m_blockAllocator;
-		hk_size_t m_totalNumElements;
-
-	public:
-		hk_size_t m_numFreeElements;
-};
 
 // Havok 2014.1: hkTrackerScanSnapshot.h
 class hkTrackerScanSnapshot : public hkReferencedObject

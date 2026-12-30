@@ -8,6 +8,9 @@
 #include <intrin.h>
 #include "shared/ConsoleLog.h"
 #include "TESForm.h"
+#include "types/NiCamera.h"
+#include "types/UI.h"
+#include "types/BSPortalGraph.h"
 
 // @f4 0x14125bfc0
 namespace ns_Console_CalculateConsolePickRefs {
@@ -69,7 +72,6 @@ public:
   Record *m_pLastAddedRecord;
   bool m_bReturnTexture, m_bReturnNormal, m_bReturnSmoothNormal, m_bReturnColor;
 };
-class NiCamera;
 class BSSceneGraph {
 public:
   char state[0x140];
@@ -80,8 +82,6 @@ public:
   char state[0x20];
   NiAVObject *root;
 };
-class UI;
-class BSPortalGraph;
 class TESObjectREFR;
 template <unsigned I, unsigned A> class BSUntypedPointerHandle {
 public:

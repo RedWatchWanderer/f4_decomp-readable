@@ -26,6 +26,7 @@
 #include "shared/RefCounted.h"
 #include "shared/InternedString.h"
 #include "shared/Resource.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x140f646f0
 namespace ns_ResponseDefinitionMissPolicy_OnMiss {
@@ -1622,7 +1623,6 @@ void BSTScatterTableKernel_NoOpFunctor_IHandlerFunctor_Actor()
 }
 
 // @f4 0x140f66d10
-namespace ns_BSTSingletonImplicit_QInstance_IHandlerFunctor {
 // src: PC_PDB_2019 0x140f66d10
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<IHandlerFunctor<Actor,BSFixedString> >,64,BSTSingletonImplicit> >::QInstance
 
@@ -1653,12 +1653,6 @@ public:
     Entry* pEntries;                    // 620 (N = 64)
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IHandlerFunctor<Actor,BSFixedString> >, 256, BSTSingletonImplicit> HandlerFactory;
 
@@ -1708,7 +1702,6 @@ HandlerFactory& BSTSingletonImplicit<HandlerFactory>::QInstance()
     }
     return BSTSingletonImplicit_instance_IHandlerFunctor;
 }
-}   // namespace ns_BSTSingletonImplicit_QInstance_IHandlerFunctor
 
 // @f4 0x140f66ea0
 namespace ns_BSTScatterTableBase_Rehash_IHandlerFunctor_Actor {

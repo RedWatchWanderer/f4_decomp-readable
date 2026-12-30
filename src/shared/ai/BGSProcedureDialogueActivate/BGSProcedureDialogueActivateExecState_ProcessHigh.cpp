@@ -9,11 +9,14 @@
 #include "BSIntrusiveRefCounted.h"
 #include "TESObjectREFR.h"
 #include "shared/IProcedureTreeExecState.h"
+#include "types/BGSLocation.h"
+#include "types/BGSStoryEventManager.h"
+#include "types/BGSAIOperationsMeter.h"
+#include "types/BSPathingGoal.h"
+#include "types/BGSTopicSubtypeUnion.h"
+#include "types/BGSDialogueEvent.h"
 
-class BGSLocation;
 class BGSProcedureDialogueExecState;
-class BGSStoryEventManager;
-class BGSAIOperationsMeter;
 class BSPathingAvoidNodeArray;
 class BSPathingRequest;
 
@@ -88,12 +91,6 @@ class BSPathingSolution : public BSIntrusiveRefCounted {
     virtual ~BSPathingSolution();
 };
 
-class BSPathingGoal {
-  public:
-    NiPoint3 TargetPoint;
-    float fTargetAngleTolerance;
-    BSPathingLocation Location;
-};
 
 class BSPathingRequest : public BSIntrusiveRefCounted {
   public:
@@ -196,10 +193,6 @@ template <class T, unsigned N> struct FactoryManager {
 extern FactoryManager<ExecStateCreator, 256> &BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 extern BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParamTypes;
 
-struct BGSTopicSubtypeUnion {
-    unsigned int uiType;
-    unsigned int uiSubtype;
-};
 
 class BGSProcedureDialogueExecState : public IProcedureTreeExecState {
   public:
@@ -225,12 +218,6 @@ class BGSProcessContext {
     }
 };
 
-class BGSDialogueEvent {
-  public:
-    BGSLocation *pLocation;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> hActor1;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> hActor2;
-};
 
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {

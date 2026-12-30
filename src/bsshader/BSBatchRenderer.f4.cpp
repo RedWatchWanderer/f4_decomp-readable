@@ -7,6 +7,7 @@
 #include <new>
 #include "MemoryManager.h"
 #include "NiPoint3.h"
+#include "types/BSRenderPass.h"
 
 // @f4 0x14287f4e0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -311,12 +312,6 @@ struct MemoryContextScope
     int iOld;
 };
 
-class BSRenderPass
-{
-public:
-    char pad00[0x40];
-    BSRenderPass* pPassGroupNext;   // +0x40
-};
 
 class BSBatchRenderer
 {
@@ -488,7 +483,6 @@ void BSBatchRenderer::StartGroupingAlphas(const NiBound& aBound, bool abZPrePass
 }   // namespace ns_BSBatchRenderer_StartGroupingAlphas
 
 // @f4 0x142881290
-namespace ns_BSBatchRenderer_StopGroupingAlphas {
 // Thread-local state: the current memory context, and the alpha grouping state of the batch renderer.
 extern __declspec(thread) int etMemContextS;
 extern __declspec(thread) int BSBatchRenderer_iGroupingAlphas;
@@ -533,4 +527,3 @@ void BSBatchRenderer::StopGroupingAlphas()
     int count = BSBatchRenderer_iGroupingAlphas - 1;
     BSBatchRenderer_iGroupingAlphas = count < 0 ? 0 : count;
 }
-}   // namespace ns_BSBatchRenderer_StopGroupingAlphas

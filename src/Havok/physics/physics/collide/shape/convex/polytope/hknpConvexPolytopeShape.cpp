@@ -10,6 +10,7 @@
 #include "shared/ByteBuffer.h"
 #include "shared/Vector4.h"
 #include "hknpCollisionTypes.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x141655150
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
@@ -304,7 +305,6 @@ struct Cache {
     hkUint8 m_vertexIds[4], m_dimAb;
 };
 }
-class hkRefCountedProperties;
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
   public:
     hkUint16 m_flags;
@@ -556,7 +556,6 @@ namespace ns_hknpConvexPolytopeShape_getSignedDistances {
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 template<class T0> class hkRelArray;
-class hkRefCountedProperties;
 class hkcdDistancePointConvex;
 class hknpConvexPolytopeShape;
 class hknpConvexShape;

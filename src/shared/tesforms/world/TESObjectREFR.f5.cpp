@@ -36,6 +36,21 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/TESRace.h"
+#include "types/BGSLocationRefType.h"
+#include "types/REFR_LOCK.h"
+#include "types/INSTANCE_FILTER.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BGSSaveLoadGame.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/BSMultiBoundRoom.h"
+#include "types/BSPortal.h"
+#include "types/BGSKeyword.h"
+#include "types/BaseExtraList.h"
+#include "types/NiCamera.h"
+#include "types/TESObjectCELL.h"
+#include "types/BSAudioManager.h"
+#include "types/BGSSoundDescriptorForm.h"
 
 // @f4 0x1403ed0f0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -53,17 +68,13 @@ namespace ns_TESObjectREFR_InitItemImpl {
 
 class Actor;
 class TESFile;
-class TESRace;
 class TESNPC;
 class TESObjectCELL;
 class TESObjectREFR;
 class TESWorldSpace;
 class TESActorBase;
 class BGSLocation;
-class BGSLocationRefType;
 class MapMarkerData;
-struct REFR_LOCK;
-struct INSTANCE_FILTER;
 
 void *AllocateDefaultAlignedBytes(size_t size);
 
@@ -218,9 +229,6 @@ public:
     unsigned char flags;
 };
 
-struct REFR_LOCK {
-    void SetLocked(bool abLocked);
-};
 
 class ExtraDataList {
 public:
@@ -229,7 +237,6 @@ public:
 };
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 struct BGSInventoryListEvent;
 
 struct __declspec(align(16)) OBJ_REFR {
@@ -304,10 +311,6 @@ public:
     void RemoveReference(ActorHandle ahActor, PROCESS_TYPE aWhichList);
 };
 
-class BGSSaveLoadGame {
-public:
-    bool IsFormUnloaded(unsigned aiFormID) const;
-};
 
 class VATS {
 public:
@@ -567,7 +570,6 @@ enum LeveledListAllBelowForce
 {
     LLABF_NONE = 0
 };
-struct INSTANCE_FILTER;
 
 
 // Q14: the engine's array template over an allocator (iteration and ForEach as inline members)
@@ -783,7 +785,6 @@ public:
 
 class lambda_d0eca7524bd4f51b826874015cd14ae7;
 
-class LOADED_REF_DATA;
 class TESObjectREFR : public TESForm
 {
 public:
@@ -945,9 +946,6 @@ void TESObjectREFR::InitLeveledItems()
 
 // @f4 0x140405810
 namespace ns_TESObjectREFR_Set3DSimple {
-class BSMultiBoundRoom;
-class BSPortal;
-class BGSKeyword;
 class TBO_InstanceData;
 class TESEffectShader;
 class ShaderReferenceEffect;
@@ -970,17 +968,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (BaseExtraList)
-class BaseExtraList
-{
-public:
-    bool HasExtra(unsigned char aucType) const;
-    BSExtraData* GetExtraData(unsigned char aucType) const;
-
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pPresence;
-};
 
 // src: PC_PDB_2019 (ExtraDataList)
 class ExtraDataList
@@ -1016,12 +1003,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (LOADED_REF_DATA)
-struct LOADED_REF_DATA
-{
-    void* HandleList;
-    NiPointer<NiAVObject> m_spData3D;
-};
 
 // src: PC_PDB_2019 (BGSObjectInstanceExtra)
 class BGSObjectInstanceExtra
@@ -1635,7 +1616,6 @@ struct NiAVObject : NiObjectNET
     char transform[0x6c];
     float scale;
 };
-class NiCamera;
 struct NiUpdateData
 {
     float time;
@@ -1838,7 +1818,6 @@ public:
 };
 
 
-class TESObjectCELL;
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -1917,13 +1896,6 @@ inline NiPointer<TESObjectREFR> LookupRefByHandle(BSPointerHandle<TESObjectREFR>
     return spref;
 }
 
-// src: PC_PDB_2019 (BSAudioManager)
-class BSAudioManager
-{
-public:
-    // src: PC_PDB_2019 0x141accf70
-    float GetListenerDistanceSq(const NiPoint3& arPos) const;
-};
 
 // src: PC_PDB_2019 0x141ac9a70 (BSAudioManager::QPlatformInstance)
 BSAudioManager& BSAudioManager_QInstance();
@@ -2009,7 +1981,6 @@ BSContainer::ForEachResult lambda_95acb38feef556d7018db3c4fdc1d21f::operator()(B
 
 // @f4 0x14041a500
 namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_RefrAudioUtils {
-class BGSSoundDescriptorForm;
 namespace RefrAudioUtils {
 struct RefrLoopingSoundEntry {
   long refCount;

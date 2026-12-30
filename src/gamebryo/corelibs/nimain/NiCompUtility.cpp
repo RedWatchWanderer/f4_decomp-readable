@@ -6,16 +6,9 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <windows.h>
+#include "types/NiCompUtility.h"
 
 // @f4 0x1429720f0
-namespace ns_NiCompUtility_DecompressFloatArray {
-class NiCompUtility
-{
-public:
-    static void DecompressFloatArray(short const* psSrcArray,
-        unsigned int uiSrcCount, float fOffset, float fHalfRange,
-        float* pfDestArray, unsigned int uiDestCount);
-};
 
 // src: PC_PDB_2019 0x1429720f0
 void NiCompUtility::DecompressFloatArray(short const* psSrcArray,
@@ -26,7 +19,6 @@ void NiCompUtility::DecompressFloatArray(short const* psSrcArray,
     for (unsigned int i = 0; i < uiDestCount; ++i)
         pfDestArray[i] = (float)psSrcArray[i] * fScale + fOffset;
 }
-}   // namespace ns_NiCompUtility_DecompressFloatArray
 
 // @f4 0x142972200
 // NiCompUtility::GetMinMax  // src: PDB 1.10.155

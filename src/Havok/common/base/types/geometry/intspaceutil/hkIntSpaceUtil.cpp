@@ -9,7 +9,6 @@
 // @f4 0x141699530
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_hkIntSpaceUtil_set {
 #define g_vectorfConstants g_vectorfConstants_2
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 
@@ -51,6 +50,5 @@ void hkIntSpaceUtil::set(const hkAabb& aabb)
     m_inverseScale.setReciprocal4(m_scale);
     m_inverseScale.zeroComponent<3>();
 }
-}   // namespace ns_hkIntSpaceUtil_set
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")

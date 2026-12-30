@@ -31,6 +31,15 @@
 #include "shared/Handler.h"
 #include "shared/CombatTargetLocationSearch.h"
 #include "shared/BGSSaveGameBuffer.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatTargetLocationData.h"
+#include "types/CombatPathingGoalPolicyFindTargetLocation.h"
+#include "types/CombatNavmeshSearchNode.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BSNavmesh.h"
+#include "types/BSFastNavmeshTriLocation.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/CombatPathManager.h"
 
 // @f4 0x1410922d0
 namespace ns_CombatTargetLocation_SaveGame {
@@ -262,7 +271,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 };
 
-class BGSLoadGameBuffer;
 
 // src: PDB 1.10.155 (SaveGame; the size, 0x10)
 class CombatTargetLocationAngle
@@ -401,7 +409,6 @@ class __declspec(novtable) CombatObject : public NiRefObject
 };
 
 class CombatTargetLocationSearchResult;
-struct CombatTargetLocationData;
 
 class CombatTargetLocationSearch : public CombatObject
 {
@@ -662,10 +669,6 @@ public:
     char pad[0x1c8];
 };
 // src: RTTI
-class CombatPathingGoalPolicyFindTargetLocation {};
-// src: RTTI
-class CombatPathingSearchPolicyStandard {};
-// src: RTTI
 template<class B, class G, class S> class CombatPathBuilderT : public B {
 public:
     CombatPathBuilderT(const NiPointer<NiRefObject>& actor, void* data) : B(actor, data) {}
@@ -681,8 +684,6 @@ CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyFindTargetL
 // @f4 0x141099a60
 namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel {
 class CombatNavmeshSearch;
-class CombatNavmeshSearchNode;
-class BSFastNavmeshEdgeHandle;
 class CombatPathingRequest {
 public:
  bool QuerySearchFlag(CombatNavmeshSearch* search) const {
@@ -738,8 +739,6 @@ public:
  CombatPathingSearchPolicyStandard():pRequest(0),bBackwardSearch(false),bLargeActor(false),bCanWalk(true),bCanSwim(false),bCanFloat(false) {}
  void Setup(CombatNavmeshSearch*);
 };
-class BSNavmesh;
-struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle { NiPoint3 Location; };
 class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy { public: BSFastNavmeshTriLocation Goal; };
 class CombatPathingGoalPolicyStandard : public CombatPathingGoalPolicyLocation {};
 class NiRefObject {
@@ -1135,9 +1134,6 @@ public:
     char combatState[0x28];
 };
 
-struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
-    NiPoint3 Location;
-};
 class CombatPathingGoalPolicyLocation {
     CombatPathingRequest* pRequest;
     BSFastNavmeshTriLocation Goal;
@@ -1363,7 +1359,6 @@ public:
 };
 extern CombatPathManager *BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
-class CombatObjectSaveLoadManager;
 template <class T, class M, class S, class L> class CombatObjectT {
 public:
   static T *Load(L *apLoadGameBuffer) throw();
@@ -1462,8 +1457,6 @@ void CombatPathT<CombatSharedPathT<CombatCoveredPath>,
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 class BGSLoadGameBuffer;
 class BSPathingSolution;
-class CombatPathManager;
-class CombatPathingGoalPolicyFindTargetLocation;
 class CombatPathingSearchPolicyStandard;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1639,7 +1632,6 @@ void ThisPath::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
 
 // @f4 0x1410a0830
 namespace ns_CombatPathT_LoadGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
-class BGSLoadGameBuffer;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -1732,7 +1724,6 @@ public:
 };
 extern CombatPathManager *BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
-class CombatObjectSaveLoadManager;
 template <class T, class M, class S, class L> class CombatObjectT {
 public:
   static T *Load(L *apLoadGameBuffer) throw();
@@ -1777,7 +1768,6 @@ public:
   void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) throw();
   char pad[0x18];
 };
-class CombatPathingGoalPolicyFindTargetLocation;
 
 template <class G, class S> class CombatPathingRequestGeneric;
 template <class T> class CombatPathRequest {
@@ -1826,10 +1816,7 @@ void CombatPathT<CombatCoveredPath,
 
 // @f4 0x1410a09e0
 namespace ns_CombatPathT_LoadGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
-class BGSLoadGameBuffer;
 class BSPathingSolution;
-class CombatPathManager;
-class CombatPathingGoalPolicyFindTargetLocation;
 class CombatPathingSearchPolicyStandard;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;

@@ -10,6 +10,7 @@
 #include "havok_base.h"
 #include <intrin.h>
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/TESCamera.h"
 struct hknpBodyId {
   int value;
 };
@@ -93,10 +94,6 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
   return spSmartPointerOut != 0;
 }
 
-class TESCamera {
-public:
-  bool GetCameraRoot(NiPointer<NiNode> &);
-};
 extern TESCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 struct hknpBSMouseSpringAction {
   char action[24];

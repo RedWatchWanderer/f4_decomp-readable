@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "shared/SWFToCodeFunctionHandler.h"
 #include "shared/BSInputEventUser.h"
+#include "types/UIMessage.h"
 
 // @f4 0x141263490
 namespace ns_TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_CreateMenu {
@@ -53,7 +54,6 @@ public:
     bool bFlag;                     // 0xe0
 };
 
-struct UIMessage;
 extern char* g_pConsoleNativeUIMenuNameA;
 
 template <class T, char** Name>

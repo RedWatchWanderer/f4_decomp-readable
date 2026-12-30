@@ -27,6 +27,7 @@
 #include "shared/BGSTypedItem.h"
 #include "shared/IBSTCreator.h"
 #include "BSTArray_inst.h"
+#include "types/BGSProcedureDoneExecState.h"
 
 // @f4 0x1406b2da0
 namespace ns_BGSPackageProcedureSDM_lambda_3763db3e_ctor {
@@ -10837,11 +10838,6 @@ namespace ns_BSTDerivedCreator_Create_BGSProcedureDoneExecState {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *manager, uint32_t *state);
-class BGSProcedureDoneExecState : public IProcedureTreeExecState {
-public:
-  BGSProcedureDoneExecState() {}
-  virtual ~BGSProcedureDoneExecState();
-};
 // src: RTTI for the derived procedure-state creator, reasoned allocation and
 // construction.
 IProcedureTreeExecState *CreateProcedureDoneExecState(void *creator) {
@@ -11293,7 +11289,6 @@ struct BSTDerivedCreator {
 };
 
 // What the keep-an-eye-on procedure keeps while it runs.  src: RTTI (vtable name); layout src: reasoned
-class IAIWorldLocation;
 class BGSProcedureKeepAnEyeOnExecState : public IProcedureTreeExecState {
 public:
     BGSProcedureKeepAnEyeOnExecState() : target(0), location(0)

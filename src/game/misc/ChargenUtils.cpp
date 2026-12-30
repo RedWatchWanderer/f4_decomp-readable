@@ -63,6 +63,11 @@
 #include "BSTArray_inst.h"
 #include "NiAVObject.h"
 #include "fields/BGSChargenUtils.h"
+#include "types/BGSColorForm.h"
+#include "types/BGSHeadPart.h"
+#include "types/BSFaceGenNiNode.h"
+#include "AIProcess.h"
+#include "types/BGSListForm.h"
 
 // @f4 0x140caaed0
 namespace ns_ChargenUtils_lambda_3917b636_operator_call {
@@ -2658,9 +2663,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x140cae410
-class BGSColorForm;
 class BGSTextureSet;
-class BGSHeadPart;
 struct ChargenCharacterUpdateEvent;
 
 class BGSChargenUtils : public BSTEventSource<ChargenCharacterUpdateEvent> {
@@ -3727,8 +3730,6 @@ namespace BGSCharacterMorph {
     struct Preset;
 }
 
-class BGSColorForm;
-class BGSHeadPart;
 class BGSTextureSet;
 class ChargenCharacterUpdateEvent;
 
@@ -4619,7 +4620,6 @@ public:
 
 
 class TESNPC;
-class BGSColorForm;
 class BGSTextureSet;
 class BGSHeadPart
 {
@@ -6081,12 +6081,6 @@ bool BGSChargenUtils::GetHasFaceExtrasApplied() const
 
 // @f4 0x140cb0ac0
 namespace ns_BGSChargenUtils_DoUpdate {
-class BSFaceGenNiNode;
-class AIProcess {
-public:
-  static void SetFaceGenLoadPending(void *);
-  static void ClearFaceGenLoadPending(void *);
-};
 class TESObjectREFR;
 template <unsigned I, unsigned A> class BSUntypedPointerHandle {};
 template <class R, class H> class BSPointerHandle {
@@ -8292,10 +8286,6 @@ namespace ns_ArrayPartitionRecursive_BGSColorForm {
 class BGSColorForm : public TESForm {
 };
 
-class BGSListForm {
-public:
-	int GetItemIndex(const TESForm* apForm) const;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -8362,10 +8352,6 @@ namespace ns_ArrayPartitionRecursive_BGSHeadPart {
 class BGSHeadPart : public TESForm {
 };
 
-class BGSListForm {
-public:
-	int GetItemIndex(const TESForm* apForm) const;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -9406,7 +9392,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 {
 };
 
-class BSFaceGenNiNode;
 class TESNPC;
 class BSFaceGenManager
 {

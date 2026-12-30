@@ -26,6 +26,9 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "ENUM_FORM_ID.h"
 #include "NiAVObject.h"
+#include "types/BGSLightingTemplate.h"
+#include "types/BGSSaveLoadFile.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x140cea690
 namespace ns_BGSSaveLoadInitialData_lambda_3917b636_operator_call {
@@ -194,7 +197,6 @@ class TESObjectLAND;
 class TESWorldSpace;
 class NavMeshArray;
 class LOADED_CELL_DATA;
-class BGSLightingTemplate;
 class ExtraDataList;
 struct EXTERIOR_DATA;
 struct INTERIOR_DATA;
@@ -509,10 +511,6 @@ struct InitialDataTypeData {
 	unsigned char bCellType;
 };
 
-class BGSSaveLoadFile {
-public:
-	unsigned __int64 Read(void* apBuffer, unsigned __int64 auiSize);
-};
 
 class ScrapHeap {
 public:
@@ -921,7 +919,6 @@ public:
   TESForm *pWorldSpace;
   TESForm *GetWorldSpace() const { return cCellFlags & 1 ? 0 : pWorldSpace; }
 };
-class ExtraDataList;
 struct LoadedRefData {
   char state[0x20];
   unsigned char flags;

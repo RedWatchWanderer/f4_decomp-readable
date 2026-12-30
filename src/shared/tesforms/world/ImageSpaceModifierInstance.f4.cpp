@@ -12,6 +12,10 @@
 #include "NiPoint2.h"
 #include "NiPointer.h"
 #include "NiObjectNET.h"
+#include "types/ImageSpaceModifierInstance.h"
+#include "types/NiNode.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
 
 // @f4 0x140396450
 namespace ns_ImageSpaceModifierInstanceForm_dtor {
@@ -101,15 +105,6 @@ static inline void* Allocate(size_t size) {
     return MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), size, 0, false);
 }
 class TESImageSpaceModifier;
-class ImageSpaceModifierInstance {
-public:
-    virtual ~ImageSpaceModifierInstance();
-    virtual void DeleteThis();
-    long refCount;
-    char instanceData[0x1c];
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount() { unsigned count = _InterlockedDecrement(&refCount); if (!count) DeleteThis(); }
-};
 class ImageSpaceModifierInstanceForm : public ImageSpaceModifierInstance {
 public:
     static void* operator new(size_t n) { return Allocate(n); }
@@ -326,9 +321,6 @@ ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::TriggerIfNotActi
 
 // @f4 0x1403979a0
 namespace ns_ImageSpaceModifierInstanceRB_ctor {
-class NiNode;
-class NiTimeController;
-class NiExtraDataContainer;
 
 class NiObject
 {

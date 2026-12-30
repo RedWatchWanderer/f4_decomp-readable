@@ -17,6 +17,7 @@
 #include "shared/ManagedObject.h"
 #include "ActorState.h"
 #include "TESObjectREFR.h"
+#include "types/BGSAction.h"
 
 // @f4 0x140f1e6c0
 namespace ns_TESActionData_lambda_3917b636_operator_call {
@@ -360,7 +361,6 @@ ConstructedObject* TESActionData_ctor(ConstructedObject* object)
 
 // @f4 0x140f1eb10
 namespace ns_TESActionData_CopyTo {
-class BGSAction;
 class TESIdleForm;
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCount> class BSTSmartPointer { T* object; };

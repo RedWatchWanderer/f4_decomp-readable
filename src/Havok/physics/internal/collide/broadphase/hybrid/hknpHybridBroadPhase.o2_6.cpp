@@ -3,6 +3,8 @@
 #include <intrin.h>
 #include "havok_base.h"
 #include "hkAabb16.h"
+#include "types/hknpBroadPhaseConfig.h"
+#include "types/hknpHybridBroadPhaseTaskContext.h"
 
 // @f4 0x14178b0a0
 namespace ns_hknpHybridBroadPhase_update {
@@ -48,8 +50,6 @@ public:
     virtual void update(hknpBody* bodies, UpdateMode mode) = 0;
 };
 
-class hknpBroadPhaseConfig;
-class hknpHybridBroadPhaseTaskContext;
 class hknpHybridBroadPhase : public hknpBroadPhase {
 public:
     virtual void update(hknpBody* bodies, UpdateMode mode);
@@ -296,7 +296,6 @@ public:
 
 typedef hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16> HybridAabbTree;
 
-class hknpBroadPhaseConfig;
 class hknpHybridBroadPhase
 {
 public:

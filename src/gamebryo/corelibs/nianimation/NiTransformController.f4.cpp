@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "shared/NiQuaternion.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141c26520
 namespace ns_NiTransformController_CreatePoseInterpolator {
@@ -98,7 +99,6 @@ public:
 };
 
 // src: PC_PDB_2019 (class and member names)
-class NiObjectNET;
 class NiTransformController {
 public:
     virtual NiInterpolator* CreatePoseInterpolator(unsigned short usIndex);

@@ -23,6 +23,11 @@
 #include "NiPointer.h"
 #include "fields/BSImagespaceShaderRadialBlurHigh.h"
 #include "fields/BSImagespaceShaderRadialBlurMedium.h"
+#include "types/ImageSpaceBaseData.h"
+#include "types/BSTriShape.h"
+#include "types/BSReloadShaderI.h"
+#include "types/ImageSpaceTexture.h"
+#include "types/BSImagespaceShader.h"
 
 // @f4 0x1427d9950
 namespace ns_ImageSpaceManager_ctor {
@@ -114,7 +119,6 @@ struct ImageSpaceLUTData {
     }
 };
 
-class ImageSpaceBaseData;
 class ImageSpaceManager {
 public:
     NiRect<int32_t> ScissorRect;
@@ -468,7 +472,6 @@ void ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(Object* object, uint32_
 namespace ns_ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum_2 {
 // src: PC_PDB_2019 0x1427da130
 
-struct BSTriShape { void* vtable; };
 
 
 namespace BSGraphics { enum TextureFilterMode : int { FILTER_POINT = 0 }; }
@@ -13335,11 +13338,6 @@ protected:
     uint32_t refCount;
 };
 
-// src: RTTI.
-class BSReloadShaderI {
-public:
-    virtual void ReloadShaders(bool clearCache);
-};
 
 namespace BSGraphics {
 class VertexShader;
@@ -13393,8 +13391,6 @@ protected:
     uint16_t growBy;
 };
 
-class ImageSpaceTexture;
-class BSTriShape;
 
 // src: RTTI for the class, reasoned names for the layout members.
 class ImageSpaceEffect {
@@ -13574,11 +13570,6 @@ protected:
     uint32_t refCount;
 };
 
-// src: RTTI.
-class BSReloadShaderI {
-public:
-    virtual void ReloadShaders(bool clearCache);
-};
 
 namespace BSGraphics {
 class VertexShader;
@@ -13632,8 +13623,6 @@ protected:
     uint16_t growBy;
 };
 
-class ImageSpaceTexture;
-class BSTriShape;
 
 // src: RTTI for the class, reasoned names for the layout members.
 class ImageSpaceEffect {
@@ -13767,11 +13756,6 @@ protected:
     uint32_t refCount;
 };
 
-// src: RTTI.
-class BSReloadShaderI {
-public:
-    virtual void ReloadShaders(bool clearCache);
-};
 
 namespace BSGraphics {
 class VertexShader;
@@ -13825,8 +13809,6 @@ protected:
     uint16_t growBy;
 };
 
-class ImageSpaceTexture;
-class BSTriShape;
 
 // src: RTTI for the class, reasoned names for the layout members.
 class ImageSpaceEffect {
@@ -13960,11 +13942,6 @@ protected:
     uint32_t refCount;
 };
 
-// src: RTTI.
-class BSReloadShaderI {
-public:
-    virtual void ReloadShaders(bool clearCache);
-};
 
 namespace BSGraphics {
 class VertexShader;
@@ -14018,8 +13995,6 @@ protected:
     uint16_t growBy;
 };
 
-class ImageSpaceTexture;
-class BSTriShape;
 
 // src: RTTI for the class, reasoned names for the layout members.
 class ImageSpaceEffect {
@@ -14153,11 +14128,6 @@ protected:
     uint32_t refCount;
 };
 
-// src: RTTI.
-class BSReloadShaderI {
-public:
-    virtual void ReloadShaders(bool clearCache);
-};
 
 namespace BSGraphics {
 class VertexShader;
@@ -14211,8 +14181,6 @@ protected:
     uint16_t growBy;
 };
 
-class ImageSpaceTexture;
-class BSTriShape;
 
 // src: RTTI for the class, reasoned names for the layout members.
 class ImageSpaceEffect {
@@ -16630,8 +16598,6 @@ void* BSImagespaceShaderLocalMapCompanion_scalar_deleting_dtor(void* apArg1, int
 
 // @f4 0x142800190
 namespace ns_BSImagespaceShaderMap_scalar_deleting_dtor {
-// An imagespace shader: the base object whose destructor this map chains to.
-class BSImagespaceShader {};
 
 // The memory manager's guard word; its owning-thread state lives at MemoryManager_Instance_uiinitFence
 // and MemoryManager_Instance_cbuffer is the manager object itself.
@@ -20374,7 +20340,6 @@ ShaderMacroTable BSImagespaceShaderHDRDownSample4RGB2Lum::GetImagespaceFXMacros(
 }   // namespace ns_BSImagespaceShaderHDRDownSample4RGB2Lum_GetImagespaceFXMacros
 
 // @f4 0x142803120
-namespace ns_BSImagespaceShaderHDRDownSample64RGB2LumCS_GetImagespaceFXMacros {
 // src: PC_PDB_2019 0x142803120
 // BSImagespaceShaderHDRDownSample64RGB2LumCS::GetImagespaceFXMacros (BSShader/ImageSpaceManager.cpp):
 // fills the compute shader's preprocessor macros and ends the list with an empty entry.
@@ -20409,7 +20374,6 @@ BSGraphics::ShaderMacro* BSImagespaceShaderHDRDownSample64RGB2LumCS::GetImagespa
     apMacros[i].Definition = 0;
     return apMacros;
 }
-}   // namespace ns_BSImagespaceShaderHDRDownSample64RGB2LumCS_GetImagespaceFXMacros
 
 // @f4 0x142803170
 namespace ns_BSImagespaceShaderHDRTonemapBlendCinematic_GetImagespaceFXMacros {

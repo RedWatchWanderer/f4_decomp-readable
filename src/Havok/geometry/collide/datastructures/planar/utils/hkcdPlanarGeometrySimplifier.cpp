@@ -10,6 +10,7 @@
 #include "shared/StackAlloc.h"
 #include "shared/ValueBuffer.h"
 #include "havok_base.h"
+#include "types/hkcdPlanarGeometry.h"
 
 // @f4 0x141feebb0
 namespace ns_hkndPlanarSimplificationImpl_Simplifier_ctor {
@@ -319,7 +320,6 @@ public:
     hkArray<hkIntVector, hkContainerHeapAllocator> m_edges;   // 40: polygon id in z
 };
 
-class hkcdPlanarGeometry;
 
 namespace hkndPlanarSimplificationImpl
 {
@@ -967,7 +967,6 @@ public:
 };
 }
 
-class hkMemoryAllocator;
 
 struct hkResult {
     enum Enum { HK_SUCCESS = 0, HK_FAILURE = 1 };
@@ -979,8 +978,6 @@ struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int capacity, int elementSize);
 };
 
-template <typename T, int N, typename D>
-struct hkHandle;
 
 template <typename T>
 class hkArrayBase {
@@ -1047,7 +1044,6 @@ LocalHashSlot* hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_reserve(Loc
 
 // @f4 0x141ff0c40
 namespace ns_hkArrayBase_setSize_VPolygonCollectionBase {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}

@@ -7,6 +7,13 @@
 #include "IAnimationGraphManagerHolder.h"
 #include <math.h>
 #include "BSTSingletonSDM.h"
+#include "types/PipboyLightEvent.h"
+#include "types/PlayerWeaponReloadEvent.h"
+#include "types/CurrentRadsPercentOfLethal.h"
+#include "types/SimpleAnimationGraphManagerHolder.h"
+#include "types/ManualCountdownTimer.h"
+#include "types/ThrottleMessageData.h"
+#include "types/FlashLocationText.h"
 
 // @f4 0x14127b2b0
 namespace ns_PowerArmorGeometry_UpdateRadsMeter {
@@ -28,10 +35,6 @@ struct BSTEventValue
     bool bValid;
 };
 
-struct PipboyLightEvent
-{
-    bool bOn;
-};
 
 struct PlayerAmmoCountEvent
 {
@@ -39,20 +42,12 @@ struct PlayerAmmoCountEvent
     unsigned int uiAmmoCount;
 };
 
-struct PlayerWeaponReloadEvent
-{
-    bool OptionalValue_AlignedBuffer;
-};
 
 struct CurrentRadsDisplayMagnitude
 {
     float fMagnitude;
 };
 
-struct CurrentRadsPercentOfLethal
-{
-    float fPercent;
-};
 
 struct CurrentRadiationSourceCount
 {
@@ -71,12 +66,6 @@ public:
 
 
 
-// The power armor part of the HUD.  src: PC_PDB_2019 (layout, size 0x178)
-class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder
-{
-public:
-    unsigned char unused08[0x10];
-};
 
 class PowerArmorGeometry : public SimpleAnimationGraphManagerHolder,
                            public BSTEventSink<PreloadPowerArmor::Event>,
@@ -189,16 +178,7 @@ void PowerArmorGeometry::UpdateRadsMeter()
 namespace ns_HUDLocationText_UpdateDisplayObject {
 // Private types (not in shared include/ yet, flagged Q5)
 
-struct ManualCountdownTimer {  // src: PDB 1.10.155
-    float TimeRemaining;
-    float CountdownDuration;
-    bool IsActive;
-};
 
-struct ThrottleMessageData {  // src: PDB 1.10.155
-    BSFixedString MessageText;
-    ManualCountdownTimer ThrottleTimer;
-};
 
 struct BSTObjectArenaPage {  // src: PDB 1.10.155
     char cBuffer[192];
@@ -215,10 +195,6 @@ struct BSTObjectArena_ThrottleMessageData {  // src: PDB 1.10.155
     unsigned int Size;
 };
 
-struct FlashLocationText {  // src: PDB 1.10.155
-    void* __vftable;
-    char _pad[0x108];  // base class fields up to ThrottleA offset
-};
 
 struct HUDLocationText : FlashLocationText {  // src: PDB 1.10.155
     BSTObjectArena_ThrottleMessageData ThrottleA;  // offset 0x110

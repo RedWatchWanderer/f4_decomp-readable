@@ -10,6 +10,7 @@
 #include "hkbContext.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "shared/hkbVariableBindingSet.h"
+#include "types/hkClass.h"
 
 // @f4 0x141de3b60
 // Empty stub: returns immediately without touching any state.
@@ -145,7 +146,6 @@ namespace ns_hkbFootIkControlsModifier_Leg_scalar_deleting_dtor {
 // target: ??_GLeg@hkbFootIkControlsModifier@@QEAAPEAXI@Z
 // unit:   -Zi -W4 -WX- -Ox -Ob1 -Oi -Ot -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -GR -YuBehavior/Behavior/hkbBehavior.h -Gd -TP
 // source: Havok/Behavior/Behavior/Classes/Reflections/hkbFootIkControlsModifierReflection.cpp (submit form: comments, line map and layout checks left out; full header: hklayout.h)
-class hkClass;
 class hkbBehaviorGraph;
 class hkbBehaviorGraphData;
 class hkbBindable;

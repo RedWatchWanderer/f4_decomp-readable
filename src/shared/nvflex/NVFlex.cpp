@@ -16,6 +16,7 @@
 #include "MemoryManager.h"
 #include "shared/BSTArrayIterator.h"
 #include "BSTSingletonSDM.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x140267cd0
 namespace ns_NVFlex_lambda_3917b636_operator_call {
@@ -324,7 +325,6 @@ namespace NVFlex
 namespace ns_NVFlex_ProcessExplosionEvents {
 #define NIPOINT3_SPECIAL_MEMBERS
 
-class TESObjectCELL;
 extern BSFixedString *BSFixedString_ctor_char(BSFixedString*, const char*);
 extern void BSFixedString_dtor(BSFixedString*);
 extern const char str_empty[];
@@ -531,7 +531,6 @@ struct NiPoint3 {
     NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
 };
 
-class TESObjectCELL;
 
 namespace NVFlex {
 struct SpawnCreatureEvent {
@@ -620,7 +619,6 @@ struct NiPoint3 {
     NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
 };
 
-class TESObjectCELL;
 
 namespace NVFlex {
 struct SpawnExplosionEvent {

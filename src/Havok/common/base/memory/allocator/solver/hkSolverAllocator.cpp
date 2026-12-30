@@ -3,6 +3,9 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "fields/hkSolverAllocator.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/hkSolverAllocator.h"
 
 // @f4 0x141e207d0
 namespace ns_hkSolverAllocator_ctor {
@@ -64,16 +67,6 @@ hkSolverAllocator::hkSolverAllocator()
 
 // @f4 0x141e20830
 namespace ns_hkSolverAllocator_setBuffer {
-struct _RTL_CRITICAL_SECTION_DEBUG;
-struct _RTL_CRITICAL_SECTION
-{
-	_RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-	long LockCount;
-	long RecursionCount;
-	void* OwningThread;
-	void* LockSemaphore;
-	unsigned __int64 SpinCount;
-};
 typedef _RTL_CRITICAL_SECTION CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION* lpCriticalSection);
@@ -194,14 +187,6 @@ int hkSolverAllocator_blockAlloc(void* object, uint32_t size)
 namespace ns_hkSolverAllocator_blockFree {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-struct hkSolverAllocator
-{
-    virtual void unknown000();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void* address, int size);
-};
 
 void hkSolverAllocator_blockFree(hkSolverAllocator* allocator, void* address, int size)
 {
@@ -314,27 +299,13 @@ void hkSolverAllocator::bufFree(void *data, int size) {
 }   // namespace ns_hkSolverAllocator_bufFree
 
 // @f4 0x141e20bc0
-namespace ns_hkSolverAllocator_canAllocSingleBlock {
 
-// Solver-side allocator: a fixed buffer carved into blocks.
-class hkSolverAllocator : public hkMemoryAllocator
-{
-public:
-    bool canAllocSingleBlock(int numBytes);
-
-private:
-    char* m_bufferStart;          // +8
-    char* m_bufferEnd;            // +16
-    char* m_currentEnd;           // +24
-    int m_numAllocatedBlocks;     // +32
-};
 
 // src: PC_PDB_2019 0x141e20bc0
 bool hkSolverAllocator::canAllocSingleBlock(int numBytes)
 {
     return numBytes <= (int)(m_bufferEnd - m_bufferStart);
 }
-}   // namespace ns_hkSolverAllocator_canAllocSingleBlock
 
 // @f4 0x141e20be0
 void hkSolverAllocator_getMemoryStatistics(int64_t self,int64_t *u)
@@ -367,16 +338,6 @@ void hkSolverAllocator_resetPeakMemoryStatistics(BufferState* state)
 // @f4 0x141e20c40
 namespace ns_hkSolverAllocator_allocate {
 // Windows critical section (the kit has no windows.h)
-class _RTL_CRITICAL_SECTION_DEBUG;
-struct _RTL_CRITICAL_SECTION
-{
-    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-    long LockCount;
-    long RecursionCount;
-    void* OwningThread;
-    void* LockSemaphore;
-    unsigned __int64 SpinCount;
-};
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* section);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION* section);
 

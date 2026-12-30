@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "BSPointerHandle.h"
+#include "types/BGSSoundDescriptorForm.h"
 
 // @f4 0x140c8c5c0
 namespace ns_TESAudio_UpdateTimeSensitiveAudio {
@@ -144,7 +145,6 @@ void TESAudio_PlayWeaponFireSounds(Source* source, Subject* subject,
 
 // @f4 0x140c8e510
 namespace ns_TESAudio_RegisterRepeaterRef {
-class BGSSoundDescriptorForm;
 class TESSound : public TESForm {
 public:
   char boundAnimObjectFields[0x48];

@@ -9,6 +9,12 @@
 #include <math.h>
 #include "BSTArray.h"
 #include <utility>
+#include "types/BSTreeManager.h"
+#include "types/ShadowSceneNode.h"
+#include "types/OBJ_TREE.h"
+#include "types/BoneData.h"
+#include "NiAVObject.h"
+#include "types/BSTreeNode.h"
 
 // @f4 0x140695b50
 namespace ns_BSTreeManager_Update {
@@ -78,17 +84,7 @@ void BSTreeManager_Update(U5B50Updater* updater, void* source, bool skip)
 namespace ns_BSTreeManager_SetWindMagnitude {
 // BSTreeManager::SetWindMagnitude  // src: PDB 1.10.155
 
-struct BSTreeManager {
-    char _pad0[0x78];
-    float fWindStrength;    // src: PDB 1.10.155
-    float fLastUpdateTime;  // src: PDB 1.10.155
-    float fLodDistSqr;      // src: PDB 1.10.155
-};
 
-struct ShadowSceneNode {
-    char _pad0[0x328];
-    float fWindMagnitude;   // src: PDB 1.10.155
-};
 
 extern ShadowSceneNode *BSShaderManager_St;
 
@@ -164,30 +160,6 @@ public:
   void ToRotation(NiMatrix3 &) const;
 };
 
-struct OBJ_TREE {
-  float fTrunkFlexibility, fBranchFlexibility, fTrunkAmplitude, fFrontAmplitude, fBackAmplitude,
-      fSideAmplitude, fFrontFrequency, fBackFrequency, fSideFrequency;
-};
-struct BoneData {
-  NiMatrix3 kLocalBoneRotation;
-  NiPoint3 kWorldBoneDir;
-  unsigned uiParentWorldBoneRotationIndex;
-};
-class NiAVObject {
-public:
-  char netAndParent[0x30];
-  NiTransform m_kLocal, m_kWorld;
-};
-class BSTreeNode : public NiAVObject {
-public:
-  char worldAndFade[0x108];
-  float fCurrentShaderLODLevel;
-  char leafState[0x10];
-  float fRunningTime;
-  char leafAnimation[0x14];
-  unsigned uiBranchAnimationRangeStart, uiNumBranchesToAnimate;
-  BSTArray<NiAVObject *, BSTArrayHeapAllocator> kTrunkBones, kBranchBones;
-};
 
 enum etWindType { BranchNoise = 2 };
 extern float GetWindNoise(float, etWindType);

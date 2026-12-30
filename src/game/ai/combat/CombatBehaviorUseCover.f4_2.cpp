@@ -21,6 +21,8 @@
 #include "shared/CombatMember.h"
 #include "shared/CombatTarget.h"
 #include "shared/CombatState.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatEventSource.h"
 
 // @f4 0x1411bb010
 namespace ns_CombatBehaviorContextCover_CalcCoverFlankChance {
@@ -429,7 +431,6 @@ struct BSTTuple
     T2 second;
 };
 
-class CombatBehaviorTreeNode;
 class CombatController;
 class CombatBehaviorThread;
 
@@ -503,20 +504,6 @@ public:
     float fAttackerVisibility;  // guess: mapped through the paired rush visibility settings
 };
 
-class CombatEventSource
-{
-public:
-    // Map (a BSTHashMap, 0x30 bytes), not used here.
-    uint64_t uiUnknown00;  // meaning unknown
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-    uint64_t uiUnknown18;  // meaning unknown
-    uint64_t uiUnknown20;  // meaning unknown
-    uint64_t uiUnknown28;  // meaning unknown
-    BSSpinLock Lock;                  // +30
-    unsigned int uiRegisteredEvents;  // +38
-    unsigned int uiModifiedCount;     // +3C
-};
 
 class CombatController : public CombatEventSource
 {
@@ -766,7 +753,6 @@ struct BSTTuple
     T2 second;
 };
 
-class CombatBehaviorTreeNode;
 class CombatController;
 class CombatBehaviorThread;
 
@@ -837,20 +823,6 @@ public:
     bool bCanBlindFire;    // +22 guess
 };
 
-class CombatEventSource
-{
-public:
-    // Map (a BSTHashMap, 0x30 bytes), not used here.
-    uint64_t uiUnknown00;  // meaning unknown
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-    uint64_t uiUnknown18;  // meaning unknown
-    uint64_t uiUnknown20;  // meaning unknown
-    uint64_t uiUnknown28;  // meaning unknown
-    BSSpinLock Lock;                  // +30
-    unsigned int uiRegisteredEvents;  // +38
-    unsigned int uiModifiedCount;     // +3C
-};
 
 class CombatController : public CombatEventSource
 {

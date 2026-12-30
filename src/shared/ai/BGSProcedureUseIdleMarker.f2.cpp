@@ -4,6 +4,8 @@
 #include <float.h>
 #include <math.h>
 #include "shared/HandleManager.h"
+#include "types/TESObjectCELL.h"
+#include "AIProcess.h"
 
 // @f4 0x14070a020
 namespace ns_BGSProcedureUseIdleMarkerExecState_ProcessLow {
@@ -24,7 +26,6 @@ public:
 };
 
 class TESFileArray;
-class TESObjectCELL;
 class TESObjectREFR {
 public:
     void IncRefCount() { handleRefObject.IncRefCount(); }
@@ -43,7 +44,6 @@ public:
     Point position;
 };
 
-class AIProcess;
 class Actor : public TESObjectREFR {
 public:
     uint8_t actorData[0x300 - sizeof(TESObjectREFR)];

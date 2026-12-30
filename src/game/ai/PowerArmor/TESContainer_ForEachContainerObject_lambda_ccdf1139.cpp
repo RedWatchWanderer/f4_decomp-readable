@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include "Actor.h"
 #include "shared/TESLeveledList.h"
+#include "types/ExtraDataList.h"
+#include "types/ContainerItemExtra.h"
 
 // The two vtables a scrap array's allocator functor switches between.  // src: RTTI
 extern "C" const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];   // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>::`vftable'
@@ -13,22 +15,9 @@ extern "C" const unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];   // BS
 extern "C" unsigned __int64 BSTSingletonSDMBase_pinstanceS_ActorEquipManager;        // ActorEquipManager singleton instance
 
 class TESGlobal;
-class ExtraDataList;
 
 // ---- the types this container walk touches  // src: PDB 1.10.155 ----
 
-// A container entry's extra data, 0x18 bytes.
-struct __declspec(align(8)) ContainerItemExtra
-{
-    TESForm* pOwnerForm;   // 0x00
-    union
-    {
-        TESGlobal* pOwnerGlobal;   // 0x08
-        int iOwnerRank;
-        void* pUnion;
-    };
-    float fHealthMult;     // 0x10
-};
 
 // The keyword-chance list of an instance filter: a scrap array of (keyword, chance) pairs.
 struct KeywordChanceArray   // BSTArray<BSTTuple<BGSKeyword *, unsigned int>, BSScrapArrayAllocator>

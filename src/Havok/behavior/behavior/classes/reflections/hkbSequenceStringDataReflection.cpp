@@ -68,7 +68,6 @@ Object* hkbSequenceStringData_ctor(Object* apArg1)
 }   // namespace ns_hkbSequenceStringData_ctor
 
 // @f4 0x1419ccf00
-namespace ns_hkbSequenceStringData_dtor {
 // src: PC_PDB_2019 0x1419ccf00
 
 class __declspec(novtable) hkbSequenceStringData : public hkReferencedObject
@@ -82,7 +81,6 @@ public:
 hkbSequenceStringData::~hkbSequenceStringData() throw()
 {
 }
-}   // namespace ns_hkbSequenceStringData_dtor
 
 // @f4 0x1419cd010
 namespace ns_hkbSequenceStringData_operator_delete {

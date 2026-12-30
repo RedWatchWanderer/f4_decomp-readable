@@ -36,6 +36,9 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/BSTArrayConstIterator.h"
 #include "BSTArray_inst.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "shared/BSTScatterTableScrapAllocator.h"
 
 // @f4 0x142730b50
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1091,16 +1094,6 @@ inline void operator delete(void* apPtr)
 
 namespace BSStringPool { class Entry; }
 
-// src: PC_PDB_2019 0x141b41ca0, 0x141b41d70, 0x141b41e60, 0x141b41ed0; src: PDB 1.10.155 (its member)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& arString);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arString);
-    BSStringPool::Entry* pData;
-};
 
 bool operator==(const BSFixedString& aLhs, const BSFixedString& aRhs) { return aLhs.pData == aRhs.pData; }
 
@@ -2174,13 +2167,8 @@ public:
     MEM_CONTEXT eOldContext;
 };
 
-class ScrapHeap;
 
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
-{
-    void* Allocate(unsigned int auiSize) const;
-};
 
 template <class K, class V, class E, class A, int N, int M>
 class BSTBTreePolicy : public A
@@ -2971,7 +2959,6 @@ namespace BSJobs
 {
     class JobList;
 }
-struct BSTObjectArenaScrapAlloc;
 template <class T0> class BSScrapArray;
 template <class T0, class T1, unsigned int I2> class BSTObjectArena;
 template <class T0> struct BSTScatterTableDefaultHashPolicy;
@@ -3305,11 +3292,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 // src: PDB 1.10.155 (struct BSTObjectArenaScrapAllocBase: the member)
 class ScrapHeap;
 
-// src: PDB 1.10.155 (struct BSTObjectArenaScrapAlloc: the base, Deallocate)
-struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase
-{
-    void Deallocate(void* apBlock) const;
-};
 
 // src: PDB 1.10.155 (class template BSTObjectArena: the base, the nested Page with its members, Clear with its parameter, QSize)
 template <class T, class TAllocator, unsigned int PageItems>
@@ -11638,7 +11620,6 @@ inline void operator delete(void* apPtr)
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, member, method, virtual function and template argument
 // names, the layouts, the sizes and the virtual slots of the stand-in types; untouched ranges are gaps named by their offset)
 
-struct BSTObjectArenaScrapAlloc;
 template <class T0> class BSScrapArray;
 template <class T0, class T1, int I2> class BSTObjectArena;
 template <class T0> struct BSTScatterTableDefaultHashPolicy;
@@ -11982,17 +11963,7 @@ struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
     BSTScatterTableEntry* pNext;
 };
 
-// src: PDB 1.10.155 (struct template BSTScatterTableHeapAllocator)
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
-// src: PDB 1.10.155 (class template BSTScatterTableScrapAllocator)
-template <class TEntry>
-class BSTScatterTableScrapAllocator
-{
-};
 
 // src: PDB 1.10.155 (struct template BSTScatterTableDefaultHashPolicy: Hash)
 template <class TLookup>
@@ -17590,13 +17561,6 @@ unsigned lambda_930cba5d84e5ab0d55e2fed36d85771f::operator()(const AttachedScrip
 
 // @f4 0x14274d910
 namespace ns_BSScriptInternalVirtualMachine_lambda_7f79f4e6_operator_call {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& aRhs);
-    const char* pData;
-};
 
 namespace BSStorageDefs {
 enum ErrorCode { kNone = 0 };
@@ -17798,12 +17762,6 @@ BSContainer::ForEachResult BSScriptInternalVirtualMachine_lambda_7f79f4e6_operat
 
 // @f4 0x14274dd00
 namespace ns_BSScriptInternalVirtualMachine_lambda_2b59ae28_operator_call {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* pData;
-};
 
 namespace BSStorageDefs {
 enum ErrorCode { kNone = 0 };
@@ -18051,7 +18009,6 @@ public:
 }  // namespace BSScript
 
 // The scrap-heap block of a BSScrapArray.  src: f4decomp_symbols.json (BSScrapArrayAllocator::Deallocate)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pHeap;
@@ -18687,9 +18644,6 @@ public:
     entry_type* pEntries;
 };
 
-struct BSTObjectArenaScrapAlloc
-{
-};
 
 template <class T, class Alloc, unsigned int N>
 class BSTObjectArena
@@ -19148,11 +19102,6 @@ BSTCommonLLMessageQueue<FunctionMessage>::~BSTCommonLLMessageQueue()
 namespace ns_BSScript_Internal_ScriptNode_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSFixedString {
-public:
-    const char* pData;
-    ~BSFixedString();
-};
 
 extern void BSTSmartPointerIntrusiveRefCount_BSScript_Internal_ScriptNode_Release(void* apObject);
 
@@ -19963,13 +19912,6 @@ struct MemoryContextScope {
 
 int FormatTextBuffer(char* buffer, uint64_t bufferSize, const char* format, ...);
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* data;
-};
 
 namespace BSStorageDefs {
 enum ErrorCode {
@@ -20202,15 +20144,6 @@ BSContainer::ForEachResult ArraySaveFunctor::BSScript_Internal_WriteArraysFuncto
 
 // @f4 0x14275ee90
 namespace ns_BSScript_Internal_WriteObjectTableEntryFunctor_operator_call {
-// src: PC_PDB_2019 0x14275ee90
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString&);
-    const char* QString() const;
-    const char* text;
-};
 namespace BSScript {
 class ICachedErrorMessage {
 public:

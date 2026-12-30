@@ -263,7 +263,6 @@ void BSReadWriteLock_UnlockRead(BSReadWriteLock_UnlockRead_Object* obj)
 }   // namespace ns_BSReadWriteLock_UnlockRead
 
 // @f4 0x141b10c00
-namespace ns_BSReadWriteLock_UnlockWrite {
 // A reader/writer lock: the writing thread at 0, the lock count at 4 (bit 31: held for writing).  src: modding community (F4SE BSReadWriteLock)
 class BSReadWriteLock {
 public:
@@ -284,7 +283,6 @@ void BSReadWriteLock::UnlockWrite()
         _InterlockedDecrement(&lockValue);
     }
 }
-}   // namespace ns_BSReadWriteLock_UnlockWrite
 
 // @f4 0x141b10c30
 namespace ns_BSReadWriteLock_IsWritingThread {

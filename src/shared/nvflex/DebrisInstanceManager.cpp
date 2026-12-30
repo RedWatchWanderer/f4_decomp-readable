@@ -28,6 +28,9 @@
 #include "shared/RefCountedObject.h"
 #include "shared/NiRefObj.h"
 #include "shared/Visitor.h"
+#include "types/ScrapHeap.h"
+#include "types/NiRTTI.h"
+#include "types/BSGeometry.h"
 
 // @f4 0x140263af0
 namespace ns_NVFlex_DebrisInstanceManager_ctor {
@@ -315,7 +318,6 @@ struct RefCountedObject
 };
 
 // Scrap-heap allocator of the array: heap pointer, entry pointer, capacity.
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -358,12 +360,6 @@ uint32_t DebrisInstanceManager_lambda_8bc22d20_operator_call(ArrayCollector* col
 
 // @f4 0x140264110
 namespace ns_DebrisInstanceManager_lambda_1ae946bb_operator_call {
-class NiRTTI
-{
-public:
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 
 class NiObject : public NiRefObject
 {
@@ -1105,15 +1101,11 @@ Cls* Cls::BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_ctor()
 
 // @f4 0x140264c60
 namespace ns_BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_dtor {
-class ScrapHeap;
 
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
 
 
-// src: RTTI (class key)
-class BSGeometry : public NiRefObject {
-};
 
 
 

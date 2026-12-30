@@ -2,18 +2,13 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "types/BGSSoundCategory.h"
+#include "types/BGSSoundCategorySnapshot.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64(void);
 
-// src: PDB 1.10.155
-struct BGSSoundCategory
-{
-	char pad00[0x4C];
-	float fSnapshotMult;  // +0x4C
-};
 
-struct BGSSoundCategorySnapshot;
 
 // src: PDB 1.10.155  TESAudio::SnapTransitionData
 struct SnapTransitionData

@@ -16,6 +16,14 @@
 #include "shared/TraversalNode.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "types/NiStream.h"
+#include "types/NiParticleSystem.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiNode.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiCamera.h"
+#include "types/NiUpdateData.h"
 
 // @f4 0x141cf9d80
 namespace ns_BSMasterParticleSystem_CopyMembers {
@@ -133,48 +141,9 @@ void BSMasterParticleSystem::BSMasterParticleSystem_LinkObject(NiStream& stream)
 
 // @f4 0x141cf9ea0
 namespace ns_BSMasterParticleSystem_RegisterStreamables {
-class NiStream;
 
-// src: modding community (Gamebryo NiObject: RegisterStreamables is vtable slot 29)
-class NiParticleSystem {
-public:
-    virtual ~NiParticleSystem();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual bool RegisterStreamables(NiStream& stream);
-};
 
 // src: RTTI (.?AVBSMasterParticleSystem@@); fields from this function
-class NiTimeController;
-class NiExtraDataContainer;
-class NiNode;
-class NiCollisionObject;
 class BSMasterParticleSystem {
 public:
     virtual ~BSMasterParticleSystem();
@@ -354,14 +323,7 @@ void BSMasterParticleSystem_UpdateSelectedDownwardPass(Data* data, float* value,
 
 // @f4 0x141cfa320
 namespace ns_BSMasterParticleSystem_UpdateRigidDownwardPass {
-class NiCamera;
 
-class NiUpdateData {
-public:
-    float fTime;            // 0x00
-    NiCamera* pCamera;      // 0x08
-    uint32_t Flags;         // 0x10
-};
 
 class NiNode {
 public:

@@ -9,6 +9,8 @@
 #include <stddef.h>
 #include "fields/AbstractHeap.h"
 #include "fields/HeapBlock.h"
+#include "types/HeapBlock.h"
+#include "types/HeapBlockFreeHead.h"
 
 // @f4 0x141b1e110
 namespace ns_AbstractHeap_ctor {
@@ -452,13 +454,6 @@ void AbstractHeap_CommitPages(MemoryHeap*)
 
 // @f4 0x141b1eef0
 namespace ns_AbstractHeap_MergeFreeBlocks {
-struct HeapBlock
-{
-    uint64_t uiMemSize;
-    HeapBlock* pPrevious;
-    uint64_t FreeOrUsed;
-    HeapBlock* pNextFree;
-};
 
 class AbstractHeap
 {
@@ -571,7 +566,6 @@ public:
     HeapBlock* pUnk18;
 };
 
-struct HeapBlockFreeHead;
 
 struct BSCriticalSection {
     char data[40];

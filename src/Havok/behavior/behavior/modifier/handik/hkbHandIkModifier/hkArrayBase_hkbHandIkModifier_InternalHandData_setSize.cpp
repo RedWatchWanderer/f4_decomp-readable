@@ -1,8 +1,8 @@
 // src: PC_PDB_2019 0x141ee4da0
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkLocalFrame.h"
 
-class hkLocalFrame;
 class hkbCharacter;
 
 class hkbHandle : public hkReferencedObject {

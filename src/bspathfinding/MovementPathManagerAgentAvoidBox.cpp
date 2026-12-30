@@ -1196,7 +1196,6 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 }   // namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementPathManagerAgentAvoidBox
 
 // @f4 0x14254ceb0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementPathManagerAgentAvoidBox {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1226,7 +1225,6 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementPathManagerAgentAvoidBox_S
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementPathManagerAgentAvoidBox
 
 // @f4 0x14254cf00
 namespace ns_IsClosedDoorOnPath_scalar_deleting_dtor {

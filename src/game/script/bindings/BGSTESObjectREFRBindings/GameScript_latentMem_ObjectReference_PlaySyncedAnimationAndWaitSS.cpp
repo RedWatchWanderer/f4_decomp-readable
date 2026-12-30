@@ -9,6 +9,7 @@
 #include "BSScript_ICachedErrorMessage.h"
 #include "BSScript_ErrorLogger.h"
 #include <new>
+#include "types/BSAnimationGraphEvent.h"
 
 class IAnimationGraphManagerHolder {
 public:
@@ -17,7 +18,6 @@ public:
 };
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject,

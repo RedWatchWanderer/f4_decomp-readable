@@ -3,6 +3,8 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkLocalFrame.h"
+#include "types/hkaAnimation.h"
 
 // @f4 0x1418733e0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -16,7 +18,6 @@ namespace ns_hkaSkeletonMapper_mapPose_hkQsTransformf {
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 
-class hkLocalFrame;
 class hkaBone;
 class hkaSkeleton;
 class hkaSkeletonMapper;
@@ -488,7 +489,6 @@ public:
 	int m_initialCapacity;
 };
 
-class hkLocalFrame;
 
 class hkaBone
 {
@@ -523,7 +523,6 @@ public:
 	hkArray<Partition> m_partitions;
 };
 
-class hkaAnimation;
 
 class hkaAnimationBinding : public hkReferencedObject
 {

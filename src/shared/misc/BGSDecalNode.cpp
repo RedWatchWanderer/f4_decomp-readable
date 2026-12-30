@@ -15,6 +15,12 @@
 #include "NiAVObject.h"
 #include "fields/BGSDecalNode.h"
 #include "fields/BSTempEffectGeometryDecal.h"
+#include "types/NiRTTI.h"
+#include "types/NiNode.h"
+#include "NiObject.h"
+#include "types/BSTempEffect.h"
+#include "types/TESObjectCELL.h"
+#include "types/BSTriShape.h"
 
 // @f4 0x14018a5d0
 namespace ns_BGSDecalNode_CreateClone {
@@ -469,11 +475,6 @@ void BGSDecalNode_AddDecal(ObjectList* list, RefObject* object)
 
 // @f4 0x14018acc0
 namespace ns_BGSDecalNode_GetOldestSkinnedDecalCreationFrameIndex {
-struct NiRTTI
-{
-    const char* pcName;
-    const NiRTTI* pBaseRTTI;
-};
 
 extern const NiRTTI BSTempEffectGeometryDecal_ms_RTTI;
 
@@ -495,11 +496,6 @@ public:
     T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
 };
 
-class NiNode
-{
-public:
-    uint8_t padding00[0x140];
-};
 
 class BGSDecalNode : public NiNode
 {
@@ -574,17 +570,10 @@ extern "C" void BGSDecalNode_FadeSkinnedDecalAtIndex(Cls* self, uint32_t index)
 
 // @f4 0x14018ae10
 namespace ns_RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor {
-class NiRTTI;
 
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 
-class BSTempEffect : public NiObject {};
 
 extern const NiRTTI BSTempEffectGeometryDecal_ms_RTTI;   // BSTempEffectGeometryDecal::ms_RTTI
 
@@ -695,33 +684,14 @@ template void RemoveFromDecalsListsWithFunctor<const RemoveDecalFunctor>(
 namespace ns_RemoveFromDecalsListsWithFunctor_RemoveTempDecalFunctor {
 // The class names and the RTTI test are from the symbols; the field at +0x48 and the manager's counter at +0x10
 // are reasoned names (guesses).
-class NiRTTI;
 
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 
-class TESObjectCELL;
 
-class BSTempEffect : public NiObject
-{
-    // Field names below are guesses (not used here).
-public:
-    float fLifetime;          // +0x10
-    TESObjectCELL* pCell;     // +0x18
-    float fAge;               // +0x20
-    bool bInitialized;        // +0x24
-    uint32_t uiEffectID;      // +0x28
-};
 
-class NiNode;
 
 class SkinnedDecalCSData;
-class BSTriShape;
 class BSTempEffectGeometryDecal : public BSTempEffect
 {
 public:

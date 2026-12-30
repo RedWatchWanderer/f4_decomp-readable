@@ -16,6 +16,8 @@
 #include "NiObject.h"
 #include "NiAVObject.h"
 #include "shared/TargetStruct.h"
+#include "types/ImageSpaceModData.h"
+#include "NiPointer.h"
 
 // @f4 0x140396300
 namespace ns_ImageSpaceModifierInstance_UpdateAge {
@@ -71,7 +73,6 @@ namespace ns_ImageSpaceModifierInstanceForm_ctor {
 extern "C" void NiObject_ctor(void* self);
 extern "C" void* ImageSpaceModifierInstanceForm_vftable;
 
-class NiAVObject;
 class TESImageSpaceModifier;
 struct ImageSpaceModifierInstanceForm {
     void* vtable;
@@ -107,11 +108,9 @@ extern "C" ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm_ctor(I
 }   // namespace ns_ImageSpaceModifierInstanceForm_ctor
 
 // @f4 0x1403963c0
-namespace ns_ImageSpaceModifierInstanceForm_ctor_TESImageSpaceModifier {
 // src: PC_PDB_2019 0x1403963c0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class NiAVObject;
 class TESImageSpaceModifier;
 
 extern char ImageSpaceModifierInstance_vftable[];
@@ -153,7 +152,6 @@ ImageSpaceModifierInstanceForm::ImageSpaceModifierInstanceForm(TESImageSpaceModi
     (&spLastTarget.unk00)[0] = 0;
     fTransitionTime = 0.0f;
 }
-}   // namespace ns_ImageSpaceModifierInstanceForm_ctor_TESImageSpaceModifier
 
 // @f4 0x140396520
 namespace ns_ImageSpaceModifierInstanceForm_IsExpired {
@@ -1148,9 +1146,6 @@ protected:
     ImageSpaceModifierInstanceTemp(float strength, NiAVObject* target, float duration)
         : ImageSpaceModifierInstance(strength, target), fDuration(duration) {}
 };
-struct ImageSpaceModData {
-    float parameters[20];
-};
 class ImageSpaceModifierInstanceDOF : public ImageSpaceModifierInstanceTemp {
 public:
     enum DepthOfFieldMode {};
@@ -1388,13 +1383,6 @@ bool ImageSpaceModifierInstance_lambda_5c477bcd_helper_func_cdecl(void* const& i
 // @f4 0x140398150
 namespace ns_ImageSpaceModifierInstance_ctor {
 // src: PC_PDB_2019 0x140398150
-class NiAVObject;
-// src: reasoned
-template <class T>
-struct NiPointer {
-    T* m_pObject;
-    NiPointer(T* p) : m_pObject(p) { if (m_pObject) m_pObject->IncRefCount(); }
-};
 
 class NiObject {
 public:
@@ -1405,11 +1393,6 @@ protected:
     NiObject();
 };
 
-// src: PC_PDB_2019 0x140398150
-class NiAVObject : public NiObject {
-public:
-    uint8_t pad[0x100];  // src: reasoned
-};
 
 // src: PC_PDB_2019 0x140398150
 class ImageSpaceModifierInstance : public NiObject {

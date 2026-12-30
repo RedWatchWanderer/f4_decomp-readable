@@ -2,36 +2,16 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include <new>
+#include "types/internal_state.h"
+#include "types/z_stream_s.h"
+#include "shared/BSEventFlag.h"
+#include "types/ScrapHeap.h"
 
 // src: zlib 1.2.7
-struct internal_state;
-struct z_stream_s
-{
-    unsigned char* next_in;
-    unsigned int avail_in;
-    unsigned long total_in;
-    unsigned char* next_out;
-    unsigned int avail_out;
-    unsigned long total_out;
-    char* msg;
-    internal_state* state;
-    void* (*zalloc)(void* opaque, unsigned int items, unsigned int size);
-    void (*zfree)(void* opaque, void* address);
-    void* opaque;
-    int data_type;
-    unsigned long adler;
-    unsigned long reserved;
-};
 
 extern "C" int inflateInit_(z_stream_s* stream, const char* version, int streamSize);
 
 // src: PDB 1.10.155
-class BSEventFlag;
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t size, uint64_t alignment);
-};
 
 template <class T, template <class> class RefPolicy> class BSTSmartPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;

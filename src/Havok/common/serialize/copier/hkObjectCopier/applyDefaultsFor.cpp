@@ -1,14 +1,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkClass.h"
 
-// src: PC_PDB_2019 0x1419cb360 (hkClass methods are declared here only as far as this unit needs them)
-class hkClass
-{
-public:
-	int getNumMembers() const;
-	const hkClassMember& getMember(int i) const;
-	hkResult getDefault(int memberIndex, hkStreamWriter* writer) const;
-};
 
 int objectCopier_calcCArraySize(const hkClassMember* member);
 

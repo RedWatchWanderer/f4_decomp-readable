@@ -24,6 +24,10 @@
 #include "BaseFormComponent.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "fields/Projectile.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/bhkWorld.h"
+#include "types/NiNode.h"
+#include "types/TESWaterForm.h"
 
 // @f4 0x140fa2db0
 namespace ns_BarrierProjectile_ctor {
@@ -51,7 +55,6 @@ public:
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent
 {
     struct Event;
@@ -197,8 +200,6 @@ struct NiTransform
     NiTransform() : m_fScale(1.0f) {}
 };
 
-class bhkWorld;
-struct NiNode;
 
 struct TESObjectCELL
 {
@@ -222,7 +223,6 @@ struct HavokExtraData
     uint32_t flags;
 };
 
-class TESWaterForm;
 struct LOADED_REF_DATA
 {
     void* handleListHead;

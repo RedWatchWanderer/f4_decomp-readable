@@ -18,6 +18,11 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 #include "shared/Point3.h"
+#include "types/NiPlane.h"
+#include "types/NiFrustumPlanes.h"
+#include "types/BSOcclusionShape.h"
+#include "types/BSOcclusionPlane.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141cc9a10
 namespace ns_BSOcclusionPlane_CreateClone {
@@ -95,43 +100,14 @@ void BSOcclusionPlane_CopyMembers(Object* apThis, Arg1* apArg1)
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_BSOcclusionPlane_UpdateVertices {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 
-class NiPlane {
-public:
-    NiPoint3 m_kNormal;
-    float m_fConstant;
-};
 
-class NiFrustumPlanes {
-public:
-    NiPlane m_akCullingPlanes[6];
-    unsigned int m_uiActivePlanes, m_uiBasePlaneStates, m_Pad[2];
-};
 
-class BSOcclusionShape : public NiObject {
-public:
-    NiPoint3A kCenter;
-    NiMatrix3 kRotation;
-    int kCullResult;
-    bool bDirtyVertices;
-};
 
-class BSOcclusionPlane : public BSOcclusionShape {
-public:
-    NiPoint2 kHalfExtents;
-    NiFrustumPlanes kCachedPlanes;
-    NiPoint3 kCachedVertices[4];
-    bool bDisabledPlanes[4];
-    bool bTwoSided;
-    BSOcclusionPlane *pLinkedPlanes[4];
-
-    void UpdateVertices();
-};
 
 static inline __m128 packed(NiPoint3 p) {
     // The cached corners use only the three spatial components.
@@ -177,7 +153,6 @@ void BSOcclusionPlane::UpdateVertices() {
         bDirtyVertices = false;
     }
 }
-}   // namespace ns_BSOcclusionPlane_UpdateVertices
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -579,21 +554,14 @@ extern "C" void* BSOcclusionPlane_scalar_deleting_dtor(void* self, uint8_t flags
 }
 
 // @f4 0x141ccb000
-namespace ns_BSOcclusionPlane_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSOcclusionPlane_ms_RTTI;
 
-class BSOcclusionPlane {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* BSOcclusionPlane::GetRTTI() const
 {
     return &BSOcclusionPlane_ms_RTTI;
 }
-}   // namespace ns_BSOcclusionPlane_GetRTTI
 
 // @f4 0x141ccb010
 namespace ns_NiMatrix3_GetRow_BSOcclusionPlane {

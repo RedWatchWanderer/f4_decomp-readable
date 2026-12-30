@@ -64,6 +64,18 @@
 #include "fields/ActorKnowledge.h"
 #include "fields/CombatGroupDetectionListener.h"
 #include "fields/CombatGroup.h"
+#include "types/BGSWorldLocation.h"
+#include "types/CombatBlackboard.h"
+#include "types/BSPathingLOSGridMap.h"
+#include "types/CombatController.h"
+#include "types/CombatDialogueManager.h"
+#include "types/TESTopicInfo.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatSearchLocation.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/CombatManager.h"
 
 // @f4 0x141023eb0
 namespace ns_CombatGroup_lambda_3917b636_operator_call {
@@ -138,12 +150,6 @@ struct BSUntypedPointerHandle
 };
 
 
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual unsigned char GetVersion();
-};
 
 template <class T>
 class CombatFlagsT
@@ -312,10 +318,6 @@ CombatTarget::CombatTarget(Actor* apActor) :
 // @f4 0x141024350
 namespace ns_CombatTarget_MergeData {
 
-struct BGSWorldLocation {
-    NiPoint3 position;
-    TESForm* cellOrWorldSpace;
-};
 
 struct AITimeStamp {
     float time;
@@ -462,10 +464,6 @@ protected:
     CombatFlagsT<int> flags;
 };
 
-class BGSWorldLocation {
-    NiPoint3 position;
-    TESForm* space;
-};
 
 extern "C" float AITimer_fTimer; // Current AI time, also used by GetTargetLastDetectedEventLocation.
 class AITimeStamp {
@@ -698,20 +696,9 @@ void CombatTarget::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer, const CombatGro
 
 // @f4 0x1410247e0
 namespace ns_CombatTarget_LoadGame {
-// The save-game load buffer exposes its revision through its virtual table.
-class BGSLoadGameBuffer
-{
-public:
-    virtual void FirstVirtual();
-    virtual unsigned char GetVersion();
-};
 
 class CombatGroup;
 
-struct BGSWorldLocation
-{
-    unsigned char data[24];
-};
 
 
 
@@ -2605,12 +2592,6 @@ float CombatGroup::GetTargetLastAttackTime(Actor* a_actor)
 // @f4 0x1410285e0
 namespace ns_CombatGroup_GetTargetLastSuspectedTime {
 
-// src: PDB 1.10.155
-struct BGSWorldLocation
-{
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 // src: PDB 1.10.155
 struct CombatFlags
@@ -2748,10 +2729,6 @@ extern float real_ff7fffff;
 
 class Actor;
 
-struct BGSWorldLocation {
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 template <unsigned N, unsigned M>
 class BSUntypedPointerHandle {
@@ -2878,10 +2855,6 @@ public:
     BSPointerHandle<Actor> GetActorHandle();
 };
 
-class BGSWorldLocation {
-    NiPoint3 position;
-    TESForm* space;
-};
 
 extern "C" float AITimer_fTimer;
 
@@ -3019,11 +2992,6 @@ public:
 
 
 
-class BGSWorldLocation {
-public:
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 class CombatTarget {
 public:
@@ -3074,9 +3042,6 @@ public:
 extern float AITimer_fTimer;
 
 class CombatGroupDetectionListener;
-class CombatBlackboard;
-class BSPathingLOSGridMap;
-class TESForm;
 class CombatGroup {
 public:
     bool GetTargetLastAttackLocation(Actor* apTarget, BGSWorldLocation& arLastAttackLocation, float afMaxTime) const;
@@ -3148,12 +3113,6 @@ static inline float GetElapsed(AITimeStamp aTime) { return AITimer_fTimer - aTim
 
 class TESWorldSpace;
 
-class BGSWorldLocation
-{
-public:
-    NiPoint3 Location;
-    TESWorldSpace* pWorldSpace;
-};
 
 template <int A, int B> class BSUntypedPointerHandle
 {
@@ -3212,7 +3171,6 @@ extern float real_ff7fffff;
 extern float fCombatSearchLocationAttackHitRadius_uValue_str;
 
 
-class TESForm;
 struct BGSWorldLocation
 {
     NiPoint3 Loc;
@@ -3313,7 +3271,6 @@ void CombatGroup::NotifyMemberAttacked(Actor* apMember, Actor* apAttacker)
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_CombatGroup_NotifyMemberKilled {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
-class CombatController;
 class BGSWorldLocation {
 public:
   NiPoint3 Location;
@@ -3410,8 +3367,6 @@ extern NiPoint3 CalculateModifiedAttackLocation(const Actor &, const CombatTarge
                               const NiPoint3 &, bool) throw();
 extern void CombatGroup_AddSearchLocation(CombatGroup *, Actor *, const BGSWorldLocation &, int,
                           float, float) throw();
-class CombatDialogueManager;
-class TESTopicInfo;
 extern TESTopicInfo *CombatDialogueManager_FindDialogue(const CombatDialogueManager *, Actor *,
                                    Actor *, int, int, bool, float) throw();
 extern bool CombatUtilities_CheckLOS(Actor &, Actor &) throw();
@@ -3568,23 +3523,9 @@ namespace ns_CombatGroup_FindTargetNearLocation {
 // Locals: sptarget, targetWorldLoc
 // src: PC_PDB_2019 0x141029c70
 
-class Actor;
 
-class TESForm;
-class BGSWorldLocation {
-public:
-    float Point[3];
-    TESForm* pSpace;
-    float GetDistanceSquared(BGSWorldLocation const& other) const throw();
-};
 
-class TESObjectREFR {
-public:
-    BGSWorldLocation GetWorldLocation() const throw();
-};
 
-class Actor : public TESObjectREFR {
-};
 
 class NiRefObject {
 public:
@@ -3778,12 +3719,6 @@ public:
     }
 };
 
-class BGSWorldLocation {
-public:
-    NiPoint3 Point;
-    TESForm* pSpace;
-    float GetDistanceSquared(const BGSWorldLocation& arOther) const;
-};
 
 class TESObjectREFR {
 public:
@@ -5515,8 +5450,6 @@ public:
     uint32_t uiRefCount;        // 08
 };
 
-class CombatObjectSaveLoadManager;
-class BGSLoadGameBuffer;
 
 // src: symbol map (CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>)
 template <class T, class Manager, class SaveBuffer, class LoadBuffer>
@@ -6254,7 +6187,6 @@ const CombatMember* CombatGroup::GetCombatMemberForActor(BSPointerHandle<Actor> 
 namespace ns_CombatGroup_RemoveTarget_uint {
 // src: PC_PDB_2019 0x141030770
 
-class CombatManager;
 
 template <unsigned int Bits, unsigned int Shift>
 class BSUntypedPointerHandle {
@@ -8376,15 +8308,8 @@ extern "C" uint32_t BSTObjectArena_Add_BSTTuple3(Cls* self, uint32_t a, uint32_t
 
 // @f4 0x141032db0
 namespace ns_BSTArray_Add_BSTTuple_float_BGSWorldLocation {
-class ScrapHeap;
 
 
-// src: PC_PDB_2019 0x141032db0
-class BGSWorldLocation {
-public:
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 // src: PC_PDB_2019 0x141032db0
 template <class First, class Second>
@@ -8545,15 +8470,6 @@ uint32_t LocationEntryScrapArray::Add(void* first, void* second, const NiPoint4&
 
 // @f4 0x141033280
 namespace ns_CombatBlackboard_Add_Actor {
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockValue;
-};
 
 struct WriteLockScope
 {
@@ -8763,7 +8679,6 @@ void* CombatUtilities_CheckDistance_Actor_BGSWorldLocation(TargetObject* self, v
 
 // @f4 0x141033720
 namespace ns_BSTArray_ConstructItems_Actor_float {
-class ScrapHeap;
 class BSScrapArrayAllocator {
 protected:
     ScrapHeap* pScrapHeap;
@@ -8771,7 +8686,6 @@ protected:
     unsigned int uiAllocSize;
 };
 
-class Actor;
 template<class T, class U>
 struct BSTTuple {
     T first;
@@ -8805,10 +8719,6 @@ namespace ns_BSTArray_ConstructItems_CombatSearchLocation {
 
 
 
-struct BGSWorldLocation {
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 
 template <class T>
@@ -8855,10 +8765,6 @@ namespace ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_ConstructItems_CombatTa
 
 
 
-struct BGSWorldLocation {
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 
 struct ActorHandle {
@@ -8937,13 +8843,7 @@ template void BSTArray<CombatTarget, BSTArrayHeapAllocator>::ConstructItems<cons
 
 // @f4 0x141033bb0
 namespace ns_BSTArray_ConstructItems_float_BGSWorldLocation {
-class ScrapHeap;
 
-class BGSWorldLocation {
-public:
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 template<class A, class B> struct BSTTuple {
     A first;
@@ -9006,7 +8906,6 @@ void BSTArray_ConstructItems_CombatCluster(Self* self, uint32_t index, uint32_t 
 // @f4 0x141033d00
 namespace ns_BSTArray_ConstructItems_ClusterMember {
 class CombatCluster;
-class ScrapHeap;
 class __declspec(align(16)) NiPoint3A {
 public:
     float x, y, z;
@@ -9090,7 +8989,6 @@ void BSTArray<CombatSearchDoor, BSTArrayHeapAllocator>::ConstructItems<TESObject
 namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_ConstructItems_NiPoint3A {
 
 
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -9585,7 +9483,6 @@ uint32_t FindDwordKeyAt0StrideD0FromIndex(const BSTArrayHeapAllocator* entries, 
 namespace ns_FindFirstGreaterEqualSorted_CombatGroup {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
-class ScrapHeap; // src: reasoned name, allocator backing heap
 
 // src: PC_PDB_2019 0x141035180
 template <class T, class Allocator>
@@ -13081,13 +12978,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& crc, uint32_t key, uint32_t seed);
 }
 
-// src: PC_PDB_2019
-class BGSLoadGameBuffer
-{
-public:
-    uint32_t LoadVariableSizedValue();
-    bool LoadFormID(uint32_t& arFormID);
-};
 
 // src: symbol map (TESForm)
 class TESForm
@@ -13348,7 +13238,6 @@ struct HandleRefObject {        // src: PDB 1.10.155
     volatile long m_uiRefCount;
 };
 
-class CombatController;
 struct Actor {                  // src: PDB 1.10.155
     char pad0[0x20];
     HandleRefObject refObject;
@@ -13425,7 +13314,6 @@ struct HandleRefObject {        // src: PDB 1.10.155
     volatile long m_uiRefCount;
 };
 
-class CombatController;
 struct Actor {                  // src: PDB 1.10.155
     char pad0[0x20];
     HandleRefObject refObject;
@@ -16909,28 +16797,8 @@ namespace ns_BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_Add_CombatGroup
 class TESWorldSpace;
 
 
-// src: PC_PDB_2019 (BGSWorldLocation)
-struct BGSWorldLocation
-{
-    NiPoint3 kPos;
-    TESWorldSpace* pWorldSpace;
-};
 
 
-class CombatSearchLocation
-{
-public:
-    enum TYPE
-    {
-    };
-
-    BGSWorldLocation WorldLoc;
-    ActorHandle hActor;
-    TYPE eType;
-    float fTimeStamp;
-    float fRadius;
-    int Flags;
-};
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator>)
 template <class T, class Allocator>
@@ -17860,14 +17728,6 @@ void TupleArena::BSTObjectArena_ClearFront_BSTTuple3(bool freeMemory)
 // @f4 0x14103b0e0
 namespace ns_BSTObjectArena_ClearFront_CombatMember {
 // The page allocator of an object arena: pages from the scrap heap.  src: modding community (Buffout 4 PDB)
-class ScrapHeap;
-class BSTObjectArenaScrapAlloc {
-public:
-    // BSTObjectArenaScrapAlloc::Deallocate  // src: modding community (Buffout 4 PDB)
-    void Deallocate(void* block);
-
-    ScrapHeap* heap;  // src: reasoned (8 bytes before the arena's fields)
-};
 
 // A stand-in for BSTTuple<Actor*,CombatMember*> (16 bytes, read from the page size).  src: reasoned
 struct BSTTupleActorCombatMemberItem {

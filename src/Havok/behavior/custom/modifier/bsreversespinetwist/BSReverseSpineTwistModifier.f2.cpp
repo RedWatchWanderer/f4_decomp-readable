@@ -2,14 +2,12 @@
 #include "f4_common.h"
 #include <math.h>
 #include <intrin.h>
+#include "hkbContext.h"
+#include "types/BSSpringState.h"
 
 // @f4 0x141f740e0
 namespace ns_BSReverseSpineTwistModifier_update {
-struct hkbContext;
 
-struct BSSpringState {
-    uint8_t data[0x18];
-};
 
 float BSSpringState_Update(BSSpringState* spring, float timestep, float maxZRotation, float maxTurnDelta);
 

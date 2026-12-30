@@ -1,14 +1,14 @@
 #include "f4_common.h"
+#include "Actor.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/REFR_LOCK.h"
+#include "TESObjectREFR.h"
 
 class AIProcess;
-class Actor;
-class BGSDialogueBranch;
 enum COMMAND_REFUSAL_TYPE {};
 enum DIALOGUE_SUBTYPE {};
 enum DIALOGUE_TYPE {};
-struct REFR_LOCK;
 class TESObjectCONT;
-class TESObjectREFR;
 class AIProcess {
 public:
     void SetPCapLineFired(bool);
@@ -17,11 +17,6 @@ public:
 class TESObjectCONT {
 public:
     virtual ::COMMAND_REFUSAL_TYPE CalculateDoFavor(::Actor * apActor, bool abOwned, ::TESObjectREFR * apItemActivated, float afMoralityMult) const;
-};
-class TESObjectREFR {
-public:
-    bool IsAnOwner(::Actor const *, bool, bool) const;
-    ::REFR_LOCK * GetLock() const;
 };
 
 extern uint8_t * pPlayer_2;

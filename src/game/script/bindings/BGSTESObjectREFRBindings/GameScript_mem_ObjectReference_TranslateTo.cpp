@@ -8,11 +8,12 @@
 #include "MemoryManager.h"
 #include "TESObjectREFR.h"
 #include "shared/HandleManager.h"
+#include "types/ExtraRefrPath.h"
+#include "types/BaseExtraList.h"
 
 // src: PC_PDB_2019 0x140411410
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-class ExtraRefrPath;
 
 ObjectRefHandle* TESObjectREFR_GetHandle(TESObjectREFR*, ObjectRefHandle*);
 void BSReadWriteLock_LockForRead(BSReadWriteLock*);
@@ -23,16 +24,6 @@ ExtraRefrPath* ExtraRefrPath_ctor(void*);
 void ExtraRefrPath_SetupTranslation(ExtraRefrPath*, const NiPoint3&, const NiPoint3&, const NiPoint3&,
                    const NiPoint3&, float, float);
 
-// src: reasoned name for the extra data chain and its presence information.
-class BaseExtraList
-{
-public:
-    BSExtraData* head;
-    BSExtraData** tail;
-    unsigned char* presence;
-
-    BSExtraData* GetExtraData(unsigned char type) const;
-};
 
 // src: PC_PDB_2019 0x140042fa0
 class ExtraDataList

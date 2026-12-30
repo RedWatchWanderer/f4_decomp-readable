@@ -26,6 +26,11 @@
 #include "shared/BSTArrayIterator.h"
 #include "BSExtraData.h"
 #include "shared/DynamicMemoryManagementPol.h"
+#include "shared/BGSLocalizedString.h"
+#include "types/TESQuestTarget.h"
+#include "types/ExtraDataList.h"
+#include "types/ScrapHeap.h"
+#include "types/TESActorBaseData.h"
 
 // @f4 0x140513be0
 namespace ns_TESScriptFunctions_lambda_79ff84d7_operator_call {
@@ -200,17 +205,8 @@ uint32_t WideEntryArray::BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_ForEach_la
 
 // @f4 0x140513fb0
 namespace ns_BSTArray_BGSQuestObjective_BSTArrayHeapAllocator_ForEach_lambda_93f22c74 {
-// src: PC_PDB_2019 (localized string accessor)
-class BGSLocalizedString {
-public:
-    const char* QString() const;
-
-private:
-    BSFixedString text;
-};
 
 class TESQuest;
-struct TESQuestTarget;
 
 // src: PC_PDB_2019 (class name); fields named for the objective data they hold
 class BGSQuestObjective {
@@ -467,7 +463,6 @@ public:
 };
 
 class TESBoundObject;
-class ExtraDataList;
 
 // src: PC_PDB_2019 (class and member names).  Reasoned layout of a stack.
 class BGSInventoryItem {
@@ -2331,7 +2326,6 @@ namespace BSContainer {
 enum ForEachResult { Stop, Continue };
 }
 
-class ExtraDataList;
 BSExtraData* GetOutfitItemExtraData(const ExtraDataList*);
 
 template <class Char, int Size, class Policy> class BSStringT {
@@ -2719,7 +2713,6 @@ public:
     NiRefObject* object;
 };
 
-class ScrapHeap;
 
 // src: reasoned name. A scrap-heap array of NiPointers: the allocator (heap, block, capacity) and the count at +0x18.
 class ScrapPointerArray {
@@ -2947,14 +2940,6 @@ bool bhkCharacterController_QIsFlying(bhkCharacterController_QIsFlying_Param* se
 }   // namespace ns_bhkCharacterController_QIsFlying
 
 // @f4 0x140517150
-namespace ns_TESActorBaseData_SetEssential {
-// src: reasoned name. The actor base data a TESNPC carries; its flag setter dynamic-casts it to TESForm.
-class TESActorBaseData {
-public:
-    void SetFlagBit(uint32_t flag, bool set, bool markChanged);  // sets or clears one actor base flag
-
-    void SetEssential(bool essential);
-};
 
 // Marks the actor base essential or not. An essential actor is no longer only protected, so the
 // protected flag (0x800) is cleared first.
@@ -2965,7 +2950,6 @@ void TESActorBaseData::SetEssential(bool essential)
     }
     SetFlagBit(2, essential, true);
 }
-}   // namespace ns_TESActorBaseData_SetEssential
 
 // @f4 0x1405172f0
 namespace ns_GraphVarTypeQuery_Visit {

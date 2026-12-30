@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "types/ScrapHeap.h"
 
 // Converts a merged bound script's saved property values into script variables for a game object.
 
@@ -41,11 +42,6 @@ public:
     void* pData;
 };
 
-// src: PC_PDB_2019 (class name)
-class ScrapHeap {
-public:
-    void Deallocate(void* apMemory);
-};
 
 namespace BSContainer {
 // src: PC_PDB_2019 (enum name)

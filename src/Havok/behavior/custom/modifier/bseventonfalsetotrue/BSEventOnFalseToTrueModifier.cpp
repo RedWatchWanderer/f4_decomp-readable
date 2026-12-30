@@ -4,10 +4,10 @@
 #include "shared/hkbVariableBindingSet.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141f67380
 namespace ns_BSEventOnFalseToTrueModifier_ctor {
-class hkbEventPayload;
 class hkbBindable;
 
 // src: RTTI for hkbNode. The suffix identifies its out-of-line constructor.
@@ -297,7 +297,6 @@ void* AllocAndConstruct(void* arg) {
 }   // namespace ns_BSEventOnFalseToTrueModifier_cloneNode
 
 // @f4 0x141f67660
-namespace ns_BSEventOnFalseToTrueModifier_isValid {
 struct Report;
 void hkStringPtr_operator_assign_char(Report* report, const char* message);
 int hkStringPtr_getLength(Report* report);
@@ -335,7 +334,6 @@ bool BSEventOnFalseToTrueModifier::isValid(void* unused, Report* report)
         hkStringPtr_operator_assign_char(report, "At least one event has to be valid.");
     return hkStringPtr_getLength(report) == 0;
 }
-}   // namespace ns_BSEventOnFalseToTrueModifier_isValid
 
 // @f4 0x141f678f0
 namespace ns_BSEventOnFalseToTrueModifier_dtor {

@@ -1,6 +1,8 @@
 // Functions of Havok/behavior/behavior/generator/docking/hkbDockingGenerator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "fields/hkbDockingGenerator.h"
+#include "types/hkbClipGenerator.h"
+#include "types/hkbNode.h"
 
 // @f4 0x141ecfa50
 extern float HK_INTERVAL_UNINITALIZED;
@@ -21,17 +23,11 @@ void hkbDockingGenerator_update(int64_t self,uint64_t context,float timestep)
 // @f4 0x141ed0150
 namespace ns_hkbDockingGenerator_intializeDockingInterval {
 class hkbBehaviorGraph;
-class hkbClipGenerator;
 class hkbContext;
 class hkbDockingGenerator;
-class hkbNode;
 class hkbBehaviorGraph {
 public:
     hkbNode * getNodeClone(hkbNode *) const;
-};
-class hkbClipGenerator {
-public:
-    float getDurationLocalTime() const;
 };
 class hkbDockingGenerator {
 protected:

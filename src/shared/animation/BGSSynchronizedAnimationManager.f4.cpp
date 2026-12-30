@@ -56,6 +56,11 @@
 #include "NiPoint4.h"
 #include "shared/BSStaticStringT.h"
 #include "AIProcess.h"
+#include "types/BGSSynchronizedAnimationManager.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BGSBehaviorGraphModel.h"
+#include "types/BGSAction.h"
 
 // @f4 0x14080bf60
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -331,7 +336,6 @@ public:
     unsigned int uiFlags;   // 0x43c
 };
 
-class BGSAction;
 
 class ActionInput
 {
@@ -1018,7 +1022,6 @@ namespace ns_BGSSynchronizedAnimationInstance_GetCharacters {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
 class BSScrapArrayAllocator {
@@ -1495,7 +1498,6 @@ namespace ns_BGSSynchronizedAnimationInstance_SaveGame {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 struct BSTObjectArenaScrapAllocBase;
-class ScrapHeap;
 // The arena calls the allocator base constructor and destructor with only the base pointer.
 extern void BSTObjectArenaScrapAllocBase_ctor(BSTObjectArenaScrapAllocBase*);
 extern void BSTObjectArenaScrapAllocBase_dtor(BSTObjectArenaScrapAllocBase*);
@@ -1800,10 +1802,6 @@ public:
     char pad08[0x18];
 };
 
-class TESObjectREFR : public TESFormBase, public BSHandleRefObject {
-public:
-    void GetTransform(NiTransform& arTransform) const;
-};
 
 
 template <int A, int B> class BSUntypedPointerHandle {
@@ -2654,7 +2652,6 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
   return spSmartPointerOut.m_pObject != 0;
 }
 
-class BGSAction;
 class ActionQueue;
 class BGSAnimationSequencer;
 class ActionInput {
@@ -3335,8 +3332,6 @@ public:
 	iterator end() { return iterator(IsEmpty() ? 0 : (T*)this->data + QSize()); }
 };
 
-template <class T, class P> class BSTSingletonSDM { char pad[8]; };
-struct BSTSingletonSDMOpStaticBuffer;
 struct AnimationDataSetupEvent;
 struct AnimationDataCleanupEvent;
 
@@ -3456,8 +3451,6 @@ public:
 	BSTArray<SyncAnimCharacter> CharactersA;   // 0x10
 };
 
-template <class T, class P> class BSTSingletonSDM { char pad[8]; };
-struct BSTSingletonSDMOpStaticBuffer;
 struct AnimationDataSetupEvent;
 struct AnimationDataCleanupEvent;
 
@@ -3502,7 +3495,6 @@ void BGSSynchronizedAnimationManager::FlagActorForEarlyExit(Actor& arActor)
 namespace ns_BGSSynchronizedAnimationManager_RemoveScenesContainingReference {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class Actor;
 
 namespace BSContainer
 {
@@ -3528,9 +3520,6 @@ public:
 
 
 
-class Actor : public TESObjectREFR
-{
-};
 
 
 struct BSHandleEntry
@@ -4448,7 +4437,6 @@ unsigned BGSSynchronizedAnimationManager::AddSyncAnimData(const SubgraphIdentifi
 namespace ns_ReadSyncAnimDataForSubgraph {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
-class BGSSynchronizedAnimationManager;
 struct BSTObjectArenaScrapAllocBase;
 
 extern BGSSynchronizedAnimationManager *BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
@@ -4456,10 +4444,6 @@ extern const char BSTScatterTableKernel_deadbeef_BGSSynchronizedAnimationManager
 namespace BSStringUtilities {
   char *Rstrip(char *apString);
 }
-class ScrapHeap {
-public:
-  void *Allocate(size_t aSize, size_t aAlignment);
-};
 extern void BSTObjectArenaScrapAllocBase_ctor(BSTObjectArenaScrapAllocBase *);
 
 struct SubgraphIdentifier;
@@ -4733,10 +4717,6 @@ namespace BSStringPool
 
 
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase
-{
-    void* Allocate(unsigned int auiSize) const;
-};
 
 template <class T, class Allocator, unsigned int N>
 class BSTObjectArena : public Allocator
@@ -4839,14 +4819,6 @@ public:
     bool GetSubGraphIdleManagerRoots(bool abFirstPerson, BehaviorRootArena& arRoots) const;
 };
 
-class BGSBehaviorGraphModel : public BaseFormComponent
-{
-public:
-    virtual const char* GetModel() const;
-
-private:
-    char modelData[0x28];
-};
 
 class TESRace
 {
@@ -5089,12 +5061,6 @@ template void BSTArray<InstancePointer, BSTArrayHeapAllocator>::ConditionalRemov
 
 // @f4 0x140817500
 namespace ns_BSTObjectArena_dtor_BGSSynchronizedAnimationManager_SceneEventData_BSTObjectArenaScrapAlignAlloc {
-// The scrap heap: a fast per-thread heap for short-lived blocks.  src: RTTI
-class ScrapHeap {
-public:
-    // ScrapHeap::Deallocate  // src: PC_PDB_2019 0x141b14580
-    void Deallocate(void* block);
-};
 
 // The base of the scrap-heap page allocators: holds the heap.  src: PC_PDB_2019 (class name)
 struct BSTObjectArenaScrapAllocBase {
@@ -5470,12 +5436,6 @@ unsigned int BSTObjectArena<BSTTuple<BSFixedString, BGSSynchronizedAnimationMana
 
 // @f4 0x140819430
 namespace ns_BSTObjectArena_Clear_BGSSynchronizedAnimationManager_SceneEventData {
-// The scrap heap: a fast per-thread heap for short-lived blocks.  src: RTTI
-class ScrapHeap {
-public:
-    // ScrapHeap::Deallocate  // src: PC_PDB_2019 0x141b14580
-    void Deallocate(void* block);
-};
 
 // The page allocator of an object arena: aligned pages from the scrap heap.  src: PC_PDB_2019 (class name)
 template <uint32_t ALIGN>
@@ -5485,13 +5445,6 @@ struct BSTObjectArenaScrapAlignAlloc {
     ScrapHeap* heap;  // src: reasoned (the pointer the free call is made on)
 };
 
-// The engine's ref-counted string handle.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // BSFixedString::~BSFixedString  // src: PC_PDB_2019 0x141b41e60
-    ~BSFixedString();
-    void* data;
-};
 
 // A pair of values.  src: PC_PDB_2019 (class name)
 template <class T1, class T2>

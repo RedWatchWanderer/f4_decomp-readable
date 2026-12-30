@@ -346,7 +346,6 @@ void ScatterTable::BSTScatterTableBase_dtor_BSFixedStringCS_uint()
 }   // namespace ns_BSTScatterTableBase_dtor_BSFixedStringCS_uint
 
 // @f4 0x141b2ebf0
-namespace ns_BSGamepadDevice_dtor {
 class BSInputDevice
 {
 public:
@@ -369,7 +368,6 @@ void BSGamepadDevice_dtor(BSInputDevice* object)
     BSTScatterTableBase_dtor_BSFixedStringCS_uint(&object->unknown048);
     BSTScatterTableBase_dtor_BSInputDevice(&object->unknown018);
 }
-}   // namespace ns_BSGamepadDevice_dtor
 
 // @f4 0x141b2ec20
 namespace ns_BSInputDevice_dtor {

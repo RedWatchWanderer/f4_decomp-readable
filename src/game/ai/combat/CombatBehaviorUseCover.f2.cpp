@@ -58,6 +58,27 @@
 #include "ActorState.h"
 #include "shared/BGSSaveGameBuffer.h"
 #include "shared/BSPointerHandleManagerInterface.h"
+#include "types/BSNavmeshEdgeHandle.h"
+#include "types/CombatCoverData.h"
+#include "types/CombatState.h"
+#include "types/CombatInventoryItemDataMap.h"
+#include "types/EquipSlotData.h"
+#include "types/CombatEquipment.h"
+#include "types/CombatEquippedItem.h"
+#include "types/TESCombatStyle.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "shared/CombatPathController.h"
+#include "types/CombatUnreachableTarget.h"
+#include "types/CombatCoverEdge.h"
+#include "types/CombatCoverEdgeSegment.h"
+#include "types/CombatSuppressiveFireRequest.h"
+#include "types/CombatActorHitEvent.h"
+#include "IMovementState.h"
+#include "types/CombatInventory.h"
+#include "types/CombatGroup.h"
+#include "types/CombatBlackboard.h"
+#include "types/CombatBehaviorContextCover.h"
 
 // @f4 0x1411b9eb0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -327,13 +348,6 @@ public:
     unsigned __int64 unk008;
 };
 
-class BSNavmeshEdgeHandle
-{
-public:
-    unsigned __int64 pNavMeshInfo;
-    unsigned __int64 unk008;
-    unsigned __int64 unk010;
-};
 
 // src: PC_PDB_2019 CombatCoverEdge  (gamebryo/game/ai/combat/combatcoverutilities.h)
 class CombatCoverEdge
@@ -350,15 +364,6 @@ public:
     unsigned short usCoverEdgeIndexArray[2]; // +0x50
 };
 
-// src: PC_PDB_2019 CombatCoverData / CombatCoverEdgeSegment
-class CombatCoverData
-{
-public:
-    int eCoverType;
-    unsigned char ucMinCoverHeight;
-    unsigned char ucMaxCoverHeight;
-    short usFlags;
-};
 
 class CombatCoverEdgeSegment : public CombatCoverData
 {
@@ -783,19 +788,9 @@ public:
 // The null actor handle (BSUntypedPointerHandle<21,5>::hNull).
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
 
-// src: PC_PDB_2019 CombatState  (game/ai/combat/combatstate.h)
-class CombatState
-{
-public:
-    bool GetTargetLastSuspectedLocation(NiPoint3& arLocation) const;   // 0x14108d640
-};
 
 class CombatController;
 class CombatInventoryItem;
-class CombatInventoryItemDataMap;
-class EquipSlotData;
-class CombatEquipment;
-class CombatEquippedItem;
 
 // src: PC_PDB_2019 CombatInventory  (game/ai/combat/combatinventory.h)
 class CombatInventory
@@ -827,7 +822,6 @@ public:
 };
 
 class CombatBehaviorController;
-class TESCombatStyle;
 
 // src: PC_PDB_2019 CombatController  (game/ai/combat/combatcontroller.h)
 class CombatController
@@ -900,7 +894,6 @@ public:
     unsigned int uiSize;
 };
 
-class CombatBehaviorTreeNode;
 
 // src: PC_PDB_2019 CombatFlagsT<T>  (game/ai/combat/combatdefs.h)
 template <class T>
@@ -2146,7 +2139,6 @@ public:
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
-class HandleManager;
 
 template <class T, class M>
 class BSPointerHandleManagerInterface
@@ -2174,7 +2166,6 @@ public:
     T Flags;
 };
 
-class BGSLoadGameBuffer;
 
 // src: PC_PDB_2019 CombatObject  (game/ai/combat/combatobject.h)
 class CombatObject : public NiRefObject
@@ -2187,7 +2178,6 @@ public:
     virtual void Queue();
 };
 
-class CombatPathController;
 
 // src: PC_PDB_2019 CombatPath  (game/ai/combat/combatpath.h)
 class CombatPath : public CombatObject
@@ -2210,7 +2200,6 @@ enum COMBAT_PATH_STATE
     COMBAT_PATH_STATE_FAILED = 6
 };
 
-class CombatUnreachableTarget;
 
 // src: PC_PDB_2019 CombatState  (game/ai/combat/combatstate.h)
 class CombatState
@@ -2309,14 +2298,6 @@ public:
     bool bFirstUpdate;                               // +0x188
 };
 
-// src: PC_PDB_2019 CombatBehaviorStack  (game/ai/combat/combatbehaviorstack.h)
-class CombatBehaviorStack
-{
-public:
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize;
-    unsigned int uiSize;
-};
 
 // src: PC_PDB_2019 BSTTuple<T1,T2>  (bscore/bsttuple.h)
 template <class T1, class T2>
@@ -2356,7 +2337,6 @@ public:
     unsigned int uiSize;
 };
 
-class CombatBehaviorTreeNode;
 
 // src: PC_PDB_2019 CombatBehaviorThread  (game/ai/combat/combatbehaviorthread.h)
 class CombatBehaviorThread
@@ -2585,8 +2565,6 @@ public:
     CombatFlagsT<int> Flags;        // +0x30
 };
 
-class CombatCoverEdge;
-class CombatCoverEdgeSegment;
 
 // src: PC_PDB_2019 CombatCoverLocation  (game/ai/combat/combatcoverutilities.h)
 class CombatCoverLocation : public CombatObject
@@ -2633,8 +2611,6 @@ class CombatBehaviorContextAction
 {
 };
 
-class CombatSuppressiveFireRequest;
-class CombatActorHitEvent;
 
 // The angle a target must have the attacker inside of to count as aiming at it.
 // src: PC_PDB_2019 0x145ada214 (DEG_30_CombatBehaviorUseCover)
@@ -2792,32 +2768,6 @@ namespace ns_CombatBehaviorAttackFromCover_ProcessEvent_CombatActorHitEvent {
 // the attack out by a random time) or lets whichever timer is still running expire now.
 
 
-// gamebryo/corelibs/nimain/nirefobject.h
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    // src: PC_PDB_2019 0x1400118f0 (NiRefObject::DecRefCount returns the new count)
-    unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-
-        if (uiCount == 0)
-            DeleteThis();
-
-        return uiCount;
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 
 // src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
@@ -2835,55 +2785,9 @@ private:
     NiPointer(NiPointer&);
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t SourceFiles_pArray;
-    uint64_t unk010;
-    uint64_t unk018;
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t pSinksA_pBuffer;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t pPendingRegistersA_pBuffer;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t pPendingUnregistersA_pBuffer;
-    uint64_t unk0a0;
-    uint64_t unk0a8;
-    uint64_t unk0b0;
-    uint64_t pParentCell;
-    uint64_t unk0c0;
-    uint64_t unk0c8;
-    uint64_t unk0d0;
-    uint64_t unk0d8;
-    uint64_t data_pObjectReference;
-    uint64_t unk0e8;
-    uint64_t pLoadedData;
-    uint64_t pInventoryList;
-    uint64_t spExtraList_pPtr;
-    uint64_t unk108;
-};
 
 
-class IMovementState
-{
-public:
-    virtual ~IMovementState();
-};
+
 
 
 
@@ -2906,7 +2810,6 @@ public:
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
-class HandleManager;
 
 
 // BSPointerHandleManagerInterface<Actor,HandleManager>::GetSmartPointer under the placeholder name
@@ -2941,10 +2844,6 @@ public:
 };
 
 
-class CombatInventory;
-class CombatState;
-class CombatGroup;
-class CombatBlackboard;
 class CombatBehaviorController;
 
 // src: PC_PDB_2019 CombatController  (game/ai/combat/combatcontroller.h)
@@ -3008,7 +2907,6 @@ public:
     unsigned int uiSize;
 };
 
-class CombatBehaviorTreeNode;
 
 // src: PC_PDB_2019 CombatFlagsT<T>  (game/ai/combat/combatdefs.h)
 template <class T>
@@ -3176,14 +3074,7 @@ class CombatBehaviorContextAction
 };
 
 class CombatPath;
-class CombatSuppressiveFireRequest;
 
-class CombatActorHitEvent : public CombatEventT<CombatActorHitEvent>
-{
-public:
-    Actor* pAttacker;
-    Actor* pTarget;
-};
 
 // How far into its wait the actor must be before it reconsiders attacking, the chance band for one
 // more blind fire, and the time band the attack is pushed out by.
@@ -3538,7 +3429,6 @@ public:
 };
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 inline CombatBehaviorThread* CombatBehaviorThread::Current(){return CombatBehaviorController_pCurrentThread;}
-class CombatBehaviorContextCover {};
 template<class Context, class FunctionType> class CombatBehaviorMemberFunc {
 public:
     FunctionType Function;
@@ -4585,7 +4475,6 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindFlankCove
 
 // @f4 0x1411d02f0
 namespace ns_CombatBehaviorTreeConditionalNode_Enter_OpLessThan {
-struct CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -4605,7 +4494,6 @@ public:
 };
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 inline CombatBehaviorThread* CombatBehaviorThread::Current(){return CombatBehaviorController_pCurrentThread;}
-class CombatBehaviorContextCover {};
 template<class Context, class F> class CombatBehaviorMemberFunc {
 public:
     F Function;
@@ -4623,10 +4511,6 @@ template<class Context> inline Context* CurrentBehaviorContext() {
     CombatBehaviorThread::ObjectPtr c = CombatBehaviorThread::Current()->ContextPtr;
     return reinterpret_cast<Context*>(c.pThread->Stack.pBuffer + c.pThread->StackFrameArray.data()[c.uiStackIndex].offset);
 }
-struct CombatBehaviorTreeNode {
-    virtual ~CombatBehaviorTreeNode();
-    char pad08[0x20];
-};
 template<class E> class CombatBehaviorTreeConditionalNode : public CombatBehaviorTreeNode {
 public:
     E Condition;
@@ -4762,7 +4646,6 @@ public:
     unsigned uiChildCount;
 };
 
-class CombatBehaviorContextCover;
 class CombatBehaviorAttackFromCover;
 extern void CombatBehaviorContextCover_SetAttackFromCoverResult(CombatBehaviorContextCover*, bool);
 extern void CombatBehaviorAttackFromCover_dtor(CombatBehaviorAttackFromCover*);

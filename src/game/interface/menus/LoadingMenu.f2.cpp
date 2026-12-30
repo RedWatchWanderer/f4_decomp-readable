@@ -10,6 +10,8 @@
 #include "NiPoint3.h"
 #include "shared/XMMATRIX.h"
 #include "stddef.h"
+#include "types/ScrapHeap.h"
+#include "types/NiCamera.h"
 
 // @f4 0x141297940
 namespace ns_LoadingMenu_HandleEvent_ThumbstickEvent {
@@ -405,11 +407,6 @@ void LoadingMenu_AdjustZoom(LoadingModelView *view, float step) throw() {
 
 // @f4 0x141299b30
 namespace ns_LoadingMenu_lambda_b09249c7_operator_call {
-class ScrapHeap {
-public:
-  void *Allocate(uint64_t aSize, uint64_t aAlignment);
-  void Deallocate(void *apMem);
-};
 class MemoryManager {
 public:
   static void UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
@@ -588,16 +585,6 @@ int Closure::LoadingMenu_lambda_b09249c7_operator_call(BSGeometry *apGeom) {
 
 // @f4 0x14129ac20
 namespace ns_BinarySearch_lambda_2158f985 {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(float x,float y,float z) : x(x),y(y),z(z) {}
-    NiPoint3 operator+(const NiPoint3& v) const { return NiPoint3(x + v.x, y + v.y, z + v.z); }
-};
-class NiCamera {
-public:
-    void WorldPtToScreenPtNoClip(const NiPoint3&, float&, float&, float) const;
-};
 struct LoadingPreviewState {
     unsigned char previewState[0x1b0];
     NiCamera* camera;
@@ -637,16 +624,6 @@ template<> float BinarySearch(float aMin, float aMax, float aGranularity, const 
 
 // @f4 0x14129ad90
 namespace ns_BinarySearch_lambda_73a52c3e {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(float x,float y,float z) : x(x),y(y),z(z) {}
-    NiPoint3 operator+(const NiPoint3& v) const { return NiPoint3(x + v.x, y + v.y, z + v.z); }
-};
-class NiCamera {
-public:
-    void WorldPtToScreenPtNoClip(const NiPoint3&, float&, float&, float) const;
-};
 struct LoadingPreviewState {
     unsigned char previewState[0x1b0];
     NiCamera* camera;
@@ -688,10 +665,6 @@ namespace ns_BinarySearch_lambda_bb8dd456 {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class NiCamera {
-public:
-    void WorldPtToScreenPtNoClip(const NiPoint3&, float&, float&, float) const;
-};
 struct LoadingPreviewState {
     unsigned char previewState[0x1b0];
     NiCamera* camera;

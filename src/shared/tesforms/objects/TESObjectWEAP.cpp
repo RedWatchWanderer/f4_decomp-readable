@@ -57,6 +57,34 @@
 #include "shared/SubgraphIdentifier.h"
 #include "ENUM_FORM_ID.h"
 #include "shared/BSTArrayConstIterator.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/BGSBlockBashData.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSImpactDataSet.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSZoomData.h"
+#include "types/TESFullName.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/TESIcon.h"
+#include "types/TESEnchantableForm.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSEquipType.h"
+#include "types/BGSMessageIcon.h"
+#include "types/BGSPickupPutdownSounds.h"
+#include "types/TESDescription.h"
+#include "types/BGSInstanceNamingRulesForm.h"
+#include "types/BGSProjectileData.h"
+#include "types/TESModel.h"
+#include "types/TESObject.h"
+#include "types/TESLeveledList.h"
+#include "types/IRaceSubGraphDataFunctor.h"
+#include "types/ScrapHeap.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "types/TESRace.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x140347f60
 namespace ns_TESObjectWEAP_lambda_3763db3e_ctor {
@@ -1101,16 +1129,9 @@ void* TESObjectWEAP_InstanceData_GetMaterialSwapArray(Obj* self) { return self->
 // @f4 0x1403495b0
 namespace ns_TESObjectWEAP_InstanceData_CreateMaterialSwapArray {
 // src: PDB 1.10.155
-struct BGSMaterialSwap;
-struct BGSBlockBashData;
-struct BGSKeywordForm;
-struct BGSSoundDescriptorForm;
-struct BGSImpactDataSet;
 struct TESLevItem;
 struct TESAmmo;
-struct BGSEquipSlot;
 struct SpellItem;
-struct BGSZoomData;
 
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -1125,22 +1146,6 @@ struct BSTArray : Allocator, BSTArrayBase {
 };
 
 
-// src: PDB 1.10.155
-struct TBO_InstanceData : BSIntrusiveRefCounted {
-    virtual ~TBO_InstanceData();
-    virtual void* GetKeywordData() const;
-    virtual void DeleteKeywordData();
-    virtual void CreateKeywordData();
-    virtual void* GetBlockBashData() const;
-    virtual void DeleteBlockBashData();
-    virtual void CreateBlockBashData();
-    virtual void* GetEnchantmentArray() const;
-    virtual void DeleteEnchantmentArray();
-    virtual void CreateEnchantmentArray();
-    virtual void* GetMaterialSwapArray() const;
-    virtual void DeleteMaterialSwapArray();
-    virtual void CreateMaterialSwapArray();
-};
 
 // src: PDB 1.10.155
 namespace TESObjectWEAP {
@@ -1711,8 +1716,6 @@ struct SoundDescriptor;
 class SpellItem : public TESForm {};
 class TESAmmo : public TESForm {};
 class TESLevItem : public TESForm {};
-class BGSImpactDataSet : public TESForm {};
-class BGSZoomData : public TESForm {};
 class ActorValueInfo : public TESForm {};
 class BGSProjectile : public TESForm {};
 
@@ -1843,78 +1846,18 @@ public:
     uint64_t unk50, unk58, unk60;
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint64_t strFullName_StringData_pData;
-};
-
-class BGSModelMaterialSwap : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-};
-
-class TESIcon : public BaseFormComponent
-{
-public:
-    uint64_t TextureName_pData;
-};
-
-class TESEnchantableForm : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10;
-};
-
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    uint64_t pData;
-};
-
-class BGSEquipType : public BaseFormComponent
-{
-public:
-    uint64_t pEquipSlot;
-};
 
 
-class BGSMessageIcon : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10;
-};
 
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10;
-};
 
-class BGSBlockBashData : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10;
-};
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    uint64_t unk10, unk18;
-};
 
-class TESDescription : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10;
-};
 
-class BGSInstanceNamingRulesForm : public BaseFormComponent
-{
-public:
-    uint64_t pInstanceNamingRules;
-};
+
+
+
+
+
 
 // The first part of the class: up to the components this function returns.
 class TESObjectWEAP :
@@ -2520,11 +2463,6 @@ void TESObjectWEAP::CopyFromTemplate()
 
 // @f4 0x14034c570
 namespace ns_TESObjectWEAP_CreateInstanceData {
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    uint8_t unk08[8];
-};
 
 class TESObjectWEAP {
 public:
@@ -3331,14 +3269,6 @@ enum WEAPON_TYPE
     WEAPON_TYPE_COUNT = 12
 };
 
-class BGSBlockBashData;
-class BGSEquipSlot;
-class BGSImpactDataSet;
-class BGSKeywordForm;
-class BGSModelMaterialSwap;
-class BGSMaterialSwap;
-class BGSZoomData;
-class BGSSoundDescriptorForm;
 class EnchantmentItem;
 class SpellItem;
 class TESLevItem;
@@ -3357,34 +3287,6 @@ public:
     union SharedVal;
 };
 
-// src: PDB 1.10.155 (BGSProjectileData: iFlags at 0, fExplosionTimer at 0x24, the size 0x90; members not named yet
-// are unkNNN at their offsets)
-struct BGSProjectileData
-{
-    unsigned int iFlags;              // 0x00
-    float fGravity;                     // 0x04  1.0 by InitializeData
-    float fSpeed;                     // 0x08  1000.0 by InitializeData
-    float fRange;                     // 0x0C  1000.0 by InitializeData
-    unsigned int unk010;              // 0x10
-    unsigned int unk014;              // 0x14
-    unsigned int unk018;              // 0x18
-    unsigned int unk01C;              // 0x1C
-    unsigned int fExplosionProximity;              // 0x20
-    float fExplosionTimer;            // 0x24
-    unsigned long long unk028;        // 0x28
-    unsigned long long unk030;        // 0x30
-    unsigned long long unk038;        // 0x38
-    unsigned long long unk040;        // 0x40
-    unsigned long long unk048;        // 0x48
-    unsigned long long unk050;        // 0x50
-    unsigned long long unk058;        // 0x58
-    unsigned long long unk060;        // 0x60
-    unsigned long long unk068;        // 0x68
-    unsigned long long unk070;        // 0x70
-    unsigned long long unk078;        // 0x78
-    unsigned long long unk080;        // 0x80
-    unsigned long long unk088;        // 0x88
-};
 
 // src: PDB 1.10.155 (class BGSProjectile: TESForm at 0, its other bases up to 0xC0 are not in the shared headers
 // yet and stay unnamed, Data at 0xC0)
@@ -3417,15 +3319,6 @@ public:
     bool GetHasExplosion() const { return ((Data.iFlags >> 2) & 1) != 0; }
 };
 
-// src: PC_PDB_2019 (class layout): the base of every instance data: its vtable and the reference count (0x10 bytes)
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-private:
-    unsigned int uiRefCount;          // 0x08
-};
 
 // src: PC_PDB_2019 0x14034ce10 (class layout of TESObjectWEAP, the size 0x300): TESForm at 0, then TESBoundObject and the
 // thirteen form components up to 0x198 (not in the shared headers yet: each keeps its size under its own name), then
@@ -4453,12 +4346,9 @@ enum WEAPON_TYPE
     WEAPON_TYPE_COUNT = 12
 };
 
-class TBO_InstanceData;
 class TESAmmo;
 class BGSProjectile;
 class BGSImpactDataSet;
-class BGSModelMaterialSwap;
-class TESModel;
 
 namespace BGSMod
 {
@@ -4550,9 +4440,6 @@ public:
     IO_TASK_PRIORITY ePriority;
 };
 
-class TESObject : public TESForm
-{
-};
 
 class TES
 {
@@ -4574,53 +4461,12 @@ public:
     uint64_t SoundTagComponent;
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint64_t strFullName_StringData_pData;
-};
 
-class TESModel : public BaseFormComponent
-{
-public:
-    uint64_t cModel_pData;
-    uint64_t pTexturesA;
-    uint64_t pMaterialsA;
-    uint64_t pAddonsA;
-    uint64_t unk28;
-};
 
-class BGSModelMaterialSwap : public TESModel
-{
-public:
-    uint64_t pSwapForm;
-    uint64_t unk38;
-};
 
-class TESIcon : public BaseFormComponent
-{
-public:
-    uint64_t TextureName_pData;
-};
 
-class TESEnchantableForm : public BaseFormComponent
-{
-public:
-    uint64_t pFormEnchanting;
-    uint64_t unk10;
-};
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    uint64_t pData;
-};
 
-class BGSEquipType : public BaseFormComponent
-{
-public:
-    uint64_t pEquipSlot;
-};
 
 class BGSPreloadable : public BaseFormComponent
 {
@@ -4706,11 +4552,6 @@ public:
     TESModel ShellCasing;
 };
 
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 class TESObjectWEAP
     : public TESBoundObject
@@ -4953,11 +4794,6 @@ void Holder::WeaponFiredEvent_dtor()
 
 // @f4 0x14034e070
 namespace ns_WeaponUtils_HasObject {
-class TESLeveledList
-{
-public:
-    bool HasObject(unsigned int aiFormID);
-};
 
 struct Entry
 {
@@ -5130,7 +4966,6 @@ public:
   unsigned char formType;
 };
 class TESRace : public TESForm {};
-class IRaceSubGraphDataFunctor;
 template <class T> class BSTScrapSet;
 
 class BGSAnimationSubGraphDataSingleton {
@@ -5141,7 +4976,6 @@ public:
 extern BGSAnimationSubGraphDataSingleton *BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton;
 
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
   void Deallocate() throw();
@@ -6459,7 +6293,6 @@ public:
     TESImageSpaceModifier* imageSpaceModifier;  // +0x38
 };
 
-class TBO_InstanceData;
 
 // One property mod: its value, then the operation bits (0x800 / 0x1000 select the
 // multiply-add and add operations; neither means a plain set).
@@ -6698,7 +6531,6 @@ struct WeaponFiringData
     BGSProjectile* overrideProjectile;  // +0x00
 };
 
-class TBO_InstanceData;
 
 // One property mod: its value, then the operation bits (0x800 / 0x1000 select the
 // multiply-add and add operations; neither means a plain set).
@@ -11620,7 +11452,6 @@ bool GetWeaponNumProjectilesProperty(const TBO_InstanceData* data, BGSModPropert
 // @f4 0x140351d40
 namespace ns_WeaponProperties_ModpAttackSound {
 class TESBoundObject;
-class BGSSoundDescriptorForm;
 
 class TBO_InstanceData
 {
@@ -11678,7 +11509,6 @@ bool GetWeaponAttackSoundProperty(const TBO_InstanceData* data, BGSModPropertyVa
 // @f4 0x140351d90
 namespace ns_WeaponProperties_ModpAttackSound2D {
 class TESBoundObject;
-class BGSSoundDescriptorForm;
 
 class TBO_InstanceData
 {
@@ -11736,7 +11566,6 @@ bool GetWeaponAttackSound2DProperty(const TBO_InstanceData* data, BGSModProperty
 // @f4 0x140351de0
 namespace ns_WeaponProperties_ModpAttackLoop {
 class TESBoundObject;
-class BGSSoundDescriptorForm;
 
 class TBO_InstanceData
 {
@@ -11794,7 +11623,6 @@ bool GetWeaponAttackLoopProperty(const TBO_InstanceData* data, BGSModPropertyVal
 // @f4 0x140351e30
 namespace ns_WeaponProperties_ModpAttackFailSound {
 class TESBoundObject;
-class BGSSoundDescriptorForm;
 
 class TBO_InstanceData
 {
@@ -11852,7 +11680,6 @@ bool GetWeaponAttackFailSoundProperty(const TBO_InstanceData* data, BGSModProper
 // @f4 0x140351e80
 namespace ns_WeaponProperties_ModpIdleSound {
 class TESBoundObject;
-class BGSSoundDescriptorForm;
 
 class TBO_InstanceData
 {
@@ -11910,7 +11737,6 @@ bool GetWeaponIdleSoundProperty(const TBO_InstanceData* data, BGSModPropertyValu
 // @f4 0x140351ed0
 namespace ns_WeaponProperties_ModpEquipSound {
 class TESBoundObject;
-class BGSSoundDescriptorForm;
 
 class TBO_InstanceData
 {
@@ -11968,7 +11794,6 @@ bool GetWeaponEquipSoundProperty(const TBO_InstanceData* data, BGSModPropertyVal
 // @f4 0x140351f20
 namespace ns_WeaponProperties_ModpUnEquipSound {
 class TESBoundObject;
-class BGSSoundDescriptorForm;
 
 class TBO_InstanceData
 {
@@ -12026,7 +11851,6 @@ bool GetWeaponUnEquipSoundProperty(const TBO_InstanceData* data, BGSModPropertyV
 // @f4 0x140351f70
 namespace ns_WeaponProperties_ModpFastEquipSound {
 class TESBoundObject;
-class BGSSoundDescriptorForm;
 
 class TBO_InstanceData
 {
@@ -12084,7 +11908,6 @@ bool GetWeaponFastEquipSoundProperty(const TBO_InstanceData* data, BGSModPropert
 // @f4 0x140351fc0
 namespace ns_WeaponProperties_ModpImpactDataSet {
 class TESBoundObject;
-class BGSImpactDataSet;
 
 class TBO_InstanceData
 {
@@ -12258,7 +12081,6 @@ bool GetWeaponNPCAmmoListProperty(const TBO_InstanceData* data, BGSModPropertyVa
 // @f4 0x1403520b0
 namespace ns_WeaponProperties_ModpEquipSlot {
 class TESBoundObject;
-class BGSEquipSlot;
 
 class TBO_InstanceData
 {
@@ -13416,10 +13238,6 @@ bool GetWeaponColorRemappingIndexProperty(const TBO_InstanceData* data, BGSModPr
 namespace ns_TESObjectWEAP_lambda_9cf8ae9f_operator_call {
 // src: reasoned name unknown; kept as the placeholder.
 
-class TESLeveledList {
-public:
-    bool HasObject(unsigned int auiFormID);
-};
 
 // A form: its id, its type and (for leveled lists) the list at +0x68.
 struct Form {
@@ -13511,15 +13329,6 @@ public:
     unsigned char unknown020[0x48];
 };
 
-// src: PDB 1.10.155 (class TESLeveledList: the base gap, the size, 0x30; HasObject is at the shared-map address)
-// src: PC_PDB_2019 0x140359dc0 (HasObject)
-class TESLeveledList
-{
-public:
-    unsigned char unknown000[0x30];
-
-    bool HasObject(unsigned int aiFormID);
-};
 
 // src: PDB 1.10.155 (class TESLevItem: bases TESBoundObject and TESLeveledList, the leveled-list base at 0x68, the size, 0x98)
 class TESLevItem : public TESBoundObject, public TESLeveledList
@@ -14002,17 +13811,7 @@ enum BSVisitControl
 };
 }
 
-// NiObjectNET: base class of scene-graph objects holding extra data  // src: PC_PDB_2019
-class NiObjectNET
-{
-public:
-    NiExtraData* GetExtraData(const BSFixedString& arName) const;   // 0x141b97a10
-};
 
-// NiAVObject: scene-graph object  // src: PC_PDB_2019
-class NiAVObject : public NiObjectNET
-{
-};
 
 typedef BSTSmartPointer<::BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount> ConnectPointParentPtr;
 
@@ -14913,11 +14712,6 @@ namespace ns_BSTArray_IKeywordFormBase_BSScrapArrayAllocator_Add_TESRace {
 // Vtable of the scrap-array allocator functor.
 extern const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
-// The keyword-form interface of a form.  src: PDB 1.10.155
-class IKeywordFormBase {
-public:
-    void* vftable;
-};
 
 namespace {
 
@@ -14936,16 +14730,8 @@ struct AllocatorFunctorStorage {
 
 }  // namespace
 
-// The form header and the keyword-form component of a race form.  src: PDB 1.10.155
-struct TESForm {
-    char pad00[0x80];
-};
 
-struct BGSKeywordForm : TESForm, IKeywordFormBase {
-};
 
-class TESRace : public BGSKeywordForm {
-};
 
 // BSTArray<IKeywordFormBase const *,BSScrapArrayAllocator>::Add<TESRace *>  src: PDB 1.10.155
 uint32_t BSTArray_IKeywordFormBase_BSScrapArrayAllocator_Add_TESRace(KeywordFormArray* this_, TESRace* apItem)
@@ -15793,9 +15579,6 @@ enum ForEachResult {
 };
 }
 
-struct TESLeveledList {
-    bool HasObject(uint32_t formID);
-};
 
 struct TESForm {
     void* vtable;          // 0x00
@@ -16005,15 +15788,7 @@ namespace ns_BGSKeywordForm_ForEachKeyword_lambda_dcb01f63 {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
 
-// The allocator of a BSScrapArray.  src: RTTI (BSScrapArrayAllocator)
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* pScrapHeap;
-    void* data;
-    uint32_t capacity;
-};
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
 struct Unknown_Functor {
@@ -16319,12 +16094,7 @@ int TESLeveledList_ForEachNonListFormRecursive_lambda_0f2050cf(Tree* tree, int**
 namespace ns_BSConnectPoint_ForEachParent_lambda_29ed50ab {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-class NiObjectNET {
-public:
-    NiExtraData* GetExtraData(const BSFixedString& name) const;
-};
 
-class NiAVObject : public NiObjectNET {};
 
 
 template<class T>
@@ -16472,10 +16242,6 @@ namespace BSContainer {
     };
 }
 
-class TESLeveledList {
-public:
-    bool HasObject(unsigned int auiFormID);
-};
 
 class TESLevItem : public TESForm {
 public:
@@ -16610,9 +16376,6 @@ bool TESForm_InitItemTT_BGSAimModel_TESForm_DefaultFormIDResolver_BGSAimModel(Fo
 
 // @f4 0x140356780
 namespace ns_TESForm_InitItemTT_BGSZoomData_TESForm_DefaultFormIDResolver_BGSZoomData {
-class BGSZoomData : public TESForm
-{
-};
 
 struct PluginFile;
 
@@ -16867,10 +16630,6 @@ extern SubgraphIdentifier *SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphI
 struct SubgraphIdentifier {
   unsigned __int64 identifier;
   SubgraphIdentifier() { SubgraphIdentifier_ctor_BSSubGraphDataTypes(this); }
-};
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc {
-    ScrapHeap* arena;
 };
 template <class Key> class BSTScrapSet {
 public:
@@ -18357,9 +18116,6 @@ BGSAimModel* TESForm_DefaultFormIDResolver_BGSAimModel_operator_call(Context* co
 
 // @f4 0x1403589f0
 namespace ns_TESForm_DefaultFormIDResolver_BGSZoomData_operator_call {
-// src: RTTI
-class BGSZoomData : public TESForm {
-};
 
 struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);

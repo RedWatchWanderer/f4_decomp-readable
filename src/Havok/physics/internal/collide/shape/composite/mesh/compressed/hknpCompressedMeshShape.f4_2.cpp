@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/hknpQueryFilterData.h"
+#include "types/hknpShapeKeyMask.h"
 
 // @f4 0x14157c800
 namespace ns_hknpCompressedMeshShape_queryAabbImpl_hkArray {
@@ -36,7 +37,6 @@ struct hknpAabbQuery {
   char m_filter[32];
   hkAabb m_aabb;
 };
-class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
   char m_shapeInfo[40];
   hknpShapeKeyMask* m_shapeKeyMask;

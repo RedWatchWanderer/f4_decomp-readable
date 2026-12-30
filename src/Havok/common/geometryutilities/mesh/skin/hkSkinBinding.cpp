@@ -9,6 +9,7 @@
 #include "shared/ThreadData.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkMeshShape.h"
 
 // @f4 0x141f625e0
 extern const char hkSkinBinding_vftable[];
@@ -173,7 +174,6 @@ void* hkSkinBinding_getClassType()
 }
 
 // @f4 0x141f626b0
-namespace ns_hkSkinBinding_findBone {
 // Havok string helpers.
 namespace hkString {
     int strCmp(const char* a, const char* b);
@@ -182,12 +182,6 @@ namespace hkString {
 
 
 
-// The base shape class.  src: PC_PDB_2019
-class hkMeshShape {
-public:
-    void* m_vtable;
-    uint32_t m_memSizeAndRefCount;
-};
 
 
 // A mesh shape with a skeleton binding.  src: PC_PDB_2019
@@ -210,7 +204,6 @@ int hkSkinBinding::findBone(const char* name) const
     }
     return -1;
 }
-}   // namespace ns_hkSkinBinding_findBone
 
 // @f4 0x141f62780
 namespace ns_hkSkinBinding_dtor {

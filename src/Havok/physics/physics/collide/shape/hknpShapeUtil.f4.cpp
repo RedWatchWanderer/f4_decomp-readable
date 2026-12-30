@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "shared/hkStridedVertices.h"
+#include "types/hkGeometry.h"
 
 // @f4 0x1417baa50
 #pragma push_macro("g_vectorfConstants")
@@ -170,7 +171,6 @@ hkResult hknpShapeUtil::buildHullMassProperties(const hknpShape::MassConfig& mas
 
 // @f4 0x1417bb1e0
 namespace ns_hknpShapeUtil_createConvexHullGeometry_hkVector4f {
-struct hkGeometry;
 
 class hkgpConvexHullImpl;
 

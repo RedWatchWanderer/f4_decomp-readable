@@ -13,6 +13,7 @@
 #include <windows.h>
 #include <new>
 #include "BSNonReentrantSpinLock.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
 
 // @f4 0x141c815d0
 namespace ns_BSStaticTriShapeDB_DBTraits_Create {
@@ -1651,10 +1652,6 @@ public:
 };
 }
 
-struct BSTObjectArenaHeapAlloc {
-    void* Allocate(uint32_t auiSize) const;
-    void Deallocate(void* apMem) const;
-};
 
 template <class T, class Alloc, uint32_t PageSize>
 class BSTObjectArena : public Alloc {

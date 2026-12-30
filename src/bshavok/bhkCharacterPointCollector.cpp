@@ -18,6 +18,8 @@
 #include "NiPointer.h"
 #include "havok_base.h"
 #include "NiRefObject.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/bhkNPCollisionObject.h"
 
 // @f4 0x141e1ac00
 namespace ns_hkMath_quadCos_bhkCharacterPointCollector {
@@ -162,7 +164,6 @@ namespace ns_bhkCharacterPointCollector_ctor {
 
 extern const hkSingleFloat32 g_vectorfConstants_34_m128_f32_0;
 
-struct hknpBodyIdBaseDiscriminant;
 
 struct hknpCollisionResult
 {
@@ -745,15 +746,6 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-// A reference-counted collision object.  src: PC_PDB_2019 bhkNPCollisionObject (NiRefObject count at 0x08)
-class bhkNPCollisionObject {
-public:
-    virtual ~bhkNPCollisionObject();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    long m_uiRefCount;
-};
 
 
 // One body of a collision result.  src: PC_PDB_2019 hknpCollisionResult::BodyInfo

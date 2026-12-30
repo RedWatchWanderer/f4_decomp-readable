@@ -20,6 +20,9 @@
 #include "TESObjectREFR.h"
 #include "shared/BSPathingRequest.h"
 #include "BSTSingletonImplicit.h"
+#include "types/BGSProcedureDialogueExecState.h"
+#include "types/CustomActorPackageData.h"
+#include "types/BGSLocation.h"
 
 // @f4 0x1406c9800
 namespace ns_BGSProcedureDialogueActivate_Process {
@@ -301,7 +304,6 @@ class BSTSmartPointer
 public:
     T* pObject;   // name is a guess
 };
-class BGSProcedureDialogueExecState;
 
 class BGSAIWorldLocationRefRadius : public IAIWorldLocation
 {
@@ -637,7 +639,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 void BGSLoadGameBuffer_LoadStringA_BSFixedString(BGSLoadGameBuffer* apBuffer, BSFixedString& arString);
 
 // src: PC_PDB_2019 (CustomActorPackageData)
-class CustomActorPackageData;
 
 // src: RTTI (IAIWorldLocation)
 class IAIWorldLocation
@@ -1213,7 +1214,6 @@ public:
     uint8_t cFormType;
 };
 
-class BGSLocation;
 class BSPathingAvoidNodeArray;
 
 // A placed reference.  src: PC_PDB_2019 (TESObjectREFR bases)
@@ -1381,7 +1381,6 @@ protected:
 // The player.
 extern Actor* pPlayer_2;
 
-class BGSProcedureDialogueExecState;
 class BGSTopicSubtypeUnion {
 public:
     uint64_t uiValue;

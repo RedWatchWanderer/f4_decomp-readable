@@ -9,6 +9,15 @@
 #include <stdint.h>
 #include "hknpCollisionTypes.h"
 #include "shared/hkFixedInplaceArray.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpBodyQualityIdBaseDiscriminant.h"
+#include "types/hknpCollisionDetector.h"
+#include "types/hknpCompositeCollisionDetector.h"
+#include "types/hknpMaterialIdBaseDiscriminant.h"
+#include "types/hknpMotionIdBaseDiscriminant.h"
+#include "types/hknpMotionPropertiesIdBaseDiscriminant.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
 
 // @f4 0x141782da0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -20,27 +29,9 @@ namespace ns_hknpConvexCompositeCollisionDetector_getMaximumLinearTim {
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
-class hkRefCountedProperties;
-struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyQualityIdBaseDiscriminant;
-class hknpCollisionDetector;
-class hknpCompositeCollisionDetector;
 class hknpConvexCompositeCollisionDetector;
-struct hknpMaterialIdBaseDiscriminant;
-struct hknpMotionIdBaseDiscriminant;
-struct hknpMotionPropertiesIdBaseDiscriminant;
 struct hknpSolverIdDiscriminant;
 class hknpSurfaceVelocity;
-class hknpCollisionDetector
-{
-public:
-	virtual ~hknpCollisionDetector();
-	unsigned int m_useChildCaches;
-};
-class hknpCompositeCollisionDetector : public hknpCollisionDetector
-{
-public:
-};
 class hknpConvexCompositeCollisionDetector : public hknpCompositeCollisionDetector
 {
 public:
@@ -191,7 +182,6 @@ public:
     return reinterpret_cast<const hknpManifoldCollisionCache *>(next);
   }
 };
-class hkThreadLocalBlockStreamAllocator;
 struct hknpJacobianConsumer {
   void *m_blockStream;
   int m_debugOffset;
@@ -783,7 +773,6 @@ public:
     hkPadSpu<const hknpShapeTagCodec*> m_shapeTagCodec;
 };
 
-class hkRefCountedProperties;
 class __declspec(align(16)) hknpShape : public hkReferencedObject
 {
 public:
@@ -1280,7 +1269,6 @@ namespace hknpShapeType { enum Enum : int; }
 class hknpShapeSignals;
 struct hkcdGsk { struct Cache; };
 template<class T> class hkBlockStream { public: class Writer; };
-class hkRefCountedProperties;
 struct __declspec(align(16)) hknpShape : hkReferencedObject {
     enum Flag { QUAD = 0x1000 };
     hkFlags<Flag, hkUint16> m_flags;
@@ -1542,22 +1530,10 @@ template hkUint32 hknpSparseCompactMap<hkUint16>::lookup(hkUint32 key) const;
 }   // namespace ns_hknpSparseCompactMap_unsigned_short_lookup
 
 // @f4 0x141787060
-namespace ns_hknpGskCollisionCache_setQuality {
 
 
 
 
-// src: PDB 1.10.155
-struct hknpGskCollisionCache : hknpCollisionCache
-{
-	unsigned char m_gskCache[5];
-	unsigned char m_propertyKeysUsed;
-	unsigned short m_shapeBmaterialId;
-	unsigned int m_propertyOffsets;
-	unsigned int m_separatingNormal;
-
-	void setQuality(hknpSolverInfo const& solverInfo, hknpBody const& bodyA, hknpBodyQuality const* qualityA, hknpMaterial const& materialA, hknpShape const& shapeA, hknpBody const& bodyB, hknpBodyQuality const* qualityB, hknpMaterial const& materialB, hknpShape const& shapeB);
-};
 
 
 
@@ -1599,4 +1575,3 @@ void hknpGskCollisionCache::setQuality(hknpSolverInfo const& solverInfo, hknpBod
 		m_linearTim = _mm_cvtsi128_si32(_mm_cvttps_epi32(_mm_min_ps(_mm_max_ps(_mm_add_ps(_mm_mul_ps(_mm_max_ps(_mm_shuffle_ps(v13, v13, 0), _mm_shuffle_ps(v14, v14, 0)), solverInfo.m_distanceToLinearTim.m_real), _mm_add_ps(_mm_shuffle_ps(maxContactDistance2, maxContactDistance2, 0), _mm_shuffle_ps(maxContactDistance, maxContactDistance, 0))), _mm_setzero_ps()), xmm_477fff00477fff00477fff00477fff00)));
 	}
 }
-}   // namespace ns_hknpGskCollisionCache_setQuality

@@ -34,6 +34,10 @@
 #include "shared/CombatObjectBase.h"
 #include "BSTArray_inst.h"
 #include "fields/CombatTunnelPathController.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BSPathingCell.h"
+#include "types/BSPathingDoor.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1409b94a0
 namespace ns_CombatTunnelPath_lambda_3917b636_operator_call {
@@ -343,9 +347,6 @@ float CombatTunnelPathController::CalculateTunnelCost(const CombatPathingRequest
 
 // @f4 0x1409b9f90
 namespace ns_CombatTunnelPathController_SaveGame {
-class BGSLoadGameBuffer;
-class BSPathingCell;
-class BSPathingDoor;
 class CombatPath;
 class Actor;
 class TESFile;
@@ -406,26 +407,10 @@ class BSUntypedPointerHandle
     uint32_t handle;
 };
 
-// src: modding community
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-};
 
 extern "C" bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >& handle, Actor*& actor);
 extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* buffer, const TESForm* form, unsigned int flags);
 
-// src: PC_PDB_2019 0x140e8f060
-class AITimer
-{
-public:
-    void SaveGame(BGSSaveGameBuffer* buffer) const;
-
-private:
-    // src: reasoned names for the timing state
-    float startTime;
-    float duration;
-};
 
 // src: PC_PDB_2019 0x1408ab100
 template <class T>

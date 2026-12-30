@@ -11,6 +11,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <new>
+#include "types/FutBinaryFileC.h"
 
 // @f4 0x14292de40
 namespace ns_FutBinaryFileC_ctor {
@@ -173,7 +174,6 @@ bool FutBinaryFileC::Write(const void* a_data, uint32_t a_size, uint32_t a_count
 }   // namespace ns_FutBinaryFileC_writeHeader
 
 // @f4 0x14292eaf0
-namespace ns_FutBinaryFileC_readHeader {
 struct _iobuf;
 
 extern void* imp_fread;
@@ -182,24 +182,6 @@ extern void* imp_fread;
 extern "C" void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(void* result, const void* source, size_t pos, size_t count);
 extern "C" void futSetLastError(unsigned int code, const void* message);
 
-class FutBinaryFileC
-{
-public:
-    virtual void vf0();
-    virtual void openForRead();
-    virtual void openForOverwrite();
-    virtual void openForUpdate();
-    virtual void openForAppend();
-    virtual void writeHeader();
-    virtual bool readHeader(void* data, unsigned int size, unsigned int num);
-    virtual void write();
-    virtual void read();
-    virtual void seek();
-    virtual void close();
-
-    uint8_t pad08[0x40];
-    _iobuf* fptr;
-};
 
 // src: PC_PDB_2019 0x14292eaf0
 bool FutBinaryFileC::readHeader(void* data, unsigned int size, unsigned int num)
@@ -223,7 +205,6 @@ bool FutBinaryFileC::readHeader(void* data, unsigned int size, unsigned int num)
     }
     return true;
 }
-}   // namespace ns_FutBinaryFileC_readHeader
 
 // @f4 0x14292eb90
 namespace ns_FutBinaryFileC_write {

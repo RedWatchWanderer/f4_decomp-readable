@@ -57,6 +57,35 @@
 #include "shared/BSTSetKeyValuePolicy.h"
 #include "BSScrapArray.h"
 #include "fields/TESForm.h"
+#include "types/BGSSoundCategorySnapshot.h"
+#include "types/BGSScene.h"
+#include "types/BSSoundCategoryHandle.h"
+#include "types/BGSAudioEffectChain.h"
+#include "types/BGSSoundOutput.h"
+#include "types/BGSSoundCategory.h"
+#include "types/ScrapHeap.h"
+#include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSLocation.h"
+#include "AIProcess.h"
+#include "types/ActorMover.h"
+#include "types/BGSKeyword.h"
+#include "types/TESPackage.h"
+#include "types/CombatController.h"
+#include "types/TESFaction.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/CastPowerItem.h"
+#include "types/TESRace.h"
+#include "types/Perks.h"
+#include "types/BipedAnim.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BSIReverbType.h"
+#include "types/BGSReverbParameters.h"
+#include "types/BSAudioManager.h"
+#include "types/TESFullName.h"
+#include "types/TESLoadGameEvent.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x140c8bdf0
 namespace ns_TESAudio_lambda_3917b636_operator_call {
@@ -105,24 +134,9 @@ struct TESForm {
     uint8_t formType;  // 1A
 };
 
-class TESObjectCELL;
 class TESBoundObject;
-class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
-class BGSLocation;
-class AIProcess;
-class ActorMover;
-class BGSKeyword;
 class MovementControllerNPC;
-class TESPackage;
-class CombatController;
-class TESFaction;
-class BGSDialogueBranch;
-class CastPowerItem;
-class TESRace;
-class Perks;
-class BipedAnim;
 struct Actor : TESForm {
     void* unk020;
     void* unk028;
@@ -396,7 +410,6 @@ struct __declspec(align(16)) NiPoint3
     float z;
 };
 
-struct BGSSoundDescriptorForm;
 
 struct TESObjectREFR
 {
@@ -616,7 +629,6 @@ void LocalFn(Obj* self) {
 
 // @f4 0x140c8d3f0
 namespace ns_TESAudio_ClearAcousticSpace {
-class BSIReverbType {};
 struct BGSReverbParameters { uint8_t pad00[0x20]; BSIReverbType reverbType; };
 struct UIPanel { uint8_t unk00[0x1e0]; uint32_t itemCount; };
 
@@ -888,13 +900,7 @@ extern "C" void TESAudio_SetReverbOverride(void* self)
 // @f4 0x140c8d800
 namespace ns_TESAudio_ClearReverbOverride {
 
-class BSIReverbType {
-public:
-    virtual ~BSIReverbType();
-};
 
-class BGSReverbParameters : public TESForm, public BSIReverbType {
-};
 
 class BGSAcousticSpace {
 public:
@@ -916,10 +922,6 @@ public:
     BGSReverbParameters* reverbParameters;
 };
 
-class BSAudioManager {
-public:
-    void ApplyReverbType(uint8_t slot, const BSIReverbType* reverbType, uint64_t fadeTimeMs);
-};
 
 namespace BSAudioUtil {
 uint16_t ClampFadeTimeSeconds(float seconds);
@@ -1852,11 +1854,6 @@ public:
     virtual void SetCategoryVolume(float afVolume);
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    void* pFullName;
-};
 
 class BGSSoundCategory : public TESForm, public TESFullName, public BSISoundCategory
 {
@@ -1980,10 +1977,8 @@ TESAudio::ScriptedMusicState::ScriptedMusicState()
 }   // namespace ns_TESAudio_ScriptedMusicState_ctor
 
 // @f4 0x140c8ef70
-namespace ns_TESAudio_ScriptedMusicState_ProcessEvent {
 enum BSEventNotifyControl { kContinue = 0, kStop = 1 };
 
-struct TESLoadGameEvent { };
 
 
 
@@ -2054,7 +2049,6 @@ BSEventNotifyControl TESAudio::ScriptedMusicState::ProcessEvent(const TESLoadGam
     }
     return kContinue;
 }
-}   // namespace ns_TESAudio_ScriptedMusicState_ProcessEvent
 
 // @f4 0x140c8f020
 namespace ns_TESAudio_ScriptedMusicState_Add {
@@ -2252,12 +2246,6 @@ void ScriptedMusicState::TESAudio_ScriptedMusicState_SaveGame(LocalBGSSaveGameBu
 namespace ns_TESAudio_ScriptedMusicState_LoadGame {
 // src: PC_PDB_2019 0x140c8f200
 
-class BGSLoadGameBuffer
-{
-public:
-    uint32_t LoadVariableSizedValue();
-    bool LoadFormID(uint32_t& arFormID);
-};
 
 class TESForm
 {
@@ -2476,9 +2464,6 @@ public:
     char pad8[0x28];
 };
 
-class BGSSoundCategory : public CategoryBase, public BSISoundCategory
-{
-};
 
 class BSSoundCategoryHandle
 {
@@ -2852,7 +2837,6 @@ bool MenuModeHandler_IsSFXCategory(BGSSoundCategory* category)
 
 // @f4 0x140c900d0
 namespace ns_MenuModeHandler_PauseUnpauseSFXCategories {
-class BSISoundCategory;
 
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern BSISoundCategory HighlightSpeech;
@@ -3354,9 +3338,6 @@ void TESAudio::SnapshotSaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 namespace ns_TESAudio_SnapshotLoadGame {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
-// A sound category snapshot form.  src: RTTI
-class BGSSoundCategorySnapshot : public TESForm {
-};
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
@@ -3965,7 +3946,6 @@ namespace TESAudio
     }
 }
 
-class BGSSoundCategorySnapshot;
 
 namespace BGSAudio
 {
@@ -4558,11 +4538,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 {
 };
 
-class BGSScene
-{
-public:
-    float CalcClosestActorDistSq() const;
-};
 
 template <class Key, class Value>
 class BSTScrapHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatterTableDefaultKVStorage,
@@ -5414,10 +5389,6 @@ void BSSoundCategoryHandle_ctor(void* handle, const void* category);
 void BSSoundCategoryHandle_FadeTo(void* handle, bool immediate, unsigned short fadeMS, unsigned short targetVolume);
 
 // src: PDB 1.10.155
-class BSISoundCategory;
-struct BSSoundCategoryHandle {
-    BSISoundCategory* data;
-};
 
 void TESAudio_lambda_51baddc5_operator_call(void*, unsigned short aFadeMS, unsigned short a3)
 {
@@ -5593,21 +5564,7 @@ bool TESAudio_lambda_9ded3bbf_helper_func_cdecl(ManagedObject* const& object)
 namespace ns_BSTArray_BSISoundOutputModel_BSTArrayHeapAllocator_Add_BGSSoundOutput {
 
 // A sound output model form: TESForm at 0, BSISoundOutputModel at 32.  src: PC_PDB_2019 0x140c92ec0
-class BGSAudioEffectChain;
 
-class BGSSoundOutput : public TESForm, public BSISoundOutputModel {
-public:
-	struct DynamicAttenuationCharacteristics;
-	struct SpeakerArrays;
-	enum SPEAKER_OUTPUT_MODE {};
-
-	DynamicAttenuationCharacteristics* pAttenuation;
-	SpeakerArrays* pSpeakerOutputArrays;
-	BGSAudioEffectChain* pEffectChain;
-	unsigned int uiFlags;
-	SPEAKER_OUTPUT_MODE eMode;
-	unsigned short uiStaticAttenuation;
-};
 
 // A growable array: the heap allocator at offset 0, the shared element count after it.
 // src: PC_PDB_2019 0x140c92ec0
@@ -7645,9 +7602,6 @@ public:
     uint64_t unk28;
 };
 
-// src: RTTI
-class BGSSoundCategory : public SoundCategoryFormPart, public BSISoundCategory {
-};
 
 // One slot of the table; `next` is null while the slot is free.
 struct Entry {
@@ -8561,9 +8515,6 @@ int BSTScatterTableBase_KillTable_lambda_f0a1b286(RefTable* self, void* unused, 
 
 // @f4 0x140c952a0
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSSoundCategorySnapshot {
-// src: RTTI
-class BGSSoundCategorySnapshot : public TESForm {
-};
 
 struct Reader;
 bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
@@ -9814,7 +9765,6 @@ uint8_t* InitializeHeapArrayFor10ByteEntries(uint8_t* fields, uint32_t count) {
 
 // @f4 0x140c96d90
 namespace ns_BSTScatterTableBase_ctor_BGSScene {
-class ScrapHeap;
 struct MemoryManager {
     ScrapHeap* GetThreadScrapHeap();
 };
@@ -10142,7 +10092,6 @@ public:
     typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > Handle;
     Handle GetHandle();
 };
-class BGSScene;
 class TESTopic {
 public:
     char formAndFullName[48];
@@ -11779,15 +11728,6 @@ enum ForEachResult
 };
 }
 
-class BSSoundHandle
-{
-public:
-    bool FadeOutAndRelease(unsigned short ausFadeTime);
-
-    unsigned int iSoundID;      // 0x00
-    bool bAssumeSuccess;        // 0x04
-    unsigned char eState;       // 0x05
-};
 
 namespace BSAudioUtil
 {

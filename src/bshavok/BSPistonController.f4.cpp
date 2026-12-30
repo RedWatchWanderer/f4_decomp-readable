@@ -7,6 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/NiTNewInterface.h"
 #include "NiTransform.h"
+#include "types/NiCollisionObject.h"
 
 // @f4 0x141dcebb0
 namespace ns_BSPistonController_AttachPiston {
@@ -120,11 +121,6 @@ namespace BSConnectPoint
     };
 }
 
-class NiCollisionObject : public NiObject
-{
-public:
-    uint64_t uiUnknown10; // meaning unknown
-};
 
 class BSPistonController : public NiCollisionObject
 {

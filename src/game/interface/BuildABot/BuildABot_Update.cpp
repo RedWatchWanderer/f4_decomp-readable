@@ -4,6 +4,10 @@
 #include <intrin.h>
 #include <math.h>
 #include "BSExtraData.h"
+#include "NiPoint3.h"
+#include "IPostAnimationChannelUpdateFunctor.h"
+#include "types/BSInputEventQueue.h"
+#include "types/BSInputEventReceiver.h"
 
 // Smart pointer of the engine (not in the kit). The assignment reads the old pointer inside the inequality test:
 // that order is what makes the resolver body below EQUAL at its own address.
@@ -77,8 +81,6 @@ public:
 };
 typedef BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount> AnimGraphManagerPtr;
 
-class NiPoint3;
-class IPostAnimationChannelUpdateFunctor;
 struct BSAnimationUpdateData {
   float fTimeStep;
   NiPoint3* pPad08;
@@ -132,8 +134,6 @@ inline bool GetAnimationGraphManager(IAnimationGraphManagerHolder *apHolder, Ani
 }
 
 class ExtraDataList;
-class BSInputEventQueue;
-class BSInputEventReceiver;
 namespace BuildABot {
 struct ModTreeNode;
 struct ChangeRegistrationForTransformDelta {

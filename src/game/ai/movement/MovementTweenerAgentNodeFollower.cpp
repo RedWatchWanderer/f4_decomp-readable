@@ -14,6 +14,7 @@
 #include "Actor.h"
 #include "BSPointerHandle.h"
 #include "shared/IBSTCreator.h"
+#include "shared/IMovementControllerRegisterInterface.h"
 
 // @f4 0x140f3edd0
 namespace ns_MovementTweenerAgentNodeFollower_lambda_3763db3e_ctor {
@@ -536,7 +537,6 @@ AutoRegisterCreator<MovementTweenerAgentNodeFollower, BSTCreateFactoryManager<BS
 
 // @f4 0x140f3f610
 namespace ns_AutoRegisterFactory_ctor_MovementTweenerAgentNodeFollower {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class MovementAgent;
@@ -983,7 +983,6 @@ struct BSReadWriteLock {
 };
 BSReadWriteLock BSReadWriteLock_ctor() throw();
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
-class IMovementControllerRegisterInterface;
 class NiAVObject;
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
     unsigned value;

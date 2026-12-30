@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
+#include "types/NiColorKey.h"
 
 // @f4 0x141c1e750
 namespace ns_NiColorData_CreateObject {
@@ -48,7 +49,6 @@ protected:
 };
 
 // src: RTTI
-class NiColorKey;
 class NiColorData : public NiObject {
 public:
     NiColorData() : m_uiNumKeys(0), m_pkKeys(0), m_eType(0), m_ucKeySize(0) {}
@@ -77,7 +77,6 @@ NiObject* NiColorData::CreateObject()
 }   // namespace ns_NiColorData_CreateObject
 
 // @f4 0x141c1e810
-namespace ns_NiColorData_dtor {
 extern volatile long NiRefObject_ms_uiObjects; // NiRefObject's count of live objects
 // NiColorData's key delete functions, indexed by key type
 typedef void (*NiKeyDeleteFunction)(void* keys) throw();
@@ -93,7 +92,6 @@ public:
 };
 
 // src: RTTI (NiColorData): animation keys of one key type
-class NiColorKey;
 class NiColorData : public NiRefObject {
 public:
     virtual ~NiColorData();
@@ -109,4 +107,3 @@ NiColorData::~NiColorData()
     if (m_pKeys)
         NiAnimationKey_ms_deletes_18[m_eType](m_pKeys);
 }
-}   // namespace ns_NiColorData_dtor

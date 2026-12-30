@@ -40,6 +40,14 @@
 #include "shared/BSTArrayIterator.h"
 #include "NiPointer.h"
 #include "Actor.h"
+#include "types/BGSActorCellEvent.h"
+#include "types/PipboyThrottleManager.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
+#include "types/MapMarkerData.h"
+#include "AIProcess.h"
+#include "types/BGSQuestObjective.h"
+#include "types/BSBinarySerializer.h"
 
 // @f4 0x140c23490
 namespace ns_PipboyMapData_ctor {
@@ -52,7 +60,6 @@ extern const uint32_t BSTScatterTableKernel_deadbeef_BSPointerHandle_PipboyObjec
 
 struct TravelMarkerStateChange { struct Event; };
 struct PlayerUpdateEvent;
-struct BGSActorCellEvent;
 struct TESQuestEvent { struct Event; };
 struct PlayerCharacterQuestEvent { struct Event; };
 struct CustomMarkerUpdate { struct Event; };
@@ -88,7 +95,6 @@ struct PipboyArray {
     uint32_t pad14;
 };
 
-class PipboyThrottleManager;
 class PipboyObject : public PipboyValue {
 };
 
@@ -178,7 +184,6 @@ namespace BSCRC32
 class MapMarkerData;
 class PipboyObject;
 class BGSLocation;
-class BGSKeyword;
 class TESObjectCELL;
 class PipboyPrimitiveValueCommon;
 struct PlayerUpdateEvent;
@@ -1055,8 +1060,6 @@ public:
     MARKER_TYPE GetMarkerType() const;
 };
 
-class BGSKeyword;
-class TBO_InstanceData;
 
 // The keyword test the shared IKeywordFormBase does not name yet (slot 1).
 struct IKeywordFormBase_vtbl
@@ -1702,7 +1705,6 @@ public:
     void Clear();
 };
 
-struct MapMarkerData;
 
 // identical-code-folded NoOpFunctor of the scatter-table kernel
 void BSTScatterTableKernel_NoOpFunctor_MapMarkerData(const MapMarkerData* const& arKey, PipboyObject* const& arValue);
@@ -2505,7 +2507,6 @@ class BGSInventoryList;
 class ExtraDataList;
 class TESForm;
 class BGSLocation;
-class AIProcess;
 class ActorMover;
 class BGSKeyword;
 class MovementControllerNPC;
@@ -2961,7 +2962,6 @@ public:
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-class BGSQuestObjective;
 enum QUEST_OBJECTIVE_STATE
 {
 };
@@ -3125,12 +3125,10 @@ namespace ns_PipboyMapData_UpdateCustomMarker {
 class HandleManager;
 class TeleportPath;
 class PipboyThrottleManager;
-class BSBinarySerializer;
 struct PipboyValueChangedEvent;
 // src: PDB 1.10.155 (the event types the sinks name, with their nested Event types)
 struct TravelMarkerStateChange { struct Event; };
 struct PlayerUpdateEvent;
-struct BGSActorCellEvent;
 struct TESQuestEvent { struct Event; };
 struct PlayerCharacterQuestEvent { struct Event; };
 struct CustomMarkerUpdate { struct Event; };
@@ -3615,7 +3613,6 @@ struct PipboyValueChangedEvent;
 // src: PDB 1.10.155 (the event types the sinks name, with their nested Event types)
 struct TravelMarkerStateChange { struct Event; };
 struct PlayerUpdateEvent;
-struct BGSActorCellEvent;
 struct TESQuestEvent { struct Event; };
 struct PlayerCharacterQuestEvent { struct Event; };
 struct CustomMarkerUpdate { struct Event; };

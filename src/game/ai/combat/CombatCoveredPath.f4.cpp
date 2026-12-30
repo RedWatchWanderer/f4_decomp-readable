@@ -39,6 +39,21 @@
 #include "shared/CombatPathBuilder.h"
 #include "shared/OwnedObject.h"
 #include "shared/Handler.h"
+#include "types/CombatController.h"
+#include "types/IMovementParameters.h"
+#include "types/BSPathingStart.h"
+#include "types/BSPathingGoal.h"
+#include "types/BSPathingSearchAreaRestrictions.h"
+#include "types/BSPathingRestrictions.h"
+#include "types/MeanderSettingsData.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/CombatObjectBase.h"
+#include "types/CombatPathingGoalPolicyCovered.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/BSNavmeshVertex.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x1408ab830
 namespace ns_CombatCoveredPath_GetPathDistance {
@@ -321,7 +336,6 @@ public:
     CombatFlagsT(T flags) : value(flags) {}
 };
 class CombatSuppressiveFireBehavior : public NiRefObject {};
-class CombatController;
 template<class T, class U> struct BSTTuple;
 class FireSuppressorArray : public BSTArray<BSTTuple<float, CombatController*>, BSTArrayHeapAllocator> {
 public:
@@ -523,7 +537,6 @@ public:
 
 
 class BSPathingAvoidNodeArray;
-class IMovementParameters;
 
 // A BSTArray on the heap allocator.  src: PC_PDB_2019 BSTArray layout
 template <class T>
@@ -532,41 +545,9 @@ class Unknown_HeapArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // A place on the navmesh.  src: PC_PDB_2019 BSPathingLocation
 
-// Where a path starts.  src: PC_PDB_2019 BSPathingStart
-struct BSPathingStart {
-    BSPathingLocation Location;
-    float Tangent;
-};
 
-// Where a path ends.  src: PC_PDB_2019 BSPathingGoal
-struct BSPathingGoal {
-    // Moves the goal; the client data of the old location stays.
-    void SetLocation(const BSPathingLocation& arLocation)
-    {
-        uint8_t uiClientData = Location.uiClientData;
-        Location = arLocation;
-        Location.uiClientData = uiClientData;
-    }
 
-    NiPoint3 TargetPoint;
-    float fTargetAngleTolerance;
-    BSPathingLocation Location;
-    float fZDelta;
-    float fGoalRadius;
-    float fNormalizedSpeedAtGoal;
-};
 
-// The area a search stays in.  src: PC_PDB_2019 BSPathingSearchAreaRestrictions
-struct BSPathingSearchAreaRestrictions {
-    NiPoint3 Center;
-    float fRadius;
-};
-
-// The restrictions of a search.  src: PC_PDB_2019 BSPathingRestrictions
-struct BSPathingRestrictions {
-    BSPathingAvoidNodeArray* spAvoidNodeArray;
-    BSPathingSearchAreaRestrictions AreaRestrictions;
-};
 
 
 // A BSTSmallArray<unsigned int, 1>.  src: PC_PDB_2019 BSTSmallArray layout
@@ -585,12 +566,6 @@ struct MovementActorAvoidanceParameters {
     uint32_t uiFlags;
 };
 
-// How a path meanders.  src: PC_PDB_2019 MeanderSettingsData
-struct MeanderSettingsData {
-    int32_t eType;
-    NiPoint2 AmplitudeRange;
-    NiPoint2 WavelengthRange;
-};
 
 // A request for a path.  src: PC_PDB_2019 BSPathingRequest, f4decomp_symbols.json (CopyTo)
 class BSPathingRequest : public BSIntrusiveRefCounted {
@@ -612,11 +587,6 @@ public:
     bool bDisablePathEndIdle;
 };
 
-// A save game being read.  src: f4decomp_symbols.json (BGSLoadGameBuffer::LoadDataEndian)
-class BGSLoadGameBuffer {
-public:
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiEndianSize);
-};
 class CombatPathingSearchArea;
 class CombatNavmeshSearch;
 
@@ -641,7 +611,6 @@ class CombatObject : public NiRefObject {
 };
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -749,8 +718,6 @@ void CombatPathingRequestCovered::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 namespace ns_CombatCoveredPathDebugData_SaveGame {
 // src: PC_PDB_2019 0x1408af000
 
-class CombatObjectSaveLoadManager;
-class BGSLoadGameBuffer;
 class CombatCoverSearchDebugData;
 class BSTSmartPointerIntrusiveRefCount { };
 
@@ -911,15 +878,6 @@ void CombatCoveredPathDebugData::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) c
 
 // @f4 0x1408af0f0
 namespace ns_CombatCoveredPathDebugData_LoadGame {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-public:
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-    uint32_t LoadVariableSizedValue();
-
-    // Reads a pooled string.  src: PC_PDB_2019 0x140d06d40 (BGSLoadGameBuffer::LoadStringA)
-    void LoadStringA(BSFixedString& arFixedString);
-};
 
 
 
@@ -931,12 +889,8 @@ struct BSTTuple {
     T2 second;
 };
 
-// src: PC_PDB_2019 (CombatObjectBase)
-class CombatObjectBase : public NiRefObject {
-};
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -1160,8 +1114,6 @@ public:
     char pad[0x110];
 };
 // src: RTTI
-class CombatPathingGoalPolicyCovered {};
-// src: RTTI
 template<class B, class G, class S> class CombatPathBuilderT : public B {
 public:
     CombatPathBuilderT(const NiPointer<NiRefObject>& actor, void* data) : B(actor, data) {}
@@ -1225,8 +1177,6 @@ struct Unknown_Functor {
     BSScrapArrayAllocator* allocator;
 };
 
-class BSNavmeshInfo;
-class BSPathingCell;
 
 // A point on the navmesh a path goes through.  src: PC_PDB_2019 (BSPathingLocation layout)
 class BSPathingLocation {
@@ -2040,9 +1990,6 @@ static inline float DistanceSquared(const NiPoint3 &point, const NiPoint3 &goal)
   return delta.Dot(delta);
 }
 
-struct BSNavmeshVertex {
-  NiPoint3 Location;
-};
 struct BSNavmeshTriangle {
   unsigned short Vertices[3];
   unsigned short Triangles[3];
@@ -2126,13 +2073,6 @@ public:
   unsigned short uiRetryCount, uiFlags;
   bool CheckGoal() const { return (uiFlags >> 4) & 1; }
 };
-class BSPathingGoal {
-public:
-  NiPoint3 TargetPoint;
-  float fTargetAngleTolerance;
-  BSPathingLocation Location;
-  char padGoal[16];
-};
 class CombatPathingRequest {
 public:
   char padStart[0x48];
@@ -2165,7 +2105,6 @@ public:
   bool GetNodeConnections(const SearchNode *apNode, ConnectionArray &arConnectionArray);
 };
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <> class BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> {
 public:

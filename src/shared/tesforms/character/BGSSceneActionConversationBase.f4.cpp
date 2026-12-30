@@ -6,11 +6,11 @@
 #include <intrin.h>
 #include "shared/BGSSceneAction.h"
 #include "shared/HandleManager.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x1402c1420
 namespace ns_BGSSceneActionConversationBase_ComputeCurrentHeadtrackTarget {
 class TESTopic;
-class BGSKeyword;
 class BGSSoundOutput;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)

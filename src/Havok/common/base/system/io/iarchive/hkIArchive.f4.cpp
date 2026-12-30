@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <intrin.h>
+#include "types/hkStreamReader.h"
 
 // @f4 0x141941160
 namespace ns_hkIArchive_ctor_char {
@@ -33,13 +34,8 @@ hkIArchive::hkIArchive(const char* filename, hkBool bs) : m_byteSwap(bs)
 }   // namespace ns_hkIArchive_ctor_char
 
 // @f4 0x1419412e0
-namespace ns_hkIArchive_dtor {
 
 
-class hkStreamReader : public hkReferencedObject {
-public:
-    virtual ~hkStreamReader() {}
-};
 
 
 
@@ -53,4 +49,3 @@ public:
 
 // src: PC_PDB_2019 0x1419412e0
 hkIArchive::~hkIArchive() {}
-}   // namespace ns_hkIArchive_dtor

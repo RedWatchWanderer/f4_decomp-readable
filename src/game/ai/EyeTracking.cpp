@@ -21,12 +21,13 @@
 #include "NiObjectNET.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "types/NiNode.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/BSGeometry.h"
 
 // @f4 0x1409be340
 namespace ns_GetEyeWorldSpaceTransforms {
-class NiNode;
-class NiTimeController;
-class NiExtraDataContainer;
 
 
 
@@ -49,9 +50,6 @@ public:
     NiTransform m_kPreviousWorld;
 };
 
-class NiNode : public NiAVObject
-{
-};
 
 class BSGeometry : public NiAVObject
 {
@@ -141,8 +139,6 @@ float PickRandomFromArray(SomeClass* this_, uint32_t mask)
 namespace ns_SwapEyeTrackingEntry {
 
 
-class NiNode : public NiAVObject {};
-class BSGeometry : public NiAVObject {};
 class BSFaceGenAnimationData : public NiRefObject {};
 
 

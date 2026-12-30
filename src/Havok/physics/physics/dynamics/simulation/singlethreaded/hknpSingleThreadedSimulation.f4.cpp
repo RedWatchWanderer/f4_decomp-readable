@@ -7,6 +7,10 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "shared/hknpSimulation.h"
 #include "shared/hkBitFieldStorage.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
+#include "types/hknpBodyIdPair.h"
+#include "types/hknpIdxRange.h"
+#include "types/hknpCsJacGridSchedulerInfo.h"
 
 // @f4 0x141775710
 #pragma push_macro("HK_TIMER_CMD")
@@ -38,7 +42,6 @@ public:
 
 #define HK_TIMER_CMD(NAME) { hkMonitorStream& timerStream = hkMonitorStream::getInstance(); if (timerStream.memoryAvailable()) { hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(timerStream.getEnd()); h->m_commandAndMonitor = NAME; h->setTime(); timerStream.setEnd(reinterpret_cast<char*>(h + 1)); } }
 
-class hkThreadLocalBlockStreamAllocator;
 
 class hkBlockStreamBase
 {
@@ -181,11 +184,6 @@ public:
     hkArray<T> m_entries;
 };
 
-struct hknpBodyIdPair
-{
-    hkUint32 m_bodyIdA;
-    hkUint32 m_bodyIdB;
-};
 class hknpCollisionCacheRange;
 class hknpWorld;
 class hknpSimulationThreadContext;
@@ -522,11 +520,6 @@ public:
 #define HK_TIMER_STREAM_LIST(STREAM, NAME, SPLIT) { if (STREAM.memoryAvailable()) { hkMonitorStream::TimerBeginListCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerBeginListCommand*>(STREAM.getEnd()); h->m_commandAndMonitor = NAME; h->m_nameOfFirstSplit = SPLIT; h->setTime(); STREAM.setEnd(reinterpret_cast<char*>(h + 1)); } }
 #define HK_TIMER_CMD(NAME) { hkMonitorStream& stream = hkMonitorStream::getInstance(); HK_TIMER_STREAM_CMD(stream, NAME); }
 
-class hkThreadLocalBlockStreamAllocator
-{
-public:
-    void clear();
-};
 
 class hkBlockStreamBase
 {
@@ -668,11 +661,6 @@ public:
     hkArray<T> m_entries;
 };
 
-struct hknpBodyIdPair
-{
-    hkUint32 m_bodyIdA;
-    hkUint32 m_bodyIdB;
-};
 class hknpCollisionCacheRange;
 class hknpWorld;
 class hknpSimulationThreadContext;
@@ -684,7 +672,6 @@ class hknpCollisionCacheStream : public hkBlockStream<hknpCollisionCache>
 
 
 
-struct hknpIdxRange;
 class hknpSolverVelocity;
 class hknpSolverSumVelocity;
 class hkIntSpaceUtil;
@@ -997,11 +984,6 @@ public:
     void* m_entries;
 };
 
-class hknpCsJacGridSchedulerInfo
-{
-public:
-    int m_info[2];
-};
 
 class hknpSolverUtil
 {
@@ -1161,7 +1143,6 @@ void hknpSingleThreadedSimulation::solve(hknpSimulationContext& simulationContex
 
 // @f4 0x141776590
 namespace ns_hknpSingleThreadedSimulation_collideInternal {
-class hkThreadLocalBlockStreamAllocator;
 
 class hkBlockStreamBase
 {
@@ -1320,11 +1301,6 @@ public:
     hkArray<T> m_entries;
 };
 
-struct hknpBodyIdPair
-{
-    hkUint32 m_bodyIdA;
-    hkUint32 m_bodyIdB;
-};
 class hknpCollisionCacheRange;
 class hknpWorld;
 class hknpSimulationThreadContext;

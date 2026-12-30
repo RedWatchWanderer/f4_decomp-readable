@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141ddfb20
 extern unsigned char hkbAttachmentModifierClass[];
@@ -43,11 +44,6 @@ void cleanupLoadedObjecthkbAttachmentModifier(Object* apArg1)
 namespace ns_getVtablehkbAttachmentModifier {
 // src: PC_PDB_2019 0x141ddfb60
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_i;
-};
 
 class hkbAttachmentModifier
 {

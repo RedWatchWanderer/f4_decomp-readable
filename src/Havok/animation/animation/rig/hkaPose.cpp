@@ -1043,7 +1043,6 @@ extern "C" void hkaPose_init(hkaPose* self, int32_t space, void*, const hkArrayB
 
 // @f4 0x1418bdd50
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkaPose_calculateBoneModelSpace {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 
@@ -1155,7 +1154,6 @@ const hkQsTransformf& hkaPose::calculateBoneModelSpace(int theBoneIdx) const
     }
     return m_modelPose[theBoneIdx];
 }
-}   // namespace ns_hkaPose_calculateBoneModelSpace
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1418bdfa0

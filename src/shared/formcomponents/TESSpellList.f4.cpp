@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include <new>
+#include "types/TESShout.h"
 
 // @f4 0x140166c80
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -20,7 +21,6 @@ extern TESForm *TESForm_GetFormByNumericID(unsigned aiSearchID);
 
 class SpellItem : public TESForm {};
 class TESLevSpell : public TESForm {};
-class TESShout : public TESForm {};
 
 template<class T>
 union SpellSlot {

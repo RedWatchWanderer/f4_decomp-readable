@@ -11,6 +11,8 @@
 #include "shared/Vector3.h"
 #include "NiPointer.h"
 #include "shared/NiQuaternion.h"
+#include "types/NiFloatData.h"
+#include "types/NiKeyBasedInterpolator.h"
 
 // @f4 0x141c216e0
 namespace ns_NiPathInterpolator_IsEqual {
@@ -28,11 +30,6 @@ public:
     unsigned int m_uiUnk10;         // 0x10
 };
 
-class NiFloatData : public NiObject
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);
-};
 
 template <class T>
 class NiTFlags
@@ -47,13 +44,6 @@ public:
 };
 
 
-class NiKeyBasedInterpolator : public NiObject
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);
-    unsigned int m_uiUnk10;         // 0x10
-    unsigned int m_uiUnk14;         // 0x14
-};
 
 // NiKeyBasedInterpolator::IsEqual, the base-class comparison this one extends.
 extern "C" bool NiKeyBasedInterpolator_IsEqual(NiKeyBasedInterpolator* pkInterpolator, NiObject* pkObject);
@@ -140,17 +130,6 @@ struct NiPoint3 {
   bool operator==(const NiPoint3 &p) const {
     return x == p.x && y == p.y && z == p.z;
   }
-};
-struct NiQuaternion {
-  float w, x, y, z;
-  NiQuaternion &operator=(const NiQuaternion &q) {
-    w = q.w;
-    x = q.x;
-    y = q.y;
-    z = q.z;
-    return *this;
-  }
-  void FromRotation(const NiMatrix3 &m);
 };
 struct NiQuatTransform {
   NiPoint3 translation;

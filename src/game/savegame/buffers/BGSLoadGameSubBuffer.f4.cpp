@@ -7,6 +7,8 @@
 #include "shared/BGSSaveLoadBuffer.h"
 #include "TESForm.h"
 #include "shared/BGSSaveLoadScrapBuffer.h"
+#include "types/BGSLoadFormData.h"
+#include "types/BGSLoadFormBuffer.h"
 
 // @f4 0x140d07330
 namespace ns_BGSLoadGameSubBuffer_LoadCharController {
@@ -218,15 +220,7 @@ public:
     unsigned int iBufferPosition;
 };
 
-class BGSLoadFormData
-{
-public:
-    TESForm* GetForm();
-};
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
-{
-};
 
 template <class Key, class Value>
 struct BSTScatterTableDefaultKVStorage

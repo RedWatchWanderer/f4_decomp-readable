@@ -6,6 +6,7 @@
 #include <cstdint>
 #include "shared/HashSlot.h"
 #include "havok_base.h"
+#include "types/hkaAnimatedReferenceFrame.h"
 
 // @f4 0x141a61300
 namespace ns_hkaAnimation_getNumDataChunks {
@@ -70,7 +71,6 @@ namespace ns_hkaAnimation_getNumAnnotations {
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 
-class hkaAnimatedReferenceFrame;
 class hkaAnimation;
 class hkaAnnotationTrack;
 class hkaAnimation : public hkReferencedObject
@@ -84,12 +84,6 @@ public:
     int m_numberOfFloatTracks;   // 0x1c
     hkRefPtr<hkaAnimatedReferenceFrame const > m_extractedMotion;   // 0x20
     hkArray<hkaAnnotationTrack,hkContainerHeapAllocator> m_annotationTracks;   // 0x28
-};
-class hkaAnimatedReferenceFrame : public hkReferencedObject
-{
-public:
-    enum hkaReferenceFrameTypeEnum {};   // enumerators are not in the PDB facts
-    hkEnum<hkaAnimatedReferenceFrame::hkaReferenceFrameTypeEnum,signed char> m_frameType;   // 0x10
 };
 class hkaAnnotationTrack
 {
@@ -154,7 +148,6 @@ unsigned int hkaAnimation::getNumAnnotations(float startTimeR, float deltaTime) 
 
 // @f4 0x141a61460
 namespace ns_hkaAnimation_getAnnotations {
-class hkaAnimatedReferenceFrame;
 
 class hkaAnnotationTrack
 {

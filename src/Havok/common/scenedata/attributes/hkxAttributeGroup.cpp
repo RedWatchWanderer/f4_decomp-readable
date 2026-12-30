@@ -412,9 +412,6 @@ class hkMemoryAllocator
 {
 };
 
-struct hkContainerHeapAllocator
-{
-};
 
 struct hkxAttribute
 {

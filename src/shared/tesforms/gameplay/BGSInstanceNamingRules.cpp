@@ -15,6 +15,10 @@
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
 #include "shared/BGSLocalizedString.h"
+#include "types/BGSKeywordForm.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BSFixedStringCS.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x1402d25a0
 namespace ns_BGSInstanceNamingRules_lambda_3917b636_operator_call {
@@ -155,15 +159,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (BGSKeywordForm, a BaseFormComponent; 0x20 bytes)
-class BGSKeywordForm : public BaseFormComponent
-{
-public:
-    void* pKeywords;
-    unsigned int uiNumKeywords;
-    unsigned int uiPad14;
-    void* pTypedKeywords;
-};
 
 // src: PC_PDB_2019 (BGSInstanceNamingRules, 304 bytes: pRuleSetA[10] at 0x28)
 class BGSInstanceNamingRules : public TESForm
@@ -626,7 +621,6 @@ Record& Record::operator=(const Record& other)
 namespace ns_BGSInstanceNamingRules_GenerateName {
 struct Object;
 struct BGSInstanceNamingRules;
-struct TBO_InstanceData;
 
 struct Object
 {
@@ -634,11 +628,6 @@ struct Object
     unsigned char m1a;
 };
 
-struct TBO_InstanceData
-{
-    virtual void vf0();
-    virtual void* GetKeywordData();
-};
 
 struct RuleSet : BSTArrayHeapAllocator, BSTArrayBase
 {
@@ -877,7 +866,6 @@ void LocalBGSInstanceNamingRules::BGSInstanceNamingRules_MergeWith(LocalBGSInsta
 }   // namespace ns_BGSInstanceNamingRules_MergeWith
 
 // @f4 0x1402d3420
-namespace ns_BGSInstanceNamingRules_SaveGame {
 void BGSSaveGameBuffer_SaveFormID_TESForm(void* stream, void* elem, int flag);
 void BGSSaveGameBuffer_SaveVariableSizedValue(void* stream, uint32_t count);
 
@@ -915,7 +903,6 @@ void BGSInstanceNamingRules::SaveGame(void* stream)
     for (uint32_t i = 0; i < count; ++i, offset += sizeof(void*))
         BGSSaveGameBuffer_SaveFormID_TESForm(stream, *reinterpret_cast<void**>(static_cast<char*>(storage.data) + offset), 0);
 }
-}   // namespace ns_BGSInstanceNamingRules_SaveGame
 
 // @f4 0x1402d34a0
 #pragma push_macro("LocalBGSInstanceNamingRules")
@@ -1874,21 +1861,10 @@ extern "C" const unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];
 
 struct TESFile;  // src: PDB 1.10.155
 
-// BSFixedStringCS  // src: PDB 1.10.155
-struct BSFixedStringCS
-{
-    const char* pString;
-};
 
 
 
 
-// BGSKeywordForm : BaseFormComponent, IKeywordFormBase  // src: PDB 1.10.155
-struct BGSKeywordForm : BaseFormComponent, IKeywordFormBase
-{
-    void** pKeywordsA;
-    uint32_t uiNumKeywords;
-};
 
 // BGSInstanceNamingRules::RuleData  // src: PDB 1.10.155
 struct RuleData
@@ -1954,7 +1930,6 @@ uint32_t BSTArray_Add_BGSInstanceNamingRules(RuleSet* rules, TESFile& file)
 
 // @f4 0x1402d4900
 namespace ns_BSTArray_CopyTo_BGSInstanceNamingRules {
-class BGSKeyword;
 
 // A string handle that is copied through the string pool.  // src: PDB 1.10.155
 class BSFixedStringCS

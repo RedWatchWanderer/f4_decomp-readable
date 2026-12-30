@@ -27,6 +27,15 @@
 #include "NiAVObject.h"
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
+#include "types/TESObjectCELL.h"
+#include "types/BSTempEffectParticle.h"
+#include "types/TaskQueueInterface.h"
+#include "types/TESWaterForm.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/hknpEventHandlerInput.h"
+#include "types/hknpEvent.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1407d66c0
 namespace ns_BGSWaterCollisionManager_lambda_3917b636_operator_call {
@@ -74,9 +83,6 @@ public:
   unsigned char bAssumeSuccess, eState;
   BSSoundHandle() : iSoundID(-1), bAssumeSuccess(0), eState(0) {}
 };
-class TESObjectCELL;
-class BSTempEffectParticle;
-class TaskQueueInterface;
 class TESWaterForm {
 public:
   bool SuppressesSplashParticles() {
@@ -229,13 +235,9 @@ void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* pAllocator);
 
 extern const char BSTScatterTableKernel_deadbeef_hknpBodyId_BSTSetKeyValuePolicy[];
 
-class TESWaterForm;
 namespace BSCurrent { class ActionArray; }
 
 
-class bhkNPCollisionObject : public NiRefObject
-{
-};
 
 
 template <class T>
@@ -338,7 +340,6 @@ BGSWaterUpdateI::BGSWaterUpdateI(bhkNPCollisionObject* apColObj)
 
 // @f4 0x1407d78d0
 namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_dtor {
-class TESWaterForm;
 namespace BSCurrent {
 class ActionArray;
 }
@@ -858,7 +859,6 @@ void BGSWaterCollisionManager_BGSWaterUpdateI_UpdateCameraInWater()
 // @f4 0x1407d7d30
 namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_Update {
 class TESObjectCELL;
-class TESWaterForm;
 class hknpBSWorld;
 
 
@@ -1028,8 +1028,6 @@ unsigned char BGSWaterCollisionManager_BGSWaterUpdateI_GetIsSwimmable() { return
 // @f4 0x1407d8500
 namespace ns_BGSWaterCollisionManager_bhkPlaceableWater_ctor {
 // src: PC_PDB_2019 0x1414c1bb0
-struct hknpEventHandlerInput;
-struct hknpEvent;
 
 struct hknpEventType {
     enum Enum {
@@ -1055,10 +1053,6 @@ public:
     hknpEventSignal& getEventSignal(hknpEventType::Enum type, hknpBodyId bodyId);
 };
 
-class bhkNPCollisionObject {
-public:
-    hknpBodyId GetBodyId() const;
-};
 
 hknpWorld* bhkNPCollisionObject_GetWorld(const bhkNPCollisionObject* collisionObject);
 hknpWorld* bhkNPCollisionObject_AccessWorld(bhkNPCollisionObject* collisionObject);
@@ -1194,8 +1188,6 @@ void __stdcall BGSWaterCollisionManager_bhkPlaceableWater_RefreshCameraInWater()
 // @f4 0x1407d86b0
 namespace ns_BGSWaterCollisionManager_bhkWaterfall_ctor {
 // src: PC_PDB_2019 0x1414c1bb0
-struct hknpEventHandlerInput;
-struct hknpEvent;
 
 struct hknpEventType {
     enum Enum {
@@ -1221,10 +1213,6 @@ public:
     hknpEventSignal& getEventSignal(hknpEventType::Enum type, hknpBodyId bodyId);
 };
 
-class bhkNPCollisionObject {
-public:
-    hknpBodyId GetBodyId() const;
-};
 
 hknpWorld* bhkNPCollisionObject_GetWorld(const bhkNPCollisionObject* collisionObject);
 hknpWorld* bhkNPCollisionObject_AccessWorld(bhkNPCollisionObject* collisionObject);
@@ -3128,7 +3116,6 @@ bool BSTScatterTableKernel_Remove_hknpBodyId(ScatterTable64* table, ScatterTable
 namespace ns_BGSWaterCollisionManager_RefInWater_Remove {
 // src: PC_PDB_2019 0x1407dabd0
 
-struct hknpBodyIdBaseDiscriminant {};
 
 template <class T, class Handle>
 class BSPointerHandle {
@@ -3282,12 +3269,6 @@ namespace ns_BGSWaterCollisionManager_RefInWater_UpdateCurrents {
 // addr: 0x1407db0e0
 // src: reasoned, PC_PDB_2019 0x1407db0e0 RefInWater::UpdateCurrents
 
-struct BSHandleRefObject
-{
-    virtual void V00() throw();
-    virtual void DeleteThis() throw();
-    volatile long m_uiRefCount;
-};
 
 
 struct hknpBodyId

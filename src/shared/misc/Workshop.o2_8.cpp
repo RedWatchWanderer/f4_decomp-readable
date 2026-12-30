@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "BSFixedString.h"
 #include "NiAVObject.h"
+#include "types/bhkNPCollisionObject.h"
 
 // @f4 0x1401fe310
 namespace ns_Workshop_lambda_2bee5597_operator_call {
@@ -217,11 +218,6 @@ static inline void Compose(NiTransform &result, const NiTransform &left, const N
 }
 
 extern const __m128 vHk2BSScaleSC_Workshop, vBS2HkScaleSC_Workshop;
-class bhkNPCollisionObject
-{
-  public:
-    bool GetTransform(hkTransformf &arTransf) const;
-};
 
 static inline void FromPhysics(NiTransform &dest, const hkTransformf &body)
 {
@@ -273,12 +269,6 @@ void ComputeBodyTransf(NiAVObject *ap3D, const NiTransform &arCurTransf, const b
 // @f4 0x1401fec30
 namespace ns_ComputeBodyTransf_Workshop {
 
-class NiAVObject;
-struct bhkNPCollisionObject  // src: PDB 1.10.155
-{
-    unsigned char pad0[0x10];
-    NiAVObject* m_pkSceneObject;  // src: PDB 1.10.155
-};
 
 struct TESObjectREFR  // src: PDB 1.10.155
 {

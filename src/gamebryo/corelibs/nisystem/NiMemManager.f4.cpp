@@ -1,6 +1,8 @@
 // Functions of gamebryo/corelibs/nisystem/NiMemManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "types/NiAllocator.h"
+#include "types/NiInitOptions.h"
 
 // @f4 0x141b3f360
 namespace ns_NiMemManager_SDMInit {
@@ -15,22 +17,7 @@ protected:
 extern char MemoryManager_Instance_cbuffer;              // cbuffer: the memory manager storage
 extern uint32_t MemoryManager_Instance_uiinitFence;          // uiinitFence
 
-class NiAllocator {
-public:
-    virtual void Slot0();
-    virtual void Allocate();
-    virtual void Deallocate();
-    virtual void Reallocate();
-    virtual void AllocateExternal();
-    virtual void DeallocateExternal();
-    virtual void ReallocateExternal();
-    virtual void Initialize();
-};
 
-class NiInitOptions {
-public:
-    NiAllocator* GetAllocator() const;
-};
 
 class NiMemManager {
 public:

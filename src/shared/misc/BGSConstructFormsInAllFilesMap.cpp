@@ -30,6 +30,11 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include "BSTArray_inst.h"
+#include "types/OffsetData.h"
+#include "types/ScrapHeap.h"
+#include "types/ConstructFormData.h"
+#include "types/TESObjectCELL.h"
+#include "types/UnloadedRefData.h"
 
 // @f4 0x140176400
 namespace ns_BGSConstructFormsInAllFilesMap_lambda_3917b636_operator_call {
@@ -1116,7 +1121,6 @@ public:
 
 class TESFile;
 
-class TESObjectCELL;
 class TESWorldSpace;
 
 class BGSConstructFormsMap;
@@ -1179,11 +1183,6 @@ public:
 class TESObjectCELL : public TESForm {};
 class TESWorldSpace : public TESForm {};
 
-struct UnloadedRefData {
-    uint32_t iRefID;
-    uint32_t iParentSpaceID;
-    uint32_t uiCellKey;   // high 16 bits: cell x, low 16 bits: cell y
-};
 
 class BGSConstructFormsInAllFilesMap {
 public:
@@ -1214,11 +1213,6 @@ void BGSConstructFormsInAllFilesMap::AddReference(const UnloadedRefData* apUnloa
 
 // @f4 0x140179470
 namespace ns_BGSConstructFormsInAllFilesMap_ConstructForms {
-class TESForm;
-struct ConstructFormData {
-    TESForm* pForm;
-    unsigned int iFlags;
-};
 
 namespace BSContainer {
 enum ForEachResult { CONTINUE, STOP };
@@ -1744,10 +1738,6 @@ int ItemArray::BSTArray_ForEach_ForEachResult(int (*visitor)(Item*))
 
 // @f4 0x140179fd0
 namespace ns_BGSConstructedForms_ForEach {
-struct ConstructFormData {
-    uint64_t a;
-    uint64_t b;
-};
 
 template <class T>
 struct BSTArray_ForEach : BSTArrayHeapAllocator {
@@ -3977,7 +3967,6 @@ Obj* BSTArray_ConstructFormData_BSTArrayHeapAllocator_ctor(Obj* self)
 
 // @f4 0x14017be10
 namespace ns_BSTArray_OffsetData_BSScrapArrayAllocator_ctor {
-struct ScrapHeap;
 struct ArrayEntry;
 
 struct BSTArrayCount
@@ -5212,12 +5201,6 @@ uint32_t BSTArray_ConstructFormData_BSTArrayHeapAllocator_Add(PairEntryArray* ar
 
 // @f4 0x14017d820
 namespace ns_BSTArray_OffsetData_BSScrapArrayAllocator_Add {
-// OffsetData
-struct OffsetData {
-    uint64_t value0;
-    uint64_t value1;
-};
-class ScrapHeap;
 
 // BSTArray<OffsetData, BSScrapArrayAllocator>
 struct OffsetDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
@@ -7204,13 +7187,7 @@ struct Unknown_Functor {
 // BSTArrayBase::SetAllocSize.  src: f4decomp_symbols.json
 bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, Unknown_Functor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
-class TESForm;
 
-// A constructed form record.  src: PC_PDB_2019 ConstructFormData (16 bytes)
-struct ConstructFormData {
-    TESForm* pForm;
-    uint32_t iFlags;
-};
 
 // A BSTArray<ConstructFormData, BSTArrayHeapAllocator>.
 struct Unknown_Array {

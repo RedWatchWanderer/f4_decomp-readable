@@ -12,6 +12,8 @@
 #include "hknpCollisionTypes.h"
 #include "havok_base.h"
 #include "hkAabb16.h"
+#include "types/hknpCollisionQuery.h"
+#include "types/TreeSortData.h"
 
 // @f4 0x1417973e0
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpHybridBroadPhase {
@@ -55,12 +57,6 @@ public:
 
 
 class hknpCollisionFilter;
-struct hknpCollisionQuery {
-    hknpCollisionFilter* m_filter;
-    hknpQueryFilterData m_filterData;
-    uint8_t m_levelOfDetail;
-    uint8_t unk19[7];
-};
 
 
 struct hknpClosestPointsQuery : public hknpCollisionQuery {
@@ -453,7 +449,6 @@ struct hkMemoryRouter
 	hkLifoAllocator m_stack;  // 00
 };
 
-struct TreeSortData { uint64_t raw; };
 
 template <class T> void hkDeallocateStack(T* ptr, int n);
 

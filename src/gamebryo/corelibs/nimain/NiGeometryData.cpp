@@ -13,10 +13,10 @@
 #include "shared/NiColorA.h"
 #include "NiPoint2.h"
 #include "NiObject.h"
+#include "types/NiStream.h"
 
 // @f4 0x141bae260
 namespace ns_NiGeometryData_LoadBinary {
-struct NiStream;
 
 struct NiBinaryStream
 {
@@ -87,9 +87,6 @@ void NiBound_LoadBinary(void*, NiStream*);
 void NiColorA_LoadBinary_uint(NiStream*, void*, uint32_t);
 void NiStream_ReadLinkID(void*);
 
-struct NiStream
-{
-};
 
 void NiGeometryData::LoadBinary(NiStream& kStream)
 {
@@ -307,15 +304,9 @@ bool NiGeometryData::RegisterStreamables(NiStream* stream)
 
 // @f4 0x141bae6b0
 namespace ns_NiGeometryData_SaveBinary {
-class NiBound;
 class NiColorA;
 class NiGeometryData;
 class NiObject;
-class NiStream;
-class NiBound {
-public:
-    void SaveBinary(NiStream &);
-};
 class NiColorA {
 public:
     static void SaveBinary(NiStream &, NiColorA *, unsigned int);
@@ -837,14 +828,6 @@ void NiGeometryData::AppendTextureSet(NiPoint2* pkSet)
 // @f4 0x141baf350
 namespace ns_NiGeometryData_Replace {
 
-class NiBound {
-public:
-    void ComputeFromData(int count, const NiPoint3* points);
-
-private:
-    float center[3];
-    float radius;
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;

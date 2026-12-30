@@ -3,20 +3,9 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkaAnimatedReferenceFrame.h"
 
 // @f4 0x141f9ea30
-namespace ns_hkaDefaultAnimatedReferenceFrame_getReferenceFrame {
-class hkaAnimatedReferenceFrame : public hkReferencedObject {
-public:
-    enum hkaReferenceFrameTypeEnum { REFERENCE_FRAME_DEFAULT = 1, REFERENCE_FRAME_PARAMETRIC = 2 };
-    virtual void getReferenceFrame(float time, hkQsTransformf& frame) const = 0;
-    virtual void getDeltaReferenceFrame(float time, float nextTime, int loops, hkQsTransformf& delta,
-                                        float cropStart, float cropEnd) const = 0;
-    virtual float getDuration() const = 0;
-
-protected:
-    hkEnum<hkaReferenceFrameTypeEnum, hkUint8> m_frameType;
-};
 
 class hkaDefaultAnimatedReferenceFrame : public hkaAnimatedReferenceFrame {
 public:
@@ -70,7 +59,6 @@ void hkaDefaultAnimatedReferenceFrame::getReferenceFrame(float time, hkQsTransfo
     frame.m_rotation.setAxisAngle(m_up, sample.getComponent<3>());
     frame.setScale(g_vectorfConstants_3_m128_f32_0);
 }
-}   // namespace ns_hkaDefaultAnimatedReferenceFrame_getReferenceFrame
 
 // @f4 0x141f9f2b0
 namespace ns_hkaDefaultAnimatedReferenceFrame_getDuration {
@@ -99,9 +87,6 @@ namespace ns_hkaDefaultAnimatedReferenceFrame_project {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define g_vectorfConstants g_vectorfConstants_2
 
-class hkaAnimatedReferenceFrame : public hkReferencedObject
-{
-};
 
 class hkaDefaultAnimatedReferenceFrame : public hkaAnimatedReferenceFrame
 {

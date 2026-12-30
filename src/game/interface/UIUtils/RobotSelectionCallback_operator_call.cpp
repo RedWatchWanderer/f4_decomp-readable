@@ -10,13 +10,13 @@
 #include <new>
 #include "BSFixedString.h"
 #include "shared/HandleManager.h"
+#include "types/TaskQueueInterface.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
 class TESWorldSpace;
 class TESObjectCELL;
 class TESDataHandler;
-class TaskQueueInterface;
 
 
 class ExtraDataList {

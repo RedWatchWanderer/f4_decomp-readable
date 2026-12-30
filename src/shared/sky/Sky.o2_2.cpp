@@ -7,6 +7,35 @@
 #include "BSFixedString.h"
 #include "shared/ReferenceEffectController.h"
 #include "NiObjectNET.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSFadeNode.h"
+#include "types/BSGeometry.h"
+#include "types/BSLines.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/BSTriShape.h"
+#include "types/NiAlphaProperty.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiControllerManager.h"
+#include "types/NiCullingProcess.h"
+#include "types/NiGeometry.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiParticleSystem.h"
+#include "types/NiParticles.h"
+#include "types/NiRTTI.h"
+#include "types/NiStream.h"
+#include "types/NiSwitchNode.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiTriStrips.h"
+#include "types/NiUpdateData.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/ReferenceEffect.h"
+#include "types/SkyEffectController.h"
+#include "types/Atmosphere.h"
+#include "types/Stars.h"
+#include "types/Sun.h"
+#include "types/Clouds.h"
 
 // @f4 0x14064c710
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -14,36 +43,13 @@ namespace ns_Sky_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 template<class T> class NiPointer;
-class BSDynamicTriShape;
-class BSFadeNode;
-class BSGeometry;
-class BSLines;
 class BSMultiBoundNode;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class BSTriShape;
 class NiAVObject;
-class NiAlphaProperty;
-class NiCloningProcess;
-class NiControllerManager;
-class NiCullingProcess;
-class NiGeometry;
 class NiLight;
 class NiNode;
-class NiObjectGroup;
-class NiParticleSystem;
-class NiParticles;
-class NiRTTI;
-class NiStream;
-class NiSwitchNode;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiTriStrips;
-class NiUpdateData;
 class PerformOpFunc;
 class bhkBlendCollisionObject;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
 class bhkNiCollisionObject;
 class bhkRigidBody;
 class NiAVObject : public NiObjectNET {
@@ -76,7 +82,6 @@ public:
     virtual void DetachChild(NiAVObject * pkChild, NiPointer<NiAVObject> & aspAVObject);
 };
 class BSMultiBoundNode : public NiNode {};
-class ReferenceEffect : public NiRefObject {};
 class NiTexture;
 template<class T> class NiPointer {
 public:
@@ -123,16 +128,11 @@ struct ModelHandle {
         }
     }
 };
-class __declspec(novtable) SkyEffectController : public ReferenceEffectController {};
 template<class T, class A = BSTArrayHeapAllocator>
 struct BSTArray : A, BSTArrayBase {
     ~BSTArray();
 };
 
-class Atmosphere { public: virtual ~Atmosphere(); };
-class Stars { public: virtual ~Stars(); };
-class Sun { public: virtual ~Sun(); };
-class Clouds { public: virtual ~Clouds(); };
 class Moon { public: virtual ~Moon(); };
 class Precipitation { public: virtual ~Precipitation(); };
 

@@ -46,6 +46,8 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableScrapAllocator.h"
 #include "shared/StreamBuffer.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x14270deb0
 namespace ns_BSScript_Internal_ReadableStringTable_ctor {
@@ -100,7 +102,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 };
 
-struct BSTObjectArenaScrapAlloc;
 
 template <class T, class Allocator, unsigned int PageCount>
 class BSTObjectArena
@@ -917,11 +918,6 @@ extern "C" void* MemoryManager_Allocate(char* pool, size_t size, unsigned int al
 extern "C" void BSTObjectArenaScrapAllocBase_ctor(void* arena);
 extern "C" void std_unique_ptr_reset_BSTObjectArena_32(void* owner, void* ptr);
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc
-{
-    ScrapHeap* heap;
-};
 
 
 template <class T, class A, int N>
@@ -1004,13 +1000,6 @@ namespace ns_BSScript_Internal_WritableStringTable_GetReferenceMap {
 extern char MemoryManager_Instance_cbuffer[];          // the memory manager's storage (cbuffer)
 extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence (uiinitFence)
 
-// src: PC_PDB_2019
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t auiSize, size_t auiAlignment) throw();
-    void Deallocate(void* apMemory) throw();
-};
 
 // src: PC_PDB_2019 (MemoryManager)
 class MemoryManager
@@ -1440,7 +1429,6 @@ private:
     bool UseStreamBuffer;
 };
 
-class ScrapHeap;
 extern char MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern const char BSTScatterTableKernel_deadbeef_BSFixedString_uint_BSTScatterTableScrapAllocator;
@@ -1955,7 +1943,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class ScrapHeap;
 
 // src: PC_PDB_2019 0x141b41ca0, 0x141b41e60; src: PDB 1.10.155 (class BSFixedString, its member, the
 // constructors, the destructor and QString; the kit's BSFixedString.h is flag-only and declares no member,
@@ -2044,15 +2031,6 @@ struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
     BSTScatterTableEntry* pNext;
 };
 
-// src: PDB 1.10.155 (class template BSTScatterTableScrapAllocator: the member and the static member)
-template <class TEntry>
-class BSTScatterTableScrapAllocator
-{
-public:
-    static const bool bAllocatorFreeMemoryOnClearC;
-
-    ScrapHeap* pThreadScrapHeap;
-};
 
 // src: PDB 1.10.155 (struct template BSTScatterTableTraits, the static member; the typedef names are ours)
 template <class TLookup, class TStored, template <class, class> class TStorage, class THashPolicy, class TAllocator, unsigned int CHUNK>
@@ -4545,12 +4523,7 @@ namespace ns_BSTArray_AppendTo_uint_32 {
 // BSTArray<unsigned int,BSScrapArrayAllocator>::AppendTo<unsigned int,BSTObjectArenaScrapAlloc,32>
 // (BSScript/BSScriptUtilities.cpp)
 
-class ScrapHeap;
 
-struct BSTObjectArenaScrapAlloc {
-    ScrapHeap* pScrapHeap;
-    void* Allocate(unsigned int auiSize) const;
-};
 
 template <class T, class Alloc, unsigned int PageSize>
 class BSTObjectArena : public Alloc {
@@ -7773,7 +7746,6 @@ void* BSTScrapHashMap_operator_new_ObjectTypeInfo(size_t bytes)
 
 // @f4 0x142715800
 namespace ns_BSTScrapHashMap_operator_new_Internal {
-class ScrapHeap;
 
 class MemoryManager
 {

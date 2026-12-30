@@ -36,6 +36,7 @@
 #include "BSTSingletonImplicit.h"
 #include "shared/Form.h"
 #include "fields/ActorMagicCaster.h"
+#include "types/BSUtilities.h"
 
 // @f4 0x140c52310
 namespace ns_ActorMagicCaster_lambda_3763db3e_ctor {
@@ -3244,11 +3245,8 @@ void* ActorMagicCaster_GetCasterStatsObject(Object* obj)
 }   // namespace ns_ActorMagicCaster_GetCasterStatsObject
 
 // @f4 0x140c54730
-namespace ns_ActorMagicCaster_GetThirdPersonMagicNode {
 // GetThirdPersonMagicNode -- ActorMagicCaster::GetThirdPersonMagicNode (PDB 1.10.155)
 
-class BSFixedString;
-class NiAVObject;
 class PlayerCharacter;
 class ActorMagicCaster;
 
@@ -3256,10 +3254,6 @@ extern PlayerCharacter* TESObjectREFR_pPlayerRefr;
 
 const BSFixedString& GetMagicCastingNodeName(unsigned int);
 
-struct BSUtilities
-{
-    static NiAVObject* GetObjectByName(NiAVObject* parent, const BSFixedString& name, bool first, bool second);
-};
 
 class ActorMagicCaster
 {
@@ -3284,7 +3278,6 @@ NiAVObject* ActorMagicCaster::GetThirdPersonMagicNode()
     }
     return 0;
 }
-}   // namespace ns_ActorMagicCaster_GetThirdPersonMagicNode
 
 // @f4 0x140c547c0
 namespace ns_ActorMagicCaster_PostChangeAnimationManager {

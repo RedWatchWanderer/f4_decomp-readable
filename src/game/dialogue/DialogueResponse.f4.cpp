@@ -8,6 +8,10 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "shared/HandleManager.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSCameraShot.h"
+#include "types/BGSCameraPath.h"
 
 // @f4 0x140ca1bf0
 namespace ns_DialogueResponse_ctor_TESTopic {
@@ -20,17 +24,9 @@ extern void BSFixedString_ctor(BSFixedString *);
 extern BSFixedStringCS &BSFixedStringCS_operator_shl(BSFixedStringCS *, const char *);
 extern BSFixedString &BSFixedString_operator_shl(BSFixedString *, const char *);
 class TESTopic;
-class BGSKeyword;
 class BGSVoiceType;
 class TESIdleForm;
-class BGSSoundDescriptorForm;
-class BGSCameraShot;
 class TESConditionItem;
-class BGSCameraPath : public TESForm {
-public:
-  TESConditionItem* Conditions;
-  BSSimpleList<BGSCameraShot *> ShotList;
-};
 class TESResponse {
 public:
   struct RespData {

@@ -138,7 +138,6 @@ __int64 hclTransformSetUsageTracker_getClothData(const __int64* value)
 }
 
 // @f4 0x141fb18d0
-namespace ns_hclTransformSetUsageTracker_getTransformSetUsageResult {
 // src: PC_PDB_2019 0x141fb18d0
 
 
@@ -219,7 +218,6 @@ void hclTransformSetUsageTracker::getTransformSetUsageResult(unsigned int transf
         dst.m_written = src.m_written;
     }
 }
-}   // namespace ns_hclTransformSetUsageTracker_getTransformSetUsageResult
 
 // @f4 0x141fb1a00
 namespace ns_hclTransformSetUsageTracker_isRead {

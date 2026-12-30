@@ -53,6 +53,25 @@
 #include "BSScrapArray.h"
 #include "shared/StringHandle.h"
 #include "fields/Actor.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSEquipSlot.h"
+#include "types/EquippedItemData.h"
+#include "types/HighProcessData.h"
+#include "types/BGSLocation.h"
+#include "types/TESCombatStyle.h"
+#include "types/ExtraDataList.h"
+#include "types/BipedAnim.h"
+#include "types/ActorKnowledge.h"
+#include "types/BGSKeyword.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
+#include "types/MovementMessageUpdateRequestImmediate.h"
+#include "types/bhkCharacterMoveFinishEvent.h"
+#include "types/bhkCharacterStateChangeEvent.h"
+#include "types/BGSAction.h"
+#include "types/BGSTransform.h"
+#include "types/BGSSoundTagSet.h"
+#include "types/AimModel.h"
 
 // @f4 0x140dfc920
 namespace ns_Actor_Combat_lambda_3917b636_operator_call {
@@ -447,12 +466,6 @@ void Actor_SetNoBleedoutRecovery(Object* self, uint8_t enable)
 
 // @f4 0x140dfcb30
 namespace ns_Actor_GetCombatStyle {
-class TESCombatStyle;
-class ExtraDataList
-{
-public:
-    TESCombatStyle* GetCombatStyle() const;
-};
 
 class Actor;
 namespace PowerArmor
@@ -695,7 +708,6 @@ template <class T, class RefCountPolicy = BSTSmartPointerIntrusiveRefCount> clas
 public:
   T *pObject;
 };
-class BipedAnim;
 class Actor;
 
 class AIProcess {
@@ -844,7 +856,6 @@ template <class T, class RefCountPolicy = BSTSmartPointerIntrusiveRefCount> clas
 public:
   T *pObject;
 };
-class BipedAnim;
 class Actor;
 
 class AIProcess {
@@ -1518,8 +1529,6 @@ public:
 };
 
 // src: PC_PDB_2019 (class EquippedItem, 40 bytes, game/ai/aiprocess.h)
-class BGSEquipSlot;
-class EquippedItemData;
 class EquippedItem {
 public:
     BGSObjectInstance Item;
@@ -1728,7 +1737,6 @@ namespace ns_Actor_ResetDamagePerSecond {
 // Actor::ResetDamagePerSecond(apTarget)
 
 class LocalActor;
-class ActorKnowledge;
 class LocalBSReadWriteLock;
 class AIProcess;
 struct KnowledgeArray;
@@ -1752,11 +1760,6 @@ struct KnowledgeReadLocker {
     void Unlock() { if (lock) lock->UnlockRead(); }
 };
 
-class ActorKnowledge {
-public:
-    uint8_t pad00[0x20];
-    float fDamagePerSecond;
-};
 
 struct KnowledgeEntry {
     void* key;
@@ -1785,7 +1788,6 @@ struct CombatTarget {
     uint32_t flags;
 };
 
-class HighProcessData;
 class AIProcess {
 public:
     uint8_t pad00[0x10];
@@ -2013,11 +2015,6 @@ class ActorBaseParts
 public:
     virtual ~ActorBaseParts();
     uint64_t unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;
-};
-class Actor : public ActorBaseParts, public ActorValueOwner     // the value owner is at 0x58
-{
-public:
-    float CalcArmorRating();
 };
 
 // Value function of the actor value "DamageResist", given to ActorValue::RegisterActorValue.
@@ -2904,7 +2901,6 @@ struct WeaponData
     int attackState;
 };
 
-class TESForm;
 struct EquippedWeapon
 {
     TESForm* form;
@@ -3101,15 +3097,8 @@ void Actor_SetAttackState(ActorStandIn* actor, BGSEquipIndex equipIndex, uint32_
 
 // @f4 0x140e00a20
 namespace ns_Actor_IsAttacking {
-class BGSKeyword;
-class BGSLocation;
 struct ActorCPMEvent;
-struct BSMovementDataChangedEvent;
-struct BSSubGraphActivationUpdate;
 class BSTransformDeltaEvent;
-class MovementMessageUpdateRequestImmediate;
-class bhkCharacterMoveFinishEvent;
-class bhkCharacterStateChangeEvent;
 class bhkNonSupportContactEvent;
 namespace PerkValueEvents {
     struct PerkEntryUpdatedEvent;
@@ -3121,11 +3110,6 @@ enum ATTACK_STATE_ENUM {
     ATTACK_STATE_NONE = 0
 };
 
-// src: PC_PDB_2019 0x1402f7b50
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-    virtual ~TBO_InstanceData();
-};
 
 // src: PC_PDB_2019 0x1402f7b50
 class BGSObjectInstance {
@@ -4583,10 +4567,6 @@ public:
     uint64_t uiUnknown100;   // meaning unknown
 };
 
-class AIProcess {
-public:
-    void StartDeferredKill(bool abFlag);
-};
 
 class Actor;
 int Actor_GetProcessLevel(Actor* apActor);
@@ -5347,7 +5327,6 @@ bool Actor::GetCurrentFireLocation(BGSEquipIndex aEquipIndex, NiPoint3& arFireLo
 
 // @f4 0x140e04a80
 namespace ns_Actor_GetFireLocationHorizontalOffset {
-class BGSEquipSlot;
 
 // src: PC_PDB_2019 0x140e04a80
 class BGSEquipIndex
@@ -5734,7 +5713,6 @@ namespace ns_Actor_CanUseGunState {
 // Actor::CanUseGunState: picks the default-object action bound to a gun state
 // and asks the idle manager whether the actor may play it.
 
-class BGSAction;
 
 enum GUN_STATE
 {
@@ -6260,12 +6238,6 @@ void Actor_SetBleedoutRate(Owner* owner)
 
 // @f4 0x140e07910
 namespace ns_Actor_GetBleedoutRate {
-// class key unknown (no RTTI)
-class AIProcess {
-public:
-    // AIProcess::GetBleedoutRate (reasoned: same member as its siblings)  // src: modding community (Buffout 4 PDB)
-    float GetBleedoutRate();
-};
 
 // src: RTTI
 class Actor {
@@ -6758,8 +6730,6 @@ uint8_t Outer::Actor_Combat_lambda_41f4d82f_operator_call() {
 // @f4 0x140e07ed0
 namespace ns_CombatSpellApplySuccessCallback {
 class TESFile;
-class BGSTransform;
-class BGSSoundTagSet;
 
 // src: RTTI and the known form and bound object layouts
 class TESBoundObject
@@ -7870,7 +7840,7 @@ void* Actor_Combat_lambda_747b3f9c_ctor(void** self, void* value) { *self = valu
 // @f4 0x140e09880
 namespace ns_Actor_Combat_lambda_747b3f9c_operator_call {
 namespace BSContainer {enum ForEachResult {kStop,kContinue};}
-class TESBoundObject;class TBO_InstanceData;class BGSEquipSlot;class TESAmmo;class AimModel;class MuzzleFlash;template<class T>class NiPointer {public:T* pObject;};
+class TESBoundObject;class TBO_InstanceData;class TESAmmo;class MuzzleFlash;template<class T>class NiPointer {public:T* pObject;};
 class EquippedItemData:public NiRefObject {};
 enum ATTACK_STATE_ENUM {AttackStateNone=0};
 class EquippedWeaponData:public EquippedItemData {
@@ -8357,7 +8327,6 @@ struct BGSEquipIndex {
 
 extern uint32_t BGSEquipIndex_INVALID;
 
-class TBO_InstanceData;
 struct BGSObjectInstance {
     bool operator==(const BGSObjectInstance& arInstance) const {
         return pObject == arInstance.pObject && pInstanceData == arInstance.pInstanceData;
@@ -8367,8 +8336,6 @@ struct BGSObjectInstance {
     TBO_InstanceData* pInstanceData;
 };
 
-class BGSEquipSlot;
-class EquippedItemData;
 struct EquippedItem {
     BGSObjectInstance kItem;
     const BGSEquipSlot* pEquipSlot;
@@ -8572,8 +8539,6 @@ public:
 };
 
 
-class TBO_InstanceData;
-class BGSEquipSlot;
 
 
 extern BGSEquipIndex BGSEquipIndex_INVALID;   // the invalid equip index
@@ -8792,8 +8757,6 @@ struct EquippedItemData
     uint32_t uiCategory;
 };
 
-class TBO_InstanceData;
-class BGSEquipSlot;
 struct EquippedItem
 {
     TESForm* pObject;
@@ -8907,8 +8870,6 @@ public:
 };
 
 
-class TBO_InstanceData;
-class BGSEquipSlot;
 
 
 extern BGSEquipIndex BGSEquipIndex_INVALID;   // the invalid equip index
@@ -9287,8 +9248,6 @@ public:
 };
 
 
-class TBO_InstanceData;
-class BGSEquipSlot;
 
 
 extern BGSEquipIndex BGSEquipIndex_INVALID;   // the invalid equip index
@@ -9390,7 +9349,6 @@ struct KnowledgeArray
     uint32_t count;
 };
 
-class HighProcessData;
 class AIProcess
 {
 public:
@@ -12993,7 +12951,6 @@ public:
     bhkNPCollisionObject* GetPoseBound() const;
 };
 
-class BGSLocation;
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
 {
 public:

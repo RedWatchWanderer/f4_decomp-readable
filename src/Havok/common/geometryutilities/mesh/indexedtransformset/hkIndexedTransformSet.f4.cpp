@@ -248,7 +248,6 @@ hkIndexedTransformSet::hkIndexedTransformSet(const hkIndexedTransformSetCinfo& i
 }   // namespace ns_hkIndexedTransformSet_ctor_hkIndexedTransformSetCinfo
 
 // @f4 0x141ab7d30
-namespace ns_hkIndexedTransformSet_dtor {
 // src: PC_PDB_2019 0x141ab7d30
 
 // One bone's mapping into the transform set: a list of bone indices, so the
@@ -277,4 +276,3 @@ private:
 hkIndexedTransformSet::~hkIndexedTransformSet()
 {
 }
-}   // namespace ns_hkIndexedTransformSet_dtor

@@ -11,6 +11,9 @@
 #include <xmmintrin.h>
 #include "shared/ManagedObject.h"
 #include "BSFixedString.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/TESModel.h"
+#include "types/BSShaderMaterial.h"
 
 // @f4 0x140052c50
 namespace ns_BGSModelMaterialSwap_ctor {
@@ -121,19 +124,7 @@ public:
     bool GetChunkData(void* pData, unsigned int size); // 0x1401317f0
 };
 
-class BGSMaterialSwap;
 
-// Base of a model component; the derived class adds the material swap below it.
-class TESModel
-{
-public:
-    uint64_t unk00;
-    uint64_t cModel_pData;
-    uint64_t pTexturesA;
-    uint64_t pMaterialsA;
-    uint64_t pAddonsA;
-    uint64_t unk28;
-};
 
 class BGSModelMaterialSwap : public TESModel
 {
@@ -596,7 +587,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_BGSMaterialSwap_DEFINED
 #define F4_FORM_REFERENCE_BGSMaterialSwap_DEFINED
-class BGSMaterialSwap : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);
@@ -825,7 +815,6 @@ BSResource::RHandleType<MaterialEntry, MaterialEntryDB>::~RHandleType() {
 
 // @f4 0x140053ea0
 namespace ns_TESForm_DefaultFormIDResolver_BGSMaterialSwap_operator_call {
-class BGSMaterialSwap : public TESForm {};
 extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // src: RTTI for TESForm and BGSMaterialSwap; looks up a form and checks the requested type.
@@ -1037,12 +1026,6 @@ bool NiObject_IsKindOf_BGSModelMaterialSwap_2(Iface* target, Iface* self)
 namespace ns_BSShaderProperty_MakeUnique {
 class BSLightingShaderProperty;
 
-// A shader material: a count at 0x30 that must be 0 for the material to apply.  src: modding community (F4SE BSShaderMaterial)
-class BSShaderMaterial {
-public:
-    char unk00[0x30];
-    uint32_t uiUniqueCode;
-};
 
 void BSShaderProperty_SetMaterial(BSLightingShaderProperty* property, BSShaderMaterial* material, bool unk);
 

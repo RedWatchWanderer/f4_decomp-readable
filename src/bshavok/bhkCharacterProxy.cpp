@@ -11,6 +11,7 @@
 #include "shared/hkObj.h"
 #include "hknpCollisionTypes.h"
 #include "havok_base.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141e1cda0
 namespace ns_hknpBSCharacterProxy_dtor {
@@ -424,12 +425,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x142b14ce0
 namespace ns_init_bhkCharacterProxy_ms_RTTI {
-// Runtime class information of the Ni object system (NiRTTI): name and parent.
-struct NiRTTI
-{
-    const char* name;
-    const NiRTTI* baseRTTI;
-};
 
 extern NiRTTI bhkCharacterProxy_ms_RTTI;
 extern NiRTTI NiObject_ms_RTTI;

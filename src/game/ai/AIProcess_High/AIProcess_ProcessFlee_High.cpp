@@ -12,15 +12,24 @@
 #include "BSFixedString.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include <intrin.h>
+#include "types/ActorMover.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSLocation.h"
+#include "types/ActorPackageData.h"
+#include "BSSimpleList.h"
+#include "types/BGSAction.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BSPathingAvoidNode.h"
+#include "BSTArray.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/BGSListForm.h"
 
 // Private stand-ins until include/ has the types.
 
 class Actor;
 class AIProcess;
 class CombatController;
-class ActorMover;
-class BGSKeyword;
-class BGSLocation;
 class TESObjectCELL;
 class TESWorldSpace;
 class BSPathingAvoidNodeArray;
@@ -61,7 +70,6 @@ public:
 };
 
 // src: PDB 1.10.155 (the running package, size 0x30)
-class ActorPackageData;
 class ActorPackage
 {
 public:
@@ -183,15 +191,6 @@ public:
     TESObjectREFR* operator->() const { return Get(); }
 };
 
-// src: PDB 1.10.155 (the simple list node and its Remove)
-template <class T>
-class BSSimpleList
-{
-public:
-    void Remove(const T& arItem, void (*apRemoveFunc)(BSSimpleList<T>*, void*), void* apArg);
-    T m_item;
-    BSSimpleList<T>* m_pkNext;
-};
 
 // src: PDB 1.10.155 (the bound object's virtuals up to the slot this function calls)
 class TESObjectREFR;
@@ -418,10 +417,6 @@ public:
 };
 
 class TESWorldSpace;
-class BGSAction;
-class BGSDialogueBranch;
-class BSPathingAvoidNode;
-class BSTArrayHeapAllocator;
 class IMovementParameters;
 class PathingRequest;
 class PathingRequestFlee;
@@ -505,8 +500,6 @@ public:
     unsigned int uiRefCount;   // 0x8
 };
 
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingLocation
 {
 public:
@@ -1536,7 +1529,6 @@ enum DIALOGUE_SUBTYPE { DIALOGUE_SUBTYPE_29 = 0x1d };
 struct MiddleLowProcessData;
 struct MiddleHighProcessData;
 class CachedValues;
-class BGSListForm;
 
 // src: PDB 1.10.155 (AIProcess's fields and methods)
 class AIProcess

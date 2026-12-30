@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "NiObject.h"
 #include "NiPoint3.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c72760
 namespace ns_NiPSysGravityFieldModifier_CreateClone {
@@ -324,7 +325,6 @@ void* NiPSysGravityFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c73460
 namespace ns_NiPSysGravityFieldModifier_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysGravityFieldModifier_ms_RTTI;
 
 class NiPSysGravityFieldModifier {

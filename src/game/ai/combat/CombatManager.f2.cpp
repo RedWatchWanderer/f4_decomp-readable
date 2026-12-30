@@ -13,6 +13,9 @@
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
 #include "shared/CombatTarget.h"
+#include "types/BGSExplosionData.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatBlackboard.h"
 
 // @f4 0x1410855d0
 namespace ns_CombatManager_CheckExplosionAttack {
@@ -33,14 +36,6 @@ public:
 
 extern const float fDangerousProjectileExplosionRadius_uValue_str;   // 30.0f, the smallest damage radius worth reacting to
 
-// src: PC_PDB_2019 (BGSExplosionData, reduced to the damage fields)
-struct BGSExplosionData
-{
-    char unk00[0x48];
-    float fDamage;          // 48
-    float fInnerRadius;     // 4c
-    float fOuterRadius;     // 50
-};
 
 // src: PC_PDB_2019 (BGSExplosion, reduced: Data at +0xd8)
 class BGSExplosion
@@ -724,9 +719,7 @@ public:
     float fTargetTime;
 };
 
-class BGSLoadGameBuffer;
 
-class CombatBlackboard;
 class CombatManager {
 public:
     void Revert(BGSLoadGameBuffer*);

@@ -319,7 +319,6 @@ bool NiMatrix3::ToEulerAnglesZYX(float& rfZAngle, float& rfYAngle, float& rfXAng
 }   // namespace ns_NiMatrix3_ToEulerAnglesZYX
 
 // @f4 0x141b90cb0
-namespace ns_NiMatrix3_SlowToEulerAngleZXY {
 extern const float NI_HALF_PI_NiMatrix3;  // pi/2
 extern const float real_bf800000;  // -1.0f
 extern const float real_3f800000;  // 1.0f
@@ -385,7 +384,6 @@ bool NiMatrix3::SlowToEulerAngleZXY(NiPoint3& angles) const
     angles.z = -atan2f(b1, a1);
     return false;
 }
-}   // namespace ns_NiMatrix3_SlowToEulerAngleZXY
 
 // @f4 0x141b92d80
 namespace ns_NiMatrix3_Tridiagonal {

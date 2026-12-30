@@ -18,6 +18,7 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "hknpCollisionTypes.h"
 #include "BSTSingletonImplicit.h"
+#include "types/BGSSoundDescriptorForm.h"
 
 // @f4 0x140c89010
 namespace ns_TelekinesisEffect_lambda_3917b636_operator_call {
@@ -303,7 +304,6 @@ namespace BSContainer
 }
 
 class bhkWorld;
-class BGSSoundDescriptorForm;
 
 
 

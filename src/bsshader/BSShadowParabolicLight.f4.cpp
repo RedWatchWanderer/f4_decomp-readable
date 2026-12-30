@@ -9,6 +9,10 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "types/NiCamera.h"
+#include "types/NiAccumulator.h"
+#include "types/BSCompoundFrustum.h"
+#include "types/BSCullingGroup.h"
 
 // @f4 0x1428da760
 namespace ns_BSShadowParabolicLight_ctor {
@@ -235,14 +239,7 @@ public:
 
 
 
-class NiCamera : public NiAVObject {
-public:
-    unsigned char pad_0110[0x30];
-};
 
-class NiAccumulator : public NiRefObject {
-public:
-};
 
 class BSShaderAccumulator : public NiAccumulator {
 public:
@@ -254,7 +251,6 @@ public:
 class NiVisibleArray;
 
 class BSPortalGraphEntry;
-class BSCompoundFrustum;
 class BSCullingProcess {
 public:
     void SetAccumulator(NiAccumulator* accumulator);
@@ -287,7 +283,6 @@ public:
     static void AccumulateSceneArray(NiCamera* camera, const BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>& objects, BSCullingProcess& culler, bool bUnknown);
 };
 
-class BSCullingGroup;
 
 class BSLight : public NiRefObject {
 public:

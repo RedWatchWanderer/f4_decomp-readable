@@ -23,6 +23,11 @@
 #include "BSScaleformExternalTexture.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "shared/HandleManager.h"
+#include "types/HUDModeType.h"
+#include "types/ControlMap.h"
+#include "types/UIMessage.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "shared/BGSLocalizedString.h"
 
 // @f4 0x140bc6dd0
 namespace ns_TerminalMenu_ctor {
@@ -75,7 +80,6 @@ namespace InterfaceStrings
 const BSFixedString& QTerminalMenu();
 }
 
-class HUDModeType;
 
 namespace HUDMode
 {
@@ -97,11 +101,6 @@ enum INPUT_CONTEXT_ID
 };
 }
 
-class ControlMap
-{
-public:
-    void PushInputContext(UserEvents::INPUT_CONTEXT_ID context);
-};
 
 extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
@@ -121,7 +120,6 @@ public:
     static UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 };
 
-class UIMessage;
 
 namespace Scaleform
 {
@@ -794,7 +792,6 @@ namespace ActorValueEvents
     struct ActorValueChangedEvent;
 }
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 
 // src: PDB 1.10.155 (class BGSInventoryList: base, members, ForEach)
 class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event>
@@ -1469,10 +1466,6 @@ private:
 }
 }
 
-class BGSLocalizedString {
-public:
-    void SetString(const char* text);
-};
 
 class BGSNote {
 public:

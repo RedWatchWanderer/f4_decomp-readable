@@ -15,6 +15,9 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/BSTScatterTableEntry.h"
+#include "NiPointer.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x1402b14b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -29,34 +32,6 @@ namespace ns_BGSDismembermentManager_PostprocessCut {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    NiPointer& operator=(const NiPointer& arPtr)
-    {
-        if (m_pObject != arPtr.m_pObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(arPtr.m_pObject);
-            if (pOldObject)
-                pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    static T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-    T* m_pObject;
-};
 
 class NiObject : public NiRefObject
 {
@@ -177,7 +152,6 @@ public:
     uint64_t unk138;
 };
 
-class BSSubIndexTriShape;
 
 template <class T>
 class BSTArrayIterator
@@ -338,10 +312,6 @@ namespace BSDismember
 }
 
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
-{
-    void* Allocate(unsigned int auiSize) const;
-};
 
 template <class Key, class Index, class Entry, class Allocator, int NODE_SIZE, int FLAGS>
 class BSTBTreePolicy : public Allocator

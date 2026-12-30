@@ -19,6 +19,7 @@
 #include "NiPoint4.h"
 #include "NiMatrix3.h"
 #include "fields/NiCamera.h"
+#include "types/NiCamera.h"
 
 // @f4 0x141babc40
 namespace ns_NiCamera_CopyMembers {
@@ -1034,13 +1035,6 @@ void NiCamera::ScreenSpaceBoundSize(const NiBound& kSBound, NiPoint2& kBoundSize
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x141bad780
-namespace ns_NiCamera_WorldPtToScreenPt {
-class NiCamera;
-class NiPoint3;
-class NiCamera {
-public:
-    bool WorldPtToScreenPt(NiPoint3 const & kPt, float & fBx, float & fBy, float fZeroTolerance) const;
-};
 
 // src: PC_PDB_2019 0x141bad780
 bool NiCamera::WorldPtToScreenPt(NiPoint3 const & kPt, float & fBx, float & fBy, float fZeroTolerance) const
@@ -1071,7 +1065,6 @@ bool NiCamera::WorldPtToScreenPt(NiPoint3 const & kPt, float & fBx, float & fBy,
     }
     return false;
 }
-}   // namespace ns_NiCamera_WorldPtToScreenPt
 
 // @f4 0x141bad940
 void NiCamera_WorldPtToScreenPtNoClip(uint8_t *self,uint8_t *kPt,float *fBx,float *fBy,float fZeroTolerance)

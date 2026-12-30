@@ -9,6 +9,7 @@
 #include "NiTransform.h"
 #include "BSTArray.h"
 #include <xmmintrin.h>
+#include "types/BSNavmeshTriangle.h"
 
 // @f4 0x14255cbd0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -132,12 +133,6 @@ static inline void CopyRow(NiPoint4 &dest, const NiPoint4 &src) {
 
 struct BSNavmeshVertex : NiPoint3 {
     BSNavmeshVertex(const NiPoint3 &p) : NiPoint3(p) {}
-};
-struct BSNavmeshTriangle {
-    unsigned short Vertices[3], Triangles[3];
-    float fHeight;
-    unsigned TriangleFlags;
-    unsigned char ucTraversalFlags;
 };
 template <class T> struct NavArray : BSTArrayHeapAllocator, BSTArrayBase {
     T &operator[](unsigned i) { return static_cast<T *>(data)[i]; }

@@ -8,6 +8,7 @@
 #include "shared/BSPathingLockData.h"
 #include "shared/BSPathingActorAttributes.h"
 #include "shared/BSPrecisionTimer.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x1424cc940
 namespace ns_BSPathSmootherPOVSearch_dtor {
@@ -165,10 +166,6 @@ struct BSFastNavmeshTriHandle {
     uint16_t usTriangle;
 };
 
-// An edge of a navmesh triangle.  src: PC_PDB_2019 BSFastNavmeshEdgeHandle
-struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle {
-    int32_t iEdgeIndex;
-};
 
 // A point on a navmesh triangle.  src: PC_PDB_2019 BSFastNavmeshTriLocation
 struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {

@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <new>
 #include "fields/hkaLosslessCompressedAnimation.h"
+#include "types/hkaAnimation.h"
 
 // @f4 0x141fa2aa0
 namespace ns_hkaLosslessCompressedAnimation_sampleTracks {
@@ -515,11 +516,6 @@ public:
     }
 };
 
-class hkaAnimation
-{
-public:
-    char m_pad[56];
-};
 
 class hkaLosslessCompressedAnimation : public hkaAnimation
 {

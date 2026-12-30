@@ -2,9 +2,9 @@
 #include "NiTransform.h"
 #include "NiAVObject.h"
 #include "NiPointer.h"
+#include "types/BGSKeyword.h"
+#include "types/NiNode.h"
 
-class BGSKeyword;
-class NiNode : public NiAVObject {};
 
 template<> class NiPointer<Actor> {
 public:

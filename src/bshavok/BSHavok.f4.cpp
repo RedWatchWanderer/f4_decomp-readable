@@ -13,6 +13,7 @@
 #include "BSTEventSource.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "BSTEventSink.h"
+#include "types/BSThread.h"
 
 // @f4 0x141dbada0
 namespace ns_BSHavok_SetHavokStackSize {
@@ -245,7 +246,6 @@ HavokThreadMemorySink::HavokThreadMemorySink()
 
 // @f4 0x141dbc260
 namespace ns_HavokThreadMemorySink_ProcessEvent {
-class BSThread;
 
 class hkMemorySystem {
 public:

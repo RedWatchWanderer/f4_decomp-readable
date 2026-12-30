@@ -13,16 +13,12 @@
 #include "NiAVObject.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "shared/BSTArrayConstIterator.h"
+#include "types/BaseExtraList.h"
+#include "types/BGSListForm.h"
+#include "types/TaskQueueInterface.h"
 
 
 
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(uint8_t type) const;
-
-private:
-    uint8_t listState[0x18];
-};
 
 class ExtraDataList {
 public:
@@ -51,10 +47,6 @@ inline Actor* AsActor(TESObjectREFR* reference) {
 
 class TESBoundObject : public TESForm {};
 
-class BGSListForm : public TESForm {
-public:
-    TESForm* GetItemAtIndex(unsigned int index);
-};
 
 template <class T>
 class BSScrapArray;
@@ -152,10 +144,6 @@ public:
     static void Disable(bool disable);
 };
 
-class TaskQueueInterface {
-public:
-    void QueueRebuildBendableSpline(TESObjectREFR& reference, bool immediate, NiAVObject* __restrict object);
-};
 
 class ImageSpaceEffectVatsTarget {
 public:

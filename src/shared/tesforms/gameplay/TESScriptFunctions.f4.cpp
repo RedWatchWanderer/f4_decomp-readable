@@ -40,6 +40,35 @@
 #include "NiPoint3A.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "BSPointerHandle.h"
+#include "types/MagicCaster.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSEquipSlot.h"
+#include "types/ExtraDataList.h"
+#include "types/MapMarkerData.h"
+#include "shared/BGSLocalizedString.h"
+#include "types/TESConditionItem.h"
+#include "types/TESFullName.h"
+#include "types/BGSMenuIcon.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSKeyword.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/TESTopicInfo.h"
+#include "types/BGSSoundOutput.h"
+#include "types/BGSSoundCategory.h"
+#include "types/BGSAction.h"
+#include "types/BGSEncounterZone.h"
+#include "types/BGSPrimitive.h"
+#include "types/INSTANCE_FILTER.h"
+#include "types/ModelReferenceEffect.h"
+#include "types/ShaderReferenceEffect.h"
+#include "types/TESEffectShader.h"
+#include "types/TESObjectCELL.h"
+#include "types/FORM.h"
+#include "types/FORM_GROUP.h"
+#include "types/BGSStoryEvent.h"
 
 // @f4 0x1404ef090
 namespace ns_Script_MessageFunction {
@@ -47,12 +76,6 @@ class TESObjectREFR : public TESForm {
 public:
   bool HasFormFlag(unsigned bit) const { return (iFormFlags >> bit) & 1; }
 };
-class BGSLocalizedString {
-public:
-  BSFixedString StringData;
-  const char *QString() const;
-};
-class TESConditionItem;
 class TESCondition {
 public:
   TESConditionItem* head;
@@ -78,16 +101,11 @@ public:
                               : usLength;
   }
 };
-class TESFullName : public BaseFormComponent {
-public:
-  BGSLocalizedString strFullName;
-};
 class TESDescription : public BaseFormComponent {
 public:
   unsigned uiFileOffset, uiChunkOffset, descriptionID;
   void Get(BSString *, TESForm *);
 };
-class BGSMenuIcon;
 class TESQuest;
 class BGSMessage : public TESForm, public TESFullName, public TESDescription {
 public:
@@ -207,7 +225,6 @@ extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : pScrapHeap(nullptr), pBuffer(nullptr), uiAllocSize(0) {}
@@ -231,7 +248,6 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* base, Unknown_Functor& functor, u
 
 class TESForm;
 class TESBoundObject;
-class BGSKeyword;
 
 // A BSScrapArray of trivially destroyed items.
 template <class T>
@@ -1105,13 +1121,6 @@ public:
 
 
 
-// src: RTTI (Actor: its TESObjectREFR base is at 0)
-class Actor : public TESObjectREFR
-{
-public:
-    // src: PC_PDB_2019 0x140d78330
-    void Kill(Actor* apKiller, float afDamage, bool abSendEvent, bool abRagdollInstant);
-};
 
 // src: PC_PDB_2019 (NiPointer<Actor>)
 template <class T>
@@ -1258,16 +1267,6 @@ public:
 
 
 
-// src: RTTI (Actor: its TESObjectREFR base is at 0)
-class Actor : public TESObjectREFR
-{
-public:
-    // src: PC_PDB_2019 0x140d78330
-    void Kill(Actor* apKiller, float afDamage, bool abSendEvent, bool abRagdollInstant);
-
-    // src: PC_PDB_2019 0x140d91080
-    bool GetHostileToActor(Actor* apActor);
-};
 
 // src: RTTI (PlayerCharacter: its Actor base is at 0)
 class PlayerCharacter : public Actor
@@ -1456,8 +1455,6 @@ public:
 // A scene graph object (NiObject, NiObjectNET and NiAVObject folded into one; layout after the reference count is
 // reasoned, the names from 0x110 on are guesses).
 class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
 class NiAVObject : public NiRefObject {
 public:
     // Unused placeholder slots: they only place the node cast at its real vtable offset.
@@ -1524,7 +1521,6 @@ struct OBJ_REFR {
 };
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 struct BGSInventoryListEvent_Event;
 struct ActorValueChangedEvent;
 
@@ -1983,9 +1979,6 @@ bool Script::DisableFunction(const SCRIPT_PARAMETER *apParameters, const char *a
 
 // @f4 0x1404fab40
 namespace ns_Script_SayToFunction {
-class TESTopicInfo;
-class BGSSoundOutput;
-class BGSSoundCategory;
 class Actor;
 class DialogueItem;
 
@@ -2536,7 +2529,6 @@ public:
 };
 
 class TESIdleForm;
-class BGSAction;
 
 class TESIdleManager
 {
@@ -3066,7 +3058,6 @@ namespace ns_Script_PlaceLeveledActorAtMeFunction {
 
 class TESBoundObject;
 class TESWorldSpace;
-class BGSEncounterZone;
 class TESObjectREFR;
 
 template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
@@ -3382,8 +3373,6 @@ public:
     TESActorBaseData actorData;
 };
 
-class BGSPrimitive;
-class INSTANCE_FILTER;
 struct NEW_REFR_DATA
 {
     NEW_REFR_DATA(const NiPoint3& arLocation, const NiPoint3& arDirection, TESBoundObject* apObject, TESObjectCELL* apInterior,
@@ -3768,10 +3757,6 @@ struct MemoryContextScope {
 };
 
 class BGSArtObject;
-class ModelReferenceEffect;
-class ShaderReferenceEffect;
-class TESEffectShader;
-class TESObjectCELL;
 class TESObjectREFR;
 
 class TESObjectREFR {
@@ -3987,18 +3972,13 @@ bool Script::PlayReferenceEffect(const SCRIPT_PARAMETER *apParameters, const cha
 
 // @f4 0x14050de40
 namespace ns_Script_GetGraphVariableIntFunction {
-struct FORM;
-struct FORM_GROUP;
 class TESFile;
 class TESFileArray;
-class BGSSaveFormBuffer;
-class BGSLoadFormBuffer;
 class BSFixedString;
 struct BSTDefaultScatterTable;
 template<class K, class V, class Table> class BSTHashMap;
 
 class TESQuest;
-class BGSStoryEvent;
 namespace BGSMod { namespace Template { class Item; } }
 
 struct ConditionCheckParams {
@@ -4227,13 +4207,6 @@ struct BSAutoReadLock {
 };
 
 
-// src: RTTI (MagicCaster)
-class MagicCaster {
-public:
-    virtual ~MagicCaster();
-
-    void InterruptCast(void* unused);
-};
 
 struct ExtraList {
     uint64_t unk00;
@@ -4400,13 +4373,10 @@ namespace BSContainer {
 
 struct FORM;
 class TESFile;
-class BGSSaveFormBuffer;
-class BGSLoadFormBuffer;
 template <class Key, class Value, class Table> class BSTHashMap;
 struct BSTDefaultScatterTable;
 
 class TESBoundObject : public TESForm {};
-class BGSEquipSlot : public TESForm {};
 
 class BSIntrusiveRefCounted {
 public:
@@ -4541,7 +4511,6 @@ public:
 };
 
 // The outfit an item belongs to, as extra data: its form ID.
-class BSExtraData;
 class ExtraOutfitItem
 {
 public:
@@ -4806,7 +4775,6 @@ struct TBO_InstanceData {
   virtual ~TBO_InstanceData();
   long references;
 };
-struct ExtraDataList;
 struct StackMethods;
 struct InventoryStack {
   StackMethods *methods;
@@ -4953,7 +4921,6 @@ namespace BSContainer
     };
 }
 
-class MapMarkerData;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -4999,11 +4966,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 };
 
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    MapMarkerData* GetMapMarkerData();
-};
 
 class TESWorldSpace : public TESForm
 {
@@ -5011,14 +4973,6 @@ public:
     void BuildMapMarkerList(BSScrapArray<BSPointerHandle<TESObjectREFR> >& arMarkers, bool abOnlyVisible);
 };
 
-class MapMarkerData
-{
-public:
-    bool GetHidden() const;
-    void SetVisible(bool abVisible);
-    bool GetTravelLoc() const;
-    void SetTravelLoc(bool abTravel);
-};
 
 namespace TravelMarkerStateChange
 {

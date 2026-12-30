@@ -1,11 +1,11 @@
 #include "f4_common.h"
+#include "types/ControlMap.h"
+#include "types/PlayerControls.h"
+#include "types/UI.h"
 
 class BSInputEnableManager;
-class ControlMap;
 class DialogueMenu;
 class PlayerCamera;
-class PlayerControls;
-class UI;
 namespace UserEvents {
 enum INPUT_CONTEXT_ID {};
 enum SENDER_ID {};
@@ -15,11 +15,6 @@ class BSInputEnableManager {
 private:
     void EnableUserEvent(unsigned int, unsigned int, bool, ::UserEvents::SENDER_ID);
 };
-class ControlMap {
-public:
-    void PushInputContext(::UserEvents::INPUT_CONTEXT_ID);
-    bool PopInputContext(::UserEvents::INPUT_CONTEXT_ID);
-};
 class DialogueMenu {
 protected:
     void UpdateInputContext();
@@ -28,15 +23,6 @@ class PlayerCamera {
     friend class ::DialogueMenu;
 private:
     bool QCameraEquals(unsigned int) const;
-};
-class PlayerControls {
-public:
-    void SetupHeldStatesForForceRelease();
-    void ForceReleaseHeldStateHandlers();
-};
-class UI {
-public:
-    void RefreshCursor();
 };
 
 extern char bUseDialogueCursor_uValue_str;

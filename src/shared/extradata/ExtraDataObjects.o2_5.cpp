@@ -12,6 +12,8 @@
 #include "shared/HandleManager.h"
 #include "shared/SubgraphHandle.h"
 #include "IKeywordFormBase.h"
+#include "types/TESRace.h"
+#include "shared/SubgraphIdentifier.h"
 
 // @f4 0x1400c8cd0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -19,7 +21,6 @@
 namespace ns_ExtraAnimGraphPreload_BackgroundTaskFinishedLoading {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
-class TESRace;
 class BSHandleRefObject : public NiRefObject {
 public:
   virtual void DeleteThis() throw();
@@ -120,7 +121,6 @@ public:
   BSAnimationGraphManager *spAnimationGraphManager;
   SimpleAnimationGraphManagerLoadingTask* spLoadingTask;
 };
-struct SubgraphIdentifier;
 template <class T, unsigned N> struct BSTSmallArray {
   unsigned capacityAndFlags;
   union {

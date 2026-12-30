@@ -20,6 +20,10 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
+#include "types/BGSBaseAlias.h"
+#include "types/ScrapHeap.h"
+#include "TESObjectREFR.h"
+#include "types/BaseExtraList.h"
 
 // @f4 0x14131bee0
 namespace ns_GameScript_ObjectBindPolicy_InitScripts {
@@ -841,7 +845,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aruiCRC, unsigned __int64 auiData, unsigned int auiSeed);
 }
 
-class BGSBaseAlias;
 
 class TESQuest
 {
@@ -1238,10 +1241,6 @@ class BSFixedString {
 
 public:
   ~BSFixedString();
-};
-class ScrapHeap {
-public:
-  void Deallocate(void *);
 };
 namespace BSScript {
 class Variable {
@@ -3658,17 +3657,6 @@ public:
 
 
 
-// src: PC_PDB_2019 (TESObjectREFR: its BSHandleRefObject at 0x20)
-class TESObjectREFR
-{
-public:
-    void IncRefCount() { kHandleRefObject.IncRefCount(); }
-    void DecRefCount() { kHandleRefObject.DecRefCount(); }
-    bool GetRefPersists() throw();   // whether the reference may keep being the item's original reference
-
-    char cFormData[0x20];
-    BSHandleRefObject kHandleRefObject;   // 0x20
-};
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer)
 template <class T, class Manager>
@@ -3686,15 +3674,6 @@ inline NiPointer<TESObjectREFR> GetSmartPointer(const BSPointerHandle<TESObjectR
     return spRef;
 }
 
-// src: PC_PDB_2019 (BaseExtraList)
-class BaseExtraList
-{
-public:
-    bool HasExtra(unsigned char aucType) const throw();
-    bool RemoveExtra(unsigned char aucType) throw();
-
-    char cData[0x18];
-};
 
 // src: PC_PDB_2019 (ExtraDataList: the extra list at 0x08, its lock at 0x20)
 class ExtraDataList

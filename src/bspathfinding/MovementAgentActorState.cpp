@@ -580,7 +580,6 @@ AutoRegisterCreator<MovementAgentActorState, BSTCreateFactoryManager<BSFixedStri
 
 // @f4 0x1425031b0
 namespace ns_AutoRegisterFactory_ctor_MovementAgentActorState {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class MovementAgent;

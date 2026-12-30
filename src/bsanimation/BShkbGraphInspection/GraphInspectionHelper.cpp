@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
+#include "types/hkClass.h"
 
 // src: PC_PDB_2019 layouts of hkbContext, hkbNode, BShkbUtils::GraphInspectionConfiguration and
 // BShkbUtils::RecursionParameters; the other Havok Behavior classes follow the Havok 2014.1 SDK layouts
@@ -13,7 +14,6 @@
 class hkbVariableBindingSet;
 class hkbNodeInfo;
 class hkbBoneWeightArray;
-class hkClass;
 
 enum hkbNodeType
 {

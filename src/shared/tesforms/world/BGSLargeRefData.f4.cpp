@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include "Setting.h"
+#include "types/QueuedPromoteLargeReferencesTask.h"
 
 // @f4 0x1403749a0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -241,7 +242,6 @@ public:
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
 
-class QueuedPromoteLargeReferencesTask;
 
 class BGSLargeRefData {
 public:

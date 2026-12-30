@@ -12,6 +12,9 @@
 #include <float.h>
 #include "shared/BSPathingLockData.h"
 #include "shared/AStarSearchBase.h"
+#include "types/BSNavmeshTriangle.h"
+#include "types/BSNavmeshVertex.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
 
 // @f4 0x1407895d0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -26,15 +29,6 @@ namespace ns_NavMeshSearchFlee_GetNodeConnections {
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-struct BSNavmeshTriangle {
-  unsigned short Vertices[3], Triangles[3];
-  float fHeight;
-  unsigned TriangleFlags;
-  unsigned char ucTraversalFlags;
-};
-struct BSNavmeshVertex {
-  NiPoint3 Location;
-};
 enum EDGE_EXTRA_INFO_TYPE : int;
 struct BSFastNavmeshEdgeHandle;
 class BSNavmesh : public BSIntrusiveRefCounted {
@@ -124,7 +118,6 @@ public:
 };
 typedef BSTSmallArray<Node *, 3> Connections;
 
-struct BSTObjectArenaHeapAlloc;
 template <class T, class Allocator, unsigned N> class BSTObjectArena {
   void *Reserve();
   struct Page;

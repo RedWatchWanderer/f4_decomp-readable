@@ -3,12 +3,11 @@
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
 
 // @f4 0x1416dbd90
 namespace ns_hknpContactSolverEvent_calculateContactPointPositions {
-struct hknpBodyIdBaseDiscriminant;
 struct hknpMotionIdDiscriminant;
-struct hknpMotionId : hkHandle<hkUint32, 0x7fffffff, hknpMotionIdDiscriminant> {};
 
 struct hknpContactJacobian;
 
@@ -346,7 +345,6 @@ void hknpContactImpulseEvent::printCommand(hknpWorld* world, hkOstream& out) con
 }   // namespace ns_hknpContactImpulseEvent_printCommand
 
 // @f4 0x1416dc2b0
-namespace ns_hknpContactImpulseClippedEvent_printCommand {
 // src: PC_PDB_2019 0x1416dc2b0
 
 class hknpWorld;
@@ -381,7 +379,6 @@ void hknpContactImpulseClippedEvent::printCommand(hknpWorld* world, hkOstream& o
         << " pos2=" << manifold.m_positions[2]
         << " pos3=" << manifold.m_positions[3];
 }
-}   // namespace ns_hknpContactImpulseClippedEvent_printCommand
 
 // @f4 0x1416dc3c0
 void hkOstream_operator_shl_char_2(void*, const char*, void*);
@@ -431,14 +428,6 @@ public:
     unsigned char m_pad_0000[8];
 };
 
-class hknpContactSolverType
-{
-public:
-    enum Enum
-    {
-        Enum_Default = 0
-    };
-};
 
 class hknpWorld
 {

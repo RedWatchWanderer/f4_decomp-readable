@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <float.h>
 #include "shared/NiColorA.h"
+#include "types/BSGeometryConstructor.h"
 
 // @f4 0x1425639f0
 namespace ns_VelocityObstacle_Polygon_Read {
@@ -59,11 +60,6 @@ void VelocityObstacle::Polygon::Read(BSPathingStreamRead& arStream)
 
 // @f4 0x142563af0
 namespace ns_VelocityObstacle_Polygon_CreateDebugGeometry {
-class BSGeometryConstructor
-{
-public:
-	void AddLine(const NiPoint3& akStart, const NiPoint3& akEnd, const NiColorA& akColor);
-};
 
 // An array that keeps up to uiInlineCount elements inside the object before falling back to the heap.
 template <class T, uint32_t uiInlineCount>

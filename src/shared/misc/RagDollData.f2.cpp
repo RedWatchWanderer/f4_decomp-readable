@@ -6,6 +6,8 @@
 #include <xmmintrin.h>
 #include "NiPoint3.h"
 #include "shared/HandleRefObject.h"
+#include "types/NiNode.h"
+#include "types/NiCamera.h"
 
 // @f4 0x1401e33b0
 namespace ns_RagDollData_Compare {
@@ -68,7 +70,6 @@ struct __declspec(align(16)) NiMatrix3 {
     return *this;
   }
 };
-class NiNode;
 class NiAVObject {
 public:
   struct Methods {
@@ -80,7 +81,6 @@ public:
   NiPoint3 m_kLocalTranslate;
 };
 static inline NiNode *AsNode(NiAVObject *o) throw();
-class NiCamera;
 class NiUpdateData {
 public:
   float time;

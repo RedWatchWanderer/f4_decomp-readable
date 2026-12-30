@@ -31,6 +31,9 @@
 #include "BSScrapArray.h"
 #include "shared/TargetStruct.h"
 #include "fields/PlayerCamera.h"
+#include "types/ScrapHeap.h"
+#include "TESForm.h"
+#include "types/EquippedItemData.h"
 
 // @f4 0x1404da680
 namespace ns_TESConditionFunctions_lambda_151a48a7_operator_call {
@@ -1481,7 +1484,6 @@ namespace ns_BGSListForm_ForEachInList_GetItemCountFunctor {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
 class Unknown_ScrapAllocator {
@@ -1497,61 +1499,6 @@ struct Unknown_Functor {
     Unknown_ScrapAllocator* allocator;
 };
 
-// A form; virtual function 46 (0x170) tells whether it is the kind of form the caller collects.
-class TESForm {
-public:
-    virtual ~TESForm();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual bool IsBoundObject() const;
-
-    uint64_t SourceFiles_pArray;
-    uint64_t unk10;
-    uint64_t unk18;
-};
 
 // The forms a container holds that the condition counts.  src: PC_PDB_2019 (anonymous namespace)::GetItemCountFunctor
 struct Unknown_Count {
@@ -1934,7 +1881,6 @@ class Form : public BSReferredObject
 };
 
 // What the player has equipped in one slot: the equipped form and the game setting that owns the slot.
-class EquippedItemData;
 class EquippedItem
 {
 public:
@@ -1952,7 +1898,6 @@ public:
 	EquippedItem items[1];
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

@@ -13,6 +13,8 @@
 #include "shared/BSTValueEvent.h"
 #include "BSTEventSource.h"
 #include "shared/ArrayEqualFunctor.h"
+#include "types/BSFixedStringCS.h"
+#include "types/HUDDirectionalHitIndicatorData.h"
 
 // @f4 0x140a26e60
 namespace ns_HUDDirectionalHitIndicatorDataModel_dtor {
@@ -509,23 +511,6 @@ class DirectionalHitIndicatorResultEvent;
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
 struct BSTValueEventValue;
-// A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
-    ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
-
-    // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
-
-    // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
-    // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_dtor();
-
-    void* data;
-};
 
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -593,8 +578,6 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apThis);     // BSTArrayH
 
 enum BSEventNotifyControl { BSEventNotifyControl_Continue = 0, BSEventNotifyControl_Stop = 1 };
 
-struct HUDDirectionalHitIndicatorData {
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

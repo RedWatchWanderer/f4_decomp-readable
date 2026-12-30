@@ -1,11 +1,7 @@
 #include "f4_common.h"
+#include "types/hkbStateMachine.h"
 
-class hkbStateMachine;
 void hkbStateMachine_findValidTransitions(uint8_t *self,uint8_t *a1,int a2,int a3,int a4, bool a5,bool a6,uint8_t *a7, uint8_t *a8);
-class hkbStateMachine {
-public:
-    int getStateIndex(int) const;
-};
 
 void hkbStateMachine_findValidTransitions_short(uint8_t *, uint8_t *, short, int, int, bool, bool, bool, uint8_t *, uint8_t *);
 

@@ -9,6 +9,8 @@
 #include "shared/BSTSetKeyValuePolicy.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/BSByteBuffer.h"
+#include "shared/PipboyValue.h"
 
 // @f4 0x140c04260
 namespace ns_PipboyArray_GetSize {
@@ -168,10 +170,6 @@ void PipboyArray_Serialize(Source* source, void* output)
 
 // @f4 0x140c04470
 namespace ns_PipboyArray_SerializeChanges {
-class BSByteBuffer {
-public:
-    void Write(const void* data, size_t count);
-};
 
 class BSBinarySerializer {
 public:
@@ -401,20 +399,6 @@ class BSTSet
           BSTScatterTableTraits<T, T, BSTSetKeyValuePolicy, Hash<T>,
                                BSTScatterTableHeapAllocator<BSTScatterTableEntry<T, T, BSTSetKeyValuePolicy>>, 8>> {};
 
-class PipboyValue {
-public:
-    virtual ~PipboyValue();
-    uint32_t GetId() const;
-
-protected:
-    void SetDirty();
-
-private:
-    uint32_t id;
-    bool dirty;
-    bool dirtyForSerialization;
-    PipboyValue* parent;
-};
 
 class PipboyArray : public PipboyValue {
     BSTArray<PipboyValue*> elements;
@@ -841,19 +825,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned& crc, unsigned value, unsigned seed);
 }
 
-class PipboyValue {
-public:
-    virtual ~PipboyValue();
-
-protected:
-    void SetDirty();
-
-private:
-    unsigned uiId;
-    bool IsDirtyToGame;
-    bool IsDirtyToCompanion;
-    PipboyValue* pParentValue;
-};
 
 template <class Key>
 struct BSTSet {

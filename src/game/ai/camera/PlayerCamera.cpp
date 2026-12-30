@@ -44,6 +44,19 @@
 #include "shared/BSInputEventUser.h"
 #include "shared/Form.h"
 #include "fields/FurnitureCameraState.h"
+#include "types/InputEvent.h"
+#include "types/PlayerControls.h"
+#include "types/UI.h"
+#include "types/TaskQueueInterface.h"
+#include "types/NiNode.h"
+#include "types/BSInputEventReceiver.h"
+#include "types/UserEventEnabledEvent.h"
+#include "types/OtherEventEnabledEvent.h"
+#include "BSTSingletonSDM.h"
+#include "types/BSSceneGraph.h"
+#include "types/NiCamera.h"
+#include "TESForm.h"
+#include "types/VATS.h"
 
 // @f4 0x1412489b0
 namespace ns_PlayerCamera_lambda_3917b636_operator_call {
@@ -91,16 +104,6 @@ void PlayerCamera_UpdateFreeCamera(void)
 
 // @f4 0x141249a20
 namespace ns_PlayerCamera_PerformInputProcessing {
-class InputEvent {
-public:
-    virtual ~InputEvent();
-    uint32_t eDevice;
-    int32_t _DeviceID;
-    int32_t eEventType;
-    InputEvent* pNext;
-    uint32_t uiTimeCode;
-    uint32_t eHandled;
-};
 
 class BSInputEventUser {
 public:
@@ -1023,10 +1026,6 @@ public:
     bool bSavedFadeOutCloseActors;   // 0x1ac
 };
 
-class PlayerControls {
-public:
-    bool QAllowChangePOV() const;
-};
 
 class Actor {
 public:
@@ -1159,15 +1158,7 @@ public:
 
 namespace InterfaceStrings { const BSFixedString& QPipboyMenu(); }
 
-class UI {
-public:
-    bool GetMenuOpen(const BSFixedString& arMenuName);
-};
 
-class TaskQueueInterface {
-public:
-    void QueueCullPlayerGeometry(bool abCull, bool abImmediate);
-};
 
 class Actor {
 public:
@@ -1387,7 +1378,6 @@ public:
 	NiPoint2 mPosition;
 };
 
-class NiNode;
 class TESCamera
 {
 public:
@@ -1401,27 +1391,11 @@ public:
 	void* unk30;
 };
 
-struct BSInputEventReceiver
-{
-	virtual ~BSInputEventReceiver();
-	void* unk08;
-};
 
 
 struct IdleInputEvent {};
-struct UserEventEnabledEvent {};
-struct OtherEventEnabledEvent {};
 
-struct BSTSingletonSDMOpStaticBuffer
-{
-	unsigned int buffer;
-};
 
-template<class T, class TOperation>
-struct BSTSingletonSDM
-{
-	TOperation kBuffer;
-};
 
 struct BSPointerHandle
 {
@@ -1597,10 +1571,6 @@ public:
     bool bSavedFadeOutCloseActors;   // 0x1ac
 };
 
-class PlayerControls {
-public:
-    bool QAllowChangePOV() const;
-};
 
 
 class PlayerCharacter : public Actor {
@@ -1785,7 +1755,6 @@ struct BSTSmartPointer
 };
 
 // src: PDB 1.10.155
-class NiNode;
 struct TESCamera
 {
     void* vftable;                                        // 0x00 TESCamera_vtbl
@@ -1807,7 +1776,6 @@ struct ActorHandle
 };
 
 // src: PDB 1.10.155
-class NiAVObject;
 struct FirstPersonState : TESCameraState
 {
     NiPoint3 LastPosition;               // 0x28
@@ -2009,10 +1977,6 @@ public:
     bool bSavedFadeOutCloseActors;   // 0x1ac
 };
 
-class PlayerControls {
-public:
-    bool QAllowChangePOV() const;
-};
 
 class Actor {
 public:
@@ -2210,7 +2174,6 @@ extern "C" void PlayerCamera_StartPlayerDeathCamera(Obj* self)
 
 // @f4 0x14124ac60
 namespace ns_PlayerCamera_StartDialogueMode {
-class NiNode;
 class ProcessLists {
 public:
     void UpdateFollowersPackages();
@@ -2350,8 +2313,6 @@ void PlayerCamera::StartDialogueMode(bool abIsResume)
 
 // @f4 0x14124ad90
 namespace ns_PlayerCamera_StopDialogueMode {
-class BSSceneGraph;
-class NiCamera;
 class hknpBSWorld;
 
 class DialogueCameraState {
@@ -2365,7 +2326,6 @@ public:
 
 extern SettingT<INISettingCollection> bDisableAutoVanityMode_G;
 
-class NiNode;
 class TESCamera {
 public:
     void* pVtable;
@@ -2381,11 +2341,6 @@ public:
     uint8_t bPad31[7];
 };
 
-class BSInputEventReceiver {
-public:
-    void* pInputVtable;
-    uint64_t uiInputFlags;
-};
 
 class PlayerCamera : public TESCamera {
 public:
@@ -2962,8 +2917,6 @@ void PlayerCamera::StopTweenMenuMode()
 
 // @f4 0x14124b750
 namespace ns_PlayerCamera_StopTweenMenuModeForced {
-class NiNode;
-class TESCameraState;
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCount> class BSTSmartPointer {
 public:
@@ -2986,19 +2939,9 @@ protected:
     bool enabled;
 };
 
-class BSInputEventReceiver {
-public:
-    virtual ~BSInputEventReceiver();
-private:
-    unsigned int inputEventFilter;
-};
 
 struct IdleInputEvent;
-class UserEventEnabledEvent;
-class OtherEventEnabledEvent;
 
-struct BSTSingletonSDMOpStaticBuffer {};
-template <class T, class Operation> struct BSTSingletonSDM { Operation operation; };
 
 template <unsigned int Bytes> class BSTSmallArrayHeapAllocator {
     unsigned int capacityAndLocalFlag;
@@ -3512,7 +3455,6 @@ NiQuaternion PlayerCamera::ApplyCameraShake(NiQuaternion const& arRotation)
 
 // @f4 0x14124c5d0
 namespace ns_PlayerCamera_CollideAndFadeOutActor {
-class NiPoint3;
 class AIProcess;
 class TESObjectREFR;
 class BGSScene;
@@ -3669,7 +3611,6 @@ inline Handle GetActorHandle(Actor *a) {
     return Handle();
   return BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(a);
 }
-class TESCameraState;
 class PlayerCamera {
 public:
   char cameraFields[0x28];
@@ -3812,10 +3753,6 @@ public:
   void acquireReadAccess() throw();
   void releaseReadAccess() throw();
 };
-struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdTag> {
-  hknpBodyId() {}
-  explicit hknpBodyId(int v) : hkHandle(v) {}
-};
 class hknpWorld : public hkReferencedObject {
 public:
   char bodyManager[0x690 - sizeof(hkReferencedObject)];
@@ -3875,7 +3812,6 @@ struct WorldLock {
   }
 };
 
-class hknpShape : public hkReferencedObject {};
 extern __m128 vBS2HkScaleSC_PlayerCamera, DirectX_g_XMMask3;
 class TESObjectREFR;
 class Actor;
@@ -3896,14 +3832,6 @@ public:
     if (!(count & 0x3ff))
       DeleteThis();
   }
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-
-  char formFields[0x12];
-  unsigned char formType;
-  char remainingForm[5];
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -4117,11 +4045,6 @@ extern "C" void PlayerCamera_SetCameraTarget(void* self, void* arg)
 
 // @f4 0x14124d340
 namespace ns_PlayerCamera_CanActivateObjects {
-class Actor
-{
-public:
-    bool IsOnMount() const;
-};
 class PlayerCharacter : public Actor {};
 extern "C" PlayerCharacter* pPlayer_2;
 
@@ -4259,10 +4182,6 @@ struct TESCameraState
     float FirstPersonState_GetCameraPitchFromNode() const;  // FirstPersonState::GetCameraPitchFromNode
 };
 
-struct VATS
-{
-    float GetPlayerUpdateMult() const;  // GetPlayerUpdateMult
-};
 
 struct InterfaceFlags
 {
@@ -4836,15 +4755,6 @@ private:
     bool enabled;
 };
 
-// src: RTTI; input time is a reasoned name
-class BSInputEventReceiver
-{
-public:
-    virtual ~BSInputEventReceiver();
-
-private:
-    uint32_t inputTime;
-};
 
 
 // src: RTTI; reference count is inferred from intrusive release

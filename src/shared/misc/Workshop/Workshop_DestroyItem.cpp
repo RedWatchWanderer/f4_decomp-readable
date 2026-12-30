@@ -11,12 +11,12 @@
 #include "shared/HandleManager.h"
 #include "TESForm.h"
 
-class BGSKeyword;
-class BGSLocation;
-class BGSLocationRefType;
-class ExtraDataList;
 
 #include "NiPointer.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSLocation.h"
+#include "types/BGSLocationRefType.h"
+#include "types/ExtraDataList.h"
 
 template <class Manager>
 class BSPointerHandleSmartPointer : public NiPointer<TESObjectREFR>
@@ -45,11 +45,6 @@ public:
     static bool ContainerCanHoldForm(const TESForm* apForm);
 };
 
-class BGSLocation
-{
-public:
-    void AddNewSpecialRef(TESObjectREFR* apRef, BGSLocationRefType* apType);
-};
 
 namespace UIUtils { void PlayMenuSound(const char* apSound); }
 namespace SendHUDMessage { void ShowHUDMessage(const char* apMessage, const char* apSound, bool abThrottle, bool abWarning); }

@@ -43,6 +43,19 @@
 #include "CHUNK_ID.h"
 #include "shared/TESCondition.h"
 #include "fields/TESTopic.h"
+#include "types/TESFullName.h"
+#include "types/BGSKeyword.h"
+#include "types/TESTopicInfo.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/TBO_InstanceData.h"
+#include "types/FORM.h"
+#include "types/FORM_GROUP.h"
+#include "types/DIALOGUE_DATA.h"
+#include "types/TESTopic.h"
+#include "types/QueuedPromoteQuestTask.h"
+#include "types/DialogueItem.h"
+#include "types/BGSDialogueBranch.h"
 
 // @f4 0x140618860
 namespace ns_TESTopic_lambda_3917b636_operator_call {
@@ -181,13 +194,6 @@ public:
     uint8_t pad1b[0x20 - 0x1b];
 };
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-
-    uint8_t pad08[0x10 - 0x08];
-};
 
 class TESTopic;
 
@@ -202,9 +208,6 @@ class BGSDialogueBranch : public TESForm
 {
 };
 
-class BGSKeyword : public TESForm
-{
-};
 
 class TESTopicInfo : public TESForm
 {
@@ -630,11 +633,6 @@ bool TESTopic_IsNonMenuTopic_Object::TESTopic_IsNonMenuTopic() const
 
 // @f4 0x140619640
 namespace ns_TESTopic_GetInfoByID {
-class TESTopicInfo
-{
-public:
-    unsigned int GetFormID() const { return *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 20); }
-};
 class TESTopic
 {
 public:
@@ -1118,27 +1116,10 @@ namespace ns_TESTopic_CompareTopics {
 // src: PC_PDB_2019 0x140619db0
 // TESTopic layout and virtual slots (0-58) from PC_PDB_2019 (BaseFormComponent 0-6, TESForm 7-58).
 
-struct TESFile; struct BGSSaveFormBuffer; struct BGSLoadFormBuffer; struct TBO_InstanceData;
-struct FORM; struct FORM_GROUP; 
+struct TESFile; 
 
 
-struct TESFullName : BaseFormComponent
-{
-    void* strFullName;
-};
 
-struct DIALOGUE_DATA
-{
-    char cFlags;
-    char type;
-    unsigned short iSubtype;
-};
-
-struct TESTopic : TESForm, TESFullName
-{
-    DIALOGUE_DATA m_Data;
-    unsigned int m_uiPriorityAndJournalIndex;
-};
 
 bool TESTopic_CompareTopics(TESTopic* apTopic1, TESTopic* apTopic2, bool abUsePriority)
 {
@@ -1222,7 +1203,6 @@ void TESTopic_GetMatchingInfo_bool(unsigned __int64 auiArg0, unsigned __int64 au
 namespace ns_TESTopic_GetMatchingInfo_TESTopicInfo {
 class TESQuest;
 class TESTopic;
-class TESTopicInfo;
 struct ConditionCheckParams;
 extern bool TESCondition_IsTrue_ConditionCheckParams(TESCondition const *self, struct ConditionCheckParams & aParamData);
 extern class TESTopicInfo * TESTopic_GetMatchingInfoHelper(TESTopic const *self, class TESQuest * apQuest, bool & abDispositionFailure, class TESObjectREFR * apSpeaker, class TESObjectREFR * apTarget, bool abIsConversation, class TESTopic * apPreviousTopic, void * apConversationList, class TESTopicInfo * apAllowedInfoGroup);
@@ -1238,7 +1218,6 @@ public:
     unsigned iFormFlags;
     bool IsDeleted() const { return (iFormFlags & 0x20) != 0; }
 };
-class QueuedPromoteQuestTask;
 class TESQuest : public TESForm {
     char questState[0xdc];
 public:
@@ -1255,10 +1234,7 @@ struct ConditionCheckParams {
     unsigned uiExtraFormCount;
     bool bOutDispFailure;
 };
-class DialogueItem;
 struct DIALOGUE_DATA { unsigned char flags, category; unsigned short subtype; };
-class BGSDialogueBranch;
-class BGSKeyword;
 class TESTopic : public TESForm {
     char topicState[0x18];
     DIALOGUE_DATA m_Data;

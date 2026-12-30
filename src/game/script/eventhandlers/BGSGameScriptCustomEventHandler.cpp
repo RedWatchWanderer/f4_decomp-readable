@@ -1956,17 +1956,6 @@ int BGSGameScriptCustomEventHandler_lambda_6a5e608e_operator_call(const void* sr
 
 // @f4 0x1413156a0
 namespace ns_BGSGameScriptCustomEventHandler_lambda_d238acb2_operator_call {
-template <typename T, int N, typename P>
-class BSStringT {
-public:
-    BSStringT() : pBuffer(nullptr), uiLength(0) {}
-    int SPrintF(const char* fmt, ...);
-    const char* c_str() const { return pBuffer ? pBuffer : ""; }
-
-    T data[N];
-    T* pBuffer;
-    uint32_t uiLength;
-};
 
 class BSFixedString {
 public:

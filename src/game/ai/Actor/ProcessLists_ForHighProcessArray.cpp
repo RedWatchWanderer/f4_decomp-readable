@@ -8,6 +8,9 @@
 #include "shared/HandleManager.h"
 #include "BSTSingletonSDM.h"
 #include "shared/BSSemaphore.h"
+#include "BSExtraData.h"
+#include "types/BaseExtraList.h"
+#include "types/PositionPlayerEvent.h"
 
 // src: PC_PDB_2019 (NiPointer<Actor>, the one member); the special members are the engine's usual intrusive
 // reference counting, written out here.
@@ -119,14 +122,6 @@ public:
 };
 
 // src: PC_PDB_2019 (name); three pointers wide, members unresolved.
-class BSExtraData;
-class BaseExtraList
-{
-public:
-    BSExtraData* pHead;
-    void* pTail;
-    void* pFlags;
-};
 
 // src: PC_PDB_2019 0x140080710
 bool BaseExtraList_HasExtra(const BaseExtraList* apList, unsigned char aucType);   // BaseExtraList::HasExtra
@@ -223,7 +218,6 @@ namespace
     };
 }
 
-struct PositionPlayerEvent;
 
 // src: PC_PDB_2019 (bases and members up to the high-process array, at their offsets)
 class ProcessLists : public BSTEventSink<PositionPlayerEvent>, public BSTSingletonSDM<ProcessLists, BSTSingletonSDMOpStaticBuffer>

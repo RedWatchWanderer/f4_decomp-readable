@@ -213,7 +213,6 @@ AutoRegisterCreator<MovementHandlerAgentAnglePassThrough, BSTCreateFactoryManage
 
 // @f4 0x142548130
 namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentAnglePassThrough {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class MovementAgent;
@@ -409,7 +408,6 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 }   // namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentAnglePassThrough
 
 // @f4 0x142548350
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentAnglePassThrough {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -439,7 +437,6 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementHandlerAgentAnglePassThrou
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentAnglePassThrough
 
 // @f4 0x1425483a0
 namespace ns_MovementHandlerAgentAnglePassThrough_scalar_deleting_dtor {

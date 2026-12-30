@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <intrin.h>
 #include "havok_base.h"
+#include "types/hkClass.h"
 
 // @f4 0x1418e1ea0
 namespace ns_hkRefVariant_ctor_hkVariant {
@@ -42,7 +43,6 @@ RefPtr* hkRefVariant_ctor(RefPtr* self, Object** source)
 
 // @f4 0x1418e1ef0
 namespace ns_hkRefVariant_ctor_hkClass {
-class hkClass;
 
 
 // A variant holding a reference to a Havok object.
@@ -108,7 +108,6 @@ public:
 
 extern hkClassTypeRegistry* hkSingleton_hkVtableClassRegistry_s_instance;
 
-class hkReferencedObject;
 class hkRefVariant
 {
 public:

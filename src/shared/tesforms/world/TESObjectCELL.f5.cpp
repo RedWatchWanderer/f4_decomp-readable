@@ -27,6 +27,29 @@
 #include "shared/NiTArray.h"
 #include "shared/NiTNewInterface.h"
 #include "shared/NiTObjectArray.h"
+#include "types/NiCamera.h"
+#include "types/bhkNPCollisionObjectBase.h"
+#include "types/TESObjectLAND.h"
+#include "types/NiSwitchNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/NiGeometry.h"
+#include "types/NiParticles.h"
+#include "types/NiParticleSystem.h"
+#include "types/BSLines.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiStream.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiControllerManager.h"
+#include "types/NiAlphaProperty.h"
+#include "types/NiCullingProcess.h"
+#include "types/NiRTTI.h"
+#include "types/NiProperty.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
 
 // @f4 0x1403ac5d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -105,9 +128,6 @@ public:
     }
 };
 
-class NiCamera;
-class bhkNPCollisionObjectBase : public NiRefObject {
-};
 
 class NiUpdateData {
 public:
@@ -548,7 +568,6 @@ bool TESObjectCELL::EnumReferencesCloseToPointFromInterior(
 // @f4 0x1403c8e70
 namespace ns_TESObjectCELL_lambda_0bbbdb01_operator_call {
 class BaseExtraList;
-class TESObjectLAND;
 class TESObjectREFR;
 
 struct NiPoint3 {
@@ -845,41 +864,20 @@ namespace ns_TESObjectCELL_lambda_0693e0c7_operator_call {
 
 class NiAVObject;
 class NiNode;
-class NiSwitchNode;
 class BSFadeNode;
-class BSMultiBoundNode;
 class BSGeometry;
 class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
 class NiTriBasedGeom;
 class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
-class NiCloningProcess;
-class NiStream;
-class NiObjectGroup;
-class NiControllerManager;
 class PerformOpFunc;
-class NiAlphaProperty;
-class NiCullingProcess;
-class NiRTTI;
-class NiProperty;
 class NiShadeProperty;
 class BSShaderProperty;
-class NiTimeController;
-class NiExtraDataContainer;
-class NiCamera;
 class TESObjectCELL;
 class TESWorldSpace;
 struct LOADED_CELL_DATA;
@@ -1188,14 +1186,6 @@ public:
     unsigned char unknown1d4[0xc];
 };
 
-// src: PDB 1.10.155 (base, virtual slots 40 and 41)
-class NiProperty : public NiObjectNET
-{
-public:
-    virtual ~NiProperty();
-    virtual int Type() const;
-    virtual void Update(NiUpdateData&);
-};
 
 // src: PDB 1.10.155 (base)
 class NiShadeProperty : public NiProperty

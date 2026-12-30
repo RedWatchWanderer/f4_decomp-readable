@@ -16,6 +16,8 @@
 #include "shared/BSTScatterTableScrapAllocator.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSStorage.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x14270e450
 namespace ns_BSScript_Internal_ReadableStringTable_StringTableScrapPage_ReadStringIntoBuffer {
@@ -113,11 +115,6 @@ namespace ns_BSScript_Internal_ReadableTypeTable_GetTypeIndexArray {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class ScrapHeap
-{
-public:
-    void Deallocate(void* apMem);
-};
 
 namespace BSCRC32
 {
@@ -199,11 +196,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 };
 
-struct BSTObjectArenaScrapAlloc
-{
-    void Deallocate(void* apMem) const;
-    ScrapHeap* pScrapHeap;
-};
 
 template <class T, class TAllocator, unsigned int uiPageSize>
 class BSTObjectArena : public TAllocator
@@ -425,11 +417,6 @@ public:
     void* pData;
 };
 
-// src: PC_PDB_2019 (class name)
-class ScrapHeap {
-public:
-    void Deallocate(void* apMemory);
-};
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiData, unsigned int auiSeed);
@@ -440,7 +427,6 @@ extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern const char str_empty[];
 void atexit_BSFixedString_QEmptyString_empty();
 
-struct BSTObjectArenaScrapAlloc {};
 
 template <class T, class Alloc, unsigned int N>
 class BSTObjectArena {
@@ -581,11 +567,6 @@ class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the MemoryManager singleton
 extern unsigned int MemoryManager_Instance_uiinitFence;   // its initialisation state (2 = ready)
 
-class ScrapHeap
-{
-public:
-	void* Allocate(size_t auiSize, size_t auiAlignment);
-};
 
 class MemoryManager
 {
@@ -1429,12 +1410,6 @@ namespace ns_BSScript_Internal_ReadAndParseVars_lambda_32c3ff86_lambda_c8deec35 
 #define BSTARRAY_SPECIAL_MEMBERS
 
 
-class BSFixedString {
-public:
-  BSFixedString();
-  ~BSFixedString();
-  const char *pData;
-};
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int &aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);

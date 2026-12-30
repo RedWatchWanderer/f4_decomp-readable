@@ -119,7 +119,6 @@ public:
 // instance of a class-template static the shared map does not name, read through its placeholder
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 
 // src: PDB 1.10.155 (GetSmartPointer and its parameters)
 template <class T, class Manager>
@@ -1363,7 +1362,6 @@ public:
 
 extern const NiPoint3 NiPoint3_ZERO;
 
-class TESForm;
 class BGSWorldLocation
 {
 public:
@@ -1545,7 +1543,6 @@ public:
 
 extern const NiPoint3 NiPoint3_ZERO;
 
-class TESForm;
 class BGSWorldLocation
 {
 public:

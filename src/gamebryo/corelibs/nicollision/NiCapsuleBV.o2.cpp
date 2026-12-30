@@ -2,20 +2,10 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "shared/NiBoundingVolume.h"
+#include "types/NiCapsuleBV.h"
 
 // @f4 0x141bed720
-namespace ns_NiCapsuleBV_CapsuleCapsuleFindIntersect {
 
-class NiCapsuleBV
-{
-public:
-    // src: PC_PDB_2019 0x141bed720
-    static bool CapsuleCapsuleFindIntersect(float fTime,
-                                           const NiBoundingVolume& kABV0, const NiPoint3& kV0,
-                                           const NiBoundingVolume& kABV1, const NiPoint3& kV1,
-                                           float& fIntrTime, NiPoint3& kIntrPt, bool bCalcNormals,
-                                           NiPoint3& kNormal0, NiPoint3& kNormal1);
-};
 
 class NiIntersectorStorage
 {
@@ -69,4 +59,3 @@ bool NiCapsuleBV::CapsuleCapsuleFindIntersect(float fTime,
     NiIntersector_dtor(&intersector);
     return found;
 }
-}   // namespace ns_NiCapsuleBV_CapsuleCapsuleFindIntersect

@@ -10,6 +10,7 @@
 #include "f4_common.h"
 #include <float.h>
 #include <intrin.h>
+#include "types/BGSDeferredPathHelper.h"
 
 template <class T> class NiPointer {
 public:
@@ -30,7 +31,6 @@ public:
   // destructor.
   PathingLocation MakePathingLocation(const NiPoint3 &, TESObjectREFR *);
 };
-class BGSDeferredPathHelper;
 class BSNavmesh;
 struct FindTriangleForLocationFilter {
   virtual bool IsValidTri(const NiPoint3 &, const BSNavmesh &, unsigned short,

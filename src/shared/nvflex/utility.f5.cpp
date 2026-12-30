@@ -19,6 +19,14 @@
 #include <intrin.h>
 #include <string.h>
 #include "hknpCollisionTypes.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/FlexCollisionPlane.h"
+#include "types/FlexCollisionCapsule.h"
+#include "types/FlexCollisionSphere.h"
+#include "types/FlexCollisionTriangleMesh.h"
+#include "types/FlexCollisionSDF.h"
+#include "types/FlexCollisionGeometry.h"
 
 // @f4 0x1402751e0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -37,7 +45,6 @@ struct FlexTriangleMesh;
 // src: Havok 2014.1.0 SDK, hknpShape (layout and virtual slots from the PDB
 // record for this row); a private stand-in until include/ has the type.
 // Unnamed slots are named by byte offset.
-class hkRefCountedProperties;
 class hknpShape
 {
   public:
@@ -250,36 +257,6 @@ template <typename TMapKey, typename TMapValue, typename TMapTable> class BSTHas
 };
 
 // src: PC_PDB_2019 0x141736ea0
-struct hknpBodyIdBaseDiscriminant;
-struct FlexCollisionPlane
-{
-    float mPlane[4];
-};
-struct FlexCollisionCapsule
-{
-    float mRadius, mHalfHeight;
-};
-struct FlexCollisionSphere
-{
-    float mRadius;
-};
-struct FlexCollisionTriangleMesh
-{
-    struct FlexTriangleMesh *mMesh;
-    float mScale;
-};
-struct FlexCollisionSDF
-{
-    struct FlexSDF *mField;
-    float mScale;
-};
-union FlexCollisionGeometry {
-    FlexCollisionSphere mSphere;
-    FlexCollisionCapsule mCapsule;
-    FlexCollisionPlane mPlane;
-    FlexCollisionTriangleMesh mTriMesh;
-    FlexCollisionSDF mSDF;
-};
 static_assert(sizeof(FlexCollisionGeometry) == 16 && __alignof(FlexCollisionGeometry) == 8, "collision geometry");
 namespace NVFlex
 {
@@ -726,7 +703,6 @@ namespace ns_NVFlex_getConvexShape {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 // src: PC_PDB_2019 0x141736ea0
-struct hknpBodyIdBaseDiscriminant;
 
 namespace NVFlex
 {
@@ -933,7 +909,6 @@ struct RelativeVertices
         return reinterpret_cast<const __m128 *>(reinterpret_cast<const char *>(this) + offset);
     }
 };
-class hkRefCountedProperties;
 class hknpShape
 {
   public:

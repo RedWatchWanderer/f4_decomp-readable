@@ -28,6 +28,12 @@
 #include "shared/IProcedureTreeExecState.h"
 #include "Actor.h"
 #include "shared/IBSTCreator.h"
+#include "types/CustomActorPackageData.h"
+#include "types/IPackageDataAIWorldLocationHandle.h"
+#include "types/BGSDeferredPathHelper.h"
+#include "types/BSActorPathingMessageQueue.h"
+#include "AIProcess.h"
+#include "shared/IAIWorldLocation.h"
 
 // @f4 0x1406cd2f0
 namespace ns_BGSProcedureEscort_lambda_3763db3e_ctor {
@@ -1145,7 +1151,6 @@ public:
     uint8_t pad18[0x30 - 0x18];
 };
 
-class CustomActorPackageData;
 
 
 // src: RTTI (PathingRequest)
@@ -1388,20 +1393,8 @@ public:
     virtual ~IPackageDataAIWorldLocationHandleBase();
 };
 
-// src: RTTI (IPackageDataAIWorldLocationHandle)
-class IPackageDataAIWorldLocationHandle : public IPackageDataAIWorldLocationHandleBase, public IPackageData
-{
-};
 
 
-// src: PC_PDB_2019 (CustomActorPackageData)
-class CustomActorPackageData
-{
-public:
-    void* m_vtable;                     // 00 (ActorPackageData)
-    BGSPackageDataList PackageData;     // 08
-    void* pProcedureExecState;          // 20
-};
 
 // src: RTTI (IAIWorldLocation)
 class IAIWorldLocation
@@ -1562,13 +1555,7 @@ struct AITimeStamp
 };
 
 
-// src: PC_PDB_2019 (BGSDeferredPathHelper)
-struct BGSDeferredPathHelper
-{
-    uint8_t pad00[0x18];
-};
 
-class BSActorPathingMessageQueue;
 
 // src: PC_PDB_2019 (BGSProcedureEscortExecState)
 class BGSProcedureEscortExecState : public IProcedureTreeExecState
@@ -1646,10 +1633,6 @@ void BGSProcedureEscortExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, 
 namespace ns_BGSProcedureEscortExecState_InitLoadGame {
 class Actor;
 
-class AIProcess {
-public:
-    void SetUpdateEditorDeadActorModel(bool abUpdate);
-};
 
 struct BGSLoadFormData {
     Actor* GetActor();
@@ -1694,7 +1677,6 @@ public:
     }
 };
 
-class IAIWorldLocation;
 class BGSProcedureEscortExecState {
 public:
     IAIWorldLocation* parentExecState;

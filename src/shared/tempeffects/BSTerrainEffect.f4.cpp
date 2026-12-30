@@ -23,14 +23,20 @@
 #include "TESObjectREFR.h"
 #include "shared/NiQuaternion.h"
 #include "shared/BSEventFlag.h"
+#include "types/TESObjectCELL.h"
+#include "types/PositionPlayerEvent.h"
+#include "types/NiNode.h"
+#include "types/bhkWorld.h"
+#include "types/NiRTTI.h"
+#include "types/TaskQueueInterface.h"
+#include "types/BSTempEffect.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x14073acb0
 namespace ns_BSTerrainEffect_ctor {
 void BSTArrayHeapAllocator_ctor(void* apAllocator);   // BSTArrayHeapAllocator::BSTArrayHeapAllocator
 void BSTArrayBase_ctor(void* apBase);        // BSTArrayBase::BSTArrayBase
 
-class TESObjectCELL;
-struct PositionPlayerEvent;
 
 
 template <class Event>
@@ -248,9 +254,6 @@ struct TerrainArray {
     uint32_t pad14;
 };
 
-class NiNode;
-class bhkWorld;
-class NiAVObject;
 class BSTerrainEffect : public BSTempEffect, public BSTEventSink<PositionPlayerEvent> {
 public:
     BSTerrainEffect();
@@ -285,7 +288,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // src: RTTI
-class NiRTTI;
 
 
 
@@ -317,7 +319,6 @@ private:
 };
 
 // src: PC_PDB_2019 (class name)
-struct PositionPlayerEvent;
 
 // src: PC_PDB_2019 (class name)
 enum BSEventNotifyControl {
@@ -526,29 +527,9 @@ struct UnkPlayerCharacter {
 
 extern UnkPlayerCharacter* pPlayer_2;
 
-// src: PC_PDB_2019 (class name)
-class TaskQueueInterface {
-public:
-    // src: PC_PDB_2019 0x140d5a190
-    void QueueHavokRemove(NiAVObject* __restrict object);
-    // src: PC_PDB_2019 0x140d58ae0
-    void QueueNodeDetach(NiAVObject* __restrict object);
-};
 
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
-// src: RTTI
-class BSTempEffect : public NiObject
-{
-public:
-    // src: PC_PDB_2019 0x14072e5f0
-    virtual ~BSTempEffect();
-
-    uint64_t unk10;
-    uint64_t pCell;
-    uint64_t unk20;
-    uint64_t unk28;
-};
 
 // src: RTTI
 class BSTerrainEffect : public BSTempEffect, public BSTEventSink<PositionPlayerEvent>
@@ -770,7 +751,6 @@ namespace ns_BSTerrainEffect_SaveGame {
 // are ours; untouched ranges are gaps named by their offset)
 
 class BGSSaveGameBuffer;
-class BGSLoadGameBuffer;
 class NiAVObject;
 class NiNode;
 class NiRTTI;
@@ -1079,9 +1059,8 @@ void BSTerrainEffect::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 namespace ns_BSTerrainEffect_LoadGame {
 // src: PC_PDB_2019 0x14073b670
 class BGSLoadGameBuffer{public:void LoadDataEndian(void*,unsigned,unsigned);void LoadFormID(unsigned*);void LoadStringA(char*);};void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(BGSLoadGameBuffer*,unsigned*);
-class TESObjectCELL:public TESForm{};TESForm*TESForm_GetFormByNumericID(unsigned);
-class NiAVObject{public:virtual void slot0();virtual void DeleteThis();long refs;};class NiNode:public NiAVObject{};
-template<class T>class NiPointer{public:T*p;void Assign(T*value){T*old=p;if(old!=value){if(value)_InterlockedIncrement(&value->refs);p=value;if(old&&_InterlockedDecrement(&old->refs)==0)old->DeleteThis();}}};
+TESForm*TESForm_GetFormByNumericID(unsigned);
+class NiAVObject{public:virtual void slot0();virtual void DeleteThis();long refs;};template<class T>class NiPointer{public:T*p;void Assign(T*value){T*old=p;if(old!=value){if(value)_InterlockedIncrement(&value->refs);p=value;if(old&&_InterlockedDecrement(&old->refs)==0)old->DeleteThis();}}};
 class BSFixedString{public:const char*data;BSFixedString(const char*);~BSFixedString();};NiAVObject*BSUtilities_GetObjectByName(NiNode*,const BSFixedString&,bool,bool);
 struct ArrayStorage:BSTArrayHeapAllocator,BSTArrayBase{};
 class BSTempEffect{public:virtual void LoadGame(BGSLoadGameBuffer*);void*f8;void*f10;TESObjectCELL*pCell;void*f20;void*f28;};

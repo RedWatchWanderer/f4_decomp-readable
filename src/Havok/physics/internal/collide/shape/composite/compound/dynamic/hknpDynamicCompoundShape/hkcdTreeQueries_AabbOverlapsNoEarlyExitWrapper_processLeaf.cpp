@@ -4,6 +4,7 @@
 #include "shared/hknpMaterialIdDiscriminant.h"
 #include "shared/hknpCollisionQueryContext.h"
 #include "shared/hknpDynamicCompoundShapeInternals.h"
+#include "types/hkRefCountedProperties.h"
 
 class hknpBody;
 class hknpShapeKeyMask;
@@ -132,7 +133,6 @@ struct hknpAabbQuery : public hknpCollisionQuery
     hkAabb m_aabb;
 };
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:

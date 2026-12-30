@@ -5,6 +5,10 @@
 #include <string.h>
 #include "NiPoint3.h"
 #include "BSFixedString.h"
+#include "types/BSTriShape.h"
+#include "types/FffTriMorphS.h"
+#include "types/FffTriDiffMorphS.h"
+#include "types/FffTriStatMorphS.h"
 
 // @f4 0x1406833e0
 namespace ns_BSFaceGenMorphDataHead_ctor {
@@ -192,16 +196,8 @@ BSFaceGenMorphDataHead::BSFaceGenMorphDataHead(const FffTriFileDataS& arFaceGenT
 
 // @f4 0x140684130
 namespace ns_BSFaceGenMorphDataHair_ApplyMorph {
-class BSTriShape;
 struct WrinkleWeightData;
 
-struct FffTriMorphS {
-    int iUnused;
-};
-struct FffTriDiffMorphS : FffTriMorphS {
-};
-struct FffTriStatMorphS : FffTriMorphS {
-};
 
 class CompactingStore {
 public:

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "types/hkLocalFrame.h"
 
 // @f4 0x141872920
 namespace ns_hkbGeneratorPartitionInfo_mergePartitionInfos {
@@ -265,7 +266,6 @@ void hkbGeneratorPartitionInfo::truncateBoneMaskToNumBones(int numBones)
 
 // @f4 0x141872c90
 namespace ns_hkbGeneratorPartitionInfo_truncatePartitionMaskToNumBones {
-class hkLocalFrame;
 class hkaSkeleton;
 
 class hkbGeneratorPartitionInfo

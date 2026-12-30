@@ -2,6 +2,8 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdVertexGeometry
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkcdPlanarEntityDebugger.h"
+#include "types/hkcdPlanarEntity.h"
 extern "C" __declspec(align(16)) const int32_t hkVector4fComparison_maskToComparison_hkcdVertexGeometry[16 * 4];
 
 // @f4 0x141fdfca0
@@ -23,12 +25,6 @@ namespace hkAlgorithm
     }
 }
 
-class hkcdPlanarEntityDebugger;
-class hkcdPlanarEntity : public hkReferencedObject
-{
-public:
-    hkcdPlanarEntityDebugger* m_debugger;   // 10
-};
 
 class hkcdPlanarGeometryPlanesCollection;
 class hkcdVertexGeometry : public hkcdPlanarEntity

@@ -22,6 +22,8 @@
 #include "BSTEventSource.h"
 #include "shared/TESModel.h"
 #include "BSFixedString.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x1405597f0
 namespace ns_TESSound_lambda_3763db3e_ctor {
@@ -235,7 +237,6 @@ class TESBoundObject : public TESForm {};
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 struct Event;
 }
@@ -930,7 +931,6 @@ struct StructStreamBuffer : BSStreamer::ScrapAllocator {
 };
 
 class BSFile;
-class TESObjectCELL;
 class TESFile {
 public:
     template <typename T> bool GetChunkDataStructStream(T& aStruct);

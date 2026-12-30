@@ -19,6 +19,9 @@
 #include "NiExtraData.h"
 #include "NiPointer.h"
 #include "IAnimationGraphManagerHolder.h"
+#include "types/NiTimeController.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x1412565e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -229,7 +232,6 @@ struct NiTransform {
     float m_fScale;          // 0x3c
 };
 
-class NiTimeController;
 class NiNode;
 
 class NiUpdateData {
@@ -288,11 +290,9 @@ namespace ActorValueEvents {
     struct ActorValueChangedEvent;
 }
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
     struct Event;
 }
-class TESObjectCELL;
 class TESBoundObject;
 
 

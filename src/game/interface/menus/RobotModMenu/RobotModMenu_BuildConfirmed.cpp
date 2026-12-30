@@ -4,6 +4,10 @@
 #include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "Scaleform_GFx_Value.h"
+#include "types/TESContainer.h"
+#include "types/BGSConstructibleObject.h"
+#include "types/BGSMessage.h"
+#include "types/BGSSoundDescriptorForm.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 template <class T> class NiPointer {
@@ -97,14 +101,12 @@ struct ReadGuard {
       lock->UnlockRead();
   }
 };
-class TESContainer;
 class TESBoundObject : public TESForm {
 public:
   bool isLooseMod() const { return (iFormFlags >> 7) & 1; }
 };
 class TESObjectMISC : public TESBoundObject {};
 class TESFurniture : public TESBoundObject {};
-class BGSConstructibleObject;
 class Stack {
 public:
   char header[16];
@@ -135,7 +137,6 @@ Handle QBuildRobot();
 struct RobotSelection : RefPointer {
   RobotSelection(const Handle &handle) { BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, *this); }
 };
-class BGSMessage;
 class TutorialEvent {
 public:
   BSFixedString id;
@@ -153,7 +154,6 @@ namespace Attachment {
 class Mod;
 }
 } // namespace BGSMod
-class BGSSoundDescriptorForm;
 class WorkbenchMenuBase {
 public:
   struct ModChoiceData {

@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/NiBinaryStream.h"
+#include "types/BSFixedStringCS.h"
 template<class K,class V>struct BSTScatterTableDefaultKVStorage;
 template<class K>struct BSTScatterTableDefaultHashPolicy {};
 template<class K,class V,template<class,class>class Storage>struct BSTScatterTableEntry;
@@ -36,7 +37,6 @@ public:BSTHashMap(void* sentinel):Base(sentinel){}
 };
 extern unsigned int BSTScatterTableKernel_deadbeef_BSInputDevice,BSTScatterTableKernel_deadbeef_BSFixedStringCS_uint;
 extern float fThumbstickRepeatLong_uValue_str,fThumbstickRepeatShort_uValue_str;
-class BSFixedStringCS;
 enum INPUT_DEVICE {UnknownDevice=-1,GamepadDevice=2};
 class BSInputDevice {
 public:

@@ -9,6 +9,8 @@
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "types/MovementHandlerUpdateDataSmallDelta.h"
+#include "types/MovementAgent.h"
 
 // @f4 0x140282d90
 namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_UpdateSmallDelta {
@@ -49,7 +51,6 @@ namespace AnimationSystemUtils {
 struct MovementInterfaceId;
 extern MovementInterfaceId IMovementMotionDrivenControl_TypeString;
 
-struct MovementHandlerUpdateDataSmallDelta;
 struct MovementHandlerOutputDataSmallDelta {
 	float angles[4];
 	float translation[4];
@@ -156,7 +157,6 @@ void MovementHandlerAgentGraphDrivenAnimationDriven::UpdateSmallDelta(MovementHa
 }   // namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_UpdateSmallDelta
 
 // @f4 0x1429bea20
-namespace ns_init_autoRegisterMovementHandlerAgentGraphDrivenAnimationDriven {
 class BSFixedString {
 public:
     const char* data;
@@ -167,10 +167,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
 }
 
-class MovementAgent {
-public:
-    static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
-};
 
 
 extern "C" {
@@ -219,4 +215,3 @@ int InitMovementHandlerAgentGraphDrivenAnimationDrivenCreator() {
     }
     return atexit(atexit_autoRegisterMovementHandlerAgentGraphDrivenAnimationDriven);
 }
-}   // namespace ns_init_autoRegisterMovementHandlerAgentGraphDrivenAnimationDriven

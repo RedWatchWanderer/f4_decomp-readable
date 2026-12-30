@@ -10,6 +10,7 @@
 #include "shared/hkObj.h"
 #include "havok_base.h"
 #include "fields/hkParserBuffer.h"
+#include "types/hkStreamReader.h"
 
 // @f4 0x1419419e0
 namespace ns_hkParserBuffer_dtor {
@@ -197,15 +198,6 @@ struct hkArrayUtil
     static hkResult _reserve(hkMemoryAllocator& alloc, void* arr, int numElem, int elemSize);
 };
 
-class hkStreamReader {
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject();
-    virtual void isOk();
-    virtual int read(void* buf, int nbytes);
-};
 
 template <class T>
 struct hkArray

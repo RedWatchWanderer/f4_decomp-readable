@@ -7,6 +7,8 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "BSExtraData.h"
+#include "types/bhkWorld.h"
+#include "types/BGSGodRays.h"
 
 // @f4 0x14007f070
 namespace ns_ExtraCell3D_ctor {
@@ -103,7 +105,6 @@ public:
     uint8_t type;
 };
 
-class bhkWorld;
 class ExtraHavok : public BSExtraData {
 public:
     ExtraHavok(NiRefObject* world);
@@ -490,9 +491,7 @@ ExtraCellGodRays* ExtraCellGodRays_ctor(ExtraCellGodRays* self, uint64_t p)
 }   // namespace ns_ExtraCellGodRays_ctor
 
 // @f4 0x14007f4f0
-namespace ns_ExtraCellGodRays_CompareImpl {
 
-class BGSGodRays;
 
 class ExtraCellGodRays : public BSExtraData
 {
@@ -506,7 +505,6 @@ bool ExtraCellGodRays::CompareImpl(const BSExtraData& other) const
 {
     return static_cast<const ExtraCellGodRays&>(other).godRays != godRays;
 }
-}   // namespace ns_ExtraCellGodRays_CompareImpl
 
 // @f4 0x14007f500
 namespace ns_NiPointer_CellHfCollision_ctor_ExtraDataCell {

@@ -6,6 +6,7 @@
 #include "shared/ValueBuffer.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkTrackerLayoutBlock.h"
 
 // @f4 0x141ac0e80
 namespace ns_hkTrackerScanCalculator_createSnapshot {
@@ -88,10 +89,6 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;  // container heap allocator
 
-struct hkContainerHeapAllocator
-{
-	static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
 
 class hkTrackerLayoutBlock
@@ -327,7 +324,6 @@ public:
     int m_size;
     int m_capacityAndFlags;
 };
-struct hkTrackerLayoutBlock;
 
 // src: PC_PDB_2019 0x141ac1720
 template <>

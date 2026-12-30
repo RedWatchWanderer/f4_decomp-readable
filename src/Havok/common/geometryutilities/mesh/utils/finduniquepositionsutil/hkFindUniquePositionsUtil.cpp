@@ -10,12 +10,6 @@ namespace ns_hkFindUniquePositionsUtil_reset {
 // src: PC_PDB_2019 0x141ffc450
 // Empties the position, hash-map and entry stores and reserves room for sizeEstimate of each.
 
-// src: Havok (hkResult)
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
 struct hkResult
 {
@@ -76,10 +70,6 @@ public:
     int m_capacityAndFlags;    // 0c
 };
 
-template <class T>
-struct hkMapOperations
-{
-};
 
 
 

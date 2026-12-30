@@ -32,6 +32,13 @@
 #include "shared/hkSignal.h"
 #include "fields/hknpDeactivatedIsland.h"
 #include "fields/hknpCollisionCache.h"
+#include "types/hknpIslandIdDiscriminant.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpBodyIdPair.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hknpSolverIdDiscriminant.h"
+#include "types/hknpIdxRange.h"
 
 // @f4 0x141754e40
 namespace ns_hknpDeactivatedIsland_ctor {
@@ -404,8 +411,6 @@ hknpDeactivationManager::hknpDeactivationManager(int largeIslandSize)
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x141755340
-namespace ns_hknpDeactivationManager_addBodyLink {
-struct hknpBodyIdBaseDiscriminant;
 
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 
@@ -434,7 +439,6 @@ void hknpDeactivationManager::addBodyLink(hknpBodyId bodyA, hknpBodyId bodyB)
     const int count = static_cast<int>(m_bodyLinks.getWithDefault(key, 0));
     m_bodyLinks.insert(hkContainerHeapAllocator_s_alloc, key, count + 1);
 }
-}   // namespace ns_hknpDeactivationManager_addBodyLink
 
 // @f4 0x1417553a0
 namespace ns_hknpDeactivationManager_removeBodyLink {
@@ -489,7 +493,6 @@ void hknpDeactivationManager::removeBodyLink(hknpBodyId i, hknpBodyId d)
 
 // @f4 0x141755730
 namespace ns_hknpDeactivationManager_clearAndTrackIslandForDeactivatingCaches {
-struct hknpIslandIdDiscriminant {};
 typedef hkHandle<hkUint16, 65535, hknpIslandIdDiscriminant> hknpIslandId;
 
 struct hknpDeactivatedIsland  // src: PDB 1.10.155
@@ -5589,10 +5592,6 @@ namespace ns_hknpDeactivationManager_moveActivatedCaches {
 struct hknpBodyId {
   int m_value;
 };
-struct hknpBodyIdPair {
-  hknpBodyId m_bodyA, m_bodyB;
-};
-class hkThreadLocalBlockStreamAllocator;
 class hkBlockStreamBase {
 public:
   class Stream {
@@ -5745,8 +5744,6 @@ namespace ns_hknpDeactivationManager_garbageCollectInactiveCaches {
 // src: PC_PDB_2019 0x141756870 (function name, parameter and local names)
 // src: PDB 1.10.155 (hknp class, member and method names, layouts)
 
-class hkThreadLocalBlockStreamAllocator;
-class hkBlockStreamAllocator;
 
 // src: Havok 2014.1.0 SDK, Common/Base/Container/BlockStream/hkBlockStreamBaseBlock.h, hkBlockStreamBaseStream.h,
 // hkBlockStreamBaseIterators.h, hkBlockStreamBaseRange.h and their .inl files
@@ -6104,9 +6101,6 @@ inline void hknpCollisionCache::moveChildCachesWithoutConsuming(const hknpSimula
     }
 }
 
-// src: PDB 1.10.155 (the discriminant); the handle's own name is the one the Havok 2014.1.0 SDK's HK_DECLARE_HANDLE
-// (Common/Base/Types/hkHandle.h) gives a handle with that discriminant, written as the macro expands
-struct hknpIslandIdDiscriminant {};
 typedef hkHandle<hkUint16, 0xFFFF, hknpIslandIdDiscriminant> hknpIslandId;
 
 // src: PDB 1.10.155 (members)
@@ -6274,7 +6268,6 @@ void hknpDeactivationManager::garbageCollectInactiveCaches(const hknpSimulationT
 // @f4 0x141756d60
 namespace ns_hknpDeactivationManager_garbageCollectAllInactiveCaches {
 class hknpCollisionCacheStream;
-class hknpSimulationThreadContext;
 
 struct hknpDeactivationManager;
 
@@ -6782,7 +6775,6 @@ void hknpDeactivationManager::connectDeactivatedIslands(hknpIslandId islandA, hk
 
 // @f4 0x141757690
 namespace ns_hknpDeactivationManager_sortIslandsMarkedForActivation {
-struct hknpIslandIdDiscriminant;
 typedef hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant> hknpIslandId;
 namespace hkAlgorithm {
 template <class T> class less { public: bool operator()(const T& a, const T& b) const { return a.m_value < b.m_value; } };
@@ -6848,9 +6840,7 @@ hknpDeactivationThreadData& hknpDeactivationStepInfo_getThreadData(hknpDeactivat
 
 // @f4 0x1417578e0
 namespace ns_hknpDeactivationStepInfo_addBodyPair {
-struct hknpBodyIdBaseDiscriminant;
 struct hknpMotionIdDiscriminant;
-struct hknpSolverIdDiscriminant;
 
 
 
@@ -6906,10 +6896,6 @@ private:
     mutable hknpThreadSafetyCheck m_threadSafetyCheck;
 };
 
-struct hknpIdxRange {
-    int m_start;
-    int m_size;
-};
 
 template <class T>
 class hknpGrid {
@@ -6964,13 +6950,6 @@ namespace ns_hknpDeactivationStepInfo_addBodyPairSt {
 
 
 
-class hknpBody
-{
-public:
-    hkUint8 m_pad0[0x68];
-    hknpMotionId m_motionId;
-    hkUint8 m_pad6c[0x90 - 0x6c];
-};
 
 class hknpMotion
 {
@@ -9185,7 +9164,6 @@ struct hknpWorld {
   char m_solverState[0x330 - 0x1f0];
   hknpSolverInfo m_solverInfo;
 };
-class hknpBodyQuality;
 struct hknpCdBodyBase {
   const hknpBody *m_body;
   const hknpBodyQuality* m_quality;
@@ -9215,7 +9193,6 @@ struct hknpModifierSharedData {
   const hknpSolverInfo *m_solverInfo;
   hkSimdFloat32 m_collisionTolerance;
 };
-class hkThreadLocalBlockStreamAllocator;
 namespace hkBlockStreamBase {
 class Stream {
 public:
@@ -10118,20 +10095,6 @@ extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
 
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 void* hkFixedArray_int_operator_new()
 {
@@ -10717,16 +10680,7 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_clearAndDeallocate_hknpIslandIdDiscriminant {
 // src: PC_PDB_2019 0x14175a2c0
 
-class hknpIslandIdDiscriminant
-{
-};
 
-template <typename T, unsigned short MAX_VALUE, typename DISCRIMINANT>
-class hkHandle
-{
-public:
-	T m_value;
-};
 
 class hkMemoryRouter
 {
@@ -10745,14 +10699,6 @@ inline hkMemoryRouter& router()
 	return hkContainerHeapAllocator_s_alloc;
 }
 
-template <typename T>
-class hkArrayBase
-{
-public:
-	T*  m_data;
-	int m_size;
-	int m_capacityAndFlags;
-};
 
 class hkContainerHeapAllocator
 {

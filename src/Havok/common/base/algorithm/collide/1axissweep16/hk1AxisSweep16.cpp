@@ -1861,13 +1861,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArrayBase_hkRadixSort_SortData16_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x1419e4630)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 struct Elem {
     uint32_t f;

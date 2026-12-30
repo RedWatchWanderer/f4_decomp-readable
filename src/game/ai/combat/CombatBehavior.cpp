@@ -15,6 +15,8 @@
 #include "shared/ManagedObject.h"
 #include "fields/CombatBehaviorThread.h"
 #include "fields/CombatBehaviorTreeNode.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatBehaviorAccessors.h"
 
 // @f4 0x1410bef60
 namespace ns_CombatBehavior_lambda_3917b636_operator_call {
@@ -89,7 +91,6 @@ struct TargetHub
 	TargetState* m_state;  // 68
 };
 
-class CombatBehaviorTreeNode;
 class CombatBehaviorThread
 {
 public:
@@ -144,9 +145,6 @@ public:
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-class CombatBehaviorAccessors
-{
-};
 
 class CombatBehavior : public CombatBehaviorAccessors
 {

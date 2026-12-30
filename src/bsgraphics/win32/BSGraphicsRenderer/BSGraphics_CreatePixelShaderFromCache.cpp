@@ -1,4 +1,6 @@
 #include <stddef.h>
+#include "types/ID3D11Device.h"
+#include "types/ScrapHeap.h"
 typedef void *HANDLE;
 typedef unsigned long DWORD;
 struct FILETIME {
@@ -27,36 +29,12 @@ enum {
   FILE_ATTRIBUTE_NORMAL = 128
 };
 struct ID3D11PixelShader;
-struct ID3D11Device {
-  virtual void QueryInterface() = 0;
-  virtual void AddRef() = 0;
-  virtual void Release() = 0;
-  virtual void CreateBuffer() = 0;
-  virtual void CreateTexture1D() = 0;
-  virtual void CreateTexture2D() = 0;
-  virtual void CreateTexture3D() = 0;
-  virtual void CreateShaderResourceView() = 0;
-  virtual void CreateUnorderedAccessView() = 0;
-  virtual void CreateRenderTargetView() = 0;
-  virtual void CreateDepthStencilView() = 0;
-  virtual void CreateInputLayout() = 0;
-  virtual void CreateVertexShader() = 0;
-  virtual void CreateGeometryShader() = 0;
-  virtual void CreateGeometryShaderWithStreamOutput() = 0;
-  virtual long CreatePixelShader(const void *, size_t, void *,
-                                 ID3D11PixelShader **) = 0;
-};
 #include "MemoryManager.h"
 
 extern bool BSGraphics_bShaderCache_uValue_str;
 extern ID3D11Device *BSGraphics_pDevice;
 extern int FormatTextBuffer(char *, size_t, const char *, ...);
 extern MemoryManager &MemoryManager_Instance();
-class ScrapHeap {
-public:
-  void *Allocate(size_t, size_t);
-  void Deallocate(void *);
-};
 namespace BSGraphics {
 struct ConstantGroup {
   void *buffer;

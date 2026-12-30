@@ -1,5 +1,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkcdPlanarEntityDebugger.h"
+#include "types/hkcdPlanarEntity.h"
 
 namespace hkAlgorithm {
 template <typename T>
@@ -53,13 +55,8 @@ public:
     }
 };
 
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometryPlanesCollection;
 
-class hkcdPlanarEntity : public hkReferencedObject {
-protected:
-    hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;
-};
 
 class hkcdPlanarGeometry : public hkcdPlanarEntity {
     hkRefPtr<hkcdPlanarGeometryPlanesCollection> m_planes;

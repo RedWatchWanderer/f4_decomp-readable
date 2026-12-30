@@ -9,6 +9,9 @@
 #include <math.h>
 #include "BSScrapArray.h"
 #include <new>
+#include "types/BSNavmeshMath.h"
+#include "BSPathingLocation.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x142563480
 namespace ns_VelocityObstacle_Polygon_AddVertex {
@@ -53,17 +56,9 @@ void Polygon::AddVertex(const NiPoint3& arVertex)
 }   // namespace ns_VelocityObstacle_Polygon_AddVertex
 
 // @f4 0x142563520
-namespace ns_VelocityObstacle_Polygon_GetSide {
 // Closest polygon edge to a point, then which side of that edge the point lies on.
 // src: PDB 1.10.155
 
-class BSNavmeshMath
-{
-public:
-    static float DistanceFromSegment(const NiPoint3& point, const NiPoint3& start, const NiPoint3& end,
-                                     bool* outFlag, NiPoint3* outClosest);
-    static bool IsPointLeft(const NiPoint3& start, const NiPoint3& end, const NiPoint3& point);
-};
 
 // The polygon's point array: the count keeps the top bit of the size as the inline-storage mark,
 // and the block below it holds either the heap pointer or the first inline point.
@@ -121,7 +116,6 @@ bool VelocityObstacle_Polygon_GetSide(Polygon* self, const NiPoint3& point)
     }
     return BSNavmeshMath::IsPointLeft(self->m_points[best], self->m_points[best + 1], point);
 }
-}   // namespace ns_VelocityObstacle_Polygon_GetSide
 
 // @f4 0x142563670
 namespace ns_VelocityObstacle_Polygon_CheckRay_bool {
@@ -244,18 +238,9 @@ namespace VelocityObstacle
 // @f4 0x142563bc0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
-namespace ns_VelocityObstacle_ObstacleMovingSphere_CheckVelocity {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (BSNavmeshMath: navmesh geometry helpers)
-class BSNavmeshMath
-{
-public:
-    // The number of points where the ray from the start along the direction meets the sphere, with the entry and exit
-    // times.
-    static unsigned int RaySphereIntersection(const NiPoint3& arStart, const NiPoint3& arDirection, const NiPoint3& arCenter, float afRadius, float& arfEnter, float& arfExit);
-};
 
 // The least squared length of a vector worth testing against the sphere (0.01; read-only data with no name in the
 // symbol map).
@@ -316,7 +301,6 @@ bool VelocityObstacle::ObstacleMovingSphere::CheckVelocity(const NiPoint3& arAct
     }
     return bClear;
 }
-}   // namespace ns_VelocityObstacle_ObstacleMovingSphere_CheckVelocity
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
@@ -506,11 +490,6 @@ void AddVerticesForCorner(const EdgeData& arPrevEdge, const NiPoint3& arCurrentv
 
 // @f4 0x1425655f0
 namespace ns_VelocityObstacle_Utilities_DoBuildVOsFromNavmeshEdges_BSScrapArrayAllocator {
-class BSPathingLocation {
-public:
-  NiPoint3 Location;
-};
-class ScrapHeap;
 extern void ScrapHeap_Deallocate(ScrapHeap *, void *) throw();
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();

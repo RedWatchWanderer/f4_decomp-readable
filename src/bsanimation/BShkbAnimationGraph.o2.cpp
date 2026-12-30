@@ -42,6 +42,9 @@
 #include "BSIntrusiveRefCounted.h"
 #include "shared/HashTable.h"
 #include "BSTArray_inst.h"
+#include "types/ScrapHeap.h"
+#include "types/hkbEventInfo.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141636e10
 namespace ns_BSTScatterTableBase_dtor_SavedDirectAtModifierData {
@@ -4363,7 +4366,6 @@ public:
 
 
 
-class NiRefObject;
 class BShkNonTransformController
 {
 public:
@@ -4472,7 +4474,6 @@ public:
     }
 };
 
-class hkbEventInfo;
 class hkbBehaviorGraphData : public hkReferencedObject {
 public:
     hkArray<hkReal> m_attributeDefaults;
@@ -6257,7 +6258,6 @@ namespace ns_BSTArray_hkRefPtr_hkbEventPayload_BSTSmallArrayHeapAllocator_8_Add 
 // src: PDB 1.10.155
 
 
-class hkbEventPayload : public hkReferencedObject {};
 
 
 template <uint32_t SIZE>
@@ -11394,7 +11394,6 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntry
 namespace ns_BSTScatterTableKernel_GetNewEntry_SavedLookAtModifierData {
 namespace BSStringPool { class Entry; }
 
-class ScrapHeap;
 
 namespace BShkbUtils {
 struct SavedLookAtModifierBoneData;

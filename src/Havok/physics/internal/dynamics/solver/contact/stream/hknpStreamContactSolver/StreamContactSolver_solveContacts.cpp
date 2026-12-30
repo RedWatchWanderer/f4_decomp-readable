@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpIdxRange.h"
 
 // src: Havok 2014.1.0 SDK (hkBlockStreamBaseBlock.h), PC_PDB_2019
 struct hkBlockStreamBase::Block
@@ -195,12 +196,6 @@ private:
     hkHalf m_invMassIntertia;
 };
 
-// src: PDB 1.10.155
-struct hknpIdxRange
-{
-    int m_start;
-    int m_numElements;
-};
 
 // src: PDB 1.10.155
 struct hknpStreamContactJacobian

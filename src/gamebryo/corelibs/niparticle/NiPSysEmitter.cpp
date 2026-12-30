@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <new>
 #include "shared/NiColorA.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c62c90
 namespace ns_NiPSysEmitter_CopyMembers {
@@ -510,7 +511,6 @@ void* NiPSysEmitter_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c63730
 namespace ns_NiPSysEmitter_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysEmitter_ms_RTTI;
 
 class NiPSysEmitter {

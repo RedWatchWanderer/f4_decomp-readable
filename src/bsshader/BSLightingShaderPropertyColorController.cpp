@@ -260,7 +260,6 @@ BSLightingShaderPropertyColorController* BSLightingShaderPropertyColorController
 }   // namespace ns_BSLightingShaderPropertyColorController_CreateObject
 
 // @f4 0x1428c5750
-namespace ns_BSLightingShaderPropertyColorController_ctor {
 // The constructor of BSLightingShaderPropertyColorController: builds the base part, sets its own vtable and clears the 32-bit value at +0x50.
 // src: RTTI (the vtable it stores)
 
@@ -296,7 +295,6 @@ public:
 BSLightingShaderPropertyColorController::BSLightingShaderPropertyColorController() : value(0)
 {
 }
-}   // namespace ns_BSLightingShaderPropertyColorController_ctor
 
 // @f4 0x1428c5780
 namespace ns_BSLightingShaderPropertyColorController_Update {

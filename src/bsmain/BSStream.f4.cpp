@@ -12,6 +12,8 @@
 #include "shared/NiBinaryStream.h"
 #include "NiObjectNET.h"
 #include "shared/BSStreamHeader.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiSearchPath.h"
 
 // @f4 0x141cdff60
 namespace ns_BSStream_RegisterSaveObject {
@@ -195,8 +197,6 @@ bool BSStream::RegisterSaveObject(NiObject* apObject)
 
 // @f4 0x141ce0980
 namespace ns_BSStream_SaveStream {
-class NiObjectGroup;
-class NiSearchPath;
 
 
 class NiObject : public NiRefObject

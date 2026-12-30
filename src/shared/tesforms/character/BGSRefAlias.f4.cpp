@@ -14,6 +14,17 @@
 #include "BSHandleRefObject.h"
 #include "shared/HandleManager.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
+#include "types/TESObjectCELL.h"
+#include "types/TESPackage.h"
+#include "types/TESFaction.h"
+#include "types/BGSMessage.h"
+#include "types/BGSLocation.h"
+#include "types/BGSStoryEvent.h"
+#include "types/BSFixedStringCS.h"
+#include "AIProcess.h"
+#include "types/Calendar.h"
+#include "types/BaseExtraList.h"
+#include "types/TESContainer.h"
 
 // @f4 0x14057a030
 namespace ns_BGSRefAlias_dtor {
@@ -117,7 +128,6 @@ public:
     uint64_t unk38;
 };
 
-class TESCondition;
 class BGSRefAlias : public BGSBaseAlias {
 public:
     ~BGSRefAlias();
@@ -489,28 +499,11 @@ BGSRefAlias::~BGSRefAlias()
 namespace ns_BGSRefAlias_ApplyToRef {
 // src: PDB 1.10.155
 class TESQuest;
-class TESObjectCELL;
-class TESPackage;
-class TESFaction;
 class SpellItem;
-class BGSMessage;
-class BGSLocation;
-class BGSStoryEvent;
-class BSFixedStringCS;
 class BGSRefAlias;
 class Actor;
 
-class AIProcess {
-public:
-    bool QTalkingtoPC() const;
-    bool IsRunningRunOnce() const;
-    void SetProcedureEvalTimer(float elapsed);
-};
 
-class Calendar {
-public:
-    unsigned GetHoursPassed() const;
-};
 
 class TES {
 public:
@@ -551,12 +544,6 @@ public:
 };
 
 
-struct BaseExtraList {
-    bool HasExtra(unsigned char type) const;
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
-};
 
 
 class ExtraDataList {
@@ -624,18 +611,8 @@ public:
     const BGSStoryEvent* pStartEventData;
 };
 
-class TESContainer : public BaseFormComponent {
-public:
-    void** pContainerObjects;
-    unsigned uiNumContainerObjects;
-};
 
 
-class BSFixedStringCS {
-public:
-    unsigned QLength() const;
-    BSStringPool::Entry* pData;
-};
 
 class ExtraTextDisplayData : public BSExtraData {
 public:
@@ -853,7 +830,6 @@ namespace ns_BGSRefAlias_RemoveFromRef {
 class TESQuest : public TESForm {};
 class TESFaction;
 class SpellItem;
-class BGSMessage;
 class TESBoundObject;
 class BGSRefAlias;
 struct BSReadLockGuard {

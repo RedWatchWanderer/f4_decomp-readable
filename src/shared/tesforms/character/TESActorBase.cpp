@@ -38,6 +38,18 @@
 #include "ActorValueStorage.h"
 #include "BSNonReentrantSpinLock.h"
 #include "shared/Form.h"
+#include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/ExtraDataList.h"
+#include "types/BipedAnim.h"
+#include "types/BGSSaveLoadReferencesMap.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSTransformDeltaEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
+#include "types/bhkCharacterMoveFinishEvent.h"
+#include "types/bhkCharacterStateChangeEvent.h"
+#include "types/MovementMessageUpdateRequestImmediate.h"
 
 // @f4 0x1405a24c0
 namespace ns_TESActorBase_lambda_3917b636_operator_call {
@@ -262,12 +274,8 @@ namespace ns_TESActorBase_ShouldRunInitDefaultWorn {
 // src: PC_PDB_2019 0x1405a2850
 
 class Actor;
-class TESObjectCELL;
-class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
 class MovementControllerNPC;
-class BipedAnim;
 class SpellItem;
 
 class BGSChangeFlags {
@@ -278,10 +286,6 @@ public:
     uint32_t uiChangeFlags;
 };
 
-class BGSSaveLoadReferencesMap {
-public:
-    uint8_t aReferencesMapData[0x98];
-};
 
 class BGSSaveLoadChangesMap;
 
@@ -302,7 +306,6 @@ extern BGSSaveLoadGame* pSaveLoadGame;
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
     struct Event;
 }
@@ -470,15 +473,9 @@ public:
 
 
 
-struct BSMovementDataChangedEvent;
-class BSTransformDeltaEvent;
-struct BSSubGraphActivationUpdate;
-class bhkCharacterMoveFinishEvent;
 class bhkNonSupportContactEvent;
-class bhkCharacterStateChangeEvent;
 
 
-struct MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents {
     struct PerkValueChangedEvent;
     struct PerkEntryUpdatedEvent;

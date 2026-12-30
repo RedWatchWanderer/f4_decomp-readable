@@ -234,7 +234,6 @@ void hkbComputeRotationToTargetModifier_modify(void)
 }
 
 // @f4 0x141ece8b0
-namespace ns_hkbComputeRotationToTargetModifier_ctor_hkFinishLoadedObjectFlag {
 class hkbNode {
 public:
   virtual ~hkbNode();
@@ -259,7 +258,6 @@ hkbComputeRotationToTargetModifier::hkbComputeRotationToTargetModifier(hkFinishL
 {
   if (f.m_finishing) m_flagByte = 0x46;
 }
-}   // namespace ns_hkbComputeRotationToTargetModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141ece8f0
 namespace ns_hkbComputeRotationToTargetModifier_operator_new {

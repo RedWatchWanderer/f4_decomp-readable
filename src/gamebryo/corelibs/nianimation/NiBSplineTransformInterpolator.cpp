@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "shared/NiQuaternion.h"
+#include "types/NiBSplineTransformInterpolator.h"
 
 // @f4 0x141c393a0
 namespace ns_NiBSplineTransformInterpolator_CopyMembers {
@@ -531,20 +532,11 @@ uint32_t NiBSplineTransformInterpolator::GetDimension(uint16_t channel) const
 }   // namespace ns_NiBSplineTransformInterpolator_GetDimension
 
 // @f4 0x141c39b80
-namespace ns_NiBSplineTransformInterpolator_GetDegree {
 // The degree of a B-spline transform interpolator's curve on a channel: cubic (3) for translation, rotation and
 // scale, 0 for any other channel.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-in until include/ has the type.
-// src: RTTI (NiBSplineTransformInterpolator)
-class NiBSplineTransformInterpolator
-{
-public:
-    virtual ~NiBSplineTransformInterpolator();
-    uint32_t GetDegree(uint16_t channel) const;
-};
 
 uint32_t NiBSplineTransformInterpolator::GetDegree(uint16_t channel) const
 {
@@ -560,7 +552,6 @@ uint32_t NiBSplineTransformInterpolator::GetDegree(uint16_t channel) const
         return 0;
     }
 }
-}   // namespace ns_NiBSplineTransformInterpolator_GetDegree
 
 // @f4 0x141c39c40
 namespace ns_NiBSplineTransformInterpolator_GetControlHandle {

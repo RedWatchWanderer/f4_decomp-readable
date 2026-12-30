@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "shared/BSStringT.h"
 
 // @f4 0x14146e7c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -18,26 +20,7 @@ public:
     void* pData;
 };
 
-// a string in a fixed buffer
-template <uint32_t N>
-class FixedLengthMemoryManagementPol
-{
-protected:
-    char acBuffer[N];
-};
 
-template <class T, uint32_t N, template <uint32_t> class Pol>
-class BSStringT : public Pol<N>
-{
-public:
-    BSStringT() : pString(0), usLength(0), usMaxLength(0) {}
-
-    int SPrintF(const char* apFormat, ...);
-
-    T* pString;             // +0x40
-    uint16_t usLength;      // +0x48
-    uint16_t usMaxLength;   // +0x4a
-};
 
 namespace BSContainer
 {

@@ -26,6 +26,10 @@
 #include "NiAVObject.h"
 #include "shared/Sink.h"
 #include "fields/hknpShape.h"
+#include "types/hkClass.h"
+#include "types/hkLocalFrame.h"
+#include "types/hkpConstraintData.h"
+#include "types/bhkNPCollisionObject.h"
 
 // @f4 0x14005b720
 namespace ns_hkMath_clamp_int_int_int_CellHfCollision {
@@ -1272,28 +1276,6 @@ public:
     const char* m_pString;           // 0x00
 };
 
-// The physical properties of one collision material.
-class hknpMaterial
-{
-public:
-    ~hknpMaterial() {}
-
-    hkStringPtr m_name;              // 0x00
-    uint32_t m_isExclusive;          // 0x08
-    uint32_t m_flags;                // 0x0c
-    uint8_t m_triggerType;           // 0x10
-    uint8_t m_triggerManifoldTolerance;  // 0x11
-    uint16_t m_dynamicFriction;      // 0x12
-    uint16_t m_staticFriction;       // 0x14
-    uint16_t m_restitution;          // 0x16
-    uint64_t m_unk18;                // 0x18
-    uint64_t m_unk20;                // 0x20
-    uint64_t m_unk28;                // 0x28
-    uint64_t m_unk30;                // 0x30
-    uint64_t m_unk38;                // 0x38
-    uint64_t m_unk40;                // 0x40
-    uint64_t m_unk48;                // 0x48
-};
 
 namespace hkTrait {
 
@@ -1331,7 +1313,6 @@ namespace ns_hkSerializeUtil_loadObject_hknpShape {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 class hkTypeInfoRegistry;
-class hkClass { public: const char* getName() const throw(); };
 
 // src: Source/Common/Serialize/Util/hkBuiltinTypeRegistry.h:21-27
 class hkBuiltinTypeRegistry : public hkReferencedObject
@@ -1353,7 +1334,6 @@ public:
     virtual void* stealContentsPointer(const char* typeName, const hkTypeInfoRegistry* r) throw();      // 9
 };
 
-class hknpShape;
 extern "C" const hkClass* hknpShape_staticClass() throw();   // hknpShape::staticClass
 
 namespace hkSerializeUtil
@@ -1514,7 +1494,6 @@ struct hkVector4f {
 struct hkQuaternionf {
     hkVector4f m_vec;
 };
-class hknpShape;
 // A rotation matrix as three columns.  src: modding community (Buffout 4 PDB)
 struct hkRotationf {
     hkVector4f m_col0;
@@ -1526,22 +1505,6 @@ struct hkTransformf {
     hkRotationf m_rotation;
     hkVector4f m_translation;
 };
-// Small id types of the physics system.  src: PC_PDB_2019 (type names); layouts src: reasoned
-struct hknpCollisionFlags {
-    unsigned int m_storage;
-};
-struct hknpBodyId {
-    unsigned int m_serialAndIndex;
-};
-struct hknpMotionId {
-    unsigned int m_value;
-};
-struct hknpMaterialId {
-    unsigned short m_value;
-};
-struct hknpBodyQualityId {
-    unsigned char m_value;
-};
 
 // Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
 class hkStringPtr {
@@ -1549,9 +1512,6 @@ public:
     // src: PC_PDB_2019 (bound name)
     hkStringPtr(const hkStringPtr& strRef);
     const char* m_stringAndFlag;
-};
-class hknpShape;
-class hkLocalFrame : public hkReferencedObject {
 };
 namespace hknpBodyFlags {
 enum SpuFlagsEnum { FORCE_NARROW_PHASE_PPU = 1 };
@@ -3054,10 +3014,6 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;  // hkMemoryRouter::s_memory
 
 
 
-// src: Havok (hkpConstraintData)
-class hkpConstraintData : public hkReferencedObject
-{
-};
 
 
 
@@ -3268,12 +3224,8 @@ namespace ns_BSTArray_DestructItems_CellHfCollision {
 // src: PC_PDB_2019 0x14005f400
 
 
-class bhkNPCollisionObject;
 
 
-class bhkNPCollisionObject : public NiRefObject
-{
-};
 
 // The engine's dynamic array: the heap block first, then the element count.
 template <class T, class Allocator>
@@ -3416,15 +3368,6 @@ void NiAVObject_SetCollisionObject(Owner* owner, RefTarget* incoming)
 namespace ns_hkArrayBase_unsigned_short_clearAndDeallocate {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-class hkMemoryAllocator
-{
-public:
-    virtual void unknown000();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void* buffer, int32_t numBytes);
-};
 
 class hkArrayBase
 {
@@ -3459,13 +3402,6 @@ void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& allocator)
 namespace ns_hkArrayBase_unsigned_int_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x14005f6c0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 struct Elem {
     uint32_t f;
@@ -3756,13 +3692,6 @@ void hkArrayBase<hknpMaterial>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 namespace ns_hkArrayBase_hknpMotionProperties_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x14005fb70)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 struct Elem {
     uint64_t f[8];

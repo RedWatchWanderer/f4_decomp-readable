@@ -18,6 +18,10 @@
 #include "shared/BSPathingRequest.h"
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "BSTArray_inst.h"
+#include "types/AvoidActorInfo.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/MovementAvoidancePriority.h"
 
 // @f4 0x142543b70
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -42,11 +46,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (the size, 0x40; its members are not used here)
-struct AvoidActorInfo
-{
-    uint8_t unknown000[0x40];
-};
 
 // src: PDB 1.10.155 (members, the default constructor as the game's own copy 0x140f266a0 does it)
 class MovementAvoidancePriority
@@ -462,10 +461,6 @@ public:
     uint32_t GetSize() const { return this->size; }
 };
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc {
-    ScrapHeap* pScrapHeap;
-};
 
 template <class T, class Allocator, unsigned int N>
 class BSTObjectArena : public Allocator {
@@ -550,11 +545,6 @@ bool BuildVOForMovingSphere(float fRadius, const NiPoint3& rkPosition, float fOt
 }
 }
 
-class MovementAvoidancePriority {
-public:
-    uint32_t uiPriority;
-    uint32_t uiFlags;
-};
 
 class MovementActorAvoidanceParameters {
 public:

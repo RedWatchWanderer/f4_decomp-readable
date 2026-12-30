@@ -4,10 +4,12 @@
 #include "TESForm.h"
 #include <string.h>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "types/BGSSaveLoadFile.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/Calendar.h"
 
 // @f4 0x140ce50b0
 namespace ns_BGSSaveLoadGlobalData_LoadGlobalData_BGSSaveLoadFile_2 {
-class BGSSaveLoadFile;
 class BSStorage;
 extern "C" void BSStorage_dtor(BSStorage* storage);  // BSStorage destructor.
 
@@ -161,22 +163,12 @@ class BSTScrapHashMap
           BSTScatterTableScrapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > {
 };
 
-class BGSLoadGameBuffer {
-public:
-    bool LoadFormID(unsigned int& arFormID);
-    unsigned int LoadVariableSizedValue();
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiCount);
-};
 
 class BGSConstructFormsInAllFilesMap {
 public:
     void AddForm(TESForm* apForm, unsigned int auiFile);
 };
 
-class Calendar {
-public:
-    void SetRawDaysPassed();
-};
 
 struct GlobalFormArray {
     unsigned char pad00[0x170];

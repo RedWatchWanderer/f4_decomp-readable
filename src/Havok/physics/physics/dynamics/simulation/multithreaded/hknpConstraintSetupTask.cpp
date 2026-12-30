@@ -9,6 +9,9 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/hkTask.h"
+#include "types/hknpConstraint.h"
+#include "types/hkTaskGraph.h"
 
 // @f4 0x1418fd440
 namespace ns_hknpPrepareConstraintsTask_ctor {
@@ -50,11 +53,6 @@ extern "C" const char str_MiNumConstraints[];
 extern "C" const char str_lt[];
 extern "C" const char str_Et[];
 
-struct hkTask
-{
-    virtual ~hkTask() {}
-    uint64_t refCount;
-};
 
 struct hknpWorld
 {
@@ -64,7 +62,6 @@ struct hknpWorld
     int32_t count;
 };
 
-struct hknpConstraint;
 
 struct hknpSimulationThreadContext
 {
@@ -244,15 +241,6 @@ namespace hknpConstraintAtomSolverSetup { struct ConstraintGroups; }
 namespace hknpConstraintAtomSolverSetup { struct ConstraintStates; }
 class hknpSolverData;
 
-class hkTask
-{
-public:
-    hkTask() : m_memSizeAndRefCount((uint32_t)0xffff0001) {}
-    virtual ~hkTask();
-
-    uint32_t m_memSizeAndRefCount;   // 08
-    uint8_t pad0C[0x4];
-};
 
 enum hknpBuildConstraintJacobiansTask_InputType {};
 
@@ -318,7 +306,6 @@ struct ReadAccess {
   explicit ReadAccess(hknpThreadSafetyCheck &c) : check(c) { check.acquireReadAccess(); }
   ~ReadAccess() { check.releaseReadAccess(); }
 };
-class hknpConstraint;
 class hknpWorld : public hkReferencedObject {
 public:
   char m_bodyAndMotionManagers[0x128 - sizeof(hkReferencedObject)];
@@ -337,7 +324,6 @@ public:
   hknpWorld *m_world;
   char m_threadState[0x3e0 - 8];
 };
-class hkTaskGraph;
 class hknpSimulationContext {
 public:
   hkTaskGraph* m_taskGraph;
@@ -382,10 +368,6 @@ extern void hknpConstraintAtomSolverSetup_buildJacobiansMt(const hknpSimulationT
                           hknpConstraint *, const void *, int, int,
                           hknpCsAtomJacGrid &, void *, void *,
                           hknpCdPairStream *);
-class hkTask : public hkReferencedObject {
-public:
-  virtual void process() = 0;
-};
 class hknpBuildConstraintJacobiansTask : public hkTask {
 public:
   enum InputType : int;

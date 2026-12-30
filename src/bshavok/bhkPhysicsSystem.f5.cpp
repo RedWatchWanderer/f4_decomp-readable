@@ -4,13 +4,11 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "hknpCollisionTypes.h"
+#include "types/hkLocalFrame.h"
+#include "types/NiCloningProcess.h"
 
 // @f4 0x141d851d0
 namespace ns_bhkRagdollSystem_CopyMembers {
-// src: Havok 2014.1.0 SDK, hkLocalFrame.h (only the referenced-object base is needed here)
-class hkLocalFrame : public hkReferencedObject
-{
-};
 
 // src: Havok 2014.1.0 SDK, hkaBone.h
 class hkaBone
@@ -147,13 +145,6 @@ public:
     hkArray<int, hkContainerHeapAllocator> m_boneToBodyMap;
 };
 
-class NiCloningProcess
-{
-public:
-    uint8_t unknown000[0x68];
-    NiPoint3 Scale;
-    uint8_t unknown074[0x4];
-};
 
 class NiObject : public NiRefObject
 {

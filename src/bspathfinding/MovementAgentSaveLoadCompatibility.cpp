@@ -815,7 +815,6 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementHandlerAgentAngleControlle
 }   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentAngleControllerLoadScrapper
 
 // @f4 0x142530350
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentLargeDeltaLoadScrapper {
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -845,7 +844,6 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementHandlerAgentLargeDeltaLoad
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentLargeDeltaLoadScrapper
 
 // @f4 0x1425303a0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentTranslationControllerLoadScrapper {

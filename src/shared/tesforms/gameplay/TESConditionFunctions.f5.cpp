@@ -7,6 +7,7 @@
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
+#include "types/BGSLocation.h"
 
 // @f4 0x1404d3b50
 namespace ns_Script_IsPlayerInConversationConditionFunction {
@@ -278,7 +279,6 @@ bool Script::IsPlayerInConversationConditionFunction(ConditionCheckParams &arDat
 
 // @f4 0x1404d98f0
 namespace ns_Script_LocationHasPlayerOwnedWorkshopConditionFunction {
-class BGSLocation;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > TESObjectREFRHandle;
 
 struct ConditionCheckParams

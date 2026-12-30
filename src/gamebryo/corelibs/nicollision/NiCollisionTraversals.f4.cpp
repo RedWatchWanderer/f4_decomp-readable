@@ -5,6 +5,8 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSIntrusiveRefCounted.h"
+#include "types/NiRTTI.h"
+#include "NiAVObject.h"
 
 // @f4 0x141bdc680
 namespace ns_NiCollisionTraversals_CreateWorldNormals {
@@ -20,12 +22,6 @@ namespace ns_NiCollisionTraversals_FindIntersectionsNode {
 class NiNode;
 class NiPick;
 
-// Type information of an engine object: its name and the type it derives from.  src: PDB 1.10.155
-struct NiRTTI
-{
-    const char* m_pcName;         // 0x00
-    const NiRTTI* m_pkBaseRTTI;   // 0x08
-};
 
 // A counted reference to a scene object; the object keeps its count at +0x8.  src: PDB 1.10.155
 struct NiPointerAVObject
@@ -46,16 +42,6 @@ public:
     unsigned short m_usGrowBy;     // 0x16
 };
 
-// Base of everything the scene graph holds: 0x120 bytes of name, transform, bounds and flags.  src: PDB 1.10.155
-class NiAVObject
-{
-public:
-    virtual void dtr_NiRefObject();          // slot 0 (+0x0)
-    virtual void DeleteThis();               // slot 1 (+0x8)
-    virtual const NiRTTI* GetRTTI() const;   // slot 2 (+0x10)
-private:
-    unsigned char m_aucUnreadData[0x118];    // 0x18..0x120
-};
 
 // A scene graph node; the traversal walks its children and nothing else.  src: PDB 1.10.155
 class NiNode : public NiAVObject

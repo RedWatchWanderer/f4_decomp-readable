@@ -66,6 +66,20 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "shared/RefCountedObject.h"
+#include "types/Script.h"
+#include "types/BGSBaseAlias.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/TESObjectCELL.h"
+#include "types/NiNode.h"
+#include "types/NiFogProperty.h"
+#include "types/TESFullName.h"
+#include "types/PositionPlayerEvent.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSEquipSlot.h"
+#include "types/INSTANCE_FILTER.h"
+#include "types/NiStream.h"
+#include "types/NiCamera.h"
 
 // @f4 0x14052d6b0
 namespace ns_Script_DumpNiUpdatesFunction {
@@ -1179,11 +1193,6 @@ class BSTextureSet;
 class Script;
 
 
-class NiNode : public NiRefObject
-{
-public:
-    unsigned char m_pad[0x130];
-};
 
 NiNode* NiNode_ctor(NiNode* apObject, unsigned int auiFlags);   // NiNode::NiNode
 
@@ -3371,24 +3380,10 @@ namespace ns_CalculateFormFromString {
 // script string, falling back through the editor id, a hexadecimal numeric id and a
 // reference variable of the script.
 
-class TESForm {
-public:
-    static TESForm* GetFormByNumericID(unsigned int id);
-};
 extern "C" TESForm* TESForm_GetFormByEditorID_char(const char* name);
 
-class Script;
 
-class ScriptLocals {
-public:
-    bool IsReferenceVariable(unsigned int index) const;
-    float GetVariable(unsigned int index, const Script* script) const;
-};
 
-class Script {
-public:
-    char FindVariable(const char* name, unsigned int* index) const;
-};
 
 extern "C" void Script_GetNumericIDFromFloat(unsigned int* formID, float* value);
 
@@ -4329,7 +4324,6 @@ struct PointLightData
 };
 
 
-class NiCamera;
 struct NiUpdateData
 {
 	float fTime;
@@ -5196,7 +5190,6 @@ extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern class UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
-class BSFixedString;
 enum UI_MESSAGE_TYPE { UI_MESSAGE_TYPE_ZERO = 0 };
 
 void* BinaryStreamWithRescan(char const* fileName) throw();
@@ -5216,7 +5209,6 @@ public:
 };
 
 // src: RTTI
-class NiBinaryStream;
 class ConsoleData : public UIMessage
 {
 public:
@@ -5330,13 +5322,6 @@ public:
     const char* pData;
 };
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc
-{
-    void Deallocate(void* apMem) const;
-
-    ScrapHeap* pScrapHeap;
-};
 
 template <class T, class Allocator, uint32_t PAGE_SIZE>
 class BSTObjectArena : public Allocator
@@ -9287,7 +9272,6 @@ public:
     T2 second;
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pScrapHeap;
@@ -9324,7 +9308,6 @@ template class BSTArray<BSTTuple<float, BSPointerHandle<TESObjectREFR> >, BSScra
 // @f4 0x14053c7b0
 namespace ns_AddUnique_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator {
 // The scrap-heap array allocator (src: RTTI, ??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@).
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -10287,13 +10270,6 @@ private:
 };
 
 // src: PC_PDB_2019 callee symbols
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc
-{
-    void Deallocate(void* memory) const;
-
-    ScrapHeap* scrapHeap;  // src: reasoned name for the allocator's heap pointer
-};
 
 // src: PC_PDB_2019 return type
 namespace BSContainer
@@ -12517,12 +12493,6 @@ enum ForEachResult
 };
 }
 
-// src: PC_PDB_2019 (NiBinaryStream)
-class NiBinaryStream
-{
-public:
-    unsigned __int64 PutS(const char* apString);   // 0x141b3f290
-};
 
 int FormatTextBuffer(char* apBuffer, unsigned __int64 auiSize, const char* apFormat, ...);   // 0x1400431d0
 
@@ -12942,10 +12912,6 @@ namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_0b13e2fc {
 // addr: 0x14053fd70
 // src: Fallout4 PC_PDB_2019 0x14053fd70 TES::ForEachLoadedCell
 
-struct TESObjectCELL {
-    char pad[0x44];
-    unsigned char cCellState;
-};
 
 struct ForEachReferenceFunc {
     void* pLambda;
@@ -12983,10 +12949,6 @@ namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_573b1479 {
 // addr: 0x14053fd70
 // src: Fallout4 PC_PDB_2019 0x14053fd70 TES::ForEachLoadedCell
 
-struct TESObjectCELL {
-    char pad[0x44];
-    unsigned char cCellState;
-};
 
 struct ForEachReferenceFunc {
     void* pLambda;
@@ -13024,10 +12986,6 @@ namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_a5f6bec2 {
 // addr: 0x14053fd70
 // src: Fallout4 PC_PDB_2019 0x14053fd70 TES::ForEachLoadedCell
 
-struct TESObjectCELL {
-    char pad[0x44];
-    unsigned char cCellState;
-};
 
 struct ForEachReferenceFunc {
     void* pLambda;
@@ -13063,9 +13021,7 @@ int TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_a5f6bec2(LocalTES* self, F
 // @f4 0x14053ff20
 namespace ns_TES_ForEachLoadedReference_lambda_0b13e2fc {
 struct GridDistantArray;
-struct NiNode;
 struct NiDirectionalLight;
-struct NiFogProperty;
 class lambda_0b13e2fc870e20977d913b718b1b5503;
 typedef lambda_0b13e2fc870e20977d913b718b1b5503 LoadedRefFunc;
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
@@ -13076,10 +13032,6 @@ public:
     ForEachResult GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0b13e2fc(const ForEachReferenceFunc<LoadedRefFunc>& func);
 };
 
-struct TESFullName {
-    virtual ~TESFullName();
-    const char* cFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
@@ -13092,7 +13044,6 @@ public:
 };
 
 namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
-class PositionPlayerEvent;
 
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
 public:
@@ -13143,9 +13094,7 @@ done:
 // @f4 0x14053ffb0
 namespace ns_TES_ForEachLoadedReference_lambda_573b1479 {
 struct GridDistantArray;
-struct NiNode;
 struct NiDirectionalLight;
-struct NiFogProperty;
 class lambda_573b147980e6b4fe02499c59704fb00a;
 typedef lambda_573b147980e6b4fe02499c59704fb00a LoadedRefFunc;
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
@@ -13156,10 +13105,6 @@ public:
     ForEachResult GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_573b1479(const ForEachReferenceFunc<LoadedRefFunc>& func);
 };
 
-struct TESFullName {
-    virtual ~TESFullName();
-    const char* cFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
@@ -13172,7 +13117,6 @@ public:
 };
 
 namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
-class PositionPlayerEvent;
 
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
 public:
@@ -13223,9 +13167,7 @@ done:
 // @f4 0x140540040
 namespace ns_TES_ForEachLoadedReference_lambda_a5f6bec2 {
 struct GridDistantArray;
-struct NiNode;
 struct NiDirectionalLight;
-struct NiFogProperty;
 class lambda_a5f6bec27ce70096ed4d6e4ff5d588cb;
 typedef lambda_a5f6bec27ce70096ed4d6e4ff5d588cb LoadedRefFunc;
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
@@ -13236,10 +13178,6 @@ public:
     ForEachResult ForEachAttachedCell(const ForEachReferenceFunc<LoadedRefFunc>& func);
 };
 
-struct TESFullName {
-    virtual ~TESFullName();
-    const char* cFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
@@ -13252,7 +13190,6 @@ public:
 };
 
 namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
-class PositionPlayerEvent;
 
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
 public:
@@ -13473,9 +13410,6 @@ namespace BSContainer {
 }
 
 struct TESBoundObject;
-struct TBO_InstanceData;
-struct BGSEquipSlot;
-struct INSTANCE_FILTER;
 
 struct ExtraDataList {
     uint32_t refCount;
@@ -14396,13 +14330,6 @@ void Table::BSTScatterTableBase_KillTable_BSFixedString_BSTSetKeyValuePolicy(Cal
 
 // @f4 0x140541140
 namespace ns_NiBinaryStreamSave_unsigned_int {
-// Reads and writes Gamebryo object files.  src: RTTI
-class NiStream {
-public:
-    uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
-};
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -14469,8 +14396,6 @@ void NiStreamSaveBinary_unsigned_int(Object* object, void* context)
 
 // @f4 0x1405411a0
 namespace ns_PapyrusAliasStringToVar_lambda_cd91c756 {
-class Script;
-class BGSBaseAlias;
 
 
 namespace BSScript

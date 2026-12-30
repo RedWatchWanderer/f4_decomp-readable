@@ -13,12 +13,14 @@
 #include "BSHandleRefObject.h"
 #include "BSTEventSink.h"
 #include "BSPathingLocation.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/hkbBlendCurveUtils.h"
 
 // @f4 0x140f627f0
 namespace ns_ActorSpeedChannel_Actor_float_operator_call {
 extern const float real_40a00000;
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 template <class T, class Alloc, unsigned N> class BSTObjectArena : public Alloc {
 public:
   struct Page {
@@ -75,7 +77,6 @@ public:
     void QueueAnimationAction(const DEFAULT_OBJECT&);
 };
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 class TESObjectREFR : public TESForm, public BSHandleRefObject,
     public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>,
@@ -272,15 +273,9 @@ void ActorTurnDeltaChannel<Actor, float>::operator()(const BSFixedString& __form
 }   // namespace ns_ActorTurnDeltaChannel_Actor_float_operator_call
 
 // @f4 0x140f63440
-namespace ns_RotationSpeedQuadraticSmoother {
 extern float appTimer_fDelta;
 extern const float real_3f800000;
 
-class hkbBlendCurveUtils
-{
-public:
-    static float evaluateBlendCurve(int aiCurve, float afT);
-};
 
 namespace MovementUtils
 {
@@ -330,7 +325,6 @@ float RotationSpeedQuadraticSmoother(float afLastVal, float afCurrentVal, float&
                                              aMaxSpeedC, 1.0f, aMaxSpeedC * 0.01f);
 }
 }
-}   // namespace ns_RotationSpeedQuadraticSmoother
 
 // @f4 0x140f639f0
 namespace ns_PlayerDirectionSmoothedChannel_Actor_float_operator_call {

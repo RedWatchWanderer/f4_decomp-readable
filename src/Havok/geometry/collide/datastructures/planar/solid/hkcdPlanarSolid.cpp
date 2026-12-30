@@ -16,17 +16,15 @@
 #include "shared/hkObj.h"
 #include "havok_base.h"
 #include "shared/hkArr.h"
+#include "types/hkcdPlanarEntityDebugger.h"
+#include "types/hkcdPlanarEntity.h"
+#include "types/hkGeometry.h"
 
 // @f4 0x141f2b4e0
 namespace ns_hkcdPlanarSolid_ctor_NodeStorage {
 
 
 
-class hkcdPlanarEntityDebugger : public hkReferencedObject
-{
-public:
-    char pad10[0x10 - 0x10 + 8];
-};
 
 class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject
 {
@@ -92,14 +90,8 @@ Object* hkcdPlanarSolid_ctor(Object* apArg1)
 
 // @f4 0x141f2b890
 namespace ns_hkcdPlanarSolid_buildConvex {
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometryPlanesCollection;
 
-class hkcdPlanarEntity : public hkReferencedObject
-{
-protected:
-    hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;
-};
 
 class hkcdPlanarSolid : public hkcdPlanarEntity
 {
@@ -291,15 +283,8 @@ void hkcdPlanarSolid::shiftPlaneIds(int offsetValue)
 // @f4 0x141f2e330
 namespace ns_hkcdPlanarSolid_collapseIdenticalLabels {
 // Havok 2014.1 hkcdPlanarEntity.h, hkcdPlanarSolid.h, hkcdPlanarSolid.inl, only what this function uses.
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometryPlanesCollection;
 
-class hkcdPlanarEntity : public hkReferencedObject
-{
-	protected:
-
-		hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;
-};
 
 class hkcdPlanarSolid : public hkcdPlanarEntity
 {
@@ -406,12 +391,7 @@ hkBool32 hkcdPlanarSolid::collapseIdenticalLabels()
 // @f4 0x141f2e750
 namespace ns_hkcdPlanarSolid_collapseUnknownLabels {
 class hkcdPlanarGeometryPlanesCollection;
-class hkGeometry;
 
-// Havok 2014.1 hkcdPlanarEntity.h, only what this function uses.
-class hkcdPlanarEntityDebugger : public hkReferencedObject
-{
-};
 
 class hkcdPlanarEntity : public hkReferencedObject
 {
@@ -632,15 +612,8 @@ void hkcdPlanarSolid::collectUsedPlaneIds(hkBitField& usedPlaneIdsOut) const
 // @f4 0x141f2f5b0
 namespace ns_hkcdPlanarSolid_computeMaxDepth {
 // Havok 2014.1 hkcdPlanarEntity, hkcdPlanarSolid, only what this function uses.
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometryPlanesCollection;
 
-class hkcdPlanarEntity : public hkReferencedObject
-{
-	public:
-
-		hkcdPlanarEntityDebugger* m_debugger;
-};
 
 class hkcdPlanarSolid : public hkcdPlanarEntity
 {
@@ -790,11 +763,6 @@ struct hkcdPlanarSolidNodeStorage
     int m_size;                      // 0x18
 };
 
-class hkcdPlanarEntity
-{
-public:
-    char pad00[0x18];
-};
 
 class hkcdPlanarSolid : public hkcdPlanarEntity
 {
@@ -2131,7 +2099,6 @@ namespace ns_hkArrayBase_expandOne_hkcdPlanarGeometryPrimitives {
 // Common/Base/Container/Array/hkArrayUtil.h
 // src: PC_PDB_2019 0x14197bd50 (the real name: struct hkgpIndexedMesh::SetInfos & hkArrayBase<struct hkgpIndexedMesh::SetInfos>::_expandOne(class hkMemoryAllocator &)); 0x1414d7200 (hkArrayUtil::_reserveMore)
 
-class hkMemoryAllocator;
 
 namespace hkTrait
 {
@@ -2182,12 +2149,7 @@ T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
     return m_data[m_size++];
 }
 
-struct hkContainerHeapAllocator;
 
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-};
 
 // src: PDB 1.10.155 (the member of hkgpIndexedMesh::SetInfos)
 class hkgpIndexedMesh
@@ -2733,7 +2695,6 @@ LocalHashSlot* hkArrayBase_hkcdPlanarSolid_Node_reserve(LocalHashTable* table, L
 // @f4 0x141f330e0
 namespace ns_hkArrayBase_reserveExactly {
 // src: placeholder name hkArrayBase_reserveExactly (the real member is an hkArray method; shape and callee from local disassembly)
-class hkMemoryAllocator;
 struct hkResult { int res; hkResult(int r) : res(r) {} };
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
 struct hkArrayStub {
@@ -2913,7 +2874,6 @@ namespace ns_hkcdPlanarSolid_ArrayMgr_allocArrayStorage_hkArray {
 
 typedef unsigned int hkUint32;
 
-struct hkContainerHeapAllocator;
 
 template <typename T, typename Allocator>
 class hkArray
@@ -3385,15 +3345,8 @@ void hkcdPlanarSolid::NodeStorage::compact()
 // @f4 0x141f338d0
 namespace ns_hkcdPlanarSolid_createInsideNode {
 // Havok 2014.1 hkcdPlanarEntity, hkcdPlanarSolid, only what this function uses.
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometryPlanesCollection;
 
-class hkcdPlanarEntity : public hkReferencedObject
-{
-	public:
-
-		hkcdPlanarEntityDebugger* m_debugger;
-};
 
 class hkcdPlanarSolid : public hkcdPlanarEntity
 {
@@ -3482,15 +3435,8 @@ hkcdPlanarSolid::NodeId hkcdPlanarSolid::createInsideNode(NodeId parentId)
 // @f4 0x141f339d0
 namespace ns_hkcdPlanarSolid_createOutsideNode {
 // Havok 2014.1 hkcdPlanarEntity, hkcdPlanarSolid, only what this function uses.
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometryPlanesCollection;
 
-class hkcdPlanarEntity : public hkReferencedObject
-{
-	public:
-
-		hkcdPlanarEntityDebugger* m_debugger;
-};
 
 class hkcdPlanarSolid : public hkcdPlanarEntity
 {

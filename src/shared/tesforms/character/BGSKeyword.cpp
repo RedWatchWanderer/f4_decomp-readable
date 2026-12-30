@@ -20,6 +20,7 @@
 #include "shared/ScatterTableEntry.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "types/BGSAttractionRule.h"
 
 // @f4 0x140568740
 namespace ns_BGSKeyword_ctor {
@@ -107,7 +108,6 @@ namespace BSCRC32 {
     void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiValue, unsigned int auiSeed);
 }
 
-class BGSAttractionRule;
 
 class BGSKeyword : public TESForm {
 public:
@@ -787,23 +787,9 @@ bool BSTScatterTableKernel_GetAt_BGSKeyword(HashMapCtl* map, BucketNode** table,
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSKeyword
 
 // @f4 0x1405694b0
-namespace ns_TESForm_InitItemTT_BGSAttractionRule {
 class TESFile;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
 
-    TESFile* GetFile(int aIndex);
-    static void AddCompileIndex(unsigned int& aFormID, TESFile* apFile);
-};
-
-class BGSAttractionRule : public TESForm
-{
-public:
-    virtual ~BGSAttractionRule();
-};
 
 TESForm* TESForm_GetFormByNumericID(unsigned int aFormID);
 
@@ -818,7 +804,6 @@ bool TESForm_InitItemTT_BGSAttractionRule(BGSAttractionRule** apSlot, unsigned i
     }
     return true;
 }
-}   // namespace ns_TESForm_InitItemTT_BGSAttractionRule
 
 // @f4 0x140569530
 namespace ns_BSTScatterTableBase_KillTable_BGSAttractionRule {

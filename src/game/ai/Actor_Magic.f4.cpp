@@ -28,6 +28,14 @@
 #include "shared/BGSEquipIndex.h"
 #include "shared/BSTArrayConstIterator.h"
 #include "ENUM_FORM_ID.h"
+#include "BSExtraData.h"
+#include "types/BaseExtraList.h"
+#include "types/MagicCaster.h"
+#include "types/ActorCause.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSEquipSlot.h"
+#include "types/EquippedItemData.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x140e10e50
 #pragma push_macro("ENGINE_LOCKS_H")
@@ -89,15 +97,6 @@ inline void UnlockWord(uint32_t& word) {
 
 #endif
 
-class BSExtraData;
-class BaseExtraList {
-public:
-    bool HasExtra(uint8_t type) const;      // 0x140080710
-
-    BSExtraData* head;
-    void* tail;
-    uint8_t* presence;
-};
 
 class ExtraDataList {
 public:
@@ -394,10 +393,6 @@ private:
     uint32_t uiPrevious;
 };
 
-class MagicCaster {
-public:
-    virtual ~MagicCaster();
-};
 
 class LocalActor {
 public:
@@ -2060,7 +2055,6 @@ namespace ns_DrinkPotionSuccessCallback {
 // src: PC_PDB_2019 0x140e16230 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
-class ActorCause;
 class ActorValueInfo;
 class BGSAnimationSequencer;
 class BGSDialogueBranch;
@@ -2388,9 +2382,6 @@ public:
 
 // An equipped item: the object, its instance data, the slot and the equip index.  src: PC_PDB_2019 (struct name).
 // Reasoned layout.
-class TBO_InstanceData;
-class BGSEquipSlot;
-class EquippedItemData;
 struct EquippedItem {
     TESForm* pObject;
     TBO_InstanceData* pInstanceData;
@@ -2757,14 +2748,7 @@ class TESBoundObject : public TESForm
 {
 };
 
-class TBO_InstanceData;
 
-// src: PDB 1.10.155 (GetInstanceData); a private stand-in until include/ has it
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 // src: PDB 1.10.155 (members, the nested stack with its extra data, IsEquipped with its parameter); a private stand-in
 // until include/ has it
@@ -2927,15 +2911,7 @@ public:
 
 class TESBoundObject;
 
-class ExtraDataList;
-class TBO_InstanceData;
 
-// src: PC_PDB_2019 (ExtraDataList::GetInstanceData)
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 // src: PC_PDB_2019 (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>

@@ -1,6 +1,7 @@
 // Functions of Havok/behavior/custom/classes/reflections/BSRetargetBodyBlendReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "shared/hkTypeInfo.h"
+#include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141df22b0
 // Same code as 0x1414d8440 (matched). Original name unknown.
@@ -34,11 +35,6 @@ void cleanupLoadedObjectBSRetargetBodyBlend(Object* apArg1)
 namespace ns_getVtableBSRetargetBodyBlend {
 // src: PC_PDB_2019 0x141df22e0
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_i;
-};
 
 class BSRetargetBodyBlend
 {

@@ -4,6 +4,11 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "types/ActorMover.h"
+#include "types/BGSLocation.h"
+#include "types/ExtraDataList.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140d77c50
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -18,11 +23,6 @@ public:
   bool CheckforNewPackage(Actor *, bool);
   void ClearKnockState(Actor &arActor, bool aQueryMobilityForKnockState);
 };
-class ActorMover {
-public:
-  void ClearPath();
-};
-class BGSLocation;
 class TESWorldSpace {
 public:
   TESObjectCELL *GetSkyCell();
@@ -40,10 +40,6 @@ public:
                              NiPoint3 const &aLocation, float afHeading,
                              bool abUpdatePitchRoll, bool aUpdate3dPosition);
 };
-class ExtraDataList {
-public:
-  void AddBadPositionExtra();
-};
 
 class TESObjectCELL : public TESForm {
 public:
@@ -51,15 +47,6 @@ public:
   char cellState[0x20];
   unsigned char cCellFlags;
   bool IsSkyCell() const { return (iFormFlags >> 13) & 1; }
-};
-class BSHandleRefObject : public NiRefObject {
-public:
-  void ReleaseHandleRef() {
-    unsigned count =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(count & 0x3ff))
-      DeleteThis();
-  }
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -142,24 +129,11 @@ extern TaskQueueInterface *TaskQueueInterface_pInstance;
 extern __declspec(thread) unsigned etMemContextS;
 extern char IMovementSetStaticAvoider_TypeString;
 extern float AIProcess_GetRoll(AIProcess const *self);
-template <class T> class NiPointer;
 namespace TESObjectREFR_Events {
 void SendActorLocationChange(const NiPointer<TESObjectREFR> &, BGSLocation *,
                              BGSLocation *);
 }
 
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  NiPointer(T *ref) : ptr(ref) {
-    if (ptr)
-      ptr->IncRefCount();
-  }
-  ~NiPointer() {
-    if (ptr)
-      ptr->ReleaseHandleRef();
-  }
-};
 
 // src: PC_PDB_2019 0x140d77c50
 void Actor::WarpTo(const NiPoint3 &arPos, float fHeading, float fPitch,

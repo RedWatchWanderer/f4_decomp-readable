@@ -27,6 +27,14 @@
 #include "shared/SWFToCodeFunctionHandler.h"
 #include "shared/BSInputEventUser.h"
 #include "shared/Cursor.h"
+#include "types/UIMessage.h"
+#include "types/InputEvent.h"
+#include "types/MenuOpenCloseEvent.h"
+#include "types/MenuModeCounterChangedEvent.h"
+#include "types/TutorialEvent.h"
+#include "types/UIMessageQueue.h"
+#include "types/BSScaleformRenderer.h"
+#include "types/UIMenuEntry.h"
 
 // @f4 0x1420419c0
 namespace ns_UI_ctor {
@@ -60,17 +68,13 @@ struct UISingletonTraits {};
 struct UISingleton : UISingletonTraits, UISingletonStorage {
   UISingleton();
 };
-struct InputEvent;
 class BSInputEventReceiver {
 public:
   virtual void PerformInputProcessing(const InputEvent *) = 0;
   unsigned currInputTimeCount;
   BSInputEventReceiver() : currInputTimeCount(~0u) {}
 };
-struct MenuOpenCloseEvent;
 struct MenuModeChangeEvent;
-struct MenuModeCounterChangedEvent;
-struct TutorialEvent;
 struct MenuMapEntry;
 struct MenuAtomicCounter {
   unsigned value;
@@ -97,7 +101,6 @@ struct UITimer {
 };
 extern void BSTimer_Init(UITimer *, bool);
 inline UITimer::UITimer(bool start) { BSTimer_Init(this, start); }
-struct UIMessageQueue;
 extern UIMessageQueue BSTSingletonSDMOpStaticBuffer_UIMessageQueue_QBuffer_cBuffer;
 extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern UIMessageQueue *UIMessageQueue_ctor(UIMessageQueue *);
@@ -750,11 +753,6 @@ struct ScreenTargetState {
     void* alternateTarget;
 };
 
-// src: PC_PDB_2019 0x14204da70
-class BSScaleformRenderer {
-public:
-    void SetCurrentRenderTarget();
-};
 
 // src: PC_PDB_2019 0x142110430
 class BSScaleformManager {
@@ -1181,8 +1179,6 @@ bool UI::IsMenuRegistered(const BSFixedString& aMenuName) throw()
 
 // @f4 0x142043f00
 namespace ns_UI_UpdateControllerType {
-class BSFixedString;
-class UIMessageQueue;
 
 // The kinds of message a menu can get.  src: modding community (CommonLibF4 UI_MESSAGE_TYPE)
 enum UI_MESSAGE_TYPE {
@@ -2753,10 +2749,6 @@ extern "C" {
     extern unsigned char Scaleform_System_HasMemoryLeaks[];
 }
 
-struct BSScaleformRenderer {
-    void BeginScene();
-    void EndScene();
-};
 struct BSScaleformManager {
     char pad[0x18];
     BSScaleformRenderer* renderer;
@@ -3557,10 +3549,6 @@ struct ArrayElementDeleter {
 }
 
 
-// A registered menu.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (0x18 bytes)
-struct UIMenuEntry {
-    uint64_t data[3];
-};
 
 // A hash table: menu names to menu entries.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
@@ -4770,12 +4758,6 @@ namespace ns_BSTArray_dtor_UIMessage {
 // BSTArrayBase destructor (not declared by the shared header yet).
 void BSTArrayBase_dtor(BSTArrayBase* base);
 
-// src: PC_PDB_2019 (UIMessage, reduced)
-class UIMessage
-{
-public:
-    virtual ~UIMessage();
-};
 
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
 class BSTSmallArrayHeapAllocatorCore

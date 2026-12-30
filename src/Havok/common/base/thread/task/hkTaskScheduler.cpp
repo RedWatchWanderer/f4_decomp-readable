@@ -10,6 +10,7 @@
 #include "shared/StackAlloc.h"
 #include "shared/ValueBuffer.h"
 #include "havok_base.h"
+#include "types/hkTask.h"
 
 // @f4 0x1418e5900
 namespace ns_hkTaskScheduler_getNextTask {
@@ -27,7 +28,6 @@ typedef uint32_t hkUint32;
 
 
 
-class hkTask;
 
 class hkTaskGraph
 {
@@ -494,13 +494,6 @@ begin:
 namespace ns_hkArray_hkTaskScheduler_TaskDepth_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418e6ab0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -957,13 +950,6 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 namespace ns_hkArray_clearAndDeallocate_TaskDepth {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418e6f30)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1022,11 +1008,6 @@ struct hkArrayUtil
 
 class hkTaskGraph { public: struct TaskIdDiscriminant; };
 
-template<class Value, Value Invalid, class Domain>
-struct hkHandle
-{
-    Value m_value;
-};
 
 
 template<class T, class Allocator>

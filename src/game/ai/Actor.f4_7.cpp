@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "BSTSingletonImplicit.h"
 #include "shared/BGSEquipIndex.h"
+#include "types/BGSEquipSlot.h"
 
 // @f4 0x140dba280
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -365,7 +366,6 @@ namespace ns_Actor_lambda_31ff2ca6_operator_call {
 class HandleManager;
 class BipedAnim;
 class ExtraDataList;
-class BGSEquipSlot;
 class TESBoundObject;
 
 namespace BSContainer

@@ -34,6 +34,12 @@
 #include "shared/BGSSaveGameBuffer.h"
 #include "ActorState.h"
 #include "BSSpinLock.h"
+#include "types/CombatState.h"
+#include "types/CombatInventory.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/CombatAutoSwapSpinlocks.h"
+#include "types/BSNavmeshEdgeHandle.h"
 
 // @f4 0x1411bb7a0
 namespace ns_CombatBehaviorContextCover_ShouldMoveInCover {
@@ -452,15 +458,6 @@ public:
   // Q14: A failed allocation skips construction.
   static void *operator new(size_t aSize) throw() { return AllocateDefaultAlignedBytes(aSize); }
 };
-class CombatState {
-public:
-  bool GetTargetLastKnownLocation(NiPoint3 &arLastKnownLocation) const;
-};
-class CombatInventory {
-public:
-  char inventoryState[0x1b0];
-  float fMaxRange;
-};
 class CombatGroup {
 public:
   char groupState[0x20];
@@ -874,7 +871,6 @@ struct ActorRef {
     }
   }
 };
-class BGSLoadGameBuffer;
 class CombatAimController : public NiRefObject {
 public:
   virtual unsigned GetObjectType() const;
@@ -1408,7 +1404,6 @@ public:
     T Flags;
 };
 
-class BGSLoadGameBuffer;
 
 // src: PC_PDB_2019 CombatObject  (game/ai/combat/combatobject.h)
 class CombatObject : public NiRefObject
@@ -1421,7 +1416,6 @@ public:
     virtual void Queue();
 };
 
-class BSNavmeshInfo;
 class BSPathingCell;
 
 // src: PC_PDB_2019 BSPathingLocation  (bspathfinding/bspathinglocation.h)
@@ -2147,12 +2141,6 @@ private:
 };
 
 
-// src: PC_PDB_2019 CombatAutoSwapSpinlocks  (game/ai/combat/combatevent.h)
-struct CombatAutoSwapSpinlocks
-{
-    BSSpinLock* pSpinLock1;     // +0x00
-    BSSpinLock* pSpinLock2;     // +0x08
-};
 
 // src: PC_PDB_2019 AcquirePartnerLock  (game/ai/combat/combatsharedpath.inl)
 // Both partners' combat locks, taken in a fixed order; the destructor releases whatever it holds.
@@ -2208,7 +2196,6 @@ public:
     T Flags;
 };
 
-class BGSLoadGameBuffer;
 
 // src: PC_PDB_2019 CombatObject  (game/ai/combat/combatobject.h)
 class CombatObject : public NiRefObject
@@ -2957,7 +2944,6 @@ public:
     float fMaxRange;
 };
 
-class BGSLoadGameBuffer;
 
 // src: PC_PDB_2019 CombatObject  (game/ai/combat/combatobject.h)
 class CombatObject : public NiRefObject
@@ -2974,7 +2960,6 @@ public:
 };
 
 // src: PC_PDB_2019 BSPathingLocation  (bspathfinding/bspathinglocation.h)
-class BSNavmeshInfo;
 class BSPathingCell;
 
 class BSPathingLocation
@@ -3194,15 +3179,6 @@ public:
     CombatFlagsT<short> Flags;                                   // +0x06
 };
 
-// src: PC_PDB_2019 BSNavmeshEdgeHandle  (bspathfinding/bsnavmesh.h)
-class BSNavmeshEdgeHandle
-{
-public:
-    uint64_t pNavMeshInfo;
-    uint64_t unk008;
-    unsigned int iEdgeIndex;
-    unsigned int unk014;
-};
 
 // src: PC_PDB_2019 CombatCoverEdge  (game/ai/combat/combatcoverutilities.h)
 class CombatCoverEdge

@@ -35,6 +35,9 @@
 #include "shared/CombatBehaviorContext.h"
 #include "NiAVObject.h"
 #include "shared/CombatPathController.h"
+#include "types/BGSKeyword.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/BGSWorldLocation.h"
 
 // @f4 0x1408467a0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -2613,14 +2616,6 @@ public:
       result.Set(0);
     return result.m_pObject != 0;
   }
-};
-class BGSKeyword;
-class bhkNPCollisionObject;
-class BGSWorldLocation {
-public:
-  NiPoint3 Point;
-  TESForm *pSpace;
-  float GetDistanceSquared(const BGSWorldLocation &) const throw();
 };
 struct ReferenceMethods {
   void *earlier[140];

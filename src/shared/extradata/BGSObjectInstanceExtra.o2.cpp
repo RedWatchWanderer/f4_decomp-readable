@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "TESForm.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x14003e510
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -35,7 +36,6 @@ public:
     void Remove(uint32_t auiIndex, uint32_t auiCount);
 };
 
-class BGSKeyword;
 enum KeywordType { KT_NONE = 0, KT_COMPONENT_TECH_LEVEL = 1, KT_ATTACH_POINT = 2 };
 BGSKeyword* BGSKeyword_GetTypedKeywordByIndex(KeywordType aeType, uint16_t ausIndex);   // BGSKeyword::GetTypedKeywordByIndex
 TESForm* TESForm_GetFormByNumericID(uint32_t auiFormID);                       // TESForm::GetFormByNumericID

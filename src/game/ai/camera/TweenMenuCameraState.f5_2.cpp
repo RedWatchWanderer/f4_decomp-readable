@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiExtraData.h"
+#include "types/NiTimeController.h"
 
 // @f4 0x141255de0
 namespace ns_TweenMenuCameraState_Update {
@@ -69,7 +70,6 @@ void NiQuaternion_ToRotation(const NiQuaternion* apQuat, NiMatrix3& arMatrix)
 }
 
 
-class NiTimeController;
 class NiNode;
 class NiAVObject;
 

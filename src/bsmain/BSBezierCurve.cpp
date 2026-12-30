@@ -12,6 +12,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "shared/Member18_Object.h"
+#include "types/BSBezierCurve.h"
 
 // @f4 0x141cf7a60
 namespace ns_BSBezierCurve_ctor {
@@ -97,22 +98,11 @@ void ArrayPair::Clear() { first.Clear(); second.Clear(); }
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_BSBezierCurve_GetPosition {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 
-class BSBezierCurve {
-public:
-    NiPoint3 GetPosition(float afTime) const;
-
-protected:
-    float GetBernsteinValue(unsigned int degree, unsigned int index, float time) const;
-    struct Sample;
-    BSTArray<NiPoint3, BSTArrayHeapAllocator> PointsA;
-    BSTArray<Sample, BSTArrayHeapAllocator> SamplesA;
-};
 
 extern "C" const NiPoint3 NiPoint3_ZERO;
 
@@ -140,7 +130,6 @@ NiPoint3 BSBezierCurve::GetPosition(float afTime) const
     }
     return result;
 }
-}   // namespace ns_BSBezierCurve_GetPosition
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

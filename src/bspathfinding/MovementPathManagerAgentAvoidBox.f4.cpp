@@ -18,12 +18,13 @@
 #include "shared/MovementAgent.h"
 #include "shared/IMovementQueryPathFollowing.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/BSPathingDoor.h"
+#include "types/MovementAvoidBoxManager.h"
 
 // @f4 0x14254b210
 namespace ns_MovementPathManagerAgentAvoidBox_ctor {
-class BSNavmeshInfo;
-class BSPathingCell;
-class BSPathingDoor;
 class IMovementControllerRegisterInterface;
 
 // src: PC_PDB_2019 (BSTSmartPointerIntrusiveRefCount)
@@ -277,10 +278,6 @@ private:
 
 
 
-class MovementAvoidBoxManager {
-public:
-    bool RemoveOperation(unsigned int agentId);
-};
 
 extern "C" bool bUseActorAvoidBox_uValue_str;
 extern "C" MovementAvoidBoxManager* BSTSingletonSDMBase_pinstanceS_MovementAvoidBoxManager;
@@ -404,7 +401,6 @@ public:
     }
 };
 
-class BSNavmeshInfo;
 class BSPathingLocation {
 public:
     BSPathingLocation();

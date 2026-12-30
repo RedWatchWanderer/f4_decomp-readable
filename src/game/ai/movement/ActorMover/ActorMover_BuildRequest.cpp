@@ -7,10 +7,11 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/BSPathingAvoidNode.h"
 
 extern NiPoint3 DefaultRotationSpeedMultS_ActorMover;
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingLocation
 {
 public:
@@ -31,7 +32,6 @@ public:
     BSPathingLocation MakePathingLocation(const Actor* apActor);
 };
 
-class BSPathingAvoidNode;
 template<class T, class Allocator>
 class BSTArrayRefCounted
 {

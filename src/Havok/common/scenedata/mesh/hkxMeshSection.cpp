@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include "havok_base.h"
+#include "types/hkxIndexBuffer.h"
 
 // @f4 0x141a9a8e0
 namespace ns_hkxMeshSection_getNumTriangles {
@@ -285,9 +286,6 @@ void call(hkRefPtr* a, const hkRefPtr& b) {
 namespace ns_hkArrayBase_hkRefPtr_hkxIndexBuffer_pushBack {
 
 
-class hkxIndexBuffer : public hkReferencedObject
-{
-};
 
 template <typename T>
 class hkRefPtr
@@ -541,9 +539,6 @@ class hkContainerHeapAllocator : public hkMemoryAllocator
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkxIndexBuffer : public hkReferencedObject
-{
-};
 
 template <typename T>
 class hkRefPtr

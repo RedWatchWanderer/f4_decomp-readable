@@ -10,6 +10,8 @@
 #include "shared/hkObj.h"
 #include "havok_base.h"
 #include "fields/hkObjectResource.h"
+#include "types/hkClassNameRegistry.h"
+#include "types/hkClass.h"
 
 // @f4 0x141940b70
 namespace ns_hkObjectResource_getName {
@@ -49,9 +51,6 @@ public:
 
 
 
-class hkClassNameRegistry
-{
-};
 
 class hkTypeInfoRegistry
 {
@@ -113,7 +112,6 @@ uint64_t hkObjectResource_getContentsPointer(int64_t self,int64_t typeName)
 // @f4 0x141940da0
 namespace ns_hkObjectResource_stealContentsPointer {
 // An object resource: the vtable, then the two object pointers it can give away.
-class hkClass;
 struct hkObjectResource {
     void** m_vtable;
     void* unk08;
@@ -293,22 +291,7 @@ void hkObjectResource_setTypeInfoRegistry(Object* apArg1, void* apArg2)
 // @f4 0x141940f00
 namespace ns_baseOrSameClass_hkObjectResource {
 
-class hkClass
-{
-public:
-	hkBool isSuperClass(const hkClass& klass) const;
-};
 
-class hkClassNameRegistry
-{
-public:
-	virtual void slot0();
-	virtual void slot1();
-	virtual void getClassType();
-	virtual void deleteThisReferencedObject();
-	virtual void getName();
-	virtual const hkClass* getClassByName(const char* name) const;
-};
 
 // src: PC_PDB_2019 0x141940f00
 bool baseOrSameClass(const char* typeName, const char* topLevelClassName, const hkClassNameRegistry& classReg)

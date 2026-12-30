@@ -1,13 +1,14 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hkDiagonalizedMassProperties.h"
 #include "hkcdRay.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hkGeometry.h"
 
 namespace hknpShapeType { enum Enum : int; }
 namespace hkcdGsk { struct Cache; }
 class hkcdVertex;
 class hknpShapeSignals;
 class hknpCollisionQueryCollector;
-class hkRefCountedProperties;
 struct hknpCdBody;
 struct hknpShapeKeyMask;
 struct hknpShapeCollector;
@@ -18,7 +19,6 @@ struct hknpAabbQuery;
 struct hknpQueryFilterData;
 struct hknpShapeQueryInfo;
 struct hknpSolverInfo;
-struct hkGeometry;
 template <class T> class hkBlockStream { public: class Writer; };
 
 class __declspec(align(16)) hknpShape : public hkReferencedObject

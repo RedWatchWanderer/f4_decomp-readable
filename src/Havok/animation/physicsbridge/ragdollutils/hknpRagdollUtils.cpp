@@ -14,6 +14,7 @@
 #include "shared/ValueBuffer.h"
 #include "hknpCollisionTypes.h"
 #include "fields/hkaSkeleton.h"
+#include "types/hkpConstraintData.h"
 
 // @f4 0x1419c3420
 namespace ns_hknpRagdollUtils_matchBoneToBody {
@@ -688,13 +689,6 @@ void* hkaBone_ctor_hknpRagdollUtils(Object* apArg1)
 namespace ns_hkArray_dtor_hknpRagdollUtils {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419c4350)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -702,22 +696,6 @@ struct Elem {
     uint64_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hknpRagdollUtils
@@ -1060,7 +1038,6 @@ template void hkArrayBase<void*>::_pushBack(hkMemoryAllocator& alloc, void* cons
 
 // @f4 0x1419c4740
 namespace ns_hkArrayBase_hknpConstraintCinfo_pushBack {
-class hkpConstraintData : public hkReferencedObject {};
 namespace hknpConstraint { enum FlagsEnum { NO_FLAGS = 0 }; }
 class hknpConstraintCinfo {
 public:
@@ -1123,13 +1100,6 @@ HashSlot* hkArrayBase_hknpRagdollUtils_ConstraintTreeNode_reserve(HashTable* tab
 namespace ns_hkArray_clearAndDeallocate_hknpRagdollUtils {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419c4840)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 

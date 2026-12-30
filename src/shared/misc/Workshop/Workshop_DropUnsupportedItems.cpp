@@ -16,10 +16,13 @@
 #include "NiAVObject.h"
 #include "shared/BSPointerHandleManagerInterface.h"
 #include "shared/BSTArrayIteratorBase.h"
+#include "types/BGSLocationRefType.h"
+#include "types/Projectile.h"
+#include "types/BaseExtraList.h"
+#include "types/BGSKeyword.h"
+#include "types/bhkIWorldStepListener.h"
 
-class BGSLocationRefType;
 class TESBoundObject : public TESForm {};
-class Projectile;
 // The primary reference table calls Get3D at slot 140 and IsProjectile at slot 181.
 struct ReferenceMethods {
   void *referenceMethods[140];
@@ -214,8 +217,6 @@ extern void TESObjectREFR_SetLocationOnReference(TESObjectREFR *, const NiPoint3
 extern bool TESObjectREFR_CanBeMoved(TESObjectREFR *);
 extern void TESForm_SetInGameFormFlags(TESForm *, unsigned short, bool);
 class hknpBSWorld;
-class BaseExtraList;
-class BGSKeyword : public TESForm {};
 struct LOADED_REF_DATA {
   void *HandleList;
   NiPointer<NiAVObject> m_spData3D;
@@ -250,12 +251,6 @@ struct ReadGuard {
       lock->UnlockRead();
   }
 };
-class BaseExtraList {
-public:
-  BSExtraData *pHead;
-  BSExtraData **ppTail;
-  unsigned char *pFlags;
-};
 class ExtraDataList {
 public:
   unsigned int uiRefCount;
@@ -268,7 +263,6 @@ public:
 };
 
 class hkTaskQueue;
-class bhkIWorldStepListener;
 class hkbnpPhysicsInterface;
 class bhkWorld : public NiRefObject {
 public:

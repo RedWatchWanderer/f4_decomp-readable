@@ -3,6 +3,9 @@
 #include <intrin.h>
 #include <new>
 #include "shared/BGSPackageDataList.h"
+#include "types/TESObjectCELL.h"
+#include "AIProcess.h"
+#include "types/BGSAIOperationsMeter.h"
 
 // @f4 0x1406ea6d0
 namespace ns_BGSProcedureOrbit_ProcessHigh {
@@ -79,7 +82,6 @@ public:
   long refCount;
 };
 extern char IMovementQueryPathingState_TypeString;
-class TESObjectCELL;
 class TESWorldSpace;
 class IAIWorldLocation {
 public:
@@ -95,7 +97,6 @@ public:
   virtual TESWorldSpace *GetWorldSpace() const;
 };
 struct ActorMethods;
-class AIProcess;
 class Actor {
 public:
   ActorMethods *methods;
@@ -159,10 +160,6 @@ public:
   virtual void InitExecState(BGSProcessContext &) const;
   ParameterArray Parameters;
   void ProcessHigh(BGSProcessContext &) const throw();
-};
-class BGSAIOperationsMeter {
-public:
-  void LogPathing() throw();
 };
 extern BGSAIOperationsMeter *BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;
 extern __declspec(thread) unsigned etMemContextS;

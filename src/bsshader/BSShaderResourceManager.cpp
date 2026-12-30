@@ -24,6 +24,9 @@
 #include "NiExtraData.h"
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
+#include "types/IRendererResourceManager.h"
+#include "types/BSShaderProperty.h"
+#include "types/NiCloningProcess.h"
 
 // @f4 0x1428e0740
 namespace ns_BSShaderResourceManager_CreateTriShape_NiStream {
@@ -853,10 +856,6 @@ public:
     unsigned char SavedDegradeLevel;
 };
 
-class IRendererResourceManager {
-public:
-    virtual ~IRendererResourceManager();
-};
 
 class BSShaderResourceManager : public IRendererResourceManager {
     virtual bool UpdateStreamingTextureToDesiredMipLevel(NiTexture* apTexture,
@@ -989,7 +988,6 @@ class NiTimeController;
 class NiNode;
 class NiCollisionObject;
 class NiShadeProperty;
-class BSShaderProperty;
 class NiSkinInstance;
 
 struct NiBound
@@ -1103,7 +1101,6 @@ protected:
     static void UpdateInitState(char* buffer, unsigned int* initFence); // src: PC_PDB_2019 0x141b0f450
 };
 
-class NiCloningProcess;
 
 // src: RTTI
 class NiAVObject
@@ -1449,7 +1446,6 @@ bool BSShaderResourceManager_lambda_8eb7cd8f_helper_func_cdecl(void* apArg)
 }   // namespace ns_BSShaderResourceManager_lambda_8eb7cd8f_helper_func_cdecl
 
 // @f4 0x1428e1b40
-namespace ns_BSMeshLODTriShape_ctor_BSTriShape {
 // src: RTTI (vftable ??_7BSMeshLODTriShape@@6B@) plus the executable's symbol map:
 // the copy constructor of BSMeshLODTriShape, built on the engine's base copy helper.
 class BSMeshLODTriShape;
@@ -1499,7 +1495,6 @@ BSMeshLODTriShape::BSMeshLODTriShape(const BSMeshLODTriShape& other)
     field170 = 0;
     field178 = 0;
 }
-}   // namespace ns_BSMeshLODTriShape_ctor_BSTriShape
 
 // @f4 0x1428e1bd0
 namespace ns_BSMeshLODTriShape_ctor_uint64 {

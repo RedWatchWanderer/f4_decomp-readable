@@ -5,7 +5,6 @@
 #include "TESForm.h"
 
 // @f4 0x14056c830
-namespace ns_BGSMovementType_dtor {
 // src: PC_PDB_2019 0x14056c830
 // BGSMovementType::~BGSMovementType (Shared/TESForms/Character/BGSMovementType.cpp): takes the type out of the
 // name -> movement type map before the form data is cleared.
@@ -83,7 +82,6 @@ BGSMovementType::~BGSMovementType()
     BGSMovementType_MovementTypeMap_at_8.erase(MovementTypeData.typeName);
     TESForm::ClearData();
 }
-}   // namespace ns_BGSMovementType_dtor
 
 // @f4 0x14056d5e0
 namespace ns_ConcreteObjectFormFactory_BGSMovementType_131_91_5_ctor {

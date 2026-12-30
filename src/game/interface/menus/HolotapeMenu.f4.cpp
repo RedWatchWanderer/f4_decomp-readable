@@ -24,6 +24,7 @@
 #include "BSTEventSource.h"
 #include "shared/BSGFxShaderFXTarget.h"
 #include "shared/SWFToCodeFunctionHandler.h"
+#include "types/BGSSoundOutput.h"
 
 // @f4 0x140b81e90
 namespace ns_HolotapeDataManager_SetHolotapeData {
@@ -452,10 +453,6 @@ class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor
 {
 };
 
-// src: PDB 1.10.155 (bases)
-class BGSSoundOutput : public TESForm, public BSISoundOutputModel
-{
-};
 
 // src: PC_PDB_2019 0x141aca5d0 (GetSoundHandle)
 class BSAudioManager

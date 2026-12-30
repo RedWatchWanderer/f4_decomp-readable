@@ -6,9 +6,12 @@
 #include <string.h>
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "types/ID3D11Buffer.h"
+#include "types/D3D11_MAPPED_SUBRESOURCE.h"
+#include "types/ID3D11DeviceContext.h"
+#include "shared/BSShader.h"
 
 // @f4 0x142890fe0
-namespace ns_BSShader_FlushBoneMatrices {
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {
     MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
@@ -18,32 +21,8 @@ struct MemoryContextScope {
 };
 
 
-struct ID3D11Buffer;
 
-struct D3D11_MAPPED_SUBRESOURCE {
-    void* pData;
-    unsigned int RowPitch;
-    unsigned int DepthPitch;
-};
 
-struct ID3D11DeviceContext {
-    virtual long QueryInterface(void* riid, void** ppv);
-    virtual unsigned long AddRef();
-    virtual unsigned long Release();
-    virtual void GetDevice(void** ppDevice);
-    virtual long GetPrivateData(void* guid, unsigned int* pSize, void* pData);
-    virtual long SetPrivateData(void* guid, unsigned int uiSize, const void* pData);
-    virtual long SetPrivateDataInterface(void* guid, void* pData);
-    virtual void VSSetConstantBuffers(unsigned int StartSlot, unsigned int NumBuffers, ID3D11Buffer* const* ppConstantBuffers);
-    virtual void PSSetShaderResources(unsigned int, unsigned int, void* const*);
-    virtual void PSSetShader(void*, void* const*, unsigned int);
-    virtual void PSSetSamplers(unsigned int, unsigned int, void* const*);
-    virtual void VSSetShader(void*, void* const*, unsigned int);
-    virtual void DrawIndexed(unsigned int, unsigned int, int);
-    virtual void Draw(unsigned int, unsigned int);
-    virtual long Map(ID3D11Buffer* pResource, unsigned int Subresource, int MapType, unsigned int MapFlags, D3D11_MAPPED_SUBRESOURCE* pMappedResource);
-    virtual void Unmap(ID3D11Buffer* pResource, unsigned int Subresource);
-};
 
 namespace BSGraphics {
     void CheckCurrentThread();
@@ -79,10 +58,6 @@ public:
     NiPointer<BSSkin::Instance> spSkinInstance;  // 0x140
 };
 
-class BSShader : public NiRefObject {
-public:
-    void FlushBoneMatrices(const BSGeometry& arGeometry);
-};
 
 // The renderer's constant-group steps, inline in the game (each checks the render thread first); names after the
 // community's BSGraphics::Renderer names (GetShaderConstantGroup, FlushConstantGroup, ApplyConstantGroupVS).
@@ -139,4 +114,3 @@ void BSShader::FlushBoneMatrices(const BSGeometry& arGeometry)
         ApplyConstantGroupVS(kPrevBones, 9);
     }
 }
-}   // namespace ns_BSShader_FlushBoneMatrices

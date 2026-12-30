@@ -15,6 +15,9 @@
 #include <intrin.h>
 #include <new>
 #include "shared/IPathBuilder.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSVirtualPathingNode.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x142520ee0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -33,8 +36,6 @@ namespace ns_BSPathBuilder_ApplyMeanderSettings {
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class BSNavmeshInfo;
-class BSVirtualPathingNode;
 
 // src: PC_PDB_2019 BSIntrusiveRefCounted
 struct BSIntrusiveRefCounted
@@ -276,7 +277,6 @@ namespace BSRandom
     float Float0To1();
 }
 
-class ScrapHeap;
 
 // src: PC_PDB_2019 BSPathBuilder
 class BSPathBuilder : public IPathBuilder

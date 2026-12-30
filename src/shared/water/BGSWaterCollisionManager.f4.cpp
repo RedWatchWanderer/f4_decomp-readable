@@ -22,6 +22,13 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "shared/hknpMaterialIdDiscriminant.h"
 #include "NiPoint3A.h"
+#include "types/ExtraDataList.h"
+#include "types/ImageSpaceManager.h"
+#include "types/hknpEventHandlerInput.h"
+#include "types/hknpEvent.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpMotionIdBaseDiscriminant.h"
+#include "types/TESWaterSystem.h"
 
 // @f4 0x1407d7ee0
 namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_ResetAllWaterRefData {
@@ -44,7 +51,6 @@ public:
 
 class TESObjectCELL;
 class TESBoundObject;
-class ExtraDataList;
 class BGSInventoryList;
 struct LOADED_REF_DATA;
 
@@ -427,7 +433,6 @@ public:
     void SetCurrentWaterType(TESWaterForm* apWaterType);
 };
 
-class ImageSpaceManager;
 // ImageSpaceManager::SetUnderwaterBaseData (not named in the map).
 void ImageSpaceManager_SetUnderwaterBaseData(ImageSpaceManager* apManager, const void* apBaseData);
 
@@ -807,8 +812,6 @@ public:
     char objectState[0x24];
 };
 
-struct hknpEventHandlerInput;
-struct hknpEvent;
 struct hknpEventSignal;
 extern hknpEventSignal& hknpWorld_getEventSignal_hknpBodyId(hknpBSWorld*, int, hknpBodyId);
 
@@ -877,8 +880,6 @@ BGSWaterCollisionManager::AutoWater::AutoWater(const hkAabb& arAabb, bhkWorld& a
 namespace ns_BGSWaterCollisionManager_ApplyCurrent {
 #define VSLOT(n) virtual void VirtualSlot##n();
 
-struct hknpBodyIdBaseDiscriminant;
-struct hknpMotionIdBaseDiscriminant;
 
 
 
@@ -1187,10 +1188,6 @@ void BGSWaterCollisionManager::ApplyCurrent(float afDeltaTime, TESObjectREFR* ap
 
 // @f4 0x1407d9390
 namespace ns_BGSWaterCollisionManager_lambda_7caa45bb_operator_call {
-class TESWaterSystem {
-public:
-    void SetUnderwaterVariables(bool underwater, float level);
-};
 extern TESWaterSystem* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 extern const float real_7f7fffff;
 

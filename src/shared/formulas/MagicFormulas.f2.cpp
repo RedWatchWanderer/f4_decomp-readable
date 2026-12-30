@@ -2,15 +2,11 @@
 #include "f4_common.h"
 #include <math.h>
 #include "Setting.h"
+#include "types/MagicFormulas.h"
 
 // @f4 0x140665f20
-namespace ns_MagicFormulas_CalcWortcraftMagnitude {
 extern SettingT<GameSettingCollection> fWortcraftStrCostDenom;
 
-class MagicFormulas {
-public:
-    static int CalcWortcraftMagnitude(float magnitude, int skill);
-};
 
 // src: PC_PDB_2019 0x140665f20
 int MagicFormulas::CalcWortcraftMagnitude(float magnitude, int skill)
@@ -20,7 +16,6 @@ int MagicFormulas::CalcWortcraftMagnitude(float magnitude, int skill)
     const float divisor = static_cast<float>(skill) / scale;
     return static_cast<int>(magnitude / (divisor != 0.0f ? divisor : 1.0f));
 }
-}   // namespace ns_MagicFormulas_CalcWortcraftMagnitude
 
 // @f4 0x140665f80
 extern float fMagicCEEnchantMagOffset_uValue_str;

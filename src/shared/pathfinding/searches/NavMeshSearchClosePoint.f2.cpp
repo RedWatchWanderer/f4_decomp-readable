@@ -5,6 +5,9 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "types/BSNavmesh.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BSNavmeshInfo.h"
 
 // @f4 0x140781020
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -16,7 +19,6 @@ namespace ns_NavMeshSearchClosePoint_SetNodeData {
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
 // src: PC_PDB_2019 (BSFastNavmeshTriLocation: the navmesh, the triangle and the point on it)
-class BSNavmesh;
 struct BSFastNavmeshTriLocation
 {
     BSNavmesh* pNavmesh;            // 0x00
@@ -25,10 +27,6 @@ struct BSFastNavmeshTriLocation
     NiPoint3 kLocation;        // 0x10
 };
 
-// src: PC_PDB_2019 (BSFastNavmeshEdgeHandle)
-struct BSFastNavmeshEdgeHandle
-{
-};
 
 // src: PC_PDB_2019 (BSNavmeshTriangle: the flags byte at 0x14; bit 1 is reasoned as the "preferred" mark)
 struct BSNavmeshTriangle
@@ -113,7 +111,6 @@ struct BSNavmeshTriangle {
   unsigned char traversalFlags;
   bool isWater() const { return (traversalFlags & 2) != 0; }
 };
-class BSNavmeshInfo;
 class BSNavmesh {
 public:
   char base[16];
@@ -134,7 +131,6 @@ struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
                            const NiPoint3 &pt)
       : BSFastNavmeshTriHandle(tri), position(pt) {}
 };
-struct BSFastNavmeshEdgeHandle;
 template <class Data, class Link> class AStarNode {
 public:
   float cost, heuristic;

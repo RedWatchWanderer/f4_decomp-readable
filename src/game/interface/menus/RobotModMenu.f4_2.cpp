@@ -12,6 +12,7 @@
 #include "BSExtraData.h"
 #include "Actor.h"
 #include "TESForm.h"
+#include "types/BaseExtraList.h"
 
 // @f4 0x140baa5b0
 namespace ns_RobotModMenu_dtor {
@@ -287,13 +288,6 @@ public:
 };
 
 
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char aeType) const;
-
-    unsigned char pad00[0x18];
-};
 
 class ExtraDataList
 {

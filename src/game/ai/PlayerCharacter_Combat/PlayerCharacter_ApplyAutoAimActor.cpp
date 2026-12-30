@@ -23,8 +23,12 @@
 #include "TESForm.h"
 #include <math.h>
 #include <float.h>
+#include "types/NiNode.h"
+#include "types/BGSBodyPartData.h"
+#include "types/BGSBodyPart.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSProjectileData.h"
 
-class NiNode;
 class Actor;
 class PlayerCharacter;
 class Projectile;
@@ -32,8 +36,6 @@ class BGSProjectile;
 class TESObjectWEAP;
 class TESAmmo;
 class MagicItem;
-class BGSBodyPartData;
-class BGSBodyPart;
 class VATSCommand;
 class VATS;
 
@@ -155,10 +157,6 @@ public:
     unsigned int uiIndex;
 };
 
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-    virtual ~TBO_InstanceData();
-};
 
 class BGSObjectInstance {
 public:
@@ -181,16 +179,7 @@ public:
     uint8_t pad2d0[0x30];
 };
 
-class BGSBodyPart {
-public:
-    BSFixedString NodeName;
-    BSFixedString TargetName;
-};
 
-class BGSBodyPartData {
-public:
-    BGSBodyPart* GetBodyPart(BGSBodyPartDefs::LIMB_ENUM aeLimb) const;
-};
 
 class BSUtilities {
 public:
@@ -211,8 +200,6 @@ public:
     unsigned int eMode;
 };
 
-class NiNode : public NiAVObject {
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -493,10 +480,6 @@ public:
     unsigned __int64 uiFlags;
 };
 
-struct BGSProjectileData {
-    unsigned int iFlags;
-    float fGravity;
-};
 
 class BGSProjectile {
 public:

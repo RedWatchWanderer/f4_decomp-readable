@@ -7,7 +7,6 @@
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hkgpConvexHull_getBoundingBox {
 #define g_vectorfConstants g_vectorfConstants_2
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 #define hkSse_floatThree hkMath_hkSse_floatThree
@@ -91,7 +90,6 @@ hkAabb hkgpConvexHull::getBoundingBox(Inputs inputs, float scale,
   }
   return result;
 }
-}   // namespace ns_hkgpConvexHull_getBoundingBox
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")

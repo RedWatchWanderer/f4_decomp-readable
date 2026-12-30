@@ -34,6 +34,15 @@
 #include "NiAVObject.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "BSReadWriteLock.h"
+#include "types/HavokBodySaveLoad.h"
+#include "types/BSGeometry.h"
+#include "types/NiNode.h"
+#include "types/BGSBodyPart.h"
+#include "NiObjectNET.h"
+#include "types/BGSBodyPartData.h"
+#include "types/BSDismembermentExtraData.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1402adc00
 namespace ns_BGSDismembermentManager_ProcessQueuedDismemberments {
@@ -293,7 +302,6 @@ public:
       new (slot) T(value);
   }
 };
-struct HavokBodySaveLoad;
 struct FinalizeDismembermentData {
   BSTObjectArena<DetachObject> DetachObjects;
   BSTObjectArena<NiPointer<NiAVObject>> UncullObjects;
@@ -430,7 +438,6 @@ public:
 };
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
-class BSGeometry : public NiAVObject {};
 struct MarkGeometry {
   int operator()(BSGeometry *geometry) const {
     geometry->m_uFlags |= 0x100000;
@@ -904,8 +911,6 @@ bool BGSDismembermentManager::DismemberStateRing::TryPush(const DISMEMBERMENT_CR
 namespace ns_BGSDismembermentManager_HandleLimbReplacement {
 // src: PC_PDB_2019 0x1402b0280
 
-class NiNode;
-class BGSBodyPart;
 
 class NiRefObjectT {
 public:
@@ -922,14 +927,7 @@ public:
     virtual NiNode* IsNode();
 };
 
-class NiObjectNET {
-public:
-    bool RemoveExtraData(const BSFixedString& arName);
-    bool AddExtraData(NiExtraData* apExtraData);
-};
 
-class NiNode : public NiObjectNET {
-};
 
 template <class T>
 class NiPointer {
@@ -952,10 +950,6 @@ enum CAUSE_OF_DEATH { };
 }
 
 
-class BGSBodyPartData {
-public:
-    BGSBodyPart* GetBodyPart(BGSBodyPartDefs::LIMB_ENUM aeLimb) const;
-};
 
 class TESFormT {
 public:
@@ -1531,10 +1525,6 @@ public:
     TESObjectCELL* pParentCell;   // B8
 };
 
-struct HavokBodySaveLoad
-{
-    uint8_t data[0x38];
-};
 
 
 template <class T, class Allocator, unsigned int N>
@@ -2105,7 +2095,6 @@ struct BSAutoWriteLockPolicy {
 };
 
 
-class BSDismembermentExtraData;
 
 class NiExtraDataContainer;
 
@@ -2117,10 +2106,6 @@ protected:
     static void UpdateInitState(char* mgr, unsigned int* state);
 };
 
-class BSDismembermentExtraData {
-public:
-    BSDismembermentExtraData();
-};
 
 
 template <class T, class Alloc>
@@ -2424,7 +2409,6 @@ public:
   }
   bool operator==(const BSFixedString &rhs) const { return entry == rhs.entry; }
 };
-struct BSTObjectArenaScrapAlloc;
 struct BSDismember {
   struct BoneMapEntry {
     BSFixedString key;
@@ -2732,13 +2716,6 @@ public:
     const char* data;
 };
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc
-{
-    void* Allocate(unsigned int size) const;
-
-    ScrapHeap* pScrapHeap;
-};
 
 namespace BSDismember
 {
@@ -2982,16 +2959,7 @@ struct BSTTuple
 	T2 second;   // 08
 };
 
-struct HavokBodySaveLoad
-{
-	char data[0x38];
-};
 
-// The heap behind a BSTObjectArena's pages.
-struct BSTObjectArenaHeapAlloc
-{
-	void Deallocate(void* apPage) const;
-};
 
 // A queue of objects kept in pages of N; objects are read from the head page and written to the tail page.
 template <class T, class Allocator, unsigned int N>

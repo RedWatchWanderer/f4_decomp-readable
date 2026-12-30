@@ -4,6 +4,8 @@
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
 #include <math.h>
+#include "types/PlayerCamera.h"
+#include "shared/NiQuaternion.h"
 
 // @f4 0x141247db0
 namespace ns_HorseCameraState_UpdateRotation {
@@ -60,20 +62,6 @@ public:
 template bool BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<Actor>& arSmartPointer);
 
-class PlayerCamera
-{
-public:
-    bool GetCameraTarget(NiPointer<Actor>& arTarget) const;
-};
-class NiQuaternion
-{
-public:
-    void FromEulerAnglesXYZ(float afX, float afY, float afZ);
-    float w;
-    float x;
-    float y;
-    float z;
-};
 void BSWrap(float& arValue, float afMin, float afMax);
 extern float g_fHorseMaxAngleSetting;
 static const float fHorseMaxAngleRadsC = g_fHorseMaxAngleSetting;

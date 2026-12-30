@@ -7,6 +7,12 @@
 #include <math.h>
 #include "NiPoint3A.h"
 #include "BSTSingletonImplicit.h"
+#include "AIProcess.h"
+#include "types/bhkCharacterController.h"
+#include "ActorValue.h"
+#include "types/ActiveEffect.h"
+#include "types/ValueModifierEffect.h"
+#include "types/JetpackEffect.h"
 
 // @f4 0x140c60970
 namespace ns_JetpackEffect_HandleEvent {
@@ -85,7 +91,6 @@ class BGSInventoryList;
 class ExtraDataList;
 class TESForm;
 class BGSLocation;
-class AIProcess;
 class ActorMover;
 class BGSKeyword;
 class MovementControllerNPC;
@@ -413,7 +418,6 @@ void JetpackEffect_Update(JetpackEffectUpdateView* effect, float time)
 
 // @f4 0x140c61110
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_JetpackEffect_UpdateJetpack {
 #define NIPOINT3_SPECIAL_MEMBERS
 
 class ActorValueInfo;
@@ -427,26 +431,11 @@ public:
     virtual void ModBaseActorValue(const ActorValueInfo&, float);
     virtual void ModActorValue(unsigned, const ActorValueInfo&, float);
 };
-class bhkCharacterController {
-public:
-    void SetVelocityModifier(const NiPoint3A&, float);
-    float GetFallDistance() const;
-    void GetPosition(NiPoint3&) const;
-    char controllerState[0x328];
-    float fFallStartHeight;
-};
 class Actor {
 public:
     char referenceState[0x58];
     ActorValueOwner actorValues;
     bhkCharacterController* GetCharController() const;
-};
-class ActorValue {
-public:
-    ActorValueInfo* pABSORB_CHANCE;
-    ActorValueInfo* pACTION_POINTS;
-    ActorValueInfo* actorValues[48];
-    ActorValueInfo* pPOWER_ARMOR_BATTERY;
 };
 namespace PowerArmor {
     bool QActorInPowerArmor(const Actor&);
@@ -456,32 +445,6 @@ extern Actor* pPlayer_2;
 extern const NiPoint3 NiPoint3_ZERO;
 extern SettingT<GameSettingCollection> fJetpackTimeToSustained, fJetpackThrustInital, fJetpackThrustSustained;
 extern SettingT<GameSettingCollection> fJetpackDrainIntial, fJetpackDrainSustained, fPowerArmorPowerDrainPerActionPoint;
-class ActiveEffect {
-public:
-    float GetMagnitude() const;
-    virtual ~ActiveEffect();
-    char effectState[0x78];
-    float fMagnitude;
-    unsigned uiFlags, eConditionStatus;
-    unsigned short usUniqueID;
-    unsigned eCastingSource;
-};
-class ValueModifierEffect : public ActiveEffect {
-protected:
-    Actor* GetTarget();
-    virtual void Update(float);
-public:
-    const ActorValueInfo* pWhichActorValue;
-    float fLastAVDelta;
-};
-class JetpackEffect : public ValueModifierEffect {
-    char inputAndMenuState[0x28];
-    float fVelocityModAccumulated, fJetpackActiveTime;
-    bool bJetpackThrustActive;
-    void UpdateJetpack(float&);
-public:
-    void JetpackStop();
-};
 
 // src: PC_PDB_2019 0x140c61110
 void JetpackEffect::UpdateJetpack(float& afTimeDelta) {
@@ -536,5 +499,4 @@ void JetpackEffect::UpdateJetpack(float& afTimeDelta) {
     if (actor->actorValues.GetActorValue(*pWhichActorValue) <= 0.0f)
         JetpackStop();
 }
-}   // namespace ns_JetpackEffect_UpdateJetpack
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

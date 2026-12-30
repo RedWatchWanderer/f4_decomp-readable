@@ -11,6 +11,7 @@
 #include <new>
 #include <memory>
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/BGSKeyword.h"
 
 namespace BSContainer {
     enum ForEachResult { Stop, Continue };
@@ -26,7 +27,6 @@ public:
     static bool IsSwitch(const TESForm*);
 };
 
-class BGSKeyword;
 extern BGSKeyword* CanBePowered_pForm;
 extern ActorValueInfo* CanBePoweredAV_pForm;
 extern unsigned uWorkshopLogicGateLoopFailsafe_uValue_str;

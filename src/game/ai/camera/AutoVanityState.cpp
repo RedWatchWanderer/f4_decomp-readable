@@ -9,6 +9,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/TESCamera.h"
+#include "shared/NiQuaternion.h"
 
 // @f4 0x141241b50
 namespace ns_AutoVanityState_lambda_3917b636_operator_call {
@@ -343,17 +344,6 @@ namespace ns_AutoVanityState_GetRotation {
 
 // Private stand-ins until include/ has the types.
 
-// src: CommonLibF4 NiQuaternion.h
-class NiQuaternion
-{
-public:
-    void FromEulerAnglesXYZ(float, float, float);   // sets the quaternion from three angles
-
-    float w;
-    float x;
-    float y;
-    float z;
-};
 
 
 // src: RTTI (TESCameraState); camera after CommonLibF4 TESCamera.h

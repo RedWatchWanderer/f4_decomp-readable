@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include <new>
 #include "shared/NiBinaryStream.h"
+#include "types/NiTextKey.h"
 
 // @f4 0x141c46890
 namespace ns_NiTextKeyExtraData_CopyMembers {
@@ -349,7 +350,6 @@ public:
 };
 
 // src: RTTI
-class NiTextKey;
 class NiTextKeyExtraData : public NiExtraData {
 public:
     NiTextKeyExtraData() : m_uiNumKeys(0), m_pKeys(0) {}

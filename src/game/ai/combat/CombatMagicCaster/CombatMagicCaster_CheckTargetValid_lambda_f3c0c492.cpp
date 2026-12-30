@@ -1,6 +1,7 @@
 #include "Actor.h"
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
+#include "types/EffectItem.h"
 template <class T> class NiPointer {
 public:
   T *ptr;
@@ -116,12 +117,6 @@ class EffectSetting {
 public:
   char effectData[0xf4];
   int eDelivery;
-};
-class EffectItem {
-public:
-  char data[0x10];
-  EffectSetting* pEffectSetting;
-  int GetArea() const throw();
 };
 extern float fMagicUnitsPerFoot_uValue_str;
 struct TargetFilter;

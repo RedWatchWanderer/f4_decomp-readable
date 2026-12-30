@@ -33,7 +33,6 @@ void cleanupLoadedObjecthclSimpleMeshBoneDeformOperator(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthclSimpleMeshBoneDeformOperator
 
 // @f4 0x141e00df0
-namespace ns_hclSimpleMeshBoneDeformOperator_ctor_hkFinishLoadedObjectFlag {
 // The default constructor of hclSimpleMeshBoneDeformOperator: the hclOperator part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (17).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -69,7 +68,6 @@ hclSimpleMeshBoneDeformOperator::hclSimpleMeshBoneDeformOperator()
 {
     type = 17;
 }
-}   // namespace ns_hclSimpleMeshBoneDeformOperator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141e00e30
 namespace ns_hkArray_dtor_hclSimpleMeshBoneDeformOperator {

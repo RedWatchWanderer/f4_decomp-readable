@@ -6,6 +6,8 @@
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 #include <new>
+#include "types/ScrapHeap.h"
+#include "types/BSNavmeshInfo.h"
 
 // @f4 0x142514040
 namespace ns_BSNavmeshInfoMap_ctor {
@@ -90,7 +92,6 @@ void BSNavmeshInfoMap_FindPreferredConnectedNavmeshInfosFromPoint(NavMeshInfoMap
 // @f4 0x142514830
 namespace ns_AddUnique_BSNavmeshInfo_BSScrapArrayAllocator {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* scrapHeap;      // 0x00
@@ -283,7 +284,6 @@ struct ListNode
     void*     value;
 };
 
-class ScrapHeap;
 
 struct MemoryManager
 {
@@ -545,11 +545,6 @@ namespace BSContainer {
     };
 }
 
-class BSNavmeshInfo {
-public:
-    uint32_t NavMeshID;
-    NiPoint3 ApproxLocation;
-};
 
 template <class T>
 class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {

@@ -4,6 +4,7 @@
 #include <type_traits>
 #include "SEX.h"
 #include "shared/TESObjectWEAP.h"
+#include "types/BGSMovementType.h"
 
 
 class BSFixedString { // src: PC_PDB_2019 0x141b41ca0
@@ -98,7 +99,6 @@ struct Group {
 }
 
 class TESQuest;
-class BGSMovementType;
 class BGSVoiceType;
 class BGSBodyPartData;
 class BGSMaterialType;

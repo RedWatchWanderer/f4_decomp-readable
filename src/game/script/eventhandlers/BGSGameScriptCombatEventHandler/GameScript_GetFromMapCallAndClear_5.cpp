@@ -4,6 +4,7 @@
 #include "shared/BSIntToType.h"
 #include "TESObjectREFR.h"
 #include "shared/EffectSetting.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // src: PDB 1.10.155 (GameScript::GetFromMapCallAndClear<unsigned __int64,GameScript::Internal::MagicEffectApplyRegistrationList,<lambda_6ceeec5bb504410218d413efc75d68ec> >, parameters)
 // src: PDB 1.10.155 (class, struct, member, method, enumerator and layout of the stand-in types)
@@ -153,11 +154,6 @@ struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
     BSTScatterTableEntry* pNext;
 };
 
-// src: PDB 1.10.155 (struct template BSTScatterTableHeapAllocator)
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 // src: PDB 1.10.155 (struct template BSTScatterTableTraits; typedef names are ours)
 template <class TLookup, class TStored, template <class, class> class TStorage, class THashPolicy, class TAllocator, unsigned int CHUNK>

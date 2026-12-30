@@ -20,8 +20,8 @@
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "shared/hknpMaterialIdDiscriminant.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/TESObjectCELL.h"
 
-class TESObjectCELL;
 class hknpShape;
 
 // src: PC_PDB_2019 fHk2BSScaleSC, file-local constant (one copy per source file)

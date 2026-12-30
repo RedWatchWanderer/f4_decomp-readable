@@ -8,6 +8,14 @@
 #include "MemoryManager.h"
 #include "NiPoint4.h"
 #include "NiAVObject.h"
+#include "types/NiPlane.h"
+#include "types/NiNode.h"
+#include "types/BSGeometry.h"
+#include "types/BSFadeNode.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiPSysSpawnModifier.h"
+#include "types/NiPSysColliderManager.h"
+#include "types/NiPSysCollider.h"
 
 // @f4 0x141c751a0
 namespace ns_NiPSysPlanarCollider_CreateClone {
@@ -49,12 +57,6 @@ public:
     float z;
 };
 
-class NiPlane
-{
-public:
-    NiPoint3 m_kNormal;
-    float m_fConstant;
-};
 
 
 
@@ -64,33 +66,10 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern const NiPoint3 NiPoint3_UNIT_Y;
 
 
-class NiNode;
 class NiRTTI;
-class BSGeometry;
 class NiSwitchNode;
-class BSFadeNode;
-class NiCloningProcess;
-class NiPSysSpawnModifier;
 
 // Layout from the NiPSysCollider constructor (0x141c812b0) and CopyMembers (0x141c80c40); field names unknown.
-class NiPSysColliderManager;
-class NiPSysCollider : public NiObject
-{
-public:
-    void CopyMembers(NiPSysCollider* pkDest, NiCloningProcess& kCloning);
-
-protected:
-    float fUnknown10;                   // meaning unknown
-    bool bUnknown14;                    // meaning unknown
-    bool bUnknown15;                    // meaning unknown
-    NiPSysSpawnModifier* pUnknown18;    // meaning unknown
-    float fUnknown20;                   // meaning unknown
-    float fUnknown24;                   // meaning unknown
-    float fUnknown28;                   // meaning unknown
-    unsigned int uiUnknown2C;           // meaning unknown
-    NiPSysColliderManager* pUnknown30;                   // meaning unknown
-    NiPSysCollider* pUnknown38;         // meaning unknown (a reference-counted pointer)
-};
 
 class NiPSysPlanarCollider : public NiPSysCollider
 {
@@ -179,12 +158,7 @@ public:
 extern const NiPoint3 NiPoint3_UNIT_X; // NiPoint3::UNIT_X
 extern const NiPoint3 NiPoint3_UNIT_Y; // NiPoint3::UNIT_Y
 
-class NiPSysSpawnModifier;
 
-class NiPSysCollider : public NiObject {
-private:
-    unsigned char colliderState[0x30];
-};
 
 class __declspec(align(16)) NiPSysPlanarCollider : public NiPSysCollider {
 public:

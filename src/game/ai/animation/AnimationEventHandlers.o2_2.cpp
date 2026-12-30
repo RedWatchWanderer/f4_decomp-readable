@@ -11758,8 +11758,6 @@ extern int MemoryManager_Instance_uiinitFence;
 // Initialises the heap the first time it is used.
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
-class Actor;
-class BSFixedString;
 
 template <class Owner, class Event>
 class IHandlerFunctor;

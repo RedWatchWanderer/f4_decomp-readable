@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include "shared/IFormFactory.h"
 #include "NiPointer.h"
+#include "types/NiProperty.h"
 
 // @f4 0x1404b16a0
 namespace ns_BGSMaterialObject_ctor {
@@ -1087,9 +1088,6 @@ void BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Clear(int64_t *s
 // @f4 0x1404b2c20
 namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Clear {
 
-// src: RTTI (class key)
-class NiProperty : public NiRefObject {
-};
 
 
 // BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>

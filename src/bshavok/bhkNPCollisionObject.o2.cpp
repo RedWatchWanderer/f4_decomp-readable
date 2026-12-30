@@ -11,6 +11,10 @@
 #include "NiPointer.h"
 #include "NiAVObject.h"
 #include "shared/NiTFlags.h"
+#include "types/hknpPhysicsSystem.h"
+#include "types/bhkNPCollisionObjectBase.h"
+#include "types/NiCollisionObject.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
 
 // @f4 0x141d7f260
 class bhkNPCollisionObject;
@@ -221,7 +225,6 @@ void bhkNPCollisionObject_ClearVelocities()
 namespace ns_bhkNPCollisionObject_AddToWorld {
 // src: PDB 1.10.155 bhkNPCollisionObject::AddToWorld
 
-class hknpPhysicsSystem;
 struct bhkPhysicsSystem {
     char pad[0x18];
     hknpPhysicsSystem* spSystemInstance;
@@ -1127,15 +1130,6 @@ public:
 };
 
 
-class NiAVObject;
-class bhkNPCollisionObjectBase
-{
-public:
-    const void* const* vtable;
-    uint32_t refCount;
-    NiAVObject* sceneObject;
-    uint64_t unk18;
-};
 
 class bhkNPCollisionObject : public bhkNPCollisionObjectBase
 {
@@ -1212,16 +1206,7 @@ bool bhkNPCollisionObject_ApplyLinearImpulse(Object* apArg1, void* apArg2)
 
 // @f4 0x141d7fe90
 namespace ns_bhkNPCollisionObject_ApplyAngularImpulse {
-class NiCollisionObject : public NiObject {
-protected:
-    NiAVObject* m_pkSceneObject;
-};
-class bhkNPCollisionObjectBase : public NiCollisionObject {
-protected:
-    NiTFlags<unsigned short, bhkNPCollisionObjectBase> flags;
-};
 
-struct hknpBodyIdBaseDiscriminant;
 struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant> {
     hknpBodyId() : hkHandle(InvalidValue) {}
 };

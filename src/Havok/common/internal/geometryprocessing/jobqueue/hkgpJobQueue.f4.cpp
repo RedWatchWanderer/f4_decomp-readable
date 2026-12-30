@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkSemaphore.h"
 
 // @f4 0x1419ee200
 namespace ns_hkgpJobQueue_dtor {
@@ -147,10 +148,6 @@ extern "C" {
     __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 }
 
-class hkSemaphore {
-public:
-    void release(int count);
-};
 
 struct hkgpJob_9ee590 {
     virtual ~hkgpJob_9ee590() {}

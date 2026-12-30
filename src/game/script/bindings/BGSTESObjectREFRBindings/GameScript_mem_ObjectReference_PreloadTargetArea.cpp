@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
+#include "types/DoorTeleportData.h"
 
 // src: PC_PDB_2019 0x14140c7c0
 
@@ -21,12 +22,6 @@ public:
 
 class TESWorldSpace;
 
-class DoorTeleportData {
-public:
-    TESObjectCELL* GetTeleportCell();
-    TESWorldSpace* GetTeleportWorldSpace();
-    const NiPoint3& GetTeleportPosition();
-};
 
 
 namespace BSScript {

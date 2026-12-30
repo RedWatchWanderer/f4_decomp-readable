@@ -6,6 +6,7 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "types/BSTempEffect.h"
 
 // @f4 0x140c7bf20
 namespace ns_ReferenceEffect_Update {
@@ -271,21 +272,6 @@ public:
     virtual bool GetAllowNo3D() const;
 };
 
-class BSTempEffect
-{
-public:
-    virtual ~BSTempEffect();
-    virtual bool Update(float afTimeDelta);
-
-    uint32_t uiUnknown8;    // meaning unknown
-    uint32_t uiUnknownC;    // meaning unknown
-    float fLifetime;        // +0x10 (community name)
-    uint32_t uiUnknown14;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-    float fAge;             // +0x20 (community name)
-    uint32_t uiUnknown24;   // meaning unknown
-    uint64_t uiUnknown28;   // meaning unknown
-};
 
 class ReferenceEffect : public BSTempEffect
 {

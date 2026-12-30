@@ -7,16 +7,14 @@
 #include "NiAVObject.h"
 #include "hknpCollisionTypes.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 class TESObjectCELL;
 class TESWorldSpace;
-class bhkNPCollisionObject;
-class ScrapHeap;
 
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
-    void* Allocate(unsigned size) const;
-};
 
 template <class T, class Allocator, unsigned PageSize>
 class BSTObjectArena : public Allocator {
@@ -157,14 +155,8 @@ struct ReferencePtr {
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(unsigned* handle, TESObjectREFR** out);
 extern unsigned Workshop_hCurrentPowerConnection;
 
-class bhkNPCollisionObject {
-public:
-    const hknpShape* GetShape() const;
-    bool GetTransform(hkTransformf& transform) const;
-};
 
 struct hknpCollisionFilter;
-class hknpBody;
 struct hknpClosestPointsQuery {
     hknpCollisionFilter* filter;
     uint16_t materialId;

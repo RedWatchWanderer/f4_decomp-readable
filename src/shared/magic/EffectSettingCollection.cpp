@@ -12,6 +12,7 @@
 #include <new>
 #include "shared/ManagedObject.h"
 #include "shared/EffectSetting.h"
+#include "types/TESFullName.h"
 
 // @f4 0x140072120
 namespace ns_EffectSettingCollection_GetEffectSettings_uint {
@@ -104,13 +105,6 @@ RecordList *EffectSettingCollection_GetEffectSettings(const EffectFilter *filter
 
 // @f4 0x140072420
 namespace ns_EffectSettingCollection_GetEffectSettings_BSSimpleList {
-class TESFullName : public BaseFormComponent {
-public:
-    virtual unsigned int GetFullNameLength() const;
-    virtual const char* GetFullName() const;
-
-    void* strFullName_StringData_pData;
-};
 
 class EffectSetting : public TESForm, public TESFullName {
 };

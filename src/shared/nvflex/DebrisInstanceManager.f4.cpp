@@ -10,6 +10,8 @@
 #include <new>
 #include "NiAVObject.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "types/NiNode.h"
+#include "types/BSGeometry.h"
 
 // @f4 0x140263d10
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -23,12 +25,7 @@ extern unsigned char bNVFlexInstanceDebris_uValue_str;
 extern unsigned __int64 TaskQueueInterface_pInstance;
 void BSCRC32_GenerateCRC_uint64(unsigned int* apCRC, unsigned __int64 auiData, unsigned int auiStart);
 
-class NiNode;
-class BSGeometry;
 
-class BSGeometry : public NiRefObject
-{
-};
 
 template <class T>
 class BSTArrayIterator

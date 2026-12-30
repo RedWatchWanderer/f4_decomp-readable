@@ -20,6 +20,11 @@
 #include "ActorValueOwner.h"
 #include "ActorValue.h"
 #include "shared/CFilter.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiTimeController.h"
+#include "NiObjectNET.h"
+#include "types/hkRefCountedProperties.h"
 
 // Set while this thread already holds the physics world's lock.
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
@@ -38,11 +43,9 @@ void __cdecl atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda
 
 class NiAVObject;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 namespace BSConnectPoint { class Parent; }
-class NiExtraDataContainer;
 
 // src: PC_PDB_2019 (hknpBSWorld)
 class hknpBSWorld
@@ -63,16 +66,6 @@ public:
 };
 
 // src: PC_PDB_2019 (NiObjectNET, size 0x28)
-class NiTimeController;
-class NiObjectNET : public NiObject
-{
-public:
-    NiExtraData* GetExtraData(const BSFixedString& arName) const;
-
-    BSFixedString m_kName;               // 0x10
-    NiTimeController* m_spControllers_m_pObject;                    // 0x18
-    NiExtraDataContainer* pExtra;        // 0x20
-};
 
 // Stand-in for NiAVObject: the transform at 0x70 is the field the snap test reads.
 class NiAVObject : public NiObjectNET
@@ -168,7 +161,6 @@ public:
     hkUint16 m_size;    // 0x00
     hkUint16 m_offset;  // 0x02
 };
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:

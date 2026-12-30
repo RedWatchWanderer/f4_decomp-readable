@@ -5,13 +5,13 @@
 #define HKVOLATILE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkcdRay.h"
+#include "types/hkRefCountedProperties.h"
 
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[33];       // shape key masks, by the number of bits in use
 extern const signed char hkcdSimdTreeUtils_Tables_g_orderingTable[64][4]; // child order, by the outcome of the six comparisons
 
 class hknpBody;
 class hknpWorld;
-class hkRefCountedProperties;
 class hknpCompressedMeshShapeData;
 class hknpCollisionQueryDispatcherBase;
 struct hknpBodyId;

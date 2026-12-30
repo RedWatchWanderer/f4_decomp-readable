@@ -18,6 +18,9 @@
 #include "havok_base.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/BSTScatterTableEntry.h"
+#include "types/hkbRagdollInterface.h"
+#include "types/hkQsTransformf.h"
+#include "types/hkbPhysicsInterface.h"
 
 // @f4 0x141734a60
 namespace ns_hkbnpSerializedRagdollInterfaceClass_ctor {
@@ -73,11 +76,6 @@ extern "C" bool hkbnpSerializedRagdollInterface_isInWorld()
 
 // @f4 0x141734b00
 namespace ns_hkbnpSerializedRagdollInterface_clone {
-// src: PC_PDB_2019 (hkbRagdollInterface), 16 bytes
-class hkbRagdollInterface {
-public:
-    uint8_t m_data[16];
-};
 
 // src: PC_PDB_2019 (hkbnpSerializedRagdollInterface), 24 bytes
 class hkbnpSerializedRagdollInterface {
@@ -127,7 +125,6 @@ void hkbBaseObject::hkbnpSerializedRagdollInterface_updateConstraints() {}
 
 // @f4 0x141734c70
 namespace ns_hkbnpSerializedRagdollInterface_setSkeleton {
-class hkQsTransformf;
 
 class hkbnpSerializedRagdollInterface
 {
@@ -143,7 +140,6 @@ void hkbnpSerializedRagdollInterface::setPoseWorldSpace(hkQsTransformf const* po
 
 // @f4 0x141734c80
 namespace ns_hkbnpSerializedRagdollInterface_getPoseWorldSpace {
-class hkQsTransformf;
 
 class hkbnpSerializedRagdollInterface
 {
@@ -173,7 +169,6 @@ void hkbnpSerializedRagdollInterface::removeFromWorld() const
 
 // @f4 0x141734ca0
 namespace ns_hkbnpSerializedRagdollInterface_addToWorld {
-class hkbPhysicsInterface;
 
 class hkbnpSerializedRagdollInterface
 {
@@ -204,10 +199,6 @@ void hkBaseObject::__vtable_slot_15__()
 // @f4 0x141734cc0
 namespace ns_hkbnpSerializedRagdollInterface_setRigidBodyDisabled {
 
-class hkbRagdollInterface {
-public:
-    virtual ~hkbRagdollInterface();
-};
 
 class hkbnpSerializedRagdollInterface : public hkbRagdollInterface {
 public:

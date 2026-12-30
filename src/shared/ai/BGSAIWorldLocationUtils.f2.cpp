@@ -22,6 +22,16 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSTScatterTableBase.h"
+#include "types/TESObjectLAND.h"
+#include "types/NavMeshArray.h"
+#include "types/LOADED_CELL_DATA.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/BGSLightingTemplate.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/ExtraDataList.h"
+#include "types/EXTERIOR_DATA.h"
+#include "types/INTERIOR_DATA.h"
+#include "types/TESFullName.h"
 
 // @f4 0x1406a31d0
 namespace ns_BGSAIWorldLocationUtils_IsRefAtLocationRef {
@@ -104,19 +114,10 @@ namespace ns_BGSAIWorldLocationUtils_IsRefAtLocationPoint {
 
 class TESBoundObject;
 class TESObjectCELL;
-class TESObjectLAND;
 class TESObjectREFR;
 class TESWorldSpace;
-class NavMeshArray;
-class LOADED_CELL_DATA;
-class LOADED_REF_DATA;
 class BGSInventoryList;
-class BGSLightingTemplate;
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
-class ExtraDataList;
-struct EXTERIOR_DATA;
-struct INTERIOR_DATA;
 
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 namespace BGSInventoryListEvent { class Event; }
@@ -161,11 +162,6 @@ public:
     bool bPredestroyed;
 };
 
-class TESFullName : public BaseFormComponent {
-public:
-    virtual ~TESFullName();
-    BSFixedString fullName;
-};
 
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
 template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int MinSize>

@@ -31,6 +31,8 @@
 #include "shared/RefObject.h"
 #include "shared/IPathBuilderTracker.h"
 #include "BSTArray_inst.h"
+#include "types/BSPathingGoal.h"
+#include "types/BSPathingRestrictions.h"
 
 // @f4 0x1424c1f50
 namespace ns_BSPathingRequest_ctor {
@@ -714,13 +716,7 @@ struct BSPathingStart {
     unsigned char data[0x38];
 };
 
-struct BSPathingGoal {
-    unsigned char data[0x50];
-};
 
-struct BSPathingRestrictions {
-    unsigned char data[0x18];
-};
 
 
 

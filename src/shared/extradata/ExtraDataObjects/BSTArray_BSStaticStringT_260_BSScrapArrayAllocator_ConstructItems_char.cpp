@@ -1,8 +1,8 @@
 #include <new>
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "types/ScrapHeap.h"
 
-class ScrapHeap;
 
 template <int N>
 class BSStaticStringT {

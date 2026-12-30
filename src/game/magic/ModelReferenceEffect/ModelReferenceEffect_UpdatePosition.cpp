@@ -20,10 +20,11 @@
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
 #include "TESForm.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/BGSLoadGameSubBuffer.h"
 
 class NiNode;
 class TESObjectCELL;
-struct LOADED_REF_DATA;
 class BGSArtObject;
 class BGSArtObjectCloneTask;
 class ReferenceEffectController;
@@ -323,11 +324,6 @@ class RefAttachTechniqueInput
     uint64_t TechniqueSuffix_pData;
 };
 
-class BGSLoadGameSubBuffer
-{
-  public:
-    uint64_t Buffer_pBuffer;
-};
 
 class BSUtilities
 {

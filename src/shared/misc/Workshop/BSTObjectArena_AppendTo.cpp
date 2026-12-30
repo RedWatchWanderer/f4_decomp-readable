@@ -3,8 +3,9 @@
 #include "BSTArray.h"
 #include <new>
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
-class bhkNPCollisionObject;
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator>; the members this function uses, as in the verified AppendTo 0x140beccf0)
 template <class T, class Allocator>
@@ -37,10 +38,6 @@ private:
 };
 
 
-// src: PC_PDB_2019 (BSTObjectArenaScrapAlloc)
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
-{
-};
 
 // src: PC_PDB_2019 (BSTObjectArena<T, Allocator, N>; layout, iterator, begin and end as the verified 0x141408290)
 template <class T, class Allocator, int N>

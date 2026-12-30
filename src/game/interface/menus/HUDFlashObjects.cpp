@@ -23,6 +23,7 @@
 #include "shared/BSTValueEvent.h"
 #include "BSTEventSink.h"
 #include "Setting.h"
+#include "types/BSGFxShaderFXTarget.h"
 
 // @f4 0x140b346f0
 namespace ns_FlashHitIndicator_ProcessHUDMessage {
@@ -310,11 +311,6 @@ extern void BSGFxDisplayObjectScopedUpdate_SetX(BSGFxDisplayObjectScopedUpdate *
 extern void BSGFxDisplayObjectScopedUpdate_SetY(BSGFxDisplayObjectScopedUpdate *self, float y) throw();
 extern void BSGFxDisplayObjectScopedUpdate_SetRotation(BSGFxDisplayObjectScopedUpdate *self, float rotation) throw();
 
-class BSGFxShaderFXTarget : public BSGFxDisplayObject {
-public:
-  virtual void AppendShaderFXInfos() throw();
-  char shaderState[96];
-};
 
 extern float DEG_TO_RAD_HUDFlashObjects;
 extern float fExplosiveIndicatorScreenRadius_uValue_str;

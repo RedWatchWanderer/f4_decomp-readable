@@ -2,13 +2,8 @@
 #include "f4_common.h"
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "hkPlanarPrelude.h"
+#include "types/hkGeometryProcessing.h"
 
-struct hkGeometryProcessing
-{
-    static hkSimdFloat32 squaredDistanceFromPointToTriangle(const hkVector4f& x, const hkVector4f& a, const hkVector4f& b,
-                                                            const hkVector4f& c, hkVector4f& projection,
-                                                            hkVector4f* barycentric);
-};
 
 struct hkgpMeshBase
 {

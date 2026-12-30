@@ -2,6 +2,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkaAnimatedReferenceFrame.h"
 
 // @f4 0x141fa2110
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -12,7 +13,6 @@ namespace ns_hkaLosslessCompressedAnimation_ctor_hkaInterleavedUncompressedAnima
 // name yet: it is hkQsTransformf_identityStorage_2)
 extern hkFloat32 hkQsTransformf_identityStorage_2[];
 
-class hkaAnimatedReferenceFrame;
 class hkaAnnotationTrack;
 class hkaChunkCache;
 // src: PC_PDB_2019 (hkaAnimation, 56 bytes; virtual slots in Havok declaration order, getNumOriginalFrames at +0x48)

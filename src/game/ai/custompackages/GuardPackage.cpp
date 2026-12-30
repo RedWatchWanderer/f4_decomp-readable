@@ -23,6 +23,7 @@
 #include "Actor.h"
 #include "shared/HandleManager.h"
 #include "shared/IAIWorldLocation.h"
+#include "types/ActorPackageData.h"
 
 // @f4 0x140f56700
 namespace ns_GuardPackage_lambda_3917b636_operator_call {
@@ -367,13 +368,6 @@ public:
     void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 };
 
-// src: PC_PDB_2019
-class ActorPackageData
-{
-public:
-    virtual ~ActorPackageData();
-    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
-};
 
 // src: PC_PDB_2019
 class GuardActorPackageData : public ActorPackageData

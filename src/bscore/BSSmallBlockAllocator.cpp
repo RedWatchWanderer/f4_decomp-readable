@@ -549,7 +549,6 @@ void GetMemoryStats(BSSmallBlockAllocator* allocator, MemoryStats* stats)
 }   // namespace ns_BSSmallBlockAllocator_GetMemoryStats
 
 // @f4 0x141b1c240
-namespace ns_BSSmallBlockAllocator_Size {
 // src: PC_PDB_2019 0x141b1c240
 class BSSmallBlockAllocator {
 public:
@@ -566,7 +565,6 @@ unsigned __int64 BSSmallBlockAllocator::Size(const void* apBlock) const
     unsigned __int64 offset = ((unsigned __int64)(((__int64)delta) >> 13)) << 5;
     return *(const unsigned short*)(region + offset + 0x1FE01C);
 }
-}   // namespace ns_BSSmallBlockAllocator_Size
 
 // @f4 0x141b1c280
 namespace ns_BSSmallBlockAllocator_GetPoolStats {

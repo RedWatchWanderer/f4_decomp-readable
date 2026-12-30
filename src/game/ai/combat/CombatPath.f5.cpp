@@ -9,6 +9,14 @@
 #include "shared/CombatEvent.h"
 #include "shared/BGSSaveGameBuffer.h"
 #include "BSPathingLocation.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/CombatController.h"
+#include "BSPointerHandle.h"
+#include "types/CombatObjectBase.h"
+#include "ActorState.h"
+#include "shared/CombatEventT.h"
+#include "types/CombatEventSource.h"
 
 // @f4 0x1411db230
 namespace ns_CombatPath_GetSpeedName {
@@ -16,15 +24,12 @@ namespace ns_CombatPath_GetSpeedName {
 // src: PDB 1.10.155 (class, struct, member, method, parameter, local and enumeration names, bases, layouts,
 // virtual slots and template arguments of the stand-in types; untouched ranges are gaps named by their offset)
 
-class BGSLoadGameBuffer;
-class CombatObjectSaveLoadManager;
 class CombatPath;
 class CombatPathController;
 class CombatPathingRequest;
 class HandleManager;
 class BSPathingRequest;
 class NiPoint3;
-class CombatController;
 
 // src: PDB 1.10.155 (members, the constructors, the destructor, the assignment from a pointer, the conversion,
 // the dereference and getPtr)
@@ -94,11 +99,6 @@ public:
     unsigned int iBits;
 };
 
-// src: PDB 1.10.155 (base)
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-};
 
 // src: PDB 1.10.155 (the class template, its nested class Entry: the members, IsValid, QAge and IsInUse); the
 // bodies as the game's own copies of the 21 / 5 instance have them
@@ -194,17 +194,6 @@ public:
     T Flags;
 };
 
-// src: PDB 1.10.155 (base, the destructor, the constructors, the copy assignment, virtual slot 2, the size, 0x10)
-class CombatObjectBase : public NiRefObject
-{
-public:
-    CombatObjectBase(const CombatObjectBase&);
-    CombatObjectBase();
-    CombatObjectBase& operator=(const CombatObjectBase&);
-
-    virtual ~CombatObjectBase();
-    virtual unsigned int GetObjectType() const = 0;
-};
 
 // src: PDB 1.10.155 (the class template, from its instance CombatObjectT<CombatObject,
 // CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> (the parameter names are ours), base,
@@ -346,36 +335,6 @@ struct BSTIntrusiveRefCountPolicy
     }
 };
 
-// src: PDB 1.10.155 (base, the virtual destructor in slot 0, DoGetSprinting in slot 31, members; the size, 0x10)
-class ActorState : public IMovementState
-{
-public:
-    virtual ~ActorState();
-    virtual bool DoGetSprinting() const;
-public:
-    unsigned int nMoveMode : 14;
-    unsigned int nFlyState : 3;
-    unsigned int nLifeState : 4;
-    unsigned int nKnockState : 4;
-    unsigned int nMeleeAttackState : 3;
-    unsigned int bTalkingToPlayer : 1;
-    unsigned int bForceRun : 1;
-    unsigned int bForceSneak : 1;
-    unsigned int bHeadTracking : 1;
-    unsigned int bReanimating : 1;
-    unsigned int nWeaponState : 3;
-    unsigned int bWantBlocking : 1;
-    unsigned int bFlightBlocked : 1;
-    unsigned int nRecoil : 2;
-    unsigned int bAllowFlying : 1;
-    unsigned int bStaggered : 1;
-    unsigned int bInWrongProcessLevel : 1;
-    unsigned int nStance : 3;
-    unsigned int nGunState : 4;
-    unsigned int nInteractingState : 2;
-    unsigned int bHeadTrackRotation : 1;
-    unsigned int bInSyncAnim : 1;
-};
 
 // src: PDB 1.10.155 (base; the size, 0x128)
 class ActorMid : public TESObjectREFR
@@ -447,14 +406,6 @@ public:
     NiPointer<CombatPathController> spNextController;  // 10
 };
 
-// src: PDB 1.10.155 (the class template, from its instance CombatEventT<CombatPathStateChangeEvent> (the
-// parameter names are ours), base, static member, the size, 0x1)
-template <class TEvent>
-class CombatEventT : public CombatEvent
-{
-public:
-    static unsigned int uiEventID;
-};
 
 // src: PDB 1.10.155 (base, the constructor and its parameters, members at their offsets, the size, 0x18)
 class CombatPathStateChangeEvent : public CombatEventT<CombatPathStateChangeEvent>
@@ -471,30 +422,7 @@ public:
     unsigned int uiNewState;   // 14
 };
 
-// src: PDB 1.10.155 (members, the destructor, the constructor, Register and Unregister, the template Notify and
-// NotifyInternal and their parameters; the size, 0x40)
-class CombatEventSource
-{
-public:
-    CombatEventSource();
-    ~CombatEventSource();
 
-    template <class TEvent>
-    bool Notify(const TEvent& arEvent) const
-    {
-        return NotifyInternal<const TEvent>(arEvent);
-    }
-
-    template <class TEvent>
-    bool NotifyInternal(const TEvent& arEvent) const;
-
-    unsigned char unknown000[0x40];
-};
-
-// src: PDB 1.10.155 (base, the member at its offset, the size, 0x190)
-class CombatController : public CombatEventSource
-{
-};
 
 // src: PDB 1.10.155 (base, members, the enumerations' names, the size, 0x40)
 class CombatPath : public CombatObject

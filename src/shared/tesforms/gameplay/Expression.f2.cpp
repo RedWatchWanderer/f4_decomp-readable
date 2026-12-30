@@ -4,10 +4,11 @@
 #include <string.h>
 #include <stdlib.h>
 #include <math.h>
+#include "TESObjectREFR.h"
+#include "types/ExpressionOperand.h"
+#include "types/Script.h"
 
 // @f4 0x1404c5110
-namespace ns_CExpression_Eval {
-class TESObjectREFR;
 
 // src: PDB 1.10.155
 enum EXPRESSION_OPERATORS
@@ -44,16 +45,6 @@ enum EXPRESSION_ERROR
     ERROR_EXPRESSION_COUNT = 7
 };
 
-// src: PDB 1.10.155
-struct ExpressionOperand
-{
-    char Type;
-    union
-    {
-        int eoLong;
-        float eoDouble;
-    };
-};
 
 // src: PDB 1.10.155 (members); method names src: reasoned
 template <class TStackElement, int iStackCapacity>
@@ -73,13 +64,6 @@ struct Stack
     void Push(const TStackElement& item) { items[++top] = item; }
 };
 
-class Script
-{
-public:
-    static bool GetValue(float& arValue, const char* apString, unsigned int& auiOffset,
-                         TESObjectREFR* apFunctionOwner, TESObjectREFR* apContainer, Script* apScript,
-                         ScriptLocals* apScriptLocals, bool abEndian);
-};
 
 namespace TESScript
 {
@@ -637,4 +621,3 @@ float CExpression::Eval(const char* sptr, TESObjectREFR* apFunctionOwner, TESObj
     m_ExpressionError = ERROR_EXPRESSION_SYNTAX;
     return 0.0f;
 }
-}   // namespace ns_CExpression_Eval

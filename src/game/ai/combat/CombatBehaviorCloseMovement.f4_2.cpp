@@ -6,6 +6,8 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "shared/HandleManager.h"
+#include "types/CombatGroup.h"
+#include "types/CombatBlackboard.h"
 
 // @f4 0x1410f7450
 namespace ns_CombatBehaviorContextCloseMovement_CheckOutOfRange {
@@ -114,11 +116,9 @@ public:
   char trackingState[0x22];
   bool melee;
 };
-class CombatGroup;
 class CombatBehaviorController;
 class TaskQueueInterface;
 enum PROCESS_TYPE { PROCESS_HIGH };
-class CombatBlackboard;
 class CombatController {
 public:
   char controllerState[0x40];

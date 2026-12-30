@@ -8,6 +8,9 @@
 #include <intrin.h>
 #include "NiMatrix3.h"
 #include "shared/FixedString.h"
+#include "types/BSBlendTreadTransfInterpolator.h"
+#include "types/BSMultiTargetTreadTransfController.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c1a730
 void NiInterpController_LoadBinary();
@@ -515,13 +518,6 @@ namespace ns_BSMultiTargetTreadTransfController_GetInterpolatorCount {
 // BSMultiTargetTreadTransfController::GetInterpolatorCount  // src: PDB 1.10.155
 // Only the fields needed by this accessor are declared; the NiInterpController
 // base occupies the first 0x48 bytes.
-class BSBlendTreadTransfInterpolator;
-struct BSMultiTargetTreadTransfController
-{
-    char base[0x48];              // NiInterpController base subobject
-    BSBlendTreadTransfInterpolator* BlendInterpsA;          // 0x48
-    unsigned short usNumInterps;  // 0x50
-};
 
 unsigned int BSMultiTargetTreadTransfController_GetInterpolatorCount(BSMultiTargetTreadTransfController* self)
 {
@@ -1071,7 +1067,6 @@ void* BSMultiTargetTreadTransfController_scalar_deleting_dtor(void* apArg1, int 
 
 // @f4 0x141c1b5d0
 namespace ns_BSMultiTargetTreadTransfController_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSMultiTargetTreadTransfController_ms_RTTI;
 
 class BSMultiTargetTreadTransfController {

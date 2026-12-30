@@ -1,6 +1,8 @@
 #include "f4_common.h"
 #include "hkbContext.h"
 #include "hkbGeneratorOutput.h"
+#include "types/hkbPhysicsInterface.h"
+#include "types/hkbnpPhysicsInterface.h"
 
 // hkQsTransformf::getIdentity() storage.
 extern const hkQsTransformf hkQsTransformf_identityStorage_2;
@@ -97,16 +99,6 @@ struct hkbGeneratorOutput::Tracks
     }
 };
 
-class hkbPhysicsInterface : public hkReferencedObject
-{
-public:
-    virtual void createRagdollInterface();
-    virtual void createCharacterController();
-    virtual void createRagdollController();
-    virtual void isRigidBodyInWorld();
-    virtual void isCollisionEnabled();
-    virtual void getGravity(hkVector4f& gravityOut) const;
-};
 
 struct hknpCharacterSurfaceInfo
 {
@@ -176,7 +168,6 @@ public:
                                         hkVector4f& newVelocityOut);
 };
 
-class hkbnpPhysicsInterface;
 
 class hkbnpCharacterController : public hkbCharacterController  // src: PC_PDB_2019 0x141a6b830
 {

@@ -23,17 +23,23 @@
 #include "NiPointer.h"
 #include "SEX.h"
 #include "BSTEventSource.h"
+#include "types/BSInputDeviceManager.h"
+#include "types/BSInputEnableManager.h"
+#include "types/ControlMap.h"
+#include "types/HUDModeType.h"
+#include "types/BSInputEnableLayer.h"
+#include "types/BSIdleInputWatcher.h"
+#include "types/IUIMessageData.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BGSColorForm.h"
+#include "types/BGSMessage.h"
 
 // @f4 0x140b3c330
 #pragma push_macro("NEW_APPEARANCE_EDITOR")
 namespace ns_LooksMenu_ctor {
 class BGSChargenUtils;
-class BSInputDeviceManager;
-class BSInputEnableManager;
 class BSKeyboardDevice;
 class BSScaleformManager;
-class ControlMap;
-class HUDModeType;
 class TESNPC;
 class UIMessage;
 enum HUDColorTypes { HUDColorTypes_0 = 0 };
@@ -132,10 +138,6 @@ public:
     LooksInputRepeatHandler();
     virtual bool ShouldHandleEvent(const InputEvent*);
     char repeatData[0x38];
-};
-class BSInputEnableLayer {
-public:
-    unsigned int uiLayerID;
 };
 // BSTSmartPointer and NiPointer in the PDB; the kit forward-declares both with its own parameter lists, so the two
 // members this constructor touches are modelled under other names (same layout: one pointer).
@@ -902,7 +904,6 @@ public:
 };
 class BSInputDeviceManager;
 extern BSKeyboardDevice *BSInputDeviceManager_QGamepad(BSInputDeviceManager *self);
-class BSIdleInputWatcher;
 extern void BSIdleInputWatcher_ResetInputTime(BSIdleInputWatcher *self);
 class ControlMap;
 extern bool ControlMap_PopInputContext(ControlMap *self, int aeContext);
@@ -1167,7 +1168,6 @@ enum UI_MESSAGE_TYPE {
 enum UI_MESSAGE_RESULTS {
 };
 
-class IUIMessageData;
 
 // A message to a menu.  src: PC_PDB_2019 (class name and layout)
 class UIMessage {
@@ -1547,7 +1547,6 @@ extern unsigned LooksMenu_uiPickedRegionMask;
 extern unsigned uMaxLooksMenuFaceUpdateRate_uValue_str;
 extern float BSShaderManager_St_fBoneTintingTiming;
 
-class BSInputEnableLayer;
 class BSGFxShaderFXTarget;
 class LooksMenu : public GameMenuBase, public BSTEventSink<ChargenCharacterUpdateEvent> {
 public:
@@ -1945,7 +1944,6 @@ public:
 };
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent
 {
     struct Event;
@@ -2052,8 +2050,6 @@ void LooksMenu::HandleEvent(const ThumbstickEvent* apEvent)
 namespace ns_LooksMenu_Call {
 class Actor;
 class AIProcess;
-class BGSColorForm;
-class BGSMessage;
 class BGSTextureSet;
 class BSInputEnableLayer;
 class ButtonHintBar;
@@ -2350,8 +2346,6 @@ public:
     };
 };
 
-class BGSColorForm : public TESForm, public TESFullName {
-};
 
 class IAnimationGraphManagerHolder {
 public:

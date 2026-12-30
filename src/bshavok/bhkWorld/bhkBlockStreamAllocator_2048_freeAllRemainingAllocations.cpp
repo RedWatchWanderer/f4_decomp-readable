@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "havok_base.h"
+#include "types/hkBlockStreamAllocator.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
@@ -56,14 +57,6 @@ extern hkBlockStreamBase::Block *BSTLocklessQueue_PtrMultiProdCons_hkBlockStream
 extern bool BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_TryAdd(BlockQueue *self, hkBlockStreamBase::Block *apElement) throw();
 extern void hkMemoryRouter_alignedFree(hkMemoryAllocator &b, void *p) throw();
 
-class hkBlockStreamAllocator : public hkReferencedObject {
-public:
-  virtual hkBlockStreamBase::Block *blockAlloc() = 0;
-  virtual void blockFree(hkBlockStreamBase::Block **blocks, int nblocks) = 0;
-  virtual int getBytesUsed() = 0;
-  virtual int getMaxBytesUsed() = 0;
-  virtual void freeAllRemainingAllocations() = 0;
-};
 
 template <int N> class bhkBlockStreamAllocator : public hkBlockStreamAllocator {
 public:

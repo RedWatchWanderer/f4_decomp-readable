@@ -18,6 +18,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
+#include "types/BGSDecalGroup.h"
 namespace DirectX {
 struct XMVECTORF32 { union { float f[4]; __m128 v; }; };
 extern const XMVECTORF32 g_XMNegateX;
@@ -409,11 +410,6 @@ template <class T> class BGSObjectInstanceT {
     typename T::InstanceData *pInstanceData;
 };
 
-class BGSDecalGroup {
-  public:
-    bool bPermanentGroup;
-    bool bManualSaveLoad;
-};
 
 class DECAL_CREATION_DATA {
   public:

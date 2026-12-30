@@ -10,6 +10,9 @@
 #include "BSTArray_inst.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/AnimationSpeedContour.h"
+#include "types/BSSpeedSampleStateData.h"
 
 // @f4 0x1416ef000
 namespace ns_IndividualClipAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionImpl {
@@ -26,7 +29,6 @@ struct GraphSpeedInput {
 struct AnimationStateAdjustment;
 }
 
-struct BSTObjectArenaScrapAlloc;
 template <class T, class Allocator, unsigned N> class BSTObjectArena {
 public:
   template <class A, class B> unsigned int Add(A a, B b) throw();
@@ -399,12 +401,6 @@ public:
 };
 extern const float real_40490fdb;
 extern float fDirectionAngleDifferenceToUseBinForSC;
-class AnimationSpeedContour {
-public:
-    virtual ~AnimationSpeedContour();
-    char contourState[0x50];
-};
-struct BSSpeedSampleStateData { char state[0x30]; };
 class SpeedSampledAnimationSpeedContour : public AnimationSpeedContour {
     BSSpeedSampleStateData StoredSpeedData;
     BSTArray<BSTTuple<float,float> > OptimalDirectionAndSpeedA;
@@ -519,26 +515,6 @@ public:
 
 typedef BSTArray<BSTTuple<float, AnimationSpeedInformationTypes::RequestedSpeed>, BSTArrayHeapAllocator> RequestedSpeedArray;
 
-class AnimationSpeedContour
-{
-public:
-    virtual ~AnimationSpeedContour();
-
-private:
-    virtual bool CreateDirectionalMinAndMaxArraysImpl(RequestedSpeedArray& arDirectionMinA, RequestedSpeedArray& arDirectionMaxA) const = 0;
-
-public:
-    uint64_t uiUnknown08;
-    uint64_t uiUnknown10;
-    uint64_t uiUnknown18;
-    uint64_t uiUnknown20;
-    uint64_t uiUnknown28;
-    uint64_t uiUnknown30;
-    uint64_t uiUnknown38;
-    uint64_t uiUnknown40;
-    uint64_t uiUnknown48;
-    uint64_t uiUnknown50;
-};
 
 class SpeedSampledAnimationSpeedContour : public AnimationSpeedContour
 {
@@ -783,10 +759,6 @@ namespace AnimationSpeedInformationTypes
     struct AnimationStateAdjustment;
 }
 
-struct BSTObjectArenaScrapAlloc
-{
-    unsigned char pad00[8];
-};
 
 template <class T, class A, unsigned int N>
 struct BSTObjectArena : BSTObjectArenaScrapAlloc
@@ -802,10 +774,6 @@ struct BSTObjectArena : BSTObjectArenaScrapAlloc
 
 typedef BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16> AdjustmentArena;
 
-struct AnimationSpeedContour
-{
-    unsigned char pad00[0x58];
-};
 
 extern float real_7f7fffff;
 extern float real_3d4ccccd;

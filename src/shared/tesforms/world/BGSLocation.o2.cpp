@@ -5,18 +5,13 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <new>
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x140381ae0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSLocation_LoadGameStaticData {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BGSLoadGameBuffer {
-public:
-  unsigned LoadVariableSizedValue();
-  bool LoadFormID(unsigned &);
-  void LoadDataEndian(void *, unsigned, unsigned);
-};
 extern BSReadWriteLock MetaMapLock;
 extern __declspec(thread) unsigned etMemContextS;
 namespace BSCRC32 {

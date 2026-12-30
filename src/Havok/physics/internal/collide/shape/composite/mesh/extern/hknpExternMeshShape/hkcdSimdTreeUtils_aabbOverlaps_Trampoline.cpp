@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "shared/hknpCollisionQueryContext.h"
+#include "types/hkRefCountedProperties.h"
 
 // Tables and strings the shared map does not name; the PDB's names stand beside them.
 extern const char str_P_P4_Other_DevRel_Clients_Bethesda_Insti_2[];        // the path of the library's source file, for its error report
@@ -20,7 +21,6 @@ class hknpTriangleShape;
 class hknpExternMeshShapeData;
 class hknpCollisionQueryDispatcherBase;
 struct hknpShapeKeyMask;
-class hkRefCountedProperties;
 
 // src: Havok 2014.1.0 SDK, Common/Base/System/Hardware/hkHardwareInfo.h
 class hkHardwareInfo : public hkReferencedObject, public hkSingleton<hkHardwareInfo>

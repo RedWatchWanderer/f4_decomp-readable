@@ -13,6 +13,11 @@
 #include "BSFixedString.h"
 #include "BaseFormComponent.h"
 #include "TESForm.h"
+#include "types/BGSMaterialObject.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/BGSLocationRefType.h"
+#include "types/NavMesh.h"
+#include "types/TESObjectSTATData.h"
 
 // @f4 0x140346230
 namespace ns_TESObjectSTATData_LoadFrom {
@@ -106,7 +111,6 @@ public:
 };
 
 
-class BGSMaterialObject;
 struct TESObjectSTATData
 {
     TESObjectSTATData() throw() : pMaterialObj(0), fMaterialThresholdAngle(90.0f), fLeafAmplitude(1.0f), fLeafFrequency(1.0f) {}
@@ -326,7 +330,6 @@ public:
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);                           // looks a form up by its form ID
 
-class BGSMaterialSwap;
 
 class TESModel
 {
@@ -396,7 +399,6 @@ public:
     void* m_properties;     // 08
 };
 
-class BGSLocationRefType;
 
 // src: RTTI (BGSForcedLocRefType)
 class BGSForcedLocRefType
@@ -408,7 +410,6 @@ public:
 };
 
 // src: symbol map (BGSNavmeshableObject::LoadEmbeddedNavmesh)
-class NavMesh;
 class BGSNavmeshableObject
 {
 public:
@@ -417,14 +418,7 @@ public:
     NavMesh* m_navmesh;        // 00
 };
 
-class BGSMaterialObject;
 
-// src: symbol map (TESObjectSTATData, read with TESFile::GetChunkDataStructStream)
-struct TESObjectSTATData
-{
-    float m_maxAngle;               // 00
-    BGSMaterialObject* m_material;  // 08
-};
 
 // src: RTTI (TESObjectSTAT)
 class TESObjectSTAT : public TESBoundObject, public TESModel, public BGSPropertySheet, public BGSForcedLocRefType,

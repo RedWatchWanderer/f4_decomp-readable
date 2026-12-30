@@ -6,6 +6,9 @@
 #include <intrin.h>
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
 #include "shared/MovementMessage.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/BSPathingNode.h"
 
 // @f4 0x142556ee0
 namespace ns_BSTArray_Add_BSPathingNode_576 {
@@ -19,8 +22,6 @@ struct Unknown_Functor {
     BSTSmallArrayHeapAllocatorCore* allocator;
 };
 
-class BSNavmeshInfo;
-class BSPathingCell;
 
 // The zero point (NiPoint3::ZERO).
 extern const NiPoint3 NiPoint3_ZERO;
@@ -134,18 +135,6 @@ public:
     }
 };
 
-class BSPathingNode {
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t Location_pNavMesh;
-    uint64_t Location_pNavMeshes;
-    uint64_t Location_spCell_pPtr;
-    uint64_t unk28;
-    uint64_t spActionAtNode_pPtr;
-    uint64_t unk38;
-    uint64_t unk40;
-};
 
 template <uint32_t Size>
 class BSTSmallArrayHeapAllocator {

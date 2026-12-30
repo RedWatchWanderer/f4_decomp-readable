@@ -10,6 +10,8 @@
 #include "shared/NiQuaternion.h"
 #include "NiAVObject.h"
 #include "NiPointer.h"
+#include "types/NiInterpolator.h"
+#include "types/NiQuatTransform.h"
 
 // @f4 0x141c3dfe0
 namespace ns_NiLookAtInterpolator_CreateClone {
@@ -110,10 +112,6 @@ struct MemAccess {
     static void Update() { MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); }
 };
 
-class NiInterpolator : public NiObject {
-public:
-    char pad1[8];
-};
 
 class NiLookAtInterpolator : public NiInterpolator {
 public:
@@ -233,12 +231,6 @@ extern unsigned int BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern const char str_empty[];
 extern void atexit_BSFixedString_QEmptyString_empty();
-class NiInterpolator : public NiObject {
-public:
-    float m_fLastTime;
-    virtual ~NiInterpolator();
-};
-struct NiQuatTransform { float rotation[4]; float translation[3]; float scale; };
 class NiLookAtInterpolator : public NiInterpolator {
 public:
     unsigned short m_uFlags;
@@ -273,12 +265,6 @@ public:
     const char* data;
 };
 
-// src: RTTI and modding community, reference-counted object base.
-// src: modding community, interpolation time cached by the base class.
-struct NiInterpolator : NiObject
-{
-    float lastTime;
-};
 
 // src: modding community, named scene object.
 struct NiAVObject : NiObject

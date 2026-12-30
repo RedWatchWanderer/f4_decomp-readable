@@ -2,14 +2,10 @@
 #include "MemoryManager.h"
 #include <utility>
 #include <new>
+#include "types/ScrapHeap.h"
 
 class ExtraDataList;
 
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-};
 
 namespace BSStringPool
 {

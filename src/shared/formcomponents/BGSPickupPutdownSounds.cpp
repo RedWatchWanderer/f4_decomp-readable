@@ -7,6 +7,7 @@
 #include <string.h>
 #include <stddef.h>
 #include "BaseFormComponent.h"
+#include "TESForm.h"
 
 // @f4 0x140146df0
 namespace ns_BGSPickupPutdownSounds_ctor {
@@ -89,15 +90,8 @@ void BGSPickupPutdownSounds_CopyComponent(SoundFields* object, BaseFormComponent
 }   // namespace ns_BGSPickupPutdownSounds_CopyComponent
 
 // @f4 0x140146eb0
-namespace ns_BGSPickupPutdownSounds_InitComponent {
 class TESFile;
 
-// src: RTTI; function names from the modding community
-class TESForm {
-public:
-    TESFile* GetFile(int index);
-    static void AddCompileIndex(uint32_t& formID, TESFile* file);
-};
 
 TESForm* BGSAudio_GetSoundDescriptor_uint(uint32_t formID);
 
@@ -132,7 +126,6 @@ void FormPairComponent::BGSPickupPutdownSounds_InitComponent(TESForm* owner)
     Resolve(first, owner);
     Resolve(second, owner);
 }
-}   // namespace ns_BGSPickupPutdownSounds_InitComponent
 
 // @f4 0x140146f40
 namespace ns_BGSPickupPutdownSounds_GetPickupSound {

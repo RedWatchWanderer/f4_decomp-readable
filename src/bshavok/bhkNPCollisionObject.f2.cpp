@@ -5,6 +5,9 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include "shared/RecordTable.h"
+#include "types/NiNode.h"
+#include "NiAVObject.h"
+#include "types/NiCollisionObject.h"
 
 // @f4 0x141d7e3e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -62,24 +65,6 @@ static inline void InvertTransform(NiTransform &dest, const TransposePairs &pair
     _mm_store_ps(&dest.m_Translate.x, _mm_shuffle_ps(offset, offset, 0x27));
 }
 
-class NiNode;
-class NiAVObject
-{
-  public:
-    char objectNet[0x28];
-    NiNode *m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-};
-class NiNode : public NiAVObject
-{
-};
-class NiCollisionObject
-{
-  public:
-    char object[16];
-    NiAVObject *m_pkSceneObject;
-};
 class bhkNPCollisionObjectBase : public NiCollisionObject
 {
   protected:

@@ -10,6 +10,9 @@
 #include "shared/hkObj.h"
 #include "havok_base.h"
 #include "fields/hkpBallAndSocketConstraintData.h"
+#include "types/hkpConstraintAtom.h"
+#include "types/hkpConstraintData.h"
+#include "types/hkpConstraintMotor.h"
 
 // @f4 0x14192d3b0
 namespace ns_hkpBallAndSocketConstraintData_setInBodySpace {
@@ -29,10 +32,6 @@ void hkpBallAndSocketConstraintData_setInBodySpace(Transform* self, const __m128
 
 // @f4 0x14192d3d0
 namespace ns_hkpBallAndSocketConstraintData_setInWorldSpace {
-struct hkpConstraintAtom
-{
-	unsigned short m_type;
-};
 
 struct hkpSetLocalTranslationsConstraintAtom : hkpConstraintAtom
 {
@@ -40,12 +39,6 @@ struct hkpSetLocalTranslationsConstraintAtom : hkpConstraintAtom
 	hkVector4f m_translationB;
 };
 
-class hkpConstraintData
-{
-public:
-	virtual ~hkpConstraintData();
-	unsigned char m_padding[24];
-};
 
 class hkpBallAndSocketConstraintData : public hkpConstraintData
 {
@@ -300,7 +293,6 @@ extern const __m128 g_vectorfConstants_29_m128_f32_0;
 extern const __m128 g_vectorfConstants_30_m128_f32_0;
 extern const __m128 g_vectorfConstants_31_m128_f32_0;
 
-class hkpConstraintMotor;
 
 
 // The largest float value Havok uses as "no limit", and the square root of it.  src: modding community (Havok

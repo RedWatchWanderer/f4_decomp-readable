@@ -7,11 +7,11 @@
 #include "shared/ImageSpaceEffectParam.h"
 #include "shared/NiTPrimitiveArray.h"
 #include "MemoryManager.h"
+#include "types/BSTriShape.h"
 
 // @f4 0x1428731b0
 namespace ns_ImageSpaceEffectScalableAmbientObscurance_Render {
 
-class BSTriShape;
 
 
 // src: PC_PDB_2019 (class name)

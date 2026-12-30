@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141dc2100
 namespace ns_hknpBSMouseSpringAction_applyAction_bool {
@@ -40,7 +41,6 @@ struct hknpCollisionFlags
     hkUint32 m_storage;
 };
 
-class hknpShape;
 struct hknpBody
 {
     hkTransformf m_transform;

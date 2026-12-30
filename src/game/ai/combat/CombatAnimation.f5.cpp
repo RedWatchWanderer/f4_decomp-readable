@@ -2,12 +2,13 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "TESObjectREFR.h"
+#include "Actor.h"
+#include "types/BGSAction.h"
+#include "types/ActionOutput.h"
 
 // @f4 0x140ffa890
 namespace ns_CombatMovementAnimation_ctor {
-class Actor:public TESObjectREFR {public:float GetAimHeading()const;};
 template<class T> class NiPointer {public:T* ptr;};
-class BGSAction;
 class ActionInput {
 public:
     struct Data {union {float fData;int iData;unsigned int uiData;};Data():fData(0) {}};
@@ -19,14 +20,6 @@ public:
     Data ActionData;
 };
 class TESIdleForm;
-class ActionOutput {
-public:
-    BSFixedString AnimEvent,TargetAnimEvent;
-    int iResult;
-    TESIdleForm* pSequence;
-    const TESIdleForm* pAnimObjIdle;
-    unsigned int uiSequenceIndex;
-};
 class BGSActionData:public ActionInput,public ActionOutput {public:unsigned int uiFlags;};
 class TESActionData:public BGSActionData {};
 template<class T> struct __declspec(align(8)) BSScrapArray {unsigned char storage[32];};

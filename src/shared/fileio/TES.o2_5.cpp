@@ -7,6 +7,8 @@
 #include "NiPoint3.h"
 #include "hkcdRay.h"
 #include "shared/CFilter.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpMaterialIdBaseDiscriminant.h"
 
 // @f4 0x140105270
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
@@ -441,7 +443,6 @@ Object* SettingT_INIPrefSettingCollection_ctor_float(Object* apThis, unsigned __
 }   // namespace ns_SettingT_INIPrefSettingCollection_ctor_float
 
 // @f4 0x140105b50
-namespace ns_SettingT_INISettingCollection_ctor_int {
 extern "C" {
     extern void* SettingT_INISettingCollection_vftable[];
     extern __declspec(thread) uint32_t etMemContextS;
@@ -474,7 +475,6 @@ Setting::Setting(void* a2, uint32_t a3)
     SettingT_INISettingCollection_pCollection->Register(this);
     etMemContextS = saved;
 }
-}   // namespace ns_SettingT_INISettingCollection_ctor_int
 
 // @f4 0x140105bd0
 namespace ns_SettingT_INISettingCollection_ctor_uint {
@@ -640,8 +640,6 @@ public:
 };
 
 class hknpCollisionQueryCollector;
-class hknpBodyIdBaseDiscriminant;
-class hknpMaterialIdBaseDiscriminant;
 
 typedef hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant> hknpBodyId;
 typedef hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant> hknpMaterialId;

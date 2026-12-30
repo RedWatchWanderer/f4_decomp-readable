@@ -1,5 +1,6 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkClassEnum.h"
 
 class hkOArchive {
 public:
@@ -7,12 +8,6 @@ public:
   virtual ~hkOArchive();
   hkStreamWriter *m_writer;
   char archiveState[16];
-};
-class hkClassEnum {
-  char enumData[40];
-
-public:
-  void writeSignature(hkStreamWriter *) const;
 };
 class hkClass {
   const char *m_name;

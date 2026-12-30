@@ -11,6 +11,10 @@
 #include "TESForm.h"
 #include "MemoryManager.h"
 #include "shared/BGSPreloadable.h"
+#include "types/BGSMaterialType.h"
+#include "types/BGSImpactData.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x1404ac860
 namespace ns_BGSImpactDataSet_CreateDefaultImpactDataSet {
@@ -146,13 +150,10 @@ void BGSImpactDataSet::CreateDefaultImpactDataSet()
 }   // namespace ns_BGSImpactDataSet_CreateDefaultImpactDataSet
 
 // @f4 0x1404ac980
-namespace ns_BGSImpactDataSet_ClearData {
 // src: PC_PDB_2019 0x1404ac980
 // BGSImpactDataSet::ClearData -- virtual function slot 8.
 // Original source file: Shared/TESForms/Gameplay/BGSImpactDataSet.cpp
 
-class BGSMaterialType;
-class BGSImpactData;
 
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -256,7 +257,6 @@ void BGSImpactDataSet::ClearData()
     impactData.freeCount = impactData.capacity;
     impactData.size = impactData.capacity;
 }
-}   // namespace ns_BGSImpactDataSet_ClearData
 
 // @f4 0x1404acf70
 namespace ns_BGSImpactDataSet_QueueModelsImpl {
@@ -272,7 +272,6 @@ public:
     uint32_t uiPrevious;
 };
 
-class TBO_InstanceData;
 
 enum IO_TASK_PRIORITY
 {
@@ -303,12 +302,7 @@ public:
     BGSTextureSet* pDecalTextureSet;  // 68
 };
 
-class BGSMaterialType;
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
-{
-    void* Allocate(uint32_t auiSize) const;
-};
 
 template <class Key, class Value, class Entry, class Allocator, uint32_t NODE_SIZE, uint32_t FLAGS>
 class BSTBTreePolicy : public Allocator

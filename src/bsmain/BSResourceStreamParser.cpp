@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <new>
+#include "types/BSStreamParserData.h"
 
 // @f4 0x142977150
 namespace ns_BSResourceStreamParser_dtor {
@@ -36,11 +37,6 @@ public:
     bool IsValid();
 };
 
-class BSStreamParserData {
-public:
-    virtual ~BSStreamParserData();
-    virtual bool Begin() = 0;
-};
 
 class BSResourceStreamParser : public BSResourceNiBinaryStream, public BSStreamParserData {
 public:

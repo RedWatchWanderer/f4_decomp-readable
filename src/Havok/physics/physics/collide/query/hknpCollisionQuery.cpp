@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/hknpShapeTagCodec.h"
 
 // @f4 0x1416582c0
 namespace ns_hknpCollisionQueryContext_ctor {
@@ -80,11 +81,6 @@ void hknpCollisionQueryContext::initializeFromWorld(hknpWorld* world)
 // @f4 0x141658360
 namespace ns_hknpWorld_getShapeTagCodec {
 
-class hknpShapeTagCodec
-{
-public:
-    unsigned char m_pad_0000[24];
-};
 
 class hknpWorld
 {

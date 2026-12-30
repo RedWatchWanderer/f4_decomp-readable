@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkbContext.h"
 
 // @f4 0x1419b11b0
 namespace ns_hkbParametricMotionGenerator_dtor {
@@ -85,7 +86,6 @@ hkbParametricMotionGenerator::~hkbParametricMotionGenerator() {
 
 // @f4 0x1419b1520
 namespace ns_hkbParametricMotionGenerator_precompute {
-class hkbContext;
 class hkbCharacter;
 
 struct ErrString {

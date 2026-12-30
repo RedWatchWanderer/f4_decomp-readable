@@ -14,6 +14,7 @@
 #include "NiAVObject.h"
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/BaseExtraList.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 
@@ -90,13 +91,6 @@ struct BSAutoReadLock {
     }
 };
 
-class BSExtraData;
-class BaseExtraList {
-public:
-    BSExtraData* head;
-    void* tail;
-    void* flags;
-};
 extern BSExtraData* BaseExtraList_GetExtraData(const BaseExtraList* self, unsigned char acType);
 
 class ExtraDataList {

@@ -6,10 +6,10 @@
 #include "BSHandleRefObject.h"
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x140d68b30
 namespace ns_ChestLootedToMiscStatHandler_ProcessEvent {
-class BGSKeyword;
 class TBO_InstanceData;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)

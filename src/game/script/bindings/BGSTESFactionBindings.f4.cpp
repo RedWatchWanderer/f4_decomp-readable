@@ -14,6 +14,7 @@
 #include "shared/HandleManager.h"
 #include "TESForm.h"
 #include "Actor.h"
+#include "types/TESFaction.h"
 
 // @f4 0x1413ea350
 namespace ns_GameScript_mem_Faction_SendAssaultAlarm {
@@ -68,7 +69,6 @@ public:
     __declspec(noalias) static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer);
 };
 
-class TESFaction;
 class ProcessLists
 {
 public:
@@ -216,10 +216,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
 }
 
 
-// src: PC_PDB_2019 (TESFaction, a TESForm)
-class TESFaction : public TESForm
-{
-};
 
 namespace GameScript
 {
@@ -418,7 +414,6 @@ public:
 };
 } // namespace BSScript
 
-class TESFaction;
 
 enum FIGHT_REACTION
 {

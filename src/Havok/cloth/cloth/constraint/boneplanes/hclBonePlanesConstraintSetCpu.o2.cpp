@@ -3,6 +3,7 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclBonePlanesConstraintSetCpu
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hclAction.h"
 
 // @f4 0x141f7ec10
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -14,7 +15,6 @@ namespace ns_hclBonePlanesConstraintSet_applyBonePlanes {
 class hclSimClothData;
 class hclClothData;
 class hclBuffer;
-class hclAction;
 
 // src: PDB 1.10.155 (base, m_transforms at its offset; the rest of the layout is unproven)
 class hclTransformSet : public hkReferencedObject

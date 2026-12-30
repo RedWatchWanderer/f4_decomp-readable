@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "Setting.h"
 #include "shared/NoOpFunctor.h"
+#include "types/NiCamera.h"
 
 // @f4 0x14283b6a0
 namespace ns_BSMeshCombiner_DoCombine {
@@ -41,7 +42,6 @@ public:
     unsigned __int64 flags;
     NiNode(unsigned);
 };
-class NiCamera;
 class NiUpdateData {
 public:
     float fTime;
@@ -475,7 +475,6 @@ public:
     static void ProcessBuffers(VertexBufferCSData& data);
 };
 
-class NiCamera;
 struct NiUpdateData
 {
     float fTime;

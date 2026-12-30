@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include "BSFixedString.h"
+#include "types/NiCamera.h"
 
 // @f4 0x1409e5c90
 namespace ns_BackgroundScreenModel_InitModels {
@@ -34,7 +35,6 @@ struct NiTransform
     float m_fScale;
 };
 
-struct NiCamera;
 
 class NiUpdateData
 {

@@ -27,6 +27,12 @@
 #include "shared/BSStorage.h"
 #include "shared/FixedLengthMemoryManagementPol.h"
 #include "fields/GameVM.h"
+#include "shared/BSTMessageQueue.h"
+#include "types/BSLog.h"
+#include "types/PositionPlayerEvent.h"
+#include "types/Calendar.h"
+#include "types/BSMemStorageHeapAllocator.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x141370d60
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -213,16 +219,6 @@ public:
     char cElements[N * 0x10];
 };
 
-template <class T>
-class BSTMessageQueue
-{
-public:
-    virtual ~BSTMessageQueue();
-    virtual bool Push(const T& arMessage) = 0;
-    virtual bool TryPush(const T& arMessage) = 0;
-    virtual bool Pop(T& arMessage) = 0;
-    virtual bool TryPop(T& arMessage) = 0;
-};
 
 template <class T>
 class BSTCommonMessageQueue : public BSTMessageQueue<T>
@@ -251,10 +247,6 @@ public:
     BSTFreeListElem<T>** ppTail;
 };
 
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer
-{
-};
 
 // A singleton whose instance pointer is set by the instance's own construction.
 template <class T, template <class> class Op = BSTSingletonSDMOpStaticBuffer>
@@ -268,9 +260,7 @@ public:
     char cUnk00;
 };
 
-class BSLog;
 class InputEnableLayerDestroyedEvent;
-struct PositionPlayerEvent;
 struct TESFormDeleteEvent;
 struct TESFormIDRemapEvent;
 struct TESInitScriptEvent;
@@ -1042,10 +1032,6 @@ bool GameVM::SaveStackCallback(BSStorage& aStorage, const BSTSmartPointer<BSScri
 
 // @f4 0x141371fd0
 namespace ns_GameVM_UpdateTime {
-class Calendar {
-public:
-    float GetDaysPassedExact() const;
-};
 
 struct GameState {
     uint8_t unk000[0x1d0];
@@ -1120,7 +1106,6 @@ public:
   char loggerState[152];
 };
 } // namespace BSScript
-class BSLog;
 namespace GameScript {
 class Logger : public BSScript::ErrorLogger {
 public:
@@ -1953,7 +1938,6 @@ struct StatsEvent;
 
 namespace GameScript { struct StatsEvent; }
 struct InputEnableLayerDestroyedEvent;
-struct PositionPlayerEvent;
 struct TESFormDeleteEvent;
 struct TESFormIDRemapEvent;
 struct TESInitScriptEvent;
@@ -2124,7 +2108,6 @@ template <class Event> struct EventSink {
 
 struct ScriptStatsEvent {};
 struct InputLayerEvent {};
-struct PositionPlayerEvent {};
 struct FormDeleteEvent {};
 struct FormRemapEvent {};
 struct InitScriptEvent {};
@@ -3057,8 +3040,6 @@ struct BSCounterStorage {
     uint64_t uiPosition;
 };
 
-class BSMemStorageHeapAllocator {
-};
 
 template <class Allocator>
 class BSMemStorageAllocated : public BSStorage {
@@ -3068,7 +3049,6 @@ public:
     char pad20[0x38 - 0x18];
 };
 
-class ScrapHeap;
 struct BSTObjectArenaScrapAllocBase {
     ScrapHeap* pAllocator;
 };

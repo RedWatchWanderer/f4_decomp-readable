@@ -10,13 +10,11 @@
 #include "shared/BSTPointDefaultOps.h"
 #include "shared/BSTPoint2Base.h"
 #include "shared/BSTPoint2.h"
+#include "types/BGSLOSUtilities.h"
+#include "types/BSGeometryConstructor.h"
+#include "types/BGSLOSData.h"
 
 // @f4 0x1407fde70
-namespace ns_BGSLOSUtilities_SetBit {
-class BGSLOSUtilities {
-public:
-    static void SetBit(unsigned char* bits, unsigned int index, bool value);
-};
 
 // src: PC_PDB_2019 0x1407fde70
 void BGSLOSUtilities::SetBit(unsigned char* bits, unsigned int index, bool value) {
@@ -28,7 +26,6 @@ void BGSLOSUtilities::SetBit(unsigned char* bits, unsigned int index, bool value
         bits[byte] &= static_cast<unsigned char>(~(1u << index));
     }
 }
-}   // namespace ns_BGSLOSUtilities_SetBit
 
 // @f4 0x1407fdea0
 // name: bit test in byte array
@@ -71,7 +68,6 @@ namespace ns_BGSLOSUtilities_GetFullLOSData {
 // and template arguments of the stand-in types; template parameter names (TPointCoord, TPointCoordOps, ...) are ours; bytes no
 // member names are gaps named by their offset)
 
-class BSGeometryConstructor;
 
 
 
@@ -106,7 +102,6 @@ public:
     static const BSTPoint3<TPointCoord, TPointCoordOps> UNIT_ALL;
 };
 
-class BGSLOSData;
 class BGSLOSQuadGrid;
 
 // src: PDB 1.10.155 (base, the destructor, the constructor, virtual slots 2 to 4, methods ContainsPoint, QMaxCorner, QMinCorner, SetMaxCorner, SetMinCorner, parameter names, static members, members at their offsets, the size, 0x28)
@@ -132,31 +127,6 @@ public:
     BSTPoint3<int, BSTPointDefaultOps<int> > MaxCorner;
 };
 
-// src: PDB 1.10.155 (base, the destructor, the constructor, methods CheckLOS, GetFullLOSData, QHasOffsets, QIndexCount, QQuadOffset, SetLOSData, SetQuadGridOffsetArray, parameter names, static members, members at their offsets, the size, 0x28)
-class BGSLOSData : public NiRefObject
-{
-public:
-    BGSLOSData();
-
-    virtual ~BGSLOSData();
-
-    bool CheckLOS(unsigned int auiOffset, unsigned short ausIndex) const;
-    void GetFullLOSData(unsigned int auiOffset, unsigned char* apFullLOSData, unsigned int auiStartBit, unsigned int auiCount) const;
-    unsigned short QQuadOffset(unsigned int) const;
-    bool QHasOffsets() const;
-    unsigned short QIndexCount() const;
-    void SetLOSData(unsigned char* apLOSData, unsigned int auiLOSDataSize, unsigned short ausIndexCount);
-    void SetQuadGridOffsetArray(unsigned short* apOffsetArray);
-
-    static const unsigned int MAX_OFFSET_BITS;
-    static const unsigned int MAX_SIZE;
-    static const unsigned int GRID_OFFSET_ARRAY_SIZE;
-
-    unsigned char* pLOSData;
-    unsigned short* pQuadGridOffsetArray;
-    unsigned int uiLOSDataSize;
-    unsigned short usIndexCount;
-};
 
 // src: PDB 1.10.155 (class, methods CalculateCellIndex, GetFullLOSData, SetBit, TestBit, parameter names; the size, 0x1)
 class BGSLOSUtilities

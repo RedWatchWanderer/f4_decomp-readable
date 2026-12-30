@@ -16,6 +16,10 @@
 #include "shared/ManagedObject.h"
 #include "shared/EffectSetting.h"
 #include "MemoryManager.h"
+#include "types/TESConditionItem.h"
+#include "types/ScrapHeap.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/BSStringT.h"
 
 // @f4 0x14006ca00
 namespace ns_EffectItem_lambda_3917b636_operator_call {
@@ -234,8 +238,6 @@ void* InitializeStateWithParameters(void* object, void* owner, float value,
 }   // namespace ns_EffectItem_ctor_EffectSetting
 
 // @f4 0x14006cd60
-namespace ns_EffectItem_ctor_2 {
-class TESConditionItem;
 
 class TESCondition {
     TESConditionItem* head;
@@ -265,7 +267,6 @@ EffectItem::EffectItem()
 {
     std::memset(&effectData, 0, sizeof(effectData));
 }
-}   // namespace ns_EffectItem_ctor_2
 
 // @f4 0x14006cda0
 namespace ns_EffectItem_dtor {
@@ -1120,12 +1121,6 @@ namespace ns_ReplaceTagsWithText_EffectItemReplaceTagsFunc {
 // src: PDB 1.10.155 (MemoryManager::Instance, BSStringT's template arguments, members and member functions,
 //      EffectItemReplaceTagsFunc and its operator(), the parameter names)
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t aSize, size_t aAlignment);
-    void Deallocate(void* apMemory);
-};
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -1145,8 +1140,6 @@ protected:
     static void UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
 };
 
-template <class, int> class DynamicMemoryManagementPol;
-template <class, int, template <class, int> class> class BSStringT;
 
 template <>
 class BSStringT<char, -1, DynamicMemoryManagementPol>
@@ -1262,7 +1255,6 @@ void ReplaceTagsWithText_EffectItemReplaceTagsFunc(BSString& aInOutText, EffectI
 }   // namespace ns_ReplaceTagsWithText_EffectItemReplaceTagsFunc
 
 // @f4 0x14006dda0
-namespace ns_SettingT_GameSettingCollection_ctor_EffectItem {
 extern "C" {
     extern void* SettingT_GameSettingCollection_vftable[];
     extern __declspec(thread) uint32_t etMemContextS;
@@ -1294,7 +1286,6 @@ Setting::Setting(void* a2, void* a3)
     SettingT_GameSettingCollection_pCollection->Register(this);
     etMemContextS = saved;
 }
-}   // namespace ns_SettingT_GameSettingCollection_ctor_EffectItem
 
 // @f4 0x14006de70
 namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_dtor {

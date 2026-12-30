@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include "shared/DynamicMemoryManagementPol.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x140089dc0
 namespace ns_ExtraDataList_SetDisplayNameFromInstanceData {
@@ -90,7 +91,6 @@ public:
 void ExtraTextDisplayData_SetCustomName_char(ExtraTextDisplayData* apExtra, const char* apName);
 
 class TESBoundObject;
-class TBO_InstanceData;
 
 // src: PC_PDB_2019 (class name)
 template <class T>

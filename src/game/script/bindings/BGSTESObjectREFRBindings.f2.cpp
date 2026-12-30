@@ -20,6 +20,10 @@
 #include "BSHandleRefObject.h"
 #include "BSTEventSink.h"
 #include "IAnimationGraphManagerHolder.h"
+#include "TESObjectREFR.h"
+#include "types/TESFullName.h"
+#include "types/TESDescription.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // @f4 0x141403320
 namespace ns_GameScript_latentMem_ObjectReference_ApplyHavokImpulse {
@@ -382,11 +386,6 @@ namespace BSScript
 	class IVirtualMachine;
 }
 
-class TESObjectREFR
-{
-public:
-	unsigned short GetCalcLevel(bool abAdjustLevel) const;
-};
 
 enum LEV_CREA_MODIFIER
 {
@@ -711,26 +710,7 @@ class ActorValueInfo;
 class TESFile;
 
 
-// src: PC_PDB_2019 (form components)
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
 
-private:
-    BGSLocalizedString fullName;
-};
-
-class TESDescription
-{
-public:
-    virtual ~TESDescription();
-
-private:
-    unsigned int fileOffset;
-    unsigned int chunkOffset;
-    BGSLocalizedString description;
-};
 
 // src: PC_PDB_2019 (memory manager members)
 extern char MemoryManager_Instance_cbuffer[];
@@ -831,7 +811,6 @@ public:
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent
 {
 struct Event;

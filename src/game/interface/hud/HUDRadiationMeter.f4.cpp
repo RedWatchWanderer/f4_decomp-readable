@@ -7,6 +7,7 @@
 #include "shared/ShowingWideSubtitleEvent.h"
 #include "BSTEventSink.h"
 #include "shared/BSTValueRequestEvent.h"
+#include "types/CurrentRadsDisplayMagnitude.h"
 
 // @f4 0x140aa7360
 namespace ns_HUDRadiationMeter_ctor {
@@ -103,7 +104,6 @@ protected:
     unsigned char meterState[0x50];
 };
 
-struct CurrentRadsDisplayMagnitude;
 
 template <class Event>
 struct BSTValueEventSink {

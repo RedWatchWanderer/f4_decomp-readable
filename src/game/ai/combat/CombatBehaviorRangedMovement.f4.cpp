@@ -32,6 +32,17 @@
 #include "BSTSingletonImplicit.h"
 #include "shared/CombatStaticBlackboard.h"
 #include "shared/BehaviorFrame.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatBehaviorContextRangedMovement.h"
+#include "types/CombatBehaviorMovementIdle.h"
+#include "types/CombatBehaviorChangeResourcePriority.h"
+#include "types/CombatBehaviorSequence.h"
+#include "types/CombatBehaviorRepeat.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/CombatObjectSharedSaveLoadManager.h"
+#include "shared/CombatBehaviorStack.h"
 
 // @f4 0x14118b1d0
 namespace ns_CombatBehaviorContextRangedMovement_Enter {
@@ -971,7 +982,6 @@ __declspec(noalias) bool BSPointerHandleManagerInterface_Actor_HandleManager_Get
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
 class CombatBehaviorController;
 class CombatState;
-class BGSLoadGameBuffer;
 
 // src: PC_PDB_2019 CombatObject  (game/ai/combat/combatobject.h)
 class CombatObject : public NiRefObject
@@ -1459,10 +1469,6 @@ public:
     bool ActorState_IsDrawingWeapon() const;
 };
 
-class CombatBehaviorContextRangedMovement {
-public:
-    bool CheckOutOfRange();
-};
 
 class CombatBehaviorResource {
 public:
@@ -1506,17 +1512,13 @@ public:
     class CombatBehaviorTarget {};
 };
 
-class CombatBehaviorMovementIdle;
 class CombatBehaviorCheckRangedTarget;
 class CombatBehaviorCrouch;
-class CombatBehaviorChangeResourcePriority;
 class CombatBehaviorForceSuccess;
 class CombatBehaviorAdjustRange;
 class CombatBehaviorStrafe;
 class CombatBehaviorAcquireOptimalRange;
 class CombatBehaviorMaintainOptimalRange;
-class CombatBehaviorSequence;
-class CombatBehaviorRepeat;
 class CombatBehaviorWaitForCondition;
 class NextChildSelector;
 class RandomChanceChildSelector;
@@ -1877,7 +1879,6 @@ public:
 };
 
 // One running behavior tree.  src: RTTI
-class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -1980,15 +1981,6 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextRangedMovement>::E
 
 // @f4 0x1411951a0
 namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextRangedMovement {
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual uint8_t GetVersion();
-    void LoadDataEndian(void* apDst, uint32_t auiSize, uint32_t auiElemSize);
-    bool LoadFormID(uint32_t& aruiFormID);
-};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
-class CombatBehaviorTreeNode;
 
 
 
@@ -1999,8 +1991,6 @@ public:
     void LoadGame(BGSLoadGameBuffer* apBuffer);
 };
 
-class CombatObjectSaveLoadManager;
-class CombatObjectSharedSaveLoadManager;
 
 class CombatRefBase {
 public:
@@ -2052,14 +2042,6 @@ public:
     }
 };
 
-class CombatBehaviorStack {
-public:
-    uint8_t* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
-
-    void CheckBuffer(uint32_t auiNewSize);
-};
 
 class CombatBehaviorThread {
 public:

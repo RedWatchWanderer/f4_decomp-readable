@@ -9,24 +9,15 @@
 #include "BSFixedString.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSTSetKeyValuePolicy.h"
+#include "types/ControlMap.h"
+#include "types/UI.h"
+#include "types/BSFixedStringCS.h"
 
 // @f4 0x140bbf8e0
 namespace ns_StartMenuBase_SaveControls {
 // Saves the remapped controls from the start menu's settings page and tells the menu movie about it.
 
-// src: PC_PDB_2019 (class name)
-class ControlMap {
-public:
-    // src: PC_PDB_2019 0x141b27e60
-    void SaveRemappings();
-};
 
-// src: PC_PDB_2019 (class name)
-class UI {
-public:
-    // src: PC_PDB_2019 0x142043f00
-    void UpdateControllerType();
-};
 
 extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -328,19 +319,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-// src: PC_PDB_2019 0x141b426a0 (class BSFixedStringCS and the constructor), 0x141b427e0 (the destructor), 0x141b42a90
-// (QLength), 0x141b42900 (QString); src: PDB 1.10.155 (its member)
-class BSFixedStringCS
-{
-public:
-    BSFixedStringCS();
-    ~BSFixedStringCS();
-
-    unsigned int QLength() const;
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PC_PDB_2019 0x1412c1230
 namespace UIUtils

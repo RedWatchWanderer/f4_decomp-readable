@@ -14,6 +14,7 @@
 #include <new>
 #include "shared/NiTMallocInterface.h"
 #include "shared/EffectSetting.h"
+#include "types/TESRegion.h"
 
 // Q14: nodes of the engine's lists come from the shared memory manager.
 void* operator new(unsigned __int64 uiSize)
@@ -61,9 +62,6 @@ class NiTPrimitiveArray : public NiTArray<T, NiTMallocInterface<T> >
 };
 
 class TESWorldSpace;
-class TESRegion : public TESForm
-{
-};
 class BGSHotloadCompletedEvent;
 
 class TESObjectCELL : public TESForm

@@ -5,6 +5,8 @@
 #include "hkPlanarPrelude.h"
 #include <float.h>
 #include "shared/hkpSolverResults.h"
+#include "types/hkpConstraintAtom.h"
+#include "types/hkpConstraintMotor.h"
 
 // @f4 0x1419da4b0
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
@@ -13,9 +15,6 @@ namespace ns_NpJacobianBuilder_buildJacobianFromRackAndPinionAtom {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 
-struct hkpConstraintAtom {
-  hkUint16 m_type;
-};
 struct hkpRackAndPinionConstraintAtom : hkpConstraintAtom {
   float m_pinionRadiusOrScrewPitch;
   hkBool m_isScrew;
@@ -539,7 +538,6 @@ void NpJacobianBuilder::buildJacobianFromCogWheelAtom(const hkpCogWheelConstrain
 
 // @f4 0x1419dc0d0
 namespace ns_NpJacobianBuilder_buildJacobianFromLinMotorAtom_hkpConstraintQueryIn {
-class hkpConstraintMotor;
 
 // Results the solver wrote for one constraint row.
 class hkpSolverResults

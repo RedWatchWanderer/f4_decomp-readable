@@ -9,7 +9,6 @@ extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_Foo
 
 // @f4 0x140fa1df0
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_bhkCharacterController_GetPredictedPosition {
 
 
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_FootIKUtils
@@ -93,5 +92,4 @@ void bhkCharacterController::GetPredictedPosition(NiPoint3& arPos) const
 	hkFloat32 vz = (hkFloat32)hkp.getComponent(2);
 	arPos.z = vz * 69.99125f;
 }
-}   // namespace ns_bhkCharacterController_GetPredictedPosition
 #pragma pop_macro("HK_MASKTOCMP_F")

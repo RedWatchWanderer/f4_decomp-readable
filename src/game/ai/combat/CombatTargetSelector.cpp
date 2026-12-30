@@ -23,6 +23,11 @@
 #include "TESForm.h"
 #include "shared/HandleManager.h"
 #include "shared/BGSSaveGameBuffer.h"
+#include "types/CombatController.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatState.h"
+#include "types/CombatGroup.h"
 
 // @f4 0x1410a29e0
 namespace ns_CombatTargetSelector_lambda_3917b636_operator_call {
@@ -195,11 +200,8 @@ bool CombatTargetSelector_IsValidTarget(Source* src, Target* target)
 namespace ns_CombatTargetSelector_SaveGame {
 // src: PC_PDB_2019 0x1410a2be0
 
-class CombatController;
 class CombatObject;
-class CombatObjectSaveLoadManager;
 class BGSSaveGameBuffer;
-class BGSLoadGameBuffer;
 
 template <unsigned int Bits, unsigned int Shift>
 class BSUntypedPointerHandle {
@@ -609,11 +611,6 @@ namespace ns_CombatTargetSelectorStandard_CheckAcquiringTargetDetection {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 0x14108d640
-class CombatState {
-public:
-    bool GetTargetLastSuspectedLocation(NiPoint3& location) const;
-};
 
 // src: Reasoned name from the range comparison. The preceding fields are unresolved.
 class CombatDetectionData {
@@ -1050,13 +1047,7 @@ CombatTargetSelectorFixed::CombatTargetSelectorFixed(void* o, void* arg3, int id
 
 // @f4 0x1410a4010
 namespace ns_CombatTargetSelectorFixed_Update {
-class Actor;
-class CombatGroup;
 class CombatTargetSelectorFixed;
-class CombatGroup {
-public:
-    bool CheckTargetValid(Actor *) const;
-};
 class CombatTargetSelectorFixed {
 public:
     virtual void Update();

@@ -3,6 +3,7 @@
 #include <cmath>
 #include <math.h>
 #include "NiTransform.h"
+#include "types/NiProperty.h"
 
 // @f4 0x141bc87e0
 namespace ns_NiGeometry_UpdateWorldBound {
@@ -75,7 +76,6 @@ public:
     NiTFlags<unsigned __int64, NiAVObject> flags;
     unsigned char remaining[0x10];
 };
-class NiProperty;
 class NiGeometry : public NiAVObject
 {
 public:

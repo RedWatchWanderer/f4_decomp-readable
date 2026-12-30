@@ -7,6 +7,9 @@
 #include "NiRefObject.h"
 #include <new>
 #include <string.h>
+#include "types/BSReloadShaderI.h"
+#include "types/BSShaderManager.h"
+#include "types/BSComputeShader.h"
 
 // @f4 0x1428dccb0
 namespace ns_BSComputeShader_ctor {
@@ -26,15 +29,7 @@ public:
     volatile unsigned int m_uiRefCount;
 };
 
-class BSReloadShaderI {
-public:
-    virtual void ReloadShaders(BSIStream* apStream) = 0;
-};
 
-class BSShaderManager {
-public:
-    static void RegisterShaderLoader(char const* apFXPFilename, BSReloadShaderI* apLoader);
-};
 
 struct BSTScatterTableBase {
     uint32_t pad0;
@@ -286,25 +281,14 @@ unsigned BSComputeShader_LoadTechniquesFromStream(ShaderCache *cache, CacheInput
 }   // namespace ns_BSComputeShader_LoadTechniquesFromStream
 
 // @f4 0x1428dd050
-namespace ns_BSComputeShader_ReloadShaders {
 class BSIStream;
 
-class BSReloadShaderI {
-public:
-    virtual void ReloadShaders(BSIStream* apStream) = 0;
-};
 
-class BSComputeShader : public NiRefObject, public BSReloadShaderI {
-public:
-    unsigned int LoadTechniquesFromStream(BSIStream* apStream);
-    virtual void ReloadShaders(BSIStream* apStream);
-};
 
 // src: PC_PDB_2019 0x1428dd050
 void BSComputeShader::ReloadShaders(BSIStream* apStream) {
     LoadTechniquesFromStream(apStream);
 }
-}   // namespace ns_BSComputeShader_ReloadShaders
 
 // @f4 0x1428dd060
 namespace ns_BSComputeShader_FreeComputeShaders {

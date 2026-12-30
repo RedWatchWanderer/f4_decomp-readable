@@ -6,12 +6,15 @@
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "types/BGSHeadPart.h"
+#include "types/BSFadeNode.h"
+#include "types/BSGeometry.h"
+#include "types/BSDynamicTriShape.h"
 
 // @f4 0x14068e210
 namespace ns_BSFaceGenUtils_AttachHeadHelper {
 class AIProcess;
 class Actor;
-class BGSHeadPart;
 class BSFaceGenNiNode;
 class NiAVObject;
 class NiNode;
@@ -54,12 +57,9 @@ public:
 // Scene-object virtual layout: src: modding community (CommonLibF4).
 class NiRTTI;
 class NiSwitchNode;
-class BSFadeNode;
 class BSMultiBoundNode;
-class BSGeometry;
 class NiTriStrips;
 class BSTriShape;
-class BSDynamicTriShape;
 class BSSegmentedTriShape;
 class BSSubIndexTriShape;
 class NiGeometry;

@@ -1,16 +1,10 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "shared/hkDataObject_Handle.h"
+#include "types/hkClass.h"
+#include "types/hkClassNameRegistry.h"
+#include "types/hkPackfileData.h"
 
-// Havok serialization types not yet in the shared headers.
-class hkClass
-{
-public:
-    const char* getName() const;
-    int getObjectSize() const;
-    hkBool hasVtable() const;
-    const hkVariant* getAttribute(const char* name) const;
-};
 
 // A live object whose reference count word is rewritten in place.
 struct hkLiveObject
@@ -82,8 +76,6 @@ struct PostFinishArray
     }
 };
 
-class hkClassNameRegistry;
-class hkPackfileData;
 struct Copier
 {
     char m_todos[16];

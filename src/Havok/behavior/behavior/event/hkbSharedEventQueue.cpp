@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <Windows.h>
 #include "shared/CriticalSection.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x1419b6fc0
 namespace ns_hkbSharedEventQueue_transferEvents {
@@ -14,7 +15,6 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSec
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection*);
 
 class hkbNode;
-class hkbEventPayload;
 class hkbCharacter;
 
 class hkbEvent {

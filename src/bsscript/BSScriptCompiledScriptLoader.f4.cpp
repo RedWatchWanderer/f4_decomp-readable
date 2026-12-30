@@ -11,6 +11,8 @@
 #include <utility>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableScrapAllocator.h"
+#include "types/ScrapHeap.h"
+#include "types/BSStorage.h"
 
 // @f4 0x14271da00
 namespace ns_BSScript_CompiledScriptLoader_Clone {
@@ -908,11 +910,6 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern const void* BSScript_Internal_CachedErrorMessageImpl_lambda_2581fa4f_vftable[];
 extern const void* BSScript_Internal_CachedErrorMessageImpl_lambda_48fabceb_vftable[];
 
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-};
 
 class MemoryManager
 {
@@ -943,16 +940,6 @@ public:
     const char* data;
 };
 
-class BSStorage
-{
-public:
-    virtual ~BSStorage();
-    virtual uint64_t GetSize() const;
-    virtual uint64_t GetPosition() const;
-    virtual int Seek(uint64_t auiOffset, int aiOrigin) const;
-    virtual int Read(uint64_t auiNumBytes, char* apBytes) const;
-    virtual int Write(uint64_t auiNumBytes, const char* apBytes);
-};
 
 template <class T>
 class BSTSmartPointer
@@ -1667,7 +1654,6 @@ public:
 };
 
 // The scrap-heap block of a BSScrapArray.
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

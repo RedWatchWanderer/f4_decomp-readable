@@ -47,6 +47,28 @@
 #include "shared/BSStringT.h"
 #include "shared/NiTPrimitiveArray.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/ScrapHeap.h"
+#include "types/TESObjectCELL.h"
+#include "Actor.h"
+#include "types/TESRegionDataManager.h"
+#include "types/TESTopic.h"
+#include "types/EffectSetting.h"
+#include "types/TESTopicInfo.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/FILE_HEADER.h"
+#include "types/BGSCameraPathManager.h"
+#include "types/BGSCreatedObjectManager.h"
+#include "types/BGSStoryManager.h"
+#include "types/BSLensFlareRenderData.h"
+#include "types/ImageSpaceModifierInstance.h"
+#include "types/NavMeshObstacleManager.h"
+#include "types/Sky.h"
+#include "types/TaskQueueInterface.h"
+#include "types/TESIdleManager.h"
+#include "types/NavMeshObstacleCoverManager.h"
+#include "types/BGSObjectVisibilityManager.h"
+#include "types/BGSKeyword.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x14010e140
 namespace ns_TESDataHandler_ctor {
@@ -55,7 +77,6 @@ struct Object2;
 
 class TESRegionList;
 class TESFile;
-class TESRegionDataManager;
 struct TESDataHandler
 {
     BSSpinLock mLock0; // +0x0
@@ -316,10 +337,7 @@ public:
 };
 
 class TESWorldSpace;
-class TESTopic;
 
-// src: PC_PDB_2019 (class names)
-class EffectSetting : public TESForm {};
 class BGSAddonNode : public TESForm {};
 
 // src: PC_PDB_2019 (class name); reasoned layout
@@ -337,13 +355,6 @@ public:
     void ReleaseCell(TESObjectCELL* apCell);
 };
 
-// src: PC_PDB_2019 (class and member names); reasoned layout
-class TESTopicInfo : public TESForm {
-public:
-    void RemoveInfoFromTopic(TESTopic* apTopic);
-
-    TESTopic* pParentTopic;
-};
 
 // src: PC_PDB_2019 (class and member names)
 class EffectSettingCollection {
@@ -500,18 +511,6 @@ public:
     uint64_t uiUnknown60;   // meaning unknown
 };
 
-class BGSModelMaterialSwap
-{
-public:
-    virtual ~BGSModelMaterialSwap();
-    uint64_t uiUnknown08;   // meaning unknown (not used here)
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-    uint64_t uiUnknown20;   // meaning unknown
-    uint64_t uiUnknown28;   // meaning unknown
-    uint64_t uiUnknown30;   // meaning unknown
-    uint64_t uiUnknown38;   // meaning unknown
-};
 
 class BGSAddonNode : public TESBoundObject, public BGSModelMaterialSwap
 {
@@ -520,7 +519,6 @@ public:
 };
 
 class TESObjectList;
-class TESObjectCELL;
 struct BGSHotloadCompletedEvent;
 
 
@@ -802,7 +800,6 @@ namespace ns_TESDataHandler_GetExtCellDataFromFileByEditorID {
 // src: PDB 1.10.155 (class, member and method names, layouts)
 
 class TESWorldSpace;
-class TESObjectCELL;
 
 extern uint32_t formEnumString_2_iFormString; // GRUP
 extern uint32_t formEnumString_74_iFormString; // WRLD
@@ -2322,7 +2319,6 @@ public:
     unsigned char formType;
 };
 class BGSProjectile : public TESBoundObject {};
-class TESObjectCELL;
 class TESWorldSpace;
 class InstanceData {
 public:
@@ -2810,7 +2806,6 @@ namespace ns_TESDataHandler_CompileFiles {
 enum TES_RETURN_CODE : int;
 enum MEM_CONTEXT : int { MC_GAME_MASTERFILE = 0x61 };
 
-class TESObjectCELL;
 class TESWorldSpace;
 class TESFile;
 class NiFile
@@ -2821,12 +2816,6 @@ public:
 
 bool TESFile_GetActive(TESFile* file); // TESFile::GetActive
 
-struct FILE_HEADER
-{
-    float fVersion;
-    unsigned int iFormCount;
-    unsigned int iNextFormID;
-};
 
 class TESFile
 {
@@ -3126,19 +3115,9 @@ namespace ns_TESDataHandler_ClearData {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
 class BGSAddonNode;
-class BGSCameraPathManager;
-class BGSCreatedObjectManager;
-class BGSStoryManager;
-class BSLensFlareRenderData;
-class ImageSpaceModifierInstance;
 class NavMeshInfoMap;
-class NavMeshObstacleManager;
-class Sky;
-class TaskQueueInterface;
 class TESFile;
-class TESIdleManager;
 class TESObjectList;
-class TESRegionDataManager;
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int &aiCRC, unsigned int auiData,
@@ -3207,7 +3186,6 @@ public:
   }
 };
 
-class ImageSpaceModifierInstance : public NiRefObject {};
 
 class PlayerCharacter : public TESForm, public BSHandleRefObject {
 public:
@@ -3404,31 +3382,6 @@ public:
   void ClearAllData();
 };
 
-// Managers reached through their ninth virtual function here.
-class NavMeshObstacleCoverManager {
-public:
-  virtual void V0();
-  virtual void GetFormComponentType();
-  virtual void InitializeDataComponent();
-  virtual void ClearDataComponent();
-  virtual void InitComponent();
-  virtual void V5();
-  virtual void V6();
-  virtual void InitializeData();
-  virtual void ClearData();
-};
-class BGSObjectVisibilityManager {
-public:
-  virtual void V0();
-  virtual void GetFormComponentType();
-  virtual void InitializeDataComponent();
-  virtual void ClearDataComponent();
-  virtual void InitComponent();
-  virtual void V5();
-  virtual void V6();
-  virtual void InitializeData();
-  virtual void ClearData();
-};
 
 class ProjectileManager;
 class MultiCellVisibilityData;
@@ -4035,8 +3988,6 @@ public:
 
 class TESForm;
 class TESBoundObject;
-class TESObjectCELL;
-class BGSKeyword;
 
 class TESForm
 {
@@ -5263,11 +5214,6 @@ struct BSTScatterTableEntry : protected TStorage<TLookupKey, TMappedValue>
     BSTScatterTableEntry* pNext;   // 0x10
 };
 
-// src: PDB 1.10.155 (struct template BSTScatterTableHeapAllocator)
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 // src: PDB 1.10.155 (struct template BSTScatterTableTraits; typedef names are ours)
 template <class TLookupKey, class TMappedValue, template <class, class> class TStorage, class THashPolicy, class TAllocator, unsigned int uiMinSize>
@@ -5504,7 +5450,6 @@ public:
 };
 
 // The scrap-heap block of a BSScrapArray.  src: f4decomp_symbols.json (BSScrapArrayAllocator::Deallocate)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void Deallocate();
@@ -6270,7 +6215,6 @@ public:
 };
 
 class TESObjectList;
-class TESObjectCELL;
 class BGSAddonNode;
 
 // src: PC_PDB_2019 (class TESDataHandler; members up to the file list, at their real offsets)
@@ -6353,11 +6297,6 @@ class BSPointerHandle : public Handle
 
 
 
-class Actor : public TESForm, public BSHandleRefObject
-{
-public:
-    void ForceUpdateCachedMovementType();   // src: PC_PDB_2019 0x140db7dd0
-};
 
 // One slot of the global reference handle table (names are guesses).
 struct HandleEntry

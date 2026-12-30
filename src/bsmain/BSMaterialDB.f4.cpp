@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <stddef.h>
+#include "types/BSShaderData.h"
 
 // @f4 0x141c9c950
 namespace ns_BSMaterialDB_DBTraits_Create {
@@ -163,7 +164,6 @@ void BSMaterialDB_InitSDM()
 
 // @f4 0x141c9fa60
 namespace ns_BSQueuedResourceCollection_Add_BSMaterialDB_BSShaderData {
-class BSShaderData;
 class BSFixedString {
 public:
     const char* data;
@@ -311,7 +311,6 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2>:
 
 // @f4 0x141c9fe60
 namespace ns_BSTArray_Clear_BSMaterialDB_48 {
-class BSShaderData;
 class BSFixedString {
 public:
     const char* data;
@@ -518,7 +517,6 @@ public:
     ~BSFixedString();
 };
 
-class BSShaderData;
 namespace BSMaterialDB { struct DBTraits {}; }
 
 namespace BSResource {
@@ -755,7 +753,6 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
 
 // @f4 0x141ca0c60
 namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BSMaterialDB {
-class BSShaderData;
 namespace BSMaterialDB { struct DBTraits; }
 namespace BSStringPool { struct Entry; }
 

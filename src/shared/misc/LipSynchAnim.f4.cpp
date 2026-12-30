@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "types/LipSynchAnim.h"
 
 // @f4 0x1401d6300
 namespace ns_LipSynchAnim_SaveToFile_BSOStream {
@@ -783,7 +784,6 @@ public:
     ~BSFixedString();
 };
 
-class LipSynchAnim;
 struct LipSynchAnimDB {
     struct DBTraits {};
 };
@@ -1478,7 +1478,6 @@ int BSResource_EntryDBBase_QueueToStreamer_LipSynchAnimDB(AnimDBBase* self, cons
 
 // @f4 0x1401db330
 namespace ns_BSResource_Streamer_ReleaseRequest_LipSynchAnim {
-class LipSynchAnim;
 class BSFixedString {
 public:
     const char* data;
@@ -1589,7 +1588,6 @@ void BSResource::Streamer<BSResource::TargetHandle, 64>::ReleaseRequest(
 
 // @f4 0x1401db3e0
 namespace ns_BSResource_Streamer_ReleaseRequestList_LipSynchAnim {
-class LipSynchAnim;
 class BSFixedString {
 public:
     const char* data;

@@ -231,7 +231,6 @@ struct NiBound {
 };
 
 class NiQuaternion;
-class NiColorA;
 struct NiParticlesData : NiObject {
     bool m_bIsOldRotatingParticlesObject;
     uint16_t m_usVertices;

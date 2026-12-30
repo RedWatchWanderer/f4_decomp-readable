@@ -7,16 +7,10 @@
 #include "MemoryManager.h"
 #include "shared/HandleManager.h"
 #include "NiPointer.h"
+#include "types/TBO_InstanceData.h"
+#include "types/TESObject.h"
 
 
-// src: PC_PDB_2019 (TBO_InstanceData: reference counted instance data, 16 bytes)
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    unsigned int uiRefCount;   // 0x08
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -66,9 +60,6 @@ public:
     }
 };
 
-class TESObject : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (TESBoundObject, 0x68)
 class TESBoundObject : public TESObject

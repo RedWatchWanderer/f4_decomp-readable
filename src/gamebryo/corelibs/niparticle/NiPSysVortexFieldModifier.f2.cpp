@@ -12,6 +12,10 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include <cmath>
+#include "shared/NiColorA.h"
+#include "types/NiPSysModifier.h"
+#include "types/NiParticleSystem.h"
+#include "types/NiParticleInfo.h"
 
 // @f4 0x141c7bce0
 namespace ns_NiPSysVortexFieldModifier_IsEqual {
@@ -98,15 +102,7 @@ struct ParticleTransform : NiTransform {
     ParticleTransform() { m_fScale = 1.0f; }
 };
 
-class NiColorA;
 
-class NiPSysModifier {
-public:
-    virtual ~NiPSysModifier();
-    unsigned char modifierState[0x18];
-    NiAVObject *m_pkTarget;
-    unsigned char modifierFlags[8];
-};
 
 class NiPSysFieldModifier : public NiPSysModifier {
 public:
@@ -363,7 +359,6 @@ struct PackedTransform {
     }
 };
 
-class NiParticleSystem : public NiAVObject {};
 
 class NiPSysModifier {
   public:
@@ -382,14 +377,6 @@ class NiPSysFieldModifier : public NiPSysModifier {
     float m_fMaxDistanceSqr;
 };
 
-class NiParticleInfo {
-  public:
-    NiPoint3 m_kVelocity;
-    float m_fAge;
-    float m_fLifeSpan;
-    float m_fLastUpdate;
-    unsigned char particleState[8];
-};
 
 class NiPSysData {
   public:
@@ -590,7 +577,6 @@ struct PackedTransform {
     }
 };
 
-class NiParticleSystem : public NiAVObject {};
 
 class NiPSysModifier {
   public:
@@ -609,14 +595,6 @@ class NiPSysFieldModifier : public NiPSysModifier {
     float m_fMaxDistanceSqr;
 };
 
-class NiParticleInfo {
-  public:
-    NiPoint3 m_kVelocity;
-    float m_fAge;
-    float m_fLifeSpan;
-    float m_fLastUpdate;
-    unsigned char particleState[8];
-};
 
 class NiPSysData {
   public:

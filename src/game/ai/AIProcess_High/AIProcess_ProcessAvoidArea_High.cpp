@@ -2,6 +2,9 @@
 #include "TESForm.h"
 #include <float.h>
 #include <intrin.h>
+#include "types/BGSAnimationSequencer.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/ActorCause.h"
 
 struct PathingRefCounted {
   virtual ~PathingRefCounted() throw();
@@ -140,12 +143,9 @@ public:
 };
 class BGSLocation;
 class TESTopicInfo;
-class BGSAnimationSequencer;
 class TESPackage;
 class BGSScene;
 class DialogueResponse;
-class BGSDialogueBranch;
-class ActorCause;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   void DecRefCount() { Release(); }

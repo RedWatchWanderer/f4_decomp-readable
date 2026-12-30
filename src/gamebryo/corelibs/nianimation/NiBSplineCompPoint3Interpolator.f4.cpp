@@ -7,6 +7,9 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 #include "NiObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiBSplineData.h"
+#include "types/NiBSplineBasisData.h"
 
 // @f4 0x141c376a0
 namespace ns_NiBSplineCompPoint3Interpolator_CreateClone {
@@ -28,7 +31,6 @@ protected:
 
 
 extern __declspec(thread) unsigned int etMemContextS;
-class NiCloningProcess;
 class MemoryContext {
 public:
     explicit MemoryContext(unsigned int current) : previous(etMemContextS) { etMemContextS = current; }
@@ -37,8 +39,6 @@ private:
     unsigned int previous;
 };
 
-class NiBSplineData;
-class NiBSplineBasisData;
 class NiBSplinePoint3Interpolator : public NiObject {
 public:
     NiBSplinePoint3Interpolator(NiBSplineData*, unsigned int, NiBSplineBasisData*);

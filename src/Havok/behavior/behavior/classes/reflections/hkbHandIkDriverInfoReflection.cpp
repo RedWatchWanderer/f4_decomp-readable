@@ -9,6 +9,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x1419b5830
 namespace ns_finishLoadedObjecthkbHandIkDriverInfoHand {
@@ -384,21 +385,9 @@ void hkArrayBase_hkbHandIkDriverInfo_Hand_clear(hkArrayBase<hkbHandIkDriverInfo:
 
 // @f4 0x1419b5ce0
 namespace ns_hkArray_clearAndDeallocate_hkbHandIkDriverInfo {
-class hkMemoryAllocator
-{
-public:
-    virtual void v0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 extern void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkContainerHeapAllocator
-{
-};
 
 
 namespace hkbHandIkDriverInfo

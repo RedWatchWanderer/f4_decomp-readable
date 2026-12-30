@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141dedc40
 // Same code as 0x1414d8440 (matched). Original name unknown.
@@ -35,11 +36,6 @@ void cleanupLoadedObjecthkbAnimatedSkeletonGenerator(Object* apArg1)
 
 // @f4 0x141dedc70
 namespace ns_getVtablehkbAnimatedSkeletonGenerator {
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_flag;
-};
 
 struct hkbAnimatedSkeletonGenerator
 {

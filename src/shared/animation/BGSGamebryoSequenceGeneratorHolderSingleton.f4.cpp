@@ -11,6 +11,9 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "BSTEventSource.h"
 #include "shared/BSIRagdollDriver.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "NiAVObject.h"
 
 // @f4 0x14080b090
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_RetrieveEventsFromSequence {
@@ -196,8 +199,6 @@ namespace BShkbHkxDB
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
-struct BSMovementDataChangedEvent;
 struct BSSubGraphActivationUpdate;
 class BSTransformDeltaEvent;
 
@@ -375,7 +376,6 @@ void BGSGamebryoSequenceGeneratorHolderSingleton::RetrieveEventsFromSequence(con
 
 // @f4 0x14080b430
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingle_lambda_bbf62e76_operator_call {
-struct NiAVObject;
 struct NiControllerSequence;
 
 struct BGSGamebryoSequenceGenerator

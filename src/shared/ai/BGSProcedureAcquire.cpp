@@ -32,6 +32,9 @@
 #include "shared/IAIWorldLocation.h"
 #include "BSTSingletonImplicit.h"
 #include "shared/BSPathingRequest.h"
+#include "types/AIWorldLocationContext.h"
+#include "types/AITargetContext.h"
+#include "types/IAITarget.h"
 
 // @f4 0x1406c1a50
 namespace ns_BGSProcedureAcquire_lambda_3917b636_operator_call {
@@ -365,10 +368,7 @@ void BGSProcedureAcquire::SubProcessSneakAndActivate(BGSProcessContext& arContex
 // @f4 0x1406c23e0
 namespace ns_BGSProcedureAcquire_SubProcedureComplete {
 class TESQuest;
-class TESObjectREFR;
 class TESBoundObject;
-class AIWorldLocationContext;
-class AITargetContext;
 class PackageTarget;
 
 class BGSProcessParams {
@@ -1288,7 +1288,6 @@ int BGSProcedureAcquire_lambda_3d375df3_operator_call(TypeMatcher* matcher, Form
 
 // @f4 0x1406c3140
 namespace ns_BGSProcedureBase_GetParam_IAITarget {
-class IAITarget;
 
 void* PackageDataArray_GetAt(void* array, uint32_t index, void* package);
 
@@ -1694,7 +1693,6 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureAcquireExecState(Polymorphic
 }   // namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSProcedureAcquireExecState
 
 // @f4 0x1406c3590
-namespace ns_BSTDerivedCreator_BGSProcedureAcquire_IProcedure_scalar_deleting_dtor {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1724,7 +1722,6 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureAcquire_ScalarDeletingDes
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedureAcquire_IProcedure_scalar_deleting_dtor
 
 // @f4 0x1406c35e0
 namespace ns_BGSProcedureAcquire_scalar_deleting_dtor {

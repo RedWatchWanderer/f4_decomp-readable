@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkbNodeInfo.h"
 
 class hkbBehaviorGraph;
 class hkbStateMachine;
@@ -11,7 +12,6 @@ enum hkbNodeType
     HKB_NODE_TYPE_STATE_MACHINE = 8
 };
 
-class hkbNodeInfo;
 class hkbNode : public hkReferencedObject
 {
 public:

@@ -8,6 +8,9 @@
 #include <stddef.h>
 #include "shared/TESModel.h"
 #include "NiAVObject.h"
+#include "types/BGSObjectInstanceExtra.h"
+#include "types/ModelReferenceEffect.h"
+#include "types/NiNode.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -130,9 +133,7 @@ extern NiPointer<PlayerCharacter> pPlayer;
 extern "C" bool bSkipRemovePart;
 
 class BGSTextureSet;
-class BGSObjectInstanceExtra;
 class WeaponAnimationGraphManagerHolder;
-class ModelReferenceEffect;
 struct BIPOBJECT {
     BGSObjectInstance Parent;
     BGSObjectInstanceExtra* pModExtra;
@@ -146,7 +147,6 @@ struct BIPOBJECT {
     bool bSkinned;
 };
 
-class NiNode;
 
 class BipedAnim : public BSIntrusiveRefCounted {
 public:

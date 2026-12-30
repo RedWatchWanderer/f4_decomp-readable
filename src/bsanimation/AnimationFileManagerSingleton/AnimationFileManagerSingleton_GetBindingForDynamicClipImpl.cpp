@@ -6,6 +6,7 @@
 #include "BSTArray_inst.h"
 #include <stdlib.h>
 #include "shared/BSAnimationDBData.h"
+#include "types/hkLoader.h"
 
 class hkaAnimationBinding : public hkReferencedObject
 {
@@ -61,10 +62,6 @@ class hkbCharacter : public hkReferencedObject
 
 class hkRootLevelContainer;
 class hkResource;
-class hkLoader : public hkReferencedObject
-{
-    hkArray<hkResource*> m_loadedData;
-};
 
 struct EventIdMap
 {

@@ -8,9 +8,13 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
 #include "BSScrapArray.h"
+#include "NiAVObject.h"
+#include "types/ExtraRefrPath.h"
+#include "types/BaseExtraList.h"
+#include "types/ExtraDataList.h"
+#include "NiPointer.h"
 
 class hknpBSWorld;
-class NiAVObject;
 class TESWorldSpace;
 class bhkWorld {
 public:
@@ -25,27 +29,8 @@ extern void hknpBSWorld_markForWrite(const hknpBSWorld*);
 extern void hknpBSWorld_unmarkForRead(const hknpBSWorld*);
 extern void hknpBSWorld_unmarkForWrite(const hknpBSWorld*);
 
-class ExtraRefrPath : public BSExtraData {
-public:
-    bool ComputeNextPosition(const NiPoint3&, float, NiPoint3&, NiPoint3&, bool&);
-};
 
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(unsigned char) const;
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
-};
 
-class ExtraDataList : public BSIntrusiveRefCounted {
-public:
-    BaseExtraList ExtraData;
-    BSReadWriteLock ExtraRWLock;
-    bool RemoveExtra(unsigned char);
-    bhkWorld* GetbhkWorld() const;
-
-};
 
 class TESObjectCELL : public TESForm {
 public:
@@ -136,7 +121,6 @@ struct MovingReference {
 };
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > RefHandle;
-template<class T> class NiPointer;
 typedef BSTArray<NiPointer<TESObjectREFR>, BSScrapArrayAllocator> MovedRefs;
 
 // The resolver writes the single pointer that the event and array calls retain.

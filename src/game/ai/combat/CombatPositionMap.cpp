@@ -39,6 +39,8 @@
 #include "shared/CombatObjectBase.h"
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "types/CombatPosition.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x1408bf7b0
 namespace ns_CombatPositionMap_lambda_3917b636_operator_call {
@@ -130,7 +132,6 @@ extern "C" void CombatPosition_LoadGame(void* self, void* writer)
 
 // @f4 0x1408bf9a0
 namespace ns_CombatPositionMap_ctor {
-class CombatPosition;
 class CombatPositionMap;
 extern "C" CombatPositionMap* BSTSingletonSDMBase_pinstanceS_CombatPositionMap;
 
@@ -257,11 +258,6 @@ public:
 
 
 
-class CombatPosition {
-public:
-    NiPoint3 Location;
-    float fRadius;
-};
 
 
 template <class K>
@@ -686,12 +682,6 @@ public:
 
 typedef BSPointerHandle<Actor> ActorHandle;
 
-class BGSLoadGameBuffer {
-public:
-    uint32_t LoadVariableSizedValue();
-    bool LoadFormID(uint32_t& arFormID);
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
 
 inline ActorHandle LoadActorHandle(BGSLoadGameBuffer* apBuffer)
 {
@@ -1524,10 +1514,6 @@ public:
     };
 };
 
-// A combat position.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (16 bytes)
-struct CombatPosition {
-    uint32_t data[4];
-};
 
 // A hash table: combat position keys to positions.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)

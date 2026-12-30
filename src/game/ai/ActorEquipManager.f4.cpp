@@ -20,11 +20,13 @@
 #include "Actor.h"
 #include "NiPointer.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/BGSEquipSlot.h"
+#include "types/EquippedItemData.h"
+#include "types/BGSInventoryItem.h"
 
 // @f4 0x140e1c0b0
 namespace ns_ActorEquipManager_UnequipObject {
 class Actor;
-class BGSEquipSlot;
 class TESBoundObject;
 class TBO_InstanceData;
 
@@ -131,7 +133,6 @@ bool ActorEquipManager::UnequipObject(Actor* apActor, const BGSObjectInstance& a
 
 // @f4 0x140e1c270
 namespace ns_ActorEquipManager_UnequipSpell_BGSEquipSlot {
-class BGSEquipSlot;
 
 class SpellItem : public TESForm
 {
@@ -195,7 +196,6 @@ namespace ns_ActorEquipManager_UnequipSlot {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class BGSEquipSlot;
 class SpellItem : public TESForm {
 public:
     enum { FormType = 0x19 };
@@ -219,7 +219,6 @@ public:
     TESForm* pObject;
     BSTSmartPointer<TBO_InstanceData> spInstanceData;
 };
-class EquippedItemData : public NiRefObject {};
 class EquippedItem {
 public:
     BGSObjectInstance Item;
@@ -373,15 +372,6 @@ public:
 
 class TESBoundObject;
 
-// src: PC_PDB_2019 (BGSInventoryItem, 16 bytes)
-class BGSInventoryItem
-{
-public:
-    struct Stack;
-
-    TESBoundObject* pObject;
-    Stack* pStackData;
-};
 
 // src: PC_PDB_2019 (BGSInventoryList: its items at 0x58, its lock at 0x78)
 class BGSInventoryList
@@ -445,7 +435,6 @@ void ActorEquipManager::UnequipFormType(Actor& arActor, ENUM_FORM_ID aeFormType,
 // @f4 0x140e1c750
 namespace ns_ActorEquipManager_ToggleEquipItem {
 class Actor;
-class BGSEquipSlot;
 struct BGSInventoryInterface;
 class ActorEquipManager;
 class InventoryInterface { public: class Handle { public: unsigned id; }; };
@@ -488,11 +477,6 @@ struct BGSInventoryInterface {
     const BGSInventoryItem* RequestInventoryItem(const unsigned&) const;
     bool ForceMergeStacks(const unsigned&);
     void GetEquippedItemData(const unsigned&, unsigned, EquippedItemData&);
-};
-class BGSEquipSlot {
-public:
-    unsigned GetSlotCount() const;
-    const BGSEquipSlot* GetBaseSlot(unsigned) const;
 };
 class Actor { public: bool ShouldQueueEquipObject(TESBoundObject*) const; };
 extern BGSEquipSlot* BGSEquipType_GetEquipSlotForForm(TESBoundObject*,const TBO_InstanceData*);
@@ -625,7 +609,6 @@ struct BGSObjectInstance
     InstanceDataPointer instanceData;  // 08
 };
 
-class BGSEquipSlot;
 struct ObjectEquipParams
 {
     void* unk00;          // 00
@@ -1680,7 +1663,6 @@ public:
     void* spStackData;         // 0x08
 };
 
-class BGSEquipSlot;
 
 // src: PC_PDB_2019 (Actor)
 class Actor

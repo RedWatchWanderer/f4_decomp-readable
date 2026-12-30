@@ -14,6 +14,8 @@
 #include "shared/PoolState.h"
 #include "MemoryManager.h"
 #include "shared/FixedString.h"
+#include "types/IFadeDoneCallback.h"
+#include "types/IUIMessageData.h"
 
 // @f4 0x1412b92a0
 namespace ns_UIMessageData_lambda_3917b636_operator_call {
@@ -226,7 +228,6 @@ void SendUIMessage_SetImmediateWhiteFullFade()
 
 // @f4 0x1412b9ca0
 namespace ns_DialogueMenuUtils_OpenMenu {
-class BSFixedString;
 
 enum UI_MESSAGE_TYPE
 {
@@ -655,7 +656,6 @@ LoadingMenuData** UIMessageDataFactory_CreateT_LoadingMenuData(LoadingMenuData**
 
 // @f4 0x1412bb120
 namespace ns_UIMessageDataFactory_CreateT_RefHandleUIData {
-struct ConstructedObject;
 
 extern const void* const RefHandleUIData_vftable[];
 
@@ -711,7 +711,6 @@ struct TESFormUIData
     uint64_t unk10;
     uint64_t pForm;
 };
-struct ConstructedObject;
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void* MemoryManager_Allocate(uint64_t* heap, size_t size, int alignment, int flags);
@@ -795,7 +794,6 @@ public:
 class IUIMessageData : public UIMessage {
 };
 
-class IFadeDoneCallback;
 
 template <class T>
 class BSTSmartPointer {
@@ -1079,11 +1077,6 @@ StringUIMessageData* LoadingMenuData_scalar_deleting_dtor(StringUIMessageData* d
 }   // namespace ns_LoadingMenuData_scalar_deleting_dtor
 
 // @f4 0x1412bba60
-namespace ns_RefHandleUIData_scalar_deleting_dtor {
-class IUIMessageData {
-public:
-    virtual ~IUIMessageData() {}
-};
 
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -1103,7 +1096,6 @@ IUIMessageData* RefHandleUIData_scalar_deleting_dtor(IUIMessageData* self, uint3
     }
     return self;
 }
-}   // namespace ns_RefHandleUIData_scalar_deleting_dtor
 
 // @f4 0x1412bbac0
 namespace ns_TESFormUIData_scalar_deleting_dtor {

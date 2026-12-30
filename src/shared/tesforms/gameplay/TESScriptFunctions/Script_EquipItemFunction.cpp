@@ -5,8 +5,8 @@
 #include "ScriptLocals.h"
 #include "Setting.h"
 #include "shared/DynamicMemoryManagementPol.h"
+#include "types/BGSEquipSlot.h"
 
-class BGSEquipSlot;
 class PlayerCharacter;
 struct INSTANCE_FILTER;
 

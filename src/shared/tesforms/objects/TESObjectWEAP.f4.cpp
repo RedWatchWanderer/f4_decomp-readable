@@ -41,6 +41,17 @@
 #include "SEX.h"
 #include "shared/SubgraphIdentifier.h"
 #include "shared/BSDataBufferHeapAllocator.h"
+#include "types/NiNode.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/CombatController.h"
+#include "types/TESObjectCELL.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSEquipType.h"
+#include "types/BGSBlockBashData.h"
+#include "types/BGSInstanceNamingRulesForm.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x14034a9d0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -61,7 +72,6 @@ class TESObjectREFR;
 class Actor;
 class PlayerCharacter;
 class AIProcess;
-class NiNode;
 class TESBoundObject;
 
 class TBO_InstanceData
@@ -124,10 +134,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 class NiNode
-class NiNode : public NiAVObject
-{
-};
 
 // src: PC_PDB_2019 class TESObjectREFR (TESForm@0, pParentCell@0xb8, data@0xc0, size 0x110)
 // Private stand-in needed for vtable slots 142 (+0x470), 163 (+0x518), 172 (+0x560) and private static pPlayerRefr.
@@ -504,10 +510,6 @@ extern WeaponEntry* MeleeAttackSpeedMap_pTerminator;
 extern unsigned MeleeAttackSpeedMap_uiSize, MeleeAttackSpeedMap_uiFree;
 extern void BSCRC32_GenerateCRC_2(unsigned int &aiCRC, unsigned int auiData, unsigned int aInitialValue);
 extern void TESObjectWEAP_InstanceData_Clear(void *self);
-class BGSModelMaterialSwap {
-public:
-    virtual ~BGSModelMaterialSwap();
-};
 class TESObjectWEAP {
 public:
     char formHeader[8];
@@ -590,9 +592,7 @@ class AIProcess;
 class Actor;
 class AlchemyItem;
 class BGSProjectile;
-class CombatController;
 class MagicItem;
-class TESObjectCELL;
 class TESObjectREFR;
 class TESObjectWEAP;
 
@@ -890,12 +890,6 @@ public:
     AMMO_DATA data;
 };
 
-// src: PDB 1.10.155 (class, base)
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 // src: PDB 1.10.155 (class, members, the assignment)
 class BGSObjectInstance
@@ -1663,7 +1657,6 @@ void TESObjectWEAP::Fire(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, TESO
 // @f4 0x14034e150
 namespace ns_WeaponUtils_FillWeaponAnimationTimes {
 // src: PC_PDB_2019 WeaponUtils::FillWeaponAnimationTimes (TESObjectWEAP.obj)
-class BGSKeyword;
 class TBO_InstanceData;
 
 // src: PC_PDB_2019 (the thread's memory context, TLS offset 0x9c0)
@@ -1721,16 +1714,6 @@ public:
     virtual ~TESEnchantableForm();
     uint8_t pad_008[0x18 - 0x8];
 };
-class BGSDestructibleObjectForm {
-public:
-    virtual ~BGSDestructibleObjectForm();
-    uint8_t pad_008[0x10 - 0x8];
-};
-class BGSEquipType {
-public:
-    virtual ~BGSEquipType();
-    uint8_t pad_008[0x10 - 0x8];
-};
 class BGSMessageIcon {
 public:
     virtual ~BGSMessageIcon();
@@ -1741,20 +1724,10 @@ public:
     virtual ~BGSPickupPutdownSounds();
     uint8_t pad_008[0x18 - 0x8];
 };
-class BGSBlockBashData {
-public:
-    virtual ~BGSBlockBashData();
-    uint8_t pad_008[0x18 - 0x8];
-};
 class TESDescription {
 public:
     virtual ~TESDescription();
     uint8_t pad_008[0x18 - 0x8];
-};
-class BGSInstanceNamingRulesForm {
-public:
-    virtual ~BGSInstanceNamingRulesForm();
-    uint8_t pad_008[0x10 - 0x8];
 };
 
 // src: PC_PDB_2019 class TESObjectWEAP (size 0x300)
@@ -2042,8 +2015,6 @@ namespace ns_TESObjectWEAP_lambda_8cecbd2a_operator_call {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class BGSKeyword;
-class TBO_InstanceData;
 
 class BaseFormComponent
 {
@@ -2177,7 +2148,6 @@ public:
     explicit BSScrapArray(uint32_t auiReserve) : BSTArray<T, BSScrapArrayAllocator>(auiReserve) {}
 };
 
-struct BSTObjectArenaScrapAlloc;
 template <class Key, class Value, class Entry, class Alloc, int N, int M>
 class BSTBTreePolicy
 {

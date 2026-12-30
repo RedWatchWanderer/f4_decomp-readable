@@ -1,11 +1,11 @@
 // Functions of Havok/animation/animation/classes/reflections/hkaAnimationContainerReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkaAnimation.h"
 
 // @f4 0x1418b9610
 namespace ns_hkaAnimationContainer_dtor {
 class hkaSkeleton : public hkReferencedObject {};
-class hkaAnimation : public hkReferencedObject {};
 class hkaAnimationBinding : public hkReferencedObject {};
 class hkaBoneAttachment : public hkReferencedObject {};
 class hkaMeshBinding : public hkReferencedObject {};

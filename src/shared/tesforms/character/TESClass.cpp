@@ -11,6 +11,10 @@
 #include "shared/IFormFactory.h"
 #include "shared/ScrapBuffer.h"
 #include "shared/TESModel.h"
+#include "types/CLASS_DATA.h"
+#include "types/TESFullName.h"
+#include "types/TESDescription.h"
+#include "types/TESTexture.h"
 
 // @f4 0x1405a30e0
 namespace ns_TESClass_ctor {
@@ -162,15 +166,7 @@ public:
     uint64_t propData;
 };
 
-struct CLASS_DATA {
-    uint32_t iUnk0;
-    float fBleedoutDefault;
-};
 
-// src: PC_PDB_2019 (TESFullName 0x20, TESDescription 0x30, TESTexture 0x48: stand-ins for their sizes)
-class TESFullName { public: virtual ~TESFullName(); void* pName; };
-class TESDescription { public: virtual ~TESDescription(); uint64_t uiData[2]; };
-class TESTexture { public: virtual ~TESTexture(); void* pTexture; };
 
 class TESClass : public TESForm, public TESFullName, public TESDescription, public TESTexture, public BGSPropertySheet {
 public:

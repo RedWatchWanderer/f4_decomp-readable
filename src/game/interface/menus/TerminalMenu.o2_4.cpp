@@ -2,6 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "types/BSFixedStringCS.h"
 
 // @f4 0x140bcdb50
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -15,12 +16,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PDB 1.10.155 (class and its member); a private stand-in until include/ has it
-class BSFixedStringCS
-{
-public:
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (enumeration DIRECTION_VAL and its enumerators)
 enum DIRECTION_VAL

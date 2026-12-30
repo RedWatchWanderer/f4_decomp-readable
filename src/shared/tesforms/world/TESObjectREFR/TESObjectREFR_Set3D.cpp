@@ -9,12 +9,12 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <math.h>
+#include "AIProcess.h"
 
 #define VPAD(n) virtual void VirtualPad##n();
 #define VPAD10(t) VPAD(t##0) VPAD(t##1) VPAD(t##2) VPAD(t##3) VPAD(t##4) VPAD(t##5) VPAD(t##6) VPAD(t##7) VPAD(t##8) VPAD(t##9)
 
 class Actor;
-class AIProcess;
 class BSFadeNode;
 class BSFaceGenNiNode;
 class BSLightingShaderProperty;
@@ -439,12 +439,6 @@ public:
     bool GetRagdollPenetrationUtil(BSTSmartPointer<bhkRagdollPenetrationUtil>& arRagdollPen) const;
     char pad_0110[0x1f0];
     AIProcess* pCurrentProcess;  // 0x300
-};
-class AIProcess {
-public:
-    void SetFaceSkinnedNode(BSFaceGenNiNode* apNode);
-    void ClearNodes();
-    void SetLightingShaderProperty(BSLightingShaderProperty* apProp);
 };
 
 // src: PC_PDB_2019 0x140404b30

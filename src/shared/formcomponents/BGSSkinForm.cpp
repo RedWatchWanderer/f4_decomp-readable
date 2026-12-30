@@ -36,9 +36,7 @@ void BGSSkinForm_ClearDataComponent()
 }
 
 // @f4 0x140147210
-namespace ns_BGSSkinForm_CopyComponent {
 class BGSSkinForm:public BaseFormComponent{public:void* skin;void CopyComponent(BaseFormComponent*);};void BGSSkinForm::CopyComponent(BaseFormComponent* value){BGSSkinForm* other=dynamic_cast<BGSSkinForm*>(value);if(other)skin=other->skin;}
-}   // namespace ns_BGSSkinForm_CopyComponent
 
 // @f4 0x140147260
 namespace ns_BGSSkinForm_InitComponent {

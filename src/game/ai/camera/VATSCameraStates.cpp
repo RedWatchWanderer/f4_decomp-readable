@@ -22,6 +22,8 @@
 #include "NiPointer.h"
 #include "NiTransform.h"
 #include "BSHandleRefObject.h"
+#include "types/PlayerCamera.h"
+#include "NiPoint2.h"
 
 // @f4 0x14083e400
 namespace ns_VATSCameraStates_lambda_3917b636_operator_call {
@@ -84,11 +86,6 @@ public:
     NiAVObject* m_pObject;
 };
 
-class PlayerCamera
-{
-public:
-    char acPad[8];
-};
 
 class StateOutput
 {
@@ -194,12 +191,6 @@ namespace ns_VATSCamera_ModFuncInputLookAt_Execute {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 
 struct VATSCamera_StateOutput

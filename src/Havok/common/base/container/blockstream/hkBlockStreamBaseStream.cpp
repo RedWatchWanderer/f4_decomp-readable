@@ -10,6 +10,7 @@
 #include "shared/HashSlot.h"
 #include "shared/hkBlockStreamBase.h"
 #include "havok_base.h"
+#include "types/hkBlockStreamAllocator.h"
 
 // @f4 0x14175dab0
 namespace ns_hkBlockStreamBase_Stream_initBlockStream {
@@ -290,7 +291,6 @@ void hkBlockStreamBase::Stream::freeAllBlocksBeforeRange(hkThreadLocalBlockStrea
 namespace ns_hkBlockStreamBase_Stream_blockAlloc {
 extern const __m128 g_vectorfConstants_2_m128_f32_0;
 
-class hkBlockStreamAllocator;
 class hkThreadLocalBlockStreamAllocator;
 
 namespace hkBlockStreamBase

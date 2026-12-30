@@ -61,6 +61,33 @@
 #include "shared/hknpMaterialIdDiscriminant.h"
 #include "shared/QueuedFile.h"
 #include "shared/CFilter.h"
+#include "types/TESObjectCELL.h"
+#include "types/RunAnimationsParams.h"
+#include "types/BGSMaterialType.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/NiNode.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/bhkCollisionQueryResultHandle.h"
+#include "types/CombatController.h"
+#include "types/TBO_InstanceData.h"
+#include "types/ActorCause.h"
+#include "types/BSMagicShaderParticles.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/ExtraDataList.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BGSLocation.h"
+#include "types/BGSAnimationSequencer.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/NiCamera.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/TESFaction.h"
+#include "types/MagicCaster.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/TESContainer.h"
+#include "types/bhkPhysicsSystem.h"
+#include "types/TaskQueueInterface.h"
+#include "types/BSAnimationGraphManager.h"
+#include "types/BGSProjectileData.h"
 
 // @f4 0x140fc8380
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -69,9 +96,6 @@ namespace ns_Projectile_ImpactData_SaveGame {
 
 class NiNode;
 class bhkNPCollisionObject;
-class BGSMaterialType : public TESForm
-{
-};
 struct BGSSaveLoadFormHeader
 {
     unsigned char cData[0x10];
@@ -480,10 +504,6 @@ public:
     void DecRefCount() { kHandle.DecRefCount(); }
 };
 
-class bhkNPCollisionObject : public NiRefObject {};
-class NiNode : public NiRefObject {};
-class BGSMaterialType;
-class BGSLoadFormBuffer;
 
 
 template <int A, int B> class BSUntypedPointerHandle { public: uint32_t iHandle; };
@@ -493,7 +513,6 @@ public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21,5> >& ahHandle, NiPointer<T>& aspSmartPointerOut);
 };
 
-struct bhkCollisionQueryResultHandle { uint64_t h; };
 
 struct TraverseLambda
 {
@@ -587,7 +606,6 @@ class BSPointerHandle : public Handle
 
 
 
-class NiNode : public NiAVObject {};
 class TESFile;
 
 
@@ -645,13 +663,7 @@ public:
     }
 };
 
-struct bhkCollisionQueryResultHandle
-{
-    uint64_t uiHandle;  // name is a guess
-};
 
-class bhkNPCollisionObject;
-class BGSMaterialType;
 namespace BGSBodyPartDefs { enum LIMB_ENUM : int; }
 enum COL_LAYER : int;
 
@@ -849,11 +861,7 @@ inline NiPointer<TESObjectREFR> GetReference(const BSPointerHandle<TESObjectREFR
     return spReference;
 }
 
-class CombatController;
-class TESForm;
-class TBO_InstanceData;
 class TESAmmo;
-class TESObjectCELL;
 class MagicItem;
 class ProjectileLaunchData
 {
@@ -910,25 +918,15 @@ bool Projectile::FindMatchingProjectileFunctor::operator()(
 namespace ns_Projectile_Manager_Add {
 class bhkNPCollisionObject;
 class NiLight;
-class NiNode;
-class ActorCause;
-class QueuedFile;
 class BGSExplosion;
 class MagicItem;
-class BSMagicShaderParticles;
 class TESObjectWEAP;
 class TESObjectCELL;
 class TESBoundObject;
 class TESAmmo;
-class TBO_InstanceData;
-class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
 
 
-struct __declspec(align(16)) NiPoint3A : public NiPoint3
-{
-};
 
 
 
@@ -964,18 +962,8 @@ public:
 };
 
 class TESFile;
-struct TESFileContainer { TESFile** files; };  // field name is a guess
 
 
-class TESForm : public BaseFormComponent
-{
-public:
-    TESFileContainer SourceFiles;     // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags; // +18
-    unsigned char cFormType;          // +1A
-};
 
 
 template <class Event>
@@ -994,16 +982,9 @@ public:
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 
-struct OBJ_REFR
-{
-    NiPoint3A Angle;                    // +00 guess
-    NiPoint3A Location;                 // +10 guess
-    TESBoundObject* pObjectReference;   // +20 guess
-};
 
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
@@ -1043,7 +1024,6 @@ namespace MagicSystem
 }
 
 
-class TESForm;
 
 
 class Projectile : public TESObjectREFR
@@ -1471,7 +1451,6 @@ extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;        // 
 extern TaskQueueInterface* TaskQueueInterface_pInstance;    // TaskQueueInterface's singleton
 extern const unsigned int iProjectileMaxRefCount_uValue_str;     // the most limited projectiles kept (a setting's value; no map name)
 
-struct RunAnimationsParams;
 
 // src: PC_PDB_2019 (Projectile; the impacts array and the flags)
 class Projectile : public TESObjectREFR
@@ -1533,15 +1512,7 @@ namespace
 void DoUpdate(Projectile* apProjectile, RunAnimationsParams& arParams);
 }
 
-// src: PC_PDB_2019 (BSTSingletonSDM<T, Op>: the singleton base; its byte is not read here)
-template <class T, class Op>
-class BSTSingletonSDM
-{
-public:
-    unsigned char unk00;
-};
 
-struct BSTSingletonSDMOpStaticBuffer;
 
 // src: PC_PDB_2019 (Projectile::Manager)
 class Projectile::Manager : public BSTSingletonSDM<Projectile::Manager, BSTSingletonSDMOpStaticBuffer>
@@ -1830,13 +1801,10 @@ class BGSExplosion;
 class TESObjectCELL;
 class Actor;
 class ActorCause;
-class BGSLocation;
 class TESTopicInfo;
-class BGSAnimationSequencer;
 class TESPackage;
 class BGSScene;
 class DialogueResponse;
-class BGSDialogueBranch;
 
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
@@ -2609,7 +2577,6 @@ void Projectile::InitHavok() {
 namespace ns_Projectile_Load3D {
 class NiAVObject;
 
-class NiCamera;
 class NiUpdateData
 {
 public:
@@ -3001,7 +2968,6 @@ void Projectile::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
 
 // @f4 0x140fcdaa0
 namespace ns_Projectile_LoadGame {
-class BGSLoadFormBuffer;
 
 class TESForm {
 public:
@@ -3033,7 +2999,6 @@ public:
   long refCount;
 };
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 struct Event;
 }
@@ -3190,8 +3155,6 @@ class NiLight;
 class ActorCause { public: char causeData[20]; long refCount; };
 class BGSExplosion : public TESForm {};
 class MagicItem : public TESForm {};
-class NiNode;
-class BSMagicShaderParticles;
 class TESAmmo : public TESForm {};
 class Projectile : public TESObjectREFR {
   class ImpactData {
@@ -3241,8 +3204,6 @@ public:
   virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
   virtual ~Projectile();
 };
-class BGSLoadGameBuffer {};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 extern void TESObjectREFR_LoadGame(TESObjectREFR *self, class BGSLoadFormBuffer * apLoadGameBuffer);
 extern void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer *self, void * apData, unsigned int auiSize, unsigned int auiElementSize);
 extern void BGSObjectInstance_LoadGame_BGSLoadFormBuffer(BGSObjectInstance *self, class BGSLoadFormBuffer * apLoadGameBuffer);
@@ -3385,11 +3346,6 @@ private:
 
 class NiLight : public NiRefObject {};
 
-class ActorCause
-{
-public:
-    void DecRefCount();
-};
 
 class NiTransform
 {
@@ -3681,8 +3637,6 @@ NiAVObject *Projectile::PickSceneGraph(NiAVObject *apObject,
 
 // @f4 0x140fcf690
 namespace ns_Projectile_GetMineReactsToTarget {
-class TESFaction;
-class TESObjectCELL;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -4051,7 +4005,6 @@ public:
   bool IncrementPickTime, AllowFailedPicks, bPickFailed;
   bhkPickData(CFilter filter, const NiPoint3 &origin, const NiPoint3 &dir, float length);
 };
-class TESObjectCELL;
 class bhkWorld;
 class TESObjectREFR {
 public:
@@ -4123,7 +4076,6 @@ bool Projectile::RunTargetPick() {
 
 // @f4 0x140fd0850
 namespace ns_Projectile_DetermineMagicCaster {
-class MagicCaster;
 class MagicItem;
 
 namespace MagicSystem
@@ -4134,7 +4086,6 @@ namespace MagicSystem
     {
     };
 }
-class TESObjectCELL;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -4479,19 +4430,6 @@ namespace MagicSystem
     };
 }
 
-// src: RTTI (MagicCaster)
-// src: reasoned name (the node a caster's spells leave from, in virtual slot 0f; none of the other slots is used
-// here, each carries its slot number)
-class MagicCaster
-{
-public:
-    virtual ~MagicCaster();                 // 00
-    virtual void Virtual01(); virtual void Virtual02(); virtual void Virtual03(); virtual void Virtual04();
-    virtual void Virtual05(); virtual void Virtual06(); virtual void Virtual07(); virtual void Virtual08();
-    virtual void Virtual09(); virtual void Virtual0a(); virtual void Virtual0b(); virtual void Virtual0c();
-    virtual void Virtual0d(); virtual void Virtual0e();
-    virtual NiAVObject* GetMagicNode();     // 0f
-};
 
 
 // src: PC_PDB_2019 (TESObjectWEAP)
@@ -4806,18 +4744,6 @@ public:
 // src: RTTI (NiAVObject)
 // src: modding-community layout (parent at 10, local transform at 30, world transform at 70)
 class NiTimeController;
-class NiExtraDataContainer;
-class NiNode;
-class NiAVObject : public NiRefObject
-{
-public:
-    void* m_pParent;            // 10
-    NiTimeController* m_spCollisionObject;  // 18
-    NiExtraDataContainer* m_pBound;             // 20
-    NiNode* m_pUserData;          // 28
-    NiTransform m_kLocal;       // 30
-    NiTransform m_kWorld;       // 70
-};
 
 // src: reasoned name (holds one counted reference to a scene object and drops it when it goes out of scope)
 class NiAVObjectRef
@@ -6037,9 +5963,7 @@ public:
 };
 
 class TESBoundObject;
-class TESObjectCELL;
 class TESAmmo;
-class TESContainer;
 class TESObjectREFR;
 
 class BGSInventoryItem {
@@ -6334,7 +6258,6 @@ struct VisitContainerObject {
 };
 
 class BGSProjectile;
-class CombatController;
 class ProjectileLaunchData {
 public:
     NiPoint3 Origin;
@@ -6426,19 +6349,11 @@ namespace ns_Projectile_IsValidImpact {
 class TESObjectREFR;
 class Actor;
 class BGSProjectile;
-class TESObjectCELL;
 class bhkWorld;
-class bhkPhysicsSystem;
 class CFilter {
 public:
     unsigned uiFilter;
     unsigned Layer() const { return uiFilter & 0x7f; }
-};
-class bhkNPCollisionObject {
-public:
-    char collisionObject[0x20];
-    bhkPhysicsSystem* spSystem;
-    unsigned uiSystemBodyIdx;
 };
 struct BodyCinfo { char bodyData[0x14]; CFilter collisionFilter; };
 template<int IndexBits, int AgeBits> class BSUntypedPointerHandle {
@@ -6805,7 +6720,6 @@ public:
 protected:
   virtual bool HandleHits(const hknpAllHitsCollector &, const NiPoint3 &, const NiPoint3 &);
 };
-class TaskQueueInterface;
 extern float fProjectileDefaultWaterSplashSize_uValue_str;
 extern TaskQueueInterface *TaskQueueInterface_pInstance;
 extern const __m128 vHk2BSScaleSC_Projectile, xmm_bf800000bf800000bf800000bf800000;
@@ -7631,10 +7545,8 @@ class TESObjectCELL;
 class TESBoundObject;
 class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
 class bhkNPCollisionObject;
 class NiLight;
-class ActorCause;
 class BGSExplosion;
 class MagicItem;
 class QueuedFile;
@@ -7642,7 +7554,6 @@ class TESObjectWEAP;
 class TESAmmo;
 class TBO_InstanceData;
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 
@@ -7777,11 +7688,6 @@ public:
     T* pPtr;
 };
 
-class BSAnimationGraphManager : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~BSAnimationGraphManager();
-};
 
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* pSourceFiles; };
@@ -8001,14 +7907,7 @@ class BSPointerHandle : public Handle
 namespace MagicSystem { enum CastingSource { kLeftHand }; }
 namespace BGSBodyPartDefs { enum LIMB_ENUM { kTorso }; }
 
-class BSMagicShaderParticles;
 
-struct BGSProjectileData
-{
-    unsigned int iFlags;
-    float fGravity;
-    float fSpeed;
-};
 
 // Only the projectile data block is needed here; its base forms fill the first 0xC0 bytes.
 class BGSProjectile
@@ -8661,11 +8560,6 @@ namespace BSModelDB
     }
 }
 
-class BSMagicShaderParticles
-{
-public:
-    void Load(const char* apName, bool abFlag);
-};
 
 namespace TESModelDB
 {
@@ -8721,7 +8615,6 @@ extern uint8_t Projectile_AnimationsLoadedCallback;
 
 inline bool Bit_140fd7850(uint64_t f, int n) { return (f >> n) & 1; }
 
-class TESObjectCELL;
 class Projectile
 {
 private:
@@ -9325,7 +9218,6 @@ namespace ns_BSTArray_ConditionalRemove_lambda_18394d3d {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 // Private stand-ins (Q5 debt): the kit has no Projectile or handle smart pointer header.
-class TESObjectCELL;
 class Projectile {
 public:
   char form[0x10];
@@ -10012,7 +9904,6 @@ public:
 };
 typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager> > ProjectilePtr;
 
-struct RunAnimationsParams;
 class ProjectileManager;
 
 void DoUpdate_Projectile(Projectile* apProjectile, RunAnimationsParams& arParams);   // `anonymous namespace'::DoUpdate (no spellable name)

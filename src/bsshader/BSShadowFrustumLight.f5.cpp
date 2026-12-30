@@ -17,6 +17,12 @@
 #include <new>
 #include <math.h>
 #include "NiObjectNET.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
+#include "types/BSCullingProcess.h"
+#include "types/BSMultiBoundRoom.h"
+#include "types/BSPortal.h"
+#include "types/BSPortalGraph.h"
 
 // @f4 0x1428d9820
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -68,8 +74,6 @@ template <class T> class NiPointer {
 
 class NiNode;
 class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
 class NiUpdateData {
   public:
     NiUpdateData() : time(0.0f), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
@@ -121,7 +125,6 @@ class NiCamera : public NiAVObject {
 
     void SetViewFrustum(const NiFrustum&);
 };
-class BSCullingProcess;
 namespace BSGraphics {
 // src: CommonLibF4 render-target properties and the PC_PDB_2019 receiver.
 struct DepthStencilTargetProperties {
@@ -138,9 +141,6 @@ class RenderTargetManager {
 extern BSGraphics::RenderTargetManager BSGraphics_gRenderTargetManager;
 
 class NiLight;
-class BSMultiBoundRoom;
-class BSPortal;
-class BSPortalGraph;
 // src: CommonLibF4, RE/B/BSLight.h, BSShadowLight.h and BSShadowFrustumLight.h
 class NiTexture;
 class BSLight : public NiRefObject {

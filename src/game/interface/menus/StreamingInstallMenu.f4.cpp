@@ -15,6 +15,9 @@
 #include "BSTEventSink.h"
 #include "shared/BSStringT.h"
 #include "shared/DynamicMemoryManagementPol.h"
+#include "shared/NiColor.h"
+#include "types/UIMessage.h"
+#include "types/HUDModeType.h"
 
 // @f4 0x140bc5530
 namespace ns_StreamingInstallMenu_ctor {
@@ -59,14 +62,6 @@ enum HUDColorTypes {
 enum BackgroundColorTypes {
     kBackgroundColor_Normal = 0,
     kBackgroundColor_HUD = 1,
-};
-// A colour.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class NiColor {
-public:
-    NiColor(float r, float g, float b) : r(r), g(g), b(b) {}
-    float r;
-    float g;
-    float b;
 };
 
 // A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name)
@@ -114,9 +109,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-class UIMessage;
 class IMenu;
-class HUDModeType;
 
 // Loads the menus' movies.  src: PC_PDB_2019 (class name)
 class BSScaleformManager {

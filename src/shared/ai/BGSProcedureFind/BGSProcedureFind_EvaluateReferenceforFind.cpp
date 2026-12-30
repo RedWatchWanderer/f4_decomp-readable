@@ -8,13 +8,15 @@
 #include "BSHandleRefObject.h"
 #include "OBJ_REFR.h"
 #include "shared/HandleManager.h"
+#include "types/BGSKeyword.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/BSAnimationGraphEvent.h"
 
 class Actor;
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 class BGSInventoryItem;
 class BGSInventoryList;
 class BGSPackageDataObjectList;
-class BGSKeyword;
 class ExtraDataList;
 class IAIWorldLocation;
 class ObjectListItem;
@@ -24,9 +26,7 @@ class TESBoundObject;
 class TESContainer;
 class TESObjectCELL;
 class TESPackage;
-struct LOADED_REF_DATA;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 class TBO_InstanceData;
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 namespace BGSInventoryListEvent { struct Event; }

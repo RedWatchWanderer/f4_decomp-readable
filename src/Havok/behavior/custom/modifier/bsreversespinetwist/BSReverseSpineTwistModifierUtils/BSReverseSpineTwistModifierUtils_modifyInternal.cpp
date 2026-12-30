@@ -7,6 +7,7 @@
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #define hkQsTransformf_identityStorage hkQsTransformf_identityStorage_2
 #include "hkPlanarPrelude.h"
+#include "types/hkbNodeInfo.h"
 
 class hkbGeneratorOutput
 {
@@ -66,7 +67,6 @@ public:
 };
 
 class hkbVariableBindingSet;
-class hkbNodeInfo;
 class hkbModifier : public hkReferencedObject
 {
 public:

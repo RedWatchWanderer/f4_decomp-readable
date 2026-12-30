@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "Setting.h"
 #include <new>
+#include "types/BSStorage.h"
 
 // @f4 0x141357d20
 namespace ns_GameScript_PreloadScriptArchive {
@@ -471,14 +472,6 @@ public:
 };
 
 
-// What BSScript stores read from and write to.
-class BSStorage : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~BSStorage();
-    void* upStreamBuffer;           // 0x10
-    bool UseStreamBuffer;           // 0x18
-};
 
 namespace BSScript
 {

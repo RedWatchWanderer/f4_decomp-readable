@@ -12,15 +12,11 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "shared/BGSSaveLoadScrapBuffer.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSLoadGameBuffer.h"
 
 class TESBoundObject;
 
-class ExtraDataList {
-public:
-    bool CompareListForUI(const ExtraDataList& arCompare) const;
-    char GetQuickkeyIndex() const;
-    void SetFavorite(char acQuickkeyIndex);
-};
 
 class BGSLoadFormBuffer;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -192,15 +188,6 @@ public:
 };
 
 
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer();
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
-
-    BGSSaveLoadScrapBuffer Buffer;
-    unsigned int iBufferSize;
-    unsigned int iBufferPosition;
-};
 
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData {};
 

@@ -27,6 +27,10 @@
 #include "shared/TESCondition.h"
 #include "shared/ConditionCheckParams.h"
 #include "shared/BSStorage.h"
+#include "types/TESConditionItem.h"
+#include "types/BGSScenePhase.h"
+#include "types/BGSScene.h"
+#include "types/BGSNumericIDIndex.h"
 
 // @f4 0x14059ec90
 namespace ns_BGSScenePhase_lambda_3917b636_operator_call {
@@ -84,7 +88,6 @@ struct MemoryContextScope {
 };
 
 // A list of conditions.  src: PC_PDB_2019 0x14059ed30
-class TESConditionItem;
 class TESCondition {
 public:
     TESCondition();
@@ -320,14 +323,6 @@ struct SCENE_QUESTSTAGEDATA
     uint16_t idx;       // 0x02
 };
 
-class TESConditionItem;
-class TESCondition
-{
-public:
-    void Copy(const TESCondition* src, TESForm* form);
-
-    TESConditionItem* head;
-};
 
 namespace BSCRC32
 {
@@ -644,24 +639,9 @@ namespace ns_BGSScenePhase_EndPhase {
 
 
 
-// BGSScenePhase layout from PDB 1.10.155
-struct BGSScenePhase
-{
-    TESCondition StartConditions;         // offset 0x00
-    TESCondition CompletionConditions;    // offset 0x08
-    unsigned __int16 iPhaseFlags;         // offset 0x10
-    bool bActive;                         // offset 0x12
-    bool bScriptEndRun;                   // offset 0x13
-    bool bRunEnd;                         // offset 0x14
-};
 
 // BGSScene — pParentQuest at offset 0xa8
 class TESQuest;
-struct BGSScene
-{
-    char pad[0xa8];
-    TESQuest* pParentQuest;
-};
 
 // Callee declarations
 char __fastcall BGSScenePhase_RunEndScript(BGSScenePhase*, BGSScene*, unsigned int);
@@ -1788,13 +1768,6 @@ uint32_t BSTScatterTableDefaultHashPolicy_BGSScenePhase_Hash(void* unused, const
 // @f4 0x1405a07e0
 namespace ns_ScenePhaseResultsCallBack_Load {
 
-// Compact three-byte numeric form ID as stored in the save file. // src: PDB 1.10.155
-struct BGSNumericIDIndex
-{
-    unsigned char cData1;
-    unsigned char cData2;
-    unsigned char cData3;
-};
 
 // Scene-phase result callback state. // src: PDB 1.10.155
 struct ScenePhaseResultsCallBack

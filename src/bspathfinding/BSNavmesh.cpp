@@ -38,6 +38,19 @@
 #include "shared/Visitor.h"
 #include "NiPointer.h"
 #include "shared/ScatterTable.h"
+#include "types/ScrapHeap.h"
+#include "types/BSPathingDoor.h"
+#include "types/BSNavmeshTriangle.h"
+#include "types/BSNavmeshVertex.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSNavmeshCoverEdge.h"
+#include "types/BSNavmeshTriangleDoorPortal.h"
+#include "types/BSNavmeshClosedDoorInfo.h"
+#include "types/BSNavmeshEdgeVertices.h"
+#include "types/BSNavmeshTriHandle.h"
+#include "types/BSNavmeshEdgeHandle.h"
+#include "types/BSNavmesh.h"
+#include "types/BSNavmeshWaypoint.h"
 
 // @f4 0x1424ac700
 namespace ns_BSNavmeshWaypoint_Write {
@@ -147,7 +160,6 @@ struct CellPointer {
   void *ptr;
   CellPointer() : ptr(0) {}
 };
-class BSNavmeshInfo;
 class BSNavmesh : public BSIntrusiveRefCounted {
 public:
   virtual ~BSNavmesh();
@@ -274,9 +286,6 @@ template <class T> struct MeshArray : BSTArray<T, BSTArrayHeapAllocator> {
 
 static const unsigned short InvalidTriangle = 0xffff;
 
-struct BSNavmeshVertex {
-    NiPoint3 Location;
-};
 
 struct BSNavmeshTriangle {
     unsigned short Vertices[3], Triangles[3];
@@ -542,12 +551,6 @@ public:
     }
 };
 
-class BSNavmeshCoverEdge
-{
-public:
-    uint16_t vertex[2];
-    uint32_t data;
-};
 
 class BSNavmesh
 {
@@ -646,10 +649,6 @@ public:
     T& operator[](unsigned int index) { return static_cast<T*>(data)[index]; }
 };
 
-struct BSNavmeshVertex;
-struct BSNavmeshTriangleDoorPortal;
-struct BSNavmeshClosedDoorInfo;
-class BSNavmeshCoverEdge;
 
 struct BSNavmeshTriangle {
     unsigned short vertices[3];
@@ -1118,24 +1117,8 @@ public:
     T* GetData() { return static_cast<T*>(this->data); }
 };
 
-// src: PC_PDB_2019 0x1424aed70 (mesh type names and member layout)
-struct BSNavmeshVertex {
-    float x;
-    float y;
-    float z;
-};
 
-struct BSNavmeshTriangle {
-    unsigned short Vertices[3];
-    unsigned short Triangles[3];
-    float fHeight;
-    unsigned int TriangleFlags;
-    unsigned char ucTraversalFlags;
-};
 
-struct BSNavmeshEdgeVertices {
-    BSNavmeshVertex* Vertices[2];
-};
 
 
 class BSNavmesh : public BSIntrusiveRefCounted {
@@ -1362,24 +1345,9 @@ bool BSNavmesh_GetMatchingTri_ushort(void* a, void* b, void* c, void** out, void
 
 // @f4 0x1424af030
 namespace ns_BSNavmesh_GetMatchingTri_BSNavmeshEdgeHandle {
-struct BSNavmeshInfo;  // src: PDB 1.10.155
 
-struct BSNavmeshTriHandle  // src: PDB 1.10.155
-{
-    BSNavmeshInfo* pNavMeshInfo;
-    unsigned short usTriangle;
-};
 
-struct BSNavmeshEdgeHandle : BSNavmeshTriHandle  // src: PDB 1.10.155
-{
-    int iEdgeIndex;
-};
 
-struct BSNavmesh  // src: PDB 1.10.155
-{
-    char unused[0x1e8];
-    BSNavmeshInfo* pNavmeshInfo;
-};
 
 // BSNavmesh::GetMatchingEdge  // src: PDB 1.10.155
 bool BSNavmesh_GetMatchingEdge_ushort_int(BSNavmesh* pMesh, unsigned short usTriangle, int iEdgeIndex,
@@ -1495,11 +1463,6 @@ public:
 
 class BSNavmesh;
 
-struct BSNavmeshVertex {
-    float x;
-    float y;
-    float z;
-};
 
 struct BSNavmeshTriangle {
     uint16_t Vertices[3];   // +0x00
@@ -1651,9 +1614,6 @@ template <class T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
   T &operator[](unsigned index) const { return begin()[index]; }
   T *at(unsigned index) const { return index < size ? &(*this)[index] : 0; }
 };
-struct BSNavmeshVertex {
-  float x, y, z;
-};
 struct BSNavmesh {
   virtual ~BSNavmesh();
   unsigned refCount;
@@ -1672,7 +1632,6 @@ struct NavTriangleRef {
   unsigned short triangle;
 };
 
-struct BSNavmeshInfo;
 struct BSNavmeshInfoMap {
   virtual ~BSNavmeshInfoMap();
   virtual BSNavmeshInfo *GetNavMeshInfoFixID(unsigned id) = 0;
@@ -2017,7 +1976,6 @@ class BSNavmeshCoverEdge {
 public:
     void Write(BSPathingStreamWrite&) const;
 };
-struct BSNavmeshWaypoint;
 class BSNavmeshGrid {
     uint64_t gridData[34];
 public:
@@ -2251,7 +2209,6 @@ namespace ns_BSNavmesh_GetVerticesForTriangles {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
 class BSScrapArrayAllocator {
@@ -2298,14 +2255,6 @@ public:
     }
 };
 
-// A navmesh triangle: its three vertices and its three neighbours.  src: PC_PDB_2019 BSNavmeshTriangle
-struct BSNavmeshTriangle {
-    uint16_t Vertices[3];
-    uint16_t Triangles[3];
-    float fHeight;
-    uint32_t TriangleFlags;
-    uint8_t ucTraversalFlags;
-};
 
 // The triangles of a BSNavmesh, on the heap allocator.  src: PC_PDB_2019 (BSTArray layout)
 class Unknown_TriangleArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2350,7 +2299,6 @@ namespace ns_BSNavmesh_GetExtraEdgeInfoForTriangles {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
 class Unknown_ScrapAllocator {
@@ -2383,15 +2331,6 @@ public:
     }
 };
 
-// One triangle of a navmesh: its vertices, the triangles across its edges and its flags.
-// src: PC_PDB_2019 (class BSNavmeshTriangle)
-struct BSNavmeshTriangle {
-    uint16_t Vertices[3];
-    uint16_t Triangles[3];
-    float fHeight;
-    uint32_t TriangleFlags;
-    uint8_t ucTraversalFlags;
-};
 
 // A BSTArray of triangles on the heap allocator.
 class Unknown_TriangleArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2434,13 +2373,6 @@ template <class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArra
     T &operator[](unsigned index) const { return static_cast<T *>(data)[index]; }
 };
 
-struct BSNavmeshTriangle {
-    unsigned short Vertices[3], Triangles[3];
-    float fHeight;
-    unsigned TriangleFlags;
-    unsigned char ucTraversalFlags;
-};
-struct BSNavmeshVertex;
 extern unsigned NAVMESH_COVER_HAS_COVER_MASK_BSNavmesh;
 
 class BSNavmesh;
@@ -3147,7 +3079,6 @@ struct BSNavmeshTriangle {
     uint8_t ucTraversalFlags;
 };
 
-struct BSNavmeshVertex;
 
 
 // A navmesh.  src: PC_PDB_2019 (layout, up to the triangles)
@@ -4628,7 +4559,6 @@ void BSNavmesh::RemovePrecutsForID(unsigned int id)
 
 // @f4 0x1424b7d70
 namespace ns_BSNavmesh_RemovePrecutsForTriangleRange {
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void Deallocate();
@@ -5907,7 +5837,6 @@ extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // The scrap-heap block of a BSScrapArray.  src: f4decomp_symbols.json (BSScrapArrayAllocator::Deallocate)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pHeap;
@@ -6542,12 +6471,6 @@ int TypedKeyArray::Find_BSNavmeshClosedDoorInfo_ArrayEqualFunctor(const TypedKey
 
 // @f4 0x1424ba430
 namespace ns_Find_BSNavmeshClosedDoorInfo_BSTArray {
-class BSPathingDoor {
-public:
-    virtual ~BSPathingDoor();
-    virtual unsigned GetType() const;
-    virtual unsigned GetNumericID() const;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class Policy> class BSTSmartPointer {
@@ -7761,7 +7684,6 @@ bool ScrapTree::BSTBTreePolicy_InsertEntry_ushort_PreviousValueInvokedDetect(Tre
 
 // @f4 0x1424bc540
 namespace ns_BSTBTreePolicy_InsertEntry_ushort_BSTScrapSet {
-class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
     ScrapHeap* arena;
 };
@@ -9016,7 +8938,6 @@ HashTable* BSTScatterTableBase_ctor_ushort_BSTSetKeyValuePolicy(HashTable* table
 
 // @f4 0x1424bd690
 namespace ns_BSTScatterTableBase_ctor_ushort_uint_BSTScatterTableScrapAllocator {
-class ScrapHeap;
 struct MemoryManager {
     ScrapHeap* GetThreadScrapHeap();
 };
@@ -10024,13 +9945,6 @@ void AllocatorArray::OrphanVertexArray_dtor()
 
 // @f4 0x1424be880
 namespace ns_BSNavmeshClosedDoorInfo_operator_eq {
-// BSPathingDoor  // src: PDB 1.10.155
-struct BSPathingDoor
-{
-    virtual ~BSPathingDoor();
-    virtual uint32_t GetType();
-    virtual uint32_t GetNumericID();
-};
 
 // BSNavmeshClosedDoorInfo  // src: PDB 1.10.155
 struct BSNavmeshClosedDoorInfo
@@ -10199,7 +10113,6 @@ int32_t BSTSetBase_SetForEachConstShimFunctor_lambda_91034c73_operator_call(Forw
 // @f4 0x1424bec50
 namespace ns_OrphanVertexArray_operator_call {
 namespace BSContainer { enum ForEachResult : uint32_t { kContinue = 1, kStop = 0, kOther = 1 }; }
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pScrapHeap;

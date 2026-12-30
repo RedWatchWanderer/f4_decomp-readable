@@ -12,6 +12,11 @@
 #include "NiTransform.h"
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiNode.h"
+#include "types/NiInterpolator.h"
+#include "types/NiKeyBasedInterpolator.h"
 
 // @f4 0x141c49640
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -129,9 +134,6 @@ public:
         unsigned int& uiLastIdx, unsigned char ucSize);
 };
 
-class NiTimeController;
-class NiExtraDataContainer;
-class NiNode;
 
 
 
@@ -176,15 +178,7 @@ public:
     }
 };
 
-class NiInterpolator : public NiObject
-{
-public:
-    float m_fLastTime;
-};
 
-class NiKeyBasedInterpolator : public NiInterpolator
-{
-};
 
 class NiTransformInterpolator : public NiKeyBasedInterpolator
 {

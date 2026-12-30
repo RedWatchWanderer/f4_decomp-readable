@@ -5,17 +5,14 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "NiAVObject.h"
+#include "shared/BGSLocalizedString.h"
+#include "types/BGSSoundDescriptorForm.h"
 
 // @f4 0x140c6cd10
 #pragma push_macro("GetFormByNumericID")
 namespace ns_MagicTarget_CheckAddiction {
 class Actor;
 class EffectItem;
-class BGSLocalizedString {
-public:
-  BSFixedString text;
-  const char *QString() const;
-};
 class TESFullName : public BaseFormComponent {
 public:
   virtual unsigned GetFullNameLength() const;
@@ -30,7 +27,6 @@ class MagicItem : public TESBoundObject, public TESFullName {
 public:
   EffectItem *GetUsageMonitorEffect();
 };
-class BGSSoundDescriptorForm;
 class AlchemyItem : public MagicItem {
 public:
   char itemComponents[0x138];

@@ -11,6 +11,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/RefCounted.h"
+#include "types/BINKTEXTURESET.h"
 
 // @f4 0x140d307b0
 namespace ns_BSTArray_MoveItems_DeferredDeleter {
@@ -3133,7 +3134,6 @@ void* BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_Reserve(Qu
 // @f4 0x140d35460
 namespace ns_QueueInternals_ClearItem_MovieResource_1_Run {
 // A loaded Scaleform movie and its id.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class BINKTEXTURESET;
 struct MovieResource {
     MovieResource() : movie(0), id(0) {}
 

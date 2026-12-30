@@ -16,16 +16,12 @@
 #include "shared/ScriptObjectRef.h"
 #include "shared/Sink.h"
 #include "MemoryManager.h"
+#include "types/TESWeather.h"
+#include "types/TaskQueueInterface.h"
 
 // @f4 0x14144f930
 namespace ns_GameScript_mem_Weather_ForceActive {
 namespace BSScript { class IVirtualMachine; }
-class TESWeather;
-class TaskQueueInterface
-{
-public:
-    void QueueForceWeather(TESWeather* apWeather, bool abOverride);
-};
 extern TaskQueueInterface* TaskQueueInterface_pInstance;   // the task queue
 
 namespace GameScript {

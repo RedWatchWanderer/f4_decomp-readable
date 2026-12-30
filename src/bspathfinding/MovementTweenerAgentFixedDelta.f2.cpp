@@ -3,6 +3,8 @@
 #include "shared/IMovementTweenerAgent.h"
 #include "shared/IMovementSetCorrectionData.h"
 #include "shared/IMovementQueryTweenerState.h"
+#include "IMovementState.h"
+#include "types/MovementAgent.h"
 
 // @f4 0x1424f8a40
 namespace ns_MovementTweenerAgentFixedDelta_GetTweenerActive {
@@ -61,12 +63,6 @@ struct NiPoint3
 extern const NiPoint3 NiPoint3_ZERO;
 extern float fSmallAngleSpeedS_MovementTweenerAgentFixedDelta;
 
-class IMovementState;
-struct MovementAgent {
-    virtual ~MovementAgent();
-    unsigned refCount;
-    IMovementState* movementController;
-};
 struct MovementTweenerAgent : MovementAgent, IMovementTweenerAgent, IMovementSetCorrectionData, IMovementQueryTweenerState {
     float elapsed;
 };

@@ -1,5 +1,8 @@
 // Functions of shared/tempeffects/BSTempEffectWeaponBlood in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/TESObjectCELL.h"
+#include "NiAVObject.h"
+#include "types/BSTempEffectWeaponBlood.h"
 
 // @f4 0x1407392b0
 namespace ns_BSTempEffectWeaponBlood_SetBlood {
@@ -98,7 +101,6 @@ struct NiObjectBase {
     unsigned int nReserved;
 };
 
-class TESObjectCELL;
 struct BSTempEffect {
     NiObjectBase base;
     float fLifetime;          // 0x10
@@ -110,11 +112,6 @@ struct BSTempEffect {
     unsigned int pad2;        // 0x2c
 };
 
-class NiAVObject;
-struct BSTempEffectWeaponBlood : BSTempEffect {
-    NiAVObject* spWeapon;        // 0x30
-    float fBloodAmount;    // 0x38
-};
 
 // BSTempEffectWeaponBlood::Update  // src: PDB 1.10.155
 char BSTempEffectWeaponBlood_Update(BSTempEffectWeaponBlood* pThis, float fDelta)

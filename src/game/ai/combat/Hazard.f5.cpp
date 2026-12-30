@@ -23,6 +23,15 @@
 #include "shared/BGSObjectInstance.h"
 #include "BSFixedString.h"
 #include "shared/HandleManager.h"
+#include "types/ActorCause.h"
+#include "types/BGSAnimationSequencer.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BGSLocation.h"
+#include "types/BGSOutfit.h"
+#include "types/BGSScene.h"
+#include "types/BSFaceGenNiNode.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x140fbcf20
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -41,14 +50,7 @@ inline void operator delete(void* apPtr)
 // src: PDB 1.10.155 (class, struct, member, method, parameter, enumeration and layout of the stand-in types;
 // untouched ranges are gaps named by their offset)
 
-class ActorCause;
-class BGSAnimationSequencer;
-class BGSDialogueBranch;
 class BGSEquipSlot;
-class BGSLocation;
-class BGSOutfit;
-class BGSScene;
-class BSFaceGenNiNode;
 class DialogueResponse;
 class ExtraDataList;
 class HandleManager;
@@ -59,7 +61,6 @@ class TargetEntry;
 class TrapData;
 class TrapEntry;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 enum BIPED_OBJECT;
 enum IO_TASK_PRIORITY;
 enum ITEM_REMOVE_REASON;
@@ -514,15 +515,7 @@ public:
 
 struct PositionPlayerEvent;
 
-// src: PDB 1.10.155 (class template BSTSingletonSDM and its policy argument)
-template <class T, class TOp>
-class BSTSingletonSDM
-{
-public:
-    virtual ~BSTSingletonSDM();
-};
 
-class BSTSingletonSDMOpStaticBuffer;
 
 // src: PDB 1.10.155 (class ProcessLists, bases BSTEventSink<PositionPlayerEvent> and
 // BSTSingletonSDM<ProcessLists,BSTSingletonSDMOpStaticBuffer>, member ForHighProcessArray with its parameter,
@@ -610,14 +603,7 @@ inline void operator delete(void* apPtr)
 // src: PDB 1.10.155 (class, struct, member, method, parameter, enumeration and layout of the stand-in types;
 // untouched ranges are gaps named by their offset)
 
-class ActorCause;
-class BGSAnimationSequencer;
-class BGSDialogueBranch;
 class BGSEquipSlot;
-class BGSLocation;
-class BGSOutfit;
-class BGSScene;
-class BSFaceGenNiNode;
 class DialogueResponse;
 class ExtraDataList;
 class TESActorBase;
@@ -627,7 +613,6 @@ class TargetEntry;
 class TrapData;
 class TrapEntry;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 enum BIPED_OBJECT;
 enum IO_TASK_PRIORITY;
 enum ITEM_REMOVE_REASON;

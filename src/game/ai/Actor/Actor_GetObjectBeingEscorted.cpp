@@ -2,6 +2,7 @@
 #include "Actor.h"
 #include "BSReadWriteLock.h"
 #include "BSTArray.h"
+#include "types/TESContainer.h"
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 template <class T> class NiPointer {
 public:
@@ -97,7 +98,6 @@ public:
   char packageData[0x40 - sizeof(TESForm)];
   PackageTarget *pPackTarg;
 };
-class TESContainer;
 namespace BSContainer {
 enum ForEachResult : int { Continue = 1 };
 }

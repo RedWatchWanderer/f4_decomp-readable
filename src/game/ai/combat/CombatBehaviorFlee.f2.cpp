@@ -16,6 +16,8 @@
 #include "shared/CombatPathingSearchPolicyCovered.h"
 #include "shared/CombatPathingSearchPolicyTunnel.h"
 #include "shared/CombatPathingGoalPolicy.h"
+#include "types/CombatGroup.h"
+#include "TESForm.h"
 
 // @f4 0x14113e060
 namespace ns_CombatBehaviorFlee_lambda_074c1d2b_operator_call {
@@ -25,7 +27,6 @@ namespace ns_CombatBehaviorFlee_lambda_074c1d2b_operator_call {
 extern const float fCombatFleeAllyDistanceMin_uValue_str;
 extern const float fCombatFleeAllyDistanceMax_uValue_str;
 extern const float fCombatFleeAllyRadius_uValue_str;
-class CombatGroup;
 class ActorValueInfo;
 class Actor;
 class CombatManager;
@@ -45,7 +46,6 @@ public:
     ActorValueInfo* pTarget;   // 0x98
 };
 
-class TESForm;
 class BGSWorldLocation {
 public:
     NiPoint3 Point;   // 0x0

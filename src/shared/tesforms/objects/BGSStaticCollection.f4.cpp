@@ -23,6 +23,15 @@
 #include "hknpCollisionTypes.h"
 #include "NiAVObject.h"
 #include "shared/QueuedFile.h"
+#include "types/QueuedChildren.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/BSGeometry.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/NiNode.h"
+#include "types/BSFadeNode.h"
+#include "types/ScrapHeap.h"
+#include "types/hkLocalFrame.h"
 
 // @f4 0x1402fce40
 namespace ns_BGSStaticCollection_InitItemImpl {
@@ -270,7 +279,6 @@ public:
     bool bPausable;                    // 0x38
 };
 
-class QueuedChildren;
 class QueuedFile : public IOTask
 {
 public:
@@ -403,11 +411,6 @@ namespace
     };
 }
 
-class BGSModelMaterialSwap
-{
-public:
-    unsigned char pad00[0x40];
-};
 
 struct ModelID
 {
@@ -564,8 +567,6 @@ namespace ns_BGSStaticCollection_Build3D {
 // src: PC_PDB_2019 0x1402fe090 (function name, parameters, locals and the layouts of BGSStaticCollection and BSFadeNode)
 
 class NiNode;
-class BSGeometry;
-class bhkNPCollisionObject;
 enum COL_LAYER { COL_LAYER_UNIDENTIFIED = 0 };
 
 namespace BSContainer
@@ -854,10 +855,6 @@ NiExtraData* NiObjectNET::GetOrCreateExtraData(const BSFixedString& arKey, const
 void NiObjectNET_SetName_2(NiObjectNET* apObject, const BSFixedString& arName);   // NiObjectNET::SetName
 
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
-{
-    void Deallocate(void* apPage) const;
-};
 
 template <class T, class Allocator, unsigned int PAGE_COUNT>
 class BSTObjectArena : public Allocator
@@ -1033,17 +1030,6 @@ public:
     uint64_t SoundTagComponent;
 };
 
-class BGSModelMaterialSwap : public BaseFormComponent
-{
-public:
-    uint64_t cModel_pData;
-    uint64_t pTexturesA;
-    uint64_t pMaterialsA;
-    uint64_t pAddonsA;
-    uint64_t unk28;
-    uint64_t pSwapForm;
-    uint64_t unk38;
-};
 
 template <class Key, class Value>
 struct BSTDefaultScatterTable
@@ -1282,11 +1268,7 @@ BSFadeNode* BGSStaticCollection::Build3D(bool abLOD, bool abMergeShapes) const
 // @f4 0x1403009e0
 namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_DemandUserCreate_lambda_fc72efbd {
 
-class NiNode : public NiRefObject {
-};
 
-class BSFadeNode : public NiNode {
-};
 
 
 namespace BSModelDB {
@@ -1472,12 +1454,6 @@ BGSStaticCollection::RootFacade::RootFacade(uint32_t count)
 
 // @f4 0x1403023b0
 namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_dtor {
-// The scrap heap: a fast per-thread heap for short-lived blocks.  src: RTTI
-class ScrapHeap {
-public:
-    // ScrapHeap::Deallocate  // src: PC_PDB_2019 0x141b14580
-    void Deallocate(void* block);
-};
 
 // The base of the scrap-heap page allocators: holds the heap.  src: PC_PDB_2019 (class name)
 struct BSTObjectArenaScrapAllocBase {
@@ -1649,7 +1625,6 @@ public:
     int m_initialCapacity;
 };
 
-class hkLocalFrame : public hkReferencedObject {};
 
 // stand-in: body construction info (0x60 bytes); only the members with destructors are laid out
 struct hknpBodyCinfo {

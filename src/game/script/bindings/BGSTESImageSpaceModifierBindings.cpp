@@ -12,6 +12,7 @@
 #include "shared/HandlePolicy.h"
 #include "shared/ScriptObjectRef.h"
 #include "shared/Sink.h"
+#include "types/ImageSpaceModifierInstanceForm.h"
 
 // @f4 0x1413f1320
 namespace ns_GameScript_mem_ImageSpaceModifier_Apply {
@@ -247,14 +248,11 @@ void GameScript_BindTESImageSpaceModifierToScript(PapyrusVM **machine) {
 }   // namespace ns_GameScript_BindTESImageSpaceModifierToScript
 
 // @f4 0x1413f1760
-namespace ns_GameScript_BindTESImageSpaceModifierToScript_st_ImageSpaceModifier_RemoveCrossFade_ImageSpaceModifie {
-class ImageSpaceModifierInstanceForm { public: static void StopCrossFade(float); };
 
 void GameScript_BindTESImageSpaceModifierToScript_st_ImageSpaceModifier_RemoveCrossFade_ImageSpaceModifie(void*, void*, void*, float duration)
 {
     ImageSpaceModifierInstanceForm::StopCrossFade(duration);
 }
-}   // namespace ns_GameScript_BindTESImageSpaceModifierToScript_st_ImageSpaceModifier_RemoveCrossFade_ImageSpaceModifie
 
 // @f4 0x1413f1770
 namespace ns_BSScript_NativeFunction0_TESImageSpaceModifier_void_ctor {

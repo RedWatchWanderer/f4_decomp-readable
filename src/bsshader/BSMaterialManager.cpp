@@ -13,6 +13,8 @@
 #include "BSIntrusiveRefCounted.h"
 #include <new>
 #include <windows.h>
+#include "types/BSShaderMaterial.h"
+#include "types/BSSafeSleep.h"
 
 // @f4 0x14285fa50
 namespace ns_BSMaterialManager_ctor {
@@ -37,7 +39,6 @@ public:
     BSTAtomicValue(T value){SetValue(value);}
     typename std::remove_volatile<T>::type SetValue(const T& value){return Value=value;}
 };
-class BSShaderMaterial;
 class BSMaterialManager:public BSTSingletonSDM<BSMaterialManager,BSTSingletonSDMOpStaticBuffer> {
 public:
     BSShaderMaterial** ppTable;
@@ -454,8 +455,6 @@ void AcquireWrite(BSTAtomicValue<volatile long>& aCtrl, BSSafeSleep& aSleeper)
 namespace ns_TryPromoteToWriteOrReleaseRead {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 
-// src: PC_PDB_2019 0x142860210
-struct BSSafeSleep { unsigned int uiCounter; };
 template <class T> struct BSTAtomicValue {
   volatile long value;
 #ifdef __clang__

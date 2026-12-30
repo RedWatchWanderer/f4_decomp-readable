@@ -16,6 +16,15 @@
 #include "shared/hkbVariableBindingSet.h"
 #include "shared/hkbVariableBounds.h"
 #include "shared/hkbVariableValue.h"
+#include "types/_LIST_ENTRY.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/hkCriticalSection.h"
+#include "types/hkSemaphore.h"
+#include "types/hkaAnimatedReferenceFrame.h"
+#include "types/hkaAnimation.h"
+#include "types/hkaAnimationControl.h"
+#include "types/hkaDefaultAnimationControlMapperData.h"
 
 #ifndef HK_FORCE_INLINE
 #define HK_FORCE_INLINE __forceinline
@@ -25,28 +34,19 @@
 #endif
 
 template<class T0> class hkQueue;
-struct _LIST_ENTRY;
-struct _RTL_CRITICAL_SECTION;
-struct _RTL_CRITICAL_SECTION_DEBUG;
 class hkBitField;
-class hkCriticalSection;
 class hkExternalJobProfiler;
 struct hkJob;
 class hkJobQueue;
 struct hkJobQueueHwSetup;
-class hkSemaphore;
 struct hkSpuThreadPool;
-class hkaAnimatedReferenceFrame;
-class hkaAnimation;
 class hkaAnimationBinding;
-class hkaAnimationControl;
 class hkaAnimationControlListener;
 class hkaAnimationSampleAndCombineJobBase;
 class hkaAnimationSampleOnlyJob;
 class hkaAnnotationTrack;
 class hkaDefaultAnimationControl;
 class hkaDefaultAnimationControlListener;
-class hkaDefaultAnimationControlMapperData;
 class hkaFootPlacementIkSolver;
 struct hkaJobDoneNotifier;
 class hkaMirroredSkeleton;
@@ -342,20 +342,6 @@ class hkbCpuBehaviorJob
 {
 private:
     static void addSpuJob(hkJobQueue & jobQueue, hkbBehaviorGraph::GenerateWorkingData & data);
-};
-struct _RTL_CRITICAL_SECTION
-{
-    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;   // 0x0
-    long LockCount;   // 0x8
-    long RecursionCount;   // 0xc
-    void* OwningThread;   // 0x10
-    void* LockSemaphore;   // 0x18
-    unsigned __int64 SpinCount;   // 0x20
-};
-class hkCriticalSection
-{
-public:
-    _RTL_CRITICAL_SECTION m_section;   // 0x0
 };
 struct hkJob
 {

@@ -1,6 +1,7 @@
 // Functions of bscore/win32/BSThread_Win32 in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "shared/CriticalSection.h"
+#include "types/BSCriticalSection.h"
 
 // @f4 0x141b15970
 // Does nothing (an empty override or callback).
@@ -70,7 +71,6 @@ extern "C" void BSThread_dtor(BSThread* self)
 }   // namespace ns_BSThread_dtor
 
 // @f4 0x141b15a30
-namespace ns_BSThread_Initialize {
 extern "C" __declspec(dllimport) void* __stdcall GetCurrentThread(void);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" __declspec(dllimport) void* __stdcall CreateThread(void* attrs, unsigned long long stackSize, unsigned long (__stdcall* start)(void*), void* param, unsigned long flags, unsigned long* threadId);
@@ -91,10 +91,6 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-struct BSCriticalSection
-{
-    char data[0x28];
-};
 
 class BSThread
 {
@@ -132,7 +128,6 @@ bool BSThread::Initialize(StackSize aeStackSize, const char* apName)
     }
     return result;
 }
-}   // namespace ns_BSThread_Initialize
 
 // @f4 0x141b15b20
 namespace ns_BSThread_Close {

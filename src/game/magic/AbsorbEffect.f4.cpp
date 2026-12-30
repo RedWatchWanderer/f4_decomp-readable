@@ -10,6 +10,7 @@
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
 #include "MagicTarget.h"
+#include "types/EffectItem.h"
 
 // @f4 0x140c4ca20
 namespace ns_AbsorbEffect_ModifyOnUpdate {
@@ -182,7 +183,6 @@ public:
 
 class NiNode;
 class MagicItem;
-class EffectItem;
 class TESBoundObject;
 class ReferenceEffect;
 class ActorValueInfo;

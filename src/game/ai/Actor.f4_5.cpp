@@ -21,6 +21,11 @@
 #include "ACTOR_CRITICAL_STAGE.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "ActorState.h"
+#include "types/BGSLocation.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSOutfit.h"
+#include "types/TESContainer.h"
 
 // @f4 0x140d6e9a0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -333,7 +338,6 @@ class TESObjectCELL;
 class TESBoundObject;
 class LOADED_REF_DATA;
 class BGSInventoryList;
-class BGSLocation;
 class ActorValueInfo;
 
 template <int IndexBits, int AgeBits>
@@ -639,7 +643,6 @@ struct OBJ_REFR
 };
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 
@@ -877,7 +880,6 @@ public:
 
 class TESBoundObject;
 class TESObjectCELL;
-class ExtraDataList;
 
 // src: PC_PDB_2019 (BGSInventoryItem, 16 bytes)
 class BGSInventoryItem
@@ -902,12 +904,7 @@ public:
     BSReadWriteLock rwLock;
 };
 
-// src: PC_PDB_2019 (BGSOutfit, a TESForm)
-class BGSOutfit : public TESForm
-{
-};
 
-class TESContainer;
 
 // src: PC_PDB_2019 (TESObjectREFR: pParentCell at 0xb8, pInventoryList at 0xf8)
 class TESObjectREFR : public TESForm

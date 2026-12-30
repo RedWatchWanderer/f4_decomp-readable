@@ -20,6 +20,15 @@
 #include "shared/BSInputEventUser.h"
 #include "shared/NiQuaternion.h"
 #include "shared/OwnedObject.h"
+#include "types/BGSConstructibleObject.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSPerk.h"
+#include "types/BGSInventoryItem.h"
+#include "types/ExtraDataList.h"
+#include "types/IMenu.h"
 
 // @f4 0x140b10ce0
 namespace ns_CookingMenu_dtor {
@@ -28,7 +37,6 @@ extern "C" {
     void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* self);
 }
 
-class BGSConstructibleObject;
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -72,9 +80,6 @@ CookingMenu::~CookingMenu() {
 // @f4 0x140b10dc0
 namespace ns_CookingMenu_BuildConfirmed {
 class ExtraDataList;
-class TBO_InstanceData;
-class BGSKeyword;
-class BGSSoundDescriptorForm;
 class TESFurniture : public TESForm {};
 class TESBoundObject : public TESForm {};
 class BGSConstructibleObject : public TESForm {
@@ -553,7 +558,6 @@ namespace BSContainer {
     };
 }
 
-class ScrapHeap;
 
 // A BSTArray in scrap memory.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -1095,7 +1099,6 @@ public:
     T* end() const { return size == 0 ? 0 : static_cast<T*>(data) + size; }
 };
 
-class BGSKeyword;
 class BGSComponent;
 
 // A form and a count.  src: PC_PDB_2019 (class name)
@@ -1203,8 +1206,6 @@ struct Unknown_Functor {
 };
 
 class TESBoundObject;
-class BGSConstructibleObject;
-class BGSPerk;
 class ButtonHintBar;
 class ExtraDataList;
 
@@ -1231,15 +1232,6 @@ public:
 }
 }
 
-// A keyword form.  src: PC_PDB_2019 BGSKeyword
-class BGSKeyword {
-public:
-    enum KeywordType {
-        KT_NONE = 0
-    };
-
-    static BGSKeyword* GetTypedKeywordByIndex(KeywordType aeType, uint16_t ausIndex);
-};
 
 // A BSTArray on the heap allocator whose items this function never reaches.
 struct Unknown_HeapArray {
@@ -1288,11 +1280,6 @@ public:
 
 
 
-// One item of an inventory.  src: PC_PDB_2019 BGSInventoryItem (layout)
-struct BGSInventoryItem {
-    TESBoundObject* pObject;
-    void* spStackData;
-};
 
 // A set of strings in a scatter table.  src: PC_PDB_2019 BSTSet<BSFixedString> (layout)
 struct Unknown_StringSet {
@@ -1649,10 +1636,6 @@ namespace ns_CookingMenu_lambda_a56343be_operator_call {
 // src: PC_PDB_2019 0x140b125d0 (<lambda_a56343be926347fb7db98628a45fd6f6>::operator(), Game/Interface/Menus/CookingMenu.cpp)
 // Builds a Scaleform object {text, slotName, enabled} for one keyword entry and appends it to the captured array.
 
-class BGSKeyword {
-public:
-    const char* GetDisplayName() const;
-};
 
 namespace Scaleform {
 namespace GFx {
@@ -1778,10 +1761,7 @@ struct Unknown_Functor {
 };
 
 class TESBoundObject;
-class BGSConstructibleObject;
-class BGSPerk;
 class ButtonHintBar;
-class ExtraDataList;
 
 namespace BGSMod {
 namespace Attachment {
@@ -1825,22 +1805,6 @@ struct Unknown_HeapArray {
 
 
 
-// The base of every menu.  src: PC_PDB_2019 IMenu (layout)
-class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
-public:
-    Scaleform::GFx::Value MenuObj;
-    Scaleform::GFx::Movie* pUIMovie;
-    const char* CustomRendererName;
-    const char* MenuName;
-    uint32_t uiMenuFlags;
-    uint32_t AdvanceWithoutRenderCount;
-    bool bPassesTopMenuTest;
-    bool bMenuCanBeVisible;
-    bool bHasQuadsForCumstomRenderer;
-    bool bHasDoneFirstAdvanceMovie;
-    uint8_t ucDepthPriority;
-    uint32_t eInputContext;
-};
 
 // An optional HUD mode.  src: PC_PDB_2019 BSTOptional<HUDModeType> (layout)
 struct Unknown_HUDMode {
@@ -1863,11 +1827,6 @@ public:
 
 
 
-// One item of an inventory.  src: PC_PDB_2019 BGSInventoryItem (layout)
-struct BGSInventoryItem {
-    TESBoundObject* pObject;
-    void* spStackData;
-};
 
 // A set of strings in a scatter table.  src: PC_PDB_2019 BSTSet<BSFixedString> (layout)
 struct Unknown_StringSet {

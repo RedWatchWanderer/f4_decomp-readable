@@ -12,6 +12,8 @@
 #include "NiPointer.h"
 #include "NiExtraData.h"
 #include "shared/BGSEquipIndex.h"
+#include "types/NiTimeController.h"
+#include "types/VATS.h"
 
 // @f4 0x141243220
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -89,7 +91,6 @@ void NiQuaternion_ToRotation(const NiQuaternion* apQuat, NiMatrix3& arMatrix)
     arMatrix.entry[2].z = 1.0f - (fXX + fYY);
 }
 
-class NiTimeController;
 class NiNode;
 class NiAVObject;
 
@@ -206,13 +207,6 @@ public:
     void UpdateISM(unsigned short ausIndex, float afStrength);
 };
 
-class VATS {
-public:
-    float GetPlayerUpdateMult() const;
-
-    char cPad000[0x40];
-    int eMode;   // 0x40
-};
 
 class TESCameraState;
 

@@ -3,6 +3,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
+#include "types/BSNavmeshObstacleCoverData.h"
 
 // @f4 0x1424fb250
 namespace ns_IsPointInBox {
@@ -18,7 +19,6 @@ struct NiMatrix3 {
 };
 
 class bhkNPCollisionObject;
-class BSNavmeshObstacleCoverData;
 class BSNavmeshObstacleData : public NiRefObject {
 public:
     bhkNPCollisionObject* pColObj;

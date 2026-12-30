@@ -40,6 +40,33 @@
 #include "ActorState.h"
 #include "BSExtraData.h"
 #include "shared/NiTFlags.h"
+#include "types/BGSScenePhase.h"
+#include "types/TESObjectCELL.h"
+#include "types/BGSLocation.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSPropertySheet.h"
+#include "types/BGSLocationRefType.h"
+#include "types/BGSForcedLocRefType.h"
+#include "types/BGSNativeTerminalForm.h"
+#include "types/BGSStoryManagerBranchNode.h"
+#include "types/BGSStoryManagerQuestNode.h"
+#include "types/BGSQuestObjective.h"
+#include "types/BGSBaseAlias.h"
+#include "types/BGSStoryManagerTreeForm.h"
+#include "types/QueuedPromoteQuestTask.h"
+#include "types/TESConditionItem.h"
+#include "types/ActorMover.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/ActorMagicCaster.h"
+#include "types/BGSActorCellEvent.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/TESTopic.h"
+#include "types/ExtraSayToTopicInfo.h"
+#include "types/PlayerCamera.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSSoundOutput.h"
 
 // @f4 0x14058a560
 namespace ns_BGSScene_ctor {
@@ -77,56 +104,11 @@ public:
     virtual ~TESFullName();
     BGSLocalizedString fullName;   // +08
 };
-// A form's model with material swaps.  src: PC_PDB_2019 (class name)
-class BGSModelMaterialSwap : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSModelMaterialSwap();
-    virtual ~BGSModelMaterialSwap();
-    uint8_t pad08[0x38];
-};
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
 class DestructibleObjectData;
-class BGSDestructibleObjectForm : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSDestructibleObjectForm();
-    virtual ~BGSDestructibleObjectForm();
-    DestructibleObjectData* data;
-};
-// A form with keywords.  src: PC_PDB_2019 (class name)
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSKeywordForm();
-    virtual ~BGSKeywordForm();
-    uint8_t pad10[0x10];
-};
-// A form's property sheet.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class BGSPropertySheet : public BaseFormComponent {
-public:
-    BGSPropertySheet() : properties(0) {}
-    virtual ~BGSPropertySheet();
-    void* properties;   // +08
-};
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
-class BGSLocationRefType;
-class BGSForcedLocRefType : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSForcedLocRefType();
-    virtual ~BGSForcedLocRefType();
-    BGSLocationRefType* forcedType;
-};
 // A form's terminal.  src: PC_PDB_2019 (class name)
 class BGSTerminal;
-class BGSNativeTerminalForm : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSNativeTerminalForm();
-    virtual ~BGSNativeTerminalForm();
-    BGSTerminal* terminal;
-};
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -225,17 +207,12 @@ namespace ns_BGSScene_StartOrEndScene {
 // src: PC_PDB_2019 0x14058ce60
 
 class BGSScene;
-class BGSScenePhase;
-class BGSStoryManagerBranchNode;
-class BGSStoryManagerQuestNode;
 class ExtraDataList;
 class TESConditionItem;
 class TESGlobal;
 class TESObjectCELL;
 class TESQuestStage;
 class TESQuestTarget;
-class BGSQuestObjective;
-class BGSBaseAlias;
 class BGSInventoryList;
 struct LOADED_REF_DATA;
 
@@ -284,10 +261,6 @@ public:
     BSFixedString cFullName;
 };
 
-class BGSStoryManagerTreeForm : public TESForm {
-public:
-    unsigned int uiLastVisitorID;
-};
 
 struct QUEST_DATA {
     float fQuestDelayTime;
@@ -1008,7 +981,6 @@ template<class T, class Owner> struct NiTFlags
 };
 template<class T, class A = BSTArrayHeapAllocator>
 class BSTArray : public A, public BSTArrayBase {};
-class BGSScenePhase;
 class TESQuest;
 enum SCENE_PROGRESSION_TYPE { Progression1 = 1, Progression2 = 2 };
 enum ACTOR_ACTION_TYPE { Action1 = 1, Action2, Action3 };
@@ -1141,7 +1113,6 @@ public:
   }
 };
 
-class QueuedPromoteQuestTask;
 class TESQuest {
 public:
   char questData[0xf4];
@@ -1249,10 +1220,6 @@ template <class K> struct BSTScatterTableDefaultHashPolicy {
     BSCRC32::GenerateCRC(hash, reinterpret_cast<unsigned __int64>(key), 0);
     return hash;
   }
-};
-class BGSScenePhase {
-public:
-  void Revert(BGSLoadFormBuffer *);
 };
 class BGSScene : public TESForm {
 public:
@@ -1419,7 +1386,6 @@ void BGSScene::SetSceneActive(bool abFlag) {
 
 // @f4 0x14058de30
 namespace ns_BGSScene_ForceSceneStart {
-class HandleManager;
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject() throw();
@@ -1806,10 +1772,8 @@ public:
     }
 };
 
-class BGSScenePhase;
 
 // src: PC_PDB_2019 (BGSScene: its TESForm base is at 0)
-class TESConditionItem;
 class BGSScene : public TESForm
 {
 public:
@@ -2182,13 +2146,10 @@ struct MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { struct PerkValueChangedEvent; struct PerkEntryUpdatedEvent; }
 struct ActorCPMEvent;
 class BGSLocation;
-class ActorMover;
 class BGSKeyword;
 class TESPackage;
 class CombatController;
 class TESFaction;
-class BGSDialogueBranch;
-class ActorMagicCaster;
 class MagicItem;
 class CastPowerItem;
 class TESRace;
@@ -2237,7 +2198,6 @@ class MenuModeChangeEvent;
 class UserEventEnabledEvent;
 class OtherEventEnabledEvent;
 class TESHitEvent;
-class BGSActorCellEvent;
 class BGSActorDeathEvent;
 class PickRefUpdateEvent;
 class TESQuestStageItem;
@@ -2768,9 +2728,7 @@ void BGSScene::SetPlayerWalkAway(bool abFlag)
 namespace ns_BGSScene_StopAllActions {
 class Actor;
 class BGSLoadFormBuffer;
-class BGSSaveFormBuffer;
 class BGSScene;
-class BGSScenePhase;
 class TESFile;
 class TESFileArray;
 
@@ -3047,33 +3005,11 @@ public:
 };
 
 class BGSScene;
-class TESTopic;
 
-// src: PC_PDB_2019 (ExtraSayToTopicInfo: the topic at 0x18)
-class ExtraSayToTopicInfo
-{
-public:
-    char cExtraData[0x18];
-    TESTopic* pTopic;   // 0x18
-};
 
 BSExtraData* GetSayToTopicInfoExtraData(const ExtraDataList* apList) throw();
 
-// src: PC_PDB_2019 (AIProcess: the speaking topic and the greeting skip)
-class AIProcess
-{
-public:
-    TESTopic* GetSpeakingTopic() const throw();
-    bool GetSkippingRestofGreeting() const throw();
-};
 
-// src: PC_PDB_2019 (Actor: the current process at 0x300)
-class Actor : public TESObjectREFR
-{
-public:
-    char cActorData[0x300 - sizeof(TESObjectREFR)];
-    AIProcess* pCurrentProcess;   // 0x300
-};
 
 // src: PC_PDB_2019 (BGSSceneAction: alias 0x08, flags 0x14; type in slot 8)
 class BGSSceneAction
@@ -3215,10 +3151,7 @@ class TESObjectREFR;
 class BGSScene;
 class TESQuest;
 class BGSBaseAlias;
-class PlayerCamera;
-class ExtraDataList;
 class TESIdleForm;
-class BGSSoundOutput;
 
 namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 class BSHandleRefObject {
@@ -3326,7 +3259,6 @@ class TESQuest { public: RefHandle GetAliasedRef(unsigned) const; };
 class BGSBaseAlias { public: char aliasData[0x1c]; unsigned uiFlags;
     bool hasFlag(unsigned bit) const { return ((unsigned char)(uiFlags >> bit) & 1) != 0; }
 };
-class PlayerCamera;
 struct DialogueCameraState { char state[0x4c]; bool active; };
 extern DialogueCameraState* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
@@ -3431,7 +3363,6 @@ namespace BSContainer {
 
 class TESQuest;
 class BGSScene;
-class BGSScenePhase;
 
 template <class T>
 class NiPointer;
@@ -4080,7 +4011,6 @@ public:
 
 
 
-class BGSScenePhase;
 
 // A BSTArray on the heap allocator.  src: PC_PDB_2019 (BSTArray layout)
 template <class T>
@@ -4652,7 +4582,6 @@ class Actor : public TESObjectREFR
 {
 };
 
-class BGSScenePhase;
 
 
 // src: PC_PDB_2019 (BGSScene: TESForm at 0, IKeywordFormBase at 20; members up to the template scene)
@@ -4708,8 +4637,6 @@ bool GetSceneActorsInCombat(BGSScene* apScene)
 // @f4 0x140591a40
 namespace ns_GetSceneActorsInObserveCombat {
 class BGSScene;
-class TESObjectCELL;
-class BGSLocation;
 class TESPackage;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -4889,7 +4816,6 @@ public:
     T& operator[](uint32_t auiIndex) const { return static_cast<T*>(this->data)[auiIndex]; }
 };
 
-class BGSScenePhase;
 
 
 // src: PC_PDB_2019 (BGSScene: TESForm at 0, IKeywordFormBase at 20; members up to the template scene)

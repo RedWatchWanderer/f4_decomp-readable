@@ -281,13 +281,6 @@ struct LocalAlloc {
 struct Elem {
     uint8_t unk00[1];
 };
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
 public:

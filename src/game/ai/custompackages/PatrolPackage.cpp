@@ -23,6 +23,9 @@
 #include "shared/TwoPointers.h"
 #include "shared/ReferenceHandle.h"
 #include "shared/HandleManager.h"
+#include "types/ActorPackageData.h"
+#include "types/BGSLoadFormData.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x140f57380
 namespace ns_PatrolPackage_lambda_3763db3e_ctor {
@@ -393,14 +396,6 @@ public:
 };
 
 
-// src: PC_PDB_2019
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019 (BSHandleRefObject; vtable slots from the code)
 class BSHandleRefObject
@@ -425,7 +420,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 };
 
 
-class HandleManager;
 
 // src: PC_PDB_2019 (NiPointer<T>; released explicitly here)
 template <class T>
@@ -519,13 +513,6 @@ public:
     T& operator[](uint32_t index) const { return static_cast<T*>(data)[index]; }
 };
 
-// src: PC_PDB_2019
-class ActorPackageData
-{
-public:
-    virtual ~ActorPackageData();
-    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
-};
 
 // src: PC_PDB_2019
 class PatrolActorPackageData : public ActorPackageData
@@ -739,7 +726,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-class BGSLoadFormData { public: Actor* GetActor() throw(); };
 class BGSLoadFormBuffer { public:
     char bufferHeader[0x28];
     BGSLoadFormData loadData;
@@ -818,7 +804,6 @@ void PatrolActorPackageData::InitLoadGame(ActorPackageLoadFormBuffer* apActorPac
 
 // @f4 0x140f57f20
 namespace ns_PatrolActorPackageData_BuildReferenceArray {
-class BGSKeyword;
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;

@@ -3,12 +3,12 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <math.h>
+#include "types/BGSKeyword.h"
 
 // @f4 0x140c79ea0
 namespace ns_PeakValueModifierEffect_FindListPosition {
 class ActiveEffect;
 class PeakValueModifierEffect;
-class BGSKeyword;
 struct EffectSlot {
   ActiveEffect *ptr;
   ActiveEffect *get() const { return ptr; }

@@ -10,32 +10,17 @@
 #include "NiPoint3.h"
 #include "NiAVObject.h"
 #include "shared/BSISoundOutputModel.h"
+#include "types/PlayerCamera.h"
+#include "types/SubtitleManager.h"
+#include "types/TESPackage.h"
+#include "types/TESTopic.h"
+#include "types/LipSynchAnim.h"
+#include "types/DialogueItem.h"
+#include "types/DialogueResponse.h"
 
-class PlayerCamera;
 class PlayerCharacter;
-class SubtitleManager;
 class TESIdleForm;
-class TESPackage;
-class TESTopic;
 
-class LipSynchAnim
-{
-  public:
-    unsigned iNumFrames;
-};
-class DialogueItem
-{
-  public:
-    char dialogueState[0x20];
-    TESTopic *pTopic;
-};
-class DialogueResponse
-{
-  public:
-    char responseState[0x18];
-    BSFixedString strVoice;
-    TESIdleForm *pSpeakerIdle;
-};
 class TESActorBase
 {
   public:

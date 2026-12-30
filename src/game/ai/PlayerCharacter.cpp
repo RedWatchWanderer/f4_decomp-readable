@@ -80,6 +80,19 @@
 #include "BSExtraData.h"
 #include "shared/BSIntToType.h"
 #include "fields/PlayerCharacter.h"
+#include "types/ExtraDataList.h"
+#include "types/TBO_InstanceData.h"
+#include "types/TESContainer.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiRTTI.h"
+#include "types/MenuTopicManager.h"
+#include "types/UI.h"
+#include "types/BSLight.h"
+#include "types/BGSActorCellEvent.h"
+#include "types/BGSLocation.h"
+#include "types/TESObject.h"
+#include "types/TESTopicInfo.h"
+#include "types/Calendar.h"
 
 // @f4 0x140e958a0
 namespace ns_time_PlayerCharacter {
@@ -3552,8 +3565,6 @@ bool PlayerCharacter_ReloadWeapon(Self* self, Handle* handle, BGSEquipIndex valu
 #pragma push_macro("RESERVED_VIRTUALS_64")
 #pragma push_macro("RESERVED_VIRTUALS_8")
 namespace ns_PlayerCharacter_CopyToInventoryActor {
-class ExtraDataList;
-class TBO_InstanceData;
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -3622,11 +3633,6 @@ public:
     TESObjectARMO* GetSkin() const;
 };
 
-class TESContainer
-{
-public:
-    void FreeObjectList();
-};
 
 TESContainer* TESForm_GetFormComponent_2(TESForm* form, uint32_t componentType);
 
@@ -4909,9 +4915,7 @@ extern "C" void PlayerCharacter_Setup3rdPerson3D(void* a, Obj* obj, uint8_t flag
 // @f4 0x140e9fd60
 namespace ns_PlayerCharacter_Generate1stTo3rdBoneMap {
 
-class NiCollisionObject;
 class NiNode;
-struct NiRTTI;
 
 template <class T>
 class NiPointer {
@@ -8818,11 +8822,6 @@ struct PlayerCamera
     float fRotation;    // 0x194
 };
 
-class MenuTopicManager
-{
-public:
-    void ResetInputLayer();
-};
 
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
@@ -8833,11 +8832,6 @@ extern float DialogueRotationInterp_fStartTime;
 extern bool DialogueRotationInterp_bFinished;
 extern float DialogueRotationInterp_fDuration;
 
-class Actor
-{
-public:
-    float GetLooking() const;
-};
 
 class PlayerCharacter : public Actor
 {
@@ -10463,11 +10457,6 @@ namespace InterfaceStrings
     const BSFixedString& QVATSMenu() throw();
 }
 
-class UI
-{
-public:
-    bool GetMenuOpen(const BSFixedString& name) throw();
-};
 
 class MenuTopicManager
 {
@@ -10501,7 +10490,6 @@ struct SmartPtr
 bool ResolveHandle(const uint32_t* handle, SmartPtr& out);
 uint32_t* AIProcess_GetCurrentFurnitureHandle(void* process, uint32_t* out);
 
-class AIProcess;
 class Actor
 {
 public:
@@ -13250,9 +13238,6 @@ class NiLight : public NiRefObject
 {
 };
 
-class BSLight : public NiRefObject
-{
-};
 
 class ShadowSceneNode
 {
@@ -16472,7 +16457,6 @@ struct MenuModeChangeEvent;
 struct UserEventEnabledEvent;
 struct OtherEventEnabledEvent;
 struct TESHitEvent;
-struct BGSActorCellEvent;
 struct BGSActorDeathEvent;
 struct PositionPlayerEvent;
 struct PickRefUpdateEvent;
@@ -17813,9 +17797,7 @@ void ItemQueue::PlayerCharacter_ModStolenItemValueCrime(QueueItem* item, uint32_
 
 // @f4 0x140eb5440
 namespace ns_PlayerCharacter_ServePrisonTime {
-class BGSLocation;
 class TESForm;
-class AIProcess { public: void SetEndAlarm(bool b); };
 class TESObjectREFR;
 class TESForm { public: char unk00[0x60]; TESObjectREFR* unk60; };
 class TESObjectREFR
@@ -20904,10 +20886,6 @@ public:
     virtual ~MagicItem();
 };
 
-class TESObject {
-public:
-    virtual ~TESObject();
-};
 
 
 class AlchemyItem : public MagicItem {
@@ -20928,11 +20906,6 @@ public:
     virtual bool DrinkPotion(AlchemyItem* apPotion, unsigned int auiStackID);
 };
 
-class UI {
-public:
-    uint8_t pad_00[0x1e0];
-    uint32_t uiMenuMode;
-};
 
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern TESObjectREFR* pPlayer_2;
@@ -21975,7 +21948,6 @@ void PlayerCharacter_ClearRumorInfos(MovementHandlerArbiter* object)
 // @f4 0x140eb8a30
 namespace ns_PlayerCharacter_HasRumorInfo {
 
-class TESTopicInfo : public TESForm {};
 
 template <typename T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -24822,10 +24794,6 @@ public:
     }
 };
 
-class Calendar {
-public:
-    float GetHoursPassedExact() const;
-};
 
 extern "C" Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 

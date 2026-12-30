@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "types/bhkWorld.h"
 
 // @f4 0x14007f160
 namespace ns_ExtraHavok_dtor {
@@ -10,9 +11,6 @@ namespace ns_ExtraHavok_dtor {
 
 
 
-class bhkWorld : public NiRefObject
-{
-};
 
 class bhkRigidBody : public NiRefObject
 {

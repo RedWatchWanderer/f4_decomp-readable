@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "hkcdRay.h"
 #include "havok_base.h"
+#include "types/hkRefCountedProperties.h"
 
 
 struct hknpBody;
@@ -85,7 +86,6 @@ struct hknpCollisionQueryContext
 };
 
 // src: PDB 1.10.155
-class hkRefCountedProperties;
 struct __declspec(align(16)) hknpShape : hkReferencedObject
 {
     unsigned short m_flags;

@@ -1,5 +1,9 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkClass.h"
+#include "types/hkResourceBase.h"
+#include "types/hkResourceHandle.h"
+#include "types/hkResourceContainer.h"
 
 extern hkContainerTempAllocator::Allocator hkContainerTempAllocator_s_alloc;
 template <>
@@ -7,34 +11,7 @@ inline void hkArray<char, hkContainerTempAllocator>::clearAndDeallocate() {
   _clearAndDeallocate(hkContainerTempAllocator_s_alloc);
 }
 
-class hkClass {
-public:
-  hkBool isSuperClass(const hkClass &) const;
-  const char *getName() const;
-};
-class hkResourceBase : public hkReferencedObject {
-public:
-  enum Type { RESOURCE, CONTAINER };
-  virtual Type getType() const = 0;
-  virtual const char *getName(hkStringBuf &) const = 0;
-};
-class hkResourceHandle : public hkResourceBase {
-public:
-  virtual void setName(const char *) = 0;
-  virtual void *getObject() const = 0;
-  virtual const hkClass *getClass() const = 0;
-};
 class hkMemoryResourceHandle : public hkResourceHandle {};
-class hkResourceContainer : public hkResourceBase {
-public:
-  virtual hkResourceHandle *createResource(const char *, void *,
-                                           const hkClass *) = 0;
-  virtual void destroyResource(hkResourceHandle *) = 0;
-  virtual int getNumResources() const = 0;
-  virtual hkResourceHandle *
-  findResourceByName(const char *, const hkClass *,
-                     const hkResourceHandle *) const = 0;
-};
 class hkMemoryResourceContainer : public hkResourceContainer {
   hkStringPtr m_name;
   hkMemoryResourceContainer *m_parent;

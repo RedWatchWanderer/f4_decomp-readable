@@ -4,6 +4,10 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "shared/FixedString.h"
+#include "NiObjectNET.h"
+#include "types/NiInterpolator.h"
+#include "types/NiRTTI.h"
+#include "types/NiPSysModifierBoolCtlr.h"
 
 // @f4 0x141c80810
 namespace ns_NiPSysModifierBoolCtlr_CopyMembers {
@@ -76,8 +80,6 @@ namespace ns_NiPSysModifierBoolCtlr_Update {
 // src: RTTI (NiPSysModifierActiveCtlr, virtual function slot 42)
 extern float NiInterpController_INVALID_TIME;
 
-class NiObjectNET;
-class NiInterpolator;
 struct NiPSysModifierActiveCtlr {
     void* vtable;          // 0x00
     uint32_t m_uiRefCount;        // 0x08
@@ -340,21 +342,14 @@ void* NiPSysModifierBoolCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 
 // @f4 0x141c80c30
-namespace ns_NiPSysModifierBoolCtlr_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysModifierBoolCtlr_ms_RTTI;
 
-class NiPSysModifierBoolCtlr {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* NiPSysModifierBoolCtlr::GetRTTI() const
 {
     return &NiPSysModifierBoolCtlr_ms_RTTI;
 }
-}   // namespace ns_NiPSysModifierBoolCtlr_GetRTTI
 
 // @f4 0x142af4150
 namespace ns_init_NiPSysModifierBoolCtlr_ms_RTTI {

@@ -2,10 +2,11 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "shared/BSIntToType.h"
+#include "TESObjectREFR.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // Game/Script/EventHandlers/BGSGameScriptCombatEventHandler.cpp
 
-class TESObjectREFR;
 
 namespace BSCRC32
 {
@@ -134,10 +135,6 @@ struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
     BSTScatterTableEntry* pNext;
 };
 
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 template <class TLookup, class TStored, template <class, class> class TStorage, class THashPolicy, class TAllocator, unsigned int CHUNK>
 struct BSTScatterTableTraits

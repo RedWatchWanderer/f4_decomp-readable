@@ -1,5 +1,7 @@
 // Functions of game/interface/menus/StartMenu_InputMapping in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/BSInputDeviceManager.h"
+#include "types/ControlMap.h"
 
 // @f4 0x140bc0bf0
 namespace ns_nsStartMenu_InputMapping_RemapHandler_PerformInputProcessing {
@@ -101,8 +103,6 @@ public:
   float fHeldDownSecs;
 };
 
-class BSInputDeviceManager;
-class ControlMap;
 extern bool BSInputDeviceManager_QUsingGamepad(BSInputDeviceManager const *self) throw();
 extern bool ControlMap_RemapButton(ControlMap *self, BSFixedString const &aEventID, int aeDevice, int aiButtonID) throw();
 

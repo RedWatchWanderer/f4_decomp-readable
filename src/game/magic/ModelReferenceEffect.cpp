@@ -29,6 +29,16 @@
 #include "shared/BSPointerHandleManagerInterface.h"
 #include "NiAVObject.h"
 #include "shared/IAnimationStreamWrite.h"
+#include "types/BSAnimationGraphManager.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/BGSLoadGameSubBuffer.h"
+#include "types/SimpleAnimationGraphManagerHolder.h"
+#include "shared/ReferenceEffectController.h"
+#include "types/BSTempEffect.h"
+#include "types/ReferenceEffect.h"
+#include "types/NiRTTI.h"
+#include "types/ModelReferenceEffect.h"
 
 // @f4 0x140c747f0
 namespace ns_ModelReferenceEffect_lambda_3917b636_operator_call {
@@ -283,11 +293,8 @@ private:
     const char* text;
 };
 
-class NiAVObject : public NiObjectNET {};
 class TESFile;
 class TESObjectCELL;
-class BSAnimationGraphManager;
-struct BSAnimationGraphEvent;
 class BGSArtObject;
 class BGSArtObjectCloneTask;
 
@@ -522,11 +529,7 @@ struct RefAttachTechniqueInput {
     NiAVObject* attachObject;
 };
 
-class BGSSaveFormBuffer;
 
-class BGSLoadGameSubBuffer {
-    BGSSaveFormBuffer* buffer;
-};
 
 // src: PC_PDB_2019 0x140c74c00
 class ModelReferenceEffect : public ReferenceEffect,
@@ -648,7 +651,6 @@ namespace ns_ModelReferenceEffect_UpdateParentCell {
 // Private stand-ins until include/ has the types.
 
 // src: RTTI (NiAVObject)
-class NiAVObject;
 
 // src: RTTI (NiObject)
 // src: RTTI (ReferenceEffect; base BSTempEffect)
@@ -684,7 +686,6 @@ namespace ns_ModelReferenceEffect_GetAttachRoot {
 // Private stand-ins until include/ has the types.
 
 // src: RTTI (NiAVObject)
-class NiAVObject;
 
 // src: RTTI (NiObject)
 // src: RTTI (ReferenceEffect; base BSTempEffect)
@@ -837,21 +838,7 @@ public:
     BGSSaveGameBuffer* pSaveGameBuffer;     // 08
 };
 
-// src: PC_PDB_2019
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
 
-    bool SaveAnimationGraphManager(IAnimationStreamWrite& arStream, bool abSaveAll) const;
-};
-
-// src: PC_PDB_2019
-class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder
-{
-public:
-    uint8_t pad08[0x18 - 0x08];
-};
 
 // src: PC_PDB_2019 (BSTEventSink<BSAnimationGraphEvent>)
 class AnimationGraphEventSink
@@ -1288,22 +1275,7 @@ public:
     static bool DetachItem(RefAttachTechniqueInput& arInput);
 };
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
 
-protected:
-    void ClearAnimationGraphManager();
-};
-
-class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder
-{
-protected:
-    void ClearAnimationLoadingTask();
-
-    void* pad08[2];
-};
 
 class BGSLoadGameSubBuffer
 {
@@ -2176,30 +2148,8 @@ uint64_t ConcreteTempEffectFactory_ModelReferenceEffect_9_dtor(uint64_t self)
 namespace ns_ModelReferenceEffect_vector_deleting_dtor {
 class TESObjectCELL;
 class TESObjectREFR;
-class ReferenceEffectController;
 
-// src: modding community, temporary effect base layout
-class BSTempEffect : public NiRefObject
-{
-public:
-    float lifetime;
-    TESObjectCELL* cell;
-    float age;
-    bool initialized;
-    uint32_t effectID;
-};
 
-// src: PC_PDB_2019 0x140c76b68
-class ReferenceEffect : public BSTempEffect
-{
-public:
-    ReferenceEffect();
-    ReferenceEffectController* pController;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hAimAtTarget;
-    bool bFinished;
-    bool bOwnController;
-};
 
 static_assert(sizeof(ReferenceEffect) == 72, "ReferenceEffect size");
 
@@ -2359,21 +2309,14 @@ bool ReferenceEffect_GetManagerHandlesSaveLoad(char* self)
 }
 
 // @f4 0x140c76cf0
-namespace ns_ModelReferenceEffect_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI ModelReferenceEffect_ms_RTTI;
 
-class ModelReferenceEffect {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* ModelReferenceEffect::GetRTTI() const
 {
     return &ModelReferenceEffect_ms_RTTI;
 }
-}   // namespace ns_ModelReferenceEffect_GetRTTI
 
 // @f4 0x140c76d00
 namespace ns_ModelReferenceEffect_GetType {

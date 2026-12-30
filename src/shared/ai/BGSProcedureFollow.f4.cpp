@@ -21,10 +21,11 @@
 #include "shared/IAIWorldLocation.h"
 #include "shared/IProcedure.h"
 #include "shared/IBSTCreator.h"
+#include "types/TESPackage.h"
+#include "types/IPackageDataAIWorldLocationHandle.h"
 
 // @f4 0x1406da600
 namespace ns_BGSProcedureFollow_InitExecState {
-class TESPackage;
 
 template <uint32_t IndexBits = 21, uint32_t AgeBits = 5>
 class BSUntypedPointerHandle {
@@ -408,7 +409,6 @@ void BGSProcedureFollow::Process(BGSProcessContext& arContext) const
 // @f4 0x1406dac60
 namespace ns_BGSProcedureFollowTo_InitExecState {
 class Actor;
-class TESPackage;
 
 template <class T> class NiPointer {
 public:
@@ -551,7 +551,6 @@ public:
   BGSPackageDataList &Data() const { return *package->data; }
   void SetNodeFailed();
 };
-class IPackageDataAIWorldLocationHandle;
 class BGSProcedureBase {
 public:
   struct ParameterArray {

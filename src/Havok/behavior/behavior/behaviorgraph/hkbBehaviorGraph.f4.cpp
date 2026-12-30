@@ -12,6 +12,8 @@
 #include "hkbContext.h"
 #include "shared/hkbVariableBindingSet.h"
 #include "shared/hkbVariableValue.h"
+#include "types/hkbNodeInfo.h"
+#include "types/hkbStateListener.h"
 
 // @f4 0x14173a0c0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -2889,7 +2891,6 @@ bool hkbBehaviorGraph::processGlobalTransition(const hkbContext& context, StateM
 
 // @f4 0x1417418a0
 namespace ns_hkbBehaviorGraph_discardUnusedStateListenerClones {
-class hkbStateListener : public hkReferencedObject {};
 
 template <class T>
 struct hkLocalArray : hkArray<T>
@@ -3629,7 +3630,6 @@ public:
     int m_initialCapacity;
 };
 
-struct hkbNodeInfo;
 
 // src: PC_PDB_2019 0x141744190
 template <>

@@ -7,10 +7,10 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <limits.h>
+#include "types/BSNavmeshGrid.h"
 
 // @f4 0x14250c530
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BSNavmeshGrid_GetAllTriangleDataSorted {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 // One cell's triangle index list and the array of them.  src: PDB 1.10.155
@@ -18,18 +18,6 @@ typedef BSTArray<unsigned short, BSTArrayHeapAllocator> CellTriangles;
 typedef const CellTriangles* CellTrianglesPtr;
 typedef BSTArray<CellTrianglesPtr, BSTArrayHeapAllocator> CellTrianglesArray;
 
-// Layout from the symbols of the 2019-10-20 PC development build (src: PC_PDB_2019 0x14250c530).
-struct BSNavmeshGrid
-{
-    unsigned int iGridSize;
-    float fColumnSectionLen;
-    float fRowSectionLen;
-    NiPoint3 GridBoundsMin;
-    NiPoint3 GridBoundsMax;
-    BSTArray<unsigned short, BSTArrayHeapAllocator>* GridData;
-
-    void GetAllTriangleDataSorted(const NiPoint3& aLocStart, CellTrianglesArray* apReturnArray) const;
-};
 
 namespace
 {
@@ -108,5 +96,4 @@ void BSNavmeshGrid::GetAllTriangleDataSorted(const NiPoint3& aLocStart, CellTria
         --iColumn;
     }
 }
-}   // namespace ns_BSNavmeshGrid_GetAllTriangleDataSorted
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

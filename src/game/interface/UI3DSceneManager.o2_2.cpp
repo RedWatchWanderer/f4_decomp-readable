@@ -8,6 +8,8 @@
 #include <xmmintrin.h>
 #include "NiPoint3.h"
 #include <math.h>
+#include "types/BSCullingProcess.h"
+#include "types/ShadowSceneNode.h"
 
 // @f4 0x1412b6870
 namespace ns_UI3DSceneManager_PushLightScheme {
@@ -25,9 +27,6 @@ enum INTERFACE_LIGHT_SCHEME
     LIGHT_SCHEME_NONE = 0
 };
 
-class BSCullingProcess
-{
-};
 
 class MenuLight
 {
@@ -38,11 +37,6 @@ public:
     float m_color[3];                // 0x60
 };
 
-class ShadowSceneNode
-{
-public:
-    void ProcessQueuedLights(BSCullingProcess* pculling);
-};
 
 // The stack of light schemes of the 3D scene; the element count and the heap block come from
 // the shared array types.

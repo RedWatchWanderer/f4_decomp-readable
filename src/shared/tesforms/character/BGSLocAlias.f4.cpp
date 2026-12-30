@@ -3,11 +3,11 @@
 #include <string.h>
 #include <new>
 #include "shared/TESDataHandler.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSLocation.h"
 
 // @f4 0x14056a950
 namespace ns_BGSLocAlias_dtor {
-class BGSKeyword;
-class BGSLocation;
 class TESQuest;
 
 namespace BSCRC32 {

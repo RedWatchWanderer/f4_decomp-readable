@@ -10,6 +10,10 @@
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
+#include "types/MiddleHighProcessData.h"
+#include "shared/TESPackageData.h"
+#include "types/PackageLocation.h"
+#include "types/PackageTarget.h"
 
 // AIProcess::PickPackageIdles (AIProcess_High.obj)  // src: PC_PDB_2019 0x140e4b420
 // Picks the idle the running package plays.  A package of idle type that the actor still has to
@@ -40,22 +44,9 @@ public:
     unsigned char cIdleFlags;   // 0x8: bit 2 = the package is done once every idle was played
 };
 
-// src: PDB 1.10.155 (only the fields this step reads and writes)
-struct MiddleHighProcessData
-{
-    unsigned char pad_0000[0x3b0];
-    TESIdleForm* pCurrentIdle;   // 0x3b0
-    unsigned char pad_03b8[0x68];
-    float fPackageIdleTimer;   // 0x420
-    unsigned char pad_0424[0x44];
-    int iPackageIdleNumber;   // 0x468
-};
 
 // src: PDB 1.10.155 (TESPackage; the members this step walks are the pack type, the idle
 // collection and the idle of the begin event)
-class TESPackageData;
-class PackageLocation;
-class PackageTarget;
 class TESPackage : public TESForm
 {
 public:

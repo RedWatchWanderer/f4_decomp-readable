@@ -2,12 +2,12 @@
 #include "f4_common.h"
 #include "NiPoint4.h"
 #include "NiAVObject.h"
+#include "types/NiOBBRoot.h"
 
 // @f4 0x141c04140
 namespace ns_NiOBBNode_ComputeOBB {
 // src: PC_PDB_2019 0x141c04140 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts)
-class NiOBBRoot;
 
 // src: PDB 1.10.155 (members, constructors, operators)
 class NiPoint3

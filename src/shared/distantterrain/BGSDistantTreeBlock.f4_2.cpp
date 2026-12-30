@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "types/BGSTerrainNode.h"
 
 // @f4 0x1407afe80
 namespace ns_BGSDistantTreeBlock_ClearTrees {
@@ -88,7 +89,6 @@ template <class K, class V> struct BSTHashMap {
     }
 };
 
-class BGSTerrainNode;
 
 class BGSDistantTreeBlock {
 public:

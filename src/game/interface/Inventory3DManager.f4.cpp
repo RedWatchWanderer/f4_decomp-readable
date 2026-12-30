@@ -36,6 +36,32 @@
 #include "shared/QueuedFile.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/LoadedInventoryModel.h"
+#include "types/NiNode.h"
+#include "types/NiCamera.h"
+#include "types/BGSTransform.h"
+#include "types/NiSwitchNode.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSGeometry.h"
+#include "types/NiTriStrips.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/NiGeometry.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiParticles.h"
+#include "types/NiParticleSystem.h"
+#include "types/BSLines.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiStream.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiControllerManager.h"
+#include "types/NiRTTI.h"
+#include "types/BSShaderData.h"
 
 // @f4 0x141289f80
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -59,7 +85,6 @@ class BSInputEventUser {
     bool InputEventHandlingEnabled;
     BSInputEventUser() : InputEventHandlingEnabled(true) {}
 };
-struct LoadedInventoryModel;
 struct LoadedModels : BSTArray<LoadedInventoryModel, BSTArrayHeapAllocator> {
     explicit LoadedModels(unsigned count) {
         InitialReserve(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(this), count, 0xa0);
@@ -782,7 +807,6 @@ public:
 
 
 
-class NiNode;
 
 
 class NiObjectGarbage
@@ -829,7 +853,6 @@ struct LocationRotationInterpStandIn
     uint64_t unk40;
 };
 
-class NiCamera;
 struct LoadedInventoryModel : public BaseLoadedInventoryModel
 {
     LocationRotationInterpStandIn LocationRotationInterp;
@@ -919,7 +942,6 @@ class NiNode : public NiAVObject {
 public:
 };
 
-class NiCamera;
 class NiUpdateData {
 public:
   float fTime;
@@ -1078,7 +1100,6 @@ class BGSMaterialSwap;
 class TESObjectREFR;
 class QueuedFile;
 
-class BGSTransform;
 class BGSPreviewTransform
 {
 public:
@@ -2553,33 +2574,11 @@ public:
     T Value;
 };
 
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
-class NiStream;
-class NiObjectGroup;
-class NiControllerManager;
-class NiRTTI;
 class NiTexture;
 class BSShaderData;
 class BSShaderProperty;
@@ -3117,7 +3116,6 @@ public:
   virtual void DetachChild(NiAVObject *child);
 };
 
-class NiCamera;
 struct NiUpdateData {
   float time;
   NiCamera* a;
@@ -3662,13 +3660,6 @@ BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 1>::Handl
 
 // @f4 0x1412943a0
 namespace ns_BSQueuedResourceCollection_Add_BSMaterialDB_1 {
-class BSShaderData;
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString(BSFixedString&& arOther);
-    ~BSFixedString();
-};
 
 namespace BSMaterialDB { struct DBTraits {}; }
 
@@ -3811,13 +3802,6 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 1>:
 // @f4 0x1412944a0
 namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BSTextureDB_DBTraits_1_Add {
 class NiTexture;
-template <class T> class NiPointer { public: T* m_pObject; };
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString(BSFixedString&& arOther);
-    ~BSFixedString();
-};
 
 namespace BSTextureDB { struct DBTraits {}; }
 
@@ -4550,8 +4534,6 @@ struct BaseLoadedInventoryModel {
     }
 };
 
-class NiNode;
-class NiCamera;
 struct LoadedInventoryModel : BaseLoadedInventoryModel {
     unsigned char LocationRotationInterp[72];
     NiNode* pLightOffsetNode;

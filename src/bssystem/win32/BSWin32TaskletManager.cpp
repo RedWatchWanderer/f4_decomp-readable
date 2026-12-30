@@ -11,6 +11,9 @@
 #include "BSTArray.h"
 #include <emmintrin.h>
 #include "shared/BGSProcedureRange.h"
+#include "types/BSTaskletData.h"
+#include "types/BSTaskletGroupData.h"
+#include "types/BSWin32TaskletData.h"
 
 // @f4 0x141b6aca0
 #pragma push_macro("Assert")
@@ -14506,27 +14509,8 @@ namespace ns_BSWin32TaskletManager_AttachTaskData {
 extern void* imp_EnterCriticalSection;
 extern void* imp_LeaveCriticalSection;
 
-class BSTaskletData;
 
-class BSTaskletGroupData
-{
-public:
-    virtual void vf0();
-    uint8_t pad08[0x38];
-    bool bComplete;
-    uint8_t pad42[6];
-    uint32_t uiPendingCount;
-};
 
-class BSWin32TaskletData
-{
-public:
-    virtual void vf0();
-    bool bYielding;
-    uint8_t pad09[7];
-    BSTaskletGroupData* pGroupData;
-    uint32_t uiAttached;
-};
 
 class BSTaskletManager
 {

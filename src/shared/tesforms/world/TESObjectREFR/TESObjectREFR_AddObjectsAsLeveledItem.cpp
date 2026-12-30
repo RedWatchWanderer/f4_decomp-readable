@@ -15,6 +15,9 @@
 #include "OBJ_REFR.h"
 #include <intrin.h>
 #include "shared/BSAutoLockReadLockPolicy.h"
+#include "types/BaseExtraList.h"
+#include "types/ExtraOutfitItem.h"
+#include "types/INSTANCE_FILTER.h"
 
 namespace BSContainer
 {
@@ -35,21 +38,7 @@ void NotifyRegisteredManager(void* apForm, uint32_t auiChangeFlags);   // TESFor
 
 typedef BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> BSAutoReadLock;
 
-class BaseExtraList
-{
-public:
-    bool HasExtra(unsigned char aeType) const;
 
-    BSExtraData* pHead;      // 00
-    BSExtraData** ppTail;    // 08
-    unsigned char* pFlags;   // 10
-};
-
-class ExtraOutfitItem : public BSExtraData
-{
-public:
-    unsigned int iID;   // 18
-};
 
 class BGSOutfit;
 
@@ -281,10 +270,6 @@ public:
     float fHealthMult;     // 10
 };
 
-struct INSTANCE_FILTER
-{
-    uint64_t unk00, unk08, unk10, unk18, unk20;
-};
 
 struct CALCED_OBJECT
 {

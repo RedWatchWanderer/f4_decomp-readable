@@ -11,6 +11,11 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "BSPointerHandle.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSSoundOutput.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSStoryTeller.h"
+#include "types/TESTopic.h"
 
 // @f4 0x1402c6f60
 namespace ns_BGSSceneActionRadio_lambda_3917b636_operator_call {
@@ -156,17 +161,8 @@ public:
     TESQuest* m_ownerQuest;     // 40
 };
 
-class BGSKeyword : public TESForm
-{
-};
 
-class BGSSoundOutput : public TESForm
-{
-};
 
-class BGSSoundDescriptorForm : public TESForm
-{
-};
 
 template <class T>
 __forceinline bool FixupForm(T*& form, BGSScene* scene, uint32_t& formID)
@@ -276,10 +272,7 @@ unsigned int BGSSceneActionRadio_GetActionType(const BGSSceneActionRadio*)
 // @f4 0x1402c7300
 namespace ns_BGSSceneActionRadio_StartAction {
 class Actor;
-class BGSKeyword;
-class BGSSoundDescriptorForm;
 class BGSScene;
-class BGSSoundOutput;
 class ExtraDataList;
 class PlayerCharacter;
 class TESObjectREFR;
@@ -417,7 +410,6 @@ public:
 
 class Actor : public TESObjectREFR {};
 class PlayerCharacter : public Actor {};
-class BGSStoryTeller;
 class TESTopicInfo : public TESForm { public: TESTopic* pParentTopic; };
 class BSSoundHandle {
 public:
@@ -533,19 +525,7 @@ void BGSSceneActionRadio::StartAction(BGSScene* apParentScene) throw() {
 
 // @f4 0x1402c7ad0
 namespace ns_BGSSceneActionRadio_LoadGame {
-// src: RTTI
-class BGSSoundDescriptorForm : public TESForm
-{
-public:
-    virtual ~BGSSoundDescriptorForm();
-};
 
-// src: RTTI
-class TESTopic : public TESForm
-{
-public:
-    virtual ~TESTopic();
-};
 
 struct File_1402c7ad0
 {
@@ -933,7 +913,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_BGSSoundDescriptorForm_DEFINED
 #define F4_FORM_REFERENCE_BGSSoundDescriptorForm_DEFINED
-class BGSSoundDescriptorForm : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);
@@ -958,9 +937,6 @@ bool TESForm_InitItemTT_BGSSoundDescriptorForm(FormReference<BGSSoundDescriptorF
 
 // @f4 0x1402c81f0
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSSoundDescriptorForm {
-// src: RTTI
-class BGSSoundDescriptorForm : public TESForm {
-};
 
 struct Reader;
 bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
@@ -978,9 +954,6 @@ bool BGSLoadGameBuffer_LoadFormID_BGSSoundDescriptorForm(Reader* reader, BGSSoun
 
 // @f4 0x1402c8250
 namespace ns_TESForm_DefaultFormIDResolver_BGSSoundDescriptorForm_operator_call {
-// src: RTTI
-class BGSSoundDescriptorForm : public TESForm {
-};
 
 struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);

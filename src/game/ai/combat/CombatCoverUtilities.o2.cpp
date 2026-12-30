@@ -36,6 +36,15 @@
 #include "shared/CombatObjectBase.h"
 #include "fields/CombatCoverLocation.h"
 #include "fields/CombatCoverSearch.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "shared/CombatPathingSearchPolicyStandard.h"
+#include "types/IMovementParameters.h"
+#include "types/BSPathingStart.h"
+#include "types/BSPathingGoal.h"
+#include "types/BSPathingSearchAreaRestrictions.h"
+#include "types/BSPathingRestrictions.h"
+#include "types/MeanderSettingsData.h"
 
 // @f4 0x14101f4e0
 namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
@@ -708,7 +717,6 @@ void Array::BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_InitialReserve
 // @f4 0x14101fdf0
 namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFindCover {
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer;
 
 
 
@@ -717,7 +725,6 @@ class CombatObject : public NiRefObject {
 };
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -744,18 +751,6 @@ public:
     NiPointer<CombatCoverSearch> spCoverSearch;
 };
 
-// Search policy: the standard search.  src: PC_PDB_2019 CombatPathingSearchPolicyStandard
-class CombatPathingSearchPolicyStandard : public CombatPathingSearchPolicy {
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    CombatPathingRequest* pRequest;
-    bool bBackwardSearch;
-    bool bLargeActor;
-    bool bCanWalk;
-    bool bCanSwim;
-    bool bCanFloat;
-};
 
 template <class Goal, class Search>
 class CombatPathingRequestGeneric;
@@ -815,7 +810,6 @@ public:
 
 
 class BSPathingAvoidNodeArray;
-class IMovementParameters;
 
 // A BSTArray on the heap allocator.  src: PC_PDB_2019 BSTArray layout
 template <class T>
@@ -824,41 +818,9 @@ class Unknown_HeapArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // A place on the navmesh.  src: PC_PDB_2019 BSPathingLocation
 
-// Where a path starts.  src: PC_PDB_2019 BSPathingStart
-struct BSPathingStart {
-    BSPathingLocation Location;
-    float Tangent;
-};
 
-// Where a path ends.  src: PC_PDB_2019 BSPathingGoal
-struct BSPathingGoal {
-    // Moves the goal; the client data of the old location stays.
-    void SetLocation(const BSPathingLocation& arLocation)
-    {
-        uint8_t uiClientData = Location.uiClientData;
-        Location = arLocation;
-        Location.uiClientData = uiClientData;
-    }
 
-    NiPoint3 TargetPoint;
-    float fTargetAngleTolerance;
-    BSPathingLocation Location;
-    float fZDelta;
-    float fGoalRadius;
-    float fNormalizedSpeedAtGoal;
-};
 
-// The area a search stays in.  src: PC_PDB_2019 BSPathingSearchAreaRestrictions
-struct BSPathingSearchAreaRestrictions {
-    NiPoint3 Center;
-    float fRadius;
-};
-
-// The restrictions of a search.  src: PC_PDB_2019 BSPathingRestrictions
-struct BSPathingRestrictions {
-    BSPathingAvoidNodeArray* spAvoidNodeArray;
-    BSPathingSearchAreaRestrictions AreaRestrictions;
-};
 
 
 // A BSTSmallArray<unsigned int, 1>.  src: PC_PDB_2019 BSTSmallArray layout
@@ -877,12 +839,6 @@ struct MovementActorAvoidanceParameters {
     uint32_t uiFlags;
 };
 
-// How a path meanders.  src: PC_PDB_2019 MeanderSettingsData
-struct MeanderSettingsData {
-    int32_t eType;
-    NiPoint2 AmplitudeRange;
-    NiPoint2 WavelengthRange;
-};
 
 // A request for a path.  src: PC_PDB_2019 BSPathingRequest, f4decomp_symbols.json (CopyTo)
 class BSPathingRequest : public BSIntrusiveRefCounted {
@@ -904,7 +860,6 @@ public:
     bool bDisablePathEndIdle;
 };
 
-class BGSLoadGameBuffer;
 class CombatPathingSearchArea;
 
 // A handle to an actor.  src: PC_PDB_2019 BSPointerHandle
@@ -928,7 +883,6 @@ class CombatObject : public NiRefObject {
 };
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>

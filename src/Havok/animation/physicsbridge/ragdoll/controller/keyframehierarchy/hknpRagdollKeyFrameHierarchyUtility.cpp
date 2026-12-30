@@ -19,6 +19,10 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "fields/hknpWorld.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hkCriticalSection.h"
 
 // @f4 0x141a75410
 namespace ns_hknpRagdollKeyFrameHierarchyUtility_initialize_hknpWorld {
@@ -28,7 +32,6 @@ struct hknpBodyId
 };
 
 class hknpBody;
-class hknpMotion;
 struct hknpWorld
 {
     char pad00[0x20];
@@ -84,17 +87,13 @@ namespace ns_hknpRagdollKeyFrameHierarchyUtility_initialize_RagdollControl {
 template<class T0> class hkBlockStream;
 template<class T0> struct hkSignal1;
 template<class T0, class T1, class T2> struct hkSignal3;
-struct _RTL_CRITICAL_SECTION;
-struct _RTL_CRITICAL_SECTION_DEBUG;
 class hkBitField;
-class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
 	struct Block;
 }
 namespace hkBlockStreamBase {
 	class Stream;
 }
-class hkCriticalSection;
 class hkIntSpaceUtil;
 class hkPrimaryCommandDispatcher;
 class hkSecondaryCommandDispatcher;
@@ -268,20 +267,6 @@ public:
 	hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_mutableShapeInfos;
 	hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_freeMutableShapeInfos;
 	hkBool m_isAnyShapeMutated;
-};
-struct _RTL_CRITICAL_SECTION
-{
-	_RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-	long LockCount;
-	long RecursionCount;
-	void* OwningThread;
-	void* LockSemaphore;
-	unsigned __int64 SpinCount;
-};
-class hkCriticalSection
-{
-public:
-	_RTL_CRITICAL_SECTION m_section;
 };
 struct hknpWorldCinfo
 {

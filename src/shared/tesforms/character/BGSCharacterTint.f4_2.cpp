@@ -5,6 +5,7 @@
 #include <new>
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
 #include "shared/BGSLocalizedString.h"
+#include "types/BSFixedStringCS.h"
 
 // @f4 0x1402a5c40
 namespace ns_BGSCharacterTint_Template_Groups_AddGroup {
@@ -148,14 +149,6 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 {
 };
 
-// src: symbol map (~BSFixedStringCS is bound)
-class BSFixedStringCS
-{
-public:
-    ~BSFixedStringCS();
-
-    const char* data;
-};
 
 
 // src: PC_PDB_2019 (BGSCharacterTint)
@@ -196,13 +189,6 @@ void MemoryManager_UpdateInitState(MemoryManager* apManager, unsigned int* apFen
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-class BSFixedStringCS
-{
-public:
-    ~BSFixedStringCS();
-
-    const char* pData;
-};
 
 
 template <class T>

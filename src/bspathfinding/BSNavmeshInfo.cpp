@@ -9,6 +9,10 @@
 #include "shared/AttenIndexPair.h"
 #include "shared/BSStream.h"
 #include "shared/FactoryCreator.h"
+#include "types/BSPathingDoor.h"
+#include "types/BSPathingCell.h"
+#include "types/BSNavmesh.h"
+#include "types/BSCompressedNavmeshBounds.h"
 
 // @f4 0x14250e270
 namespace ns_BSNavmeshInfo_ctor {
@@ -55,10 +59,6 @@ public:
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
-class BSPathingDoor;
-class BSPathingCell;
-class BSNavmesh;
-class BSCompressedNavmeshBounds;
 
 class BSNavmeshInfo
 {

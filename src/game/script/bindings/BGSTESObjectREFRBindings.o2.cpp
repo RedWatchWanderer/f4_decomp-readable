@@ -19,6 +19,8 @@
 #include "shared/RefStub.h"
 #include "shared/OwnedObject.h"
 #include "MemoryManager.h"
+#include "types/BGSKeyword.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x141421910
 namespace ns_BSTArray_BGSLocationRefType_BSScrapArrayAllocator_ctor {
@@ -6728,7 +6730,6 @@ extern "C" void GameScript_WriteStackWrapper_dtor(Cls* self)
 
 // @f4 0x14142cd30
 namespace ns_GameScript_LinkParentFunctor_lambda_10580ac7_operator_call {
-class BGSKeyword;
 
 class TESFileArray;
 class TESForm
@@ -6773,7 +6774,6 @@ uint32_t GameScript_LinkParentFunctor_lambda_10580ac7_operator_call(RefFilterFun
 
 // @f4 0x14142cda0
 namespace ns_GameScript_LinkParentFunctor_lambda_3bab0297_operator_call {
-class BGSKeyword;
 
 class TESFileArray;
 class TESObjectREFR {
@@ -6827,7 +6827,6 @@ namespace ns_GameScript_LinkParentFunctor_lambda_c273be97_operator_call {
 // src: PC_PDB_2019 0x14142ce20
 // Lambda functor used by the GameScript link-parent binding.
 
-class BGSKeyword;
 
 class TESObjectREFR {
 public:
@@ -12272,7 +12271,6 @@ void* GameScript_WaitForResourceRecalcFunctor_scalar_deleting_dtor(WaitForResour
 // @f4 0x1414325b0
 namespace ns_BSTArray_BGSLocationRefType_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

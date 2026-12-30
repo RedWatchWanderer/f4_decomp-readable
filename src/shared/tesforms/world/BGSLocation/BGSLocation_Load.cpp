@@ -5,6 +5,14 @@
 #include "BSPointerHandle.h"
 #include <new>
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "types/ScrapHeap.h"
+#include "types/TESFullName.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSLocationRefType.h"
+#include "types/BGSMusicType.h"
+#include "types/TESFaction.h"
+#include "types/BGSEncounterZone.h"
+#include "types/QueuedPromoteLocationReferencesTask.h"
 
 extern __declspec(thread) unsigned etMemContextS;
 
@@ -15,7 +23,6 @@ struct MemoryContext {
     ~MemoryContext() { etMemContextS = previous; }
 };
 
-class ScrapHeap;
 class TESFile {
 public:
     char fileState[0x2b0];
@@ -25,22 +32,9 @@ public:
     unsigned uiChunkHeaderOffset;
     unsigned uiCurrentFileOffset;  // 0x2c0
 };
-class TESFullName : public BaseFormComponent {
-public:
-    void* strFullName;
-};
-class BGSKeywordForm : public BaseFormComponent {
-public:
-    char keywordData[0x18];
-};
 class TESNPC : public TESForm {
 };
-class BGSLocationRefType : public TESForm {
-};
 class TESWorldSpace;
-class BGSMusicType;
-class TESFaction;
-class BGSEncounterZone;
 class BGSLocation;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -230,7 +224,6 @@ struct OverrideData {
 // OverrideData::OverrideData (declared from the call site, returns this)
 extern OverrideData* OverrideData_ctor(void* self);
 
-class QueuedPromoteLocationReferencesTask;
 class BGSLocation : public TESForm, public TESFullName, public BGSKeywordForm {
 public:
     virtual bool Load(TESFile* apFile);

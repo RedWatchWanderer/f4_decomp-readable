@@ -2022,7 +2022,6 @@ void NiTriIntersect_PFaceQEdgeIntersect(TriangleContactQuery *q, const ContactVe
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma push_macro("ms_fEpsilon")
-namespace ns_NiTriIntersect_PFaceQFaceIntersect {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -2496,7 +2495,6 @@ void NiTriIntersect::PFaceQFaceIntersect()
     // p-triangle contained in q-triangle
     m_kIntrPt = (*m_apkP[0]) + m_rkV0*m_fIntrTime;
 }
-}   // namespace ns_NiTriIntersect_PFaceQFaceIntersect
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

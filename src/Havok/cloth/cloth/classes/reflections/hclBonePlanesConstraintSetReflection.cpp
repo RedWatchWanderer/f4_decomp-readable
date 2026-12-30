@@ -53,7 +53,6 @@ const void* const* getVtablehclBonePlanesConstraintSet()
 }   // namespace ns_getVtablehclBonePlanesConstraintSet
 
 // @f4 0x141df5be0
-namespace ns_hclBonePlanesConstraintSet_ctor_hkFinishLoadedObjectFlag {
 // The default constructor of hclBonePlanesConstraintSet: the hclConstraintSet part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (10).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -89,7 +88,6 @@ hclBonePlanesConstraintSet::hclBonePlanesConstraintSet()
 {
     type = 10;
 }
-}   // namespace ns_hclBonePlanesConstraintSet_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141df5c20
 namespace ns_hkArray_dtor_hclBonePlanesConstraintSet {

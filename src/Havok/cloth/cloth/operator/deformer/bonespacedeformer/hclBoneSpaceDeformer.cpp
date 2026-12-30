@@ -1,6 +1,8 @@
 // Functions of Havok/cloth/cloth/operator/deformer/bonespacedeformer/hclBoneSpaceDeformer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hclBufferUsageTracker.h"
+#include "types/hclTransformSetUsageTracker.h"
 
 // @f4 0x141fb2580
 namespace ns_hclBoneSpaceDeformer_flagVerticesWritten {
@@ -11,10 +13,6 @@ namespace hclBufferUsage {
     };
 }
 
-class hclBufferUsageTracker {
-public:
-    void flagVertexWritten(unsigned int bufferIndex, unsigned int vertexIndex, hclBufferUsage::Component component);
-};
 
 struct Entry4 {
     unsigned short m_vertexIndices[4];
@@ -87,10 +85,6 @@ namespace hclTransformSetUsage {
     };
 }
 
-class hclTransformSetUsageTracker {
-public:
-    void flagTransformRead(unsigned int transformSetIndex, unsigned int transformIndex, hclTransformSetUsage::Component component);
-};
 
 struct Entry4 {
     unsigned short m_vertexIndices[4];

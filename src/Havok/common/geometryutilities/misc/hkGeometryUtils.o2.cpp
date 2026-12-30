@@ -5,7 +5,6 @@
 #include <new>
 
 // @f4 0x141834030
-namespace ns_hkGeometryUtils_getGeometryInsideAabb_hkArray {
 struct hkGeometry : public hkReferencedObject
 {
     struct Triangle
@@ -92,4 +91,3 @@ hkResult hkGeometryUtils::getGeometryInsideAabb(const hkGeometry& input, hkGeome
     }
     return HK_SUCCESS;
 }
-}   // namespace ns_hkGeometryUtils_getGeometryInsideAabb_hkArray

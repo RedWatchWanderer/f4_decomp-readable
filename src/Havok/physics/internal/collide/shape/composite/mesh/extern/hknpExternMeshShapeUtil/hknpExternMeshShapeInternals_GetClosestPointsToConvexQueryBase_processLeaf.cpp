@@ -3,6 +3,7 @@
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkRefCountedProperties.h"
 
 extern const unsigned hknpShapeKeyPath_usedBitsMaskTable[];
 extern const hkVector4f g_vectorfConstants_2_m128_f32_0, g_vectorfConstants_3_m128_f32_0, g_vectorfConstants_33_m128_f32_0, g_vectorfConstants_38_m128_f32_0;
@@ -35,7 +36,6 @@ namespace hkcdGsk {
         const GetClosestPointInput&, Cache* __restrict, GetClosestPointOutput&);
 }
 
-class hkRefCountedProperties;
 struct hknpShape : hkReferencedObject {
     hkUint16 m_flags;
     hkUint8 m_numShapeKeyBits, m_dispatchType;

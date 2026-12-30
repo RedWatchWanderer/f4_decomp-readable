@@ -6,6 +6,9 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "shared/NiBoundingVolume.h"
+#include "types/NiSegment.h"
+#include "types/NiTrigon.h"
+#include "types/NiCapsule.h"
 
 // @f4 0x141bed850
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -23,35 +26,8 @@ namespace ns_NiCapsuleBV_CapsuleTriFindIntersect {
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 0x141bed850 (NiSegment, 24 B)
-// src: Gamebryo 3.2 source (NiSegment.h)
-class NiSegment
-{
-public:
-    NiPoint3 m_kOrigin;
-    NiPoint3 m_kDirection;
-};
 
-// src: PC_PDB_2019 0x141bed850 (NiTrigon, 36 B)
-// src: Gamebryo 3.2 source (NiTrigon.h)
-class NiTrigon
-{
-public:
-    NiPoint3 GetNormal() const;
 
-    NiPoint3 m_kOrigin;
-    NiPoint3 m_kEdge0;
-    NiPoint3 m_kEdge1;
-};
-
-// src: PC_PDB_2019 0x141bed850 (NiCapsule, 28 B)
-// src: Gamebryo 3.2 source (NiCapsule.h)
-class NiCapsule
-{
-public:
-    NiSegment m_kSegment;
-    float m_fRadius;
-};
 
 // src: PC_PDB_2019 0x141bed850 (NiCapsuleBV, 64 B)
 // src: Gamebryo 3.2 source (NiCapsuleBV.h, NiCapsuleBV.inl)

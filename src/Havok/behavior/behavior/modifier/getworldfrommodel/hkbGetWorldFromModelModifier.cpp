@@ -151,7 +151,6 @@ void hkbGetWorldFromModelModifier::modify(const hkbContext& context, hkbGenerato
 }   // namespace ns_hkbGetWorldFromModelModifier_modify
 
 // @f4 0x141edefa0
-namespace ns_hkbGetWorldFromModelModifier_ctor_hkFinishLoadedObjectFlag {
 class hkbNode {
 public:
   virtual ~hkbNode();
@@ -176,7 +175,6 @@ hkbGetWorldFromModelModifier::hkbGetWorldFromModelModifier(hkFinishLoadedObjectF
 {
   if (f.m_finishing) m_flagByte = 0x4d;
 }
-}   // namespace ns_hkbGetWorldFromModelModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141edefe0
 namespace ns_hkbGetWorldFromModelModifier_operator_new {

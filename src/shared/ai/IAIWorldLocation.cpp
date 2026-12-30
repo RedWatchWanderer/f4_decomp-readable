@@ -7,6 +7,10 @@
 #include "BSFixedString.h"
 #include "TESObjectREFR.h"
 #include "BSTSingletonImplicit.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/BGSWorldLocation.h"
 
 // @f4 0x14002ab20
 namespace ns_IAIWorldLocationSaveLoadUtils_SaveGame {
@@ -132,23 +136,12 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& result, unsigned __int64 data, unsigned int seed);
 }
 
-// src: PC_PDB_2019 (BGSLoadGameBuffer, reduced)
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiCount);
-};
 
 // BGSLoadGameBuffer::LoadString (src: PC_PDB_2019)
 void BGSLoadGameBuffer_LoadStringA_BSFixedString(BGSLoadGameBuffer* apBuffer, BSFixedString& arString);
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
 
-class BGSSaveFormBuffer;
 class TESWorldSpace;
-class BGSWorldLocation;
 
 // src: PC_PDB_2019 (IAIWorldLocation; slot names from the BGSAIWorldLocationRefRadius vtable)
 class IAIWorldLocation

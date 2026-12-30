@@ -18,6 +18,8 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/HashEntry.h"
 #include "shared/RefPtr.h"
+#include "types/BSFaceGenModel.h"
+#include "types/BSFaceGenModelMeshData.h"
 
 // @f4 0x14067ff10
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -85,10 +87,6 @@ public:
     T* m_pObject;
 };
 
-// src: PC_PDB_2019
-class BSFaceGenModel : public NiRefObject {
-public:
-};
 
 
 // src: PC_PDB_2019
@@ -289,7 +287,6 @@ public:
     T* pObject;
 };
 
-class BSFaceGenModelMeshData;
 
 class BSFaceGenModel : public NiRefObject
 {

@@ -19,6 +19,11 @@
 #include "shared/hknpSimulation.h"
 #include "shared/hknpStepInput.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hkBlockStreamCommandWriter.h"
+#include "types/hkCommand.h"
 
 // @f4 0x14177f5d0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -33,10 +38,7 @@ template<class T0> class hkBlockStream;
 template<class T0> struct hkSignal1;
 template<class T0, class T1, class T2> struct hkSignal3;
 template<class T0> class hknpGrid;
-struct _RTL_CRITICAL_SECTION;
-struct _RTL_CRITICAL_SECTION_DEBUG;
 class hkBitField;
-class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
     struct Block;
 }
@@ -52,8 +54,6 @@ namespace hkBlockStreamBase {
 namespace hkBlockStreamBase {
     class Writer;
 }
-class hkBlockStreamCommandWriter;
-class hkCommand;
 class hkCriticalSection;
 class hkIntSpaceUtil;
 class hkPrimaryCommandDispatcher;
@@ -180,15 +180,6 @@ namespace hkBlockStreamBase {
         unsigned char pad_0018[0x8];
     };
 }
-class hkCommand
-{
-public:
-    enum PrimaryType {};   // enumerators are not in the PDB facts
-    unsigned short m_sizePaddedTo16;   // 0x0
-    unsigned char m_filterBits;   // 0x2
-    hkEnum<hkCommand::PrimaryType,unsigned char> m_primaryType;   // 0x3
-    unsigned short m_secondaryType;   // 0x4
-};
 class hkBitField : public hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> > >
 {
 public:
@@ -264,15 +255,6 @@ public:
     hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_mutableShapeInfos;   // 0x0
     hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_freeMutableShapeInfos;   // 0x10
     hkBool m_isAnyShapeMutated;   // 0x20
-};
-struct _RTL_CRITICAL_SECTION
-{
-    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;   // 0x0
-    long LockCount;   // 0x8
-    long RecursionCount;   // 0xc
-    void* OwningThread;   // 0x10
-    void* LockSemaphore;   // 0x18
-    unsigned __int64 SpinCount;   // 0x20
 };
 class hkCriticalSection
 {
@@ -634,10 +616,6 @@ public:
     hkPadSpu<int> m_numFreeBlocks;   // 0x10
     hkBlockStreamBase::Block* m_freeBlocks[8];   // 0x18
 };
-class hkBlockStreamAllocator : public hkReferencedObject
-{
-public:
-};
 namespace hkBlockStreamBase {
     // havok/source/common/base/container/blockstream/hkblockstreambaseblock.h:21  (size 0x1000)
     struct Block
@@ -653,11 +631,6 @@ namespace hkBlockStreamBase {
 class hkSecondaryCommandDispatcher : public hkReferencedObject
 {
 public:
-};
-class hkBlockStreamCommandWriter : public hkSecondaryCommandDispatcher
-{
-public:
-    hkBlockStream<hkCommand>::Writer m_writer;   // 0x10
 };
 template<class T0> class hknpGrid
 {

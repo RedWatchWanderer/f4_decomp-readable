@@ -8,6 +8,8 @@
 #include "BSTEventSink.h"
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
+#include "types/ScrapHeap.h"
+#include "types/TESSleepStartEvent.h"
 
 // @f4 0x141353d80
 namespace ns_GameScript_SleepEventHandler_ProcessEvent_TESSleepStartEvent {
@@ -15,11 +17,6 @@ namespace ns_GameScript_SleepEventHandler_ProcessEvent_TESSleepStartEvent {
 // GameScript::SleepEventHandler::ProcessEvent (Game/Script/EventHandlers/BGSGameScriptSleepEventHandler.cpp): sends
 // the sleep-stop event to every script registered for it, with a functor that fills in the event's arguments.
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t size, size_t alignment);
-};
 
 // src: PC_PDB_2019 (MemoryManager, only what the scrap allocator uses)
 class MemoryManager
@@ -55,11 +52,6 @@ struct BSTThreadScrapSTLAllocator
 };
 
 
-// src: PC_PDB_2019
-struct TESSleepStartEvent
-{
-    bool bInterrupted;   // 00
-};
 
 
 // src: PC_PDB_2019
@@ -70,7 +62,6 @@ enum BSEventNotifyControl
 };
 
 
-struct TESSleepStartEvent;
 struct BSTSmartPointerIntrusiveRefCount;
 
 namespace BSScript
@@ -226,11 +217,6 @@ namespace ns_GameScript_SleepEventHandler_ProcessEvent_TESSleepStopEvent {
 // GameScript::SleepEventHandler::ProcessEvent (Game/Script/EventHandlers/BGSGameScriptSleepEventHandler.cpp): sends
 // the sleep-stop event to every script registered for it, with a functor that fills in the event's arguments.
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t size, size_t alignment);
-};
 
 // src: PC_PDB_2019 (MemoryManager, only what the scrap allocator uses)
 class MemoryManager
@@ -289,7 +275,6 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const Event& arEvent, BSTEventSource<Event>* apSource) = 0;
 };
 
-struct TESSleepStartEvent;
 struct BSTSmartPointerIntrusiveRefCount;
 
 namespace BSScript

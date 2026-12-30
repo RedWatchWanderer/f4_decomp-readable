@@ -12,7 +12,6 @@
 #include "shared/TESModel.h"
 
 // @f4 0x1404ba6a0
-namespace ns_BGSMusicTrackFormWrapper_ctor {
 struct TESForm
 {
   TESForm();
@@ -45,7 +44,6 @@ BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper() : TESForm(), BSIMusicTrack(
   pTrackImpl = 0;
   cFormType = 0x78;
 }
-}   // namespace ns_BGSMusicTrackFormWrapper_ctor
 
 // @f4 0x1404ba6e0
 extern "C" void* BGSMusicTrackFormWrapper_vftable_TESForm;

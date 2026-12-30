@@ -6,7 +6,6 @@ extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToC
 
 // @f4 0x141768140
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_InternalInertiaTensorComputer_computeInertialTensorInternal {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_32_hkInertiaTensorComputer
 
 struct InternalInertiaTensorComputer
@@ -57,5 +56,4 @@ void InternalInertiaTensorComputer::computeInertialTensorInternal(const hkSimdFl
     J.getColumn<1>().setSelect(maskY, diagonal, c1);
     J.getColumn<2>().setSelect<hkVector4ComparisonMask::MASK_ZW>(diagonal, c2);
 }
-}   // namespace ns_InternalInertiaTensorComputer_computeInertialTensorInternal
 #pragma pop_macro("HK_MASKTOCMP_F")

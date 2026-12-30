@@ -19,6 +19,10 @@
 #include "shared/RegisteredObject.h"
 #include "BSTEventSink.h"
 #include "TESForm.h"
+#include "types/PerkPointIncreaseEvent.h"
+#include "TESObjectREFR.h"
+#include "types/PipboyThrottleManager.h"
+#include "shared/PipboyValue.h"
 
 // @f4 0x140c3ada0
 namespace ns_PipboyPlayerInfoData_lambda_3917b636_operator_call {
@@ -908,10 +912,6 @@ public:
     Unknown_MemberMap MemberMap;
 };
 
-// Sent when the player gains perk points.  src: PC_PDB_2019 (PerkPointIncreaseEvent)
-struct PerkPointIncreaseEvent {
-    uint8_t _PerkCount;
-};
 
 namespace ActorValueEvents {
 struct ActorValueChangedEvent;
@@ -953,34 +953,6 @@ namespace PlayerDifficultySettingChanged {
 struct Event;
 }
 
-// The pip-boy data groups; their members are not modelled.  src: PC_PDB_2019 (PipboyDataGroup, 152 bytes)
-class PipboyDataGroup {
-public:
-    virtual ~PipboyDataGroup();
-
-    // LockDataGroup and UnlockDataGroup.  src: PC_PDB_2019 0x140c05110, 0x140c05130
-    void LockDataGroup();
-    void UnlockDataGroup();
-
-    uint64_t unk08;
-    uint64_t pSinksA_pBuffer;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t pPendingRegistersA_pBuffer;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t pPendingUnregistersA_pBuffer;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t PipboyDataMutex_CriticalSection_DebugInfo;
-    uint64_t unk68;
-    uint64_t PipboyDataMutex_CriticalSection_OwningThread;
-    uint64_t PipboyDataMutex_CriticalSection_LockSemaphore;
-    uint64_t PipboyDataMutex_CriticalSection_SpinCount;
-    uint64_t rThrottleManager;
-    uint64_t rRootValue;
-};
 
 // The player info data's level key.
 extern const BSFixedString PipboyPlayerInfoData_LevelKeySC;
@@ -1146,10 +1118,6 @@ public:
     Unknown_MemberMap MemberMap;
 };
 
-// Sent when the player gains perk points.  src: PC_PDB_2019 (PerkPointIncreaseEvent)
-struct PerkPointIncreaseEvent {
-    uint8_t _PerkCount;
-};
 
 namespace ActorValueEvents {
 struct ActorValueChangedEvent;
@@ -1186,34 +1154,6 @@ namespace PlayerDifficultySettingChanged {
 struct Event;
 }
 
-// The pip-boy data groups; their members are not modelled.  src: PC_PDB_2019 (PipboyDataGroup, 152 bytes)
-class PipboyDataGroup {
-public:
-    virtual ~PipboyDataGroup();
-
-    // LockDataGroup and UnlockDataGroup.  src: PC_PDB_2019 0x140c05110, 0x140c05130
-    void LockDataGroup();
-    void UnlockDataGroup();
-
-    uint64_t unk08;
-    uint64_t pSinksA_pBuffer;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t pPendingRegistersA_pBuffer;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t pPendingUnregistersA_pBuffer;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t PipboyDataMutex_CriticalSection_DebugInfo;
-    uint64_t unk68;
-    uint64_t PipboyDataMutex_CriticalSection_OwningThread;
-    uint64_t PipboyDataMutex_CriticalSection_LockSemaphore;
-    uint64_t PipboyDataMutex_CriticalSection_SpinCount;
-    uint64_t rThrottleManager;
-    uint64_t rRootValue;
-};
 
 // PipboyPlayerInfoData::PerkPointsKeySC.
 extern const BSFixedString PipboyPlayerInfoData_PerkPointsKeySC;
@@ -1661,7 +1601,6 @@ struct BSFixedString {
 };
 extern BSFixedString PipboyPlayerInfoData_GoldKeySC;
 
-class TESObjectREFR { public: unsigned int GetGoldAmount() const; };
 extern TESObjectREFR* pPlayer_2;
 
 struct PipboyValue {
@@ -3009,12 +2948,9 @@ namespace ActorValueEvents { struct ActorValueChangedEvent; }
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorEquipManagerEvent { struct Event; }
 namespace LevelIncrease { struct Event; }
-struct PerkPointIncreaseEvent;
 namespace PerkValueEvents { struct PerkEntryUpdatedEvent; }
 namespace HourPassed { struct Event; }
 
-class PipboyThrottleManager;
-class PipboyValue {};
 class PipboyObject : public PipboyValue {};
 struct PipboyValueChangedEvent;
 

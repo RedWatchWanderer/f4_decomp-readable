@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "shared/NiQuaternion.h"
 #include "NiObject.h"
+#include "types/NiCloningProcess.h"
 
 // @f4 0x141cfe850
 namespace ns_BSLagBoneController_CreateClone {
@@ -51,7 +52,6 @@ public:
     }
 };
 
-class NiCloningProcess;
 
 class NiTimeController : public NiObject
 {

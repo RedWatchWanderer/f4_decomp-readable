@@ -983,12 +983,6 @@ template EdgeTreeNode* hkArrayBase<EdgeTreeNode>::_expandBy(hkMemoryAllocator& a
 
 // @f4 0x14197eeb0
 namespace ns_hkArrayBase_expandOne_hkgpCgoInternal {
-// src: PC_PDB_2019 0x14197eeb0
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-};
 
 class hkArrayUtil
 {

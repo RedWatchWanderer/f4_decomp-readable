@@ -2,15 +2,12 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "Setting.h"
+#include "types/BSInputEventQueue.h"
 
 // @f4 0x141b31cf0
 namespace ns_BSPCGamepadDeviceHandler_FindConnectedGamepadID {
 extern SettingT<INIPrefSettingCollection> bGamepadEnable_G;
 
-class BSInputEventQueue {
-public:
-    void AddConnectEvent(uint32_t deviceType, int32_t deviceID, bool connected);
-};
 
 extern BSInputEventQueue* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 

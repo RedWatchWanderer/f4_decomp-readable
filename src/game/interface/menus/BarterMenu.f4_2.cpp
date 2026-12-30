@@ -25,6 +25,8 @@
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/BSInputEventUser.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // @f4 0x140afb3f0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -33,7 +35,6 @@ namespace ns_BarterMenu_DoItemTransfer {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BGSSoundDescriptorForm;
 class ButtonEvent;
 class ExtraAliasInstanceArray;
 class ExtraDataList;
@@ -44,7 +45,6 @@ class TESBoundObject;
 class TESObjectREFR;
 class UIMessage;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 struct InvInterfaceStateChangeEvent;
 struct MenuOpenCloseEvent;
 template <class T> class NiRect;

@@ -4,6 +4,7 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "types/hkaLookAtIkSolver.h"
 
 // @f4 0x1420355a0
 namespace ns_hkMath_quadAtan_hkaLookAtIkSolver {
@@ -581,7 +582,6 @@ __m128 acos(float r)
 #pragma push_macro("hkSse_pi")
 #pragma push_macro("hkSse_piOver2")
 #pragma push_macro("hkSse_signMask")
-namespace ns_hkaLookAtIkSolver_sphericalFromCartesian {
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_signMask hkMath_hkSse_signMask
@@ -591,10 +591,6 @@ namespace ns_hkaLookAtIkSolver_sphericalFromCartesian {
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #define g_vectorfConstants g_vectorfConstants_2
 
-class hkaLookAtIkSolver {
-public:
-  static void sphericalFromCartesian(hkVector4f &cartesianInSphericalOut);
-};
 
 // src: PC_PDB_2019 0x142036ed0
 void hkaLookAtIkSolver::sphericalFromCartesian(
@@ -613,7 +609,6 @@ void hkaLookAtIkSolver::sphericalFromCartesian(
   cartesianInSphericalOut.set(radius, azimuth, elevation,
                               hkSimdFloat32::getConstant<HK_QUADREAL_0>());
 }
-}   // namespace ns_hkaLookAtIkSolver_sphericalFromCartesian
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatOne")

@@ -22,14 +22,15 @@
 #include "shared/BSStringT.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "NiPointer.h"
+#include "types/ActorMover.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSLocation.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BSMovementDataChangedEvent.h"
 
 class Actor;
 class ActorMagicCaster;
-class ActorMover;
-class BGSDialogueBranch;
-class BGSKeyword;
-class BGSLocation;
-class BGSSoundDescriptorForm;
 class BGSVoiceType;
 class CombatController;
 class MagicItem;
@@ -42,7 +43,6 @@ class TESFaction;
 class TESPackage;
 class TESWaterForm;
 struct ActorCPMEvent;
-struct BSMovementDataChangedEvent;
 struct BSSubGraphActivationUpdate;
 class BSTransformDeltaEvent;
 class bhkCharacterMoveFinishEvent;

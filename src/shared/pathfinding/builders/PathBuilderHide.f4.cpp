@@ -3,10 +3,10 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "shared/Handler.h"
+#include "types/BSNavmeshInfo.h"
 
 // @f4 0x1407a4810
 namespace ns_PathBuilderHide_BuildHidePath {
-class BSNavmeshInfo;
 class BSPathing;
 
 struct NiPoint3 {

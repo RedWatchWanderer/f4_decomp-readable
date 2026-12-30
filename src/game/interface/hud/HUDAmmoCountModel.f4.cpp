@@ -9,11 +9,11 @@
 #include "NiAVObject.h"
 #include "NiPointer.h"
 #include "AIProcess.h"
+#include "types/TESWaterForm.h"
 
 // @f4 0x140a19c00
 namespace ns_HUDAmmoCountModel_UpdateAmmoCount {
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
-class TESWaterForm;
 class TBO_InstanceData;
 class TESObject : public TESForm {
 public:

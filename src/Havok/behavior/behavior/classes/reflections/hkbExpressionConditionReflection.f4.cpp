@@ -6,7 +6,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1419b3410
-namespace ns_hkbExpressionCondition_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x1419b3410 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -33,4 +32,3 @@ hkbExpressionCondition::hkbExpressionCondition(hkFinishLoadedObjectFlag flag)
     : m_expression(flag)
 {
 }
-}   // namespace ns_hkbExpressionCondition_ctor_hkFinishLoadedObjectFlag

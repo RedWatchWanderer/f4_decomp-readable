@@ -5,12 +5,12 @@
 #include "MemoryManager.h"
 #include "NiTransform.h"
 #include "shared/NiBoundingVolume.h"
+#include "types/NiBoxBV.h"
 
 // @f4 0x141bfde70
 namespace ns_NiBoxCapsuleIntersector_ctor {
 // src: PC_PDB_2019 0x141bfde70
 
-class NiBoxBV;
 
 class NiCapsuleBV
 {

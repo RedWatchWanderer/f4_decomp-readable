@@ -12,6 +12,7 @@
 #include "BSReadWriteLock.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x141ce7a00
 namespace ns_BSTArray_ctor_VirtualToPhysicalEntry {
@@ -262,7 +263,6 @@ MasterTextureDB::~MasterTextureDB()
 // @f4 0x141ce8e20
 namespace ns_BSTArray_BSTextureArray_MasterTexture_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

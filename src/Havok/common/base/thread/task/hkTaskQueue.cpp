@@ -13,6 +13,8 @@
 #include "shared/ThreadData.h"
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
+#include "types/hkSemaphore.h"
+#include "types/hkTask.h"
 
 // @f4 0x1417620e0
 namespace ns_hkTaskQueue_removeGraph {
@@ -41,12 +43,6 @@ public:
 	CRITICAL_SECTION m_section;
 };
 
-// Havok 2014.1 hkSemaphore.h
-class hkSemaphore
-{
-protected:
-	void* m_semaphore;
-};
 
 // Havok 2014.1 hkMinHeap.h
 template <typename T>
@@ -212,16 +208,6 @@ void hkTaskQueue::removeGraph(GraphId graphId)
 
 // @f4 0x141762160
 namespace ns_hkTaskQueue_processTasks {
-// src: Havok (hkTask: a unit of work run by the task queue)
-class hkTask
-{
-public:
-    virtual ~hkTask();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void process();   // slot 4
-};
 
 // src: PC_PDB_2019 (hkTaskQueue, fields this function uses)
 class hkTaskQueue
@@ -316,12 +302,6 @@ public:
 	CRITICAL_SECTION m_section;
 };
 
-// Havok 2014.1 hkSemaphore.h
-class hkSemaphore
-{
-protected:
-	void* m_semaphore;
-};
 
 // Havok 2014.1 hkMinHeap.h
 template <typename T>
@@ -500,12 +480,6 @@ namespace ns_hkTaskQueue_close {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* apSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* apSection);
 
-class hkSemaphore
-{
-public:
-    void release(int count);
-    void* handle;
-};
 
 struct GraphInfo
 {
@@ -590,7 +564,6 @@ public:
     void leave() { LeaveCriticalSection(&m_section); }
     _RTL_CRITICAL_SECTION m_section;
 };
-class hkTask;
 class hkTaskGraph { public: struct TaskIdDiscriminant {}; typedef hkHandle<unsigned short, 0xffff, TaskIdDiscriminant> TaskId; };
 class hkTaskScheduler {
 public:
@@ -956,11 +929,6 @@ struct hkMonitorStream {
       m_end = reinterpret_cast<char *>(command + 1);
     }
   }
-};
-class hkSemaphore {
-public:
-  void *handle;
-  void release(int);
 };
 extern void hkSemaphore_acquire_hkWin32Semaphore(hkSemaphore *);
 class hkTaskGraph {
@@ -2077,17 +2045,7 @@ public:
     CRITICAL_SECTION m_section;
 };
 
-class hkSemaphore
-{
-public:
-    void release(int count);
 
-    HANDLE m_semaphore;
-};
-
-class hkTask : public hkReferencedObject
-{
-};
 
 
 

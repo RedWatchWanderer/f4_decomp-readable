@@ -3,9 +3,9 @@
 #include <new>
 #include "Setting.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "types/MovementArbiter.h"
 
 // @f4 0x142b3a100
-namespace ns_init_autoRegisterMovementTweenerArbiter {
 class BSFixedString {
 public:
     const char* data;
@@ -16,10 +16,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
 }
 
-class MovementArbiter {
-public:
-    static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
-};
 
 
 struct BSTScatterTable {
@@ -78,4 +74,3 @@ int InitMovementTweenerArbiterCreator() {
     }
     return atexit(atexit_autoRegisterMovementTweenerArbiter);
 }
-}   // namespace ns_init_autoRegisterMovementTweenerArbiter

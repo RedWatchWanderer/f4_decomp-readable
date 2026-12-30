@@ -13,21 +13,18 @@
 #include "BSTArray.h"
 #include <new>
 #include "shared/NiColorA.h"
+#include "types/BSGeometry.h"
+#include "types/NiCloningProcess.h"
+#include "NiBound.h"
 
 // @f4 0x142976910
 namespace ns_BSDynamicLines_CopyMembers {
 class BSDynamicLines;
-class BSGeometry;
-class NiCloningProcess;
 void * NiMalloc(unsigned __int64);
 void NiFree(void *);
 class BSDynamicLines {
 public:
     void CopyMembers(BSDynamicLines * pkDest, NiCloningProcess & kCloning);
-};
-class BSGeometry {
-public:
-    void CopyMembers(BSGeometry *, NiCloningProcess &);
 };
 
 extern int64_t * IRendererResourceManager_pInstance;
@@ -245,18 +242,8 @@ struct ConstructedSpinLock : BSSpinLock
     ConstructedSpinLock() { owningThread = 0; lockCount = 0; }
 };
 
-class BSGeometry;
 void BSGeometry_SetVertexDesc(BSGeometry* apGeometry, uint64_t auiVertexDesc) throw();   // BSGeometry::SetVertexDesc
 
-class BSGeometry
-{
-public:
-    virtual ~BSGeometry();
-
-    char pad008[0x158 - 0x8];       // NiAVObject data, not used here
-    uint8_t ucType;                 // 158 geometry type
-    char pad159[0x160 - 0x159];
-};
 
 class BSLines : public BSGeometry
 {
@@ -414,15 +401,6 @@ namespace DirectX
     }
 }
 
-// src: PC_PDB_2019 (NiBound)
-class NiBound
-{
-public:
-    void ComputeFromData(int aiQuantity, const NiPoint3* apData);
-
-    NiPoint3 kCenter;   // +00
-    float fRadius;      // +0C
-};
 
 // src: PC_PDB_2019 (BSDynamicLines, fields of BSGeometry / BSTriShape it uses)
 class BSDynamicLines

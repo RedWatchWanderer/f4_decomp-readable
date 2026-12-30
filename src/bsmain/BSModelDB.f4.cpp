@@ -11,6 +11,7 @@
 #include <string.h>
 #include "shared/BSTAtomicValue.h"
 #include "NiPointer.h"
+#include "types/NiNode.h"
 
 // @f4 0x141c8df60
 namespace ns_BSModelDB_Demand_BSResource {
@@ -273,7 +274,6 @@ namespace BSModelDB {
 // @f4 0x141c8e250
 namespace ns_BSModelDB_FindModel {
 
-class NiNode : public NiRefObject {};
 
 
 namespace BSModelDB {
@@ -786,7 +786,6 @@ void BSResource::EntryDBBase<ModelDBTraits>::CachedForEach<BSModelDB::OutputMode
 // @f4 0x141c900c0
 namespace ns_BSResource_Streamer_ctor_NiNode {
 
-class NiNode;
 
 namespace BSModelDB {
     struct DBTraits {

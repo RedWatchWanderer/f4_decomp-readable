@@ -328,7 +328,6 @@ const NiRTTI* NiPSysEmitterCtlrData::GetRTTI() const
 }   // namespace ns_NiPSysEmitterCtlrData_GetRTTI
 
 // @f4 0x141c70170
-namespace ns_NiPSysEmitterCtlrData_ReplaceBirthRateKeys {
 // src: PC_PDB_2019 0x141c70170
 
 extern "C" char __ImageBase;
@@ -394,7 +393,6 @@ void NiPSysEmitterCtlrData::ReplaceBirthRateKeys(NiFloatKey* pkKeys, unsigned in
         m_ucBirthRateSize = 0;
     }
 }
-}   // namespace ns_NiPSysEmitterCtlrData_ReplaceBirthRateKeys
 
 // @f4 0x141c70200
 namespace ns_NiPSysEmitterCtlrData_ReplaceEmitterActiveKeys {

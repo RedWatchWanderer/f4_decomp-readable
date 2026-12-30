@@ -3,10 +3,10 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <float.h>
+#include "types/ScrapHeap.h"
 
 // @f4 0x142512240
 namespace ns_EditorNavMeshBounds_ComputeVertCollapseBoundsAreaDelta {
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* allocator;

@@ -13,6 +13,10 @@
 #include <type_traits>
 #include "shared/BSFixedString_dtor_.h"
 #include "BSFixedString.h"
+#include "types/BSFlattenedBoneTree.h"
+#include "types/NiControllerSequence.h"
+#include "types/BSUtilities.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c938f0
 namespace ns_BSUtilities_SetAlwaysDraw {
@@ -66,7 +70,6 @@ public:
 
 class NiRTTI;
 class NiNode;
-class BSFlattenedBoneTree;
 
 class NiAVObject {
 public:
@@ -132,10 +135,6 @@ public:
     unsigned short m_usCount; // 0x132
 };
 
-class BSFlattenedBoneTree : public NiNode {
-public:
-    NiNode* GetOrCreateBoneNode(const BSFixedString& name, bool& created);
-};
 
 class BSUtilities {
 public:
@@ -418,19 +417,7 @@ void Object::BSUtilities_SetSequenceFileName(const char* name)
 }   // namespace ns_BSUtilities_SetSequenceFileName
 
 // @f4 0x141c94100
-namespace ns_BSUtilities_GetSequenceFileName {
-class NiControllerSequence
-{
-public:
-    char pad00[0x10];
-    BSFixedString m_kName;      // 0x10
-};
 
-class BSUtilities
-{
-public:
-    static const char* GetSequenceFileName(NiControllerSequence* apSequence);
-};
 
 // src: PC_PDB_2019 0x141c94100
 const char* BSUtilities::GetSequenceFileName(NiControllerSequence* apSequence)
@@ -445,7 +432,6 @@ const char* BSUtilities::GetSequenceFileName(NiControllerSequence* apSequence)
     }
     return pResult;
 }
-}   // namespace ns_BSUtilities_GetSequenceFileName
 
 // @f4 0x141c944d0
 // Always false (a trivial override).
@@ -922,7 +908,6 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2(Object* self, uint8_t** 
 
 // @f4 0x141c95920
 namespace ns_BSVisit_TraverseScenegraphNodes_lambda_0df06984 {
-struct NiRTTI;
 extern const NiRTTI BSFlattenedBoneTree_ms_RTTI;
 
 namespace BSVisit {

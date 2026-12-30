@@ -5,10 +5,10 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x1414e2da0
 namespace ns_hknpCompositeShape_buildEdgeWeldingMap {
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 protected:

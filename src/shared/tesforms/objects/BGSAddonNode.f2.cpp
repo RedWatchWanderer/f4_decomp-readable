@@ -8,20 +8,15 @@
 #include "shared/BSISoundDescriptor.h"
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/BSAudioManager.h"
+#include "types/BGSAddonNodeSoundHandleExtra.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1402e1b00
-namespace ns_BGSAddonNodeSoundHandleExtra_UpdateLoopingSounds {
 class SoundForm {
   char form[32];
 
 public:
   BSISoundDescriptor descriptor;
-};
-class BGSAddonNodeSoundHandleExtra {
-public:
-  char extraData[24];
-  BSSoundHandle SoundHandle;
-  static void UpdateLoopingSounds();
 };
 struct SoundEntry {
   void *owner;
@@ -75,7 +70,6 @@ struct SoundMap {
 };
 extern SoundMap AddonLoopingSoundMap_at_8;
 extern BSSpinLock AddonLoopLock;
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
   ScrapHeap* heap;
@@ -186,4 +180,3 @@ void BGSAddonNodeSoundHandleExtra::UpdateLoopingSounds() {
     }
   }
 }
-}   // namespace ns_BGSAddonNodeSoundHandleExtra_UpdateLoopingSounds

@@ -1,5 +1,6 @@
 // Functions of Havok/physics/physics/dynamics/world/cachemanager/hknpCollisionCacheManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/hknpBodyIdPair.h"
 
 // @f4 0x14176e8f0
 namespace ns_hknpCollisionCacheManager_dtor {
@@ -35,10 +36,6 @@ public:
     }
 };
 
-struct hknpBodyIdPair {
-    uint32_t a;
-    uint32_t b;
-};
 
 struct hkBlockStreamRange {
     uint8_t unk00[0x10];

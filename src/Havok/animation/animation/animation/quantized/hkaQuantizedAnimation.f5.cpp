@@ -2,6 +2,9 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkLocalFrame.h"
+#include "types/hkaAnimatedReferenceFrame.h"
+#include "types/hkaAnimation.h"
 
 // @f4 0x141faba60
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -10,25 +13,10 @@ namespace ns_hkaQuantizedAnimation_sampleTracks {
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
-class hkLocalFrame;
-class hkaAnimatedReferenceFrame;
-class hkaAnimation;
 class hkaAnnotationTrack;
 class hkaBone;
 class hkaQuantizedAnimation;
 class hkaSkeleton;
-class hkaAnimation : public hkReferencedObject
-{
-public:
-    enum AnimationType {};   // enumerators are not in the PDB facts
-    // virtual list not emitted: slot 4 (+0x20) holds _purecall, not a hkaAnimation member (folded code or pure virtual)
-    hkEnum<hkaAnimation::AnimationType,int> m_type;   // 0x10
-    float m_duration;   // 0x14
-    int m_numberOfTransformTracks;   // 0x18
-    int m_numberOfFloatTracks;   // 0x1c
-    hkRefPtr<hkaAnimatedReferenceFrame const > m_extractedMotion;   // 0x20
-    hkArray<hkaAnnotationTrack,hkContainerHeapAllocator> m_annotationTracks;   // 0x28
-};
 class hkaQuantizedAnimation : public hkaAnimation
 {
 public:
@@ -38,13 +26,6 @@ public:
     hkArray<unsigned char,hkContainerHeapAllocator> m_data;   // 0x38
     unsigned int m_endian;   // 0x48
     const hkaSkeleton* m_skeleton;   // 0x50
-};
-class hkaAnimatedReferenceFrame : public hkReferencedObject
-{
-public:
-    enum hkaReferenceFrameTypeEnum {};   // enumerators are not in the PDB facts
-    // virtual list not emitted: slot 4 (+0x20) holds _purecall, not a hkaAnimatedReferenceFrame member (folded code or pure virtual)
-    hkEnum<hkaAnimatedReferenceFrame::hkaReferenceFrameTypeEnum,signed char> m_frameType;   // 0x10
 };
 class hkaAnnotationTrack
 {
@@ -134,20 +115,8 @@ namespace ns_hkaQuantizedAnimation_samplePartialTracks {
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
-class hkaAnimatedReferenceFrame;
 class hkaAnnotationTrack;
 class hkaSkeleton;
-class hkaAnimation : public hkReferencedObject
-{
-public:
-    enum AnimationType {};   // enumerators are not in the PDB facts
-    hkEnum<hkaAnimation::AnimationType,int> m_type;   // 0x10
-    float m_duration;   // 0x14
-    int m_numberOfTransformTracks;   // 0x18
-    int m_numberOfFloatTracks;   // 0x1c
-    hkRefPtr<hkaAnimatedReferenceFrame const > m_extractedMotion;   // 0x20
-    hkArray<hkaAnnotationTrack,hkContainerHeapAllocator> m_annotationTracks;   // 0x28
-};
 class hkaQuantizedAnimation : public hkaAnimation
 {
 public:

@@ -11,6 +11,7 @@
 #include "shared/PapyrusVariable.h"
 #include "shared/StringHandle.h"
 #include "MemoryManager.h"
+#include "types/Main.h"
 
 // @f4 0x141451a60
 namespace ns_BGSUtilityBindings_lambda_ac92e720_operator_call {
@@ -1367,19 +1368,6 @@ void GameScript_BindUtilityToScript_st_Utility_GetCurrentGameTime_Utility_GetCur
 // @f4 0x1414540f0
 namespace ns_GameScript_BindUtilityToScript_st_Utility_IsInMenuMode_Utility_IsInMenuMode {
 namespace BSScript { class IVirtualMachine; }
-class Main
-{
-public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
-    uint64_t unk80, unk88, unk90, unk98, unka0, unka8, unkb0, unkb8;
-    uint64_t unkc0, unkc8, unkd0, unkd8, unke0, unke8, unkf0, unkf8;
-    uint64_t unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138;
-    uint64_t unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178;
-    uint64_t unk180, unk188, unk190, unk198, unk1a0, unk1a8, unk1b0, unk1b8;
-    uint64_t unk1c0, unk1c8;
-    bool bInMenuMode;   // 0x1d0
-};
 extern Main* appMain;   // the running game
 
 namespace GameScript {

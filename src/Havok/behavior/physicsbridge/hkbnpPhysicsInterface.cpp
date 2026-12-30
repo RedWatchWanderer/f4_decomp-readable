@@ -42,6 +42,12 @@
 #include "shared/hknpShapeQueryInfo.h"
 #include "shared/hknpStepInput.h"
 #include "shared/hknpBodyIdDiscriminant.h"
+#include "types/hkSimplePropertyValue.h"
+#include "types/hkLocalFrame.h"
+#include "types/hkClass.h"
+#include "types/hkRootLevelContainer.h"
+#include "types/hkbCharacterSetup.h"
+#include "types/hkbRagdollInterface.h"
 
 // @f4 0x1418d41e0
 namespace ns_hkMath_quadReciprocal_hkbnpPhysicsInterface {
@@ -1762,21 +1768,9 @@ void hkbnpPhysicsInterface::onConstraintDestroyedSignal(hknpWorld*, hknpConstrai
 namespace ns_hkbnpPhysicsInterface_createRagdollInterface {
 typedef uint64_t vfunc_t(...);
 
-class hkClass;
-class hkRootLevelContainer;
-class hkbCharacterSetup;
-class hkbRagdollInterface;
 class hkbnpPhysicsInterface;
 class hknpPhysicsSystemData;
 namespace hknpRagdollUtils { void optimizeInertias(hknpPhysicsSystemData *, float); }
-class hkClass {
-public:
-    char const * getName() const;
-};
-class hkRootLevelContainer {
-public:
-    void * findObjectByType(char const *, void const *) const;
-};
 class hkbnpPhysicsInterface {
 public:
     virtual hkbRagdollInterface * createRagdollInterface(hkbCharacterSetup const * __formal, hkRootLevelContainer const & rootContainer) const;
@@ -4185,7 +4179,6 @@ void hkbnpPhysicsInterface::destroyEntity(hkReferencedObject* handle)
 }   // namespace ns_hkbnpPhysicsInterface_destroyEntity
 
 // @f4 0x1418d7f10
-namespace ns_hkbnpPhysicsInterface_cleanUpHandles {
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant>
     hknpConstraintId;
 
@@ -4231,7 +4224,6 @@ void hkbnpPhysicsInterface::cleanUpHandles() {
   cleanUpHandlesInternal(m_referencedConstraintHandles, m_newConstraintHandles);
   hkReferencedObject::unlockAll();
 }
-}   // namespace ns_hkbnpPhysicsInterface_cleanUpHandles
 
 // @f4 0x1418d8190
 namespace ns_hkbnpPhysicsInterface_ctor_hkFinishLoadedObjectFlag {
@@ -4476,7 +4468,6 @@ hkLocalFrame** hknpBodyManager_getProperty_hkLocalFrame(const hknpBodyManager* s
 // @f4 0x1418d8850
 namespace ns_hknpBodyManager_getProperty_hkSimplePropertyValue {
 // src: PC_PDB_2019 0x1418d8850
-class hkSimplePropertyValue;
 struct hknpBodyId { unsigned int m_serial; };
 
 struct PropBufferView {
@@ -4942,23 +4933,7 @@ typedef uint32_t hkUint32;
 typedef uint64_t hkUint64;
 typedef unsigned int hkBool32;
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
-struct hkContainerHeapAllocator
-{
-    struct Allocator : public hkMemoryAllocator
-    {
-    };
-
-    static hkMemoryAllocator& get(const void*) { return hkContainerHeapAllocator_s_alloc; }
-
-    // hkContainerHeapAllocator::s_alloc
-    static Allocator hkContainerHeapAllocator_s_alloc;
-};
 
 template<typename T>
 class hkArrayBase
@@ -5008,9 +4983,6 @@ public:
     hkUint32 m_memSizeAndRefCount;
 };
 
-class hkLocalFrame : public hkReferencedObject
-{
-};
 
 struct hkSimplePropertyValue
 {

@@ -11,6 +11,13 @@
 #include "shared/BSPathingSearchParameters.h"
 #include "shared/BSPathingLockData.h"
 #include "shared/BSPathingActorAttributes.h"
+#include "types/BSPathingStart.h"
+#include "types/BSPathingGoal.h"
+#include "types/BSPathingSearchAreaRestrictions.h"
+#include "types/MeanderSettingsData.h"
+#include "types/IMovementParameters.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
 
 // @f4 0x140793ca0
 namespace ns_PathingRequestFlyHover_ctor {
@@ -29,15 +36,7 @@ public:
     BSTArrayBase base;
     RequestArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
 };
-struct BSPathingStart { BSPathingLocation Location; float Tangent; };
-struct BSPathingGoal {
-    NiPoint3 TargetPoint;
-    float fTargetAngleTolerance;
-    BSPathingLocation Location;
-    float fZDelta, fGoalRadius, fNormalizedSpeedAtGoal;
-};
 class BSPathingAvoidNodeArray;
-struct BSPathingSearchAreaRestrictions { NiPoint3 Center; float fRadius; };
 struct BSPathingRestrictions { RequestPointer<BSPathingAvoidNodeArray> spAvoidNodeArray; BSPathingSearchAreaRestrictions AreaRestrictions; };
 struct RequestSmallArrayAllocator {
     union { void* pHeap; unsigned int inlineActor; } data;
@@ -45,8 +44,6 @@ struct RequestSmallArrayAllocator {
 };
 struct RequestSmallArray { RequestSmallArrayAllocator allocator; BSTArrayBase base; };
 struct MovementActorAvoidanceParameters { RequestSmallArray Actors; unsigned int uiFlags; };
-struct MeanderSettingsData { enum MeanderType { NONE=0 } eType; NiPoint2 AmplitudeRange, WavelengthRange; };
-class IMovementParameters;
 class BSPathingRequest : public BSIntrusiveRefCounted {
 public:
     virtual ~BSPathingRequest();
@@ -96,8 +93,6 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-class BSNavmeshInfo;
-class BSPathingCell;
 
 // A point.  src: PC_PDB_2019 (layout)
 class NiPoint3 {

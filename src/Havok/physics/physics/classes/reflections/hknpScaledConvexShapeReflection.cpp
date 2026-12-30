@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include "shared/hkTypeInfo.h"
+#include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141defc20
 namespace ns_finishLoadedObjecthknpScaledConvexShape {
@@ -98,11 +99,6 @@ void cleanupLoadedObjecthknpScaledConvexShapeBase(Object* apArg1)
 namespace ns_getVtablehknpScaledConvexShapeBase {
 // src: PC_PDB_2019 0x141defcb0
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_i;
-};
 
 class hknpScaledConvexShapeBase
 {

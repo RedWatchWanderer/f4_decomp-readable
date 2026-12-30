@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "BSPointerHandle.h"
 #include "shared/BGSSaveGameBuffer.h"
+#include "types/BGSLoadGameBuffer.h"
 
 class Actor;
 
@@ -152,7 +153,6 @@ public:
     T Flags;
 };
 
-class BGSLoadGameBuffer;
 
 // CombatPath and CombatCoveredPath layouts follow their sibling PDB records.
 class CombatObjectBase : public NiRefObject

@@ -2,6 +2,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "types/BGSInventoryItem.h"
 
 // @f4 0x140affb60
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -156,7 +157,6 @@ public:
 
 class TESBoundObject;
 
-class BGSInventoryItem;
 
 // src: PC_PDB_2019 (BGSInventoryInterface)
 class BGSInventoryInterface

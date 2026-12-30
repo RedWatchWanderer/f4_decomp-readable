@@ -15,6 +15,10 @@
 #include "shared/FactoryBase.h"
 #include "shared/MovementArbiter.h"
 #include "stddef.h"
+#include "types/IMovementQueryDeltas.h"
+#include "types/IMovementDeltaStore.h"
+#include "types/MemoryManager.h"
+#include "shared/BSTDerivedCreator.h"
 
 // @f4 0x1425391d0
 namespace ns_IMovementQueryDeltas_dtor {
@@ -62,17 +66,7 @@ public:
     virtual void Dummy1();
 };
 
-class __declspec(novtable) IMovementQueryDeltas
-{
-public:
-    virtual void Dummy2();
-};
 
-class __declspec(novtable) IMovementDeltaStore
-{
-public:
-    virtual void Dummy3();
-};
 
 struct DeltaState_MovementPostUpdateArbiter_StateData_ctor
 {
@@ -662,14 +656,6 @@ class MovementArbiter : public BSIntrusiveRefCounted {
     virtual ~MovementArbiter();
     const IMovementState *pMovementState;
 };
-class IMovementQueryDeltas {
-  public:
-    virtual void GetPredictedLocation(NiPoint3 &) const = 0;
-};
-class IMovementDeltaStore {
-  public:
-    virtual ~IMovementDeltaStore();
-};
 struct MovementData {
     __declspec(align(16)) NiPoint3A MovementRotation, RotationSpeed;
     float fMovementSpeed;
@@ -1096,7 +1082,6 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterMovementArbiterCreator_scalar_de
 }   // namespace ns_AutoRegisterMovementArbiterCreator_scalar_deleting_dtor_MovementPostUpdateArbiter
 
 // @f4 0x142539fe0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementPostUpdateArbiter {
 class MovementArbiter;
 
 // Interface for factory creators producing objects of type T0.
@@ -1127,7 +1112,6 @@ IBSTCreator<MovementArbiter>* BSTDerivedCreator_MovementPostUpdateArbiter_Moveme
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementPostUpdateArbiter
 
 // @f4 0x14253a030
 namespace ns_IMovementDeltaStore_scalar_deleting_dtor {
@@ -1220,10 +1204,6 @@ void* MovementPostUpdateArbiter_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x14253a1b0
 namespace ns_BSTDerivedCreator_MovementPostUpdateArbiter_MovementArbiter_Create {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -1234,7 +1214,6 @@ class MovementArbiter;
 
 class MovementPostUpdateArbiter;
 
-template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 MovementArbiter* MovementPostUpdateArbiter_ctor(void* memory);  // MovementPostUpdateArbiter's constructor; returns the new object

@@ -7,6 +7,7 @@
 #include "shared/EntryManager.h"
 #include "shared/ManagedObject.h"
 #include "TESObjectREFR.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1412c57a0
 namespace ns_BGSGameScriptArgumentHelpers_lambda_3917b636_operator_call {
@@ -89,7 +90,6 @@ namespace ns_GameScript_SingleObjectRefrHandleArgument_operator_call {
 extern unsigned tls_index;                  // _tls_index  // src: PDB 1.10.155
 extern __declspec(thread) int etMemContextS;
 
-class ScrapHeap;
 
 // Saves the thread-local allocation tag on construction.  // src: PDB 1.10.155
 struct AllocationTagScope

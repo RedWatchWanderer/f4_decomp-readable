@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "types/hkBool.h"
 
 typedef uint8_t hkUint8;
 typedef uint16_t hkUint16;
@@ -314,11 +315,6 @@ public:
     STORAGE m_storage;
 };
 
-class hkBool
-{
-public:
-    char m_bool;
-};
 
 class hkHalf
 {

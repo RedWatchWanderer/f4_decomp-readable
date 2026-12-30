@@ -3,6 +3,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "types/BSAnimationGraphEvent.h"
 
 class BSIntrusiveRefCounted {
 public:
@@ -87,7 +88,6 @@ public:
     char pad[0x40];
 };
 
-struct BSAnimationGraphEvent;
 template <class Event>
 class BSTEventSink {
 public:

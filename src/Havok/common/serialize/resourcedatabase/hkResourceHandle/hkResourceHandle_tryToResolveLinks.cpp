@@ -1,31 +1,12 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkClass.h"
+#include "types/hkClassMemberAccessor.h"
 
-// Havok 2014.1 hkClass.h
-class hkClass
-{
-	public:
-		const char* getName() const;
-		hkBool isSuperClass(const hkClass& k) const;
-};
 
 // hkError::messageWarning (not in the shared symbol map)
 extern "C" int hkError_messageWarning(int id, const char* description, const char* file, int line);
 
-// Havok 2014.1 hkClassMemberAccessor.h
-class hkClassMemberAccessor
-{
-	public:
-		typedef void* Pointer;
-
-		const hkClassMember& getClassMember() const;
-		// hkClassMemberAccessor::asPointer (name not in the shared symbol map)
-		Pointer& asPointer(int index) const;
-
-	protected:
-		void* m_address;
-		const hkClassMember* m_member;
-};
 
 class hkResourceMap;
 

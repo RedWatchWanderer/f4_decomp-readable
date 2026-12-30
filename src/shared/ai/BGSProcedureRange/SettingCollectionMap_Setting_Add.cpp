@@ -1,6 +1,7 @@
 #include "BSFixedString.h"
 #include "Setting.h"
 #include <new>
+#include "shared/BSTObjectArenaHeapAlloc.h"
 
 extern BSFixedString *BSFixedString_ctor(BSFixedString *);
 extern BSFixedString *BSFixedString_ctor_char(BSFixedString *, const char *);
@@ -22,9 +23,6 @@ struct SettingMapEntry {
     SettingMapEntry() : value(0) {}
 };
 
-struct BSTObjectArenaHeapAlloc {
-    void *Allocate(unsigned size) const;
-};
 
 class SettingTree : public BSTObjectArenaHeapAlloc {
   public:

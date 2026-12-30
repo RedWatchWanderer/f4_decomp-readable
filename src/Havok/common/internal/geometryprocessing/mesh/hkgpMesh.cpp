@@ -31,6 +31,9 @@
 #include "hknpCollisionTypes.h"
 #include "shared/hkArr.h"
 #include "fields/hkgpMesh.h"
+#include "types/hkGeometryProcessing.h"
+#include "types/hkgpConvexHull.h"
+#include "types/hkgpMeshBase.h"
 
 // @f4 0x141947120
 namespace ns_hkMath_quadSinCos_hkgpMesh {
@@ -1491,7 +1494,6 @@ void* hkgpMesh_getConvexHull(Object* apArg1)
 
 // @f4 0x14194ab10
 namespace ns_hkgpMesh_getConvexHullVolume {
-class hkgpConvexHull { public: hkSimdFloat32 getVolume() const; };
 class hkgpMesh {
 public:
     hkgpConvexHull* getConvexHull() const;
@@ -2244,16 +2246,6 @@ bool hkgpMesh::enumerateOverlaps(IConvexShape* shape, void* outTriangles, float 
 
 // @f4 0x14194eb30
 namespace ns_hkgpMesh_isConcave {
-struct hkgpMeshBase
-{
-    struct Triangle;
-
-    struct Edge
-    {
-        Triangle* m_triangle;
-        int m_index;
-    };
-};
 
 class hkgpMesh : public hkgpMeshBase
 {
@@ -5372,12 +5364,6 @@ namespace ns_hkcdDynamicTree_Tree_processLeaf_ClosestFromPointWrapper {
 // the tree hands a leaf to the closest-from-point wrapper, which runs the nearest-triangle policy on it.
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hkGeometryProcessing
-{
-    static hkSimdFloat32 squaredDistanceFromPointToTriangle(const hkVector4f& x, const hkVector4f& a, const hkVector4f& b,
-                                                            const hkVector4f& c, hkVector4f& projection,
-                                                            hkVector4f* barycentric);
-};
 
 struct hkgpMeshBase
 {
@@ -7751,10 +7737,6 @@ struct hkgpMeshBase
 	};
 };
 
-struct hkGeometryProcessing
-{
-	static hkSimdReal __cdecl squaredDistanceFromPointToTriangle(const hkVector4& point, const hkVector4& a, const hkVector4& b, const hkVector4& c, hkVector4& projectionOut, hkVector4* barycentricOut);
-};
 
 // Nearest triangle of a mesh tree: keeps the projection, its barycentric coordinates and the triangle.
 struct NearestFeaturePolicy
@@ -9381,13 +9363,6 @@ template struct hkArray<Elem>;
 namespace ns_hkInplaceArray_unsigned_int64_2_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141961d70)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -12425,13 +12400,7 @@ Element& Array::hkArrayBase_hkgpMeshInternals_VertexPointer_expandOne(Allocator&
 // @f4 0x141964af0
 namespace ns_hkArrayBase_hkAabb_expandOne {
 // Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
-class hkMemoryAllocator;
 
-// Success or failure.  src: modding community (Buffout 4 PDB)
-enum hkResultEnum {
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
 // src: modding community (Buffout 4 PDB)
 struct hkResult {
@@ -18308,7 +18277,6 @@ Triangulator::Vertex* Triangulator::newVertex(int x, int y, unsigned int constra
 // @f4 0x141973b90
 namespace ns_hkgpTriangulatorType_notInCircle {
 // src: Havok 2014 SDK Common/Internal/GeometryProcessing/Triangulator/hkgpTriangulator.inl:169-182 (notInCircle); minimal class shell, names per PDB
-struct hkContainerHeapAllocator;
 template<class T0, class T1, class T2, class T3, class T4, int V5, int V6, int V7, int V8> class hkgpTriangulatorType;
 class hkgpTriangulatorBase
 {

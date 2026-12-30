@@ -12,10 +12,12 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "types/NiRTTI.h"
+#include "types/BSGeometry.h"
+#include "types/BSLight.h"
 
 // @f4 0x1428350f0
 namespace ns_NVFlex_DebrisInstanceGroup_ctor {
-class NiRTTI;
 class NiCloningProcess;
 
 
@@ -187,8 +189,6 @@ public:
     void* reloadShaderInterface;
     int iShaderType;
 };
-class BSGeometry;
-class BSLight;
 class BSInstanceGroupPass;
 namespace BSGraphics {
 class Renderer {

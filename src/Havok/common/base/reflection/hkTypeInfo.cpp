@@ -41,7 +41,6 @@ void hkTypeInfo_finishLoadedObject(CallbackHolder* holder, void* context, uint32
 }   // namespace ns_hkTypeInfo_finishLoadedObject
 
 // @f4 0x1417c6340
-namespace ns_hkTypeInfo_finishLoadedObjectWithoutTracker {
 struct hkTypeInfo
 {
     const char* m_typeName;                                   // 0
@@ -62,4 +61,3 @@ void hkTypeInfo::finishLoadedObjectWithoutTracker(void* ptr, int finishFlag) con
         m_finishLoadedObjectFunction(ptr, finishFlag);
     }
 }
-}   // namespace ns_hkTypeInfo_finishLoadedObjectWithoutTracker

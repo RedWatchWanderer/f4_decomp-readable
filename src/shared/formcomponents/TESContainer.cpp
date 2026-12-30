@@ -29,6 +29,19 @@
 #include "BSTEventSource.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "NiPoint3A.h"
+#include "types/ContainerItemExtra.h"
+#include "types/ContainerObject.h"
+#include "types/BGSTransform.h"
+#include "types/BGSPreviewTransform.h"
+#include "types/BGSSoundTagComponent.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/BGSMessageIcon.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSEquipType.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSKeywordForm.h"
 
 // @f4 0x14014e1a0
 namespace ns_TESContainer_lambda_3763db3e_ctor {
@@ -340,7 +353,6 @@ void TESContainer::ClearDataComponent()
 }   // namespace ns_TESContainer_ClearDataComponent
 
 // @f4 0x14014e700
-namespace ns_TESContainer_InitComponent {
 // TESContainer::InitComponent  // src: PDB 1.10.155
 
 extern unsigned tls_index;                     // _tls_index
@@ -354,12 +366,6 @@ extern "C" void MemoryManager_UpdateInitState(void* cbuffer, void* fence);      
 extern "C" void MemoryManager_Deallocate(void* cbuffer, void* object, int zero);       // MemoryManager::Deallocate  // src: PDB 1.10.155
 
 class TESBoundObject;
-class ContainerItemExtra;
-struct ContainerObject {       // src: PDB 1.10.155
-    void* vtable;
-    TESBoundObject* pObj;                 // 0x8
-    ContainerItemExtra* pItemExtra;           // 0x10
-};
 
 // Saves the thread-local allocation tag when constructed.
 struct AllocationTagScope {
@@ -427,7 +433,6 @@ void TESContainer::InitComponent(void* apOwner)
 
     etMemContextS = scope.saved;
 }
-}   // namespace ns_TESContainer_InitComponent
 
 // @f4 0x14014ee70
 namespace ns_TESContainer_RemoveContainerObject {
@@ -777,9 +782,6 @@ namespace BGSMod { namespace Template {
 class Item;
 class Items : public BaseFormComponent { BSTArray<Item*> items; };
 } }
-class BGSTransform;
-class BGSPreviewTransform : public BaseFormComponent { BGSTransform* transform; };
-class BGSSoundTagComponent : public BaseFormComponent {};
 struct BOUND_DATA {
     int16_t boundMin[3];
     int16_t boundMax[3];
@@ -802,31 +804,17 @@ class TESModel : public BaseFormComponent {
     uint8_t textureCount, alternateTextureCount, addonCount, materialCount;
     uint8_t flags;
 };
-class BGSMaterialSwap;
-class BGSModelMaterialSwap : public TESModel {
-    BGSMaterialSwap* materialSwap;
-    float colorRemappingIndex;
-};
 class TESTexture : public BaseFormComponent { BSFixedString textureName; };
 class TESIcon : public TESTexture {};
-class BGSMessageIcon : public BaseFormComponent { TESIcon icon; };
 class TESWeightForm : public BaseFormComponent { float weight; };
 class TESValueForm : public BaseFormComponent { int value; };
 struct DestructibleObjectData;
-class BGSDestructibleObjectForm : public BaseFormComponent { DestructibleObjectData* data; };
-class BGSEquipSlot;
-class BGSEquipType : public BaseFormComponent { BGSEquipSlot* equipSlot; };
 template <class K, class V> struct BSTTuple { K first; V second; };
 namespace BGSTypedFormValuePair { union SharedVal { uint32_t integer; float real; }; }
 class BGSPropertySheet : public BaseFormComponent {
     BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal> >* properties;
 };
-class BGSKeyword;
 class TBO_InstanceData;
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-    BGSKeyword** pKeywordsA;
-    uint32_t uiNumKeywords;
-};
 
 struct OBJ_LIGH {
     enum { kCanCarry = 1 << 1 };

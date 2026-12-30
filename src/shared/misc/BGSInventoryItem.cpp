@@ -20,6 +20,8 @@
 #include "BSExtraData.h"
 #include "shared/HandleManager.h"
 #include "fields/BGSInventoryItem.h"
+#include "types/ScrapHeap.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x1401a5530
 namespace ns_BGSInventoryItem_lambda_3763db3e_ctor {
@@ -1327,10 +1329,6 @@ public:
     T* get() const { return pointer; }
 private:
     T* pointer;
-};
-class ExtraDataList {
-public:
-    bool HasQuestObjectAlias() const;
 };
 class BGSInventoryItem {
 public:
@@ -2822,11 +2820,9 @@ int BGSInventoryItem_GetInventoryValue(uint64_t* self, uint8_t abScale)
 }   // namespace ns_BGSInventoryItem_GetInventoryValue
 
 // @f4 0x1401a7550
-namespace ns_BGSInventoryItem_GetInventoryValue_uint {
 // src: PC_PDB_2019 0x1401a7550
 
 class TESBoundObject;
-class ExtraDataList;
 
 namespace BGSInventoryItemUtils {
     int GetInventoryValue(TESBoundObject* pObject, const ExtraDataList& rExtraData);
@@ -2865,7 +2861,6 @@ int BGSInventoryItem::GetInventoryValue(unsigned int auiStackID, bool abScale) c
     }
     return iValue;
 }
-}   // namespace ns_BGSInventoryItem_GetInventoryValue_uint
 
 // @f4 0x1401a75c0
 namespace ns_BGSInventoryItem_GetOwnerForm {
@@ -5869,7 +5864,6 @@ uint32_t BSTArray_Add_BGSInventoryItemEvent(PointerArray* array, void* const& it
 // @f4 0x1401aa390
 namespace ns_BSTArray_BGSEquipSlot_BSScrapArrayAllocator_Add {
 // The scrap-backed allocator of the array.  src: reasoned name
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

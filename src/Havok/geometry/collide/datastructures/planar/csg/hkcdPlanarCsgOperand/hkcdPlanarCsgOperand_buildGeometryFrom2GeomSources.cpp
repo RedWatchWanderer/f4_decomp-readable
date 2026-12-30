@@ -1,5 +1,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/hkcdPlanarEntityDebugger.h"
+#include "types/hkcdPlanarEntity.h"
 
 class hkMonitorStream;
 
@@ -53,7 +56,6 @@ class hkMonitorStream
 #define HK_TIMER_BEGIN2( STREAM, NAME, OBJECT ) HK_TIMER_INTERN( STREAM, NAME, HK_MONITOR_COMMAND_BEGIN_TIMER, OBJECT )
 
 // winnt.h (Windows SDK)
-struct _RTL_CRITICAL_SECTION_DEBUG;
 typedef struct _RTL_CRITICAL_SECTION
 {
 	_RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
@@ -283,7 +285,6 @@ namespace hkcdPlanarGeometryPrimitives
 	};
 }
 
-class hkcdPlanarEntityDebugger;
 class hkcdConvexCellsTree3D;
 
 class hkcdPlanarGeometryPolygonCollection : public hkcdPlanarGeometryPrimitives::Collection<hkcdPlanarGeometryPrimitives::FLIPPED_PLANE_BIT>
@@ -296,12 +297,6 @@ class hkcdPlanarGeometryPolygonCollection : public hkcdPlanarGeometryPrimitives:
 		hkcdPlanarGeometryPolygonCollection();
 };
 
-class hkcdPlanarEntity : public hkReferencedObject
-{
-	protected:
-
-		hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;
-};
 
 class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject
 {

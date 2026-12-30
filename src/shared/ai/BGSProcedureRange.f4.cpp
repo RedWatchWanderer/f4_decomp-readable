@@ -32,10 +32,16 @@
 #include "NiAVObject.h"
 #include "BSNonReentrantSpinLock.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
+#include "types/TESPackage.h"
+#include "types/ObjectListIterInterface.h"
+#include "types/BGSSaveGameBuffer.h"
+#include "types/RangeFollowerInfo.h"
+#include "types/RangeLeaderInfo.h"
+#include "BSExtraData.h"
+#include "types/BaseExtraList.h"
 
 // @f4 0x140015080
 namespace ns_BGSProcedureRange_UpdateLeader {
-class TESPackage;
 
 
 class TESFileArray;
@@ -250,8 +256,6 @@ void BGSProcedureRange::UpdateLeader(BGSProcessContext& arContext) const
 
 // @f4 0x140017730
 namespace ns_BGSProcedureRange_GetFollowTarget {
-class TESPackage;
-class ObjectListIterInterface;
 
 template <unsigned Bits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
@@ -451,15 +455,6 @@ private:
     BSScopedHandleRef& operator=(const BSScopedHandleRef&);
 };
 
-// src: PC_PDB_2019 (BGSSaveGameBuffer; its members are not used here)
-class BGSSaveGameBuffer
-{
-public:
-    // src: PC_PDB_2019 0x140d09c70
-    void SaveVariableSizedValue(unsigned int auiValue);
-    // src: PC_PDB_2019 0x140d09aa0
-    void SaveFormID(const TESForm* apForm, unsigned int auiFlags);
-};
 
 // src: PC_PDB_2019 (AITimeStamp; 8 bytes, as RangeLeaderInfo's next member starts at 08)
 // src: reasoned layout (the time and the day it was stamped on)
@@ -808,7 +803,6 @@ public:
     float fTime;
 };
 
-class RangeFollowerInfo;
 
 class RangeLeaderInfo {
 public:
@@ -1174,7 +1168,6 @@ public:
 
 
 
-class RangeLeaderInfo;
 
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
 
@@ -1833,7 +1826,6 @@ public:
     float fNormalizedSideOffset;
 };
 
-class RangeLeaderInfo;
 
 
 class BGSRangeFormationsSingleton {
@@ -2227,7 +2219,6 @@ bool SettingTree::InsertEntry(Node *&arpNode, const BSFixedString &arKey, Settin
 
 // @f4 0x140023f30
 #pragma push_macro("ENGINE_LOCKS_H")
-namespace ns_ExtraDataList_HasExtra {
 // engine-locks.h: the engine's scoped locks, written as the inline helpers the game's compiler expanded.
 // Our own code, written to the layouts and names in the 2019 PC development build's symbols.
 //
@@ -2286,16 +2277,6 @@ inline void UnlockWord(uint32_t& word) {
 #endif
 
 // ExtraDataList (2019 PC symbols): BSIntrusiveRefCounted at +0, BaseExtraList at +8, BSReadWriteLock at +0x20.
-class BSExtraData;
-class BaseExtraList {
-public:
-    bool HasExtra(uint8_t type) const;      // 0x140080710
-    bool RemoveExtra(uint8_t type);         // 0x1400804c0
-
-    BSExtraData* head;
-    void* tail;
-    uint8_t* presence;
-};
 
 class ExtraDataList {
 public:
@@ -2313,18 +2294,11 @@ bool ExtraDataList::HasExtra(uint8_t acType) const
     BSAutoReadLock lock(ExtraRWLock);
     return ExtraData.HasExtra(acType);
 }
-}   // namespace ns_ExtraDataList_HasExtra
 #pragma pop_macro("ENGINE_LOCKS_H")
 
 // @f4 0x140023f90
 namespace ns_TESObjectREFR_HasInteraction {
 
-class BSExtraData;
-struct BaseExtraList {
-    BSExtraData* head;
-    void* tail;
-    uint8_t* presenceBitfield;
-};
 
 struct ExtraDataList {
     uint64_t refCount;

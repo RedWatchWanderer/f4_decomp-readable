@@ -30,6 +30,8 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/IMovementControllerRegisterInterface.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x140280b80
 namespace ns_MovementHandlerAgentAnimationDriven_ctor {
@@ -1389,7 +1391,6 @@ extern "C" char MovementHandlerAgentAnimationDriven_vftable_IMovementHandlerAgen
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer[];
 
-class IMovementControllerRegisterInterface;
 struct MovementHandlerAgentAnimationDriven {
     void* vtable0;
     uint64_t unk08;
@@ -1580,7 +1581,6 @@ void* IMovementMotionDrivenControl_QClassType()
 void* MovementVector_QEulerAngles(void* self) { return self; }
 
 // @f4 0x140282470
-namespace ns_BSTSingletonImplicit_QInstance_MovementAgent {
 // src: PC_PDB_2019 0x140282470
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<MovementAgent>,64,BSTSingletonImplicit> >::QInstance
 
@@ -1610,12 +1610,6 @@ public:
     Entry* pEntries;                    // 620 (N = 64)
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<MovementAgent>, 64, BSTSingletonImplicit> FactoryInstance;
 
@@ -1665,7 +1659,6 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
     }
     return BSTSingletonImplicit_instance_MovementAgent;
 }
-}   // namespace ns_BSTSingletonImplicit_QInstance_MovementAgent
 
 // @f4 0x1402825d0
 namespace ns_BSPathingStream_Trait_NiPoint3_Read {

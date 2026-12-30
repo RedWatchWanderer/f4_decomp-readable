@@ -16,12 +16,12 @@
 #include "shared/HandleManager.h"
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/BGSKeyword.h"
 
 // src: PC_PDB_2019 0x140c02260 (function name, parameter and locals)
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, enumerator, member, method, virtual function and template
 // argument names and the layouts of the stand-in types; untouched ranges are gaps named by their offset)
 
-class BGSKeyword;
 class TESWorldSpace
 {
 public:
@@ -162,12 +162,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (class, base; the size, 0x28)
-class BGSKeyword : public TESForm
-{
-public:
-    uint64_t cFormEditorID_pData;  // 20
-};
 
 // src: PC_PDB_2019 0x14037f0b0, 0x140381530 (FindLocationWithKeyword, AreLocationsLinked)
 class BGSLocation

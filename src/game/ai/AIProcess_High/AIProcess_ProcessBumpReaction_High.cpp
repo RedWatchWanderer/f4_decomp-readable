@@ -14,6 +14,8 @@
 #include "ActorPackage.h"
 #include "BSPointerHandle.h"
 #include "BSSimpleList.h"
+#include "types/ActorMagicCaster.h"
+#include "types/ActorMover.h"
 
 class BGSListForm;
 class CachedValues;
@@ -183,8 +185,6 @@ public:
 #include "TESObjectREFR.h"
 class AIProcess;
 struct ActorCPMEvent;
-class ActorMagicCaster;
-class ActorMover;
 class BGSDialogueBranch;
 class BGSKeyword;
 class BGSLocation;

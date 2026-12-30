@@ -18,11 +18,23 @@
 #include "shared/CombatPathingSearchPolicyStandard.h"
 #include "shared/IBSTCreator.h"
 #include "shared/BGSSaveGameBuffer.h"
+#include "shared/HandleManager.h"
+#include "TESForm.h"
+#include "TESObjectREFR.h"
+#include "IMovementInterface.h"
+#include "IMovementState.h"
+#include "types/BSPathingRequest.h"
+#include "types/BSPathingSolution.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatPathingRequest.h"
+#include "types/CombatPathingGoalPolicyMultiGoal.h"
+#include "types/CombatPathingLocationWeightedGoal.h"
+#include "types/BSFastNavmeshTriLocation.h"
+#include "types/CombatObjectSaveLoadManager.h"
 
 // @f4 0x1411ed7e0
 namespace ns_CombatPathingRequest_UpdateRequest {
 class CombatPathingRequest;
-class HandleManager;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
@@ -36,17 +48,7 @@ public:
 };
 
 
-class TESForm {
-protected:
-    virtual ~TESForm();
 
-private:
-    uint8_t formData[0x18];
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-    uint8_t referenceData[0xe0];
-};
 
 
 template <class T>
@@ -135,9 +137,6 @@ private:
     T* object;
 };
 
-struct IMovementInterface {
-    virtual ~IMovementInterface();
-};
 
 class IMovementQueryPathingState : public IMovementInterface {
 public:
@@ -164,11 +163,6 @@ public:
     virtual const IMovementInterface* GetInterface(const BSFixedString& id) const;
 };
 
-class IMovementState {
-public:
-    virtual ~IMovementState();
-    __declspec(noalias) float GetMovementHeading() const;
-};
 
 class CombatController {
 public:
@@ -372,14 +366,7 @@ public:
 };
 
 
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-    char pad008[0x138];
-};
 
-class BSPathingSolution;
 class CombatPathingRequest : public BSPathingRequest
 {
 public:
@@ -543,7 +530,6 @@ void CombatPathingRequest::AddPreferredSearchArea(CombatMathUtilities::GenericSh
 // @f4 0x1411eef20
 namespace ns_CombatPathingRequestMultiGoal_LoadGame {
 // Shared declarations of the combat pathing unit.  src: PC_PDB_2019 0x1411eef20 (callee signatures)
-class BGSLoadGameBuffer;
 
 
 class PathingStreamLoadGame : public BSPathingStreamRead
@@ -556,12 +542,6 @@ private:
     BGSLoadGameBuffer* m_pLoadGameBuffer;
 };
 
-class BGSLoadGameBuffer
-{
-public:
-    uint32_t LoadVariableSizedValue();
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiCount);
-};
 
 class CombatPathingRequest
 {
@@ -656,7 +636,6 @@ struct DebugArray {
     BSTArrayBase base;
 };
 
-class CombatPathingRequest;
 class CombatPathingDebugData : public NiRefObject {
 public:
     CombatPathingDebugData(const BSFixedString& arName);
@@ -701,8 +680,6 @@ public:
     static void operator delete(void* p);
     char pad[0x110];
 };
-// src: RTTI
-class CombatPathingGoalPolicyMultiGoal {};
 // src: RTTI
 template<class B, class G, class S> class CombatPathBuilderT : public B {
 public:
@@ -876,7 +853,6 @@ struct CombatPathingGoalRange
 };
 
 class CombatPathingSearchArea;
-class BSPathingSolution;
 class CombatPathingRequest : public BSPathingRequest
 {
 public:
@@ -890,8 +866,6 @@ public:
     BSPathingSolution* pGoalPolicy;
 };
 
-struct CombatPathingLocationWeightedGoal;
-struct BSFastNavmeshTriLocation;
 
 class CombatPathingRequestMultiGoal : public CombatPathingRequest
 {
@@ -1406,8 +1380,6 @@ public:
     virtual ~CombatObjectBase();
 };
 
-class CombatObjectSaveLoadManager;
-class BGSLoadGameBuffer;
 template<class T, class Manager, class Save, class Load>
 class CombatObjectT : public CombatObjectBase {};
 class CombatObject : public CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> {};

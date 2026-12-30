@@ -25,6 +25,13 @@
 #include "shared/BGSEquipIndex.h"
 #include "NiAVObject.h"
 #include "BSTArray_inst.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "types/SpectatorThreatInfo.h"
+#include "types/TESPackage.h"
+#include "types/BSPathingAvoidNode.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
 
 // @f4 0x140f588e0
 namespace ns_SpectatorPackage_lambda_3763db3e_ctor {
@@ -422,18 +429,12 @@ template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  explicit BSPointerHandle(unsigned bits = 0) { value = bits; }
-  BSPointerHandle(const BSPointerHandle &h) { value = h.value; }
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 struct HandleEntry {
   unsigned state;
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(
@@ -725,7 +726,6 @@ public:
     AVOID_NODE_TYPE eType;      // 0x20
 };
 
-class NiAVObject;
 
 // src: PC_PDB_2019 (SpectatorThreatInfo, 0x40 bytes)
 class SpectatorThreatInfo
@@ -811,11 +811,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (SpectatorThreatInfo, reduced to its size)
-struct SpectatorThreatInfo
-{
-    char data[0x40];
-};
 
 // src: PC_PDB_2019 (PTYPE)
 enum PTYPE
@@ -1014,10 +1009,6 @@ public:
     virtual void Copy(TESForm* apCopy);
 };
 
-class TESPackage : public TESForm {
-public:
-    uint8_t unk08[0xC8 - 0x08];
-};
 
 class SpectatorThreatInfo {
 public:
@@ -1038,7 +1029,6 @@ public:
     uint32_t uiSize;
 };
 
-class NiAVObject;
 class SpectatorPackage : public TESPackage {
 public:
     virtual void Copy(TESForm* apCopy);
@@ -1325,13 +1315,6 @@ private:
     uint32_t refCount;
 };
 
-class BSPathingAvoidNode {
-    uint32_t Point1_x;
-    NiPoint3 unk04;
-    NiPoint3 unk10;
-    float fCost;
-    float eType;
-};
 
 class BSPathingAvoidNodeArray : public BSTArrayRefCounted<BSPathingAvoidNode> {
 public:
@@ -1358,33 +1341,6 @@ class SpectatorThreatInfo {
     uint64_t spDebugGeometry_m_pObject;
 };
 
-class TESPackage {
-    uint64_t unk00;
-    uint64_t SourceFiles_pArray;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t pPackData;
-    uint64_t pPackLoc;
-    uint64_t pPackTarg;
-    uint64_t pIdleCollection;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t packConditions_pHead;
-    uint64_t pCombatStyle;
-    uint64_t pOwnerQuest;
-    uint64_t OnBegin_pIdle;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t OnEnd_pIdle;
-    uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t OnChange_pIdle;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-};
 
 
 class SpectatorPackage : public TESPackage {
@@ -1622,7 +1578,6 @@ public:
 };
 
 // src: PC_PDB_2019 (SpectatorPackage)
-class NiAVObject;
 class SpectatorPackage : public TESPackage
 {
 public:
@@ -1662,31 +1617,12 @@ void SpectatorPackage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // @f4 0x140f5a770
 namespace ns_SpectatorPackage_LoadGame {
-// src: PC_PDB_2019
-class BGSLoadGameBuffer
-{
-public:
-    uint32_t LoadVariableSizedValue();
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
 
-// src: PC_PDB_2019
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
 
 extern uint64_t appTimer_uiLastTime;      // the current game time in ticks
 
 
 
-// src: PC_PDB_2019
-class SpectatorThreatInfo
-{
-public:
-    void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
-
-    uint8_t pad00[0x40];
-};
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator>)
 template <class T, class Allocator = BSTArrayHeapAllocator>

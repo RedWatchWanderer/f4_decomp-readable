@@ -1,6 +1,7 @@
 // Functions of bshavok/bhkCharProxyManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "types/bhkCharProxyController.h"
 
 // @f4 0x141dd1ea0
 namespace ns_bhkCharProxyManager_dtor {
@@ -69,7 +70,6 @@ public:
     BSTArrayBaseOwner base;
 };
 
-class bhkCharProxyController;
 class bhkCharProxyControllerIndexTable;
 void BSTScatterTableBase_dtor_bhkCharProxyController(bhkCharProxyControllerIndexTable* table);
 

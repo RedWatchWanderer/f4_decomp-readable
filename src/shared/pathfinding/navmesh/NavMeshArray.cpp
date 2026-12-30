@@ -651,7 +651,6 @@ uint32_t ItemArray::BSTArray_ForEach_lambda_6350d609()
 }   // namespace ns_BSTArray_ForEach_lambda_6350d609
 
 // @f4 0x14074bf10
-namespace ns_NavMeshArray_GetNavMeshIndex_uint {
 
 struct BSAutoReadLock
 {
@@ -692,7 +691,6 @@ uint32_t NavMeshArray::GetNavMeshIndex(uint32_t apNavMeshID)
     }
     return 0xffffffff;
 }
-}   // namespace ns_NavMeshArray_GetNavMeshIndex_uint
 
 // @f4 0x14074c030
 namespace ns_BSTArray_MoveItems_NavMesh {

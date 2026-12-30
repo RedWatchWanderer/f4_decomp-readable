@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include <new>
 #include "havok_base.h"
+#include "types/hkMemoryTrack.h"
 
 // @f4 0x14174cde0
 namespace ns_hkOstream_ctor_hkMemoryTrack {
@@ -20,7 +21,6 @@ public:
     hkStreamWriter() throw() {}
 };
 
-class hkMemoryTrack;
 
 class hkMemoryTrackStreamWriter : public hkStreamWriter
 {

@@ -3,6 +3,7 @@
 #include <new>
 #include "NiRefObject.h"
 #include "NiObject.h"
+#include "types/NiCloningProcess.h"
 
 // @f4 0x141c62190
 namespace ns_NiPSysCylinderEmitter_CreateClone {
@@ -24,7 +25,6 @@ protected:
 
 
 extern __declspec(thread) unsigned int etMemContextS;
-class NiCloningProcess;
 class MemoryContext {
 public:
     explicit MemoryContext(unsigned int current) : previous(etMemContextS) { etMemContextS = current; }
@@ -63,7 +63,6 @@ NiObject* NiPSysCylinderEmitter::CreateClone(NiCloningProcess& kCloning)
 }   // namespace ns_NiPSysCylinderEmitter_CreateClone
 
 // @f4 0x141c62400
-namespace ns_NiPSysCylinderEmitter_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
 public:
@@ -125,4 +124,3 @@ NiObject* NiPSysCylinderEmitter::CreateObject()
     }
     return 0;
 }
-}   // namespace ns_NiPSysCylinderEmitter_CreateObject

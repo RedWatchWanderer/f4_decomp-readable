@@ -12,6 +12,8 @@
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
 #include "fields/HUDMarkerData.h"
+#include "types/BSFixedStringCS.h"
+#include "types/HUDMarkerData.h"
 
 // @f4 0x140a385e0
 namespace ns_HUDMarkerData_lambda_3917b636_operator_call {
@@ -90,14 +92,8 @@ Object* HUDMarkerData_ctor(Object* apThis)
 }   // namespace ns_HUDMarkerData_ctor
 
 // @f4 0x140a38940
-namespace ns_HUDMarkerData_GetMajorFrame {
 // src: PC_PDB_2019 0x140a38940
 
-class BSFixedStringCS
-{
-public:
-	void* pData;
-};
 
 namespace nsHUDMarkerData
 {
@@ -110,24 +106,6 @@ namespace nsHUDMarkerData
 	const BSFixedStringCS& QCSRecon();
 }
 
-class HUDMarkerData
-{
-public:
-	const BSFixedStringCS& GetMajorFrame() const;
-
-	unsigned int hMarkerTarget;  // 00
-	float tMarkerLocation[3];  // 04
-	float MovieCoords[2];  // 10
-	float fHeading;  // 18
-	float fDistanceToPlayerSqr;  // 1c
-	float fMarkerDisplayDistance;  // 20
-	int eMarkerIconType;  // 24
-	unsigned int eRelativeMarkerHeight;  // 28
-	unsigned int eMapMarkerSubCategories;  // 2c
-	unsigned int eMapMarkerType;  // 30
-	bool bShowFloatingQuestMarker;  // 34
-	bool bHostile;  // 35
-};
 
 extern unsigned int BSFixedStringCS_QEmptyString_local_static_guard;
 extern BSFixedStringCS BSFixedStringCS_QEmptyString_empty;
@@ -163,7 +141,6 @@ const BSFixedStringCS& HUDMarkerData::GetMajorFrame() const
 	}
 	return BSFixedStringCS_QEmptyString_empty;
 }
-}   // namespace ns_HUDMarkerData_GetMajorFrame
 
 // @f4 0x140a38b10
 namespace ns_HUDMarkerData_GetFlashSymbolNameForMapMarker {

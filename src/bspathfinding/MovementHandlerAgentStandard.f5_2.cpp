@@ -12,6 +12,7 @@
 #include <float.h>
 #include <math.h>
 #include <DirectXMath.h>
+#include "types/MovementMessage.h"
 
 // @f4 0x142551650
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -279,11 +280,6 @@ struct IMovementState
     float DenormalizeSpeed(float afSpeed) const;
 };
 
-class MovementMessage : public BSRefCountedObject
-{
-public:
-    virtual ~MovementMessage();
-};
 
 class MovementMessageFreezeDirection : public MovementMessage
 {

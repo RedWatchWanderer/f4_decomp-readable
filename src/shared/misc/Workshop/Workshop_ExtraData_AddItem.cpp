@@ -7,6 +7,8 @@
 #include "BSTSingletonImplicit.h"
 #include "ActorValue.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 namespace Workshop
 {
@@ -33,14 +35,8 @@ class ActorValueInfo;
 
 
 
-class ScrapHeap;
 
 
-// src: PDB 1.10.155 (base, Allocate and its parameter)
-struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase
-{
-    void* Allocate(unsigned int auiSize) const;
-};
 
 // src: PDB 1.10.155 (members, the node layout of a 128-byte page: 6 entries and 7 child nodes)
 template <class KeyType, class StoredType, class EntryType, class NodeAllocator, unsigned int PageBytes, unsigned int Option>

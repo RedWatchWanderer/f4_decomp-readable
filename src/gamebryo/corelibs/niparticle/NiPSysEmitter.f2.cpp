@@ -10,6 +10,7 @@
 #include <cmath>
 #include <math.h>
 #include "shared/NiColorA.h"
+#include "types/NiParticleInfo.h"
 
 // @f4 0x141c63020
 namespace ns_NiPSysEmitter_IsEqual {
@@ -134,18 +135,6 @@ public:
     virtual void Slot43();
 };
 
-// src: Gamebryo 2.6 NiParticle/_Deprecated/NiParticleInfo.h (NiParticleInfo field names)
-struct NiParticleInfo
-{
-    NiPoint3 m_kVelocity;
-    float m_fAge;
-    float m_fLifeSpan;
-    float m_fLastUpdate;
-    unsigned short m_usGeneration;
-    unsigned short m_usCode;
-    short sSubTexFrame;
-    unsigned short sSubTexFrameCount;
-};
 
 class NiParticlesData : public NiObject
 {

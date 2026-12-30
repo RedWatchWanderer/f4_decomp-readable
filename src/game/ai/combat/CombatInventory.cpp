@@ -52,6 +52,13 @@
 #include "shared/HandleManager.h"
 #include "fields/CombatInventory.h"
 #include "fields/ContainerObject.h"
+#include "types/ScrapHeap.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatController.h"
+#include "types/BGSInventoryItem.h"
+#include "types/BGSEquipSlot.h"
 
 // @f4 0x14103d5e0
 namespace ns_CombatInventory_lambda_3917b636_operator_call {
@@ -371,7 +378,6 @@ void CombatEquipment::RemoveItems(unsigned short ausSlots)
 
 // @f4 0x14103d950
 namespace ns_CombatEquipment_GetItem {
-class TBO_InstanceData;
 
 
 
@@ -851,20 +857,8 @@ public:
     volatile long m_refCount;   // 08
 };
 
-class BGSLoadFormBuffer;
 
-// src: PC_PDB_2019
-class BGSLoadGameBuffer
-{
-public:
-    uint32_t LoadVariableSizedValue();
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
 
-// src: PC_PDB_2019
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
 
 namespace BSCRC32
 {
@@ -1251,7 +1245,6 @@ uint64_t CombatInventory_GetItem_BGSObjectInstance(void* self, void* arItem)
 // @f4 0x14103e7a0
 namespace ns_CombatInventory_HasItem {
 class TBO_InstanceData;
-class CombatController;
 
 class BGSObjectInstance {
 public:
@@ -2333,11 +2326,9 @@ __forceinline void ArrayQuickSort(BSTArray<T, Allocator>& arArray, const F& arCo
         ArrayQuickSortRecursive(arArray, arCompare, 0, arArray.size - 1);
 }
 
-class CombatController;
 
 // src: PC_PDB_2019 CombatInventoryItem (the scoring slot is pure in the base; its name is reasoned)
 class TESForm;
-class TBO_InstanceData;
 class CombatInventoryItem : public NiRefObject
 {
 public:
@@ -2620,7 +2611,6 @@ public:
     TBO_InstanceData* pInstanceData;
 };
 
-class BGSInventoryItem;
 class CombatInventory;
 
 // lambda: [&arItem, &fenchantmentCost, &uicount, this]
@@ -2750,7 +2740,6 @@ bool CombatInventory::AddCompositeItem(const BGSObjectInstance& arPrimaryItem, T
 // @f4 0x141041b40
 namespace ns_CombatInventory_AddPrimaryItem {
 // src: PC_PDB_2019 0x141041b40
-class CombatController;
 class CombatInventoryItem;
 
 
@@ -2873,7 +2862,6 @@ bool CombatInventory_AddSecondaryItem(ListenerOwner* owner, Listener* listener)
 
 // @f4 0x141041e40
 namespace ns_CombatInventory_AddRangedWeapon {
-class BGSEquipSlot;
 class CombatInventoryItem;
 class CombatInventoryItemGrenade;
 class CombatInventoryItemRanged;
@@ -3232,7 +3220,6 @@ public:
     ActorSource Attacker() throw() { return ActorSource(spCachedAttacker, ActorHandle(hAttacker)); }
 };
 
-class BGSEquipSlot;
 class BGSEquipType {
 public:
     static BGSEquipSlot *GetEquipSlotForForm(TESForm *apForm, const TBO_InstanceData *apData) throw();
@@ -4914,7 +4901,6 @@ public:
     };
 };
 
-class ScrapHeap;
 template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
     const T& operator[](unsigned int index) const {
@@ -5106,7 +5092,6 @@ struct BSTTuple {
     Second second;
 };
 
-class ScrapHeap;
 
 // The block of a BSTArray that lives on a scrap heap.
 class BSScrapArrayAllocator {
@@ -6104,8 +6089,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 };
 
 // An object with its instance data.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (16 bytes)
-class TESForm;
-class TBO_InstanceData;
 class BGSObjectInstance {
 public:
     // BGSObjectInstance::SaveGame  // src: modding community (Buffout 4 PDB)
@@ -7305,7 +7288,6 @@ int32_t SortedInsert_NiPointer_CombatInventoryItem(SortedArray* entries, const A
 // @f4 0x141049690
 namespace ns_BSScrapArray_CombatInventoryItem_ctor {
 // A scratch-memory allocator: a block pointer, a second pointer and a capacity.
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pScrapHeap;
@@ -8181,7 +8163,6 @@ public:
 };
 
 // src: PC_PDB_2019 (BGSObjectInstance, reduced)
-class TESForm;
 class BGSObjectInstance
 {
 public:
@@ -8285,7 +8266,6 @@ public:
 };
 
 // src: PC_PDB_2019 (BGSObjectInstance, reduced)
-class TESForm;
 class BGSObjectInstance
 {
 public:
@@ -8880,7 +8860,6 @@ void* CombatEquippedItem_scalar_deleting_dtor(void** self, uint32_t flags) {
 // @f4 0x14104adb0
 namespace ns_BSTArray_CombatInventoryItem_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -9406,7 +9385,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSObjectInstance_BSTSetKeyValuePol
 // @f4 0x14104b4f0
 namespace ns_CombatInventoryItemDataMap_DecrementCount {
 class TESBoundObject;
-class TBO_InstanceData;
 
 class BGSObjectInstance {
 public:
@@ -9794,7 +9772,6 @@ uint32_t IndexTable::CombatInventoryItemDataMap_GetCount(const LookupKey& key) c
 namespace ns_BSTSetBase_GetIsElement_BGSObjectInstance {
 // src: PC_PDB_2019 0x14104ba30
 
-class TBO_InstanceData;
 
 struct RefCountedBase {
     void** vtbl;                // 0x00

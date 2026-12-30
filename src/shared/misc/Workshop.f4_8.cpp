@@ -119,7 +119,6 @@ public:
   }
 };
 
-class hknpBody;
 struct hknpClosestPointsQuery : hknpCollisionQuery {
   const hknpShape *m_shape;
   float m_maxDistance;

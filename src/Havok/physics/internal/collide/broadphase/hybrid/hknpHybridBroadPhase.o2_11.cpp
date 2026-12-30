@@ -6,6 +6,9 @@
 #include "shared/hknpCollisionQueryContext.h"
 #include "shared/hknpQueryFilterData.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpShapeKeyMask.h"
+#include "types/hknpShapeSignals.h"
+#include "types/hknpRayCastQuery.h"
 
 // @f4 0x14179ee00
 namespace ns_hknpShapeQueryInterface_queryPoint_hknpQueryFilterData {
@@ -36,7 +39,6 @@ struct hkMonitorStream {
 };
 
 class hknpShape;
-class hknpShapeKeyMask;
 
 struct hknpPointQuery {
     hkVector4f m_position;
@@ -72,9 +74,7 @@ public:
     }
 };
 
-struct hknpShapeSignals;
 struct hknpShapeCollector;
-struct hknpRayCastQuery;
 class hkcdGsk { public: struct Cache; };
 template <class T> class hkBlockStream { public: class Writer; };
 

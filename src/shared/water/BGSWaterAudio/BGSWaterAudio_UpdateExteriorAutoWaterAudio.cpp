@@ -6,6 +6,8 @@
 #include "BSTSingletonSDM.h"
 #include <float.h>
 #include <new>
+#include "types/TESObjectLAND.h"
+#include "BSSoundHandle.h"
 
 class BGSWaterAudio : public BSTSingletonSDM<BGSWaterAudio, BSTSingletonSDMOpStaticBuffer> {
 public:
@@ -22,11 +24,6 @@ struct COORD_DATA {
     bool bUpperTriangle, bSwapAxes;
 };
 
-class TESObjectLAND {
-public:
-    bool GetCoordData(COORD_DATA*, const NiPoint3&, unsigned int) const;
-    bool GetLandHeight(int, int, float&);
-};
 
 class BSISoundDescriptor {
 public:
@@ -67,14 +64,6 @@ public:
     TESWorldSpace* GetWorldSpace() const;
 };
 
-class BSSoundHandle {
-public:
-    bool SetStaticAttenuation(unsigned short);
-    bool SetPosition(const NiPoint3&);
-    bool SetVolume(float);
-    bool IsPlaying() const;
-    bool FadeInPlay(unsigned short);
-};
 
 class BSAudio;
 class BSAudioManager {

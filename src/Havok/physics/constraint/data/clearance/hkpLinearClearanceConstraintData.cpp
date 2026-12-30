@@ -7,6 +7,7 @@
 #include <math.h>
 #include <stdint.h>
 #include "havok_base.h"
+#include "types/hkpLinLimitConstraintAtom.h"
 
 // @f4 0x141f730b0
 namespace ns_hkpLinearClearanceConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag {
@@ -194,12 +195,6 @@ hkpLinearClearanceConstraintData* hkpLinearClearanceConstraintData::hkpLinearCle
 
 // @f4 0x141f73260
 namespace ns_hkpLinearClearanceConstraintData_dtor {
-// src: RTTI (vtable ??_7hkBaseObject@@6B@)
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() throw() {}
-};
 
 
 template <class T>
@@ -480,13 +475,6 @@ public:
     virtual ~hkpConstraintData();
 };
 
-struct hkpLinLimitConstraintAtom
-{
-    unsigned int m_header;
-    float m_min;
-    float m_max;
-    unsigned int m_pad;
-};
 
 class hkpLinearClearanceConstraintData : public hkpConstraintData
 {

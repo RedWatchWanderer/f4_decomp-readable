@@ -23,6 +23,8 @@
 #include <atomic>
 #include <emmintrin.h>
 #include "shared/MovementMessage.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
 
 // @f4 0x14249f730
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -682,8 +684,6 @@ void BSPathingSolution::SpliceStart(const float afSplicePoint, const BSTSmartPoi
 namespace ns_BSPathingSolution_TrimPath_float {
 extern const NiPoint3 NiPoint3_ZERO;
 
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingLocation {
 public:
   NiPoint3 Location;

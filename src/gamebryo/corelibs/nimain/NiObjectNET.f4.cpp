@@ -364,7 +364,6 @@ void NiExtraDataContainer_Add(Obj* self, RefObj* obj) {
 }   // namespace ns_NiExtraDataContainer_Add
 
 // @f4 0x141b982b0
-namespace ns_NiExtraDataContainer_FindExtra {
 namespace BSStringPool { struct Entry; }
 
 template<class T, class A = BSTArrayHeapAllocator> class BSTArray : public A, public BSTArrayBase {
@@ -388,4 +387,3 @@ NiExtraData* NiExtraDataContainer::FindExtra(const BSFixedString& arKey) const
     int iIndex = FindIndex(arKey);
     return iIndex >= 0 ? ExtraA[iIndex] : NiPointer<NiExtraData>();
 }
-}   // namespace ns_NiExtraDataContainer_FindExtra

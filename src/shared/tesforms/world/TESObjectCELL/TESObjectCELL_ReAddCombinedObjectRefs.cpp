@@ -8,6 +8,7 @@
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/BaseExtraList.h"
 
 // src: PC_PDB_2019 0x1403b3600 (function name, the local's name)
 // src: PDB 1.10.155 (class, struct, member and template names of the stand-in types; template parameter names are
@@ -20,16 +21,6 @@ void BSReadWriteLock_UnlockRead(BSReadWriteLock* apLock);
 
 typedef BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> BSAutoReadLock;
 
-// src: PDB 1.10.155 (class BaseExtraList: GetExtraData; the list storage)
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char aeType) const;
-
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
-};
 
 // src: PDB 1.10.155 (class ExtraDataList: the reference count, the list and its lock; GetByType)
 class ExtraDataList

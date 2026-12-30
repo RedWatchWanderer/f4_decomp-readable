@@ -25,6 +25,13 @@
 #include "shared/HandleManager.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "AIProcess.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
+#include "types/ExtraDataList.h"
+#include "types/NiNode.h"
+#include "Actor.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/BGSLocation.h"
 
 // @f4 0x141250d70
 namespace ns_ThirdPersonState_Begin {
@@ -902,7 +909,6 @@ namespace ns_ThirdPersonState_UpdateTranslation_NiMatrix3 {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class BGSKeyword;
 class TBO_InstanceData;
 class NiNode;
 
@@ -1445,12 +1451,6 @@ public:
   char sceneObject[0x70];
   NiMatrix3 worldRotation;
 };
-class NiQuaternion {
-public:
-  float w, x, y, z;
-  void FromRotation(const NiMatrix3 &);
-  void FromEulerAnglesXYZ(float, float, float);
-};
 class BSHandleRefObject : public NiRefObject {
 public:
   void Release() {
@@ -1459,16 +1459,10 @@ public:
       DeleteThis();
   }
 };
-class BGSKeyword;
-class TBO_InstanceData;
 class IKeywordFormBase {
 public:
   virtual ~IKeywordFormBase();
   virtual bool HasKeyword(BGSKeyword *, const TBO_InstanceData *) const;
-};
-class ExtraDataList {
-public:
-  TBO_InstanceData *GetInstanceData() const;
 };
 template <unsigned Bits, unsigned Age> class BSUntypedPointerHandle {
 public:
@@ -1524,7 +1518,6 @@ extern Actor *TESObjectREFR_pPlayerRefr;
 extern void BSWrap(float &, float, float);
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy> class BSTSmartPointer;
-class NiNode;
 class TESCameraState {
 public:
   virtual ~TESCameraState();
@@ -1629,7 +1622,6 @@ void ThirdPersonState::UpdateRotation() {
 // @f4 0x141255850
 namespace ns_ThirdPersonState_lambda_e67d1fa2_operator_call {
 class TESObjectCELL;
-class Actor;
 class TESObjectREFR;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -1669,9 +1661,7 @@ public:
 
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
-class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -1718,83 +1708,6 @@ public:
 
 
 // src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0, the members start at 2d0)
-class BGSLocation;
-class Actor : public TESObjectREFR
-{
-public:
-    // src: PC_PDB_2019 (base sub-objects: MagicTarget at 110, ActorState at 128, six event sinks from 138,
-    // IPostAnimationChannelUpdateFunctor at 168 and four event sources of 0x58 bytes each from 170)
-    void* magicTarget;                      // 110  MagicTarget (its virtual table pointer)
-    uint64_t unk118;                        // 118
-    uint64_t unk120;                        // 120
-    void* actorState;                       // 128  ActorState (its virtual table pointer)
-    // src: modding-community layout (the two flag words of ActorState)
-    uint32_t uiActorStateFlags08;           // 130
-    uint32_t uiActorStateFlags0C;           // 134
-    void* movementDataChangedEventSink;     // 138  BSTEventSink<BSMovementDataChangedEvent>
-    void* transformDeltaEventSink;          // 140  BSTEventSink<BSTransformDeltaEvent>
-    void* subGraphActivationUpdateSink;     // 148  BSTEventSink<BSSubGraphActivationUpdate>
-    void* characterMoveFinishEventSink;     // 150  BSTEventSink<bhkCharacterMoveFinishEvent>
-    void* nonSupportContactEventSink;       // 158  BSTEventSink<bhkNonSupportContactEvent>
-    void* characterStateChangeEventSink;    // 160  BSTEventSink<bhkCharacterStateChangeEvent>
-    void* postAnimationChannelUpdateFunctor;   // 168  IPostAnimationChannelUpdateFunctor
-    // BSTEventSource<MovementMessageUpdateRequestImmediate>, 170 to 1c8
-    uint64_t unk170;                        // 170
-    uint64_t unk178;                        // 178
-    uint64_t unk180;                        // 180
-    uint64_t unk188;                        // 188
-    uint64_t unk190;                        // 190
-    uint64_t unk198;                        // 198
-    uint64_t unk1a0;                        // 1a0
-    uint64_t unk1a8;                        // 1a8
-    uint64_t unk1b0;                        // 1b0
-    uint64_t unk1b8;                        // 1b8
-    uint64_t unk1c0;                        // 1c0
-    // BSTEventSource<PerkValueEvents::PerkValueChangedEvent>, 1c8 to 220
-    uint64_t unk1c8;                        // 1c8
-    uint64_t unk1d0;                        // 1d0
-    uint64_t unk1d8;                        // 1d8
-    uint64_t unk1e0;                        // 1e0
-    uint64_t unk1e8;                        // 1e8
-    uint64_t unk1f0;                        // 1f0
-    uint64_t unk1f8;                        // 1f8
-    uint64_t unk200;                        // 200
-    uint64_t unk208;                        // 208
-    uint64_t unk210;                        // 210
-    uint64_t unk218;                        // 218
-    // BSTEventSource<PerkValueEvents::PerkEntryUpdatedEvent>, 220 to 278
-    uint64_t unk220;                        // 220
-    uint64_t unk228;                        // 228
-    uint64_t unk230;                        // 230
-    uint64_t unk238;                        // 238
-    uint64_t unk240;                        // 240
-    uint64_t unk248;                        // 248
-    uint64_t unk250;                        // 250
-    uint64_t unk258;                        // 258
-    uint64_t unk260;                        // 260
-    uint64_t unk268;                        // 268
-    uint64_t unk270;                        // 270
-    // BSTEventSource<ActorCPMEvent>, 278 to 2d0
-    uint64_t unk278;                        // 278
-    uint64_t unk280;                        // 280
-    uint64_t unk288;                        // 288
-    uint64_t unk290;                        // 290
-    uint64_t unk298;                        // 298
-    uint64_t unk2a0;                        // 2a0
-    uint64_t unk2a8;                        // 2a8
-    uint64_t unk2b0;                        // 2b0
-    uint64_t unk2b8;                        // 2b8
-    uint64_t unk2c0;                        // 2c0
-    uint64_t unk2c8;                        // 2c8
-    // src: PC_PDB_2019 (the members)
-    uint32_t m_uFlags;                      // 2d0  NiTFlags<unsigned int,Actor>
-    float fUpdateTargetTimer;               // 2d4
-    NiPoint3 EditorLocCoord;                // 2d8
-    NiPoint3 EditorLocRot;                  // 2e4
-    TESForm* pEditorLocForm;                // 2f0
-    BGSLocation* pEditorLocation;                  // 2f8  BGSLocation*
-    AIProcess* pCurrentProcess;             // 300
-};
 
 // src: PC_PDB_2019 (NiPointer<Actor>, NiPointer<TESObjectREFR>)
 // Holds the pointer only: the reference it stands for is dropped by BSScopedHandleRef below.

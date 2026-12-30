@@ -2,6 +2,8 @@
 // src: PC_PDB_2019 0x1419c65c0
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkSocket.h"
+#include "types/hkVisualDebuggerClient.h"
 
 class hkProcess;
 
@@ -13,11 +15,6 @@ public:
     hkArray<hkProcess*> m_processList;   // 70
 };
 
-class hkSocket;
-struct hkVisualDebuggerClient {
-    hkSocket* m_socket;                            // 00
-    hkServerProcessHandler* m_processHandler;  // 08
-};
 
 class hkVisualDebugger : public hkReferencedObject {
 public:

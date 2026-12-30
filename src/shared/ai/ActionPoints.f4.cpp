@@ -6,9 +6,15 @@
 #include "Setting.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "types/VATSCameraContext.h"
+#include "types/Projectile.h"
+#include "types/BSLight.h"
+#include "types/WeaponFiredEvent.h"
+#include "types/ProjectileBeginUpdateEvent.h"
+#include "types/TESDeathEvent.h"
+#include "types/VATS.h"
 
 // @f4 0x140699380
-namespace ns_ActionPoints_AdjustActionPoints {
 class PlayerCharacter : public Actor
 {
 public:
@@ -17,40 +23,9 @@ public:
 
 
 class VATSCommand;
-class VATSCameraContext;
-class Projectile;
 class TESIdleForm;
-class BSLight;
-struct WeaponFiredEvent;
-struct ProjectileBeginUpdateEvent;
 struct TESHitEvent;
-struct TESDeathEvent;
 
-// src: PC_PDB_2019 VATS layout through spVATSAttacker
-class VATS : public BSTSingletonSDM<VATS, BSTSingletonSDMOpStaticBuffer>,
-             public BSTEventSink<WeaponFiredEvent>,
-             public BSTEventSink<ProjectileBeginUpdateEvent>,
-             public BSTEventSink<TESHitEvent>,
-             public BSTEventSink<TESDeathEvent>
-{
-public:
-    enum VATS_MODE_ENUM : int {};
-
-    BSTArray<BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> CommandsA;
-    VATS_MODE_ENUM eMode;
-    VATSCameraContext& rCameraContext;
-    float fCastingAfterKillDelay;
-    NiPointer<Projectile> spFirstProjectile;
-    NiPointer<Projectile> spLastProjectile;
-    float fFakeShotCounter;
-    TESIdleForm* pMeleeAttack;
-    NiPointer<BSLight> spVATSLight;
-    int iKillCount;
-    float fMagicTimeSlowdown;
-    float fPlayerMagicTimeSlowdown;
-    NiPointer<TESObjectREFR> spVATSTarget;
-    NiPointer<Actor> spVATSAttacker;
-};
 
 class BGSEntryPoint
 {
@@ -109,7 +84,6 @@ float ActionPoints::AdjustActionPoints(Action aeAction, float afBaseActionPoints
     }
     return fResult;
 }
-}   // namespace ns_ActionPoints_AdjustActionPoints
 
 // @f4 0x142bb7ba0
 // src: PC_PDB_2019 0x142a54d60: fActionPointsAttackMagic. One definition, two functions: its dynamic initializer 0x142a54d60 and its atexit

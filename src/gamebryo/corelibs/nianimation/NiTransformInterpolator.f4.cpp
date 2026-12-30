@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "types/NiTransformData.h"
 
 // @f4 0x141c1ffb0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -52,14 +53,7 @@ public:
     float m_fScale;
 };
 
-class NiTransformData;
 
-template<class T> class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) {}
-    T* m_pObject;
-};
 
 class NiObject : public NiRefObject
 {
@@ -110,12 +104,6 @@ namespace ns_NiTransformInterpolator_GetSequenceInterpolator {
 
 
 
-// src: PDB 1.10.155 (base, GetSequenceData and its parameters)
-class NiTransformData : public NiRefObject
-{
-public:
-    void GetSequenceData(float fStartTime, float fEndTime, NiPointer<NiTransformData>& aspTransformData);
-};
 
 // src: PDB 1.10.155 (members, the virtual destructor, GetSequenceInterpolator and its parameters)
 class NiInterpolator

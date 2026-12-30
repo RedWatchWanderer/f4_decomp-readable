@@ -9,6 +9,9 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "fields/hkpPointToPlaneConstraintData.h"
+#include "types/hkpLinConstraintAtom.h"
+#include "types/hkpConstraintAtom.h"
+#include "types/hkpConstraintData.h"
 
 // @f4 0x141930810
 extern unsigned char hkpPointToPlaneConstraintData_vftable[];
@@ -49,11 +52,6 @@ struct hkpSetLocalTransformsConstraintAtom {
     hkTransformf m_transformB;
 };
 
-struct hkpLinConstraintAtom {
-    hkUint16 m_type;
-    hkUint8 m_axisIndex;
-    hkUint8 m_pad[13];
-};
 
 class hkpPointToPlaneConstraintData {
 public:
@@ -104,26 +102,8 @@ namespace hkMath { extern __declspec(align(16)) const int hkSse_floatThree[4]; e
 extern "C" __declspec(align(16)) const int hkMath_hkSse_floatThree[4] = { 0x40400000, 0x40400000, 0x40400000, 0x40400000 };
 extern "C" __declspec(align(16)) const int hkMath_hkSse_floatHalf[4] = { 0x3F000000, 0x3F000000, 0x3F000000, 0x3F000000 };
 
-struct hkpConstraintAtom;
-class hkpConstraintData;
-struct hkpLinConstraintAtom;
 class hkpPointToPlaneConstraintData;
 struct hkpSetLocalTransformsConstraintAtom;
-class hkpConstraintData : public hkReferencedObject
-{
-public:
-    unsigned __int64 m_userData;   // 0x10
-};
-struct hkpConstraintAtom
-{
-    enum AtomType {};   // enumerators are not in the PDB facts
-    hkEnum<hkpConstraintAtom::AtomType,unsigned short> m_type;   // 0x0
-};
-struct hkpLinConstraintAtom : public hkpConstraintAtom
-{
-    unsigned char m_axisIndex;   // 0x2
-    unsigned char m_padding[12];   // 0x3
-};
 struct hkpSetLocalTransformsConstraintAtom : public hkpConstraintAtom
 {
     hkTransformf m_transformA;   // 0x10

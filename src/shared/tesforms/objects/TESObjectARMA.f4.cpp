@@ -19,6 +19,13 @@
 #include "SEX.h"
 #include "BaseFormComponent.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/BGSPreviewTransform.h"
+#include "types/BGSBipedObjectForm.h"
+#include "types/BGSListForm.h"
+#include "types/BGSFootstepSet.h"
+#include "types/BGSMaterialSwap.h"
 
 // @f4 0x14032e1d0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -47,9 +54,6 @@ void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
 }
 
 class TESFile;
-class BGSLoadFormBuffer;
-class BGSSaveFormBuffer;
-class BGSPreviewTransform;
 class BGSSoundTagComponent;
 class TBO_InstanceData;
 class TESBoundObject;
@@ -169,24 +173,9 @@ public:
     TESRace *pFormRace;
 };
 
-// src: PDB 1.10.155 (class BGSBipedObjectForm: its member at its offset)
-struct BGSBipedObjectForm
-{
-    uint8_t unknown000[0x8];
-    // src: PDB 1.10.155 (struct BIPED_MODEL: its member)
-    struct BipedModelData
-    {
-        unsigned int iBipedObjectSlots;
-        unsigned int unknown004;
-    };
-    BipedModelData bipedModelData;
-};
 
 class BGSTextureSet;
-class BGSListForm;
-class BGSFootstepSet;
 class BGSArtObject;
-class BGSMaterialSwap;
 class BGSModelMaterialSwap;
 
 namespace BSResource {

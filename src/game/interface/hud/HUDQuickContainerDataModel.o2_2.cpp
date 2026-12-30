@@ -14,6 +14,12 @@
 #include "shared/BSInputEventUser.h"
 #include "NiPointer.h"
 #include "ENUM_FORM_ID.h"
+#include "types/BSInputEnableManager.h"
+#include "types/TESContainerChangedEvent.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
+#include "types/ExtraDataList.h"
+#include "types/LOADED_REF_DATA.h"
 
 // @f4 0x140a91080
 namespace ns_HUDQuickContainerDataModel_ShouldHandleEvent {
@@ -32,10 +38,6 @@ public:
     virtual const BSFixedString& QUserEvent() const;
 };
 
-class BSInputEnableManager {
-public:
-    bool UserEventEnabled(unsigned int flags) const;
-};
 
 class UI {
 public:
@@ -155,7 +157,6 @@ public:
 
 class HUDModeEvent;
 class OpenContainerMenuEventData;
-class TESContainerChangedEvent;
 class ClearQuickContainerEvent;
 class MenuModeChangeEvent;
 
@@ -567,12 +568,6 @@ bool HUDQuickContainerDataModel::ShouldOpenQuickContainer(ObjectRefHandle ahPick
 // @f4 0x140a91cd0
 namespace ns_HUDQuickContainerDataModel_CalculateMode {
 class Actor;
-class BGSKeyword;
-class TBO_InstanceData;
-class ExtraDataList {
-public:
-    bool GetOwnedNoCrime() const;
-};
 
 class TESBoundObject : public TESForm {};
 
@@ -582,7 +577,6 @@ struct OBJ_REFR {
     TESBoundObject* objectReference;
 };
 
-class LOADED_REF_DATA;
 class BGSInventoryList;
 class TESObjectREFR : public TESForm {
     unsigned char referenceState[0xc0 - sizeof(TESForm)];

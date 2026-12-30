@@ -18,22 +18,22 @@
 #include "BSPathingLocation.h"
 #include "shared/BSPathingRequest.h"
 #include "shared/BGSObjectInstanceT.h"
+#include "types/ActiveEffectList.h"
+#include "types/ActorCause.h"
+#include "types/BGSAnimationSequencer.h"
+#include "types/BGSBehaviorRootData.h"
 
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (TA, IA, ...) are ours; bytes no
 // member names are gaps named by their offset)
 enum ACTOR_LIFE_STATE;
 enum ACTOR_LOS_LOCATION;
-class ActiveEffectList;
 class Actor;
 struct ActorCPMEvent;
-class ActorCause;
 struct ActorMotionFeedbackData;
 struct ActorMotionFeedbackOutput;
 class ActorValueInfo;
 class AlchemyItem;
-class BGSAnimationSequencer;
-struct BGSBehaviorRootData;
 class BGSDecalGroup;
 class BGSDialogueBranch;
 class BGSEquipSlot;

@@ -5,6 +5,7 @@
 #include "NiPointer_NiTexture.h"
 #include <d3d11.h>
 #include <string.h>
+#include "types/BSByteBuffer.h"
 
 enum BSEventNotifyControl
 {
@@ -94,17 +95,6 @@ public:
 extern unsigned int BSGraphics_gRenderTargetManager_pRenderTargetDataA_20_uiWidth;
 extern unsigned int BSGraphics_gRenderTargetManager_pRenderTargetDataA_20_uiHeight;
 
-class BSByteBuffer
-{
-public:
-    virtual ~BSByteBuffer();
-
-    BSFixedString Name;
-    float ExpansionFactor;
-    unsigned char* pData;
-    unsigned __int64 Capacity;
-    unsigned __int64 Offset;
-};
 
 template <class T>
 class BSCompanionService : public BSTEventSink<OnCompanionDisconnected::Event>

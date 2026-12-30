@@ -5,20 +5,12 @@
 #include <xmmintrin.h>
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
+#include "types/hkCommand.h"
+#include "types/hkPrimaryCommandDispatcher.h"
 
 // @f4 0x14176b090
 namespace ns_hknpCommandGrid_dispatchCommands {
-// src: Havok (hkCommand header)
-class hkCommand
-{
-public:
-    uint16_t m_sizePaddedTo16;
-    uint8_t m_filterBits;
-    uint8_t m_primaryType;
-    uint16_t m_secondaryType;
-};
 
-class hkPrimaryCommandDispatcher;
 
 // hkPrimaryCommandDispatcher::exec (unbound)
 void hkPrimaryCommandDispatcher_exec(hkPrimaryCommandDispatcher* dispatcher, const hkCommand* command);

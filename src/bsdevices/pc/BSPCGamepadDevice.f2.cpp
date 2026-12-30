@@ -1,6 +1,8 @@
 // Functions of bsdevices/pc/BSPCGamepadDevice in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <string.h>
+#include "types/ThumbstickDirectionHandler.h"
+#include "types/BSInputEventQueue.h"
 
 // @f4 0x141b32580
 namespace ns_BSPCGamepadDevice_Poll {
@@ -12,13 +14,6 @@ struct __declspec(align(8)) GamepadState {
     float leftValue, rightValue, lx, ly, rx, ry;
 };
 
-struct ThumbstickDirectionHandler {
-    float fRepeatTimer, fLongRepeatRate, fShortRepeatRate;
-    int eLastPressedDir;
-    unsigned uiNumRepeats;
-    float fHeldTime;
-    bool bRepeat, bDebounce;
-};
 
 struct GamepadHandler {
     struct Methods {
@@ -40,7 +35,6 @@ struct BSPCGamepadDevice {
 extern bool bGamepadEnable_G_uValue_str;
 extern const unsigned short buttonEnumsA[14];
 extern float fTriggerDeadzone_G_uValue_str, fLThumbDeadzoneMax_G_uValue_str, fLThumbDeadzone_G_uValue_str, fRThumbDeadzoneMax_G_uValue_str, fRThumbDeadzone_G_uValue_str;
-struct BSInputEventQueue;
 extern BSInputEventQueue *BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 extern unsigned XInputGetState(int, GamepadState *);
 extern void BSInputDevice_CreateButtonEvent_bool(BSPCGamepadDevice *, int, float, bool, bool);

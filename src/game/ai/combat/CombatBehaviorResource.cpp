@@ -22,6 +22,12 @@
 #include "shared/CombatBehaviorStack.h"
 #include "shared/IProcedureTreeExecState.h"
 #include "fields/CombatBehaviorAcquireResource.h"
+#include "types/CombatBehaviorController.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatBehaviorBranch.h"
 
 // @f4 0x1410c5770
 namespace ns_CombatBehaviorResource_lambda_3917b636_operator_call {
@@ -96,16 +102,7 @@ void CombatBehaviorResource_dtor(uint64_t *self)
 namespace ns_CombatBehaviorResource_AcquireResource {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-class CombatBehaviorController;
 
-// src: PC_PDB_2019 0x1410c7d50, 0x1410c7e40, 0x1410c7ec0
-class CombatBehaviorThread
-{
-public:
-    bool CheckParent(const CombatBehaviorThread* apThread) const;
-    void Abort();
-    void Suspend();
-};
 
 template <class First, class Second>
 struct BSTTuple
@@ -812,15 +809,7 @@ struct BSTTuple
     T2 second;
 };
 
-class CombatBehaviorController;
 
-// src: PC_PDB_2019 (CombatBehaviorThread)
-class CombatBehaviorThread
-{
-public:
-    uint8_t pad00[0x154];
-    uint32_t uiThreadID;            // 154
-};
 
 // src: PC_PDB_2019 (CombatBehaviorResource)
 class CombatBehaviorResource : public NiRefObject
@@ -918,38 +907,14 @@ struct BSTTuple
     T2 second;
 };
 
-class CombatBehaviorThread;
 
 // out of line in the game (symbol map)
 template <>
 bool BSTArray<CombatBehaviorThread*, BSTArrayHeapAllocator>::SetSize(uint32_t count);
 
-// src: PC_PDB_2019
-class BGSLoadGameBuffer
-{
-public:
-    uint32_t LoadVariableSizedValue();
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
 
-// src: PC_PDB_2019
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
 
-// src: PC_PDB_2019
-class CombatBehaviorThread
-{
-public:
-    void Resume();
-};
 
-// src: PC_PDB_2019
-class CombatBehaviorController
-{
-public:
-    CombatBehaviorThread* GetThread(uint32_t auiThreadID) const;
-};
 
 // src: PC_PDB_2019
 class CombatBehaviorResource : public NiRefObject
@@ -1214,8 +1179,6 @@ public:
     void Set(T bits) { Flags |= bits; }
     T Flags;
 };
-class CombatBehaviorTreeNode;
-class CombatBehaviorController;
 
 
 template <class T, class U> struct BSTTuple { T first; U second; };
@@ -1571,7 +1534,6 @@ public:
     unsigned int ChangePriority(const CombatBehaviorThread& thread, unsigned int priority);
 };
 
-class CombatBehaviorBranch {};
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
@@ -1878,7 +1840,6 @@ template unsigned int FindFirstGreaterEqualSorted_CombatBehaviorThread<
 
 // @f4 0x1410c7030
 namespace ns_FindFirstGreaterEqualSorted_BSTTuple_uint_CombatBehaviorThread_TupleUtils_FirstObjectSortingFunctor_bool {
-class CombatBehaviorThread;
 
 
 template <class T1, class T2>

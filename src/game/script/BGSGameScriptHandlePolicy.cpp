@@ -38,6 +38,10 @@
 #include "ENUM_FORM_ID.h"
 #include "BSTArray_inst.h"
 #include "shared/HashEntry.h"
+#include "types/BSInputEnableManager.h"
+#include "types/BSInputEnableLayer.h"
+#include "types/ExtraDataList.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x1412e1cc0
 namespace ns_BGSGameScriptHandlePolicy_lambda_3917b636_operator_call {
@@ -362,12 +366,6 @@ public:
     TESQuest* pOwningQuest;   // 0x10
 };
 
-// src: PC_PDB_2019 0x141b20ae0 (IsLayerInUse)
-class BSInputEnableManager
-{
-public:
-    bool IsLayerInUse(unsigned int auiLayerID);
-};
 
 extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
@@ -829,12 +827,6 @@ struct Alias {
     TESForm* pQuest;
 };
 
-class BSInputEnableLayer {
-public:
-    uint32_t DecRef() throw();
-
-    uint32_t uiLayerID;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {};
 
@@ -2434,12 +2426,6 @@ namespace BSContainer
 
 class TESBoundObject;
 
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    void GetUniqueID(unsigned short& arusID, unsigned int& aruiFormID) const;
-};
 
 enum EXTRA_DATA_TYPE
 {
@@ -2749,12 +2735,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    void GetUniqueID(unsigned short& arusID, unsigned int& aruiFormID) const;
-};
 
 enum EXTRA_DATA_TYPE
 {
@@ -2979,14 +2959,7 @@ struct ArrayElementDeleter {
 class TESBoundObject;
 
 // The instance data of a base object (its mods).  src: RTTI
-class TBO_InstanceData;
 
-// src: RTTI
-class ExtraDataList {
-public:
-    // ExtraDataList::GetUniqueID  // src: modding community (Buffout 4 PDB)
-    void GetUniqueID(uint16_t& uniqueID, uint32_t& baseID);
-};
 
 namespace GameScript {
 namespace {

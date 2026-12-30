@@ -27,6 +27,8 @@
 #include "BSTSingletonImplicit.h"
 #include "shared/BGSDefaultObjectManager.h"
 #include "shared/CFilter.h"
+#include "types/BGSAction.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // @f4 0x140e86810
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -63,11 +65,9 @@ class hknpBSWorld;
 class bhkCharacterController;
 class bhkRagdollPenetrationUtil;
 struct MiddleHighProcessData;
-class BGSAction;
 class TESFormX;
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent
 {
     struct Event;
@@ -628,10 +628,6 @@ public:
     uint8_t unknown420[0x490 - 0x420];
 };
 
-// src: PDB 1.10.155 (base)
-class BGSAction : public TESFormX
-{
-};
 
 // `anonymous namespace'::DoKnockAction (src: PC_PDB_2019 0x140e86550, function and parameter names)
 namespace

@@ -11,6 +11,9 @@
 #include "shared/DFALL.h"
 #include "shared/NiTMapItem.h"
 #include "shared/TESDataHandler.h"
+#include "types/FORM_GROUP.h"
+#include "types/FORM.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x14012d740
 namespace ns_TESFile_ctor {
@@ -68,7 +71,6 @@ int  BSSystemFile_DeleteFileA(const char* path);
 void BSCoreMessage_Command(const char* text, void* a, void* b, void* c);
 
 class TESFile;
-struct FORM_GROUP;
 
 // One slot of the per-thread file table.
 struct FileMapEntry
@@ -79,16 +81,6 @@ struct FileMapEntry
 };
 void BSTScatterTableKernel_NoOpFunctor_uint_TESFile(FileMapEntry* entry, TESFile** value);
 
-struct FORM
-{
-    uint32_t form;
-    uint32_t length;
-    uint32_t flags;
-    uint32_t formID;
-    uint32_t versionControl;
-    uint16_t formVersion;
-    uint16_t vcVersion;
-};
 
 struct FILE_HEADER
 {
@@ -114,7 +106,6 @@ struct FileString
 
 inline void ZeroStruct(void* memory, size_t size) { memset(memory, 0, size); }
 
-class TESObjectCELL;
 class TESFile
 {
 public:
@@ -770,10 +761,6 @@ public:
   virtual void BSFile9();
   virtual void BSFile10();
   virtual unsigned GetFileSize();
-};
-struct FORM {
-  unsigned form, length, flags, formID, versionControl;
-  unsigned short formVersion, vcVersion;
 };
 struct FILE_HEADER {
   float fVersion;

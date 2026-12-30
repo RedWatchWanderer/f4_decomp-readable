@@ -1,12 +1,12 @@
 // Functions of bsdevices/pc/BSPCOrbisGamePadDevice in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/ThumbstickDirectionHandler.h"
+#include "types/BSInputEventQueue.h"
 
 // @f4 0x141b33890
 namespace ns_BSPCOrbisGamepadDevice_Poll {
 class BSInputDevice { public: virtual void Poll(float) = 0; };
 class BSGamepadDevice : public BSInputDevice {};
-class ThumbstickDirectionHandler { char state[28]; };
-class BSInputEventQueue;
 extern void BSInputDevice_CreateButtonEvent_bool(BSInputDevice *self, int aiButtonID, float afDelta, bool abPrevPressed, bool abCurrPressed);
 extern float BSGamepadDevice_NormalizeTriggerValue(BSGamepadDevice const *self, int aiValue, float afDeadZoneThreshold);
 extern void BSGamepadDevice_ProcessThumbstickValue(BSGamepadDevice *self, int aiXHardware, int aiYHardware, float afMinDeadzone, float afMaxDeadzone, float & arfXOut, float & arfYOut);
@@ -90,7 +90,6 @@ void BSPCOrbisGamepadDevice::Poll(float afPollDelta) {
 }   // namespace ns_BSPCOrbisGamepadDevice_Poll
 
 // @f4 0x141b33ca0
-namespace ns_BSPCOrbisGamepadDevice_SetVibration {
 extern float real_437f0000; // 255
 
 // src: reasoned (the rumble strengths, one byte each)
@@ -130,4 +129,3 @@ void BSPCOrbisGamepadDevice::SetVibration(float low, float high)
     rumble.high = (uint8_t)high;
     scePadSetVibration(handle, &rumble);
 }
-}   // namespace ns_BSPCOrbisGamepadDevice_SetVibration

@@ -4,6 +4,8 @@
 #include "NiPoint3.h"
 #include "NiTransform.h"
 #include "shared/NiBoundingVolume.h"
+#include "types/NiStream.h"
+#include "types/NiSphere.h"
 
 // @f4 0x141bee5c0
 namespace ns_NiHalfSpaceBV_SetPlane {
@@ -86,7 +88,6 @@ bool IsEqual(NiHalfSpaceBV* bv, NiHalfSpaceBV* other)
 namespace ns_NiHalfSpaceBV_HalfSpaceSphereTestIntersect {
 // src: PC_PDB_2019 0x141bee870 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
-class NiStream;
 
 // src: PDB 1.10.155 (members, constructors, Dot, the difference, operator-=)
 class NiPoint3
@@ -193,7 +194,6 @@ bool NiHalfSpaceBV::HalfSpaceSphereTestIntersect(float fTime, const NiBoundingVo
 namespace ns_NiHalfSpaceBV_HalfSpaceBoxTestIntersect {
 // src: PC_PDB_2019 0x141bee970 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
-class NiStream;
 
 // src: PDB 1.10.155 (members, constructors, Dot, the difference, operator-=)
 class NiPoint3
@@ -236,13 +236,6 @@ public:
     float m_fConstant;
 };
 
-// src: PDB 1.10.155 (members)
-class NiSphere
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 
 // src: PDB 1.10.155 (members)
@@ -323,7 +316,6 @@ bool NiHalfSpaceBV::HalfSpaceBoxTestIntersect(float fTime, const NiBoundingVolum
 namespace ns_NiHalfSpaceBV_HalfSpaceCapsuleTestIntersect {
 // src: PC_PDB_2019 0x141beeb00 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
-class NiStream;
 
 // src: PDB 1.10.155 (members, constructors, Dot, the difference, operator-=)
 class NiPoint3

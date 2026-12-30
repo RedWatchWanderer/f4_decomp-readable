@@ -1,5 +1,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkcdPlanarEntityDebugger.h"
+#include "types/hkcdPlanarEntity.h"
 
 // Havok 2014.1 hkBitField.h/.inl, hkcdPlanarGeometryPrimitivesCollection.h/.inl, hkcdPlanarGeometryPolygonCollection.h/.inl,
 // hkcdPlanarEntity.h, hkcdPlanarGeometry.h, only what this function uses.
@@ -198,15 +200,8 @@ class hkcdPlanarGeometryPolygonCollection : public hkcdPlanarGeometryPrimitives:
 };
 
 
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometryPlanesCollection;
 
-class hkcdPlanarEntity : public hkReferencedObject
-{
-	protected:
-
-		hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;
-};
 
 class hkcdPlanarGeometry : public hkcdPlanarEntity
 {

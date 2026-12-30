@@ -2,20 +2,11 @@
 #include "f4_common.h"
 #include <math.h>
 #include "NiPoint3.h"
+#include "types/NiBox.h"
+#include "types/NiSqrDistance.h"
 
 // @f4 0x141bfc9c0
-namespace ns_NiSqrDistance_Compute_NiPoint3_NiBox {
-class NiBox {
-public:
-    NiPoint3 m_kCenter;
-    NiPoint3 m_akAxis[3];
-    float m_afExtent[3];
-};
 
-class NiSqrDistance {
-public:
-    static float Compute(const NiPoint3& kPoint, const NiBox& kBox, float& fBoxParam0, float& fBoxParam1, float& fBoxParam2);
-};
 
 // src: PC_PDB_2019 0x141bfc9c0
 float NiSqrDistance::Compute(const NiPoint3& kPoint, const NiBox& kBox, float& fBoxParam0, float& fBoxParam1, float& fBoxParam2)
@@ -66,4 +57,3 @@ float NiSqrDistance::Compute(const NiPoint3& kPoint, const NiBox& kBox, float& f
     fBoxParam2 = p2;
     return fSqrDistance;
 }
-}   // namespace ns_NiSqrDistance_Compute_NiPoint3_NiBox

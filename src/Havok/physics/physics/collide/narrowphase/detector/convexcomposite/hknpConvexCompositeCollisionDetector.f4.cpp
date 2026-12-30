@@ -8,6 +8,9 @@
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpShapeQueryInfo.h"
 #include "hknpCollisionTypes.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x141782e50
 namespace ns_hknpConvexCompositeCollisionDetector_queryAabbWithNmp {
@@ -256,8 +259,6 @@ class hknpCollisionDetector;
 class hknpShapeKeyMask;
 class hknpSpaceSplitter;
 class hknpCollisionQueryDispatcherBase;
-class hkThreadLocalBlockStreamAllocator;
-class hkBlockStreamAllocator;
 struct hknpCsContactJacInjector;
 struct hknpJacobianConsumer;
 struct hknpCdBody;
@@ -682,7 +683,6 @@ public:
 };
 
 // hknpShape.h
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:

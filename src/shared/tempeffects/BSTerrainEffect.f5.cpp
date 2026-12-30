@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSTEventSink.h"
 #include "BSTArray_inst.h"
+#include "types/NiCamera.h"
 
 // @f4 0x14073aee0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -37,7 +38,6 @@ public:
 class NiMatrix3 { public: float entry[3][3]; };
 class NiQuaternion { public: void ToRotation(NiMatrix3& m) const; float w, x, y, z; };
 
-class NiCamera;
 struct NiUpdateData {
     NiUpdateData() : fTime(0.0f), pCamera(0), pUnk(0), uiFlags(0) {}
     float fTime;

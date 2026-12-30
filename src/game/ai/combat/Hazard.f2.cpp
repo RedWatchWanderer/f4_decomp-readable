@@ -1,5 +1,7 @@
 // Functions of game/ai/combat/Hazard in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/TESObjectCELL.h"
+#include "types/ActorCause.h"
 
 // @f4 0x140fbb520
 namespace ns_Hazard_Spawn {
@@ -22,8 +24,6 @@ class NiMatrix3 {
 public:
   float entry[3][4];
 };
-class TESObjectCELL;
-class ActorCause;
 struct BGSHazardData {
   char settings[20];
   unsigned flags;

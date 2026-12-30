@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include <stdint.h>
+#include "types/BSNavmeshTriangle.h"
 
 // @f4 0x14250fc20
 namespace ns_BSNavmeshTriangle_Write {
@@ -110,16 +111,6 @@ void BSNavmeshTriangle_Read(LoadedEntry* entry, LoadStream* stream)
 }   // namespace ns_BSNavmeshTriangle_Read
 
 // @f4 0x14250fde0
-namespace ns_BSNavmeshTriangle_Rotate {
-struct BSNavmeshTriangle
-{
-    int Rotate(int aiManualDir);
-
-    unsigned short Vertices[3];  // Triangle vertex indices.
-    unsigned short Triangles[3];  // Neighbor triangle indices, one per edge.
-    float fHeight;
-    unsigned int TriangleFlags;
-};
 
 // src: PC_PDB_2019 0x14250fde0
 int BSNavmeshTriangle::Rotate(int aiManualDir)
@@ -220,4 +211,3 @@ int BSNavmeshTriangle::Rotate(int aiManualDir)
         return -1;
     }
 }
-}   // namespace ns_BSNavmeshTriangle_Rotate

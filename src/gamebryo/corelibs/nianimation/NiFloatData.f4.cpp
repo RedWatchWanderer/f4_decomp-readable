@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
+#include "types/NiFloatKey.h"
 
 // @f4 0x141c1d490
 namespace ns_NiFloatData_CreateObject {
@@ -48,7 +49,6 @@ protected:
 };
 
 // src: RTTI
-class NiFloatKey;
 class NiFloatData : public NiObject {
 public:
     NiFloatData() : m_uiNumKeys(0), m_pkKeys(0), m_eType(0), m_ucKeySize(0) {}
@@ -77,7 +77,6 @@ NiObject* NiFloatData::CreateObject()
 }   // namespace ns_NiFloatData_CreateObject
 
 // @f4 0x141c1d550
-namespace ns_NiFloatData_dtor {
 extern volatile long NiRefObject_ms_uiObjects; // NiRefObject's count of live objects
 // NiFloatData's key delete functions, indexed by key type
 typedef void (*NiKeyDeleteFunction)(void* keys) throw();
@@ -93,7 +92,6 @@ public:
 };
 
 // src: RTTI (NiFloatData): animation keys of one key type
-class NiFloatKey;
 class NiFloatData : public NiRefObject {
 public:
     virtual ~NiFloatData();
@@ -109,4 +107,3 @@ NiFloatData::~NiFloatData()
     if (m_pKeys)
         NiAnimationKey_ms_deletes[m_eType](m_pKeys);
 }
-}   // namespace ns_NiFloatData_dtor

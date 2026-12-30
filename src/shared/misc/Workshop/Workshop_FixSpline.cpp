@@ -13,6 +13,7 @@
 #include "BSPointerHandle.h"
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
+#include "types/BGSKeyword.h"
 
 class NiAVObject;
 class TESObjectCELL;
@@ -61,7 +62,6 @@ public:
     virtual void unknown0();
     virtual float GetActorValue(void* apAV) const;
 };
-class BGSKeyword;
 class IKeywordFormBase
 {
 public:

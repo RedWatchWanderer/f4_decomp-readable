@@ -7,6 +7,9 @@
 #include "shared/BGSLocalizedString.h"
 #include "BSHandleRefObject.h"
 #include "shared/SetForEachConstShimFunctor.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSLightingTemplate.h"
+#include "types/INTERIOR_DATA.h"
 
 // @f4 0x1403add60
 namespace ns_TESObjectCELL_InitItem {
@@ -15,7 +18,6 @@ class TESForm;
 class TESObjectCELL;
 class TESObjectREFR;
 class TESWorldSpace;
-class BGSLoadFormBuffer;
 class BSExtraData;
 
 class NiPoint3 {
@@ -141,10 +143,6 @@ extern TESForm* TESForm_GetFormByNumericID(unsigned int aiSearchID);
 extern void TESForm_InitItem(TESForm* self);
 extern bool TESFile_GetMaster(const TESFile* self);
 
-class BGSLightingTemplate : public TESForm {
-public:
-    virtual ~BGSLightingTemplate();
-};
 
 class TESFullName {
 public:
@@ -391,7 +389,6 @@ public:
     RefSet kRefs;                                              // 68
 };
 
-class INTERIOR_DATA;
 class TESObjectLAND;
 class LOADED_CELL_DATA;
 class TESObjectCELL : public TESForm, public TESFullName {

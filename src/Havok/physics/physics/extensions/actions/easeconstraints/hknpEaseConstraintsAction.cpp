@@ -11,6 +11,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpAction.h"
 
 // @f4 0x141884710
 namespace ns_hknpEaseConstraintsAction_loosenConstraints {
@@ -60,7 +61,6 @@ struct hkArrayBase
     int32_t       m_capacityAndFlags;
 };
 
-struct hkContainerHeapAllocator;
 
 template<typename T, typename Alloc>
 struct hkArray : hkArrayBase<T>
@@ -534,14 +534,6 @@ public:
     int m_capacityAndFlags; // 0x0c
 };
 
-class hknpAction
-{
-public:
-    virtual ~hknpAction();
-
-private:
-    void* m_reserved[2]; // 0x08
-};
 
 class hknpArrayAction : public hknpAction
 {
@@ -561,10 +553,6 @@ void hknpArrayAction::getBodies(const hknpBodyId*& bodiesOut, int& numBodiesOut)
 
 // @f4 0x141885270
 namespace ns_hknpArrayAction_removeBody {
-struct hknpBodyId
-{
-	unsigned int m_value;
-};
 
 struct BodyIdArray_hy73
 {

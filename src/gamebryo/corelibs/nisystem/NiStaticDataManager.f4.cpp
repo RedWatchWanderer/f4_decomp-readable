@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nisystem/NiStaticDataManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "types/NiAllocator.h"
 
 // @f4 0x141b3fa00
 namespace ns_NiStaticDataManager_Init {
@@ -36,7 +37,6 @@ public:
     ~AutoMemContext() { etMemContextS = previous; }
 };
 
-class NiAllocator;
 class NiInitOptions {
     NiAllocator* allocator;
     bool ownsAllocator;

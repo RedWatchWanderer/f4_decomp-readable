@@ -15,6 +15,7 @@
 #include "BSTEventSink.h"
 #include "BSTSingletonSDM.h"
 #include "shared/SmartPtr.h"
+#include "shared/RefObj.h"
 
 // @f4 0x14133fb80
 namespace ns_GameScript_Internal_LatentPathingCallback_ResumeLatent {
@@ -1039,10 +1040,6 @@ namespace GameScript
 
 // @f4 0x141340740
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_LatentPathingCallback {
-struct RefObj {
-    virtual ~RefObj();
-    volatile long refCount;
-};
 
 
 struct CallbackVal {

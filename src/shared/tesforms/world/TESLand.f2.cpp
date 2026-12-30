@@ -22,6 +22,16 @@
 #include "shared/TESChildCell.h"
 #include "shared/QueuedFile.h"
 #include "hknpCollisionTypes.h"
+#include "types/ScrapHeap.h"
+#include "types/NiCamera.h"
+#include "types/TESObjectCELL.h"
+#include "types/NiNode.h"
+#include "types/BSTriShape.h"
+#include "types/TESLandTexture.h"
+#include "types/tagPOINT.h"
+#include "types/CHAR_NORM.h"
+#include "types/OBJ_LAND.h"
+#include "types/COORD_DATA.h"
 
 // @f4 0x14039ddc0
 namespace ns_TESObjectLAND_AdjustTextureArrays {
@@ -29,11 +39,6 @@ class TESGrass;
 class TESLandTexture {
 public:
     BSSimpleList<TESGrass*>* GetGrassList();
-};
-class ScrapHeap {
-public:
-    void* Allocate(size_t size, size_t alignment);
-    void Deallocate(void* block);
 };
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -238,7 +243,6 @@ struct HeightBounds {
     float maxZ;
 };
 
-class NiCamera;
 struct NiUpdateData {
     float time;
     uint32_t pad04;
@@ -777,51 +781,13 @@ namespace ns_TESObjectLAND_GetCoordData_NiPoint3 {
 // TESChildCell; pdb_function 0x1403a2390 (params cdata, coord, auiFlags; locals iy, ix, point); shared TESForm.h, NiPoint3.h.
 #define NIPOINT3_SPECIAL_MEMBERS
 
-class TESObjectCELL
-{
-public:
-    void GetDataXandY(int& riX, int& riY) const;
-};
-
-class NiNode;
-class BSTriShape;
-class TESLandTexture;
 
 
 
-struct tagPOINT
-{
-    long x;
-    long y;
-};
 
-struct CHAR_NORM
-{
-    char x;
-    char y;
-    char z;
-};
 
-struct OBJ_LAND
-{
-    unsigned int iFlags;
-};
 
-struct COORD_DATA
-{
-    NiPoint2 Cellpoint;
-    NiPoint2 Blockpoint;
-    tagPOINT Block;
-    int iBlock;
-    NiPoint2 Tilepoint;
-    tagPOINT Tile;
-    int iShape;
-    NiPoint3 Vertcoord;
-    int iVertidx;
-    int iTrivertidx[3];
-    bool bTriright;
-    bool bTriupper;
-};
+
 
 class TESObjectLAND : public TESForm, public TESChildCell
 {
@@ -1217,37 +1183,10 @@ extern const float real_c5000000;
 extern float pXOffsetBLOCK[4];
 extern float pYOffsetBLOCK[4];
 
-class NiNode;
-class BSTriShape;
-class TESLandTexture;
 
 
-struct tagPOINT
-{
-    long x;
-    long y;
-};
 
-struct COORD_DATA
-{
-    NiPoint2 Cellpoint;
-    NiPoint2 Blockpoint;
-    tagPOINT Block;
-    int iBlock;
-    NiPoint2 Tilepoint;
-    tagPOINT Tile;
-    int iShape;
-    NiPoint3 Vertcoord;
-    int iVertidx;
-    int iTrivertidx[3];
-    bool bTriright;
-    bool bTriupper;
-};
 
-struct OBJ_LAND
-{
-    uint32_t iFlags;
-};
 
 extern NiColorA NiColorA_WHITE;
 
@@ -1462,42 +1401,11 @@ namespace ns_TESObjectLAND_GetLandNormal_COORD_DATA {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
-// Partial declarations for the cell and land data referenced here.
-class TESObjectCELL
-{
-public:
-    int GetDataX() const;
-    int GetDataY() const;
-};
 
 
 
-struct tagPOINT
-{
-    long x;
-    long y;
-};
 
-struct COORD_DATA
-{
-    NiPoint2 Cellpoint;
-    NiPoint2 Blockpoint;
-    tagPOINT Block;
-    int iBlock;
-    NiPoint2 Tilepoint;
-    tagPOINT Tile;
-    int iShape;
-    NiPoint3 Vertcoord;
-    int iVertidx;
-    int iTrivertidx[3];
-    bool bTriright;
-    bool bTriupper;
-};
 
-struct OBJ_LAND
-{
-    uint32_t iFlags;
-};
 
 class TESObjectLAND : public TESForm, public TESChildCell
 {

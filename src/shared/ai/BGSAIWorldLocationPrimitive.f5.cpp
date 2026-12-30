@@ -12,6 +12,8 @@
 #include "BSSpinLock.h"
 #include "shared/FindTriangleForLocationFilter.h"
 #include "shared/IAIWorldLocation.h"
+#include "types/TESObjectCELL.h"
+#include "types/BGSPrimitive.h"
 
 // @f4 0x140009840
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -27,21 +29,7 @@ namespace ns_BGSAIWorldLocationPrimitive_Resolve {
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
 class TESWorldSpace;
-class TESObjectCELL : public TESForm {
-public:
-    void* fullNameTable;
-    const void* strFullName;
-    BSSpinLock GrassCreateLock, GrassTaskLock;
-    unsigned short sCellFlags, sCellGameFlags;
-    unsigned char cCellState;
-};
 
-class BGSPrimitive {
-public:
-    virtual ~BGSPrimitive();
-    unsigned eType;
-    NiPoint3 Radii;
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 class BGSAIWorldLocationPrimitive {

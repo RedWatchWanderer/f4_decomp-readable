@@ -88,7 +88,6 @@ AutoRegisterCreator<BShkVisibilityController, BSTCreateFactoryManager<BSFixedStr
 
 // @f4 0x14171c210
 namespace ns_AutoRegisterFactory_ctor_BShkVisibilityController {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class BShkNonTransformController;

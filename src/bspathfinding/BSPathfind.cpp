@@ -34,6 +34,16 @@
 #include "shared/BSPathingSolution.h"
 #include "shared/MovementMessage.h"
 #include "shared/FindMatchingEdgeFunctorUseHandles.h"
+#include "types/BSNavmeshTriangle.h"
+#include "types/ScrapHeap.h"
+#include "types/BSFastNavmeshEdgeLocation.h"
+#include "types/BSNavmesh.h"
+#include "types/IPathSmootherRayCast.h"
+#include "types/BSFastNavmeshTriLocation.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BSVirtualPathingNode.h"
+#include "types/BSPathingNode.h"
+#include "types/BSTAlignedScrapArrayAllocatorBase.h"
 
 // @f4 0x14248c370
 namespace ns_BSScrapNavmeshInfoPath_ctor {
@@ -385,8 +395,6 @@ namespace ns_BSPathing_FindIntersectingOpenEdges {
 // src: PC_PDB_2019 0x14248cf80
 // Find the open navmesh edges intersecting a point and collect them for sorting.
 
-class BSNavmesh;
-struct BSNavmeshTriangle { unsigned char data[24]; };
 struct BSTSmartPointerIntrusiveRefCount {};
 
 template <class T, class A>
@@ -395,7 +403,6 @@ public:
     T* pPtr;
 };
 
-struct BSFastNavmeshEdgeLocation { unsigned char data[8]; };
 
 template <class T>
 class BSScrapArray {
@@ -517,12 +524,6 @@ unsigned char BSPathing_CheckLineOfSightRadius_BSPathfind_2(void* apArg1, void* 
 
 // @f4 0x14248f360
 namespace ns_BSPathing_GetNavmeshNormalForLocation {
-class BSNavmesh
-{
-public:
-    virtual ~BSNavmesh();
-    NiPoint3 GetNormal(unsigned short triangle) const;
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -766,12 +767,8 @@ void BSPathing::ForEachOpenEdgeWithinRadius(const BSTSmartPointer<BSNavmesh, BST
 
 // @f4 0x1424928e0
 namespace ns_BSPathing_PiecewiseSmoothPath_IPathSmootherRayCast_BSPathfind {
-struct IPathSmootherRayCast {};
-struct BSFastNavmeshTriLocation {};
-struct BSFastNavmeshEdgeHandle {};
 
 // BSScrapArrayAllocator: pScrapHeap(8) + pBuffer(8) + uiAllocSize(4) + pad(4) = 24 bytes
-class ScrapHeap;
 struct BSScrapArrayAllocator {
     ScrapHeap* pScrapHeap;
     void* pBuffer;
@@ -1157,15 +1154,6 @@ template<> class BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCou
 public:
     MovementMessage* pPtr;
 };
-struct BSVirtualPathingNode {
-    BSPathingLocation Location;
-    BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> spActionAtNode;
-};
-struct BSPathingNode {
-    BSPathingLocation Location;
-    BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> spActionAtNode;
-    NiPoint3 Tangent;
-};
 class BSPathingSolution : public BSIntrusiveRefCounted {
 public:
     BSTArray<BSVirtualPathingNode,BSTSmallArrayHeapAllocator<112> > VirtualPathingNodes;
@@ -1183,12 +1171,6 @@ struct __declspec(align(16)) SegmentData {
 struct __declspec(align(16)) TangentData {
     NiPoint3A UnitTangent;
     float fTangentLength;
-};
-class BSTAlignedScrapArrayAllocatorBase {
-public:
-    class ScrapHeap* pScrapHeap;
-    void* pBuffer;
-    unsigned iAllocSize;
 };
 // The 16-byte-aligned scrap allocator adds no fields to its base.
 typedef BSTArray<SegmentData,BSTAlignedScrapArrayAllocatorBase> SegmentArray;
@@ -1310,7 +1292,6 @@ void GatherTangentSmoothingData(BSPathingSolution& arPath, bool abLockStartTange
 
 // @f4 0x142495430
 namespace ns_TripleCheckRayFromEdge {
-struct BSNavmesh;
 
 // src: PDB 1.10.155 (BSFastNavmeshTriHandle)
 struct BSFastNavmeshTriHandle {
@@ -1496,7 +1477,6 @@ struct LocalNiPoint3
     float x, y, z;
 };
 
-class BSNavmesh;
 struct BSFastNavmeshEdgeLocation
 {
     void* pNavmesh;                  // 0x00
@@ -1510,7 +1490,6 @@ struct BSFastNavmeshEdgeLocation
     uint8_t pad24[4];                // 0x24
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -2350,7 +2329,6 @@ template void BSTArray<FastNavMeshEdgeLocationProxy, BSScrapArrayAllocator>::Con
 // @f4 0x142496fa0
 namespace ns_BSTArray_ConstructItems_BSNavmesh {
 
-class BSNavmesh;
 struct BSFastNavmeshTriHandle {
     const BSNavmesh* pNavMesh;
     unsigned short usTriangle;
@@ -2403,7 +2381,6 @@ public:
     NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
 };
 
-class BSNavmesh;
 struct BSFastNavmeshTriHandle {
     const BSNavmesh* pNavMesh;
     unsigned short usTriangle;
@@ -2789,7 +2766,6 @@ unsigned int FindFirstGreaterEqualSorted<float, ArrayQuickSortFunctor<float>, BS
 
 // @f4 0x142498400
 namespace ns_FindFirstGreaterEqualSorted_float_BSScrapArrayAllocator {
-class ScrapHeap;
 
 
 
@@ -4220,7 +4196,6 @@ ShaderBinding& ShaderBinding::TrianglePathSplitLocationAndAction_operator_assign
 // @f4 0x142499e40
 namespace ns_EdgeTraversal3FunctorWrapper_operator_call {
 // src: PC_PDB_2019 0x142499e40
-struct BSFastNavmeshEdgeLocation;
 // src: PC_PDB_2019 0x142499e40
 struct BSFastNavmeshEdgeHandle;
 // src: PC_PDB_2019 0x142499e40
@@ -4976,7 +4951,6 @@ uint32_t ScrapArray::BSTArray_BSNavmeshEdgeLocation_BSScrapArrayAllocator_Add(BS
 // @f4 0x14249ab30
 namespace ns_BSTArray_CrossedTriangle_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -5684,14 +5658,6 @@ void BSNavmeshMath_Find2DIntersection_BSPathfind(const Point2& a, const Point2& 
 namespace ns_GatherOpenOrWaterEdges {
 // src: PC_PDB_2019 0x14249b4c0
 
-struct BSNavmeshTriangle
-{
-    unsigned short Vertices[3];
-    unsigned short Triangles[3];
-    float fHeight;
-    unsigned int TriangleFlags;
-    unsigned char ucTraversalFlags;
-};
 
 class BSIntrusiveRefCounted
 {
@@ -6229,7 +6195,6 @@ void Array::BSTArray_SetAllocSize_BSPathingDoor(uint32_t count)
 
 // @f4 0x14249bf10
 namespace ns_BSTArray_SegmentData_BSTAlignedScrapArrayAllocator_16_Allocator_SetSize {
-class ScrapHeap;
 class BSTAlignedScrapArrayAllocatorBase {
 public:
     bool Allocate(uint8_t alignment, uint32_t count, uint32_t itemSize);
@@ -6273,7 +6238,6 @@ extern "C" bool BSTArray_SegmentData_BSTAlignedScrapArrayAllocator_16_Allocator_
 
 // @f4 0x14249bfb0
 namespace ns_BSTArray_TangentData_BSTAlignedScrapArrayAllocator_16_Allocator_SetSize {
-class ScrapHeap;
 
 class BSTAlignedScrapArrayAllocatorBase
 {

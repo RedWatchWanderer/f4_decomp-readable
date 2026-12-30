@@ -38,6 +38,8 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "shared/hknpQueryFilterData.h"
 #include "NiObject.h"
+#include "types/BSMultiBound.h"
+#include "types/BSTempEffect.h"
 
 // @f4 0x140180860
 namespace ns_BGSDecalManager_AddDecal {
@@ -1357,7 +1359,6 @@ struct __declspec(align(16)) NiMatrix3
 };
 
 
-class BSMultiBound;
 
 class BSMultiBoundShape : public NiRefObject
 {
@@ -2197,9 +2198,6 @@ namespace BSContainer
 }
 
 
-class BSTempEffect : public NiRefObject
-{
-};
 
 
 // The engine's array template; its iterator has a destructor (the loop test keeps a flag for the end() temporary).

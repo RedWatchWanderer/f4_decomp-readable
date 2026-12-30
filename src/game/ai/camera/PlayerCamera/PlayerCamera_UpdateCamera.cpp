@@ -6,6 +6,7 @@
 #include "Actor.h"
 #include "shared/HandleManager.h"
 #include "shared/InputEvent.h"
+#include "AIProcess.h"
 
 class NiQuaternion;
 class NiTransform {
@@ -172,10 +173,6 @@ public:
     float fHeading, fTimeInPitchZero, fOriginalPitchToZero;
     unsigned uiFurnitureCollisionGroup;
     bool bAllowAutoVanityMode, bBowZoomedIn, bFreeRotationReady, bCameraPosBuffered;
-};
-class AIProcess {
-public:
-    void RandomlyPlaySpecialIdles(Actor*);
 };
 class VATS {
 public:

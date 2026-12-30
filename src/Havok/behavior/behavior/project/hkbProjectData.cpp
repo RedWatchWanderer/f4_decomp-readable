@@ -10,7 +10,6 @@
 #include "havok_base.h"
 
 // @f4 0x1418e2760
-namespace ns_hkbProjectData_setStringData {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
@@ -35,7 +34,6 @@ void hkbProjectData::setStringData(hkbProjectStringData* stringData)
 {
     m_stringData = stringData;
 }
-}   // namespace ns_hkbProjectData_setStringData
 
 // @f4 0x1418e27f0
 namespace ns_hkbProjectData_ctor {

@@ -1,10 +1,10 @@
 #include "f4_common.h"
 #include "NiPointer.h"
+#include "types/BSTempEffect.h"
 
 // CleanupQueue<TempEffectQueuePolicy, DoNothingCleanupPolicy, TempEffectProcessPolicy,
 // DoNothingPostCleanupPolicy>::CleanupQueue() -- Game/Misc/DeferredDeleter.cpp
 
-class BSTempEffect;
 class IDDQueueCollection;
 
 

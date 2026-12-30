@@ -1,9 +1,9 @@
 // Functions of Havok/common/geometryutilities/mesh/memory/hkMemoryMeshMaterial in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkMeshMaterial.h"
 
 // @f4 0x141f59fe0
-namespace ns_hkMemoryMeshMaterial_reserveTextureSlot {
 // src: PC_PDB_2019 0x141f59fe0
 // Havok/Common/GeometryUtilities/Mesh/Memory/hkMemoryMeshMaterial.cpp
 
@@ -33,9 +33,6 @@ public:
     virtual bool equals(const hkMeshTexture* other) const = 0;
 };
 
-class hkMeshMaterial : public hkReferencedObject
-{
-};
 
 class hkMemoryMeshMaterial : public hkMeshMaterial
 {
@@ -76,4 +73,3 @@ int hkMemoryMeshMaterial::reserveTextureSlot(hkMeshTexture* newTex)
     }
     return i;
 }
-}   // namespace ns_hkMemoryMeshMaterial_reserveTextureSlot

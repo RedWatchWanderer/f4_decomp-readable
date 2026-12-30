@@ -42,6 +42,15 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "Actor.h"
 #include "shared/BSStringT.h"
+#include "types/BSFixedStringCS.h"
+#include "types/ExtraDataList.h"
+#include "types/TESConditionItem.h"
+#include "types/UI.h"
+#include "types/MessageMenuManager.h"
+#include "types/ScrapHeap.h"
+#include "shared/PipboyValue.h"
+#include "types/ContainerItemExtra.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x140bc6cd0
 namespace ns_TerminalMenu_lambda_3917b636_operator_call {
@@ -786,7 +795,6 @@ void TerminalMenu::SetWelcomeText() // src: PC_PDB_2019 0x140bc95b0
 
 // @f4 0x140bc97c0
 namespace ns_TerminalMenu_SetBodyText {
-class ExtraDataList;
 class ExtraTextDisplayData;
 class TESObjectREFR {
     char referenceData[0x100];
@@ -794,7 +802,6 @@ public:
     ExtraDataList* spExtraList;
     ExtraDataList* GetExtraList() const { return spExtraList; }
 };
-class TESConditionItem;
 class TESCondition {
     TESConditionItem* pHead;
 public:
@@ -1160,13 +1167,7 @@ void TerminalMenu_OnMenuItemPress(TerminalMenu* a_menu)
 
 // @f4 0x140bca6a0
 namespace ns_TerminalMenu_ShouldHandleEvent {
-class BSFixedString;
 
-// src: modding community (UI: the menu manager; GetMenuOpen is UI::GetMenuOpen)
-class UI {
-public:
-    bool GetMenuOpen(const BSFixedString& menu);
-};
 
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;  // the UI singleton (modding community: UI::GetSingleton)
 
@@ -1238,7 +1239,6 @@ bool TerminalMenu_CanHandleWhenDisabled(char* self, char* apEvent)
 
 // @f4 0x140bcac60
 namespace ns_TerminalMenu_OnHolotapeActivate {
-class MessageMenuManager;
 class BGSNote;
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -1261,7 +1261,6 @@ namespace SendHUDMessage
 void ShowHUDMessage(const char* apcMessageA, const char* apcSoundA, bool abThrottle, bool abWarning) throw();
 }
 
-class ScrapHeap;
 struct BSScrapArrayAllocator
 {
     BSScrapArrayAllocator() throw() : pScrapHeap(0), pData(0), uiCapacity(0) {}
@@ -2706,21 +2705,7 @@ int TerminalMenu_lambda_8a3e806b_operator_call(LambdaClosure* self, void* unused
 // @f4 0x140bce840
 namespace ns_TerminalMenu_lambda_3b6d3d39_operator_call {
 // src: PC_PDB_2019 (callee signatures)
-class ExtraDataList;
 
-// src: RTTI and PC_PDB_2019 (PipboyValue::GetId)
-class PipboyValue
-{
-public:
-    virtual ~PipboyValue();
-    uint32_t GetId() const;
-
-private:
-    uint32_t id;
-    bool dirty;
-    bool newlyCreated;
-    PipboyValue* parent;
-};
 
 // src: PC_PDB_2019 (PipboyObject member accessors)
 template <class T>
@@ -3127,7 +3112,6 @@ int TerminalMenu_lambda_515cab96_operator_call(void* apArg1)
 // @f4 0x140bcef50
 namespace ns_TerminalMenu_lambda_8ca1b96e_operator_call {
 class TESFile;
-class ContainerItemExtra;
 
 class TESForm
 {
@@ -3448,10 +3432,6 @@ uint32_t BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Add_unsigned_int6
 
 // @f4 0x140bcf490
 namespace ns_ArrayBuildHeap_BSFixedStringCS_lambda_1c934802_BSScrapArrayAllocator {
-struct BSFixedStringCS
-{
-    uint64_t opaque;
-};
 
 struct BSTArray
 {
@@ -3523,9 +3503,6 @@ uint32_t BSCRC32_CRC_void_BSIntToType_TerminalMenu(uint64_t* source, uint32_t se
 
 // @f4 0x140bcf5f0
 namespace ns_BSTArray_ConstructItems_BSFixedStringCS {
-class BSFixedStringCS {
-    const char* data;
-};
 extern BSFixedStringCS* BSFixedStringCS_ctor_2(BSFixedStringCS*, const BSFixedStringCS&);
 
 template<class T, class Allocator>
@@ -4059,13 +4036,6 @@ namespace detail {
     };
 }
 
-class TESConditionItem;
-class TESCondition {
-public:
-    bool IsTrue(TESObjectREFR* actionRef, TESObjectREFR* targetRef) const;
-
-    TESConditionItem* head;
-};
 
 // src: PC_PDB_2019 0x1401b2e10
 const char* GetTextAfterLocalizationId(const detail::BSFixedString<char, true>& text);
@@ -5461,10 +5431,6 @@ ExtraObj::~ExtraObj() {
 
 // @f4 0x140bd1580
 namespace ns_HackingGame_WordBucket_dtor {
-struct BSFixedStringCS
-{
-    void* value;
-};
 
 void BSFixedStringCS_dtor(BSFixedStringCS*);
 void BSTArrayHeapAllocator_Deallocate(void*);

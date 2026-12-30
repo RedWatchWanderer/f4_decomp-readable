@@ -7,6 +7,7 @@
 #include "NiObject.h"
 #include <stdlib.h>
 #include "NiExtraData.h"
+#include "types/BSFurnitureMarker.h"
 
 // @f4 0x141cc6bf0
 namespace ns_BSFurnitureMarkerNode_CreateObject {
@@ -86,7 +87,6 @@ private:
     void* m_name;  // 0x10
 };
 
-class BSFurnitureMarker;
 
 // The dynamic array a furniture marker node keeps its markers in.
 struct BSFurnitureMarkerArray

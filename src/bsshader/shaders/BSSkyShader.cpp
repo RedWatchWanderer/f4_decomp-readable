@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "shared/NiColorA.h"
+#include "types/BSSkyShader.h"
 
 // @f4 0x14287abf0
 namespace ns_BSSkyShader_ctor {
@@ -711,16 +712,10 @@ void BSSkyShader::GetTechniqueName(uint32_t techniqueID, char* buffer, uint32_t 
 }   // namespace ns_BSSkyShader_GetTechniqueName
 
 // @f4 0x14287bc30
-namespace ns_BSSkyShader_ResetCloudTexcoordOffsets {
 // src: PC_PDB_2019 0x14287bc30
 
 extern volatile __int64 BSSkyShader_pCloudTexCoordOffset[32];
 
-class BSSkyShader
-{
-public:
-	static void ResetCloudTexcoordOffsets();
-};
 
 void BSSkyShader::ResetCloudTexcoordOffsets()
 {
@@ -729,7 +724,6 @@ void BSSkyShader::ResetCloudTexcoordOffsets()
 		BSSkyShader_pCloudTexCoordOffset[i] = 0;
 	}
 }
-}   // namespace ns_BSSkyShader_ResetCloudTexcoordOffsets
 
 // @f4 0x14287bc60
 // Returns argument 1 unchanged.

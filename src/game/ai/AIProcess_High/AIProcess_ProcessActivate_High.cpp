@@ -8,14 +8,11 @@
 #include "TESObjectREFR.h"
 #include "ActorPackage.h"
 #include "shared/HandleManager.h"
+#include "types/PackageLocation.h"
+#include "types/DoorTeleportData.h"
 
 struct TESPackage;
 struct TESWorldSpace;
-struct PackageLocation
-{
-    TESObjectREFR *GetLocReference() const;
-};
-class DoorTeleportData;
 
 #include "NiPoint3.h"
 

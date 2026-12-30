@@ -17,6 +17,11 @@
 #include "BSExtraData.h"
 #include "IKeywordFormBase.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/BaseExtraList.h"
+#include "types/INSTANCE_FILTER.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/CombatController.h"
+#include "types/BGSEquipSlot.h"
 
 // @f4 0x1409ccfd0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -261,15 +266,6 @@ public:
     bool bFlag156;
 };
 
-class BaseExtraList {
-public:
-    bool RemoveExtra(uint8_t aeType);
-    BSExtraData* GetExtraData(uint8_t aeType) const;
-
-    uint64_t pHead;
-    uint64_t ppTail;
-    uint64_t pFlags;
-};
 
 class TBO_InstanceData {
 public:
@@ -532,7 +528,6 @@ public:
     TESForm* GetOwner() const;
 };
 
-struct INSTANCE_FILTER;
 class TESContainer;
 class Actor;
 
@@ -542,7 +537,6 @@ public:
     uint64_t unk38[3];
 };
 
-class LOADED_REF_DATA;
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public TESObjectREFRPad30, public IKeywordFormBase, public ActorValueOwner {
 public:
     ObjectRefHandle GetHandle();
@@ -583,10 +577,6 @@ public:
     ObjectRefHandle GetCurrentFurniture() const; // GetOccupiedFurniture
 };
 
-class CombatController {
-public:
-    void UpdateCurrentCombatStyle();
-};
 
 class NiAVObject;
 
@@ -661,7 +651,6 @@ public:
     ObjectRefHandle hLastUsedPowerArmor; // 0xd90
 };
 
-class BGSEquipSlot;
 
 class ActorEquipManager {
 public:

@@ -15,6 +15,30 @@
 #include "NiPointer.h"
 #include "shared/NiBinaryStream.h"
 #include "BSFixedString.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiTransformData.h"
+#include "types/NiRTTI.h"
+#include "types/NiNode.h"
+#include "types/NiSwitchNode.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSGeometry.h"
+#include "types/NiTriStrips.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/NiGeometry.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiParticles.h"
+#include "types/NiParticleSystem.h"
+#include "types/BSLines.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/NiStream.h"
+#include "types/NiRotKey.h"
+#include "types/NiPosKey.h"
+#include "types/NiFloatKey.h"
 
 // @f4 0x141c1fc00
 namespace ns_NiTransformInterpolator_CreateClone {
@@ -79,7 +103,6 @@ public:
     static void operator delete(void* memory);
 };
 
-class NiCloningProcess;
 
 class NiKeyBasedInterpolator : public NiObject
 {
@@ -90,9 +113,6 @@ private:
     unsigned char m_interpolatorState[8];
 };
 
-class NiTransformData : public NiObject
-{
-};
 
 class NiTransformInterpolator;
 extern "C" void NiTransformInterpolator_CopyMembers(NiTransformInterpolator* source, NiTransformInterpolator* clone,
@@ -146,12 +166,10 @@ NiObject* NiTransformInterpolator::CreateClone(NiCloningProcess& kCloning)
 
 // @f4 0x141c1fd40
 namespace ns_NiTransformInterpolator_CopyMembers {
-class NiCloningProcess;
 
 
 
 class NiTransformInterpolator;
-struct NiTransformData;
 
 class NiKeyBasedInterpolator
 {
@@ -180,9 +198,6 @@ public:
     uint16_t m_usLastScaleIdx;
 };
 
-struct NiTransformData : NiRefObject
-{
-};
 
 // src: PC_PDB_2019 0x141c1fd40 (function name)
 // src: PDB 1.10.155 (parameter names, class names, member names, member types, base classes)
@@ -221,71 +236,12 @@ namespace ns_NiTransformInterpolator_RegisterStreamables {
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
-class NiStream;
 
-// Gamebryo's base object: its virtual slots 00-1F after CommonLibF4 NiObject.h and NiRefObject.h.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual NiTriStrips* IsTriStrips();
-    virtual BSTriShape* IsTriShape();
-    virtual BSDynamicTriShape* IsDynamicTriShape();
-    virtual BSSegmentedTriShape* IsSegmentedTriShape();
-    virtual BSSubIndexTriShape* IsSubIndexTriShape();
-    virtual NiGeometry* IsNiGeometry();
-    virtual NiTriBasedGeom* IsNiTriBasedGeom();
-    virtual NiTriShape* IsNiTriShape();
-    virtual NiParticles* IsParticlesGeom();
-    virtual NiParticleSystem* IsParticleSystem();
-    virtual BSLines* IsLinesGeom();
-    virtual NiLight* IsLight();
-    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
-    virtual NiObject* CreateClone(NiCloningProcess& cloneData);
-    virtual void LoadBinary(NiStream& stream);
-    virtual void LinkObject(NiStream& stream);
-    virtual bool RegisterStreamables(NiStream& stream);
-    virtual void SaveBinary(NiStream& stream);
-    virtual bool IsEqual(NiObject* object);
-
-    unsigned char unknown008[0x8];
-};
 
 // src: RTTI (NiKeyBasedInterpolator)
 class NiKeyBasedInterpolator : public NiObject
@@ -294,10 +250,6 @@ public:
     bool NiKeyBasedInterpolator_RegisterStreamables(NiStream& stream);   // NiKeyBasedInterpolator::RegisterStreamables, the base class's own
 };
 
-// src: RTTI (NiTransformData)
-class NiTransformData : public NiObject
-{
-};
 
 // src: RTTI (NiTransformInterpolator); the data field as the NIF format names it (NifTools nif.xml).
 class NiTransformInterpolator : public NiKeyBasedInterpolator
@@ -326,56 +278,15 @@ namespace ns_NiTransformInterpolator_SaveBinary {
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
-class NiStream;
 
 
 
 
-// Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
-// declared in reverse, the order Visual C++ gives their slots).
-class NiStream
-{
-public:
-    virtual ~NiStream();
-    virtual bool Load(const char* fileName);
-    virtual bool Load(char* buffer, uint64_t bufferSize);
-    virtual bool Load(NiBinaryStream* input);
-    virtual bool Save(const char* fileName);
-    virtual bool Save(char*& buffer, uint64_t& bufferSize);
-    virtual bool Save(NiBinaryStream* output);
-    virtual bool RegisterFixedString(const BSFixedString& string);
-    virtual bool RegisterSaveObject(NiObject* object);
-    virtual void ChangeObject(NiObject* newObject);
-    virtual uint32_t GetLinkIDFromObject(const NiObject* object) const;
-    virtual void SaveLinkID(const NiObject* object);
-
-    unsigned char unknown008[0x398];
-    NiBinaryStream* ostr;        // src: CommonLibF4 NiStream.h
-};
 
 // src: RTTI (NiKeyBasedInterpolator)
 class NiKeyBasedInterpolator : public NiObject
@@ -393,10 +304,6 @@ public:
     unsigned char unknown000[0x20];
 };
 
-// src: RTTI (NiTransformData)
-class NiTransformData : public NiObject
-{
-};
 
 // src: RTTI (NiTransformInterpolator); its fields as the NIF format names them (NifTools nif.xml).
 class NiTransformInterpolator : public NiKeyBasedInterpolator
@@ -650,9 +557,6 @@ namespace ns_NiTransformInterpolator_GetKeyCount {
 // Private stand-ins until include/ has the types; the key groups as the NIF format describes them (NifTools
 // nif.xml: number of keys, key type, keys), with the size in bytes of one key.
 // src: RTTI (NiTransformData)
-class NiRotKey;
-class NiPosKey;
-class NiFloatKey;
 class NiTransformData : public NiObject
 {
 public:
@@ -712,9 +616,6 @@ namespace ns_NiTransformInterpolator_GetKeyType {
 // Private stand-ins until include/ has the types; the key groups as the NIF format describes them (NifTools
 // nif.xml: number of keys, key type, keys), with the size in bytes of one key.
 // src: RTTI (NiTransformData)
-class NiRotKey;
-class NiPosKey;
-class NiFloatKey;
 class NiTransformData : public NiObject
 {
 public:
@@ -798,9 +699,6 @@ namespace ns_NiTransformInterpolator_GetKeyArray {
 // Private stand-ins until include/ has the types; the key groups as the NIF format describes them (NifTools
 // nif.xml: number of keys, key type, keys), with the size in bytes of one key.
 // src: RTTI (NiTransformData)
-class NiRotKey;
-class NiPosKey;
-class NiFloatKey;
 class NiTransformData : public NiObject
 {
 public:
@@ -860,9 +758,6 @@ namespace ns_NiTransformInterpolator_GetKeyStride {
 // Private stand-ins until include/ has the types; the key groups as the NIF format describes them (NifTools
 // nif.xml: number of keys, key type, keys), with the size in bytes of one key.
 // src: RTTI (NiTransformData)
-class NiRotKey;
-class NiPosKey;
-class NiFloatKey;
 class NiTransformData : public NiObject
 {
 public:
@@ -918,11 +813,6 @@ namespace ns_NiTransformInterpolator_GuaranteeTimeRange {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-// src: RTTI (NiTransformData)
-class NiTransformData : public NiObject
-{
-};
 
 // Makes a transform data's keys cover a time range.
 void NiTransformData_GuaranteeKeysAtStartAndEnd(NiTransformData* data, float start, float end);

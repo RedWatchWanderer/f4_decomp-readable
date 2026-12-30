@@ -19,6 +19,12 @@
 #include "shared/NiColor.h"
 #include "shared/ImageSpaceEffectParam.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/NiCamera.h"
+#include "types/BSPortalGraphEntry.h"
+#include "types/BSCompoundFrustum.h"
+#include "types/BSCullingProcess.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BSScaleformRenderer.h"
 
 // @f4 0x1401dc830
 namespace ns_LocalMapCamera_ctor {
@@ -193,7 +199,6 @@ public:
     T* object;
 };
 
-class NiCamera;
 
 // A camera that the game drives.  src: RTTI
 class TESCamera {
@@ -213,8 +218,6 @@ public:
     NiPointer<NiCamera> camera;              // src: reasoned (+0x58)
 };
 
-class NiCamera : public NiRefObject {
-};
 
 LocalMapCamera::~LocalMapCamera()
 {
@@ -271,7 +274,6 @@ struct RoomMapAllocator {};
 class RoomScatterTable : public RoomMapKernel,public RoomMapAllocator {public:void* pTable;};
 struct RoomHashMapTraits {};
 class RoomMap : public RoomHashMapTraits,public RoomScatterTable {};
-class BSPortalGraphEntry;class BSCompoundFrustum;
 class BSCullingProcess : public NiCullingProcess {
 public:
  enum BSCPCullingType { CULLTYPE_MAP=3 };
@@ -407,9 +409,6 @@ class NiNode : public NiRefObject
 {
 };
 
-class NiCamera : public NiRefObject
-{
-};
 
 class TESCameraState
 {
@@ -439,13 +438,6 @@ public:
     T* pPtr;
 };
 
-class BSCullingProcess
-{
-public:
-    virtual ~BSCullingProcess();
-
-    char cullingState[0x198];
-};
 
 class TESCamera
 {
@@ -613,7 +605,6 @@ public:
 extern void BSShaderAccumulator_ClearGroupPasses(BSShaderAccumulator*, int, bool);
 
 class TESObjectCELL;
-struct BSTObjectArenaScrapAlloc;
 template <class T, class Alloc, int N> class BSTObjectArena;
 typedef BSTObjectArena<TESObjectCELL*, BSTObjectArenaScrapAlloc, 32> OverlappedCellArena;
 class TESObjectCELL {
@@ -693,7 +684,6 @@ inline TES* TES::GetSingleton() {
 }
 
 class ScrapHeap;
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {};
 template <class T, class Alloc, int N> class BSTObjectArena : public Alloc {
 public:
     struct Page {
@@ -986,10 +976,6 @@ public:
     char state[0x38];
     void SetRendererTexture(void* texture) { pRendererTexture = texture; }
     void* pRendererTexture;
-};
-class BSScaleformRenderer {
-public:
-    void SetCurrentRenderTarget();
 };
 struct BSScaleformManager {
     static BSScaleformManager* GetSingleton();

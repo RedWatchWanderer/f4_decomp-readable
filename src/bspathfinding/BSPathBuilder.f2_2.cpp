@@ -6,6 +6,7 @@
 #include "shared/IPathBuilderTracker.h"
 #include "shared/BSPathingActorAttributes.h"
 #include "BSScrapArray.h"
+#include "types/BSPathingRequest.h"
 
 // @f4 0x142525910
 namespace ns_BSPathBuilder_FindEntryPoint {
@@ -86,11 +87,6 @@ class BSNavmesh {
     }
 };
 class NullPathBuilderTracker : public IPathBuilderTracker {};
-class BSPathingRequest {
-  public:
-    char pathingParameters[192];
-    BSPathingActorAttributes ActorAttributes;
-};
 class ScrapHeap;
 class BSScrapArrayAllocator {
   public:

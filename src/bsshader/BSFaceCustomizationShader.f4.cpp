@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "shared/NiColorA.h"
+#include "types/BSTriShape.h"
+#include "types/BSReloadShaderI.h"
 
 // @f4 0x1428839a0
 namespace ns_BSFaceCustomizationShader_ctor {
@@ -31,20 +33,12 @@ public:
 };
 
 
-class BSTriShape : public NiRefObject
-{
-};
 
 BSTriShape* BSGraphics_Utility_CreateTriShape(unsigned int uiNumTriangles, unsigned short* pIndices, unsigned int uiNumVertices,
     NiPoint3* pPositions, NiPoint2* pTexCoords, NiColorA* pColors, NiPoint3* pNormals, NiPoint3* pBinormals,
     NiPoint3* pTangents, NiColorA* pSkinBoneWeights, NiColorA* pLandscapeData1, unsigned char* pSkinBoneIndices,
     NiColorA* pLandscapeData2, NiColorA* pEyeData, float* pPositionFloats, bool bDynamic);
 
-class BSReloadShaderI
-{
-public:
-    virtual void ReloadShaders(void* pStream) = 0;
-};
 
 class BSShader : public NiRefObject, public BSReloadShaderI
 {

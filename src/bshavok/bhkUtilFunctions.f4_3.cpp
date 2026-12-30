@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "MemoryManager.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/hkLocalFrame.h"
 
 // @f4 0x141d91480
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
@@ -279,7 +280,6 @@ struct hknpBSMaterialProperties : public hkReferencedObject
     hkArray<hknpBSMaterial, hkContainerHeapAllocator> m_MaterialA;
 };
 
-class hkLocalFrame;
 struct hknpBodyCinfo
 {
     const hknpShape* m_shape;
@@ -751,7 +751,6 @@ struct hknpBSMaterialProperties : public hkReferencedObject
     hkArray<hknpBSMaterial, hkContainerHeapAllocator> m_MaterialA;
 };
 
-class hkLocalFrame;
 struct hknpBodyCinfo
 {
     const hknpShape* m_shape;

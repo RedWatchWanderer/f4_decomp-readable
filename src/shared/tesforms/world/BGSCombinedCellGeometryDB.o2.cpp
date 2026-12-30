@@ -16,6 +16,10 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "BSTSingletonImplicit.h"
 #include "Setting.h"
+#include "types/BSGeometry.h"
+#include "types/BSFadeNode.h"
+#include "types/TESObjectCELL.h"
+#include "TESForm.h"
 
 // @f4 0x140370730
 namespace ns_BSTScatterTableKernel_SetAt_NiPointer_NiNode_BSTScatterTableHeapAllocator {
@@ -346,8 +350,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aruiCRC, unsigned __int64 auiData, unsigned int auiSeed) throw();
 }
 
-class BSGeometry;
-class BSFadeNode;
 
 
 
@@ -564,18 +566,7 @@ bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BGSCombinedCellGeometryDB
 }   // namespace ns_BSResource_REntryCache_TryAcquireWriteOrResetCtrl_ModelDB
 
 // @f4 0x140371740
-namespace ns_BGSCombinedCellGeometryDB_LoadTask_TryFinish {
-class TESObjectCELL
-{
-public:
-    void AttachCombinedObjectArt();
-};
 
-class TESForm
-{
-public:
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
-};
 
 class TES
 {
@@ -742,7 +733,6 @@ bool BGSCombinedCellGeometryDB::LoadTask::TryFinish()
     }
     return bResult;
 }
-}   // namespace ns_BGSCombinedCellGeometryDB_LoadTask_TryFinish
 
 // @f4 0x140371860
 namespace ns_BSBTreeFile_PGFSEDL_TryInsertAt_BGSCombinedCellGeometryDB {

@@ -4,58 +4,17 @@
 #include "shared/NiTPrimitiveArray.h"
 #include "NiPointer.h"
 #include "shared/ImageSpaceEffect.h"
+#include "types/BSTriShape.h"
+#include "types/ImageSpaceBaseData.h"
+#include "types/ImageSpaceModData.h"
+#include "types/ImageSpaceData.h"
+#include "types/ImageSpaceLUTData.h"
+#include "types/ImageSpaceManager.h"
+#include "types/ImageSpaceEffectDepthOfField.h"
 
 // @f4 0x1428d0e10
-namespace ns_ImageSpaceEffectDepthOfField_IsActive {
-class BSTriShape;
 class NiTexture;
 namespace BSGraphics { class Texture; }
-struct ImageSpaceBaseData {
-    float fHDRDataA[9];
-    float fCinematicDataA[3];
-    float fTintDataA[4];
-    float fDOFDataA[6];
-};
-struct ImageSpaceModData { float fDataA[20]; };
-class ImageSpaceData {
-public:
-    ImageSpaceBaseData kBaseData;
-    ImageSpaceModData kModData;
-    float fHighestTintAmount, fHighestFadeAmount;
-};
-class ImageSpaceLUTData {
-public:
-    BSFixedString pFilenameA[4];
-    float fWeightA[4];
-    NiPointer<NiTexture> spTextureA[4];
-    BSGraphics::Texture* pTextureA[4];
-};
-class ImageSpaceManager {
-public:
-    int ScissorRect[4];
-    NiTPrimitiveArray<ImageSpaceEffect*> pEffectList;
-    NiPointer<BSTriShape> spScreenTriShape;
-    NiPointer<BSTriShape> spScreenTriShapeColors;
-    NiPointer<BSTriShape> spDynamicScreenTriShape;
-    NiPointer<BSTriShape> spPartialScreenTriShape;
-    bool bEnablePartialRender;
-    int iMainTarget;
-    float kRefractionTint[4];
-    const ImageSpaceBaseData* pBaseData;
-    const ImageSpaceBaseData* pOverRideBaseData;
-    const ImageSpaceBaseData* pUnderwaterBaseData;
-    ImageSpaceBaseData* pConsoleBaseData;
-    ImageSpaceData kCurrentEOFData;
-    ImageSpaceLUTData LUTData;
-    ImageSpaceLUTData* pOverrideLUTData;
-    float MotionBlurIntensity, MotionBlurMaxBlur;
-    unsigned int ForceNoBokehDepthOfField;
-    bool bIsReady, bSaveTarget, UseBokehDepthOfField;
-};
-class ImageSpaceEffectDepthOfField {
-public:
-    virtual bool IsActive() const;
-};
 extern bool bScreenSpaceBokeh_uValue_str;
 extern bool ImageSpaceEffectHDR_UsePipboyScreenMask;
 extern bool bDoDepthOfField_uValue_str;
@@ -75,7 +34,6 @@ bool ImageSpaceEffectDepthOfField::IsActive() const {
     const bool underwaterPositive = underwater ? 0.0f < underwater->fDOFDataA[0] : false;
     return (positive || underwaterPositive) && bDoDepthOfField_uValue_str && !inRange;
 }
-}   // namespace ns_ImageSpaceEffectDepthOfField_IsActive
 
 // @f4 0x1428d0e90
 namespace ns_ImageSpaceEffectDepthOfField_DoDepth {

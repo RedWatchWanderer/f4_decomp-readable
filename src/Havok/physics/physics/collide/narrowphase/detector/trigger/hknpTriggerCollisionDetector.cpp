@@ -360,7 +360,6 @@ unsigned char hknpTriggerCollisionCache::getState() const
 }   // namespace ns_hknpTriggerCollisionCache_getState
 
 // @f4 0x141789070
-namespace ns_hknpTriggerCollisionCache_setState {
 // src: PC_PDB_2019 0x141789070  hknpTriggerCollisionCache::setState
 struct hknpTriggerCollisionCache
 {
@@ -373,4 +372,3 @@ void hknpTriggerCollisionCache::setState(unsigned char state)
 {
     this->state = state;
 }
-}   // namespace ns_hknpTriggerCollisionCache_setState

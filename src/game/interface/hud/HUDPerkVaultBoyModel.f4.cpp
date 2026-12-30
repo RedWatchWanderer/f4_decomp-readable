@@ -12,6 +12,9 @@
 #include "shared/BSTValueEvent.h"
 #include "BSTSingletonSDM.h"
 #include "BSTEventSource.h"
+#include "types/BSFixedStringCS.h"
+#include "types/BGSPerk.h"
+#include "types/BGSSoundDescriptorForm.h"
 
 // @f4 0x140a7ad60
 namespace ns_HUDPerkVaultBoyModel_dtor {
@@ -302,12 +305,6 @@ namespace BSTGlobalEvent {
 class ShowingDialogueSpeechChallengeAnim;
 template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -379,12 +376,6 @@ namespace BSTGlobalEvent {
 class ShowingVATSCritAnim;
 template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -609,23 +600,6 @@ public:
 
     void* data;
 };
-// A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
-    ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
-
-    // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
-
-    // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
-    // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_dtor();
-
-    void* data;
-};
 
 // The value of HUDPerkVaultBoySwfDisplayEvent: a string and 16 bytes of plain data.  src: modding community (Buffout
 // 4 PDB, name); layout src: reasoned (one BSFixedString destroyed, 24 bytes before the flag)
@@ -804,7 +778,6 @@ namespace BSTGlobalEvent
 
 // The value type's layout is from BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent>::BSTEventValueData's copy
 // constructor (0x140a780f0): a string, an 8-byte value and three bytes.  Its member names are placeholders (the real ones are not known).
-class BGSPerk;
 
 struct HUDPerkVaultBoyData
 {
@@ -888,7 +861,6 @@ public:
 };
 
 // src: PC_PDB_2019 BGSSoundDescriptorForm
-class BGSSoundDescriptorForm;
 
 // What the perk Vault Boy shows.  src: PC_PDB_2019 HUDPerkVaultBoyData
 struct HUDPerkVaultBoyData {

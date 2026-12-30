@@ -3,15 +3,12 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "Setting.h"
+#include "types/BSInputEnableLayer.h"
 
 // @f4 0x1413cfe20
 namespace ns_GameScript_st_InputEnableLayer_Create {
 namespace BSScript { class IVirtualMachine; }
 
-class BSInputEnableLayer {
-public:
-    unsigned int DecRef();
-};
 
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];

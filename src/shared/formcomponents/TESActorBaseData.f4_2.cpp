@@ -4,6 +4,8 @@
 #include <new>
 #include "TESForm.h"
 #include "shared/FACTION_RANK.h"
+#include "types/ACTOR_BASE_DATA.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x140148170
 namespace ns_TESActorBaseData_dtor {
@@ -41,17 +43,6 @@ public:
     virtual void ClearDataComponent();
 };
 
-struct ACTOR_BASE_DATA
-{
-    unsigned int uiFlags;
-    short sXPValueOffset;
-    unsigned short usLevel;
-    unsigned short usCalcLevelMin;
-    unsigned short usCalcLevelMax;
-    short sDispositionBase;
-    unsigned short usBaseTemplateUseFlags;
-    short sBleedoutOverride;
-};
 
 class TESActorBaseData : public BaseFormComponent
 {
@@ -141,7 +132,6 @@ struct BSTTuple
 
 class TESBoundObject;
 class TESGlobal;
-class BGSKeyword;
 
 struct ContainerItemExtra
 {

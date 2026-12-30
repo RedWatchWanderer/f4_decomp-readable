@@ -11,6 +11,12 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/bhkPhysicsSystem.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpPhysicsSystem.h"
+#include "types/NiCollisionObject.h"
+#include "types/bhkNPCollisionObjectBase.h"
 
 // @f4 0x141d7e7d0
 namespace ns_bhkNPCollisionObject_CreateClone {
@@ -56,8 +62,6 @@ public:
     }
 };
 
-class NiCloningProcess;
-class bhkPhysicsSystem;
 
 class NiCollisionObject : public NiObject
 {
@@ -349,7 +353,6 @@ void bhkNPCollisionObject::SetMotionType(hknpMotionPropertiesId::Preset motionTy
 // @f4 0x141d7f060
 namespace ns_bhkNPCollisionObject_dtor {
 
-struct hknpBodyIdBaseDiscriminant;
 
 
 class hknpThreadSafetyCheck
@@ -440,7 +443,6 @@ public:
 };
 
 class hknpPhysicsSystemData;
-class hknpPhysicsSystem;
 class bhkPhysicsSystem : public NiRefObject
 {
 public:
@@ -452,19 +454,7 @@ public:
 };
 
 
-class NiCollisionObject : public NiObject
-{
-public:
-    virtual ~NiCollisionObject();
 
-    NiAVObject* pSceneObject;   // 10
-};
-
-class bhkNPCollisionObjectBase : public NiCollisionObject
-{
-public:
-    hkUint32 uiFlags;   // 18
-};
 
 class bhkNPCollisionObject : public bhkNPCollisionObjectBase
 {
@@ -603,11 +593,6 @@ class bhkPhysicsSystem;
 class hknpBSWorld;
 
 
-// src: PC_PDB_2019 0x141d80260
-class bhkNPCollisionObjectBase
-{
-    std::aligned_storage<0x20, 8>::type collisionObjectState; // src: reasoned name for the base state
-};
 
 // src: PC_PDB_2019 0x14001f890
 struct hknpBodyId : public hkHandle<hkUint32, 0x7fffffff, hknpBodyId>

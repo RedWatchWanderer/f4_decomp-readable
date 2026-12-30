@@ -23,13 +23,50 @@
 #include "shared/hknpSimulation.h"
 #include "shared/hknpBroadPhase.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/hkThreadPool.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hkCriticalSection.h"
+#include "types/hkbPhysicsInterface.h"
+#include "types/hkStreamReader.h"
+#include "types/hkLocalFrame.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpMotionIdBaseDiscriminant.h"
+#include "types/hknpBodyQualityIdBaseDiscriminant.h"
+#include "types/hknpMaterialIdBaseDiscriminant.h"
+#include "types/hkMultiThreadCheck.h"
+#include "types/hkClass.h"
+#include "types/hkbCharacterController.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/hkpConstraintData.h"
+#include "types/hkpConstraintAtom.h"
+#include "types/hknpConstraint.h"
+#include "types/hkCommand.h"
+#include "types/hknpWorldSignals.h"
+#include "types/hknpSpaceSplitter.h"
+#include "types/hknpCollisionCacheManager.h"
+#include "types/hknpCollisionDispatcher.h"
+#include "types/hknpCollisionQueryDispatcherBase.h"
+#include "types/hknpContactConstraintSolver.h"
+#include "types/hknpConstraintAtomSolver.h"
+#include "types/hknpDeactivationManager.h"
+#include "types/hkPrimaryCommandDispatcher.h"
+#include "types/hkSecondaryCommandDispatcher.h"
+#include "types/hknpMaterialLibrary.h"
+#include "types/hknpMotionPropertiesLibrary.h"
+#include "types/hknpShapeTagCodec.h"
+#include "types/hknpNullShapeTagCodec.h"
+#include "types/hknpEventDispatcher.h"
+#include "types/hknpInternalCommandProcessor.h"
+#include "types/hknpPostCollideTask.h"
+#include "types/hknpPostSolveTask.h"
+#include "types/hknpSimulationContext.h"
+#include "types/hknpActionManager.h"
+#include "types/hkSimplePropertyValue.h"
 
 // @f4 0x1418d42c0
 namespace ns_hkbnpPhysicsInterface_ctor_hknpWorldCinfo {
 class hkTaskQueue : public hkReferencedObject {};
-class hkThreadPool : public hkReferencedObject {};
-class hkBlockStreamAllocator : public hkReferencedObject {};
-class hkCriticalSection;
 struct hkMultiThreadCheck {
   unsigned m_threadId;
   int m_stackTraceId;
@@ -67,8 +104,6 @@ class hknpWorld : public hkReferencedObject {
 public:
   hknpWorld(const hknpWorldCinfo &);
 };
-class hkbPhysicsInterface : public hkReferencedObject,
-                            public hkbSpatialQueryInterface {};
 class __multiple_inheritance hkbnpPhysicsInterface;
 class hkbnpPhysicsInterface : public hkbPhysicsInterface {
   hkRefPtr<hknpWorld> m_world;
@@ -142,10 +177,6 @@ public:
     }
 };
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
 
 
@@ -204,7 +235,6 @@ public:
 
 class hkTaskQueue : public hkReferencedObject {};
 class hkThreadPool : public hkReferencedObject {};
-class hkBlockStreamAllocator : public hkReferencedObject {};
 
 class hkaRaycastInterface {
 public:
@@ -256,19 +286,11 @@ hkbnpPhysicsInterface::~hkbnpPhysicsInterface() {
 
 // @f4 0x1418d4b60
 namespace ns_hkbnpPhysicsInterface_onBodyCreatedSignal {
-class hkStreamReader;
 class hkTaskQueue;
-class hkThreadPool;
-class hkBlockStreamAllocator;
-class hkCriticalSection;
 class hknpMotionManager;
 class hknpWorld;
 
 
-// src: PDB 1.10.155 (base, size 0x10; the virtual functions are not written)
-class hkLocalFrame : public hkReferencedObject
-{
-};
 
 // src: PDB 1.10.155 (base, the constructors with their parameter names, the destructor, getStreamWriter, members at their offsets, size 0x20)
 class hkOArchive : public hkReferencedObject
@@ -332,25 +354,9 @@ namespace hkSerializeUtil
 
 extern "C" const hkClass hkLocalFrameClass; // the hkLocalFrame class
 
-// src: PDB 1.10.155 (base and size 0x4)
-struct hknpBodyIdBaseDiscriminant
-{
-};
 
-// src: PDB 1.10.155 (base and size 0x4)
-struct hknpMotionIdBaseDiscriminant
-{
-};
 
-// src: PDB 1.10.155 (base and size 0x1)
-struct hknpBodyQualityIdBaseDiscriminant
-{
-};
 
-// src: PDB 1.10.155 (base and size 0x2)
-struct hknpMaterialIdBaseDiscriminant
-{
-};
 
 
 // src: PDB 1.10.155 (accessWords, set, getSize, members at their offsets, size 0x18; the storage members are written flat)
@@ -452,18 +458,6 @@ struct hknpBodyCinfo
     hkRefPtr<hkLocalFrame> m_localFrame;
 };
 
-// src: PDB 1.10.155 (members at their offsets, size 0x10; the static members are not written)
-class hkMultiThreadCheck
-{
-public:
-    unsigned int m_threadId;
-    int m_stackTraceId;
-    unsigned short m_markCount;
-    unsigned short m_markBitStack;
-
-private:
-    uint8_t unknown00c[4];
-};
 
 // src: PDB 1.10.155 (onBodyCreatedSignal, members at their offsets, size 0xa0; the base class members before offset 0x18 are not written)
 class hkbnpPhysicsInterface
@@ -515,10 +509,6 @@ namespace ns_hkbnpPhysicsInterface_createCharacterController {
 
 extern const hkVector4f g_vectorfConstants_32_m128_f32_0;
 extern const float real_bf800000, real_3fc00000;
-class hkClass {
-public:
-    bool equals(const hkClass*) const;
-};
 extern const hkClass hknpCharacterProxyCinfoClass,hknpCharacterRigidBodyCinfoClass;
 class hkVtableClassRegistry;
 class hkBuiltinTypeRegistry;
@@ -652,7 +642,6 @@ struct hknpCharacterRigidBodyCinfo : hkReferencedObject {
     hkVector4f m_up;
     float m_maxSlope,m_maxForce,m_maxSpeedForSimplexSolver,m_supportDistance,m_hardSupportDistance;
 };
-class hkbCharacterController : public hkReferencedObject {};
 class hkbnpPhysicsInterface;
 struct hknpCharacterSurfaceInfo {
     hkBool m_isSurfaceDynamic;
@@ -981,22 +970,7 @@ namespace hknpModifier
     };
 }
 
-struct _RTL_CRITICAL_SECTION_DEBUG;
-struct _RTL_CRITICAL_SECTION
-{
-    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-    long LockCount;
-    long RecursionCount;
-    void* OwningThread;
-    void* LockSemaphore;
-    unsigned long long SpinCount;
-};
 
-class hkCriticalSection
-{
-public:
-    _RTL_CRITICAL_SECTION m_section;
-};
 
 struct hknpThreadSafetyCheck
 {
@@ -1021,29 +995,7 @@ struct hknpThreadSafetyCheck
     };
 };
 
-class hkpConstraintData;
-class hkpConstraintAtom;
-struct hknpConstraint
-{
-    unsigned int m_bodyIdA;
-    unsigned int m_bodyIdB;
-    hkpConstraintData* m_data;
-    hknpConstraintId m_id;
-    unsigned short m_immediateId;
-    unsigned char m_flags;
-    unsigned char m_type;
-    const hkpConstraintAtom* m_atoms;
-    unsigned short m_sizeOfAtoms;
-    unsigned short m_sizeOfSchemas;
-    unsigned char m_numSolverResults;
-    unsigned char m_numSolverElemTemps;
-    unsigned short m_runtimeSize;
-    void* m_runtime;
-    unsigned long long m_userData;
-};
 
-class hkBlockStreamAllocator;
-class hkCommand;
 
 class hkBlockStreamBase
 {
@@ -1065,66 +1017,6 @@ public:
 
 template <class T> class hkBlockStream : public hkBlockStreamBase::Stream {};
 
-struct hknpWorldSignals {
-    struct WorldDestroyedSignal : hkSignal {};
-    WorldDestroyedSignal m_worldDestroyed;
-    struct WorldShiftedSignal : hkSignal {};
-    WorldShiftedSignal m_worldShifted;
-    struct BodyBufferFullSignal : hkSignal {};
-    BodyBufferFullSignal m_bodyBufferFull;
-    struct BodyBufferChangedSignal : hkSignal {};
-    BodyBufferChangedSignal m_bodyBufferChanged;
-    struct BodyCreatedSignal : hkSignal {};
-    BodyCreatedSignal m_bodyCreated;
-    struct BodyAddedSignal : hkSignal {};
-    BodyAddedSignal m_bodyAdded;
-    struct BodyRemovedSignal : hkSignal {};
-    BodyRemovedSignal m_bodyRemoved;
-    struct BodyDestroyedSignal : hkSignal {};
-    BodyDestroyedSignal m_bodyDestroyed;
-    struct MotionBufferFullSignal : hkSignal {};
-    MotionBufferFullSignal m_motionBufferFull;
-    struct MotionBufferChangedSignal : hkSignal {};
-    MotionBufferChangedSignal m_motionBufferChanged;
-    struct MotionCreatedSignal : hkSignal {};
-    MotionCreatedSignal m_motionCreated;
-    struct MotionDestroyedSignal : hkSignal {};
-    MotionDestroyedSignal m_motionDestroyed;
-    struct StaticBodyMovedSignal : hkSignal {};
-    StaticBodyMovedSignal m_staticBodyMoved;
-    struct BodySwitchStaticDynamicSignal : hkSignal {};
-    BodySwitchStaticDynamicSignal m_bodySwitchStaticDynamic;
-    struct BodyAttachToCompoundSignal : hkSignal {};
-    BodyAttachToCompoundSignal m_bodyAttached;
-    struct BodyDetachToCompoundSignal : hkSignal {};
-    BodyDetachToCompoundSignal m_bodyDetached;
-    struct BodyShapeSetSignal : hkSignal {};
-    BodyShapeSetSignal m_bodyShapeChanged;
-    struct BodyChangedSignal : hkSignal {};
-    BodyChangedSignal m_bodyChanged;
-    struct ConstraintBufferFullSignal : hkSignal {};
-    ConstraintBufferFullSignal m_constraintBufferFull;
-    struct ConstraintBufferChangedSignal : hkSignal {};
-    ConstraintBufferChangedSignal m_constraintBufferChanged;
-    struct ConstraintCreatedSignal : hkSignal {};
-    ConstraintCreatedSignal m_constraintCreated;
-    struct ConstraintDestroyedSignal : hkSignal {};
-    ConstraintDestroyedSignal m_constraintDestroyed;
-    struct ConstraintEnabledSignal : hkSignal {};
-    ConstraintEnabledSignal m_constraintEnabled;
-    struct ConstraintDisabledSignal : hkSignal {};
-    ConstraintDisabledSignal m_constraintDisabled;
-    struct ImmediateConstraintAddedSignal : hkSignal {};
-    ImmediateConstraintAddedSignal m_immediateConstraintAdded;
-    struct PreCollideSignal : hkSignal {};
-    PreCollideSignal m_preCollide;
-    struct PostCollideSignal : hkSignal {};
-    PostCollideSignal m_postCollide;
-    struct PreSolveSignal : hkSignal {};
-    PreSolveSignal m_preSolve;
-    struct PostSolveSignal : hkSignal {};
-    PostSolveSignal m_postSolve;
-};
 
 struct hknpWorld;
 
@@ -1142,13 +1034,9 @@ struct hknpConstraintManager
 };
 
 class hknpBody;
-class hknpBodyIdBaseDiscriminant;
-class hknpMotionIdBaseDiscriminant;
 class hknpBodyManager;
 class hknpMotionManager;
 
-struct hknpMaterialIdBaseDiscriminant;
-struct hknpBodyQualityIdBaseDiscriminant;
 class hknpBody
 {
 public:
@@ -1241,28 +1129,9 @@ public:
     hkBool m_isAnyShapeMutated;
 };
 
-class hknpSpaceSplitter;
-class hknpCollisionCacheManager;
-class hknpCollisionDispatcher;
-class hknpCollisionQueryDispatcherBase;
-class hknpContactConstraintSolver;
-class hknpConstraintAtomSolver;
 class hknpSolverVelocity;
 class hknpSolverSumVelocity;
-class hknpDeactivationManager;
-class hkPrimaryCommandDispatcher;
-class hkSecondaryCommandDispatcher;
-class hknpMaterialLibrary;
-class hknpMotionPropertiesLibrary;
 class hknpBodyQualityLibrary;
-class hknpShapeTagCodec;
-class hknpNullShapeTagCodec;
-class hknpEventDispatcher;
-class hknpInternalCommandProcessor;
-class hknpPostCollideTask;
-class hknpPostSolveTask;
-class hknpSimulationContext;
-class hknpActionManager;
 namespace hknpContactSolverType { enum Enum { DEFAULT_SOLVER }; }
 
 struct hknpWorld : public hkReferencedObject
@@ -1349,7 +1218,6 @@ namespace hkbRigidBodySetup {
     enum Type { INVALID = -1, KEYFRAMED = 0, DYNAMIC = 1, FIXED = 2 };
 }
 
-class hkbPhysicsInterface : public hkReferencedObject, public hkbSpatialQueryInterface {};
 
 
 class hkbnpPhysicsInterface : public hkbPhysicsInterface
@@ -1376,7 +1244,6 @@ hkBool hkbnpPhysicsInterface::isRigidBodyInWorld(hkReferencedObject* handle) con
 namespace ns_hkbnpPhysicsInterface_getRigidBodyTransformImpl {
 #define g_vectorfConstants g_vectorfConstants_2
 
-struct hknpBodyIdBaseDiscriminant;
 struct hknpMotionIdDiscriminant;
 
 class hknpBody {
@@ -1446,7 +1313,6 @@ private:
 };
 
 
-class hkbPhysicsInterface : public hkReferencedObject, public hkbSpatialQueryInterface {};
 
 class hkbnpPhysicsInterface : public hkbPhysicsInterface {
 protected:
@@ -1714,9 +1580,6 @@ struct hknpWriteAccessScope {
     hknpThreadSafetyCheck* m_check;
 };
 
-struct hkSimplePropertyValue {
-    hkUint64 m_data;
-};
 
 class hknpBody {
 public:
@@ -1789,8 +1652,6 @@ void hkbnpPhysicsInterface::setRigidBodyPropertyImpl(hkReferencedObject* handle,
 // @f4 0x1418d7bb0
 namespace ns_hkbnpPhysicsInterface_init {
 class hkTaskQueue : public hkReferencedObject {};
-class hkThreadPool : public hkReferencedObject {};
-class hkBlockStreamAllocator : public hkReferencedObject {};
 class hkFixedBlockStreamAllocator : public hkBlockStreamAllocator {
   char m_blockStorage[96];
 
@@ -1837,8 +1698,6 @@ class hknpWorld : public hkReferencedObject {
 public:
   hknpWorldSignals m_signals;
 };
-class hkbPhysicsInterface : public hkReferencedObject,
-                            public hkbSpatialQueryInterface {};
 class __multiple_inheritance hkbnpPhysicsInterface;
 class hkbnpPhysicsInterface : public hkbPhysicsInterface {
   hkRefPtr<hknpWorld> m_world;

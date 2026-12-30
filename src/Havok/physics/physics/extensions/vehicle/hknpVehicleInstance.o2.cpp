@@ -18,11 +18,6 @@ struct hknpThreadSafetyCheck {
     ~ReadAccess() { owner.releaseReadAccess(); }
   };
 };
-struct hknpBody {
-  char m_physicalState[0x68];
-  hknpMotionId m_motionId;
-  char m_properties[0x24];
-};
 struct hknpMotion {
   char m_massAndInertia[0x2c];
   int m_solverId;

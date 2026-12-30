@@ -340,7 +340,6 @@ bool BGSBipedObjectForm_lambda_dbe5bc55_helper_func_cdecl(void** handle)
 
 // @f4 0x140138da0
 #pragma push_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
-namespace ns_BGSBipedObjectForm_scalar_deleting_dtor {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
@@ -365,7 +364,6 @@ BaseFormComponent* BGSBipedObjectForm_scalar_deleting_dtor(BaseFormComponent* ob
     }
     return object;
 }
-}   // namespace ns_BGSBipedObjectForm_scalar_deleting_dtor
 #pragma pop_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
 
 // @f4 0x1429aa7c0

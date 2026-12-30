@@ -5,6 +5,10 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "NiPointer.h"
+#include "types/TESObjectCELL.h"
+#include "types/BSGeometry.h"
+#include "types/BGSShaderParticleGeometryData.h"
 
 // @f4 0x140737430
 namespace ns_BSTempEffectSPG_FadeInSPG {
@@ -282,18 +286,7 @@ class BSTHashMap : public Table<Key, Value>
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) {}
 
-    T* m_pObject;
-};
-
-class TESObjectCELL;
-class BSGeometry;
-class BGSShaderParticleGeometryData;
 
 class BSTempEffect
 {

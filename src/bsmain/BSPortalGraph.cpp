@@ -28,6 +28,10 @@
 #include "NiPointer.h"
 #include "shared/BSTArrayIterator.h"
 #include "NiObjectNET.h"
+#include "types/BSMultiBoundRoom.h"
+#include "types/NiNode.h"
+#include "types/BSPortal.h"
+#include "types/BSOcclusionShape.h"
 
 // @f4 0x141cbbd80
 namespace ns_BSPortalGraphEntry_dtor {
@@ -187,7 +191,6 @@ public:
     volatile long refCount;   // 0x08
 };
 
-class BSMultiBoundRoom;
 
 class BSPortalGraphEntry
 {
@@ -1295,10 +1298,7 @@ int BSPortalGraph_GetAlwaysRenderArrayCount(const UnknownRecord* record)
 namespace ns_BSPortalGraph_GetAlwaysRenderObjectByName {
 // src: PC_PDB_2019 0x141cbcd60
 
-class NiNode;
 class BSOcclusionShape;
-class BSPortal;
-class BSMultiBoundRoom;
 
 
 template <class T>
@@ -1580,10 +1580,6 @@ bool BSPortalGraph_IsCompatibleEntry(const Item* item, const Ref* ref)
 // @f4 0x141cbd230
 namespace ns_BSPortalGraph_AttachSafeQAlwaysRenderChild {
 
-class NiNode;
-class BSMultiBoundRoom;
-class BSOcclusionShape;
-class BSPortal;
 
 // src: modding community, intrusive scene graph pointer
 template <class T>

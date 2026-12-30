@@ -17,6 +17,10 @@
 #include "shared/hkbVariableBindingSet.h"
 #include "shared/hkbVariableBounds.h"
 #include "shared/hkbVariableValue.h"
+#include "types/hkClass.h"
+#include "types/hkJob.h"
+#include "types/hkbCustomIdSelector.h"
+#include "hkbContext.h"
 
 // @f4 0x141eee420
 namespace ns_hkbManualSelectorTransitionEffect_ctor {
@@ -283,8 +287,6 @@ namespace ns_hkbManualSelectorTransitionEffect_getChildren {
 // target: ?getChildren@hkbManualSelectorTransitionEffect@@UEAAXHAEAUChildrenInfo@hkbNode@@@Z
 // unit:   -Zi -W4 -WX- -Ox -Ob1 -Oi -Ot -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -GR -YuBehavior/Behavior/hkbBehavior.h -Gd -TP
 // source: Havok/Behavior/Behavior/TransitionEffect/ManualSelector/hkbManualSelectorTransitionEffect.cpp (submit form: comments, line map and layout checks left out; full header: hklayout.h)
-class hkClass;
-struct hkJob;
 class hkbBehaviorGraph;
 class hkbBehaviorGraphData;
 class hkbBehaviorGraphStringData;
@@ -558,7 +560,6 @@ public:
 };
 
 // A transition effect that plays one of a set of effects, chosen by an index selector.
-class hkbCustomIdSelector;
 class hkbStateMachine;
 class hkbBehaviorGraph;
 class hkbManualSelectorTransitionEffect : public hkbTransitionEffect
@@ -689,7 +690,6 @@ void* hkMemoryAllocator_bufAlloc_hkbTransitionEffect(Allocator* allocator, uint3
 namespace ns_hkbCustomIdSelector_computeId_unsigned_char {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-class hkbContext;
 class hkbNode;
 
 struct hkbCustomIdSelector

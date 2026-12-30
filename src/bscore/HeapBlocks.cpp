@@ -283,7 +283,6 @@ void HeapBlockFreeHead_TreeRemove(FreeListBlock *entry) {
 }   // namespace ns_HeapBlockFreeHead_TreeRemove
 
 // @f4 0x141b1f9f0
-namespace ns_HeapBlockFreeHead_TreeSearch {
 // A node of the free-block tree.  src: reasoned name
 class HeapBlockFreeHead {
 public:
@@ -323,7 +322,6 @@ HeapBlockFreeHead* HeapBlockFreeHead::TreeSearch(HeapBlockFreeHead* node, uint64
 
     return found;
 }
-}   // namespace ns_HeapBlockFreeHead_TreeSearch
 
 // @f4 0x141b1fa50
 void Iterate_RightLeft();

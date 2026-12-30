@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include "NiPointer.h"
 #include "shared/ProcessLists.h"
+#include "types/EffectItem.h"
 
 // @f4 0x140c57280
 namespace ns_CloakEffect_FindTargets {
@@ -36,7 +37,6 @@ public:
   }
 };
 
-class EffectItem;
 class MagicItem;
 namespace MagicSystem {
 enum Delivery { kDeliveryCloak = 5 };

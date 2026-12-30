@@ -9,6 +9,9 @@
 #include "shared/hkPseudoRandomGenerator.h"
 #include "hkbContext.h"
 #include "shared/hkbVariableBindingSet.h"
+#include "types/hkClass.h"
+#include "types/hkbBehaviorGraphData.h"
+#include "types/hkbBindableCollector.h"
 
 // @f4 0x141ee9fa0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -265,14 +268,6 @@ public:
     hkbEventSender* m_sender;
 };
 class hkbCustomIdSelector : public hkReferencedObject {
-};
-// Havok's hash map from pointer-sized keys.  src: modding community (Buffout 4 PDB)
-template <typename K, typename V, typename Allocator = hkContainerHeapAllocator>
-class hkPointerMap {
-public:
-    // Comes from the thread's heap.  src: reasoned
-    void* operator new(size_t numBytes) { return hkMemoryRouter::getInstance().heap().blockAlloc((int)numBytes); }
-    hkMap<K, V, Allocator> m_map;
 };
 
 class hkbLayer;
@@ -580,11 +575,8 @@ namespace ns_hkbLayerGenerator_setGenerator {
 // target: ?setGenerator@hkbLayerGenerator@@QEAAXHPEAVhkbGenerator@@@Z
 // unit:   -Zi -W4 -WX- -Ox -Ob1 -Oi -Ot -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -GR -YuBehavior/Behavior/hkbBehavior.h -Gd -TP
 // source: Havok/Behavior/Behavior/Generator/Blender/Layer/hkbLayerGenerator.cpp (submit form: comments, line map and layout checks left out; full header: hklayout.h)
-class hkClass;
 class hkbBehaviorGraph;
-class hkbBehaviorGraphData;
 class hkbBindable;
-class hkbBindableCollector;
 class hkbBoneWeightArray;
 class hkbGenerateNodesJob;
 class hkbGenerator;

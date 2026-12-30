@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "shared/ManagedObject.h"
+#include "types/DestructibleObjectData.h"
+#include "types/BGSDestructibleObjectForm.h"
 
 // @f4 0x14007c770
 namespace ns_ScrollItem_ctor {
@@ -144,13 +146,6 @@ public:
 	uint32_t unk3c;
 };
 
-class DestructibleObjectData;
-class BGSDestructibleObjectForm
-{
-public:
-	virtual ~BGSDestructibleObjectForm();
-	DestructibleObjectData* data;
-};
 
 class ScrollItem : public ScrollItemBase, public TESModel, public BGSDestructibleObjectForm
 {

@@ -14,6 +14,13 @@
 #include "shared/ProcessLists.h"
 #include "TESObjectREFR.h"
 #include "shared/BGSEquipIndex.h"
+#include "types/BGSEncounterZone.h"
+#include "types/BGSTerrainManager.h"
+#include "types/BSCullingProcess.h"
+#include "types/DynamicNavmesh.h"
+#include "types/ImageSpaceManager.h"
+#include "types/MoviePlayer.h"
+#include "types/ImageSpaceBaseData.h"
 
 // @f4 0x140ebc6c0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -24,13 +31,7 @@ namespace ns_PlayerCharacter_PositionPlayer {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class BGSEncounterZone;
-class BGSTerrainManager;
-class BSCullingProcess;
-class DynamicNavmesh;
 class IOManager;
-class ImageSpaceManager;
-class MoviePlayer;
 class NiCamera;
 class NiDirectionalLight;
 class PlayerCamera;
@@ -44,7 +45,6 @@ class TESWorldSpace;
 class bhkWorld;
 class hknpBSWorld;
 class hknpWorld;
-struct ImageSpaceBaseData;
 
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##a) V4(n##b) V4(n##c) V4(n##d)

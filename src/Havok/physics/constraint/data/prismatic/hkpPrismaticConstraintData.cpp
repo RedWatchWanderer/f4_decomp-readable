@@ -11,6 +11,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "shared/hkpSolverResults.h"
+#include "types/hkpConstraintMotor.h"
 
 // @f4 0x14192eff0
 namespace ns_hkpPrismaticConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag {
@@ -624,7 +625,6 @@ namespace ns_hkpLinMotorConstraintAtom_ctor_hkFinishLoadedObjectFlag {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 
-class hkpConstraintMotor;
 struct hkpLinMotorConstraintAtom
 {
     uint8_t unknown000[0x2];
@@ -645,7 +645,6 @@ hkpLinMotorConstraintAtom* hkpLinMotorConstraintAtom_ctor(hkpLinMotorConstraintA
 }   // namespace ns_hkpLinMotorConstraintAtom_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x14192f8e0
-namespace ns_hkpLinMotorConstraintAtom_ctor_hkpPrismaticConstraintData {
 
 class hkpConstraintAtom
 {
@@ -655,7 +654,6 @@ public:
     uint16_t m_type;  // 0x00
 };
 
-class hkpConstraintMotor;
 class hkpLinMotorConstraintAtom : public hkpConstraintAtom
 {
 public:
@@ -676,7 +674,6 @@ hkpLinMotorConstraintAtom::hkpLinMotorConstraintAtom()
     m_initializedOffset = -1;
     m_previousTargetPositionOffset = -1;
 }
-}   // namespace ns_hkpLinMotorConstraintAtom_ctor_hkpPrismaticConstraintData
 
 // @f4 0x14192f900
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

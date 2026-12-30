@@ -28,6 +28,8 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/Point3.h"
 #include "fields/TESObjectREFR.h"
+#include "types/BGSDebris.h"
+#include "types/DestructibleObjectStage.h"
 
 // @f4 0x140139240
 namespace ns_DestructibleObjectStage_dtor {
@@ -371,7 +373,6 @@ public:
 
 // src: PDB 1.10.155
 class BGSExplosion;
-class BGSDebris;
 class DestructibleObjectStage
 {
 public:
@@ -672,7 +673,6 @@ private:
 };
 
 class BGSExplosion;
-class BGSDebris;
 class DestructibleObjectStage
 {
 public:
@@ -1013,7 +1013,6 @@ namespace ns_BGSDestructibleObjectForm_DamageObject_ActorValueInfo {
 
 class ActorValueInfo;
 class MagicItem;
-class DestructibleObjectStage;
 
 
 
@@ -3527,7 +3526,6 @@ NiMatrix3 NiMatrix3::Transpose() const
 #pragma pop_macro("NDEBUG")
 
 // @f4 0x14013f2c0
-namespace ns_NiMatrix3_Transpose_BGSDestructibleObjectForm_2 {
 extern const __m128 DirectX_g_XMIdentityR3; // DirectXMath identity row 3
 
 
@@ -3555,7 +3553,6 @@ NiMatrix3& NiMatrix3::Transpose(NiMatrix3& arTrans) const
     _mm_store_ps(arTrans.m_pEntry[2].m_pt, _mm_shuffle_ps(highXY, highZW, 0x88));
     return arTrans;
 }
-}   // namespace ns_NiMatrix3_Transpose_BGSDestructibleObjectForm_2
 
 // @f4 0x1429aa960
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDestructibleObjectForm {

@@ -9,6 +9,9 @@
 #include "shared/NiTPrimitiveArray.h"
 #include "shared/ImageSpaceEffectParam.h"
 #include "shared/ImageSpaceEffect.h"
+#include "types/BSTriShape.h"
+#include "types/ImageSpaceManager.h"
+#include "types/ImageSpaceTexture.h"
 
 // @f4 0x1428d50c0
 namespace ns_ImageSpaceEffectNoise_ctor {
@@ -217,18 +220,8 @@ void ImageSpaceEffectNoise_dtor(Object* apThis)
 
 // @f4 0x1428d5590
 namespace ns_ImageSpaceEffectNoise_Render {
-class BSTriShape;
-class ImageSpaceManager;
 struct EffectDesc;
 class NiTexture;
-class ImageSpaceTexture {
-public:
-    bool forceAniso;
-    NiTexture* texture;
-    int32_t renderTarget, depthBuffer, stencilBuffer;
-    uint32_t filterMode, clampMode;
-    bool acquiredTarget;
-};
 
 // src: CommonLibF4 ImageSpaceEffect interface and array layout.
 template<class T>
@@ -320,10 +313,6 @@ extern float BSShaderManager_St_fTimerValues_1;
 extern const unsigned char permutation_ImageSpaceEffectNoise[256];
 
 
-struct ImageSpaceTexture
-{
-    uint8_t unk00[40];
-};
 
 class ImageSpaceEffectNoise : public ImageSpaceEffect
 {

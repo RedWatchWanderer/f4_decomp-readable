@@ -5,6 +5,7 @@
 #include "shared/MethodIGNORE.h"
 #include "shared/MethodINVERT.h"
 #include "shared/hclOperator.h"
+#include "types/hclVectorBuffer.h"
 
 // @f4 0x141eb20a0
 namespace ns_hclMeshMeshDeformOperator_ctor_hclMeshMeshDeformOperatorCpu {
@@ -355,13 +356,6 @@ public:
 	hkBool m_isBufferAllocatedOnTheHeap;
 };
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	hkUint32 m_numElements;
-	hkUint8 m_stride;
-	hkUint32 m_flags;
-};
 
 struct hclTriangleBuffer
 {
@@ -509,12 +503,6 @@ struct hkMonitorStream {
         return *static_cast<hkMonitorStream *>(TlsGetValue(hkMonitorStream_m_instance));
     }
 };
-struct hclVectorBuffer {
-    void *m_bufferStart;
-    unsigned m_numElements;
-    unsigned char m_stride;
-    unsigned m_flags;
-};
 struct hclTriangleBuffer {
     const void *m_bufferStart;
     unsigned m_numElements;
@@ -605,12 +593,6 @@ struct hkMonitorStream {
     static hkMonitorStream &getInstance() {
         return *static_cast<hkMonitorStream *>(TlsGetValue(hkMonitorStream_m_instance));
     }
-};
-struct hclVectorBuffer {
-    void *m_bufferStart;
-    unsigned m_numElements;
-    unsigned char m_stride;
-    unsigned m_flags;
 };
 struct hclTriangleBuffer {
     const void *m_bufferStart;

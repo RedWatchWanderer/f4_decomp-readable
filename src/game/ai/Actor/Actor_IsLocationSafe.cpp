@@ -3,15 +3,13 @@
 #include "Actor.h"
 #include "AIProcess.h"
 #include "hkPlanarPrelude.h"
-class TESWaterForm : public TESForm {};
+#include "types/TESWaterForm.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/TESObjectCELL.h"
 class CFilter {
 public:
   unsigned uiFilter;
   CFilter(unsigned filter = 0) : uiFilter(filter) {}
-};
-class bhkNPCollisionObject {
-public:
-  CFilter GetCollisionFilterInfo() const;
 };
 class bhkCharacterController : public bhkNPCollisionObject {
 public:
@@ -38,12 +36,6 @@ public:
 class bhkWorld {
 public:
   bool PickObject(bhkPickData &);
-};
-class TESObjectCELL {
-public:
-  bool GetWaterHeight(const NiPoint3 &, float &,
-                      BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> *);
-  TESWaterForm *GetWaterType() const;
 };
 extern bhkWorld *TESObjectCELL_GetbhkWorld(const TESObjectCELL *self);
 extern float Actor_GetHeight(const Actor *self);

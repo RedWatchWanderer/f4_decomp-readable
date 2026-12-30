@@ -10,6 +10,9 @@
 #include "TESObjectREFR.h"
 #include "AITimer.h"
 #include "shared/HandleManager.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatController.h"
 
 // @f4 0x1409bc4a0
 namespace ns_CombatViewControllerGlance_ctor_BSPointerHandle {
@@ -21,8 +24,6 @@ public:
  unsigned int m_uiRefCount;
  NiRefObject():m_uiRefCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
 };
-class CombatObjectSaveLoadManager;
-class BGSLoadGameBuffer;
 template<class T,class Manager,class Save,class Load> class CombatObjectT : public NiRefObject {};
 class CombatObject : public CombatObjectT<CombatObject,CombatObjectSaveLoadManager,BGSSaveGameBuffer,BGSLoadGameBuffer> {};
 template<class T> class CombatFlagsT { public: T bits; CombatFlagsT():bits(0) {} };
@@ -417,7 +418,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 class CombatObject : public NiRefObject {
 };
 
-class CombatController;
 
 // Combat flag bits.  src: PC_PDB_2019 CombatFlagsT<int>
 template <class T>

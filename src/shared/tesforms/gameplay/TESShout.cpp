@@ -18,6 +18,11 @@
 #include "shared/TESModel.h"
 #include "BaseFormComponent.h"
 #include "TESForm.h"
+#include "types/BGSEquipSlot.h"
+#include "types/TESFullName.h"
+#include "types/BGSMenuDisplayObject.h"
+#include "types/BGSEquipType.h"
+#include "types/TESDescription.h"
 
 // @f4 0x1405583c0
 namespace ns_TESShout_lambda_b4f61d57_operator_call {
@@ -422,7 +427,6 @@ namespace ns_TESShout_InitItemImpl {
 // src: PC_PDB_2019 0x140558850
 
 class TESFile;
-class BGSEquipSlot;
 class TESBoundObject;
 
 
@@ -458,27 +462,9 @@ public:
     enum { FORM_TYPE = 0x7A };
 };
 
-class TESFullName : public BaseFormComponent {
-public:
-    const char* pFullName;
-};
 
-class BGSMenuDisplayObject : public BaseFormComponent {
-public:
-    TESBoundObject* pMenuDisplayObject;
-};
 
-class BGSEquipType : public BaseFormComponent {
-public:
-    BGSEquipSlot* pEquipSlot;
-};
 
-class TESDescription : public BaseFormComponent {
-public:
-    uint32_t uiFileOffset;
-    uint32_t uiChunkOffset;
-    uint32_t uiDescriptionID;
-};
 
 class TESShout : public TESForm, public TESFullName, public BGSMenuDisplayObject, public BGSEquipType, public TESDescription {
 public:
@@ -846,7 +832,6 @@ void* TESShout_GetEquipSlot()
 }   // namespace ns_TESShout_GetEquipSlot
 
 // @f4 0x140558bf0
-namespace ns_TESShout_SetEquipSlot {
 // src: RTTI .?AVTESShout@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class TESShout {
@@ -858,7 +843,6 @@ public:
 void TESShout::SetEquipSlot()
 {
 }
-}   // namespace ns_TESShout_SetEquipSlot
 
 // @f4 0x140558c00
 namespace ns_TESShout_Preload {

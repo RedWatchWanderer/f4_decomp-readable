@@ -13,6 +13,8 @@
 #include "NiExtraData.h"
 #include "NiPointer.h"
 #include "NiObject.h"
+#include "types/NiStream.h"
+#include "types/BSTempEffect.h"
 
 // @f4 0x141b96520
 namespace ns_NiExtraData_CreateObject {
@@ -214,11 +216,6 @@ struct Unknown_WritePolicy {
 
 
 
-// Reads and writes scene graph files.  src: f4decomp_symbols.json (NiStream::GetObjectFromLinkID)
-class NiStream {
-public:
-    NiObject* GetObjectFromLinkID();
-};
 
 // A NiPointer<NiExtraData>.  src: PC_PDB_2019 (field type)
 class Unknown_Ptr {
@@ -403,8 +400,6 @@ namespace ns_BSTArray_AppendTo_NiExtraData {
 #define BSTARRAY_SPECIAL_MEMBERS
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
-class BSTempEffect : public NiRefObject {
-};
 
 
 typedef NiPointer<BSTempEffect> TempEffectPointer;

@@ -4,6 +4,7 @@
 #include <new>
 #include "MemoryManager.h"
 #include "NiObject.h"
+#include "types/NiCloningProcess.h"
 
 // @f4 0x141c6c990
 namespace ns_NiPSysBoxEmitter_CreateClone {
@@ -36,7 +37,6 @@ public:
     }
 };
 
-class NiCloningProcess;
 
 class NiPSysVolumeEmitter : public NiObject
 {

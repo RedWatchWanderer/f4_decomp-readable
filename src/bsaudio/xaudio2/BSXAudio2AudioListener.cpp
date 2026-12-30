@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <emmintrin.h>
 #include "NiPoint3.h"
+#include "types/X3DAUDIO_CONE.h"
 
 // @f4 0x141af5580
 namespace ns_BSXAudio2AudioListener_ctor {
@@ -57,7 +58,6 @@ struct X3DAUDIO_VECTOR {
     float z;
 };
 
-class X3DAUDIO_CONE;
 struct X3DAUDIO_LISTENER {
     X3DAUDIO_VECTOR OrientFront;
     X3DAUDIO_VECTOR OrientTop;
@@ -209,7 +209,6 @@ Point3& Point3::D3DXVECTOR3_operator_div_assign(float divisor) { float reciproca
 }   // namespace ns_D3DXVECTOR3_operator_div_assign
 
 // @f4 0x141af57c0
-namespace ns_BSXAudio2AudioListener_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -240,4 +239,3 @@ void* ScalarDeletingDestructor(BSXAudio2AudioListener* object, unsigned int flag
     }
     return object;
 }
-}   // namespace ns_BSXAudio2AudioListener_scalar_deleting_dtor

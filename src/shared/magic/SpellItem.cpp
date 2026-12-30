@@ -12,6 +12,7 @@
 #include "TESForm.h"
 #include "BaseFormComponent.h"
 #include "fields/SpellItem.h"
+#include "types/BGSEquipSlot.h"
 
 // @f4 0x14007d200
 namespace ns_SpellItem_lambda_3763db3e_ctor {
@@ -1516,7 +1517,6 @@ public:
 };
 
 
-class BGSEquipSlot;
 class BGSEquipType
 {
 public:

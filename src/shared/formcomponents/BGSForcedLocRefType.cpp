@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <typeinfo>
 #include "MemoryManager.h"
+#include "types/BGSLocationRefType.h"
 
 // @f4 0x140049d80
 namespace ns_BGSForcedLocRefType_ctor {
@@ -40,7 +41,6 @@ void BGSForcedLocRefType_ClearDataComponent()
 namespace ns_BGSForcedLocRefType_InitComponent {
 extern "C" uint64_t TESForm_GetFile(void*, int32_t);
 extern "C" void TESForm_AddCompileIndex(uint32_t*, uint64_t);
-class BGSLocationRefType : public TESForm { public: virtual ~BGSLocationRefType() {} };
 extern "C" TESForm* TESForm_GetFormByNumericID(uint32_t);
 struct S { char pad[8]; void* f8; };
 void BGSForcedLocRefType_InitComponent(S* self, void* p)
@@ -81,7 +81,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_BGSLocationRefType_DEFINED
 #define F4_FORM_REFERENCE_BGSLocationRefType_DEFINED
-class BGSLocationRefType : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);

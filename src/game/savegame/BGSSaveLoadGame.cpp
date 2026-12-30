@@ -42,6 +42,14 @@
 #include "BSTArray_inst.h"
 #include "fields/BGSSaveLoadGame.h"
 #include "fields/Actor.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSSaveLoadFormInfo.h"
+#include "types/BGSSaveLoadReferencesMap.h"
+#include "types/BGSLoadFormData.h"
+#include "AIProcess.h"
+#include "types/BGSSaveLoadInitialData.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BGSUnloadedFormBuffer.h"
 
 // @f4 0x140cdb8f0
 namespace ns_BGSSaveLoadGame_lambda_3917b636_operator_call {
@@ -255,7 +263,6 @@ void ScrapHeap_Deallocate(void* holder, void* entries);
 void BGSLoadGameBuffer_dtor(void* obj);
 }
 
-class ScrapHeap;
 class BGSLoadFormBuffer {
 public:
     BGSLoadFormBuffer() {}
@@ -289,7 +296,6 @@ bool BGSSaveLoadGame_LoadForm(void* self, void* arg)
 namespace ns_BGSSaveLoadGame_LoadForm_BGSLoadFormBuffer {
 class TESForm;
 class BGSSaveLoadGame;
-class BGSSaveLoadFormInfo;
 class BGSSaveLoadChangesMap;
 class BGSLoadFormData { unsigned char data[16]; };
 class BGSLoadFormBuffer {
@@ -331,7 +337,6 @@ public:
     BGSUnloadedFormBuffer unloaded;
     BGSFormChanges() { flags.flags = 0; unloaded.buffer = 0; }
 };
-class BGSSaveLoadReferencesMap { unsigned char mapData[152]; };
 struct FormDataArrayType : BSTArrayHeapAllocator, BSTArrayBase {
     void Add(BGSLoadFormData* const& item) {
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
@@ -1721,10 +1726,6 @@ public:
     T* begin() const { return !size ? 0 : (T*)this->data; }
     T* end() const { return !size ? 0 : (T*)this->data + size; }
 };
-struct BGSLoadFormData
-{
-    unsigned int iFormID;
-};
 
 class BGSSaveLoadGame
 {
@@ -2224,7 +2225,6 @@ public:
 };
 
 
-class AIProcess;
 class Actor : public TESForm, public BSHandleRefObject
 {
 public:
@@ -2278,11 +2278,6 @@ public:
     BGSChangeFlags GetChangeFlags(uint32_t uiFormID) const;
 };
 
-class BGSSaveLoadInitialData
-{
-public:
-    static uint32_t GetInitialDataType(TESForm* pForm, BGSChangeFlags kFlags);
-};
 
 // The engine's chained scatter table: a bucket array whose null link marks a free bucket.
 template <class Key, class Value>
@@ -3476,10 +3471,6 @@ bool BSTBTreePolicy_InsertEntry_int64_int_ExpiredCellMapEntry_PreviousValueInvok
 
 // @f4 0x140ce15e0
 namespace ns_BSTBTreePolicy_InsertEntry_int64_int_ExpiredCellMapEntry_BSTObjectArenaScrapAlloc {
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc {
-    ScrapHeap* arena;
-};
 namespace {
 struct ExpiredCellMapEntry {
     __int64 key;
@@ -3932,7 +3923,6 @@ Obj* BSTArray_BGSLoadFormData_BSTArrayHeapAllocator_ctor(Obj* self)
 // @f4 0x140ce1dd0
 namespace ns_BSTArray_BSTTuple_unsigned_int_unsigned_int_BSScrapArrayAllocator_ctor_BGSSaveLoadGame {
 // A scratch-memory allocator: a block pointer, a second pointer and a capacity.
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pScrapHeap;
@@ -4133,7 +4123,6 @@ ScrapPointerArray* ScrapPointerArray::GatherChangedFormsFunctor_ctor(uint32_t a_
 // @f4 0x140ce2240
 namespace ns_GatherSaveFormsFunctor_ctor {
 // A scratch-memory allocator: a block pointer, a second pointer and a capacity.
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pScrapHeap;
@@ -4582,11 +4571,6 @@ namespace BSContainer
     };
 }
 
-class BGSUnloadedFormBuffer
-{
-public:
-    void* Buffer_pBuffer;  // 0x00
-};
 
 class BGSFormChanges
 {
@@ -4605,7 +4589,6 @@ struct BSTTuple
     T2 second;  // 0x04
 };
 
-class BSScrapArrayAllocator;
 
 typedef BSTTuple<unsigned int, unsigned int> FormTuple;
 

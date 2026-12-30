@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "shared/hclOperator.h"
+#include "types/hclWorld.h"
 
 // @f4 0x141e1ffc0
 namespace ns_hclFullClothJobCpu {
@@ -40,12 +41,6 @@ public:
     JobStatus finishJobAndGetNextJob(const JobQueueEntry* finishedJob, JobQueueEntry& nextJob, WaitStatus wait);
 };
 
-class hclWorld
-{
-public:
-    bool _reusingBuffers() const;
-    void* _getNextAvailableBuffer();
-};
 
 class hclClothInstance;
 

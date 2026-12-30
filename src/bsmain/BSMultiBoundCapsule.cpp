@@ -11,6 +11,8 @@
 #include <stdlib.h>
 #include "shared/ConstructedObject.h"
 #include "fields/BSMultiBoundCapsule.h"
+#include "types/NiCloningProcess.h"
+#include "types/BSMultiBoundShape.h"
 
 // @f4 0x141cfd060
 namespace ns_BSMultiBoundCapsule_CreateClone {
@@ -78,12 +80,7 @@ namespace ns_BSMultiBoundCapsule_CopyMembers {
 // BSMultiBoundShape::CopyMembers (src: PDB 1.10.155)
 void BSMultiBoundShape_CopyMembers(void* thisPtr, void* pDest, void* arCloneData);
 
-struct NiCloningProcess;  // src: PDB 1.10.155
 
-struct BSMultiBoundShape  // src: PDB 1.10.155
-{
-    char reserved[0x18];
-};
 
 struct BSMultiBoundCapsule  // src: PDB 1.10.155
 {

@@ -4,18 +4,14 @@
 #include <math.h>
 #include "NiPoint3.h"
 #include "TESForm.h"
+#include "shared/TESDataHandler.h"
+#include "types/TESObjectLAND.h"
+#include "types/TESLandTexture.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x140290fa0
 namespace ns_TESRegionGrassObject_GetGenerateChance {
 class TESWorldSpace;
-class TESDataHandler;
-class TESObjectLAND;
-class TESLandTexture : public TESForm {};
-class TESObjectCELL : public TESForm {
-public:
-    char cellLocks[0x20];
-    unsigned short sCellFlags;
-};
 class TESRegionPoint {
 public:
     struct { float x, y; } Point;

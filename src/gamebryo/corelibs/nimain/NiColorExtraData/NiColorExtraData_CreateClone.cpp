@@ -3,6 +3,9 @@
 #include "BSFixedString.h"
 #include "Setting.h"
 #include "NiObject.h"
+#include "types/BSGeometry.h"
+#include "types/BSFadeNode.h"
+#include "types/NiCloningProcess.h"
 
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT
@@ -63,10 +66,7 @@ extern const NiColorA NiColorA_BLACK;
 
 class NiNode;
 class NiRTTI;
-class BSGeometry;
 class NiSwitchNode;
-class BSFadeNode;
-class NiCloningProcess;
 
 
 class NiExtraData : public NiObject

@@ -13,6 +13,7 @@
 #include "NiRefObject.h"
 #include <xmmintrin.h>
 #include "NiObjectNET.h"
+#include "types/NiCollisionObject.h"
 
 // @f4 0x1428be6d0
 namespace ns_BSOrderedNode_CopyMembers {
@@ -254,7 +255,6 @@ public:
 
 class NiNode;
 
-class NiCollisionObject;
 class NiAVObject : public NiObjectNET {
 public:
     bool GetFixedBound() const { return ((m_uFlags >> 13) & 1) != 0; }

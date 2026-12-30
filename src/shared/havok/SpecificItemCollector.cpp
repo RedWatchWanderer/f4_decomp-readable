@@ -18,6 +18,9 @@
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
 #include "hknpCollisionTypes.h"
+#include "Actor.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpMaterialIdBaseDiscriminant.h"
 
 // @f4 0x14063b220
 namespace ns_SpecificItemCollector_lambda_3917b636_operator_call {
@@ -63,7 +66,6 @@ bool SpecificItemCollector_lambda_4b841932_operator_call(void* unused, Record** 
 
 // @f4 0x14063b2c0
 namespace ns_SpecificItemCollector_ctor_Actor {
-struct Actor;
 
 struct SpecificItemCollector
 {
@@ -151,8 +153,6 @@ void* SpecificItemCollector_ctor(SpecificItemCollector* apThis, Actor* apMob)
 
 // @f4 0x14063b3e0
 namespace ns_SpecificItemCollector_addHit {
-struct hknpBodyIdBaseDiscriminant;
-struct hknpMaterialIdBaseDiscriminant;
 
 struct hknpCollisionResult {
     struct BodyInfo {

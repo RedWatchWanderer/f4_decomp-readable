@@ -5,6 +5,7 @@
 #include "BSReadWriteLock.h"
 #include "TESObjectREFR.h"
 #include "shared/BSStaticStringT.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x14003a3c0
 namespace ns_DynamicIdleDataSingletonHelper_GetFilePath {
@@ -41,7 +42,6 @@ public:
   const char *data;
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
   ScrapHeap* heap;

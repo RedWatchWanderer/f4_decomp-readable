@@ -6,11 +6,11 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include "BSTSingletonImplicit.h"
+#include "types/EffectItem.h"
 
 // src: PC_PDB_2019 0x140bc4880
 
 class ActorValueInfo;
-class EffectItem;
 class SpellItem;
 
 extern SettingT<GameSettingCollection> fLethalRads;

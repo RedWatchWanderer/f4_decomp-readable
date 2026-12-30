@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x14187da00
-namespace ns_hkbGeneratorOutput_setPoseLocalDense {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // target: ?setPoseLocalDense@hkbGeneratorOutput@@QEAAXXZ
@@ -63,4 +62,3 @@ void hkbGeneratorOutput::setPoseLocalDense()
         }
     }
 }
-}   // namespace ns_hkbGeneratorOutput_setPoseLocalDense

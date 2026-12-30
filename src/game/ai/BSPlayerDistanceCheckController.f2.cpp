@@ -3,11 +3,11 @@
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include <math.h>
+#include "types/NiCamera.h"
 
 // @f4 0x140e91510
 namespace ns_BSPlayerDistanceCheckController_Update {
 class NiRTTI;
-class NiCamera;
 
 class NiUpdateData
 {

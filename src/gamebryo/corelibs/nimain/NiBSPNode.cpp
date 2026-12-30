@@ -6,6 +6,7 @@
 #include "NiObject.h"
 #include "Setting.h"
 #include <xmmintrin.h>
+#include "types/NiRTTI.h"
 
 // @f4 0x141bd05b0
 namespace ns_NiBSPNode_CreateClone {
@@ -333,7 +334,6 @@ void* NiBSPNode_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141bd0d00
 namespace ns_NiBSPNode_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiBSPNode_ms_RTTI;
 
 class NiBSPNode {

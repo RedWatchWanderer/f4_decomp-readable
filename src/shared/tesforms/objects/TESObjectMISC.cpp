@@ -31,6 +31,15 @@
 #include "shared/ScatterTableEntry.h"
 #include "shared/ScatterEntry.h"
 #include "fields/TESObjectMISC.h"
+#include "types/TESObject.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/TESObjectCELL.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/TESFullName.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/TESIcon.h"
+#include "types/BGSPreviewTransform.h"
+#include "types/BGSSoundTagSet.h"
 
 // @f4 0x140344340
 namespace ns_TESObjectMISC_ctor {
@@ -527,7 +536,6 @@ void TESKey::TESObjectMISC_InitItemImpl()
 // @f4 0x140344c60
 namespace ns_TESObjectMISC_IsLockpick {
 class TESFileArray;
-class TESObject : public TESForm {};
 class TESBoundObject : public TESObject {};
 class TESObjectMISC : public TESBoundObject {
 public:
@@ -535,10 +543,8 @@ public:
 };
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
-class TESObjectCELL;
 struct OBJ_REFR {
     NiPoint3A angle;
     NiPoint3A location;
@@ -872,7 +878,6 @@ namespace ns_TESObjectMISC_SaveGame {
 
 // Private stand-ins until include/ has the types; the bases and their offsets after CommonLibF4
 // TESBoundObjects.h and FormComponents.h.
-class BGSSaveFormBuffer;
 
 class TESForm
 {
@@ -889,29 +894,8 @@ public:
     unsigned char unknown020[0x48];
 };
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
 
-    unsigned char unknown008[0x8];
-};
 
-class BGSModelMaterialSwap
-{
-public:
-    virtual ~BGSModelMaterialSwap();
-
-    unsigned char unknown008[0x38];
-};
-
-class TESIcon
-{
-public:
-    virtual ~TESIcon();
-
-    unsigned char unknown008[0x8];
-};
 
 class TESValueForm
 {
@@ -1753,13 +1737,7 @@ namespace Template {
 }
 }
 
-class BGSPreviewTransform : public BaseFormComponent
-{
-public:
-    TESForm* transform;
-};
 
-class BGSSoundTagSet;
 class BGSSoundTagComponent : public BaseFormComponent
 {
 public:
@@ -1781,15 +1759,7 @@ public:
     BGSSoundTagComponent soundTag;
 };
 
-// src: RTTI, base classes preceding and including the model component
-class TESFullName : public BaseFormComponent
-{
-public:
-    BSFixedString fullName;
-};
 
-class BGSModelMaterialSwap : public BaseFormComponent
-{};
 
 // src: reasoned layout of the portion preceding the model base.
 // Only the model component needs a secondary vtable here.

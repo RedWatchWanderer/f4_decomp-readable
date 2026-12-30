@@ -13,6 +13,8 @@
 #include "BSIntrusiveRefCounted.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableScrapAllocator.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1427993c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -156,11 +158,6 @@ struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
     BSTScatterTableEntry* pNext;
 };
 
-// src: PDB 1.10.155 (struct template BSTScatterTableHeapAllocator)
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 // src: PDB 1.10.155 (struct template BSTScatterTableTraits; the typedef names are ours)
 template <class TLookup, class TStored, template <class, class> class TStorage, class THashPolicy, class TAllocator, unsigned int CHUNK>
@@ -2173,10 +2170,6 @@ class Entry;
 }
 
 
-class ScrapHeap {
-public:
-    void Deallocate(void* apMemory);
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>

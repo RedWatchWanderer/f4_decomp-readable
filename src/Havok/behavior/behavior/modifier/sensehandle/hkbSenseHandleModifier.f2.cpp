@@ -5,6 +5,8 @@
 #include "shared/hkbVariableBindingSet.h"
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEventProperty.h"
+#include "types/hkbHandle.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141ef39a0
 namespace ns_hkbSenseHandleModifier_isValid {
@@ -41,16 +43,7 @@ public:
     hkUint8 m_padModifier[3];
 };
 
-class hkbHandle : public hkReferencedObject
-{
-public:
-    void* m_frame;
-    hkReferencedObject* m_rigidBody;
-    hkbCharacter* m_character;
-    hkInt16 m_animationBoneIndex;
-};
 
-class hkbEventPayload;
 
 
 
@@ -125,7 +118,6 @@ bool hkbSenseHandleModifier::isValid(const hkbCharacter* character, hkStringPtr&
 }   // namespace ns_hkbSenseHandleModifier_isValid
 
 // @f4 0x141ef3ed0
-namespace ns_hkbSenseHandleModifier_computeMinAndMaxDistance {
 class hkbSenseHandleModifier {
 public:
     struct Range {
@@ -157,7 +149,6 @@ void hkbSenseHandleModifier::computeMinAndMaxDistance(hkReal &minDistance, hkRea
         }
     }
 }
-}   // namespace ns_hkbSenseHandleModifier_computeMinAndMaxDistance
 
 // @f4 0x141ef4df0
 namespace ns_hkbSenseHandleModifier_setOutputProperties {

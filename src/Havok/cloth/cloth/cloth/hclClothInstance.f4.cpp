@@ -4,16 +4,15 @@
 #include "havok_base.h"
 #include <new>
 #include <intrin.h>
+#include "types/hclTransformSet.h"
+#include "types/hclAction.h"
 
 // @f4 0x141ddc030
-namespace ns_hclClothInstance_ctor {
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 
 class hkTransformf;
 class hclSimClothInstance;
 class hclBuffer;
-class hclTransformSet;
-class hclAction;
 class hclSimClothData;
 
 class hclSimClothData
@@ -58,7 +57,6 @@ hclClothInstance::hclClothInstance(const hclClothData* clothData, unsigned int c
         m_simClothInstances.pushBack(instance);
     }
 }
-}   // namespace ns_hclClothInstance_ctor
 
 // @f4 0x141ddc230
 namespace ns_hclClothInstance_dtor {
@@ -95,8 +93,6 @@ struct hkPodArray {
 class hclClothData : public hkReferencedObject {};
 class hclSimClothInstance : public hkReferencedObject {};
 class hclBuffer : public hkReferencedObject {};
-class hclTransformSet : public hkReferencedObject {};
-class hclAction : public hkReferencedObject {};
 
 // src: PC_PDB_2019 0x141ddc230
 class hclClothInstance : public hkReferencedObject {

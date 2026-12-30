@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include "shared/IFormFactory.h"
 #include "shared/ScrapBuffer.h"
+#include "types/BSIReverbType.h"
 
 // @f4 0x1404bc6f0
 namespace ns_BGSReverbParameters_lambda_b4f61d57_operator_call {
@@ -503,22 +504,6 @@ namespace ns_BGSReverbParameters_DoGetDecayTime {
 
 
 
-// src: CommonLibF4 FormComponents.h (slots 00-0A)
-class BSIReverbType
-{
-public:
-    virtual int32_t DoGetRoomLevel() const = 0;
-    virtual int32_t DoGetRoomHFLevel() const = 0;
-    virtual float DoGetDecayTime() const = 0;
-    virtual float DoGetDecayHFRatio() const = 0;
-    virtual int32_t DoGetReflectionLevel() const = 0;
-    virtual float DoGetReflectionDelay() const = 0;
-    virtual int32_t DoGetReverbLevel() const = 0;
-    virtual float DoGetReverbDelay() const = 0;
-    virtual float DoGetDiffusion() const = 0;
-    virtual float DoGetDensity() const = 0;
-    virtual float DoGetHFReference() const = 0;
-};
 
 // src: RTTI (BGSReverbParameters; BSIReverbType at +0x20); the fields are named after the getters that read them.
 class BGSReverbParameters : public TESForm, public BSIReverbType
@@ -549,22 +534,6 @@ namespace ns_BGSReverbParameters_DoGetDecayHFRatio {
 
 
 
-// src: CommonLibF4 FormComponents.h (slots 00-0A)
-class BSIReverbType
-{
-public:
-    virtual int32_t DoGetRoomLevel() const = 0;
-    virtual int32_t DoGetRoomHFLevel() const = 0;
-    virtual float DoGetDecayTime() const = 0;
-    virtual float DoGetDecayHFRatio() const = 0;
-    virtual int32_t DoGetReflectionLevel() const = 0;
-    virtual float DoGetReflectionDelay() const = 0;
-    virtual int32_t DoGetReverbLevel() const = 0;
-    virtual float DoGetReverbDelay() const = 0;
-    virtual float DoGetDiffusion() const = 0;
-    virtual float DoGetDensity() const = 0;
-    virtual float DoGetHFReference() const = 0;
-};
 
 // src: RTTI (BGSReverbParameters; BSIReverbType at +0x20); the fields are named after the getters that read them.
 class BGSReverbParameters : public TESForm, public BSIReverbType
@@ -804,28 +773,11 @@ float BGSReverbParameters::DoGetDensity() const
 }   // namespace ns_BGSReverbParameters_DoGetDensity
 
 // @f4 0x1404bcc70
-namespace ns_BGSReverbParameters_DoGetHFReference {
 // The high-frequency reference, as stored.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
 
-// src: CommonLibF4 FormComponents.h (slots 00-0A)
-class BSIReverbType
-{
-public:
-    virtual int32_t DoGetRoomLevel() const = 0;
-    virtual int32_t DoGetRoomHFLevel() const = 0;
-    virtual float DoGetDecayTime() const = 0;
-    virtual float DoGetDecayHFRatio() const = 0;
-    virtual int32_t DoGetReflectionLevel() const = 0;
-    virtual float DoGetReflectionDelay() const = 0;
-    virtual int32_t DoGetReverbLevel() const = 0;
-    virtual float DoGetReverbDelay() const = 0;
-    virtual float DoGetDiffusion() const = 0;
-    virtual float DoGetDensity() const = 0;
-    virtual float DoGetHFReference() const = 0;
-};
 
 // src: RTTI (BGSReverbParameters; BSIReverbType at +0x20); the fields are named after the getters that read them.
 class BGSReverbParameters : public TESForm, public BSIReverbType
@@ -847,7 +799,6 @@ float BGSReverbParameters::DoGetHFReference() const
 {
     return static_cast<float>(hfReference);
 }
-}   // namespace ns_BGSReverbParameters_DoGetHFReference
 
 // @f4 0x1404bcc80
 namespace ns_TESFile_GetChunkDataStruct_BGSReverbParameters_ReverbParams {

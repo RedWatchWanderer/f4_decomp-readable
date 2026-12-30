@@ -40,6 +40,33 @@
 #include "NiPointer.h"
 #include "ActorState.h"
 #include "shared/BGSObjectInstanceT.h"
+#include "types/BGSAttackData.h"
+#include "types/EquippedItem.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BaseExtraList.h"
+#include "types/ExtraHealth.h"
+#include "types/Projectile.h"
+#include "types/BGSInventoryItem.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSLocation.h"
+#include "types/TESPackage.h"
+#include "types/BGSAction.h"
+#include "types/EquippedItemData.h"
+#include "types/ActorMover.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSDialogueBranch.h"
+#include "shared/TESObjectWEAP.h"
+#include "types/CombatController.h"
+#include "types/TESFaction.h"
+#include "types/CastPowerItem.h"
+#include "types/TESRace.h"
+#include "types/Perks.h"
+#include "types/BipedAnim.h"
+#include "types/CombatDialogueManager.h"
+#include "types/CombatGroup.h"
+#include "types/EffectItem.h"
 
 // @f4 0x140dfd310
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -47,7 +74,6 @@ namespace ns_Actor_ReloadWeapon {
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 
 
-class BGSEquipSlot;
 class CombatController;
 class TESObjectWEAP;
 template<class T> class BGSObjectInstanceT;
@@ -63,7 +89,6 @@ public:
     unsigned char pad_308[0x20];
     CombatController* pCombatController;  // 0x328
 };
-class BGSInventoryItem;
 class TESBoundObject : public TESForm {};
 
 class TESAmmo : public TESBoundObject {
@@ -72,10 +97,6 @@ public:
     unsigned int charge;
 };
 
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-    virtual ~TBO_InstanceData();
-};
 
 class BGSObjectInstance {
 public:
@@ -319,8 +340,6 @@ bool Actor::ReloadWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, BGSE
 // @f4 0x140dfdf90
 namespace ns_Actor_EquipAmmo {
 class TESBoundObject;
-class BGSInventoryItem;
-class BGSEquipSlot;
 class BGSProjectile;
 
 class TBO_InstanceData {
@@ -469,9 +488,7 @@ public:
 };
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
-class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -551,7 +568,6 @@ public:
 };
 
 // src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0, the members start at 2d0)
-class BGSLocation;
 class Actor : public TESObjectREFR
 {
 public:
@@ -990,10 +1006,6 @@ public:
     bool paused;
 };
 
-class AIProcess {
-public:
-    bool IsInCombatFurniture() const;
-};
 
 class TaskQueueInterface {
 public:
@@ -1103,8 +1115,6 @@ enum ACTOR_LIFE_STATE
 
 class TESObjectREFR;
 class Actor;
-class TESPackage;
-class BGSAction;
 class ActorValueInfo;
 
 template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
@@ -1592,16 +1602,7 @@ void Actor::StopCombat()
 
 // @f4 0x140dff9a0
 namespace ns_Actor_GetEquippedItem {
-class BGSEquipSlot;
 
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    long DecRef() { return _InterlockedDecrement(&refCount); }
-
-private:
-    volatile long refCount;
-};
 
 class BGSObjectInstance {
 public:
@@ -1619,7 +1620,6 @@ private:
 };
 
 
-class EquippedItemData : public NiRefObject {};
 
 
 class BGSEquipIndex {
@@ -1715,7 +1715,6 @@ public:
     BGSObjectInstanceT(T* apObject, TBO_InstanceData* apInstanceData) : BGSObjectInstance(apObject, apInstanceData) {}
 };
 
-class BGSEquipSlot;
 
 
 class BGSEquipType : public BaseFormComponent
@@ -2211,14 +2210,10 @@ class bhkCharacterStateChangeEvent;
 class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;
-class BGSLocation;
-class ActorMover;
-class BGSKeyword;
 class MovementControllerNPC;
 class TESPackage;
 class CombatController;
 class TESFaction;
-class BGSDialogueBranch;
 class SpellItem;
 
 class Actor : public TESObjectREFR,
@@ -2338,9 +2333,7 @@ void Actor::WeaponSwingCallBack(BGSEquipIndex aEquipIndex)
 // @f4 0x140e00590
 namespace ns_Actor_AnticipateHit {
 
-class BGSAction : public TESForm {};
 class TESIdleForm;
-class BGSAttackData;
 class Actor;
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -2462,8 +2455,6 @@ void Actor::AnticipateHit(Actor* attacker)
 
 // @f4 0x140e014e0
 namespace ns_Actor_FindMeleeTarget {
-class TESObjectWEAP;
-class BGSAttackData;
 class Actor;
 
 class NiRefObject {
@@ -2699,19 +2690,7 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& arsmartPointerOut);
 };
 
-class TESForm;
-class BGSLocation;
-class ActorMover;
-class BGSKeyword;
 class MovementControllerNPC;
-class TESPackage;
-class CombatController;
-class TESFaction;
-class BGSDialogueBranch;
-class CastPowerItem;
-class TESRace;
-class Perks;
-class BipedAnim;
 class Actor : public TESObjectREFR {
 public:
     void EndKillMove();
@@ -3016,7 +2995,6 @@ bool Actor::EnterCover(ACTOR_STANCE aeCoverStance, bool abDirection, const NiPoi
 // @f4 0x140e04340
 namespace ns_Actor_ExitCover {
 class TESObjectREFR {};
-class BGSAction : public TESForm {};
 class TESIdleForm;
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCount> class BSTSmartPointer { T* object; };
@@ -3138,7 +3116,6 @@ bool Actor::ExitCover()
 
 // @f4 0x140e04fb0
 namespace ns_Actor_PerformAction_BGSAction {
-class BGSAction;
 class BSFixedString {public:const char* data;BSFixedString();~BSFixedString();};
 class ActionInput {
 public:
@@ -3175,12 +3152,7 @@ bool Actor::PerformAction(BGSAction* apAction,TESObjectREFR* apTargetRef) {
 // @f4 0x140e05300
 namespace ns_Actor_AttackedBy {
 class Actor;
-class CombatController;
-class CombatDialogueManager;
-class CombatGroup;
-class EffectItem;
 class ExtraDataList;
-class MagicTarget;
 class PlayerCharacter;
 class ProcessLists;
 class TESActorBase;
@@ -3343,11 +3315,6 @@ public:
   char refData[0x100 - 0x30];
   ExtraDataList *spExtraList;
   char refData108[8];
-};
-class MagicTarget {
-public:
-  virtual ~MagicTarget();
-  char targetData[0x10];
 };
 class ActorState {
 public:
@@ -3918,7 +3885,6 @@ public:
     uint8_t ImpactInfo[0x20];
 };
 
-class BGSAttackData;
 class SpellItem;
 class VATSCommand;
 class TESAmmo;
@@ -4057,7 +4023,6 @@ struct BGSObjectInstance {
     TESForm* pObject;
     TBO_InstanceData* spInstanceData;
 };
-struct EquippedItem;
 struct EquippedItemArray;
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess* apProcess);
 EquippedItemArray* AIProcess_GetEquippedItemArray(const AIProcess* apProcess);
@@ -4331,8 +4296,6 @@ public:
 };
 
 
-class TBO_InstanceData;
-class BGSEquipSlot;
 
 // src: PC_PDB_2019 (BGSEquipIndex)
 class BGSEquipIndex
@@ -4764,21 +4727,7 @@ struct UnkAutoReadLock
     }
 };
 
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char aucType) const;
 
-    unsigned char ucData[0x18];  // 0x00
-};
-
-// The health extra: a 0..1 condition fraction.
-class ExtraHealth
-{
-public:
-    unsigned char ucHeader[0x18];  // 0x00
-    float fHealth;                 // 0x18
-};
 
 class ExtraDataList
 {
@@ -4861,19 +4810,7 @@ namespace ns_BGSInventoryItem_ForEachStack_lambda_f6564e63 {
 class TESBoundObject;
 
 
-class ExtraHealth : public BSExtraData {
-public:
-    float fHealth; // name inferred; type 0x25 and offset from ExtraHealth::ExtraHealth (0x1400b87e0)
-};
 
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(unsigned char type) const;
-    // Field names inferred from the list operations.
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pPresenceBits;
-};
 
 
 
@@ -4958,16 +4895,7 @@ enum ForEachResult { kStop, kContinue };
 
 
 
-class BGSEquipSlot;
 
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    long DecRef() { return _InterlockedDecrement(&refCount); }
-
-private:
-    long refCount;
-};
 
 class BGSObjectInstance {
 public:
@@ -4989,13 +4917,6 @@ public:
     static unsigned int GetEquipSlotIndex(const BGSObjectInstance& object, const BGSEquipSlot* slot);
 };
 
-class BaseExtraList {
-public:
-    bool HasExtra(unsigned char type) const;
-
-private:
-    char listData[0x18];
-};
 
 class ExtraDataList {
 public:
@@ -5093,8 +5014,6 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack(GetCurrentWeaponHealth
 namespace ns_ProcessLists_ForHighProcessArray_SweepAttackFunctor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BGSAttackData;
-class Projectile;
 
 template <class T>
 class NiPointer {
@@ -5352,9 +5271,6 @@ public:
     BGSObjectInstanceT(T* object, TBO_InstanceData* instanceData) : BGSObjectInstance(object, instanceData) {}
 };
 
-class BGSEquipIndex {
-    uint32_t index;
-};
 
 class Actor {
 public:

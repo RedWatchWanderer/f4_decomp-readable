@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141bdc900
 namespace ns_NiCollisionTraversals_FindIntersections {
@@ -105,11 +106,6 @@ namespace ns_NiCollisionTraversals_FindIntersectionsTriBasedGeom {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
-class NiRTTI {
-public:
-    const char *m_pcName;
-    const NiRTTI *m_pkBaseRTTI;
-};
 class NiObject : public NiRefObject {
 public:
     virtual const NiRTTI *GetRTTI() const;

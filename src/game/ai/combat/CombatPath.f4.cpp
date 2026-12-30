@@ -43,6 +43,21 @@
 #include "shared/BSPathingSolution.h"
 #include "shared/BSPathingActorAttributes.h"
 #include "shared/ReferenceHandle.h"
+#include "types/BSActorPathingMessage.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/CombatObjectBase.h"
+#include "types/ActorMover.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSLocation.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BSPathingNode.h"
+#include "NiPoint3A.h"
+#include "types/BSPathingDoor.h"
+#include "types/ActorLockData.h"
+#include "types/PathingRequestFlyLand.h"
+#include "types/BSPathingRequest.h"
+#include "types/BGSWorldLocation.h"
 
 // @f4 0x1411d8ee0
 namespace ns_CombatPath_dtor {
@@ -53,10 +68,6 @@ void GenerateCRC(unsigned int& arCRC, uint64_t auiVal, unsigned int auiStart);
 
 
 
-class CombatObjectBase : public NiRefObject {
-public:
-    virtual ~CombatObjectBase();
-};
 
 class CombatObject : public CombatObjectBase {
 };
@@ -206,8 +217,6 @@ class CombatController;
 template<class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 class TESBoundObject;
-class ActorMover;
-class BGSKeyword;
 class MovementControllerNPC;
 class TESPackage;
 struct __declspec(align(16)) NiPoint3A : public NiPoint3
@@ -343,7 +352,6 @@ class bhkCharacterStateChangeEvent;
 class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;
-class BGSLocation;
 
 class Actor : public TESObjectREFR,
               public MagicTarget,
@@ -525,7 +533,6 @@ public:
 };
 
 class CombatPathController;
-class BGSLoadGameBuffer;
 class BSPathingLocation;
 
 class CombatPath : public CombatObject
@@ -650,7 +657,6 @@ template <class T, class Allocator> class BSTArray : public Allocator, public BS
 public:
   unsigned GetSize() const { return size; }
 };
-class BSPathingNode;
 class BSPathingSolution;
 extern void BSPathingSolution_dtor(BSPathingSolution *);
 class BSPathingSolution {
@@ -726,7 +732,6 @@ public:
   }
 };
 
-class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 struct OBJ_REFR {
   NiPoint3A Angle, Location;
   TESBoundObject *pObjectReference;
@@ -773,7 +778,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
@@ -918,7 +922,6 @@ inline bool CombatPathManager::GetPath(const CombatPath *apPath,
 }
 
 extern CombatPathManager *BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-class BGSLoadGameBuffer;
 class CombatObject : public NiRefObject {};
 class CombatPath : public CombatObject {
 public:
@@ -1332,7 +1335,6 @@ template <class T, class Storage = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle : public Storage {};
 
 
-class BSPathingNode;
 class BSPathingSolution;
 extern void BSPathingSolution_dtor(BSPathingSolution *);
 class BSPathingSolution {
@@ -1403,7 +1405,6 @@ public:
   }
 };
 
-class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 struct OBJ_REFR {
   NiPoint3A Angle, Location;
   TESBoundObject *pObjectReference;
@@ -1450,7 +1451,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
@@ -1595,7 +1595,6 @@ inline bool CombatPathManager::GetPath(const CombatPath *apPath,
 }
 
 extern CombatPathManager *BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-class BGSLoadGameBuffer;
 class CombatObject : public NiRefObject {};
 class CombatPath : public CombatObject {
 public:
@@ -2180,17 +2179,13 @@ class CombatPath;
 class CombatPathingRequest;
 class BSPathingRequest;
 class BSPathingLockData;
-class BSPathingDoor;
 class PathingLockData;
-class BSPathingCell;
-class BSNavmeshInfo;
 class BSTArrayHeapAllocator;
 class IMovementParameters;
 class CombatController;
 class CombatPathController;
 class TESRace;
 class HandleManager;
-class BGSLoadGameBuffer;
 template <class T, class Allocator> class BSTArray;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
@@ -2481,12 +2476,6 @@ public:
     virtual void Read(unsigned int& arLockData) = 0;
 };
 
-class ActorLockData
-{
-public:
-    uint32_t unk000, unk004, uiRetryCount, unk00c, unk010, unk014;
-    uint32_t unk018, unk01c, unk020, unk024;
-};
 
 // src: PDB 1.10.155 (members at their offsets, the constructor from a handle)
 class PathingLockData : public BSPathingLockData
@@ -2835,13 +2824,11 @@ namespace ns_CombatPath_UpdateCurrentRequest {
 // src: PDB 1.10.155 (class, struct, member, method, parameter, local and enumeration names, bases, layouts,
 // virtual slots and template arguments of the stand-in types; untouched ranges are gaps named by their offset)
 
-class BGSLoadGameBuffer;
 class CombatObjectSaveLoadManager;
 class CombatPath;
 class CombatPathController;
 class CombatPathingRequest;
 class HandleManager;
-class BSPathingLocation;
 class BSPathingRequest;
 class NiPoint3;
 class CombatController;
@@ -4396,7 +4383,6 @@ extern void PathingStreamSaveGame_ctor(PathingStreamSaveGame *, BGSSaveGameBuffe
 extern void PathingStreamSaveGame_dtor(PathingStreamSaveGame *);
 
 enum LANDING_TYPE {};
-class PathingRequestFlyLand;
 template <class T> class CombatPathRequestAdapter {
 public:
   NiPointer<PathingRequest> spRequest;
@@ -4619,12 +4605,6 @@ public:
     Actor* pActor;
 };
 
-// src: PC_PDB_2019 (BSPathingRequest::SetActorAvoidanceParametersIgnoreOneActor)
-class BSPathingRequest
-{
-public:
-    void SetActorAvoidanceParametersIgnoreOneActor(unsigned int auiActorFormID) throw();
-};
 
 // src: PC_PDB_2019 (CombatPath, 64 bytes: hActor 0x10, eState 0x14; slot 17 gives its pathing request)
 class CombatPath
@@ -4659,15 +4639,6 @@ public:
     STATE eState;                    // 0x14
 };
 
-// src: PC_PDB_2019 (BGSWorldLocation: a position in a worldspace or cell)
-class BGSWorldLocation
-{
-public:
-    void* pSpace;       // 0x00: the worldspace or cell
-    float fX;           // 0x08
-    float fY;           // 0x0c
-    float fZ;           // 0x10
-};
 
 // The polymorphic part of a path destination (slot 0 updates a location from an actor and a reference; name assumed).
 class CombatPathDestination
@@ -4798,13 +4769,6 @@ public:
     float fTarget;              // 04
 };
 
-// src: PC_PDB_2019 (BGSWorldLocation)
-class BGSWorldLocation
-{
-public:
-    NiPoint3 kLocation;         // 00
-    TESForm* pWorldSpace;       // 10
-};
 
 // src: PC_PDB_2019 (CombatObject, the base of CombatPath)
 // src: reasoned name (its members are not needed here)
@@ -5470,7 +5434,6 @@ private:
     void DestructItems(unsigned int auiStart, unsigned int auiCount);
 };
 
-class BSActorPathingMessage;
 
 // The actor's pathing message queue: the count, then the messages (the layout its kept destructor 0x14000da30 shows).
 class BSActorPathingMessageQueue : public BSIntrusiveRefCounted
@@ -5813,8 +5776,6 @@ public:
 };
 
 // src: PC_PDB_2019 (BSPathingLocation, 0x30 bytes)
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingLocation
 {
 public:
@@ -5912,8 +5873,6 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-class BSNavmeshInfo;
-class BSPathingCell;
 
 // A position on the navmesh.  src: PC_PDB_2019 (BSPathingLocation, 48 bytes), f4decomp_symbols.json (constructors)
 class BSPathingLocation {

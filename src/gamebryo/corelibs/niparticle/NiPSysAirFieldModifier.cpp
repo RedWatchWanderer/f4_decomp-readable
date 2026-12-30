@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include <new>
 #include "fields/NiPSysAirFieldModifier.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c68230
 namespace ns_NiPSysAirFieldModifier_CreateClone {
@@ -403,7 +404,6 @@ void* NiPSysAirFieldModifier_scalar_deleting_dtor(void* obj, int flags)
 
 // @f4 0x141c69a30
 namespace ns_NiPSysAirFieldModifier_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysAirFieldModifier_ms_RTTI;
 
 class NiPSysAirFieldModifier {

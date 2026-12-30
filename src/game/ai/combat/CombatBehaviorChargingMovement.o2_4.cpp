@@ -13,6 +13,8 @@
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
 #include "shared/AStarNode.h"
+#include "types/BSNavmesh.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x140854690
 namespace ns_BSTArray_Add_CombatProblematicTargets {
@@ -300,12 +302,6 @@ public:
     T* operator->() const { return pPtr; }
 };
 
-class BSNavmesh
-{
-public:
-    virtual ~BSNavmesh();
-    virtual unsigned int QNavmeshID() const = 0;  // slot 1
-};
 
 struct BSFastNavmeshTriHandle
 {
@@ -323,10 +319,6 @@ struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
     NiPoint3 Location;  // +0x10
 };
 
-struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle
-{
-    int iEdge;  // +0x10
-};
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation
 {

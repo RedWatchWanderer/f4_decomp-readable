@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "shared/BSPathingStreamRead.h"
+#include "types/BSPathingAvoidNode.h"
 
 // @f4 0x142519600
 namespace ns_BSPathingAvoidNode_Write {
@@ -87,15 +88,6 @@ namespace ns_BSPathingAvoidNodeArray_GetCostForPoint {
 // BSPathingAvoidNodeArray::GetCostForPoint (BSPathfinding/BSPathingAvoidNode.cpp): the avoidance cost of a point
 // is the sum of the costs every avoid node in the array gives it.
 
-// src: PC_PDB_2019 (BSPathingAvoidNode, 0x24 bytes; reduced)
-class BSPathingAvoidNode
-{
-public:
-    float GetCostForPoint(const NiPoint3& arPoint) const;
-
-    NiPoint3 Center;           // 00
-    char unk0C[0x24 - 0x0C];
-};
 
 // src: PC_PDB_2019 (BSTArrayRefCounted<T, Allocator>: a BSTArray with a reference count; reduced)
 template <class T, class Allocator>

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "shared/NiBoundingVolume.h"
+#include "types/NiSphereBV.h"
 
 // @f4 0x141c02740
 namespace ns_NiSphereTriIntersector_ctor {
@@ -139,7 +140,6 @@ float __thiscall CollisionGeometry::NiSphereTriIntersector_Pseudodistance(const 
 namespace ns_NiSphereTriIntersector_ComputeContactInformation {
 // src: PC_PDB_2019 0x141c029e0 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
-class NiSphereBV;
 
 // src: PDB 1.10.155 (members, constructors, assignment and the operators used here, with their parameters)
 class NiPoint3

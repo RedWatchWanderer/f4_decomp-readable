@@ -12,7 +12,6 @@
 #include "shared/RefObject.h"
 
 // @f4 0x140ba8aa0
-namespace ns_IPromptMenuRequest_ctor {
 extern float fPrompt_DurationSecs_uValue_str;
 extern void BSFixedString_ctor(void* text);
 extern void BSFixedStringCS_ctor(void* text);
@@ -39,7 +38,6 @@ IPromptMenuRequest::IPromptMenuRequest()
     timeout = fPrompt_DurationSecs_uValue_str;
     active = false;
 }
-}   // namespace ns_IPromptMenuRequest_ctor
 
 // @f4 0x140ba8af0
 namespace ns_IPromptMenuRequest_dtor {

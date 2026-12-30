@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <intrin.h>
+#include "types/hkbGeneratorOutputListener.h"
 
 // @f4 0x141f52d60
 namespace ns_hkbPoseStoringGeneratorOutputListener_handleOutput {
@@ -134,10 +135,6 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // src: PC_PDB_2019 (class name)
 class hkbNode;
 
-// src: RTTI
-class hkbGeneratorOutputListener : public hkReferencedObject {
-public:
-};
 
 // src: PC_PDB_2019 (layout)
 class hkbPoseStoringGeneratorOutputListener : public hkbGeneratorOutputListener {

@@ -10,6 +10,10 @@
 #include <xmmintrin.h>
 #include <math.h>
 #include "NiObjectNET.h"
+#include "types/BGSLocation.h"
+#include "types/BGSAnimationSequencer.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/ActorCause.h"
 
 class BSDynamicTriShape;
 class BSFadeNode;
@@ -87,14 +91,10 @@ struct LOADED_REF_DATA {
     unsigned short iFlags;
 };
 
-class BGSLocation;
 class TESTopicInfo;
-class BGSAnimationSequencer;
 class TESPackage;
 class BGSScene;
 class DialogueResponse;
-class BGSDialogueBranch;
-class ActorCause;
 
 // The reference extends the form table at slot 74. Slots 105 and 106
 // return points by value, with a distinct result buffer for each call.

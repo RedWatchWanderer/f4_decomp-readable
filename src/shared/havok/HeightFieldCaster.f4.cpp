@@ -5,14 +5,14 @@
 #include "TESObjectREFR.h"
 #include "havok_base.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "types/bhkWorld.h"
+#include "types/hknpBSMaterialProperties.h"
 
 // @f4 0x140062bb0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 namespace ns_MakeNewHF {
 #define NIPOINT3A_SPECIAL_MEMBERS
 
-class bhkWorld;
-struct hknpBSMaterialProperties;
 class TESObjectLAND {
 public:
   struct LoadedData {

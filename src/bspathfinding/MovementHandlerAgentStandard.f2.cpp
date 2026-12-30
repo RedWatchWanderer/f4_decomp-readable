@@ -8,6 +8,8 @@
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "shared/IMovementHandlerAgent.h"
+#include "IMovementState.h"
+#include "types/MovementHandlerUpdateDataSmallDelta.h"
 
 // @f4 0x142552c30
 namespace ns_MovementHandlerAgentStandard_UpdateCurrentState {
@@ -15,11 +17,6 @@ extern char IMovementSelectIdle_TypeString;
 extern const float real_7f7fffff;
 extern const float real_40a00000;
 
-class IMovementState
-{
-public:
-    float DenormalizeAcceleration(float afAcceleration) const;
-};
 
 class IMovementControllerState
 {
@@ -321,40 +318,6 @@ inline float BSAngleWrapAndAbs(float afAngle)
 // src: PC_PDB_2019 `anonymous namespace'::DampenFacingVelocity
 void DampenFacingVelocity_float(float afCurrentVelocity, float afAngleToTarget, float afTimeDelta, float afMinVelocity, float afMaxVelocity, float afAcceleration, float& arfResult);
 
-// src: PC_PDB_2019 (0xe0 bytes; the obstacle arenas, translation and goal data are not touched here)
-struct MovementHandlerUpdateDataSmallDelta
-{
-    uint64_t MovingSphereObstacles_pScrapHeap;
-    uint64_t MovingSphereObstacles_pHead;
-    uint64_t MovingSphereObstacles_ppTail;
-    uint64_t MovingSphereObstacles_pCurr;
-    uint64_t MovingSphereObstacles_pAvail;
-    uint64_t MovingSphereObstacles_pCurrAddPos;
-    uint64_t MovingSphereObstacles_pCurrHeadPos;
-    uint64_t unk38;
-    uint64_t PolygonObstacles_pScrapHeap;
-    uint64_t PolygonObstacles_pHead;
-    uint64_t PolygonObstacles_ppTail;
-    uint64_t PolygonObstacles_pCurr;
-    uint64_t PolygonObstacles_pAvail;
-    uint64_t PolygonObstacles_pCurrAddPos;
-    uint64_t PolygonObstacles_pCurrHeadPos;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint32_t fRequestedSpeedAtAction;
-    float fTimeDelta;          // 0xc4
-    float fMaxAcceleration;    // 0xc8
-    float fMaxDeceleration;    // 0xcc
-    NiPoint3 MaxRotationSpeed; // 0xd0
-    float fAngleAcceleration;  // 0xdc
-};
 
 // stand-in: the movement controller object the agent points at
 class MovementControllerStandIn

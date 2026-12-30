@@ -8,6 +8,8 @@
 #include <xmmintrin.h>
 #include <type_traits>
 #include "hknpCollisionTypes.h"
+#include "types/hknpSurfaceVelocity.h"
+#include "types/hknpSignedDistanceFieldChildCollisionCache.h"
 
 // @f4 0x1418eb170
 namespace ns_hknpGskCollisionCache_construct {
@@ -535,7 +537,6 @@ void Obj::hknpCollisionCacheUtils_checkConsistency()
 
 // @f4 0x1418eb890
 namespace ns_hknpMaterial_getCombinedRestitution {
-class hknpSurfaceVelocity;
 
 // src: PC_PDB_2019 0x1418eb890 (material layout)
 class hknpMaterial
@@ -654,16 +655,7 @@ int hknpManifoldCollisionCache::getModifierPropertiesOffset() const
 }   // namespace ns_hknpManifoldCollisionCache_getModifierPropertiesOffset
 
 // @f4 0x1418eb950
-namespace ns_hknpSignedDistanceFieldChildCollisionCache_getPointIds {
 
-class hknpSignedDistanceFieldChildCollisionCache : public hknpManifoldCollisionCache {
-public:
-    void getPointIds(unsigned int* idsOut) const;
-
-    unsigned short m_vertexIds[4]; // +0x50
-    unsigned short m_shapeTag;     // +0x58
-    unsigned char m_padding4[6];   // +0x5A
-};
 
 // Writes the vertex id of every contact point, widened to 32 bits.
 void hknpSignedDistanceFieldChildCollisionCache::getPointIds(unsigned int* idsOut) const
@@ -673,7 +665,6 @@ void hknpSignedDistanceFieldChildCollisionCache::getPointIds(unsigned int* idsOu
         idsOut[i] = m_vertexIds[i];
     }
 }
-}   // namespace ns_hknpSignedDistanceFieldChildCollisionCache_getPointIds
 
 // @f4 0x1418eb980
 namespace ns_hkString_memCpy16Backwards {

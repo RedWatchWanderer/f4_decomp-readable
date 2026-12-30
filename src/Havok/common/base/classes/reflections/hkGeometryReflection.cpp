@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "shared/Geometry.h"
+#include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141de5d70
 // Empty stub: returns immediately without touching any state.
@@ -40,10 +41,6 @@ namespace ns_getVtablehkGeometry {
 // addr: 0x141de5db0
 // src: reasoned from disassembly of hkGeometry construction
 
-struct hkFinishLoadedObjectFlag
-{
-    int m_finishing;
-};
 
 extern "C" {
 void hkGeometry_ctor(Geometry* self, hkFinishLoadedObjectFlag flag);

@@ -55,6 +55,19 @@
 #include "shared/IBSTCreator.h"
 #include "fields/CombatPath.h"
 #include "fields/CombatPathController.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSWorldLocation.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/CombatPathingLocationWeightedGoal.h"
+#include "types/BSPathingRequest.h"
+#include "types/CombatEventSource.h"
+#include "types/BSVirtualPathingNode.h"
+#include "types/BSPathingStart.h"
+#include "types/BSPathingGoal.h"
+#include "IMovementState.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/CombatPathingRequest.h"
 
 // @f4 0x1411d8d40
 namespace ns_CombatPath_lambda_3763db3e_ctor {
@@ -1086,9 +1099,7 @@ void TrackedState::CombatPath_Suspend()
 
 // @f4 0x1411d9780
 namespace ns_CombatPath_Resume {
-class Actor;
 class CombatObject;
-class CombatEventSource;
 
 struct CombatPathStateChangeEvent
 {
@@ -1114,7 +1125,6 @@ inline void ReleaseActor(Actor* p)
     }
 }
 
-class CombatPathController;
 class CombatPath
 {
 public:
@@ -1371,9 +1381,7 @@ extern "C" void CombatPath_Repath(Cls* self)
 
 // @f4 0x1411d9b70
 namespace ns_CombatPath_GetPathDestination {
-class BGSLoadGameBuffer;
 class BSPathingNode;
-class BSVirtualPathingNode;
 class BSPathingSolution;
 class CombatPathManager;
 class CombatPathingRequest;
@@ -1403,25 +1411,7 @@ public:
     T* pPtr;   // 0x0
 };
 
-// src: PDB 1.10.155
-class BSPathingStart
-{
-public:
-    BSPathingLocation Location;   // 0x0
-    float Tangent;                // 0x30
-};
 
-// src: PDB 1.10.155
-class BSPathingGoal
-{
-public:
-    NiPoint3 TargetPoint;           // 0x0
-    float fTargetAngleTolerance;    // 0xc
-    BSPathingLocation Location;     // 0x10
-    float fZDelta;                  // 0x40
-    float fGoalRadius;              // 0x44
-    float fNormalizedSpeedAtGoal;   // 0x48
-};
 
 // src: PDB 1.10.155
 class BSPathingRequest : public BSIntrusiveRefCounted
@@ -1824,7 +1814,6 @@ private:
     T* ptr;
 };
 
-class BGSLoadGameBuffer;
 class CombatPath;
 
 // src: RTTI CombatObject. Virtual declarations inferred from the combat controller interface.
@@ -2167,10 +2156,6 @@ void CombatPath_ResetSpeed(Owner* self)
 namespace ns_CombatPath_CalculateSpeed_Actor {
 // Target name from PDB 1.10.155: CombatPath::CalculateSpeed.
 
-struct IMovementState
-{
-    float DenormalizeSpeed(float value) const;
-};
 
 struct CombatPath
 {
@@ -2483,8 +2468,6 @@ bool Self::CombatPath_CanRetryPath()
 // @f4 0x1411dbea0
 namespace ns_CombatPath_StartRetryWaitTimer {
 class CombatObjectBase : public NiRefObject {};
-class CombatObjectSaveLoadManager;
-class BGSLoadGameBuffer;
 template <class T, class Manager, class Save, class Load> class CombatObjectT : public CombatObjectBase {};
 class CombatObject
     : public CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> {};
@@ -2533,8 +2516,6 @@ bool CombatPath::StartRetryWaitTimer() {
 // @f4 0x1411dc0d0
 namespace ns_CombatPath_RestartInterruptedPath {
 
-class BSNavmeshInfo;
-class BSPathingCell;
 struct BSPathingLocation
 {
 	NiPoint3 location;
@@ -2954,7 +2935,6 @@ struct RefObj {
 };
 
 // Receives combat events for an actor.
-struct CombatEventSource;
 
 class TESFileArray;
 struct Actor {
@@ -3195,8 +3175,6 @@ private:
     T* pPtr;
 };
 
-class BSNavmeshInfo;
-class BSPathingCell;
 
 
 class CombatPathingLocationWeightedGoal {
@@ -3821,7 +3799,6 @@ void CombatPathRequestHover_SaveGame(const PathSnapshot* snapshot, PathBuffer* b
 namespace ns_CombatPathRequestHover_LoadGame {
 // CombatPathRequestHover::LoadGame  // src: PDB 1.10.155
 
-struct BGSLoadGameBuffer;
 
 // Pathing stream reader over a load-game buffer  // src: PDB 1.10.155
 struct PathingStreamLoadGame {
@@ -3829,16 +3806,11 @@ struct PathingStreamLoadGame {
     BGSLoadGameBuffer* pLoadGameBuffer;
 };
 
-// One goal of a pathing solution  // src: PDB 1.10.155
-struct BSPathingGoal {
-    char pad[0x50];
-};
 
 // The dynamic array of goals  // src: PDB 1.10.155
 struct DestinationArray_t : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
-class CombatPathingRequest;
 struct CombatPathRequestHover {
     CombatPathingRequest* spRequest;
     DestinationArray_t DestinationArray;
@@ -4328,21 +4300,8 @@ void CombatPathDestinationLocations::SaveGame(BGSSaveGameBuffer * apSaveGameBuff
 
 // @f4 0x1411dd7a0
 namespace ns_CombatPathDestinationLocations_LoadGame {
-class BGSLoadGameBuffer;
 
-struct BGSWorldLocation {
-    void LoadGame(BGSLoadGameBuffer* buffer);
 
-    uint64_t world;
-    uint64_t cell;
-    uint64_t position;
-};
-
-class BGSLoadGameBuffer {
-public:
-    unsigned int LoadVariableSizedValue();
-    void LoadDataEndian(void* data, unsigned int size, unsigned int count);
-};
 
 struct BSTTupleBGSWorldLocationFloatArray {
     struct Element {
@@ -4449,11 +4408,6 @@ class BGSSaveGameBuffer;
 class TESObjectREFR;
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t newSize);
 
-struct BGSWorldLocation {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t pSpace;
-};
 
 
 struct BSHandleRefObject {
@@ -4543,7 +4497,6 @@ void CombatPathDestinationRef::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) con
 // @f4 0x1411ddbc0
 namespace ns_CombatPathDestinationRef_LoadGame {
 // Minimal stand-ins for engine classes not yet provided by include/.
-class BGSLoadGameBuffer;
 extern "C" void BGSWorldLocation_LoadGame(void* self, BGSLoadGameBuffer* buffer);
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* buffer, void* data, unsigned int size, unsigned int count);
 extern "C" bool BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(BGSLoadGameBuffer* buffer, void* handle);
@@ -4696,8 +4649,6 @@ public:
     uint32_t Add(A1 first, A2 second, A3 third) throw();
 };
 
-class BSNavmeshInfo;
-class BSPathingCell;
 
 // src: PC_PDB_2019 0x142488da0
 class BSPathingLocation
@@ -4726,7 +4677,6 @@ public:
     BSPathingLocation location;
 };
 
-class CombatPathingLocationWeightedGoal;
 
 // src: PC_PDB_2019 0x1411ed6e0
 class CombatPathingRequest
@@ -5169,16 +5119,7 @@ public:
     uint32_t uiHandle;   // name is a guess
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
-class TESObjectREFR
-{
-public:
-    TESForm* GetSpace() const;
-};
 
 class Actor : public TESObjectREFR
 {
@@ -5528,15 +5469,10 @@ void CombatPathManager_dtor(void* self)
 
 // @f4 0x1411de900
 namespace ns_CombatPathManager_QueuePath {
-class BSPathingRequest;
 namespace BSPathingAvoidNode {
 enum AVOID_NODE_TYPE {};
 }
 bool CombatPathManager_QueuePath(uint8_t *self,uint8_t *a1, uint8_t *a2);
-class BSPathingRequest {
-public:
-    void RemoveAvoidNodes(BSPathingAvoidNode::AVOID_NODE_TYPE);
-};
 
 extern uint8_t IMovementSetGoal_TypeString;
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(uint8_t *, uint8_t *);
@@ -8536,7 +8472,6 @@ public:
 };
 
 class CombatObjectSaveLoadManager;
-class BGSLoadGameBuffer;
 template<class T, class Manager, class Save, class Load>
 class CombatObjectT : public CombatObjectBase {};
 class CombatObject : public CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> {};

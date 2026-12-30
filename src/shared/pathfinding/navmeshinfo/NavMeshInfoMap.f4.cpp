@@ -15,6 +15,11 @@
 #include "shared/PathingCellInfo.h"
 #include "shared/NavMeshInfo.h"
 #include "BSTArray_inst.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/BSPathingDoor.h"
+#include "types/BSNavmesh.h"
+#include "types/BSCompressedNavmeshBounds.h"
 
 // @f4 0x14074ee50
 namespace ns_NavMeshInfoMap_GetAllNavMeshInfo {
@@ -132,13 +137,6 @@ enum ForEachResult { kStop, kContinue };
 
 
 
-class BSNavmeshInfo {
-public:
-    unsigned int GetFormID() const { return formID; }
-
-private:
-    unsigned int formID;
-};
 
 class NavMeshInfo : public BSNavmeshInfo {};
 
@@ -1250,12 +1248,6 @@ class TESObjectCELL : public TESForm {
 class TESWorldSpace : public TESForm {
 };
 
-class BSPathingCell {
-public:
-    virtual ~BSPathingCell();
-
-    uint32_t uiRefCount;
-};
 
 
 class PathingCell : public BSPathingCell {
@@ -1276,9 +1268,6 @@ public:
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
-class BSPathingDoor;
-class BSNavmesh;
-class BSCompressedNavmeshBounds;
 
 class BSNavmeshInfo {
 public:
@@ -1498,10 +1487,6 @@ void NavMeshInfoMap::RemoveInfoFromCellKeyMap(BSNavmeshInfo *apNavMeshInfo) {
 
 // @f4 0x140754de0
 namespace ns_ClearPrecomputedPathFlag_Visit {
-class BSPathingDoor;
-class BSPathingCell;
-class BSNavmesh;
-class BSCompressedNavmeshBounds;
 struct BSTSmartPointerIntrusiveRefCount {};
 
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>

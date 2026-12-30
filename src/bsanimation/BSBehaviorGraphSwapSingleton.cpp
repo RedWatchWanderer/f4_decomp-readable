@@ -44,6 +44,9 @@
 #include "shared/SubgraphHandle.h"
 #include "shared/RefPtr.h"
 #include "fields/hkbSymbolIdMap.h"
+#include "types/BSBehaviorGraphSwapSingleton.h"
+#include "types/hkbSymbolIdMap.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
 
 // @f4 0x1416f3220
 namespace ns_BSBehaviorGraphSwapSingleton_dtor {
@@ -617,17 +620,6 @@ inline const BSFixedString& BSShaderDataEmptyPath()
     return BSFixedString_QEmptyString_empty;
 }
 
-// src: RTTI and PC_PDB_2019 member names
-class hkbSymbolIdMap : public hkReferencedObject
-{
-public:
-    virtual int getExternal(int internalId) const;
-    virtual int getInternal(int externalId) const;
-
-private:
-    hkArray<int, hkContainerHeapAllocator> m_externalToInternal;
-    hkArray<int, hkContainerHeapAllocator> m_internalToExternal;
-};
 
 // src: PC_PDB_2019 type and setEventIdMap
 class hkbBehaviorGraph : public hkReferencedObject
@@ -2930,9 +2922,6 @@ void BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_dtor(ObjectA
 
 // @f4 0x1416f8760
 namespace ns_BSTObjectArena_dtor_hkRefPtr {
-struct BSTObjectArenaHeapAlloc {
-	void Deallocate(void* apBlock) const;
-};
 
 struct hkbBehaviorGraph {
 	class GlobalTransitionData : public hkReferencedObject {};
@@ -5389,9 +5378,6 @@ void BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_Clear(BlockL
 
 // @f4 0x1416fa6e0
 namespace ns_BSTObjectArena_Clear_hkRefPtr {
-struct BSTObjectArenaHeapAlloc {
-	void Deallocate(void* apBlock) const;
-};
 
 struct hkbBehaviorGraph {
 	class GlobalTransitionData : public hkReferencedObject {};
@@ -6298,11 +6284,6 @@ void BSTSingletonSDM_KillSDM_GlobalTransitionDataQueuePolicy() {
 
 // @f4 0x1416fb250
 namespace ns_BSTSingletonSDM_KillSDM_BSBehaviorGraphSwapSingleton {
-// BSBehaviorGraphSwapSingleton: the singleton object (destroyed through its virtual destructor).
-class BSBehaviorGraphSwapSingleton {
-public:
-    virtual ~BSBehaviorGraphSwapSingleton();
-};
 
 extern BSBehaviorGraphSwapSingleton* BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton;  // the singleton, constructed in a static buffer
 
@@ -6341,11 +6322,6 @@ void BSTSingletonSDMBase_KillSDM_GlobalTransitionDataQueuePolicy()
 
 // @f4 0x1416fb2b0
 namespace ns_BSTSingletonSDMBase_KillSDM_BSBehaviorGraphSwapSingleton {
-// BSBehaviorGraphSwapSingleton: the singleton object (destroyed through its virtual destructor).
-class BSBehaviorGraphSwapSingleton {
-public:
-    virtual ~BSBehaviorGraphSwapSingleton();
-};
 
 extern BSBehaviorGraphSwapSingleton* BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton;  // the singleton, constructed in a static buffer
 
@@ -7112,16 +7088,6 @@ template void hkArrayBase<hkUint16>::_append(hkMemoryAllocator& alloc, const hkU
 
 // @f4 0x1416fc280
 namespace ns_hkArrayBase_hkbBehaviorGraph_StateMachineInfo_clearAndDeallocate {
-// Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
-class hkMemoryAllocator {
-public:
-    // Slot order: src: reasoned (bufFree is slot 4)
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* block, int numBytes);
-    virtual void* bufAlloc(int& numBytes);
-    virtual void bufFree(void* buffer, int numBytes);
-};
 
 // src: RTTI (class key)
 class hkbBehaviorGraph {

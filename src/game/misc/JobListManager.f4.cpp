@@ -5,6 +5,7 @@
 #include "shared/BSEventFlag.h"
 #include "shared/BSTIteratorBase.h"
 #include "BSTSingletonSDM.h"
+#include "types/BSThread.h"
 
 // @f4 0x140cbc250
 namespace ns_JobListManager_Init {
@@ -278,12 +279,6 @@ void BSJobs_JobList_Wait(BSJobs::JobList* apJobList);
 // src: reasoned (global job list array)
 extern BSTArray<BSJobs::JobList*, BSTArrayHeapAllocator> JobListManager_pJobListA;
 
-// src: PC_PDB_2019 (BSThread)
-class BSThread
-{
-public:
-    uint8_t uiThreadData[0x50];
-};
 
 
 

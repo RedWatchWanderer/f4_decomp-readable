@@ -43,6 +43,17 @@
 #include "OBJ_REFR.h"
 #include "TESObjectREFR.h"
 #include "stddef.h"
+#include "types/TESObject.h"
+#include "types/TESFullName.h"
+#include "types/TESModel.h"
+#include "types/DestructibleObjectData.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/Projectile.h"
+#include "types/BGSKeyword.h"
+#include "types/BSNavmeshTriangle.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/ExtraDataList.h"
+#include "types/LOADED_REF_DATA.h"
 
 // @f4 0x1410aebd0
 namespace ns_CombatUtilities_GetAngleToTarget {
@@ -350,9 +361,6 @@ public:
 
 
 
-class TESObject : public TESForm
-{
-};
 
 class TESBoundObject : public TESObject
 {
@@ -368,33 +376,9 @@ public:
     uint64_t uiUnknown60;  // 0x60 SoundTagComponent, layout not needed here
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    const char* pFullName;  // 0x08 a BSFixedString in the game; name is a guess
-};
-
-class TESModel : public BaseFormComponent
-{
-public:
-    const char* cModel;             // 0x08 a BSFixedString in the game
-    void* pTexturesA;               // 0x10
-    void* pMaterialsA;              // 0x18
-    uint32_t* pAddonsA;             // 0x20
-    uint8_t uiNumTextures;          // 0x28
-    uint8_t uiNumTexturesSRGB;      // 0x29
-    uint8_t uiNumAddons;            // 0x2A
-    uint8_t NumMaterials;           // 0x2B
-    uint8_t cFlags;                 // 0x2C
-};
 
 
-class DestructibleObjectData;
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    DestructibleObjectData* pData;  // 0x08 DestructibleObjectData*
-};
+
 
 class BGSProjectile : public TESBoundObject, public TESFullName, public TESModel, public BGSPreloadable,
                       public BGSDestructibleObjectForm
@@ -624,9 +608,7 @@ namespace ns_CombatUtilities_IsTargetWithinStrikeAngle_NiPoint3 {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class Projectile;
 class SpellItem;
-class BGSKeyword;
 class Actor;
 
 
@@ -1017,11 +999,6 @@ bool CombatUtilities::IsTargetWithinStrikeAngle(Actor* apAttacker, TESObjectREFR
 
 // @f4 0x1410b0800
 namespace ns_CombatUtilities_IsTargetWithinFiringArc {
-class Actor {
-public:
-    float GetAimHeading() const;
-    float GetAimLooking() const;
-};
 
 
 extern const float TWOPI_CombatUtilities, real_c0490fdb, real_40490fdb;
@@ -1691,11 +1668,6 @@ struct BSNavmeshEdgeVertices {
   const NiPoint3 *pVertex1, *pVertex2;
 };
 enum EDGE_EXTRA_INFO_TYPE {};
-struct BSNavmeshTriangle {
-  char links[0x14];
-  unsigned char ucTraversalFlags;
-  char triangleState[3];
-};
 class BSNavmesh {
 public:
   char meshState[0x28];
@@ -1885,12 +1857,9 @@ enum
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
-class ExtraDataList;
 class BGSInventoryList;
-class LOADED_REF_DATA;
 class TESObjectCELL;
 class BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer

@@ -1,16 +1,13 @@
 // Functions of bsmain/BSMultiBoundNode in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "shared/NiTObjectArray.h"
+#include "types/NiCullingProcess.h"
+#include "types/NiFrustumPlanes.h"
+#include "types/NiCamera.h"
 
 // @f4 0x141cd8890
 namespace ns_BSMultiBoundNode_OnVisible {
-class NiCullingProcess;
 
-class NiFrustumPlanes
-{
-public:
-    uint8_t unk00;
-};
 
 class NiObject
 {
@@ -74,49 +71,6 @@ class BSNiNode : public NiNode
 };
 
 class NiVisibleArray;
-class NiCamera;
-class NiCullingProcess
-{
-public:
-    virtual ~NiCullingProcess();
-
-    bool m_bUseVirtualAppend;      // +0x8
-    NiVisibleArray* m_pkVisibleSet;          // +0x10
-    const NiCamera* m_pkCamera;        // +0x18
-    float m_kFrustum[7];           // +0x20
-    NiFrustumPlanes m_kPlanes;     // +0x3c
-    uint8_t unk3d;
-    uint8_t unk3e;
-    uint8_t unk3f;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
-    uint64_t unkb8;
-    uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
-    uint64_t unkd8;
-    uint64_t unke0;
-    uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-};
 
 class BSCullingProcess : public NiCullingProcess
 {

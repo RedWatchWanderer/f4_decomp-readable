@@ -12,6 +12,10 @@
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
 #include "NiObjectNET.h"
+#include "types/TESEffectShader.h"
+#include "types/ShaderReferenceEffect.h"
+#include "types/BSShaderProperty.h"
+#include "types/BSLightingShaderProperty.h"
 
 // @f4 0x140ec4430
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -60,10 +64,6 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 class NiAlphaProperty;
 class NiNode;
 class NiAVObject;
-class TESEffectShader;
-class ShaderReferenceEffect : public NiRefObject {};
-class BSShaderProperty : public NiRefObject {};
-class BSLightingShaderProperty : public BSShaderProperty {};
 
 // Only the primary virtual slots used by this scene are known.
 struct ReferenceMethods {

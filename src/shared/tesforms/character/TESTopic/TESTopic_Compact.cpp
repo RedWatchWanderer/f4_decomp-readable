@@ -3,6 +3,10 @@
 #include "TESFileContainer.h"
 #include "TESForm.h"
 #include "shared/BGSLocalizedString.h"
+#include "types/TESFullName.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/TESTopicInfo.h"
+#include "types/DIALOGUE_DATA.h"
 
 extern char MemoryManager_Instance_cbuffer[]; // cbuffer
 extern unsigned MemoryManager_Instance_uiinitFence; // uiinitFence
@@ -37,18 +41,9 @@ class TESFileArray;
 
 class BSStringPool { public: class Entry; };
 class BSFixedStringCS { BSStringPool::Entry* pData; };
-class TESFullName : public BaseFormComponent { BGSLocalizedString uiUnknown08; }; // meaning unknown
 
-class BGSDialogueBranch;
 class TESQuest;
 class BGSKeyword;
-class TESTopicInfo;
-struct DIALOGUE_DATA
-{
-    unsigned char ucUnknown00; // meaning unknown
-    unsigned char ucUnknown01; // meaning unknown
-    unsigned short usSubtype; // name inferred
-};
 
 class TESTopic : public TESForm, public TESFullName
 {

@@ -5,6 +5,8 @@
 #include <math.h>
 #include <intrin.h>
 #include "Setting.h"
+#include "types/BINKTEXTURESET.h"
+#include "types/MovieResource.h"
 
 // @f4 0x140d1d3f0
 namespace ns_BGSMoviePlayer_Destroy {
@@ -178,13 +180,7 @@ uint32_t BGSMoviePlayer_IsRendererInsideFrame()
 
 // @f4 0x140d1d5d0
 namespace ns_BGSMoviePlayer_QueueResourceDeletion {
-struct BINKTEXTURESET;
 
-struct MovieResource
-{
-    BINKTEXTURESET *pTextureSet;
-    unsigned int uiQueueFrame;
-};
 
 extern unsigned int Main_iFrameCounter;
 

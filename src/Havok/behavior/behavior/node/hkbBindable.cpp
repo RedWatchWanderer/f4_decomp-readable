@@ -215,7 +215,6 @@ void hkbBindable::setVariableBindings(hkbVariableBindingSet* bindings) {
 }   // namespace ns_hkbBindable_setVariableBindings
 
 // @f4 0x1418baec0
-namespace ns_hkbBindable_cacheBindables {
 class hkbBindable;
 class hkbVariableBindingSet;
 
@@ -255,7 +254,6 @@ void hkbBindable::cacheBindables()
     m_cachedBindables.optimizeCapacity(0, true);
     m_areBindablesCached = true;
 }
-}   // namespace ns_hkbBindable_cacheBindables
 
 // @f4 0x1418baf20
 extern uint8_t hkContainerHeapAllocator_s_alloc[];

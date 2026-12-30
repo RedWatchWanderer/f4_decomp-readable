@@ -11,6 +11,12 @@
 #include "NiObject.h"
 #include "NiAVObject.h"
 #include "shared/NiColorA.h"
+#include "types/NiNode.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiPSysSpawnModifier.h"
+#include "types/NiRTTI.h"
+#include "types/NiParticleInfo.h"
+#include "types/NiParticles.h"
 
 // @f4 0x141c6d1d0
 namespace ns_NiPSysColliderManager_CopyMembers {
@@ -316,28 +322,12 @@ uint64_t * NiPSysColliderManager_ctor_char(uint64_t *self,uint64_t pcName,int64_
 
 // @f4 0x141c6d4f0
 namespace ns_NiPSysColliderManager_Update {
-class NiNode;
 class NiStream;
-class NiCloningProcess;
 class NiPSysData;
 class NiPSysModifier;
-class NiPSysSpawnModifier;
-struct NiRTTI;
 
 
 
-class NiParticleInfo
-{
-public:
-    NiPoint3 m_kVelocity;
-    float m_fAge;
-    float m_fLifeSpan;
-    float m_fLastUpdate;
-    unsigned short m_usGeneration;
-    unsigned short m_usCode;
-    short m_sSubtextureStep;
-    unsigned short m_usSubtextureSteps;
-};
 
 class __declspec(align(16)) NiParticlesData : public NiObject
 {
@@ -362,10 +352,6 @@ private:
     unsigned short m_usAddedParticlesBase;
 };
 
-class NiParticles : public NiObject
-{
-    unsigned char m_particleGeometry[0x160];
-};
 
 class NiParticleSystem : public NiParticles
 {

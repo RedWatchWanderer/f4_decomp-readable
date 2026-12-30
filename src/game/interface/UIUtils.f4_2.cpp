@@ -4,6 +4,7 @@
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
 #include "Actor.h"
+#include "types/MessageMenuManager.h"
 
 // @f4 0x1412c0e20
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -43,7 +44,6 @@ public:
   bool IsWorkbench(TESObjectREFR const *) const;
 };
 class IMessageBoxCallback;
-class MessageMenuManager;
 class UI {
 public:
   static UI *GetSingleton();

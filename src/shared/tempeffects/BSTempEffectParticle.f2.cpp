@@ -6,6 +6,9 @@
 #include "NiMatrix3.h"
 #include "NiTransform.h"
 #include "NiPointer.h"
+#include "types/NiNode.h"
+#include "types/NiCamera.h"
+#include "types/BGSParticleObjectCloneTask.h"
 
 // @f4 0x140734bf0
 namespace ns_BSTempEffectParticle_GetControllerLifetime {
@@ -118,9 +121,7 @@ extern "C" void TaskQueueInterface_QueueNodeAttach(void* apInstance, void* apObj
 extern "C" void NiTimeController_StartAnimations(void* apObject);
 extern "C" void BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicObject(void* apInstance, void* apObject);
 
-class NiNode;
 
-class NiCamera;
 struct NiUpdateData
 {
     float fTime;
@@ -168,7 +169,6 @@ public:
     NiTransform m_kLocal;   // 0x30
 };
 
-class BGSParticleObjectCloneTask;
 class BSTempEffectParticle
 {
 public:

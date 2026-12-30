@@ -7,6 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
+#include "types/hkaAnimation.h"
 
 // @f4 0x1418aa270
 #pragma push_macro("HK_FORCE_INLINE")
@@ -543,12 +544,6 @@ namespace ns_hkbClipGenerator_generate {
 class hkaMirroredSkeleton;
 class hkaSkeleton;
 
-class hkaAnimation : public hkReferencedObject {
-public:
-    unsigned char pad10[0x08];
-    int m_numberOfTransformTracks; // +0x18
-    int m_numberOfFloatTracks;     // +0x1c
-};
 
 class hkaAnimationBinding : public hkReferencedObject {
 public:
@@ -1306,12 +1301,6 @@ hkbClipGenerator::hkbClipGenerator(hkFinishLoadedObjectFlag flag)
 
 // @f4 0x1418ae7c0
 namespace ns_hkArrayUtil_constructWithCopy_hkbClipTrigger {
-// src: Havok (hkBaseObject)
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
 
 // src: Havok (hkRefPtr<T>)
@@ -1593,57 +1582,7 @@ hkbClipGenerator::~hkbClipGenerator() {
 
 // @f4 0x1418af3e0
 namespace ns_hkbClipTriggerArray_dtor {
-// src: PC_PDB_2019 0x1418af3e0
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class __declspec(novtable) hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual void vf01();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject() const throw(); // slot 3
-
-    void addReference() const
-    {
-        if (m_memSize != 0)
-        {
-            long old;
-            do
-            {
-                old = m_countAndSize;
-            } while (_InterlockedCompareExchange(&m_countAndSize, ((old + 1) ^ old) & 0xFFFF ^ old, old) != old);
-        }
-    }
-    void removeReference() const
-    {
-        if (m_memSize != 0)
-        {
-            long old;
-            long updated;
-            do
-            {
-                old = m_countAndSize;
-                updated = ((old - 1) ^ old) & 0xFFFF ^ old;
-            } while (_InterlockedCompareExchange(&m_countAndSize, updated, old) != old);
-            if ((unsigned short)updated == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union
-    {
-        mutable long m_countAndSize; // +0x08
-        struct
-        {
-            unsigned short m_referenceCount;  // +0x08
-            unsigned short m_memSize;         // +0x0a
-        };
-    };
-};
 
 
 class hkMemoryAllocator

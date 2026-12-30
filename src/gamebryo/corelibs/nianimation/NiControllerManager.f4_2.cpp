@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "shared/NiTObjectArray.h"
+#include "types/BSAnimNoteListener.h"
 
 // @f4 0x141c0c3c0
 namespace ns_NiControllerManager_RegisterStreamables {
@@ -119,7 +120,6 @@ class BSTHashMap
 
 };
 
-class BSAnimNoteListener;
 class NiObjectNET;
 
 // src: PC_PDB_2019. The palette maps scene object names to their objects.

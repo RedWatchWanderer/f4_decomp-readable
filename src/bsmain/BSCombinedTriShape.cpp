@@ -25,6 +25,7 @@
 #include "shared/RefCountedBlock.h"
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
+#include "types/BSTriShape.h"
 
 // @f4 0x141cff910
 namespace ns_BSCombinedTriShape_TextureArrayDescription_Initialize {
@@ -508,12 +509,6 @@ namespace BSCombinedTriShapeUtil
     };
 }
 
-class BSTriShape
-{
-public:
-    virtual ~BSTriShape();
-    char pad08[0x168];
-};
 
 class BSCombinedTriShape : public BSTriShape
 {

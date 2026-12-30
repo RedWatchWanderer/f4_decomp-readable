@@ -12,6 +12,9 @@
 #include "BSSpinLock.h"
 #include "shared/NiColorA.h"
 #include "NiAVObject.h"
+#include "types/BSTestObjects.h"
+#include "types/NiNode.h"
+#include "types/BSShaderUtil.h"
 
 // @f4 0x141cdea80
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -138,7 +141,6 @@ NiAVObject* BSTestObjects::CreateBox(const NiPoint3& arExtents, const NiColorA* 
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x141cdee90
-namespace ns_BSTestObjects_CreateBox_float {
 // src: PC_PDB_2019 0x141cdee90
 
 
@@ -146,11 +148,6 @@ namespace ns_BSTestObjects_CreateBox_float {
 extern "C" NiAVObject* BSTestObjects_CreateBox(const NiPoint3& arMin, const NiPoint3& arMax, float afBottom, float afTop,
                                      float afLeft, float afRight, const NiColorA* apColor, const NiColorA* apColor2);
 
-class BSTestObjects
-{
-public:
-    static NiAVObject* CreateBox(const NiPoint3& arCenter, float afRadius, const NiColorA* apColor);
-};
 
 NiAVObject* BSTestObjects::CreateBox(const NiPoint3& arCenter, float afRadius, const NiColorA* apColor)
 {
@@ -158,26 +155,13 @@ NiAVObject* BSTestObjects::CreateBox(const NiPoint3& arCenter, float afRadius, c
     NiPoint3 leftCorner(arCenter.x, arCenter.y + afRadius, arCenter.z);
     return BSTestObjects_CreateBox(rightCorner, leftCorner, afRadius, afRadius, afRadius, afRadius, apColor, apColor);
 }
-}   // namespace ns_BSTestObjects_CreateBox_float
 
 // @f4 0x141cdf890
-namespace ns_BSTestObjects_CreateSphere {
 
 extern const NiColorA NiColorA_WHITE; // the default sphere colour
 
-class NiNode;
 
-class BSShaderUtil
-{
-public:
-	static NiNode* GenerateSphere(float afRadius, NiColorA aColor1, NiColorA aColor2, int aiSlices, int aiStacks);
-};
 
-class BSTestObjects
-{
-public:
-	static NiAVObject* CreateSphere(float afRadius, unsigned short aiSlices, unsigned short aiStacks, const NiColorA* apColor);
-};
 
 // src: PC_PDB_2019 0x141cdf890 (BSMain/BSTestObjects.cpp)
 NiAVObject* BSTestObjects::CreateSphere(float afRadius, unsigned short aiSlices, unsigned short aiStacks, const NiColorA* apColor)
@@ -185,4 +169,3 @@ NiAVObject* BSTestObjects::CreateSphere(float afRadius, unsigned short aiSlices,
 	const NiColorA& color = apColor ? *apColor : NiColorA_WHITE;
 	return (NiAVObject*)BSShaderUtil::GenerateSphere(afRadius, color, color, aiSlices, aiStacks);
 }
-}   // namespace ns_BSTestObjects_CreateSphere

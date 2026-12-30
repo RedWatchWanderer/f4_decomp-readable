@@ -11,9 +11,9 @@
 #include "SCRIPT_PARAMETER.h"
 #include "ScriptLocals.h"
 #include "TESObjectREFR.h"
+#include "types/Script.h"
 
 // @f4 0x140520940
-namespace ns_Script_AddOcclusionPlane {
 namespace DirectX {
 void XMScalarSinCos(float *pSin, float *pCos, float Value);
 }
@@ -116,15 +116,6 @@ extern CameraRoot *Main_spWorldRoot;
 BSOcclusionPlane *BSOcclusionPlane_ctor_NiPoint3(void *, const NiPoint3 &, const NiPoint2 &,
                                 const NiMatrix3 &);
 
-class Script : public TESForm {
-public:
-  static bool ParseParameters(const SCRIPT_PARAMETER *, const char *, unsigned &,
-                              TESObjectREFR *, TESObjectREFR *, Script *,
-                              ScriptLocals *, ...);
-  static bool AddOcclusionPlane(const SCRIPT_PARAMETER *, const char *,
-                                TESObjectREFR *, TESObjectREFR *, Script *,
-                                ScriptLocals *, float &, unsigned &);
-};
 // src: PC_PDB_2019 0x140520940
 bool Script::AddOcclusionPlane(const SCRIPT_PARAMETER *apParameters,
                                const char *apCompiledParams,
@@ -163,4 +154,3 @@ bool Script::AddOcclusionPlane(const SCRIPT_PARAMETER *apParameters,
   }
   return true;
 }
-}   // namespace ns_Script_AddOcclusionPlane

@@ -104,14 +104,12 @@ bool BGSMusicTrack::TestCanPlay()
 }   // namespace ns_BGSMusicTrack_TestCanPlay
 
 // @f4 0x1404ba1d0
-namespace ns_BGSMusicTrack_ctor {
 struct RC { virtual ~RC(); unsigned int rc; RC() : rc(0) {} };
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 // src: RTTI
 struct BGSMusicTrack : RC { virtual ~BGSMusicTrack(); void* m10; BGSMusicTrack(); };
 // src: RTTI
 BGSMusicTrack::BGSMusicTrack() : m10(0) {}
-}   // namespace ns_BGSMusicTrack_ctor
 
 // @f4 0x1404ba1f0
 namespace ns_BGSMusicTrack_dtor {

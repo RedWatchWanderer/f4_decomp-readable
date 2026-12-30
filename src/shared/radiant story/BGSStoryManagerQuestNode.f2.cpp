@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/Calendar.h"
 
 // @f4 0x1407f51b0
 namespace ns_BGSStoryManagerQuestNode_GetQuestHoursUntilReset {
@@ -306,11 +307,6 @@ public:
     bool QRunOnce() const { return (QDataFlagsHigh() & 1) != 0; }
 };
 
-class Calendar
-{
-public:
-    float GetDaysPassedExact() const;
-};
 
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;           // the calendar
 

@@ -7,6 +7,8 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/BGSEquipIndex.h"
 #include "shared/BGSObjectInstanceT.h"
+#include "types/BGSEquipSlot.h"
+#include "types/EquippedItemData.h"
 
 namespace BSContainer
 {
@@ -95,8 +97,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 
 
 
-class BGSEquipSlot;
-class EquippedItemData;
 class EquippedItem   // src: PDB 1.10.155
 {
 public:

@@ -12,6 +12,12 @@
 #include "shared/HkReferencedObject.h"
 #include "havok_base.h"
 #include "fields/hkcdBspBooleanImpl.h"
+#include "types/hkcdPlanarSolid.h"
+#include "types/hkcdPlanarCsgOperand.h"
+#include "types/hkCriticalSection.h"
+#include "types/hkcdPlanarEntity.h"
+#include "types/hkcdPlanarEntityDebugger.h"
+#include "types/hkcdPlanarGeometry.h"
 
 // @f4 0x141fe97b0
 extern "C" const volatile __m128i xmm_0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f;
@@ -52,9 +58,6 @@ class hkcdConvexCellsTree3D
 {
 };
 
-class hkcdPlanarCsgOperand
-{
-};
 
 class hkcdPlanarGeometryBooleanUtil
 {
@@ -251,14 +254,11 @@ namespace hkcdPlanarGeometryPrimitives {
     template<int V0> class Collection;
 }
 template<class T0, class T1, class T2> class hkcdConvexCellsTree;
-class hkCriticalSection;
 struct hkcdBspBooleanImpl;
 class hkcdConvexCellsCollection;
 class hkcdConvexCellsTree2D;
 class hkcdConvexCellsTree3D;
 class hkcdPlanarCsgOperand;
-class hkcdPlanarEntity;
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometry;
 class hkcdPlanarGeometryBooleanUtil;
 class hkcdPlanarGeometryPlanesCollection;
@@ -310,13 +310,6 @@ public:
     hkRefPtr<hkcdPlanarSolid> m_solid;   // 0x20
     hkArray<hkcdPlanarCsgOperand::GeomSource,hkContainerHeapAllocator> m_geomSources;   // 0x28
     hkRefPtr<hkcdConvexCellsTree3D> m_regions;   // 0x38
-};
-// Havok/geometry/collide/datastructures/planar/hkcdplanarentity.h:45  (size 0x18)
-class hkcdPlanarEntity : public hkReferencedObject
-{
-public:
-    // virtual list not emitted: hkcdPlanarEntity adds slot 4 (+0x20), extractGeometry
-    hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;   // 0x10
 };
 // Havok/geometry/collide/datastructures/planar/geometry/hkcdplanargeometry.h:18  (size 0x30)
 class hkcdPlanarGeometry : public hkcdPlanarEntity
@@ -465,11 +458,6 @@ public:
     hkHandle<unsigned int,0,hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> m_boundingPolys[6];   // 0x28
     bool m_buildCellConnectivity;   // 0x40
 };
-// Havok/geometry/collide/datastructures/planar/hkcdplanarentity.h:22  (size 0x10)
-class hkcdPlanarEntityDebugger : public hkReferencedObject
-{
-public:
-};
 // Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdconvexcellstree.h:24  (size 0x28)
 template<> class hkcdConvexCellsTree<hkcdPlanarGeometryPolygonCollection::Polygon,hkHandle<unsigned int,0,hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>,hkcdPlanarGeometry> : public hkcdPlanarEntity
 {
@@ -561,22 +549,6 @@ struct Elem {
     uint64_t f[3];
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkcdBspBooleanImpl_StackEntry_hkContainerHeapAllocator_dtor
@@ -1048,13 +1020,7 @@ struct ContainerHeap
     hkMemoryAllocator& get(const void*) { return hkContainerHeapAllocator_s_alloc; }
 };
 
-class hkcdPlanarGeometry : public hkReferencedObject
-{
-};
 
-class hkcdPlanarSolid : public hkReferencedObject
-{
-};
 
 class hkcdConvexCellsTree3D : public hkReferencedObject
 {
@@ -1341,9 +1307,6 @@ public:
     int m_capacityAndFlags;
 };
 
-class hkcdPlanarGeometry : public hkReferencedObject
-{
-};
 
 class hkcdPlanarCsgOperand
 {
@@ -1444,15 +1407,8 @@ hkArrayBase<hkcdPlanarCsgOperand::GeomSource>::copyFromArray(
 // @f4 0x141fee540
 namespace ns_hkcdPlanarSolid_createNode {
 // Havok 2014.1 hkcdPlanarEntity, hkcdPlanarSolid, only what this function uses.
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometryPlanesCollection;
 
-class hkcdPlanarEntity : public hkReferencedObject
-{
-	public:
-
-		hkcdPlanarEntityDebugger* m_debugger;
-};
 
 class hkcdPlanarSolid : public hkcdPlanarEntity
 {
@@ -1817,18 +1773,10 @@ namespace hkcdPlanarGeometryPredicates
     };
 }
 
-// An index into one of the geometry's collections.
-template <typename T, unsigned int MaxValue, typename Discriminant>
-struct hkHandle
-{
-public:
-    T m_value;
-};
 
 typedef hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> PolygonId;
 typedef hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant> PlaneId;
 
-class hkcdPlanarSolid;
 
 class hkcdPlanarGeometry
 {

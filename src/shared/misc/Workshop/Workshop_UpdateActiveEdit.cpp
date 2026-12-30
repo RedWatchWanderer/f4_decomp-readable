@@ -6,6 +6,15 @@
 #include "shared/BGSNavmeshableObject.h"
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
 #include "shared/HandleManager.h"
+#include "types/ActorMagicCaster.h"
+#include "types/ActorMover.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BGSEncounterZone.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSLightingTemplate.h"
+#include "types/BGSLocationRefType.h"
+#include "types/BGSMusicType.h"
+#include "types/BGSPreviewTransform.h"
 extern const float real_3e5ce076;
 extern const float real_3eac8b44;
 extern const float real_3f6e147b;
@@ -42,19 +51,10 @@ inline bool workshopBoundsValid() {
 #include "hknpSolverInfo.h"
 #include <intrin.h>
 
-class ActorMagicCaster;
-class ActorMover;
 struct BGSDecalManager;
-class BGSDialogueBranch;
-struct BGSEncounterZone;
 class BGSInventoryList;
-class BGSKeyword;
-struct BGSLightingTemplate;
 class BGSLocation;
-struct BGSLocationRefType;
 struct BGSMod__Template__Items;
-struct BGSMusicType;
-class BGSPreviewTransform;
 class BGSSoundTagComponent;
 struct BGSTransform;
 struct BGSWaterCollisionManager__AutoWater;
@@ -367,17 +367,6 @@ struct BGSDecalManager {
     uint8_t pad_22ec[20];
 };
 static_assert(sizeof(BGSDecalManager) == 8960, "size of BGSDecalManager");
-class BGSKeyword {
-public:
-    uint8_t pad_0[8];
-    TESFileContainer SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-    uint8_t pad_1b[5];
-    BSFixedString cFormEditorID;
-};
 static_assert(sizeof(BGSKeyword) == 40, "size of BGSKeyword");
 static_assert(offsetof(BGSKeyword, iFormID) == 20, "iFormID offset");
 static_assert(offsetof(BGSKeyword, cFormType) == 26, "cFormType offset");
@@ -460,16 +449,6 @@ public:
 static_assert(sizeof(BGSLocation) == 320, "size of BGSLocation");
 static_assert(offsetof(BGSLocation, iFormID) == 20, "iFormID offset");
 static_assert(offsetof(BGSLocation, cFormType) == 26, "cFormType offset");
-struct BGSLocationRefType {
-    uint8_t pad_0[8];
-    TESFileContainer SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-    uint8_t pad_1b[5];
-    BSFixedString cFormEditorID;
-};
 static_assert(sizeof(BGSLocationRefType) == 40, "size of BGSLocationRefType");
 static_assert(offsetof(BGSLocationRefType, iFormID) == 20, "iFormID offset");
 static_assert(offsetof(BGSLocationRefType, cFormType) == 26, "cFormType offset");
@@ -486,11 +465,6 @@ struct BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_ {
     NavMesh *pPtr;
 };
 static_assert(sizeof(BGSNavmeshableObject) == 8, "size of BGSNavmeshableObject");
-class BGSPreviewTransform {
-public:
-    uint8_t pad_0[8];
-    BGSTransform *pTransform;
-};
 class BGSSoundTagComponent {
 public:
     uint8_t pad_0[8];

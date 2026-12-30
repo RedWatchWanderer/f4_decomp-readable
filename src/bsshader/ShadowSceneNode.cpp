@@ -37,6 +37,25 @@
 #include "shared/NiTObjectArray.h"
 #include "shared/BSTArrayIteratorBase.h"
 #include "fields/ShadowSceneNode.h"
+#include "types/BSPortalGraph.h"
+#include "types/ShadowSceneNode.h"
+#include "types/NiCullingProcess.h"
+#include "types/ScrapHeap.h"
+#include "types/BSLight.h"
+#include "types/NiRTTI.h"
+#include "types/BSLensFlareRenderData.h"
+#include "types/NiCamera.h"
+#include "types/BSFogProperty.h"
+#include "types/BSCullingProcess.h"
+#include "types/BSFadeNode.h"
+#include "types/NiNode.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiTimeController.h"
+#include "types/BSMultiBoundRoom.h"
+#include "types/BSCompoundFrustum.h"
+#include "types/BSPortal.h"
+#include "types/BSShaderPropertyLightData.h"
 
 // @f4 0x14280f220
 namespace ns_ShadowSceneNode_PreOnVisible {
@@ -74,7 +93,6 @@ namespace ns_ShadowSceneNode_AddLight_bool {
 // src: PC_PDB_2019 0x14280f280 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and enumerator names, layouts)
 
-class BSLensFlareRenderData;
 class NiLight;
 class NiTexture;
 
@@ -387,7 +405,6 @@ class NiRTTI {public:
 };
 extern const NiRTTI NiPointLight_ms_RTTI;
 
-class NiCamera;
 class NiUpdateData {public:
 	float fTime;
 	NiCamera* pCamera;
@@ -442,7 +459,6 @@ class NiLight : public NiAVObject {public:
 	NiPoint3 kRadius;
 };
 
-class BSLight;
 
 class ShadowSceneNode {public:
 	BSLight* AddLight(NiLight* light, bool flag);
@@ -557,11 +573,6 @@ void Owner::ShadowSceneNode_RemoveLight_NiLight(void* key)
 namespace ns_ShadowSceneNode_RemoveQueuedLight {
 class BSPortalGraph;
 
-class BSLensFlareRenderData
-{
-public:
-    void ClearTextures();
-};
 
 template <class T>
 class NiPointer
@@ -742,7 +753,6 @@ public:
 // The MultiCellVisibilityData singleton instance.
 extern BSPrecomputedVisibility::MultiCellVisibilityData* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 
-class BSFogProperty;
 class ShadowSceneNode : public NiNode
 {
 public:
@@ -895,17 +905,7 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (BSLight)
-class BSLight : public NiRefObject
-{
-};
 
-// src: PC_PDB_2019 (BSPortalGraph)
-class BSPortalGraph
-{
-public:
-    void ProcessQueuedRemovals() throw();
-};
 
 // src: PC_PDB_2019 (ShadowSceneNode: the lights queued for removal at 0x1b8 under the lock at 0x1d0, the portal graph at
 // 0x238)
@@ -1091,7 +1091,6 @@ void ShadowSceneNode_ProcessAllQueuedLights(RenderView *view) {
 
 // @f4 0x142810740
 namespace ns_ShadowSceneNode_RemoveAllLights {
-class BSLight;
 
 class BSShadowLight {
 public:
@@ -1180,20 +1179,12 @@ inline void ShadowSceneNode::InvalidateShadowAccumFlags()
 
 // @f4 0x142810c00
 namespace ns_ShadowSceneNode_UpdateLightHavokCaster {
-class BSCullingProcess;
 class BSLight;
-class BSPortalGraph;
-class NiAVObject;
 class ShadowSceneNode;
 class BSLight {
 public:
     void AddObject(NiAVObject *, BSCullingProcess *, bool);
     void RemoveAllObjects();
-};
-class BSPortalGraph {
-public:
-    NiAVObject * GetAlwaysRenderAt(unsigned int) const;
-    unsigned int GetAlwaysRenderArrayCount() const;
 };
 class ShadowSceneNode {
 public:
@@ -1300,12 +1291,8 @@ void ShadowSceneNode_UpdateQueuedDynamicLight(void* owner, EffectInstance* self)
 
 // @f4 0x142810d50
 namespace ns_ShadowSceneNode_UpdateQueuedObjectLightingStart_NiAVObject {
-class BSFadeNode;
-class NiNode;
 class NiSwitchNode;
 class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
 struct NiRTTI;
 namespace BSStringPool { struct Entry; }
 class NiObject : public NiRefObject {
@@ -1353,9 +1340,6 @@ bool ShadowSceneNode::UpdateQueuedObjectLightingStart(NiAVObject* object, Shadow
 
 // @f4 0x142811510
 namespace ns_ShadowSceneNode_SetCloudSunLight {
-class NiNode;
-class NiTimeController;
-class NiCollisionObject;
 namespace BSDeferredDecal {
 class BSDFDecal;
 }
@@ -1365,9 +1349,6 @@ class BSDFDecal;
 
 
 
-class NiNode : public NiAVObject {
-    NiTObjectArray<NiPointer<NiAVObject>> m_kChildren;
-};
 
 static_assert(sizeof(NiAVObject) == 0x120, "NiAVObject layout");
 static_assert(sizeof(NiNode) == 0x140, "NiNode layout");
@@ -2137,12 +2118,9 @@ namespace ns_ShadowSceneNode_BuildSharedCompoundFrustum {
 // src: PC_PDB_2019 0x1428126c0
 
 class NiCamera;
-class BSMultiBoundRoom;
 class BSPortalSharedNode;
-class BSCompoundFrustum;
 class BSPortalGraphEntry;
 class BSCullingProcess;
-class BSPortal;
 
 extern __declspec(thread) int32_t etMemContextS;
 
@@ -2164,12 +2142,6 @@ void BSCompoundFrustum_RemoveEmptyGroups(BSCompoundFrustum* apFrustum);
 void BSCompoundFrustum_PrethreadOpList(BSCompoundFrustum* apFrustum);
 }
 
-class BSCompoundFrustum {
-public:
-    char base[0xc4];
-    int32_t iFreeOp;
-    char tail[0x8];
-};
 
 class BSPortalGraphEntry {
 public:
@@ -2187,12 +2159,6 @@ public:
     BSPortalGraphEntry* pPortalGraphEntry;
 };
 
-class BSPortal {
-public:
-    char base[0x130];
-    BSMultiBoundRoom* pMultiBoundRoom[2];
-    BSPortalSharedNode* spSharedGeometry;
-};
 
 class ShadowSceneNode {
 public:
@@ -2550,7 +2516,6 @@ template <class T> struct PointerIterator {
     return current != other.current;
   }
 };
-class BSCullingProcess;
 class ShadowSceneNode {
 public:
   char nodeState[0x1a0];
@@ -2624,21 +2589,8 @@ void ShadowSceneNode::SetPortalGraph(BSPortalGraph *apBSPortalGraph) {
 
 // @f4 0x142813780
 namespace ns_ShadowSceneNode_RemoveQueuedObject {
-class BSFadeNode;
-class NiNode;
 
-class BSShaderPropertyLightData
-{
-public:
-    void RemoveFromLights(BSFadeNode* apNode) throw();
-};
 
-class BSFadeNode
-{
-public:
-    char pad00[0x140];
-    BSShaderPropertyLightData kLightData;      // 0x140
-};
 
 class NiAVObject
 {
@@ -3014,7 +2966,6 @@ struct LightMethods {
   void *lightMethods[3];
   bool (*GetIsShadowLight)(const BSLight *);
 };
-class BSPortalGraph;
 class NiTexture;
 class BSLight {
 public:
@@ -3040,12 +2991,6 @@ public:
   bool bSpecular, bAttenuationOnly, bIgnoreRoughness, bIgnoreRim;
   unsigned shadowFlags, kShape;
 };
-class ShadowSceneNode {
-public:
-  char node[0x238];
-  BSPortalGraph* pBSPortalGraph;
-};
-class NiCullingProcess;
 extern void ShadowSceneNode_UpdateQueuedDynamicLight(ShadowSceneNode *, BSLight *);
 extern unsigned BSLight_TestFrustumCull(BSLight *, NiCullingProcess &);
 extern void BSDFTiledLighting_AddLight(unsigned, const NiPoint3 &, float, const NiColor &,
@@ -4406,7 +4351,6 @@ uint32_t ScrapPointerArray::BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Add_
 // @f4 0x1428171c0
 namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Add_ShadowSceneNode_2 {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -4462,9 +4406,6 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSPortal_BSTArr
 // @f4 0x142817280
 namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Add {
 
-// src: RTTI (class key)
-class BSLight : public NiRefObject {
-};
 
 
 // BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator>
@@ -4835,7 +4776,6 @@ void BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_DestructItems(RefCounted**
 
 // @f4 0x142817800
 namespace ns_ShadowSceneNode_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI ShadowSceneNode_ms_RTTI;
 
 class ShadowSceneNode {

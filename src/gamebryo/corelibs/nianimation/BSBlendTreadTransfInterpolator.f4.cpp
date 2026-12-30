@@ -2,9 +2,9 @@
 #include "f4_common.h"
 #include "NiObject.h"
 #include <new>
+#include "types/NiCloningProcess.h"
 
 // @f4 0x141c2b610
-namespace ns_BSBlendTreadTransfInterpolator_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
 public:
@@ -66,7 +66,6 @@ NiObject* BSBlendTreadTransfInterpolator::CreateObject()
     }
     return 0;
 }
-}   // namespace ns_BSBlendTreadTransfInterpolator_CreateObject
 
 // @f4 0x141c2b6c0
 namespace ns_BSBlendTreadTransfInterpolator_CreateClone {
@@ -89,7 +88,6 @@ protected:
 
 
 extern __declspec(thread) unsigned int etMemContextS;
-class NiCloningProcess;
 class MemoryContext {
 public:
     explicit MemoryContext(unsigned int current) : previous(etMemContextS) { etMemContextS = current; }

@@ -6,14 +6,11 @@
 #include <new>
 #include "shared/BSPathingLockData.h"
 #include "MemoryManager.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x142515140
 namespace ns_BSPrecomputedNavmeshInfoPathMap_PrecomputePaths {
-class BSNavmeshInfo {
-public:
-  unsigned NavMeshID;
-  NiPoint3 ApproxLocation;
-};
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
@@ -61,7 +58,6 @@ public:
       new (static_cast<T *>(data) + index) T(value);
   }
 };
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
   ScrapHeap* heap;

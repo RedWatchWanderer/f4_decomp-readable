@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "hknpCollisionTypes.h"
 #include "havok_base.h"
+#include "types/hkcdGsk_Vector4Shape.h"
 
 // @f4 0x14150e5d0
 namespace ns_hkcdGsk_linearCast {
@@ -165,10 +166,6 @@ struct LinearCastInput { unsigned char m_pad[112]; };
 struct RayCastInput : LinearCastInput { };
 }
 
-struct hkcdGsk_Vector4Shape {
-    const hkcdVertex* m_vertices;
-    int m_numVertices;
-};
 
 class hkcdGskBase {
 public:
@@ -488,13 +485,6 @@ uint64_t * hkcdGsk_Vector4ShapeInterface_scalar_deleting_dtor(uint64_t *argument
 namespace ns_hkArrayBase_hkcdVertex_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141516550)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 struct Elem {
     uint64_t f[2];
@@ -768,11 +758,6 @@ namespace ns_hkcdGskBase_RayCastShapeInterface_getSupportingVertices {
 
 
 
-class hkcdGsk_Vector4Shape
-{
-public:
-	void getSupportingVertex(const hkVector4f& direction, hkcdVertex& vertexOut) const;
-};
 
 class RayCastTarget
 {

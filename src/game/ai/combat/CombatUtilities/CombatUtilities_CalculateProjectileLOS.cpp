@@ -6,6 +6,9 @@
 #include "Actor.h"
 #include "NiAVObject.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/NiNode.h"
+#include "types/BGSProjectileData.h"
 
 static __forceinline void setDirection(const hkVector4f &direction, const hkSimdFloat32 &fraction,
                                        hkcdRay *ray) {
@@ -43,7 +46,6 @@ struct hknpCollisionQuery {
         m_levelOfDetail = 0;
     }
 };
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
   public:
     hkUint16 m_flags;
@@ -219,7 +221,6 @@ class bhkWorldReadGuard {
     }
 };
 
-class NiNode : public NiAVObject {};
 class bhkPickData {
   public:
     struct RayCastQuery : hknpCollisionQuery {
@@ -237,10 +238,6 @@ class TESObjectCELL {
     bhkWorld *GetHavokWorld();
     NiAVObject *Pick(bhkPickData &);
     NiNode *Get3D() const;
-};
-struct BGSProjectileData {
-    char settings[0x64];
-    float fCollisionRadius;
 };
 class BGSProjectile {
   public:

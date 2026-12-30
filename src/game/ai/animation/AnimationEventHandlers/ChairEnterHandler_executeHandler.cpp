@@ -5,9 +5,9 @@
 #include "BSHandleRefObject.h"
 #include <intrin.h>
 #include "shared/HandleManager.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
 
-class BGSKeyword;
-class TBO_InstanceData;
 class PlayerCharacter;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;

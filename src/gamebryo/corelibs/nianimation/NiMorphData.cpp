@@ -10,6 +10,8 @@
 #include "NiMatrix3.h"
 #include "NiTransform.h"
 #include "NiObject.h"
+#include "types/NiStream.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c3f800
 void NiObject_LinkObject();
@@ -22,18 +24,6 @@ void NiMorphData_LinkObject(void)
 
 // @f4 0x141c3f810
 namespace ns_NiMorphData_RegisterStreamables {
-// src: modding community (Gamebryo NiStream: RegisterFixedString is vtable slot 7)
-class NiStream {
-public:
-    virtual ~NiStream();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void RegisterFixedString(const BSFixedString& string);
-};
 
 // src: modding community (Gamebryo NiMorphData::MorphTarget: 32 bytes, its frame name at +0x08)
 struct NiMorphTarget {
@@ -138,7 +128,6 @@ void NiMorphData_SaveBinary(Object* self, Stream* stream)
 }   // namespace ns_NiMorphData_SaveBinary
 
 // @f4 0x141c3f990
-namespace ns_NiMorphData_IsEqual {
 // src: PC_PDB_2019 0x141c3f990
 // NiMorphData equality: the object base state, the target count, the vertex
 // count per target and the relative-target flag must all match, and every morph
@@ -205,7 +194,6 @@ bool NiMorphData::IsEqual(NiObject* pkObject)
 
     return true;
 }
-}   // namespace ns_NiMorphData_IsEqual
 
 // @f4 0x141c3fa50
 namespace ns_NiMorphData_CreateObject {
@@ -725,7 +713,6 @@ void* NiMorphData_scalar_deleting_dtor(Object* apArg1, int apArg2)
 
 // @f4 0x141c40220
 namespace ns_NiMorphData_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiMorphData_ms_RTTI;
 
 class NiMorphData {

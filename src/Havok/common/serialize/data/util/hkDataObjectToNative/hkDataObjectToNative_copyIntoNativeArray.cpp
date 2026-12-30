@@ -2,6 +2,8 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/hkDataObject_Handle.h"
+#include "types/hkClass.h"
+#include "types/hkClassNameRegistry.h"
 
 // src: Havok 2014.1.0 SDK, Common/Serialize/Data/hkDataObjectImpl.h (hkDataRefCounted layout and reference operations)
 // src: Havok 2014.1.0 SDK, Common/Serialize/Data/hkDataObject.h (hkDataObject / hkDataArray wrapper layouts)
@@ -121,23 +123,7 @@ struct hkVariantDataUtil
 	static void convertArray(const hkStridedBasicArray& src, const hkStridedBasicArray& dst);
 };
 
-class hkClass
-{
-public:
-	const char* getName() const;
-	hkBool isSuperClass(const hkClass& k) const;
-	int getObjectSize() const;
-	const char* m_name;
-	const hkClass* m_parent;
-	int m_objectSize;
-};
 
-class hkClassNameRegistry : public hkReferencedObject
-{
-public:
-	virtual const char* getName() const = 0;
-	virtual const hkClass* getClassByName(const char* className) const = 0;
-};
 
 class hkDataObject
 {

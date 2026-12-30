@@ -2,6 +2,7 @@
 #include "BSTArray_inst.h"
 #include <xmmintrin.h>
 #include <memory>
+#include "types/BSGFxFunctionBase.h"
 
 namespace Scaleform
 {
@@ -138,7 +139,6 @@ struct ScopedValue : Value
         Type = VT_Undefined;
     }
 };
-class BSGFxFunctionBase;
 typedef BSTArray<std::unique_ptr<BSGFxFunctionBase>, BSTArrayHeapAllocator> Functions;
 // Cleanup receives the address of the function array before the value releases its object.
 extern void BSTArray_dtor_BSGFxFunctionBase(Functions*);

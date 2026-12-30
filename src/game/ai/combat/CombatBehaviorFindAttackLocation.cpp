@@ -89,6 +89,19 @@
 #include "shared/CombatPathingGoalPolicyCharge.h"
 #include "fields/CombatBehaviorTreeNode.h"
 #include "fields/CombatBehaviorThread.h"
+#include "types/CombatBehaviorContextFindAttackLocation.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/BSNavmesh.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/CombatState.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatNavmeshSearchNode.h"
+#include "types/CombatPathingGoalPolicyReturnToCombatArea.h"
+#include "types/CombatPathingGoalPolicyInvestigateLocation.h"
+#include "types/CombatPathingGoalPolicyDistract.h"
+#include "types/CombatPathingGoalPolicyFindTargetLocation.h"
+#include "types/CombatPathingGoalPolicyFlank.h"
 
 // @f4 0x141107520
 namespace ns_CombatBehaviorFindAttackLocation_lambda_3917b636_operator_call {
@@ -234,7 +247,6 @@ public:
     unsigned char unknown08[44];
     CombatFlagsT<int> Flags;
 };
-class CombatState { public: unsigned char unknown00[39]; bool bTarget360LOS; };
 class CombatController { public: unsigned char unknown00[72]; CombatState* pCombatState; unsigned char unknown50[96]; CombatAimController* pActiveAimController; };
 class CombatBehaviorController { public: unsigned char unknown00[104]; CombatController* pCombatController; };
 class CombatBehaviorThread { public: unsigned char unknown00[344]; CombatBehaviorController* pController; };
@@ -256,11 +268,6 @@ bool CombatBehaviorContextFindAttackLocation::CheckTargetVisible() {
 
 // @f4 0x141107fd0
 namespace ns_CombatBehaviorFindLateralAttackLocation_Update {
-// A combat behavior thread: the behavior that is running on it can end itself through these two routines.
-struct CombatBehaviorThread {
-    void SetFailed(bool flag);
-    void Ascend();
-};
 
 // The behavior thread the calling thread is running.
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -4164,7 +4171,6 @@ AutoRegisterFactory<BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingG
 }   // namespace ns_AutoRegisterFactory_ctor_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindAttackLocation
 
 // @f4 0x14110c920
-namespace ns_AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyFindAttackLocation {
 template <class T0, class T1>
 class CombatPathingRequestGeneric;
 
@@ -4202,7 +4208,6 @@ AutoRegisterPathBuilderFactory<Request, Builder>::AutoRegisterPathBuilderFactory
 }
 
 template AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathingRequestBuilder>::AutoRegisterPathBuilderFactory(unsigned int);
-}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyFindAttackLocation
 
 // @f4 0x14110c9e0
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFindAttackLocation {
@@ -4483,10 +4488,6 @@ public:
     T* p;
 };
 
-struct CombatNavmeshSearchNode
-{
-    uint8_t data[0x28];
-};
 
 typedef BSTScatterTableTraits<
     unsigned int,
@@ -5003,13 +5004,8 @@ public:
 };
 
 // src: RTTI (goal policies whose request copy is not inlined)
-class CombatPathingGoalPolicyReturnToCombatArea;
-class CombatPathingGoalPolicyInvestigateLocation;
 class CombatPathingSearchPolicyCharge;
-class CombatPathingGoalPolicyDistract;
 class CombatPathingSearchPolicyDistract;
-class CombatPathingGoalPolicyFindTargetLocation;
-class CombatPathingGoalPolicyFlank;
 class CombatPathingSearchPolicyFlank;
 
 // src: RTTI (CombatPathRequestGeneric<Goal, Search>)
@@ -5250,13 +5246,8 @@ public:
 };
 
 // src: RTTI (goal policies whose request copy is not inlined)
-class CombatPathingGoalPolicyReturnToCombatArea;
-class CombatPathingGoalPolicyInvestigateLocation;
 class CombatPathingSearchPolicyCharge;
-class CombatPathingGoalPolicyDistract;
 class CombatPathingSearchPolicyDistract;
-class CombatPathingGoalPolicyFindTargetLocation;
-class CombatPathingGoalPolicyFlank;
 class CombatPathingSearchPolicyFlank;
 
 // src: RTTI (CombatPathRequestGeneric<Goal, Search>)
@@ -5505,13 +5496,8 @@ public:
 };
 
 // src: RTTI (goal policies whose request copy is not inlined)
-class CombatPathingGoalPolicyReturnToCombatArea;
-class CombatPathingGoalPolicyInvestigateLocation;
 class CombatPathingSearchPolicyCharge;
-class CombatPathingGoalPolicyDistract;
 class CombatPathingSearchPolicyDistract;
-class CombatPathingGoalPolicyFindTargetLocation;
-class CombatPathingGoalPolicyFlank;
 class CombatPathingSearchPolicyFlank;
 
 // src: RTTI (CombatPathRequestGeneric<Goal, Search>)
@@ -5743,13 +5729,8 @@ public:
 };
 
 // src: RTTI (goal policies whose request copy is not inlined)
-class CombatPathingGoalPolicyReturnToCombatArea;
-class CombatPathingGoalPolicyInvestigateLocation;
 class CombatPathingSearchPolicyCharge;
-class CombatPathingGoalPolicyDistract;
 class CombatPathingSearchPolicyDistract;
-class CombatPathingGoalPolicyFindTargetLocation;
-class CombatPathingGoalPolicyFlank;
 class CombatPathingSearchPolicyFlank;
 
 // src: RTTI (CombatPathRequestGeneric<Goal, Search>)
@@ -10987,7 +10968,6 @@ struct CombatBehaviorThread {
 
 extern void CombatBehaviorStack_Deallocate_CombatBehaviorContextFindAttackLocation(CombatBehaviorThread* thread);
 
-class CombatBehaviorContextFindAttackLocation;
 
 template <typename T>
 class CombatBehaviorTreeCreateContextNode {
@@ -14021,7 +14001,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 };
 
 // src: RTTI (class key)
-class BGSLoadGameBuffer;
 
 // class key unknown (no RTTI)
 class AITimer {
@@ -14035,7 +14014,6 @@ public:
 // src: RTTI (class key)
 class CombatObject;
 // class key unknown (no RTTI)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by id.  src: modding community (Buffout 4 PDB)
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -14116,7 +14094,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 };
 
 // src: RTTI (class key)
-class BGSLoadGameBuffer;
 
 // class key unknown (no RTTI)
 class AITimer {
@@ -14130,7 +14107,6 @@ public:
 // src: RTTI (class key)
 class CombatObject;
 // class key unknown (no RTTI)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by id.  src: modding community (Buffout 4 PDB)
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -14695,7 +14671,6 @@ public:
     }
 };
 
-class BSNavmesh;
 struct BSFastNavmeshTriLocation {
     BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -14711,9 +14686,6 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk1c;
 };
 
-struct BSFastNavmeshEdgeHandle {
-    uint64_t pNavMesh;
-};
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
 public:
@@ -14947,7 +14919,6 @@ public:
     }
 };
 
-class BSNavmesh;
 struct BSFastNavmeshTriLocation {
     BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -14963,9 +14934,6 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk1c;
 };
 
-struct BSFastNavmeshEdgeHandle {
-    uint64_t pNavMesh;
-};
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
 public:

@@ -8,6 +8,7 @@
 #include "BSTSingletonSDM.h"
 #include "shared/BSTValueEvent.h"
 #include "BSTEventSink.h"
+#include "types/HUDTutorialTextEvent.h"
 
 // @f4 0x140ae0100
 namespace ns_HUDTutorialText_UpdateDisplayObject {
@@ -340,7 +341,6 @@ public:
 };
 
 
-class HUDTutorialTextEvent : public BSTValueEvent<BSFixedString> {};
 
 
 template <class T>

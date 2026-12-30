@@ -18,6 +18,7 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "BSTSingletonImplicit.h"
+#include "types/IMenu.h"
 
 // @f4 0x140b7e5c0
 namespace ns_PauseMenu_lambda_3763db3e_ctor {
@@ -490,28 +491,6 @@ public:
     virtual void MapCodeObjectFunctions();
 };
 
-// A menu.  src: PC_PDB_2019 (class name); virtual order src: PC_PDB_2019 (the vtable's names) and modding community
-// (CommonLibF4 IMenu)
-class IMenu : public SWFToCodeFunctionHandler {
-public:
-    virtual void ProcessMessage();
-    virtual void AdvanceMovie(float timeDelta, uint64_t time);
-    virtual void PreDisplay();
-    virtual void PostDisplay();
-    virtual bool PassesRenderConditionText();
-    virtual void SetIsTopButtonBar(bool isTopButtonBar);
-    virtual void OnMenuStackChanged();
-    virtual void OnMenuDisplayStateChanged();
-    virtual void OnAddedToMenuStack();
-    virtual void OnRemovedFromMenuStack();
-    virtual bool CanAdvanceMovie(bool pauseMenuShowing);
-    virtual bool CanHandleWhenDisabled();
-    virtual bool OnButtonEventRelease();
-    virtual bool CacheShaderFXQuadsForRenderer_Impl();
-    virtual void TransferCachedShaderFXQuadsForRenderer();
-    virtual void SetViewportRect();
-    virtual void AppendShaderFXInfos();
-};
 
 // The menu the main menu and the pause menu share.  src: PC_PDB_2019 (class name)
 class StartMenuBase : public IMenu {

@@ -3,10 +3,10 @@
 #include "hkcdRay.h"
 #include "havok_base.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkRefCountedProperties.h"
 
 class hknpShape;
 class hknpBody;
-class hkRefCountedProperties;
 class hknpCollisionQueryCollector;
 struct hknpShapeKeyMask;
 struct hknpCollisionQueryContext;

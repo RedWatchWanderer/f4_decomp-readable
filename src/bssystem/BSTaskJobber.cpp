@@ -667,7 +667,6 @@ void* ScalarDeletingDestructor(BSTaskJobber::Task* object, unsigned int flags)
 
 // @f4 0x141b614d0
 #pragma push_macro("_VARIADIC_MAX")
-namespace ns_BSTaskJobber_AddTaskJob {
 #define _VARIADIC_MAX 10
 
 // src: PC_PDB_2019 0x141b614d0
@@ -748,7 +747,6 @@ bool BSTaskJobber::AddTaskJob(Task* apTask)
 	}
 	return false;
 }
-}   // namespace ns_BSTaskJobber_AddTaskJob
 #pragma pop_macro("_VARIADIC_MAX")
 
 // @f4 0x141b615c0

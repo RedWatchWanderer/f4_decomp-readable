@@ -11,6 +11,11 @@
 #include "shared/SaveSource.h"
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "types/BGSGodRays.h"
+#include "types/BGSLensFlare.h"
+#include "types/BGSShaderParticleGeometryData.h"
+#include "types/BGSReferenceEffect.h"
+#include "types/BGSSoundDescriptorForm.h"
 
 // @f4 0x14048c2f0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -20,11 +25,6 @@ namespace ns_TESWeather_Load {
 class TESFile;
 class TESObjectSTAT;
 class TESImageSpace;
-class BGSGodRays;
-class BGSLensFlare;
-class BGSShaderParticleGeometryData;
-class BGSReferenceEffect;
-class BGSSoundDescriptorForm;
 
 extern __declspec(thread) unsigned etMemContextS;
 extern char MemoryManager_Instance_cbuffer[];
@@ -675,7 +675,6 @@ bool TESFile_GetChunkDataStructStream_TESWeather_SpellData(SaveSource* a_source,
 
 // @f4 0x14048e470
 namespace ns_TESFile_GetChunkDataStructStream_TESWeather_WeatherSound {
-class BGSSoundDescriptorForm;
 
 namespace BSStreamer {
 class ScrapAllocator {

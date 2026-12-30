@@ -2,14 +2,11 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <cstdint>
+#include "shared/BSPrecisionTimer.h"
 
 // @f4 0x141372150
-namespace ns_GameVM_Update {
 // src: PC_PDB_2019
 
-struct BSPrecisionTimer {
-    static int64_t GetTimer();
-};
 
 struct IVirtualMachine {
     virtual void VFunc0();
@@ -131,4 +128,3 @@ void GameVM::Update(float dt) {
         GameVM_HandleOverflows(this);
     }
 }
-}   // namespace ns_GameVM_Update

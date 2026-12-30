@@ -29,6 +29,9 @@
 #include "shared/Form.h"
 #include "Actor.h"
 #include "BSTArray_inst.h"
+#include "types/ActorKnowledge.h"
+#include "types/ActorKnowledgeCompare.h"
+#include "types/DetectionListener.h"
 
 // @f4 0x140f5f9b0
 namespace ns_DetectionManager_lambda_3917b636_operator_call {
@@ -157,9 +160,6 @@ public:
 };
 }
 
-class ActorKnowledge : public NiRefObject
-{
-};
 
 class DetectionState : public NiRefObject
 {
@@ -1074,25 +1074,7 @@ Object* DetectionManager_scalar_deleting_dtor(Object* apThis, unsigned int auiFl
 // @f4 0x140f61490
 namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_Add {
 
-// src: RTTI (class key)
-class ActorKnowledge : public NiRefObject {
-};
 
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        T* pointer = other.object;
-        if (pointer) {
-            pointer->IncRefCount();
-        }
-        object = pointer;
-    }
-
-    T* object;
-};
 
 // BSTArray<NiPointer<ActorKnowledge>, BSTArrayHeapAllocator>
 struct ActorKnowledgeNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -1230,10 +1212,6 @@ public:
     ActorKnowledgeValue m_kValue; // 0x4C
 };
 
-// The heap's ordering functor; it holds no state.  src: PDB 2019-10-20
-class ActorKnowledgeCompare
-{
-};
 
 // The engine's dynamic array over a heap block: data at 0, capacity at 8, size at 0x10.
 template <class T, class Allocator>
@@ -1394,7 +1372,6 @@ namespace ns_BSTBinaryHeap_MoveDown_NiPointer {
 // and template arguments of the stand-in types; template parameter names are ours; bytes no
 // member names are gaps named by their offset)
 class ActorKnowledge;
-class DetectionListener;
 class DetectionState;
 enum FIGHT_REACTION;
 
@@ -1798,11 +1775,6 @@ public:
     }
 };
 
-// The heap's ordering functor; it holds no state.  src: PDB 2019-10-20
-class ActorKnowledgeCompare
-{
-public:
-};
 
 // The engine's dynamic array over a heap block: data at 0, capacity at 8, size at 0x10.
 template <class T, class Allocator>
@@ -1888,10 +1860,6 @@ public:
     T * m_pObject;
 };
 
-// ActorKnowledgeCompare: orders the heap's entries.  src: PDB 1.10.155
-class ActorKnowledgeCompare
-{
-};
 
 
 // BSTBinaryHeap<T,TCompare,TAllocator>: a comparer and the heap's array.  src: PDB 1.10.155
@@ -1948,7 +1916,6 @@ extern "C" long _InterlockedDecrement(long volatile* value);
 
 
 
-class ActorKnowledge : public NiRefObject {};
 template <class T, class Allocator> class BSTArray;
 template <> class BSTArray<NiPointer<ActorKnowledge>, BSTArrayHeapAllocator>
     : public BSTArrayHeapAllocator, public BSTArrayBase {

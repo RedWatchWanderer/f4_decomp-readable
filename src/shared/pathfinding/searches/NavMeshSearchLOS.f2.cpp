@@ -8,6 +8,13 @@
 #include "NiPoint3.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "types/BSNavmeshTriangle.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/BSNavmeshVertex.h"
+#include "types/PathingRequestLOS.h"
+#include "types/BSPathingLOSMap.h"
 
 // @f4 0x14078a9e0
 namespace ns_NavMeshSearchLOS_BuildNodePath {
@@ -34,12 +41,6 @@ public:
   }
   float length2D() const { return sqrtf(x * x + y * y); }
   NiPoint3 operator*(float f) const { return NiPoint3(x * f, y * f, z * f); }
-};
-struct BSNavmeshTriangle {
-  unsigned short Vertices[3], Triangles[3];
-  float height;
-  unsigned flags;
-  unsigned char traversalFlags;
 };
 class BSNavmesh {
 public:
@@ -75,7 +76,6 @@ struct BSFastNavmeshTriHandle {
     return *this;
   }
 };
-struct BSFastNavmeshEdgeHandle;
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
   NiPoint3 position;
   BSFastNavmeshTriLocation() {}
@@ -112,8 +112,6 @@ extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 extern void BSPathingLocation_ctor_2(BSPathingLocation *,
                           const BSPathingLocation &) throw();
 extern void BSPathingLocation_dtor(BSPathingLocation *) throw();
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingLocation {
 public:
   NiPoint3 Location;
@@ -238,21 +236,7 @@ bool NavMeshSearchLOS::BuildNodePath(
 namespace ns_NavMeshSearchLOS_SetNodeData {
 struct BSNavmesh;    // src: PDB 1.10.155
 
-// src: PDB 1.10.155
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
-};
 
-// src: PDB 1.10.155
-struct BSNavmeshTriangle
-{
-    unsigned short Vertices[3];
-    unsigned short Triangles[3];
-    float fHeight;
-    unsigned int TriangleFlags;
-    unsigned char ucTraversalFlags;
-};
 
 // src: PDB 1.10.155
 struct BSFastNavmeshTriHandle
@@ -267,11 +251,6 @@ struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle
     NiPoint3 Location;
 };
 
-// src: PDB 1.10.155
-struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle
-{
-    int iEdgeIndex;
-};
 
 // src: PDB 1.10.155
 struct BSNavmeshVertexArray : BSTArrayHeapAllocator, BSTArrayBase
@@ -307,8 +286,6 @@ struct AStarNode
 };
 
 // src: PDB 1.10.155
-class PathingRequestLOS;
-class BSPathingLOSMap;
 struct NavMeshSearchLOS
 {
     char pad00[0x168];                       // AStarSearch<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle,3>

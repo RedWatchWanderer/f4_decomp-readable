@@ -18,6 +18,7 @@
 #include "shared/CombatPathingGoalPolicy.h"
 #include "BSScrapArray.h"
 #include "shared/CombatPathingSearchPolicyStandard.h"
+#include "types/CombatPathingGoalPolicyMultiGoal.h"
 
 // @f4 0x1411f0ab0
 namespace ns_Find_BSFastNavmeshTriLocation {
@@ -2129,7 +2130,6 @@ void BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Insert(Array<Item24>
 void BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(void* arr1a8, Item40* item);
 }
 
-struct CombatPathingGoalPolicyMultiGoal {};
 template <class T0, class T1>
 struct CombatNavmeshSearchTunnel {
     uint8_t pad000[0x178];

@@ -4,6 +4,10 @@
 #define g_vectorfConstants g_vectorfConstants_2
 #include "hknpCollisionTypes.h"
 #include "havok_base.h"
+#include "types/hknpCollisionShapeKeyArrayCache.h"
+#include "types/hknpConstraintSolver.h"
+#include "types/hknpContactConstraintSolver.h"
+#include "types/hknpCheckContactCacheTimers.h"
 
 // Local names in this reconstruction include QualityFlags, triangleVertices, setTriangleVertices,
 // prepareTriangle, prepareShape, relativeTransform, skipLeafShape, destroyChildCache and the Inl suffixes.
@@ -200,11 +204,6 @@ struct hknpShapeCollector {
   int m_debugNumShapesStored;
 };
 
-struct hknpCollisionShapeKeyArrayCache : hknpCollisionCache {
-  int m_capacity;
-  int m_numKeys;
-  hknpShapeKey m_firstKey;
-};
 
 struct hknpCsContactJacInjector;
 class hknpCsJacRange;
@@ -214,30 +213,7 @@ class hknpSolverVelocity;
 
 struct hknpSolverStep;
 struct hknpIdxRange;
-class hknpConstraintSolver : public hkReferencedObject {
-public:
-  virtual hknpCsJacRange *allocateTemps(hknpCsJacRange *, hknpCsUint8Writer **);
-  virtual const hknpCsJacRange *solveJacobians(const hknpSimulationThreadContext &,
-                                               const hknpSolverStepInfo &, const hknpSolverStep &,
-                                               const hknpCsJacRange *, hknpSolverVelocity *__restrict,
-                                               hknpSolverVelocity *__restrict, const hknpIdxRange &,
-                                               const hknpIdxRange &);
-};
 
-class hknpContactConstraintSolver : public hknpConstraintSolver {
-public:
-  virtual int getContactSolverType();
-  virtual void createInjectors(int, hknpCsContactJacInjector **);
-  virtual void destroyInjectors(hknpCsContactJacInjector **, int);
-  virtual void bindInjectors(hknpCsContactJacInjector **, hknpCsContactJacWriter **, int);
-  virtual void flushInjectors(hknpCsContactJacInjector **, int);
-  virtual void initInjector(hknpCsContactJacInjector *, const hknpMotion *, const hknpBody *,
-                            const hknpMotion *, const hknpBody *);
-  virtual void setMergeFriction(hknpCsContactJacInjector *, unsigned);
-  virtual void injectJacobian(hknpCsContactJacInjector *, unsigned, const hknpSimulationThreadContext *,
-                              const hknpSolverInfo &, const hknpManifoldCollisionCache *,
-                              const hknpManifold *, const hknpCdBodyBase &, const hknpCdBodyBase &);
-};
 
 struct hknpQueryFilterData {
   __forceinline hknpQueryFilterData() {
@@ -363,10 +339,6 @@ public:
 
 struct hknpJacobianConsumer : hkBlockStreamBase::RandomAccessConsumer {};
 
-struct hknpCheckContactCacheTimers {
-  hkMonitorStream::MultiTimerCommand m_checkContactCache;
-  hkPadSpu<unsigned> m_maxRotationExceeded, m_maxPositionExceeded;
-};
 
 struct hknpCvxCompositeKeysTimers : hknpCheckContactCacheTimers {
   hkMonitorStream::MultiTimerCommand m_getData, m_getLeafShapes, m_createNewCache;

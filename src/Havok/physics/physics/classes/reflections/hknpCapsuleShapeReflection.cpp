@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "shared/hkTypeInfo.h"
+#include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141dea060
 extern unsigned char hknpCapsuleShapeClass[];
@@ -42,11 +43,6 @@ void cleanupLoadedObjecthknpCapsuleShape(Object* apArg1)
 namespace ns_getVtablehknpCapsuleShape {
 // src: PC_PDB_2019 0x141dea0a0
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_i;
-};
 
 class hknpCapsuleShape
 {

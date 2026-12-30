@@ -25,6 +25,8 @@
 #include "shared/BSIntToType.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/ArrayEqualFunctor.h"
+#include "types/BGSStoryEvent.h"
+#include "types/BGSStoryManagerTreeForm.h"
 
 inline void* operator new(size_t auiSize)
 {
@@ -59,7 +61,6 @@ class NiPoint3;
 class TESObjectCELL;
 class TESQuest;
 class NavMesh;
-class BGSStoryEvent;
 class PeriodicUpdateTimer;
 class PlayerCharacter;
 class QueuedPromoteQuestTask;
@@ -1482,10 +1483,6 @@ struct QUEST_DATA
     unsigned char ucQuestType;
 };
 
-struct BGSStoryManagerTreeForm : TESForm
-{
-    unsigned int iLastVisitorID;
-};
 
 struct BSTSmallIndexScatterTableUtil {};
 template <class Access>

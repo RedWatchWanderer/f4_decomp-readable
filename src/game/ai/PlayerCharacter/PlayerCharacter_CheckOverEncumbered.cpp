@@ -1,13 +1,9 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include "BSFixedString.h"
+#include "types/ExtraDataList.h"
 
 
-class ExtraDataList
-{
-public:
-    char GetPowerArmorState() const;
-};
 
 class TESDataHandler
 {

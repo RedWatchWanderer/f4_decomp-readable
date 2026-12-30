@@ -10,6 +10,8 @@
 #include <string.h>
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "types/BSPathingCell.h"
+#include "types/BSNavmesh.h"
 
 // src: PC_PDB_2019 0x140042ee0 (operator new[])
 inline void* __cdecl operator new[](unsigned __int64 aSize)
@@ -48,8 +50,6 @@ public:
 class BSPathingDoor : public BSIntrusiveRefCountedObject {
 };
 
-class BSPathingCell : public BSIntrusiveRefCountedObject {
-};
 
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
@@ -175,7 +175,6 @@ template <class T>
 class BSTHeapArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
-class BSNavmesh;
 
 class BSNavmeshInfo {
 public:

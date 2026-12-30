@@ -8,6 +8,12 @@
 #include "shared/FormFactoryBase.h"
 #include "NiObject.h"
 #include "shared/EntryBase.h"
+#include "types/BSMasterParticleSystem.h"
+#include "types/BSValueNode.h"
+#include "types/BSParticleSystemManager.h"
+#include "types/TESModel.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/BGSSoundDescriptorForm.h"
 
 // @f4 0x1402e12c0
 namespace ns_BGSAddonNode_Load {
@@ -250,9 +256,6 @@ struct QueueGuard {
   }
 };
 
-class BSMasterParticleSystem;
-class BSValueNode;
-class BSParticleSystemManager;
 
 struct ReleaseQueue {
   unsigned __int64 lock;
@@ -304,28 +307,11 @@ extern void BSParticleSystemManager_QueueMPS(BSParticleSystemManager* self, void
                           unsigned int auiParticleCap, BSValueNode* apValueNode);
 extern BSParticleSystemManager* BSParticleSystemManager_spInstance;
 
-class TESModel {
-public:
-  virtual void v0();
-  virtual void GetFormComponentType();
-  virtual void InitializeDataComponent();
-  virtual void ClearDataComponent();
-  virtual void InitComponent();
-  virtual void v5();
-  virtual void v6();
-  virtual const char* GetModel() const;
-  char modelState[0x28];
-};
-class BGSModelMaterialSwap : public TESModel {
-public:
-  char swapState[0x10];
-};
 class TESBoundObject {
 public:
   virtual ~TESBoundObject();
   char boundState[0x68 - 8];
 };
-class BGSSoundDescriptorForm;
 class TESObjectLIGH;
 
 struct ADDON_DATA {

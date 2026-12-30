@@ -6,6 +6,7 @@
 #include <Windows.h>
 #include "shared/hkFixedArray.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
+#include "types/hkLocalFrame.h"
 
 // @f4 0x14188a3b0
 namespace ns_hkbGeneratorOutputUtils_zeroTracks {
@@ -900,7 +901,6 @@ int hkbGeneratorOutputUtils_getSizeOfPartitionInfoBuffer()
 // @f4 0x14188d050
 namespace ns_hkbGeneratorOutputUtils_isBoneWithinRange {
 class hkaBone;
-class hkLocalFrame;
 
 // src: PC_PDB_2019 0x14188d050
 class hkaSkeleton : public hkReferencedObject

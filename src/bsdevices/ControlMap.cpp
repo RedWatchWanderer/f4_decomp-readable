@@ -16,6 +16,8 @@
 #include "BSTSingletonSDM.h"
 #include "shared/BSTArrayConstIterator.h"
 #include "BSTArray_inst.h"
+#include "types/BSFixedStringCS.h"
+#include "types/ControlMap.h"
 
 // @f4 0x141b27830
 namespace ns_ControlMap_ctor {
@@ -580,7 +582,6 @@ public:
   bool operator==(const BSFixedString &aRhs) const { return pData == aRhs.pData; }
   const char *pData;
 };
-class BSFixedStringCS : public BSFixedString {};
 enum INPUT_DEVICE {};
 namespace UserEvents {
 enum INPUT_CONTEXT_ID {};
@@ -855,13 +856,6 @@ struct BSFixedString
     unsigned int pad;
 };
 
-struct ControlMap
-{
-    char pad_000[0x140];
-    unsigned char byTextEntryCount;
-    bool bIgnoreKeyboardMouse;
-    bool bIgnoreActivateDisabledEvents;
-};
 
 struct UserEventMapping
 {

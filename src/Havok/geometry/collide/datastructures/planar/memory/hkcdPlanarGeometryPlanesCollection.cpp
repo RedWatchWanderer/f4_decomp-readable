@@ -15,9 +15,12 @@
 #include "havok_base.h"
 #include "shared/HeapAlloc.h"
 #include "shared/hkArr.h"
+#include "types/_LIST_ENTRY.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/hkCriticalSection.h"
 
 // @f4 0x141f23cc0
-namespace ns_hkcdPlanarGeometryPlanesCollection_computeMaxNumUsedBits {
 class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject
 {
 public:
@@ -60,7 +63,6 @@ void hkcdPlanarGeometryPlanesCollection::computeMaxNumUsedBits(int& normalBitsOu
     normalBitsOut = maxUsedBits.horizontalMaxS32<3>();
     offsetBitsOut = maxUsedBits.getComponent<3>();
 }
-}   // namespace ns_hkcdPlanarGeometryPlanesCollection_computeMaxNumUsedBits
 
 // @f4 0x141f24010
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -69,10 +71,6 @@ namespace ns_hkcdPlanarGeometryPlanesCollection_append {
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #endif
-struct _LIST_ENTRY;
-struct _RTL_CRITICAL_SECTION;
-struct _RTL_CRITICAL_SECTION_DEBUG;
-class hkCriticalSection;
 class hkcdPlanarGeometryPlanesCollection;
 namespace hkcdPlanarGeometryPrimitives { struct hkcdPlanarGeometryPrimitives_Plane; }
 namespace hkcdPlanarGeometryPrimitives { struct PlaneIdDiscriminant; }

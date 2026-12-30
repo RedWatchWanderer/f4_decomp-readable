@@ -4,6 +4,9 @@
 #include <math.h>
 #include "BSFixedString.h"
 #include "NiAVObject.h"
+#include "shared/BSISoundDescriptor.h"
+#include "BSSoundHandle.h"
+#include "types/BSAudioManager.h"
 
 // @f4 0x14016d240
 namespace ns_BGSAnimAudioStateManager_lambda_0d39bfce_operator_call {
@@ -11,27 +14,13 @@ namespace ns_BGSAnimAudioStateManager_lambda_0d39bfce_operator_call {
 // Per-entry update functor from BGSAnimAudioStateManager (anonymous lambda in
 // the original source, written as a named functor here).
 
-class BSISoundDescriptor { public: struct ExtraResolutionData; };
 
 class BSUtilities {
 public:
     static NiAVObject* GetObjectByName(NiAVObject* apRoot, const BSFixedString& arName, bool abTryDescendants, bool abTryCaseInsensitive);
 };
 
-class BSSoundHandle {
-public:
-    bool Play();
-    void SetObjectToFollow(NiAVObject* apObject);
-    unsigned int uiSoundID;
-    unsigned char bAssumeSuccess;
-    unsigned char cState;
-};
 
-class BSAudioManager {
-public:
-    float GetListenerDistanceSq(const NiPoint3& arPos) const;
-    bool GetSoundHandle(BSSoundHandle& arHandle, const BSISoundDescriptor& arDescriptor, float afDistance, unsigned int auiFlags, BSISoundDescriptor::ExtraResolutionData* apExtra);
-};
 
 // unbound helpers: BSAudioManager::QPlatformInstance, BSSoundHandle::Stop, BSSoundHandle::GetSoundType
 BSAudioManager* BSAudioManager_QInstance();

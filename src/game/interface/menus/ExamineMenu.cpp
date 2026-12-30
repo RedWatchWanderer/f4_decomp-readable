@@ -42,6 +42,15 @@
 #include "BSTSingletonImplicit.h"
 #include "shared/RefCounted.h"
 #include "shared/Form.h"
+#include "shared/SWFToCodeFunctionHandler.h"
+#include "types/BGSKeyword.h"
+#include "types/MenuCursor.h"
+#include "types/BGSConstructibleObject.h"
+#include "types/TESFullName.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/ExtraDataList.h"
+#include "types/INSTANCE_FILTER.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140b17620
 namespace ns_ExamineMenu_lambda_3917b636_operator_call {
@@ -79,10 +88,6 @@ bool ExamineMenu_lambda_4b841932_operator_call(void* context, ManagedObject* con
 
 // @f4 0x140b19360
 namespace ns_ExamineMenu_MapCodeObjectFunctions {
-class SWFToCodeFunctionHandler {
-public:
-    void MapCodeMethodToASFunction(const char* name, unsigned id);
-};
 
 extern void WorkbenchMenuBase_MapCodeObjectFunctions(SWFToCodeFunctionHandler* handler);
 
@@ -1704,7 +1709,6 @@ bool CookingMenu::ExamineMenu_AddLooseModToModChoiceArray(void* item, bool flag)
 namespace ns_ExamineMenu_GetCurrentSlotKeyword {
 // src: PC_PDB_2019 0x140b20b70
 
-class BGSKeyword;
 
 // One entry of ExamineMenu::SlotObjects: the object showing the keyword, and the keyword itself.
 struct SlotObject
@@ -2015,13 +2019,6 @@ public:
 // The Scaleform manager singleton.  src: PC_PDB_2019 (BSScaleformManager* pinstanceS)
 extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 
-// The mouse cursor of the menus.  src: PC_PDB_2019 (class name)
-class MenuCursor {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void GetCursorConstraints(float& left, float& right, float& top, float& bottom);
-    void ClearConstraints();
-};
 // The menu cursor singleton.  src: PC_PDB_2019 (MenuCursor* pinstanceS)
 extern MenuCursor* BSTSingletonSDMBase_pinstanceS_MenuCursor;
 
@@ -2034,8 +2031,6 @@ public:
 // The player controls singleton.  src: PC_PDB_2019 (PlayerControls* pinstanceS)
 extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 
-class BGSKeyword;
-class BGSConstructibleObject;
 
 // The game's data.  src: PC_PDB_2019 (class name); layout src: reasoned (the recipes at +DD0)
 class TESDataHandler {
@@ -2386,9 +2381,6 @@ enum
     FORM_TYPE_KEYWORD = 4,   // 'KYWD'
 };
 
-class BGSKeyword : public TESForm
-{
-};
 
 // The keyword as a form of that type, or null.
 inline BGSKeyword* AsKeyword(TESForm* apForm)
@@ -2618,15 +2610,7 @@ public:
     }
 };
 
-class TESFullName : public BaseFormComponent {
-public:
-    virtual uint32_t GetFullNameLength() const;
-    virtual const char* GetFullName() const throw(); // Q14:
 
-    const char* nameData;
-};
-
-class BGSSoundDescriptorForm;
 class BGSConstructibleObject : public TESForm {
 public:
     void* pickupSound;
@@ -3555,12 +3539,6 @@ done:
 
 // @f4 0x140b250a0
 namespace ns_ExamineMenu_lambda_18a51ba4_operator_call {
-class ExtraDataList
-{
-public:
-    // src: PC_PDB_2019 0x140089600
-    uint32_t GetModRank() const;
-};
 
 namespace BGSMod
 {
@@ -3777,8 +3755,6 @@ protected:
 
 class TESBoundObject;
 class TESObjectMISC;
-class BGSKeyword;
-struct INSTANCE_FILTER;
 
 // src: PC_PDB_2019 (BGSTypedKeywordValueArray<4>::HasKeyword)
 template <int N>
@@ -3970,10 +3946,6 @@ namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
 
 namespace BGSMod { namespace Attachment { class Mod; } }
 
-class ExtraDataList {
-public:
-    unsigned int GetModRank() const;
-};
 
 class TESForm {
 public:
@@ -4687,7 +4659,6 @@ public:
     unsigned int capacity;
 };
 
-class BGSKeyword {};
 
 class BGSInventoryItem {
 public:
@@ -5095,20 +5066,6 @@ namespace ns_ExamineMenu_lambda_72e8bcd3_operator_call {
 extern "C" int strcmp(const char* left, const char* right);
 
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual unsigned int GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent(void* apForm);
-    virtual void CopyComponent(void* apCopy);
-    virtual void CopyComponent(void* apCopy, TESForm* apForm);
-    virtual unsigned int GetFullNameLength() const;
-    virtual const char* GetFullName() const;
-    void* strFullName;
-};
 
 class TESBoundObject
 {
@@ -5118,12 +5075,6 @@ class TESObjectMISC : public TESBoundObject
 {
 };
 
-class BGSConstructibleObject
-{
-public:
-    char pad_0000[0x50];
-    void* pRequiredItemA;
-};
 
 namespace BGSMod
 {
@@ -6917,7 +6868,6 @@ public:
 template<class A, class B> struct BSTTuple { A first; B second; };
 typedef BSTTuple<String, ExamineMenu::PropertyModInfo> Item;
 
-class ScrapHeap;
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
     template<class P> void ConstructItems(unsigned aiStartIndex, unsigned aiCount, P aP0);
 };
@@ -7217,12 +7167,6 @@ public:
     bool IsLooseMod() const { return (formFlags >> 7) & 1; }
 };
 
-// The extra data of a reference or a stack.  src: PC_PDB_2019 (class name)
-class ExtraDataList {
-public:
-    // src: PC_PDB_2019 (bound name)
-    unsigned int GetModRank() const;
-};
 
 // An item in an inventory.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class BGSInventoryItem {
@@ -7445,9 +7389,6 @@ public:
     }
 };
 
-class BGSKeyword : public TESForm
-{
-};
 
 // The keyword as a form of that type, or null.  src: reasoned
 inline const BGSKeyword* AsKeyword(TESForm* apForm)
@@ -11225,7 +11166,6 @@ class TESBoundObject;
 struct ExaminePropertyVisitor;
 
 // src: PC_PDB_2019 0x141b114b0
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void Deallocate();

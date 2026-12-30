@@ -8,15 +8,16 @@
 #include "NiAVObject.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "types/NiInterpolator.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/NiInterpController.h"
 
 // @f4 0x141cf5700
 namespace ns_BSProceduralLightningController_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-class NiInterpolator;
 class NiShadeProperty;
-class BSDynamicTriShape;
 class BSProceduralLightningTasklet;
 struct BSProceduralGeomEvent;
 
@@ -159,7 +160,6 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 
 
-class BSDynamicTriShape : public NiRefObject {};
 class NiShadeProperty : public NiRefObject {};
 class NiInterpolator : public NiRefObject {};
 
@@ -214,7 +214,6 @@ public:
     uint64_t m_spNext_m_pObject;
 };
 
-class NiInterpController : public NiTimeController {};
 
 class BSProceduralLightningTasklet {
 public:
@@ -379,9 +378,6 @@ namespace BSProceduralGeometry
 }
 
 
-class BSDynamicTriShape : public NiRefObject
-{
-};
 
 
 class BSTaskJobber

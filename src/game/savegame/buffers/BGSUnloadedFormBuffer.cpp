@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "havok_base.h"
 #include <intrin.h>
+#include "types/BGSSaveLoadFile.h"
 
 // @f4 0x140d0a930
 namespace ns_BGSUnloadedFormBuffer_Save {
@@ -35,10 +36,6 @@ struct ChangeFormHeader {
 };
 #pragma pack(pop)
 
-class BGSSaveLoadFile {
-public:
-    uint64_t Write(const void* data, uint64_t size);
-};
 
 uint32_t LoadGameSizeFromBuffer(char* buf, uint32_t& outSize, SIZE_TYPE sizeType);
 void SaveGameSizeToFile(BGSSaveLoadFile* file, uint32_t size, SIZE_TYPE sizeType);

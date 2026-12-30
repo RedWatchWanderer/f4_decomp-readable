@@ -1,6 +1,7 @@
 // Functions of Havok/behavior/behavior/classes/reflections/hkbDockingGeneratorReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
+#include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141de1b90
 // Same code as 0x1414d8440 (matched). Original name unknown.
@@ -34,11 +35,6 @@ void cleanupLoadedObjecthkbDockingGenerator(Object* apArg1)
 namespace ns_getVtablehkbDockingGenerator {
 // src: PC_PDB_2019 0x141de1bc0
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_i;
-};
 
 class hkbDockingGenerator
 {

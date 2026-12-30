@@ -11,6 +11,9 @@
 #include "shared/OwnedRef.h"
 #include "NiPointer.h"
 #include "shared/NiTMapItem.h"
+#include "types/NiRTTI.h"
+#include "types/NiKeyframeManager.h"
+#include "types/NiSequence.h"
 
 // @f4 0x141c3b3b0
 namespace ns_NiKeyframeManager_LinkObject {
@@ -759,21 +762,14 @@ void EntryListOwner::NiTPointerMap_char_NiPointer_NiSequence_DeleteItem(ListEntr
 }   // namespace ns_NiTPointerMap_char_NiPointer_NiSequence_DeleteItem
 
 // @f4 0x141c3bd00
-namespace ns_NiKeyframeManager_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiKeyframeManager_ms_RTTI;
 
-class NiKeyframeManager {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* NiKeyframeManager::GetRTTI() const
 {
     return &NiKeyframeManager_ms_RTTI;
 }
-}   // namespace ns_NiKeyframeManager_GetRTTI
 
 // @f4 0x141c3bd10
 namespace ns_NiTStringTemplateMap_HashChar {
@@ -908,19 +904,11 @@ void __thiscall PointerMap::NiTMapBase_RemoveAll_NiPointer()
 }   // namespace ns_NiTMapBase_RemoveAll_NiPointer
 
 // @f4 0x141c3bf80
-namespace ns_NiSequence_SetName {
 // src: PC_PDB_2019 0x141c3bf80 (NiSequence::SetName, NiKeyframeManager.cpp)
 
 void* NiMalloc(size_t stSizeInBytes);
 void NiFree(void* pvMem);
 
-class NiSequence : public NiObject
-{
-protected:
-    void SetName(const char* apcName);
-
-    char* m_pcName;
-};
 
 void NiSequence::SetName(const char* apcName)
 {
@@ -933,7 +921,6 @@ void NiSequence::SetName(const char* apcName)
         strcpy_s(m_pcName, stLen, apcName);
     }
 }
-}   // namespace ns_NiSequence_SetName
 
 // @f4 0x141c3bff0
 namespace ns_NiTMapBase_SetValue_NiPointer {

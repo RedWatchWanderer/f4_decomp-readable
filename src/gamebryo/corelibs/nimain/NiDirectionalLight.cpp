@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "types/NiUpdateData.h"
 
 // @f4 0x141bc2c00
 namespace ns_NiDirectionalLight_CopyMembers {
@@ -112,7 +113,6 @@ namespace ns_NiDirectionalLight_UpdateWorldData {
 
 // Private stand-ins until include/ has the types.
 
-class NiUpdateData;
 
 struct NiMatrix3
 {

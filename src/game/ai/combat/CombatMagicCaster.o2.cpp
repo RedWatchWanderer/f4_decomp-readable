@@ -35,6 +35,12 @@
 #include "AIProcess.h"
 #include "shared/CombatObjectBase.h"
 #include "shared/BSTDerivedCreator.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "shared/HandleManager.h"
+#include "types/CombatGroup.h"
+#include "types/CombatController.h"
+#include "types/ActiveEffect.h"
+#include "types/BGSLocation.h"
 
 // @f4 0x141059010
 namespace ns_CombatMagicCasterReanimate_NotifyStopCast {
@@ -222,7 +228,6 @@ class BGSSaveFormBuffer;
 
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -447,7 +452,6 @@ namespace ns_CombatMagicCasterScript_CheckShouldEquip {
 class TESObjectCELL;
 
 
-class HandleManager;
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject() throw();
@@ -1412,8 +1416,6 @@ uint32_t CombatMagicCaster_lambda_0451599c_operator_call(Functor* self, Form** f
 
 // @f4 0x14105a800
 namespace ns_CombatMagicCaster_lambda_046db60e_operator_call {
-struct CombatGroup;
-struct CombatController;
 struct CandidateFilter;
 
 struct SearchOrigin
@@ -2619,11 +2621,6 @@ namespace ns_MagicTarget_ForEachActiveEffect_MagicCastOnTarget {
 // MagicTarget::ForEachActiveEffect with the functor that looks for an effect cast by a given spell
 
 class MagicItem;
-struct ActiveEffect
-{
-    char pad00[0x48];
-    MagicItem* pSpell;                                               // 0x48
-};
 
 struct ActiveEffectList
 {
@@ -2695,7 +2692,6 @@ void LocalMagicTarget::MagicTarget_ForEachActiveEffect_MagicCastOnTarget(MagicCa
 namespace ns_Actor_ForEachAttackState_lambda_86de5762 {
 // src: PC_PDB_2019 0x14105cb60
 
-class BGSLocation;
 class TBO_InstanceData {
 public:
     virtual ~TBO_InstanceData();
@@ -10897,8 +10893,6 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMa
 namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterLight {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-template <class T0, class T1>
-class CombatInventoryItemMagicT;
 class CombatInventoryItemStaff;
 class CombatMagicCasterLight;
 class CombatObjectBase;

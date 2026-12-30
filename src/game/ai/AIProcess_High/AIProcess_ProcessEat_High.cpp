@@ -9,10 +9,10 @@
 #include "BSTArray_inst.h"
 #include <float.h>
 #include <intrin.h>
+#include "types/BGSEquipSlot.h"
+#include "types/BGSListForm.h"
 
 class ActorEquipManager;
-class BGSEquipSlot;
-class BGSListForm;
 class PackageLocation;
 class ProcessLists;
 class TESBoundObject;
@@ -97,11 +97,6 @@ public:
   unsigned short sCellFlags;
 };
 
-class BGSListForm {
-public:
-  unsigned int QSizeOfArray() const;
-  TESForm *GetItemAtFormListIndex(unsigned int auiIndex);
-};
 
 class BGSDefaultObjectManager : public TESForm {
 public:
@@ -127,7 +122,6 @@ struct ObjectstoAcquire {
 
 extern void BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_Clear(BSTArray<ObjectstoAcquire, BSScrapArrayAllocator> *self, bool abFreeMemory);
 
-class AIProcess;
 struct EvaluateForAcquire_Results {
   EvaluateForAcquire_Results() : pActor(0), pReserved(0), eObjectType(0), pObject(0), pKeyword(0) {}
   ~EvaluateForAcquire_Results() { BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_Clear(&objects, true); }

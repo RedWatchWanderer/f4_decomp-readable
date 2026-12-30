@@ -3,6 +3,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
+#include "types/NiRTTI.h"
+#include "types/BSGrassShaderProperty.h"
 
 // @f4 0x142825580
 namespace ns_BSGrassShaderProperty_CopyMembers {
@@ -263,21 +265,14 @@ void* BSGrassShaderProperty_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_BSGrassShaderProperty_scalar_deleting_dtor
 
 // @f4 0x1428259c0
-namespace ns_BSGrassShaderProperty_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSGrassShaderProperty_ms_RTTI;
 
-class BSGrassShaderProperty {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* BSGrassShaderProperty::GetRTTI() const
 {
     return &BSGrassShaderProperty_ms_RTTI;
 }
-}   // namespace ns_BSGrassShaderProperty_GetRTTI
 
 // @f4 0x1428259d0
 namespace ns_BSGrassShaderProperty_QClampMode {

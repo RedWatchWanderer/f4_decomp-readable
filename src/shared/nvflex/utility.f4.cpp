@@ -8,6 +8,12 @@
 #include <new>
 #include "hknpCollisionTypes.h"
 #include "shared/hkStridedVertices.h"
+#include "types/FlexCollisionSphere.h"
+#include "types/FlexCollisionCapsule.h"
+#include "types/FlexCollisionPlane.h"
+#include "types/FlexCollisionTriangleMesh.h"
+#include "types/FlexCollisionSDF.h"
+#include "types/FlexCollisionGeometry.h"
 
 // @f4 0x140279bd0
 namespace ns_NVFlex_convertConvex {
@@ -38,32 +44,8 @@ template <class T, class A> class BSTArray : public A, public BSTArrayBase {
 public:
   T &operator[](unsigned i) { return static_cast<T *>(this->data)[i]; }
 };
-struct FlexCollisionSphere {
-  float mRadius;
-};
-struct FlexCollisionCapsule {
-  float mRadius, mHalfHeight;
-};
-struct FlexCollisionPlane {
-  float mPlane[4];
-};
 class FlexTriangleMesh;
 class FlexSDF;
-struct FlexCollisionTriangleMesh {
-  FlexTriangleMesh *mMesh;
-  float mScale;
-};
-struct FlexCollisionSDF {
-  FlexSDF *mField;
-  float mScale;
-};
-union FlexCollisionGeometry {
-  FlexCollisionSphere mSphere;
-  FlexCollisionCapsule mCapsule;
-  FlexCollisionPlane mPlane;
-  FlexCollisionTriangleMesh mTriMesh;
-  FlexCollisionSDF mSDF;
-};
 class hknpShape {
 public:
   struct Methods {
@@ -145,32 +127,8 @@ class PinnedArrayAllocator {
     unsigned capacity;
 };
 } // namespace NVFlex
-struct FlexCollisionSphere {
-    float mRadius;
-};
-struct FlexCollisionCapsule {
-    float mRadius, mHalfHeight;
-};
-struct FlexCollisionPlane {
-    float mPlane[4];
-};
 class FlexTriangleMesh;
 class FlexSDF;
-struct FlexCollisionTriangleMesh {
-    FlexTriangleMesh *mMesh;
-    float mScale;
-};
-struct FlexCollisionSDF {
-    FlexSDF *mField;
-    float mScale;
-};
-union FlexCollisionGeometry {
-    FlexCollisionSphere mSphere;
-    FlexCollisionCapsule mCapsule;
-    FlexCollisionPlane mPlane;
-    FlexCollisionTriangleMesh mTriMesh;
-    FlexCollisionSDF mSDF;
-};
 struct hkGeometry : hkReferencedObject {
     struct Triangle {
         int m_a, m_b, m_c, m_material;

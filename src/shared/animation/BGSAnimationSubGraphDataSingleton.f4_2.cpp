@@ -11,6 +11,8 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/SubgraphIdentifier.h"
+#include "types/BGSKeyword.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x140030140
 namespace ns_BGSAnimationSubGraphDataSingleton_ctor {
@@ -202,12 +204,10 @@ class BGSAnimationSubGraphDataSingleton {
 public:
     enum Role : int;
 };
-class BGSKeyword;
 class BSFixedString;
 struct SubgraphIdentifier;
 template<class T> class BSScrapArray;
 template<class T, unsigned N> class BSTSmallArray;
-struct BSTObjectArenaScrapAlloc;
 template<class T, class A, unsigned N> class BSTObjectArena;
 typedef BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> AnimationPaths;
 typedef BSScrapArray<const BGSKeyword*> Keywords;
@@ -466,7 +466,6 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 template <>
 BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8> >::~BSTArray();
 
-class BGSKeyword;
 
 
 // src: PC_PDB_2019 (SubGraphData)
@@ -528,7 +527,6 @@ public:
     }
 };
 
-class BGSKeyword;
 class BGSAnimationSubGraphDataSingleton {
 public:
     enum Role : int;

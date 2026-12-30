@@ -5,6 +5,7 @@
 #include <new>
 #include "shared/BSIntToType.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/ScrapHeap.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -101,7 +102,6 @@ struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
     BSTScatterTableEntry* pNext;
 };
 
-class ScrapHeap;
 
 // src: PDB 1.10.155 (class template BSTScatterTableScrapAllocator: pThreadScrapHeap)
 extern void* BSTScatterTableBase_ctor_BSTTuple_float_scrap(ScrapHeap*, unsigned __int64);

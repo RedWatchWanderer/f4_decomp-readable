@@ -10,6 +10,7 @@
 #include "shared/Part.h"
 #include "shared/BSGFxShaderFXTarget.h"
 #include "shared/BSGFxDisplayObject.h"
+#include "types/BSFixedStringCS.h"
 
 // @f4 0x140b04c70
 namespace ns_nsButtonBarMenu_ShowMenu {
@@ -1171,11 +1172,6 @@ public:
 class FunctionHandler { public: struct Params; };
 } }
 
-class BSFixedStringCS
-{
-public:
-    void* pData;
-};
 
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern unsigned int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)

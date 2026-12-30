@@ -1,6 +1,7 @@
 #include "BSFixedString.h"
 #include "Actor.h"
 #include "TESObjectREFR.h"
+#include "types/BGSAction.h"
 extern void BSFixedString_ctor(BSFixedString *) throw();
 extern void BSFixedString_dtor(BSFixedString *) throw();
 struct ActionEventName : BSFixedString {
@@ -8,7 +9,6 @@ struct ActionEventName : BSFixedString {
   ~ActionEventName() throw() { BSFixedString_dtor(this); }
 };
 class TESIdleForm;
-class BGSAction;
 
 class BGSEquipIndex { public: unsigned index; };
 class ActionInput {

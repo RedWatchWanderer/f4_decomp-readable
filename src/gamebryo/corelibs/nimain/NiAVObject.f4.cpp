@@ -8,9 +8,10 @@
 #include <string.h>
 #include "MemoryManager.h"
 #include "NiObject.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiExtraDataContainer.h"
 
 // @f4 0x141ba3b50
-namespace ns_NiAVObject_dtor {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
 class NiObjectNET
@@ -21,21 +22,6 @@ public:
 };
 
 
-class NiCollisionObject : public NiRefObject
-{
-public:
-    virtual void GetRTTI(); virtual void Slot3(); virtual void Slot4();
-    virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode(); virtual void IsGeometry();
-    virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape(); virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom(); virtual void IsNiTriShape();
-    virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom(); virtual void IsLight();
-    virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject(); virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject();
-    virtual void RegisterStreamables(); virtual void SaveBinary(); virtual void IsEqual(); virtual void ProcessClone();
-    virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize();
-    virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager();
-    virtual void SetSceneGraphObject(class NiAVObject* apObject);
-};
 
 class NiAVObject : public NiObjectNET
 {
@@ -57,7 +43,6 @@ NiAVObject::~NiAVObject()
     if (m_spCollisionObject)
         m_spCollisionObject->DecRefCount();
 }
-}   // namespace ns_NiAVObject_dtor
 
 // @f4 0x141ba4850
 namespace ns_NiAVObject_ctor {
@@ -97,7 +82,6 @@ inline NiBound::NiBound() : m_kCenter(NiAVObject_NullBoundS.m_kCenter), m_fRadiu
 
 
 class NiTimeController;
-class NiExtraDataContainer;
 class NiObjectNET : public NiObject
 {
 protected:
@@ -109,7 +93,6 @@ protected:
 };
 
 class NiNode;
-class NiCollisionObject;
 
 template <class T>
 class NiPointer

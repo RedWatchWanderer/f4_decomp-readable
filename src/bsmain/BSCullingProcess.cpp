@@ -27,6 +27,13 @@
 #include "shared/NiFrustum.h"
 #include "fields/BSCullingGroup.h"
 #include "fields/NiCullingProcess.h"
+#include "types/ScrapHeap.h"
+#include "types/BSCuller.h"
+#include "types/BSCompoundFrustum.h"
+#include "types/NiCamera.h"
+#include "types/BSPortalGraphEntry.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiFrustumPlanes.h"
 
 // @f4 0x141ccb850
 namespace ns_CullingJob_QBatchEnabled {
@@ -321,12 +328,6 @@ bool BSCuller::TestSingle(NiAVObject& aObject)
 
 // @f4 0x141ccc190
 namespace ns_BSCuller_ProcessCompoundFrustum {
-class BSCompoundFrustum {
-  public:
-    char frustumData[0xcc];
-    bool bSkipViewFrustum;
-    bool Process(const NiBound &);
-};
 extern const __m128 DirectX_g_XMZero, DirectX_g_XMOne, DirectX_PackedVector_XMStoreUByteN4_ScaleUByteN4;
 extern const __m128i DirectX_PackedVector_XMStoreUByteN4_MaskUByteN4;
 struct WidePlane {
@@ -868,7 +869,6 @@ extern void BSCuller_ProcessVectorFrustum(BSCuller *self, bool abUsePreviousResu
 extern void BSCullingGroup_ProcessNodeCuller(BSCullingGroup *self, BSCuller &arNodeCuller,
                           void *apSubGroup);
 
-class NiCamera;
 class BSCullingGroup {
 public:
   CullingPlanes pCullingPlanes;
@@ -1449,8 +1449,6 @@ namespace ns_BSCullingProcess_ctor {
 // src: PC_PDB_2019 0x141ccde90 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class BSCompoundFrustum;
-class BSPortalGraphEntry;
 class NiVisibleArray;
 
 extern char BSTScatterTableKernel_deadbeef_NiAVObject_bool[];
@@ -1600,7 +1598,6 @@ struct NiBound {
   };
 };
 class BSCullingProcess;
-class NiCollisionObject;
 class NiAVObject {
 public:
   struct Methods {
@@ -1621,12 +1618,7 @@ public:
       m_uFlags &= ~(uint64_t(1) << 42);
   }
 };
-struct NiFrustumPlanes {
-  float m_akCullingPlanes[6][4];
-  unsigned m_uiActivePlanes, m_uiBasePlaneStates, m_Pad[2];
-};
 class NiVisibleArray;
-class NiCamera;
 class NiCullingProcess {
 public:
   struct Methods {
@@ -1648,19 +1640,9 @@ public:
 protected:
   void DoCulling(NiAVObject *);
 };
-struct BSCompoundFrustum {
-  char kPlanes[24], kFunctionOperators[24];
-  NiFrustumPlanes kViewFrustum;
-  float kViewPosition[3];
-  NiCamera* pCamera;
-  void *pCPUFeatures;
-  int iFreePlane, iFreeOp, iFirstOp;
-  bool bSkipViewFrustum;
-};
 extern void BSCompoundFrustum_GetActivePlaneState(BSCompoundFrustum *, int *__restrict, unsigned);
 extern bool BSCompoundFrustum_Process_NiAVObject(BSCompoundFrustum *, NiAVObject *);
 extern void BSCompoundFrustum_SetActivePlaneState(BSCompoundFrustum *, int *, unsigned);
-class BSPortalGraphEntry;
 class BSCullingProcess : public NiCullingProcess {
   char kRoomSharedMap[48];
   BSPortalGraphEntry* pPortalGraphEntry;
@@ -1892,7 +1874,6 @@ public:
 
 void NiCullingProcess_SetFrustum(void* self, void* bounds);
 void NiFrustumPlanes_operator_assign(void* dest, void* src);
-class NiAVObject;
 
 class NiVisibleArray;
 class BSCullingProcess {
@@ -3977,7 +3958,6 @@ public:
     struct SubGroupAlloc;
 };
 
-class BSCompoundFrustum;
 class BSCuller {
     unsigned char frustumState[0x3060];
     CullState states[512];
@@ -4151,15 +4131,6 @@ public:
     unsigned int m_Pad[2];
 };
 
-// Partial layout: the world transform and the view frustum.
-class NiCamera
-{
-public:
-    uint8_t unknown000[0x70];
-    NiTransform m_kWorld;
-    uint8_t unknown0B0[0xB0];
-    NiFrustum m_kViewFrustum;
-};
 
 namespace BSPreCulledObjects
 {
@@ -4872,12 +4843,6 @@ void CullingJob_BatchCull_CullParamArray::Clear(bool freeMemory)
 namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_Clear {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
-class ScrapHeap
-{
-public:
-    unsigned char state[0x90];
-    void Deallocate(void* apMem);
-};
 
 struct SpinWait
 {
@@ -4924,11 +4889,6 @@ struct BSAutoLock
     }
 };
 
-class BSCuller
-{
-public:
-    unsigned char data[0x3a70];
-};
 
 namespace CullingJob
 {

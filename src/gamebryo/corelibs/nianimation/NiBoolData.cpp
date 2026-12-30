@@ -3,6 +3,9 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "shared/OwnedRef.h"
+#include "types/NiBoolKey.h"
+#include "types/NiStream.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c33500
 namespace ns_NiBoolData_LoadBinary {
@@ -31,7 +34,6 @@ struct NiAnimationKey
     enum KeyType { NOINTERP, LINKEY, BEZKEY, TCBKEY, EULERKEY, STEPKEY, NUMKEYTYPES };
 };
 
-class NiBoolKey;
 typedef NiBoolKey* (*NiBoolKeyCreateFunction)(NiStream& kStream, unsigned int uiNumKeys);
 typedef void (*NiBoolKeyFillDerivedFunction)(NiBoolKey* pkKeys, unsigned int uiNumKeys, unsigned char ucSize);
 
@@ -94,7 +96,6 @@ void NiBoolData_LinkObject(void)
 // @f4 0x141c335f0
 namespace ns_NiBoolData_RegisterStreamables {
 // src: PC_PDB_2019 0x141c335f0
-class NiStream;
 
 class NiObject
 {
@@ -419,7 +420,6 @@ void CreateNS_NiBoolData_Create(void)
 }
 
 // @f4 0x141c33b10
-namespace ns_NiBoolData_ctor {
 struct Base_NiObject_ctor
 {
     virtual void slot0();
@@ -427,7 +427,6 @@ struct Base_NiObject_ctor
     long referenceCount;
     Base_NiObject_ctor() throw();
 };
-class NiBoolKey;
 struct NiBoolData : Base_NiObject_ctor
 {
     unsigned int count;
@@ -444,7 +443,6 @@ NiBoolData::NiBoolData() throw()
     type = 0;
     typeByte = 0;
 }
-}   // namespace ns_NiBoolData_ctor
 
 // @f4 0x141c33b70
 // src: REASONED; Retains the new reference before releasing the old one.
@@ -517,7 +515,6 @@ void* NiBoolData_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c33d20
 namespace ns_NiBoolData_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiBoolData_ms_RTTI;
 
 class NiBoolData {

@@ -16,6 +16,10 @@
 #include "shared/NiQuaternion.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "types/NiNode.h"
+#include "types/NiCamera.h"
+#include "types/PlayerControls.h"
+#include "types/bhkWorld.h"
 
 // @f4 0x1412523e0
 namespace ns_ThirdPersonState_HandleEvent {
@@ -242,8 +246,6 @@ namespace ns_ThirdPersonState_UpdateOffsets {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class NiNode;
-class NiCamera;
 class BSCameraFOVControl;
 
 
@@ -318,10 +320,6 @@ public:
     float GetPlayerUpdateMult() const;
 };
 
-class PlayerControls {
-public:
-    bool QAllowChangePOV() const;
-};
 
 class TESObjectREFR;
 
@@ -444,8 +442,6 @@ namespace ns_ThirdPersonState_SearchForClosestCollisionPoint {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
-class NiNode;
-class bhkWorld;
 
 
 

@@ -3,6 +3,7 @@
 #include "BSExtraData.h"
 #include "BSReadWriteLock.h"
 #include "BSTSingletonImplicit.h"
+#include "AIProcess.h"
 
 // @f4 0x140e10bc0
 namespace ns_Actor_UpdateAlpha {
@@ -58,12 +59,6 @@ public:
     virtual float GetActorValue(const ActorValueInfo* apInfo);
 };
 
-class AIProcess {
-public:
-    float GetAlphaMult() const;
-    float GetFadeAlpha() const;
-    void SetAlphaMult(float afAlphaMult);
-};
 
 // src: PC_PDB_2019 (Actor; the slots before SetRefraction are not modelled yet)
 class Actor {

@@ -11,6 +11,11 @@
 #include "NiPointer.h"
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiNode.h"
+#include "types/BSNiNode.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141cd4660
 namespace ns_BSNiNode_CreateClone {
@@ -150,14 +155,6 @@ void BSNiNode_dtor(DispatchObject* self)
 }
 
 // @f4 0x141cd4a40
-namespace ns_BSNiNode_SetNewName {
-class NiTimeController;
-class NiExtraDataContainer;
-class NiNode : public NiAVObject {};
-class BSNiNode {
-public:
-    static void SetNewName(NiNode* apNode, const char* apAppend);
-};
 const char* BSFixedString_QString(const BSFixedString* name);
 
 // src: PC_PDB_2019 0x141cd4a40
@@ -171,7 +168,6 @@ void BSNiNode::SetNewName(NiNode* apNode, const char* apAppend)
     if (name) strcpy_s(newName, size, name);
     strcat_s(newName, size, apAppend);
 }
-}   // namespace ns_BSNiNode_SetNewName
 
 // @f4 0x141cd4b00
 namespace ns_BSNiNode_scalar_deleting_dtor {
@@ -198,7 +194,6 @@ void* DeleteBSNiNode(void* object, uint32_t flags) {
 
 // @f4 0x141cd4b60
 namespace ns_BSNiNode_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSNiNode_ms_RTTI;
 
 class BSNiNode {

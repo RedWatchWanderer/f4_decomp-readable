@@ -8,6 +8,8 @@
 #include "shared/hknpConstraintIdDiscriminant.h"
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/hkbPhysicsInterface.h"
+#include "types/hkbRagdollInterface.h"
 
 // @f4 0x141735f50
 namespace ns_hkbnpRagdollInterface_ctor_hknpRagdollData {
@@ -49,20 +51,12 @@ protected:
     hkUint8 m_ragdollStorage[8];
 };
 
-class hkbPhysicsInterface : public hkReferencedObject {
-protected:
-    void* m_userData;
-};
 
 class hkbnpPhysicsInterface : public hkbPhysicsInterface {
 public:
     hkRefPtr<hknpWorld> m_world;
 };
 
-class hkbRagdollInterface : public hkReferencedObject {
-public:
-    virtual ~hkbRagdollInterface();
-};
 
 class hkbnpBitField {
 public:
@@ -213,7 +207,6 @@ public:
     hknpRagdoll(const hknpRagdollData*, hknpWorld*, const hkTransformf&,
                 hknpWorld::AdditionMode, hkFlags<hknpWorld::AdditionFlagsEnum, unsigned char>, Flags);
 };
-class hkbRagdollInterface : public hkReferencedObject {};
 class hkbnpRagdollInterface : public hkbRagdollInterface {
     hkRefPtr<hkReferencedObject> m_physicsInterface;
     hkRefPtr<hknpRagdoll> m_ragdoll;
@@ -376,12 +369,6 @@ public:
     int m_numBits;
 };
 
-class hkbRagdollInterface
-{
-public:
-    virtual ~hkbRagdollInterface();
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // src: PC_PDB_2019 0x141736aa0
 class hkbnpRagdollInterface : public hkbRagdollInterface

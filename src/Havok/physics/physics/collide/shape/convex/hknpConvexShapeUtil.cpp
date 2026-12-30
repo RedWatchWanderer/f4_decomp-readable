@@ -4,6 +4,9 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hknpMaterialIdBaseDiscriminant.h"
+#include "types/hknpShapeSignals.h"
 
 // @f4 0x141870000
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -158,7 +161,6 @@ bool hknpConvexShapeUtil::getClosestPoints(
 namespace ns_hknpConvexShapeUtil_getClosestPoints_hknpQueryFilterData {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-class hkRefCountedProperties;
 class hknpConvexShape : public hknpShape {
 public:
   hkRelArray<hkcdVertex> m_vertices;
@@ -202,7 +204,6 @@ GetClosestPointStatus getClosestPoint(const hkcdVertex *, int,
                                       Cache *__restrict,
                                       GetClosestPointOutput &);
 } // namespace hkcdGsk
-struct hknpMaterialIdBaseDiscriminant;
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdBaseDiscriminant>
     hknpMaterialId;
 struct hknpQueryFilterData {
@@ -214,7 +215,6 @@ struct hknpBodyId
     : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdDiscriminant> {
   hknpBodyId() : hkHandle(0x7fffffff) {}
 };
-class hknpShape;
 struct hknpBody {
   hkTransformf m_transform;
   unsigned m_flags, m_collisionFilterInfo;
@@ -421,7 +421,6 @@ bool hknpConvexShapeUtil::getClosestPoints(
 namespace ns_hknpConvexShapeUtil_getClosestPointsUsingConvexHull {
 #define g_vectorfConstants g_vectorfConstants_2
 
-struct hknpMaterialIdBaseDiscriminant;
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdBaseDiscriminant>
     hknpMaterialId;
 struct hknpQueryFilterData {
@@ -472,7 +471,6 @@ struct hknpBody {
 namespace hknpShapeType {
 enum Enum : int;
 }
-class hknpShapeSignals;
 struct hknpShapeQueryInfo {
   const hknpBody *m_body;
   const hknpShape *m_rootShape;

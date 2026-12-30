@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <intrin.h>
 #include <stdint.h>
+#include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141de56d0
 // Same code as 0x1414d8440 (matched). Original name unknown.
@@ -37,11 +38,6 @@ namespace ns_getVtablehkbMirrorModifier {
 // src: REASONED - constructs an hkbMirrorModifier on the stack (zeroed finish flag) and returns the
 // pointer-sized field at its start.
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    unsigned char m_flag;   // 0x00
-};
 
 class hkbMirrorModifier
 {

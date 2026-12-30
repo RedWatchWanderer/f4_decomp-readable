@@ -2,18 +2,13 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
 
 // @f4 0x14183a330
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdDynamicSimdTree_removeLeaf {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
-class _RTL_CRITICAL_SECTION_DEBUG;
-struct _RTL_CRITICAL_SECTION {
-  _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-  long LockCount, RecursionCount;
-  void *OwningThread, *LockSemaphore;
-  hkUlong SpinCount;
-};
 extern "C" __declspec(dllimport) void __stdcall
 EnterCriticalSection(_RTL_CRITICAL_SECTION *);
 extern "C" __declspec(dllimport) void __stdcall

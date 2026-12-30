@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "shared/FixedLengthMemoryManagementPol.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x1414afc10
 namespace ns_BSSubBehaviorUtils_JoinAnimationPaths {
@@ -17,9 +18,6 @@ public:
   const char *QString() const;
 };
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
-  void *Allocate(unsigned) const;
-};
 
 template <class T, class Alloc, unsigned N>
 class BSTObjectArena : public Alloc {
@@ -179,7 +177,6 @@ public:
     uint16_t usMaxSize;
 };
 
-struct BSTObjectArenaScrapAlloc {};
 
 template <class T, class Alloc, int PageSize>
 class BSTObjectArena : public Alloc {

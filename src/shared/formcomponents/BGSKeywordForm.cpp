@@ -11,6 +11,9 @@
 #include "shared/ManagedObject.h"
 #include "BSScrapArray.h"
 #include "TESForm.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSKeywordForm.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x140140ee0
 namespace ns_IKeywordFormBase_dtor {
@@ -97,26 +100,13 @@ void BGSKeywordForm_InitializeDataComponent()
 }   // namespace ns_BGSKeywordForm_InitializeDataComponent
 
 // @f4 0x140140fc0
-namespace ns_BGSKeywordForm_ClearDataComponent {
-class BGSKeyword;
 
-// src: PC_PDB_2019 0x140140fc0
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    virtual void ClearDataComponent() override;
-    void ClearAllKeywords();
-
-    BGSKeyword** pKeywordsA;
-    unsigned int uiNumKeywords;
-};
 
 // src: PC_PDB_2019 0x140140fc0
 void BGSKeywordForm::ClearDataComponent()
 {
     ClearAllKeywords();
 }
-}   // namespace ns_BGSKeywordForm_ClearDataComponent
 
 // @f4 0x1401412d0
 namespace ns_BGSKeywordForm_InitComponent {
@@ -377,7 +367,6 @@ extern "C" void BGSKeywordForm_RemoveKeyword(Container_140141840* self, void* it
 
 // @f4 0x140141880
 namespace ns_BGSKeywordForm_ModKeywords {
-struct BGSKeyword; // src: PDB 1.10.155
 struct TESBoundObject; // src: PDB 1.10.155
 
 
@@ -389,9 +378,6 @@ struct BGSKeywordForm : BaseFormComponent, IKeywordFormBase // src: PDB 1.10.155
   unsigned int uiNumKeywords; // 0x18
 };
 
-struct BGSKeyword : TESForm // src: PDB 1.10.155
-{
-};
 
 struct KeywordContainer // src: reasoned
 {
@@ -405,10 +391,6 @@ struct TESBoundObject : TESForm // src: PDB 1.10.155
   KeywordContainer *keywordData; // 0x1b8
 };
 
-struct TBO_InstanceData // src: PDB 1.10.155
-{
-  void *vtable;
-};
 
 union ModData // src: PDB 1.10.155
 {
@@ -710,7 +692,6 @@ bool BGSKeywordForm_lambda_0cf9b78a_helper_func_cdecl(ManagedObject* const& obje
 // @f4 0x140141e40
 namespace ns_BGSKeywordForm_ForEachKeyword_FindKeywordFTor {
 // Forward declarations
-struct BGSKeyword; // src: PDB 1.10.155
 
 
 struct BGSKeywordForm // src: PDB 1.10.155
@@ -817,11 +798,6 @@ struct BGSKeywordFormSecondaryBase_140141f68 {
     virtual ~BGSKeywordFormSecondaryBase_140141f68();
 };
 
-class BGSKeywordForm : public BGSKeywordFormPrimaryBase_140141f68, public BGSKeywordFormSecondaryBase_140141f68 {
-public:
-    // src: RTTI 0x140141f68
-    virtual ~BGSKeywordForm();
-};
 
 
 template <class T>

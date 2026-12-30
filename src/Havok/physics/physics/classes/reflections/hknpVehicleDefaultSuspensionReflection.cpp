@@ -156,13 +156,6 @@ Object* hknpVehicleSuspension_ctor(Object* apArg1)
 namespace ns_hkArray_dtor_hknpVehicleSuspension {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141e08ec0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -194,13 +187,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_dtor_hknpVehicleDefaultSuspension {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141e08f20)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -473,13 +459,6 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 namespace ns_hkArray_clearAndDeallocate_hknpVehicleSuspension {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141e09310)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -511,13 +490,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_clearAndDeallocate_hknpVehicleDefaultSuspension {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141e09370)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 

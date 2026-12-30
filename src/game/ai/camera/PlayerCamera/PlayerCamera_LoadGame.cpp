@@ -6,9 +6,11 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <new>
+#include "types/NiNode.h"
+#include "types/BaseExtraList.h"
+#include "types/ControlMap.h"
 
 class TESCameraState;
-class NiNode;
 class BGSLoadFormBuffer;
 
 template <>
@@ -132,11 +134,6 @@ private:
     BSReadWriteLock* pLock;
 };
 
-class BaseExtraList {
-public:
-    bool HasExtra(uint8_t type) const;
-    uint64_t pad[3];
-};
 
 class ExtraDataList {
 public:
@@ -158,10 +155,6 @@ namespace UserEvents {
     };
 }
 
-class ControlMap {
-public:
-    void PushInputContext(UserEvents::INPUT_CONTEXT_ID aeContext);
-};
 
 // the player singleton pointer
 struct MountAccess {

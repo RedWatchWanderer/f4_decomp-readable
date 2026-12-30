@@ -83,7 +83,6 @@ float BGSAIWorldLocationPrimitive::GetOuterBoundRadius() const
 // @f4 0x1400095c0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_BGSAIWorldLocationPrimitive_Setup {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 
@@ -234,7 +233,6 @@ void BGSAIWorldLocationPrimitive::Setup() throw() {
     }
   }
 }
-}   // namespace ns_BGSAIWorldLocationPrimitive_Setup
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 

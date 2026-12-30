@@ -10,6 +10,7 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "BSTArray_inst.h"
+#include "types/BSNavmesh.h"
 
 // @f4 0x14078a8d0
 namespace ns_NavMeshSearchLOS_ctor {
@@ -846,7 +847,6 @@ public:
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
-class BSNavmesh;
 
 class BSPathingLOSMap
 {

@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/hclConstraintSet.h"
+#include "types/hclClothInstance.h"
 
 // @f4 0x141f8a140
 namespace ns_hclStandardLinkConstraintSetMx_ctor_hclStandardLinkConstraintSetMxCpu {
@@ -121,7 +122,6 @@ struct hkMonitorStream {
 template <class T>
 struct hclMxBatchReaderCpu {};
 
-class hclClothInstance;
 
 class hclSimClothInstance {
 public:

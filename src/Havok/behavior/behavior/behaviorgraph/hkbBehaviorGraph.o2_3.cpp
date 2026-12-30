@@ -9,6 +9,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hkbGeneratorOutput.h"
+#include "types/hkbStateListener.h"
 
 // @f4 0x141744340
 namespace ns_hkLocalArray_hkbStateListener_ctor {
@@ -59,7 +60,6 @@ TYPE* hkAllocateStack(int n, const char* what)
     return static_cast<TYPE*>(a.stack().fastBlockAlloc((n * static_cast<int>(sizeof(TYPE)) + 127) & ~127));
 }
 
-class hkbStateListener;
 
 
 
@@ -346,13 +346,6 @@ void hkArray_hkbNodeInfo_hkContainerHeapAllocator_dtor(PointerArray* array)
 namespace ns_hkArray_dtor_hkbBehaviorGraph {
 // src: PC_PDB_2019 0x140060630 (twin 0x141744ab0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -421,13 +414,6 @@ void hkArray_hkbGenerateNodesJob_hkContainerHeapAllocator_dtor(PointerArray* arr
 namespace ns_hkArray_hkbGeneratorOutput_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141744b70)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -510,9 +496,6 @@ struct HeapAllocator {
 
 extern HeapAllocator hkContainerHeapAllocator_s_alloc; // hkContainerHeapAllocator::s_alloc // src: PDB 1.10.155
 
-// Havok heap allocator tag; carries no state. // src: PDB 1.10.155
-struct hkContainerHeapAllocator {
-};
 
 // Growable array header: data pointer, element count, capacity with flags. // src: PDB 1.10.155
 template <typename T, typename Allocator>
@@ -524,9 +507,6 @@ struct hkArray {
     ~hkArray();
 };
 
-// State listener in the behavior graph system. // src: PDB 1.10.155
-struct hkbStateListener {
-};
 
 // Destroys the hkArray, freeing the backing storage if it was heap-allocated.
 // src: PC_PDB_2019 0x141744c30
@@ -585,13 +565,6 @@ void hkArray_void_hkContainerHeapAllocator_dtor(PointerArray* array)
 namespace ns_hkArray_hkbUtils_NodeBehaviorPair_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141744cf0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -626,32 +599,6 @@ struct hkContainerHeapAllocator
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject() const;
-
-    void removeReference() const
-    {
-        if ((m_memSizeAndRefCount >> 16) & 0xffff)
-        {
-            long expected;
-            long desired;
-            do
-            {
-                expected = m_memSizeAndRefCount;
-                desired = (expected & ~0xffff) | ((expected - 1) & 0xffff);
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, desired, expected) != expected);
-            if ((desired & 0xffff) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    mutable long m_memSizeAndRefCount;
-};
 
 
 

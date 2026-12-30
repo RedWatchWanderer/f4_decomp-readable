@@ -1,14 +1,8 @@
 #include "hkPlanarPrelude.h"
+#include "types/hkClass.h"
+#include "types/hkDataClassNative.h"
 
-class hkClass {
-public:
-    const char* getName() const;
-};
 
-struct hkDataClassNative {
-    void* pad0[2];
-    const hkClass* m_class;
-};
 
 class hkDataWorldNative {
 public:

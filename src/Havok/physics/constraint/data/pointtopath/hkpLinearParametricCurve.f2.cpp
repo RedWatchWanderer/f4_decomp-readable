@@ -2,23 +2,16 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkpParametricCurve.h"
 
 // @f4 0x141f74670
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkpLinearParametricCurve_getNearestPoint {
 // src: rebuilt from the listing and PDB layouts; hkpLinearParametricCurve::getNearestPoint (no .cpp in the 2014 SDK; header hkpLinearParametricCurve.h layout and virtual order)
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 
 class hkpLinearParametricCurve;
-class hkpParametricCurve;
-// havok/source/physics/constraint/data/pointtopath/hkpparametriccurve.h:16  (size 0x10)
-class hkpParametricCurve : public hkReferencedObject
-{
-public:
-    // virtual list not emitted: slot 4 (+0x20) holds _purecall, not a hkpParametricCurve member (folded code or pure virtual)
-};
 // Havok/physics/constraint/data/pointtopath/hkplinearparametriccurve.h:17  (size 0x50)
 class hkpLinearParametricCurve : public hkpParametricCurve
 {
@@ -138,5 +131,4 @@ float hkpLinearParametricCurve::getNearestPoint(float t, hkVector4f const & near
 
     return new_parametric_value;
 }
-}   // namespace ns_hkpLinearParametricCurve_getNearestPoint
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

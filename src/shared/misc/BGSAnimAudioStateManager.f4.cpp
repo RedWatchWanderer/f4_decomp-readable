@@ -21,6 +21,9 @@
 #include "TESForm.h"
 #include <new>
 #include "shared/HandleManager.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "BSSoundHandle.h"
+#include "types/EquippedItem.h"
 
 // @f4 0x14016c210
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -39,7 +42,6 @@ public:
 };
 
 class TESObjectREFR;
-class BGSSoundDescriptorForm;
 
 struct HandleEntry
 {
@@ -256,17 +258,7 @@ public:
     unsigned char unknown030[0xe0];
 };
 
-class BGSSoundDescriptorForm {
-public:
-    unsigned char unknown000[0x14];
-    unsigned int iFormID;
-};
 
-class BSSoundHandle {
-public:
-    bool Release(bool formal);
-    unsigned char unknown000[12];
-};
 
 struct BSTSmartPointerIntrusiveRefCount {
     template<class T>
@@ -827,9 +819,7 @@ namespace BSContainer
     };
 }
 
-class BGSSoundDescriptorForm;
 class TESActorBase;
-class EquippedItem;
 
 // src: PC_PDB_2019 (TESBoundObject: GetSoundForTag in vtable slot 93)
 class TESBoundObject : public TESForm

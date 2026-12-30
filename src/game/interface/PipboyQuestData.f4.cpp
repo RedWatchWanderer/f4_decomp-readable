@@ -32,6 +32,18 @@
 #include "TESObjectREFR.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/HandleManager.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BSBinarySerializer.h"
+#include "types/BSFixedStringCS.h"
+#include "types/BGSStoryManagerTreeForm.h"
+#include "types/TESFullName.h"
+#include "types/BGSQuestInstanceText.h"
+#include "types/BGSBaseAlias.h"
+#include "types/BGSLocation.h"
+#include "types/PipboyThrottleManager.h"
+#include "types/QuestTargetArray.h"
+#include "types/TESObjectCELL.h"
+#include "types/TeleportPath.h"
 
 // @f4 0x140c35120
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -299,7 +311,6 @@ public:
   char header[24];
   PipboyObject **elements;
 };
-class BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {};
 
 extern void *BSTObjectArenaScrapAlloc_Allocate(const BSTObjectArenaScrapAlloc *, unsigned);
 struct Arena : BSTObjectArenaScrapAlloc {
@@ -421,7 +432,6 @@ namespace ns_PipboyQuestData_GenerateMiscQuest {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
 namespace Json { class Value; }
-class BSBinarySerializer;
 class PipboyObject;
 class PipboyArray;
 class TESQuest;
@@ -986,22 +996,9 @@ public:
     BSTArray<PipboyValue*, BSTArrayHeapAllocator> Elements;   // 18
 };
 
-class BSFixedStringCS {
-public:
-    BSStringPool::Entry* pData;
-};
 
 
-class BGSStoryManagerTreeForm : public TESForm {
-public:
-    uint32_t uiUnknown20;  // meaning unknown
-};
 
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    BGSLocalizedString uiUnknown08;  // meaning unknown
-};
 
 struct QUEST_DATA {
     float fUnknown00;  // meaning unknown
@@ -1010,9 +1007,6 @@ struct QUEST_DATA {
     uint8_t uiUnknown07;  // meaning unknown
 };
 
-class BGSQuestInstanceText;
-class BGSBaseAlias;
-class BGSLocation;
 class TESGlobal;
 template <class T, int N> class BSTSmallArray;
 
@@ -1048,7 +1042,6 @@ extern BSFixedString PipboyQuestData_InstanceKeySC;
 extern BSTTuple<TESQuest*, unsigned __int64> PipboyQuestData_MiscQuestKeySC;
 
 struct PipboyValueChangedEvent;
-class PipboyThrottleManager;
 namespace PlayerCharacterQuestEvent { struct Event; }
 namespace TESQuestEvent { struct Event; }
 
@@ -1103,7 +1096,6 @@ void PipboyQuestData::RemoveQuest(const BGSInstancedQuestObjective* apQuestObjec
 
 // @f4 0x140c37140
 namespace ns_PipboyQuestData_AddObjectiveToQuest {
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Alloc, unsigned N>
 class BSTObjectArena : private Alloc {
@@ -1453,7 +1445,6 @@ public:
     bool GetActive() const;
 };
 
-class QuestTargetArray;
 
 namespace nsQuestMenuUtils {
 // src: PC_PDB_2019 0x140c37790
@@ -1748,7 +1739,6 @@ public:
     unsigned IsFailed() const { return eInstanceState == Failed || eInstanceState == FailedDisplayed; }
 };
 class PlayerCharacter;
-class QuestTargetArray;
 namespace nsQuestMenuUtils {
 struct GetQuestTargetInfoFunctor {
     QuestTargetArray &rActiveTargets;
@@ -2383,7 +2373,6 @@ public:
   unsigned formID;
   char formState[8];
 };
-class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char pad30[0xb8 - 0x30];
@@ -2446,7 +2435,6 @@ public:
 };
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefManager;
 
-class TeleportPath {};
 class TESQuestTarget {
 public:
   class REF_DATA : public TeleportPath {
@@ -2559,7 +2547,6 @@ public:
   unsigned formID;
   char formState[8];
 };
-class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char pad30[0xb8 - 0x30];
@@ -2622,7 +2609,6 @@ public:
 };
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefManager;
 
-class TeleportPath {};
 class TESQuestTarget {
 public:
   class REF_DATA : public TeleportPath {

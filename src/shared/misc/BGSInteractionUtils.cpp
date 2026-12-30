@@ -32,6 +32,11 @@
 #include "NiPoint3A.h"
 #include "shared/FixedString.h"
 #include "fields/TESFurniture.h"
+#include "types/ScrapHeap.h"
+#include "types/TESRace.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/BGSKeyword.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x140198cb0
 namespace ns_BGSInteractionUtils_lambda_3917b636_operator_call {
@@ -189,7 +194,6 @@ public:
     const char* data;
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* allocator;
@@ -522,7 +526,6 @@ struct EVENT_COLLECT_FILTER {
     unsigned __int64 flags;
     EVENT_COLLECT_FILTER() throw();
 };
-class TESRace;
 class TESBoundObject;
 struct __declspec(align(16)) OBJ_REFR {
     NiPoint3A Angle;
@@ -627,7 +630,6 @@ enum SEX
 class TESRace;
 class TESObjectCELL;
 class BGSInventoryList;
-struct LOADED_REF_DATA;
 
 // src: PDB 1.10.155 (class, members pParentCell to bPredestroyed at their offsets, GetScale and GetOrientation
 // with its parameter, the size, 0x110; the bases region and the smart pointer are gaps named by their offset); a
@@ -719,7 +721,6 @@ enum SEX
 class TESRace;
 class TESObjectCELL;
 class BGSInventoryList;
-struct LOADED_REF_DATA;
 
 // src: PDB 1.10.155 (class, members pParentCell to bPredestroyed at their offsets, GetScale and GetOrientation
 // with its parameter, the size, 0x110; the bases region and the smart pointer are gaps named by their offset); a
@@ -1558,7 +1559,6 @@ Unknown* Unknown::BSTArray_BGSKeyword_BSScrapArrayAllocator_ctor_BSTSmallArrayHe
 
 // @f4 0x14019e090
 namespace ns_BSTArray_Add_CollectQualifyingSubgraphsHelperData {
-class ScrapHeap;  // src: PDB 1.10.155
 
 extern const unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];  // BSTArrayBase::IAllocatorFunctor vftable  // src: PDB 1.10.155
 extern const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];  // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> vftable  // src: PDB 1.10.155
@@ -2729,19 +2729,7 @@ namespace ns_BSScrapArray_CollectQualifyingIdlesHelperData_ctor {
 // BSScrapArray_CollectQualifyingIdlesHelperData_ctor: sets up an empty scrap array of 32-byte entries and reserves room for
 // a_capacity of them. Returns the array.
 
-class BSTArrayBase
-{
-public:
-    class IAllocatorFunctor
-    {
-    public:
-        virtual bool Allocate(unsigned int a_num, unsigned int a_valueSize);
-    };
 
-    unsigned int size;
-};
-
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -2750,16 +2738,6 @@ public:
     unsigned int capacity;
 };
 
-template <class Allocator>
-class BSTArrayAllocatorFunctor : public BSTArrayBase::IAllocatorFunctor
-{
-public:
-    BSTArrayAllocatorFunctor(Allocator* a_allocator) : allocator(a_allocator) {}
-
-    virtual bool Allocate(unsigned int a_num, unsigned int a_valueSize);
-
-    Allocator* allocator;
-};
 
 void BSTArrayBase_ctor(BSTArrayBase* a_base);
 void BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor* a_functor, unsigned int a_capacity,
@@ -2844,7 +2822,6 @@ Cls* Cls::BSScrapArray_InteractionUtils_EntryPoint_ctor()
 
 // @f4 0x14019fa80
 namespace ns_BSScrapArray_InteractionUtils_InteractionData_ctor_uint {
-struct ScrapHeap;
 
 class BSScrapArrayAllocator
 {
@@ -2859,14 +2836,6 @@ struct BSTArrayCount
     uint32_t count;
 };
 
-template <class Allocator>
-struct BSTArrayAllocatorFunctor
-{
-    virtual bool Reserve(uint32_t count, uint32_t elementSize);
-    Allocator* allocator;
-
-    explicit BSTArrayAllocatorFunctor(Allocator* heap) : allocator(heap) {}
-};
 
 struct ScrapArray : BSScrapArrayAllocator
 {
@@ -4316,7 +4285,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
 // BSTArrayBase::~BSTArrayBase (protected in BSTArray.h; called through its placeholder)
 void BSTArrayBase_dtor(BSTArrayBase* pBase);
 
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -4491,7 +4459,6 @@ void* hknpSphereShape_scalar_deleting_dtor(ShapeObject* self, unsigned int flags
 // @f4 0x1401a1310
 namespace ns_BSTArray_IKeywordFormBase_BSScrapArrayAllocator_Add_BGSInteractionUtils {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -5333,7 +5300,6 @@ struct BGSBehaviorRootData {
     bool firstPerson;
 };
 
-class ScrapHeap;
 extern void BSFixedString_dtor(BSFixedString* string);
 
 template <class T, class Allocator> class BSTArray;
@@ -5426,7 +5392,6 @@ namespace ns_BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_Destruct
 // bound by name; BSTArrayBase's destructor is called by placeholder as include/ BSTArray.h says. The types are private
 // stand-ins over include/ BSTArray.h until include/ has them.
 
-class ScrapHeap;   // src: RTTI
 
 // src: PDB 1.10.155 (members)
 class BSScrapArrayAllocator
@@ -5704,9 +5669,7 @@ void EntryArray::BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator
 
 // @f4 0x1401a24e0
 namespace ns_BSTArray_RemoveFast_CollectQualifyingSubgraphsHelperData {
-class ScrapHeap;
 
-class BGSKeyword;
 extern void BSTArrayBase_dtor(BSTArrayBase*);
 
 
@@ -5991,7 +5954,6 @@ struct hkRelArray
 };
 
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:

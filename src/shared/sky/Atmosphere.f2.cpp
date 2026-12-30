@@ -7,6 +7,8 @@
 #include "shared/NiFrustum.h"
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
+#include "types/BSTriShape.h"
+#include "types/NiCamera.h"
 
 // @f4 0x140644bd0
 namespace ns_Atmosphere_Update {
@@ -17,7 +19,6 @@ namespace ns_Atmosphere_Update {
 // src: fnv_decomp src/fallout_shared/sky/atmosphere.cpp:283 (Atmosphere::Update twin)
 
 class NiNode;
-class BSTriShape;
 
 
 
@@ -101,16 +102,6 @@ public:
 };
 
 
-class NiCamera : public NiAVObject
-{
-public:
-    float m_aafWorldToCam[4][4];
-    NiFrustum m_kViewFrustum;
-    float m_fMinNearPlaneDist;
-    float m_fMaxFarNearRatio;
-
-    void SetViewFrustum(const NiFrustum& kFrustum);
-};
 
 class BSShaderManager
 {

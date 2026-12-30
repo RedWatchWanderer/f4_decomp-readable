@@ -3,6 +3,13 @@
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include "Setting.h"
+#include "types/BSRenderPass.h"
+#include "shared/NiColor.h"
+#include "types/BSGeometry.h"
+#include "types/BSLight.h"
+#include "shared/BSShader.h"
+#include "types/BSShaderProperty.h"
+#include "types/BSUtilityShader.h"
 
 // @f4 0x1427cc180
 namespace ns_BSLightingShaderProperty_CreateClone {
@@ -84,7 +91,6 @@ struct BSFixedString
     const char* data;
 };
 
-struct BSRenderPass;
 void BSRenderPass_dtor(BSRenderPass* pass);
 void BSRenderPass_operator_delete(BSRenderPass* pass, size_t size);
 
@@ -118,7 +124,6 @@ public:
 };
 
 // src: RTTI
-class NiColor;
 class BSLightingShaderProperty : public BSShaderProperty_dtor_
 {
 public:
@@ -268,13 +273,7 @@ RenderPassList* BSLightingShaderProperty::GetRenderPasses_LocalMap(Geometry* geo
 
 // @f4 0x1427cf430
 namespace ns_BSLightingShaderProperty_GetRenderDepthPass {
-class BSGeometry;
-class BSLight;
 class BSLightingShaderProperty;
-class BSRenderPass;
-class BSShader;
-class BSShaderProperty;
-class BSUtilityShader;
 namespace BSGraphics {
 class Renderer;
 }
@@ -287,14 +286,6 @@ public:
 class BSLightingShaderProperty {
 public:
     virtual BSRenderPass * GetRenderDepthPass(BSGeometry * apGeom);
-};
-class BSRenderPass {
-public:
-    void Set(BSShader *, BSShaderProperty *, BSGeometry *, unsigned int, unsigned char, BSLight **);
-};
-class BSUtilityShader {
-public:
-    void * CreateCommandBuffer(BSRenderPass *);
 };
 
 extern uint8_t BSGraphics_gRenderer;
@@ -389,8 +380,6 @@ struct MemoryContextScope
     int32_t iPrevious;
 };
 
-class BSShader;
-class BSLight;
 
 class NiAlphaProperty
 {

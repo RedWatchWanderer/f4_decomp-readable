@@ -2,18 +2,18 @@
 #include "AIProcess.h"
 #include "NiAVObject.h"
 #include "NiPointer.h"
+#include "types/BGSLocation.h"
+#include "types/BGSSaveLoadGame.h"
+#include "types/ExtraDataList.h"
+#include "shared/ProcessLists.h"
+#include "types/TaskQueueInterface.h"
+#include "types/bhkCharacterController.h"
+#include "types/NiNode.h"
+#include "types/NiRTTI.h"
 
-class BGSLocation;
-class BGSSaveLoadGame;
-class ExtraDataList;
-class ProcessLists;
 class TES;
 class TESWorldSpace;
-class TaskQueueInterface;
-class bhkCharacterController;
 
-class NiNode;
-class NiRTTI;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
 // CreateHandle fills the result address supplied before the reference argument.

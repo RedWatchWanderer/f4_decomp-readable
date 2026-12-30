@@ -34,6 +34,19 @@
 #include "BSTEventSource.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "OBJ_REFR.h"
+#include "types/IVisitProcedures.h"
+#include "types/ActorPackageData.h"
+#include "types/MiddleLowProcessData.h"
+#include "types/MiddleHighProcessData.h"
+#include "types/HighProcessData.h"
+#include "types/TESPackage.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSEquipSlot.h"
+#include "types/EquippedItemData.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BGSKeyword.h"
+#include "types/TESObjectCELL.h"
+#include "types/PackageTarget.h"
 
 // @f4 0x140e28af0
 namespace ns_AIProcess_VisitProcedureTree {
@@ -41,7 +54,6 @@ namespace ns_AIProcess_VisitProcedureTree {
 extern __declspec(thread) uint32_t etMemContextS;
 
 class TESQuest;
-class IVisitProcedures;
 class BGSProcessContext;
 
 
@@ -74,11 +86,6 @@ public:
     TESQuest* ownerQuest;  // 70
 };
 
-class ActorPackageData
-{
-public:
-    virtual ~ActorPackageData();
-};
 
 class CustomActorPackageData : public ActorPackageData
 {
@@ -536,9 +543,6 @@ extern FlightSettings* pSaveLoadGame;
 extern float appTimer_fDelta;
 
 // src: PC_PDB_2019 (AIProcess)
-class MiddleLowProcessData;
-class MiddleHighProcessData;
-class HighProcessData;
 class AIProcess
 {
 public:
@@ -702,9 +706,6 @@ public:
 
 class Actor;
 
-class MiddleLowProcessData;
-class MiddleHighProcessData;
-class HighProcessData;
 class AIProcess
 {
 public:
@@ -1040,9 +1041,7 @@ namespace ns_AIProcess_SavePackageToExtraData {
 // AIProcess::SavePackageToExtraData(Actor* apMob)
 
 class Actor;
-class TESPackage;
 class ActorPackageData;
-class ExtraDataList;
 class TESObjectREFR;
 
 extern "C" {
@@ -1093,10 +1092,6 @@ public:
     virtual void SaveData(int) = 0;
 };
 
-class TESPackage {
-public:
-    char pad0[8];
-};
 
 class ActorPackage {
 public:
@@ -1108,10 +1103,6 @@ public:
     char pad2[16];
 };
 
-class ExtraDataList {
-public:
-    char pad0[8];
-};
 
 class Actor {
 public:
@@ -1195,10 +1186,6 @@ private:
     TBO_InstanceData* instanceData;
 };
 
-class BGSEquipSlot {
-public:
-    bool CheckForSlotConflict(const BGSEquipSlot* slot) const;
-};
 class EquippedItemData;
 struct EquippedItem {
     BGSObjectInstance item;
@@ -1258,7 +1245,6 @@ namespace ns_AIProcess_GetEquippedItem_BGSEquipIndex {
 // src: PC_PDB_2019 0x140e2c100
 
 class AIProcess;
-class BGSEquipSlot;
 
 // the lock guarding the process's equipped-item array (null when there is none)
 extern "C" BSSpinLock* AIProcess_GetEquippedItemArrayLock(const AIProcess* apProcess);
@@ -1438,17 +1424,7 @@ private:
 
 
 
-// src: PDB 1.10.155 (the base chain, shortened to NiRefObject, which holds the reference count)
-class EquippedItemData : public NiRefObject
-{
-};
 
-// src: PDB 1.10.155 (CheckForSlotConflict and its parameter)
-class BGSEquipSlot
-{
-public:
-    bool CheckForSlotConflict(const BGSEquipSlot* apSlot) const;
-};
 
 // src: PDB 1.10.155 (members, QEquipSlot; the copy is the compiler's; the size, 0x28)
 class EquippedItem
@@ -1485,7 +1461,6 @@ public:
     uint8_t unknown2a0[0x220];
 };
 
-class MiddleLowProcessData;
 
 // src: PDB 1.10.155 (members, GetEquippedItemArrayLock, GetItemsInSlot and its parameters; the size, 0xe8)
 class AIProcess
@@ -1526,11 +1501,6 @@ class AIProcess;
 
 extern "C" BSSpinLock* AIProcess_GetEquippedItemArrayLock(const AIProcess* apProcess);
 
-class BGSEquipSlot
-{
-public:
-    bool CheckForSlotConflict(const BGSEquipSlot* apSlot) const;
-};
 
 class BSIntrusiveRefCounted
 {
@@ -2502,7 +2472,6 @@ class TESWorldSpace;
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
@@ -2867,9 +2836,7 @@ namespace ns_AIProcess_ProcessGuardStartTravelToLocation {
 #define NIPOINT3_SPECIAL_MEMBERS
 
 class Actor;
-class BGSKeyword;
 class BSPathingAvoidNodeArray;
-class TESObjectCELL;
 class TESWorldSpace;
 
 template <int IndexBits, int AgeBits>
@@ -3014,10 +2981,6 @@ public:
     TESObjectREFR* GetLocReference() const;
 };
 
-class PackageTarget {
-public:
-    int GetTargValue() const;
-};
 
 class TESPackage {
 public:

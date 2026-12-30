@@ -72,7 +72,6 @@ unsigned char* hkEnum_ctor(unsigned char* destination, unsigned char value)
 }
 
 // @f4 0x141e12880
-namespace ns_hkaAnimatedReferenceFrame_ctor {
 typedef signed char hkInt8;
 
 
@@ -99,7 +98,6 @@ hkaAnimatedReferenceFrame::hkaAnimatedReferenceFrame(hkFinishLoadedObjectFlag fl
     : hkReferencedObject(flag), m_frameType(type)
 {
 }
-}   // namespace ns_hkaAnimatedReferenceFrame_ctor
 
 // @f4 0x141e128a0
 namespace ns_hkaDefaultAnimatedReferenceFrame_ctor_hkFinishLoadedObjectFlag {

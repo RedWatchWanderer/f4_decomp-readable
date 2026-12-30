@@ -24,6 +24,8 @@
 #include "BSTArray_inst.h"
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableEntry.h"
+#include "types/SubgraphClipData.h"
+#include "types/BoundAnimationData.h"
 
 // @f4 0x14160e050
 namespace ns_AnimationClipDataSingleton_ctor {
@@ -410,7 +412,6 @@ struct SubgraphIdentifier
     uint64_t uiIdentifier;
 };
 
-struct SubgraphClipData;
 
 namespace BSResource {
 struct ID
@@ -909,7 +910,6 @@ struct SubgraphIdentifier
     unsigned __int64 uiID;   // 0x00
 };
 
-class SubgraphClipData;
 
 // src: PC_PDB_2019 (BSTHashMap<SubgraphIdentifier, SubgraphClipData*>: its capacity at 0x0c, the end marker at 0x18, the entries at 0x28)
 class SubgraphClipDataMap
@@ -1194,7 +1194,6 @@ bool AnimationClipDataSingleton::AddBoundAnimationDataHelper(const BSFixedString
 // @f4 0x1416100f0
 namespace ns_AnimationClipDataSingleton_RemoveAnimationOffsetData {
 // src: PC_PDB_2019 (BoundAnimationData, 0x38 bytes; used here through pointers only)
-class BoundAnimationData;
 
 namespace BSCRC32
 {
@@ -1765,7 +1764,6 @@ class BSTHashMap : public BSTHashMapBase, public BSTScatterTableKernelData
 template <class K, class V> struct BSTDefaultScatterTable;
 
 template <class T, class RefCount> class BSTSmartPointer;
-class BoundAnimationData;
 struct BSTSmartPointerIntrusiveRefCount;
 
 // src: modding community (BSTArray over the shared allocator and base)

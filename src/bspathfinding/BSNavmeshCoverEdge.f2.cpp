@@ -2,23 +2,15 @@
 #include "f4_common.h"
 #include <math.h>
 #include <float.h>
+#include "types/BSNavmeshCoverEdgeBase.h"
+#include "types/BSNavmeshCoverEdge.h"
 
 // @f4 0x1424f9d90
-namespace ns_BSNavmeshCoverEdge_GetCoverHeight {
 extern float BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY_INVERSE;
 extern uint8_t BSNavmeshCoverEdgeBase_HEIGHT_MAX;
 extern uint32_t BSNavmeshCoverEdgeBase_HEIGHT_MASK_uiGranularity;
 
-class BSNavmeshCoverEdgeBase {
-public:
-    uint16_t usVertexArray[4];
-    uint32_t uiData;
-};
 
-class BSNavmeshCoverEdge : public BSNavmeshCoverEdgeBase {
-public:
-    static unsigned char GetCoverHeight(float afHeight, bool abRoundUp, bool abRoundDown);
-};
 
 // src: PC_PDB_2019 0x1424f9d90
 unsigned char BSNavmeshCoverEdge::GetCoverHeight(float afHeight, bool abRoundUp, bool abRoundDown)
@@ -54,4 +46,3 @@ unsigned char BSNavmeshCoverEdge::GetCoverHeight(float afHeight, bool abRoundUp,
     }
     return ucResult;
 }
-}   // namespace ns_BSNavmeshCoverEdge_GetCoverHeight

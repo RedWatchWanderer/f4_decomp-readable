@@ -30,6 +30,13 @@
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
 #include "shared/ActorHandle.h"
+#include "types/Calendar.h"
+#include "types/TESFaction.h"
+#include "types/TBO_InstanceData.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/Crime.h"
 
 // @f4 0x140f4fea0
 namespace ns_AlarmPackage_lambda_3917b636_operator_call {
@@ -95,11 +102,8 @@ struct AITimeStamp
     float m_time;
     AITimeStamp() : m_time(-FLT_MAX) {}
 };
-class Calendar { public: unsigned int GetDaysPassed() const; };
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 class TESBoundObject;
-class TESForm;
-class TESFaction;
 class Crime
 {
 public:
@@ -169,7 +173,6 @@ public:
     BSPointerHandle(const BSPointerHandle& aRhs) : Handle(aRhs) {}
 };
 
-class TESFaction;
 
 class TESFile;
 class TESBoundObject : public TESForm {
@@ -178,25 +181,6 @@ class TESBoundObject : public TESForm {
 // Form type 0x2D: an actor base (NPC_).  src: modding community (form type list)
 enum { FORM_TYPE_NPC = 0x2D };
 
-// Instance data of an object; virtual names are from the modding community.
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    virtual void* GetKeywordData() const;
-    virtual void DeleteKeywordData();
-    virtual void CreateKeywordData();
-    virtual void* GetBlockBashData() const;
-    virtual void DeleteBlockBashData();
-    virtual void CreateBlockBashData();
-    virtual void* GetEnchantmentArray() const;
-    virtual void DeleteEnchantmentArray();
-    virtual void CreateEnchantmentArray();
-    virtual void* GetMaterialSwapArray() const;
-    virtual void DeleteMaterialSwapArray();
-    virtual void CreateMaterialSwapArray();
-    virtual float GetWeight() const;
-    virtual int GetValue() const;
-};
 
 template <class T> class BSTSmartPointerIntrusiveRefCount;
 template <class T, template <class> class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -222,14 +206,6 @@ public:
 };
 
 enum CALENDAR_MONTH : int;
-class Calendar {
-public:
-    static Calendar* pinstanceS;   // BSTSingletonSDMBase_pinstanceS_Calendar
-
-    unsigned int GetYear() const;
-    CALENDAR_MONTH GetMonth() const;
-    unsigned int GetDaysPassed() const;
-};
 // The day of the month (reasoned: not in the symbols; reads the day global, 17 by default).
 char Calendar_GetDay(const Calendar* apCalendar);
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;   // Calendar::pinstanceS
@@ -371,8 +347,6 @@ Crime::Crime(PackageNS::CRIME_TYPE aeCrime, BSPointerHandle<TESObjectREFR> ahTar
 // @f4 0x140f501a0
 namespace ns_Crime_dtor {
 class Crime;
-class ExtraDataList;
-class TESFaction;
 class TESObjectREFR;
 class TESBoundObject;
 
@@ -562,14 +536,6 @@ public:
   }
 };
 class TESFileArray;
-class TESForm {
-public:
-  virtual ~TESForm();
-  TESFileArray* sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  char formState[8];
-};
 class AIProcess;
 class ExtraDataList;
 class Crime;
@@ -714,7 +680,6 @@ struct ActorHandleArray {
 };
 
 class TESBoundObject;
-class TESFaction;
 class Crime {
 public:
   unsigned iRefCount;
@@ -795,12 +760,6 @@ public:
     virtual ~TESBoundObject();
 };
 
-// src: RTTI TESFaction
-class TESFaction : public TESForm
-{
-public:
-    virtual ~TESFaction();
-};
 
 // The save-game reader.
 class Reader
@@ -1336,18 +1295,7 @@ __forceinline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: PC_PDB_2019
-class BGSLoadGameBuffer
-{
-public:
-    uint32_t LoadVariableSizedValue();
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
 
-// src: PC_PDB_2019
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
 
 // src: PC_PDB_2019
 namespace PackageNS
@@ -1358,7 +1306,6 @@ namespace PackageNS
     };
 }
 
-class Crime;
 
 // src: PC_PDB_2019
 class ProcessLists

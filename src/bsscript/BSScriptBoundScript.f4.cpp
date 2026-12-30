@@ -11,6 +11,8 @@
 #include <string.h>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableScrapAllocator.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x1426fd360
 namespace ns_BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript {
@@ -341,7 +343,6 @@ private:
     BSStringPool::Entry* pData;
 };
 
-class ScrapHeap;
 
 template <class T>
 void BSSwap(T& a, T& b);
@@ -552,7 +553,6 @@ void BoundScript::SimpleValue::FromStruct(const BSTScrapHashMap<BSFixedString, S
 
 // @f4 0x1426fdd20
 namespace ns_BSScript_BoundScript_SimpleValue_AsArray {
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
   ScrapHeap* pScrapHeap;
@@ -1042,7 +1042,6 @@ public:
   }
   bool operator==(const BSFixedString &rhs) const { return entry == rhs.entry; }
 };
-struct BSTObjectArenaScrapAlloc;
 template <class Key> struct BSTScrapSet {
   struct Entry {
     Key key;
@@ -1194,13 +1193,6 @@ public:
     const char* data;
 };
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc
-{
-    void* Allocate(unsigned int size) const;
-
-    ScrapHeap* pScrapHeap;
-};
 
 template <class Key>
 struct BSTScrapSet

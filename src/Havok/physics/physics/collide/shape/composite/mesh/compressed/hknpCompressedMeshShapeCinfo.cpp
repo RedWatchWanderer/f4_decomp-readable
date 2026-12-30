@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "fields/hknpDefaultCompressedMeshShapeCinfo.h"
+#include "types/hkGeometry.h"
 
 // @f4 0x141e13ba0
 namespace ns_hknpCompressedMeshShapeCinfo_ctor {
@@ -246,7 +247,6 @@ void* hknpDefaultCompressedMeshShapeCinfo_getConvexShape(const Table* table, int
 }   // namespace ns_hknpDefaultCompressedMeshShapeCinfo_getConvexShape
 
 // @f4 0x141e13cd0
-namespace ns_hknpDefaultCompressedMeshShapeCinfo_getConvexShapeTag {
 // Havok physics shape-cinfo types. The shared headers do not declare them.
 // src: PC_PDB_2019 0x141e13cd0
 
@@ -267,7 +267,6 @@ private:
     unsigned long long m_reserved[6]; // 0x08
 };
 
-class hkGeometry;
 class hknpDefaultCompressedMeshShapeCinfo : public hknpCompressedMeshShapeCinfo
 {
 public:
@@ -283,4 +282,3 @@ unsigned short hknpDefaultCompressedMeshShapeCinfo::getConvexShapeTag(int convex
 {
     return m_convexShapes[convexIndex].m_tag;
 }
-}   // namespace ns_hknpDefaultCompressedMeshShapeCinfo_getConvexShapeTag

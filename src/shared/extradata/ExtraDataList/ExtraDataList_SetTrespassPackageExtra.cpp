@@ -1,20 +1,13 @@
 #include "f4_common.h"
 #include "BSExtraData.h"
+#include "types/TrespassPackage.h"
+#include "types/TESPackage.h"
 
 // src: PC_PDB_2019 0x1400880c0
 
-class TrespassPackage;
 
 
-class TESPackage
-{
-public:
-    virtual ~TESPackage();
-};
 
-class TrespassPackage : public TESPackage
-{
-};
 
 class ExtraTresPassPackage : public BSExtraData
 {

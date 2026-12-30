@@ -5,16 +5,13 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "types/hkLocalFrame.h"
 
 // @f4 0x14198adb0
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkbHandle_getWorldFromHandleTransform {
 #define g_vectorfConstants g_vectorfConstants_2
 
-class hkLocalFrame {
-public:
-    void getTransformToRoot(hkTransformf &transform) const;
-};
 class hkbSpatialQueryInterface {
 public:
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
@@ -115,10 +112,6 @@ void hkbHandle::getWorldFromHandleTransform(hkbPhysicsInterface* physicsInterfac
 namespace ns_hkbHandle_getExtrapolatedWorldFromHandle {
 #define g_vectorfConstants g_vectorfConstants_2
 
-class hkLocalFrame {
-public:
-    void getTransformToRoot(hkTransformf &transform) const;
-};
 class hkbSpatialQueryInterface {
 public:
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();

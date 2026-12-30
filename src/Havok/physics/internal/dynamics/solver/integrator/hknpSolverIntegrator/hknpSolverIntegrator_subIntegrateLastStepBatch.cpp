@@ -4,6 +4,8 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define hkPackedUnitVector_m_offset hkPackedUnitVector_m_offset_2
 #include "hknpCollisionTypes.h"
+#include "shared/hknpDeactivationState.h"
+#include "types/hkBlockStreamCommandWriter.h"
 
 struct hknpSimulationContext;
 struct hknpSolverData;
@@ -121,17 +123,6 @@ public:
     hkHalf m_angularSpeedLimit;
 };
 
-struct hknpDeactivationState
-{
-    int checkMotionForDeactivation(hknpMotion& motion, hknpMotionProperties const* allMotionProperties, hkVector4f const& prevLinearVelocity);
-
-    unsigned int m_referencePosition;
-    unsigned int m_referenceOrientation;
-    short m_accumVelocityDiff;
-    unsigned char m_frameCounter;
-    unsigned char m_numDeactivationChecks;
-    unsigned char m_velocityScaleSquared[2];
-};
 
 // src: PC_PDB_2019 hknpSpaceSplitter
 class hknpSpaceSplitter : public hkBaseObject
@@ -256,12 +247,6 @@ struct hknpCellIndexModifiedCommand : hkCommand
         : hkCommand(sizeof(*this), 2, 0), m_bodyId(id), m_oldCellIndex(prev), m_newCellIndex(next) {}
 };
 
-// Havok 2014.1 layout: (the dispatcher's exec slot)
-class hkBlockStreamCommandWriter : public hkReferencedObject
-{
-public:
-    virtual void exec(const hkCommand& command);
-};
 
 class hknpMotionUtil
 {

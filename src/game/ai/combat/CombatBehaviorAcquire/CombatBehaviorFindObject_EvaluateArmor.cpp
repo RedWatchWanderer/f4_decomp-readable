@@ -14,12 +14,10 @@
 #include "SEX.h"
 #include "NiPointer.h"
 #include "BSExtraData.h"
+#include "types/BGSWorldLocation.h"
+#include "types/CombatController.h"
+#include "types/TESContainer.h"
 
-class BGSWorldLocation
-{
-    NiPoint3 Position;
-    TESForm* pLocationForm;
-};
 
 class TBO_InstanceData
 {
@@ -204,7 +202,6 @@ enum ACQUIRE_RESULT
     kAvailable = 13
 };
 
-class CombatController;
 class CombatPath;
 
 
@@ -446,7 +443,6 @@ struct ContainerArmorVisitor
     ActorUtils::ArmorRatingVisitor& Visitor;
 };
 
-class TESContainer;
 extern TESContainer* TESObjectREFR_HasContainer(const TESObjectREFR*);
 extern BSContainer::ForEachResult TESContainer_ForEachContainerObject_lambda_0fdc3fe5(TESContainer*, const ContainerArmorVisitor&);
 extern BSExtraData* ExtraDataList_GetExtraData(ExtraDataList*, unsigned char);

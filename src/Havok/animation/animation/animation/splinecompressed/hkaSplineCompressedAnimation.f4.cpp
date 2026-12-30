@@ -10,6 +10,7 @@
 #include "shared/hknpConstraintIdDiscriminant.h"
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "hknpCollisionTypes.h"
+#include "types/hkaAnimation.h"
 
 // @f4 0x141ec3d90
 namespace ns_hkaSplineCompressedAnimation_TrackCompressionParams_isOk {
@@ -122,13 +123,6 @@ typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpCon
 
 
 
-// The base of animations.  src: modding community (Buffout 4 PDB); fields not needed here
-class hkaAnimation : public hkReferencedObject {
-public:
-    // src: PC_PDB_2019 (bound name)
-    virtual ~hkaAnimation();
-    unsigned char pad10[0x28];
-};
 // An animation stored as compressed splines.  src: PC_PDB_2019 0x141ec5480 (class, field names and types)
 class hkaSplineCompressedAnimation : public hkaAnimation {
 public:

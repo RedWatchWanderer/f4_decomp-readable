@@ -1,15 +1,10 @@
 #include "f4_common.h"
 #include "hkbGeneratorOutput.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
 
 class hkaSkeleton;
 
-// src: PC_PDB_2019 0x141872680
-class hkbGeneratorPartitionInfo
-{
-public:
-    void initWithAllPartitions(const hkaSkeleton& skeleton);
-};
 
 // src: PC_PDB_2019 for the type names. Field names and flags follow their use in the track buffer.
 struct __declspec(align(16)) TrackMasterHeader

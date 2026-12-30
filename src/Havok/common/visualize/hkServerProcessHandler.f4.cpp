@@ -3,11 +3,12 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hkMultiMap.h"
+#include "types/hkProcessContext.h"
+#include "types/hkProcessHandler.h"
 
 // @f4 0x141a77390
 namespace ns_hkServerProcessHandler_ctor {
 class hkStreamReader;
-class hkProcessContext;
 class hkDisplaySerializeIStream : public hkReferencedObject {
   char streamState[0x20 - sizeof(hkReferencedObject)];
 
@@ -23,10 +24,6 @@ public:
 class hkDebugDisplayHandler {
 public:
   virtual ~hkDebugDisplayHandler();
-};
-class hkProcessHandler {
-public:
-  virtual ~hkProcessHandler();
 };
 class hkProcess {
 public:

@@ -1,12 +1,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkKeyPair.h"
 
-// src: PC_PDB_2019 0x141985710
-struct hkKeyPair
-{
-    hkUint32 m_keyA; // src: reasoned name for the query key
-    hkUint32 m_keyB; // src: reasoned name for the candidate key
-};
 
 // src: PC_PDB_2019 0x141985710
 class hk1AxisSweep

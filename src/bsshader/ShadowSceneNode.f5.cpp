@@ -8,6 +8,8 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "types/BSLensFlareRenderData.h"
+#include "types/BSPortalGraph.h"
 
 // @f4 0x14280f330
 namespace ns_ShadowSceneNode_AddLight_LIGHT_CREATE_PARAMS {
@@ -101,11 +103,6 @@ class NiNode : public NiAVObject {
     unsigned int DirtyState;
     float fMeshLODFadeAmount;
 };
-class BSLensFlareRenderData {
-public:
-    void LoadTextures();
-};
-class BSPortalGraph;
 class BSLight : public NiRefObject {
 public:
     enum eShape { BSL_SHAPE_BOX = 5, BSL_SHAPE_CONE = 6 };

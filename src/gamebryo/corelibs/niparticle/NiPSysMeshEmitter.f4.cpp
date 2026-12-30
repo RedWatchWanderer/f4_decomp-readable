@@ -13,15 +13,14 @@
 #include "shared/NiTNewInterface.h"
 #include "NiPointer.h"
 #include "shared/BSStreamHeader.h"
+#include "types/NiGeometry.h"
+#include "types/BSTriShape.h"
+#include "types/NiStream.h"
+#include "types/NiParticleSystem.h"
 
 // @f4 0x141c58ae0
 namespace ns_NiPSysMeshEmitter_LinkObject {
 
-// src: RTTI (NiObject)
-class NiGeometry : public NiObject {
-};
-class BSTriShape : public NiObject {
-};
 
 // src: PDB 1.10.155 (NiTArray: m_pBase, m_usMaxSize, m_usSize, m_usESize, m_usGrowBy and the methods SetSize, SetAt, AddFirstEmpty; bodies are the library's usual ones)
 template <class T, class Interface>
@@ -76,15 +75,6 @@ class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> > {
 };
 
 
-// src: PDB 1.10.155 (NiStream: m_BSStreamHeader at +0x8)
-class NiStream {
-public:
-    virtual ~NiStream();
-    unsigned int GetNumberOfLinkIDs();
-    NiObject* GetObjectFromLinkID();
-
-    BSStreamHeader m_BSStreamHeader;
-};
 
 // src: PDB 1.10.155 (NiPSysEmitter: size 0x70; the base's members are not needed here)
 class NiPSysEmitter {
@@ -190,13 +180,7 @@ namespace ns_NiPSysMeshEmitter_ctor_char {
 // NiPSysMeshEmitter constructor: emits particles from the surface of a list of meshes.
 
 
-class BSTriShape : public NiRefObject
-{
-};
 
-class NiGeometry : public NiRefObject
-{
-};
 
 
 template <class T>
@@ -290,7 +274,6 @@ struct EmitterArray
     BSTArrayBase base;
 };
 
-class NiParticleSystem;
 class NiPSysEmitter
 {
 protected:
@@ -378,7 +361,6 @@ NiPSysMeshEmitter::NiPSysMeshEmitter(const char* name, BSTriShape* emitterMesh, 
 
 // @f4 0x141c59160
 namespace ns_NiPSysMeshEmitter_ProcessClone {
-class BSTriShape : public NiObject {};
 extern void BSCRC32_GenerateCRC_uint64(unsigned &crc, unsigned __int64 data, unsigned initialValue);
 class NiCloningProcess {
 public:
@@ -593,8 +575,6 @@ private:
     float m_fInitialRotationAngleVar;
 };
 
-class BSTriShape;
-class NiGeometry;
 
 
 template <class T>

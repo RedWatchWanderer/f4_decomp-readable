@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "types/SeenData.h"
 
 // @f4 0x140d56cd0
 namespace ns_SeenData_UpdateSeenData {
@@ -70,7 +71,6 @@ bool SeenData::UpdateSeenData(const NiPoint3& aCoord, const NiPoint3& aSeenStart
 }   // namespace ns_SeenData_UpdateSeenData
 
 // @f4 0x140d56e80
-namespace ns_SeenData_ShiftCoordToSeenPos {
 // The side of one seen-data sample in game units. Its real name is not in the published symbols, so it keeps its
 // placeholder.
 extern float SeenData_fPosSize;
@@ -84,12 +84,6 @@ inline int Floor(float afValue)
     return static_cast<int>(fWhole - 1.0f);
 }
 
-// src: PC_PDB_2019 (SeenData; only the static helper is declared here)
-class SeenData
-{
-public:
-    static void ShiftCoordToSeenPos(NiPoint3& aCoord);
-};
 
 // Snaps a coordinate to the corner of its seen-data sample inside its 4096-unit cell and clears its height.
 // src: PC_PDB_2019 0x140d56e80
@@ -107,4 +101,3 @@ void SeenData::ShiftCoordToSeenPos(NiPoint3& aCoord)
     aCoord.y = static_cast<float>(iSampleY) * SeenData_fPosSize + static_cast<float>(iCellY);
     aCoord.z = 0.0f;
 }
-}   // namespace ns_SeenData_ShiftCoordToSeenPos

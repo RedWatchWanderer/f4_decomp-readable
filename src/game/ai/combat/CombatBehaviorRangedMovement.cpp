@@ -43,6 +43,12 @@
 #include "shared/CombatBehaviorExpression.h"
 #include "shared/CombatState.h"
 #include "fields/CombatBehaviorThread.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatBehavior.h"
+#include "types/CombatBehaviorContextRangedMovement.h"
+#include "types/CombatBehaviorMovementIdle.h"
 
 // @f4 0x14118b020
 namespace ns_CombatBehaviorRangedMovement_lambda_3763db3e_ctor {
@@ -658,9 +664,6 @@ public:
     }
 };
 
-class CombatBehaviorContextRangedMovement
-{
-};
 
 template <class Context, class Action>
 class CombatBehaviorContextChild
@@ -2898,7 +2901,6 @@ public:
 };
 
 
-class CombatBehaviorMovementIdle;
 class CombatBehaviorCheckRangedTarget;
 namespace CombatBehaviorTree { class CombatBehaviorAttacker; }
 
@@ -8006,7 +8008,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 };
 
 // src: RTTI (class key)
-class BGSLoadGameBuffer;
 
 // class key unknown (no RTTI)
 class AITimer {
@@ -8020,7 +8021,6 @@ public:
 // src: RTTI (class key)
 class CombatObject;
 // class key unknown (no RTTI)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by id.  src: modding community (Buffout 4 PDB)
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -8626,7 +8626,6 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_Update {
 // is no longer in one of its running states (1-4) or the combat target changed.
 
 class CombatBehaviorThread;
-class CombatBehaviorTreeNode;
 
 // the movement request a strafe behaviour drives (reasoned name; only what this function needs)
 class CombatMovementRequest
@@ -8643,11 +8642,6 @@ public:
     int eStatus;   // 14
 };
 
-class CombatBehavior
-{
-protected:
-    bool CheckTargetChanged();
-};
 
 class CombatBehaviorStrafe : public CombatBehavior
 {
@@ -8682,11 +8676,6 @@ inline void CombatBehaviorStrafe::Update()
     }
 }
 
-class CombatBehaviorTreeNode
-{
-public:
-    char unk00[0x28];
-};
 
 template <class T>
 class CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode

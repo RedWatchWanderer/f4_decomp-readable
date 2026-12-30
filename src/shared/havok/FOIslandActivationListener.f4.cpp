@@ -8,6 +8,11 @@
 #include "NiPointer.h"
 #include "hknpCollisionTypes.h"
 #include "NiRefObject.h"
+#include "types/ExtraDataList.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpEventHandlerInput.h"
+#include "types/hknpEvent.h"
+#include "shared/hkSignal.h"
 
 // @f4 0x140631f80
 namespace ns_FOIslandActivationListener_onBodyActivationEvent {
@@ -48,13 +53,8 @@ public:
 
 
 class TESObjectREFR;
-class ExtraDataList;
 
 
-class ExtraDataList {
-public:
-    void GetAttachRef(NiPointer<TESObjectREFR>& arAttach) const;
-};
 
 class TESObjectREFR {
 public:
@@ -113,19 +113,8 @@ void FOIslandActivationListener::onBodyActivationEvent(const hknpEventHandlerInp
 
 // @f4 0x140632180
 namespace ns_FOIslandActivationListener_RemoveFromWorld {
-struct hknpBodyIdBaseDiscriminant;
-struct hknpEventHandlerInput;
-struct hknpEvent;
 class hknpWorld;
 
-class hkSignal
-{
-public:
-    hkBool unsubscribeInternal(void* object, const void* function, int functionSize);
-
-private:
-    hkUlong m_taggedSlots;
-};
 
 template <class Arg1, class Arg2>
 class hkSignal2 : public hkSignal
@@ -235,7 +224,6 @@ void RemoveFromWorld(bhkWorld* world)
 
 // @f4 0x140632320
 namespace ns_FOIslandActivationListener_onBodyAddedSignal {
-struct hknpBodyIdBaseDiscriminant;
 
 class hknpBody
 {

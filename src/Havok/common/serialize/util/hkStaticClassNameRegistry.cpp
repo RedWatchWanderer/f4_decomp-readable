@@ -10,6 +10,7 @@
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "types/hkClass.h"
 
 // @f4 0x1417fb400
 namespace ns_hkStaticClassNameRegistry_ctor {
@@ -89,7 +90,6 @@ const hkClass* hkStaticClassNameRegistry::getClassByName(const char* className) 
 namespace ns_hkStaticClassNameRegistry_getClasses {
 // src: PC_PDB_2019 0x1417fb4d0
 
-class hkClass;
 class hkMemoryAllocator;
 
 struct hkArrayUtil {

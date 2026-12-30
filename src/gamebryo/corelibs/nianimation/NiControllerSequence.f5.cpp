@@ -3,6 +3,7 @@
 #include <float.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "types/NiControllerManager.h"
 
 // @f4 0x141c12f40
 namespace ns_NiControllerSequence_dtor {
@@ -44,7 +45,6 @@ template <class T> struct NiPointer : NiMemObject {
       old->DecRefCount();
   }
 };
-class NiControllerManager;
 extern bool NiControllerManager_StopTransSourceSequence(NiControllerManager *, float);
 class NiControllerSequence;
 extern void NiControllerSequence_DetachInterpolators(NiControllerSequence *);
@@ -102,7 +102,6 @@ NiControllerSequence::~NiControllerSequence() {
 }   // namespace ns_NiControllerSequence_dtor
 
 // @f4 0x141c15860
-namespace ns_NiControllerSequence_StartBlend_char {
 // src: PC_PDB_2019 0x141c15860 (function name)
 // src: PDB 1.10.155 (class, method and parameter names, layouts)
 
@@ -147,4 +146,3 @@ bool NiControllerSequence::StartBlend(NiControllerSequence* pkDestSequence, floa
 
     return StartBlend(pkDestSequence, fDuration, destFrame, iPriority, fSourceWeight, fDestWeight, pkTimeSyncSeq);
 }
-}   // namespace ns_NiControllerSequence_StartBlend_char

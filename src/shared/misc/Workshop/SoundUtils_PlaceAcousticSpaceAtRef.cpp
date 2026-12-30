@@ -6,11 +6,15 @@
 #include "shared/BGSEquipIndex.h"
 #include "shared/BGSObjectInstance.h"
 #include "shared/BSStaticStringT.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSAnimationSequencer.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/ActorCause.h"
+#include "types/BGSEquipSlot.h"
 
 class BGSPrimitiveBox;
 class ExtraDataList;
 extern void ExtraDataList_dtor(ExtraDataList *) throw();
-class BGSKeyword;
 class ExtraDataList {
 public:
   TESObjectREFR *GetLinkedRefChild(BGSKeyword *, TESObjectREFR *);
@@ -39,21 +43,16 @@ public:
       DeleteThis();
   }
 };
-class BGSKeyword : public TESForm {};
 class TESBoundObject : public TESForm {};
 class BGSAcousticSpace : public TESBoundObject {};
 class TESObjectCELL;
 class TESWorldSpace;
 class BGSLocation;
 class TESTopicInfo;
-class BGSAnimationSequencer;
 class TESPackage;
 class BGSScene;
 class DialogueResponse;
-class BGSDialogueBranch;
-class ActorCause;
 class BGSOutfit;
-class BGSEquipSlot;
 class MagicCaster;
 class MagicTarget;
 class TESActorBase;

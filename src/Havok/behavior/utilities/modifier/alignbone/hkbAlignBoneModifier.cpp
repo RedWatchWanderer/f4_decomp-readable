@@ -10,6 +10,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "hkbContext.h"
 
 // @f4 0x141f42bb0
 namespace ns_hkbAlignBoneModifier_ctor {
@@ -78,10 +79,8 @@ void hkbAlignBoneModifier_activate(UnkHolder* self)
 }   // namespace ns_hkbAlignBoneModifier_activate
 
 // @f4 0x141f42c40
-namespace ns_hkbAlignBoneModifier_update {
 // src: PC_PDB_2019 0x141f42c40
 
-class hkbContext;
 
 class hkbAlignBoneModifier
 {
@@ -98,7 +97,6 @@ void hkbAlignBoneModifier::update(const hkbContext& context, float deltaTime)
     m_elapsedTime += deltaTime;
     m_lastDeltaTime = deltaTime;
 }
-}   // namespace ns_hkbAlignBoneModifier_update
 
 // @f4 0x141f42d80
 namespace ns_hkbAlignBoneModifier_ctor_hkFinishLoadedObjectFlag {

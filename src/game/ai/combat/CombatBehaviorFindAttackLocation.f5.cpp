@@ -22,6 +22,11 @@
 #include "BSPathingLocation.h"
 #include "BSHandleRefObject.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/BGSWorldLocation.h"
+#include "types/CombatState.h"
+#include "types/CombatInventory.h"
+#include "types/CombatThreatMap.h"
+#include "types/BSNavmesh.h"
 
 // @f4 0x141108670
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -333,10 +338,6 @@ template <class Goal, class Search> struct CombatPathRequestGeneric {
 };
 typedef CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>
     PathRequest;
-struct BGSWorldLocation {
-  NiPoint3 Point;
-  TESForm *pSpace;
-};
 struct CombatPathDestinationLocation {
   BGSWorldLocation Location;
   float fRadius;
@@ -478,11 +479,6 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
   return spSmartPointerOut != 0;
 }
 
-class BGSWorldLocation {
-public:
-  NiPoint3 Point;
-  TESForm *pSpace;
-};
 struct CombatPathFlag {
   __int64 iFlags;
   CombatPathFlag(__int64 f) : iFlags(f) {}
@@ -514,16 +510,6 @@ public:
   const CombatMember& GetMember(unsigned index) const {
     return static_cast<const CombatMember*>(MemberArray.data)[index];
   }
-};
-struct CombatState {
-  char state[0x27];
-  bool bTarget360LOS;
-};
-struct CombatInventory {
-  char combatRanges[0x1b0];
-  float fMaxRange;
-  char styleData[0x28];
-  float fDetectionRange;
 };
 class CombatController {
 public:
@@ -604,7 +590,6 @@ extern float BGSWorldLocation_GetDistanceSquared(const BGSWorldLocation *, const
 extern float CombatUtilities_CalculateDistanceSquared_BGSWorldLocation(const BGSWorldLocation &, const BGSWorldLocation &);
 // The priority selector is passed as a 32-bit integer.
 extern bool Actor_Request360LOS(Actor *, Actor *, int);
-class CombatThreatMap;
 extern CombatThreatMap *BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 // The by-value handle is passed through a temporary address.
 extern bool CombatThreatMap_CheckLocationForThreats(const CombatThreatMap *, const ActorHandle&,
@@ -711,10 +696,6 @@ typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 extern SettingT<GameSettingCollection> fCombatFindAttackLocationLedgeHeight;
 extern SettingT<GameSettingCollection> fCombatFindAttackLocationMinimumDistance;
 
-class BSNavmesh {
-public:
-    int FindExitEdge(unsigned short triangle, const NiPoint3& start, const NiPoint3& end, NiPoint3& exit);
-};
 
 struct BSFastNavmeshTriHandle {
     BSNavmesh* mesh;

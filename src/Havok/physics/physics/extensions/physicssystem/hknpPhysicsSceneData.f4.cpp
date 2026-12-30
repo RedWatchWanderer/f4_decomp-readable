@@ -10,6 +10,7 @@
 #include "shared/hknpConstraintIdDiscriminant.h"
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
 
 // @f4 0x141f93870
 #pragma push_macro("HK_FORCE_INLINE")
@@ -84,7 +85,6 @@ hknpPhysicsSceneData::~hknpPhysicsSceneData()
 
 // @f4 0x141f93b90
 namespace ns_hknpPhysicsSceneData_getBodyByName {
-struct hknpBodyIdBaseDiscriminant;
 struct hknpBodyCinfo;
 class hknpPhysicsSystemData {public:
  unsigned __int64 field00,field08,field10,field18,field20,field28,field30,field38;

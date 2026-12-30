@@ -20,6 +20,7 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSTScatterTableBase.h"
 #include "shared/IOTask.h"
+#include "shared/BSIAudioEffectChain.h"
 
 // The audio manager's message pump: handles one queued sound message (51 kinds) on the audio thread and reports whether it
 // was processed, has to be queued again, or stops the thread.
@@ -693,7 +694,6 @@ struct SoundStateFlags
     };
 };
 
-class BSIAudioEffectChain;
 class BSGameSound
 {
 public:

@@ -7,16 +7,15 @@
 #include <windows.h>
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
+#include "types/BSPathingSpace.h"
 
 // @f4 0x14077ba80
-namespace ns_PathingSpace_ctor {
 struct RC { unsigned int rc; RC() : rc(0) {} };
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 // src: RTTI
 struct PathingSpace : RC { virtual ~PathingSpace(); void* m10; unsigned int m18; PathingSpace(); };
 // src: RTTI
 PathingSpace::PathingSpace() : m10(0), m18(0xffffffff) {}
-}   // namespace ns_PathingSpace_ctor
 
 // @f4 0x14077bab0
 namespace ns_PathingSpace_ctor_TESWorldSpace {
@@ -88,19 +87,12 @@ PathingSpace* PathingSpace_ctor(PathingSpace* pathingSpace, WorldSpace* worldSpa
 }   // namespace ns_PathingSpace_ctor_TESWorldSpace
 
 // @f4 0x14077bb10
-namespace ns_PathingSpace_dtor {
 // The destructor of BSPathingSpace: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
-// src: RTTI
-class BSPathingSpace {
-public:
-    virtual ~BSPathingSpace();
-};
 
 BSPathingSpace::~BSPathingSpace()
 {
 }
-}   // namespace ns_PathingSpace_dtor
 
 // @f4 0x14077bb30
 namespace ns_PathingSpace_GetType {

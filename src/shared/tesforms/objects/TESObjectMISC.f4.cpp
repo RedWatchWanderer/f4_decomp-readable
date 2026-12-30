@@ -4,18 +4,20 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 #include "shared/BGSLocalizedString.h"
+#include "types/BSFixedStringCS.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/BGSMessageIcon.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSMessage.h"
+#include "types/BGSFeaturedItemMessage.h"
+#include "types/BGSKeywordForm.h"
 
 // @f4 0x1403444d0
 namespace ns_TESObjectMISC_dtor {
 class BaseFormComponent {
 public:
   virtual ~BaseFormComponent() {}
-};
-class BSFixedStringCS {
-  const char *data;
-
-public:
-  ~BSFixedStringCS();
 };
 class TESBoundObject {
   char boundState[0x60];
@@ -26,12 +28,6 @@ public:
 class TESFullName : public BaseFormComponent {
   BGSLocalizedString fullName;
 };
-class BGSModelMaterialSwap {
-  char modelState[0x38];
-
-public:
-  virtual ~BGSModelMaterialSwap();
-};
 class TESTexture {
   BSFixedStringCS textureName;
 
@@ -39,12 +35,6 @@ public:
   virtual ~TESTexture();
 };
 class TESIcon : public TESTexture {};
-class BGSMessageIcon {
-  TESIcon icon;
-
-public:
-  virtual ~BGSMessageIcon();
-};
 class TESValueForm {
   unsigned value;
 
@@ -52,35 +42,14 @@ public:
   virtual ~TESValueForm();
 };
 class DestructibleObjectData;
-class BGSDestructibleObjectForm {
-  DestructibleObjectData* destructible;
-
-public:
-  virtual ~BGSDestructibleObjectForm();
-};
 class BGSPickupPutdownSounds;
 extern void BGSPickupPutdownSounds_dtor(BGSPickupPutdownSounds *self);
-class BGSSoundDescriptorForm;
 class __declspec(novtable) BGSPickupPutdownSounds {
   BGSSoundDescriptorForm* pickupSound;
   BGSSoundDescriptorForm* putdownSound;
 
 public:
   virtual ~BGSPickupPutdownSounds() { BGSPickupPutdownSounds_dtor(this); }
-};
-class BGSMessage;
-class BGSFeaturedItemMessage : public BaseFormComponent {
-  BGSMessage* message;
-
-public:
-  virtual ~BGSFeaturedItemMessage();
-};
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-  void *keywords;
-  unsigned numKeywords;
-
-public:
-  virtual ~BGSKeywordForm();
 };
 class TESWeightForm {
   float weight;

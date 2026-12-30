@@ -136,7 +136,6 @@ void NiRotKey_SaveBinary(unsigned __int64 auiArg0, Arg1* apArg1)
 }   // namespace ns_NiRotKey_SaveBinary
 
 // @f4 0x141c2ddc0
-namespace ns_NiRotKey_Interpolate {
 // src: PC_PDB_2019 0x141c2ddc0
 
 extern float real_3f800000;
@@ -166,7 +165,6 @@ void NiRotKey::Interpolate(float fTime, const NiAnimationKey* pKey0,
 {
     *static_cast<NiQuaternion*>(pResult) = NiQuaternion(real_3f800000, 0.0f, 0.0f, 0.0f);
 }
-}   // namespace ns_NiRotKey_Interpolate
 
 // @f4 0x141c2e340
 namespace ns_NiRotKey_GenInterpDefault {

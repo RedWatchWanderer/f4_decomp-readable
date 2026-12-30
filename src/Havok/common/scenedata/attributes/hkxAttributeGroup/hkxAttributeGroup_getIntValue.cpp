@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkxEnum.h"
 
 class hkxSparselyAnimatedBool : public hkReferencedObject
 {
@@ -15,7 +16,6 @@ public:
     hkArray<float> m_times;
 };
 
-class hkxEnum;
 class hkxSparselyAnimatedEnum : public hkxSparselyAnimatedInt
 {
 public:

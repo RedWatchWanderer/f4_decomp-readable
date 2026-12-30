@@ -10,6 +10,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "types/PipboyCommandResult.h"
 
 // @f4 0x1409f8560
 namespace ns_FastTravelCommand_lambda_3917b636_operator_call {
@@ -101,7 +102,6 @@ namespace ns_FastTravelCommand_DoValidate {
 class BSString;
 class FastTravelCommand;
 class MemoryManager;
-class PipboyCommandResult;
 namespace SendHUDMessage { void ShowHUDMessage(char const *, char const *, bool, bool); }
 namespace nsPipboyMenu { bool CheckHardcoreFastTravel(unsigned int); }
 class BSString {

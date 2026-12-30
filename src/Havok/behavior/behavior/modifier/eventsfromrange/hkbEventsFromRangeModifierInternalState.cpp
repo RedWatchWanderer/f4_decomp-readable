@@ -61,7 +61,6 @@ void hkbEventsFromRangeModifier::getInternalState(hkReferencedObject& internalSt
 }   // namespace ns_hkbEventsFromRangeModifier_getInternalState
 
 // @f4 0x141fcbba0
-namespace ns_hkbEventsFromRangeModifier_setInternalState {
 // src: PC_PDB_2019 0x141fcbba0
 struct Allocator
 {
@@ -102,7 +101,6 @@ void hkbEventsFromRangeModifier::setInternalState(const hkReferencedObject& inte
     const hkbEventsFromRangeModifierInternalState& internalState = (const hkbEventsFromRangeModifierInternalState&)internalStateIn;
     m_wasActiveInPreviousFrame = internalState.m_wasActiveInPreviousFrame;
 }
-}   // namespace ns_hkbEventsFromRangeModifier_setInternalState
 
 // @f4 0x141fcbc70
 namespace ns_hkbEventsFromRangeModifierInternalState_operator_new {

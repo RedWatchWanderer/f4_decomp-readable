@@ -14,6 +14,8 @@
 #include "shared/BehaviorFrame.h"
 #include "shared/BehaviorFrames.h"
 #include "fields/CombatBehaviorTreeNode.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatBehaviorContextAvoidThreat.h"
 
 // @f4 0x1410f1210
 namespace ns_CombatPathT_StartRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat {
@@ -172,7 +174,6 @@ void CombatBehaviorImmediateFallbackSelector<NextChildSelector>::Update()
 
 // @f4 0x1410f1390
 namespace ns_CombatBehaviorTreeNodeEvaluateFunction_Update_CombatBehaviorContextAvoidThreat {
-struct CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -192,7 +193,6 @@ public:
 };
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 inline CombatBehaviorThread* CombatBehaviorThread::Current(){return CombatBehaviorController_pCurrentThread;}
-class CombatBehaviorContextAvoidThreat {};
 template<class Context, class F> class CombatBehaviorMemberFunc {
 public:
     F Function;
@@ -209,10 +209,6 @@ template<class Context> inline Context* CurrentBehaviorContext() {
     CombatBehaviorThread::ObjectPtr c = CombatBehaviorThread::Current()->ContextPtr;
     return reinterpret_cast<Context*>(c.pThread->Stack.pBuffer + c.pThread->StackFrameArray.data()[c.uiStackIndex].offset);
 }
-struct CombatBehaviorTreeNode {
-    virtual ~CombatBehaviorTreeNode();
-    char pad08[0x20];
-};
 template<class E> class CombatBehaviorTreeNodeEvaluateFunction : public CombatBehaviorTreeNode {
 public:
     E Value;

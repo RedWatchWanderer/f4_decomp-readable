@@ -5,12 +5,12 @@
 #include "BSSpinLock.h"
 #include <windows.h>
 #include "BSTArray.h"
+#include "types/BSNavmeshGrid.h"
 
 // @f4 0x1424aca20
 namespace ns_BSNavmesh_dtor {
 extern __declspec(thread) unsigned etMemContextS;
 
-class BSNavmeshGrid;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 

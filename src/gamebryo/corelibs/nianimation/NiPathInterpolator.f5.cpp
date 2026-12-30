@@ -5,6 +5,8 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "types/NiRTTI.h"
+#include "types/NiFloatData.h"
 
 // @f4 0x141c21de0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -12,7 +14,6 @@ namespace ns_NiPathInterpolator_ReplacePathKeys {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
 
-class NiRTTI;
 class NiObject : public NiRefObject {
 public:
     virtual const NiRTTI* GetRTTI() const;
@@ -121,7 +122,6 @@ public:
     unsigned char m_ucKeySize;          // 0x24
 };
 
-class NiFloatData;
 
 // src: PC_PDB_2019 (NiPathInterpolator, 0x78 bytes; only what this function touches)
 class NiPathInterpolator

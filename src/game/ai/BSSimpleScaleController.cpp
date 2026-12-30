@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x140e919a0
 namespace ns_BSSimpleScaleController_CreateClone {
@@ -189,7 +190,6 @@ void* BSSimpleScaleController::BSSimpleScaleController_scalar_deleting_dtor(unsi
 
 // @f4 0x140e91c20
 namespace ns_BSSimpleScaleController_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSSimpleScaleController_ms_RTTI;
 
 class BSSimpleScaleController {

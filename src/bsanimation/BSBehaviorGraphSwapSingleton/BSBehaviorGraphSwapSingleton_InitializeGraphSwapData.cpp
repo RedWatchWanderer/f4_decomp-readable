@@ -11,13 +11,13 @@
 #include "NiAVObject.h"
 #include "hkbGeneratorOutput.h"
 #include "shared/BSIRagdollDriver.h"
+#include "types/BSBoneLODSetting.h"
+#include "types/BSFlattenedBoneRef.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
 
-class BSBoneLODSetting;
-class BSFlattenedBoneRef;
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
-class BSMovementDataChangedEvent;
-class BSSubGraphActivationUpdate;
 class BSTransformDeltaEvent;
 class hkbEventPayload;
 template <class Key, class Value> struct BSTTuple;

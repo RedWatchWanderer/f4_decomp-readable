@@ -19,6 +19,7 @@
 #include <intrin.h>
 #include "shared/BSAutoLockWriteLockPolicy.h"
 #include "shared/BGSPackageDataList.h"
+#include "types/BGSEntryPointFunctionData.h"
 
 inline void* operator new(size_t, void* where) { return where; }
 inline void operator delete(void*, void*) {}
@@ -407,7 +408,6 @@ public:
 extern BSSpinLock ConditionLock;               // ConditionLock
 extern NiPointer<TESObjectREFR> spTempConditionsRefG; // spTempConditionsRefG
 
-class BGSEntryPointFunctionData;
 class BGSPerk;
 
 // src: PC_PDB_2019 (BGSPerkEntry size 0x10; BGSEntryPointPerkEntry size 0x30, EntryPointPerkEntryData at 0x10)

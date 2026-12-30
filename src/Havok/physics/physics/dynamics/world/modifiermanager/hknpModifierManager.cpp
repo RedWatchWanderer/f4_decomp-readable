@@ -8,6 +8,9 @@
 #include <windows.h>
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpCollisionDetector.h"
+#include "types/hknpConstraintSolver.h"
+#include "types/hknpIdxRange.h"
 
 // @f4 0x1416a4b90
 // src: REASONED initializes the selected object fields to their observed default values.
@@ -101,13 +104,10 @@ namespace ns_hknpModifierManager_addModifier {
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
-class hknpCollisionDetector;
 class hknpCollisionFilter;
-class hknpConstraintSolver;
 struct hknpCsContactJacInjector;
 class hknpCsJacRange;
 class hknpCsUint8Writer;
-struct hknpIdxRange;
 class hknpModifierManager;
 struct hknpSolverStep;
 class hknpSolverStepInfo;

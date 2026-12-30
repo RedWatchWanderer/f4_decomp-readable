@@ -10,6 +10,8 @@
 #include "shared/FactoryCreator.h"
 #include "shared/TableEntry.h"
 #include "NiAVObject.h"
+#include "types/BSUtilities.h"
+#include "types/BShkNonTransformController.h"
 
 // @f4 0x1416e6880
 namespace ns_BShkNonTransformController_ConstructionInfo_ParseName {
@@ -217,17 +219,6 @@ Handler* BShkNonTransformController_Create_ConstructionInfo(Context* context)
 }   // namespace ns_BShkNonTransformController_Create_ConstructionInfo
 
 // @f4 0x1416e6bd0
-namespace ns_BShkNonTransformController_FindTarget_char {
-class BSUtilities;
-class BShkNonTransformController;
-class BSUtilities {
-public:
-    static NiAVObject * GetObjectByName(NiAVObject *, BSFixedString const &, bool, bool);
-};
-class BShkNonTransformController {
-public:
-    virtual bool FindTarget(char const * apName, NiAVObject * apRoot);
-};
 
 uint64_t BSFixedString_ctor_char(uint8_t *, char *);
 void BSFixedString_dtor(uint8_t *);
@@ -270,7 +261,6 @@ bool BShkNonTransformController::FindTarget(char const * apName, NiAVObject * ap
     }
     return *(int64_t *)(self + 0x10) != 0;
 }
-}   // namespace ns_BShkNonTransformController_FindTarget_char
 
 // @f4 0x1416e6c50
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkNonTransformController {

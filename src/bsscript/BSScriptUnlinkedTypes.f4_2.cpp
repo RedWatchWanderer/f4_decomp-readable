@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "shared/BSTArrayIterator.h"
 #include "BSScrapArray.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1427902a0
 namespace ns_BSTArray_ForEach_FunctionDebugInfo {
@@ -57,7 +58,6 @@ namespace BSContainer {
     };
 }
 
-class ScrapHeap;
 
 
 // BSTArrayBase::~BSTArrayBase (shared code, called by placeholder as BSTArray.h says)

@@ -4,7 +4,6 @@
 #include "havok_base.h"
 
 // @f4 0x1418a9e00
-namespace ns_hkbBehaviorReferenceGenerator_ctor_hkFinishLoadedObjectFlag {
 
 class hkbNode
 {
@@ -54,4 +53,3 @@ hkbBehaviorReferenceGenerator::hkbBehaviorReferenceGenerator(hkFinishLoadedObjec
     if (flag.m_finishing)
         m_flagsByte = 2;
 }
-}   // namespace ns_hkbBehaviorReferenceGenerator_ctor_hkFinishLoadedObjectFlag

@@ -9,6 +9,10 @@
 #include "NiRefObject.h"
 #include <math.h>
 #include <cmath>
+#include "types/NiParticleInfo.h"
+#include "types/NiPSysSpawnModifier.h"
+#include "types/NiPSysColliderManager.h"
+#include "NiAVObject.h"
 
 // @f4 0x141c79d00
 namespace ns_NiPSysSphericalCollider_IsEqual {
@@ -47,14 +51,6 @@ namespace ns_NiPSysSphericalCollider_Resolve {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class NiParticleInfo {
-  public:
-    NiPoint3 m_kVelocity;
-    float m_fAge, m_fLifeSpan, m_fLastUpdate;
-    unsigned short m_usGeneration, m_usCode;
-    short sSubTexFrame;
-    unsigned short sSubTexFrameCount;
-};
 
 class NiPSysData {
   public:
@@ -62,9 +58,6 @@ class NiPSysData {
     NiParticleInfo* m_pkParticleInfo;
 };
 
-class NiPSysSpawnModifier;
-class NiPSysColliderManager;
-class NiAVObject;
 
 class NiPSysCollider : public NiRefObject {
   public:

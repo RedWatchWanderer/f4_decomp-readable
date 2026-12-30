@@ -5,10 +5,10 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
-class Calendar;
+#include "types/Calendar.h"
+#include "shared/TESDataHandler.h"
+#include "types/TESObjectCELL.h"
 class PackageSchedule;
-class TESDataHandler;
-class TESObjectCELL;
 class TESPackage;
 extern float Calendar_GetHour(Calendar const *self);
 extern bool Actor_IsAlarmed(Actor *self);

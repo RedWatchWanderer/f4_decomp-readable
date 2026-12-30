@@ -19,6 +19,8 @@ inline void operator delete(void* apPtr) { MemoryManager::Instance().Deallocate(
 #include "shared/HandleManager.h"
 #include "shared/IAIWorldLocation.h"
 #include "shared/IProcedureTreeExecState.h"
+#include "types/BSActorPathingMessageQueue.h"
+#include "types/PackageTarget.h"
 
 
 template<class T, template<class> class Traits> class BSTSmartPointer;
@@ -28,7 +30,6 @@ class TESObjectCELL;
 class TESRace;
 class TESWorldSpace;
 class BSPathingAvoidNodeArray;
-class BSActorPathingMessageQueue;
 class BSPathingRequest;
 
 extern float fAIMarkerDestinationRadius_uValue_str;
@@ -499,9 +500,6 @@ public:
     uint32_t unknown01c;
 };
 
-class BSActorPathingMessageQueue
-{
-};
 
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase
 {
@@ -709,7 +707,6 @@ struct SandboxFurnitureInfo
     }
 };
 
-class PackageTarget;
 
 class BGSProcedureSandboxExecState
 {

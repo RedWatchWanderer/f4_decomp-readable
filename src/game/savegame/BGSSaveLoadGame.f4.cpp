@@ -36,6 +36,16 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/TESObjectCELL.h"
+#include "types/BGSSaveLoadQueuedSubBufferMap.h"
+#include "types/BGSPreviewTransform.h"
+#include "types/TESFileCollection.h"
+#include "types/ConstructFormData.h"
+#include "types/BGSConstructedForms.h"
+#include "types/BGSLoadGameSubBuffer.h"
+#include "types/BGSSaveLoadHistory.h"
+#include "types/BGSSaveLoadFile.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140cdc280
 namespace ns_BGSSaveLoadGame_InitForms {
@@ -57,7 +67,6 @@ public:
   unsigned flags, formID;
   bool HasFlag(unsigned bit) const { return ((flags >> bit) & 1) != 0; }
 };
-class TESObjectCELL;
 class TESObjectREFR : public TESForm {
 public:
   char referenceData[0xa0];
@@ -90,9 +99,6 @@ public:
 };
 class BGSSaveLoadGame;
 class BGSSaveLoadChangesMap;
-class BGSSaveLoadQueuedSubBufferMap {
-  char mapStorage[144];
-};
 class TES;
 class IOManager {
 public:
@@ -285,7 +291,6 @@ struct FORM;
 struct FORM_GROUP;
 class TBO_InstanceData;
 class TESBoundObject;
-class BGSPreviewTransform;
 class BGSSoundTagComponent;
 namespace BGSMod { namespace Template {
     class Items;
@@ -824,12 +829,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<Key, Value, Table<Key,
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 
-// Member names and element types of the helper structs below (not of BGSSaveLoadGame itself, whose names are the
-// PDB's) are guesses; sizes and offsets are the real ones.
-struct TESFileCollection {
-    BSTArray<TESFile*> files;
-    BSTArray<TESFile*> smallFiles;
-};
 
 struct BGSSaveLoadFormIDMap {
     BSTHashMap<unsigned, unsigned> formToIndex;
@@ -852,10 +851,6 @@ struct BGSSaveLoadReferencesMap {
 };
 
 class BGSConstructFormsInFileMap;
-struct ConstructFormData;
-struct BGSConstructedForms {
-    BSTArray<ConstructFormData> forms[3]; // Three lists traversed by SetAllocSize.
-};
 
 struct BGSReconstructFormsInAllFilesMap {
     BSTHashMap<TESFile*, BGSConstructFormsInFileMap*> byFile;
@@ -863,14 +858,10 @@ struct BGSReconstructFormsInAllFilesMap {
     unsigned uiUnknown78; // meaning unknown
 };
 
-class BGSLoadGameSubBuffer;
 struct BGSSaveLoadQueuedSubBufferMap {
     BSTHashMap<TESForm*, BGSLoadGameSubBuffer> queued[3]; // One table per queued sub-buffer type.
 };
 
-struct BGSSaveLoadHistory {
-    BSTArray<char*> notes;
-};
 
 
 class BGSSaveLoadChangesMap {
@@ -917,7 +908,6 @@ void BGSSaveLoadGame::RemoveChanges(TESForm* apForm)
 
 // @f4 0x140cdf570
 namespace ns_BGSSaveLoadGame_SavePluginList {
-class BGSSaveLoadFile;
 
 class BGSSaveGameBuffer
 {
@@ -1015,7 +1005,6 @@ public:
 };
 
 class TESObjectList;
-class TESObjectCELL;
 class BGSAddonNode;
 
 class TESDataHandler : public BSTEventSource<BGSHotloadCompletedEvent>,
@@ -1073,7 +1062,6 @@ void BGSSaveLoadGame::SavePluginList(BGSSaveLoadFile* apFile)
 
 // @f4 0x140cdf6d0
 namespace ns_BGSSaveLoadGame_LoadPluginList {
-class BGSSaveLoadFile;
 class BGSLoadGameBuffer;
 extern void BGSLoadGameBuffer_ctor(BGSLoadGameBuffer *);
 extern void BGSLoadGameBuffer_dtor(BGSLoadGameBuffer *);
@@ -1194,25 +1182,7 @@ public:
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)
 class TESFileArray;
-class TESForm
-{
-public:
-    virtual ~TESForm();         // 00
 
-    TESFileArray* sourceFiles;          // 08
-    uint32_t formFlags;         // 10
-    uint32_t formID;            // 14
-    uint16_t inGameFormFlags;   // 18
-    uint8_t formType;           // 1a
-};
-
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    // src: PC_PDB_2019 0x1403ee090
-    bool MoveToEditorLocation(TESForm* apParentForm, bool abForce);
-};
 
 // src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
@@ -1416,7 +1386,6 @@ namespace {
     };
 }
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 protected:
     ScrapHeap* pScrapHeap;

@@ -13,13 +13,10 @@
 #include "BSExtraData.h"
 #include "shared/HandleManager.h"
 #include "BSTSingletonImplicit.h"
+#include "types/BGSObjectInstanceExtra.h"
+#include "types/BaseExtraList.h"
 
 class ActorValueInfo;
-class BGSObjectInstanceExtra
-{
-public:
-    virtual ~BGSObjectInstanceExtra();
-};
 namespace BGSMod { namespace Attachment { class Mod; } }
 
 template <class T1, class T2> struct BSTTuple { T1 first; T2 second; };
@@ -50,15 +47,6 @@ public:
     ActorValueInfo* pCarryWeight;   // 0xd8
 };
 
-class BSExtraData;
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char aeType) const;
-    BSExtraData* pHead;
-    void* pTail;
-    unsigned char* pFlags;
-};
 
 // Read lock held for a scope.
 class BSAutoReadLock

@@ -11,6 +11,14 @@
 #include <new>
 #include <string.h>
 #include "Actor.h"
+#include "types/CombatCoverEdge.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSNavmeshTriHandle.h"
+#include "types/BSNavmeshEdgeHandle.h"
+#include "types/CombatCoverEdgeSegment.h"
+#include "types/CombatCoverSegment.h"
+#include "types/CombatCoverReservation.h"
 
 // @f4 0x141003ba0
 namespace ns_CombatCoverSegment_CheckOffset_CombatCoverMap {
@@ -119,17 +127,6 @@ public:
     float fLOSOffsetArray[2];
 };
 
-class CombatCoverEdge
-{
-public:
-    unsigned char hEdge[0x18];
-    NiPoint3 VertexArray[2];
-    NiPoint3 Normal;
-    NiPoint3 EdgeVector;
-    float fLength;
-    unsigned int uiCoverKey;
-    unsigned short usCoverEdgeIndexArray[2];
-};
 
 class CombatCoverLocation;
 
@@ -340,37 +337,9 @@ namespace ns_CombatCoverReservation_ReserveCoverSegment {
 // src: PDB 1.10.155 (class, struct, member, enumeration and layout names of the stand-in types; gaps named by offset)
 
 class CombatObject;
-struct BSFastNavmeshEdgeHandle;
-class BSNavmeshInfo;
 
-// src: PDB 1.10.155 (members, the size, 0x10)
-struct BSNavmeshTriHandle
-{
-    BSNavmeshInfo* pNavMeshInfo;
-    unsigned short usTriangle;
-    unsigned char unknown00a[0x6];
-};
 
-// src: PDB 1.10.155 (base, the size, 0x18, gap named by offset)
-struct BSNavmeshEdgeHandle : public BSNavmeshTriHandle
-{
-    unsigned char unknown010[0x8];
-};
 
-// src: PDB 1.10.155 (members at their offsets, the size, 0x58)
-class CombatCoverEdge
-{
-public:
-    unsigned int QCoverKey() const { return uiCoverKey; }
-
-    BSNavmeshEdgeHandle hEdge;              // 00
-    NiPoint3 VertexArray[2];                // 18
-    NiPoint3 Normal;                        // 30
-    NiPoint3 EdgeVector;                    // 3c
-    float fLength;                          // 48
-    unsigned int uiCoverKey;                // 4c
-    unsigned short usCoverEdgeIndexArray[2]; // 50
-};
 
 // src: PDB 1.10.155 (enumeration)
 enum ACTOR_STANCE
@@ -422,13 +391,6 @@ public:
     CombatFlagsT<short> Flags;                // 06
 };
 
-// src: PDB 1.10.155 (base, members at their offsets, the size, 0x18)
-class CombatCoverEdgeSegment : public CombatCoverData
-{
-public:
-    float fOffsetArray[2];                    // 08
-    float fLOSOffsetArray[2];                 // 10
-};
 
 class CombatCoverLocation;
 
@@ -529,24 +491,7 @@ void CombatCoverReservation::ReserveCoverSegment(CombatCoverLocation* apCoverLoc
 namespace ns_CombatCoverReservation_FindClosestFreeSegment {
 class CombatCoverLocation;
 
-// Layout not used here; the pdb gives only its size (24 bytes).
-class BSNavmeshEdgeHandle {
-public:
-    uint64_t uiUnknown00;   // meaning unknown
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-};
 
-class CombatCoverEdge {
-public:
-    BSNavmeshEdgeHandle hEdge;
-    NiPoint3 VertexArray[2];
-    NiPoint3 Normal;
-    NiPoint3 EdgeVector;
-    float fLength;
-    unsigned int uiCoverKey;
-    unsigned short usCoverEdgeIndexArray[2];
-};
 
 class CombatCoverSegment {
 public:
@@ -611,22 +556,9 @@ bool CombatCoverReservation::FindClosestFreeSegment(const CombatCoverSegment& ar
 }   // namespace ns_CombatCoverReservation_FindClosestFreeSegment
 
 // @f4 0x141004de0
-namespace ns_CombatCoverReservation_FindSegmentIntersection {
 struct CombatCoverLocation;
 
-struct CombatCoverSegment {
-    CombatCoverLocation* pCoverLocation;
-    float fStart;
-    float fEnd;
-};
 
-class CombatCoverReservation {
- public:
-    bool FindSegmentIntersection(const CombatCoverSegment& arSegment1,
-                                 const CombatCoverSegment& arSegment2,
-                                 float afWidth,
-                                 CombatCoverSegment& arIntersectionSegment) const;
-};
 
 extern "C" float real_3f000000;
 
@@ -659,4 +591,3 @@ bool CombatCoverReservation::FindSegmentIntersection(const CombatCoverSegment& a
         return false;
     }
 }
-}   // namespace ns_CombatCoverReservation_FindSegmentIntersection

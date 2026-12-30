@@ -20,6 +20,8 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/TESPackageData.h"
 #include "shared/TESObjectWEAP.h"
+#include "types/PackageTarget.h"
+#include "types/PackageLocation.h"
 
 // @f4 0x140723fd0
 namespace ns_PackageDataUseWeapon_lambda_3917b636_operator_call {
@@ -320,8 +322,6 @@ public:
 
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
 
-struct PackageTarget;
-struct PackageLocation;
 extern void PackageTarget_SaveGame(PackageTarget*, BGSSaveFormBuffer*);
 extern void PackageLocation_SaveGame(PackageLocation*, BGSSaveFormBuffer*);
 extern void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer*, TESForm*, bool);
@@ -507,7 +507,6 @@ void UseWeaponActorPackageData::HandleDeletedReference()
 }   // namespace ns_UseWeaponActorPackageData_HandleDeletedReference
 
 // @f4 0x140724b70
-namespace ns_UseWeaponActorPackageData_SaveGame {
 // src: RTTI .?AVUseWeaponActorPackageData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class UseWeaponActorPackageData {
@@ -521,7 +520,6 @@ public:
 void UseWeaponActorPackageData::SaveGame()
 {
 }
-}   // namespace ns_UseWeaponActorPackageData_SaveGame
 
 // @f4 0x140724b80
 namespace ns_UseWeaponActorPackageData_LoadGame {

@@ -2,15 +2,9 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "types/hkColor.h"
 
 // @f4 0x1419cf280
-namespace ns_hkColor_getSpectrumColor {
-class hkColor
-{
-public:
-    static unsigned int rgbFromFloats(float red, float green, float blue, float alpha);
-    static unsigned int getSpectrumColor(float value);
-};
 
 // src: PC_PDB_2019 0x1419cf280
 unsigned int hkColor::getSpectrumColor(float value)
@@ -32,7 +26,6 @@ unsigned int hkColor::getSpectrumColor(float value)
     }
     return rgbFromFloats(color(0), color(1), color(2), 1.0f);
 }
-}   // namespace ns_hkColor_getSpectrumColor
 
 // @f4 0x1419cf3a0
 namespace ns_HSVtoRGB {

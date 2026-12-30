@@ -7,6 +7,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
+#include "types/TESPackage.h"
 
 // @f4 0x1406efd40
 namespace ns_BGSProcedurePatrol_ProcessStaticPath {
@@ -16,7 +17,6 @@ class TESObjectREFR;
 class TESWorldSpace;
 class Actor;
 class ActorMover;
-class TESPackage;
 
 void BSTArrayBase_ctor(BSTArrayBase* apArray);
 void BSTArrayBase_dtor(BSTArrayBase* apArray);

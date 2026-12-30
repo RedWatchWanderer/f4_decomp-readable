@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "NiObject.h"
 #include <new>
+#include "types/NiCloningProcess.h"
 
 // @f4 0x141c770c0
 namespace ns_NiPSysRadialFieldModifier_CreateClone {
@@ -24,7 +25,6 @@ protected:
 
 
 extern __declspec(thread) unsigned int etMemContextS;
-class NiCloningProcess;
 class MemoryContext {
 public:
     explicit MemoryContext(unsigned int current) : previous(etMemContextS) { etMemContextS = current; }

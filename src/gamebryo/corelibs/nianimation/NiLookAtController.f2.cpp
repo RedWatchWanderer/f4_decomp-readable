@@ -6,10 +6,10 @@
 #include <xmmintrin.h>
 #include <cmath>
 #include "NiObjectNET.h"
+#include "types/NiUpdateData.h"
 
 // @f4 0x141c3d5e0
 namespace ns_NiLookAtController_Update {
-class NiUpdateData;
 class NiNode;
 class NiTimeController;
 

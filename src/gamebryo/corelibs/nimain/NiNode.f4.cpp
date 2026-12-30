@@ -14,6 +14,30 @@
 #include "NiBound.h"
 #include "NiObjectNET.h"
 #include "shared/BSTAtomicValue.h"
+#include "types/NiCloningProcess.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSFadeNode.h"
+#include "types/BSGeometry.h"
+#include "types/BSLines.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/BSTriShape.h"
+#include "types/NiAlphaProperty.h"
+#include "types/NiControllerManager.h"
+#include "types/NiCullingProcess.h"
+#include "types/NiGeometry.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiParticleSystem.h"
+#include "types/NiParticles.h"
+#include "types/NiRTTI.h"
+#include "types/NiStream.h"
+#include "types/NiSwitchNode.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiTriStrips.h"
+#include "types/NiUpdateData.h"
+#include "types/bhkNPCollisionObject.h"
 
 // @f4 0x141b983c0
 namespace ns_NiNode_CreateClone {
@@ -27,7 +51,6 @@ struct MemoryContextScope {
     uint32_t uiPrevious;
 };
 
-class NiCloningProcess;
 
 class NiAVObject {
 protected:
@@ -283,36 +306,12 @@ namespace ns_NiNode_DetachChildAt_NiPointer {
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (T0, TInterface) are ours; untouched ranges
 // are gaps named by their offset)
-class BSDynamicTriShape;
-class BSFadeNode;
-class BSGeometry;
-class BSLines;
-class BSMultiBoundNode;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class BSTriShape;
 class NiAVObject;
-class NiAlphaProperty;
-class NiCloningProcess;
-class NiControllerManager;
-class NiCullingProcess;
-class NiGeometry;
 class NiLight;
 class NiNode;
-class NiObjectGroup;
-class NiParticleSystem;
-class NiParticles;
-class NiRTTI;
-class NiStream;
-class NiSwitchNode;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiTriStrips;
-class NiUpdateData;
 class PerformOpFunc;
 class bhkBlendCollisionObject;   // no PDB type record: the class key is not known
 class bhkLimitedHingeConstraint;   // no PDB type record: the class key is not known
-class bhkNPCollisionObject;
 class bhkNiCollisionObject;   // no PDB type record: the class key is not known
 class bhkRigidBody;   // no PDB type record: the class key is not known
 

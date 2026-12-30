@@ -15,6 +15,12 @@
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
 #include "TESForm.h"
+#include "types/TESPackage.h"
+#include "types/BGSLocation.h"
+#include "types/TESObjectCELL.h"
+#include "types/MiddleLowProcessData.h"
+#include "types/MiddleHighProcessData.h"
+#include "types/HighProcessData.h"
 
 // @f4 0x14059bc50
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -110,7 +116,6 @@ namespace ns_BGSSceneActionPackage_StartAction {
 class Actor;
 class BGSScene;
 class TESObjectREFR;
-class TESPackage;
 class ActorValueInfo;
 
 template <unsigned Bits, unsigned AgeBits> class BSUntypedPointerHandle {
@@ -211,7 +216,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> H;
@@ -324,8 +328,6 @@ void BGSSceneActionPackage::StartAction(BGSScene *apParentScene) {
 // @f4 0x14059bf80
 namespace ns_BGSSceneActionPackage_UpdateAction {
 class BGSScene;
-class BGSLocation;
-class TESObjectCELL;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -629,9 +631,6 @@ public:
 };
 
 // src: PC_PDB_2019 (AIProcess)
-class MiddleLowProcessData;
-class MiddleHighProcessData;
-class HighProcessData;
 class AIProcess
 {
 public:

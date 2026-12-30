@@ -5,19 +5,14 @@
 #include "BSTArray_inst.h"
 #include "hkbContext.h"
 #include "hkbGeneratorOutput.h"
+#include "NiAVObject.h"
+#include "NiTransform.h"
+#include "types/BSFlattenedBoneRef.h"
 
 // src: PC_PDB_2019 0x1416286a0
 
-class NiAVObject;
 class hkbFootIkDriver;
-struct NiTransform;
 
-// src: PDB 1.10.155
-struct BSFlattenedBoneRef
-{
-    NiAVObject* spBaseObj;   // 0x0
-    int iBone;               // 0x8
-};
 
 // src: PDB 1.10.155
 class hkbRagdollInterface

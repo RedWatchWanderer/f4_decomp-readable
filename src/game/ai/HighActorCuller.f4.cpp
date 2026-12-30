@@ -9,6 +9,9 @@
 #include "shared/NiFrustum.h"
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
+#include "TESObjectREFR.h"
+#include "Actor.h"
+#include "types/HighActorCuller.h"
 
 // @f4 0x140e92c00
 namespace ns_HighActorCuller_dtor {
@@ -238,17 +241,7 @@ public:
 };
 
 
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    bool GetEditorDead() const;     // src: PC_PDB_2019 0x1403f3ae0
-};
 
-// src: RTTI (Actor: its TESObjectREFR base is at 0)
-class Actor : public TESObjectREFR
-{
-};
 
 // src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 // Holds the pointer only: the reference it stands for is dropped by BSScopedHandleRef below.
@@ -289,14 +282,6 @@ private:
     BSScopedHandleRef& operator=(const BSScopedHandleRef&);
 };
 
-// src: RTTI (HighActorCuller)
-// src: PC_PDB_2019 (its virtual table: the scalar deleting destructor in slot 0, Operate in slot 1)
-class HighActorCuller
-{
-public:
-    virtual ~HighActorCuller();
-    virtual void Operate(Actor* apActor);   // src: PC_PDB_2019 0x140e92f70
-};
 
 // src: PC_PDB_2019 (<lambda_264b37429086d0a338e9691c1c4c186c>, a lambda of Game/AI/HighActorCuller.cpp)
 // src: reasoned name (the closure type; it holds the culler pointer it captured by reference)
@@ -361,17 +346,7 @@ public:
 };
 
 
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    bool GetEditorDead() const;     // src: PC_PDB_2019 0x1403f3ae0
-};
 
-// src: RTTI (Actor: its TESObjectREFR base is at 0)
-class Actor : public TESObjectREFR
-{
-};
 
 // src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 // Holds the pointer only: the reference it stands for is dropped by BSScopedHandleRef below.
@@ -412,14 +387,6 @@ private:
     BSScopedHandleRef& operator=(const BSScopedHandleRef&);
 };
 
-// src: RTTI (HighActorCuller)
-// src: PC_PDB_2019 (its virtual table: the scalar deleting destructor in slot 0, Operate in slot 1)
-class HighActorCuller
-{
-public:
-    virtual ~HighActorCuller();
-    virtual void Operate(Actor* apActor);   // src: PC_PDB_2019 0x140e92f70
-};
 
 // src: PC_PDB_2019 (<lambda_264b37429086d0a338e9691c1c4c186c>, a lambda of Game/AI/HighActorCuller.cpp)
 // src: reasoned name (the closure type; it holds the culler pointer it captured by reference)

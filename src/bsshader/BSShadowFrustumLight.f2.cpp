@@ -15,6 +15,15 @@
 #include "shared/NiFrustum.h"
 #include "NiAVObject.h"
 #include "shared/NiRect.h"
+#include "types/BSGeometry.h"
+#include "types/BSFadeNode.h"
+#include "types/BSPortal.h"
+#include "types/BSPortalGraph.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSLensFlareRenderData.h"
+#include "types/NiNode.h"
+#include "types/NiPlane.h"
+#include "types/NiFrustumPlanes.h"
 
 // @f4 0x1428d9280
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -211,29 +220,10 @@ extern BSGraphics::RenderTargetManager BSGraphics_gRenderTargetManager;
 
 class NiLight;
 class NiTexture;
-class BSGeometry;
-class BSFadeNode;
-class BSPortal;
-class BSPortalGraph;
-class BSMultiBoundNode;
-class BSLensFlareRenderData;
 class BSShaderAccumulator;
-class NiNode;
 
 
-// src: PC_PDB_2019 NiPlane (16 bytes)
-struct NiPlane {
-    NiPoint3 m_kNormal;
-    float m_fConstant;
-};
 
-// src: PC_PDB_2019 NiFrustumPlanes (112 bytes)
-struct NiFrustumPlanes {
-    NiPlane m_akCullingPlanes[6];
-    unsigned int m_uiActivePlanes;
-    unsigned int m_uiBasePlaneStates;
-    unsigned int m_Pad[2];
-};
 
 // src: PC_PDB_2019 BSLight (400 bytes)
 class BSLight : public NiRefObject {

@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <float.h>
+#include "types/MemoryManager.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c77d10
 void NiTimeController_LoadBinary();
@@ -50,7 +52,6 @@ void NiPSysResetOnLoopCtlr_IsEqual(void)
 
 // @f4 0x141c77d60
 namespace ns_NiPSysResetOnLoopCtlr_CreateObject {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) int32_t etMemContextS;
@@ -216,7 +217,6 @@ void* NiPSysResetOnLoopCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c77f80
 namespace ns_NiPSysResetOnLoopCtlr_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysResetOnLoopCtlr_ms_RTTI;
 
 class NiPSysResetOnLoopCtlr {

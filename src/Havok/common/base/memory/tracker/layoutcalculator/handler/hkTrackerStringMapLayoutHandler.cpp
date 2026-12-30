@@ -1,14 +1,13 @@
 // Functions of Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerStringMapLayoutHandler in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkTrackerTypeTreeNode.h"
+#include "types/hkTrackerLayoutCalculator.h"
+#include "types/hkTrackerStringMapLayoutHandler.h"
 
 // @f4 0x141ac5340
-namespace ns_hkTrackerStringMapLayoutHandler_getSize {
-class hkTrackerTypeTreeNode; class hkTrackerLayoutCalculator;
-class hkTrackerStringMapLayoutHandler { public: virtual unsigned __int64 getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*); };
 // src: PC_PDB_2019 0x141ac5340
 unsigned __int64 hkTrackerStringMapLayoutHandler::getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*) { return 24; }
-}   // namespace ns_hkTrackerStringMapLayoutHandler_getSize
 
 // @f4 0x141ac5350
 void hkCachedHashMap_getCapacity();

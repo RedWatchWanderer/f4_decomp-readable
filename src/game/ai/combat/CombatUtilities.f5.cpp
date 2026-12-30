@@ -37,6 +37,10 @@
 #include "shared/BSPathingSolution.h"
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "AIProcess.h"
+#include "types/BGSAttackData.h"
+#include "types/VATS.h"
+#include "types/BGSProjectileData.h"
+#include "types/EquippedItem.h"
 
 // @f4 0x1410ae1c0
 namespace ns_CombatUtilities_GetFacingTarget {
@@ -148,7 +152,6 @@ public:
     T* pObject;
 };
 
-class BGSAttackData;
 
 // The body point a line-of-sight test aims at. This function passes 2 and 3; the names and the other values are
 // descriptive and not checked against the symbols.
@@ -203,14 +206,6 @@ public:
     BSTArray<ActorHandle, BSTArrayHeapAllocator> HighActorHandleArray;
 };
 
-// src: PC_PDB_2019 (name). The one member is reasoned from 0x1410ae1c0, which tests it against 1; its name is
-// descriptive.
-class VATS
-{
-public:
-    char unknown00[0x40];
-    int eMode;
-};
 
 // src: PC_PDB_2019 (name). The mask table is reasoned from 0x1410ae1c0, which reads entry 30; its name is
 // descriptive.
@@ -394,7 +389,6 @@ Actor* CombatUtilities::GetFacingTarget(Actor* apAttacker, float afRadius, BGSAt
 namespace ns_CombatUtilities_CalculateAnticipatedMeleeAttackResult {
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 
-class BGSAttackData;
 class TBO_InstanceData : public BSIntrusiveRefCounted {
 public:
   virtual ~TBO_InstanceData();
@@ -552,14 +546,6 @@ public:
     unsigned int GetCurrentCollisionGroup() const;
 };
 
-// src: PC_PDB_2019 0x1410b0dc0
-struct BGSProjectileData
-{
-    unsigned int iFlags; // 0x0
-    float fGravity;      // 0x4
-    uint8_t pad08[0x38];
-    float fForce;        // 0x40
-};
 
 // src: PC_PDB_2019 0x1410b0dc0
 class BGSProjectile
@@ -1772,7 +1758,6 @@ bool CalculateAnticipatedPathLocationAndDirection(Actor* apActor, float afTime, 
 
 // @f4 0x1410b9b60
 namespace ns_CalculateActorRange_lambda_303410dd_lambda_45b2f58a {
-class EquippedItem;
 
 class TBO_InstanceData {
 public:
@@ -1950,7 +1935,6 @@ struct EquippedRangeVisitor {
     float& range;
 };
 
-class EquippedItem;
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -2064,7 +2048,6 @@ struct EquippedRangeVisitor {
     float& range;
 };
 
-class EquippedItem;
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:

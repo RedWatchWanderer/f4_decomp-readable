@@ -2,22 +2,24 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <math.h>
+#include "types/NiRTTI.h"
+#include "types/NiParticles.h"
+#include "types/BSLight.h"
+#include "types/BSMergeInstancedTriShape.h"
+#include "types/BSMultiIndexTriShape.h"
+#include "shared/BSShader.h"
+#include "types/ShadowSceneNode.h"
+#include "types/BSEffectShaderData.h"
+#include "shared/NiColor.h"
 
 // @f4 0x1427cae10
 namespace ns_BSEffectShaderProperty_GetRenderPasses {
-class NiRTTI;
 class NiAlphaProperty;
-class NiParticles;
 class BSGeometry;
-class BSLight;
-class BSMergeInstancedTriShape;
-class BSMultiIndexTriShape;
 class BSParticleShaderCubeEmitter;
 class BSRenderPass;
-class BSShader;
 class BSShaderAccumulator;
 class BSShaderProperty;
-class ShadowSceneNode;
 
 // The per-thread memory context of the allocator.
 extern __declspec(thread) unsigned int etMemContextS;
@@ -189,7 +191,6 @@ public:
     ShadowSceneNode* pActiveShadowSceneNode;
 };
 
-class BSEffectShaderData;
 class BSShaderProperty : public NiRefObject {
 public:
     class RenderPassArray {
@@ -298,7 +299,6 @@ extern bool BSEffectShaderProperty_bLightingEnabled;
 extern unsigned char BSShaderManager_ucCurrentMeshLODLevel;
 extern bool BSShaderManager_St_ForceEffectShaderPremultAlpha;
 
-class NiColor;
 class BSEffectShaderProperty : public BSShaderProperty {
 public:
     virtual RenderPassArray* GetRenderPasses(BSGeometry* apGeom, unsigned int auiRenderMode, BSShaderAccumulator* apAccumulator);

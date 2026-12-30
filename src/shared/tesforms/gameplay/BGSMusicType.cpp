@@ -295,7 +295,6 @@ void BGSMusicType_DoClearDucking_List::BGSMusicType_DoClearDucking()
 }   // namespace ns_BGSMusicType_DoClearDucking
 
 // @f4 0x1404bb830
-namespace ns_BGSMusicType_ctor {
 // BGSMusicType constructor.  src: RTTI (??_7BGSMusicType@@6B@ and the BSIMusicType RTTI base)
 extern char BGSMusicType_vftable_TESForm[];   // BGSMusicType primary vtable
 extern char BGSMusicType_vftable_BSIMusicType[];   // BGSMusicType secondary (BSIMusicType) vtable
@@ -337,7 +336,6 @@ BGSMusicType::BGSMusicType()
     BSFixedString_ctor(&cFormEditorID_pData);
     formType = 0x71;
 }
-}   // namespace ns_BGSMusicType_ctor
 
 // @f4 0x1404bb890
 namespace ns_BGSMusicType_dtor {
@@ -858,17 +856,8 @@ bool BGSMusicType_SetFormEditorID(BGSMusicType* object)
 }   // namespace ns_BGSMusicType_SetFormEditorID
 
 // @f4 0x1404bbe30
-namespace ns_TESForm_InitItemTT_BGSMusicTrackFormWrapper {
 class TESFile;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    TESFile* GetFile(int aIndex);
-    static void AddCompileIndex(unsigned int& aFormID, TESFile* apFile);
-};
 
 class BGSMusicTrackFormWrapper : public TESForm
 {
@@ -889,7 +878,6 @@ bool TESForm_InitItemTT_BGSMusicTrackFormWrapper(BGSMusicTrackFormWrapper** apSl
     }
     return true;
 }
-}   // namespace ns_TESForm_InitItemTT_BGSMusicTrackFormWrapper
 
 // @f4 0x1404bbeb0
 namespace ns_IsInArray_uint_BSScrapArrayAllocator {

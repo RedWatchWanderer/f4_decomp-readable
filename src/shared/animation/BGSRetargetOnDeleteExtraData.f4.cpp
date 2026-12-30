@@ -11,6 +11,8 @@
 #include "Actor.h"
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "IAnimationGraphManagerHolder.h"
 
 // @f4 0x1400371f0
 namespace ns_BGSRetargetOnDeleteExtraData_dtor {
@@ -33,20 +35,11 @@ public:
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 
 namespace BGSInventoryListEvent {
 struct Event;
 }
 
-// Something that owns animation graphs.  src: PC_PDB_2019 IAnimationGraphManagerHolder
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-
-    // IAnimationGraphManagerHolder::Retarget3D.  src: PC_PDB_2019 0x14081d450
-    void Retarget3D(bool abRemapBones);
-};
 
 // A placed reference.  src: PC_PDB_2019 (TESObjectREFR bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>,

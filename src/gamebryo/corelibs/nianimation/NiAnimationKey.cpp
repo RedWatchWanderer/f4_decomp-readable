@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include "shared/VirtualObject.h"
 #include "shared/NiQuaternion.h"
+#include "types/NiFloatKey.h"
 
 // @f4 0x141c2bf80
 int NiAnimationKey_CreateFromStream()
@@ -99,7 +100,6 @@ bool NiAnimationKey::OkayToInsert(float fTime, NiAnimationKey const* pkKeys,
 
 // @f4 0x141c2c670
 namespace ns_NiEulerRotKey_ctor {
-struct NiFloatKey;
 struct NiQuaternion
 {
     float m_fW, m_fX, m_fY, m_fZ;

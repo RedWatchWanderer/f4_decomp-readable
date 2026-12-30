@@ -10,6 +10,7 @@
 #include "shared/NiRefObj.h"
 #include "Setting.h"
 #include "shared/FixedString.h"
+#include "types/PositionPlayerEvent.h"
 
 // @f4 0x142a9f310
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Main {
@@ -1861,7 +1862,6 @@ void atexit_pPlayer()
 
 // @f4 0x142bdb440
 namespace ns_atexit_MainSinks_pathManagerPositionPlayerEventAdapter {
-struct PositionPlayerEvent;
 struct TESSleepStartEvent;
 struct TESSleepStopEvent;
 struct TESWaitStartEvent;
@@ -2448,7 +2448,6 @@ struct TESSleepStartEvent;
 struct TESSleepStopEvent;
 struct TESWaitStartEvent;
 struct TESWaitStopEvent;
-struct PositionPlayerEvent;
 
 // Receiver of one kind of game event.
 template <class T>

@@ -21,6 +21,10 @@
 #include "shared/hknpMaterialIdDiscriminant.h"
 #include "NiPoint3A.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/hknpEventHandlerInput.h"
+#include "types/bhkRagdollPenetrationUtil.h"
+#include "types/CellHfCollision.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x1406372c0
 namespace ns_LoadedAreaBound_KillSDM {
@@ -200,7 +204,6 @@ public:
     char objectState[0x28];
 };
 
-struct hknpEventHandlerInput;
 struct hknpEvent;
 struct hknpEventSignal;
 typedef void (*hknpEventHandler)(const hknpEventHandlerInput&, const hknpEvent&);
@@ -668,11 +671,6 @@ extern const hkVector4f activateVelC;
 extern const float fBS2HkScaleSC_LoadedAreaBound;
 extern const float xmm_7fffffff7fffffff7fffffff7fffffff;
 
-class bhkRagdollPenetrationUtil : public hkaNpRagdollRaycastInterface, public BSIntrusiveRefCounted {
-    unsigned char m_state[60];
-public:
-    bool bAttemptToInitializeNextUpdate;
-};
 
 template<>
 class BSTSmartPointer<bhkRagdollPenetrationUtil, BSTSmartPointerIntrusiveRefCount> {
@@ -837,14 +835,6 @@ class bhkWorld {
   public:
     char worldState[0x60];
     hknpBSWorld *spWorldNP;
-};
-class CellHfCollision {
-  public:
-    void CalcAabb(hkAabb &) const;
-};
-class ExtraDataList {
-  public:
-    CellHfCollision *GetCellHfCollision() const;
 };
 class TESObjectCELL {
   public:

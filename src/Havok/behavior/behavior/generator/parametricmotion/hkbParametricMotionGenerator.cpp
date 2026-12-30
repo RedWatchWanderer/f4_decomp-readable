@@ -14,6 +14,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "shared/hkRefObj.h"
+#include "types/hkGeometry.h"
 
 // @f4 0x1419b0c20
 namespace ns_hkMath_quadSin_hkbParametricMotionGenerator {
@@ -735,9 +736,6 @@ public:
     int m_initialCapacity;
 };
 
-struct hkGeometry : public hkReferencedObject {
-    hkArray<hkVector4f> m_vertices;
-};
 
 extern int hkString_memSet(void* buf, int value, int n) throw();
 
@@ -1092,57 +1090,11 @@ void hkbParametricMotionGenerator::sampleWeights(const hkVector4f& inParam, hkLo
 
 // @f4 0x1419b23d0
 namespace ns_hkArrayUtil_constructWithArray_hkRefPtr_hkbGenerator {
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-    void addReference() const
-    {
-        if (m_memSizeAndFlags != 0)
-        {
-            long oldValue;
-            long newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                const unsigned long value = static_cast<unsigned long>(oldValue);
-                newValue = static_cast<long>((value & 0xffff0000UL) | ((value + 1) & 0xffffUL));
-            } while (_InterlockedCompareExchange(
-                         &m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-private:
-    union
-    {
-        struct
-        {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        mutable volatile long m_memSizeAndRefCount;
-    };
-};
 
 class hkbGenerator : public hkReferencedObject
 {
 };
 
-template <class T>
-class hkRefPtr
-{
-public:
-    hkRefPtr(const hkRefPtr& other)
-    {
-        if (other.m_pntr)
-            other.m_pntr->addReference();
-        m_pntr = other.m_pntr;
-    }
-
-private:
-    T* m_pntr;
-};
 
 namespace hkTrait
 {
@@ -1638,11 +1590,6 @@ void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc) {
 
 // @f4 0x1419b2c60
 namespace ns_hkArrayBase_hkSimdFloat32_expandBy {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
 struct hkResult
 {
@@ -1651,11 +1598,6 @@ struct hkResult
     hkResultEnum m_enum;
 };
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {

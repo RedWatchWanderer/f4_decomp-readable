@@ -10,6 +10,7 @@
 #include <emmintrin.h>
 #include "NiRefObject.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/NiCollisionObject.h"
 
 // @f4 0x1402ff190
 namespace ns_BGSStaticCollection_lambda_e6d70c67_operator_call {
@@ -345,8 +346,6 @@ public:
     NiNode(unsigned int uiArrayLength);
 };
 
-class NiCollisionObject : public NiObject {
-};
 class bhkPhysicsSystem;
 
 void NiAVObject_SetCollisionObject(NiAVObject* self, NiCollisionObject* pkCollisionObject);   // NiAVObject::SetCollisionObject

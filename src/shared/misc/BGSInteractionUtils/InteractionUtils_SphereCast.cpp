@@ -13,9 +13,10 @@
 #include <intrin.h>
 #include "NiAVObject.h"
 #include "shared/hknpQueryFilterData.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
+#include "types/hkRefCountedProperties.h"
 
-class BGSKeyword;
-class TBO_InstanceData;
 class TESObjectCELL;
 class hknpBSWorld;
 
@@ -122,7 +123,6 @@ void hknpBSWorld_markForRead(hknpBSWorld* apWorld);
 void hknpBSWorld_unmarkForRead(hknpBSWorld* apWorld);
 void hknpBSWorld_unmarkForWrite(hknpBSWorld* apWorld);
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:

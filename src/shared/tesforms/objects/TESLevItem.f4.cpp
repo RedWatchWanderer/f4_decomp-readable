@@ -4,6 +4,7 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 #include "MemoryManager.h"
+#include "types/LEVELED_OBJECT.h"
 
 // @f4 0x14031d500
 namespace ns_ConcreteObjectFormFactory_TESLevItem_56_18_1_ctor {
@@ -114,7 +115,6 @@ public:
 };
 
 class TESGlobal;
-class LEVELED_OBJECT;
 class __declspec(novtable) TESLeveledList {
 public:
     TESLeveledList() { TESLeveledList_ctor(this); }

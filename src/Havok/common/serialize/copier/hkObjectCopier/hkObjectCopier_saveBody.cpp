@@ -4,20 +4,11 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkRelocationInfo.h"
+#include "types/hkClass.h"
 
 template <typename T> class hkLocalArray;
-class hkRelocationInfo;
 
-// src: Havok 2013.2 hkClass.h (the methods this function calls)
-class hkClass
-{
-public:
-    const char* getName() const;
-    const hkClassMember& getMember(int i) const;
-    const hkClassMember* getMemberByName(const char* name) const;
-    int getNumMembers() const;
-    int getObjectSize() const;
-};
 
 // src: Havok 2013.2 hkClassEnum.h (the methods this function calls)
 class hkClassEnum

@@ -1,9 +1,9 @@
 // Functions of Havok/animation/animation/mapper/hkaSkeletonMapperUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkaSkeletonMapperUtils.h"
 
 // @f4 0x1419a88a0
-namespace ns_hkaSkeletonMapperUtils_scaleMapping {
 class hkaSkeleton;
 
 class hkaSkeletonMapperData
@@ -39,11 +39,6 @@ public:
     hkaSkeletonMapperData m_mapping;
 };
 
-class hkaSkeletonMapperUtils
-{
-public:
-    static void scaleMapping(hkaSkeletonMapper& mapper, hkReal scale);
-};
 
 // src: PC_PDB_2019 0x1419a88a0
 void hkaSkeletonMapperUtils::scaleMapping(hkaSkeletonMapper& mapper, hkReal scale)
@@ -65,4 +60,3 @@ void hkaSkeletonMapperUtils::scaleMapping(hkaSkeletonMapper& mapper, hkReal scal
         endTransform.setTranslation(endTranslation);
     }
 }
-}   // namespace ns_hkaSkeletonMapperUtils_scaleMapping

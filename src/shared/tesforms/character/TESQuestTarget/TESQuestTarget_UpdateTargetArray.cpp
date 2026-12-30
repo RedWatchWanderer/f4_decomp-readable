@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "shared/HandleManager.h"
+#include "types/BGSKeyword.h"
 
 namespace BSContainer {
     enum ForEachResult {
@@ -203,7 +204,6 @@ public:
     T* end() { return this->size == 0 ? 0 : static_cast<T*>(this->GetData()) + this->size; }
 };
 
-class BGSKeyword;
 class TESQuestTarget;
 
 struct ConditionCheckParams

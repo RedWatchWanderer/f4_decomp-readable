@@ -6,6 +6,8 @@
 #include "Setting.h"
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "types/BSShaderProperty.h"
+#include "types/BSGeometry.h"
 
 // @f4 0x1428bdd40
 namespace ns_BSMultiIndexTriShape_CreateClone {
@@ -102,9 +104,6 @@ struct XMFLOAT4X4
 
 
 
-class BSShaderProperty : public NiRefObject
-{
-};
 
 // Scatter table header (hash map storage); only the fields the constructor touches are named.
 struct CloneScatterTable
@@ -131,54 +130,6 @@ public:
     NiPoint3 kScale;
 };
 
-class BSGeometry
-{
-public:
-    virtual ~BSGeometry();
-    uint64_t uiUnknown008;   // meaning unknown
-    uint64_t uiUnknown010;   // meaning unknown
-    uint64_t uiUnknown018;   // meaning unknown
-    uint64_t uiUnknown020;   // meaning unknown
-    uint64_t uiUnknown028;   // meaning unknown
-    uint64_t uiUnknown030;   // meaning unknown
-    uint64_t uiUnknown038;   // meaning unknown
-    uint64_t uiUnknown040;   // meaning unknown
-    uint64_t uiUnknown048;   // meaning unknown
-    uint64_t uiUnknown050;   // meaning unknown
-    uint64_t uiUnknown058;   // meaning unknown
-    uint64_t uiUnknown060;   // meaning unknown
-    uint64_t uiUnknown068;   // meaning unknown
-    uint64_t uiUnknown070;   // meaning unknown
-    uint64_t uiUnknown078;   // meaning unknown
-    uint64_t uiUnknown080;   // meaning unknown
-    uint64_t uiUnknown088;   // meaning unknown
-    uint64_t uiUnknown090;   // meaning unknown
-    uint64_t uiUnknown098;   // meaning unknown
-    uint64_t uiUnknown0A0;   // meaning unknown
-    uint64_t uiUnknown0A8;   // meaning unknown
-    uint64_t uiUnknown0B0;   // meaning unknown
-    uint64_t uiUnknown0B8;   // meaning unknown
-    uint64_t uiUnknown0C0;   // meaning unknown
-    uint64_t uiUnknown0C8;   // meaning unknown
-    uint64_t uiUnknown0D0;   // meaning unknown
-    uint64_t uiUnknown0D8;   // meaning unknown
-    uint64_t uiUnknown0E0;   // meaning unknown
-    uint64_t uiUnknown0E8;   // meaning unknown
-    uint64_t uiUnknown0F0;   // meaning unknown
-    uint64_t uiUnknown0F8;   // meaning unknown
-    uint64_t uiUnknown100;   // meaning unknown
-    uint64_t uiUnknown108;   // meaning unknown
-    uint64_t uiUnknown110;   // meaning unknown
-    uint64_t uiUnknown118;   // meaning unknown
-    uint64_t uiUnknown120;   // meaning unknown
-    uint64_t uiUnknown128;   // meaning unknown
-    uint64_t uiUnknown130;   // meaning unknown
-    uint64_t uiUnknown138;   // meaning unknown
-    uint64_t uiUnknown140;   // meaning unknown
-    uint64_t uiUnknown148;   // meaning unknown
-    uint64_t uiUnknown150;   // meaning unknown
-    uint8_t ucType;   // geometry type tag (name is a guess; the constructor sets 7)
-};
 
 class BSTriShape : public BSGeometry
 {

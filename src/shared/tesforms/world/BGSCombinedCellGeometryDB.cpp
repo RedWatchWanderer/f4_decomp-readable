@@ -52,6 +52,11 @@
 #include "shared/NoOpFunctor.h"
 #include "shared/NiRefObj.h"
 #include "NiPointer.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/TESModel.h"
+#include "types/NiNode.h"
+#include "types/BSGeometry.h"
+#include "types/BSTriShape.h"
 
 // @f4 0x14035bf00
 namespace ns_BGSCombinedCellGeometryDB_lambda_3763db3e_ctor {
@@ -1559,14 +1564,7 @@ namespace ns_BGSCombinedCellGeometryDB_lambda_c1dcb444_operator_call {
 // src: RTTI
 class TESBoundObject;
 // src: symbol map
-struct BSTObjectArenaScrapAlloc;
 
-// src: PC_PDB_2019 0x140160a20
-class TESModel
-{
-public:
-    void QueueChildData(QueuedFile* apFile, unsigned int auiFlags) const;  // src: PC_PDB_2019 0x140160a20
-};
 
 // src: PC_PDB_2019 0x140152c90
 class TESForm
@@ -2405,7 +2403,6 @@ template <class Traits> struct REntryCache {
   template <class F> ResourceEntry *Acquire(const ID &, const F &);
 };
 } // namespace BSResource
-class NiNode;
 template <class T> struct NiPointer {
   T *ptr;
   NiPointer() : ptr(0) {}
@@ -4532,8 +4529,6 @@ namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_1fdfd578 {
 // BSVisit::TraverseScenegraphGeometries<<lambda_1fdfd57842a6e6bc8ee9d2d490e05701> >
 // src: PC_PDB_2019 0x140361ff0
 class NiNode;
-class BSGeometry;
-class BSTriShape;
 
 class NiAVObject
 {
@@ -4546,7 +4541,6 @@ public:
     virtual BSTriShape* IsTriShape();  // slot 10
 };
 
-class BSGeometry : public NiAVObject {};
 
 template <class T> class NiTObjectArray
 {
@@ -5605,7 +5599,6 @@ ObjQueueBase<
 
 // @f4 0x140363210
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BGSCombinedCellGeometryDB_ModelDB_StorageType_16384 {
-class NiNode;
 template <class T>
 class NiPointer {
 public:

@@ -9,6 +9,13 @@
 #include "NiRefObject.h"
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
+#include "types/NiNode.h"
+#include "NiAVObject.h"
+#include "types/BSFaceGenNiNode.h"
+#include "types/HighProcessData.h"
+#include "types/MiddleLowProcessData.h"
+#include "types/MiddleHighProcessData.h"
+#include "NiPoint2.h"
 
 // @f4 0x140e6ce20
 namespace ns_AIProcess_PendingActorHeadData_PostProcess {
@@ -85,80 +92,6 @@ public:
   }
 };
 
-class NiNode;
-class NiAVObject : public NiRefObject {
-public:
-    virtual const class NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    char objectNetState[0x28 - 0x10];
-    NiNode* m_pkParent;
-};
-class NiNode : public NiAVObject {
-public:
-    virtual void nodeSlot5();
-    virtual void nodeSlot6();
-    virtual void nodeSlot7();
-    virtual void nodeSlot8();
-    virtual void nodeSlot9();
-    virtual void nodeSlot10();
-    virtual void nodeSlot11();
-    virtual void nodeSlot12();
-    virtual void nodeSlot13();
-    virtual void nodeSlot14();
-    virtual void nodeSlot15();
-    virtual void nodeSlot16();
-    virtual void nodeSlot17();
-    virtual void nodeSlot18();
-    virtual void nodeSlot19();
-    virtual void nodeSlot20();
-    virtual void nodeSlot21();
-    virtual void nodeSlot22();
-    virtual void nodeSlot23();
-    virtual void nodeSlot24();
-    virtual void nodeSlot25();
-    virtual void nodeSlot26();
-    virtual void nodeSlot27();
-    virtual void nodeSlot28();
-    virtual void nodeSlot29();
-    virtual void nodeSlot30();
-    virtual void nodeSlot31();
-    virtual void nodeSlot32();
-    virtual void nodeSlot33();
-    virtual void nodeSlot34();
-    virtual void nodeSlot35();
-    virtual void nodeSlot36();
-    virtual void nodeSlot37();
-    virtual void nodeSlot38();
-    virtual void nodeSlot39();
-    virtual void nodeSlot40();
-    virtual void nodeSlot41();
-    virtual void nodeSlot42();
-    virtual void nodeSlot43();
-    virtual void nodeSlot44();
-    virtual void nodeSlot45();
-    virtual void nodeSlot46();
-    virtual void nodeSlot47();
-    virtual void nodeSlot48();
-    virtual void nodeSlot49();
-    virtual void nodeSlot50();
-    virtual void nodeSlot51();
-    virtual void nodeSlot52();
-    virtual void nodeSlot53();
-    virtual void nodeSlot54();
-    virtual void nodeSlot55();
-    virtual void nodeSlot56();
-    virtual void nodeSlot57();
-    virtual void nodeSlot58();
-    virtual void nodeSlot59();
-    virtual void nodeSlot60();
-    virtual void DetachChild(NiAVObject*);
-};
-class BSFaceGenNiNode : public NiNode {
-public:
-    char nodeAndRotation[0x170 - 0x30];
-    BSFaceGenAnimationData* spAnimationData;
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     virtual void referenceSlot74();
@@ -245,15 +178,6 @@ public:
     bool bChargen, bPrepareForShaders, bCreated, bCustomizationPending, bForceBake, bUpdateBodyTint;
     void Attach(TESObjectREFR*);
 };
-class HighProcessData {
-public:
-    char highProcessState[0x26c];
-    unsigned uiEyeTrackHandle;
-    char animationState[0x59b - 0x270];
-    bool bFaceGenLoadPending;
-};
-class MiddleLowProcessData;
-class MiddleHighProcessData;
 class AIProcess {
 public:
     class PendingActorHeadData : public BSFaceGenPendingHeadData {
@@ -273,7 +197,6 @@ public:
 private:
     void DoUpdate3dModel(Actor*, unsigned short);
 };
-class NiPoint2;
 extern NiPoint2 PlayerEyeSwapUV;
 extern const unsigned EyeTrackingService_uiInvalidEyeHandleC;
 namespace EyeTrackingService { void RemoveEyeTarget(unsigned&, NiPoint2*); }

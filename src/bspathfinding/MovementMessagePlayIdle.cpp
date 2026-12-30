@@ -484,7 +484,6 @@ void* IBSTCreator<MovementMessage>::AutoRegisterPathing_scalar_deleting_dtor_Mov
 }   // namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessagePlayIdle
 
 // @f4 0x142538350
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessagePlayIdle {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -514,7 +513,6 @@ IBSTCreator<MovementMessage>* BSTDerivedCreator_MovementMessagePlayIdle_ScalarDe
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessagePlayIdle
 
 // @f4 0x1425383a0
 namespace ns_MovementMessagePlayIdle_scalar_deleting_dtor {

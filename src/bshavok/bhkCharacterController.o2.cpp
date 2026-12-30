@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "NiPoint3.h"
+#include "types/BSBound.h"
 extern "C"
 {
     extern const __declspec(align(16)) int hkVector4fComparison_maskToComparison_bhkCharacterController[16 * 4];
@@ -10,15 +11,9 @@ extern "C"
 
 // @f4 0x141d9cc10
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_bhkCharacterController_CreateBoundFromAABB {
 
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_bhkCharacterController
 
-struct BSBound {
-    char pad00[0x18];
-    NiPoint3 Center;
-    NiPoint3 Extents;
-};
 
 class bhkCharacterController {
 public:
@@ -51,5 +46,4 @@ void bhkCharacterController::CreateBoundFromAABB(const hkAabb& arAABB, BSBound& 
     arBound.Center = hkVectorToNiPoint3(center, 69.99125f);
     arBound.Extents = hkVectorToNiPoint3(extents, 69.99125f);
 }
-}   // namespace ns_bhkCharacterController_CreateBoundFromAABB
 #pragma pop_macro("HK_MASKTOCMP_F")

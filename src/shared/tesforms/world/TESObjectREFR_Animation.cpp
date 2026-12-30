@@ -40,6 +40,15 @@
 #include "NiObjectNET.h"
 #include "shared/FixedString.h"
 #include "fields/TESObjectREFR.h"
+#include "types/ScrapHeap.h"
+#include "types/NiSwitchNode.h"
+#include "types/NiRTTI.h"
+#include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/ExtraDataList.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "types/NiTextKeyExtraData.h"
 
 // @f4 0x140430510
 namespace ns_TESObjectREFR_PopulateGraphProjectsToLoad {
@@ -918,7 +927,6 @@ namespace ns_TESObjectREFR_PopulateGraphNodesToTarget {
 // Vtable of BSTArrayAllocatorFunctor<BSScrapArrayAllocator>.  // src: PDB 1.10.155
 extern const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
-struct ScrapHeap;       // src: PDB 1.10.155
 
 // BSScrapArrayAllocator  // src: PDB 1.10.155
 struct BSScrapArrayAllocator
@@ -1433,9 +1441,7 @@ public:
 };
 
 class NiNode;
-class NiSwitchNode;
 class BSFadeNode;
-struct NiRTTI;
 
 class NiObject : public NiRefObject {
 public:
@@ -1785,13 +1791,10 @@ extern "C" int TESObjectREFR_Animation_lambda_89ccc007_operator_call(Cls* self, 
 // @f4 0x140432270
 namespace ns_GetAnimationSaveDetails {
 class TESObjectREFR;
-class TESObjectCELL;
 class TESBoundObject;
 class TESFile;
 class BGSInventoryList;
-struct LOADED_REF_DATA;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent
 {
 struct Event;
@@ -1801,11 +1804,6 @@ namespace ActorValueEvents
 struct ActorValueChangedEvent;
 }
 
-class ExtraDataList
-{
-public:
-    const char* GetLastFinishedSequence() const;  // src: PC_PDB_2019 0x14008b890
-};
 
 class DoorTeleportData
 {
@@ -1813,12 +1811,6 @@ public:
     TESObjectREFR* linkedDoor;  // src: reasoned name, destination reference
 };
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-    bool HasAnimationGraphManager() const;  // src: PC_PDB_2019 0x14081cdb0
-};
 
 
 
@@ -1887,7 +1879,6 @@ public:
     bool bPredestroyed;
 };
 
-class NiTextKeyExtraData;
 class NiControllerManager;
 
 // src: modding community, Gamebryo controller sequence layout

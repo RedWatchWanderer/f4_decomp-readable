@@ -4,6 +4,13 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "types/BSReloadShaderI.h"
+#include "types/BSShaderProperty.h"
+#include "types/BSGeometry.h"
+#include "types/BSLight.h"
+#include "types/ImageSpaceTexture.h"
+#include "types/BSTriShape.h"
+#include "types/ImageSpaceEffectParam.h"
 
 // @f4 0x1428c8150
 namespace ns_BSImagespaceShader_ctor {
@@ -37,10 +44,6 @@ struct ShaderList {
 };
 
 
-class __declspec(novtable) BSReloadShaderI {
-public:
-    virtual void ReloadShaders(void*);
-};
 
 class __declspec(novtable) BSShader : public NiRefObject, public BSReloadShaderI {
 public:
@@ -86,10 +89,6 @@ BSImagespaceShader::BSImagespaceShader(const char* name)
 
 // @f4 0x1428c8b30
 namespace ns_BSImagespaceShader_Render {
-class BSShaderProperty;
-class BSGeometry;
-class BSLight;
-class ImageSpaceTexture;
 class ImageSpaceEffect;
 
 namespace BSGraphics {
@@ -113,8 +112,6 @@ public:
 }
 
 
-class BSGeometry : public NiRefObject {};
-class BSTriShape : public BSGeometry {};
 
 
 // src: RTTI and the image-space effect array constructors.
@@ -130,10 +127,6 @@ public:
     unsigned short growBy;
 };
 
-class ImageSpaceEffectParam {
-public:
-    virtual ~ImageSpaceEffectParam();
-};
 
 // src: RTTI for the class and the renderer's use of the clear color.
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {
@@ -160,12 +153,6 @@ public:
     NiPointer<BSTriShape> GetDynamicGeometry() const { return dynamicGeometry; }
 };
 
-// src: RTTI for the interface and the shader reload entry points.
-class BSReloadShaderI {
-public:
-    virtual void ReloadShaders(bool force);
-    virtual void ReloadShaders(class BSIStream* stream);
-};
 
 // src: RTTI for the base classes and shader setup and restore entry points.
 class BSShader : public NiRefObject, public BSReloadShaderI {

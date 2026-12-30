@@ -11,6 +11,15 @@
 #include "shared/HandleManager.h"
 #include "BSPointerHandle.h"
 #include "shared/IAIWorldLocation.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BGSLocation.h"
+#include "types/BGSAnimationSequencer.h"
+#include "types/TESTopicInfo.h"
+#include "types/DialogueResponse.h"
+#include "types/BSInputEnableLayer.h"
+#include "types/BGSSaveLoadGame.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSScene.h"
 
 // @f4 0x140ca2d00
 namespace ns_MenuTopicManager_SetCanSkip {
@@ -227,11 +236,6 @@ template <class T> NiPointer<T>::NiPointer(const BSPointerHandle<T, BSUntypedPoi
 
 class BGSScene;
 class AIProcess;
-class BGSDialogueBranch;
-class BGSLocation;
-class BGSAnimationSequencer;
-class TESTopicInfo;
-class DialogueResponse;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     virtual void Predestroy();
@@ -278,7 +282,6 @@ extern void AIProcess_QueueDialogueInterrupt(AIProcess*, bool);
 namespace BSRandom { float Float(float, float); }
 extern Actor* pPlayer_2;
 extern float fAICanInterruptGreetingTimer_uValue_str, fAIRandomChancePlayerInterrupt_uValue_str;
-class BSInputEnableLayer;
 class MenuTopicManager {
 public:
     char eventInterfaces[0x14];
@@ -490,7 +493,6 @@ public:
 
 class AIProcess;
 class Actor;
-class BGSDialogueBranch;
 
 enum DIALOGUE_TYPE {};
 enum DIALOGUE_SUBTYPE {};
@@ -1183,13 +1185,6 @@ public:
     unsigned int uiFlags2;
 };
 
-// src: PC_PDB_2019 (BGSSaveLoadGame)
-class BGSSaveLoadGame
-{
-public:
-    char pad000[0x360];
-    unsigned int iGlobalFlags;
-};
 
 namespace DialogueMenuUtils
 {
@@ -1294,8 +1289,6 @@ namespace ns_MenuTopicManager_FinishLoadGame {
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, slots, bases, layouts)
 
 class TESObjectREFR;
-class BGSLoadGameBuffer;
-class BGSScene;
 
 // src: PDB 1.10.155 (IncRefCount, DecRefCount, QHandleEntryIndex): the low ten bits of the count word are the
 // references, which the game's own copy of DecRefCount (0x14000aa20) tests, the bits from 11 up the object's handle entry

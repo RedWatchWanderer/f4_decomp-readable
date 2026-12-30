@@ -15,6 +15,7 @@
 #include "shared/ScrapBuffer.h"
 #include "shared/TESModel.h"
 #include "shared/BGSLocalizedString.h"
+#include "types/TESFullName.h"
 
 // @f4 0x1404bd050
 namespace ns_BGSSoundCategory_dtor {
@@ -348,11 +349,6 @@ public:
     uint8_t pad14[0x0C];
 };
 
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    uint8_t pad08[0x08];
-};
 
 class BGSSoundCategory : public TESForm, public TESFullName, public BSISoundCategory {
 public:
@@ -574,7 +570,6 @@ float BGSSoundCategory_GetCategoryFrequency_Object::BGSSoundCategory_GetCategory
 }   // namespace ns_BGSSoundCategory_GetCategoryFrequency
 
 // @f4 0x1404bd660
-namespace ns_BGSSoundCategory_SetCategoryFrequency {
 // src: RTTI - BGSSoundCategory. This is the sixth virtual slot, so the five before it are
 // declared to keep the field offsets.
 class BGSSoundCategory
@@ -599,7 +594,6 @@ void BGSSoundCategory::SetCategoryFrequency(float value)
 {
     unk28 = value;
 }
-}   // namespace ns_BGSSoundCategory_SetCategoryFrequency
 
 // @f4 0x1404bd670
 namespace ns_BGSSoundCategory_GetCategoryAttenuation {

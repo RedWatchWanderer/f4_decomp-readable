@@ -3,13 +3,13 @@
 #include "NiObject.h"
 #include <stdint.h>
 #include "shared/NiColorA.h"
+#include "types/NiBSplineData.h"
+#include "types/NiBSplineBasisData.h"
 
 // @f4 0x141c36530
 namespace ns_NiBSplineColorInterpolator_IsEqual {
 
 // src: RTTI (.?AVNiBSplineColorInterpolator@@); fields from this function, names from the modding community (Gamebryo)
-class NiBSplineData;
-class NiBSplineBasisData;
 class NiBSplineColorInterpolator {
 public:
     virtual ~NiBSplineColorInterpolator();

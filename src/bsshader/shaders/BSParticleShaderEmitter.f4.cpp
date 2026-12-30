@@ -6,6 +6,7 @@
 #include <new>
 #include "NiAVObject.h"
 #include "NiPointer.h"
+#include "types/NiNode.h"
 
 // @f4 0x14284b650
 namespace ns_BSTArray_ConstructItems_BSParticleShaderGeometryEmitter {
@@ -117,9 +118,6 @@ void EntryArray::BSTArray_ConstructDefaultItems_BSParticleShaderGeometryEmitter(
 // @f4 0x14284c530
 namespace ns_NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetSize {
 
-// src: RTTI (class key)
-class NiNode : public NiRefObject {
-};
 
 
 // Gamebryo's array allocator that uses new and delete.  src: PC_PDB_2019 (class name)

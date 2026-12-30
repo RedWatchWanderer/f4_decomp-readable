@@ -2,6 +2,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "shared/BSIntToType.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // src: PC_PDB_2019 0x141313f40 (GameScript::Internal::CustomEventRelay::RelayEvent; the name, the parameters and the
 // locals)
@@ -219,11 +220,6 @@ struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
     BSTScatterTableEntry* pNext;
 };
 
-// src: PDB 1.10.155 (struct template BSTScatterTableHeapAllocator)
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 // src: PDB 1.10.155 (struct template BSTScatterTableTraits; the typedef names are ours)
 template <class TLookup, class TStored, template <class, class> class TStorage, class THashPolicy, class TAllocator,

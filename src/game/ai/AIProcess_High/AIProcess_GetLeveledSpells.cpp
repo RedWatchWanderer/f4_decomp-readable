@@ -5,6 +5,8 @@
 #include "TESForm.h"
 #include <new>
 #include <type_traits>
+#include "Actor.h"
+#include "types/HighProcessData.h"
 
 // src: PC_PDB_2019 0x1400030d0
 inline void* operator new(size_t size)
@@ -12,7 +14,6 @@ inline void* operator new(size_t size)
     return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
-class Actor;
 class SpellItem;
 typedef BSSimpleList<SpellItem*> SpellList;
 
@@ -45,11 +46,6 @@ public:
     }
 };
 
-struct HighProcessData {
-    // src: PC_PDB_2019 HighProcessData: pLeveledSpellList is at 0x480.
-    std::aligned_storage<0x480, 8>::type precedingProcessData;
-    SpellList* pLeveledSpellList;
-};
 
 // src: modding community (spell type values)
 enum SpellType {

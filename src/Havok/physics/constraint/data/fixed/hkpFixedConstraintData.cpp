@@ -9,6 +9,8 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "havok_base.h"
+#include "types/hkp3dAngConstraintAtom.h"
+#include "types/hkpConstraintMotor.h"
 
 // @f4 0x14192b530
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -21,7 +23,6 @@ namespace ns_hkpFixedConstraintData_setInWorldSpace {
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
-struct hkp3dAngConstraintAtom;
 struct hkpBallSocketConstraintAtom;
 struct hkpConstraintAtom;
 class hkpConstraintData;
@@ -33,10 +34,6 @@ struct hkpConstraintAtom
 	enum AtomType {};
 	enum SolvingMethod {};
 	hkEnum<hkpConstraintAtom::AtomType,unsigned short> m_type;
-};
-struct hkp3dAngConstraintAtom : public hkpConstraintAtom
-{
-	unsigned char m_padding[14];
 };
 struct hkpBallSocketConstraintAtom : public hkpConstraintAtom
 {
@@ -388,7 +385,6 @@ extern const __m128 g_vectorfConstants_29_m128_f32_0;
 extern const __m128 g_vectorfConstants_30_m128_f32_0;
 extern const __m128 g_vectorfConstants_31_m128_f32_0;
 
-class hkpConstraintMotor;
 
 
 // The largest float value Havok uses as "no limit", and the square root of it.  src: modding community (Havok

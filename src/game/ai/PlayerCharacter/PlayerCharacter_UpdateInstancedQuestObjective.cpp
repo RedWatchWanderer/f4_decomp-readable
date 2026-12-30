@@ -9,6 +9,8 @@
 #include <new.h>
 #include <string.h>
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/TESQuestTarget.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -30,7 +32,6 @@ enum ForEachResult { kStop, kContinue };
 extern SettingT<INISettingCollection> iMaxQuestObjectives;
 
 class TESQuest;
-class TESQuestTarget;
 class BGSQuestObjective;
 
 template <class T, class Allocator>
@@ -135,8 +136,6 @@ public:
 };
 
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
-};
 
 template <class T, class Alloc, int N>
 class BSTObjectArena : public Alloc {

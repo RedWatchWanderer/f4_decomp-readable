@@ -7,6 +7,7 @@
 #include "shared/HashSlot.h"
 #include "hknpCollisionTypes.h"
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141896380
 int hkUtf8_strLen(const char* str)
@@ -364,12 +365,7 @@ namespace ns_hkArrayBase_wchar_t_pushBack {
 // Common/Base/Container/Array/hkArrayUtil.h and hkArrayUtil.inl
 // src: PC_PDB_2019 0x1414e1240 (the real name: void hkArrayBase<struct hknpMotionPropertiesId>::_pushBack(class hkMemoryAllocator &,struct hknpMotionPropertiesId const &)); 0x1414d7200 (hkArrayUtil::_reserveMore)
 
-struct hknpMotionPropertiesId
-{
-    uint8_t unknown000[0x2];
-};
 
-class hkMemoryAllocator;
 
 namespace hkTrait
 {

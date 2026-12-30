@@ -19,6 +19,7 @@
 #include "Actor.h"
 #include "MemoryManager.h"
 #include "shared/BSTValueRequestEvent.h"
+#include "types/NiCamera.h"
 
 // @f4 0x140a26c50
 namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_3917b636_operator_call {
@@ -145,10 +146,6 @@ uint32_t HUDDirectionalHitIndicatorDataModel_ProcessEvent(CollectionAt58* object
 namespace ns_HUDDirectionalHitIndicatorDataModel_ProcessEvent_TESHitEvent {
 class Actor;
 
-class NiCamera {
-public:
-    bool WorldPtToScreenPt(const NiPoint3& point, float& x, float& y, float tolerance) const;
-};
 
 extern "C" NiCamera* Main_WorldRootCamera();
 extern "C" uint64_t appTimer_uiLastTime;

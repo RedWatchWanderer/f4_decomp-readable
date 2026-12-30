@@ -20,6 +20,14 @@
 #include "NiAVObject.h"
 #include "shared/BGSEquipIndex.h"
 #include "shared/BSInputEventUser.h"
+#include "types/BGSAnimationSequencer.h"
+#include "types/BGSAction.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSAttackData.h"
+#include "shared/BGSDefaultObjectManager.h"
+#include "types/TBO_InstanceData.h"
+#include "types/ButtonEvent.h"
+#include "types/BGSEquipSlot.h"
 
 // @f4 0x140f42a90
 namespace ns_PlayerControls_QAllowChangePOV {
@@ -219,16 +227,8 @@ namespace ns_PlayerControls_DoAction {
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 
 class ActionQueue;
-class BGSAnimationSequencer;
-class BGSAction;
 class TESIdleForm;
-class BGSSoundDescriptorForm;
 class TESAmmo;
-class BGSAttackData;
-class BGSDefaultObjectManager : public TESForm {
-public:
-  BGSAction *objects[394];
-};
 enum DEFAULT_OBJECT {
   LeftAttack = 33,
   RightAttack = 37,
@@ -304,10 +304,6 @@ public:
   TESActionData(ACTIONPRIORITY priority, TESObjectREFR *actor, BGSAction *action,
                 TESObjectREFR *target, Data data)
       : BGSActionData(priority, actor, action, target, data) {}
-};
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-  virtual ~TBO_InstanceData();
 };
 class TESObjectWEAP : public TESForm {
 public:
@@ -773,7 +769,6 @@ public:
     HANDLED_RESULT eHandled;
 };
 
-class ButtonEvent;
 
 class BSInputEventUser
 {
@@ -1890,7 +1885,6 @@ inline BGSObjectInstance& BGSObjectInstance::operator=(const BGSObjectInstance& 
 }
 
 // src: PDB 1.10.155
-class BGSEquipSlot;
 struct EquippedWeapon
 {
 	BGSObjectInstance item;  // 00

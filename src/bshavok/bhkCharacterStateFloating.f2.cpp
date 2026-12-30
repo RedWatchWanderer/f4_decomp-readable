@@ -6,6 +6,8 @@
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkStepInfo.h"
+#include "types/bhkNPCollisionObject.h"
 extern "C" {
 extern __declspec(align(16)) const int HK_MASKTOCMP_F[64];
 }
@@ -68,63 +70,7 @@ struct hknpCharacterSurfaceInfo {
   hkVector4f surfaceNormal;
   hkVector4f surfaceVelocity;
 };
-struct hkStepInfo {
-  float startTime, endTime, deltaTime, invDeltaTime;
-};
 
-class bhkNPCollisionObject {
-public:
-  virtual void v00();
-  virtual void DeleteThis();
-  virtual void GetRTTI();
-  virtual void v03();
-  virtual void v04();
-  virtual void IsSwitchNode();
-  virtual void IsFadeNode();
-  virtual void IsMultiBoundNode();
-  virtual void IsGeometry();
-  virtual void IsTriStrips();
-  virtual void IsTriShape();
-  virtual void IsDynamicTriShape();
-  virtual void IsSegmentedTriShape();
-  virtual void IsSubIndexTriShape();
-  virtual void IsNiGeometry();
-  virtual void IsNiTriBasedGeom();
-  virtual void IsNiTriShape();
-  virtual void IsParticlesGeom();
-  virtual void IsParticleSystem();
-  virtual void IsLinesGeom();
-  virtual void IsLight();
-  virtual void IsBhkNiCollisionObject();
-  virtual void IsBhkBlendCollisionObject();
-  virtual void IsBhkRigidBody();
-  virtual void IsBhkLimitedHingeConstraint();
-  virtual void IsbhkNPCollisionObject();
-  virtual void CreateClone();
-  virtual void LoadBinary();
-  virtual void LinkObject();
-  virtual void RegisterStreamables();
-  virtual void SaveBinary();
-  virtual void IsEqual();
-  virtual void ProcessClone();
-  virtual void PostLinkObject();
-  virtual void StreamCanSkip();
-  virtual void GetStreamableRTTI();
-  virtual void GetBlockAllocationSize();
-  virtual void GetGroup();
-  virtual void SetGroup();
-  virtual void IsNiControllerManager();
-  virtual void SetSceneGraphObject();
-  virtual void UpdateWorldData();
-  virtual void Initialize();
-  virtual void Convert();
-  virtual void LockMotionImpl();
-  virtual void CreateInstance();
-  virtual void AddToWorld();
-  virtual void RemoveFromWorld();
-  virtual void SetCollisionFilterInfo();
-  char pad[0x28];
-};
 
 class bhkCharacterController : public bhkNPCollisionObject {
 public:

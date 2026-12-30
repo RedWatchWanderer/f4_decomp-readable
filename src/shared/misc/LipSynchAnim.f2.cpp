@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include "SEX.h"
+#include "types/LipSynchAnim.h"
 
 // @f4 0x1401d51f0
 namespace ns_LipSynchUtility_UpdateOldModifier {
@@ -33,7 +34,6 @@ void LipSynchUtility::UpdateOldModifier(unsigned int auiModifier, float const* a
 }   // namespace ns_LipSynchUtility_UpdateOldModifier
 
 // @f4 0x1401d5ba0
-namespace ns_LipSynchAnim_GetPhonemesForTime {
 
 namespace LipSynchUtility {
 void TranslateFrameFromOldLipToNewMorphs(const float* apSource, float* apDest, unsigned int auiNumChannels, SEX aeSex);
@@ -48,19 +48,6 @@ static const unsigned int LIP_MAX_CHANNELS = 54;
 static const unsigned int LIP_OLD_PHONEME_COUNT = 43;
 static const unsigned int LIP_OLD_MODIFIER_COUNT = 8;
 
-class LipSynchAnim {
-public:
-    bool GetPhonemesForTime(float afTime, float* apDest, unsigned int auiNumChannels, SEX aeSex);
-
-    unsigned int iNumFrames;            // +0x00
-    int iStartingFrame;                 // +0x04
-    unsigned int uiNumPhonemeTargets;   // +0x08
-    float** ppPhonemes;                 // +0x10
-    float** ppModifiers;                // +0x18
-    float* pPhonemes;                   // +0x20
-    bool bHasGestures;                  // +0x28
-    unsigned int uiVersionNumber;       // +0x2c
-};
 
 // Writes the morph weights for afTime into apDest: the frame at that time blended toward the next one, faded out past
 // the last frame. Returns whether the weights changed (always true for the old per-frame format).
@@ -156,4 +143,3 @@ bool LipSynchAnim::GetPhonemesForTime(float afTime, float* apDest, unsigned int 
     }
     return bChanged;
 }
-}   // namespace ns_LipSynchAnim_GetPhonemesForTime

@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "shared/RefCounted.h"
 #include "shared/Texture.h"
+#include "types/BSRenderPass.h"
 
 // @f4 0x142832b20
 namespace ns_BSBloodSplatterShader_ctor {
@@ -273,8 +274,6 @@ bool BSBloodSplatterShader::SetupTechnique(unsigned int auiCurrentPass) {
 }   // namespace ns_BSBloodSplatterShader_SetupTechnique
 
 // @f4 0x142833440
-namespace ns_BSBloodSplatterShader_RestoreGeometry {
-class BSRenderPass;
 
 class BSBloodSplatterShader {
 public:
@@ -285,7 +284,6 @@ public:
 void BSBloodSplatterShader::RestoreGeometry(BSRenderPass* currentPass)
 {
 }
-}   // namespace ns_BSBloodSplatterShader_RestoreGeometry
 
 // @f4 0x142833450
 namespace ns_BSBloodSplatterShader_GetTechniqueName {

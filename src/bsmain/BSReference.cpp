@@ -13,6 +13,8 @@
 #include "NiAVObject.h"
 #include "shared/NiTMallocInterface.h"
 #include "fields/BSReference.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
 
 // @f4 0x141cfb6d0
 namespace ns_BSReference_LoadBinary {
@@ -396,8 +398,6 @@ public:
     }
 };
 
-class NiTimeController;
-class NiExtraDataContainer;
 class NiObjectNET : public NiObject {
 public:
     const BSFixedString& GetName() const { return m_kName; }

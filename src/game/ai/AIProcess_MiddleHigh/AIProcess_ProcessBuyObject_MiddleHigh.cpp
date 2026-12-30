@@ -5,8 +5,9 @@
 #include "Actor.h"
 #include "BSTArray.h"
 #include "shared/ProcessLists.h"
+#include "types/DoorTeleportData.h"
+#include "types/ExtraDataList.h"
 
-class DoorTeleportData;
 class TESWorldSpace;
 class TESNPC : public TESForm {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectHandle;
@@ -37,11 +38,6 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
   return spSmartPointerOut != 0;
 }
 
-class ExtraDataList {
-public:
-  void GetUniqueID(unsigned short &ausOutUniqueID, unsigned int &auiOutBaseID) const;
-  TBO_InstanceData *GetInstanceData() const;
-};
 
 // The first argument points to the allocator base of the small array.
 extern void BSTSmallArrayHeapAllocatorCore_Deallocate(void *self);

@@ -22,6 +22,7 @@
 #include "BSFixedString.h"
 #include "shared/BGSObjectInstanceT.h"
 #include "shared/BSStaticStringT.h"
+#include "types/ActorCause.h"
 
 // src: PC_PDB_2019 0x140410d00 (function name and parameter name)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -263,7 +264,6 @@ public:
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes no
 // member names are gaps named by their offset)
-class ActorCause;
 class BGSAnimationSequencer;
 struct BGSBehaviorRootData;
 class BGSDecalGroup;

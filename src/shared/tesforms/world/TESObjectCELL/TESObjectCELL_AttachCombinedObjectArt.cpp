@@ -14,6 +14,7 @@
 #include <new>
 #include "shared/QueuedFile.h"
 #include "BSExtraData.h"
+#include "types/BGSLightingTemplate.h"
 
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -489,7 +490,6 @@ struct CombinedRefFunctor
 class INTERIOR_DATA;
 class TESObjectLAND;
 class NavMeshArray;
-class BGSLightingTemplate;
 class TESObjectCELL : public TESForm, public TESFullName
 {
 public:

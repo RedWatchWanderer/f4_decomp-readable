@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "types/hkVector4f.h"
 
 class hkPlacementNewArg;
 inline void* operator new(size_t, hkPlacementNewArg* p) throw() { return p; }
@@ -13,13 +14,6 @@ namespace hkTrait
     };
 }
 
-class hkVector4f
-{
-public:
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
-
-    __m128 m_quad;
-};
 
 class hkgpConvexHull
 {

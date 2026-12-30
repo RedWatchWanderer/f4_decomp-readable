@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "shared/hclOperator.h"
+#include "types/hclVectorBuffer.h"
 
 // @f4 0x141ebbde0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -53,15 +54,6 @@ public:
 	int m_initialCapacity;
 };
 
-// src: PDB 1.10.155
-class hclVectorBuffer
-{
-public:
-	void* m_bufferStart;            // 0x00
-	unsigned int m_numElements;     // 0x08
-	unsigned __int8 m_stride;       // 0x0c
-	unsigned int m_flags;           // 0x10
-};
 
 // src: PDB 1.10.155
 class hclTriangleBuffer

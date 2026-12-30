@@ -1,6 +1,7 @@
 // Functions of bsshader/shaders/BSDistantTreeShaderProperty in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "types/BSRenderPass.h"
 
 // @f4 0x142889050
 namespace ns_BSDistantTreeShaderProperty_ctor {
@@ -79,7 +80,6 @@ struct __declspec(novtable) BSShaderProperty
 };
 
 // src: RTTI (??_7BSDistantTreeShaderProperty@@6B@, the vtable this constructor installs)
-class BSRenderPass;
 struct BSDistantTreeShaderProperty : BSShaderProperty
 {
 	BSDistantTreeShaderProperty();

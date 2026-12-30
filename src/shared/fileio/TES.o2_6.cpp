@@ -7,6 +7,18 @@
 #include "BSPointerHandle.h"
 #include <float.h>
 #include "NiPoint3A.h"
+#include "types/BSGeometry.h"
+#include "types/TESObjectLAND.h"
+#include "NiAVObject.h"
+#include "types/NiNode.h"
+#include "types/NiFogProperty.h"
+#include "types/TESRegion.h"
+#include "types/Sky.h"
+#include "types/ImageSpaceModifierInstance.h"
+#include "types/GridCell.h"
+#include "types/GridCellArray.h"
+#include "types/TESObjectCELL.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1400fa0a0
 namespace ns_TES_GetLandNormal {
@@ -133,8 +145,6 @@ bool TES_GetLandColorAtPosition(void* self, float* acoord, void* acolor)
 
 // @f4 0x1400fa240
 namespace ns_TES_GetLandGeometry {
-struct BSGeometry;
-struct TESObjectLAND;
 struct TESObjectCELL { uint8_t pad[0x44]; uint8_t kind; };
 extern "C" float real_3f800000;
 extern "C" TESObjectCELL* TES_GetGridCellCell(void* self, int x, int y);
@@ -387,8 +397,6 @@ void ProcessType41ObjectWithLowCount(void*, uint8_t* object)
 namespace ns_TES_AttachModel {
 // src: PC_PDB_2019 0x1400faac0
 
-class NiAVObject;
-class NiNode;
 class TESObjectCELL;
 class Actor;
 
@@ -710,77 +718,7 @@ public:
 
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
-class NiNode {
-public:
-    virtual void NiNodeSlot000();
-    virtual void NiNodeSlot001();
-    virtual void NiNodeSlot002();
-    virtual void NiNodeSlot003();
-    virtual void NiNodeSlot004();
-    virtual void NiNodeSlot005();
-    virtual void NiNodeSlot006();
-    virtual void NiNodeSlot007();
-    virtual void NiNodeSlot008();
-    virtual void NiNodeSlot009();
-    virtual void NiNodeSlot00a();
-    virtual void NiNodeSlot00b();
-    virtual void NiNodeSlot00c();
-    virtual void NiNodeSlot00d();
-    virtual void NiNodeSlot00e();
-    virtual void NiNodeSlot00f();
-    virtual void NiNodeSlot010();
-    virtual void NiNodeSlot011();
-    virtual void NiNodeSlot012();
-    virtual void NiNodeSlot013();
-    virtual void NiNodeSlot014();
-    virtual void NiNodeSlot015();
-    virtual void NiNodeSlot016();
-    virtual void NiNodeSlot017();
-    virtual void NiNodeSlot018();
-    virtual void NiNodeSlot019();
-    virtual void NiNodeSlot01a();
-    virtual void NiNodeSlot01b();
-    virtual void NiNodeSlot01c();
-    virtual void NiNodeSlot01d();
-    virtual void NiNodeSlot01e();
-    virtual void NiNodeSlot01f();
-    virtual void NiNodeSlot020();
-    virtual void NiNodeSlot021();
-    virtual void NiNodeSlot022();
-    virtual void NiNodeSlot023();
-    virtual void NiNodeSlot024();
-    virtual void NiNodeSlot025();
-    virtual void NiNodeSlot026();
-    virtual void NiNodeSlot027();
-    virtual void NiNodeSlot028();
-    virtual void NiNodeSlot029();
-    virtual void NiNodeSlot02a();
-    virtual void NiNodeSlot02b();
-    virtual void NiNodeSlot02c();
-    virtual void NiNodeSlot02d();
-    virtual void NiNodeSlot02e();
-    virtual void NiNodeSlot02f();
-    virtual void NiNodeSlot030();
-    virtual void NiNodeSlot031();
-    virtual void NiNodeSlot032();
-    virtual void NiNodeSlot033();
-    virtual void NiNodeSlot034();
-    virtual void NiNodeSlot035();
-    virtual void NiNodeSlot036();
-    virtual void NiNodeSlot037();
-    virtual void NiNodeSlot038();
-    virtual void NiNodeSlot039();
-    virtual void NiNodeSlot03a();
-    virtual void NiNodeSlot03b();
-    virtual void NiNodeSlot03c();
-    virtual void DetachChild(NiAVObject* apChild);
-};
 
-class NiAVObject {
-public:
-    char pad00[0x28];
-    NiNode* m_pkParent;
-};
 
 class TESObjectCELL : public TESForm {
 public:
@@ -1132,41 +1070,11 @@ namespace ns_TES_UpdateGridLights {
 // src: PC_PDB_2019 0x1400fad80
 
 class GridDistantArray;
-class NiNode;
 class NiDirectionalLight;
-class NiFogProperty;
-class TESRegion;
-class Sky;
-class ImageSpaceModifierInstance;
 class TESWorldSpace;
 
-struct GridCell
-{
-    class TESObjectCELL* pCell;   // +0x00
-};
 
-class GridCellArray
-{
-public:
-    GridCell* Get(unsigned int auiX, unsigned int auiY) const;
-};
 
-class TESObjectCELL
-{
-public:
-    void AttachLights(bool abAttach);
-
-    uint64_t unk000;   // +0x00
-    uint64_t SourceFiles_pArray;   // +0x08
-    uint64_t unk010;   // +0x10
-    uint64_t unk018;   // +0x18
-    uint64_t unk020;   // +0x20
-    uint64_t strFullName_StringData_pData;   // +0x28
-    uint64_t unk030;   // +0x30
-    uint64_t unk038;   // +0x38
-    uint32_t unk040;   // +0x40
-    uint8_t  cCellState;   // +0x44
-};
 
 class TESWorldSpace
 {
@@ -1248,16 +1156,7 @@ void TES::UpdateGridLights()
 
 // @f4 0x1400fae30
 namespace ns_TES_GetWaterHeight {
-class TESObjectREFR;
 
-// src: PC_PDB_2019 (TESObjectCELL)
-class TESObjectCELL
-{
-public:
-    bool GetWaterHeight(const NiPoint3& arPos, float& afWaterHeight, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >* apWaterRef);
-    float GetExteriorWaterHeight();
-    void GetDataXandY(int& aiX, int& aiY) const;
-};
 
 // src: PC_PDB_2019 (TESWorldSpace)
 class TESWorldSpace

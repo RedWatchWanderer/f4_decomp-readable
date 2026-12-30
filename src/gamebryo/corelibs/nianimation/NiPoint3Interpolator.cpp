@@ -7,15 +7,15 @@
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiPosData.h"
 
 // @f4 0x141c42a00
 namespace ns_NiPoint3Interpolator_CopyMembers {
-class NiCloningProcess;
 
 
 
 class NiPoint3Interpolator;
-struct NiPosData;
 
 class NiKeyBasedInterpolator
 {
@@ -38,9 +38,6 @@ public:
     uint32_t m_uiLastIdx;
 };
 
-struct NiPosData : NiRefObject
-{
-};
 
 // src: PC_PDB_2019 0x141c42a00 (function name)
 // src: PDB 1.10.155 (parameter names, class names, member names, member types, base classes)
@@ -288,7 +285,6 @@ private:
 static_assert(sizeof(NiKeyBasedInterpolator) == 24, "layout");
 
 
-class NiPosData;
 
 template <class T>
 class NiPointer

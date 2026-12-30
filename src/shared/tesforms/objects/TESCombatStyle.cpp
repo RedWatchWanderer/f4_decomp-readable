@@ -11,6 +11,13 @@
 #include "shared/ScrapBuffer.h"
 #include "shared/TESModel.h"
 #include "BSFixedString.h"
+#include "types/CombatStyleGeneralData.h"
+#include "types/CombatStyleMeleeData.h"
+#include "types/CombatStyleRangedData.h"
+#include "types/CombatStyleCloseRangeData.h"
+#include "types/CombatStyleLongRangeData.h"
+#include "types/CombatStyleCoverData.h"
+#include "types/CombatStyleFlightData.h"
 
 // @f4 0x14030e920
 namespace ns_TESCombatStyle_QOffensiveMult {
@@ -1155,14 +1162,6 @@ public:
     uint8_t pad08[0x10 - 0x08];
 };
 
-// Combat style data blocks.  src: modding community (TESCombatStyle layout)
-struct CombatStyleGeneralData { float m_values[0x30 / 4]; };      // CSGD
-struct CombatStyleMeleeData { float m_values[0x28 / 4]; };        // CSME
-struct CombatStyleRangedData { float m_accuracyMult; };           // CSRA
-struct CombatStyleCloseRangeData { float m_values[0x2c / 4]; };   // CSCR
-struct CombatStyleLongRangeData { float m_values[0x14 / 4]; };    // CSLR
-struct CombatStyleCoverData { float m_coverSearchDistanceMult; }; // CSCV
-struct CombatStyleFlightData { float m_values[0x20 / 4]; };       // CSFL
 
 // src: RTTI (TESCombatStyle)
 class TESCombatStyle : public TESForm

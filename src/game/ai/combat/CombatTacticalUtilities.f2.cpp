@@ -15,6 +15,11 @@
 #include "BSTArray_inst.h"
 #include "OBJ_REFR.h"
 #include "MagicTarget.h"
+#include "types/CombatBehaviorResource.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatController.h"
+#include "types/CombatBehaviorController.h"
+#include "types/CombatBlackboard.h"
 
 // @f4 0x1409b5550
 namespace ns_CombatSuppressiveFireRequest_ctor {
@@ -241,11 +246,6 @@ namespace ns_CombatSuppressiveFireRequest_CalculateSuppressorScore {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
-class CombatBehaviorResource;
-class CombatBehaviorThread;
-class CombatController;
-class CombatBehaviorController;
-class CombatBlackboard;
 class Actor;
 
 

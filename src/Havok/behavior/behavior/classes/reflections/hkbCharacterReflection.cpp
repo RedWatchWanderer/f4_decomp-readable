@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "shared/hkTypeInfo.h"
+#include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141de0970
 // Same code as 0x1414d8440 (matched). Original name unknown.
@@ -37,11 +38,6 @@ void cleanupLoadedObjecthkbCharacter(Object* apArg1)
 namespace ns_getVtablehkbCharacter {
 // src: PC_PDB_2019 0x141de09a0
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_i;
-};
 
 class hkbCharacter
 {

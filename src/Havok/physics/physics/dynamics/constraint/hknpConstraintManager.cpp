@@ -458,7 +458,6 @@ uint32_t hknpConstraintManager_freeDestroyedConstraintIds(List* list)
 }   // namespace ns_hknpConstraintManager_freeDestroyedConstraintIds
 
 // @f4 0x141761c80
-namespace ns_hknpConstraintManager_rebuildFreeList {
 // src: PC_PDB_2019 0x141761c80
 static const unsigned int INVALID_ID = 0x7fffffff;
 struct hknpConstraint { unsigned int m_id; unsigned int m_nextFreeId; char m_pad[0x30]; };
@@ -490,7 +489,6 @@ void hknpConstraintManager::rebuildFreeList()
     }
     if (lastFree != 0) { self->m_constraintBuffer[lastFree].m_nextFreeId = INVALID_ID; }
 }
-}   // namespace ns_hknpConstraintManager_rebuildFreeList
 
 // @f4 0x141761d00
 namespace ns_hknpConstraintManager_checkConsistency {

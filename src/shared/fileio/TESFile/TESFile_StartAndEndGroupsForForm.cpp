@@ -4,35 +4,17 @@
 #include "BSSimpleList.h"
 #include "TESForm.h"
 #include <errno.h>
+#include "types/FORM.h"
+#include "types/FORM_GROUP.h"
+#include "types/FILE_HEADER.h"
 
 enum TES_RETURN_CODE {
     TES_OK = 0,
     TES_ERR = 10
 };
 
-// src: PC_PDB_2019 shared/fileio/tesfile.h:65
-struct FORM {
-    unsigned int form;
-    unsigned int length;
-    unsigned int flags;
-    unsigned int iFormID;
-    unsigned int iVersionControl;
-    unsigned short sFormVersion;
-    unsigned short sVCVersion;
-};
 
-// src: PC_PDB_2019 shared/fileio/tesfile.h:101
-struct FORM_GROUP {
-    FORM GroupData;
-    unsigned __int64 iGroupOffset;
-};
 
-// src: PC_PDB_2019 shared/fileio/tesfile.h:113
-struct FILE_HEADER {
-    float fVersion;
-    unsigned int iFormCount;
-    unsigned int iNextFormID;
-};
 
 // src: PC_PDB_2019 gamebryo/corelibs/nisystem/nibinarystream.h:37
 class NiBinaryStream {

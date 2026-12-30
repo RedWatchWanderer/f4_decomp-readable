@@ -2,6 +2,7 @@
 #include "BaseFormComponent.h"
 #include "Setting.h"
 #include "TESForm.h"
+#include "types/ContainerItemExtra.h"
 
 // src: PC_PDB_2019 0x14015ba50
 // Shared/FormComponents/TESLeveledList.cpp
@@ -10,15 +11,6 @@
 const uint32_t kContextFreeLeveledList = 0x62;
 
 
-class ContainerItemExtra
-{
-public:
-    ~ContainerItemExtra();
-
-    uint64_t pOwnerForm; // 0x00
-    uint64_t pUnion; // 0x08
-    uint64_t unk10; // 0x10
-};
 
 struct LEVELED_OBJECT
 {

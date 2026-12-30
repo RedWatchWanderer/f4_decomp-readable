@@ -22,6 +22,9 @@
 #include "shared/BSTValueEventSink.h"
 #include "shared/ShowingLongSubtitleEvent.h"
 #include "BSTEventSource.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/HUDCompassDirectionMarker.h"
+#include "types/HUDModeInitParams.h"
 
 // @f4 0x140a1be10
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -113,7 +116,6 @@ return iterator(!size ? 0 : GetData() + size);
 };
 
 class ScrapHeap;
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {};
 
 // The arena destructor for the scrap instance has no map name; its kept copy is 0x140a1eb00.
 extern void BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_dtor(void *apArena);
@@ -319,7 +321,6 @@ public:
   HUDMarkerData CompassMarkerData;
 };
 
-class HUDCompassDirectionMarker;
 
 struct CalculateCompassMarkersFunctor {
   BSTObjectArena<HUDMarkerData, BSTObjectArenaHeapAlloc, 48> HUDMarkerDataA;
@@ -502,7 +503,6 @@ public:
 };
 
 // The HUD modes a part shows in.  src: PC_PDB_2019 (struct name)
-struct HUDModeInitParams;
 
 // The base of the HUD's parts.  src: PC_PDB_2019 (class name and layout)
 class HUDComponentBase : public BSGFxShaderFXTarget {

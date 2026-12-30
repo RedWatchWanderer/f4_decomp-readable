@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "shared/BSPathingRequest.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x1407a5bf0
 namespace ns_PathBuilderOptimalLocation_BuildOptimalLocationPath {
@@ -92,9 +93,6 @@ struct BSFastNavmeshTriLocation {
     }
 };
 
-struct BSFastNavmeshEdgeHandle {
-    char data[0x18];
-};
 
 class ScrapHeap;
 class BSScrapArrayAllocator {

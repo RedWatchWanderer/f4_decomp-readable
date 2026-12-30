@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSSoundHandle.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x140c50190
 namespace ns_ActiveEffect_UpdateEffect {
@@ -63,7 +64,6 @@ struct BSPointerHandle
 };
 
 
-struct BGSKeyword;
 struct IKeywordFormBase
 {
     virtual ~IKeywordFormBase();

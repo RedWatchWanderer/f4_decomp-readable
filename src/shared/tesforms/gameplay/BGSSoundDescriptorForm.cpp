@@ -12,6 +12,8 @@
 #include "shared/IFormFactory.h"
 #include "shared/PolymorphicObject.h"
 #include "BSTSingletonImplicit.h"
+#include "shared/BSISoundDescriptor.h"
+#include "types/BSAudioManager.h"
 
 // @f4 0x1404bea90
 namespace ns_BGSSoundDescriptorForm_ctor {
@@ -809,9 +811,6 @@ void BSTSetBase_ForEach_lambda_68d59e00(void* self, void* value)
 }
 
 // @f4 0x1404bf2b0
-namespace ns_BSTScatterTableBase_ForEachImpl_lambda_68d59e00 {
-// src: PC_PDB_2019 0x1404bf2b0
-class BSISoundDescriptor { public: struct ExtraResolutionData; };
 class TESForm {
 public:
     char formState[0x1a];
@@ -820,10 +819,6 @@ public:
     static TESForm* GetFormByNumericID(unsigned id);
 };
 class SoundDescriptorForm : public TESForm { public: BSISoundDescriptor descriptor; };
-class BSAudioManager {
-public:
-    void PrecacheDescriptor(const BSISoundDescriptor&, float, unsigned, BSISoundDescriptor::ExtraResolutionData*);
-};
 BSAudioManager* BSAudioManager_QInstance();
 struct FormEntry { unsigned id; FormEntry* next; };
 struct Iterator {
@@ -859,7 +854,6 @@ void FormSet::BSTScatterTableBase_ForEachImpl_lambda_68d59e00(const void*) const
         it.Advance();
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_68d59e00
 
 // @f4 0x1404bf380
 namespace ns_BSTScatterTableKernel_GetAt_BGSSoundDescriptorForm {

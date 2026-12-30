@@ -13,6 +13,7 @@
 #include <new>
 #include <string.h>
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -290,12 +291,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 class ScrapHeap;
 
 
-// src: PDB 1.10.155 (struct BSTObjectArenaScrapAlloc: the base, Allocate and Deallocate)
-struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase
-{
-    void* Allocate(unsigned int auiSize) const;
-    void Deallocate(void* apMemory) const;
-};
 
 // src: PDB 1.10.155 (class template BSTObjectArena: the base, the members, Page, Iterator, PageEnd, Reserve, Add, Begin and End)
 template <class T, class TAllocator, unsigned int PageCapacity>

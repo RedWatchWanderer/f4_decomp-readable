@@ -53,7 +53,6 @@ const void* const* getVtablehclBlendSomeVerticesOperator()
 }   // namespace ns_getVtablehclBlendSomeVerticesOperator
 
 // @f4 0x141df56f0
-namespace ns_hclBlendSomeVerticesOperator_ctor_hkFinishLoadedObjectFlag {
 // The default constructor of hclBlendSomeVerticesOperator: the hclOperator part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (10).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -89,7 +88,6 @@ hclBlendSomeVerticesOperator::hclBlendSomeVerticesOperator()
 {
     type = 10;
 }
-}   // namespace ns_hclBlendSomeVerticesOperator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141df5730
 namespace ns_hclOperator_ctor_hkFinishLoadedObjectFlag {

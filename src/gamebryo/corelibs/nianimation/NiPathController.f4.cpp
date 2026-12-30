@@ -4,6 +4,8 @@
 #include "NiRefObject.h"
 #include "Setting.h"
 #include "NiPointer.h"
+#include "types/NiPosData.h"
+#include "types/NiFloatData.h"
 
 // @f4 0x141c40a60
 namespace ns_NiPathController_CreateObject {
@@ -15,11 +17,6 @@ public:
     static void operator delete(void* pvMem) throw() { MemoryManager::Instance().Deallocate(pvMem, false); }
 };
 
-// The key data a path follows.  src: Gamebryo naming
-class NiPosData : public NiObject {
-};
-class NiFloatData : public NiObject {
-};
 
 // Animation controller base (0x48 bytes).  src: PC_PDB_2019 (size); its own constructor is out of line.
 class NiTimeController : public NiObject {

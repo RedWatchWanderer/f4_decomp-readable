@@ -13,6 +13,10 @@
 #include "Setting.h"
 #include "shared/NiBinaryStream.h"
 #include "shared/NiTFlags.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiStream.h"
+#include "types/NiProperty.h"
 
 // @f4 0x141baaf90
 namespace ns_NiAlphaProperty_CreateClone {
@@ -109,8 +113,6 @@ void NiAlphaProperty_CopyMembers(Object* apThis, Arg1* apArg1)
 // @f4 0x141bab080
 namespace ns_NiAlphaProperty_LoadBinary {
 // src: RTTI (.?AVNiAlphaProperty@@); fields from this function, flag layout from the modding community (Gamebryo)
-class NiTimeController;
-class NiExtraDataContainer;
 class NiAlphaProperty {
 public:
     virtual ~NiAlphaProperty();
@@ -449,16 +451,8 @@ void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiProperty(Stream* apThis, void*
 
 // @f4 0x141bab400
 namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiProperty {
-// Reads and writes Gamebryo object files.  src: RTTI
-class NiStream {
-public:
-    uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
-};
 
 // src: RTTI (class key)
-class NiProperty;
 
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)

@@ -13,6 +13,8 @@
 #include "NiPointer.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
 
 // @f4 0x1422e5860
 namespace ns_BSScaleformImageLoader_ctor {
@@ -116,8 +118,6 @@ uint32_t BSScaleformImageLoader_CreateImage()
 
 // @f4 0x1422e5ad0
 namespace ns_BSScaleformImageLoader_AddTexture {
-class NiTimeController;
-class NiExtraDataContainer;
 class NiObjectNET : public NiObject
 {
 public:

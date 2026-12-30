@@ -2,11 +2,11 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkbEventQueue.h"
 
 // @f4 0x141a79390
 namespace ns_hkbIntVariableSequencedData_update {
 class hkbSequence;
-class hkbEventQueue;
 
 struct hkbSymbolIdMap {
   virtual void v0();

@@ -15,6 +15,8 @@
 #include "shared/BSTListHeapAllocator.h"
 #include "NiAVObject.h"
 #include "fields/BSResourceReloadManager.h"
+#include "types/NiCollisionObject.h"
+#include "types/BSShaderData.h"
 
 // @f4 0x14289a860
 namespace ns_BSResourceReloadManager_ctor {
@@ -249,7 +251,6 @@ struct ArrayElementDeleter {
 
 
 // The collision object of a scene-graph object.  src: RTTI
-class NiCollisionObject;
 
 // A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
 template <class T>
@@ -494,7 +495,6 @@ struct ID {
 };
 }
 
-class BSShaderData;
 
 // src: PC_PDB_2019 0x14289b750
 class BSResourceReloadManager {

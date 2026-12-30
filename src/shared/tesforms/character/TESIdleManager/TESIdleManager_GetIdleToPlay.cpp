@@ -5,6 +5,7 @@
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
 #include "shared/TESCondition.h"
+#include "types/ActionInput.h"
 
 namespace BSStringPool {
     class Entry;
@@ -45,22 +46,6 @@ public:
     BSFixedString AnimEventName;   // 0x50
 };
 
-// src: PC_PDB_2019 class ActionInput
-class ActionInput {
-public:
-    enum ACTIONPRIORITY { };   // src: PDB class layout (enumerators not in the facts)
-    union Data {   // src: PC_PDB_2019 ActionInput::Data
-        float fData;
-        int iData;
-        unsigned int uiData;
-    };
-    virtual ~ActionInput();   // src: reasoned (the PDB class layout has a vtable pointer)
-    NiPointer<TESObjectREFR> spRef;   // 0x8
-    NiPointer<TESObjectREFR> spTargetRef;   // 0x10
-    BGSAction* pAction;   // 0x18
-    ACTIONPRIORITY ePriority;   // 0x20
-    Data ActionData;   // 0x24
-};
 
 // src: PC_PDB_2019 class ActionOutput
 class ActionOutput {

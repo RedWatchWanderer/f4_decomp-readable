@@ -69,12 +69,44 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "BSTSingletonImplicit.h"
 #include "BSTEventSink.h"
+#include "types/BGSEquipSlot.h"
+#include "types/TESContainer.h"
+#include "types/ScrapHeap.h"
+#include "types/EquippedItem.h"
+#include "types/EquippedWeapon.h"
+#include "types/RACE_DATA.h"
+#include "types/TBO_InstanceData.h"
+#include "types/EquippedItemData.h"
+#include "types/MiddleLowProcessData.h"
+#include "types/MuzzleFlash.h"
+#include "types/BGSKeyword.h"
+#include "types/BSLightingShaderProperty.h"
+#include "types/BSClothExtraData.h"
+#include "NiObjectNET.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/Calendar.h"
+#include "types/PackageTarget.h"
+#include "types/ObjectstoAcquire.h"
+#include "types/HighProcessData.h"
+#include "types/MiddleHighProcessData.h"
+#include "types/BGSLocation.h"
+#include "types/BGSScene.h"
+#include "types/AimModel.h"
+#include "types/TESPackage.h"
+#include "types/ActorPackageData.h"
+#include "types/CachedValues.h"
+#include "types/PlayerCamera.h"
+#include "types/ExtraDataList.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BipedAnim.h"
+#include "types/TESObjectCELL.h"
+#include "types/IAnimationStanceData.h"
 
 // @f4 0x140e6e8c0
 namespace ns_EquippedItem_LoadGame {
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;
 inline void* Allocate(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}
-class BGSEquipSlot:public TESForm{};TESForm* TESForm_GetFormByNumericID(unsigned);
+TESForm* TESForm_GetFormByNumericID(unsigned);
 class BGSLoadFormBuffer{public:void BGSLoadGameBuffer_LoadFormID(unsigned*);void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);};class EquippedItem;
 struct Instance{void* base;void* extra;void BGSObjectInstance_LoadGame_BGSLoadFormBuffer(BGSLoadFormBuffer*);};struct Index{unsigned value;void BGSEquipIndex_LoadGame(BGSLoadFormBuffer*);};
 class EquippedWeaponData{public:virtual void Delete();virtual void Release();virtual void Save();virtual void Load(BGSLoadFormBuffer*,EquippedItem*);long count;unsigned unk0c;
@@ -607,7 +639,6 @@ public:
 unsigned int GetStanceFireLocationKey(unsigned int auiStance, unsigned int auiAttackType, unsigned int auiEquipIndex);
 
 class TESAmmo;
-class AimModel;
 class MuzzleFlash;
 
 class EquippedWeaponData {
@@ -761,7 +792,6 @@ namespace AnimationSystemUtils {
 class TESModelAndAnimationHandles : public QueuedFile {};
 } // namespace AnimationSystemUtils
 
-class TBO_InstanceData;
 
 class BGSPreloadable {
 public:
@@ -1168,11 +1198,6 @@ void AIProcess::ClearOccupiedFurniture(Actor& arActor, SIT_SLEEP_STATE aNewState
 // @f4 0x140e701e0
 namespace ns_AIProcess_SetTarget_MiddleHigh {
 
-class TESPackage
-{
-public:
-    bool GetShouldReserveTarget() const;
-};
 
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -1200,11 +1225,6 @@ public:
 
 
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    unsigned int SetFirstFreeMarkerReserved(Actor* apActor, bool abReserve);
-};
 
 template <class T>
 class NiPointer
@@ -1284,7 +1304,6 @@ public:
 typedef BSPointerHandle<TESObjectREFR> RefHandle;
 
 // The package an actor is running and the reference it is aimed at.
-class ActorPackageData;
 struct ActorPackage
 {
     void SetTarget(RefHandle ahTarget) { hTarget = ahTarget; }
@@ -1315,10 +1334,6 @@ struct MiddleHighProcessData
     unsigned int uiReservedMarkerIndex;     // +0x46c
 };
 
-class MiddleLowProcessData;
-class HighProcessData;
-class CachedValues;
-class ObjectstoAcquire;
 class TESBoundObject;
 class AIProcess
 {
@@ -1538,7 +1553,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 extern "C" const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;
 
 class TESPackage;
-class ActorPackageData;
 
 // A package an actor runs.  src: PC_PDB_2019 ActorPackage
 class ActorPackage {
@@ -1663,21 +1677,7 @@ inline MemoryManager& MemoryManager::Instance()
     return MemoryManager_Instance_cbuffer;
 }
 
-class BGSEquipSlot;
 
-// Instance data of an object; reference counted.  src: PC_PDB_2019 (class name)
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-
-    uint32_t DecRef()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        return newRefCount;
-    }
-
-    long refCount;
-};
 
 // An object form together with its instance data.  src: PC_PDB_2019 (class name)
 class BGSObjectInstance {
@@ -1882,7 +1882,6 @@ struct SubGraphIdleRootData {
 extern bool BSTArrayBase_SetAllocSize(BSTArrayBase* self, void* arFunctor, unsigned int auiAllocSize,
                           unsigned int auiNewAllocSize, unsigned int auiElemSize) throw();
 
-class ScrapHeap;
 
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -1927,7 +1926,6 @@ struct MiddleHighProcessData {
     BSTArray<SubGraphIdleRootData> subGraphIdleManagerRoots;
 };
 
-class MiddleLowProcessData;
 class AIProcess {
 public:
     bool GetSubGraphIdleManagerRoots(bool abForFirst, BSScrapArray<BSFixedString>& arBehaviorRootA) const;
@@ -1986,7 +1984,6 @@ struct BGSBehaviorRootData {
 extern bool BSTArrayBase_SetAllocSize(BSTArrayBase* self, void* arFunctor, unsigned int auiAllocSize,
                           unsigned int auiNewAllocSize, unsigned int auiElemSize) throw();
 
-class ScrapHeap;
 
 
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.
@@ -2032,7 +2029,6 @@ struct MiddleHighProcessData {
     BSTArray<SubGraphIdleRootData> subGraphIdleManagerRoots;
 };
 
-class MiddleLowProcessData;
 class AIProcess {
 public:
     bool GetSubGraphRootData(bool abOnlyCollectActiveRoots, BSScrapArray<BGSBehaviorRootData>& arBehaviorRootA,
@@ -2075,8 +2071,6 @@ namespace BehaviorNameRemappingSingleton {
 bool GetRemappedBehaviorName(BSFixedString& name);
 }
 
-struct BSTObjectArenaScrapAlloc {
-};
 
 struct BGSBehaviorRootData {
     BGSBehaviorRootData(const BSFixedString& rootName, const BSFixedString& behaviorName,
@@ -2108,7 +2102,6 @@ struct MiddleHighProcessData {
     uint32_t rootDataCount;        // +0x278
 };
 
-class MiddleLowProcessData;
 class AIProcess {
 public:
     bool GetActiveButReleasedRootData(
@@ -2239,7 +2232,6 @@ namespace ns_AIProcess_SitOrSleep {
 class AIProcess;
 class Actor;
 class BGSDefaultObjectManager;
-class BGSKeyword;
 class ExtraDataList;
 class TES;
 class TESFurniture;
@@ -2839,17 +2831,10 @@ class PlayerCharacter : public Actor
 
 extern PlayerCharacter* TESObjectREFR_pPlayerRefr;   // PlayerCharacter singleton
 
-class PlayerCamera
-{
-public:
-    void StopBleedoutMode(bool abInstant);
-};
 
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;   // PlayerCamera::pinstanceS
 
-class MiddleHighProcessData;
 
-class MiddleLowProcessData;
 class AIProcess
 {
 public:
@@ -2987,7 +2972,6 @@ namespace AnimationSystemUtils {
 class TESModelAndAnimationHandles : public QueuedFile {};
 } // namespace AnimationSystemUtils
 
-class TBO_InstanceData;
 
 class BGSPreloadable {
 public:
@@ -3033,7 +3017,6 @@ public:
   BSTSmartPointer<QueuedFile, BSTSmartPointerGamebryoRefCount> spBodyPartPreload;
 };
 
-class MiddleLowProcessData;
 class AIProcess {
 public:
   MiddleLowProcessData* pMiddleLow;
@@ -3064,8 +3047,6 @@ namespace ns_AIProcess_SetSitSleepState {
 class Actor;
 class BGSKeyword;
 class BSAnimationGraphManager;
-class ExtraDataList;
-class NiAVObject;
 class RefrInteraction;
 class SpellItem;
 class TESBoundObject;
@@ -3103,14 +3084,6 @@ class BGSKeyword : public TESForm {};
 class TESBoundObject : public TESForm {};
 class SpellItem : public TESForm {};
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-protected:
-    volatile long refCount;
-};
 
 
 template <class T> class NiPointer {
@@ -3194,7 +3167,6 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 
-class HandleManager;
 template <class T, class Manager = HandleManager>
 class BSPointerHandleManagerInterface {
 public:
@@ -3226,7 +3198,6 @@ public:
 };
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 
 class IAnimationGraphManagerHolder {
@@ -3251,12 +3222,6 @@ public:
 };
 
 
-class ExtraDataList {
-public:
-    float GetCached3DScale();
-    float GetCachedRefScale();
-    void SetCachedScale(float, float);
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject,
     public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>,
@@ -3440,7 +3405,6 @@ extern "C" RagdollFurnitureModifier* BSTSingletonSDMBase_pinstanceS_RagdollFurni
 extern "C" float fFurnitureAnimationStartTimeout_uValue_str;
 extern "C" float fFurnitureAnimationTimeout_uValue_str;
 
-struct MiddleLowProcessData;
 struct MiddleHighProcessData {
     char beforeFurnitureHandles[0x3a4];
     ObjectRefHandle reservedFurniture;
@@ -3770,7 +3734,6 @@ struct UnknownBlock100 {
 
 class TESRace;
 class Perks;
-class BipedAnim;
 class Actor : public TESObjectREFR {
 public:
     bool IsAMount() const { return (uiFlags & 2) != 0; }
@@ -3889,7 +3852,6 @@ public:
     bool CanSitOn();
 };
 
-class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     bool IsFurniture() const;
@@ -3953,7 +3915,6 @@ struct UnknownBlock100 {
     void* pUnknownF8;
 };
 
-class IAnimationStanceData;
 class MiddleHighProcessData {
 public:
     UnknownBlock100 Unknown000[3];
@@ -3982,7 +3943,6 @@ public:
     ObjectRefHandle hOccupiedFurniture;   // +0x3a8
 };
 
-class MiddleLowProcessData;
 class AIProcess {
 public:
     bool GetIsFurnitureForSitting(bool bCheckOccupied) const;
@@ -4271,7 +4231,6 @@ struct MiddleHighProcessData {
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hOccupiedFurniture;
 };
 
-struct MiddleLowProcessData;
 
 // The process data of an actor.  src: PC_PDB_2019 AIProcess
 class AIProcess {
@@ -4322,7 +4281,6 @@ class AIProcess;
 class TESRace;
 class NiAVObject;
 class NiNode;
-class BGSKeyword;
 class bhkCharacterController;
 struct PACKAGE_DATA;
 class TESPackageData;
@@ -5106,7 +5064,6 @@ class PlayerCharacter : public Actor
 class TESRace;
 class NiAVObject;
 class NiNode;
-class BGSKeyword;
 class bhkCharacterController;
 
 // The player reference (src: PDB 1.10.155): a .data global the shared map does not name.
@@ -5372,12 +5329,8 @@ bool AIProcess::CalculateMountPosition(Actor& arRider, Actor& arMount, float fXO
 namespace ns_AIProcess_GetLightingShaderProperty {
 // src: PDB 1.10.155
 
-class BSLightingShaderProperty;
 
 
-class BSLightingShaderProperty : public NiRefObject
-{
-};
 
 template <class T>
 class NiPointer
@@ -5449,7 +5402,6 @@ namespace ns_AIProcess_ComputeShouldUseTorch {
 enum MyWS { MWS_0 = 0, MWS_1 = 1, MWS_2 = 2, MWS_3 = 3 };
 static __forceinline MyWS GetWS(const Actor* a) { return static_cast<MyWS>(a->nWeaponState); }
 
-class BGSEquipSlot;
 class NiNode;
 struct BGSEquipTypeAccess {
     struct Methods {
@@ -5837,7 +5789,6 @@ class bhkNPCollisionObject : public NiRefObject
     uint8_t unknown010[0x20];
 };
 
-class MiddleLowProcessData;
 
 // src: PDB 1.10.155 (members; the size, 0x4c0)
 class MiddleHighProcessData
@@ -5870,13 +5821,6 @@ bhkNPCollisionObject* AIProcess::GetPoseBound() const
 // @f4 0x140e78fb0
 namespace ns_AIProcess_RefreshClothExtraDataCache {
 class Actor;
-class BSClothExtraData;
-class ScrapHeap;
-class NiObjectNET {
-public:
-    bool AddExtraData(NiExtraData* data);
-};
-class NiAVObject : public NiObjectNET {};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -5898,7 +5842,6 @@ public:
 void* AllocateDefaultAlignedBytes(size_t size);
 extern "C" EditorDeadClothCacheExtraData* EditorDeadClothCacheExtraData_ctor(EditorDeadClothCacheExtraData* data);
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Allocator, unsigned int BlockSize>
 class BSTObjectArena : public Allocator {
@@ -6229,12 +6172,9 @@ void AIProcess::AddCommandedActor(CommandedActorData& actorData, Actor* commande
 namespace ns_AIProcess_UpdateMiddleHigh_AIProcess_MiddleHigh {
 class Actor;
 class AIProcess;
-class Calendar;
-class PackageTarget;
 class TESObjectREFR;
 class TESPackage;
 class TESWorldSpace;
-struct ObjectstoAcquire;
 struct Owner;
 
 enum IO_TASK_PRIORITY : int;
@@ -6417,10 +6357,6 @@ public:
     int GetNumberOfFollowers();
 };
 
-class PackageTarget {
-public:
-    int GetTargValue() const;
-};
 
 struct PackageSchedule {
     char dateAndTime[8];
@@ -6561,8 +6497,6 @@ extern "C" void BSSimpleList_TESObjectREFR_RemoveAll(BSSimpleList<TESObjectREFR*
 Owner* ReleaseOwner(Owner*, unsigned int);
 void SetByteBitAtDEMask20(unsigned char*, bool);
 
-class MiddleLowProcessData;
-class HighProcessData;
 class AIProcess {
 public:
     bool CheckforNewPackage(Actor*, bool);
@@ -6889,12 +6823,8 @@ void AIProcess::UpdateMiddleHigh(Actor* actor)
 // @f4 0x140e7dbd0
 namespace ns_AIProcess_UpdateMiddleHigh_float {
 class Actor;
-class Calendar;
 class TESPackage;
 class TESFileArray;
-struct MiddleLowProcessData;
-struct MiddleHighProcessData;
-struct ObjectstoAcquire;
 struct Owner;
 
 class TESForm {
@@ -7490,8 +7420,6 @@ class TESObjectREFR;
 class TESBoundObject;
 class TESWorldSpace;
 class TESForm;
-class BGSLocation;
-class BGSScene;
 class TESTopicInfo;
 
 // src: PDB 1.10.155 (base, virtual slots 7 to 73, IsActor, members; the size, 0x20)
@@ -9208,7 +9136,6 @@ public:
 
 class TESBoundObject;
 
-class BGSEquipSlot;
 
 class TBO_InstanceData
 {
@@ -9285,7 +9212,6 @@ public:
     BSReadWriteLock rwLock;
 };
 
-class TESContainer;
 
 // src: PC_PDB_2019 (TESObjectREFR::pInventoryList at 0xf8)
 class Actor
@@ -9403,7 +9329,6 @@ public:
 
 class TESBoundObject;
 
-class BGSEquipSlot;
 
 class TBO_InstanceData
 {
@@ -9480,7 +9405,6 @@ public:
     BSReadWriteLock rwLock;
 };
 
-class TESContainer;
 
 // src: PC_PDB_2019 (TESObjectREFR::pInventoryList at 0xf8)
 class Actor
@@ -9637,7 +9561,6 @@ namespace ns_SetWeaponBonesCulledHelper {
 // functor's virtual destructor and const members, which the game's code uses.
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class ScrapHeap;
 
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: the constructor with a reserve size, the
@@ -9699,17 +9622,7 @@ enum ENUM_FORM_ID
     WEAP_ID = 0x2B
 };
 
-class EquippedItem;
-class EquippedWeapon;
 
-// src: PDB 1.10.155 (member, QDisableWeaponCulling); the flag is bit 16 of the second flag word, as the game's own
-// copy 0x1401c8bc0 reads it; a private stand-in until include/ has it
-struct RACE_DATA
-{
-    uint8_t unknown000[0x58];
-    unsigned int uiFlags2;
-    uint8_t unknown05C[0xA4];
-};
 
 class TESRace
 {
@@ -9969,15 +9882,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PC_PDB_2019 (BSFixedString, 8 bytes; its destructor and pointer comparison)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    bool operator==(const BSFixedString& arOther) const { return pData == arOther.pData; }
-
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 // src: PC_PDB_2019 (SubGraphIdleRootData, 24 bytes: the root's name at 0x8, two flags at 0x10 and 0x11; names assumed)
 struct SubGraphIdleRootData
@@ -10172,9 +10076,6 @@ public:
 
 // An equipped item: the object, its instance data, the slot and the equip index.  src: PC_PDB_2019 (struct name).
 // Reasoned layout.
-class TBO_InstanceData;
-class BGSEquipSlot;
-class EquippedItemData;
 struct EquippedItem {
     TESForm* pObject;
     TBO_InstanceData* pInstanceData;
@@ -10201,7 +10102,6 @@ struct lambda_0d0b60ed39e666b5abc2ea85ed77d604 {
     }
 };
 
-class MiddleLowProcessData;
 class AIProcess {
 public:
     template<class F>
@@ -10264,9 +10164,6 @@ public:
 
 // An equipped item: the object, its instance data, the slot and the equip index.  src: PC_PDB_2019 (struct name).
 // Reasoned layout.
-class TBO_InstanceData;
-class BGSEquipSlot;
-class EquippedItemData;
 struct EquippedItem {
     TESForm* pObject;
     TBO_InstanceData* pInstanceData;
@@ -10293,7 +10190,6 @@ struct lambda_39f31f38ffbfe5e9c158b3603e0842b4 {
     }
 };
 
-class MiddleLowProcessData;
 class AIProcess {
 public:
     template<class F>
@@ -10360,7 +10256,6 @@ private:
     uint8_t unknown01b[0x5];
 };
 
-class BGSEquipSlot;
 
 // src: PDB 1.10.155 (members, QObject); a private stand-in until include/ has it
 class BGSObjectInstance
@@ -10381,10 +10276,6 @@ class BGSObjectInstanceT : public BGSObjectInstance
 };
 
 
-// src: PDB 1.10.155 (the class); a private stand-in until include/ has it
-class EquippedItemData
-{
-};
 
 // src: PDB 1.10.155 (base, GenerateFireLocationData and its parameters); a private stand-in until include/ has it
 class EquippedWeaponData : public EquippedItemData
@@ -10451,7 +10342,6 @@ public:
     BSTArray<EquippedItem, BSTArrayHeapAllocator> EquippedItems;
 };
 
-class MiddleLowProcessData;
 
 // src: PDB 1.10.155 (members, GetEquippedItemArrayLock and GetEquippedItemArray with the bodies of their copies
 // 0x140e7ace0 and 0x140e7ad00, the member template ForEachEquippedItem and its parameters); a private stand-in until
@@ -10534,7 +10424,6 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<EquippedWeaponForwarde
 namespace ns_AIProcess_ForEachEquippedItem_lambda_8f8fe562 {
 // src: PC_PDB_2019 0x140e8a790
 
-class MuzzleFlash;
 
 namespace DeferredDeleter
 {
@@ -10624,7 +10513,6 @@ struct ReleaseMuzzleFlashFunctor
     }
 };
 
-class MiddleLowProcessData;
 class AIProcess
 {
 public:
@@ -10736,9 +10624,6 @@ public:
 
 // An equipped item: the object, its instance data, the slot and the equip index.  src: PC_PDB_2019 (struct name).
 // Reasoned layout.
-class TBO_InstanceData;
-class BGSEquipSlot;
-class EquippedItemData;
 struct EquippedItem {
     TESForm* pObject;
     TBO_InstanceData* pInstanceData;
@@ -10766,7 +10651,6 @@ struct EquippedItemFormTypeFilter {
     }
 };
 
-class MiddleLowProcessData;
 class AIProcess {
 public:
     template<class F>
@@ -10972,7 +10856,6 @@ public:
     unsigned int uiIndex;
 };
 
-class BGSEquipSlot;
 
 
 // src: PC_PDB_2019 (EquippedItemData: NiRefObject-counted, its type CRC in slot 4 (+0x20); slots 2-3 not used here)

@@ -18,6 +18,12 @@
 #include "shared/hknpSimulation.h"
 #include "shared/hknpStepInput.h"
 #include "havok_base.h"
+#include "types/hkpConstraintData.h"
+#include "types/hkpConstraintAtom.h"
+#include "types/hkpTwistLimitConstraintAtom.h"
+#include "types/hkpConeLimitConstraintAtom.h"
+#include "types/hkpAngLimitConstraintAtom.h"
+#include "types/hkp2dAngConstraintAtom.h"
 
 // @f4 0x141884450
 namespace ns_hknpEaseConstraintsAction_ctor {
@@ -36,11 +42,6 @@ template <int Mode> struct hknpThreadSafetyCheck::Accessor {
   }
   ~Accessor() { m_owner.releaseReadAccess(); }
 };
-class hkpConstraintData : public hkReferencedObject {
-public:
-  virtual int getType() const;
-};
-class hkpConstraintAtom;
 class hknpConstraint {
 public:
   hknpBodyId m_bodyIdA, m_bodyIdB;
@@ -146,7 +147,6 @@ public:
   virtual int getType() const;
   hkUlong m_userData;
 };
-class hkpConstraintAtom;
 class hknpConstraint {
 public:
   hknpBodyId m_bodyIdA, m_bodyIdB;
@@ -188,28 +188,6 @@ public:
 struct hkpSetLocalTransformsConstraintAtom {
   hkUint16 m_type;
   hkTransformf m_transformA, m_transformB;
-};
-struct hkpTwistLimitConstraintAtom {
-  hkUint16 m_type;
-  hkUint8 m_isEnabled, m_twistAxis, m_refAxis;
-  float m_minAngle, m_maxAngle, m_angularLimitsTauFactor;
-  hkUint8 m_padding[12];
-};
-struct hkpConeLimitConstraintAtom {
-  hkUint16 m_type;
-  hkUint8 m_isEnabled, m_twistAxisInA, m_refAxisInB, m_angleMeasurementMode,
-      m_memOffsetToAngleOffset;
-  float m_minAngle, m_maxAngle, m_angularLimitsTauFactor;
-  hkUint8 m_padding[12];
-};
-struct hkpAngLimitConstraintAtom {
-  hkUint16 m_type;
-  hkUint8 m_isEnabled, m_limitAxis;
-  float m_minAngle, m_maxAngle, m_angularLimitsTauFactor;
-};
-struct hkp2dAngConstraintAtom {
-  hkUint16 m_type;
-  hkUint8 m_freeRotationAxis, m_padding[12];
 };
 class hkpLimitedHingeConstraintData : public hkpConstraintData {
 public:
@@ -1724,14 +1702,6 @@ public:
     hkArray() { this->m_data = 0; this->m_size = 0; this->m_capacityAndFlags = 0x80000000; }
 };
 
-class hkReferencedObject
-{
-public:
-    hkReferencedObject() : m_memSizeAndFlags(1), m_referenceCount(0xffff) {}
-    virtual ~hkReferencedObject();
-    unsigned short m_memSizeAndFlags;
-    unsigned short m_referenceCount;
-};
 
 class hknpAction : public hkReferencedObject
 {

@@ -9,6 +9,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hknpShapeSignals.h"
 
 // src: Havok 2014.1.0 SDK, Common/Base/Monitor/hkMonitorStream.h and hkMonitorStream.inl
 class hkMonitorStream
@@ -972,7 +973,6 @@ penetration:
 
 // src: PDB 1.10.155 (class and members)
 struct hknpShapeType { enum Enum { INVALID }; };
-class hknpShapeSignals;
 // src: PDB 1.10.155 (class and members)
 class hknpShape : public hkReferencedObject
 {

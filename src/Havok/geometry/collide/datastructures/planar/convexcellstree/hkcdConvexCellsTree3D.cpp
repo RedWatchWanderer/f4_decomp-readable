@@ -16,6 +16,8 @@
 #include "shared/hkObj.h"
 #include "shared/HeapAlloc.h"
 #include "shared/hkArr.h"
+#include "types/hkcdPlanarEntityDebugger.h"
+#include "types/hkcdPlanarEntity.h"
 
 // @f4 0x141fd4f10
 // src: PC_PDB_2019 0x141ffccc0
@@ -279,10 +281,6 @@ struct hkcdPlanarGeometryPolygonCollection : PrimitiveCollection {
 };
 typedef hkcdPlanarGeometryPolygonCollection::PolygonId PolygonId;
 typedef hkcdConvexCellsCollection::CellId CellId;
-class hkcdPlanarEntityDebugger;
-class hkcdPlanarEntity : public hkReferencedObject {
-    hkcdPlanarEntityDebugger* m_debugger;
-};
 class hkcdPlanarGeometryPlanesCollection;
 class hkcdPlanarGeometry : public hkcdPlanarEntity {
     hkcdPlanarGeometryPlanesCollection* m_planes;
@@ -466,11 +464,6 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get(const void*) {
-        return hkContainerHeapAllocator_s_alloc;
-    }
-};
 
 namespace hkTrait {
 template <int N>
@@ -482,27 +475,6 @@ struct hkcdConvexCellsCollection {
 };
 
 
-template <typename T, typename Allocator = hkContainerHeapAllocator>
-class hkArray {
-public:
-    enum {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) {
-            Allocator::get(this).bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkArrayUtil {
 public:
@@ -741,9 +713,6 @@ public:
 	T* m_pntr;
 };
 
-class hkcdPlanarEntityDebugger : public hkReferencedObject
-{
-};
 
 class hkcdPlanarEntity : public hkReferencedObject
 {
@@ -1395,7 +1364,6 @@ template PolygonId* hkArrayBase<PolygonId>::_expandBy(hkMemoryAllocator& alloc, 
 
 // @f4 0x141fdbc70
 namespace ns_hkArrayBase_hkIntVector_expandBy {
-class hkMemoryAllocator { public: virtual void v0(); };
 
 class hkIntVector
 {
@@ -1435,7 +1403,6 @@ namespace ns_hkArrayBase_expandOne_hkcdConvexCellsCollection {
 // Common/Base/Container/Array/hkArrayUtil.h
 // src: PC_PDB_2019 0x14197bd50 (the real name: struct hkgpIndexedMesh::SetInfos & hkArrayBase<struct hkgpIndexedMesh::SetInfos>::_expandOne(class hkMemoryAllocator &)); 0x1414d7200 (hkArrayUtil::_reserveMore)
 
-class hkMemoryAllocator;
 
 namespace hkTrait
 {
@@ -1486,12 +1453,7 @@ T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
     return m_data[m_size++];
 }
 
-struct hkContainerHeapAllocator;
 
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-};
 
 // src: PDB 1.10.155 (the member of hkgpIndexedMesh::SetInfos)
 class hkgpIndexedMesh
@@ -1763,7 +1725,6 @@ void hkArrayBase<NodeId>::_pushBack(hkMemoryAllocator& alloc, const NodeId& t) {
 
 // @f4 0x141fdbde0
 namespace ns_hkArrayBase_reserve_hkcdConvexCellsCollection {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -1856,7 +1817,6 @@ void call(hkArrayBase* a, hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x141fdbf40
 namespace ns_hkArrayBase_hkIntVector_setSize_hkcdConvexCellsTree3D {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -2031,11 +1991,6 @@ template PolygonId* hkArray<PolygonId, hkContainerHeapAllocator>::expandBy(int n
 
 // @f4 0x141fdc9f0
 namespace ns_hkArray_hkIntVector_hkContainerHeapAllocator_expandBy {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
 struct hkResult
 {
@@ -2321,12 +2276,6 @@ struct hkArrayUtil
 
 class hkcdPlanarSolid { public: struct NodeIdDiscriminant; };
 
-template<class Value, Value Invalid, class Domain>
-struct hkHandle
-{
-    Value m_value;
-};
-struct hkContainerHeapAllocator;
 
 
 template<class T, class Allocator>

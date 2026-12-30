@@ -7,6 +7,9 @@
 #include <math.h>
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/TESObjectCELL.h"
+#include "types/TaskQueueInterface.h"
 
 // @f4 0x1407d69d0
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -16,8 +19,6 @@ namespace ns_BGSWaterCollisionManager_PlaySplashEffects_hknpBodyId {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_BGSWaterCollisionManager
 #define HKMASKALIGN_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 0x1407d69d0
-struct hknpBodyIdBaseDiscriminant {};
 
 
 
@@ -95,7 +96,6 @@ class hknpBSWorld : public hknpWorld
 };
 
 // src: PC_PDB_2019 0x1400f9fe0
-class TESObjectCELL;
 class TES
 {
 public:
@@ -108,13 +108,6 @@ public:
 // src: PC_PDB_2019 0x145aa4288
 extern TES* tes_2;
 
-// src: PC_PDB_2019 0x140d5bbb0
-class TaskQueueInterface
-{
-public:
-    void QueueWaterSplashEffects(float afSplashForce, const NiPoint3& arLocation);
-    void QueueAddRipple(float afSize, const NiPoint3& arLocation);
-};
 
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern float fSplashTimer;

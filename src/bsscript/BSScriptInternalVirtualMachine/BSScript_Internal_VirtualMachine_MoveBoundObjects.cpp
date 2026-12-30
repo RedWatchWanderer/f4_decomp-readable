@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <new>
 #include "shared/BSIntToType.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 extern "C"
 {
@@ -504,7 +505,6 @@ namespace BSJobs
 template <class TLookup> struct BSTScatterTableDefaultHashPolicy;
 template <class T, template <class> class THashPolicy> class BSTSet;
 template <class T, class TAllocator, int I2> class BSTObjectArena;
-struct BSTObjectArenaScrapAlloc;
 template <class TKey, class TValue> class BSTScrapHashMap;
 template <class T> class BSTThreadScrapFunction;
 

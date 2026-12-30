@@ -26,6 +26,7 @@
 #include "Setting.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/BSFixedStringCS.h"
 
 // @f4 0x1401b2cf0
 namespace ns_BGSLocalizedString_ctor {
@@ -164,18 +165,11 @@ uint32_t GetLocalizedFullNameLength(const BSFixedStringCS& text)
 }   // namespace ns_BGSLocalizedString_QLength
 
 // @f4 0x1401b2f10
-namespace ns_BGSLocalizedString_QEmpty {
 // src: PC_PDB_2019 0x1401b2f10
 
 // Prefix of a localized-string token: "<ID=".
 extern const char pTagPrefixC[];
 
-class BSFixedStringCS
-{
-public:
-    unsigned int QLength() const;
-    const char * QString() const;
-};
 
 class BGSLocalizedString
 {
@@ -198,7 +192,6 @@ bool BGSLocalizedString::QEmpty() const
         length -= 13;
     return length == 0;
 }
-}   // namespace ns_BGSLocalizedString_QEmpty
 
 // @f4 0x1401b2f70
 namespace ns_BGSLocalizedString_GetEquals {
@@ -515,11 +508,6 @@ class BSFixedString {
     const char* data;
 public:
     ~BSFixedString() throw();
-};
-class BSFixedStringCS {
-    const char* data;
-public:
-    ~BSFixedStringCS() throw();
 };
 
 template<class K> struct BSTScatterTableDefaultHashPolicy {};

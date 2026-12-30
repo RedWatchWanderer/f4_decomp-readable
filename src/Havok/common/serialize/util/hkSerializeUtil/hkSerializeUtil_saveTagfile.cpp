@@ -72,15 +72,15 @@
 #include "hkMultiMap.h"
 #include "shared/hkStringMapOperations.h"
 #include "shared/hkTypeInfo.h"
+#include "types/hkClass.h"
+#include "types/hkClassEnum.h"
+#include "types/hkClassNameRegistry.h"
+#include "types/hkCustomAttributes.h"
 
 template<class T0, class T1> class hkStringMap;
 template<class T0, class T1> class hkCachedHashMap;
 template<class T0, class T1, class T2> class hkSerializeMultiMap;
 template<class T0, class T1> class hkStorageStringMap;
-class hkClass;
-class hkClassEnum;
-class hkClassNameRegistry;
-class hkCustomAttributes;
 class hkDataClassImpl;
 class hkDataClassNative;
 class hkDataObject;
@@ -99,44 +99,6 @@ class hkVtableClassRegistry;
 namespace hkSerializeUtil {
     enum SaveOptionBits {};   // enumerators are not in the PDB facts
 }
-// Havok/common/base/reflection/hkclass.h:32  (size 0x50)
-class hkClass
-{
-public:
-    enum FlagValues {};   // enumerators are not in the PDB facts
-    const char* m_name;   // 0x0
-    const hkClass* m_parent;   // 0x8
-    int m_objectSize;   // 0x10
-    int m_numImplementedInterfaces;   // 0x14
-    const hkClassEnum* m_declaredEnums;   // 0x18
-    int m_numDeclaredEnums;   // 0x20
-    const hkClassMember* m_declaredMembers;   // 0x28
-    int m_numDeclaredMembers;   // 0x30
-    const void* m_defaults;   // 0x38
-    const hkCustomAttributes* m_attributes;   // 0x40
-    hkFlags<hkClass::FlagValues,unsigned int> m_flags;   // 0x48
-    int m_describedVersion;   // 0x4c
-};
-// Havok/common/base/reflection/hkclassenum.h:21  (size 0x28)
-class hkClassEnum
-{
-public:
-    class Item;
-    enum FlagValues {};   // enumerators are not in the PDB facts
-    const char* m_name;   // 0x0
-    const hkClassEnum::Item* m_items;   // 0x8
-    int m_numItems;   // 0x10
-    hkCustomAttributes* m_attributes;   // 0x18
-    hkFlags<hkClassEnum::FlagValues,unsigned int> m_flags;   // 0x20
-};
-// Havok/common/base/reflection/hkcustomattributes.h:17  (size 0x10)
-class hkCustomAttributes
-{
-public:
-    struct Attribute;
-    const hkCustomAttributes::Attribute* m_attributes;   // 0x0
-    int m_numAttributes;   // 0x8
-};
 // generic: one definition for 1 instance(s) here (hkSerializeMultiMap<void const *,int,hkPointerMap<void const *,int,hkContainerHeapAllocator> >)
 // Havok/common/serialize/util/hkserializemultimap.h:18  (size 0x28)
 template<class T0, class T1, class T2> class hkSerializeMultiMap
@@ -322,11 +284,6 @@ public:
     hkBool m_accessSerializeIgnored;   // 0x50
     hkTypeManager m_typeManager;   // 0x58
     hkArray<unsigned char,hkContainerHeapAllocator> m_buffer;   // 0x158
-};
-// Havok/common/base/reflection/registry/hkclassnameregistry.h:14  (size 0x10)
-class hkClassNameRegistry : public hkReferencedObject
-{
-public:
 };
 // Havok/common/base/reflection/registry/hkvtableclassregistry.h:20  (size 0x20)
 class hkVtableClassRegistry : public hkReferencedObject, public hkSingleton<hkVtableClassRegistry>

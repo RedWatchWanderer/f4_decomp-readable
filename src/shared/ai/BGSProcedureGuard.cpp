@@ -26,6 +26,8 @@
 #include "shared/IProcedureTreeExecState.h"
 #include "TESForm.h"
 #include "Actor.h"
+#include "types/CustomActorPackageData.h"
+#include "types/PackageTarget.h"
 
 // @f4 0x1406e1a80
 namespace ns_BGSProcedureGuard_lambda_3763db3e_ctor {
@@ -1183,8 +1185,6 @@ void BGSProcedureGuardExecState_CleanUp_Visitor::BGSProcedureGuardExecState_Clea
 
 // @f4 0x1406e2870
 namespace ns_BGSProcedureGuardExecState_SaveGame {
-class CustomActorPackageData;
-class PackageTarget;
 struct BGSSaveGameBuffer;
 class IAIWorldLocation;
 
@@ -1312,7 +1312,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer
 {
 };
 
-class CustomActorPackageData;
 
 // src: RTTI (IAIWorldLocation)
 class IAIWorldLocation
@@ -1425,7 +1424,6 @@ namespace IAIWorldLocationSaveLoadUtils
     void LoadGame(BGSLoadFormBuffer* buffer, const IAIWorldLocation*& location);
 }
 
-class PackageTarget;
 
 // src: PC_PDB_2019 (BGSProcedureGuardExecState)
 class BGSProcedureGuardExecState : public IProcedureTreeExecState

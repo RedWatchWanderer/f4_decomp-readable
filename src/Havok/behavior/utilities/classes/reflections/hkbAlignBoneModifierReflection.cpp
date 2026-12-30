@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141dedbd0
 // Same code as 0x1414d8440 (matched). Original name unknown.
@@ -37,11 +38,6 @@ void cleanupLoadedObjecthkbAlignBoneModifier(Object* apArg1)
 namespace ns_getVtablehkbAlignBoneModifier {
 // src: PC_PDB_2019 0x141dedc00
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_i;
-};
 
 class hkbAlignBoneModifier
 {

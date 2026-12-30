@@ -8,6 +8,7 @@
 #include "shared/hkbEventProperty.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141f75e70
 namespace ns_BSTimerModifier_ctor {
@@ -67,7 +68,6 @@ BSTimerModifier::BSTimerModifier()
 }   // namespace ns_BSTimerModifier_ctor
 
 // @f4 0x141f75ec0
-namespace ns_BSTimerModifier_ctor_hkFinishLoadedObjectFlag {
 
 class hkbNode
 {
@@ -110,7 +110,6 @@ BSTimerModifier::BSTimerModifier(hkFinishLoadedObjectFlag flag)
         m_flagsByte = 0x7b;
     }
 }
-}   // namespace ns_BSTimerModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f75f00
 namespace ns_BSTimerModifier_cloneNode {
@@ -189,7 +188,6 @@ public:
     hkbEventQueue* m_eventQueue;        // 0x20
 };
 
-class hkbEventPayload;
 class hkbNode;
 class hkbEvent
 {

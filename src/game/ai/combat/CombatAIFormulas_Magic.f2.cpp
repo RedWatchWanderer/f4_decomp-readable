@@ -3,20 +3,11 @@
 #include "Actor.h"
 #include "TESObjectREFR.h"
 #include "Setting.h"
+#include "types/CombatUtilities.h"
+#include "types/CombatAIFormulas.h"
 
 // @f4 0x14123d8f0
-namespace ns_CombatAIFormulas_CalcCastOffensiveImmediateMagicHoldTime {
-class CombatUtilities {
-public:
-    static float GetAttackerTargetExtents(const TESObjectREFR*, const TESObjectREFR*);
-    static float CalculateDistanceSquared(const TESObjectREFR*, const TESObjectREFR*);
-};
 
-class CombatAIFormulas {
-public:
-    static float CalcModifiedOffensiveMult(Actor*);
-    static float CalcCastOffensiveImmediateMagicHoldTime(Actor* apActor, Actor* apTarget);
-};
 
 namespace BSRandom {
     float Float(float, float);
@@ -46,4 +37,3 @@ float CombatAIFormulas::CalcCastOffensiveImmediateMagicHoldTime(Actor* apActor, 
     float lerped = LerpByFactor(val, fCombatCastImmediateOffensiveMagicHoldTimeMax_uValue_str, fCombatCastImmediateOffensiveMagicHoldTimeMin_uValue_str);
     return BSRandom::Float(fCombatCastImmediateOffensiveMagicHoldTimeAbsoluteMin_uValue_str, lerped);
 }
-}   // namespace ns_CombatAIFormulas_CalcCastOffensiveImmediateMagicHoldTime

@@ -16,6 +16,8 @@
 #include "shared/IPackageData.h"
 #include "NiPointer.h"
 #include "AIProcess.h"
+#include "types/BGSAIOperationsMeter.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x1406d8ba0
 namespace ns_BGSProcedureFlightGrab_UpdateExecState {
@@ -403,11 +405,6 @@ public:
     virtual IMovementPathingQuery* QueryInterface(const void* apType);
 };
 
-class BGSAIOperationsMeter
-{
-public:
-    void LogPathing();
-};
 
 extern BGSAIOperationsMeter* BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;
 
@@ -844,7 +841,6 @@ void BGSProcedureFlightGrab::ProcessHigh(BGSProcessContext& arContext) const
 
 // @f4 0x1406d91a0
 namespace ns_BGSProcedureFlightGrab_ProcessLow {
-class TESObjectCELL;
 class TESWorldSpace;
 class BSPathingAvoidNodeArray;
 struct BSTSmartPointerIntrusiveRefCount;
@@ -906,19 +902,6 @@ public:
 };
 
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 // Q14: the invalid handle value has no name in the symbol map
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
@@ -937,7 +920,6 @@ class BSUntypedPointerHandle;
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-class HandleManager;
 
 template <class T, class M>
 class BSPointerHandleManagerInterface {
@@ -1148,10 +1130,6 @@ public:
     AIProcess* currentProcess;        // 300
 };
 
-class BGSAIOperationsMeter {
-public:
-    void LogPathing();
-};
 
 // BGSAIOperationsMeter::pinstanceS
 extern BGSAIOperationsMeter* BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;

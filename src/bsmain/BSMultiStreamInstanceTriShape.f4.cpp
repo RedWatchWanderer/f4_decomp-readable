@@ -17,6 +17,13 @@
 #include <type_traits>
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/BSGeometry.h"
+#include "types/BSTriShape.h"
+#include "types/BSInstanceTriShape.h"
+#include "types/BSMultiBoundShape.h"
+#include "types/BSIOStreamTraits.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x141cc2e90
 namespace ns_BSMultiStreamInstanceTriShape_CreateClone {
@@ -38,7 +45,6 @@ protected:
 
 
 extern __declspec(thread) unsigned int etMemContextS;
-class NiCloningProcess;
 class MemoryContext {
 public:
     explicit MemoryContext(unsigned int current) : previous(etMemContextS) { etMemContextS = current; }
@@ -49,27 +55,9 @@ private:
 
 
 
-class BSGeometry : public NiAVObject {
-public:
-    NiBound modelBound;
-    class NiProperty* properties[2];
-    void* skinInstance;
-    void* rendererData;
-    uint64_t vertexDesc;
-    unsigned char type;
-    bool registered;
-};
 
-class BSTriShape : public BSGeometry {
-public:
-    void CopyMembers(BSTriShape* clone, NiCloningProcess& process);
-    unsigned int TriangleCount;
-    unsigned short VertexCount;
-
-};
 
 static_assert(sizeof(BSTriShape) == 0x170, "BSTriShape layout");
-class BSInstanceTriShape : public BSTriShape {};
 class BSMultiStreamInstanceTriShape : public BSInstanceTriShape {
 public:
     struct InstanceGroup;
@@ -367,13 +355,7 @@ struct InstanceGroupArray {
     }
 };
 
-class BSTriShape {
-public:
-    virtual ~BSTriShape();
-    char shapeData[0x168];
-};
 
-class BSInstanceTriShape : public BSTriShape {};
 
 class BSMultiStreamInstanceTriShape : public BSInstanceTriShape {
 public:
@@ -465,10 +447,6 @@ public:
     }
 };
 
-class BSMultiBoundShape : public NiObject {
-public:
-    unsigned int cullResult;
-};
 class BSMultiBoundAABB : public BSMultiBoundShape {
 public:
     __declspec(align(16)) NiPoint3 center, halfExtents;
@@ -621,10 +599,6 @@ public:
     }
 };
 
-class BSIOStreamTraits {
-public:
-    unsigned int Read(void* buffer, unsigned int bytes);
-};
 class BSIStream {
 public:
     virtual ~BSIStream();
@@ -778,10 +752,6 @@ public:
     }
 };
 
-class BSMultiBoundShape : public NiObject {
-public:
-    unsigned int cullResult;
-};
 class BSMultiBoundAABB : public BSMultiBoundShape {
 public:
     __declspec(align(16)) NiPoint3 center, halfExtents;
@@ -1154,10 +1124,6 @@ public:
     }
 };
 
-class BSIOStreamTraits {
-public:
-    unsigned int Read(void* buffer, unsigned int bytes);
-};
 class BSIStream {
 public:
     virtual ~BSIStream();
@@ -1388,21 +1354,12 @@ public:
     __declspec(align(16)) NiPoint3 halfExtents;
 };
 
-class BSIOStreamTraits {
-public:
-    unsigned int Read(void* dest, unsigned int size);
-};
 class BSIStream {
 public:
     virtual ~BSIStream();
     BSIOStreamTraits traits;
 };
 
-class ScrapHeap {
-public:
-    void* Allocate(size_t size, size_t alignment);
-    void Deallocate(void*);
-};
 
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;

@@ -502,7 +502,6 @@ bool FlameProjectile_lambda_74c48a2e_helper_func_cdecl(void* entry)
 }   // namespace ns_FlameProjectile_lambda_74c48a2e_helper_func_cdecl
 
 // @f4 0x140fb8548
-namespace ns_FlameProjectile_vector_deleting_dtor {
 // src: RTTI FlameProjectile, TESForm and BSHandleRefObject subobjects
 // Only the two bases involved in the destructor adjustment are shown.
 class FlameProjectile : public TESForm, public BSHandleRefObject
@@ -517,7 +516,6 @@ public:
 FlameProjectile::FlameProjectile()
 {
 }
-}   // namespace ns_FlameProjectile_vector_deleting_dtor
 
 // @f4 0x140fb8554
 namespace ns_FlameProjectile_vector_deleting_dtor_2 {

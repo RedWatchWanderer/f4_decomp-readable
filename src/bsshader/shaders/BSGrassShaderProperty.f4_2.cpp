@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
+#include "types/BSRenderPass.h"
 
 // @f4 0x1428256b0
 namespace ns_BSGrassShaderProperty_ctor {
@@ -22,7 +23,6 @@ void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
 class BSShaderMaterial;
-class BSRenderPass;
 
 // src: PC_PDB_2019 (BSFixedString)
 class BSFixedString {

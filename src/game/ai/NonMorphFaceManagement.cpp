@@ -12,6 +12,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "types/LipSynchAnim.h"
 
 // @f4 0x1409c4330
 namespace ns_NonMorphFaceManagement_InstanceData_dtor {
@@ -352,7 +353,6 @@ NameTable_NMFM_InternalInstanceData_ctor::NameTable_NMFM_InternalInstanceData_ct
 
 // @f4 0x1409c4a10
 namespace ns_ReleaseInternalHandle_NMFM_InternalInstanceData {
-class LipSynchAnim;
 namespace LipSynchAnimDB { struct DBTraits; }
 
 namespace BSResource

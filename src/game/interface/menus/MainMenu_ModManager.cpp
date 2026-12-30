@@ -31,6 +31,13 @@
 #include "BSFixedString.h"
 #include "shared/ArrayEqualFunctor.h"
 #include "BSScaleformExternalTexture.h"
+#include "shared/SWFToCodeFunctionHandler.h"
+#include "types/BSInputDeviceManager.h"
+#include "types/ControlMap.h"
+#include "types/MessageMenuManager.h"
+#include "types/stbi__zhuffman.h"
+#include "types/stbi__zbuf.h"
+#include "types/stbi__pngchunk.h"
 
 // @f4 0x140b5f400
 namespace ns_MainMenu_ModManager_lambda_3763db3e_ctor {
@@ -136,10 +143,6 @@ bool MainMenu_ModManager_lambda_4b841932_operator_call(void* context, Entry** it
 
 // @f4 0x140b5fae0
 namespace ns_StartMenuBase_ModManager_MapCodeObjectFunctions {
-class SWFToCodeFunctionHandler {
-public:
-    void MapCodeMethodToASFunction(const char* name, unsigned id);
-};
 
 void StartMenuBase_ModManager_MapCodeObjectFunctions(SWFToCodeFunctionHandler* handler)
 {
@@ -253,9 +256,6 @@ public:
 } // namespace Scaleform
 using Scaleform::GFx::Value;
 
-class BSInputDeviceManager;
-class ControlMap;
-class MessageMenuManager;
 class IMessageBoxCallback;
 
 struct VirtualKeyboardInfo {
@@ -1041,16 +1041,6 @@ uint8_t* convert_format(uint8_t* data, int img_n, int req_comp, unsigned int x, 
 
 // @f4 0x140b611a0
 namespace ns_stbi_zbuild_huffman_MainMenu_ModManager {
-// stb_image Huffman table (9-bit fast lookup).  src: stb_image by Sean Barrett (public domain / MIT licence)
-struct stbi__zhuffman
-{
-    uint16_t fast[1 << 9];
-    uint16_t firstcode[16];    // 0x400
-    int maxcode[17];           // 0x420
-    uint16_t firstsymbol[16];  // 0x464
-    uint8_t size[288];         // 0x484
-    uint16_t value[288];       // 0x5a4
-};
 
 // stb_image zlib decoder state.  src: stb_image
 
@@ -1137,29 +1127,7 @@ int stbi_zbuild_huffman_MainMenu_ModManager(stbi__zhuffman* z, uint8_t* sizelist
 
 // @f4 0x140b61500
 namespace ns_stbi_zhuffman_decode_slowpath_MainMenu_ModManager {
-// stb_image zlib decoder state.  src: stb_image (public domain library)
-struct stbi__zbuf
-{
-    uint8_t* zbuffer;
-    uint8_t* zbuffer_end;   // 0x08
-    int num_bits;           // 0x10
-    uint32_t code_buffer;   // 0x14
-    char* zout;             // 0x18
-    char* zout_start;       // 0x20
-    char* zout_end;         // 0x28
-    int z_expandable;       // 0x30
-};
 
-// stb_image Huffman table (9-bit fast lookup).  src: stb_image
-struct stbi__zhuffman
-{
-    uint16_t fast[1 << 9];
-    uint16_t firstcode[16];    // 0x400
-    int maxcode[17];           // 0x420
-    uint16_t firstsymbol[16];  // 0x464
-    uint8_t size[288];         // 0x484
-    uint16_t value[288];       // 0x5a4
-};
 
 // stbi__bitreverse16 (stbi_inline)
 __forceinline int BitReverse16(int n)
@@ -1213,18 +1181,6 @@ inline void* GameHeapRealloc(void* memory, size_t size)
     return MemoryManager_Reallocate_uint(&MemoryManager_Instance_cbuffer, memory, size, 0, false);
 }
 
-// stb_image zlib decoder state.  src: stb_image (public domain library)
-struct stbi__zbuf
-{
-    uint8_t* zbuffer;
-    uint8_t* zbuffer_end;   // 0x08
-    int num_bits;           // 0x10
-    uint32_t code_buffer;   // 0x14
-    char* zout;             // 0x18
-    char* zout_start;       // 0x20
-    char* zout_end;         // 0x28
-    int z_expandable;       // 0x30
-};
 
 // stbi__zexpand: makes room for n more output bytes, doubling the buffer as needed.
 int stbi_zexpand_MainMenu_ModManager(stbi__zbuf* z, char* zout, int n)
@@ -1256,31 +1212,7 @@ int stbi_zexpand_MainMenu_ModManager(stbi__zbuf* z, char* zout, int n)
 
 // @f4 0x140b61770
 namespace ns_stbi_parse_huffman_block_MainMenu_ModManager {
-// stb_image Huffman table (9-bit fast lookup).  src: stb_image (public domain library)
-struct stbi__zhuffman
-{
-    uint16_t fast[1 << 9];
-    uint16_t firstcode[16];    // 0x400
-    int maxcode[17];           // 0x420
-    uint16_t firstsymbol[16];  // 0x464
-    uint8_t size[288];         // 0x484
-    uint16_t value[288];       // 0x5a4
-};
 
-// stb_image zlib decoder state.  src: stb_image
-struct stbi__zbuf
-{
-    uint8_t* zbuffer;
-    uint8_t* zbuffer_end;   // 0x08
-    int num_bits;           // 0x10
-    uint32_t code_buffer;   // 0x14
-    char* zout;             // 0x18
-    char* zout_start;       // 0x20
-    char* zout_end;         // 0x28
-    int z_expandable;       // 0x30
-    stbi__zhuffman z_length;    // 0x34
-    stbi__zhuffman z_distance;
-};
 
 extern const char* stbi_g_failure_reason_MainMenu_ModManager;  // stbi__g_failure_reason
 extern int stbi_zlength_base_MainMenu_ModManager[31];      // stbi__zlength_base
@@ -1430,29 +1362,7 @@ typedef unsigned short stbi__uint16;
 #define STBI__ZFAST_BITS 9
 #define STBI__ZFAST_MASK ((1 << STBI__ZFAST_BITS) - 1)
 
-struct stbi__zhuffman
-{
-    stbi__uint16 fast[1 << STBI__ZFAST_BITS];  // 000
-    stbi__uint16 firstcode[16];                // 400
-    int maxcode[17];                           // 420
-    stbi__uint16 firstsymbol[16];              // 464
-    stbi_uc size[288];                         // 484
-    stbi__uint16 value[288];                   // 5A4
-};
 
-struct stbi__zbuf
-{
-    stbi_uc* zbuffer;          // 00
-    stbi_uc* zbuffer_end;      // 08
-    int num_bits;              // 10
-    unsigned int code_buffer;  // 14
-    char* zout;                // 18
-    char* zout_start;          // 20
-    char* zout_end;            // 28
-    int z_expandable;          // 30
-    stbi__zhuffman z_length;   // 34
-    stbi__zhuffman z_distance; // 818
-};
 
 extern const char* stbi_g_failure_reason_MainMenu_ModManager;  // stbi__g_failure_reason
 // length_dezigzag: { 16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15 }
@@ -1557,18 +1467,6 @@ int stbi_compute_huffman_codes_MainMenu_ModManager(stbi__zbuf* a)
 
 // @f4 0x140b61ec0
 namespace ns_stbi_parse_uncomperssed_block_MainMenu_ModManager {
-// stb_image zlib decoder state.  src: stb_image (public domain library)
-struct stbi__zbuf
-{
-    uint8_t* zbuffer;
-    uint8_t* zbuffer_end;   // 0x08
-    int num_bits;           // 0x10
-    uint32_t code_buffer;   // 0x14
-    char* zout;             // 0x18
-    char* zout_start;       // 0x20
-    char* zout_end;         // 0x28
-    int z_expandable;       // 0x30
-};
 
 extern const char* stbi_g_failure_reason_MainMenu_ModManager;  // stbi__g_failure_reason
 
@@ -1645,12 +1543,6 @@ int stbi_parse_uncomperssed_block_MainMenu_ModManager(stbi__zbuf* a)
 
 // @f4 0x140b62040
 namespace ns_stbi_parse_zlib_header_MainMenu_ModManager {
-// stb_image zlib input state; only the input window is used here.  src: stb_image (public domain library)
-struct stbi__zbuf
-{
-    uint8_t* zbuffer;
-    uint8_t* zbuffer_end;  // 0x08
-};
 
 extern const char* stbi_g_failure_reason_MainMenu_ModManager;  // stbi__g_failure_reason
 
@@ -1705,31 +1597,7 @@ void stbi_init_zdefaults_MainMenu_ModManager()
 
 // @f4 0x140b621b0
 namespace ns_stbi_parse_zlib_MainMenu_ModManager {
-// stb_image Huffman table (9-bit fast lookup).  src: stb_image (public domain library)
-struct stbi__zhuffman
-{
-    uint16_t fast[1 << 9];
-    uint16_t firstcode[16];    // 0x400
-    int maxcode[17];           // 0x420
-    uint16_t firstsymbol[16];  // 0x464
-    uint8_t size[288];         // 0x484
-    uint16_t value[288];       // 0x5a4
-};
 
-// stb_image zlib decoder state.  src: stb_image
-struct stbi__zbuf
-{
-    uint8_t* zbuffer;
-    uint8_t* zbuffer_end;   // 0x08
-    int num_bits;           // 0x10
-    uint32_t code_buffer;   // 0x14
-    char* zout;             // 0x18
-    char* zout_start;       // 0x20
-    char* zout_end;         // 0x28
-    int z_expandable;       // 0x30
-    stbi__zhuffman z_length;    // 0x34
-    stbi__zhuffman z_distance;
-};
 
 extern uint8_t stbi_zdefault_length_MainMenu_ModManager[288];  // stbi__zdefault_length
 extern uint8_t stbi_zdefault_distance_MainMenu_ModManager[32];   // stbi__zdefault_distance
@@ -1819,14 +1687,7 @@ int stbi_parse_zlib_MainMenu_ModManager(stbi__zbuf* a, int parse_header)
 
 // @f4 0x140b62340
 namespace ns_stbi_get_chunk_header_MainMenu_ModManager {
-struct stbi__context;
 
-// PNG chunk header.  src: stb_image (public domain library)
-struct stbi__pngchunk
-{
-    uint32_t length;
-    uint32_t type;
-};
 
 int stbi_get16be_MainMenu_ModManager(stbi__context* s);  // stbi__get16be
 
@@ -2411,10 +2272,6 @@ typedef unsigned int stbi__uint32;
 
 
 
-struct stbi__pngchunk {
-    stbi__uint32 length;
-    stbi__uint32 type;
-};
 
 extern const char *stbi_g_failure_reason_MainMenu_ModManager;
 extern int stbi_de_iphone_flag_MainMenu_ModManager;

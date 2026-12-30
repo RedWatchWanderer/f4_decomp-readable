@@ -31,6 +31,9 @@
 #include "TESForm.h"
 #include "BSTArray_inst.h"
 #include "shared/Form.h"
+#include "types/ScrapHeap.h"
+#include "types/ContainerItemExtra.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x14015b170
 namespace ns_TESLeveledList_lambda_3917b636_operator_call {
@@ -256,7 +259,6 @@ struct BSTTuple
     T2 second;
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -404,8 +406,6 @@ Object* CALCED_OBJECT_operator_assign(Object* apThis, Arg1* apArg1)
 
 // @f4 0x14015b560
 namespace ns_LEVELED_OBJECT_Swap {
-class TESForm;
-class ContainerItemExtra;
 
 // The thread's memory context id.
 extern __declspec(thread) volatile uint32_t etMemContextS;
@@ -1352,7 +1352,6 @@ extern float fSpecialLootMaxZoneLevelMult_uValue_str;
 extern float fSpecialLootWeighting_uValue_str;
 extern int32_t iSpecialLootEpicKeywordChance_uValue_str;
 
-class BGSKeyword;
 extern BGSKeyword* EpicLootEpicKeyword_pForm;
 
 namespace BSRandom {
@@ -1370,7 +1369,6 @@ struct BSTTuple {
     T2 second;
 };
 
-class ScrapHeap;
 
 class BSScrapArrayAllocator {
 public:
@@ -1604,8 +1602,6 @@ uint32_t BSCRC32_CRC_TESLeveledList_BSIntToType(uint64_t* source, uint32_t scale
 
 // @f4 0x14015df70
 namespace ns_CompareArrays_BSTTuple_BGSKeyword_uint_ArrayEqualFunctor {
-class ScrapHeap;
-class BGSKeyword;
 template<class T, class U>
 struct BSTTuple {
     T first;
@@ -2245,8 +2241,6 @@ namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_cto
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
-class BGSKeyword;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 (layout)
 class BSScrapArrayAllocator {

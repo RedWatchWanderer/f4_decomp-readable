@@ -14,6 +14,9 @@
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/BSTArrayIterator.h"
 #include "BSExtraData.h"
+#include "types/BGSKeyword.h"
+#include "types/BaseExtraList.h"
+#include "types/TBO_InstanceData.h"
 
 template <class TElement>
 class BSTArray<TElement, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -42,7 +45,6 @@ public:
 
 #include "Workshop_ExtraData.h"
 
-class BGSKeyword;
 
 // The scrap-allocated array over pointer and index elements: its destructor frees the buffer.
 template <class TElement>
@@ -118,15 +120,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char aucType) const;
-
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
-};
 
 class ExtraDataList
 {
@@ -144,7 +137,6 @@ public:
     BSReadWriteLock ExtraRWLock;
 };
 
-class TBO_InstanceData;
 
 // The keyword interface of a form as its table holds it: slot 1 tests for a keyword.
 class KeywordFormBase

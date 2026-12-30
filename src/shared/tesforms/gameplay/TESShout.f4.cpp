@@ -9,6 +9,7 @@
 #include "shared/BGSOpenCloseForm.h"
 #include "shared/FormFactoryBase.h"
 #include "shared/TESMagicTargetForm.h"
+#include "types/BGSDestructibleObjectForm.h"
 
 // @f4 0x140558460
 namespace ns_TESShout_ctor {
@@ -56,13 +57,6 @@ public:
 };
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
 class DestructibleObjectData;
-class BGSDestructibleObjectForm : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSDestructibleObjectForm();
-    virtual ~BGSDestructibleObjectForm();
-    DestructibleObjectData* data;
-};
 // A form with keywords.  src: PC_PDB_2019 (class name)
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
 public:

@@ -19,6 +19,9 @@
 #include <new>
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "types/ShortVert.h"
+#include "types/FffTriMorphS.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1429347a0
 namespace ns_FffTriFileDataS_GetDiffMorph {
@@ -577,9 +580,6 @@ template<class T> class FR2Vect3TC {
 public:
     T x1, x2, x3;
 };
-struct ShortVert {
-    short sX, sY, sZ;
-};
 
 class CompactingStore {
 public:
@@ -634,10 +634,6 @@ public:
     T& operator[](unsigned i) { return begin()[i]; }
 };
 
-struct FffTriMorphS {
-    BSFixedString label;
-    unsigned char cType;
-};
 struct FffTriDiffMorphS : FffTriMorphS {
     CSArray<short> vtxDelta;
     float fScale;
@@ -969,14 +965,7 @@ namespace ns_BSTArray_ShortVert_BSScrapArrayAllocator_ctor {
 // src: PC_PDB_2019 0x142935b10 (function name, parameter names)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 
-class ScrapHeap;
 
-// src: PDB 1.10.155 (the size, 6, and the alignment of its three shorts; its members are not used here); a private
-// stand-in until include/ has it
-struct ShortVert
-{
-    short unknown000[0x3];
-};
 
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: the constructor, InitialReserve, InitialSetup
@@ -1433,16 +1422,6 @@ template <class A> struct FunctorScope
 
 // BSScrapArrayAllocator is not in the shared header. The BSTArrayBase subobject of an array built
 // on it is reached with lea rdi, [rcx + 0x18], so the allocator occupies 24 bytes.
-class ScrapHeap;
-class BSScrapArrayAllocator
-{
-public:
-	void Deallocate();
-
-	ScrapHeap* data;
-	unsigned int capacity;
-	unsigned char m_padding[8];
-};
 
 // BSTArrayBase::InitialReserve, 0x141b10d50: not declared in the shared header, so the helper is
 // called as a free function on the base subobject.

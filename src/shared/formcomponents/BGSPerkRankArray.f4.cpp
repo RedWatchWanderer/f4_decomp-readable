@@ -5,10 +5,11 @@
 #include <string.h>
 #include "shared/SaveSource.h"
 #include "TESForm.h"
+#include "types/BGSPerk.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140146630
 namespace ns_BGSPerkRankArray_InitComponent {
-class BGSPerk;
 
 // MemoryManager::GetSingleton's storage and its initialization fence.
 extern char MemoryManager_Instance_cbuffer[];
@@ -69,7 +70,6 @@ void BSTArrayBase_ctor(BSTArrayBase* apArray);
 void BSTArrayBase_dtor(BSTArrayBase* apArray);
 
 // The scrap heap block of a BSScrapArray.
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : pScrapHeap(nullptr), data(nullptr), capacity(0) {}

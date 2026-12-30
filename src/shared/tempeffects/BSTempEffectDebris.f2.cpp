@@ -3,6 +3,8 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <math.h>
+#include "types/NiCamera.h"
+#include "types/NiNode.h"
 
 // @f4 0x14072f230
 namespace ns_BSTempEffectDebris_ctor_TESObjectCELL {
@@ -177,7 +179,6 @@ class TaskQueueInterface;
 extern TaskQueueInterface *TaskQueueInterface_pInstance;
 extern void TaskQueueInterface_QueueNodeAttach(TaskQueueInterface *, NiAVObject *, NiNode *, bool,
                           bool);
-class NiCamera;
 struct NiUpdateData {
   float time;
   NiCamera* camera;
@@ -302,7 +303,6 @@ BSTempEffectDebris::BSTempEffectDebris(
 namespace ns_BSTempEffectDebris_Update {
 // BSTempEffect : NiObject // src: PDB 1.10.155
 struct TESObjectCELL;
-struct NiNode;
 
 // NiAVObject, only the slots and fields this function touches // src: PDB 1.10.155
 struct NiAVObject
@@ -381,7 +381,6 @@ struct BSTempEffectDebris
 };
 
 // NiUpdateData // src: PDB 1.10.155
-class NiCamera;
 struct NiUpdateData
 {
     float fTime;                    // 0x00

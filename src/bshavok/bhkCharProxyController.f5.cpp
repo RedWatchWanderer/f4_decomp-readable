@@ -23,6 +23,8 @@
 #include "shared/hkPtrAndInt.h"
 #include "shared/hkSignal.h"
 #include "shared/hkBitFieldStorage.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/BSBound.h"
 
 // @f4 0x141dc2eb0
 #pragma push_macro("BSTALIGNEDHEAPARRAYALLOCATOR_SPECIAL_MEMBERS")
@@ -145,14 +147,6 @@ static __forceinline hkSimdFloat32 GetMass(const hknpMotion& motion) {
     return mass;
 }
 
-struct _RTL_CRITICAL_SECTION {
-    struct _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-    long LockCount;
-    long RecursionCount;
-    void* OwningThread;
-    void* LockSemaphore;
-    hkUint64 SpinCount;
-};
 class hkCriticalSection {
 public:
     _RTL_CRITICAL_SECTION m_section;
@@ -520,11 +514,6 @@ public:
     hkPadSpu<float> m_invDeltaTime;
 };
 
-class BSBound : public NiExtraData {
-public:
-    NiPoint3 Center;
-    NiPoint3 Extents;
-};
 
 template <class T0, class T1> struct BSTDefaultScatterTable;
 template <class T0, class T1, template <class, class> class T2>

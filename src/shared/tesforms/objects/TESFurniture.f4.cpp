@@ -36,6 +36,24 @@
 #include "shared/BGSNavmeshableObject.h"
 #include "BSTEventSink.h"
 #include "shared/BSDataBufferHeapAllocator.h"
+#include "types/CONTAINER_OBJECT_FILE.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSAction.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/PlayerCamera.h"
+#include "types/TBO_InstanceData.h"
+#include "types/WorkbenchData.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BGSPreviewTransform.h"
+#include "types/BGSSoundTagComponent.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSPropertySheet.h"
+#include "types/BGSForcedLocRefType.h"
+#include "types/BGSNativeTerminalForm.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BSFurnitureMarker.h"
 
 // @f4 0x140314640
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -103,10 +121,6 @@ public:
   ContainerItemExtra *pItemExtra;
 };
 
-struct CONTAINER_OBJECT_FILE {
-  int iCount;
-  unsigned uiFormID;
-};
 
 extern ContainerObject *plastloaded_TESFurniture;
 
@@ -157,7 +171,6 @@ struct WorkbenchData {
   unsigned char eUsesSkill;
 };
 
-class BGSKeyword;
 
 class BSFurnitureMarker {
 public:
@@ -353,15 +366,10 @@ void TESFurniture::LoadFurnitureData(TESFile *apFile) {
 
 // @f4 0x140315610
 namespace ns_TESFurniture_Activate {
-class BGSAction;
-class BGSDialogueBranch;
-class BGSKeyword;
 class MessageMenuManager;
-class PlayerCamera;
 class TESBoundObject;
 class TESIdleForm;
 class TESIdleManager;
-class TBO_InstanceData;
 
 // Virtual slots omitted by shared headers; PC_PDB_2019 layouts and local call-site bindings.
 struct IKeywordFormBase_vtbl
@@ -438,10 +446,6 @@ class PlayerCharacter : public Actor
     unsigned char ucPlayerFlags; // 0xdfc
 };
 
-struct WorkbenchData
-{
-    char cType;
-};
 
 class TESFurniture : public TESForm
 {
@@ -570,11 +574,6 @@ class TESIdleManager
 {
   public:
     TESIdleForm *GetIdleToPlay(BGSActionData *);
-};
-class PlayerCamera
-{
-  public:
-    void StartFurnitureMode(const TESObjectREFR *);
 };
 class IMessageBoxCallback;
 enum WARNING_TYPES
@@ -980,7 +979,6 @@ public:
     virtual ~BSTEventSink();
 };
 
-class BSAnimationGraphEvent;
 class BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { class Event; }
 
@@ -1124,7 +1122,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-class BGSAction;
 
 class ActionInput
 {
@@ -1209,15 +1206,7 @@ namespace BGSMod
     }
 }
 
-class BGSPreviewTransform : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;   // meaning unknown
-};
 
-class BGSSoundTagComponent : public BaseFormComponent
-{
-};
 
 class TESBoundObject : public TESObject
 {
@@ -1254,48 +1243,15 @@ public:
     uint32_t uiUnknown28;     // meaning unknown
 };
 
-class BGSModelMaterialSwap : public TESModel
-{
-public:
-    uint64_t uiUnknown30;   // meaning unknown
-    uint32_t uiUnknown38;   // meaning unknown
-};
-
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;   // meaning unknown
-};
 
 
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    uint64_t uiUnknown10;   // meaning unknown
-    uint32_t uiUnknown18;   // meaning unknown
-};
-
-class BGSPropertySheet : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;   // meaning unknown
-};
-
-class BGSForcedLocRefType : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;   // meaning unknown
-};
-
-class BGSNativeTerminalForm : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;   // meaning unknown
-};
 
 
-class BGSSoundDescriptorForm;
+
+
+
+
 class TESWaterForm;
 
 class TESObjectACTI : public TESBoundAnimObject,
@@ -1334,7 +1290,6 @@ struct WorkbenchData
     uint32_t uiUnknown00;   // meaning unknown
 };
 
-struct BSFurnitureMarker;
 
 class TESFurniture : public TESObjectACTI
 {
@@ -1426,7 +1381,6 @@ public:
 };
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 struct Event;
 }
@@ -1558,7 +1512,6 @@ public:
   }
 };
 
-struct BSFurnitureMarker;
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1634,7 +1587,6 @@ public:
 };
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 struct Event;
 }
@@ -1765,7 +1717,6 @@ public:
   }
 };
 
-struct BSFurnitureMarker;
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {

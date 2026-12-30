@@ -20,6 +20,7 @@
 #include "shared/Descriptor.h"
 #include "shared/ScatterEntry.h"
 #include "BSTSingletonImplicit.h"
+#include "BSSoundHandle.h"
 
 // @f4 0x140c9e080
 namespace ns_BSTSmartPointerIntrusiveRefCount_TESAudio_RepeaterData_Release {
@@ -2095,19 +2096,6 @@ void TESAudio_DuckingMgmt_AttenInstancedIni_UpdateCachedVal(Object* apThis, Arg1
 }   // namespace ns_TESAudio_DuckingMgmt_AttenInstancedIni_UpdateCachedVal
 
 // @f4 0x140ca0340
-namespace ns_UpdateHeartbeatSound {
-// src: PC_PDB_2019 layout and sound handle methods
-class BSSoundHandle {
-public:
-    bool IsPlaying() const;
-    bool FadeOutAndRelease(unsigned short fadeTimeMS);
-    bool Release(bool stopPlayback);
-    bool Play();
-
-    unsigned int iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
-};
 
 bool BSSoundHandle_Stop(BSSoundHandle* handle); // src: PC_PDB_2019 BSSoundHandle::Stop
 
@@ -2195,7 +2183,6 @@ void UpdateHeartbeatSound(float afHealthRatio, BSSoundHandle& arHandle)
 }
 
 } // namespace
-}   // namespace ns_UpdateHeartbeatSound
 
 // @f4 0x140ca0490
 namespace ns_BSStringT_char_128_FixedLengthMemoryManagementPol_VSPrintF {

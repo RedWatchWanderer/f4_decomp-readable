@@ -12,6 +12,7 @@
 #include "shared/OwnerStandIn.h"
 #include "TESForm.h"
 #include "fields/MemoryLevelManager.h"
+#include "types/MemoryLevelManager.h"
 
 // @f4 0x140d54060
 namespace ns_MemoryLevelManager_lambda_3917b636_operator_call {
@@ -272,11 +273,6 @@ void MemoryLevelManager_FreeReleasedObjects(int unusedArg1)
 }   // namespace ns_MemoryLevelManager_FreeReleasedObjects
 
 // @f4 0x140d54420
-namespace ns_MemoryLevelManager_HasMemoryToFree {
-class MemoryLevelManager {
-public:
-    bool HasMemoryToFree(bool abInIdle) const;
-};
 
 extern "C" void* tes_2;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
@@ -313,7 +309,6 @@ bool MemoryLevelManager::HasMemoryToFree(bool abInIdle) const
         result = true;
     return result;
 }
-}   // namespace ns_MemoryLevelManager_HasMemoryToFree
 
 // @f4 0x140d54490
 namespace ns_MemoryLevelManager_BeginMemoryFree {

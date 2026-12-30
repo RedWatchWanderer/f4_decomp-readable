@@ -12,6 +12,8 @@
 #include "shared/HandleManager.h"
 #include "TESObjectREFR.h"
 #include "shared/DynamicMemoryManagementPol.h"
+#include "types/BGSBaseAlias.h"
+#include "types/BGSLocation.h"
 
 // @f4 0x140574be0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -65,12 +67,6 @@ public:
     }
 };
 
-class BGSBaseAlias
-{
-public:
-    char pad00[0x1c];
-    unsigned int uiFlags;    // 0x1C
-};
 
 class TESGlobal;
 
@@ -257,9 +253,6 @@ class TESFile;
 class TESQuest;
 
 
-class BGSLocation : public TESForm
-{
-};
 
 // The engine's intrusive smart pointer.
 template <class T>
@@ -418,7 +411,6 @@ unsigned int BGSQuestInstanceText::GetFullNameFormIDForAlias(const BGSBaseAlias*
 
 // @f4 0x140576330
 namespace ns_QuestInstanceDataCollectFunc_operator_call_BGSBaseAlias {
-class BGSBaseAlias;
 class BGSQuestInstanceText;
 class MemoryManager;
 class TESQuest;
@@ -564,13 +556,6 @@ public:
     TESNPC* GetNPC() const;
 };
 
-// src: PC_PDB_2019 (BGSBaseAlias: its ID at 0x18)
-class BGSBaseAlias
-{
-public:
-    char cData00[0x18];
-    unsigned int uiAliasID;   // 0x18
-};
 
 // src: PC_PDB_2019 (TESQuest::GetAlias)
 class TESQuest

@@ -18,6 +18,9 @@
 #include "shared/NiRefObj.h"
 #include "shared/InputEvent.h"
 #include "shared/SWFToCodeFunctionHandler.h"
+#include "types/ImageSpaceManager.h"
+#include "types/NiControllerSequence.h"
+#include "types/BSInputDeviceManager.h"
 
 // @f4 0x14129bef0
 namespace ns_LockpickingMenu_lambda_3917b636_operator_call {
@@ -163,11 +166,6 @@ struct EntryDB
     volatile unsigned int uiStep;
 };
 
-struct ImageSpaceManager
-{
-    char pad0[0x1b0];
-    int ForceNoBokehDepthOfField;
-};
 
 struct NiObjectVftable
 {
@@ -768,12 +766,6 @@ void LockpickingMenu_PlayAnimation(ItemTarget* self, void* key, void* obj)
 
 // @f4 0x14129ddd0
 namespace ns_LockpickingMenu_OnAnimationFinished {
-// src: PC_PDB_2019 0x14129ddd0
-class NiControllerSequence
-{
-public:
-    bool Activate(char cPriority, bool bStartOver, float fWeight, float fEaseInTime, NiControllerSequence* pkTimeSyncSeq, bool bTransition);
-};
 
 enum DEFAULT_OBJECT { kTutorialPad = 0x118, kTutorialKbd = 0x117 };
 
@@ -783,11 +775,6 @@ public:
     static void OpenTutorialMenu(DEFAULT_OBJECT aeObject);
 };
 
-class BSInputDeviceManager
-{
-public:
-    bool QUsingGamepad(); // IsGamepadConnected
-};
 extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 
 class LockpickingMenu

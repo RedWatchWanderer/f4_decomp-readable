@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nicollision/NiCapsuleBV in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "shared/NiBoundingVolume.h"
+#include "types/NiSphereBV.h"
 
 // @f4 0x141becc40
 namespace ns_NiCapsuleBV_ctor_float {
@@ -76,7 +77,6 @@ public:
         bool findNormals, NiPoint3& normal0, NiPoint3& normal1);
 };
 
-class NiSphereBV : public NiBoundingVolume {};
 
 class NiIntersector {
 public:

@@ -11,6 +11,10 @@
 #include "shared/BSShader.h"
 #include "shared/NiColorA.h"
 #include "Setting.h"
+#include "types/NiCamera.h"
+#include "types/BSLensFlareSpriteData.h"
+#include "types/BSGeometry.h"
+#include "types/BSRenderPass.h"
 
 // @f4 0x142818510
 namespace ns_BSLensFlareSpriteRenderData_StartTextureLoad {
@@ -196,8 +200,6 @@ namespace ns_BSImagespaceShaderLensFlare_RenderLensFlareSprite {
 // src: PC_PDB_2019 0x142819de0
 // BSImagespaceShaderLensFlare::RenderLensFlareSprite
 
-struct NiCamera;
-struct BSLensFlareSpriteData;
 
 struct NiTexture
 {
@@ -406,7 +408,6 @@ void RefreshRenderState()
 }   // namespace ns_BSImagespaceShaderLensFlare_SetupRenderState
 
 // @f4 0x14281a010
-namespace ns_BSImagespaceShaderLensFlare_RestoreRenderState {
 namespace BSGraphics {
 enum SetRenderTargetMode { kRestoreTarget = 3 };
 enum AlphaBlendWriteMode { kDefaultColorWrites = 1 };
@@ -495,7 +496,6 @@ void BSImagespaceShaderLensFlare::RestoreRenderState()
     BSGraphics_gRenderer.AlphaBlendStateSetMode(BSGraphics::kNoBlending);
     BSGraphics_gRenderTargetManager.SetCurrentViewportDefault();
 }
-}   // namespace ns_BSImagespaceShaderLensFlare_RestoreRenderState
 
 // @f4 0x14281a100
 namespace ns_BSImagespaceShaderLensFlareVisibility_ctor {
@@ -598,7 +598,6 @@ extern "C" int NvAPI_D3D_EndResourceRendering(IUnknown *, NvResourceHandle,
                                               unsigned) throw();
 class BSShaderProperty;
 class BSLight;
-class BSGeometry {};
 class BSTriShape : public BSGeometry {};
 class ImageSpaceEffect {
 public:
@@ -745,8 +744,6 @@ void BSImagespaceShaderLensFlareVisibility_SetupGeometry(BSImagespaceShaderLensF
 }   // namespace ns_BSImagespaceShaderLensFlareVisibility_SetupGeometry
 
 // @f4 0x14281a4a0
-namespace ns_BSImagespaceShaderLensFlareVisibility_RestoreGeometry {
-class BSRenderPass;
 
 class BSImagespaceShaderLensFlareVisibility {
 public:
@@ -757,7 +754,6 @@ public:
 void BSImagespaceShaderLensFlareVisibility::RestoreGeometry(BSRenderPass* currentPass)
 {
 }
-}   // namespace ns_BSImagespaceShaderLensFlareVisibility_RestoreGeometry
 
 // @f4 0x14281a4b0
 namespace ns_BSImagespaceShaderLensFlare_lambda_35017239_ctor {

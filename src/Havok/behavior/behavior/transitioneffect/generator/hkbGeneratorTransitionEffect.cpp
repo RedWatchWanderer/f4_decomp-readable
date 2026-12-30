@@ -12,6 +12,7 @@
 #include "shared/hkObj.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "fields/hkbGeneratorTransitionEffect.h"
+#include "hkbContext.h"
 
 // @f4 0x1418d3000
 namespace ns_hkbGeneratorTransitionEffect_ctor {
@@ -296,7 +297,6 @@ void hkbGeneratorTransitionEffect_dtor(Object* apArg1)
 }   // namespace ns_hkbGeneratorTransitionEffect_dtor
 
 // @f4 0x1418d3200
-namespace ns_hkbGeneratorTransitionEffect_setTransitionGenerator {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
@@ -338,7 +338,6 @@ void hkbGeneratorTransitionEffect::setTransitionGenerator(hkbGenerator* transiti
 {
     m_transitionGenerator = transitionGen;
 }
-}   // namespace ns_hkbGeneratorTransitionEffect_setTransitionGenerator
 
 // @f4 0x1418d34e0
 namespace ns_hkbGeneratorTransitionEffect_deactivate {
@@ -850,8 +849,6 @@ void* hkbBehaviorGraph_getSyncInfoIsCloneIffIsTransitionEffect(void* apArg1, Obj
 }   // namespace ns_hkbBehaviorGraph_getSyncInfoIsCloneIffIsTransitionEffect
 
 // @f4 0x1418d41d0
-namespace ns_hkbTransitionEffect_setParentStateMachine {
-class hkbContext;
 class hkbStateMachine;
 
 // src: PC_PDB_2019 (hkbTransitionEffect), 168 bytes
@@ -865,4 +862,3 @@ public:
 void hkbTransitionEffect::setParentStateMachine(const hkbContext& context, const hkbStateMachine& parentStateMachine)
 {
 }
-}   // namespace ns_hkbTransitionEffect_setParentStateMachine

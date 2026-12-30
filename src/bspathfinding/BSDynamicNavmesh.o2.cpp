@@ -15,6 +15,8 @@
 #include "shared/InitObject.h"
 #include "shared/InitializedOwner.h"
 #include "NiPointer.h"
+#include "types/BSNavmeshObstacleData.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1424e21b0
 namespace ns_BSTArray_ConstructItems_ConnectExternalPortals {
@@ -942,15 +944,6 @@ void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator) throw();
 void BSTArrayBase_ctor(BSTArrayBase* base) throw();
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, Unknown_Functor& functor, uint32_t count, uint32_t itemSize);
 
-// The obstacle data of a dynamic navmesh; a reference-counted object.  src: PC_PDB_2019 (class name), RTTI (NiRefObject)
-class BSNavmeshObstacleData {
-public:
-    virtual ~BSNavmeshObstacleData();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-
-    uint32_t uiRefCount;
-};
 
 // A NiPointer<BSNavmeshObstacleData>.  src: PC_PDB_2019 (class name)
 class Unknown_Ptr {
@@ -1824,10 +1817,6 @@ struct ScatterEntry
 
 void BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_ushort(uint16_t* key, uint16_t* value);
 
-struct ScrapHeap
-{
-    void Deallocate(void* memory);
-};
 
 struct ScatterTable
 {

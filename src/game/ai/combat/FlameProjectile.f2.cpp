@@ -7,14 +7,10 @@
 #include "BSFixedString.h"
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x140fb6f60
 namespace ns_FlameProjectile_FindFlameConeAngle {
-class NiRTTI {
-public:
-	const char* m_pcName;
-	const NiRTTI* m_pkBaseRTTI;
-};
 
 extern NiRTTI BSStripParticleSystem_ms_RTTI;
 extern NiRTTI NiPSysEmitter_ms_RTTI;

@@ -30,6 +30,9 @@
 #include "TESObjectREFR.h"
 #include "shared/TESObjectWEAP.h"
 #include "shared/Form.h"
+#include "types/ScrapHeap.h"
+#include "types/BSInputEnableManager.h"
+#include "TESForm.h"
 
 // @f4 0x1413bfb20
 namespace ns_BGSGameBindings_lambda_3917b636_operator_call {
@@ -1132,7 +1135,6 @@ namespace ns_GameScript_st_Game_FindRandomActor {
 // GameScript::`anonymous namespace'::st_Game_FindRandomActor
 // Game/Script/Bindings/BGSGameBindings.cpp
 
-class ScrapHeap;
 struct BSScrapArrayAllocator {
     ScrapHeap* block;
     void* data;
@@ -2266,12 +2268,6 @@ void st_Game_IncrementStat(BSScript::IVirtualMachine* apVM, unsigned int auiStac
 namespace ns_GameScript_st_Game_IsActivateControlsEnabled {
 #ifndef F4_INPUT_ENABLE_DECL
 #define F4_INPUT_ENABLE_DECL
-class BSInputEnableManager
-{
-public:
-    bool OtherEventEnabled(unsigned) const;
-    bool UserEventEnabled(unsigned) const;
-};
 #endif
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
@@ -2287,12 +2283,6 @@ bool GameScript_st_Game_IsActivateControlsEnabled()
 namespace ns_GameScript_st_Game_IsVATSControlsEnabled {
 #ifndef F4_INPUT_ENABLE_DECL
 #define F4_INPUT_ENABLE_DECL
-class BSInputEnableManager
-{
-public:
-    bool OtherEventEnabled(unsigned) const;
-    bool UserEventEnabled(unsigned) const;
-};
 #endif
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
@@ -2321,12 +2311,6 @@ void GameScript_st_Game_IsCamSwitchControlsEnabled()
 namespace ns_GameScript_st_Game_IsFastTravelControlsEnabled {
 #ifndef F4_INPUT_ENABLE_DECL
 #define F4_INPUT_ENABLE_DECL
-class BSInputEnableManager
-{
-public:
-    bool OtherEventEnabled(unsigned) const;
-    bool UserEventEnabled(unsigned) const;
-};
 #endif
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
@@ -2377,12 +2361,6 @@ bool GameScript_st_Game_IsFastTravelEnabled(char* apVM, uint32_t auiStackID)
 namespace ns_GameScript_st_Game_IsFavoritesControlsEnabled {
 #ifndef F4_INPUT_ENABLE_DECL
 #define F4_INPUT_ENABLE_DECL
-class BSInputEnableManager
-{
-public:
-    bool OtherEventEnabled(unsigned) const;
-    bool UserEventEnabled(unsigned) const;
-};
 #endif
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
@@ -2398,12 +2376,6 @@ bool GameScript_st_Game_IsFavoritesControlsEnabled()
 namespace ns_GameScript_st_Game_IsFightingControlsEnabled {
 #ifndef F4_INPUT_ENABLE_DECL
 #define F4_INPUT_ENABLE_DECL
-class BSInputEnableManager
-{
-public:
-    bool OtherEventEnabled(unsigned) const;
-    bool UserEventEnabled(unsigned) const;
-};
 #endif
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
@@ -2419,12 +2391,6 @@ bool GameScript_st_Game_IsFightingControlsEnabled()
 namespace ns_GameScript_st_Game_IsJournalControlsEnabled {
 #ifndef F4_INPUT_ENABLE_DECL
 #define F4_INPUT_ENABLE_DECL
-class BSInputEnableManager
-{
-public:
-    bool OtherEventEnabled(unsigned) const;
-    bool UserEventEnabled(unsigned) const;
-};
 #endif
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
@@ -2440,12 +2406,6 @@ bool GameScript_st_Game_IsJournalControlsEnabled()
 namespace ns_GameScript_st_Game_IsJumpingControlsEnabled {
 #ifndef F4_INPUT_ENABLE_DECL
 #define F4_INPUT_ENABLE_DECL
-class BSInputEnableManager
-{
-public:
-    bool OtherEventEnabled(unsigned) const;
-    bool UserEventEnabled(unsigned) const;
-};
 #endif
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
@@ -2461,12 +2421,6 @@ bool GameScript_st_Game_IsJumpingControlsEnabled()
 namespace ns_GameScript_st_Game_IsLookingControlsEnabled {
 #ifndef F4_INPUT_ENABLE_DECL
 #define F4_INPUT_ENABLE_DECL
-class BSInputEnableManager
-{
-public:
-    bool OtherEventEnabled(unsigned) const;
-    bool UserEventEnabled(unsigned) const;
-};
 #endif
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
@@ -2482,12 +2436,6 @@ bool GameScript_st_Game_IsLookingControlsEnabled()
 namespace ns_GameScript_st_Game_IsMenuControlsEnabled {
 #ifndef F4_INPUT_ENABLE_DECL
 #define F4_INPUT_ENABLE_DECL
-class BSInputEnableManager
-{
-public:
-    bool OtherEventEnabled(unsigned) const;
-    bool UserEventEnabled(unsigned) const;
-};
 #endif
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
@@ -2540,12 +2488,6 @@ bool GameScript_st_Game_IsPluginInstalled(void*, void*, void*, void* object)
 namespace ns_GameScript_st_Game_IsSneakingControlsEnabled {
 #ifndef F4_INPUT_ENABLE_DECL
 #define F4_INPUT_ENABLE_DECL
-class BSInputEnableManager
-{
-public:
-    bool OtherEventEnabled(unsigned) const;
-    bool UserEventEnabled(unsigned) const;
-};
 #endif
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
@@ -2910,11 +2852,6 @@ namespace ns_GameScript_st_Game_RewardPlayerXP {
 namespace BSScript { class IVirtualMachine; }
 
 
-class Actor
-{
-public:
-    void RewardExperience(float afExperience, bool abDirect, TESObjectREFR* apTarget, TESObjectWEAP* apWeapon);
-};
 class PlayerCharacter : public Actor
 {
 };
@@ -3747,11 +3684,6 @@ void GameScript_BindGameToScript_st_Game_GetDifficulty_Game_GetDifficulty()
 
 // @f4 0x1413c5850
 namespace ns_GameScript_BindGameToScript_st_Game_GetForm_Game_GetForm {
-class TESForm
-{
-public:
-    static TESForm* GetFormByNumericID(uint32_t formID);
-};
 
 // GameScript_BindGameToScript_st_Game_GetForm_Game_GetForm: forwards the fourth argument (numeric form ID) to TESForm::GetFormByNumericID.
 TESForm* GameScript_BindGameToScript_st_Game_GetForm_Game_GetForm(int unused1, int unused2, int unused3, uint32_t formID)
@@ -3870,7 +3802,6 @@ void GameScript_BindGameToScript_st_Game_ServeTime_Game_ServeTime()
 
 // @f4 0x1413c5910
 namespace ns_GameScript_BindGameToScript_st_Game_SetCameraTarget_Game_SetCameraTarget {
-class Actor;
 class PlayerCamera { public: void SetCameraTarget(Actor*); };
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
@@ -5229,7 +5160,6 @@ uint32_t BGSGameBindings_lambda_f5036393_operator_call(Functor* self, Form** for
 // @f4 0x1413c6b00
 namespace ns_AddUnique_Actor_BSScrapArrayAllocator {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* scrapHeap;      // 0x00
@@ -5361,7 +5291,6 @@ namespace ns_BGSListForm_ForEachInList_lambda_0f6520bf {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
 class Unknown_ScrapAllocator {
@@ -5377,61 +5306,6 @@ struct Unknown_Functor {
     Unknown_ScrapAllocator* allocator;
 };
 
-// A form; virtual function 46 (0x170) tells whether it is the kind of form the caller collects.
-class TESForm {
-public:
-    virtual ~TESForm();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual bool IsBoundObject() const;
-
-    uint64_t SourceFiles_pArray;
-    uint64_t unk10;
-    uint64_t unk18;
-};
 
 // A BSScrapArray<TESForm*>.
 class Unknown_ScrapArray : public Unknown_ScrapAllocator, public BSTArrayBase {
@@ -5519,7 +5393,6 @@ namespace ns_BGSListForm_ForEachInList_lambda_81d0e461 {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
 class Unknown_ScrapAllocator {
@@ -5535,61 +5408,6 @@ struct Unknown_Functor {
     Unknown_ScrapAllocator* allocator;
 };
 
-// A form; virtual function 46 (0x170) tells whether it is the kind of form the caller collects.
-class TESForm {
-public:
-    virtual ~TESForm();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual bool IsBoundObject() const;
-
-    uint64_t SourceFiles_pArray;
-    uint64_t unk10;
-    uint64_t unk18;
-};
 
 // A BSScrapArray<TESForm*>.
 class Unknown_ScrapArray : public Unknown_ScrapAllocator, public BSTArrayBase {

@@ -8,6 +8,7 @@
 #include "BSScrapArray.h"
 #include "havok_base.h"
 #include <type_traits>
+#include "types/hkbBlendCurveUtils.h"
 
 // @f4 0x14172a880
 namespace ns_hkbBlendCurveUtils_evaluateBlendCurve {
@@ -45,7 +46,6 @@ float hkbBlendCurveUtils::evaluateBlendCurve(int blendCurve, float t)
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_hkbBlendCurveUtils_computeFractionOfRemaining {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #define hkSse_floatThree hkMath_hkSse_floatThree
@@ -53,11 +53,6 @@ namespace ns_hkbBlendCurveUtils_computeFractionOfRemaining {
 #define g_vectorfConstants g_vectorfConstants_2
 
 
-class hkbBlendCurveUtils {
-public:
-    static float evaluateBlendCurve(int curve, float t);
-    static float computeFractionOfRemaining(int curve, float tPrevious, float t);
-};
 
 // src: PC_PDB_2019 0x14172a910
 float hkbBlendCurveUtils::computeFractionOfRemaining(int curve, float tPrevious, float t) {
@@ -66,7 +61,6 @@ float hkbBlendCurveUtils::computeFractionOfRemaining(int curve, float tPrevious,
         return (evaluateBlendCurve(curve, t) - previous) / (1.0f - previous);
     return 1.0f;
 }
-}   // namespace ns_hkbBlendCurveUtils_computeFractionOfRemaining
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")

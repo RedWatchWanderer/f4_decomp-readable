@@ -8,6 +8,7 @@
 #include "shared/hkbSpatialQueryInterface.h"
 #include "shared/hkbEvent.h"
 #include "hkbGeneratorOutput.h"
+#include "types/hkbProjectAssetManager.h"
 
 // @f4 0x1419f8440
 namespace ns_hkbLuaBase_callLua {
@@ -814,7 +815,6 @@ int hkbLuaBase::loadFileContents(void* vL, LuaOptions const* options,
 }   // namespace ns_hkbLuaBase_loadFileContents
 
 // @f4 0x1419face0
-namespace ns_hkbLuaBase_hklua_dofile {
 // src: PC_PDB_2019 0x1419face0 (function name and the locals)
 // src: PDB 1.10.155 (namespace, class, struct, member, method and parameter names, the layouts of the stand-in
 // types; untouched ranges are gaps named by their offset)
@@ -853,12 +853,6 @@ extern const char str_empty_62[];
 // a .rdata string with no name in the shared map
 extern const char str_Generator_Script_Lua_hkbLuaBase_cpp[];
 
-// src: PDB 1.10.155 (class and the static member)
-class hkbProjectAssetManager
-{
-public:
-    static void getFullNormalizedPath(const char* rootPath, const char* fileName, hkStringBuf& fullPath);
-};
 
 // src: PDB 1.10.155 (class and the static member)
 class hkbLuaBase
@@ -903,7 +897,6 @@ int hkbLuaBase::hklua_dofile(hkbInternal::lua_State* L)
 
     return lua_gettop(L);
 }
-}   // namespace ns_hkbLuaBase_hklua_dofile
 
 // @f4 0x141a01fb0
 namespace ns_hkLocalArray_char_ctor_hkbLuaBase {

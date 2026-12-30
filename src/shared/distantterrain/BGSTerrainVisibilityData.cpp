@@ -5,6 +5,12 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "shared/OwnerStandIn.h"
+#include "types/BGSTerrainVisibilityData.h"
+#include "types/BGSTerrainManager.h"
+#include "types/BGSTerrainChunk.h"
+#include "types/BGSDistantObjectBlock.h"
+#include "types/BGSDistantTreeBlock.h"
+#include "types/BSBitFieldHeapAllocator.h"
 
 // @f4 0x1407cb1a0
 namespace ns_BGSTerrainVisibilityData_ctor_BSBitField {
@@ -23,10 +29,6 @@ extern void* BSBitField_BSBitFieldHeapAllocator_ctor_BGSTerrainVisibilityData(vo
 
 struct BSBitField; // BSBitField<BSBitFieldHeapAllocator> // src: PDB 1.10.155
 
-struct BGSTerrainVisibilityData // src: PDB 1.10.155
-{
-    BSBitField* pVisData;
-};
 
 // BGSTerrainVisibilityData::BGSTerrainVisibilityData // src: PDB 1.10.155
 BGSTerrainVisibilityData* BGSTerrainVisibilityData_ctor(BGSTerrainVisibilityData* apThis,
@@ -89,10 +91,6 @@ void BGSTerrainVisibilityData_dtor(ArrayOwner* self)
 
 // @f4 0x1407cb2f0
 namespace ns_BGSTerrainVisibilityData_QVisible {
-class BGSTerrainManager;
-class BGSTerrainChunk;
-class BGSDistantObjectBlock;
-class BGSDistantTreeBlock;
 namespace BGSBtrDB { struct DBTraits; }
 namespace BGSBtoDB { struct DBTraits; }
 namespace BGSBttDB { struct DBTraits; }
@@ -142,9 +140,6 @@ public:
     bool HasState(NodeState flag) const { return (state & flag) != 0; }
 };
 
-class BSBitFieldHeapAllocator {
-    unsigned int* allocation;
-};
 
 template <class Allocator> class BSBitField : private Allocator {
     union {

@@ -67,6 +67,14 @@
 #include "fields/CombatAcquireObject.h"
 #include "fields/CombatBehaviorThread.h"
 #include "fields/CombatBehaviorTreeNode.h"
+#include "types/CombatBehaviorContextAcquireObject.h"
+#include "types/OpEquals.h"
+#include "types/CombatBehavior.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/TBO_InstanceData.h"
+#include "types/CombatAcquireObject.h"
+#include "types/BGSInventoryItem.h"
 
 // @f4 0x1410cc4e0
 namespace ns_CombatBehaviorAcquire_lambda_3917b636_operator_call {
@@ -801,8 +809,6 @@ public:
     CombatObjectBase() {}
 };
 
-class BGSLoadGameBuffer;
-class CombatObjectSaveLoadManager;
 
 template <class T, class Manager, class SaveBuffer, class LoadBuffer>
 class CombatObjectT : public CombatObjectBase
@@ -2399,14 +2405,6 @@ bool OpEquals::Apply<unsigned int, CombatBehaviorMemberFunc<CombatBehaviorContex
 
 // @f4 0x1410d3af0
 namespace ns_ArrayPartitionRecursive_CombatBehaviorFindObject {
-class TBO_InstanceData;
-class CombatAcquireObject {
-    unsigned hRef;
-    BGSObjectInstance Object;
-    float fRadius;
-    NiPoint3 Location;
-    float fAngle;
-};
 
 class CombatBehaviorFindObject {
 public:
@@ -3376,10 +3374,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-// An item in an inventory.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (16 bytes)
-struct BGSInventoryItem {
-    uint8_t storage[0x10];
-};
 
 namespace ActorUtils {
 // Adds up the armor rating of inventory items.  src: modding community (Buffout 4 PDB)
@@ -4661,10 +4655,6 @@ struct CombatBehaviorAccessors
 {
 };
 
-// src: PDB 1.10.155 - CombatBehavior
-struct CombatBehavior : CombatBehaviorAccessors
-{
-};
 
 
 // src: PDB 1.10.155 - CombatBehaviorAcquireFurniture
@@ -8585,12 +8575,10 @@ public:
 };
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 inline CombatBehaviorThread* CombatBehaviorThread::Current(){return CombatBehaviorController_pCurrentThread;}
-class CombatBehaviorContextAcquireObject {};
 template<class Context, class FunctionType> class CombatBehaviorMemberFunc {
 public:
     FunctionType Function;
 };
-struct OpEquals {};
 template<class E, class V, class Op> class CombatBehaviorBinaryExpression {
 public:
     E Operand1;

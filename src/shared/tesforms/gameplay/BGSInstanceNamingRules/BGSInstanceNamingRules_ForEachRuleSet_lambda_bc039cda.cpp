@@ -3,6 +3,7 @@
 #include "BaseFormComponent.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "types/BGSKeywordForm.h"
 
 namespace BSContainer
 {
@@ -52,15 +53,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (BGSKeywordForm, a BaseFormComponent; 0x20 bytes)
-class BGSKeywordForm : public BaseFormComponent
-{
-public:
-    void* pKeywords;
-    unsigned int uiNumKeywords;
-    unsigned int uiPad14;
-    void* pTypedKeywords;
-};
 
 // src: PC_PDB_2019 (BGSInstanceNamingRules, 304 bytes: pRuleSetA[10] at 0x28)
 class BGSInstanceNamingRules

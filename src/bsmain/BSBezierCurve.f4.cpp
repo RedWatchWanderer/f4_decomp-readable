@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <math.h>
 #include "NiMatrix3.h"
+#include "types/NiCamera.h"
 
 // @f4 0x141cf7f90
 namespace ns_BSBezierCurve_GenerateDebugGeometry {
@@ -30,7 +31,6 @@ public:
 };
 extern const NiMatrix3 NiMatrix3_IDENTITY;
 extern const NiPoint3 NiPoint3_ZERO;
-class NiCamera;
 class NiUpdateData {
 public:
   NiUpdateData()

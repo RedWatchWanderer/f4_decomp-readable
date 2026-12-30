@@ -510,7 +510,6 @@ Obj::Obj() : extra(0), flags(0)
 }   // namespace ns_bnet_NetString_2000_1_1_ctor_wchar_t
 
 // @f4 0x14267df10
-namespace ns_bnet_NetString_128_1_1_ctor_char {
 size_t bnet_impl_StringUtil_CodePointLength_char(const char* str);
 void bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(void* self, const char* str, size_t len);
 
@@ -538,7 +537,6 @@ StringBuffer::StringBuffer(const char* str) {
     size_t len = bnet_impl_StringUtil_CodePointLength_char(str);
     bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(this, str, len + 1);
 }
-}   // namespace ns_bnet_NetString_128_1_1_ctor_char
 
 // @f4 0x14267e550
 void bnet_impl_detail_FixedString_Append_wchar_t_4048_1(void*);

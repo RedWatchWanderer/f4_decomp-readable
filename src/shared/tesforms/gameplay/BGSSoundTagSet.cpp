@@ -20,6 +20,7 @@
 #include "shared/FixedStr.h"
 #include "shared/FixedString.h"
 #include "MemoryManager.h"
+#include "types/BGSSoundDescriptorForm.h"
 
 // @f4 0x1402deb70
 namespace ns_BGSSoundTagSet_ctor {
@@ -503,7 +504,6 @@ public:
     uint8_t pad14[0x20 - 0x14];
 };
 
-class BGSSoundDescriptorForm;
 
 namespace BGSAudio
 {
@@ -870,7 +870,6 @@ void BGSSoundTagSet_TagMapTESFileHelper_Load(Target* target, Source* source)
 // @f4 0x1402df430
 namespace ns_BGSSoundTagSet_lambda_41efea92_operator_call {
 class TESFile;
-class BGSSoundDescriptorForm;
 
 class TESForm {
 public:

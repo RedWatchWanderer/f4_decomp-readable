@@ -14,6 +14,7 @@
 #include "shared/MemoryHeap.h"
 #include "shared/RefCounted.h"
 #include "shared/Rect.h"
+#include "shared/ScaleformHeap.h"
 
 // @f4 0x1424688e0
 namespace ns_Scaleform_Alg_QuickSort_TmpTextMeshEntry {
@@ -500,25 +501,6 @@ void Scaleform_ArrayDH_dtor_TextMeshLayer(void** apThis)
 namespace ns_Scaleform_ArrayDataBase_dtor_TextMeshEntry {
 // src: PC_PDB_2019 0x1424698a0
 
-// The engine heap the array's block is released through. The release entry is the thirteenth
-// virtual function of the heap interface; the entries before it are named by position only.
-class ScaleformHeap
-{
-public:
-    virtual void Unused00();
-    virtual void Unused01();
-    virtual void Unused02();
-    virtual void Unused03();
-    virtual void Unused04();
-    virtual void Unused05();
-    virtual void Unused06();
-    virtual void Unused07();
-    virtual void Unused08();
-    virtual void Unused09();
-    virtual void Unused10();
-    virtual void Unused11();
-    virtual void Free(void* pData);
-};
 
 extern ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 

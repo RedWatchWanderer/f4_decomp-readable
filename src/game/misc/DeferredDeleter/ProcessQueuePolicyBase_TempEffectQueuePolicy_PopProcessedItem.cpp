@@ -3,13 +3,11 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiObject.h"
+#include "types/BSTempEffect.h"
 
 
 
 
-class BSTempEffect : public NiObject
-{
-};
 
 enum ProcessResult
 {

@@ -65,6 +65,12 @@
 #include "shared/BSPathingRequest.h"
 #include "shared/CombatInventory.h"
 #include "fields/CombatBehaviorThread.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatBehaviorContextFlee.h"
+#include "types/CombatBehaviorContextHide.h"
+#include "shared/CombatPathController.h"
+#include "types/CombatBehaviorTreeCreateContextNodeBase.h"
+#include "types/CombatState.h"
 
 // @f4 0x14113a520
 namespace ns_CombatBehaviorFlee_lambda_3763db3e_ctor {
@@ -1466,7 +1472,6 @@ struct SingletonArray
 
 SingletonArray* GetSingletonArray() throw();
 
-class CombatBehaviorContextFlee;
 
 
 
@@ -3812,9 +3817,6 @@ public:
     void Deallocate();
 };
 
-struct CombatBehaviorContextHide
-{
-};
 
 template <class T>
 void CombatBehaviorStack::Deallocate()
@@ -12558,13 +12560,9 @@ class CombatObjectBase
 {
 };
 
-class CombatPathingGoalPolicyFlee
-{
-};
 
 
 
-class CombatPathController;
 class CombatPath : public NiRefObject
 {
 public:
@@ -13148,7 +13146,6 @@ struct SingletonArray
 
 SingletonArray* GetSingletonArray() throw();
 
-class CombatBehaviorContextFlee;
 
 
 
@@ -13215,12 +13212,6 @@ public:
     CombatBehaviorStack Stack;      // 0x00
 };
 
-class CombatBehaviorTreeCreateContextNodeBase
-{
-public:
-    virtual ~CombatBehaviorTreeCreateContextNodeBase();
-    char pad08[0x20];
-};
 
 template <class T>
 class CombatBehaviorTreeCreateContextNode : public CombatBehaviorTreeCreateContextNodeBase
@@ -13862,7 +13853,6 @@ struct CombatBehaviorOwner {
 };
 
 // One running behavior tree.  src: RTTI
-class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -14105,12 +14095,6 @@ public:
     };
 };
 
-class CombatState
-{
-public:
-    uint8_t pad00[0x6d];
-    bool bFleeing;
-};
 
 class CombatController
 {
@@ -14369,15 +14353,6 @@ class CombatBehaviorFleeToCover;
 extern void CombatPath_Fail(CombatCoverLocation*);
 extern void CombatBehaviorFleeToCover_dtor(CombatBehaviorFleeToCover*);
 
-class CombatBehaviorTreeNode {
-    const char* Name;
-    CombatBehaviorTreeNode* pParent;
-    CombatBehaviorTreeNode** pChildArray;
-    unsigned int uiChildCount;
-
-public:
-    virtual void Exit(CombatBehaviorThread* apThread) const = 0;
-};
 
 class CombatBehaviorFleeToCover {
 public:

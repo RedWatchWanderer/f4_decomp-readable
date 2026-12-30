@@ -14,6 +14,7 @@
 #include "shared/OwnedObject.h"
 #include "BSScrapArray.h"
 #include "fields/BSAnimationGraphVariableCache.h"
+#include "types/AnimVariableCacheInfo.h"
 
 // @f4 0x141721220
 namespace ns_BSAnimationGraphVariableCacheNS_InitSDM {
@@ -463,10 +464,6 @@ void BSTArray_ConstructItems_AnimVariableCacheInfo(Owner* owner, uint32_t index,
 // @f4 0x141721aa0
 namespace ns_Find_AnimVariableCacheInfo {
 
-struct AnimVariableCacheInfo {
-    BSFixedString VariableName;   // src: PDB 1.10.155
-    hkbVariableValue* pVariable;  // src: PDB 1.10.155
-};
 
 template <class T, class Alloc>
 struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {

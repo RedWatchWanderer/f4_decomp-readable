@@ -8,12 +8,8 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include "shared/BSTArrayConstIterator.h"
+#include "types/ScrapHeap.h"
 
-class ScrapHeap {
-public:
-  void *Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment);
-  void Deallocate(void *apMem);
-};
 
 class NiColorA {
 public:

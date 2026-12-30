@@ -3,13 +3,11 @@
 #include "BSTArray_inst.h"
 #include "Actor.h"
 #include "shared/BGSObjectInstance.h"
+#include "types/BGSEquipSlot.h"
+#include "types/EquippedItemData.h"
 
 class ActorValueInfo;
 
-class BGSEquipSlot {
-public:
-    bool ConditionRequired(const ActorValueInfo* value) const;   // 0x140ca9f90
-};
 
 class ActorEquipManager {
 public:
@@ -18,7 +16,6 @@ public:
 extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 
 
-class EquippedItemData;
 struct EquippedItem {
     BGSObjectInstance item;
     const BGSEquipSlot* equipSlot;

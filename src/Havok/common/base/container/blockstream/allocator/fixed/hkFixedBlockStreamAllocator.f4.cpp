@@ -2,6 +2,9 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/hkBlockStreamAllocator.h"
 
 // @f4 0x1419bf000
 #pragma push_macro("HK_ERROR")
@@ -11,16 +14,6 @@
 #pragma push_macro("HK_MONITOR_TYPE_INT")
 namespace ns_hkFixedBlockStreamAllocator_blockAllocBatch {
 // Windows critical section (the kit has no windows.h)
-class _RTL_CRITICAL_SECTION_DEBUG;
-struct _RTL_CRITICAL_SECTION
-{
-	_RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-	long LockCount;
-	long RecursionCount;
-	void* OwningThread;
-	void* LockSemaphore;
-	unsigned __int64 SpinCount;
-};
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* section);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION* section);
 
@@ -94,7 +87,6 @@ extern "C" const char str_Container_BlockStream_Allocator_Fixed_hk[];
 // hkString::memSet (folded copy, not named in the shared map)
 void hkString_memSet(void* dst, int c, int n);
 
-class hkBlockStreamAllocator;
 
 // Havok 2014.1 hkBlockStreamBaseBlock.h
 namespace hkBlockStreamBase
@@ -123,20 +115,6 @@ namespace hkBlockStreamBase
 	};
 }
 
-// Havok 2014.1 hkBlockStreamAllocator.h
-class hkBlockStreamAllocator : public hkReferencedObject
-{
-public:
-	typedef hkBlockStreamBase::Block Block;
-
-	virtual void blockAllocBatch(Block** blocksOut, int nblocks) = 0;
-	virtual void blockFreeBatch(Block** blocks, int nblocks) = 0;
-	virtual int getBytesUsed() const = 0;
-	virtual int getMaxBytesUsed() const = 0;
-	virtual int getCapacity() const = 0;
-	virtual void freeAllRemainingAllocations() = 0;
-	virtual void getMemoryStatistics(hkMemoryAllocator::MemoryStatistics& statsOut) const = 0;
-};
 
 // Havok 2014.1 hkFixedBlockStreamAllocator.h
 class hkFixedBlockStreamAllocator : public hkBlockStreamAllocator

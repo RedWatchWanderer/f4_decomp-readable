@@ -32,6 +32,10 @@
 #include "shared/BSStringT.h"
 #include "shared/RefObj.h"
 #include "shared/SmartPtr.h"
+#include "BSSoundHandle.h"
+#include "shared/BSISoundDescriptor.h"
+#include "types/BSAudioManager.h"
+#include "types/PlayerRadiationDamageData.h"
 
 // @f4 0x140aa9e70
 namespace ns_HUDRadiationModel_lambda_3917b636_operator_call {
@@ -591,28 +595,8 @@ extern uint32_t uRadiationSoundDurationMS_uValue_str;
 
 
 
-class BSSoundHandle {
-public:
-    bool FadeOutAndRelease(uint16_t duration);
-    bool IsPaused() const;
-    bool Play();
 
-private:
-    uint32_t soundID;
-    bool assumeSuccess;
-    unsigned char state;
-};
 
-class BSISoundDescriptor {
-public:
-    struct ExtraResolutionData;
-};
-
-class BSAudioManager {
-public:
-    void GetSoundHandleByName(BSSoundHandle& sound, const char* name, float startTime,
-                              unsigned int flags, BSISoundDescriptor::ExtraResolutionData* extra);
-};
 
 extern "C" BSAudioManager* BSAudioManager_QInstance();
 
@@ -5888,11 +5872,6 @@ namespace ns_BSTArray_RemoveFast_PlayerRadiationDamageData_BSTSmallArrayHeapAllo
 // BSTSmallArrayHeapAllocator with its core fields and QBuffer, PlayerRadiationDamageData. The array, iterator and
 // allocator are private stand-ins over include/ BSTArray.h until the BSTArray template arrives.
 
-// src: PDB 1.10.155 (size)
-struct PlayerRadiationDamageData
-{
-    uint8_t unknown000[0x8];
-};
 
 // src: PDB 1.10.155 (the iterator types declare their own copy constructors)
 template <class T>

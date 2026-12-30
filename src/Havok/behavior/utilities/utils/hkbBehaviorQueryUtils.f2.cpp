@@ -1,5 +1,7 @@
 // Functions of Havok/behavior/utilities/utils/hkbBehaviorQueryUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/hkaDefaultAnimationControl.h"
+#include "types/hkaAnimationBinding.h"
 
 // @f4 0x141a801e0
 namespace ns_hkbBehaviorQueryUtils_isClipInRange {
@@ -43,12 +45,7 @@ struct hkbClipTriggerArray {
     int m_size;                   // 0x18
 };
 
-struct hkaDefaultAnimationControl {
-    uint8_t pad_00[0x5C];
-    float m_playbackSpeed;        // 0x5C
-};
 
-class hkaAnimationBinding;
 class hkbClipGenerator : public hkbGenerator {
 public:
     enum PlaybackMode {

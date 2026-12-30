@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "fields/hkMT19937RandomGenerator.h"
+#include "types/hkMT19937RandomGenerator.h"
 
 // @f4 0x141fd4c20
 namespace ns_hkMT19937RandomGenerator_ctor {
@@ -92,18 +93,6 @@ void hkMT19937RandomGenerator::initialize(hkUint32 seed)
 }   // namespace ns_hkMT19937RandomGenerator_initialize
 
 // @f4 0x141fd4d30
-namespace ns_hkMT19937RandomGenerator_getRand {
-class hkMT19937RandomGenerator
-{
-public:
-    unsigned int getRand();
-
-protected:
-    void generateNumbers();
-
-    unsigned short m_index;     // 0x00
-    unsigned int* m_state;      // 0x08
-};
 
 // src: PC_PDB_2019 0x141fd4d30
 unsigned int hkMT19937RandomGenerator::getRand()
@@ -119,15 +108,8 @@ unsigned int hkMT19937RandomGenerator::getRand()
     m_index = (unsigned int)(m_index + 1u) % 624u;
     return y ^ (y >> 18);
 }
-}   // namespace ns_hkMT19937RandomGenerator_getRand
 
 // @f4 0x141fd4db0
-namespace ns_hkMT19937RandomGenerator_generateNumbers {
-class hkMT19937RandomGenerator;
-class hkMT19937RandomGenerator {
-protected:
-    void generateNumbers();
-};
 
 // src: PC_PDB_2019 0x141fd4db0
 void hkMT19937RandomGenerator::generateNumbers()
@@ -142,4 +124,3 @@ void hkMT19937RandomGenerator::generateNumbers()
         }
     }
 }
-}   // namespace ns_hkMT19937RandomGenerator_generateNumbers

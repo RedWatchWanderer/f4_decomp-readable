@@ -19,6 +19,36 @@
 #include "BSFixedString.h"
 #include "NiObjectNET.h"
 #include "NiPoint3.h"
+#include "types/BSShaderProperty.h"
+#include "types/BSShaderMaterial.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSEffectShaderData.h"
+#include "types/BSFadeNode.h"
+#include "types/BSGeometry.h"
+#include "types/BSLines.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSRenderPass.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/BSTriShape.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiControllerManager.h"
+#include "types/NiGeometry.h"
+#include "types/NiNode.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiParticleSystem.h"
+#include "types/NiParticles.h"
+#include "types/NiProperty.h"
+#include "types/NiRTTI.h"
+#include "types/NiShadeProperty.h"
+#include "types/NiStream.h"
+#include "types/NiSwitchNode.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiTriStrips.h"
+#include "types/NiUpdateData.h"
+#include "types/bhkNPCollisionObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x1409bdf80
 namespace ns_GetSinAndReciprocalFromSetting {
@@ -217,7 +247,6 @@ void UpdateEyeUpDownMaximumSaccadeCoordOffsetConstants(const Setting&)
 }   // namespace ns_UpdateUpDownEyeSaccadePositions
 
 // @f4 0x1409becb0
-namespace ns_UpdateCurrentToAllowed {
 // src: PC_PDB_2019 0x1409becb0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes with no
@@ -228,159 +257,24 @@ extern SettingT<GameSettingCollection> fEyeUpDownOffsetAtNeutralTexCoords;
 extern unsigned int BSShaderManager_St_uiTextureTransformCurrentBuffer;   // BSShaderManager::St.uiTextureTransformCurrentBuffer (src: PDB 1.10.155)
 extern float NiPoint2_ZERO;   // NiPoint2::ZERO.x (src: PDB 1.10.155)
 extern float NiPoint2_ZERO_y;   // NiPoint2::ZERO.y (src: PDB 1.10.155)
-class BSShaderProperty;
 
 
 
-// src: PDB 1.10.155 (base, the destructor, the constructor, virtual slots 1 to 8 (overload groups in descending slot order), parameter names, members at their offsets, static members, the size, 0x38)
-class BSShaderMaterial : public BSIntrusiveRefCounted
-{
-public:
-    BSShaderMaterial();
-
-    virtual ~BSShaderMaterial();
-    virtual BSShaderMaterial* Create() const;
-    virtual void CopyMembers(const BSShaderMaterial* apSource);
-    virtual unsigned int ComputeCRC32(unsigned int auiUnique, bool) const;
-    virtual BSShaderMaterial* GetDefault() const;
-    virtual unsigned int GetFeature() const;
-    virtual unsigned int GetType() const;
-    virtual void ReceiveValuesFromRootMaterial(BSShaderProperty* apProp);
-    virtual bool DoIsCopy(const BSShaderMaterial*) const;
-
-    static BSShaderMaterial* pDefault;
-
-    NiPoint2 kTexCoordOffset[2];
-    NiPoint2 kTexCoordScale[2];
-    unsigned int uiHashKey;
-    unsigned int uiUniqueCode;
-};
 
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes with no
 // member names are gaps named by their offset)
-class BSDynamicTriShape;
-class BSEffectShaderData;
-class BSFadeNode;
-class BSGeometry;
-class BSLines;
-class BSMultiBoundNode;
-class BSRenderPass;
-class BSSegmentedTriShape;
 class BSShaderAccumulator;
-class BSShaderMaterial;
-class BSShaderProperty;
-class BSSubIndexTriShape;
-class BSTriShape;
-class NiCloningProcess;
-class NiControllerManager;
-class NiGeometry;
 class NiLight;
-class NiNode;
-class NiObjectGroup;
-class NiParticleSystem;
-class NiParticles;
-class NiProperty;
-class NiRTTI;
-class NiShadeProperty;
-class NiStream;
-class NiSwitchNode;
 class NiTexture;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiTriStrips;
-class NiUpdateData;
 class bhkBlendCollisionObject;   // no PDB type record: the class key is not known
 class bhkLimitedHingeConstraint;   // no PDB type record: the class key is not known
-class bhkNPCollisionObject;
 class bhkNiCollisionObject;   // no PDB type record: the class key is not known
 class bhkRigidBody;   // no PDB type record: the class key is not known
 
 
-// src: PDB 1.10.155 (base, the constructor, virtual slots 40 to 41 (overload groups in descending slot order), static members, the size, 0x28)
-class NiProperty : public NiObjectNET
-{
-public:
-    NiProperty();
 
-    virtual int Type() const = 0;
-    virtual void Update(NiUpdateData& UpdateData);
 
-    static const NiRTTI ms_RTTI;
-};
-
-// src: PDB 1.10.155 (base, the constructor, virtual slot 42, the overrides declared, static members, the size, 0x28)
-class NiShadeProperty : public NiProperty
-{
-public:
-    NiShadeProperty();
-
-    virtual bool SetupGeometry(BSGeometry*);
-    virtual int Type() const;
-
-    static const NiRTTI ms_RTTI;
-    static NiPointer<NiShadeProperty> ms_spDefault;
-};
-
-// src: PDB 1.10.155 (base, the destructor, the constructor, virtual slots 43 to 63 (overload groups in descending slot order), methods RenderPassArray, parameter names, members at their offsets, static members, the size, 0x70)
-class BSShaderProperty : public NiShadeProperty
-{
-public:
-    class ForEachVisitor;
-
-    // src: PDB 1.10.155 (the destructor, the constructor, members at their offsets, the size, 0x8)
-    class RenderPassArray
-    {
-    public:
-        RenderPassArray();
-        ~RenderPassArray();
-
-        BSRenderPass* pPassList;
-    };
-
-    BSShaderProperty();
-    void SetTexCoordOffset(const NiPoint2& aOffset);
-
-    virtual ~BSShaderProperty();
-    virtual BSShaderProperty::RenderPassArray* GetRenderPasses(BSGeometry*, unsigned int, BSShaderAccumulator*) = 0;
-    virtual BSShaderProperty::RenderPassArray* GetRenderPasses_ShadowMapOrMask(BSGeometry*, unsigned int, BSShaderAccumulator*);
-    virtual BSShaderProperty::RenderPassArray* GetRenderPasses_LocalMap(BSGeometry*, unsigned int, BSShaderAccumulator*);
-    virtual BSRenderPass* CreateVatsMaskRenderPass(BSGeometry*);
-    virtual unsigned short GetNumberofPasses(BSGeometry* apGeom);
-    virtual BSRenderPass* GetRenderDepthPass(BSGeometry*);
-    virtual bool CanMerge(const BSShaderProperty* apProp) const;
-    virtual void SetMaterialAlpha(float);
-    virtual float QMaterialAlpha() const;
-    virtual const BSFixedString& GetRootName() const;
-    virtual int ForEachTexture(BSShaderProperty::ForEachVisitor&);
-    virtual int QShader() const;
-    virtual void ClearUnusedMaterialValues();
-    virtual BSShaderProperty* ClarifyShader(BSGeometry*, bool, bool);
-    virtual NiTexture* GetBaseTexture() const;
-    virtual BSShaderProperty::RenderPassArray* GetWaterFogPassList(BSGeometry*);
-    virtual bool AcceptsEffectData() const;
-    virtual void PrecacheTextures();
-    virtual unsigned int DetermineUtilityShaderDecl() const;
-    virtual unsigned int GetMaterialType() const;
-    virtual void DoClearRenderPasses();
-
-    static const NiRTTI ms_RTTI;
-    static BSFadeNode* pIsolateFadeNode;
-    static float fDepthBiasUnit;
-    static const int CLEAR_RENDER_PASS_STATE;
-
-    float fAlpha;
-    int iLastRenderPassState;
-    unsigned __int64 ulFlags;
-    BSShaderProperty::RenderPassArray kRenderPassList;
-    BSShaderProperty::RenderPassArray kDebugRenderPassList;
-    BSFadeNode* pFadeNode;
-    BSEffectShaderData* pEffectData;
-    BSShaderMaterial* pMaterial;
-    unsigned int uiLastAccumTime;
-    float fLODFade;
-    BSNonReentrantSpinLock ClearRenderPassesLock;
-};
 
 // src: PC_PDB_2019 0x1409c0fd0 (method and parameter name)
 inline void BSShaderProperty::SetTexCoordOffset(const NiPoint2& aOffset)
@@ -430,7 +324,6 @@ namespace
         }
     }
 }
-}   // namespace ns_UpdateCurrentToAllowed
 
 // @f4 0x1409beee0
 namespace ns_GenerateSmallSaccade {
@@ -770,15 +663,7 @@ static inline bool operator!=(const NiPoint2& a, const NiPoint2& b) {
 extern NiPoint2 NiPoint2_ZERO;     // NiPoint2::ZERO
 extern unsigned int BSShaderManager_St_uiTextureTransformCurrentBuffer; // which of the two texture offsets is current
 
-class BSShaderMaterial : public BSIntrusiveRefCounted {
-  public:
-    virtual ~BSShaderMaterial();
-    NiPoint2 kTexCoordOffset[2];
-};
 
-class NiProperty {
-    unsigned char objectNET[0x28];
-};
 class BSShaderProperty : public NiProperty {
   public:
     const NiPoint2& GetTexCoordOffset() const { return pMaterial->kTexCoordOffset[BSShaderManager_St_uiTextureTransformCurrentBuffer]; }
@@ -813,8 +698,6 @@ class BSGeometry {
     }
 };
 
-class NiAVObject;
-class NiNode;
 extern void GetEyeWorldSpaceTransforms(const NiPointer<BSGeometry>* apNodes, const NiPointer<NiNode>* pEyeRotationParents,
                           unsigned int uiNumNodes, NiPoint3* apEyeWorldTranslations,
                           const NiMatrix3** apEyeParentWorldMatrices);

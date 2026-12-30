@@ -15,6 +15,11 @@
 #include "shared/hkObj.h"
 #include "shared/HkReferencedObject.h"
 #include "fields/hkTrackerScanSnapshot.h"
+#include "types/hkTrackerLayoutCalculator.h"
+#include "types/hkTrackerTypeTreeNode.h"
+#include "types/hkStackTracer.h"
+#include "types/hkMemorySnapshot.h"
+#include "types/hkFreeList.h"
 
 // @f4 0x141aba020
 namespace ns_hkTrackerScanSnapshot_addBlock {
@@ -259,68 +264,9 @@ uint8_t* hkTrackerScanSnapshot_getTraceText(LookupTable* table, const char* key)
 }   // namespace ns_hkTrackerScanSnapshot_getTraceText
 
 // @f4 0x141aba3c0
-namespace ns_hkTrackerScanSnapshot_setTraceText {
-class hkTrackerLayoutCalculator;
-class hkTrackerTypeTreeNode;
 
-// Havok 2014.1: hkStackTracer.h
-class hkStackTracer
-{
-	public:
-		class CallTree
-		{
-			public:
-				struct Node;
 
-			protected:
-				hkArrayBase<Node> m_nodes;
-				hkMemoryAllocator* m_allocator;
-				int m_rootNode;
-				int m_firstFreeNode;
-		};
-};
 
-// Havok 2014.1: hkMemorySnapshot.h
-class hkMemorySnapshot
-{
-	public:
-		typedef int ProviderId;
-		struct Allocation;
-		struct Provider;
-
-	protected:
-		hkMemoryAllocator* m_mem;
-		hkArrayBase<Allocation> m_allocations;
-		hkArrayBase<Provider> m_providers;
-		ProviderId m_routerWiring[5];
-		hkStackTracer::CallTree m_callTree;
-};
-
-// Havok 2014.1: hkFreeList.h
-class hkFreeList
-{
-	public:
-		struct Element;
-		struct Block;
-
-	protected:
-		Element* m_free;
-		hk_size_t m_elementSize;
-		Block* m_lastIncrementalBlock;
-		Block* m_activeBlocks;
-		Block* m_freeBlocks;
-		hk_size_t m_blockSize;
-		hk_size_t m_align;
-		hk_size_t m_numBlockElements;
-		hkUint8* m_top;
-		hkUint8* m_blockEnd;
-		hkMemoryAllocator* m_elementAllocator;
-		hkMemoryAllocator* m_blockAllocator;
-		hk_size_t m_totalNumElements;
-
-	public:
-		hk_size_t m_numFreeElements;
-};
 
 // Havok 2014.1: hkTrackerScanSnapshot.h
 class hkTrackerScanSnapshot : public hkReferencedObject
@@ -356,7 +302,6 @@ void hkTrackerScanSnapshot::setTraceText( hkUlong addr, const char* text )
 	hkString::strCpy( m_traceText.expandBy( hkString::strLen( text ) + 1 ), text );
 	m_traceMap.insert( addr, start );
 }
-}   // namespace ns_hkTrackerScanSnapshot_setTraceText
 
 // @f4 0x141aba4a0
 namespace ns_hkTrackerScanSnapshot_getMemorySystemStatistics {
@@ -1077,11 +1022,6 @@ void hkArrayBase_hkTrackerScanSnapshot_Block_clearAndDeallocate_2(ValueBuffer* b
 
 // @f4 0x141abb380
 namespace ns_hkArrayBase_hkTrackerScanSnapshot_Block_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {

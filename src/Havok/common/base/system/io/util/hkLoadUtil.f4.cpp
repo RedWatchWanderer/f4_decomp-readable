@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <new>
 #include "hkPlanarPrelude.h"
+#include "types/hkStreamReader.h"
 
 // @f4 0x141a82420
 namespace ns_hkLoadUtil_toArray_hkArrayBase {
@@ -220,7 +221,6 @@ public:
 
 void hkMemUtil_memCpy(void* dst, const void* src, int numBytes);
 
-class hkStreamReader;
 
 
 class hkLoadUtil

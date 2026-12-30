@@ -19,6 +19,8 @@
 #include "shared/HandleManager.h"
 #include "NiPointer.h"
 #include "shared/RefObject.h"
+#include "types/DetectionListener.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x140f5d220
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -26,7 +28,6 @@ namespace ns_ActorKnowledge_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 struct DetectionState;
-struct DetectionListener;
 
 class NiRefObject {
 public:
@@ -452,7 +453,6 @@ public:
   unsigned uiBufferPosition;
 };
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
-class BGSLoadGameBuffer;
 
 template <class T> class NiPointer {
 public:

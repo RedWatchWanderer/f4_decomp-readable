@@ -2,11 +2,11 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "types/ExtraDataList.h"
 
 // @f4 0x140ae1380
 namespace ns_ScopedHUDInventoryChangeMessageHelper_HandleRemoveFromStack {
 class TESBoundObject;
-class ExtraDataList;
 
 class BGSInventoryItem {
 public:

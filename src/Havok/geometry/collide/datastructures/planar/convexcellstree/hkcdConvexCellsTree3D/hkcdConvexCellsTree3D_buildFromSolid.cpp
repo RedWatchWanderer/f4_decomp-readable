@@ -1,11 +1,12 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkcdPlanarEntityDebugger.h"
+#include "types/hkcdPlanarEntity.h"
 
 // Source: disassembly of 0x141fd5820 and 0x141fd6980 + Havok 2014.1 SDK headers (class layouts and
 // inlines): hkcdPlanarEntity.h, hkcdPlanarSolid.h, hkcdPlanarGeometryPrimitivesCollection.h,
 // hkcdPlanarGeometryPolygonCollection.h/.inl, hkcdPlanarGeometryPlanesCollection.h, hkcdPlanarGeometry.h/.inl,
 // hkcdConvexCellsCollection.h/.inl, hkcdConvexCellsTree.h, hkcdConvexCellsTree3D.h/.inl, only what these functions use.
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometry;
 
 class hkcdPlanarGeometryPlanesCollection
@@ -25,12 +26,6 @@ class hkcdPlanarGeometryPlanesCollection
 		};
 };
 
-class hkcdPlanarEntity : public hkReferencedObject
-{
-	public:
-
-		hkcdPlanarEntityDebugger* m_debugger;
-};
 
 class hkcdPlanarSolid : public hkcdPlanarEntity
 {

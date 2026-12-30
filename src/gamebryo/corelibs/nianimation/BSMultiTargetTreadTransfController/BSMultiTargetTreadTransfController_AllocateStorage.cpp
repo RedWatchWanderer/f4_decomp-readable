@@ -3,6 +3,8 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "NiAVObject.h"
+#include "types/NiQuatTransform.h"
+#include "types/NiInterpController.h"
 
 extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);  // MemoryManager::UpdateInitState
 extern char MemoryManager_Instance_cbuffer[];
@@ -29,13 +31,7 @@ public:
     char pad10[0x50 - 0x10];
 };
 
-struct NiQuatTransform;
 
-class NiInterpController {
-public:
-    virtual ~NiInterpController();
-    char pad08[0x48 - 8];
-};
 
 class BSMultiTargetTreadTransfController : public NiInterpController {
 public:

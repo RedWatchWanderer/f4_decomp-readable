@@ -10,6 +10,11 @@
 #include "NiPointer.h"
 #include "shared/BSStreamHeader.h"
 #include "shared/NiBinaryStream.h"
+#include "types/NiShadeProperty.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiNode.h"
+#include "types/NiCollisionObject.h"
 
 // @f4 0x141bb6a10
 namespace ns_NiParticles_CopyMembers {
@@ -254,7 +259,6 @@ namespace ns_NiParticles_LinkObject {
 
 class NiObject : public NiRefObject {};
 class NiParticlesData : public NiObject {};
-class NiShadeProperty;
 
 
 class NiStream {
@@ -265,10 +269,6 @@ public:
     BSStreamHeader m_BSStreamHeader;
 };
 
-class NiTimeController;
-class NiExtraDataContainer;
-class NiNode;
-class NiCollisionObject;
 class NiAVObject : public NiObject {
 public:
     virtual void VirtualSlot02(); virtual void VirtualSlot03(); virtual void VirtualSlot04();

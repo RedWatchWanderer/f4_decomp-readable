@@ -59,6 +59,21 @@
 #include "shared/BSPathingSolution.h"
 #include "shared/NiTFlags.h"
 #include "fields/ProcessLists.h"
+#include "types/BSTempEffect.h"
+#include "shared/ReadWriteLock.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/VATS.h"
+#include "types/BGSSaveGameBuffer.h"
+#include "types/PositionPlayerEvent.h"
+#include "BSTSingletonSDM.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/TESFaction.h"
+#include "types/Crime.h"
+#include "types/BSLightingShaderProperty.h"
+#include "types/PlayerCamera.h"
+#include "NiAVObject.h"
+#include "types/MuzzleFlash.h"
 
 // @f4 0x140f02ca0
 namespace ns_ProcessLists_lambda_3763db3e_ctor {
@@ -228,8 +243,6 @@ struct MemoryContext {
   volatile unsigned category;
 };
 extern __declspec(thread) MemoryContext etMemContextS;
-struct PositionPlayerEvent;
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
 template <class T, class Storage> struct BSTSDMTraits {
   typedef T Value;
 };
@@ -541,7 +554,6 @@ extern BSTArray<RefEntry> ProcessListJobs_ActorProcessDataA;
 extern BSTArray<uint32_t> ProcessListJobs_MFJobDataA;
 extern BSTArray<RefPointer> ProcessListJobs_RagdollVelUpdateDataA;
 
-struct PositionPlayerEvent;
 
 template <class Event>
 class BSTEventSink {
@@ -1987,7 +1999,6 @@ enum DIALOGUE_SUBTYPE
     DST_MISC_IDLE = 0x68
 };
 
-class BGSDialogueBranch;
 // src: PC_PDB_2019 (AIProcess::ProcessGreet)
 bool AIProcess_ProcessGreet_DIALOGUE_TYPE(AIProcess* apProcess, Actor* apActor, DIALOGUE_TYPE aeType, DIALOGUE_SUBTYPE aeSubtype,
                    TESObjectREFR* apTarget, BGSDialogueBranch* apBranch, bool abFlag7, bool abFlag8,
@@ -2246,13 +2257,6 @@ public:
     }
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other)
-        : Handle(other) {}
-};
 
 class MemoryManager {
 public:
@@ -3116,30 +3120,8 @@ void Object::ProcessLists_RemoveCrimeGlobalCrimeList(Item* item)
 
 // @f4 0x140f0af10
 namespace ns_ProcessLists_IsEnemyFactionofOtherCrime {
-class TESFaction;
 
 class TESBoundObject;
-class TESForm;
-class Crime {
-public:
-    unsigned int iRefCount;
-    int ecrime;
-    unsigned int hCrimetarget;
-    unsigned int hCriminal;
-    bool breported;
-    TESBoundObject* pObjectStolen;
-    unsigned int iNumberstolen;
-    void* pUnknown28;
-    void* pUnknown30;
-    void* pUnknown38;
-    TESForm* pOwnership;
-    unsigned int iCrimeNumber;
-    bool bguardrespond;
-    unsigned int iCrimeStamp;
-    float fCrimeTimeStamp;
-    unsigned int iCrimeGoldAdded;
-    TESFaction* pCrimeFaction;
-};
 
 class ProcessLists {
 public:
@@ -3429,11 +3411,6 @@ public:
   unsigned __int64 m_uFlags;
   bool Flag(unsigned bit) const { return (m_uFlags >> bit) & 1; }
 };
-class BSLightingShaderProperty {
-public:
-  char propertyData[0x60];
-  unsigned uiLastAccumTime;
-};
 template <class T, class A> class BSTArray : public A, public BSTArrayBase {
 public:
   struct Iterator : BSTArrayIteratorBase {
@@ -3505,7 +3482,6 @@ public:
   Actor *target;
 };
 extern bool VATS_GetCurrentAction(const VATS *, CommandPtr &);
-class PlayerCamera;
 extern bool PlayerCamera_QCameraEquals(const PlayerCamera *, unsigned);
 extern VATS *BSTSingletonSDMBase_pinstanceS_VATS;
 extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
@@ -3655,7 +3631,6 @@ public:
     TESForm* pWeaponSource;
 };
 
-class NiAVObject;
 class NiLight;
 class MuzzleFlash {
 public:
@@ -3737,10 +3712,6 @@ namespace ns_ProcessLists_UpdateReferenceMuzzleFlashes {
 namespace BSJobs {
 class JobList;
 }
-class MuzzleFlash {
-public:
-  bool bEnabled;
-};
 template <> class BSSimpleList<MuzzleFlash *> {
 public:
   MuzzleFlash *m_item;
@@ -4997,13 +4968,6 @@ struct MemoryManagerAccess : MemoryManager
     }
 };
 
-// src: PC_PDB_2019
-class BGSLoadGameBuffer
-{
-public:
-    uint32_t LoadVariableSizedValue();
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
 
 // src: PC_PDB_2019
 class Crime
@@ -6617,7 +6581,6 @@ struct AllocatorFunctorStorage
     ActorProcessData** owner;
 };
 
-struct VATS;
 extern "C" VATS* BSTSingletonSDMBase_pinstanceS_VATS;         // src: PDB 1.10.155
 extern "C" float appTimer_fDelta;         // appTimer.fDelta, src: PDB 1.10.155
 
@@ -8227,7 +8190,6 @@ uint32_t EntryArray::BSTArray_Add_ProcessListJobs(void* form, float weight, bool
 
 // @f4 0x140f14650
 namespace ns_BSTArray_Actor_BSScrapArrayAllocator_Add_NiPointer_Actor {
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -8963,8 +8925,6 @@ void BSTArray<PackageLocationsAwaitingPaths, BSTArrayHeapAllocator>::Conditional
 
 // @f4 0x140f155f0
 namespace ns_BSTArray_ConditionalRemove_lambda_c12dc436 {
-// src: PC_PDB_2019 0x140f155f0
-class BSTempEffect : public NiRefObject {};
 
 template <class T>
 class NiPointer
@@ -10543,32 +10503,7 @@ int BSTArray_ForEach_FinishLoadTempEffectVisitor(Array* apArg1, Functor* apArg2)
 
 // @f4 0x140f166f0
 namespace ns_BSTArray_ForEach_SaveTempEffectVisitor {
-class BGSSaveGameBuffer {
-public:
-    void SaveDataEndian(const void* pData, unsigned int uiSize, unsigned int uiEndianSize, unsigned int uiFlags);
-};
 
-// BSTempEffect: only the virtual slots this function uses are named (0x168, 0x178, 0x180).
-class BSTempEffect {
-public:
-    virtual void Unk00(); virtual void Unk01(); virtual void Unk02(); virtual void Unk03(); virtual void Unk04();
-    virtual void Unk05(); virtual void Unk06(); virtual void Unk07(); virtual void Unk08(); virtual void Unk09();
-    virtual void Unk0A(); virtual void Unk0B(); virtual void Unk0C(); virtual void Unk0D(); virtual void Unk0E();
-    virtual void Unk0F(); virtual void Unk10(); virtual void Unk11(); virtual void Unk12(); virtual void Unk13();
-    virtual void Unk14(); virtual void Unk15(); virtual void Unk16(); virtual void Unk17(); virtual void Unk18();
-    virtual void Unk19(); virtual void Unk1A(); virtual void Unk1B(); virtual void Unk1C(); virtual void Unk1D();
-    virtual void Unk1E(); virtual void Unk1F(); virtual void Unk20(); virtual void Unk21(); virtual void Unk22();
-    virtual void Unk23(); virtual void Unk24(); virtual void Unk25(); virtual void Unk26(); virtual void Unk27();
-    virtual void Initialize();                         // 28
-    virtual void Attach();                             // 29
-    virtual void Detach();                             // 2A
-    virtual bool Update(float fTime);                  // 2B
-    virtual void* Get3D() const;                       // 2C
-    virtual bool GetManagerHandlesSaveLoad() const;    // 2D (0x168)
-    virtual bool GetClearWhenCellIsUnloaded() const;   // 2E
-    virtual unsigned int GetType() const;              // 2F (0x178)
-    virtual void SaveGame(BGSSaveGameBuffer* pBuffer); // 30 (0x180)
-};
 
 
 namespace BSContainer {
@@ -10803,11 +10738,6 @@ void ProcessLists_ForEachMagicTempEffect_FindTempEffectFunctor(LockedRecords* ow
 
 // @f4 0x140f16c70
 namespace ns_LoadedReferenceMap_ForEachRef_lambda_8375d86d {
-struct ReadWriteLock
-{
-    uint32_t ownerThread;
-    uint32_t state;
-};
 
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);
@@ -11123,7 +11053,6 @@ struct ActorHandles : BSTArrayHeapAllocator, BSTArrayBase {
 
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-class ScrapHeap;
 struct BSScrapArrayAllocator {
   ScrapHeap* scrapHeap;
   ActorPtr* data;
@@ -13180,9 +13109,6 @@ uint32_t BSTArray_Add_SyncQueueObj(CountedArray* array, Counted** value) {
 // @f4 0x140f19e20
 namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Add {
 
-// src: RTTI (class key)
-class BSTempEffect : public NiRefObject {
-};
 
 
 // BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>
@@ -15692,27 +15618,7 @@ bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t c
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
 
 
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : object(0) {}
 
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
-
-// src: PC_PDB_2019 (class name)
-class BSTempEffect : public NiRefObject
-{
-};
 
 // The engine's dynamic array: the allocator's block followed by the element count.  src: PC_PDB_2019 (class name)
 template <class T, class Allocator>

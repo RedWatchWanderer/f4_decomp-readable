@@ -22,6 +22,11 @@
 #include "hknpSolverInfo.h"
 #include "hkbGeneratorOutput.h"
 #include "fields/hknpCompoundShape.h"
+#include "types/hknpShapeInstanceIdDiscriminant.h"
+#include "types/hknpCompositeShape.h"
+#include "types/hknpShapeSignals.h"
+#include "types/hknpShapeKeyMask.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x141659f80
 namespace ns_hknpCompoundShapeCinfo_ctor {
@@ -115,9 +120,6 @@ void hknpCompoundShape_setInstanceEnabled(uint8_t *self,short instanceId,uint8_t
 namespace ns_hknpCompoundShape_setInstanceShapeTag {
 // src: PC_PDB_2019 0x14165a050
 
-struct hknpShapeInstanceIdDiscriminant
-{
-};
 
 
 struct hkVector4
@@ -154,11 +156,6 @@ struct hkFreeListArray
     long long m_freeList[2];
 };
 
-class hknpCompositeShape
-{
-public:
-    unsigned char m_compositeShapeData[96];
-};
 
 class hknpCompoundShape : public hknpCompositeShape
 {
@@ -253,17 +250,6 @@ namespace ns_hknpCompoundShape_getLeafShapes {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 struct hknpShapeCollector;
-// The constructor clears two pointer-sized slots. The destructor calls hkSignal::destroy
-// for each slot, and the deleting destructor frees a 16-byte object.
-class hknpShapeSignals
-{
-public:
-    hknpShapeSignals();
-    ~hknpShapeSignals();
-private:
-    void* m_slotHeads[2];
-};
-struct hknpShapeKeyMask;
 class hknpShapeProperties;
 template <typename T>
 class hkBlockStream
@@ -356,7 +342,6 @@ private:
     int m_firstFree;
     int m_peakIndex;
 };
-struct hknpShapeInstanceIdDiscriminant;
 typedef hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant> hknpShapeInstanceId;
 class hknpCompoundShape : public hknpCompositeShape
 {
@@ -609,10 +594,8 @@ namespace ns_hknpCompoundShape_getShapeKeys {
 
 struct hknpShapeCollector;
 namespace hknpShapeType { enum Enum : int; }
-class hknpShapeSignals;
 struct hkcdGsk { struct Cache; };
 template<class T> class hkBlockStream { public: class Writer; };
-class hkRefCountedProperties;
 struct __declspec(align(16)) hknpShape : hkReferencedObject {
     unsigned short m_flags;
     unsigned char m_numShapeKeyBits, m_dispatchType;
@@ -643,12 +626,6 @@ class hknpCompositeShape : public hknpShape {
     unsigned m_shapeTagCodecInfo;
 };
 
-struct hknpShapeKeyMask : hkBaseObject {
-    virtual void setShapeKeyEnabled(unsigned, bool);
-    virtual bool commitChanges();
-    virtual bool isShapeKeyEnabled(unsigned) const;
-    virtual int calcSize() const;
-};
 typedef hkHandle<short, 32767, struct hknpShapeInstanceIdDiscriminant> hknpShapeInstanceId;
 struct hknpCompoundShapeKeyMask : hknpShapeKeyMask {
     virtual unsigned isInstanceEnabled(hknpShapeInstanceId) const;
@@ -935,7 +912,6 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 struct hkVector4f {
     __m128 m_quad;
 };
-class hknpShape;
 // A rotation matrix as three columns.  src: modding community (Buffout 4 PDB)
 struct hkRotationf {
     hkVector4f m_col0;
@@ -946,8 +922,6 @@ struct hkRotationf {
 struct hkTransformf {
     hkRotationf m_rotation;
     hkVector4f m_translation;
-};
-class hknpShape : public hkReferencedObject {
 };
 
 // A shape placed with a transform and a scale.  src: PC_PDB_2019 (class name, field names and types of 0x14165b530)
@@ -1160,7 +1134,6 @@ extern unsigned int hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter's thread-
 
 
 struct hknpShapeInstance;
-struct hknpShapeSignals { void* m_slots[3]; };
 
 // src: PC_PDB_2019 (hknpCompoundShape: hknpCompositeShape plus the instance array, bounds,
 // a mutability flag and the mutation signals; 192 bytes)
@@ -1460,7 +1433,6 @@ uint16_t* hkFreeListArray_allocate_hknpShapeInstance(Pool* pool, uint16_t* outIn
 }   // namespace ns_hkFreeListArray_allocate_hknpCompoundShape
 
 // @f4 0x14165bcc0
-namespace ns_hkGeometry_appendGeometry_hkTransformf {
 struct hkGeometry
 {
     hkResult appendGeometry(const hkGeometry& geometry, const hkMatrix4f* transform);
@@ -1473,7 +1445,6 @@ hkResult hkGeometry::appendGeometry(const hkGeometry& geometry, const hkTransfor
     transformMatrix.set(transform);
     return appendGeometry(geometry, &transformMatrix);
 }
-}   // namespace ns_hkGeometry_appendGeometry_hkTransformf
 
 // @f4 0x14165bd70
 namespace ns_hkFreeListArray_clear_hknpCompoundShape {
@@ -1693,7 +1664,6 @@ uint32_t* hkArray_reserveExactly_hknpShapeInstance(SourceStruct* src, uint32_t* 
 
 // @f4 0x14165c360
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hknpShapeInstance_setEmpty {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // target: ?setEmpty@hknpShapeInstance@@SAXAEAU1@I@Z
 // unit:   -Zi -W4 -WX- -Ox -Ob1 -Oi -Ot -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -GR -YuPhysics/Physics/hknpPhysics.h -Gd -TP
@@ -1701,7 +1671,6 @@ namespace ns_hknpShapeInstance_setEmpty {
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
-class hkRefCountedProperties;
 struct hknpShapeInstance;
 struct hknpShapeInstance
 {
@@ -1739,5 +1708,4 @@ void hknpShapeInstance::setEmpty(hknpShapeInstance& shapeInstance, unsigned int 
     p->m_padding[4] = 0xff;
     *(unsigned int*)p->m_padding = next;
 }
-}   // namespace ns_hknpShapeInstance_setEmpty
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

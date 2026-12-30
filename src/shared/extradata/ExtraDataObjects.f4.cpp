@@ -46,6 +46,35 @@
 #include "NiAVObject.h"
 #include "hknpCollisionTypes.h"
 #include "shared/SubgraphIdentifier.h"
+#include "types/NiNode.h"
+#include "types/BaseExtraList.h"
+#include "types/NiRTTI.h"
+#include "NiObject.h"
+#include "NiObjectNET.h"
+#include "types/NiCollisionObject.h"
+#include "types/TaskQueueInterface.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSRefAlias.h"
+#include "types/BGSRefAliasInstanceData.h"
+#include "types/BSMagicShaderParticles.h"
+#include "types/BGSMaterialType.h"
+#include "havok_base.h"
+#include "types/DoorTeleportData.h"
+#include "types/BGSKeyword.h"
+#include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/TESFaction.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BGSSoundOutput.h"
+#include "types/BGSSoundCategory.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/TESPackage.h"
+#include "types/BGSBaseAlias.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BGSLocation.h"
+#include "types/BGSMessage.h"
+#include "types/TESRace.h"
 
 // @f4 0x1400b71e0
 namespace ns_ExtraAnimGraphManager_dtor {
@@ -67,7 +96,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
 
-struct DoorTeleportData;
 void DoorTeleportData_dtor(DoorTeleportData* a_data);
 
 class BSExtraData
@@ -106,7 +134,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
 
-struct DoorTeleportData;
 void MapMarkerData_dtor(DoorTeleportData* a_data);
 
 class BSExtraData
@@ -145,7 +172,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
 
-struct DoorTeleportData;
 void RagDollData_dtor(DoorTeleportData* a_data);
 
 class BSExtraData
@@ -500,7 +526,6 @@ done:
 
 // @f4 0x1400ba060
 namespace ns_ExtraLinkedRef_SetLinkedRef {
-class BGSKeyword;
 
 
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore: the allocated size and whether the local buffer is in use)
@@ -1015,8 +1040,6 @@ public:
 };
 
 // src: PC_PDB_2019 (class layout); the base class data between 0x20 and 0x100 is not used here.
-class TESObjectCELL;
-class LOADED_REF_DATA;
 class BGSInventoryList;
 class TESObjectREFR : public TESForm
 {
@@ -1349,7 +1372,6 @@ public:
     uint32_t previous;
 };
 
-class TESFaction;
 
 struct FACTION_RANK {
     bool operator==(const TESFaction* apFaction) const { return faction == apFaction; }
@@ -1776,9 +1798,6 @@ ExtraSayTopicInfoOnceADay::~ExtraSayTopicInfoOnceADay()
 namespace ns_ExtraSayToTopicInfo_dtor {
 class TESTopic;
 class DialogueItem;
-class BGSDialogueBranch;
-class BGSSoundOutput;
-class BGSSoundCategory;
 class NiControllerSequence;
 class LipSynchAnim;
 
@@ -1971,16 +1990,7 @@ struct Unknown_ContextScope {
     uint32_t saved;
 };
 
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-public:
-    bool LoadFormID(uint32_t& arFormID);
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 // The base of every form.  src: PC_PDB_2019 TESForm
 class TESForm {
@@ -1990,7 +2000,6 @@ public:
     static TESForm* GetFormByNumericID(uint32_t auiFormID);
 };
 
-class TESPackage;
 
 // A BSTArray<TESPackage*, BSTArrayHeapAllocator>.  src: PC_PDB_2019 BGSRefAliasInstanceData::pInstancedPackagesA
 class Unknown_PackageArray {
@@ -1999,11 +2008,6 @@ public:
     BSTArrayBase base;
 };
 
-// An alias of a quest.  src: PC_PDB_2019 BGSBaseAlias
-class BGSBaseAlias {
-public:
-    virtual ~BGSBaseAlias();
-};
 
 // An alias of a quest that points at a reference.  src: PC_PDB_2019 BGSRefAlias
 class BGSRefAlias : public BGSBaseAlias {
@@ -2196,7 +2200,6 @@ enum ForEachResult {
 };
 }
 
-class BGSRefAlias;
 
 namespace TESObjectREFRDef {
 class IAliasFunctor {
@@ -2258,7 +2261,6 @@ void ExtraAliasInstanceArray::ForEachAlias(TESObjectREFRDef::IAliasFunctor& arkF
 // @f4 0x1400bf3e0
 namespace ns_ExtraAliasInstanceArray_FindCurrentPackage {
 class TESQuest;
-class BGSRefAlias;
 
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
@@ -2296,12 +2298,6 @@ public:
     const_iterator end() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(this->data) + size); }
 };
 
-// src: PC_PDB_2019 (TESPackage::QualifyAsCurrentPackage)
-class TESPackage
-{
-public:
-    bool QualifyAsCurrentPackage(Actor* apActor);
-};
 
 // One alias a reference fills, with the packages the alias gives it (24 bytes; field names assumed).
 // src: PC_PDB_2019 (BGSRefAliasInstanceData)
@@ -2375,9 +2371,6 @@ class TESQuest : public TESForm
 {
 };
 
-class TESPackage : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (BGSBaseAlias; only the alias name)
 class BGSRefAlias
@@ -2509,27 +2502,10 @@ public:
 
 
 
-class BGSLoadGameBuffer
-{
-public:
-    uint32_t LoadVariableSizedValue();
-};
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
 
 class TESQuest;
-class BGSRefAlias;
 
-struct BGSRefAliasInstanceData
-{
-    void LoadGame(BGSLoadFormBuffer* apBuffer);
-
-    TESQuest* pQuest;
-    const BGSRefAlias* pAlias;
-    void* pInstancedPackages;
-};
 
 
 class ExtraAliasInstanceArray : public BSExtraData
@@ -2584,14 +2560,6 @@ public:
 
 
 
-class BaseExtraList {
-public:
-    bool HasExtra(unsigned char aeType) const;
-
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pPresenceBits;
-};
 
 
 // src: PC_PDB_2019 (class ExtraDataList, 40 bytes)
@@ -2634,13 +2602,10 @@ class TESFileArray;
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
-class TESObjectCELL;
 class TESBoundObject;
 
-class LOADED_REF_DATA;
 class BGSInventoryList;
 
 class TESObjectREFR : public TESForm,
@@ -2664,7 +2629,6 @@ public:
 };
 
 
-class BGSLocation;
 class TESGlobal;
 class TESQuest : public TESForm {
 public:
@@ -2765,13 +2729,6 @@ void ExtraAliasInstanceArray::FinishLoadGame(TESObjectREFR* apRef)
 // @f4 0x1400bff60
 namespace ns_ExtraAliasInstanceArray_SaveGame {
 
-class BGSBaseAlias {
-public:
-    uint64_t unk00;
-    uint64_t AliasName_pData;
-    uint64_t pOwningQuest;
-    uint32_t uiAliasID;
-};
 
 struct BGSRefAliasInstanceData {
     TESForm* pQuest;
@@ -2861,7 +2818,6 @@ void ExtraAliasInstanceArray::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
 
 // @f4 0x1400c0050
 namespace ns_ExtraAliasInstanceArray_HasKeyWord {
-class BGSKeyword;
 
 
 class BSAutoReadLock {
@@ -2876,17 +2832,8 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class BGSRefAlias {
-public:
-    bool HasKeyword(const BGSKeyword* apKeyword) const;
-};
 
 class TESQuest;
-struct BGSRefAliasInstanceData {
-    TESQuest* pQuest;
-    const BGSRefAlias* pAlias;
-    void* pInstancedPackages;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -3038,7 +2985,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
 
-struct DoorTeleportData;
 void BGSAnimationSequencer_dtor(DoorTeleportData* a_data);
 
 class BSExtraData
@@ -3144,24 +3090,11 @@ public:
     static TESForm* GetFormByNumericID(uint32_t auiFormID);
 };
 
-class BGSMessage : public TESForm {
-};
 
 class TESQuest : public TESForm {
 };
 
-// A save game being read.  src: f4decomp_symbols.json (BGSLoadGameBuffer members)
-class BGSLoadGameBuffer {
-public:
-    bool LoadFormID(uint32_t& arFormID);
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-    char* LoadStringA(char* apBuffer);
-    uint32_t LoadVariableSizedValue();
-};
 
-// The save game buffer of one form.  src: PC_PDB_2019 0x1400c0e80 (parameter type)
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 // A pair of values.  src: PC_PDB_2019 BSTTuple<BSFixedString,TESForm*>
 template <class T1, class T2>
@@ -3256,7 +3189,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
 
-struct DoorTeleportData;
 void BGSDecalGroup_dtor(DoorTeleportData* a_data);
 
 class BSExtraData
@@ -4168,7 +4100,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 };
 
-class TESRace;
 
 
 // src: PDB 1.10.155 (base, members, SaveGame; the size, 0x30)
@@ -4664,15 +4595,6 @@ private:
     BSReadWriteLock* pLock;
 };
 
-// src: PC_PDB_2019 (class and member names)
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(uint8_t aeType) const;
-
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    uint8_t* pPresence;
-};
 
 // src: PC_PDB_2019 (class and member names).  Reasoned layout.
 class ExtraDataList {
@@ -4968,42 +4890,11 @@ public:
 	int m_initialCapacity;
 };
 
-class NiRTTI;
-class NiNode;
 
-// src: PDB 1.10.155 (the virtual slots up to IsNode, by their names)
-class NiObject
-{
-public:
-	virtual ~NiObject();
-	virtual void DeleteThis();
-	virtual const NiRTTI* GetRTTI() const;
-	virtual NiNode* IsNode();
-	virtual const NiNode* IsNode() const;
-};
 
-// src: PDB 1.10.155 (the base chain only)
-class NiObjectNET : public NiObject
-{
-};
 
-// src: PDB 1.10.155 (the base chain only)
-class NiAVObject : public NiObjectNET
-{
-};
 
-// src: PDB 1.10.155 (the base chain only)
-class NiNode : public NiAVObject
-{
-};
 
-// src: PDB 1.10.155 (the base and the scene-object member)
-class NiCollisionObject : public NiObject
-{
-public:
-	uint8_t unknown008[8];
-	NiAVObject* m_pkSceneObject; // +0x10
-};
 
 class hknpBody;
 class hknpBSWorld;
@@ -5218,12 +5109,6 @@ public:
 	unsigned int uiSystemBodyIdx; // +0x28
 };
 
-// src: PDB 1.10.155 (the queue method used)
-class TaskQueueInterface
-{
-public:
-	void QueueBreakableParticleFX(unsigned int materialId, NiNode& node);
-};
 
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
@@ -5620,7 +5505,6 @@ extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // The scrap-heap block of a BSScrapArray.  src: f4decomp_symbols.json (BSScrapArrayAllocator::Deallocate)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pHeap;
@@ -5800,13 +5684,6 @@ void LinkedReferenceArray::ConditionalRemove(const RemoveLinkedReference& predic
 // @f4 0x1400cc400
 namespace ns_BSTArray_ConditionalRemove_lambda_bbfc9f75 {
 class TESQuest;
-class BGSRefAlias;
-struct BGSRefAliasInstanceData
-{
-    TESQuest* pQuest;
-    BGSRefAlias* pAlias;
-    uint64_t pInstancedPackagesA;
-};
 
 struct RemoveNullAliasFunctor
 {
@@ -6031,7 +5908,6 @@ template void BSTArray<BSTTuple<BSFixedString, BSFixedString>, BSTArrayHeapAlloc
 
 // @f4 0x1400cc8a0
 namespace ns_BSTArray_ConditionalRemove_lambda_dd78897c {
-class BGSRefAlias;
 class TESQuest;
 
 // ForEachResult, the iterator and the Remove helpers below are reasoned names (only ConditionalRemove is from the symbols).
@@ -6044,13 +5920,6 @@ namespace BSContainer
     };
 }
 
-// Only pAlias (+0x08) is read here; the other two names are reasoned, the size (0x18) is from the code.
-struct BGSRefAliasInstanceData
-{
-    TESQuest* pQuest;
-    const BGSRefAlias* pAlias;
-    void* pInstanceData;
-};
 
 // The engine's array template; its iterator has a destructor (the loop test keeps a flag for the end() temporary).
 template <class T, class Allocator>
@@ -6437,13 +6306,7 @@ void BSTArray<MarkerUsedData, BSTArrayHeapAllocator>::ConstructItems<unsigned, A
 namespace ns_BSTScatterTableBase_ForEachImpl_BGSMaterialType {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSMagicShaderParticles;
 
-class BGSMaterialType
-{
-public:
-    const BSFixedString& GetModelForBreakableFX() const;
-};
 
 // src: PC_PDB_2019 BSTSmallArrayHeapAllocatorCore (capacity with the local-buffer flag in the top bit)
 class BSTSmallArrayHeapAllocatorCore
@@ -6637,10 +6500,6 @@ inline void hkDeallocateStackInline(T* elements, int numElements)
     hkStackAllocator().blockFree(elements, numBytes);
 }
 
-// class key unknown (no RTTI)
-struct hknpBodyId {
-    uint8_t data[0x4];  // src: reasoned (the size the code uses)
-};
 
 // Havok's heap allocator for containers.  src: modding community (Buffout 4 PDB)
 class hkMemoryAllocator {
@@ -6656,31 +6515,7 @@ public:
 // hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator ~hkArray frees through)
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
-// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkArray {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-
-    ~hkArray()
-    {
-        m_size = 0;
-        if (m_capacityAndFlags >= 0) {
-            hkContainerHeapAllocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 // An hkArray whose first block comes from the thread's stack allocator.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -6904,7 +6739,6 @@ struct ScopedMemoryContext
 
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-class NiNode;
 class NiAVObject
 {
 public:

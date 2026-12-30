@@ -4,6 +4,8 @@
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include "SEX.h"
+#include "types/BaseExtraList.h"
+#include "types/TESContainer.h"
 enum IO_TASK_PRIORITY { Immediate = 0 };
 struct EngineAllocated {
     static void *operator new(size_t size) throw() {
@@ -93,13 +95,6 @@ class ExtraAnimGraphPreload : public BSExtraData {
     bool LoadAnimGraphs(Actor &, TESObjectREFR *) throw();
     char graphState[0x168 - sizeof(BSExtraData)];
 };
-class BaseExtraList {
-  public:
-    BSExtraData *pHead;
-    BSExtraData **ppTail;
-    unsigned char *pFlags;
-    BSExtraData *AddExtra(BSExtraData *) throw();
-};
 class ExtraDataList {
   public:
     void *refState;
@@ -143,7 +138,6 @@ class BGSInventoryList {
     unsigned hOwner;
     BSReadWriteLock RWLock;
 };
-class TESContainer;
 class TESObjectREFR : public TESForm {
   public:
     char refData[0xf8 - sizeof(TESForm)];

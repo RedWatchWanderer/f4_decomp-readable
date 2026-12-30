@@ -7,6 +7,10 @@
 #include "TESForm.h"
 #include "BSScrapArray.h"
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "types/TESObject.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x1409cfa50
 namespace ns_PowerArmor_BatteryModifiedCallback {
@@ -16,11 +20,7 @@ template <int A, int B> class BSUntypedPointerHandle {
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-class TESObject;
 class TESBoundObject;
-class BGSKeyword;
-class BGSSoundDescriptorForm;
-class ExtraDataList;
 class PlayerCharacter;
 class ActorValueInfo;
 

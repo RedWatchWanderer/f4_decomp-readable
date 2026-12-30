@@ -9,10 +9,11 @@
 #include "NiPoint3.h"
 #include "AIProcess.h"
 #include "shared/SubgraphIdentifier.h"
+#include "types/Calendar.h"
+#include "shared/IProcedureTreeExecState.h"
 
 class TESQuest;
 class TESIdleForm;
-class Calendar;
 class BSActorPathingMessageQueue;
 class BGSProcedureSandboxExecState;
 class BGSProcessContext;
@@ -229,7 +230,6 @@ class SandboxArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
   T &operator[](unsigned idx) { return static_cast<T *>(data)[idx]; }
 };
-class IProcedureTreeExecState;
 class BGSProcedureSandboxExecState {
 public:
   void *vftable;

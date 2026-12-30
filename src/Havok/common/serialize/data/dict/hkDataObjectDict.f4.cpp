@@ -8,6 +8,15 @@
 #include "havok_base.h"
 #include "shared/InternedString.h"
 #include "shared/hkCachedHashMap.h"
+#include "types/hkDataArrayImpl.h"
+#include "types/hkDataWorld.h"
+#include "types/hkDataWorldDict.h"
+#include "types/hkDataObjectDict.h"
+#include "types/hkFreeList.h"
+#include "types/hkDataClassImpl.h"
+#include "types/hkStridedBasicArray.h"
+#include "types/hkDataObjectImpl.h"
+#include "types/hkDataRefCounted.h"
 
 // @f4 0x1417ca5d0
 namespace ns_hkDataWorldDict_ctor_hkDataObjectDict {
@@ -31,10 +40,6 @@ struct hkMemoryRouter {
 
 
 
-class hkDataWorld : public hkReferencedObject {
-public:
-    hkDataWorld() {}
-};
 
 class hkTypeManager {
 public:
@@ -83,14 +88,10 @@ template<class T0, class T1> class hkStringMap;
 template<class T0, class T1> class hkCachedHashMap;
 template<class T0, class T1, class T2> class hkSerializeMultiMap;
 template<class T0, class T1> class hkStorageStringMap;
-class hkDataArrayImpl;
 class hkDataClass;
 class hkDataClassDict;
 class hkDataClassImpl;
-class hkDataObjectDict;
-class hkDataWorld;
 class hkDataWorldDict;
-class hkFreeList;
 class hkTypeManager;
 
 namespace
@@ -104,27 +105,6 @@ namespace
     };
 }
 
-// src: PC_PDB_2019 0x1417ca790 (hkFreeList layout)
-class hkFreeList
-{
-public:
-    struct Block;
-    struct Element;
-    hkFreeList::Element* m_free;   // 0x0
-    unsigned __int64 m_elementSize;   // 0x8
-    hkFreeList::Block* m_lastIncrementalBlock;   // 0x10
-    hkFreeList::Block* m_activeBlocks;   // 0x18
-    hkFreeList::Block* m_freeBlocks;   // 0x20
-    unsigned __int64 m_blockSize;   // 0x28
-    unsigned __int64 m_align;   // 0x30
-    unsigned __int64 m_numBlockElements;   // 0x38
-    unsigned char* m_top;   // 0x40
-    unsigned char* m_blockEnd;   // 0x48
-    hkMemoryAllocator* m_elementAllocator;   // 0x50
-    hkMemoryAllocator* m_blockAllocator;   // 0x58
-    unsigned __int64 m_totalNumElements;   // 0x60
-    unsigned __int64 m_numFreeElements;   // 0x68
-};
 
 // src: Havok 2013.2 Common/Base/Container/StringMap/hkCachedHashMap.h:12-66
 template<class Operations, class Allocator> class hkCachedHashMap
@@ -200,10 +180,6 @@ public:
     hkDataClassImpl* m_impl;   // 0x0
 };
 
-class hkDataWorld : public hkReferencedObject
-{
-public:
-};
 
 // src: Havok 2013.2 Common/Serialize/Util/hkSerializeMultiMap.h:18-45
 template<class T0, class T1, class T2> class hkSerializeMultiMap
@@ -355,9 +331,7 @@ hkDataClassImpl* hkDataWorldDict::newClass(const hkDataClass::Cinfo& cinfo)
 namespace ns_hkDataWorldDict_newArray {
 class hkDataObjectImpl;
 class hkDataArrayImpl;
-class hkDataClassImpl;
 class hkDataObject_Value;
-struct hkStridedBasicArray;
 
 // Havok 2014.1 hkTypeManager.h
 class hkTypeManager : public hkReferencedObject
@@ -513,9 +487,6 @@ class hkDataArray
 		hkDataArrayImpl* m_impl;
 };
 
-class hkDataWorld : public hkReferencedObject
-{
-};
 
 // Havok 2014.1 hkDataObjectDict.h
 class hkDataWorldDict : public hkDataWorld
@@ -562,17 +533,12 @@ namespace ns_hkDataWorldDict_copyClassFromWorld {
 template<class T0, class T1> class hkStringMap;
 template<class T0, class T1, class T2> class hkSerializeMultiMap;
 template<class T0, class T1> class hkStorageStringMap;
-class hkDataArrayImpl;
 class hkDataClass;
 class hkDataClassDict;
-class hkDataClassImpl;
 class hkDataObjectDict;
-class hkDataObjectImpl;
-class hkDataRefCounted;
 class hkDataWorld;
 class hkDataClass;
 class hkDataWorldDict;
-class hkFreeList;
 class hkTypeManager;
 
 template<class T0, class T1, class T2> class hkSerializeMultiMap
@@ -587,39 +553,6 @@ template<class T0, class T1> class hkStringMap
 {
 public:
     hkCachedHashMap<hkStringMapOperations,T1> m_map;   // 0x0
-};
-class hkFreeList
-{
-public:
-    struct Block;
-    struct Element;
-    // havok/source/common/base/memory/allocator/freelist/hkfreelist.h:44  (size 0x8)
-    struct Element
-    {
-        hkFreeList::Element* m_next;   // 0x0
-    };
-    // havok/source/common/base/memory/allocator/freelist/hkfreelist.h:52  (size 0x20)
-    struct Block
-    {
-        hkFreeList::Block* m_next;   // 0x0
-        unsigned char* m_elementsAlloc;   // 0x8
-        unsigned char* m_elements;   // 0x10
-        unsigned __int64 m_numElements;   // 0x18
-    };
-    hkFreeList::Element* m_free;   // 0x0
-    unsigned __int64 m_elementSize;   // 0x8
-    hkFreeList::Block* m_lastIncrementalBlock;   // 0x10
-    hkFreeList::Block* m_activeBlocks;   // 0x18
-    hkFreeList::Block* m_freeBlocks;   // 0x20
-    unsigned __int64 m_blockSize;   // 0x28
-    unsigned __int64 m_align;   // 0x30
-    unsigned __int64 m_numBlockElements;   // 0x38
-    unsigned char* m_top;   // 0x40
-    unsigned char* m_blockEnd;   // 0x48
-    hkMemoryAllocator* m_elementAllocator;   // 0x50
-    hkMemoryAllocator* m_blockAllocator;   // 0x58
-    unsigned __int64 m_totalNumElements;   // 0x60
-    unsigned __int64 m_numFreeElements;   // 0x68
 };
 template<class T0, class T1> class hkStorageStringMap : public hkStringMap<T0,T1>
 {
@@ -712,25 +645,6 @@ public:
     hkMemoryAllocator* m_allocator;   // 0x18
     hkTypeManager m_typeManager;   // 0x20
 };
-class hkDataRefCounted
-{
-public:
-    // virtual functions in vftable order (the overrides and new slots of this class)
-    virtual ~hkDataRefCounted();   // slot 0 (+0x0)
-    unsigned int m_memSizeAndExternalCount;   // 0x8
-    int m_count;   // 0xc
-};
-class hkDataClassImpl : public hkDataRefCounted
-{
-public:
-    virtual void getWorld();
-    virtual const char* getName() const;
-    virtual int getVersion() const;
-    virtual hkDataClassImpl* getParent() const;
-    virtual void isSuperClass();
-    virtual int getNumDeclaredMembers() const;
-    // virtual list not emitted: slot 1 (+0x8) holds _purecall, not a hkDataClassImpl member (folded code or pure virtual)
-};
 class hkDataClassDict : public hkDataClassImpl
 {
 public:
@@ -744,10 +658,6 @@ public:
     hkArrayBase<hkDataClassDict::MemberInfo> m_memberInfo;   // 0x40
     hkArrayBase<hkDataClassDict::MemberInfo> m_hiddenMemberInfo;   // 0x50
 };
-class hkDataObjectImpl : public hkDataRefCounted
-{
-public:
-};
 class hkDataObjectDict : public hkDataObjectImpl
 {
 public:
@@ -755,10 +665,6 @@ public:
     hkRefPtr<hkDataClassDict const > m_class;   // 0x10
     hkArrayBase<hkDataObjectDict::MemberData> m_memberData;   // 0x18
     unsigned int m_createdDuringPatching;   // 0x28
-};
-class hkDataArrayImpl : public hkDataRefCounted
-{
-public:
 };
 class hkDataClass
 {
@@ -843,22 +749,11 @@ template<class T0, class T1> class hkCachedHashMap;
 template<class T0, class T1, class T2> class hkSerializeMultiMap;
 template<class T0, class T1> class hkStorageStringMap;
 struct StructArrayImplementation;
-class hkDataArrayImpl;
 class hkDataClass;
 class hkDataClassDict;
-class hkDataClassImpl;
 class hkDataObjectDict;
-class hkDataObjectImpl;
-class hkDataRefCounted;
-class hkDataWorld;
 class hkDataWorldDict;
-class hkFreeList;
 class hkTypeManager;
-class hkDataWorld : public hkReferencedObject
-{
-public:
-    // virtual list not emitted: slot 4 (+0x20) holds _purecall, not a hkDataWorld member (folded code or pure virtual)
-};
 template<class T0, class T1, class T2> class hkSerializeMultiMap
 {
 public:
@@ -883,39 +778,6 @@ template<class T0, class T1> class hkStringMap
 public:
     T0 getWithDefault(const char* key, T0 def) const { return (T0)m_map.getWithDefault((unsigned __int64)key, (unsigned __int64)def); }
     hkCachedHashMap<hkStringMapOperations,T1> m_map;   // 0x0
-};
-class hkFreeList
-{
-public:
-    struct Block;
-    struct Element;
-    // havok/source/common/base/memory/allocator/freelist/hkfreelist.h:44  (size 0x8)
-    struct Element
-    {
-        hkFreeList::Element* m_next;   // 0x0
-    };
-    // havok/source/common/base/memory/allocator/freelist/hkfreelist.h:52  (size 0x20)
-    struct Block
-    {
-        hkFreeList::Block* m_next;   // 0x0
-        unsigned char* m_elementsAlloc;   // 0x8
-        unsigned char* m_elements;   // 0x10
-        unsigned __int64 m_numElements;   // 0x18
-    };
-    hkFreeList::Element* m_free;   // 0x0
-    unsigned __int64 m_elementSize;   // 0x8
-    hkFreeList::Block* m_lastIncrementalBlock;   // 0x10
-    hkFreeList::Block* m_activeBlocks;   // 0x18
-    hkFreeList::Block* m_freeBlocks;   // 0x20
-    unsigned __int64 m_blockSize;   // 0x28
-    unsigned __int64 m_align;   // 0x30
-    unsigned __int64 m_numBlockElements;   // 0x38
-    unsigned char* m_top;   // 0x40
-    unsigned char* m_blockEnd;   // 0x48
-    hkMemoryAllocator* m_elementAllocator;   // 0x50
-    hkMemoryAllocator* m_blockAllocator;   // 0x58
-    unsigned __int64 m_totalNumElements;   // 0x60
-    unsigned __int64 m_numFreeElements;   // 0x68
 };
 template<class T0, class T1> class hkStorageStringMap : public hkStringMap<T0,T1>
 {
@@ -984,21 +846,6 @@ public:
     hkMemoryAllocator* m_allocator;   // 0x18
     hkTypeManager m_typeManager;   // 0x20
 };
-class hkDataRefCounted
-{
-public:
-    // virtual functions in vftable order (the overrides and new slots of this class)
-    virtual ~hkDataRefCounted();   // slot 0 (+0x0)
-    unsigned int m_memSizeAndExternalCount;   // 0x8
-    int m_count;   // 0xc
-};
-class hkDataClassImpl : public hkDataRefCounted
-{
-public:
-    virtual void getWorld();
-    virtual const char* getName() const;
-    // virtual list not emitted: slot 1 (+0x8) holds _purecall, not a hkDataClassImpl member (folded code or pure virtual)
-};
 class hkDataClassDict : public hkDataClassImpl
 {
 public:
@@ -1045,11 +892,6 @@ public:
     hkArrayBase<hkDataClassDict::MemberInfo> m_memberInfo;   // 0x40
     hkArrayBase<hkDataClassDict::MemberInfo> m_hiddenMemberInfo;   // 0x50
 };
-class hkDataObjectImpl : public hkDataRefCounted
-{
-public:
-    // virtual list not emitted: slot 1 (+0x8) holds _purecall, not a hkDataObjectImpl member (folded code or pure virtual)
-};
 class hkDataObjectDict : public hkDataObjectImpl
 {
 public:
@@ -1076,11 +918,6 @@ public:
     hkRefPtr<hkDataClassDict const > m_class;   // 0x10
     hkArrayBase<hkDataObjectDict::MemberData> m_memberData;   // 0x18
     unsigned int m_createdDuringPatching;   // 0x28
-};
-class hkDataArrayImpl : public hkDataRefCounted
-{
-public:
-    // virtual list not emitted: slot 1 (+0x8) holds _purecall, not a hkDataArrayImpl member (folded code or pure virtual)
 };
 class hkDataClass
 {
@@ -1178,22 +1015,11 @@ template<class T0, class T1> class hkCachedHashMap;
 template<class T0, class T1, class T2> class hkSerializeMultiMap;
 template<class T0, class T1> class hkStorageStringMap;
 struct StructArrayImplementation;
-class hkDataArrayImpl;
 class hkDataClass;
 class hkDataClassDict;
-class hkDataClassImpl;
 class hkDataObjectDict;
-class hkDataObjectImpl;
-class hkDataRefCounted;
-class hkDataWorld;
 class hkDataWorldDict;
-class hkFreeList;
 class hkTypeManager;
-class hkDataWorld : public hkReferencedObject
-{
-public:
-    // virtual list not emitted: slot 4 (+0x20) holds _purecall, not a hkDataWorld member (folded code or pure virtual)
-};
 template<class T0, class T1, class T2> class hkSerializeMultiMap
 {
 public:
@@ -1218,39 +1044,6 @@ template<class T0, class T1> class hkStringMap
 public:
     T0 getWithDefault(const char* key, T0 def) const { return (T0)m_map.getWithDefault((unsigned __int64)key, (unsigned __int64)def); }
     hkCachedHashMap<hkStringMapOperations,T1> m_map;   // 0x0
-};
-class hkFreeList
-{
-public:
-    struct Block;
-    struct Element;
-    // havok/source/common/base/memory/allocator/freelist/hkfreelist.h:44  (size 0x8)
-    struct Element
-    {
-        hkFreeList::Element* m_next;   // 0x0
-    };
-    // havok/source/common/base/memory/allocator/freelist/hkfreelist.h:52  (size 0x20)
-    struct Block
-    {
-        hkFreeList::Block* m_next;   // 0x0
-        unsigned char* m_elementsAlloc;   // 0x8
-        unsigned char* m_elements;   // 0x10
-        unsigned __int64 m_numElements;   // 0x18
-    };
-    hkFreeList::Element* m_free;   // 0x0
-    unsigned __int64 m_elementSize;   // 0x8
-    hkFreeList::Block* m_lastIncrementalBlock;   // 0x10
-    hkFreeList::Block* m_activeBlocks;   // 0x18
-    hkFreeList::Block* m_freeBlocks;   // 0x20
-    unsigned __int64 m_blockSize;   // 0x28
-    unsigned __int64 m_align;   // 0x30
-    unsigned __int64 m_numBlockElements;   // 0x38
-    unsigned char* m_top;   // 0x40
-    unsigned char* m_blockEnd;   // 0x48
-    hkMemoryAllocator* m_elementAllocator;   // 0x50
-    hkMemoryAllocator* m_blockAllocator;   // 0x58
-    unsigned __int64 m_totalNumElements;   // 0x60
-    unsigned __int64 m_numFreeElements;   // 0x68
 };
 template<class T0, class T1> class hkStorageStringMap : public hkStringMap<T0,T1>
 {
@@ -1319,21 +1112,6 @@ public:
     hkMemoryAllocator* m_allocator;   // 0x18
     hkTypeManager m_typeManager;   // 0x20
 };
-class hkDataRefCounted
-{
-public:
-    // virtual functions in vftable order (the overrides and new slots of this class)
-    virtual ~hkDataRefCounted();   // slot 0 (+0x0)
-    unsigned int m_memSizeAndExternalCount;   // 0x8
-    int m_count;   // 0xc
-};
-class hkDataClassImpl : public hkDataRefCounted
-{
-public:
-    virtual void getWorld();
-    virtual const char* getName() const;
-    // virtual list not emitted: slot 1 (+0x8) holds _purecall, not a hkDataClassImpl member (folded code or pure virtual)
-};
 class hkDataClassDict : public hkDataClassImpl
 {
 public:
@@ -1364,11 +1142,6 @@ public:
     hkArrayBase<hkDataClassDict::MemberInfo> m_memberInfo;   // 0x40
     hkArrayBase<hkDataClassDict::MemberInfo> m_hiddenMemberInfo;   // 0x50
 };
-class hkDataObjectImpl : public hkDataRefCounted
-{
-public:
-    // virtual list not emitted: slot 1 (+0x8) holds _purecall, not a hkDataObjectImpl member (folded code or pure virtual)
-};
 class hkDataObjectDict : public hkDataObjectImpl
 {
 public:
@@ -1384,11 +1157,6 @@ public:
     hkRefPtr<hkDataClassDict const > m_class;   // 0x10
     hkArrayBase<hkDataObjectDict::MemberData> m_memberData;   // 0x18
     unsigned int m_createdDuringPatching;   // 0x28
-};
-class hkDataArrayImpl : public hkDataRefCounted
-{
-public:
-    // virtual list not emitted: slot 1 (+0x8) holds _purecall, not a hkDataArrayImpl member (folded code or pure virtual)
 };
 class hkDataClass
 {
@@ -1478,9 +1246,7 @@ public:
     hkSerializeMultiMap():m_freeChainStart(-1) {}
 };
 class hkDataClassDict;
-class hkDataObjectDict;
 class InternedStringRefCounted;
-class hkDataArrayImpl;
 class hkDataWorldDict {
 public:
     class ObjectTracker {
@@ -1509,7 +1275,6 @@ namespace ns_hkDataWorldDict_ObjectTracker_dtor {
 
 class hkDataObjectDict;
 class hkDataObjectImpl;
-class hkDataArrayImpl;
 class hkDataClassImpl;
 class hkDataClassDict;
 class hkDataWorld;
@@ -2172,7 +1937,6 @@ inline void hkDeallocateStackInline(T* elements, int numElements)
 }
 
 // src: RTTI (class key)
-class hkDataObjectDict;
 
 // Havok's heap allocator for containers.  src: modding community (Buffout 4 PDB)
 class hkMemoryAllocator {
@@ -2342,13 +2106,6 @@ public:
     int32_t m_count;
 };
 
-struct hkDataWorldDict
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t m_tracker;
-    hkMemoryAllocator* m_allocator;
-};
 
 template <typename T>
 struct hkArrayBase
@@ -2656,33 +2413,12 @@ int StructArrayImplementation::_addMember(const hkDataClassDict::MemberInfo& mi,
 }   // namespace ns_StructArrayImplementation_addMember_hkDataClassDict
 
 // @f4 0x1417d1060
-namespace ns_VariableIntArrayImplementation_reallocateArray {
 
 // hkError::messageAssert (PC_PDB_2019 0x1416ddfb0; the symbol map has no name for it, so it is called by its address name)
 int hkError_messageWarning(int id, const char* description, const char* file, int line);
 
-// src: reasoned layout (the data object's reference-counted base: 16 bytes before the first PDB field)
-class hkDataArrayImpl : public hkBaseObject
-{
-public:
-    int m_count;
-    int m_externalCount;
-};
 
-// src: PC_PDB_2019 (hkDataWorld, 16 bytes)
-class hkDataWorld : public hkReferencedObject
-{
-};
 
-// src: PC_PDB_2019 (hkDataWorldDict, the members up to the allocator)
-class hkDataWorldDict : public hkDataWorld
-{
-public:
-    struct ObjectTracker;
-
-    ObjectTracker* m_tracker;           // 10
-    hkMemoryAllocator* m_allocator;     // 18
-};
 
 // src: PC_PDB_2019 (VariableIntArrayImplementation)
 struct VariableIntArrayImplementation : public hkDataArrayImpl
@@ -2720,4 +2456,3 @@ void VariableIntArrayImplementation::_reallocateArray()
     m_int32Array._clearAndDeallocate(*m_world->m_allocator);
     m_arrayType = 1;
 }
-}   // namespace ns_VariableIntArrayImplementation_reallocateArray

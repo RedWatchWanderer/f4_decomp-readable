@@ -15,6 +15,8 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "BSTEventSink.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // src: PDB 1.10.155 (enumeration MEM_CONTEXT: the enumerator used here)
 enum MEM_CONTEXT
@@ -52,12 +54,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 }
 
-class ScrapHeap
-{
-public:
-    void* Allocate(unsigned __int64 auiSize, unsigned __int64 auiAlign);
-    void Deallocate(void* apMemory);
-};
 
 // src: PDB 1.10.155 (the policy's acquire and release)
 template <class T>
@@ -531,7 +527,6 @@ template<class T0, class T1> class BSTSet;
 template<class T0, class T1, unsigned int T2> class BSTObjectArena;
 template<class T0, class T1> class BSTScrapHashMap;
 template<class T0> class BSTThreadScrapFunction;
-struct BSTObjectArenaScrapAlloc;
 namespace BSContainer { enum ForEachResult : int; }
 namespace BSJobs { class JobList; }
 

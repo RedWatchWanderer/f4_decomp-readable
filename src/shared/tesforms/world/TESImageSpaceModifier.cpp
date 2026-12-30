@@ -7,6 +7,11 @@
 #include "BSTArray.h"
 #include "shared/IFormFactory.h"
 #include "shared/Vector3.h"
+#include "types/NiInterpolator.h"
+#include "types/NiFloatInterpolator.h"
+#include "types/NiColorInterpolator.h"
+#include "types/NiRTTI.h"
+#include "types/NiColorData.h"
 
 // @f4 0x14039a040
 namespace ns_TESImageSpaceModifier_ClearCachedModifiers {
@@ -211,9 +216,6 @@ void TESImageSpaceModifier_InitializeData(Self* self)
 
 // @f4 0x14039b2b0
 namespace ns_TESImageSpaceModifier_ClearData {
-struct NiInterpolator : NiRefObject {};
-struct NiFloatInterpolator : NiInterpolator {};
-struct NiColorInterpolator : NiInterpolator {};
 
 template<class T> struct InterpolatorRef {
     T* object;
@@ -1008,21 +1010,14 @@ OBJECT_TYPE GetTESImageSpaceModifierFactoryObjectType(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_TESImageSpaceModifier_93_60_6_GetObjectType
 
 // @f4 0x14039c2a0
-namespace ns_NiColorData_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiColorData_ms_RTTI;
 
-class NiColorData {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* NiColorData::GetRTTI() const
 {
     return &NiColorData_ms_RTTI;
 }
-}   // namespace ns_NiColorData_GetRTTI
 
 // @f4 0x14039c2b0
 namespace ns_NiFloatData_GetRTTI {

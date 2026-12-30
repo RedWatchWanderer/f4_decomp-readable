@@ -9,6 +9,10 @@
 #include <intrin.h>
 #include <string.h>
 #include "shared/hkSignal.h"
+#include "types/hknpExternMeshShapeGeometry.h"
+#include "types/hkRefCountedProperties.h"
+#include "hknpCollisionTypes.h"
+#include "types/hknpCompositeShape.h"
 
 // @f4 0x14165d860
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -145,36 +149,8 @@ struct hknpExternMeshShapeData : public hkReferencedObject
     hknpExternMeshShapeBuildContext* m_buildContext;
 };
 
-class hknpExternMeshShapeGeometry : public hkReferencedObject
-{
-public:
-    virtual int getNumTriangles() const = 0;
-    virtual void getTriangleVertices(int index, hkVector4* verticesOut) const = 0;
-};
 
-class hkRefCountedProperties;
-class hknpShape : public hkReferencedObject
-{
-public:
-    hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    hkReal m_convexRadius;
-    hkUint64 m_userData;
-    const hkRefCountedProperties* m_properties;
-};
 
-class hknpCompositeShape : public hknpShape
-{
-public:
-    hkUint64 m_unk28;
-    hkUint64 m_unk30;
-    hkUint64 m_unk38;
-    hkUint64 m_unk40;
-    hkUint64 m_unk48;
-    hkUint64 m_unk50;
-    hkUint64 m_unk58;
-};
 
 class hknpExternMeshShape : public hknpCompositeShape
 {
@@ -1182,7 +1158,6 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::unary<
 }   // namespace ns_hkcdTreeQueries_unary_hknpExternMeshShape_3
 
 // @f4 0x14168d660
-namespace ns_hknpExternMeshShapeData_ctor {
 // Havok's g_vectorfConstants[HK_QUADREAL_MAX] (the table itself is not in the shared symbol map).
 extern const hkQuadFloat32 g_vectorfConstants_33_m128_f32_0;
 
@@ -1238,7 +1213,6 @@ struct hknpExternMeshShapeData : public hkReferencedObject {
 hknpExternMeshShapeData::hknpExternMeshShapeData() : m_buildContext(nullptr)
 {
 }
-}   // namespace ns_hknpExternMeshShapeData_ctor
 
 // @f4 0x14168dc70
 namespace ns_hknpExternMeshShapeBuildContext_dtor {

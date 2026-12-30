@@ -10,6 +10,9 @@
 #include "TESObjectREFR.h"
 #include "shared/BGSChangeFlags.h"
 #include "Actor.h"
+#include "types/BGSNumericIDIndex.h"
+#include "types/BGSLoadFormData.h"
+#include "types/BGSSaveLoadFormInfo.h"
 
 // @f4 0x140d06340
 namespace ns_BGSLoadFormData_ctor {
@@ -64,15 +67,6 @@ public:
     unsigned __int64 Read(void* pvData, unsigned __int64 uiSize);
 };
 
-// src: PDB 1.10.155
-struct BGSNumericIDIndex
-{
-    unsigned __int8 cData1;
-    unsigned __int8 cData2;
-    unsigned __int8 cData3;
-
-    unsigned int GetNumericID();
-};
 
 // src: PDB 1.10.155
 struct BGSChangeFlags
@@ -164,29 +158,7 @@ void BGSLoadFormData_SkipData_Object::BGSLoadFormData_SkipData(void* target, int
 }   // namespace ns_BGSLoadFormData_SkipData
 
 // @f4 0x140d06430
-namespace ns_BGSLoadFormData_GetForm {
-class TESForm
-{
-public:
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
 
-    unsigned char m_pad_0000[32];           // +0x00
-};
-
-class BGSLoadFormData
-{
-public:
-    TESForm* GetForm();
-
-    unsigned int iFormID;                   // +0x00
-    unsigned int uiDataSize;                // +0x04
-    unsigned int uiUncompressedSize;        // +0x08
-    unsigned char m_pad_000c[4];            // +0x0c
-    TESForm* pForm;                         // +0x10
-    unsigned char m_pad_0018[8];            // +0x18
-    unsigned short usFlags;                 // +0x20
-    unsigned char m_pad_0022[6];            // +0x22
-};
 
 // src: PC_PDB_2019 0x140d06430
 TESForm* BGSLoadFormData::GetForm()
@@ -200,7 +172,6 @@ TESForm* BGSLoadFormData::GetForm()
 
     return pForm;
 }
-}   // namespace ns_BGSLoadFormData_GetForm
 
 // @f4 0x140d06470
 namespace ns_BGSLoadFormData_GetReference {
@@ -225,9 +196,6 @@ public:
 };
 
 
-struct BGSSaveLoadFormInfo {
-    unsigned char ucInfo;
-};
 
 // src: PC_PDB_2019 (class and member names, layout)
 class BGSLoadFormData {

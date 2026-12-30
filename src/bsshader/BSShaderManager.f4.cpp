@@ -10,6 +10,7 @@
 #include <utility>
 #include "Setting.h"
 #include "NiAVObject.h"
+#include "types/BSPortalGraph.h"
 
 // @f4 0x1427d4f90
 namespace ns_BSShaderManager_Initialize {
@@ -475,10 +476,6 @@ public:
     void RemoveAll();
 };
 
-class BSPortalGraph {
-public:
-    void DetachAlwaysRenderChild(NiAVObject* object);
-};
 
 struct InstanceMapContext {
     char unknown[0x238];

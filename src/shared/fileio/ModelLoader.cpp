@@ -59,6 +59,8 @@
 #include "shared/Form.h"
 #include "fields/BackgroundProcessThread.h"
 #include "fields/ModelLoader.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x1400e0d10
 namespace ns_ModelLoader_lambda_3917b636_operator_call {
@@ -1028,7 +1030,6 @@ public:
   }
 };
 
-class BGSMaterialSwap;
 class BGSModelMaterialSwap;
 struct MaterialSwapArray {
   void *allocation;
@@ -2267,10 +2268,6 @@ int ModelLoader_BuildNIFFileList(void* unused, const char* name)
 
 // @f4 0x1400e51a0
 namespace ns_ModelLoader_IsFileQueuedForCell {
-class TESObjectCELL {
-public:
-    int GetCriticalQueuedRefCount() const;
-};
 
 // Noncritical queued reference count.
 extern "C" int TESObjectCELL_GetQueuedRefCount(const TESObjectCELL* cell);

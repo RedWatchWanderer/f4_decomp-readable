@@ -5,6 +5,7 @@
 #include <new>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c56140
 void NiSingleInterpController_CopyMembers();
@@ -516,7 +517,6 @@ void* ScalarDeletingDestructor(NiPoint3InterpControllerDtorView* object, unsigne
 
 // @f4 0x141c56400
 namespace ns_NiPoint3InterpController_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPoint3InterpController_ms_RTTI;
 
 class NiPoint3InterpController {

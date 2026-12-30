@@ -3,6 +3,7 @@
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #define HK_SIMDFLOAT32_MEMBER_COMPARISONS
 #include "hknpSolverInfo.h"
+#include "types/hkRefCountedProperties.h"
 
 struct hknpBodyIdBaseDiscriminant;
 struct hknpSolverIdDiscriminant;
@@ -98,7 +99,6 @@ public:
 };
 
 // src: PC_PDB_2019
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:

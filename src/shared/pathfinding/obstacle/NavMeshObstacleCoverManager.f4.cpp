@@ -15,6 +15,7 @@
 #include "BSTArray.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "NiPointer.h"
+#include "types/BSNavmeshCoverEdge.h"
 
 // @f4 0x1402868e0
 namespace ns_NavMeshObstacleCoverManager_ctor {
@@ -89,11 +90,6 @@ public:
   unsigned m_actualChunkSize;
 };
 
-class BSNavmeshCoverEdge {
-public:
-  unsigned short usVertexArray[2];
-  unsigned uiData;
-};
 class BSPathingStreamRead {
 public:
   virtual ~BSPathingStreamRead() {}

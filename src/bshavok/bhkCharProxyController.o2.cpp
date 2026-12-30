@@ -14,6 +14,12 @@
 #include "BSTArray_inst.h"
 #include "NiAVObject.h"
 #include "hknpCollisionTypes.h"
+#include "types/bhkPhysicsSystem.h"
+#include "types/bhkCharacterMoveFinishEvent.h"
+#include "types/bhkCharacterStateChangeEvent.h"
+#include "types/hkStepInfo.h"
+#include "types/BSBound.h"
+#include "types/hknpCharacterProxyListener.h"
 
 // @f4 0x141dc4350
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -194,7 +200,6 @@ public:
     virtual void UpdateSupportedImpl(bool& supported) = 0;
 };
 
-class bhkPhysicsSystem;
 
 class bhkNPCollisionObject
 {
@@ -256,25 +261,10 @@ public:
     unsigned int uiSystemBodyIdx;       // 0x28
 };
 
-class bhkCharacterMoveFinishEvent;
 class bhkNonSupportContactEvent;
-class bhkCharacterStateChangeEvent;
 class DamageImpactData;
 
-struct hkStepInfo
-{
-    hkPadSpu<hkReal> m_startTime;
-    hkPadSpu<hkReal> m_endTime;
-    hkPadSpu<hkReal> m_deltaTime;
-    hkPadSpu<hkReal> m_invDeltaTime;
-};
 
-class BSBound : public NiExtraData
-{
-public:
-    NiPoint3 Center;    // 0x18
-    NiPoint3 Extents;   // 0x24
-};
 
 // The engine's hash map with the PDB's layout (48 bytes): empty traits, policy and allocator bases, the
 // scatter-table kernel at +0x8 and its entry table at +0x28. This function does not use it.
@@ -426,13 +416,6 @@ public:
     bool bInAirPreMove;
 };
 
-class hknpCharacterProxyListener
-{
-public:
-    virtual ~hknpCharacterProxyListener() {}
-
-    unsigned int m_memSizeAndRefCount;
-};
 
 // src: PC_PDB_2019 0x141dc4350
 class bhkCharProxyController : public hknpCharacterProxyListener, public bhkCharacterController

@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "types/hkResult.h"
 
 class hkPlacementNewArg;
 inline void* operator new(size_t, hkPlacementNewArg* p) throw() { return p; }
@@ -10,13 +11,6 @@ enum hkResultEnum
     HK_FAILURE = 1
 };
 
-struct hkResult
-{
-    hkResult() {}
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {

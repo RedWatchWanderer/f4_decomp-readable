@@ -42,6 +42,8 @@
 #include "shared/CombatPathBuilder.h"
 #include "NiPointer.h"
 #include "fields/CombatBehaviorThread.h"
+#include "types/BSPathingSolution.h"
+#include "types/BSNavmesh.h"
 
 // @f4 0x140860af0
 namespace ns_CombatDelegateBase_ctor_CombatBehaviorThread {
@@ -10459,7 +10461,6 @@ public:
     char pad2[0x7c];
 };
 
-class BSPathingSolution;
 class CombatPathingRequest : public BSPathingRequest
 {
 public:
@@ -12827,7 +12828,6 @@ void CombatPathT_CreateRequest_CombatPath_CombatPathRequestGeneric_CombatPathing
 namespace ns_CombatNavmeshSearch_CreateSearchNode_BSFastNavmeshTriLocation {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class BSNavmesh;
 
 class CombatPathingSearchArea // src: PC_PDB_2019
 {

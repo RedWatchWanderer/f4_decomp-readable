@@ -5,9 +5,9 @@
 #include "BSTSingletonImplicit.h"
 #include <string.h>
 #include "shared/BGSDefaultObjectManager.h"
+#include "types/BGSAction.h"
 
 enum DEFAULT_OBJECT : int;
-class BGSAction;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 // GetHandle writes a handle to the caller's buffer and returns its address.
 extern Handle* TESObjectREFR_GetHandle(TESObjectREFR* self, Handle* out);

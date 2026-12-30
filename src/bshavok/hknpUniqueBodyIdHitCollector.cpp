@@ -13,6 +13,9 @@
 #include "shared/HkReferencedObject.h"
 #include "hknpCollisionTypes.h"
 #include "havok_base.h"
+#include "shared/hkPtrAndInt.h"
+#include "shared/hkSlot.h"
+#include "shared/hkSignal.h"
 
 // @f4 0x141db49e0
 namespace ns_hknpUniqueBodyIdHitCollector_addHit {
@@ -201,7 +204,6 @@ hknpClosestUniqueBodyIdHitCollector::hknpClosestUniqueBodyIdHitCollector()
 }   // namespace ns_hknpClosestUniqueBodyIdHitCollector_ctor_hknpUniqueBodyIdHitCollector
 
 // @f4 0x141db4bd0
-namespace ns_hknpClosestUniqueBodyIdHitCollector_ctor_hkVector4f {
 // src: PC_PDB_2019 0x141db4bd0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -226,7 +228,6 @@ hknpClosestUniqueBodyIdHitCollector::hknpClosestUniqueBodyIdHitCollector(hkVecto
     : hknpUniqueBodyIdHitCollector(), Center(*(const __m128*)((const uint8_t*)&arCenter + 0x0))
 {
 }
-}   // namespace ns_hknpClosestUniqueBodyIdHitCollector_ctor_hkVector4f
 
 // @f4 0x141db4d40
 // Stores a 16-byte vector into the object's member at offset 0x400.
@@ -441,20 +442,6 @@ extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hk
 
 
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hkSignal2_MemberSlot_operator_delete_hknpUniqueBodyIdHitCollector(void* p)
@@ -592,32 +579,8 @@ namespace ns_hkSignal2_MemberSlot_call_hknpUniqueBodyIdHitCollector {
 // those classes until include/ has them. The signal, slot, subscriber and argument types are named by the RTTI of
 // this slot's vtable.
 
-// src: Havok 2014.1.0 SDK, Common/Base/Types/hkPtrAndInt.h
-template <class PTYPE, class ITYPE = unsigned, ITYPE MASK = 0x3>
-class hkPtrAndInt
-{
-public:
-    uintptr_t m_ptrAndInt;
-};
 
-// src: Havok 2014.1.0 SDK, Common/Base/Types/hkSignalSlots.h
-struct hkSlot
-{
-    typedef hkPtrAndInt<hkSlot> SlotList;
 
-    virtual ~hkSlot() {}
-    virtual uint32_t matchMethod(const void* methodData, int methodLength) const = 0;
-
-    mutable SlotList m_next;
-    void* m_object;
-};
-
-struct hkSignal
-{
-    typedef hkPtrAndInt<hkSlot> SlotList;
-
-    mutable SlotList m_slots;
-};
 
 // src: Havok 2014.1.0 SDK, Common/Base/Types/hkSignalSlots.hxx (the two-argument signal)
 template <typename P0, typename P1>
@@ -641,11 +604,6 @@ struct hkSignal2 : hkSignal
 // src: RTTI (type names, from the slot vtable of this signal)
 class hknpWorld;  // src: RTTI
 
-// src: RTTI (type name); a private stand-in, its contents are not used here
-struct hknpBodyId
-{
-    uint32_t m_value;
-};
 
 class __single_inheritance hknpUniqueBodyIdHitCollector;  // src: RTTI
 

@@ -6,16 +6,13 @@
 #include <string.h>
 #include <stdlib.h>
 #include <intrin.h>
+#include "types/ScrapHeap.h"
 
 // @f4 0x142971b60
 namespace ns_NiBSScrapAdapter_AllocateFromBSScrap {
 // Allocates a block of the given size (8-byte aligned) from the current thread's heap, after making sure the memory
 // manager is initialised; returns null when there is no heap.
 
-struct ScrapHeap
-{
-	void* Allocate(uint64_t a_size, uint32_t a_alignment);
-};
 
 struct MemoryManager
 {

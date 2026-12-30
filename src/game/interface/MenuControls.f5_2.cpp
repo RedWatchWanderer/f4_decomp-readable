@@ -5,6 +5,9 @@
 #include <stdlib.h>
 #include "shared/BSInputEventUser.h"
 #include "NiPointer.h"
+#include "types/BSGFxEventBuffer.h"
+#include "types/ExtraDataList.h"
+#include "types/InputEvent.h"
 
 // @f4 0x1412aaa00
 namespace ns_GFxConvertHandler_HandleEvent_ButtonEvent {
@@ -68,11 +71,6 @@ public:
     static void SendUIScaleformEvent(const BSFixedString& arMenuName, Scaleform::GFx::Event* apEvent);
 };
 
-class BSGFxEventBuffer {
-public:
-    Scaleform::GFx::MouseEvent* GetMouseEvent(Scaleform::GFx::Event::EventType aeType, unsigned int auiButton, int aiX, int aiY, float afDelta, unsigned int auiFlags);
-    Scaleform::GFx::KeyEvent* GetKeyEvent(Scaleform::GFx::Event::EventType aeType, Scaleform::Key::Code aeCode, unsigned char aucAscii, unsigned long aulWchar, unsigned char aucFlags);
-};
 
 enum INPUT_DEVICE { INPUT_DEVICE_KEYBOARD = 0 };
 
@@ -474,12 +472,6 @@ public:
     virtual bool doGetAllGameDataAvailable();
 };
 
-// src: PDB 1.10.155 (GetPowerArmorState)
-class ExtraDataList
-{
-public:
-    char GetPowerArmorState() const;
-};
 
 // src: PDB 1.10.155 (member, operator->)
 template <class T>
@@ -662,7 +654,6 @@ public:
 };
 
 // The base of every input event.
-class InputEvent;
 class IDEvent
 {
 public:

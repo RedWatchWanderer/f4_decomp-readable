@@ -6,6 +6,9 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <math.h>
+#include "types/CombatController.h"
+#include "types/CombatStyleMeleeData.h"
+#include "types/CombatAIFormulas.h"
 
 // @f4 0x14123dfc0
 namespace ns_CombatAIFormulas_CalcMeleeAttackChance {
@@ -195,8 +198,6 @@ float CombatAIFormulas::CalcBlockAttackChance(Actor* apActor)
 }   // namespace ns_CombatAIFormulas_CalcBlockAttackChance
 
 // @f4 0x14123e420
-namespace ns_CombatAIFormulas_CalcBlockChance {
-struct Actor;
 struct BlockChanceShield;
 struct BlockChanceCombatStyle;
 
@@ -223,17 +224,7 @@ struct CombatState
     } fLastIncapacitatedTimeStamp;
 };
 
-struct CombatController
-{
-    char pad[0x48];
-    CombatState* pCombatState;
-};
 
-struct Actor
-{
-    char pad[0x328];
-    CombatController* pCombatController;
-};
 
 struct ShieldInstanceData
 {
@@ -252,18 +243,6 @@ struct BlockChanceShield
     ShieldInstanceRef spInstanceData;
 };
 
-struct CombatStyleMeleeData
-{
-    float fAttackIncapacitatedMult;
-    float fPowerAttackIncapacitatedMult;
-    float fPowerAttackBlockingMult;
-    float fBashMult;
-    float fBashRecoiledMult;
-    float fBashAttackMult;
-    float fBashPowerAttackMult;
-    float fSpecialAttackMult;
-    float fBlockWhenIncapacitatedMult;
-};
 
 struct BlockChanceCombatStyle
 {
@@ -271,10 +250,6 @@ struct BlockChanceCombatStyle
     CombatStyleMeleeData MeleeData;
 };
 
-struct CombatAIFormulas
-{
-    static float CalcBlockChance(Actor* apActor);
-};
 
 // src: PC_PDB_2019 0x14123e420
 float CombatAIFormulas::CalcBlockChance(Actor* apActor)
@@ -309,7 +284,6 @@ float CombatAIFormulas::CalcBlockChance(Actor* apActor)
 
     return blockChance;
 }
-}   // namespace ns_CombatAIFormulas_CalcBlockChance
 
 // @f4 0x14123e780
 namespace ns_CombatAIFormulas_CalcParryChance {

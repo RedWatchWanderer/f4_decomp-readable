@@ -25,6 +25,17 @@
 #include "NiAVObject.h"
 #include "shared/FixedString.h"
 #include "fields/DialogueCameraState.h"
+#include "types/NiNode.h"
+#include "types/ImageSpaceModifierInstanceForm.h"
+#include "types/BGSCameraShot.h"
+#include "types/BGSCameraPath.h"
+#include "types/HUDModeType.h"
+#include "types/BSInputEnableLayer.h"
+#include "types/BSInputEnableManager.h"
+#include "types/BGSScene.h"
+#include "types/TESConditionItem.h"
+#include "shared/TESCondition.h"
+#include "types/PlayerCamera.h"
 
 // @f4 0x140838f30
 namespace ns_DialogueCameraState_lambda_3917b636_operator_call {
@@ -266,21 +277,12 @@ void DialogueCameraState_dtor(DialogueCameraState* self)
 // @f4 0x1408392e0
 namespace ns_DialogueCameraState_Begin {
 
-class Actor : public TESObjectREFR {
-public:
-    const NiPoint3& GetLocationOnActor() const;
-};
-class NiNode;
 
 
 class ImageSpaceModifierInstance {
 public:
     static void Stop(ImageSpaceModifierInstance* apInstance);
 };
-class ImageSpaceModifierInstanceForm;
-class BGSCameraShot;
-class BGSCameraPath;
-class HUDModeType;
 namespace HUDMode {
 const HUDModeType& QDialogueCameraMode();
 }
@@ -290,10 +292,6 @@ namespace DialogueMenuUtils {
 void SetInDialogueCameraMode(bool aFlag);
 }
 
-class BSInputEnableLayer {
-public:
-    unsigned uiLayerID;
-};
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class RefMan>
 class BSTSmartPointer {
@@ -301,7 +299,6 @@ public:
     T* ptr;
 };
 typedef BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> InputLayerPtr;
-class BSInputEnableManager;
 extern bool BSInputEnableManager_GetLayerFromIDAlways(BSInputEnableManager* self, unsigned auiLayerID, InputLayerPtr& arpNewLayer);
 extern bool BSInputEnableManager_AllocateNewLayer(BSInputEnableManager* self, InputLayerPtr& arpNewLayer, const char* asDebugName);
 extern void BSInputEnableManager_EnableUserEvent(BSInputEnableManager* self, unsigned auiLayer, unsigned auiUserEventFlags, bool abEnable, int aeSenderID);
@@ -754,7 +751,6 @@ void DialogueCameraState_SetAllow1stP(FieldHolder_u8_21c* holder, uint8_t value)
 
 // @f4 0x14083b150
 namespace ns_DialogueCameraState_PlayEventCamera_BSSimpleList {
-class BGSScene;
 
 class BGSCameraShot
 {
@@ -763,7 +759,6 @@ public:
     int eCameraAction;          // 0x60
 };
 
-class TESObjectREFR;
 
 class DialogueManager
 {
@@ -936,9 +931,7 @@ public:
     CAMERA_SHOT_DATA Data;      // 0x60
 };
 
-class ImageSpaceModifierInstanceForm;
 class NiNode;
-class BGSCameraPath;
 
 class ThirdPersonState
 {
@@ -1370,14 +1363,7 @@ void DialogueCameraState::SetCameraLocationAndTarget(
 
 // @f4 0x14083b800
 namespace ns_DialogueCameraState_UseNextCamera {
-class TESConditionItem;
 
-class TESCondition {
-public:
-    bool IsTrue(TESObjectREFR* subject, TESObjectREFR* target) const;
-
-    TESConditionItem* head;
-};
 
 enum CameraAction : int32_t {};
 
@@ -1411,10 +1397,6 @@ public:
     CameraShotList shots;
 };
 
-class PlayerCamera {
-public:
-    void Force1stPerson();
-};
 
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern BGSCameraPath* FailSafeCameraPath_DO_pForm;
@@ -1572,9 +1554,6 @@ rememberShot:
 
 // @f4 0x14083bb00
 namespace ns_DialogueCameraState_FindNewCameraList {
-class BGSCameraShot;
-class ImageSpaceModifierInstanceForm;
-class NiNode;
 
 
 // src: reasoned name for the path's embedded camera-shot list
@@ -1595,11 +1574,6 @@ public:
     BGSCameraPath* GetCameraPathToPlay(TESObjectREFR* primary, TESObjectREFR* target, float& maxTime);
 };
 
-// src: PC_PDB_2019 0x14124a520
-class PlayerCamera {
-public:
-    void Force3rdPerson();
-};
 
 // src: reasoned name for the player object consulted before switching the camera
 class PlayerCharacter {
@@ -1928,8 +1902,6 @@ struct NiPoint3 {
   }
 };
 extern const NiPoint3 NiPoint3_ZERO;
-class ImageSpaceModifierInstanceForm;
-class TESObjectREFR;
 struct DialogueCameraState {
   void DialogueCameraState_ClearData();
   char cameraState[0x138];

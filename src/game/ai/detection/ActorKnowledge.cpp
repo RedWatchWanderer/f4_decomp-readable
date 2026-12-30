@@ -19,6 +19,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/RefBase.h"
 #include "MemoryManager.h"
+#include "types/DetectionListener.h"
 
 // @f4 0x140f5d120
 namespace ns_ActorKnowledge_lambda_3917b636_operator_call {
@@ -1396,9 +1397,6 @@ void NiPointerDetectionListenerArray::MoveItems(uint32_t destIndex, uint32_t src
 // @f4 0x140f5f140
 namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_Remove {
 
-// src: RTTI (class key)
-class DetectionListener : public NiRefObject {
-};
 
 
 // BSTArray<NiPointer<DetectionListener>, BSTArrayHeapAllocator>

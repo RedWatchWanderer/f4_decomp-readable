@@ -7,6 +7,9 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <xmmintrin.h>
+#include "types/hkaQuantizedAnimation.h"
+#include "types/hkaQuantizedQuaternion.h"
+#include "types/hkaSignedQuaternion.h"
 
 // @f4 0x141fab890
 namespace ns_hkaQuantizedAnimation_sampleFullPose {
@@ -761,12 +764,9 @@ unsigned __int64 hkaQuantizedAnimation_getSkeleton(const Record* record)
 }   // namespace ns_hkaQuantizedAnimation_getSkeleton
 
 // @f4 0x141fad830
-namespace ns_hkaQuantizedAnimation_setSkeleton {
 class hkaSkeleton;
-class hkaQuantizedAnimation { public: unsigned __int64 prefix[9]; const hkaSkeleton* m_skeleton; virtual void setSkeleton(const hkaSkeleton* skeleton); };
 // src: PC_PDB_2019 0x141fad830
 void hkaQuantizedAnimation::setSkeleton(const hkaSkeleton* skeleton) { m_skeleton = skeleton; }
-}   // namespace ns_hkaQuantizedAnimation_setSkeleton
 
 // @f4 0x141fad840
 void hkaQuantizedAnimation_sampleStaticScalars(uint32_t* dest, int limit, const uint16_t* indices, const uint32_t* values, int count)
@@ -823,24 +823,8 @@ void hkaQuantizedAnimation::sampleDynamicScalars(float* poseOut, int numPoseOut,
 }   // namespace ns_hkaQuantizedAnimation_sampleDynamicScalars
 
 // @f4 0x141fad8d0
-namespace ns_hkaQuantizedAnimation_sampleRotations {
-class hkaQuantizedQuaternion
-{
-public:
-    static void unpackQuaternions48(hkVector4f& a, hkVector4f& b, hkVector4f& c, hkVector4f& d, unsigned short const* const in);
-};
 
-class hkaSignedQuaternion
-{
-public:
-    static void unpackSignedQuaternion48(unsigned char const* in, hkQuaternionf* out);
-};
 
-class hkaQuantizedAnimation
-{
-private:
-    static void sampleRotations(hkQuaternionf* poseOut, int numPoseOut, unsigned short const* elements, unsigned short const* values, int n);
-};
 
 // src: PC_PDB_2019 0x141fad8d0
 void hkaQuantizedAnimation::sampleRotations(hkQuaternionf* poseOut, int numPoseOut, unsigned short const* elements, unsigned short const* values, int n)
@@ -898,7 +882,6 @@ void hkaQuantizedAnimation::sampleRotations(hkQuaternionf* poseOut, int numPoseO
         k += 12;
     }
 }
-}   // namespace ns_hkaQuantizedAnimation_sampleRotations
 
 // @f4 0x141fadaf0
 namespace ns_hkArray_hkQsTransformf_hkContainerTempAllocator_ctor {

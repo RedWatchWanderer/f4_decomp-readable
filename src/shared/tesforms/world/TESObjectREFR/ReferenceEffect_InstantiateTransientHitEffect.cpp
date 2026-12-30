@@ -5,6 +5,8 @@
 #include "shared/ReferenceEffectController.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "types/TESEffectShader.h"
+#include "types/BSTempEffect.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t uiSize)
@@ -23,7 +25,6 @@ inline void operator delete(void* apPtr)
 // untouched ranges are gaps named by their offset)
 
 class BGSArtObject;
-class TESEffectShader;
 
 // src: PDB 1.10.155 (member, the default constructor)
 template <int IndexBits, int AgeBits>
@@ -81,15 +82,6 @@ private:
     bool bInheritRotation;
 };
 
-// src: PDB 1.10.155 (the virtual destructor, the size, 0x30)
-class BSTempEffect
-{
-public:
-    virtual ~BSTempEffect();
-
-private:
-    uint8_t unknown008[0x28];
-};
 
 // src: PDB 1.10.155 (base, members, InitializeTransientHitEffect and its parameters, the size, 0x48)
 class ReferenceEffect : public BSTempEffect

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "stddef.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
+#include "types/hkLocalFrame.h"
 
 class hkMonitorStream;
 extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
@@ -146,7 +147,6 @@ struct hkbGeneratorOutput::Tracks
     hkQsTransformf* poses() { return data<hkQsTransformf>(2); }
 };
 
-class hkLocalFrame;
 class hkbHandle
 {
 public:
@@ -273,11 +273,6 @@ public:
 };
 
 
-class hkLocalFrame
-{
-public:
-    void getTransformToRoot(hkTransformf& transformOut) const;
-};
 
 class hkaTwoJointsIkSolver
 {

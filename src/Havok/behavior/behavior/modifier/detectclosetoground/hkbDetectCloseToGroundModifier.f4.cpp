@@ -4,6 +4,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include "havok_base.h"
+#include "types/hkbBehaviorGraph.h"
 
 // @f4 0x141ecf410
 namespace ns_hkbDetectCloseToGroundModifier_cloneNode {
@@ -17,7 +18,6 @@ public:
     hkMemoryAllocator* m_heap;
 };
 
-class hkbBehaviorGraph;
 
 class hkbNode {
 public:

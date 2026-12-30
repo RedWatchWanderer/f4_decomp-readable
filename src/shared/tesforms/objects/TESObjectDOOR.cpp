@@ -46,6 +46,13 @@
 #include "NiObjectNET.h"
 #include "shared/Visitor.h"
 #include "fields/ProcessLists.h"
+#include "types/DoorTeleportData.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/TESObjectCELL.h"
+#include "types/TESObject.h"
+#include "types/NiCamera.h"
+#include "types/BGSPreviewTransform.h"
+#include "types/TESFullName.h"
 
 // @f4 0x14033ac40
 namespace ns_TESObjectDOOR_lambda_3763db3e_ctor {
@@ -1105,8 +1112,6 @@ void TESObjectDOOR::HandlePlayerTeleport(
 namespace ns_TESObjectDOOR_CalculateDoFavor {
 class Actor;
 class TESBoundObject;
-class DoorTeleportData;
-class BGSDialogueBranch;
 class ActorValueInfo;
 enum LOCK_LEVEL : int { KeyRequired = 4 };
 enum PACKAGE_OBJECT_TYPE : int { AnyPackageObject };
@@ -1843,7 +1848,6 @@ public:
 };
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
-class TESObjectCELL;
 class DoorTeleportData {
 public:
   TESObjectCELL* state;
@@ -2220,15 +2224,6 @@ namespace ns_FindTransitionCellDeltaTransform {
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class TESObject;
-class TESObjectCELL {
-public:
-    TESObjectREFR* GetFirstRefr(TESObject* apObject, bool abSkipDeleted);
-};
-class DoorTeleportData {
-public:
-    TESObjectCELL* pTransitionCell;
-};
 
 // Each call passes the reference in RCX. Its shared class lacks these member declarations.
 extern DoorTeleportData* TESObjectREFR_GetTeleport(const TESObjectREFR* self);
@@ -2514,7 +2509,6 @@ struct PackedRow
     template <int N> PackedRow splat() const { return _mm_shuffle_ps(lanes, lanes, _MM_SHUFFLE(N, N, N, N)); }
 };
 
-class NiCamera;
 class NiUpdateData
 {
   public:
@@ -2648,7 +2642,6 @@ namespace ns_DetachTransitionCell {
 
 class TESObject {};
 
-class TESObjectCELL;
 
 class DoorTeleportData {
 public:
@@ -2658,9 +2651,6 @@ public:
     TESObjectCELL* cell;
 };
 
-class TESObjectCELL : public TESObject {
-public:
-};
 
 // the real callee, called by address (free form: same registers as the member call)
 TESObject* TESObjectCELL_GetFirstRefr_TESObject(TESObjectCELL* self, TESObject* filter, bool skipDisabled);
@@ -5046,12 +5036,6 @@ template void InstantiateVtable<TESObjectDOOR>();
 
 // @f4 0x1403425c8
 namespace ns_TESObjectDOOR_vector_deleting_dtor_2 {
-// src: modding community, bound object components
-class BGSPreviewTransform : public BaseFormComponent
-{
-public:
-    TESForm* transform;
-};
 
 class BGSSoundTagComponent : public BaseFormComponent
 {
@@ -5078,12 +5062,6 @@ public:
     BGSSoundTagComponent soundTagComponent;
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    virtual ~TESFullName();
-    BSFixedString fullName;
-};
 
 class TESModelTextureSwap : public BaseFormComponent
 {

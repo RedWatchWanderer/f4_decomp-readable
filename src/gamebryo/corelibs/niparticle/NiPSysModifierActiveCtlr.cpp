@@ -5,6 +5,16 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "types/NiCloningProcess.h"
+#include "types/NiStream.h"
+#include "BSFixedString.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiNode.h"
+#include "types/NiCollisionObject.h"
+#include "NiObjectNET.h"
+#include "types/NiInterpolator.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c74e00
 namespace ns_NiPSysModifierActiveCtlr_CreateClone {
@@ -22,8 +32,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern void* NiPSysModifierActiveCtlr_vftable;  // NiPSysModifierActiveCtlr vtable
 
-struct NiObject;
-struct NiCloningProcess;
 
 struct ContextSave_NiPSysModifierActiveCtlr_CreateClone
 {
@@ -87,7 +95,6 @@ void NiPSysModifierActiveCtlr_RegisterStreamables(void)
 // @f4 0x141c74f10
 namespace ns_NiPSysModifierActiveCtlr_SaveBinary {
 // src: PC_PDB_2019 0x141c74f10
-class NiStream;
 
 class NiPSysModifierBoolCtlr
 {
@@ -165,7 +172,6 @@ CombatInventoryItem* CombatInventoryItem::NiPSysModifierActiveCtlr_ctor()
 
 // @f4 0x141c75040
 namespace ns_NiPSysModifierActiveCtlr_InterpTargetIsCorrectType {
-class BSFixedString;
 
 // src: reasoned layout. A particle-system modifier: its name.
 struct NiPSysModifier {
@@ -190,10 +196,6 @@ inline NiPSysModifier* const& GetNext(ModifierListNode*& position)
 }
 
 // src: modding community (NiParticleSystem: its modifier list at +0x170)
-class NiTimeController;
-class NiExtraDataContainer;
-class NiNode;
-class NiCollisionObject;
 class NiParticlesData;
 struct NiParticleSystem {
     void* unk000;
@@ -246,8 +248,6 @@ struct NiParticleSystem {
 };
 
 // src: RTTI (.?AVNiPSysModifierActiveCtlr@@); fields from this function
-class NiObjectNET;
-class NiInterpolator;
 class NiPSysModifierActiveCtlr {
 public:
     virtual ~NiPSysModifierActiveCtlr();
@@ -285,7 +285,6 @@ bool TargetIsRequiredType(NiPSysModifierActiveCtlr* controller, NiParticleSystem
 }   // namespace ns_NiPSysModifierActiveCtlr_InterpTargetIsCorrectType
 
 // @f4 0x141c750b0
-namespace ns_NiPSysModifierActiveCtlr_GetTargetBoolValue {
 // Whether the controlled modifier is active.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -319,7 +318,6 @@ void NiPSysModifierActiveCtlr::GetTargetBoolValue(bool& value) const
 {
     value = static_cast<NiPSysModifier*>(modifier)->active;
 }
-}   // namespace ns_NiPSysModifierActiveCtlr_GetTargetBoolValue
 
 // @f4 0x141c750d0
 namespace ns_NiPSysModifierActiveCtlr_SetTargetBoolValue {
@@ -442,7 +440,6 @@ void* NiPSysModifierActiveCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c75190
 namespace ns_NiPSysModifierActiveCtlr_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysModifierActiveCtlr_ms_RTTI;
 
 class NiPSysModifierActiveCtlr {

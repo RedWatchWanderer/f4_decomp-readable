@@ -46,6 +46,20 @@
 #include "shared/BSTValueRequestEvent.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
 #include "fields/PowerArmorGeometry.h"
+#include "types/ColorUpdateEvent.h"
+#include "NiObjectNET.h"
+#include "types/NiNode.h"
+#include "NiPointer.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "BSTSingletonSDM.h"
+#include "types/NiCamera.h"
+#include "types/ImageSpaceModifierInstanceForm.h"
+#include "types/BSGFxShaderFXTarget.h"
+#include "types/HUDExplosiveIndicatorData.h"
+#include "types/HUDExplosiveIndicatorDataArray.h"
+#include "types/HUDComponentBase.h"
+#include "types/UIMessage.h"
+#include "types/HUDModeType.h"
 
 // @f4 0x141278360
 namespace ns_HUDMenu_lambda_3917b636_operator_call {
@@ -630,9 +644,6 @@ struct HUDModeType {
     void* Name;
 };
 
-struct ColorUpdateEvent {
-    uint8_t Value;
-};
 
 struct ColorUpdateEventSource {
     uint8_t pad00[0x10];
@@ -909,9 +920,6 @@ void HUDMenu_OnHUDModeChanged(Owner* self)
 
 // @f4 0x1412798b0
 namespace ns_HUDMenu_SetHUDColor {
-struct ColorUpdateEvent {
-    uint8_t value;
-};
 
 // src: PDB 1.10.155
 class HUDComponentBase {
@@ -1981,32 +1989,8 @@ uint32_t PowerArmorGeometry_ProcessEvent(char* self)
 // @f4 0x14127aca0
 namespace ns_PowerArmorGeometry_ProcessEvent_ExitPowerArmor {
 
-// src: RTTI and modding community
-class NiObjectNET : public NiObject {};
-class NiAVObject : public NiObjectNET {};
-class NiNode : public NiAVObject {};
 class TESImageSpaceModifier;
 
-// src: modding community
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* object)
-    {
-        if (pointer != object) {
-            T* old = pointer;
-            if (object)
-                object->IncRefCount();
-            pointer = object;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-
-private:
-    T* pointer;
-};
 
 
 // src: PC_PDB_2019 0x140ae59b0
@@ -2045,12 +2029,6 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const Event&, BSTEventSource<Event>*) = 0;
 };
 
-// src: PC_PDB_2019 0x14081ddc0
-class IAnimationGraphManagerHolder {
-protected:
-    virtual ~IAnimationGraphManagerHolder();
-    void ClearAnimationGraphManager();
-};
 
 class BSAnimationGraphLoadTask;
 
@@ -2061,11 +2039,6 @@ class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder {
 };
 
 
-struct BSTSingletonSDMOpStaticBuffer;
-template <class T, class Allocator>
-class BSTSingletonSDM {
-    bool isConstructed;
-};
 
 template <class T, class Allocator>
 class BSTArray : private Allocator, public BSTArrayBase {
@@ -2318,7 +2291,6 @@ void PowerArmorGeometry::BackgroundTaskFinishedLoading() {
 
 // @f4 0x14127b590
 namespace ns_PowerArmorGeometry_Update {
-class NiCamera;
 class NiUpdateData
 {
 public:
@@ -2336,11 +2308,6 @@ public:
     void Update(NiUpdateData& data);
 };
 
-class IAnimationGraphManagerHolder
-{
-public:
-    bool UpdateAnimationGraphManager(float afDelta);
-};
 
 class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder
 {
@@ -2425,12 +2392,9 @@ void PowerArmorGeometry_GetRenderer(void*, unsigned __int64 auiArg1)
 
 // @f4 0x14127c250
 namespace ns_PowerArmorGeometry_UpdateHUDRain {
-class BSFixedString;
 class TESImageSpaceModifier;
-class ImageSpaceModifierInstanceForm;
 class Sky;
 
-class NiCamera;
 struct NiUpdateData {
   float fTime;
   NiCamera* pCamera;
@@ -2439,7 +2403,6 @@ struct NiUpdateData {
       : fTime(t), pCamera(0), uiFlags(f), uiRenderObjects(0), uiFadeNodeDepth(0) {}
 };
 
-class NiNode : public NiAVObject {};
 
 struct TESWeather {
   char pad[0xa77];
@@ -2770,14 +2733,6 @@ extern "C" void* ExplosiveIndicators_ctor(void* self)
 
 // @f4 0x14127caf0
 namespace ns_ExplosiveIndicators_UpdateDisplayObject {
-// The Scaleform object a HUD component draws itself through; its members are not used here.
-class BSGFxShaderFXTarget {
-public:
-	virtual ~BSGFxShaderFXTarget();
-
-private:
-	uint8_t m_scaleformTarget[0xA8];
-};
 
 // The HUD's shared base for its components.  src: modding community (CommonLibF4)
 class HUDComponentBase : public BSGFxShaderFXTarget {
@@ -2801,7 +2756,6 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator); // 0x141b1125
 
 
 // One directional hit indicator's data.
-struct HUDExplosiveIndicatorData;
 
 // The hit indicators the component currently holds.  src: PC_PDB_2019 (declaration of ProcessActiveExplosives)
 class Unknown
@@ -2811,8 +2765,6 @@ public:
 	Unknown(const Unknown& other) throw();
 };
 
-class HUDExplosiveIndicatorDataArray
-	: public BSTArrayHeapAllocator, public BSTArrayBase {};
 
 // The HUD's directional hit indicators, before the results of a hit are known.
 class FlashExplosiveIndicators : public HUDComponentBase {
@@ -10713,12 +10665,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (HUDComponentBase, reduced)
-class HUDComponentBase
-{
-public:
-    virtual ~HUDComponentBase();
-};
 
 template void BSTArray<std::unique_ptr<HUDComponentBase>, BSTSmallArrayHeapAllocator<256> >::Clear(bool abFreeMemory);
 }   // namespace ns_BSTArray_Clear_HUDComponentBase
@@ -10860,7 +10806,6 @@ namespace ns_TMenuFactory_PowerArmorHUDMenu_g_pPowerArmorHUDMenuNameA_CreateMenu
 extern unsigned __int64 Scaleform_Memory_pGlobalHeap;
 extern __declspec(thread) int etMemContextS;
 
-struct UIMessage;
 struct PowerArmorHUDMenu;
 
 struct MemoryHeap {
@@ -13811,11 +13756,6 @@ void StringArray::BSTArray_HUDModeType_BSTArrayHeapAllocator_Remove(uint32_t fir
 
 // @f4 0x141288710
 namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_RemoveAt {
-// An element of the array; its fields are not identified yet.  src: PC_PDB_2019 (class name)
-class HUDModeType
-{
-    uint64_t ModeString_pData;
-};
 
 // Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
 template <class T>

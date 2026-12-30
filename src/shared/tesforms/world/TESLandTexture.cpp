@@ -137,7 +137,6 @@ void TESLandTexture_dtor(Object* apThis)
 }   // namespace ns_TESLandTexture_dtor
 
 // @f4 0x1403aad50
-namespace ns_TESLandTexture_InitializeData {
 // Sets a land texture form's data to its defaults: no texture set or material, friction, restitution and specular
 // exponent 30, no shader texture index.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -178,7 +177,6 @@ void TESLandTexture::InitializeData()
     specularExponent = 30;
     shaderTextureIndex = -1;
 }
-}   // namespace ns_TESLandTexture_InitializeData
 
 // @f4 0x1403aad80
 namespace ns_TESLandTexture_ClearData {

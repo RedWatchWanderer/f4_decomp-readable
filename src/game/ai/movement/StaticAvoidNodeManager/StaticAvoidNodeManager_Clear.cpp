@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
+#include "types/StaticAvoidNode.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -18,13 +19,6 @@ inline void operator delete(void* apPtr)
 
 class BSNavmeshInfo;
 
-// src: PDB 1.10.155 (members, the size, 0x14)
-struct StaticAvoidNode
-{
-    NiPoint3 Location;
-    float fRadius;
-    unsigned int uiFlags;
-};
 
 // src: PDB 1.10.155 (class template over the kit's allocator and base: the constructor, the destructor and Clear
 // with its parameter)

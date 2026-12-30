@@ -35,6 +35,19 @@
 #include "shared/Point3.h"
 #include "NiExtraData.h"
 #include "shared/ImageSpaceEffect.h"
+#include "types/ScrapHeap.h"
+#include "types/NiNode.h"
+#include "types/BSDecalStructuredBufferManager.h"
+#include "types/BSCullingProcess.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/NiAccumulator.h"
+#include "types/NiTimeController.h"
+#include "types/ImageSpaceEffectScalableAmbientObscuranceCS.h"
+#include "types/NiCollisionObject.h"
+#include "types/BSTriShape.h"
+#include "NiAVObject.h"
 
 // @f4 0x14284d120
 namespace ns_DrawWorld_lambda_466e87fd_ctor {
@@ -190,13 +203,6 @@ public:
     void* unk150;
 };
 
-// src: PC_PDB_2019 (class name)
-class BSDecalStructuredBufferManager
-{
-public:
-    // src: PC_PDB_2019 0x1428dd8a0
-    void InvalidateBuffers();
-};
 
 extern NiPointer<NiRefObject> DrawWorld_spDrawWorldAccum;
 extern NiPointer<NiRefObject> DrawWorld_spDraw1stPersonAccum;
@@ -407,7 +413,6 @@ void Begin() {
 namespace ns_DrawWorld_LightUpdate {
 class NiAVObject;
 class NiNode;
-class BSCullingProcess;
 
 struct NiAVObjectVTable {
     void* precedingSlots[45];
@@ -552,8 +557,6 @@ class BSGeometry;
 class NiCamera;
 class NiRTTI;
 class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
 class NiObject : public NiRefObject {
 public:
   virtual const NiRTTI *GetRTTI() const;
@@ -734,8 +737,6 @@ public:
     BSShadowDirectionalLight* sunLight;
 };
 
-template <class T, class Allocator> class BSTArray;
-struct BSTObjectArenaScrapAlloc;
 template <class T, class Allocator, int BlockSize> class BSTObjectArena;
 
 typedef BSTArray<unsigned int, BSTArrayHeapAllocator> VisibilityIDs;
@@ -1156,7 +1157,6 @@ namespace BSGraphics {
     };
 }
 
-class NiAccumulator;
 
 // src: PC_PDB_2019 (class name)
 class BSGeometryListCullingProcess {
@@ -2869,8 +2869,6 @@ struct NiTransform {
     float m_fScale;
 };
 
-class NiTimeController;
-class NiNode;
 
 
 class NiAVObject : public NiObjectNET {
@@ -2892,10 +2890,6 @@ namespace BSGraphics {
 }
 
 
-class ImageSpaceEffectScalableAmbientObscuranceCS : public ImageSpaceEffect {
-public:
-    void ActivateFullResolution();
-};
 
 class ImageSpaceManager {
 public:
@@ -4161,7 +4155,6 @@ struct ArrayElementDeleter {
 
 
 // The collision object of a scene-graph object.  src: RTTI
-class NiCollisionObject;
 
 // A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
 template <class T>
@@ -4578,7 +4571,6 @@ namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_f68f0bc2 {
 // src: PC_PDB_2019 0x142858650
 class NiNode;
 class BSGeometry;
-class BSTriShape;
 
 class NiAVObject
 {
@@ -4767,7 +4759,6 @@ namespace ns_BSGeometryListCullingProcess_ctor {
 // a flat list with alpha groups.
 
 class NiVisibleArray;
-class NiAVObject;
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apAllocator) throw();   // BSTArrayHeapAllocator::BSTArrayHeapAllocator
 void BSTArrayBase_ctor(BSTArrayBase* apBase) throw();                 // BSTArrayBase::BSTArrayBase
@@ -5510,7 +5501,6 @@ void PointerScrapArray::BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator
 // @f4 0x142859560
 namespace ns_BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_Insert {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* scrapHeap;      // 0x00
@@ -5644,7 +5634,6 @@ struct NiTransform {
 
 
 
-class NiNode;
 struct NiAVObject : NiObjectNET {
 	NiNode* m_pkParent;
 	NiTransform m_kLocal;

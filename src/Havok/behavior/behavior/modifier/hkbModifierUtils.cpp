@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/hkbEvent.h"
+#include "types/hkbNodeInfo.h"
 
 // @f4 0x1418e0c40
 namespace ns_hkbModifierUtils_handleEvent {
@@ -155,7 +156,6 @@ public:
   }
 };
 class hkbBindableCollector;
-class hkbNodeInfo;
 class hkbModifier : public hkReferencedObject {
 public:
   virtual void collectBindables(hkbBindableCollector &);

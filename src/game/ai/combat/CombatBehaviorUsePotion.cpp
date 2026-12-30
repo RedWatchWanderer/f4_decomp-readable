@@ -18,6 +18,7 @@
 #include "shared/FixedString.h"
 #include "shared/Form.h"
 #include "fields/CombatBehaviorThread.h"
+#include "types/CombatBehaviorContextUsePotion.h"
 
 // @f4 0x1411d7140
 namespace ns_CombatBehaviorUsePotion_lambda_3763db3e_ctor {
@@ -357,11 +358,6 @@ struct CombatBehaviorThread {
 // The thread the behaviour tree is running on this thread.
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-class CombatBehaviorContextUsePotion {
-public:
-    bool CheckUsePotion() const;
-    bool UsePotion() const;
-};
 
 template <class Context>
 class CombatBehaviorContextAction {

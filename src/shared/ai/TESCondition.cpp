@@ -17,6 +17,10 @@
 #include "shared/BGSPackageDataList.h"
 #include "TESForm.h"
 #include "shared/ConditionCheckParams.h"
+#include "types/BGSStoryEvent.h"
+#include "types/TESConditionItem.h"
+#include "types/ConditionItemIsTrue.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x14072a680
 namespace ns_TESCondition_lambda_3917b636_operator_call {
@@ -828,8 +832,6 @@ namespace ns_TESCondition_IsTrue_TESObjectREFR {
 
 
 class TESQuest;
-class BGSStoryEvent;
-class TESConditionItem;
 
 namespace BGSMod
 {
@@ -876,10 +878,6 @@ struct ConditionCheckParams
     bool outDispFailure;                           // 64
 };
 
-// src: PDB 1.10.155 (type name)
-struct ConditionItemIsTrue
-{
-};
 
 // Private stand-in until include/ has it; the member after CommonLibF4 TESCondition.h.
 class TESCondition
@@ -1037,16 +1035,9 @@ bool TESCondition::IsTrue(ConditionCheckParams& aParamData) const
 }   // namespace ns_TESCondition_IsTrue_ConditionCheckParams
 
 // @f4 0x14072aff0
-namespace ns_TESCondition_IsTrueForAllButFunction {
-class TESCondition;
 
 bool TESCondition_IsTrue_lambda_b348be30(const TESCondition* condition, ConditionCheckParams& params, const uint32_t& function);
 
-// A condition list.  src: modding community (CommonLibF4 TESCondition)
-class TESCondition {
-public:
-    bool IsTrueForAllButFunction(ConditionCheckParams& params, uint32_t function) const;
-};
 
 // Evaluates every condition except those using one function (ids may carry the 0x1000 command base).  src: modding community (CommonLibF4 + Address Library)
 bool TESCondition::IsTrueForAllButFunction(ConditionCheckParams& params, uint32_t function) const
@@ -1057,7 +1048,6 @@ bool TESCondition::IsTrueForAllButFunction(ConditionCheckParams& params, uint32_
     uint32_t id = function;
     return TESCondition_IsTrue_lambda_b348be30(this, params, id);
 }
-}   // namespace ns_TESCondition_IsTrueForAllButFunction
 
 // @f4 0x14072b0d0
 namespace ns_TESCondition_GetConditionItem {
@@ -1543,7 +1533,6 @@ template bool TESCondition::IsTrue<ConditionItemIsTrue>(ConditionCheckParams& aP
 // @f4 0x14072b810
 namespace ns_TESCondition_IsTrue_lambda_b348be30 {
 class TESQuest;
-class BGSStoryEvent;
 
 // src: PC_PDB_2019
 struct ConditionCheckParams {

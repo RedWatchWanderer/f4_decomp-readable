@@ -33,6 +33,11 @@
 #include "shared/TreeBlock.h"
 #include "BSFixedString.h"
 #include "shared/ScrapBuffer.h"
+#include "types/BGSImpactData.h"
+#include "types/BGSMaterialType.h"
+#include "types/FORM.h"
+#include "types/TESObjectCELL.h"
+#include "types/TESModel.h"
 
 // @f4 0x1404ac700
 namespace ns_BGSImpactDataSet_lambda_3917b636_ctor {
@@ -137,8 +142,6 @@ BGSImpactDataSet* BGSImpactDataSet_ctor(BGSImpactDataSet* self)
 // @f4 0x1404ac810
 namespace ns_BGSImpactDataSet_dtor {
 struct TESFileArray;
-struct BGSImpactData;
-struct BGSMaterialType;
 
 struct TESForm {
     const void* dispatch;
@@ -214,17 +217,6 @@ enum ChunkID
     CHUNK_PNAM = 0x4D414E50,
 };
 
-// The header of the record being read.  src: modding community (TES4 record header)
-struct FORM
-{
-    uint32_t form;
-    uint32_t length;
-    uint32_t flags;
-    uint32_t formID;
-    uint32_t versionControl;
-    uint16_t formVersion;
-    uint16_t versionControl2;
-};
 
 // A file-ID hash map of TESFile (0x30 bytes); this function does not use it.
 struct FileMap
@@ -240,7 +232,6 @@ struct FileMap
 };
 
 class BSFile;
-class TESObjectCELL;
 class TESFile
 {
 public:
@@ -375,13 +366,7 @@ public:
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);                           // looks a form up by its form ID
 
-class BGSMaterialType : public TESForm
-{
-};
 
-class BGSImpactData : public TESForm
-{
-};
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);   // CRC32 of a 64-bit key
 
@@ -727,20 +712,6 @@ void BGSImpactDataSet_GetImpactData_uint(void* self, int32_t param_edx) {
 namespace ns_BGSImpactDataSet_TestHavokLayer {
 // src: PC_PDB_2019 0x1404acea0
 
-class TESModel
-{
-public:
-	virtual void VFunc00();
-	virtual void GetFormComponentType();
-	virtual void InitializeDataComponent();
-	virtual void ClearDataComponent();
-	virtual void InitComponent();
-	virtual void VFunc05();
-	virtual void VFunc06();
-	virtual const char* GetModel();   // 38
-
-	BSFixedString cModel;             // 08
-};
 
 class BGSImpactData
 {
@@ -2111,7 +2082,6 @@ ConcreteFormFactory<BGSImpactDataSet, 104>::~ConcreteFormFactory()
 
 // @f4 0x1404aec70
 namespace ns_ImpactDataSetUtilFunctor_operator_call {
-struct BGSImpactData;
 
 struct BGSMaterialType {
   char formAndModel[0x50];

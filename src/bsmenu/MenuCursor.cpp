@@ -14,6 +14,8 @@
 #include "shared/FixedString.h"
 #include "shared/InputEvent.h"
 #include "shared/Factory.h"
+#include "types/MenuCursor.h"
+#include "types/BSUIScaleformData.h"
 
 // @f4 0x142113b00
 namespace ns_MenuCursor_ctor {
@@ -103,23 +105,7 @@ MenuCursor::MenuCursor()
 }   // namespace ns_MenuCursor_ctor
 
 // @f4 0x142113b70
-namespace ns_MenuCursor_CenterCursor {
-struct MenuCursor;
 
-struct MenuCursor
-{
-    void CenterCursor();
-
-    uint8_t unknown000[0x2c];
-    int iMinCursorX;
-    int iMinCursorY;
-    int iMaxCursorX;
-    int iMaxCursorY;
-    float fLeftConstraintPct;
-    float fRightConstraintPct;
-    float fTopConstraintPct;
-    float fBottomConstraintPct;
-};
 
 void MenuCursor_SetCursorPos(MenuCursor*, int, int);  // MenuCursor::SetCursorPos (src: PDB 1.10.155)
 
@@ -133,7 +119,6 @@ void MenuCursor::CenterCursor()
     scale = (float)(this->iMaxCursorX - this->iMinCursorX);
     MenuCursor_SetCursorPos(this, ((int)((float)this->iMaxCursorX - scale * this->fRightConstraintPct) + (int)(scale * this->fLeftConstraintPct + (float)this->iMinCursorX)) / 2, ((int)((float)this->iMaxCursorY - amount * this->fBottomConstraintPct) + (int)(amount * this->fTopConstraintPct + (float)this->iMinCursorY)) / 2);
 }
-}   // namespace ns_MenuCursor_CenterCursor
 
 // @f4 0x142113c20
 namespace ns_MenuCursor_SetCursorBounds {
@@ -161,8 +146,6 @@ void Object::MenuCursor_SetCursorBounds(uint32_t a, uint32_t b, uint32_t c, uint
 }   // namespace ns_MenuCursor_SetCursorBounds
 
 // @f4 0x142113c40
-namespace ns_MenuCursor_RefreshCursorPos {
-class BSFixedString;  // src: PDB 1.10.155
 
 namespace Scaleform {
 namespace GFx {
@@ -185,32 +168,7 @@ namespace InterfaceStrings {  // src: PDB 1.10.155
 const BSFixedString& QTopMenu();  // src: PC_PDB_2019 0x14204c750
 }  // namespace InterfaceStrings
 
-class BSUIScaleformData {  // src: PDB 1.10.155
-public:
-    static void SendUIScaleformEvent(const BSFixedString& eventName, Scaleform::GFx::Event* event);  // src: PC_PDB_2019 0x14204fd90
-};
 
-class MenuCursor {  // src: PDB 1.10.155
-public:
-    void RefreshCursorPos();  // src: PC_PDB_2019 0x142113c40
-
-private:
-    char _pad0[0x24];
-    int iCursorPosX;                 // 0x24
-    int iCursorPosY;                 // 0x28
-    int iMinCursorX;                 // 0x2c
-    int iMinCursorY;                 // 0x30
-    int iMaxCursorX;                 // 0x34
-    int iMaxCursorY;                 // 0x38
-    float fLeftConstraintPct;        // 0x3c
-    float fRightConstraintPct;       // 0x40
-    float fTopConstraintPct;         // 0x44
-    float fBottomConstraintPct;      // 0x48
-    float fGamepadCursorSpeed;       // 0x4c
-    unsigned int uiRegisteredCursors;  // 0x50
-    bool bForceOSCursorPos;          // 0x54
-    bool _AllowGamepadCursorOverride;  // 0x55
-};
 
 void MenuCursor::RefreshCursorPos()
 {
@@ -220,7 +178,6 @@ void MenuCursor::RefreshCursorPos()
         BSUIScaleformData::SendUIScaleformEvent(InterfaceStrings::QTopMenu(), mouseEvent);
     }
 }
-}   // namespace ns_MenuCursor_RefreshCursorPos
 
 // @f4 0x142113cb0
 namespace ns_MenuCursor_ForceCursorPos {
@@ -327,25 +284,7 @@ uint64_t MenuCursor_SetCursorConstraints(uint64_t self, float afLeftPct, float a
 }
 
 // @f4 0x142113d70
-namespace ns_MenuCursor_SetCursorConstraintsRaw {
-struct MenuCursor;
 
-struct MenuCursor
-{
-    void SetCursorConstraintsRaw(uint32_t, uint32_t, uint32_t, uint32_t);
-
-    uint8_t unknown000[0x24];
-    int iCursorPosX;
-    int iCursorPosY;
-    int iMinCursorX;
-    int iMinCursorY;
-    int iMaxCursorX;
-    int iMaxCursorY;
-    float fLeftConstraintPct;
-    float fRightConstraintPct;
-    float fTopConstraintPct;
-    float fBottomConstraintPct;
-};
 
 void MenuCursor_SetCursorPos(MenuCursor*, int, int);  // MenuCursor::SetCursorPos (src: PDB 1.10.155)
 
@@ -362,7 +301,6 @@ void MenuCursor::SetCursorConstraintsRaw(uint32_t tLX, uint32_t tLY, uint32_t wi
     this->fBottomConstraintPct = (float)(this->iMaxCursorY - tLY - height) * amount;
     MenuCursor_SetCursorPos(this, this->iCursorPosX, this->iCursorPosY);
 }
-}   // namespace ns_MenuCursor_SetCursorConstraintsRaw
 
 // @f4 0x142113e30
 namespace ns_MenuCursor_ClearConstraints {

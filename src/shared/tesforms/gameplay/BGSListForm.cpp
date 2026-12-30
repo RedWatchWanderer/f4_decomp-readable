@@ -10,6 +10,8 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "shared/IFormFactory.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x1404b0210
 namespace ns_BGSListForm_ctor {
@@ -620,20 +622,6 @@ struct BGSChangeFlags {
 };
 
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer, f4decomp_symbols.json (BGSLoadGameBuffer methods)
-class ScrapHeap;
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer();
-
-    bool LoadFormID(uint32_t& auiFormID);
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-
-    void* BufferData;
-    ScrapHeap* BufferHeap;
-    uint32_t BufferCapacity;
-    uint32_t iBufferSize;
-    uint32_t iBufferPosition;
-};
 
 class TESForm;
 
@@ -813,7 +801,6 @@ void BGSListForm::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }   // namespace ns_BGSListForm_LoadGame
 
 // @f4 0x1404b0ff0
-namespace ns_BGSListForm_Revert {
 // Reverts the form list as any form; when the added-form change is reverted, the forms added in game are cleared.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -829,15 +816,6 @@ public:
     uint32_t revertedChangeFlags;   // 044: the changes a revert undoes
 };
 
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    void Revert(BGSLoadFormBuffer* buffer);   // TESForm's Revert (src: CommonLibF4 TESForms.h)
-
-    unsigned char unknown008[0x18];
-};
 
 // src: RTTI (BGSListForm); the change type after CommonLibF4 TESForms.h
 class BGSListForm : public TESForm
@@ -858,7 +836,6 @@ void BGSListForm::Revert(BGSLoadFormBuffer* buffer)
     if (buffer->revertedChangeFlags & kFormListAddedForm)
         RemoveAllScriptAddedForms();
 }
-}   // namespace ns_BGSListForm_Revert
 
 // @f4 0x1404b1030
 namespace ns_BGSListForm_FindItemAtIndex {

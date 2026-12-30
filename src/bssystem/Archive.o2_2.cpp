@@ -8,6 +8,12 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/BSFileEntry.h"
+#include "types/BSHash.h"
+#include "types/BSDirectoryEntry.h"
+#include "types/BSArchiveHeader.h"
+#include "types/BSArchive.h"
+#include "types/BSCriticalSection.h"
 
 // @f4 0x141b5b550
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -15,41 +21,9 @@ namespace ns_ArchiveManager_GetArchiveForFileEntry {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
 class Archive;
-class BSFileEntry;
 
-class BSHash;
-class BSDirectoryEntry;
 
-// src: PDB 1.10.155 (class, nested member, members and method names)
-class BSArchiveHeader
-{
-public:
-    class ArchiveFlag
-    {
-    public:
-        unsigned int uiFlag;
-    };
 
-    unsigned int uiTag;
-    unsigned int uiVersion;
-    unsigned int uiHeaderSize;
-    BSArchiveHeader::ArchiveFlag oFlags;
-    unsigned int uiDirectories;
-    unsigned int uiFiles;
-    unsigned int uiDirectoryNamesLength;
-    unsigned int uiFileNamesLength;
-    unsigned short usArchiveType;
-};
-
-// src: PDB 1.10.155 (class, base, member at its offset, the size 0x30 and method name with its parameter)
-class BSArchive : public BSArchiveHeader
-{
-public:
-    bool IsFileEntryInArchive(BSFileEntry* apFileEntry) const;
-
-    unsigned char unknown024[4];
-    BSDirectoryEntry* pDirectories;
-};
 
 // src: PDB 1.10.155 (class template, member and method names with their parameters)
 template <class T>
@@ -203,12 +177,6 @@ public:
     unsigned char unknown198[0x18];
 };
 
-// src: PDB 1.10.155 (class, member and the size 0x28)
-class BSCriticalSection
-{
-public:
-    unsigned char unknown000[0x28];
-};
 
 // src: PDB 1.10.155 (class, bases, the destructor, the constructor, members at their offsets, the size 0x260 and
 // method names with their parameters)

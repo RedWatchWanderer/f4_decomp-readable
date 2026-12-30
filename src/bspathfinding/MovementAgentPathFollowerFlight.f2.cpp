@@ -25,6 +25,16 @@
 #include "shared/IMovementSetState.h"
 #include "shared/MovementPlannerUpdateDataSmallDelta.h"
 #include "shared/IMovementControllerRegisterInterface.h"
+#include "types/BSBezierCurve.h"
+#include "types/MovementHandlerUpdateDataSmallDelta.h"
+#include "types/IMovementParameters.h"
+#include "types/BSPathingGoal.h"
+#include "types/BSPathingStart.h"
+#include "types/BSPathingRequest.h"
+#include "types/BSPathingNode.h"
+#include "types/BSVirtualPathingNode.h"
+#include "types/BSPathingSolution.h"
+#include "types/BSPathingFaceTarget.h"
 
 // @f4 0x142540250
 namespace ns_MovementAgentPathFollowerFlight_SetNewPath {
@@ -176,12 +186,6 @@ public:
                             const BSTSmartPointer<BSPathingSolution>& aspSolution) = 0;
 };
 
-// src: PC_PDB_2019 (BSBezierCurve: four control points)
-class BSBezierCurve
-{
-public:
-    NiPoint3 kPoints[4];
-};
 
 
 // src: PC_PDB_2019 (MovementAgentPathFollowerFlight, reduced)
@@ -257,10 +261,6 @@ float CalcTimeDeltaAdjustedGain(float, float);
 float InterpolateValue(float, float, float);
 void InterpolateVector(const NiPoint3 &, const NiPoint3 &, float, NiPoint3 &);
 } // namespace MovementUtils
-struct MovementHandlerUpdateDataSmallDelta {
-  char obstaclesAndMovement[0xc4];
-  float fTimeDelta;
-};
 struct MovementData {
   NiPoint3A MovementRotation, RotationSpeed;
   float fMovementSpeed;
@@ -299,11 +299,6 @@ public:
   float GetMinSpeed() const;
   float GetMaxSpeed() const;
   float DenormalizeSpeed(float) const;
-};
-class IMovementParameters : public BSIntrusiveRefCounted {
-public:
-  virtual ~IMovementParameters();
-  virtual float GetMaxSpeed() const;
 };
 class BSPathingRequest {
 public:
@@ -601,48 +596,10 @@ public:
   }
 };
 
-class BSPathingGoal {
-public:
-  float GetZAngle(const NiPoint3 &, float) const;
-  NiPoint3 TargetPoint;
-  float fTargetAngleTolerance;
-  BSPathingLocation Location;
-  float fZDelta, fGoalRadius, fNormalizedSpeedAtGoal;
-};
 
-class BSPathingStart {
-public:
-  BSPathingLocation Location;
-  float Tangent;
-};
 
-struct BSPathingRequest {
-  void *vtable;
-  unsigned uiRefCount;
-  BSPathingStart Start;
-  BSPathingGoal Goal;
-};
 
-class BSPathingNode;
-class BSVirtualPathingNode;
-struct BSPathingSolution : BSIntrusiveRefCounted {
-  BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112>>
-      VirtualPathingNodes;
-  int iFirstLoadedVirtualNodeIndex, iLastLoadedVirtualNodeIndex;
-  BSTArray<BSPathingNode, BSTArrayHeapAllocator> CurrentPathingNodes;
-};
 
-class BSPathingFaceTarget {
-public:
-  bool HasFaceTarget() const;
-  void ComputeTargetAngle(const IMovementState &arState,
-                          NiPoint3 &arRetAngle) const;
-
-  enum FACE_TARGET_TYPE : unsigned;
-  FACE_TARGET_TYPE eType;
-  NiPoint3 Point;
-  float fAngle, fAngleToleranceCCW, fAngleToleranceCW;
-};
 
 class __declspec(align(16)) MovementVector {
 public:

@@ -90,7 +90,6 @@ float hknpVehicleDefaultTransmission::calculatePrimaryTransmissionRatio(float ve
 }   // namespace ns_hknpVehicleDefaultTransmission_calculatePrimaryTransmissionRatio
 
 // @f4 0x141f96bb0
-namespace ns_hknpVehicleDefaultTransmission_calculatePrimaryTransmissionRatioKPH {
 // src: PC_PDB_2019 0x141f96bb0
 
 class hknpVehicleDefaultTransmission
@@ -110,7 +109,6 @@ float hknpVehicleDefaultTransmission::calculatePrimaryTransmissionRatioKPH(
     return calculatePrimaryTransmissionRatio(
         vehicleTopSpeedKPH * 0.621f, wheelRadius, maxEngineRpm, topGearRatio);
 }
-}   // namespace ns_hknpVehicleDefaultTransmission_calculatePrimaryTransmissionRatioKPH
 
 // @f4 0x141f96bd0
 namespace ns_hknpVehicleDefaultTransmission_calcMainTransmittedTorque {

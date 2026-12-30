@@ -2,6 +2,7 @@
 
 #include "hkbContext.h"
 #include "hkbGeneratorOutput.h"
+#include "types/hkbDockingTarget.h"
 
 class hkaSkeleton;
 
@@ -117,13 +118,6 @@ struct hkbDockingControlData
     hkQsTransformf m_boneFromTarget;
 };
 
-class hkbDockingTarget : public hkReferencedObject
-{
-public:
-    // src: PC_PDB_2019 0x141a7f110 (line target override)
-    virtual void getDockedTransform(const hkQsTransformf& referenceFromTarget,
-        hkReal blend, hkReal predictionTime, hkQsTransformf& desiredReferenceFromTarget) = 0;
-};
 
 // src: PC_PDB_2019 0x14188d050
 class hkbGeneratorOutputUtils

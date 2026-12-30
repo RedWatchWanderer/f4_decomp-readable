@@ -6,6 +6,9 @@
 #include <stdlib.h>
 #include <string.h>
 #include "NiPointer.h"
+#include "types/BGSLensFlare.h"
+#include "types/ImageSpaceBaseData.h"
+#include "types/BSLensFlareRenderData.h"
 
 // @f4 0x140651d00
 namespace ns_Sky_UpdateHDRValues {
@@ -20,7 +23,6 @@ namespace BSStringPool
 
 class TESWeather;
 class TESImageSpace;
-class BGSLensFlare;
 class NiTexture;
 
 namespace BSGraphics
@@ -75,19 +77,6 @@ inline const BSFixedString& BSFixedString::QEmptyString()
     return BSFixedString_QEmptyString_empty;
 }
 
-// src: PDB 1.10.155 (members, the size, 0x58)
-struct ImageSpaceBaseData
-{
-    ImageSpaceBaseData();
-
-    // src: PC_PDB_2019 0x14284c700 (WeightedAdd and its parameters)
-    static void WeightedAdd(ImageSpaceBaseData& aOp1AndDest, const ImageSpaceBaseData& aOp2, float afOp2Weigtht);
-
-    float fHDRDataA[9];
-    float fCinematicDataA[3];
-    float fTintDataA[4];
-    float fDOFDataA[6];
-};
 
 // src: PDB 1.10.155 (members, the size, 0x70)
 struct ImageSpaceLUTData
@@ -100,24 +89,7 @@ struct ImageSpaceLUTData
     BSGraphics::Texture* pTextureA[4];
 };
 
-// src: PC_PDB_2019 0x140127a00 (ClearTextures), 0x140129a20 (LoadTextures); src: PDB 1.10.155 (members, the size, 0x30)
-class BSLensFlareRenderData
-{
-public:
-    void ClearTextures();
-    void LoadTextures();
 
-    float FadeDistRadiusScale;
-    float ColorInfluence;
-    uint8_t unknown008[0x18];
-    uint8_t unknown020[0x8];
-    unsigned int uiRefCount;
-};
-
-// src: PDB 1.10.155 (bases in their order; the size, 0x50)
-class BGSLensFlare : public TESForm, public BSLensFlareRenderData
-{
-};
 
 // src: PDB 1.10.155 (base, members, the size, 0x90)
 class TESImageSpace : public TESForm

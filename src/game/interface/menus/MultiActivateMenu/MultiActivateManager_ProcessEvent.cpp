@@ -13,6 +13,12 @@
 #include <intrin.h>
 #include <new>
 #include "shared/BSAutoLockWriteLockPolicy.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "types/MenuOpenCloseEvent.h"
+#include "types/MenuModeCounterChangedEvent.h"
+#include "types/IMenu.h"
+#include "types/BSInputEventReceiver.h"
+#include "types/HUDModeType.h"
 
 enum MEM_CONTEXT
 {
@@ -36,7 +42,6 @@ public:
     MEM_CONTEXT eOldContext;
 };
 
-class DynamicMemoryManagementPol;
 
 // src: PC_PDB_2019 (BSStringT<char,-1,DynamicMemoryManagementPol>: pString, sLen, sMaxLen)
 template <class CharType, int Capacity, class MemoryPolicy>
@@ -90,7 +95,6 @@ public:
     TPointerTarget* pPtr;
 };
 
-struct MenuOpenCloseEvent;
 template <class T>
 class BSTEventSource;
 class TESObjectREFR;
@@ -299,10 +303,8 @@ enum UI_MESSAGE_TYPE
 };
 
 struct MenuModeChangeEvent;
-struct MenuModeCounterChangedEvent;
 struct TutorialEvent;
 namespace Scaleform { template <class C> class Ptr; }
-class IMenu;
 struct BSTDefaultScatterTable;
 struct UIMenuEntry;
 
@@ -317,13 +319,6 @@ public:
     unsigned char cNotifying;
 };
 
-class BSInputEventReceiver
-{
-protected:
-    virtual void PerformInputProcessing(const void* apQueueHead) = 0;
-private:
-    unsigned int uiUnknown08;
-};
 
 template <class Key, class Value, class Table>
 class BSTHashMap
@@ -371,7 +366,6 @@ public:
     static UIMessageQueue& QInstance() { return *BSTSingletonSDMBase_pinstanceS_UIMessageQueue; }
 };
 
-class HUDModeType;
 namespace InterfaceStrings
 {
     const BSFixedString& QMultiActivateMenu();

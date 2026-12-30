@@ -37,6 +37,29 @@
 #include "havok_base.h"
 #include <emmintrin.h>
 #include <xmmintrin.h>
+#include "types/PlayerCamera.h"
+#include "types/UIMessage.h"
+#include "types/HUDModeType.h"
+#include "types/MenuOpenCloseEvent.h"
+#include "types/IUIMessageData.h"
+#include "types/BGSKeyword.h"
+#include "types/TESObject.h"
+#include "types/TESFullName.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/TESIcon.h"
+#include "types/TESEnchantableForm.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSEquipType.h"
+#include "types/BGSMessageIcon.h"
+#include "types/BGSPickupPutdownSounds.h"
+#include "types/BGSBlockBashData.h"
+#include "types/TESDescription.h"
+#include "types/BGSInstanceNamingRulesForm.h"
+#include "types/BGSBodyPart.h"
+#include "types/ExtraDataList.h"
+#include "types/ShowingVATSCritAnim.h"
+#include "types/HUDModeInitParams.h"
+#include "AIProcess.h"
 
 // @f4 0x140bd3a50
 namespace ns_VATSMenu_ctor {
@@ -117,9 +140,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-class UIMessage;
 class IMenu;
-class HUDModeType;
 
 // Loads the menus' movies.  src: PC_PDB_2019 (class name)
 class BSScaleformManager {
@@ -198,7 +219,6 @@ namespace HUDMode {
 // SendHUDMessage::PopHudMode  // src: PC_PDB_2019 0x140ae1ff0 (the Buffout 4 PDB calls it PushHudMode)
 void SendHUDMessage_PushHudMode(const HUDModeType& mode);
 
-class MenuOpenCloseEvent;
 // A source of one event.  src: PC_PDB_2019 (class name)
 template <class Event>
 class BSTEventSource {
@@ -267,7 +287,6 @@ enum UI_MESSAGE_RESULTS {
     kMessageResult_PassOn = 2,
 };
 
-class IUIMessageData;
 
 // A message to a menu.  src: PC_PDB_2019 (class name and layout)
 class UIMessage {
@@ -281,9 +300,6 @@ public:
     UI_MESSAGE_TYPE eType;        // +10
 };
 
-// The data of a UI message.  src: PC_PDB_2019 (class name)
-class IUIMessageData : public UIMessage {
-};
 
 class BSString;
 
@@ -482,7 +498,6 @@ public:
 class GameMenuBase : public IMenu {
 };
 
-struct MenuOpenCloseEvent;
 
 
 // The VATS menu.  src: PC_PDB_2019 (class name and layout)
@@ -558,7 +573,6 @@ UI_MESSAGE_RESULTS VATSMenu::ProcessMessage(UIMessage& arMessage)
 
 // @f4 0x140bd5720
 namespace ns_VATSMenuPrivate_GetNumVATSRoundsToFire {
-class BGSKeyword;
 class TBO_InstanceData
 {
 public:
@@ -575,9 +589,6 @@ public:
 
 
 
-class TESObject : public TESForm
-{
-};
 
 // BoundData, ObjectTemplate, PreviewTransform and SoundTagComponent in the pdb; not used here.
 class TESBoundObject : public TESObject
@@ -593,61 +604,15 @@ class TESBoundObject : public TESObject
     uint64_t uiUnknown60; // meaning unknown
 };
 
-class TESFullName : public BaseFormComponent
-{
-    uint64_t uiUnknown8; // meaning unknown
-};
-
-class BGSModelMaterialSwap : public BaseFormComponent
-{
-    uint64_t uiUnknown8; // meaning unknown
-    uint64_t uiUnknown10; // meaning unknown
-    uint64_t uiUnknown18; // meaning unknown
-    uint64_t uiUnknown20; // meaning unknown
-    uint64_t uiUnknown28; // meaning unknown
-    uint64_t uiUnknown30; // meaning unknown
-    uint64_t uiUnknown38; // meaning unknown
-};
-
-class TESIcon : public BaseFormComponent
-{
-    uint64_t uiUnknown8; // meaning unknown
-};
-
-class TESEnchantableForm : public BaseFormComponent
-{
-    uint64_t uiUnknown8; // meaning unknown
-    uint64_t uiUnknown10; // meaning unknown
-};
-
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-    uint64_t uiUnknown8; // meaning unknown
-};
-
-class BGSEquipType : public BaseFormComponent
-{
-    uint64_t uiUnknown8; // meaning unknown
-};
 
 
-class BGSMessageIcon : public BaseFormComponent
-{
-    uint64_t uiUnknown8; // meaning unknown
-    uint64_t uiUnknown10; // meaning unknown
-};
 
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-    uint64_t uiUnknown8; // meaning unknown
-    uint64_t uiUnknown10; // meaning unknown
-};
 
-class BGSBlockBashData : public BaseFormComponent
-{
-    uint64_t uiUnknown8; // meaning unknown
-    uint64_t uiUnknown10; // meaning unknown
-};
+
+
+
+
+
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
 {
@@ -655,16 +620,7 @@ class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
     uint64_t uiUnknown18; // meaning unknown
 };
 
-class TESDescription : public BaseFormComponent
-{
-    uint64_t uiUnknown8; // meaning unknown
-    uint64_t uiUnknown10; // meaning unknown
-};
 
-class BGSInstanceNamingRulesForm : public BaseFormComponent
-{
-    uint64_t uiUnknown8; // meaning unknown
-};
 
 class TESObjectWEAP :
     public TESBoundObject,
@@ -1335,7 +1291,6 @@ public:
   operator T *() const { return m_pObject; }
 };
 
-class BGSKeyword;
 extern BGSKeyword *VATSRestrictedTarget_DO_pForm;
 // The keyword subobject takes a keyword and a context in its second virtual slot.
 class KeywordInterface {
@@ -1348,7 +1303,6 @@ static inline NiAVObject *Get3D(TESObjectREFR *ref) {
   typedef NiAVObject *(*Getter)(TESObjectREFR *);
   return (*reinterpret_cast<Getter **>(ref))[140](ref);
 }
-class BGSBodyPart;
 class BGSBodyPartData {
 public:
   template <class F> void ForEachPart(const F &);
@@ -1768,7 +1722,6 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
 {
 };
-class ExtraDataList;
 
 
 
@@ -2591,7 +2544,6 @@ public:
 };
 }
 
-class ShowingVATSCritAnim;
 
 extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingVATSCritAnim> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim;
 extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingVATSCritAnim[];
@@ -2818,7 +2770,6 @@ public:
 };
 
 // The HUD modes a HUD part shows in.  src: PC_PDB_2019 (struct name)
-struct HUDModeInitParams;
 
 // One part of the HUD.  src: PC_PDB_2019 (class name); size src: reasoned (the first member of each part at +0xF8)
 class HUDComponentBase : public BSGFxShaderFXTarget {
@@ -2904,11 +2855,6 @@ public:
     const char* data;
 };
 
-class UIMessage {
-public:
-    virtual ~UIMessage();
-    uint8_t pad08[0x10];
-};
 
 class IUIMessageData : public UIMessage {
 public:
@@ -2986,7 +2932,6 @@ template <class T, uint32_t N>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> > {
 };
 
-class BGSBodyPart;
 
 namespace VATSMenuPrivate {
 
@@ -3741,7 +3686,6 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
 {
 };
-class ExtraDataList;
 
 
 
@@ -3794,12 +3738,6 @@ public:
 
 BSExtraData* GetRefractionPropertyExtraData(const ExtraDataList* apList);
 
-class AIProcess
-{
-public:
-    enum FADE_STATE : int;
-    FADE_STATE GetFadeState() const;
-};
 
 class TESForm
 {
@@ -4171,11 +4109,6 @@ private:
     }
 };
 
-class PlayerCamera
-{
-public:
-    bool GetCameraPosition(NiPoint3& arPos, bool abUseHeadPos);
-};
 
 class ProcessLists
 {

@@ -3,66 +3,13 @@
 // src: PC_PDB_2019 0x14214ecd0
 #include <new>
 #include <string.h>
+#include "types/ID3D11ShaderResourceView.h"
+#include "types/ID3D11DepthStencilView.h"
+#include "types/ID3D11DeviceContext.h"
 
-struct ID3D11ShaderResourceView;
 struct ID3D11SamplerState;
 struct ID3D11RenderTargetView;
-struct ID3D11DepthStencilView;
 
-struct ID3D11DeviceContext
-{
-    virtual long __stdcall QueryInterface() = 0;
-    virtual unsigned long __stdcall AddRef() = 0;
-    virtual unsigned long __stdcall Release() = 0;
-    virtual void __stdcall GetDevice() = 0;
-    virtual long __stdcall GetPrivateData() = 0;
-    virtual long __stdcall SetPrivateData() = 0;
-    virtual long __stdcall SetPrivateDataInterface() = 0;
-    virtual void __stdcall VSSetConstantBuffers() = 0;
-    virtual void __stdcall PSSetShaderResources() = 0;
-    virtual void __stdcall PSSetShader() = 0;
-    virtual void __stdcall PSSetSamplers() = 0;
-    virtual void __stdcall VSSetShader() = 0;
-    virtual void __stdcall DrawIndexed() = 0;
-    virtual void __stdcall Draw() = 0;
-    virtual long __stdcall Map() = 0;
-    virtual void __stdcall Unmap() = 0;
-    virtual void __stdcall PSSetConstantBuffers() = 0;
-    virtual void __stdcall IASetInputLayout() = 0;
-    virtual void __stdcall IASetVertexBuffers() = 0;
-    virtual void __stdcall IASetIndexBuffer() = 0;
-    virtual void __stdcall DrawIndexedInstanced() = 0;
-    virtual void __stdcall DrawInstanced() = 0;
-    virtual void __stdcall GSSetConstantBuffers() = 0;
-    virtual void __stdcall GSSetShader() = 0;
-    virtual void __stdcall IASetPrimitiveTopology() = 0;
-    virtual void __stdcall VSSetShaderResources() = 0;
-    virtual void __stdcall VSSetSamplers() = 0;
-    virtual void __stdcall Begin() = 0;
-    virtual void __stdcall End() = 0;
-    virtual long __stdcall GetData() = 0;
-    virtual void __stdcall SetPredication() = 0;
-    virtual void __stdcall GSSetShaderResources() = 0;
-    virtual void __stdcall GSSetSamplers() = 0;
-    virtual void __stdcall OMSetRenderTargets(unsigned numViews, ID3D11RenderTargetView* const* renderTargetViews, ID3D11DepthStencilView* depthStencilView) = 0;
-    virtual void __stdcall OMSetRenderTargetsAndUnorderedAccessViews() = 0;
-    virtual void __stdcall OMSetBlendState() = 0;
-    virtual void __stdcall OMSetDepthStencilState() = 0;
-    virtual void __stdcall SOSetTargets() = 0;
-    virtual void __stdcall DrawAuto() = 0;
-    virtual void __stdcall DrawIndexedInstancedIndirect() = 0;
-    virtual void __stdcall DrawInstancedIndirect() = 0;
-    virtual void __stdcall Dispatch() = 0;
-    virtual void __stdcall DispatchIndirect() = 0;
-    virtual void __stdcall RSSetState() = 0;
-    virtual void __stdcall RSSetViewports() = 0;
-    virtual void __stdcall RSSetScissorRects() = 0;
-    virtual void __stdcall CopySubresourceRegion() = 0;
-    virtual void __stdcall CopyResource() = 0;
-    virtual void __stdcall UpdateSubresource() = 0;
-    virtual void __stdcall CopyStructureCount() = 0;
-    virtual void __stdcall ClearRenderTargetView(ID3D11RenderTargetView* renderTargetView, const float colorRGBA[4]) = 0;
-};
 
 namespace Scaleform {
 

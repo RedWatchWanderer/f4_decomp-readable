@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include "hknpCollisionTypes.h"
+#include "types/hknpCollisionDetector.h"
 
 // @f4 0x14176bab0
 namespace ns_hknpCompositeCollisionDetector_moveAndConsumeChildCachesZeroJacobianPointers {
@@ -289,11 +290,6 @@ struct hknpCompositeCollisionCache
     uint8_t pad30[0x10];
 };
 
-class hknpCollisionDetector
-{
-public:
-    virtual ~hknpCollisionDetector();
-};
 
 class hknpCompositeCollisionDetector : public hknpCollisionDetector
 {
@@ -448,7 +444,6 @@ void target(void* unused, Context_176b* ctx, void* arg2, uint8_t* arg3,
 }   // namespace ns_hknpCompositeCollisionDetector_destructCollisionCache
 
 // @f4 0x14176c000
-namespace ns_hknpShapeKeyArrayCacheCdDetector_destructCollisionCache {
 // Minimal declarations needed for the target's signature. Only the target is defined.
 class hknpCollisionCacheStream;
 
@@ -476,7 +471,6 @@ void hknpShapeKeyArrayCacheCdDetector::destructCollisionCache(
 	hknpCollisionCacheDestructReason::Enum reason)
 {
 }
-}   // namespace ns_hknpShapeKeyArrayCacheCdDetector_destructCollisionCache
 
 // @f4 0x14176c010
 void hknpCollisionCacheUtils_getLeafShapeKeys(uint32_t *cache,uint32_t *shapeKeyA,uint32_t *shapeKeyB)

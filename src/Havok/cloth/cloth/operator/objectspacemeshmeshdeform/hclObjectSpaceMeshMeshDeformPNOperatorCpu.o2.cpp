@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <windows.h>
 #include <intrin.h>
+#include "types/hclBuffer.h"
 
 // @f4 0x141eb87c0
 namespace ns_hclObjectSpaceMeshMeshDeformPNOperator_ctor_hclObjectSpaceMeshMeshDeformPNOperatorCp {
@@ -197,7 +198,6 @@ namespace hclNSObjectSpaceDeformer
     struct IgnoreComponent;
 }
 
-class hclBuffer;
 
 class hclObjectSpaceMeshMeshDeformOperator
 {
@@ -216,10 +216,6 @@ struct BlockArray
     int m_capacity;
 };
 
-class hclBuffer
-{
-    char m_data[272];
-};
 
 class hclObjectSpaceMeshMeshDeformPNOperator : public hclObjectSpaceMeshMeshDeformOperator
 {

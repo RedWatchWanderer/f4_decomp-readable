@@ -6,7 +6,6 @@
 
 // @f4 0x14284c240
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_BSParticleShaderEmitter_InitParticle {
 #define NIPOINT3_SPECIAL_MEMBERS
 
 extern const float real_3f800000;
@@ -85,5 +84,4 @@ void BSParticleShaderEmitter::InitParticle(unsigned int auiIndex, NiPoint3& arPo
         pTextureAnims[auiIndex].fCurrentFrame = static_cast<float>(uiStart) + fRandomFrame;
     }
 }
-}   // namespace ns_BSParticleShaderEmitter_InitParticle
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

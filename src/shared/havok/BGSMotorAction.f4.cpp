@@ -14,6 +14,8 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "hknpCollisionTypes.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/InitActionI.h"
 
 // @f4 0x140059c20
 namespace ns_BGSMotorAction_GetVelForce {
@@ -406,11 +408,6 @@ class BSFlattenedBoneTree {
 public:
     static bool GetBoneByName(NiAVObject* apRoot, const BSFixedString& arName, BSFlattenedBoneRef& arRef);
 };
-class bhkNPCollisionObject {
-public:
-    static bhkNPCollisionObject* GetbhkNPCollisionObject(NiAVObject* apObject);
-    hknpBodyId GetBodyId() const;
-};
 hknpBSWorld* bhkNPCollisionObject_AccessWorld(bhkNPCollisionObject* apCollision);
 
 class hknpAction : public hkReferencedObject {
@@ -520,14 +517,8 @@ struct TESObjectREFR_VTable
     NiAVObject* (__fastcall* Get3D)(const TESObjectREFR*);
 };
 
-struct bhkNPCollisionObject;
 struct hknpBSWorld;
 
-struct InitActionI
-{
-    virtual ~InitActionI();
-    InitActionI* upNext;
-};
 
 namespace BGSMotorAction
 {

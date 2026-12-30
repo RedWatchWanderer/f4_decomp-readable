@@ -8,6 +8,11 @@
 #include <new>
 #include "TESObjectREFR.h"
 #include "BSHandleRefObject.h"
+#include "types/ScrapHeap.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/INTERIOR_DATA.h"
+#include "types/TESObjectLAND.h"
+#include "types/NavMeshArray.h"
 
 // @f4 0x1403b8680
 namespace ns_TESObjectCELL_PickRandomTeleportDoorInSpace {
@@ -23,7 +28,6 @@ public:
     TESObjectCELL* GetPersistentCell() const;
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : heap(nullptr), data(nullptr), capacity(0) {}
@@ -109,7 +113,6 @@ TESObjectREFR* TESObjectCELL::PickRandomTeleportDoorInSpace(TESForm* source, TES
 
 // @f4 0x1403bb660
 namespace ns_TESObjectCELL_ChangeWorldSpace {
-class ScrapHeap;
 class TESObjectCELL;
 class TESWorldSpace;
 class TESForm;
@@ -174,7 +177,6 @@ class Actor;
 
 // A placed object.  src: PC_PDB_2019 TESObjectREFR (BSHandleRefObject at 0x20, spExtraList at 0x100)
 class TESBoundObject;
-class LOADED_REF_DATA;
 class BGSInventoryList;
 class TESObjectREFR : public TESForm {
 public:
@@ -378,9 +380,6 @@ public:
 void UpdateUnlockedReferenceOwner(void* apOwner, void* apRef);
 
 // A cell.  src: PC_PDB_2019 TESObjectCELL (ReferencesA at 0x70, kSpinLock at 0xc0, pWorldSpace at 0xc8)
-class INTERIOR_DATA;
-class TESObjectLAND;
-class NavMeshArray;
 class TESObjectCELL : public TESForm {
 public:
     void CellRefLockExit() { kSpinLock.Unlock(); }

@@ -4,6 +4,7 @@
 #include "NiRefObject.h"
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
+#include "types/BSMagicShaderParticles.h"
 
 // @f4 0x140c80570
 namespace ns_ShaderReferenceEffect_Update {
@@ -140,13 +141,6 @@ public:
   bool bFinished, bOwnController;
   virtual bool Update(float) throw();
   bool CheckAge() const throw();
-};
-class BSMagicShaderParticles {
-public:
-  void *spProtoSystem, *spParticlesRoot;
-  bool bHasData;
-  char particleState[15];
-  void Stop() throw();
 };
 struct ShaderColor {
   float r, g, b, a;

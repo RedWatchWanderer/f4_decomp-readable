@@ -4,6 +4,7 @@
 #include <new>
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "types/BGSAction.h"
 
 // @f4 0x140f1e760
 namespace ns_TESActionData_CreateCopy {
@@ -16,7 +17,6 @@ public:
     const char* text;
 };
 class TESObjectREFR;
-class BGSAction;
 class ActionInput {
 public:
     virtual ~ActionInput();

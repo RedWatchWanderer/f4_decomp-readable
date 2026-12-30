@@ -8,20 +8,17 @@
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
 #include "fields/hknpWorld.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpBodyIdPair.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
 
 // @f4 0x14176e300
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCollisionCacheManager_filterBodyPairs {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hknpBodyIdBaseDiscriminant;
 
 
-struct hknpBodyIdPair
-{
-    hknpBodyId m_bodyA;
-    hknpBodyId m_bodyB;
-};
 
 
 struct hknpBody
@@ -155,7 +152,6 @@ namespace ns_hknpCollisionCacheManager_ctor {
 // grids of stream ranges (Havok/Physics/Physics/Dynamics/World/CacheManager/hknpCollisionCacheManager.cpp).
 
 class hkMemoryAllocator;
-class hkThreadLocalBlockStreamAllocator;
 
 
 struct hkArrayUtil
@@ -242,11 +238,6 @@ namespace hkBlockStreamBase
     };
 }
 
-struct hknpBodyIdPair
-{
-    unsigned int m_bodyA;
-    unsigned int m_bodyB;
-};
 
 class hknpCollisionCacheStream : public hkBlockStreamBase::Stream
 {
@@ -378,7 +369,6 @@ void hknpCollisionCacheManager_dispatchBodyPairs(int64_t self,int64_t world,uint
 
 // @f4 0x14176eeb0
 namespace ns_hknpCollisionCacheManager_sortNewCaches {
-class hkThreadLocalBlockStreamAllocator;
 
 namespace hkBlockStreamBase {
 class Range { public:

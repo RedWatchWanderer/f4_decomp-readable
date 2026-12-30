@@ -12,6 +12,13 @@
 #include "shared/ActorStance.h"
 #include "shared/BGSEquipIndex.h"
 #include "TESObjectREFR.h"
+#include "types/CombatCoverEdge.h"
+#include "types/BSNavmesh.h"
+#include "types/CombatConnectedCoverLocation.h"
+#include "types/BSNavmeshCoverEdge.h"
+#include "types/BSNavmeshEdgeHandle.h"
+#include "Actor.h"
+#include "types/BSNavmeshInfo.h"
 
 // @f4 0x141008880
 namespace ns_CombatCoverEdge_GetCoverHeight_CombatCoverUtilities {
@@ -595,10 +602,6 @@ public:
   float fActorLowAttackOffset;
 };
 
-class CombatCoverEdge {
-public:
-  char pad[88];
-};
 
 class CombatCoverEdgeSegment {
 public:
@@ -773,13 +776,6 @@ namespace ns_CombatCoverUtilities_FindConnectedCoverLocations_CombatCoverLocatio
 
 extern float real_7f7fffff; // the large distance constant
 
-class BSNavmesh {
-public:
-    virtual ~BSNavmesh();
-    virtual uint32_t QNavmeshID() const = 0;
-
-    bool GetEdgeForCoverEdge(uint16_t ausCoverIndex, uint16_t& arusTriangle, int& ariEdge) const;
-};
 
 class BSNavmeshInfo {
 public:
@@ -908,11 +904,6 @@ public:
     float fCurrentCoverOffset;                          // 0x168
 };
 
-class CombatConnectedCoverLocation {
-public:
-    uint64_t unk00;           // 0x00
-    uint64_t unk08;           // 0x08
-};
 
 template <class Element, int Size>
 class BSTSmallArray {
@@ -1063,13 +1054,6 @@ bool CombatCoverUtilities::FindConnectedCoverLocations(
 // @f4 0x14100d3d0
 namespace ns_CombatCoverUtilities_CalculateCoverAttackOffset {
 
-class CombatCoverEdge
-{
-public:
-    char hEdge[0x30];       // BSNavmeshEdgeHandle hEdge + NiPoint3 VertexArray[2]
-    NiPoint3 Normal;        // 0x30
-    NiPoint3 EdgeVector;    // 0x3c
-};
 
 class CombatCoverData
 {
@@ -1160,12 +1144,6 @@ extern float real_3f800000;     // upper bound of the normalized offset
 extern float BSNavmeshCoverEdgeBase_VERTEX_POSITION_MULT;     // 1 / 65535 position scale
 extern uint32_t BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask;  // cover edge flag mask
 
-class BSNavmeshCoverEdge
-{
-public:
-    uint16_t usVertexArray[2];  // 0
-    uint32_t uiData;            // 4
-};
 
 class BSNavmesh
 {
@@ -1267,25 +1245,7 @@ extern SettingT<GameSettingCollection> fCombatCoverCheckCoverHeightMin;
 extern SettingT<GameSettingCollection> fCombatCoverCheckCoverHeightOffset;
 
 
-class BSNavmeshEdgeHandle
-{
-public:
-    uint64_t uiUnknown00;   // meaning unknown
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-};
 
-class CombatCoverEdge
-{
-public:
-    BSNavmeshEdgeHandle hEdge;
-    NiPoint3 VertexArray[2];
-    NiPoint3 Normal;
-    NiPoint3 EdgeVector;
-    float fLength;
-    unsigned int uiCoverKey;
-    unsigned short usCoverEdgeIndexArray[2];
-};
 
 template <class T>
 class CombatFlagsT
@@ -1464,27 +1424,9 @@ namespace ns_CombatCoverUtilities_CalculateCoverLocations_Actor {
 
 
 
-class Actor {
-public:
-  BGSEquipIndex GetRangedWeaponEquipIndex() const;
-  float GetFireLocationHorizontalOffset(BGSEquipIndex aEquipIndex,
-                                        const ActorStance &arStance) const;
-};
 extern float Actor_GetForwardLength(const Actor *self);
 extern float Actor_GetWidth(const Actor *self);
 
-class BSNavmeshInfo;
-class CombatCoverEdge {
-public:
-  BSNavmeshInfo* pNavmeshInfo;
-  char Data[0x10];
-  NiPoint3 VertexArray[2];
-  NiPoint3 Normal;
-  NiPoint3 EdgeVector;
-  float fLength;
-  unsigned int uiCoverKey;
-  unsigned short usCoverEdgeIndexArray[2];
-};
 
 class CombatCoverEdgeSegment {
 public:

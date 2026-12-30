@@ -5,25 +5,12 @@
 #include <cfloat>
 #include <float.h>
 #include <math.h>
+#include "types/BSPathingSpline.h"
 
 // @f4 0x1424d62b0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
-namespace ns_BSPathingSpline_FindTangentOnSpline {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (layout)
-class BSPathingSpline
-{
-public:
-    NiPoint3 c3;
-    NiPoint3 c2;
-    NiPoint3 c1;
-    NiPoint3 c0;
-    NiPoint3 SplineDelta;
-    float fOneOverDeltaSqrXYLength;
-
-    void FindTangentOnSpline(float afParameter, NiPoint3& arReturnTangent) const;
-};
 
 // src: PC_PDB_2019 0x1424d62b0
 void BSPathingSpline::FindTangentOnSpline(float afParameter, NiPoint3& arReturnTangent) const
@@ -34,7 +21,6 @@ void BSPathingSpline::FindTangentOnSpline(float afParameter, NiPoint3& arReturnT
         arReturnTangent.z = (tangent.y * SplineDelta.y + tangent.x * SplineDelta.x) * SplineDelta.z * fOneOverDeltaSqrXYLength;
     }
 }
-}   // namespace ns_BSPathingSpline_FindTangentOnSpline
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
 // @f4 0x1424d6370

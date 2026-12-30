@@ -7,6 +7,7 @@
 #include "OBJ_REFR.h"
 #include "BSHandleRefObject.h"
 #include "shared/BGSObjectInstance.h"
+#include "types/BGSObjectInstanceExtra.h"
 
 // src: PC_PDB_2019 0x1401c4150 (function name and parameters)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, enumerator values, bases, layouts
@@ -223,7 +224,6 @@ class ModelReferenceEffect;
 class TESObjectARMA;
 class TESModel;
 class BGSTextureSet;
-class BGSObjectInstanceExtra;
 struct NamedEntry;
 
 // src: PDB 1.10.155 (base; the size, 0x10)

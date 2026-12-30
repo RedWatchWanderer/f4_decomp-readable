@@ -1,4 +1,6 @@
 #include <string.h>
+#include "types/DXGI_SAMPLE_DESC.h"
+#include "types/DXGI_RATIONAL.h"
 enum { SW_SHOWNORMAL = 1, SWP_NOSIZE = 1, SWP_NOMOVE = 2 };
 
 struct HWND__;
@@ -13,8 +15,6 @@ extern "C" __declspec(dllimport) int __stdcall SetWindowPos(HWND, HWND, int, int
 enum DXGI_FORMAT { DXGI_FORMAT_R8G8B8A8_UNORM = 28 };
 enum DXGI_MODE_SCALING { DXGI_MODE_SCALING_UNSPECIFIED = 0 };
 enum DXGI_MODE_SCANLINE_ORDER { DXGI_MODE_SCANLINE_ORDER_UNSPECIFIED = 0 };
-struct DXGI_SAMPLE_DESC { unsigned int Count, Quality; };
-struct DXGI_RATIONAL { unsigned int Numerator, Denominator; };
 struct DXGI_MODE_DESC {
     unsigned int Width, Height;
     DXGI_RATIONAL RefreshRate;

@@ -7,6 +7,8 @@
 #include <stddef.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "types/TESTopic.h"
+#include "types/BGSTopicSubtypeUnion.h"
 
 // @f4 0x140725120
 namespace ns_PackageEventAction_ctor {
@@ -72,8 +74,6 @@ void PackageEventAction_GetTopicInfo(void* self, void* apSpeaker)
 namespace ns_PackageEventAction_Load {
 struct TESFile;
 struct TESIdleForm;
-struct TESTopic;
-struct BGSTopicSubtypeUnion;
 
 // src: PDB 1.10.155
 void BGSTopicSubtypeUnion_SetTopic(BGSTopicSubtypeUnion* aUnion, TESTopic* aTopic);
@@ -82,11 +82,6 @@ int TESFile_GetTESChunk(TESFile* aFile);
 void TESFile_NextChunk(TESFile* aFile);
 void TESFile_GetChunkData_uint(TESFile* aFile, unsigned int* outData, unsigned int aSize);
 
-// src: PDB 1.10.155
-struct BGSTopicSubtypeUnion
-{
-  unsigned int value;
-};
 
 // src: PDB 1.10.155
 struct PackageEventAction

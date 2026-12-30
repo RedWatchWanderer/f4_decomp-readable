@@ -14,6 +14,7 @@
 #include <DirectXMath.h>
 #include <math.h>
 #include "shared/NiColor.h"
+#include "types/BGSLightingTemplate.h"
 
 // Kit NiMatrix3.h declares MakeZRotation / MakeYRotation / operator* out of line;
 // the game inlines these DirectXMath bodies here (Win8 SDK <DirectXMath.h>).
@@ -195,10 +196,6 @@ public:
     unsigned int GetDataDirectionalZ();
 };
 
-class BGSLightingTemplate {
-public:
-    unsigned int GetDataDirectionalZ();
-};
 extern unsigned int BGSLightingTemplate_GetDataDirectionalXY(BGSLightingTemplate *self); // BGSLightingTemplate::GetDataDirectionalXY
 
 class TESWeather {

@@ -7,6 +7,7 @@
 #include "stddef.h"
 #include "shared/NiFrustum.h"
 #include "shared/BSTPointDefaultOps.h"
+#include "types/BSMultiBoundShape.h"
 
 class ScrapHeap {
 public:
@@ -101,7 +102,6 @@ public:
                                    unsigned int &auiOutCount, unsigned int *apOut);
 };
 
-class BSMultiBoundShape;
 
 class BSOcclusionShape {
 public:

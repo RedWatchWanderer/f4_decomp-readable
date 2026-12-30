@@ -47,6 +47,25 @@
 #include "shared/BSPathingLockData.h"
 #include "shared/BSPathingActorAttributes.h"
 #include "fields/CombatBehaviorThread.h"
+#include "types/CombatBehaviorContextFlankingMovement.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/BSNavmesh.h"
+#include "types/BSFastNavmeshTriLocation.h"
+#include "types/CombatPathingGoalPolicyLocation.h"
+#include "types/CombatPathingGoalPolicyFindTargetLocation.h"
+#include "types/BSPathingLOSGridMap.h"
+#include "types/BSPathingLOSMap.h"
+#include "types/IMovementParameters.h"
+#include "types/BSPathingStart.h"
+#include "types/BSPathingGoal.h"
+#include "types/BSPathingSearchAreaRestrictions.h"
+#include "types/BSPathingRestrictions.h"
+#include "types/MeanderSettingsData.h"
+#include "types/BSPathingSolution.h"
+#include "types/CombatPathingGoalPolicyStandard.h"
+#include "types/CombatPathingGoalPolicyDistract.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x14112aff0
 namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFlank_CombatPathingSearchPolicyTunnel {
@@ -2959,7 +2978,6 @@ struct SingletonArray
 extern "C" SingletonArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextFlankingMovement() throw();
 extern "C" void CombatBehaviorContextFlankingMovement_dtor(void*) throw();
 
-class CombatBehaviorContextFlankingMovement;
 template <class T>
 class CombatBehaviorTreeCreateContextNode {
 public:
@@ -7230,7 +7248,6 @@ void LoadedObject::CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyDist
 // @f4 0x141134fa0
 namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFlank {
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer;
 
 
 
@@ -7239,7 +7256,6 @@ class CombatObject : public NiRefObject {
 };
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -7254,32 +7270,15 @@ class CombatFlankingSearchData : public CombatObject {
 
 
 class CombatPathingRequest;
-class BSNavmesh;
 
 
-// A point on a triangle of a navmesh.  src: PC_PDB_2019 BSFastNavmeshTriLocation
-struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
-    NiPoint3 Location;
-};
 
 
-// Goal policy: a goal location.  src: PC_PDB_2019 CombatPathingGoalPolicyLocation
-class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy {
-public:
-    BSFastNavmeshTriLocation Goal;
-};
 
 // Goal policy: the standard goal.  src: PC_PDB_2019 CombatPathingGoalPolicyStandard
 class CombatPathingGoalPolicyStandard : public CombatPathingGoalPolicyLocation {
 };
 
-// Goal policy: a goal found by a target location search.  src: PC_PDB_2019 CombatPathingGoalPolicyFindTargetLocation
-class CombatPathingGoalPolicyFindTargetLocation : public CombatPathingGoalPolicyStandard {
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    NiPointer<CombatTargetLocationSearch> spTargetLocationSearch;
-};
 
 // src: PC_PDB_2019 CombatPathingGoalPolicyFlank
 class CombatPathingGoalPolicyFlank : public CombatPathingGoalPolicyFindTargetLocation {
@@ -7499,15 +7498,6 @@ public:
 
 
 
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    template <class T, class Handle>
-    bool LoadFormID(BSPointerHandle<T, Handle>& handle);
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
@@ -7642,8 +7632,6 @@ public:
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;    // the combat path manager
 
-class BSPathingLOSGridMap;
-class BSPathingLOSMap;
 
 // src: PC_PDB_2019 (CombatCoveredPath)
 class CombatCoveredPath : public CombatPath
@@ -7689,23 +7677,7 @@ public:
     float fFlankDistance;           // 20
 };
 
-// src: symbol map (CombatPathingSearchPolicyStandard)
-class CombatPathingSearchPolicyStandard
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 
-    uint8_t pad00[0x18];
-};
-
-// src: PC_PDB_2019 (CombatPathDestinationLocation)
-class CombatPathDestinationLocation
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    uint8_t pad00[0x20];
-};
 // src: symbol map (CombatPathingRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
 class CombatPathingRequestGeneric
@@ -7910,15 +7882,6 @@ public:
 
 
 
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    template <class T, class Handle>
-    bool LoadFormID(BSPointerHandle<T, Handle>& handle);
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
@@ -8053,8 +8016,6 @@ public:
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;    // the combat path manager
 
-class BSPathingLOSGridMap;
-class BSPathingLOSMap;
 
 // src: PC_PDB_2019 (CombatSharedPathT<T>)
 template <class T>
@@ -8087,23 +8048,7 @@ public:
     float fFlankDistance;           // 20
 };
 
-// src: symbol map (CombatPathingSearchPolicyStandard)
-class CombatPathingSearchPolicyStandard
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 
-    uint8_t pad00[0x18];
-};
-
-// src: PC_PDB_2019 (CombatPathDestinationLocation)
-class CombatPathDestinationLocation
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    uint8_t pad00[0x20];
-};
 // src: symbol map (CombatPathingRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
 class CombatPathingRequestGeneric
@@ -8304,15 +8249,6 @@ public:
 
 
 
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    template <class T, class Handle>
-    bool LoadFormID(BSPointerHandle<T, Handle>& handle);
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
@@ -8447,8 +8383,6 @@ public:
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;    // the combat path manager
 
-class BSPathingLOSGridMap;
-class BSPathingLOSMap;
 
 // src: PC_PDB_2019 (CombatCoveredPath)
 class CombatCoveredPath : public CombatPath
@@ -8479,23 +8413,7 @@ public:
     float fFlankDistance;           // 20
 };
 
-// src: symbol map (CombatPathingSearchPolicyStandard)
-class CombatPathingSearchPolicyStandard
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 
-    uint8_t pad00[0x18];
-};
-
-// src: PC_PDB_2019 (CombatPathDestinationLocation)
-class CombatPathDestinationLocation
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    uint8_t pad00[0x20];
-};
 // src: symbol map (CombatPathingRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
 class CombatPathingRequestGeneric
@@ -8689,15 +8607,6 @@ public:
 
 
 
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    template <class T, class Handle>
-    bool LoadFormID(BSPointerHandle<T, Handle>& handle);
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
@@ -8832,8 +8741,6 @@ public:
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;    // the combat path manager
 
-class BSPathingLOSGridMap;
-class BSPathingLOSMap;
 
 // src: PC_PDB_2019 (CombatPathingGoalPolicyFlankDistant)
 class CombatPathingGoalPolicyFlankDistant : public CombatPathingGoalPolicy
@@ -8851,23 +8758,7 @@ public:
     float fFlankDistance;           // 20
 };
 
-// src: symbol map (CombatPathingSearchPolicyStandard)
-class CombatPathingSearchPolicyStandard
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 
-    uint8_t pad00[0x18];
-};
-
-// src: PC_PDB_2019 (CombatPathDestinationLocation)
-class CombatPathDestinationLocation
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    uint8_t pad00[0x20];
-};
 // src: symbol map (CombatPathingRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
 class CombatPathingRequestGeneric
@@ -8954,7 +8845,6 @@ public:
 
 
 class BSPathingAvoidNodeArray;
-class IMovementParameters;
 
 // A BSTArray on the heap allocator.  src: PC_PDB_2019 BSTArray layout
 template <class T>
@@ -8963,41 +8853,9 @@ class Unknown_HeapArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // A place on the navmesh.  src: PC_PDB_2019 BSPathingLocation
 
-// Where a path starts.  src: PC_PDB_2019 BSPathingStart
-struct BSPathingStart {
-    BSPathingLocation Location;
-    float Tangent;
-};
 
-// Where a path ends.  src: PC_PDB_2019 BSPathingGoal
-struct BSPathingGoal {
-    // Moves the goal; the client data of the old location stays.
-    void SetLocation(const BSPathingLocation& arLocation)
-    {
-        uint8_t uiClientData = Location.uiClientData;
-        Location = arLocation;
-        Location.uiClientData = uiClientData;
-    }
 
-    NiPoint3 TargetPoint;
-    float fTargetAngleTolerance;
-    BSPathingLocation Location;
-    float fZDelta;
-    float fGoalRadius;
-    float fNormalizedSpeedAtGoal;
-};
 
-// The area a search stays in.  src: PC_PDB_2019 BSPathingSearchAreaRestrictions
-struct BSPathingSearchAreaRestrictions {
-    NiPoint3 Center;
-    float fRadius;
-};
-
-// The restrictions of a search.  src: PC_PDB_2019 BSPathingRestrictions
-struct BSPathingRestrictions {
-    BSPathingAvoidNodeArray* spAvoidNodeArray;
-    BSPathingSearchAreaRestrictions AreaRestrictions;
-};
 
 
 // A BSTSmallArray<unsigned int, 1>.  src: PC_PDB_2019 BSTSmallArray layout
@@ -9016,12 +8874,6 @@ struct MovementActorAvoidanceParameters {
     uint32_t uiFlags;
 };
 
-// How a path meanders.  src: PC_PDB_2019 MeanderSettingsData
-struct MeanderSettingsData {
-    int32_t eType;
-    NiPoint2 AmplitudeRange;
-    NiPoint2 WavelengthRange;
-};
 
 // A request for a path.  src: PC_PDB_2019 BSPathingRequest, f4decomp_symbols.json (CopyTo)
 class BSPathingRequest : public BSIntrusiveRefCounted {
@@ -9043,8 +8895,6 @@ public:
     bool bDisablePathEndIdle;
 };
 
-class BGSLoadGameBuffer;
-class BSPathingSolution;
 class CombatPathingSearchArea;
 
 // A handle to an actor.  src: PC_PDB_2019 BSPointerHandle
@@ -9061,52 +8911,13 @@ public:
     T Flags;
 };
 
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
-
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
 };
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -9129,25 +8940,10 @@ public:
     BSTSmartPointer<BSPathingSolution> spUpdatingPath;
 };
 
-// The head of every pathing goal policy.  src: PC_PDB_2019 CombatPathingGoalPolicy
-class CombatPathingGoalPolicy {
-public:
-    CombatNavmeshSearch* pSearch;
-};
-
-class BSNavmesh;
 
 
-// A point on a triangle of a navmesh.  src: PC_PDB_2019 BSFastNavmeshTriLocation
-struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
-    NiPoint3 Location;
-};
 
-// Goal policy: a goal location.  src: PC_PDB_2019 CombatPathingGoalPolicyLocation
-class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy {
-public:
-    BSFastNavmeshTriLocation Goal;
-};
+
 
 // src: PC_PDB_2019 (CombatFlankingSearchData)
 class CombatFlankingSearchData : public CombatObject {
@@ -9177,7 +8973,6 @@ public:
     bool bCanFloat;
 };
 
-class CombatTargetLocationSearch;
 
 // A BSTHashMap<unsigned int, BSTTuple<unsigned char, bool> > on the default scatter table.  src: PC_PDB_2019 (BSTHashMap layout)
 struct Unknown_NodeMap {
@@ -9228,54 +9023,14 @@ void CombatPathingRequestGeneric<CombatPathingGoalPolicyDistract, CombatPathingS
 // @f4 0x141136480
 namespace ns_CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyFlank {
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer;
 
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
-
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
 };
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -9288,11 +9043,7 @@ public:
 class CombatFlankingSearchData : public CombatObject {
 };
 
-// src: PC_PDB_2019 (CombatTargetLocationSearch)
-class CombatTargetLocationSearch : public CombatObject {
-};
 
-class BSNavmesh;
 
 // The reference manager of an intrusively counted smart pointer.  src: PC_PDB_2019 (BSTSmartPointer argument)
 struct BSTSmartPointerIntrusiveRefCount {
@@ -9311,7 +9062,6 @@ public:
 
 
 class BSPathingAvoidNodeArray;
-class IMovementParameters;
 
 // A BSTArray on the heap allocator.  src: PC_PDB_2019 BSTArray layout
 template <class T>
@@ -9320,41 +9070,9 @@ class Unknown_HeapArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // A place on the navmesh.  src: PC_PDB_2019 BSPathingLocation
 
-// Where a path starts.  src: PC_PDB_2019 BSPathingStart
-struct BSPathingStart {
-    BSPathingLocation Location;
-    float Tangent;
-};
 
-// Where a path ends.  src: PC_PDB_2019 BSPathingGoal
-struct BSPathingGoal {
-    // Moves the goal; the client data of the old location stays.
-    void SetLocation(const BSPathingLocation& arLocation)
-    {
-        uint8_t uiClientData = Location.uiClientData;
-        Location = arLocation;
-        Location.uiClientData = uiClientData;
-    }
 
-    NiPoint3 TargetPoint;
-    float fTargetAngleTolerance;
-    BSPathingLocation Location;
-    float fZDelta;
-    float fGoalRadius;
-    float fNormalizedSpeedAtGoal;
-};
 
-// The area a search stays in.  src: PC_PDB_2019 BSPathingSearchAreaRestrictions
-struct BSPathingSearchAreaRestrictions {
-    NiPoint3 Center;
-    float fRadius;
-};
-
-// The restrictions of a search.  src: PC_PDB_2019 BSPathingRestrictions
-struct BSPathingRestrictions {
-    BSPathingAvoidNodeArray* spAvoidNodeArray;
-    BSPathingSearchAreaRestrictions AreaRestrictions;
-};
 
 
 // A BSTSmallArray<unsigned int, 1>.  src: PC_PDB_2019 BSTSmallArray layout
@@ -9373,12 +9091,6 @@ struct MovementActorAvoidanceParameters {
     uint32_t uiFlags;
 };
 
-// How a path meanders.  src: PC_PDB_2019 MeanderSettingsData
-struct MeanderSettingsData {
-    int32_t eType;
-    NiPoint2 AmplitudeRange;
-    NiPoint2 WavelengthRange;
-};
 
 // A request for a path.  src: PC_PDB_2019 BSPathingRequest, f4decomp_symbols.json (CopyTo)
 class BSPathingRequest : public BSIntrusiveRefCounted {
@@ -9400,7 +9112,6 @@ public:
     bool bDisablePathEndIdle;
 };
 
-class BSPathingSolution;
 class CombatPathingSearchArea;
 
 // A handle to an actor.  src: PC_PDB_2019 BSPointerHandle
@@ -9432,34 +9143,10 @@ public:
 };
 
 
-// A point on a triangle of a navmesh.  src: PC_PDB_2019 BSFastNavmeshTriLocation
-struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
-    NiPoint3 Location;
-};
 
-// The head of every pathing goal policy.  src: PC_PDB_2019 CombatPathingGoalPolicy
-class CombatPathingGoalPolicy {
-public:
-    CombatNavmeshSearch* pSearch;
-};
 
-// Goal policy: a goal location.  src: PC_PDB_2019 CombatPathingGoalPolicyLocation
-class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy {
-public:
-    BSFastNavmeshTriLocation Goal;
-};
 
-// Goal policy: the standard goal.  src: PC_PDB_2019 CombatPathingGoalPolicyStandard
-class CombatPathingGoalPolicyStandard : public CombatPathingGoalPolicyLocation {
-};
 
-// Goal policy: a goal found by a target location search.  src: PC_PDB_2019 CombatPathingGoalPolicyFindTargetLocation
-class CombatPathingGoalPolicyFindTargetLocation : public CombatPathingGoalPolicyStandard {
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    NiPointer<CombatTargetLocationSearch> spTargetLocationSearch;
-};
 
 // src: PC_PDB_2019 CombatPathingGoalPolicyFlank
 class CombatPathingGoalPolicyFlank : public CombatPathingGoalPolicyFindTargetLocation {
@@ -9783,7 +9470,6 @@ public:
 };
 
 class CombatPath;
-class CombatPathingGoalPolicyDistract;
 
 class CombatPathingRequest : public RefCountedObject {
 };
@@ -10133,12 +9819,10 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 };
 
 // src: RTTI (class key)
-class BGSLoadGameBuffer;
 
 // src: RTTI (class key)
 class CombatObject;
 // class key unknown (no RTTI)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by id.  src: modding community (Buffout 4 PDB)
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -11301,7 +10985,6 @@ struct DistractHelper {
     DistractStateData* pState; // +0x170
 };
 
-class BSNavmesh;
 struct BSFastNavmeshTriLocation {
     BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -11317,9 +11000,6 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk1c;
 };
 
-struct BSFastNavmeshEdgeHandle {
-    uint64_t pNavMesh;
-};
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
 public:
@@ -11565,7 +11245,6 @@ struct DistractHelper {
     DistractStateData* pState; // +0x170
 };
 
-class BSNavmesh;
 struct BSFastNavmeshTriLocation {
     BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -11581,9 +11260,6 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk1c;
 };
 
-struct BSFastNavmeshEdgeHandle {
-    uint64_t pNavMesh;
-};
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
 public:

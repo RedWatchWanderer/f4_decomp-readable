@@ -45,6 +45,14 @@
 #include "BSTEventSink.h"
 #include "shared/TargetStruct.h"
 #include "shared/FixedString.h"
+#include "types/BSMemStorageHeapAllocator.h"
+#include "types/BGSRefAlias.h"
+#include "types/ScrapHeap.h"
+#include "types/TESObjectCELL.h"
+#include "types/NiNode.h"
+#include "types/NiFogProperty.h"
+#include "types/TESFullName.h"
+#include "types/PositionPlayerEvent.h"
 
 // @f4 0x141370c60
 namespace ns_BGSGameVM_lambda_3917b636_operator_call {
@@ -2148,7 +2156,6 @@ struct EventName : BSFixedString {
   EventName(const BSFixedString &name) { BSFixedString_ctor_2(this, name); }
   ~EventName() { BSFixedString_dtor(this); }
 };
-class BGSRefAlias;
 class IAliasFunctor {
 public:
   virtual int operator()(const BGSRefAlias &) = 0;
@@ -2246,11 +2253,6 @@ namespace ns_GameVM_SetQuestStage {
 // the engine's interfaces have no vftable of their own
 #define BS_NOVTABLE __declspec(novtable)
 
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-};
 
 template <class T>
 class BSTThreadScrapSTLAllocator
@@ -2575,11 +2577,6 @@ namespace ns_GameVM_CallGlobalFunctionLatent {
 // the engine's interfaces have no vftable of their own
 #define BS_NOVTABLE __declspec(novtable)
 
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-};
 
 class BSFixedString;
 
@@ -2935,11 +2932,6 @@ namespace ns_GameVM_CallMemberFunctionLatent {
 // the engine's interfaces have no vftable of their own
 #define BS_NOVTABLE __declspec(novtable)
 
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-};
 
 class BSFixedString;
 
@@ -6612,10 +6604,6 @@ namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_d9281a0a {
 // addr: 0x14053fd70
 // src: Fallout4 PC_PDB_2019 0x14053fd70 TES::ForEachLoadedCell
 
-struct TESObjectCELL {
-    char pad[0x44];
-    unsigned char cCellState;
-};
 
 struct ForEachReferenceFunc {
     void* pLambda;
@@ -6652,9 +6640,7 @@ int TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_d9281a0a(LocalTES* self, F
 namespace ns_TES_ForEachLoadedReference_lambda_d9281a0a {
 // src: PC_PDB_2019 0x14137a230
 struct GridDistantArray;
-struct NiNode;
 struct NiDirectionalLight;
-struct NiFogProperty;
 class lambda_d9281a0a2b23aa21a9e0a0f8519828da;
 typedef lambda_d9281a0a2b23aa21a9e0a0f8519828da LoadedRefFunc;
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
@@ -6665,10 +6651,6 @@ public:
     ForEachResult GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_d9281a0a(const ForEachReferenceFunc<LoadedRefFunc>& func, TESObjectCELL* apStartCell);
 };
 
-struct TESFullName {
-    virtual ~TESFullName();
-    const char* cFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
@@ -6681,7 +6663,6 @@ public:
 };
 
 namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
-class PositionPlayerEvent;
 
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
 public:
@@ -8652,7 +8633,6 @@ public:
     void* data;         // 30
 };
 
-class BSMemStorageHeapAllocator;
 
 template <class Allocator>
 class BSMemStorageAllocated : public BSMemStorage
@@ -11970,9 +11950,6 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
-class BSMemStorageHeapAllocator
-{
-};
 
 class Base_BSMemStorage_dtor
 {

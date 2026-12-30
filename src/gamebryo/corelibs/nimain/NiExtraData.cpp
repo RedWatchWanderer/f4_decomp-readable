@@ -18,6 +18,9 @@
 #include "NiExtraData.h"
 #include "NiPointer.h"
 #include "fields/NiExtraData.h"
+#include "types/NiStream.h"
+#include "types/BSFadeNode.h"
+#include "types/BSDynamicTriShape.h"
 
 // @f4 0x141b963c0
 namespace ns_NiExtraData_CopyMembers {
@@ -52,7 +55,6 @@ void* NiExtraData_CopyMembers(Entry* self, Entry* dest, void* container)
 // @f4 0x141b96400
 namespace ns_NiExtraData_LoadBinary {
 class NiExtraData;
-class NiStream;
 
 void NiObject_LoadBinary(NiExtraData* object, NiStream& stream);
 void NiStream_LoadFixedString(NiStream* stream, BSFixedString* string);
@@ -197,7 +199,6 @@ bool NiExtraData::NiExtraData_RegisterStreamables(NiStream& stream)
 // @f4 0x141b964a0
 namespace ns_NiExtraData_SaveBinary {
 class NiExtraData;
-class NiStream;
 
 void NiObject_SaveBinary(NiExtraData* object, NiStream& stream);
 void NiStream_SaveFixedString(NiStream* stream, BSFixedString* string);
@@ -230,12 +231,10 @@ namespace ns_NiExtraData_IsEqual {
 class NiRTTI;
 class NiNode;
 class NiSwitchNode;
-class BSFadeNode;
 class BSMultiBoundNode;
 class BSGeometry;
 class NiTriStrips;
 class BSTriShape;
-class BSDynamicTriShape;
 class BSSegmentedTriShape;
 class BSSubIndexTriShape;
 class NiGeometry;

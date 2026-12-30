@@ -1,6 +1,7 @@
 // Functions of Havok/physics/physics/dynamics/world/events/dispatchers/hknpEventMergeAndDispatcher in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141774ca0
 namespace ns_hknpEventMergeAndDispatcher_scalar_deleting_dtor {
@@ -34,7 +35,6 @@ public:
     uint64_t m_temp;
     hkMemoryAllocator* m_heap;   // 58
 };
-class hkBaseObject { public: virtual ~hkBaseObject() {} };
 class hkReferencedObject : public hkBaseObject {
 public:
     virtual ~hkReferencedObject() {}

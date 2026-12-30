@@ -52,7 +52,6 @@ extern "C" BSByteBuffer* BSByteBuffer_ctor(BSByteBuffer* self, uint64_t size, fl
 }   // namespace ns_BSByteBuffer_ctor
 
 // @f4 0x141b0a5e0
-namespace ns_BSByteBuffer_dtor {
 // A byte buffer: a vtable word, an inline subobject at +0x08 and the heap block
 // that backs the bytes at +0x18.  src: RTTI (class key ??_7BSByteBuffer@@6B@)
 struct BSByteBuffer
@@ -83,7 +82,6 @@ BSByteBuffer::~BSByteBuffer()
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, 0);
     BSFixedString_dtor(this->subobject08);
 }
-}   // namespace ns_BSByteBuffer_dtor
 
 // @f4 0x141b0a730
 namespace ns_BSByteBuffer_Write {

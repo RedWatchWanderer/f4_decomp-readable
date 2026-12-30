@@ -1,9 +1,9 @@
 // Functions of Havok/common/geometryutilities/classes/reflections/hkMemoryMeshTextureReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141df0730
-namespace ns_hkMemoryMeshTexture_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141df0730 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -35,7 +35,6 @@ hkMemoryMeshTexture::hkMemoryMeshTexture(hkFinishLoadedObjectFlag flag)
     : m_filename(flag)
 {
 }
-}   // namespace ns_hkMemoryMeshTexture_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141df0890
 namespace ns_hkMemoryMeshTexture_scalar_deleting_dtor {
@@ -113,11 +112,6 @@ struct Element_18
     uint8_t unk00[0x1];
 };
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {

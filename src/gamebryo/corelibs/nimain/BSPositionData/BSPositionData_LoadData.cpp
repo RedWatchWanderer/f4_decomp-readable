@@ -1,13 +1,13 @@
 #include "f4_common.h"
 #include "NiExtraData.h"
 #include "shared/NiBinaryStream.h"
+#include "types/NiStream.h"
 
 // src: PC_PDB_2019 0x141baaa40
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-class NiStream;
 
 class MemoryManager
 {
@@ -31,12 +31,6 @@ inline void* operator new[](size_t uiSize)
 }
 
 
-class NiStream
-{
-public:
-    uint8_t m_reserved[0x398];
-    NiBinaryStream* m_pkIstr;                   // 0x398
-};
 
 class BSPositionData : public NiExtraData
 {

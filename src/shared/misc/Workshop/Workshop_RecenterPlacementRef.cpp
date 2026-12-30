@@ -26,12 +26,12 @@
 #include "Workshop_PlacementItemData.h"
 #include "shared/HandleManager.h"
 #include "shared/NiQuaternion.h"
+#include "types/NiNode.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/BSAnimationGraphEvent.h"
 
-class NiNode;
-class NiTimeController;
-class NiExtraDataContainer;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 

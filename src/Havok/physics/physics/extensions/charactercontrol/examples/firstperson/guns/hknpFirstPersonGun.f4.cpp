@@ -4,6 +4,7 @@
 #include "hkcdRay.h"
 #include "havok_base.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x141f8bc20
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
@@ -51,7 +52,6 @@ struct hknpCollisionQuery {
         m_levelOfDetail = 0;
     }
 };
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
   public:
     enum Flags { CONVEX = 1, VERTICES = 0x10, SPHERE = 0x100 };

@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141b0a7d0
-namespace ns_BSByteBuffer_HandleExpansion {
 // src: PC_PDB_2019 0x141b0a7d0
 //
 // Grows the buffer so that one more write of aRequiredSize bytes fits: either by
@@ -45,4 +44,3 @@ void BSByteBuffer::HandleExpansion(unsigned __int64 aRequiredSize)
 
     ExpandBy(uiNeeded > uiGrowth ? uiNeeded : uiGrowth);
 }
-}   // namespace ns_BSByteBuffer_HandleExpansion

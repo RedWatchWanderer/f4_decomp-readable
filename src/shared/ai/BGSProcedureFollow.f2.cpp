@@ -9,6 +9,10 @@
 #include <math.h>
 #include "Actor.h"
 #include "shared/IProcedureTreeExecState.h"
+#include "shared/HandleManager.h"
+#include "types/BGSProcessContext.h"
+#include "IMovementState.h"
+#include "shared/IAIWorldLocation.h"
 
 // @f4 0x1406de620
 namespace ns_BGSProcedureFollowExecState_ProcessLow {
@@ -122,7 +126,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool
@@ -314,7 +317,6 @@ public:
     }
 };
 
-class BGSProcessContext;
 
 class BGSProcedureBase {
 public:
@@ -330,12 +332,6 @@ namespace MovementUtils {
 float ComputeAngleBetweenVectors(const NiPoint3& first, const NiPoint3& second);
 }
 
-class IMovementState {
-public:
-    bool RequestedMoving() const;  // CurrentlyMoving
-    void GetDirectionAngles(NiPoint3& direction, bool worldSpace) const;
-    void* pMovementStateVtable;
-};
 
 class Actor {
 public:
@@ -405,7 +401,6 @@ extern float real_bf800000;
 extern NiPoint3 NiPoint3_ZERO;
 extern float fMaxAngleToConsiderForwardC_BGSProcedureFollow;
 
-class IAIWorldLocation;
 class BGSProcedureFollowExecState : public IProcedureTreeExecState {
 protected:
     bool ValidateTargetNotFollowingPathRequest(BGSProcessContext& arContext, bool aRideHorseC, const Actor* apTarget, float aMinRadiusSqr) const;

@@ -29,6 +29,11 @@
 #include "shared/IBSTCreator.h"
 #include "AITimeStamp.h"
 #include "shared/BGSProcedureParamInfo.h"
+#include "types/BGSProcessParams.h"
+#include "types/IAITarget.h"
+#include "types/IVisitProcedures.h"
+#include "types/CustomActorPackageData.h"
+#include "types/IPackageDataAIWorldLocationHandle.h"
 
 // @f4 0x140702040
 namespace ns_BGSProcedureTravel_lambda_3763db3e_ctor {
@@ -374,7 +379,6 @@ public:
     bool bAtPerimeter;                  // 25
 };
 
-struct BGSProcessParams;
 
 // src: PC_PDB_2019 (BGSProcessContext)
 struct BGSProcessContext
@@ -386,16 +390,9 @@ struct BGSProcessContext
     bool bSuccessCompletesPackage;          // 12
 };
 
-class IAITarget;
 
 extern float fAIRandomizeInitialLocationMinRadius_uValue_str;     // minimum radius for placing the actor at a random spot inside the destination (200)
 
-// src: PC_PDB_2019 (IVisitProcedures)
-class IVisitProcedures
-{
-public:
-    virtual ~IVisitProcedures();
-};
 
 // src: PC_PDB_2019 (BGSVisitProceduresInitActorLocation)
 class BGSVisitProceduresInitActorLocation : public IVisitProcedures
@@ -918,7 +915,6 @@ public:
     uint8_t pad18[0x30 - 0x18];
 };
 
-class CustomActorPackageData;
 
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
@@ -1005,28 +1001,8 @@ public:
     virtual ~IPackageDataAIWorldLocationHandleBase();
 };
 
-// src: RTTI (IPackageDataAIWorldLocationHandle)
-class IPackageDataAIWorldLocationHandle : public IPackageDataAIWorldLocationHandleBase, public IPackageData
-{
-};
 
-// src: PC_PDB_2019 (BGSPackageDataList)
-class BGSPackageDataList
-{
-public:
-    uint8_t GetUIDForData(const IPackageData* data) const;
 
-    uint8_t pad00[0x18];
-};
-
-// src: PC_PDB_2019 (CustomActorPackageData)
-class CustomActorPackageData
-{
-public:
-    void* m_vtable;                     // 00 (ActorPackageData)
-    BGSPackageDataList PackageData;     // 08
-    void* pProcedureExecState;          // 20
-};
 
 class TESBoundObject : public TESForm
 {
@@ -1126,28 +1102,8 @@ public:
     virtual ~IPackageDataAIWorldLocationHandleBase();
 };
 
-// src: RTTI (IPackageDataAIWorldLocationHandle)
-class IPackageDataAIWorldLocationHandle : public IPackageDataAIWorldLocationHandleBase, public IPackageData
-{
-};
 
-// src: PC_PDB_2019 (BGSPackageDataList)
-class BGSPackageDataList
-{
-public:
-    IPackageData* GetByUID(uint8_t uid) const;
 
-    uint8_t pad00[0x18];
-};
-
-// src: PC_PDB_2019 (CustomActorPackageData)
-class CustomActorPackageData
-{
-public:
-    void* m_vtable;                     // 00 (ActorPackageData)
-    BGSPackageDataList PackageData;     // 08
-    void* pProcedureExecState;          // 20
-};
 
 // src: RTTI (IAIWorldLocation)
 class IAIWorldLocation

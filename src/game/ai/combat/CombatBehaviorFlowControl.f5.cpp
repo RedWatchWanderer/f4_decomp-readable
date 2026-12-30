@@ -4,6 +4,9 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include <new>
+#include "types/ScrapHeap.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/ChildSelectorBase.h"
 
 // @f4 0x1410c3b90
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -15,7 +18,6 @@ namespace BSRandom {
     float Float(float afMin, float afMax);
 }
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : pScrapHeap(0), data(0), capacity(0) {}
@@ -82,25 +84,6 @@ struct BSTTuple {
     U second;
 };
 
-class CombatBehaviorTreeNode {
-public:
-    virtual ~CombatBehaviorTreeNode();
-    // slots 0x08..0x48 are not used here
-    virtual void UnknownVirtual08();
-    virtual void UnknownVirtual10();
-    virtual void UnknownVirtual18();
-    virtual void UnknownVirtual20();
-    virtual void UnknownVirtual28();
-    virtual void UnknownVirtual30();
-    virtual void UnknownVirtual38();
-    virtual void UnknownVirtual40();
-    virtual void UnknownVirtual48();
-
-    BSFixedString Name;
-    CombatBehaviorTreeNode* pParent;
-    CombatBehaviorTreeNode** pChildArray;
-    unsigned int uiChildCount;
-};
 
 template <class T>
 class CombatBehaviorTreeValueNode : public CombatBehaviorTreeNode {
@@ -108,8 +91,6 @@ public:
     virtual T GetValue() const = 0;  // name is a guess
 };
 
-class ChildSelectorBase {
-};
 
 class WeightedRandomChildSelector : public ChildSelectorBase {
 public:

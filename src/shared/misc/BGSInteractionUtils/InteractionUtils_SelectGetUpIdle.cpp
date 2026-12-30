@@ -22,6 +22,12 @@
 #include <DirectXMath.h>
 #include "shared/SubgraphIdentifier.h"
 #include "SEX.h"
+#include "types/BSPathingCell.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
+#include "types/TESRace.h"
+#include "types/BSFurnitureMarker.h"
+#include "shared/NiQuaternion.h"
 extern float real_41c80000;
 extern BSFixedString FixedStrings_strSyncFootLeftEvent;
 extern BSFixedString FixedStrings_strSyncFootRightEvent;
@@ -93,11 +99,6 @@ struct EVENT_COLLECT_FILTER
     bool bDefaultCheckConditions;
 };
 static_assert(sizeof(EVENT_COLLECT_FILTER) == 8, "event filter size");
-class BSPathingCell : public BSIntrusiveRefCounted
-{
-  public:
-    virtual ~BSPathingCell();
-};
 // Our shorthand for the shared pointer specialization.
 typedef BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> PathingCellPointer;
 class TESWorldSpace;
@@ -108,8 +109,6 @@ class Pathing
                         PathingCellPointer &output);
     bool FindClosestPointOnNavmesh(const PathingCellPointer &cell, const NiPoint3 &point, NiPoint3 &output);
 };
-class BGSKeyword;
-class TBO_InstanceData;
 // Our virtual views supply the missing keyword signature and reference slots.
 // The dimension names and unknown slot names are ours.
 class KeywordQuery
@@ -153,15 +152,6 @@ class ReferenceBounds : public TESObjectREFR
     virtual float GetActorWidthOrRefDiameter() const;
     virtual float GetActorHeightOrRefBound() const;
 };
-class TESRace;
-class BSFurnitureMarker
-{
-  public:
-    NiPoint3 Position;
-    BGSKeyword *pActorMustHaveKeyword;
-    float Heading;
-    uint32_t AllowedAnimations;
-};
 extern Pathing *BSTSingletonSDMBase_pinstanceS_Pathing;
 extern BGSKeyword *FurnitureAllowExitThroughGeometryDO_SC_pForm;
 bool TESObjectREFR_IsFurniture(const TESObjectREFR *ref); // TESObjectREFR::IsFurniture
@@ -186,15 +176,6 @@ bool GetAnimationEndpoint(float scale, const BSScrapArray<UtilsClipData> &ClipDa
                           NiPoint3 &startRotationSpeed, NiPoint3 &endRotationSpeed);
 }
 float TESObjectREFR_GetScale(const TESObjectREFR *ref); // TESObjectREFR::GetScale
-class NiQuaternion
-{
-  public:
-    void FromEulerAnglesXYZ(float xAngle, float yAngle, float zAngle);
-    void ToRotation(NiMatrix3 &rotation) const;
-
-  private:
-    float m_fW, m_fX, m_fY, m_fZ;
-};
 static_assert(sizeof(NiQuaternion) == 0x10, "quaternion");
 TESWorldSpace *TESObjectREFR_GetWorldSpace(TESObjectREFR *ref); // TESObjectREFR::GetWorldspace
 namespace InteractionUtils

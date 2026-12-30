@@ -1,10 +1,10 @@
 #include "f4_common.h"
 #include "BaseFormComponent.h"
+#include "types/BGSPerk.h"
 
 // src: PC_PDB_2019 0x140146a10
 // Shared/FormComponents/BGSPerkRankArray.cpp
 
-class BGSPerk;
 
 
 struct PerkRankData

@@ -32,6 +32,9 @@
 #include "shared/IMovementPlayerControlsFilter.h"
 #include "shared/BGSEquipIndex.h"
 #include "fields/CombatManager.h"
+#include "types/BGSActorCellEvent.h"
+#include "types/DialoguePackage.h"
+#include "types/MenuOpenCloseEvent.h"
 
 // @f4 0x140efaff0
 namespace ns_PlayerCharacter_Combat_lambda_3763db3e_ctor {
@@ -1238,12 +1241,9 @@ private:
 
 // src: PC_PDB_2019 0x140efe5b0
 class AlchemyItem;
-class BGSActorCellEvent;
 class BGSActorDeathEvent;
 class BGSNote;
-class DialoguePackage;
 class MenuModeChangeEvent;
-class MenuOpenCloseEvent;
 class OtherEventEnabledEvent;
 class PickRefUpdateEvent;
 class PositionPlayerEvent;
@@ -2342,14 +2342,6 @@ int PlayerCharacter_Combat_lambda_8db5473b_operator_call(void* apArg1)
 
 // @f4 0x140f004c0
 namespace ns_PlayerCharacter_Combat_lambda_a7ff9e04_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 

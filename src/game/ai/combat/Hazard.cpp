@@ -24,6 +24,9 @@
 #include "NiAVObject.h"
 #include "BSTArray_inst.h"
 #include "fields/Hazard.h"
+#include "types/Hazard.h"
+#include "types/TESObjectCELL.h"
+#include "types/SpawnData.h"
 
 // @f4 0x140fba9c0
 namespace ns_Hazard_lambda_3917b636_operator_call {
@@ -439,12 +442,6 @@ void Hazard_Manager_RemoveAtChecked(ElementArray* self, uint32_t index)
 
 // @f4 0x140fbb1d0
 namespace ns_operator_eq_Hazard {
-// A hazard keeps a live handle target in the low bits of its reference count.
-// src: PDB 1.10.155
-struct Hazard {
-    char pad[0x28];
-    unsigned int m_uiRefCount;
-};
 
 // Null bit pattern shared by untyped pointer handles.
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
@@ -2630,7 +2627,6 @@ public:
 
 class ActorCause;
 class BGSHazard;
-class TESObjectCELL;
 
 // src: PC_PDB_2019 (Hazard::Manager by name; its layout here is only what this function reads: the handles of the
 // placed hazards at 0x08)
@@ -2649,22 +2645,6 @@ public:
 // Q14: __restrict lets the array's size load move above the store of the visitor's result, as in the game
 extern Hazard::Manager* __restrict BSTSingletonSDMBase_pinstanceS_Hazard;
 
-// src: PC_PDB_2019 (SpawnData, 80 bytes)
-struct SpawnData
-{
-    BGSHazard* pHazard;         // 0x00
-    TESObjectCELL* pCell;       // 0x08
-    NiPoint3 Location;          // 0x10
-    NiPoint3 ImpactNormal;      // 0x1c
-    NiPoint3 ForwardVector;     // 0x28
-    ActorCause* pActorCause;    // 0x38
-    float fDuration;            // 0x40
-    float fRadius;              // 0x44
-    float fMagnitude;           // 0x48
-    bool bMustSpawn;            // 0x4c
-    bool bPersistent;           // 0x4d
-    bool bIgnoreRadiusCheck;    // 0x4e
-};
 
 namespace
 {
@@ -3207,7 +3187,6 @@ struct ActorCause
     BSPointerHandle_Actor hActor;  // +0x00
 };
 
-class TESObjectCELL;
 struct SpawnData
 {
     BGSHazard* pHazard;      // +0x00

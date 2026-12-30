@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "shared/hclOperator.h"
+#include "types/hclVectorBuffer.h"
 
 // @f4 0x141e284c0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -100,13 +101,6 @@ enum hclOperatorType
     HCL_OPERATOR_UPDATE_ALL_VERTEX_FRAMES = 12
 };
 
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkUint32 m_flags;
-};
 
 struct hclTriangleBuffer
 {
@@ -574,13 +568,6 @@ enum hclOperatorType
     HCL_OPERATOR_UPDATE_ALL_VERTEX_FRAMES = 12
 };
 
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkUint32 m_flags;
-};
 
 struct hclTriangleBuffer
 {

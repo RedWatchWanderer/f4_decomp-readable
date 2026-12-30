@@ -13,6 +13,7 @@
 #include "shared/BSTDataBuffer.h"
 #include "shared/ManagedObject.h"
 #include "shared/ArrayCount.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x14004a130
 namespace ns_BGSMod_Attachment_Instance_Init {
@@ -1439,7 +1440,6 @@ namespace ns_AddUnique_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator {
 // src: PC_PDB_2019 0x14004c950
 // Shared/FormComponents/BGSMod_Container.cpp
 
-class BGSKeyword;
 
 template <class T, class U>
 struct BSTTuple
@@ -2822,15 +2822,8 @@ namespace BGSMod
 }   // namespace ns_BGSMod_Container_ForEachPropertyMod_lambda_bb92ab3f
 
 // @f4 0x14004d750
-namespace ns_TESForm_InitItemTT_BGSMod {
 class TESFile;
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    TESFile* GetFile(int index);
-    static void AddCompileIndex(uint32_t& formId, TESFile* file);
-};
 
 namespace BGSMod {
 namespace Attachment {
@@ -2859,7 +2852,6 @@ bool TESForm_InitItemTT_BGSMod(TESForm_InitItemTT_BGSMod_Slot* slot, uint32_t* r
     }
     return true;
 }
-}   // namespace ns_TESForm_InitItemTT_BGSMod
 
 // @f4 0x14004d7e0
 namespace ns_RemoveFirstEqual_BGSMod_Container {
@@ -3179,7 +3171,6 @@ void* BSTObjectArena_ctor_Instance(void* apArg1)
 }   // namespace ns_BSTObjectArena_ctor_Instance
 
 // @f4 0x14004db80
-namespace ns_SettingT_GameSettingCollection_ctor_int {
 extern "C" {
     extern void* SettingT_GameSettingCollection_vftable[];
     extern __declspec(thread) uint32_t etMemContextS;
@@ -3212,7 +3203,6 @@ Setting::Setting(void* a2, uint32_t a3)
     SettingT_GameSettingCollection_pCollection->Register(this);
     etMemContextS = saved;
 }
-}   // namespace ns_SettingT_GameSettingCollection_ctor_int
 
 // @f4 0x14004dca0
 namespace ns_BGSMod_Property_Mod_ctor {
@@ -3386,7 +3376,6 @@ void BSTObjectArena_dtor_Instance(ObjectArena* arena)
 
 // @f4 0x14004dfe0
 namespace ns_TESForm_DefaultFormIDResolver_BGSMod_Attachment_Mod_operator_call {
-class TESForm { public: virtual void f() {} };
 namespace BGSMod { namespace Attachment { class Mod : public TESForm { public: virtual void g() {} }; } }
 extern void* TESForm_GetFormByNumericID(uint32_t);
 BGSMod::Attachment::Mod* TESForm_DefaultFormIDResolver_BGSMod_Attachment_Mod_operator_call(void* a, uint32_t* p)
@@ -3398,7 +3387,6 @@ BGSMod::Attachment::Mod* TESForm_DefaultFormIDResolver_BGSMod_Attachment_Mod_ope
 
 // @f4 0x14004e010
 namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_Add_BGSMod_Container {
-class BSScrapArrayAllocator {};
 struct Outer { char pad[8]; void* data; uint32_t count; uint32_t f14; BSTArrayBase array; };
 uint32_t BSTArray_unsigned_int_BSScrapArrayAllocator_Add(Outer* self, uint32_t* value)
 {

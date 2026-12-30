@@ -30,6 +30,23 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "ENUM_FORM_ID.h"
 #include "CHUNK_ID.h"
+#include "types/SCRIPT_LINE.h"
+#include "types/TESFileCollection.h"
+#include "types/SCRIPT_LOCAL.h"
+#include "types/SCRIPT_HEADER.h"
+#include "types/SCRIPT_WORD.h"
+#include "types/Script.h"
+#include "types/TESObject.h"
+#include "types/TESPackage.h"
+#include "types/TESCombatStyle.h"
+#include "types/BGSListForm.h"
+#include "types/BGSMenuIcon.h"
+#include "types/BGSPerk.h"
+#include "types/BGSEncounterZone.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSLocationRefType.h"
+#include "SCRIPT_PARAMETER.h"
+#include "types/SCRIPT_FUNCTION.h"
 
 // @f4 0x1404e7250
 namespace ns_TESScriptCompiler_lambda_3917b636_operator_call {
@@ -130,8 +147,6 @@ enum COMPILER_NAME : int;
 enum SCRIPT_ERROR : int;
 enum SCRIPT_OUTPUT : int;
 struct SCRIPT_REFERENCED_OBJECT;
-struct SCRIPT_LINE;
-struct TESFileCollection;
 
 // src: PDB 1.10.155
 struct BSStringT
@@ -141,13 +156,6 @@ struct BSStringT
     uint16_t sMaxLen;
 };
 
-// src: PDB 1.10.155
-struct SCRIPT_LOCAL
-{
-    unsigned int uiID;
-    float fValue;
-    bool bIsInteger;
-};
 
 // src: PDB 1.10.155
 struct ScriptVariable
@@ -156,17 +164,6 @@ struct ScriptVariable
     BSStringT cName;
 };
 
-// src: PDB 1.10.155
-struct SCRIPT_HEADER
-{
-    unsigned int variableCount;
-    unsigned int refObjectCount;
-    unsigned int dataSize;
-    unsigned int m_uiLastID;
-    bool bIsQuestScript;
-    bool bIsMagicEffectScript;
-    bool bIsCompiled;
-};
 
 // src: PDB 1.10.155
 class TESForm
@@ -185,22 +182,7 @@ public:
     FormType cFormType;
 };
 
-// src: PC_PDB_2019 0x1404e74a0
-struct SCRIPT_WORD
-{
-    char pText[512];
-    unsigned int uiRefObjectIndex;
-    char cVariableType;
-    SCRIPT_OUTPUT eFunctionCode;
-    unsigned int uiVariableID;
-    TESForm* pForm;
-};
 
-class Script
-{
-public:
-    char FindVariable(const char* apText, unsigned int* apVariableID) const; // src: PC_PDB_2019 0x1404e3000
-};
 
 // src: PC_PDB_2019 0x1404e74a0
 class ScriptCompileData
@@ -724,9 +706,6 @@ class SpellItem : public MagicItem
 {
 };
 
-class TESObject : public TESForm
-{
-};
 
 class TESObjectBOOK : public TESObject
 {
@@ -737,45 +716,21 @@ class TESActorBase : public TESObject
 };
 
 
-class TESPackage : public TESForm
-{
-};
 
-class TESCombatStyle : public TESForm
-{
-};
 
-class BGSListForm : public TESForm
-{
-};
 
-class BGSMenuIcon : public TESForm
-{
-};
 
-class BGSPerk : public TESForm
-{
-};
 
 class BGSNote : public TESForm
 {
 };
 
-class BGSEncounterZone : public TESForm
-{
-};
 
 class TESIdleForm : public TESForm
 {
 };
 
-class BGSKeyword : public TESForm
-{
-};
 
-class BGSLocationRefType : public BGSKeyword
-{
-};
 
 class BGSBaseAlias
 {
@@ -3208,35 +3163,9 @@ namespace ns_ScriptCompiler_GetFunction {
 extern "C" __declspec(dllimport) int _stricmp(const char *string1, const char *string2);
 
 // A word of the script being compiled.
-class TESForm;
-struct SCRIPT_WORD
-{
-    char pText[0x200];              // 0x000, NUL-terminated word text
-    unsigned int uiRefObjectIndex;  // 0x200
-    char cVariableType;             // 0x204
-    int eFunctionCode;              // 0x208, the SCRIPT_OUTPUT of the function
-    unsigned int uiVariableID;      // 0x20C
-    TESForm* pForm;                    // 0x210
-};
 
 // One entry of a script-function table: the long and the short name of the function,
 // its output code and the callbacks that run it.
-class SCRIPT_PARAMETER;
-struct SCRIPT_FUNCTION
-{
-    const char *pFunctionName;      // 0x00, long name
-    const char *pShortName;         // 0x08, short name
-    int eOutput;                    // 0x10
-    const char *pHelpString;        // 0x18
-    bool bReferenceFunction;        // 0x20
-    unsigned __int16 sParamCount;   // 0x22
-    SCRIPT_PARAMETER* pParameters;              // 0x28
-    void *pExecuteFunction;         // 0x30
-    void *pCompileFunction;         // 0x38
-    void *pConditionFunction;       // 0x40
-    bool bEditorFilter;             // 0x48
-    bool bInvalidatesCellList;      // 0x49
-};
 
 // flow[], scriptFunctions[] and scriptConsole[] are contiguous tables of entries:
 // each DAT_...d0 names a table, the DAT_...d8 symbols name the short-name cells the

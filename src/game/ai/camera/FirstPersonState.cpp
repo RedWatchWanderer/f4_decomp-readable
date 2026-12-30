@@ -17,6 +17,9 @@
 #include "shared/BGSEquipIndex.h"
 #include "NiAVObject.h"
 #include "shared/Form.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCamera.h"
+#include "types/NiNode.h"
 
 // @f4 0x141242ff0
 namespace ns_FirstPersonState_lambda_3917b636_operator_call {
@@ -401,7 +404,6 @@ public:
 };
 
 class NiTimeController;
-class NiExtraDataContainer;
 class NiObjectNET : public NiObject
 {
 public:
@@ -442,7 +444,6 @@ public:
     NiTransform m_kLocal;   // 0x30
 };
 
-class NiCamera;
 
 extern const NiMatrix3 NiMatrix3_IDENTITY;   // the identity rotation (no map name)
 extern const NiRTTI NiCamera_ms_RTTI;      // the camera RTTI (no map name)
@@ -914,7 +915,6 @@ void FirstPersonState::GetGeometryOffset(NiPoint3& offset) const {
 
 // @f4 0x1412447c0
 namespace ns_FirstPersonState_Set3rdPersonSittingValues {
-class NiNode;
 
 class TESCameraState {
 public:

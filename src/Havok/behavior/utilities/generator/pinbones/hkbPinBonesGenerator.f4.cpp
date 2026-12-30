@@ -7,6 +7,7 @@
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEventProperty.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141f51bc0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -47,8 +48,6 @@ protected:
     hkbModifier(const hkbModifier& other) : hkbNode(other), m_enable(other.m_enable) {}
 public:
     bool m_enable;          // +50
-};
-class hkbEventPayload : public hkReferencedObject {
 };
 // A list of bones.  src: modding community (Buffout 4 PDB)
 class hkbBoneIndexArray : public hkbBindable {

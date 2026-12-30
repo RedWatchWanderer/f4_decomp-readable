@@ -27,6 +27,8 @@
 #include "ActorValueOwner.h"
 #include "NiAVObject.h"
 #include "fields/MissileProjectile.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/bhkNPCollisionObject.h"
 
 // @f4 0x140fc3090
 namespace ns_MissileProjectile_lambda_3917b636_operator_call {
@@ -64,7 +66,6 @@ namespace ns_MissileProjectile_ctor {
 // src: PC_PDB_2019 0x140fc3130
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 
 
@@ -1008,7 +1009,6 @@ public:
     uint32_t flags; // 0xc0
 };
 
-class bhkNPCollisionObject;
 
 
 class TESObjectREFR

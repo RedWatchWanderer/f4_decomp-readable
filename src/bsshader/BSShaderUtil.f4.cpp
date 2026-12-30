@@ -13,12 +13,17 @@
 #include "NiBound.h"
 #include "shared/NiColorA.h"
 #include "shared/NiColor.h"
+#include "types/NiCamera.h"
+#include "types/BSCuller.h"
+#include "types/BSCompoundFrustum.h"
+#include "types/BSGeometry.h"
+#include "types/BSShaderUtil.h"
+#include "types/BSTriShape.h"
+#include "types/NiShadeProperty.h"
 
 // @f4 0x14281ade0
 namespace ns_BSShaderUtil_AccumulateScene {
-class NiCamera;
 class NiNode;
-class BSCuller;
 class BSShaderAccumulator;
 namespace CullingJob { struct SubGroup; }
 
@@ -120,7 +125,6 @@ public:
     uint32_t uiCount;
 };
 
-class BSCompoundFrustum;
 class BSCullingGroup {
 public:
     struct CullerArenaAlloc;
@@ -422,18 +426,11 @@ BSGeometry* BSShaderUtil::GenerateEllipsoid(const NiPoint3& aRadius)
 
 // @f4 0x142821d20
 namespace ns_BSShaderUtil_CombineObjectsTint {
-class BSGeometry;
-class BSShaderUtil;
-class BSTriShape;
 struct CanMergeStruct;
 namespace BSCRC32 { void GenerateCRC(unsigned int &, void const *__restrict, unsigned int, unsigned int); }
 namespace BSCRC32 { void GenerateCRC(unsigned int &, unsigned int, unsigned int); }
 namespace BSGraphics { void FillCanMergeStruct(CanMergeStruct &, BSTriShape const &); }
 void BSShaderUtil_CombineObjectsTint(uint8_t **apGeoms, uint32_t auiCount, bool abUndo);
-class BSShaderUtil {
-public:
-    static void UndoTintGeometry(BSGeometry *);
-};
 
 
 extern uint8_t BSTScatterTableKernel_deadbeef;
@@ -851,7 +848,6 @@ void MemoryManager_UpdateInitState(void* manager, int* state);   // MemoryManage
 
 class NiNode;
 class BSGeometry;
-class NiShadeProperty;
 
 class BSEffectShaderProperty
 {

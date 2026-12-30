@@ -17,6 +17,14 @@
 #include "shared/ValueBuffer.h"
 #include "shared/hknpSimulation.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/hkTask.h"
+#include "types/hknpPrepareNarrowPhaseTask.h"
+#include "types/hknpPrepare2ndRoundNarrowPhaseTask.h"
+#include "types/hknpBuildConstraintJacobiansTask.h"
+#include "types/hknpBodyIdPair.h"
+#include "hknpCollisionTypes.h"
+#include "types/hknpSimulationContext.h"
+#include "types/hknpCollisionCacheManager.h"
 
 // @f4 0x141778ef0
 namespace ns_hknpMultithreadedSimulation_ctor {
@@ -50,13 +58,9 @@ struct hkBlockStream
 };
 
 class hknpSolverData;
-class hknpPrepareNarrowPhaseTask;
 class hknpNarrowPhaseTask;
-class hknpPrepare2ndRoundNarrowPhaseTask;
 class hknpPrepareConstraintsTask;
-class hknpBuildConstraintJacobiansTask;
 class hknpSolverTask;
-struct hknpBodyIdPair;
 
 template <class T>
 struct hkRefPtr
@@ -98,14 +102,8 @@ hknpMultithreadedSimulation::hknpMultithreadedSimulation() throw()
 namespace ns_hknpMultithreadedSimulation_collide {
 // src: PC_PDB_2019 0x141778fb0
 
-class hknpSimulationThreadContext;
 class hknpSolverData;
 
-class hknpSimulationContext
-{
-public:
-    hknpSimulationThreadContext* getThreadContext();
-};
 
 class hknpMultithreadedSimulation
 {
@@ -151,7 +149,6 @@ void hknpMultithreadedSimulation::collide(hknpSimulationContext& simulationConte
 
 // @f4 0x141779030
 namespace ns_hknpMultithreadedSimulation_solve {
-class hknpSimulationThreadContext;
 class hknpSolverData;
 
 class hknpSimulationContext
@@ -199,7 +196,6 @@ void hknpMultithreadedSimulation_checkConsistency(void* apArg1, void* apArg2, in
 
 // @f4 0x141779f70
 namespace ns_hknpMultithreadedSimulation_collideStage2 {
-class hknpCollisionCacheManager;
 class hknpSolverData;
 class hknpThreadSafetyCheck {
 public:
@@ -234,10 +230,6 @@ class hknpSimulationThreadContext {
 public:
   hkPadSpu<hknpWorld *> m_world;
 };
-class hkTask : public hkReferencedObject {
-public:
-  virtual void process() = 0;
-};
 struct hkTaskGraph {
   struct TaskInfo {
     hkRefPtr<hkTask> m_task;
@@ -261,11 +253,6 @@ class hknpNarrowPhaseTask : public hkTask {
 public:
   char taskState[274];
   hkBool m_waitForCacheDeactivation;
-};
-class hknpPrepare2ndRoundNarrowPhaseTask : public hkTask {
-public:
-  char taskState[72];
-  hkBool m_runningInParallelWithFirstRound;
 };
 class hknpMultithreadedSimulation {
   void *dispatch;
@@ -1853,8 +1840,6 @@ namespace ns_hknpNarrowPhaseTask_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkTask : public hkReferencedObject {
-};
 class hknpNarrowPhaseTask : public hkTask {
 public:
     virtual ~hknpNarrowPhaseTask();

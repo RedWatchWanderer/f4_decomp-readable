@@ -35,6 +35,11 @@
 #include "shared/Point3.h"
 #include "shared/BGSSaveGameBuffer.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/CombatController.h"
+#include "types/BGSImpactDataSet.h"
+#include "types/CombatBlackboard.h"
+#include "types/CombatBehaviorController.h"
+#include "types/Projectile.h"
 
 // @f4 0x140fef110
 namespace ns_CombatAimController_ctor {
@@ -121,7 +126,6 @@ public:
 void CombatController_AddAimController(void* owner, void* self);
 
 // src: RTTI (vtable ??_7CombatAimController@@6B@)
-class CombatController;
 class CombatAimController : public NiRefObject
 {
 public:
@@ -1378,7 +1382,6 @@ class EnchantmentItem;
 class TESImageSpaceModifier;
 class TESObjectLIGH;
 class BGSSoundDescriptorForm;
-class BGSImpactDataSet;
 class TESBoundObject;
 class BGSExplosion
 {
@@ -1637,7 +1640,6 @@ extern float AITimer_fTimer;
 struct AITimeStamp {
   float fTime;
 };
-class CombatController;
 class CombatAimController {
 public:
   virtual void v0();
@@ -2327,13 +2329,6 @@ public:
     }
 };
 
-// Private Actor (Q5 debt: Actor.h has no member functions; only the one this unit calls is declared)
-// src: PC_PDB_2019 Actor
-class Actor : public TESObjectREFR
-{
-public:
-    ActorStance GetFullStance() const;   // exe call target ?GetFullStance@Actor@@QEBA?AVActorStance@@XZ
-};
 
 typedef BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > ActorHandle;   // src: reasoned (short name)
 
@@ -3188,8 +3183,6 @@ public:
 };
 
 class CombatGroup;
-class CombatBlackboard;
-class CombatBehaviorController;
 class TESCombatStyle;
 
 class CombatController
@@ -3618,16 +3611,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (class name).  Reasoned layout.
-class Projectile {
-public:
-    virtual ~Projectile();
-
-    void DecRefCount() { kHandleRef.DecRefCount(); }
-
-    uint8_t unk08[0x20 - 0x08];
-    BSHandleRefObject kHandleRef;
-};
 
 // src: PC_PDB_2019 (class name)
 template <class T>
@@ -3728,7 +3711,6 @@ public:
 };
 
 
-class TESObjectREFR;
 
 class CombatObject : public NiRefObject
 {

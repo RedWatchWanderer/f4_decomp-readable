@@ -11,6 +11,7 @@
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hkDiagonalizedMassProperties.h"
 #include "hknpSolverInfo.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x1414e6250
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -31,7 +32,6 @@ namespace ns_hknpHeightFieldShape_buildSurfaceGeometry {
 struct hknpAabbQuery;
 struct hknpShapeCollector;
 struct hknpShapeKeyMask;
-class hkRefCountedProperties;
 class hknpCollisionQueryCollector;
 struct hknpRayCastQuery;
 struct hknpPointQuery;

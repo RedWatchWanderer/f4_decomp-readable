@@ -13,6 +13,10 @@
 #include "hknpCollisionTypes.h"
 #include "NiPointer.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/hknpCharacterRigidBodyListener.h"
+#include "types/hknpCharacterProxyListener.h"
 
 // @f4 0x141dcb6a0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -21,7 +25,6 @@ namespace ns_bhkCharRigidBodyController_GetCurrentCollisionsImpl {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-struct hknpBodyIdBaseDiscriminant;
 struct hknpBodyManager {
   char bodyPoolState[0x10];
   hkArray<hknpBody> m_bodies;
@@ -106,7 +109,6 @@ public:
     return found != ~0u;
   }
 };
-class bhkNPCollisionObject;
 class bhkCharacterController : public NiRefObject {
 public:
   virtual class NiRTTI const *GetRTTI() const;
@@ -197,20 +199,10 @@ struct bhkCharacterRigidBody {
     return *static_cast<const hknpCharacterRigidBody *>(spCharRigidObject.val());
   }
 };
-class hknpCharacterRigidBodyListener {
-public:
-  virtual ~hknpCharacterRigidBodyListener();
-  void *listenerState;
-};
 class bhkCharRigidBodyController : public bhkCharacterController,
                                    public hknpCharacterRigidBodyListener {
   bhkCharacterRigidBody CharRigidBody;
   virtual bool GetCurrentCollisionsImpl(BSScrapArray<const hknpBody *> &);
-};
-class hknpCharacterProxyListener {
-public:
-  virtual ~hknpCharacterProxyListener();
-  void *listenerState;
 };
 class bhkCharProxyController : public hknpCharacterProxyListener,
                                public bhkCharacterController {

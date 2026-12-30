@@ -47,6 +47,32 @@
 #include "shared/BGSLocalizedString.h"
 #include "shared/Form.h"
 #include "fields/TESObjectACTI.h"
+#include "types/TESWaterForm.h"
+#include "types/BGSSoundOutput.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/ExtraDataList.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSTransformDeltaEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
+#include "types/MovementMessageUpdateRequestImmediate.h"
+#include "types/BGSLocation.h"
+#include "types/BGSTransform.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/DestructibleObjectData.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSLocationRefType.h"
+#include "types/BGSPreviewTransform.h"
+#include "types/BGSSoundTagComponent.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSPropertySheet.h"
+#include "types/BGSForcedLocRefType.h"
+#include "types/BGSNativeTerminalForm.h"
+#include "types/BSFixedStringCS.h"
 
 // @f4 0x1403278f0
 namespace ns_TESObjectACTI_lambda_3917b636_operator_call {
@@ -635,15 +661,8 @@ public:
     unsigned int uiFormID;
 };
 
-class TESWaterForm : public TESForm
-{
-};
 
-class BGSSoundOutput : public TESForm
-{
-};
 
-class BGSSoundDescriptorForm;
 
 namespace BGSAudio
 {
@@ -966,8 +985,6 @@ namespace ns_TESObjectACTI_Activate {
 class TESObjectREFR;
 class TESBoundObject;
 class Actor;
-class BGSSoundDescriptorForm;
-class BGSDialogueBranch;
 class AIProcess;
 class ProcessLists;
 
@@ -1095,13 +1112,10 @@ public:
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
-class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
 
 
 class TESObjectREFR : public TESForm,
@@ -1133,16 +1147,11 @@ public:
 
 
 
-class BSMovementDataChangedEvent;
-class BSTransformDeltaEvent;
-class BSSubGraphActivationUpdate;
 class bhkCharacterMoveFinishEvent;
 class bhkNonSupportContactEvent;
 class bhkCharacterStateChangeEvent;
-class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;
-class BGSLocation;
 
 class Actor : public TESObjectREFR,
               public MagicTarget,
@@ -1188,11 +1197,6 @@ class TESObject : public TESForm
 {
 };
 
-class BGSTransform;
-class BGSMaterialSwap;
-class DestructibleObjectData;
-class BGSKeyword;
-class BGSLocationRefType;
 class BGSTerminal;
 
 namespace BGSMod
@@ -1209,15 +1213,7 @@ namespace BGSMod
     }
 }
 
-class BGSPreviewTransform : public BaseFormComponent
-{
-public:
-    BGSTransform* pTransform;  // +08 guess
-};
 
-class BGSSoundTagComponent : public BaseFormComponent
-{
-};
 
 class TESBoundObject : public TESObject
 {
@@ -1260,18 +1256,7 @@ public:
     unsigned char ucNumAddons;        // +2A guess
 };
 
-class BGSModelMaterialSwap : public TESModel
-{
-public:
-    BGSMaterialSwap* pSwapForm;       // +30 guess
-    float fColorRemappingIndex;       // +38 guess
-};
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    DestructibleObjectData* pData;  // +08 guess
-};
 
 class BGSOpenCloseForm : public BaseFormComponent
 {
@@ -1279,30 +1264,9 @@ public:
     static void HandleActivate(TESObjectREFR* apRef, TESObjectREFR* apActionRef);
 };
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    BGSKeyword** pKeywords;      // +10 guess
-    unsigned int uiNumKeywords;  // +18 guess
-};
 
-class BGSPropertySheet : public BaseFormComponent
-{
-public:
-    void* pProperties;  // +08 guess
-};
 
-class BGSForcedLocRefType : public BaseFormComponent
-{
-public:
-    BGSLocationRefType* pForcedType;  // +08 guess
-};
 
-class BGSNativeTerminalForm : public BaseFormComponent
-{
-public:
-    BGSTerminal* pTerminal;  // +08 guess
-};
 
 
 class TESWaterForm : public TESForm
@@ -1448,7 +1412,6 @@ class BGSInventoryList;
 class TESObjectREFR;
 class ExtraDataList;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 
 namespace BGSInventoryListEvent {
 struct Event;
@@ -2358,12 +2321,6 @@ unsigned __int64 TESObjectACTI_QRadioOutputOverride(Object* apThis)
 
 // @f4 0x140329740
 namespace ns_TESObjectACTI_ClearStaticData {
-class BSFixedStringCS {
-public:
-    BSStringPool::Entry* pData;
-    ~BSFixedStringCS();
-};
-class BGSKeyword;
 class TESCondition;
 namespace TESObjectACTIDefs { struct RadioReceiverData; }
 
@@ -3218,7 +3175,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_TESWaterForm_DEFINED
 #define F4_FORM_REFERENCE_TESWaterForm_DEFINED
-class TESWaterForm : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);
@@ -4411,9 +4367,6 @@ template void InstantiateVtable<TESObjectACTI>();
 namespace ns_TESObjectACTI_vector_deleting_dtor_2 {
 // src: RTTI TESObjectACTI component names, modding community form layouts
 namespace BGSMod { namespace Template { class Item; } }
-class BGSKeyword;
-class BGSLocationRefType;
-class BGSMaterialSwap;
 
 struct ActivatorComponents : TESForm
 {
@@ -4453,11 +4406,6 @@ struct ActivatorComponents : TESForm
     BGSLocationRefType* locationRefType;
 };
 
-class BGSNativeTerminalForm : public BaseFormComponent
-{
-public:
-    TESForm* terminal;
-};
 
 // src: RTTI TESObjectACTI, secondary deleting destructor
 class TESObjectACTI : public ActivatorComponents, public BGSNativeTerminalForm

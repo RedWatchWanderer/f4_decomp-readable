@@ -1,15 +1,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
+#include "types/FORM.h"
 
-struct FORM {
-    unsigned int form;
-    unsigned int length;
-    unsigned int flags;
-    unsigned int iFormID;
-    unsigned int iVersionControl;
-    unsigned short sFormVersion;
-    unsigned short sVCVersion;
-};
 
 extern unsigned int formEnumString_2_iFormString;
 

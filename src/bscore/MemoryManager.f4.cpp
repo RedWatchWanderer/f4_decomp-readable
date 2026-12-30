@@ -4,7 +4,6 @@
 #include <stdlib.h>
 
 // @f4 0x141b0ee10
-namespace ns_MemoryManager_ctor {
 extern __declspec(thread) unsigned etMemContextS;
 extern char zeroReturns[];
 extern void* pZeroAddress;
@@ -69,4 +68,3 @@ MemoryManager::MemoryManager() : bInitialized(false), iNumHeaps(0), iNumPhysical
     RegisterMemoryManager();
     BSThreadEvent::InitSDM();
 }
-}   // namespace ns_MemoryManager_ctor

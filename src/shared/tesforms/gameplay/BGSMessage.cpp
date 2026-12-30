@@ -16,6 +16,7 @@
 #include "shared/ListNode.h"
 #include "shared/ValueChainNode.h"
 #include "shared/TargetStruct.h"
+#include "types/BGSMenuIcon.h"
 
 // @f4 0x1404b4d30
 namespace ns_BGSMessage_lambda_b4f61d57_ctor {
@@ -400,7 +401,7 @@ bool BGSMessage::Load(TESFile* file)
 // @f4 0x1404b5310
 namespace ns_BGSMessage_InitItemImpl {
 // src: checked FO4 form resolution reference. BGSMenuIcon/TESQuest bindings recovered from target RTTI; embedded list and component offsets independently reconstructed.
-class TESForm{public:virtual ~TESForm();unsigned field8,fieldc,flags,field14;void* GetFile(int);void SetInitialized(bool);bool IsDeleted()const{return (flags>>3)&1;}};class BGSMenuIcon:public TESForm{};class TESQuest:public TESForm{};TESForm* TESForm_GetFormByNumericID(unsigned);void TESForm_AddCompileIndex(unsigned&,void*);
+class TESForm{public:virtual ~TESForm();unsigned field8,fieldc,flags,field14;void* GetFile(int);void SetInitialized(bool);bool IsDeleted()const{return (flags>>3)&1;}};class TESQuest:public TESForm{};TESForm* TESForm_GetFormByNumericID(unsigned);void TESForm_AddCompileIndex(unsigned&,void*);
 struct Part{void* value;void TESCondition_InitItem(TESForm*);};struct Element{void* field0;Part component;};struct Node{Element* value;Node* next;};
 struct Object:TESForm{void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;BGSMenuIcon* icon;TESQuest* quest;Node list;void BGSMessage_InitItemImpl();};
 void Object::BGSMessage_InitItemImpl(){if(IsDeleted())return;unsigned id=(unsigned)(size_t)icon;if(id){TESForm_AddCompileIndex(id,GetFile(-1));icon=dynamic_cast<BGSMenuIcon*>(TESForm_GetFormByNumericID(id));}id=(unsigned)(size_t)quest;if(id){TESForm_AddCompileIndex(id,GetFile(-1));quest=dynamic_cast<TESQuest*>(TESForm_GetFormByNumericID(id));}Node* n=&list;while(n){if(!n->next&&!n->value)break;Element* value=n->value;n=n->next;value->component.TESCondition_InitItem(this);}SetInitialized(true);}
@@ -415,7 +416,6 @@ extern unsigned int BSFixedStringCS_QEmptyString_local_static_guard;
 extern const char str_empty[]; // ""
 
 // BGSMessage // src: PDB 1.10.155 (class layout; RTTI: BGSMessage, vtable slot 8)
-class BGSMenuIcon;
 class TESQuest;
 class BGSMessage
 {
@@ -457,13 +457,11 @@ void BGSMessage::ClearData()
 }   // namespace ns_BGSMessage_ClearData
 
 // @f4 0x1404b5490
-namespace ns_BGSMessage_InitializeData {
 // Sets a message form's data to its defaults: no icon, no owner quest, no flags, display time 2.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
 // Private stand-ins until include/ has the types; fields after CommonLibF4 TESForms.h.
-class BGSMenuIcon;
 class TESQuest;
 
 // src: RTTI (BGSMessage)
@@ -487,7 +485,6 @@ void BGSMessage::InitializeData()
     ownerQuest = 0;
     displayTime = 2;
 }
-}   // namespace ns_BGSMessage_InitializeData
 
 // @f4 0x1404b54b0
 namespace ns_BGSMessage_ClearButtonList {
@@ -868,23 +865,9 @@ int BGSMessage_lambda_8117d819_helper_func_cdecl(Closable221* self)
 }   // namespace ns_BGSMessage_lambda_8117d819_helper_func_cdecl
 
 // @f4 0x1404b5ee0
-namespace ns_TESForm_InitItemTT_BGSMenuIcon_TESForm_DefaultFormIDResolver_BGSMenuIcon {
 class TESFile;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
 
-    TESFile* GetFile(int aIndex);
-    static void AddCompileIndex(unsigned int& aFormID, TESFile* apFile);
-};
-
-class BGSMenuIcon : public TESForm
-{
-public:
-    virtual ~BGSMenuIcon();
-};
 
 TESForm* TESForm_GetFormByNumericID(unsigned int aFormID);
 
@@ -899,7 +882,6 @@ bool TESForm_InitItemTT_BGSMenuIcon_TESForm_DefaultFormIDResolver_BGSMenuIcon(BG
     }
     return true;
 }
-}   // namespace ns_TESForm_InitItemTT_BGSMenuIcon_TESForm_DefaultFormIDResolver_BGSMenuIcon
 
 // @f4 0x1404b5f90
 namespace ns_ConcreteFormFactory_BGSMessage_108_ctor {

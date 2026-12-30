@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include <stddef.h>
 #include "shared/NiBoundingVolume.h"
+#include "types/NiCapsule.h"
 
 // @f4 0x141beca40
 namespace ns_NiCapsuleBV_CreateFromStream {
@@ -169,12 +170,6 @@ public:
     float m_fScale;
 };
 
-class NiCapsule {
-public:
-    NiPoint3 m_kOrigin;
-    NiPoint3 m_kDirection;
-    float m_fRadius;
-};
 
 class NiCapsuleBV : public NiBoundingVolume {
 public:

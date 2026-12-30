@@ -11,6 +11,11 @@
 #include "MemoryManager.h"
 #include "BSTArray_inst.h"
 #include "shared/BSPathingSearchParameters.h"
+#include "types/BSPathingSolution.h"
+#include "shared/IMovementControllerRegisterInterface.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/BSPathingAvoidNode.h"
 
 // @f4 0x140f3cb00
 namespace ns_MovementPlannerAgentWarp_ctor {
@@ -35,7 +40,6 @@ public:unsigned int uiAllocSize;union{void* pBuffer;unsigned char cSmallBuffer[B
     BSTSmallArrayHeapAllocator():uiAllocSize(0x80000000){}
 };
 template<class T,unsigned int Count>class BSTSmallArray:public BSTSmallArrayHeapAllocator<sizeof(T)*Count>,public ArrayCountInit {};
-class BSPathingSolution;
 enum PATHING_MESSAGE_TYPE {UnknownPathingMessage=0};
 class BSActorPathingMessage {public:PATHING_MESSAGE_TYPE msgType;BSTSmartPointer<BSPathingRequest> spRequest;BSTSmartPointer<BSPathingSolution> spSolution;};
 class BSActorPathingMessageQueue:public BSIntrusiveRefCounted {
@@ -48,7 +52,6 @@ class IMovementPlannerAgent {public:virtual ~IMovementPlannerAgent();};
 class MovementPlannerAgent:public MovementAgent,public IMovementPlannerAgent {public:MovementPlannerAgent();};
 class IMovementSetWarp {public:virtual ~IMovementSetWarp();};
 class BSPathingLocation {public:unsigned char locationState[48];BSPathingLocation();};
-class IMovementControllerRegisterInterface;
 class MovementPlannerAgentWarp:public MovementPlannerAgent,public IMovementSetWarp {
 public:
     virtual ~MovementPlannerAgentWarp();
@@ -85,8 +88,6 @@ struct FindTriangleForLocationTraversableFilter : FindTriangleForLocationFilterC
     FindTriangleForLocationTraversableFilter(unsigned char, float, float) throw();
     bool Check();
 };
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingLocation {
 public:
     NiPoint3 Location;
@@ -174,7 +175,6 @@ extern void BSTArrayBase_ctor(BSTArrayBase*) throw();
 class AvoidArray;
 extern void BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(AvoidArray*) throw();
 extern unsigned BSTArray_Add_AVOID_NODE_TYPE(AvoidArray*, const NiPoint3&, float, float, int) throw();
-class BSPathingAvoidNode;
 class AvoidArray : public BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator> {
 public:
     long refs;

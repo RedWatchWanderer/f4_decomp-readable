@@ -10,6 +10,11 @@
 #include <math.h>
 #include "shared/ListNode.h"
 #include "shared/NiColor.h"
+#include "types/TESRegion.h"
+#include "types/TESRegionDataList.h"
+#include "types/TESRegionPointList.h"
+#include "types/TESWeather.h"
+#include "types/TESRegionPoint.h"
 
 // @f4 0x140292180
 namespace ns_TESRegionList_ctor {
@@ -51,8 +56,6 @@ TESRegionList::TESRegionList(bool abOwnsRegionMemory)
 }   // namespace ns_TESRegionList_ctor
 
 // @f4 0x1402922d0
-namespace ns_TESRegionList_Add {
-class TESRegion; // src: PC_PDB_2019
 
 // src: reasoned name for a list node allocated through the engine heap
 class AllocatedRegionNode : public BSSimpleList<TESRegion*> {
@@ -117,28 +120,12 @@ bool TESRegionList::Add(TESRegion* apRegion)
         return true;
     return AddHead(apRegion, nullptr, nullptr);
 }
-}   // namespace ns_TESRegionList_Add
 
 // @f4 0x1402923b0
 namespace ns_TESRegionList_RemoveRL {
 class TESFile;
-class TESRegionDataList;
-class TESRegionPointList;
 class TESWorldSpace;
-class TESWeather;
 
-// src: PC_PDB_2019 (layout: TESForm at 0, size 0x58)
-class TESRegion : public TESForm
-{
-public:
-    TESRegionDataList* pDataList;                    // 0x20
-    BSSimpleList<TESRegionPointList*>* pPointLists;  // 0x28
-    TESWorldSpace* pWorldSpace;                      // 0x30
-    TESWeather* pCurrentWeather;                     // 0x38
-    NiColor EmittanceColor;                          // 0x40
-    float LODDistanceModifier;                       // 0x4c
-    float OcclusionAccuracy;                         // 0x50
-};
 
 // MemoryManager::Instance() keeps its object in cbuffer behind uiinitFence (the shared header models the class, not
 // its fields); the two protected members are reached by address.
@@ -568,8 +555,6 @@ void TESRegionList_GetDerivedData_NiPoint3(unsigned __int64 auiArg0, unsigned in
 
 // @f4 0x140292930
 namespace ns_TESRegionList_GetDerivedData_TESRegionPoint {
-class TESRegionPoint;
-class TESRegionPointList;
 class TESWorldSpace;
 class TESRegionDataList;
 
@@ -618,10 +603,6 @@ public:
     TESRegionData* Find(REGION_DATA_ID);
 };
 
-class TESRegionPointList {
-public:
-    bool IsInsideRegion(const TESRegionPoint*) const;
-};
 
 template <class List> static __forceinline void ClearRegionNodes(List& head) {
     while (head.m_pkNext) {

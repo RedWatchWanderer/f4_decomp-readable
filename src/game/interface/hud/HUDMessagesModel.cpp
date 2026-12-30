@@ -23,6 +23,11 @@
 #include "BSTEventSink.h"
 #include "shared/BSTValueRequestEvent.h"
 #include "BSTEventSource.h"
+#include "types/HUDInventoryChangeMessageEvent.h"
+#include "types/ShowHUDMessageEvent.h"
+#include "types/ShowingFeaturedItemVaultBoyEvent.h"
+#include "types/ThrottleMessageData.h"
+#include "types/BSFixedStringCS.h"
 
 // @f4 0x140a486e0
 namespace ns_HUDMessagesModel_lambda_3917b636_operator_call {
@@ -67,12 +72,8 @@ bool HUDMessagesModel_lambda_4b841932_operator_call(void* context, Entry** item)
 
 // @f4 0x140a48780
 namespace ns_HUDMessagesModel_ctor {
-struct HUDInventoryChangeMessageEvent;
-struct ShowHUDMessageEvent;
 struct ClearHUDMessagesEvent;
 struct HUDModeEvent;
-class ShowingFeaturedItemVaultBoyEvent;
-struct ThrottleMessageData;
 struct HUDModeInitParams;
 
 template <class E> class BSTEventSource;
@@ -194,11 +195,6 @@ enum BSEventNotifyControl
 
 struct TESBoundObject;
 
-struct BSFixedStringCS
-{
-    const char* data;
-    const char* QString() const;
-};
 
 struct HUDInventoryChangeMessageEvent
 {
@@ -213,8 +209,6 @@ struct HUDInventoryChangeMessageEvent
     ItemChangeType eChangeType;
 };
 
-template <class T>
-class BSTEventSource;
 
 class FixedStringBuffer260
 {

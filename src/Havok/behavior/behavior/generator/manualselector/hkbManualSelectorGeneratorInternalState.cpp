@@ -112,7 +112,6 @@ void hkbManualSelectorGenerator::getInternalState(hkbManualSelectorGeneratorInte
 }   // namespace ns_hkbManualSelectorGenerator_getInternalState
 
 // @f4 0x141fd2900
-namespace ns_hkbManualSelectorGenerator_setInternalState {
 class hkbStateMachine {
 public:
   struct ActiveTransitionInfo {
@@ -150,7 +149,6 @@ void hkbManualSelectorGenerator::setInternalState(
   m_generatorIndexAtActivate = state.m_generatorIndexAtActivate;
   m_activeTransitions = state.m_activeTransitions;
 }
-}   // namespace ns_hkbManualSelectorGenerator_setInternalState
 
 // @f4 0x141fd2ab0
 namespace ns_hkbManualSelectorGeneratorInternalState_operator_new {

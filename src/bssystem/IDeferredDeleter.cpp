@@ -9,6 +9,11 @@
 #include <ws2tcpip.h>
 #include <stdint.h>
 #include "shared/IGCQueue.h"
+#include "types/internal_state.h"
+#include "types/z_stream_s.h"
+#include "types/gz_header_s.h"
+#include "types/ct_data_s.h"
+#include "types/tree_desc_s.h"
 
 // @f4 0x141b657d0
 #pragma push_macro("Assert")
@@ -3361,100 +3366,12 @@ int deflateParams_2(Obj* self, int idx, uint32_t mode)
 // @f4 0x141b65c90
 namespace ns_deflatePending {
 // zlib 1.2.7 zlib.h / deflate.h: the stream, the gzip header and the deflate state.
-struct internal_state;
 struct static_tree_desc_s;
 
-struct z_stream_s {
-    unsigned char* next_in;
-    unsigned avail_in;
-    unsigned long total_in;
-    unsigned char* next_out;
-    unsigned avail_out;
-    unsigned long total_out;
-    char* msg;
-    internal_state* state;
-};
 
-struct gz_header_s;
 
-struct ct_data_s {
-    union {
-        unsigned short freq;
-        unsigned short code;
-    } fc;
-    union {
-        unsigned short dad;
-        unsigned short len;
-    } dl;
-};
 
-struct tree_desc_s {
-    ct_data_s* dyn_tree;
-    int max_code;
-    static_tree_desc_s* stat_desc;
-};
 
-struct internal_state {
-    z_stream_s* strm;
-    int status;
-    unsigned char* pending_buf;
-    unsigned long pending_buf_size;
-    unsigned char* pending_out;
-    unsigned pending;
-    int wrap;
-    gz_header_s* gzhead;
-    unsigned gzindex;
-    unsigned char method;
-    int last_flush;
-    unsigned w_size;
-    unsigned w_bits;
-    unsigned w_mask;
-    unsigned char* window;
-    unsigned long window_size;
-    unsigned short* prev;
-    unsigned short* head;
-    unsigned ins_h;
-    unsigned hash_size;
-    unsigned hash_bits;
-    unsigned hash_mask;
-    unsigned hash_shift;
-    long block_start;
-    unsigned match_length;
-    unsigned prev_match;
-    int match_available;
-    unsigned strstart;
-    unsigned match_start;
-    unsigned lookahead;
-    unsigned prev_length;
-    unsigned max_chain_length;
-    unsigned max_lazy_match;
-    int level;
-    int strategy;
-    unsigned good_match;
-    int nice_match;
-    ct_data_s dyn_ltree[573];
-    ct_data_s dyn_dtree[61];
-    ct_data_s bl_tree[39];
-    tree_desc_s l_desc;
-    tree_desc_s d_desc;
-    tree_desc_s bl_desc;
-    unsigned short bl_count[16];
-    int heap[573];
-    int heap_len;
-    int heap_max;
-    unsigned char depth[573];
-    unsigned char* l_buf;
-    unsigned lit_bufsize;
-    unsigned last_lit;
-    unsigned short* d_buf;
-    unsigned long opt_len;
-    unsigned long static_len;
-    unsigned matches;
-    unsigned insert;
-    unsigned short bi_buf;
-    int bi_valid;
-    unsigned long high_water;
-};
 
 // src: zlib 1.2.7 deflate.c, deflatePending (bytes and bits of output not yet flushed)
 int deflatePending(z_stream_s* strm, unsigned* pending, int* bits)
@@ -9969,60 +9886,9 @@ local block_state deflate_slow(deflate_state *s, int flush)
 // @f4 0x141b660e0
 namespace ns_deflateSetHeader {
 // zlib 1.2.7 zlib.h / deflate.h: the stream, the gzip header and the deflate state as far as the match parameters.
-struct internal_state;
 
-struct z_stream_s {
-    unsigned char* next_in;
-    unsigned avail_in;
-    unsigned long total_in;
-    unsigned char* next_out;
-    unsigned avail_out;
-    unsigned long total_out;
-    char* msg;
-    internal_state* state;
-};
 
-struct gz_header_s;
 
-struct internal_state {
-    z_stream_s* strm;
-    int status;
-    unsigned char* pending_buf;
-    unsigned long pending_buf_size;
-    unsigned char* pending_out;
-    unsigned pending;
-    int wrap;
-    gz_header_s* gzhead;
-    unsigned gzindex;
-    unsigned char method;
-    int last_flush;
-    unsigned w_size;
-    unsigned w_bits;
-    unsigned w_mask;
-    unsigned char* window;
-    unsigned long window_size;
-    unsigned short* prev;
-    unsigned short* head;
-    unsigned ins_h;
-    unsigned hash_size;
-    unsigned hash_bits;
-    unsigned hash_mask;
-    unsigned hash_shift;
-    long block_start;
-    unsigned match_length;
-    unsigned prev_match;
-    int match_available;
-    unsigned strstart;
-    unsigned match_start;
-    unsigned lookahead;
-    unsigned prev_length;
-    unsigned max_chain_length;
-    unsigned max_lazy_match;
-    int level;
-    int strategy;
-    unsigned good_match;
-    int nice_match;
-};
 
 // src: zlib 1.2.7 deflate.c, deflateSetHeader (only a gzip stream, wrap == 2, takes a header)
 int deflateSetHeader(z_stream_s* strm, gz_header_s* head)
@@ -10039,60 +9905,9 @@ int deflateSetHeader(z_stream_s* strm, gz_header_s* head)
 // @f4 0x141b66110
 namespace ns_deflateTune {
 // zlib 1.2.7 zlib.h / deflate.h: the stream, the gzip header and the deflate state as far as the match parameters.
-struct internal_state;
 
-struct z_stream_s {
-    unsigned char* next_in;
-    unsigned avail_in;
-    unsigned long total_in;
-    unsigned char* next_out;
-    unsigned avail_out;
-    unsigned long total_out;
-    char* msg;
-    internal_state* state;
-};
 
-struct gz_header_s;
 
-struct internal_state {
-    z_stream_s* strm;
-    int status;
-    unsigned char* pending_buf;
-    unsigned long pending_buf_size;
-    unsigned char* pending_out;
-    unsigned pending;
-    int wrap;
-    gz_header_s* gzhead;
-    unsigned gzindex;
-    unsigned char method;
-    int last_flush;
-    unsigned w_size;
-    unsigned w_bits;
-    unsigned w_mask;
-    unsigned char* window;
-    unsigned long window_size;
-    unsigned short* prev;
-    unsigned short* head;
-    unsigned ins_h;
-    unsigned hash_size;
-    unsigned hash_bits;
-    unsigned hash_mask;
-    unsigned hash_shift;
-    long block_start;
-    unsigned match_length;
-    unsigned prev_match;
-    int match_available;
-    unsigned strstart;
-    unsigned match_start;
-    unsigned lookahead;
-    unsigned prev_length;
-    unsigned max_chain_length;
-    unsigned max_lazy_match;
-    int level;
-    int strategy;
-    unsigned good_match;
-    int nice_match;
-};
 
 // src: zlib 1.2.7 deflate.c, deflateTune (set the match-search parameters directly)
 int deflateTune(z_stream_s* strm, int good_length, int max_lazy, int nice_length, int max_chain)
@@ -20514,34 +20329,7 @@ void putShortMSB(internal_state* s, unsigned b)
 namespace ns_read_buf {
 // read_buf  // src: zlib 1.2.7 deflate.c (version string in the exe)
 
-struct internal_state
-{
-    void* strm;                 // +0x00
-    int status;                 // +0x08
-    unsigned char* pending_buf; // +0x10
-    unsigned long pending_buf_size; // +0x18
-    unsigned char* pending_out; // +0x20
-    unsigned int pending;       // +0x28
-    int wrap;                   // +0x2c
-};
 
-struct z_stream_s
-{
-    unsigned char* next_in;     // +0x00
-    unsigned int avail_in;      // +0x08
-    unsigned long total_in;     // +0x0c
-    unsigned char* next_out;    // +0x10
-    unsigned int avail_out;     // +0x18
-    unsigned long total_out;    // +0x1c
-    char* msg;                  // +0x20
-    internal_state* state; // +0x28
-    void* zalloc;               // +0x30
-    void* zfree;                // +0x38
-    void* opaque;               // +0x40
-    int data_type;              // +0x48
-    unsigned long adler;        // +0x4c
-    unsigned long reserved;     // +0x50
-};
 
 unsigned long adler32_2(unsigned long adler, const unsigned char* buf, unsigned int len);
 unsigned long crc32_2(unsigned long crc, const unsigned char* buf, unsigned int len);

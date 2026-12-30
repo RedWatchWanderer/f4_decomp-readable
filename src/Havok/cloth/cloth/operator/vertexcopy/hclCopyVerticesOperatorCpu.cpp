@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include "shared/hclOperator.h"
 #include "fields/hclCopyVerticesOperator.h"
+#include "types/hclVectorBuffer.h"
 
 // @f4 0x141e27230
 // src: PC_PDB_2019 0x141e27230 (declaration types; members are read and written at byte offsets)
@@ -349,13 +350,6 @@ hkResult hclCopyVerticesOperator::_execute_float_P(const hclBuffer& meshIn, cons
 
 // @f4 0x141e279a0
 namespace ns_hclCopyVerticesOperator_execute_float_PN {
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkUint32 m_flags;
-};
 
 struct hclTriangleBuffer
 {

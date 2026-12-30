@@ -26,6 +26,8 @@
 #include "shared/hknpBroadPhase.h"
 #include "hkbGeneratorOutput.h"
 #include "fields/hknpVehicleInstance.h"
+#include "types/hknpSolverIdDiscriminant.h"
+#include "types/hknpActionManager.h"
 
 // @f4 0x141f96f80
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
@@ -2991,7 +2993,6 @@ struct hknpVehicleData : hkReferencedObject {
 struct hkContactPoint {
     hkVector4f m_position, m_separatingNormal;
 };
-class hknpActionManager;
 class hknpVehicleSuspension;
 class hknpAction : public hkReferencedObject {
     hkUlong m_userData;
@@ -5758,7 +5759,6 @@ struct hkPackedUnitVector3 {
 };
 
 
-struct hknpSolverIdDiscriminant {};
 
 
 struct hknpMotionId {unsigned value;};

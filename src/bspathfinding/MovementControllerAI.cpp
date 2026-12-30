@@ -20,6 +20,8 @@
 #include "BSIntrusiveRefCounted.h"
 #include "shared/MovementAgent.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/ScrapHeap.h"
+#include "IMovementState.h"
 
 // @f4 0x1424ec510
 namespace ns_MovementControllerAI_dtor {
@@ -848,7 +850,6 @@ namespace ns_BSTArray_Add_BSTSmartPointer_MovementArbiter {
 // `vftable' of BSTArrayAllocatorFunctor<BSScrapArrayAllocator>  // src: PDB 1.10.155
 extern const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
-class ScrapHeap;  // src: PDB 1.10.155
 
 // MovementArbiter  // src: PDB 1.10.155
 struct MovementArbiter
@@ -2919,7 +2920,6 @@ struct BSScrapArray
     char pad1c[4];
 };
 
-class IMovementState;
 struct MovementAgent
 {
     void* m_vtable;

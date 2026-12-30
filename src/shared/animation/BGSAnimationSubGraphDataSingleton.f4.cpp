@@ -23,6 +23,13 @@
 #include "BSTSingletonSDM.h"
 #include "shared/SubgraphIdentifier.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/BGSKeyword.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/SubGraphData.h"
+#include "types/SubGraphDataArray.h"
+#include "types/RaceSubGraphData.h"
+#include "types/IRaceSubGraphDataFunctor.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1400301e0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -31,8 +38,6 @@ namespace ns_BGSAnimationSubGraphDataSingleton_AddSubGraphData {
 
 namespace BSStringPool { class Entry; }
 
-class BGSKeyword;
-struct BSTObjectArenaScrapAlloc;
 
 template <class T, class Allocator, unsigned int N>
 class BSTObjectArena;
@@ -129,15 +134,7 @@ private:
     BSReadWriteLock DataLock;
 };
 
-struct SubGraphData;
 
-// One list of sub-graphs (48 bytes); only its size matters here.
-class SubGraphDataArray : public BSTArray<SubGraphData, BSTArrayHeapAllocator> {
-public:
-    uint64_t uiUnknown18;   // meaning unknown
-    uint64_t uiUnknown20;   // meaning unknown
-    uint64_t uiUnknown28;   // meaning unknown
-};
 
 // One race's sub-graph data (512 bytes).
 class RaceSubGraphData {
@@ -728,77 +725,6 @@ public:
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
 
-class RaceSubGraphData {
-public:
-    void RemoveDataForRace(unsigned int auiRaceFormID);
-    void DecrementUseCount();
-    void IncrementUseCount() { ++cUseCount; }
-
-    uint64_t unk000;
-    uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t unk098;
-    uint64_t unk0A0;
-    uint64_t unk0A8;
-    uint64_t unk0B0;
-    uint64_t unk0B8;
-    uint64_t unk0C0;
-    uint64_t unk0C8;
-    uint64_t unk0D0;
-    uint64_t unk0D8;
-    uint64_t unk0E0;
-    uint64_t unk0E8;
-    uint64_t unk0F0;
-    uint64_t unk0F8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
-    uint64_t unk160;
-    uint64_t unk168;
-    uint64_t unk170;
-    uint64_t unk178;
-    uint64_t unk180;
-    uint64_t unk188;
-    uint64_t unk190;
-    uint64_t unk198;
-    uint64_t unk1A0;
-    uint64_t unk1A8;
-    uint64_t unk1B0;
-    uint64_t unk1B8;
-    uint64_t unk1C0;
-    uint64_t unk1C8;
-    uint64_t unk1D0;
-    uint64_t unk1D8;
-    uint64_t unk1E0;
-    uint64_t unk1E8;
-    uint64_t unk1F0;
-    uint8_t cUseCount;
-};
 
 class BGSAnimationSubGraphDataSingleton {
 public:
@@ -1178,79 +1104,7 @@ public:
     Entry* pEntries;        // 28
 };
 
-class IRaceSubGraphDataFunctor {
-public:
-    virtual ~IRaceSubGraphDataFunctor();
-};
 
-class RaceSubGraphData {
-public:
-    void ForEachData(IRaceSubGraphDataFunctor& arFunctor) const;   // RaceSubGraphData::ForEachData
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
-    uint64_t unkb8;
-    uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
-    uint64_t unkd8;
-    uint64_t unke0;
-    uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
-    uint64_t unk160;
-    uint64_t unk168;
-    uint64_t unk170;
-    uint64_t unk178;
-    uint64_t unk180;
-    uint64_t unk188;
-    uint64_t unk190;
-    uint64_t unk198;
-    uint64_t unk1a0;
-    uint64_t unk1a8;
-    uint64_t unk1b0;
-    uint64_t unk1b8;
-    uint64_t unk1c0;
-    uint64_t unk1c8;
-    uint64_t unk1d0;
-    uint64_t unk1d8;
-    uint64_t unk1e0;
-    uint64_t unk1e8;
-    uint64_t unk1f0;
-    uint64_t unk1f8;
-};
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1288,10 +1142,6 @@ template<class T, class A = BSTArrayHeapAllocator> class BSTArray : public A, pu
 public:
     const T& operator[](unsigned int index) const { return static_cast<const T*>(this->data)[index]; }
 };
-class SubGraphData;
-class SubGraphDataArray : public BSTArray<SubGraphData> {
-    BSTArray<unsigned int> ActorKeywordCountStartIndexA;
-};
 class SmallRaceArrayAllocator {
     std::aligned_storage<16,8>::type ExtendedBuffer;
 };
@@ -1301,7 +1151,6 @@ public:
     BSTArray<unsigned int,SmallRaceArrayAllocator> OwnedRaceA;
     unsigned char ucUseCount;
 };
-class IRaceSubGraphDataFunctor;
 struct RaceFunctorClosure { IRaceSubGraphDataFunctor* functor; };
 // src: PC_PDB_2019 RaceSubGraphData::ForEachSubGraphData, specialized for this callback.
 extern "C" void RaceSubGraphData_ForEachSubGraphData_lambda_2b465da3(const RaceSubGraphData*, unsigned int, const RaceFunctorClosure*);
@@ -1868,7 +1717,6 @@ class BGSAnimationSubGraphDataSingleton {
 };
 typedef BGSAnimationSubGraphDataSingleton::Role Role;
 template <class T, class A, unsigned N> class BSTObjectArena;
-struct BSTObjectArenaScrapAlloc;
 typedef BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> PathArena;
 
 enum VisitAction { Stop, Continue };
@@ -2248,12 +2096,8 @@ bool RaceSubGraphData_HasSubGraphData(
 // @f4 0x140032cc0
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_BSTObjectArenaScrapAlloc {
 
-class ScrapHeap;
 
 
-// src: PC_PDB_2019 BSTObjectArenaScrapAlloc
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
-};
 
 // Objects kept in pages of PageSize.  src: PC_PDB_2019 BSTObjectArena<BSFixedString,BSTObjectArenaScrapAlloc,32>
 template <class T, class Allocator, uint32_t PageSize>
@@ -2472,12 +2316,6 @@ namespace ns_BSTArray_AppendTo_BSFixedString_8_32 {
 // src: PC_PDB_2019 0x1400330c0
 
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc {
-    void* Allocate(unsigned int auiSize) const;
-
-    ScrapHeap* pHeap;
-};
 
 template <class T, class Alloc, int N>
 class BSTObjectArena : public Alloc {

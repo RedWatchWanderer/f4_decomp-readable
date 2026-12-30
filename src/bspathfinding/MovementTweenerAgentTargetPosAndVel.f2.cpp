@@ -9,6 +9,8 @@
 #include "IMovementState.h"
 #include "shared/IMovementSetCorrectionData.h"
 #include "shared/IMovementQueryTweenerState.h"
+#include "types/BSPathingFaceTarget.h"
+#include "types/MovementAgent.h"
 
 // @f4 0x14254f960
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -51,10 +53,6 @@ struct MovementStateQueries {
     virtual void GetLocation(NiPoint3 &arLocation) const;
     virtual void GetEulerAngles(NiPoint3 &arAngles) const;
 };
-class BSPathingFaceTarget {
-  public:
-    void ComputeTargetAngle(const IMovementState &arState, NiPoint3 &arRetAngle) const;
-};
 class IMovementFaceTargetInterface {
   public:
     virtual void unresolved_vfunc_0();
@@ -74,12 +72,6 @@ struct MovementHandlerOutputDataSmallDelta {
 };
 struct MovementTweenerAgentOutputData {
     NiPoint3 translation, rotation;
-};
-class MovementAgent {
-  public:
-    virtual ~MovementAgent();
-    unsigned refCount;
-    IMovementState *pMovementState;
 };
 struct IMovementTweenerAgent {
     virtual void Update(const MovementHandlerOutputDataSmallDelta &,

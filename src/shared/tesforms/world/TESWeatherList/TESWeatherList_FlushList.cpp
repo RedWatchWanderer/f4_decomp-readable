@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "BSSimpleList.h"
+#include "types/WeatherEntry.h"
 
 // src: PC_PDB_2019 0x14048f570 (Shared/TESForms/World/TESWeatherList.cpp)
 // TESWeatherList::FlushList: frees every weather entry, then removes all list nodes.
@@ -30,10 +31,6 @@ inline void operator delete(void* apMemory)
     MemoryManager::GetSingleton().Deallocate(apMemory, false);
 }
 
-// src: PC_PDB_2019 (WeatherEntry, reduced: no fields needed here)
-struct WeatherEntry
-{
-};
 
 // BSSimpleList<WeatherEntry*>::RemoveAll(void (*)(BSSimpleList<WeatherEntry*>*, void*), void*)
 void BSSimpleList_WeatherEntry_RemoveAll(BSSimpleList<WeatherEntry*>* apList, void (*apDeleteFunc)(BSSimpleList<WeatherEntry*>*, void*),

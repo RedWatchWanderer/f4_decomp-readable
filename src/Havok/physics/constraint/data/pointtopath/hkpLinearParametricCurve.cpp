@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "havok_base.h"
 #include <emmintrin.h>
+#include "types/hkpParametricCurve.h"
 
 // @f4 0x141f745a0
 namespace ns_hkpLinearParametricCurve_ctor {
@@ -339,7 +340,6 @@ Object2* hkpLinearParametricCurve_isClosedLoop(Object* apArg1, Object2* apArg2)
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hkpLinearParametricCurve_addPoint {
 // src: rebuilt from the listing and PDB layouts
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
@@ -348,12 +348,6 @@ namespace ns_hkpLinearParametricCurve_addPoint {
 #endif
 
 class hkpLinearParametricCurve;
-class hkpParametricCurve;
-// havok/source/physics/constraint/data/pointtopath/hkpparametriccurve.h:16  (size 0x10)
-class hkpParametricCurve : public hkReferencedObject
-{
-public:
-};
 // Havok/physics/constraint/data/pointtopath/hkplinearparametriccurve.h:17  (size 0x50)
 class hkpLinearParametricCurve : public hkpParametricCurve
 {
@@ -381,7 +375,6 @@ void hkpLinearParametricCurve::addPoint(const hkVector4f& p)
         m_distance.pushBack(len + m_distance[m_distance.getSize() - 1]);
     }
 }
-}   // namespace ns_hkpLinearParametricCurve_addPoint
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")

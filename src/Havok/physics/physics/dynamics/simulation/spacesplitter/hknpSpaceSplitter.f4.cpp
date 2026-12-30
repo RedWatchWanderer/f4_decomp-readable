@@ -128,7 +128,6 @@ hknpSingleCellSpaceSplitter::hknpSingleCellSpaceSplitter():hknpSpaceSplitter(SIN
 }   // namespace ns_hknpSingleCellSpaceSplitter_ctor
 
 // @f4 0x1417786c0
-namespace ns_hknpSpaceSplitter_dtor {
 
 extern void* hkContainerHeapAllocator_s_alloc[];
 
@@ -148,4 +147,3 @@ public:
 hknpSpaceSplitter::~hknpSpaceSplitter()
 {
 }
-}   // namespace ns_hknpSpaceSplitter_dtor

@@ -5,9 +5,9 @@
 #include "Setting.h"
 #include "BSTEventSource.h"
 #include "NiPointer.h"
+#include "types/DoorTeleportData.h"
 
 
-class DoorTeleportData;
 
 // What an event sink tells its source after handling an event.
 enum BSEventNotifyControl

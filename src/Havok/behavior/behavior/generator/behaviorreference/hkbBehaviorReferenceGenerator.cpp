@@ -17,6 +17,10 @@
 #include "shared/hkbVariableBounds.h"
 #include "shared/hkbVariableValue.h"
 #include "fields/hkbBehaviorReferenceGenerator.h"
+#include "types/hkClass.h"
+#include "types/hkJob.h"
+#include "types/hkbBehaviorGraphData.h"
+#include "hkbContext.h"
 
 // @f4 0x1418a99e0
 namespace ns_hkbBehaviorReferenceGenerator_ctor {
@@ -163,10 +167,7 @@ namespace ns_hkbBehaviorReferenceGenerator_getChildren {
 // target: ?getChildren@hkbBehaviorReferenceGenerator@@UEAAXHAEAUChildrenInfo@hkbNode@@@Z
 // unit:   -Zi -W4 -WX- -Ox -Ob1 -Oi -Ot -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -GR -YuBehavior/Behavior/hkbBehavior.h -Gd -TP
 // source: Havok/Behavior/Behavior/Generator/BehaviorReference/hkbBehaviorReferenceGenerator.cpp (submit form: comments, line map and layout checks left out; full header: hklayout.h)
-class hkClass;
-struct hkJob;
 class hkbBehaviorGraph;
-class hkbBehaviorGraphData;
 class hkbBehaviorGraphStringData;
 class hkbBehaviorJob;
 class hkbBehaviorReferenceGenerator;
@@ -329,8 +330,6 @@ void hkbBehaviorReferenceGenerator_cloneNode(uint64_t self)
 
 // @f4 0x1418a9d00
 namespace ns_hkbBehaviorReferenceGenerator_generate {
-class hkbContext;
-class hkbGeneratorOutput;
 
 class hkbGeneratorOutputUtils {
 public:
@@ -461,7 +460,6 @@ void hkbBehaviorReferenceGenerator_updateSync(Object3* apArg1, Object* apArg2)
 }   // namespace ns_hkbBehaviorReferenceGenerator_updateSync
 
 // @f4 0x1418a9dc0
-namespace ns_hkbBehaviorReferenceGenerator_setBehavior {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 
@@ -498,7 +496,6 @@ void hkbBehaviorReferenceGenerator::setBehavior(hkbBehaviorGraph* behavior)
         } while (_InterlockedCompareExchange((long*)&behavior->referenceCount, (long)updated, (long)current) != (long)current);
     }
 }
-}   // namespace ns_hkbBehaviorReferenceGenerator_setBehavior
 
 // @f4 0x1418a9e60
 namespace ns_hkbBehaviorReferenceGenerator_operator_new {

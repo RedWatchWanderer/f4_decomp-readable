@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <emmintrin.h>
 #include "shared/hclOperator.h"
+#include "types/hclVectorBuffer.h"
 
 // @f4 0x141ec07a0
 namespace ns_hclInputConvertOperator_ctor_hclInputConvertOperatorCpu {
@@ -159,12 +160,6 @@ class hkMonitorStream {
 
 extern const __m128 hclConverterByte4_s_q1over127p5;
 
-struct hclVectorBuffer {
-    void *m_bufferStart;
-    unsigned m_numElements;
-    hkUint8 m_stride;
-    unsigned m_flags;
-};
 
 struct hclTriangleBuffer {
     const void *m_bufferStart;

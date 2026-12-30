@@ -15,6 +15,8 @@
 #include "NiPoint3A.h"
 #include "shared/CombatProblematicTargets.h"
 #include "BSFixedString.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSAction.h"
 
 // @f4 0x14084d300
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -257,7 +259,6 @@ public:
 };
 
 
-class BGSKeyword;
 class TBO_InstanceData;
 
 
@@ -874,7 +875,6 @@ public:
 };
 
 // src: PC_PDB_2019 ActionInput  (shared/misc/bgsactiondata.h)
-class BGSAction;
 
 class ActionInput
 {

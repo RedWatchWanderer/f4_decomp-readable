@@ -6,6 +6,7 @@
 #include <memory>
 #include <new>
 #include "BSTEventSink.h"
+#include "types/HUDModeInitParams.h"
 
 extern SettingT<INISettingCollection> HUDNamespace_iMaxExplosiveIndicators;   // iMaxExplosiveIndicators:Interface
 
@@ -294,7 +295,6 @@ public:
     int eBackgroundColorType;
 };
 
-struct HUDModeInitParams;
 const HUDModeInitParams& nsHUDModes_QExplosiveIndicatorsModesA();   // nsHUDModes::QExplosiveAmmoTextModesA
 
 class HUDComponentBase : public BSGFxShaderFXTarget

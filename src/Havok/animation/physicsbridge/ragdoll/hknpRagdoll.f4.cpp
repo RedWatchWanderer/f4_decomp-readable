@@ -7,6 +7,10 @@
 #include "havok_base.h"
 #include <xmmintrin.h>
 #include "hknpCollisionTypes.h"
+#include "types/hkClass.h"
+#include "types/hkLocalFrame.h"
+#include "shared/hknpBodyIdDiscriminant.h"
+#include "shared/hknpMaterialIdDiscriminant.h"
 
 // @f4 0x1418db4d0
 namespace ns_hknpRagdollData_copyPhysicsSystemData {
@@ -97,7 +101,6 @@ struct hkArrayUtil
     }
 };
 
-class hkClass;
 
 class __declspec(novtable) hkReferencedObject : public hkBaseObject
 {
@@ -374,11 +377,6 @@ class hkQuaternionf
 {
   public:
     hkVector4f m_vec;
-};
-template <class T, unsigned int Invalid, class Discriminant> class hkHandle
-{
-  public:
-    T m_value;
 };
 class hknpMotionPropertiesIdBaseDiscriminant
 {
@@ -788,11 +786,6 @@ typedef uint8_t hkUint8;
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
 struct hkResult
 {
@@ -863,95 +856,7 @@ public:
     const char* m_stringAndFlag;
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void __first_virtual_table_function__();
-    virtual const void* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
 
-    hkUint16 getMemorySizeAndFlags() const { return static_cast<hkUint16>(m_memSizeAndRefCount >> 16); }
-
-    // The low 16 bits are the reference count; objects without a memory size are not counted.
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline void addReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue + 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-        }
-    }
-
-    __forceinline void removeReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-            if ((newValue & 0xffff) == 0)
-            {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    mutable hkUint32 m_memSizeAndRefCount;
-};
-
-template<typename T>
-class hkRefPtr
-{
-public:
-    hkRefPtr() : m_pntr(0) {}
-
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline hkRefPtr(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr)
-        {
-            rp.m_pntr->addReference();
-        }
-        m_pntr = rp.m_pntr;
-    }
-
-    __forceinline ~hkRefPtr()
-    {
-        if (m_pntr)
-        {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-
-    __forceinline void operator=(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr)
-        {
-            rp.m_pntr->addReference();
-        }
-        if (m_pntr)
-        {
-            m_pntr->removeReference();
-        }
-        m_pntr = rp.m_pntr;
-    }
-
-    T* m_pntr;
-};
 
 template<typename T>
 class hkArrayBase
@@ -1085,41 +990,16 @@ public:
     hkUint8 m_value;
 };
 
-class hknpShape;
-class hkLocalFrame : public hkReferencedObject
-{
-};
 
-struct hknpBodyIdDiscriminant;
 struct hknpMotionIdDiscriminant;
 struct hknpBodyQualityIdDiscriminant;
-struct hknpMaterialIdDiscriminant;
 
-struct hknpBodyId : public hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant>
-{
-};
 
-struct hknpMotionId : public hkHandle<hkUint32, 0x7fffffff, hknpMotionIdDiscriminant>
-{
-};
 
-struct hknpBodyQualityId : public hkHandle<hkUint8, 255, hknpBodyQualityIdDiscriminant>
-{
-};
 
-struct hknpMaterialId : public hkHandle<hkUint16, 65535, hknpMaterialIdDiscriminant>
-{
-};
 
 typedef hkFlags<int, hkUint32> hknpCollisionFlags;
 
-class hknpBody
-{
-public:
-    enum SpuFlagsEnum
-    {
-    };
-};
 
 struct hknpBodyCinfo
 {

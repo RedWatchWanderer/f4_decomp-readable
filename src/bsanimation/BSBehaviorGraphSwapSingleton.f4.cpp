@@ -26,12 +26,27 @@
 #include "shared/BShkNonTransformController.h"
 #include "BSTSingletonSDM.h"
 #include "shared/IGCQueue.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/SharedBehaviorGraphData.h"
+#include "types/BSSubBehaviorGraphSingleton.h"
+#include "types/hkbAnimationBindingWithTriggers.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
+#include "types/BSFlattenedBoneRef.h"
+#include "types/BSBoneLODSetting.h"
+#include "types/hkbEventPayload.h"
+#include "NiAVObject.h"
+#include "hkbGeneratorOutput.h"
+#include "types/hkbEventQueue.h"
+#include "types/hkbAttachmentManager.h"
+#include "types/hkbSymbolIdMap.h"
 
 // @f4 0x1416f3890
 namespace ns_BSBehaviorGraphSwapSingleton_InitializeSubGraph {
 enum IO_TASK_PRIORITY;
 struct SubgraphHandle { void* ulHandle; };
-struct BSTObjectArenaScrapAlloc;
 
 template <class T, class A, unsigned int N> class BSTObjectArena;
 
@@ -293,7 +308,6 @@ struct BShkbAnimationGraphSwapData;
 class BShkbAnimationGraph;
 class hkbBehaviorGraph;
 class hkbStateMachine;
-struct SharedBehaviorGraphData;
 
 namespace
 {
@@ -340,12 +354,6 @@ public:
     bool bQueuedRelinkGlobalTransitions;
 };
 
-// src: PC_PDB_2019 0x141710dc0 (RemoveSubGraph); src: PDB 1.10.155 (class)
-class BSSubBehaviorGraphSingleton
-{
-public:
-    void RemoveSubGraph(const SubgraphHandle& arHandle);
-};
 
 // The singleton's instance pointer, read at its use through its placeholder because the checker binds only placeholders: the
 // zero-initialised function-local static pinstanceS of the singleton base's QInstancePtr (src: PDB 1.10.155), which the game
@@ -500,14 +508,6 @@ uint32_t FindInArray(const BSTArray<T, Alloc>& arArray, const Key& arKey, uint32
 }
 
 class hkaAnimationBinding;
-class hkbAnimationBindingWithTriggers : public hkReferencedObject {
-public:
-    hkaAnimationBinding* m_binding;
-    void* m_triggersData;
-    int m_triggersSize;
-    int m_triggersCapacityAndFlags;
-    const char* m_name;
-};
 
 struct BSTSmartPointerHavokRefCount {
     static void Acquire(hkbAnimationBindingWithTriggers* apObj) {
@@ -626,21 +626,13 @@ struct BShkbAnimationGraphSwapData {
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
-struct BSMovementDataChangedEvent;
-struct BSSubGraphActivationUpdate;
 struct BSTransformDeltaEvent;
-struct BSFlattenedBoneRef;
-struct BSBoneLODSetting;
-class hkbEventPayload;
 
 class hkbCharacterStub {
 public:
     uint64_t fields[27];
 };
 
-class NiAVObject;
-class hkbGeneratorOutput;
 class BShkbAnimationGraph :
     public BSIRagdollDriver,
     public BSIntrusiveRefCounted,
@@ -724,12 +716,10 @@ class hkbStateMachine;
 class hkbCharacter;
 class BShkbAnimationGraph;
 
-class hkbEventQueue;
 class hkbSharedEventQueue;
 class hkbGeneratorOutputListener;
 class hkbSyncVariableSetup;
 class hkbPhysicsInterface;
-class hkbAttachmentManager;
 class hkbContext
 {
 public:
@@ -897,7 +887,6 @@ void BSBehaviorGraphSwapSingleton::OnActivateImpl(hkbContext const& arContext,
 
 // @f4 0x1416f4700
 namespace ns_BSBehaviorGraphSwapSingleton_OnCloneImpl {
-class hkbSymbolIdMap;
 
 class hkbBehaviorGraph {
 public:
@@ -1172,10 +1161,6 @@ public:
 
 extern void SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier* self);
 
-struct BSSubGraphActivationUpdate {
-    SubgraphIdentifier identifier;
-    bool bActivated;
-};
 
 struct BehaviorGraphSwapData {
     SubgraphHandle handle;
@@ -1694,7 +1679,6 @@ public:
     hkbBehaviorGraphData* m_data;               // c8
 };
 
-class hkbSymbolIdMap;
 
 class hkbSymbolMap
 {
@@ -3113,11 +3097,6 @@ class ObjMultiProdCons : public ObjQueueBase<PtrMultiProdCons<T, Capacity * 2, F
 };
 }
 
-// src: PDB 1.10.155 (Deallocate); a private stand-in until include/ has it
-struct BSTObjectArenaHeapAlloc
-{
-    void Deallocate(void* apMemory) const;
-};
 
 // src: PDB 1.10.155 (base, members, Page with its members, PageEnd, RemoveHeadPage, QEmpty, QFront, ClearFront and
 // their parameters, the destructor); a private stand-in until include/ has it

@@ -3,11 +3,11 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141889cf0
 namespace ns_hkbEventQueue_enqueueAll {
 class hkbNode;
-class hkbEventPayload;
 
 class hkbEvent
 {
@@ -103,7 +103,6 @@ void hkbEventQueue::enqueueAll(hkbEventQueue& queue)
 // @f4 0x141889e30
 namespace ns_hkbEventQueue_contains {
 class hkbNode;
-class hkbEventPayload;
 
 class hkbEvent
 {

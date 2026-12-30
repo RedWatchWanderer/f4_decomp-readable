@@ -11,6 +11,17 @@
 #include "shared/TESObjectWEAP.h"
 #include "shared/FixedString.h"
 #include "SEX.h"
+#include "types/BGSBipedObjectForm.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSAttackDataForm.h"
+#include "types/BGSBehaviorGraphModel.h"
+#include "types/BGSMovementType.h"
+#include "types/BGSBodyPartData.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSDebris.h"
+#include "types/BGSImpactDataSet.h"
+#include "types/BGSColorForm.h"
+#include "types/BGSHeadPart.h"
 
 // @f4 0x1405fe110
 namespace ns_TESRace_dtor {
@@ -21,19 +32,10 @@ class TESFullName : public BaseFormComponent { public: BSFixedStringCS cFullName
 class TESDescription : public BaseFormComponent { public: char descriptionData[16]; };
 class TESSpellList { public: virtual ~TESSpellList(); void* spellData; };
 class BGSSkinForm : public BaseFormComponent { public: void* pSkin; };
-class BGSBipedObjectForm { public: virtual ~BGSBipedObjectForm(); unsigned bipedObjectSlots; };
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-public:
-    virtual ~BGSKeywordForm();
-    void** keywords;
-    unsigned keywordCount;
-};
-class BGSAttackDataForm { public: virtual ~BGSAttackDataForm(); void* attackData; };
 class BGSPropertySheet { public: virtual ~BGSPropertySheet(); void* properties; };
 class BGSPreloadable : public BaseFormComponent {};
 class TESModel { public: virtual ~TESModel(); char modelData[40]; };
 class BGSTextureModel : public TESModel {};
-class BGSBehaviorGraphModel : public TESModel {};
 class BGSSoundTagComponent { public: virtual ~BGSSoundTagComponent(); };
 class BGSAttachParentArray { public: virtual ~BGSAttachParentArray(); void* keywords; unsigned count; };
 class TESTexture { public: virtual ~TESTexture(); const char* texture; };
@@ -71,7 +73,6 @@ struct MorphSliderTable {
 };
 struct MorphSlidersMap { void* allocatorState; MorphSliderTable table; };
 struct RACE_DATA { char data[256]; };
-class BGSMovementType;
 namespace Movement { struct MaxSpeeds { float speeds[7][4]; }; }
 class TESRace : public TESForm, public TESFullName, public TESDescription,
                 public TESSpellList, public BGSSkinForm, public BGSBipedObjectForm,
@@ -131,15 +132,10 @@ public:
     uint8_t type;
 };
 class BGSVoiceType : public TESForm {};
-class BGSBodyPartData : public TESForm {};
-class BGSSoundDescriptorForm : public TESForm {};
 class BGSArtObject : public TESForm {};
 class BGSTextureSet : public TESForm {};
-class BGSMovementType : public TESForm {};
 class ActorValueInfo : public TESForm {};
 class BGSExplosion : public TESForm {};
-class BGSDebris : public TESForm {};
-class BGSImpactDataSet : public TESForm {};
 class TESQuest : public TESForm {};
 struct RecordFile;
 class FixedStringBuffer260 {
@@ -996,8 +992,6 @@ struct Groups : HeapObject {
 }}
 class BGSTextureSet;
 class TESNPC;
-class BGSColorForm;
-class BGSHeadPart;
 namespace BGSCharacterMorph { class Group; class FacialBoneRegion; }
 class BSFixedString {
     const char* data;

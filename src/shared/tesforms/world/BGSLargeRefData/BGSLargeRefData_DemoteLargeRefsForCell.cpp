@@ -3,6 +3,8 @@
 #include "TESObjectREFR.h"
 #include "NiAVObject.h"
 #include "shared/AlwaysMatchFunctor.h"
+#include "types/TESObjectCELL.h"
+#include "types/ExtraDataList.h"
 
 // Set3D is the virtual call at slot 136, after the form and reference methods.
 struct ReferenceVTable {
@@ -14,15 +16,6 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 // GetHandle receives the reference first and returns its caller-supplied handle buffer.
 extern RefHandle *TESObjectREFR_GetHandle(TESObjectREFR *, RefHandle *);
 
-class TESObjectCELL : public TESForm {
-  public:
-    void GetDataXandY(int &, int &) const;
-    void RemoveReference(TESObjectREFR *);
-};
-class ExtraDataList {
-  public:
-    void RemoveLargeRefOwnerCell(TESObjectCELL *);
-};
 class IOTask;
 class IOManager {
   public:

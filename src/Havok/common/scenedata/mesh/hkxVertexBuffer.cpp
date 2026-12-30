@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/HashSlot.h"
+#include "types/hkxVertexDescription.h"
 
 // @f4 0x141ab4b70
 extern void* hkxVertexBuffer_vftable;
@@ -115,9 +116,7 @@ void* hkxVertexBuffer::getVertexDataPtr(hkxVertexDescription::ElementDecl const&
 }   // namespace ns_hkxVertexBuffer_getVertexDataPtr_2
 
 // @f4 0x141ab4fe0
-namespace ns_hkxVertexBuffer_copy {
 class hkxVertexBuffer;
-class hkxVertexDescription;
 class hkxVertexBuffer {
 public:
     void setNumVertices(int, hkxVertexDescription const &);
@@ -169,7 +168,6 @@ void hkxVertexBuffer::copy(hkxVertexBuffer const & other, bool resize)
     }
     return;
 }
-}   // namespace ns_hkxVertexBuffer_copy
 
 // @f4 0x141ab5110
 namespace ns_hkxVertexBuffer_copyVertex {

@@ -6,7 +6,6 @@
 
 // @f4 0x141f62510
 namespace ns_hkSkinBinding_ctor_hkMeshShape {
-struct hkContainerHeapAllocator;
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
 

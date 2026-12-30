@@ -74,7 +74,6 @@ void hkThreadLocalBlockStreamAllocator_blockFree(ItemBatch* batch, void* value)
 }   // namespace ns_hkThreadLocalBlockStreamAllocator_blockFree
 
 // @f4 0x141764e60
-namespace ns_hkThreadLocalBlockStreamAllocator_blockFreeBatch {
 
 class hkBlockStreamAllocator
 {
@@ -118,7 +117,6 @@ void hkThreadLocalBlockStreamAllocator::blockFreeBatch(hkBlockStreamBase::Block*
         m_freeBlocks[m_numFreeBlocks + i] = blocks[i];
     m_numFreeBlocks += nblocks;
 }
-}   // namespace ns_hkThreadLocalBlockStreamAllocator_blockFreeBatch
 
 // @f4 0x141764f30
 namespace ns_hkThreadLocalBlockStreamAllocator_clear {

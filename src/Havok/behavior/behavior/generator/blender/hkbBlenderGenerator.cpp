@@ -2070,7 +2070,6 @@ void hkArrayBase<hkbBlenderGeneratorChild*>::_setSize(hkMemoryAllocator& alloc, 
 
 // @f4 0x1418ce920
 namespace ns_hkArrayBase_hkbBlenderGenerator_ChildInternalState_setSize {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -2497,10 +2496,6 @@ class hkbBlenderGeneratorChild;
 
 class hkMemoryAllocator;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-};
 
 struct hkResult
 {
@@ -2569,12 +2564,7 @@ namespace ns_hkArray_reserveExactly_hkbBlenderGenerator {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkContainerHeapAllocator;
 
-enum hkResultEnum
-{
-    HK_SUCCESS
-};
 
 struct hkResult
 {
@@ -2588,14 +2578,6 @@ public:
     static hkResult _reserve(hkMemoryAllocator& allocator, void* array, int capacity, int elementSize);
 };
 
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class Element, class Allocator>
 class hkArray : public hkArrayBase<Element>

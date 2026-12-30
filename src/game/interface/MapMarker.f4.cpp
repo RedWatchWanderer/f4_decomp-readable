@@ -12,6 +12,8 @@
 #include "BSFixedString.h"
 #include "shared/HandleManager.h"
 #include "NiPointer.h"
+#include "types/TESObjectCELL.h"
+#include "types/ParentSpaceNode.h"
 
 // @f4 0x140af8790
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -142,7 +144,6 @@ public:
 };
 
 class TESWorldSpace;
-class TESObjectCELL;
 
 // src: PDB 1.10.155 (the bases up to the parent cell, and the three methods)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -163,14 +164,6 @@ class PlayerCharacter : public TESObjectREFR
 
 extern NiPointer<PlayerCharacter> pPlayer;
 
-// src: PDB 1.10.155 (the parent space node: its world-space flag and its world-space and interior-cell pointers)
-struct ParentSpaceNode
-{
-    bool bWorldSpace;
-    uint8_t unknown001[7];
-    TESWorldSpace* pWorldSpace;
-    TESObjectCELL* pInteriorCell;
-};
 
 // src: PDB 1.10.155 (the teleport link: its door reference and door teleport location)
 struct TeleportLink
@@ -393,11 +386,6 @@ struct HandleEntry
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class TESForm
-{
-public:
-    void SetTemporary();
-};
 
 class TESObjectREFR : public TESForm
 {

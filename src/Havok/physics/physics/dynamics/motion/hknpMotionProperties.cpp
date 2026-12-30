@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1417bf060
 // Same code as 0x1400d9fc0 (matched). Original name unknown.
@@ -140,26 +141,9 @@ void hknpMotionProperties::setPreset(hknpMotionPropertiesId::Preset preset, hkRe
 }   // namespace ns_hknpMotionProperties_setPreset
 
 // @f4 0x1417bf360
-namespace ns_hknpMotionProperties_setAdvancedDeactivationParameters {
 // src: PC_PDB_2019 0x1417bf360
 // hknpMotionProperties::setAdvancedDeactivationParameters
 
-struct hknpMotionProperties
-{
-    char pad0[0x34];
-    short m_pathingUpperThreshold;
-    short m_pathingLowerThreshold;
-    unsigned char m_numDeactivationFrequencyPasses;
-    unsigned char m_deactivationVelocityScaleSquare;
-    unsigned char m_minimumPathingVelocityScaleSquare;
-    unsigned char m_spikingVelocityScaleThresholdSquared;
-    unsigned char m_minimumSpikingVelocityScaleSquared;
-
-    void setAdvancedDeactivationParameters(
-        float deactivationVelocity, float pathingUpperThreshold,
-        float pathingLowerThreshold, unsigned char spikingVelocityThreshold,
-        float minimumSpikingVelocity);
-};
 
 void hknpMotionProperties::setAdvancedDeactivationParameters(
     float deactivationVelocity, float pathingUpperThreshold,
@@ -178,7 +162,6 @@ void hknpMotionProperties::setAdvancedDeactivationParameters(
     m_spikingVelocityScaleThresholdSquared = doubled;
     float msq = minimumSpikingVelocity * minimumSpikingVelocity; m_minimumSpikingVelocityScaleSquared = (unsigned char)(*(unsigned int*)&msq >> 23);
 }
-}   // namespace ns_hknpMotionProperties_setAdvancedDeactivationParameters
 
 // @f4 0x1417bf3e0
 namespace ns_hknpMotionProperties_mergeWith {

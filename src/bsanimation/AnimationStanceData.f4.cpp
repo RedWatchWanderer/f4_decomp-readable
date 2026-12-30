@@ -4,6 +4,7 @@
 #include <new>
 #include "MemoryManager.h"
 #include "shared/IBSTCreator.h"
+#include "types/AnimationBoneTransform.h"
 
 // @f4 0x1416b0b30
 namespace ns_BSTDerivedCreator_Create_AnimationBoneTransform {
@@ -27,7 +28,6 @@ public:
 template<class K, class V> struct BSTTuple;
 template<class T> class AnimationStanceFireLocationData;
 template<class T> class AnimationStanceNodeLocationData;
-struct AnimationBoneTransform;
 class __declspec(novtable) IAnimationStanceData {
     unsigned refCount;
 public:

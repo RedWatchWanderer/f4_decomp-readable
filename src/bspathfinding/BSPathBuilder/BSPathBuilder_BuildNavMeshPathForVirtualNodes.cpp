@@ -13,9 +13,13 @@
 #include "BSPathingLocation.h"
 #include "shared/MovementMessage.h"
 #include "shared/IPathBuilder.h"
+#include "types/BSNavmesh.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSNavmeshTriHandle.h"
+#include "types/BSNavmeshEdgeHandle.h"
+#include "types/BSNavmeshEdgeLocation.h"
+#include "types/BSPathingRequest.h"
 
-class BSNavmesh;
-class BSNavmeshInfo;
 class BSPathingCell;
 
 class ScrapHeap {
@@ -82,16 +86,6 @@ public:
   BSTSmartPointer<MovementMessage> spActionAtNode;
 };
 
-struct BSNavmeshTriHandle {
-  const BSNavmeshInfo *pNavMeshInfo;
-  unsigned short usTriangle;
-};
-struct BSNavmeshEdgeHandle : BSNavmeshTriHandle {
-  int iEdgeIndex;
-};
-struct BSNavmeshEdgeLocation : BSNavmeshEdgeHandle {
-  NiPoint3 Location;
-};
 
 template <class T> class ScopedScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
 public:
@@ -234,11 +228,6 @@ public:
   void Message(const char *apFormatString, ...);
 };
 class NullPathBuilderTracker : public IPathBuilderTracker {};
-class BSPathingRequest {
-public:
-  IPathBuilderTracker &GetPathBuilderTracker() const;
-  bool GetLargeCreature() const;
-};
 
 enum RAYCASTPATH_RESULT { RAYCAST_PENDING, RAYCAST_SUCCESS, RAYCAST_FAILURE };
 

@@ -4,8 +4,8 @@
 #include "BSTArray_inst.h"
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/PackageLocation.h"
 
-class PackageLocation;
 class PackageTarget;
 class DialoguePackage;
 

@@ -65,6 +65,73 @@
 #include "shared/SyncQueueObj.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "shared/ReferenceEffectController.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTempEffect.h"
+#include "types/TaskQueueInterface.h"
+#include "types/TESObjectLAND.h"
+#include "types/NavMeshArray.h"
+#include "types/LOADED_CELL_DATA.h"
+#include "types/BGSLightingTemplate.h"
+#include "types/PositionPlayerEvent.h"
+#include "types/TESFullName.h"
+#include "types/INTERIOR_DATA.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/Crime.h"
+#include "types/MuzzleFlash.h"
+#include "types/Calendar.h"
+#include "types/BGSLocation.h"
+#include "types/CombatController.h"
+#include "types/TESObject.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/TESObjectCELL.h"
+#include "types/TESFaction.h"
+#include "types/TESPackage.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/TESActorBaseData.h"
+#include "types/PackageLocation.h"
+#include "types/BSSemaphoreBase.h"
+#include "IPostAnimationChannelUpdateFunctor.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
+#include "types/MovementMessageUpdateRequestImmediate.h"
+#include "OBJ_REFR.h"
+#include "types/ActorMover.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/ActorMagicCaster.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "hknpCollisionTypes.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSFadeNode.h"
+#include "types/BSGeometry.h"
+#include "types/BSLines.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/BSTriShape.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiControllerManager.h"
+#include "types/NiGeometry.h"
+#include "types/NiNode.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiParticleSystem.h"
+#include "types/NiParticles.h"
+#include "types/NiRTTI.h"
+#include "types/NiStream.h"
+#include "types/NiSwitchNode.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiTriStrips.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/NiUpdateData.h"
+#include "types/NiAlphaProperty.h"
+#include "types/BGSParticleObjectCloneTask.h"
+#include "types/BGSAIOperationsMeter.h"
+#include "types/MenuTopicManager.h"
+#include "types/VATS.h"
+#include "types/PlayerCamera.h"
+#include "types/ExtraDataList.h"
+#include "types/TESEffectShader.h"
 
 // @f4 0x140f03a20
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -125,11 +192,7 @@ namespace
     }
 }
 
-class TESObjectLAND;
-class NavMeshArray;
 class TESWorldSpace;
-struct LOADED_CELL_DATA;
-class BGSLightingTemplate;
 class TESObjectCELL;
 
 namespace BSContainer
@@ -176,7 +239,6 @@ public:
     }
 };
 
-struct PositionPlayerEvent;
 
 enum BSEventNotifyControl
 {
@@ -228,15 +290,8 @@ namespace
     };
 }
 
-// src: PC_PDB_2019 (TESFullName, 0x10 bytes)
-class TESFullName : public BaseFormComponent
-{
-public:
-    BSFixedString cFullName;
-};
 
 // src: PC_PDB_2019 (TESObjectCELL, 0xf0 bytes; ReferencesA at 0x70, kSpinLock at 0xc0)
-class INTERIOR_DATA;
 class TESObjectCELL : public TESForm, public TESFullName
 {
 public:
@@ -484,22 +539,7 @@ class BSPointerHandle : public Handle
 
 // src: PC_PDB_2019 (TESForm); only what this function uses
 class TESFileArray;
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    void SetNeedToChangeProcess(bool abNeed);
 
-    TESFileArray* pSourceFiles;         // +08
-    unsigned int uiFormFlags;   // +10
-    unsigned int uiFormID;      // +14
-    unsigned short usInGameFormFlags;   // +18
-    unsigned char cFormType;    // +1A
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 class PlayerCharacter
 {
@@ -619,9 +659,6 @@ public:
     }
 };
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
-{
-};
 
 // A list of items kept in fixed-size pages.  src: PC_PDB_2019 (class name); field names are guesses
 template <class T, class Allocator, unsigned int PageCount>
@@ -725,10 +762,6 @@ struct lambda_af77669a1150b59012f88097e8934466
     }
 };
 
-class Crime;
-class BSTempEffect;
-class MuzzleFlash;
-struct PositionPlayerEvent;
 
 
 
@@ -861,7 +894,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool
@@ -900,13 +932,6 @@ public:
 };
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefManager;
 
-template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
-    T* current;
-    explicit BSTArrayIterator(T* p) : current(p) {}
-    T& operator*() const { return *current; }
-    BSTArrayIterator& operator++() { ++current; return *this; }
-    bool operator!=(const BSTArrayIterator& other) const { return current != other.current; }
-};
 
 template <class T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
     typedef BSTArrayIterator<T> Iterator;
@@ -995,14 +1020,6 @@ public:
   }
 };
 class TESFileArray;
-class TESForm {
-public:
-  virtual ~TESForm();
-  TESFileArray* sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  char formState[8];
-};
 template <class T> class NiPointer {
 public:
   T *ptr;
@@ -1029,9 +1046,6 @@ public:
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
-};
-struct BSTArrayIteratorBase {
-  ~BSTArrayIteratorBase() {}
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -1103,7 +1117,6 @@ class PlayerCharacter : public Actor {
 public:
     RefrHandle GetRecentActionObject() const;
 };
-class Calendar;
 extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
 extern PlayerCharacter *pPlayer_2;
 extern int Main_iSceneIsComplex;
@@ -1162,7 +1175,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(
@@ -1460,10 +1472,6 @@ extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
-class PositionPlayerEvent;
-class Crime;
-class BSTempEffect;
-class MuzzleFlash;
 class ProcessLists : public BSTEventSink<PositionPlayerEvent>,
                      public BSTSingletonSDM<ProcessLists, BSTSingletonSDMOpStaticBuffer>
 {
@@ -1662,7 +1670,6 @@ void ProcessLists::SkipHighListFadeIn()
 namespace ns_ProcessLists_InitPackageLocations {
 class Actor;
 class TESObjectREFR;
-class HandleManager;
 
 inline bool IsBitSet(unsigned int auiFlags, unsigned int auiBit)
 {
@@ -1726,8 +1733,6 @@ public:
     };
 };
 
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
@@ -2158,7 +2163,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool
@@ -2252,8 +2256,6 @@ void ProcessLists::CalculateAliveActorList() {
 // @f4 0x140f067b0
 namespace ns_ProcessLists_PopRandomDialogueActorList {
 class TESObjectCELL;
-class BGSLocation;
-class Actor;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -2311,89 +2313,7 @@ public:
     uint64_t unk108;                        // 108
 };
 
-// src: PC_PDB_2019 (AIProcess)
-class AIProcess
-{
-public:
-    // src: PC_PDB_2019 0x140e39f20
-    void SendRandomDialogue(Actor* apActor);
-};
 
-// src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0, the members start at 2d0)
-class Actor : public TESObjectREFR
-{
-public:
-    // src: PC_PDB_2019 (base sub-objects: MagicTarget at 110, ActorState at 128, six event sinks from 138,
-    // IPostAnimationChannelUpdateFunctor at 168 and four event sources of 0x58 bytes each from 170)
-    void* magicTarget;                      // 110  MagicTarget (its virtual table pointer)
-    uint64_t unk118;                        // 118
-    uint64_t unk120;                        // 120
-    void* actorState;                       // 128  ActorState (its virtual table pointer)
-    uint64_t unk130;                        // 130
-    void* movementDataChangedEventSink;     // 138  BSTEventSink<BSMovementDataChangedEvent>
-    void* transformDeltaEventSink;          // 140  BSTEventSink<BSTransformDeltaEvent>
-    void* subGraphActivationUpdateSink;     // 148  BSTEventSink<BSSubGraphActivationUpdate>
-    void* characterMoveFinishEventSink;     // 150  BSTEventSink<bhkCharacterMoveFinishEvent>
-    void* nonSupportContactEventSink;       // 158  BSTEventSink<bhkNonSupportContactEvent>
-    void* characterStateChangeEventSink;    // 160  BSTEventSink<bhkCharacterStateChangeEvent>
-    void* postAnimationChannelUpdateFunctor;   // 168  IPostAnimationChannelUpdateFunctor
-    // BSTEventSource<MovementMessageUpdateRequestImmediate>, 170 to 1c8
-    uint64_t unk170;                        // 170
-    uint64_t unk178;                        // 178
-    uint64_t unk180;                        // 180
-    uint64_t unk188;                        // 188
-    uint64_t unk190;                        // 190
-    uint64_t unk198;                        // 198
-    uint64_t unk1a0;                        // 1a0
-    uint64_t unk1a8;                        // 1a8
-    uint64_t unk1b0;                        // 1b0
-    uint64_t unk1b8;                        // 1b8
-    uint64_t unk1c0;                        // 1c0
-    // BSTEventSource<PerkValueEvents::PerkValueChangedEvent>, 1c8 to 220
-    uint64_t unk1c8;                        // 1c8
-    uint64_t unk1d0;                        // 1d0
-    uint64_t unk1d8;                        // 1d8
-    uint64_t unk1e0;                        // 1e0
-    uint64_t unk1e8;                        // 1e8
-    uint64_t unk1f0;                        // 1f0
-    uint64_t unk1f8;                        // 1f8
-    uint64_t unk200;                        // 200
-    uint64_t unk208;                        // 208
-    uint64_t unk210;                        // 210
-    uint64_t unk218;                        // 218
-    // BSTEventSource<PerkValueEvents::PerkEntryUpdatedEvent>, 220 to 278
-    uint64_t unk220;                        // 220
-    uint64_t unk228;                        // 228
-    uint64_t unk230;                        // 230
-    uint64_t unk238;                        // 238
-    uint64_t unk240;                        // 240
-    uint64_t unk248;                        // 248
-    uint64_t unk250;                        // 250
-    uint64_t unk258;                        // 258
-    uint64_t unk260;                        // 260
-    uint64_t unk268;                        // 268
-    uint64_t unk270;                        // 270
-    // BSTEventSource<ActorCPMEvent>, 278 to 2d0
-    uint64_t unk278;                        // 278
-    uint64_t unk280;                        // 280
-    uint64_t unk288;                        // 288
-    uint64_t unk290;                        // 290
-    uint64_t unk298;                        // 298
-    uint64_t unk2a0;                        // 2a0
-    uint64_t unk2a8;                        // 2a8
-    uint64_t unk2b0;                        // 2b0
-    uint64_t unk2b8;                        // 2b8
-    uint64_t unk2c0;                        // 2c0
-    uint64_t unk2c8;                        // 2c8
-    // src: PC_PDB_2019 (the members)
-    uint32_t m_uFlags;                      // 2d0  NiTFlags<unsigned int,Actor>
-    float fUpdateTargetTimer;               // 2d4
-    NiPoint3 EditorLocCoord;                // 2d8
-    NiPoint3 EditorLocRot;                  // 2e4
-    TESForm* pEditorLocForm;                // 2f0
-    BGSLocation* pEditorLocation;           // 2f8
-    AIProcess* pCurrentProcess;             // 300
-};
 
 // src: PC_PDB_2019 (NiPointer<Actor>)
 template <class T>
@@ -2479,9 +2399,6 @@ class BSTArray : public Allocator, public BSTArrayBase
 {
 };
 
-class Crime;
-class MuzzleFlash;
-class BSTempEffect;
 
 // src: PC_PDB_2019 (ProcessLists; 0x218 bytes, only the members up to the one used here)
 class ProcessLists
@@ -2853,13 +2770,11 @@ bool ProcessLists::IsActorTargetingREFinPackage(const TESObjectREFR* apActor, PT
 namespace ns_ProcessLists_NullOutActorsPackage {
 class Actor;
 class AIProcess;
-class CombatController;
 class ExtraDataList;
 class PackageLocation;
 class PackageTarget;
 class TESPackage;
 class TESObjectREFR;
-class HandleManager;
 
 inline bool IsBitSet(unsigned int auiFlags, unsigned int auiBit)
 {
@@ -2935,8 +2850,6 @@ public:
     };
 };
 
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
@@ -3392,7 +3305,6 @@ static __forceinline void Remove(BSSimpleList<Crime*>* apList, Crime* apItem)
     } while (pnode);
 }
 
-struct PositionPlayerEvent;
 
 
 class ProcessLists : public BSTEventSink<PositionPlayerEvent>
@@ -3489,12 +3401,6 @@ public:
     uint8_t unknown01b[0x5];
 };
 
-// src: PDB 1.10.155 (classes; the sizes, 0x20 and 0x68)
-class TESObject : public TESForm
-{
-public:
-    virtual ~TESObject();
-};
 
 class TESBoundObject : public TESObject
 {
@@ -3576,8 +3482,6 @@ struct OBJ_REFR
 };
 
 class BGSInventoryList;
-class LOADED_REF_DATA;
-class TESObjectCELL;
 
 // src: PDB 1.10.155 (class, the bases, the members, GetObjectReference and QExtra; the size, 0x110)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -3760,13 +3664,8 @@ class ExtraDataList;
 class PlayerCharacter;
 class TESActorBase;
 class TESBoundObject;
-class TESObjectCELL;
-class TESFaction;
-class TESObjectCELL;
-class TESPackage;
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent
 {
     struct Event;
@@ -3889,7 +3788,6 @@ struct OBJ_REFR
 };
 
 class BGSInventoryList;
-class LOADED_REF_DATA;
 
 // src: PDB 1.10.155 (the class template BSPointerHandle: base, the constructors and the assignments, with their
 // parameters)
@@ -4100,12 +3998,6 @@ private:
     uint8_t unknown01b[0x5];
 };
 
-// src: PDB 1.10.155 (class; the size, 0x20)
-class TESObject : public TESForm
-{
-public:
-    virtual ~TESObject();
-};
 
 // src: PDB 1.10.155 (class, the first base; the size, 0x68)
 class TESBoundObject : public TESObject
@@ -4174,16 +4066,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (class with its base and the members at their offsets; the size, 0x68) and the faction-rank
-// method with its parameters (apFactionC, abPC)
-class TESActorBaseData
-{
-public:
-    char GetFactionRank(const TESFaction* apFactionC, bool abPC) const;
-
-    uint8_t unknown000[0x50];                                            // 00
-    BSTArray<FACTION_RANK, BSTArrayHeapAllocator> FactionsA;             // 50
-};
 
 // src: PDB 1.10.155 (bases; the size, 0x1b0)
 class TESActorBase : public TESBoundAnimObject, public TESActorBaseData
@@ -4199,12 +4081,6 @@ public:
     uint8_t unknown1b0[0x308 - 0x1b0];
 };
 
-// src: PDB 1.10.155 (base; the size, 0x100)
-class TESFaction : public TESForm
-{
-public:
-    uint8_t unknown020[0xe0];
-};
 
 
 // src: PDB 1.10.155 (class with its bases and the distance method with its parameters; its virtual slots 74 to 191
@@ -4506,7 +4382,6 @@ class Actor;
 class AIProcess;
 class CombatController;
 class ExtraDataList;
-class PackageLocation;
 class PackageTarget;
 class ProcessLists;
 class TESObjectREFR;
@@ -5358,20 +5233,11 @@ public:
     }
 };
 
-// src: PC_PDB_2019 BSSemaphoreBase
-class BSSemaphoreBase {
-public:
-    void* hSemaphore;
-};
 
 
 
 struct PositionPlayerEvent;
 
-// The singleton bases.  src: RTTI (BSTSingletonSDM, BSTSingletonSDMBase, BSTSDMTraits, BSTSingletonSDMOpStaticBuffer)
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer {
-};
 
 
 template <class Traits, class Op>
@@ -5420,7 +5286,6 @@ void ProcessLists::TurnOffMovementinHigh()
 
 // @f4 0x140f09680
 namespace ns_ProcessLists_GetAlarmRunningOnPlayer {
-class BGSLocation;
 class TESObjectCELL;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -5665,10 +5530,6 @@ namespace ns_ProcessLists_AddActorToTempChangeList {
 class Actor;
 class TESObjectREFR;
 class TESForm;
-class BGSLocation;
-class Crime;
-class BSTempEffect;
-class MuzzleFlash;
 struct PositionPlayerEvent;
 
 // src: PC_PDB_2019 (array layout and element types)
@@ -5728,26 +5589,15 @@ private:
     std::aligned_storage<264, 8>::type referenceState;
 };
 
-// src: PC_PDB_2019 (base layouts preceding the fields used here)
-class MagicTarget {
-    std::aligned_storage<24, 8>::type magicTargetState;
-};
 
 
 
 
-class IPostAnimationChannelUpdateFunctor {
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();
-};
 
-struct BSMovementDataChangedEvent;
 struct BSTransformDeltaEvent;
-struct BSSubGraphActivationUpdate;
 struct bhkCharacterMoveFinishEvent;
 struct bhkNonSupportContactEvent;
 struct bhkCharacterStateChangeEvent;
-struct MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents {
 struct PerkValueChangedEvent;
 struct PerkEntryUpdatedEvent;
@@ -5785,17 +5635,8 @@ public:
 };
 
 
-class BSTSingletonSDMOpStaticBuffer;
 
-template <class T, class Policy>
-class BSTSingletonSDM {
-    bool initialized;
-};
 
-template <class T>
-class NiPointer {
-    T* object;
-};
 
 class ProcessLists
     : public BSTEventSink<PositionPlayerEvent>,
@@ -6612,11 +6453,6 @@ class BSPointerHandle : public Handle
 
 
 
-class Actor : public TESForm, public BSHandleRefObject
-{
-public:
-    void EvaluatePackage(bool abImmediate, bool abResetAI);   // src: PC_PDB_2019 0x140d7f980
-};
 
 class PlayerCharacter
 {
@@ -6677,7 +6513,6 @@ public:
     iterator end() const { return iterator(size == 0 ? 0 : GetData() + size); }
 };
 
-class PositionPlayerEvent;
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
 
 class ProcessLists : public BSTEventSink<PositionPlayerEvent>,
@@ -6775,10 +6610,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, int *);
 
 class Actor : public WorldReference {};
-class TESFaction {
-public:
-  void SetPCAnEnemy(unsigned, bool);
-};
 void Actor_SetAngryAtPlayer(Actor *, bool);
 struct Crime {
   unsigned iRefCount, ecrime;
@@ -7324,11 +7155,9 @@ namespace ns_ProcessLists_RemoveActorInCombatFollowerFleeTargetLists {
 class Actor;
 class CombatController;
 class ExtraDataList;
-class PackageLocation;
 class PackageTarget;
 class TESPackage;
 class TESObjectREFR;
-class HandleManager;
 
 inline bool IsBitSet(unsigned int auiFlags, unsigned int auiBit)
 {
@@ -7404,8 +7233,6 @@ public:
     };
 };
 
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
@@ -7556,7 +7383,6 @@ class TESObjectREFR;
 class Actor;
 class TESPackage;
 class TESBoundObject;
-class HandleManager;
 struct PositionPlayerEvent;
 
 // src: PDB 1.10.155 (class, the base over the shared NiRefObject, IncRefCount, DecRefCount and QHandleEntryIndex)
@@ -7850,16 +7676,8 @@ public:
     BSReadWriteLock ExtraRWLock; // 20
 };
 
-// src: PDB 1.10.155 (struct, the member; the size, 0x30)
-struct OBJ_REFR
-{
-    uint8_t unknown000[0x20];
-    TESBoundObject* pObjectReference; // 20
-    uint8_t unknown028[0x8];
-};
 
 class BGSInventoryList;
-struct LOADED_REF_DATA;
 class TESObjectCELL;
 
 // src: PDB 1.10.155 (class, the bases, the members; the size, 0x110)
@@ -8119,7 +7937,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool
@@ -8142,8 +7959,6 @@ public:
 };
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> RefManager;
 class Actor;
-class BGSAIOperationsMeter;
-class MenuTopicManager;
 class ProcessLists;
 extern void BGSAIOperationsMeter_NewFrame(BGSAIOperationsMeter *self);
 extern void ProcessLists_CountFullyEnabledHighProcessActors(ProcessLists *self);
@@ -8222,7 +8037,6 @@ void ProcessLists::RunActorUpdates(float afTimeDelta, bool abOnlyPackages) {
 namespace ns_ProcessLists_QueueActorProcesses {
 
 
-class Actor : public TESObjectREFR {};
 
 
 template <unsigned int IndexBits, unsigned int AgeBits>
@@ -8246,7 +8060,6 @@ public:
 };
 
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Allocator, unsigned int N>
 class BSTObjectArena : public Allocator
@@ -8336,11 +8149,6 @@ private:
     bool bRunAnimations;
 };
 
-class VATS
-{
-public:
-    float GetUpdateMult(const TESObjectREFR* apReference) const;
-};
 
 class BSReadWriteLock
 {
@@ -8581,11 +8389,8 @@ public:
 
 class Actor;
 class AIProcess;
-class NiAVObject;
-class TESObjectCELL;
 class bhkNPCollisionObject;
 class hclBSWorld;
-class PlayerCamera;
 namespace BSJobs {
 class JobList;
 }
@@ -8998,7 +8803,6 @@ public:
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 // src: PC_PDB_2019 (TESObjectREFR is 0x110 bytes)
 class TESObjectCELL;
-class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -9384,20 +9188,11 @@ public:
     }
 };
 
-// src: PC_PDB_2019 BSSemaphoreBase
-class BSSemaphoreBase {
-public:
-    void* hSemaphore;
-};
 
 
 
 struct PositionPlayerEvent;
 
-// The singleton bases.  src: RTTI (BSTSingletonSDM, BSTSingletonSDMBase, BSTSDMTraits, BSTSingletonSDMOpStaticBuffer)
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer {
-};
 
 
 template <class Traits, class Op>
@@ -9469,7 +9264,6 @@ class Actor;
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 // src: PC_PDB_2019 (TESObjectREFR is 0x110 bytes; only the members up to the base object are needed here)
-class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -9643,8 +9437,6 @@ BSPointerHandle<Actor> ProcessLists::FindOwnerSellsObject(TESObjectREFR* pRef)
 
 // @f4 0x140f0d960
 namespace ns_ProcessLists_RemoveTempEffectsForCell {
-class TESObjectCELL;
-class BSTempEffect;
 
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -9778,11 +9570,8 @@ void ProcessLists::KillInterfaceTempEffects()
 
 // @f4 0x140f0e060
 namespace ns_ProcessLists_FinishShaderEffect {
-struct NiRTTI;
 extern const NiRTTI ShaderReferenceEffect_ms_RTTI;
 
-class TESEffectShader;
-class TESObjectCELL;
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle {
@@ -9807,19 +9596,7 @@ public:
     BSPointerHandle<TESObjectREFR> GetHandle();
 };
 
-class NiObject : public NiRefObject {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
-class BSTempEffect : public NiObject {
-private:
-    float lifetime;
-    TESObjectCELL* cell;
-    float age;
-    bool initialized;
-    uint32_t effectID;
-};
 
 class ReferenceEffect : public BSTempEffect {
 public:
@@ -9886,11 +9663,9 @@ void ProcessLists::FinishShaderEffect(TESObjectREFR* target, TESEffectShader* sh
 
 // @f4 0x140f0e180
 namespace ns_ProcessLists_FinishModelEffect {
-struct NiRTTI;
 extern const NiRTTI ModelReferenceEffect_ms_RTTI;
 
 class BGSArtObject;
-class TESObjectCELL;
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle {
@@ -9915,19 +9690,7 @@ public:
     BSPointerHandle<TESObjectREFR> GetHandle();
 };
 
-class NiObject : public NiRefObject {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
-class BSTempEffect : public NiObject {
-private:
-    float lifetime;
-    TESObjectCELL* cell;
-    float age;
-    bool initialized;
-    uint32_t effectID;
-};
 
 class ReferenceEffect : public BSTempEffect {
 public:
@@ -10263,8 +10026,6 @@ public:
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; its further members are not used here)
 // src: modding-community layout (its own virtual functions fill slots 4a and up of the primary virtual table;
 // only IsDead in slot c0 is used here, the others carry their slot numbers)
-class TESObjectCELL;
-class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -11001,7 +10762,6 @@ template <class T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 class Actor;
 class TESWorldSpace;
-class Calendar;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 
 class AIProcess {
@@ -11125,10 +10885,6 @@ public:
 	BSHandleRefObject handleRef;
 };
 
-class AIProcess {
-public:
-	void RemoveDetectionEvent();
-};
 
 class Actor : public TESObjectREFR {
 public:
@@ -12727,7 +12483,6 @@ void ProcessLists_AddToSyncQueue(TrackedObject* object, const ReferenceHandle& h
 // @f4 0x140f111f0
 namespace ns_ProcessLists_FindBipedAnimHitEffect {
 class BGSArtObject;
-class BSTempEffect;
 
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
     uint32_t value;
@@ -13200,14 +12955,10 @@ struct Unknown_Modifiers {
 };
 
 class BGSLocation;
-class ActorMover;
-class BGSKeyword;
 class MovementControllerNPC;
 class TESPackage;
 class CombatController;
 class TESFaction;
-class BGSDialogueBranch;
-class ActorMagicCaster;
 class MagicItem;
 class CastPowerItem;
 class TESRace;
@@ -13341,14 +13092,8 @@ bool CheckFaceVisible(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahH
 namespace ns_UpdatePoseBounds {
 #define VSLOT(n) virtual void VirtualSlot##n();
 
-class NiAVObject;
 
-struct hknpBodyIdBaseDiscriminant;
 
-struct hknpBodyId : public hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>
-{
-    hknpBodyId() {}
-};
 
 class hknpShape
 {
@@ -13560,7 +13305,6 @@ public:
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 struct BGSInventoryListEvent;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>,
@@ -13870,7 +13614,6 @@ public:
     void RemoveReference(ActorHandle ahActor, PROCESS_TYPE aWhichList);
 };
 
-struct BSTObjectArenaScrapAlloc {};
 
 template <class T, class Alloc, unsigned N>
 class BSTObjectArena {
@@ -13883,10 +13626,6 @@ public:
     bool IsCellLoaded(TESObjectCELL *apCell, bool abIgnorebuffered);
 };
 
-class Calendar {
-public:
-    unsigned GetHoursPassed() const;
-};
 
 // BSSimpleList<ObjectHandle>::IsEmpty and RemoveHead (the shared header has no members)
 extern bool BSSimpleList_IsEmpty(const BSSimpleList<ObjectHandle> *self);
@@ -14093,8 +13832,6 @@ namespace ns_BSTArray_AppendTo_BSTempEffect {
 // src: PC_PDB_2019 0x140f148f0
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSTempEffect : public NiRefObject {
-};
 
 
 typedef NiPointer<BSTempEffect> TempEffectPointer;
@@ -14290,39 +14027,13 @@ void BSTArray<SyncPointer, BSTArrayHeapAllocator>::ConditionalRemove<ProcessSync
 
 // @f4 0x140f15030
 namespace ns_BSTArray_ConditionalRemove_lambda_298eee52 {
-class BSDynamicTriShape;
-class BSFadeNode;
-class BSGeometry;
-class BSLines;
-class BSMultiBoundNode;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class BSTriShape;
-class NiCloningProcess;
-class NiControllerManager;
-class NiGeometry;
 class NiLight;
-class NiNode;
-class NiObjectGroup;
-class NiParticleSystem;
-class NiParticles;
-class NiRTTI;
-class NiStream;
-class NiSwitchNode;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiTriStrips;
 struct bhkBlendCollisionObject;
 struct bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
 struct bhkNiCollisionObject;
 struct bhkRigidBody;
 
-class NiAVObject;
-class TESObjectCELL;
-class NiUpdateData;
 class PerformOpFunc;
-class NiAlphaProperty;
 enum TEMP_EFFECT_TYPE { TEMP_EFFECT_PARTICLE = 4 };
 
 // src: PC_PDB_2019 0x140f15030
@@ -14344,15 +14055,6 @@ public:
     unsigned uiEffectID;
 };
 
-class NiAVObject : public NiObject {
-public:
-    virtual void UpdateControllers(NiUpdateData&);
-    virtual void PerformOp(PerformOpFunc&);
-    virtual void AttachProperty(NiAlphaProperty*);
-    virtual void SetDefaultMaterialNeedsUpdateFlag(bool);
-    virtual void unresolved_vfunc_44();
-    virtual void SetAppCulled(bool);
-};
 
 template<class T>
 class NiPointer {
@@ -14368,7 +14070,6 @@ public:
     }
 };
 
-class BGSParticleObjectCloneTask;
 class BSTempEffectParticle : public BSTempEffect {
 public:
     NiPointer<NiAVObject> spParticleObject;
@@ -14583,29 +14284,7 @@ public:
 };
 
 
-class NiRTTI;
-class NiStream;
-class NiCloningProcess;
-class TESObjectCELL;
 
-// The scene-graph object base. Slots the shared map names carry their names; the rest are unresolved placeholders that
-// only keep the vftable order (40 slots, counted from the game's NiObject vftable 0x142e142c8).
-// A temporary effect placed in a cell. Its new slots in the order of the game's vftable 0x142cfcf68 (Update, SaveGame and
-// LoadGame are named there; the others are the community names for that order). Only the members used here.
-class BSTempEffect : public NiObject
-{
-public:
-    virtual void Initialize();   // slot 40
-    virtual void Attach();   // slot 41
-    virtual void Detach();   // slot 42
-    virtual bool Update(float afTime);   // slot 43
-    virtual void* Get3D() const;   // slot 44
-    virtual bool GetManagerHandlesSaveLoad() const;   // slot 45
-    virtual bool GetClearWhenCellIsUnloaded() const;   // slot 46
-
-    float fLifetime;   // 0x10
-    TESObjectCELL* pCell;   // 0x18
-};
 
 // Queues an effect for the temp-effect cleanup (it tests the pointer itself).
 void DeferredDeleter_Add_BSTempEffect(const NiPointer<BSTempEffect>& arspEffect);
@@ -14654,7 +14333,6 @@ namespace ns_BSTArray_ForEach_lambda_4ce17ca0 {
 // src: PDB 1.10.155 (function name, parameter and the local)
 // src: PDB 1.10.155 (classes, members, layouts and parameter names of the stand-in types; untouched ranges are gaps named by their offset)
 
-class TESObjectREFR;
 
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
@@ -14748,13 +14426,8 @@ public:
     T* pPtr;
 };
 
-class ScrapHeap;
 
 
-// src: PDB 1.10.155 (struct, the base)
-struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase
-{
-};
 
 // src: PDB 1.10.155 (class template, the base, the members, the nested Page, Reserve; the size, 0x40)
 template <class T, class TAllocator, unsigned int BufferCount>
@@ -15119,7 +14792,6 @@ template <class K, class V> struct BSTScatterTableDefaultKVStorage
 template <class K, class V, template <class, class> class S>
 struct BSTScatterTableEntry : S<K,V> { BSTScatterTableEntry* pNext; };
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, template <class, class> class S, class Hash, class Alloc, unsigned N>
 struct BSTScatterTableTraits
 {
@@ -15347,7 +15019,6 @@ struct ActorHandles : BSTArrayHeapAllocator, BSTArrayBase {
 
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-class ScrapHeap;
 struct BSScrapArrayAllocator {
   ScrapHeap* scrapHeap;
   ActorPtr* data;
@@ -15444,10 +15115,6 @@ struct BSHandleRefObject {
         if ((_InterlockedDecrement(&references) & 0x3ff) == 0)
             DeleteThis();
     }
-};
-struct TESForm {
-    virtual ~TESForm();
-    char formData[0x18];
 };
 struct TESObjectREFR : TESForm, BSHandleRefObject {
     char referenceState[0x90];
@@ -15602,75 +15269,7 @@ template <> ObjQueueBase<HandleQueue, ActorHandle, 1024, 0>::ObjQueueBase() {
 
 // @f4 0x140f196a0
 namespace ns_UpdateAndRemoveFunctor_operator_call {
-// src: PC_PDB_2019 (class BSTempEffect: the virtuals this functor uses)
-class BSTempEffect
-{
-public:
-    virtual ~BSTempEffect();
-    virtual void unresolved_vfunc_01();   // slot 1
-    virtual void unresolved_vfunc_02();   // slot 2
-    virtual void unresolved_vfunc_03();   // slot 3
-    virtual void unresolved_vfunc_04();   // slot 4
-    virtual void unresolved_vfunc_05();   // slot 5
-    virtual void unresolved_vfunc_06();   // slot 6
-    virtual void unresolved_vfunc_07();   // slot 7
-    virtual void unresolved_vfunc_08();   // slot 8
-    virtual void unresolved_vfunc_09();   // slot 9
-    virtual void unresolved_vfunc_10();   // slot 10
-    virtual void unresolved_vfunc_11();   // slot 11
-    virtual void unresolved_vfunc_12();   // slot 12
-    virtual void unresolved_vfunc_13();   // slot 13
-    virtual void unresolved_vfunc_14();   // slot 14
-    virtual void unresolved_vfunc_15();   // slot 15
-    virtual void unresolved_vfunc_16();   // slot 16
-    virtual void unresolved_vfunc_17();   // slot 17
-    virtual void unresolved_vfunc_18();   // slot 18
-    virtual void unresolved_vfunc_19();   // slot 19
-    virtual void unresolved_vfunc_20();   // slot 20
-    virtual void unresolved_vfunc_21();   // slot 21
-    virtual void unresolved_vfunc_22();   // slot 22
-    virtual void unresolved_vfunc_23();   // slot 23
-    virtual void unresolved_vfunc_24();   // slot 24
-    virtual void unresolved_vfunc_25();   // slot 25
-    virtual void unresolved_vfunc_26();   // slot 26
-    virtual void unresolved_vfunc_27();   // slot 27
-    virtual void unresolved_vfunc_28();   // slot 28
-    virtual void unresolved_vfunc_29();   // slot 29
-    virtual void unresolved_vfunc_30();   // slot 30
-    virtual void unresolved_vfunc_31();   // slot 31
-    virtual void unresolved_vfunc_32();   // slot 32
-    virtual void unresolved_vfunc_33();   // slot 33
-    virtual void unresolved_vfunc_34();   // slot 34
-    virtual void unresolved_vfunc_35();   // slot 35
-    virtual void unresolved_vfunc_36();   // slot 36
-    virtual void unresolved_vfunc_37();   // slot 37
-    virtual void unresolved_vfunc_38();   // slot 38
-    virtual void unresolved_vfunc_39();   // slot 39
-    virtual void unresolved_vfunc_40();   // slot 40
-    virtual void unresolved_vfunc_41();   // slot 41
-    virtual void unresolved_vfunc_42();   // slot 42
-    virtual bool Update(float afTime);                              // slot 43
-    virtual void unresolved_vfunc_44();   // slot 44
-    virtual void unresolved_vfunc_45();   // slot 45
-    virtual void unresolved_vfunc_46();   // slot 46
-    virtual void unresolved_vfunc_47();   // slot 47
-    virtual void unresolved_vfunc_48();   // slot 48
-    virtual void unresolved_vfunc_49();   // slot 49
-    virtual void unresolved_vfunc_50();   // slot 50
-    virtual void unresolved_vfunc_51();   // slot 51
-    virtual void unresolved_vfunc_52();   // slot 52
-    virtual bool GetStackable() const;                              // slot 53
-    virtual bool GetStackableMatch(BSTempEffect* apEffect) const;   // slot 54
-    virtual void Push();                                            // slot 55
-    virtual void Pop();                                             // slot 56
-};
 
-// src: PC_PDB_2019 (class TaskQueueInterface)
-class TaskQueueInterface
-{
-public:
-    void QueueDetachTempEffect(BSTempEffect* apEffect);
-};
 
 namespace BSContainer
 {

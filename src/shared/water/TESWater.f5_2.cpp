@@ -11,6 +11,8 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "shared/NiFrustum.h"
+#include "types/ImageSpaceEffectDepthOfField.h"
+#include "types/BGSWaterAudio.h"
 
 // @f4 0x1407dd210
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -563,12 +565,6 @@ public:
     Sky* pSky;
 };
 
-class ImageSpaceEffectDepthOfField
-{
-public:
-    void DoFog();
-    void DoStandard();
-};
 
 struct DepthOfFieldHolder
 {
@@ -606,11 +602,6 @@ struct ImageSpaceManager
     float unknown09c;
 };
 
-class BGSWaterAudio
-{
-public:
-    void SetUnderWater(bool underWater);
-};
 
 struct NiColorA
 {

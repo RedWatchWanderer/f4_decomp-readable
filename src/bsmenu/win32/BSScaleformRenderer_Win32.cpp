@@ -13,6 +13,7 @@
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
 #include "shared/ObjectSlot.h"
+#include "types/ID3D11View.h"
 
 // @f4 0x14204d5b0
 namespace ns_BSScaleformRenderer_dtor {
@@ -211,8 +212,6 @@ void BSScaleformRenderer_EndScene(Object* apThis)
 }   // namespace ns_BSScaleformRenderer_EndScene
 
 // @f4 0x14204da70
-namespace ns_BSScaleformRenderer_SetCurrentRenderTarget {
-struct ID3D11View;
 
 namespace BSGraphics
 {
@@ -396,7 +395,6 @@ void BSScaleformRenderer::SetCurrentRenderTarget()
 		spRenderer->GetHAL()->SetRenderTarget(pRenderTargets[target], false);
 	}
 }
-}   // namespace ns_BSScaleformRenderer_SetCurrentRenderTarget
 
 // @f4 0x14204db50
 namespace ns_BSScaleformRenderer_ClearRenderTargets {
@@ -1446,13 +1444,6 @@ public:
     virtual void Release() = 0;
 };
 
-class ID3D11View
-{
-public:
-    virtual ~ID3D11View() {}
-    virtual unsigned long AddRef() = 0;
-    virtual unsigned long Release() = 0;
-};
 
 template <class T>
 struct Ptr

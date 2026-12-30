@@ -19,6 +19,10 @@
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
 #include "BSTSingletonSDM.h"
+#include "types/BSMaterialObject.h"
+#include "types/NiAlphaProperty.h"
+#include "types/NiProperty.h"
+#include "types/TESModel.h"
 
 // @f4 0x1404b18c0
 namespace ns_BGSMaterialObject_Load {
@@ -314,32 +318,6 @@ public:
     uint8_t cFlags;
 };
 
-// A material that can be projected on objects.  src: PC_PDB_2019 BSMaterialObject
-class BSMaterialObject {
-public:
-    virtual ~BSMaterialObject();
-
-    // The directional settings.  src: PC_PDB_2019 BSMaterialObject::DIRECTIONAL_DATA
-    struct DIRECTIONAL_DATA {
-        float fFalloffScale;
-        float fFalloffBias;
-        float fNoiseUVScale;
-        float fMaterialUVScale;
-        NiPoint3 ProjectionDir;
-        float fNormalDampener;
-        float fRed;
-        float fGreen;
-        float fBlue;
-        uint32_t biSinglePass;
-    };
-
-    // A BSTArray<NiPointer<NiProperty>>.  src: PC_PDB_2019 (BSTArray layout)
-    class PropertyArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-    };
-
-    DIRECTIONAL_DATA DirectionalData;
-    PropertyArray PropertyA;
-};
 
 // A material object form.  src: PC_PDB_2019 BGSMaterialObject
 class BGSMaterialObject : public TESForm, public TESModel, public BSMaterialObject {
@@ -453,7 +431,6 @@ struct MemoryContextScope
 
 
 class NiProperty;
-class NiAlphaProperty;
 class NiShadeProperty;
 class BSTriShape;
 
@@ -747,7 +724,6 @@ void BGSMaterialObject::LoadPropertiesFromFileData()
 // @f4 0x1404b1f30
 namespace ns_BGSMaterialObject_ReleaseAllProperties {
 
-class NiProperty : public NiRefObject {};
 
 
 
@@ -784,21 +760,6 @@ public:
 
 enum { kMaterialObject = 0x82 };
 
-// The model initializer and cleanup distinguish three owned arrays and their counts.
-// The array names follow other TESModel declarations and are guesses.
-class TESModel
-{
-public:
-    virtual ~TESModel();
-    BSFixedString strModel;
-    unsigned int* pTextures;
-    unsigned int* pMaterials;
-    unsigned int* pAddons;
-    uint16_t numTextures;
-    uint8_t numAddons;
-    uint8_t numMaterials;
-    uint8_t uiUnknown2C; // meaning unknown
-};
 
 class BSMaterialObject
 {
@@ -828,7 +789,6 @@ public:
 struct BGSHotloadCompletedEvent;
 
 
-template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
 class TESObjectList;
 class TESDataHandler : public BSTEventSource<BGSHotloadCompletedEvent>,

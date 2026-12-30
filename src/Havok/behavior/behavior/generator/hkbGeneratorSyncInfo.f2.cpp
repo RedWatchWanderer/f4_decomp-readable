@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1418bbe20
-namespace ns_hkbGeneratorSyncInfo_computeLocalTimeFromOther {
 class hkbGeneratorSyncInfo
 {
 public:
@@ -151,7 +150,6 @@ void hkbGeneratorSyncInfo::computeLocalTimeFromOther(const hkbGeneratorSyncInfo&
         m_activeInterval.m_end.m_time = m_duration + endTime;
     }
 }
-}   // namespace ns_hkbGeneratorSyncInfo_computeLocalTimeFromOther
 
 // @f4 0x1418bc230
 float hkbGeneratorSyncInfo_computeActiveIntervalFraction(uint64_t self,float localTime,float endTime,float startTime)

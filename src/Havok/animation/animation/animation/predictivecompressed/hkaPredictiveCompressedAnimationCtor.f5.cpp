@@ -2,6 +2,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkaAnimatedReferenceFrame.h"
 
 // @f4 0x141fa3bf0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -38,7 +39,6 @@ struct hkaBone
     int m_unknown0008;
 };
 
-class hkaAnimatedReferenceFrame;
 class hkaAnimation : public hkReferencedObject
 {
 public:

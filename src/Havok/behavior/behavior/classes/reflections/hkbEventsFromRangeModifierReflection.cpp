@@ -10,6 +10,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkRefObj.h"
 #include "havok_base.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141de29d0
 namespace ns_finishLoadedObjecthkbEventRangeData {
@@ -422,9 +423,6 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 class hkbEventBase
 {
@@ -515,9 +513,6 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 class hkbEventBase
 {

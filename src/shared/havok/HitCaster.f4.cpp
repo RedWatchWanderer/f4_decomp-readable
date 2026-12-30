@@ -6,6 +6,8 @@
 #include "havok_base.h"
 #include "Setting.h"
 #include "NiPoint3A.h"
+#include "types/hkRefCountedProperties.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x140635ef0
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
@@ -31,7 +33,6 @@ struct hknpCollisionQuery {
         m_levelOfDetail = 0;
     }
 };
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
   public:
     hkUint16 m_flags;
@@ -93,7 +94,6 @@ class hknpBSCustomCollisionFilter : public hknpCollisionFilter {
         : hknpCollisionFilter(4), CollideAgainstLayers(0x37c16777eULL), CustomFilter(filter),
           IgnoreNoCollisionFlag(false) {}
 };
-class hknpBody;
 struct hknpShapeCastQuery : hknpCollisionQuery {
     const hknpShape *m_shape;
     hkcdRay m_ray;

@@ -12,6 +12,9 @@
 #include "shared/ManagedObject.h"
 #include "Actor.h"
 #include "BSPointerHandle.h"
+#include "types/ActorPackageData.h"
+#include "types/TESPackage.h"
+#include "types/TESEscortPackageData.h"
 
 // @f4 0x140f532e0
 namespace ns_EscortPackage_lambda_3917b636_operator_call {
@@ -64,12 +67,6 @@ struct ObjectRefHandle
 
 extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
 
-class ActorPackageData
-{
-public:
-    ActorPackageData() {}
-    virtual ~ActorPackageData();
-};
 
 struct ZeroDword
 {
@@ -248,12 +245,6 @@ public:
 };
 
 
-class ActorPackageData
-{
-public:
-    unsigned int m_uiFormID;
-    unsigned int m_uiFlags;
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 typedef BSSimpleList<ActorHandle> ActorHandleList;
@@ -276,8 +267,6 @@ public:
     }
 };
 
-class TESPackage;
-class TESEscortPackageData;
 class EscortActorPackageData : public ActorPackageData
 {
 public:
@@ -339,8 +328,6 @@ void EscortActorPackageData_SaveGame(Object* apThis, unsigned __int64 auiArg1)
 namespace ns_EscortActorPackageData_LoadGame {
 class EscortPackageBuffer;
 
-class TESPackage : public TESForm {
-};
 
 // src: modding community (TESObjectREFR: its BSHandleRefObject count, low 10 bits, at +0x28)
 struct EscortReference {

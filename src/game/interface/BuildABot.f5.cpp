@@ -8,6 +8,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
+#include "types/BGSAction.h"
 
 // @f4 0x1409e7fc0
 namespace ns_BuildABot_InputHandler_HandleEvent_ButtonEvent {
@@ -102,7 +103,6 @@ public:
 extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BuildABot_hBuildRobot;
 extern TESObjectREFR* pPlayer_2;
 
-class BGSAction;
 class TESIdleForm;
 
 BGSAction* AnimationSystemUtils_GetDefaultObjectForRobotModCameraSwitch();

@@ -19,6 +19,7 @@
 #include <math.h>
 #include <new>
 #include "shared/NiFrustum.h"
+#include "types/BSEffectShaderData.h"
 
 // @f4 0x1407de5a0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -176,7 +177,6 @@ public:
 class BSWaterShaderMaterial;
 
 class BSRenderPass;
-class BSEffectShaderData;
 class BSShaderProperty
 {
 public:

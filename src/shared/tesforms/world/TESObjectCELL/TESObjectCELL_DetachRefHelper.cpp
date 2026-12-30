@@ -2,17 +2,17 @@
 #include <intrin.h>
 #include "fields/TESObjectCELL.h"
 #include "NiPoint3.h"
+#include "types/BGSPrimitive.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSTreeNode.h"
+#include "types/NiNode.h"
+#include "TESForm.h"
 typedef uint64_t vfunc_t(...);
 
 class BGSLoadedReferenceCollection;
 class BGSObjectVisibilityManager;
-class BGSPrimitive;
 class BGSTerrainManager;
-class BSMultiBoundNode;
-class BSTreeNode;
 class ExtraDataList;
-class NiNode;
-class TESForm;
 class TESObjectCELL;
 class TESObjectREFR;
 class TESWorldSpace;
@@ -31,18 +31,10 @@ public:
     static ::TESWorldSpace * GetLODWorld(::TESObjectCELL const *);
     void SetClipVolume(::BGSPrimitive *, ::NiPoint3 const &);
 };
-class BSTreeNode {
-public:
-    ::BSMultiBoundNode * GetMultiBoundNode();
-};
 class ExtraDataList {
 public:
     ::BGSPrimitive * GetPrimitive() const;
     ::TESWorldSpace * GetInteriorLODWorldSpace() const;
-};
-class TESForm {
-public:
-    void SetInGameFormFlags(unsigned short, bool);
 };
 class TESObjectREFR {
 public:

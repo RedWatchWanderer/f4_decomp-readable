@@ -14,6 +14,8 @@
 #include "shared/BSTScatterTableScrapAllocator.h"
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
 #include "BSIntrusiveRefCounted.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x14270e710
 namespace ns_BSScript_Internal_WritableStringTable_AddToStringTable {
@@ -317,9 +319,6 @@ public:
     void BSFixedString_ctor_2(const BSFixedString& arString);    // BSFixedString::BSFixedString(const BSFixedString&)
 };
 
-struct BSTObjectArenaScrapAlloc
-{
-};
 
 namespace BSScript
 {
@@ -391,11 +390,6 @@ public:
     const char* pData;
 };
 
-class ScrapHeap
-{
-public:
-    void Deallocate(void* apMem);
-};
 
 
 void BSTArrayBase_dtor(BSTArrayBase* apArray);  // BSTArrayBase::~BSTArrayBase
@@ -491,11 +485,6 @@ struct BSTArrayBaseOwner : BSTArrayBase
     ~BSTArrayBaseOwner() { BSTArrayBase_dtor(this); }
 };
 
-class ScrapHeap
-{
-public:
-    void Deallocate(void* apMem);
-};
 
 
 template <class T>
@@ -585,7 +574,6 @@ namespace ns_BSScript_Internal_ReadableTypeTable_SaveTypeInfo_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 
 // src: PC_PDB_2019 (BSScrapArrayAllocator)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -675,10 +663,6 @@ ReadableTypeTable::SaveTypeInfo::~SaveTypeInfo()
 
 // @f4 0x1427159f0
 namespace ns_BSTSmartPointer_operator_assign_ReadableTypeTable {
-class ScrapHeap {
-public:
-    void Deallocate(void*);
-};
 extern void BSTArrayBase_dtor(BSTArrayBase*);
 
 template<class T> class BSScrapArray {
@@ -753,7 +737,6 @@ struct BSFixedString
     ~BSFixedString();
 };
 
-class ScrapHeap;
 struct BSScrapArrayAllocator
 {
     ScrapHeap* pScrapHeap;
@@ -883,12 +866,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 };
 
-// src: PC_PDB_2019 (ScrapHeap)
-class ScrapHeap
-{
-public:
-    void Deallocate(void* apMemory);
-};
 
 // src: PC_PDB_2019 (BSIntrusiveRefCounted)
 class BSIntrusiveRefCounted

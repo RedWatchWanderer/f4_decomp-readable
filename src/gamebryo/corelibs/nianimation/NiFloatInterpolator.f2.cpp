@@ -4,45 +4,10 @@
 #include <stdint.h>
 #include "NiObjectNET.h"
 #include "NiPointer.h"
+#include "types/NiFloatData.h"
 
 // @f4 0x141c1dd90
 namespace ns_NiFloatInterpolator_IsEqual {
-// src: modding community (Gamebryo NiObject: IsEqual is vtable slot 31)
-class NiFloatData {
-public:
-    virtual ~NiFloatData();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual bool IsEqual(NiFloatData* other);
-};
 
 // src: RTTI (.?AVNiFloatInterpolator@@); fields from this function, names from the modding community (Gamebryo)
 class NiFloatInterpolator {

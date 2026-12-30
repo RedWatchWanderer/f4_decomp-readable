@@ -14,6 +14,7 @@
 #include "shared/BSPathingSolution.h"
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "fields/PathFollowerStateFollowPathToParameter.h"
+#include "types/ICheckEndReachedFunctor.h"
 
 // @f4 0x1425680a0
 namespace ns_PathFollowerStateFollowPathToParameter_ctor {
@@ -271,7 +272,6 @@ public:
 };
 
 // Checks whether a path follower reached the end of its path.  src: RTTI (ICheckEndReachedFunctor)
-struct ICheckEndReachedFunctor;
 
 // Turns end-reached functors into ids for save games and back.  src: RTTI (ICheckEndReachedFunctorMapper)
 struct ICheckEndReachedFunctorMapper {

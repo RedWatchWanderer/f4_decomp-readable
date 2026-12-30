@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include "BSTSingletonImplicit.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x1401e4ab0
 namespace ns_BSSplatterExtraData_InitSDM {
@@ -397,8 +398,6 @@ void UshortArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1401e66a0
-namespace ns_BSSplatterExtraData_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSSplatterExtraData_ms_RTTI;
 
 class BSSplatterExtraData {
@@ -411,7 +410,6 @@ const NiRTTI* BSSplatterExtraData::GetRTTI() const
 {
     return &BSSplatterExtraData_ms_RTTI;
 }
-}   // namespace ns_BSSplatterExtraData_GetRTTI
 
 // @f4 0x1401e66b0
 namespace ns_BSSplatterExtraData_GetValue {

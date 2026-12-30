@@ -35,6 +35,15 @@
 #include "NiAVObject.h"
 #include "hknpCollisionTypes.h"
 #include "shared/CFilter.h"
+#include "types/EffectItem.h"
+#include "types/MagicCaster.h"
+#include "types/NonActorMagicCaster.h"
+#include "types/TESObjectCELL.h"
+#include "types/ActorCause.h"
+#include "types/BGSPrimitive.h"
+#include "types/BGSObjectInstanceExtra.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSExplosionData.h"
 
 // @f4 0x140fa9d90
 namespace ns_Explosion_Manager_Add {
@@ -646,12 +655,8 @@ void ExplosionManager::Explosion_Manager_RemoveAtChecked(uint32_t auiIndex)
 // @f4 0x140fab970
 namespace ns_Explosion_SpawnExplosion {
 class BGSExplosion;
-class EffectItem;
-class MagicCaster;
 class MagicItem;
 class NiLight;
-class NonActorMagicCaster;
-class TESObjectCELL;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -940,7 +945,6 @@ struct RefCount {
             DeleteThis();
     }
 };
-struct ActorCause;
 struct ReferenceMethods {
     void *pad[101];
     void (*SetActorCause)(TESObjectREFR *, ActorCause *);
@@ -1005,8 +1009,6 @@ struct CALCED_OBJECT {
     INSTANCE_FILTER filter;
 };
 
-class BGSPrimitive;
-class BGSObjectInstanceExtra;
 struct NEW_REFR_DATA {
     virtual void HandlePre3D(TESObjectREFR *) {}
     NiPoint3 location, direction;
@@ -1180,7 +1182,6 @@ void Explosion::Initialize() {
 namespace ns_Explosion_LoadGame {
 extern __declspec(thread) uint32_t etMemContextS;
 
-class BGSLoadGameBuffer;
 
 void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* buffer, void* dest, uint32_t size, uint32_t elementSize);
 void BGSLoadGameBuffer_LoadData_NiPoint3A(BGSLoadGameBuffer* buffer, void* dest, uint32_t size);
@@ -2497,10 +2498,6 @@ static __forceinline hkVector4f PhysicsVector(const AlignedPoint& point) {
     return v;
 }
 
-struct BGSExplosionData {
-    char effectsAndProjectile[0x44];
-    float fForce;
-};
 class BGSExplosion {
   public:
     char components[0xd8];
@@ -2704,13 +2701,6 @@ class NiMatrix3 {
     __m128 m_pEntry[3];
 };
 
-class BSHandleRefObject : public NiRefObject {
-  public:
-    void DecRefCount() {
-        if ((_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T> class NiPointer {
   public:

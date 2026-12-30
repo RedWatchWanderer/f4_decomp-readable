@@ -5,6 +5,9 @@
 #include "hkPlanarPrelude.h"
 #include "hkAabb16.h"
 #include "hknpSolverInfo.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hkPrimaryCommandDispatcher.h"
+#include "types/hkSecondaryCommandDispatcher.h"
 
 template <class PTYPE, class ITYPE = unsigned int, ITYPE MASK = 3>
 class hkPtrAndInt
@@ -99,7 +102,6 @@ class hknpShape;
 class hknpWorld;
 class hknpMotionManager;
 class hknpModifierManager;
-class hkBlockStreamAllocator;
 class hknpSimulation;
 class hknpSpaceSplitter;
 class hknpBroadPhase;
@@ -111,8 +113,6 @@ class hknpConstraintAtomSolver;
 struct hknpSolverVelocity;
 struct hknpSolverSumVelocity;
 class hknpDeactivationManager;
-class hkPrimaryCommandDispatcher;
-class hkSecondaryCommandDispatcher;
 class hknpMaterialLibrary;
 class hknpMotionPropertiesLibrary;
 class hknpBodyQualityLibrary;

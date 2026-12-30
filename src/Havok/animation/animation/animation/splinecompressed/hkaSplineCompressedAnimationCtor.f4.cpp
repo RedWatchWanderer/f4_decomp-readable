@@ -4,6 +4,9 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkaAnimation.h"
+#include "types/hkaInterleavedUncompressedAnimation.h"
+#include "types/hkaAnimatedReferenceFrame.h"
 
 // @f4 0x141ec7d70
 namespace ns_hkaSplineCompressedAnimation_ctor_PerTrackCompressionParams {
@@ -82,13 +85,6 @@ hkaSplineCompressedAnimation::hkaSplineCompressedAnimation(const hkaInterleavedU
 
 // @f4 0x141ec8550
 namespace ns_hkaSplineCompressedAnimation_initialize_TrackCompressionParams {
-class hkaAnimation : public hkReferencedObject {
-public:
-    int m_type;
-    float m_duration;
-    int m_numberOfTransformTracks, m_numberOfFloatTracks;
-};
-class hkaInterleavedUncompressedAnimation : public hkaAnimation {};
 class hkaSplineCompressedAnimation : public hkaAnimation {
 public:
     struct TrackCompressionParams {
@@ -135,7 +131,6 @@ namespace ns_hkaSplineCompressedAnimation_initialize_PerTrackCompressionParams {
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #define HK_DISABLE_MIXED_FLOAT_DOUBLE_OPERATORS
 
-class hkaAnimatedReferenceFrame;
 
 struct hkaAnnotationTrack
 {

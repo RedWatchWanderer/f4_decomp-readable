@@ -7901,13 +7901,6 @@ namespace hkcdStaticTree
 }
 
 
-class hkcdRay
-{
-public:
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
-};
 
 class RaycastCollector
 {

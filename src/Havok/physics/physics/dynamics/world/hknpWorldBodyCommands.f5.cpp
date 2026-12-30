@@ -6,6 +6,10 @@
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
 #include "shared/hkSignal2.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpMotionIdBaseDiscriminant.h"
+#include "types/hknpMotionPropertiesIdBaseDiscriminant.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x1414b42b0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -132,10 +136,7 @@ void hknpWorld::computeHardKeyFrame(hknpBodyId id, const hkVector4f& position, c
 namespace ns_hknpWorld_setBodyMass {
 // hkString::memCmp is a static member of class hkString in the game (SAH); the prelude declares a namespace function.
 extern int hkString_memCmp(const void *buf1, const void *buf2, int n);
-struct hknpBodyIdBaseDiscriminant;
-struct hknpMotionIdBaseDiscriminant;
 
-struct hknpMotionPropertiesIdBaseDiscriminant;
 struct hknpCollisionFlags : hkFlags<void,int> { enum { IS_KEYFRAMED=4 }; };
 
 struct hkMassProperties
@@ -162,11 +163,6 @@ struct hkCompressedMassProperties
     float m_mass, m_volume;
     void unpack(hkMassProperties&) const;
     void unpack(hkDiagonalizedMassProperties*) const;
-};
-class hkRefCountedProperties
-{
-public:
-    hkReferencedObject* accessProperty(unsigned short) const;
 };
 class __declspec(align(16)) hknpShape : public hkReferencedObject
 {

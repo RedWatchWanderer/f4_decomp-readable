@@ -48,7 +48,6 @@ class hknpSphereShape : public hknpShape
 {
 };
 
-class hknpBody;
 class hknpCollisionFilter;
 
 struct hknpQueryFilterData

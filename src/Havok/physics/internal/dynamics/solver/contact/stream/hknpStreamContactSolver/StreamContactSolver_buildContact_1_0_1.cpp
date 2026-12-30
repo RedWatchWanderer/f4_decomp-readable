@@ -9,6 +9,7 @@
 #include "hkPlanarPrelude.h"
 #include "hkAabb16.h"
 #include "hknpSolverInfo.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
 
 extern const float real_5f7ffff0;
 
@@ -378,7 +379,6 @@ namespace hkBlockStreamBase
     class Stream;
     class Block;
 } // namespace hkBlockStreamBase
-class hkThreadLocalBlockStreamAllocator;
 
 namespace StreamContactSolver
 {

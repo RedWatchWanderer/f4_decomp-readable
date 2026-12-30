@@ -9,6 +9,12 @@
 #include <windows.h>
 #include <type_traits>
 #include <xmmintrin.h>
+#include "types/hkPrimaryCommandDispatcher.h"
+#include "types/hkTaskGraph.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hkSecondaryCommandDispatcher.h"
+#include "types/hkCommand.h"
 
 // @f4 0x141774f30
 namespace ns_hknpSimulationContext_getCurrentThreadNumber {
@@ -242,7 +248,6 @@ public:
     uint16_t m_secondaryType;
 };
 
-class hkPrimaryCommandDispatcher;
 
 // hkPrimaryCommandDispatcher::exec (unbound)
 void hkPrimaryCommandDispatcher_exec(hkPrimaryCommandDispatcher* dispatcher, const hkCommand* command);
@@ -333,8 +338,6 @@ public:
     char padding_3a8[0x3e0 - 0x3a8];
 };
 
-class hkTaskGraph;
-class hkThreadLocalBlockStreamAllocator;
 class hknpSimulationContext
 {
 public:
@@ -380,9 +383,6 @@ void hknpSimulationContext::dispatchCommands(hkPrimaryCommandDispatcher* dispatc
 // @f4 0x141775310
 namespace ns_hknpSimulationContext_dispatchPostCollideCommands {
 // src: PC_PDB_2019 0x141775310. Field names for the stream views describe their inferred roles.
-class hkBlockStreamAllocator;
-class hkSecondaryCommandDispatcher;
-class hkTaskGraph;
 class hknpWorld;
 class hknpSolverData;
 class hknpSimulationThreadContext;
@@ -557,16 +557,7 @@ public:
     std::aligned_storage<0x38, 8>::type m_threadState;
 };
 
-class hkPrimaryCommandDispatcher
-{
-    hkRefPtr<hkSecondaryCommandDispatcher> m_commandDispatcher[7];
-};
 
-class hkSecondaryCommandDispatcher : public hkReferencedObject
-{
-public:
-    virtual void exec(const hkCommand& command) = 0;
-};
 
 class hknpEventDispatcher : public hkSecondaryCommandDispatcher
 {
@@ -667,11 +658,6 @@ namespace ns_hkBlockStream_Writer_write16_hkCommand {
 // Havok's hkBlockStream<T>::Writer::write16: reserves room for the command in the current block (or a new one),
 // copies it 16 bytes at a time and advances the writer.
 
-class hkCommand
-{
-public:
-    uint16_t m_sizePaddedTo16;
-};
 
 class hkBlockStreamBase
 {
@@ -748,7 +734,6 @@ typedef uint8_t hkUint8;
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
-class hkBlockStreamAllocator;
 
 struct hkUint128
 {
@@ -826,16 +811,6 @@ public:
     };
 };
 
-class hkCommand
-{
-public:
-    enum PrimaryType {};
-
-    hkUint16 m_sizePaddedTo16;
-    hkUint8 m_filterBits;
-    hkUint8 m_primaryType;
-    hkUint16 m_secondaryType;
-};
 
 template<typename T>
 class hkBlockStream : public hkBlockStreamBase

@@ -19,6 +19,9 @@
 #include "Actor.h"
 #include "BSTEventSink.h"
 #include "BSTSingletonSDM.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSEncounterZone.h"
+#include "types/PositionPlayerEvent.h"
 
 // @f4 0x1413a6590
 namespace ns_BGSBGSEncounterZoneBindings_lambda_3763db3e_ctor {
@@ -149,8 +152,6 @@ uint32_t ScrapPointerCollector::BGSBGSEncounterZoneBindings_lambda_ae89de01_oper
 // @f4 0x1413a6900
 namespace ns_GameScript_mem_EncounterZone_CountActors {
 namespace BSScript { class IVirtualMachine; }
-class BGSKeyword;
-class BGSEncounterZone;
 
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -189,7 +190,6 @@ public:
     BSTArrayIterator<T> end() { if (size == 0) return 0; return static_cast<T*>(data) + size; }
 };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
-class PositionPlayerEvent;
 class ProcessLists : public BSTEventSink<PositionPlayerEvent>,
                      public BSTSingletonSDM<ProcessLists, BSTSingletonSDMOpStaticBuffer>
 {

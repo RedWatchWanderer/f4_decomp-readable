@@ -21,6 +21,8 @@
 #include "OBJ_REFR.h"
 #include "TESObjectREFR.h"
 #include "shared/IAIWorldLocation.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x14000b6f0
 namespace ns_BGSAIWorldLocationRefRadius_IsRefAt {
@@ -36,10 +38,8 @@ class TESFileArray;
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
-class TESObjectCELL;
 
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle

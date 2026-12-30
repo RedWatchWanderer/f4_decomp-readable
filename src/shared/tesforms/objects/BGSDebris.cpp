@@ -17,6 +17,9 @@
 #include "shared/ValueChainNode.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "types/BGSDebrisData.h"
+#include "shared/QueuedFile.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x1402eaba0
 namespace ns_BGSDebris_lambda_3917b636_operator_call {
@@ -658,17 +661,8 @@ public:
     const BSTSmartPointer<T, BSTSmartPointerGamebryoRefCount>& operator->();
 };
 
-// src: PDB 1.10.155
-struct BGSDebrisData {
-    BSTArray<BSResource::ID, BSTArrayHeapAllocator> TextureIDA;    // 00
-    BSTArray<BSResource::ID, BSTArrayHeapAllocator> MaterialIDA;   // 18
-    BSTArray<unsigned int, BSTArrayHeapAllocator> AddOnsA;         // 30
-    char* pFileName;                                               // 48
-};
 
 enum IO_TASK_PRIORITY : int;
-class QueuedFile;
-class TBO_InstanceData;
 
 class BGSDebris {
 public:

@@ -11,6 +11,10 @@
 #include "MagicTarget.h"
 #include <math.h>
 #include "TESForm.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "AITimeStamp.h"
+#include "shared/DetectionLevels.h"
 
 // @f4 0x140f61e20
 namespace ns_DetectionState_ctor {
@@ -344,35 +348,9 @@ void DetectionState::SaveGame(BGSSaveGameBuffer& buffer) const
 
 // @f4 0x140f62420
 namespace ns_DetectionState_LoadGame {
-// src: PC_PDB_2019
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
 
-// src: PC_PDB_2019
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
 
-// src: PC_PDB_2019
-class AITimeStamp
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 
-    float fTime;
-};
-
-// src: PC_PDB_2019
-class DetectionLevels
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    uint32_t uiLevels;
-};
 
 // src: PC_PDB_2019
 class DetectionState : public NiRefObject

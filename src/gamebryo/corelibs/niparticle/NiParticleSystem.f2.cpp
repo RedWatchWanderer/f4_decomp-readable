@@ -9,6 +9,9 @@
 #include "NiTransform.h"
 #include "NiBound.h"
 #include "shared/NiTObjectArray.h"
+#include "shared/NiColorA.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
 
 // @f4 0x141c57850
 #pragma push_macro("NI_INFINITY")
@@ -58,7 +61,6 @@ public:
     NiBound m_kWorldBound;       // 0x120
 };
 
-class NiColorA;
 class NiPSysData {
 public:
     virtual void Unk00();
@@ -266,8 +268,6 @@ public:
 extern const NiRTTI NiParticleSystem_ms_RTTI; // NiParticleSystem
 extern const NiRTTI NiPSysModifierCtlr_ms_RTTI; // NiPSysModifierCtlr
 class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
 
 
 template <class T>

@@ -33,6 +33,7 @@
 #include "NiPoint4.h"
 #include "Actor.h"
 #include "shared/Shape.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x1408c4480
 namespace ns_CombatMathUtilities_lambda_3917b636_operator_call {
@@ -1565,11 +1566,6 @@ void CombatMathUtilities_Save_ShapeCollection(void* writer, EntryList* list) {
 
 // @f4 0x1408c9ee0
 namespace ns_CombatMathUtilities_Load_ShapeCollection {
-// A save game being read.  src: f4decomp_symbols.json (BGSLoadGameBuffer::LoadVariableSizedValue)
-class BGSLoadGameBuffer {
-public:
-    uint32_t LoadVariableSizedValue();
-};
 
 // The core of BSTSmallArrayHeapAllocator: the capacity with a "local storage" flag in the top bit.
 // src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)

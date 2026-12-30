@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14172b300
-namespace ns_GetRecursionInfoFromTransitionEffect {
 class hkbBlendCurveUtils
 {
 public:
@@ -66,4 +65,3 @@ void GetRecursionInfoFromTransitionEffect(const hkbNode& arTransition, float afO
         arfToWeightFraction = 0.0f;
     }
 }
-}   // namespace ns_GetRecursionInfoFromTransitionEffect

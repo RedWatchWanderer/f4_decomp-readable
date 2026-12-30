@@ -33,6 +33,8 @@
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
 #include "shared/BSGFxDisplayObject.h"
+#include "types/BSGFxFunctionBase.h"
+#include "types/UI.h"
 
 // @f4 0x140a3dc10
 namespace ns_HUDMessages_dtor {
@@ -75,7 +77,6 @@ public:
   ~BSTArray() throw();
 };
 
-class BSGFxFunctionBase;
 class BSGFxObject : public Scaleform::GFx::Value {
 public:
   BSTArray<std::unique_ptr<BSGFxFunctionBase> > FunctionHandlers;
@@ -284,10 +285,6 @@ public:
   BSGFxObject widget;
   char componentData[0xf8 - 0x40];
   void SetWidgetDisplayEnabled(bool) throw();
-};
-class UI {
-public:
-  bool GetMenuOpen(const BSFixedString &) throw();
 };
 namespace InterfaceStrings {
 const BSFixedString &QConsole() throw();

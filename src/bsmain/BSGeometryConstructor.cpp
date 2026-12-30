@@ -17,6 +17,10 @@
 #include "shared/RefCounted.h"
 #include "shared/Vector3.h"
 #include "shared/BSShapeConstructor.h"
+#include "types/NiNode.h"
+#include "types/BSNiTriShapeConstructor.h"
+#include "types/BSNiLinesConstructor.h"
+#include "types/BSGeometryConstructor.h"
 
 // @f4 0x141ce1f20
 namespace ns_BSGeometryConstructor_ctor {
@@ -696,40 +700,11 @@ void BSGeometryConstructor::AddWireTriangle(const NiPoint3* apVerts, const NiCol
 // @f4 0x141ce3390
 namespace ns_BSGeometryConstructor_AddQuad {
 // src: PDB 1.10.155
-class NiNode;
 
 
 
-// src: PDB 1.10.155
-struct BSNiTriShapeConstructor
-{
-    NiNode *spParentNode;
-    NiPoint3 *pVertexArray;
-    NiColorA *pColorArray;
-    unsigned __int16 *pIndicesArray;
-    unsigned int uiVertexCount;
-    unsigned int uiIndicesCount;
-};
 
-// src: PDB 1.10.155
-struct BSNiLinesConstructor
-{
-    unsigned int uiVertexCount;
-    NiPoint3 *pVertexArray;
-    NiColorA *pColorArray;
-    unsigned __int8 *pBoolArray;
-    NiNode *spParentNode;
-};
 
-// src: PDB 1.10.155
-struct BSGeometryConstructor
-{
-    BSNiTriShapeConstructor TriShapeConstructor;
-    BSNiLinesConstructor LinesConstructor;
-    NiNode *spParentNode;
-
-    void AddQuad(const NiPoint3 *apVerts, const NiColorA *arColor);
-};
 
 extern "C" const NiPoint3 NiPoint3_ZERO;   // NiPoint3::ZERO  // src: PDB 1.10.155
 extern "C" const NiMatrix3 NiMatrix3_IDENTITY;  // NiMatrix3::IDENTITY  // src: PDB 1.10.155

@@ -1,8 +1,9 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
+#include "types/hknpContactSolverTemp.h"
 
-struct hknpManifoldSolverInfo;
 
 namespace hknpContactJacobianTypes
 {
@@ -29,10 +30,6 @@ template <int M> struct hknpMxContactJacobianBase
     hknpContactJacobianTypes::HeaderData m_manifoldData[M];
 };
 
-struct hknpContactSolverTemp
-{
-    float m_impulseApplied[4];
-};
 
 struct hknpContactFrictionJacobian
 {

@@ -25,6 +25,8 @@
 #include "shared/CriticalSection.h"
 #include "fields/IOManager.h"
 #include "stddef.h"
+#include "types/IOManagerScheduleAccess.h"
+#include "types/IOSystemTask.h"
 
 // @f4 0x141ca21b0
 namespace ns_BSTaskThread_ctor {
@@ -2227,12 +2229,6 @@ enum BSTaskManagerWaitAction
     BSTM_WA_RESUME_MANAGER = 3
 };
 
-// src: PDB 1.10.155 (struct IOManagerScheduleAccess, the size, 0x1)
-struct IOManagerScheduleAccess
-{
-    static const unsigned __int64 uiBlackBitMaskC;
-    static const unsigned __int64 uiMaxKeyValueC;
-};
 
 // src: PDB 1.10.155 (class template BSTIntrusiveRBTree<IOTask,unsigned __int64,IOManagerScheduleAccess>, the size, 0x1)
 template <class T0, class TSortKey, class TAccess>
@@ -2243,7 +2239,6 @@ public:
 };
 
 class IOManagerThread;
-class IOSystemTask;
 
 // src: PDB 1.10.155 (bases, the destructor, the constructor, the members used, at their offsets, the size, 0x1480,
 // gaps named by their offset)
@@ -2499,12 +2494,6 @@ enum BSTaskManagerWaitAction
     BSTM_WA_RESUME_MANAGER = 3
 };
 
-// src: PDB 1.10.155 (struct IOManagerScheduleAccess, the size, 0x1)
-struct IOManagerScheduleAccess
-{
-    static const unsigned __int64 uiBlackBitMaskC;
-    static const unsigned __int64 uiMaxKeyValueC;
-};
 
 // src: PDB 1.10.155 (class template BSTIntrusiveRBTree<IOTask,unsigned __int64,IOManagerScheduleAccess>, the size, 0x1)
 template <class T0, class TA, class TB>
@@ -2523,7 +2512,6 @@ private:
 };
 
 class IOManagerThread;
-class IOSystemTask;
 
 // src: PDB 1.10.155 (bases, the destructor, the constructor, the members used, at their offsets, the size, 0x1480,
 // gaps named by their offset)
@@ -3198,7 +3186,6 @@ private:
 };
 
 class IOManagerThread;
-class IOSystemTask;
 
 // src: PDB 1.10.155 (bases, the destructor, the constructor, the members used, at their offsets, the size, 0x1480,
 // gaps named by their offset)

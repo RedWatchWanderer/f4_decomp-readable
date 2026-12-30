@@ -55,6 +55,19 @@
 #include "BSHandleRefObject.h"
 #include "shared/SmartPtr.h"
 #include "TESObjectREFR.h"
+#include "types/ScrapHeap.h"
+#include "types/CellAttachDetachEvent.h"
+#include "types/PathingCell.h"
+#include "types/BSPathingCell.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSNavmesh.h"
+#include "types/BSPathingDoor.h"
+#include "types/BSCompressedNavmeshBounds.h"
+#include "shared/RefObj.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "types/ParentSpaceNode.h"
 
 // @f4 0x140767ed0
 namespace ns_Pathfind_lambda_3917b636_operator_call {
@@ -152,9 +165,7 @@ public:
   void *movementData[7];
 };
 
-struct CellAttachDetachEvent;
 
-class PathingCell;
 template <class T> struct BSTSmartPointer {
   T *pointer;
 };
@@ -703,13 +714,8 @@ uint64_t Pathing_MakePathingLocation_NiPoint3_TESObjectCELL(uint64_t arg1, uint6
 
 // @f4 0x140768700
 namespace ns_Pathing_MakePathingLocation_NiPoint3_TESObjectREFR {
-class TESObjectREFR;
 class TESWorldSpace;
 uint8_t * Pathing_MakePathingLocation_NiPoint3_TESObjectREFR(uint8_t *self,uint8_t *a1,uint8_t *a2, uint8_t *a3);
-class TESObjectREFR {
-public:
-    TESWorldSpace * GetWorldSpace() const;
-};
 
 bool Pathing_GetPathingCell_NiPoint3_TESObjectCELL(uint8_t *, uint8_t *, uint8_t *, uint8_t *, uint8_t *);
 uint64_t BSPathingLocation_ctor_BSTSmartPointer(uint8_t *, uint8_t *, uint8_t *);
@@ -1729,7 +1735,6 @@ bool CombineValues(void* owner, Tracked* first, Tracked* second)
 
 // @f4 0x14076bed0
 namespace ns_Pathing_CheckNavmeshesConnected {
-class ScrapHeap;  // src: PDB 1.10.155
 
 // BSScrapArrayAllocator  // src: PDB 1.10.155
 struct BSScrapArrayAllocator
@@ -1874,7 +1879,6 @@ public:
     NiPoint3 kPosition;
 };
 
-class BSPathingCell;
 struct BSTSmartPointerIntrusiveRefCount;
 
 template <class T, class RefManager>
@@ -1967,7 +1971,6 @@ public:
 	TESWorldSpace* pWorldSpace;    // C8
 };
 
-class BSPathingCell;
 struct BSTSmartPointerIntrusiveRefCount;
 
 template <class T, class RefManager>
@@ -2061,7 +2064,6 @@ extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 class LocalNiPoint3 { public: float x, y, z; };
 
 struct BSTSmartPointerIntrusiveRefCount;
-class BSPathingCell;
 template <class T, class P> class BSTSmartPointer { public: T* pPtr; };
 
 struct PathingCellInfo
@@ -2333,7 +2335,6 @@ template <class Event> class BSTEventSource {
 };
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { protected: virtual ~IAnimationGraphManagerHolder(); };
@@ -2523,9 +2524,6 @@ void* Pathing_AddAvoidNodesForActorFunctor_ctor(Object2* apArg1, void* apArg2, O
 
 // @f4 0x14076cee0
 namespace ns_CheckNavmeshesConnectedRecursive {
-class BSNavmesh;
-class BSPathingDoor;
-class BSCompressedNavmeshBounds;
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
@@ -3315,10 +3313,6 @@ struct CellKey {
     uint32_t b;
 };
 
-struct RefObj {
-    virtual ~RefObj();
-    volatile long refCount;
-};
 
 
 struct ScatterEntry {
@@ -3734,12 +3728,8 @@ int32_t Find_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSTArray
 // @f4 0x14076e490
 namespace ns_FindFirstGreaterEqualSorted_BSNavmeshInfo {
 // src: modding community (Buffout 4 PDB)
-class BSNavmeshInfo;
 
-class ScrapHeap;
 
-template <class T, class Allocator>
-class BSTArray;
 
 // BSTArray<BSNavmeshInfo*, BSScrapArrayAllocator>
 template <>
@@ -3797,7 +3787,6 @@ uint32_t FindFirstGreaterEqualSorted<BSNavmeshInfo*, ArrayQuickSortFunctor<BSNav
 
 // @f4 0x14076e510
 namespace ns_FindFirstGreaterEqualSorted_BSNavmeshInfo_ArrayQuickSortFunctor_BSScrapArrayAllocator_bool {
-class ScrapHeap;
 
 // The block of a BSTArray that lives on a scrap heap.
 class BSScrapArrayAllocator {
@@ -3855,7 +3844,6 @@ unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, 
     return FindFirstGreaterEqualSortedImpl(arArray, arValue, arFunctor, arbFoundExact);
 }
 
-class BSNavmeshInfo;
 typedef const BSNavmeshInfo* SearchKey;
 typedef ArrayQuickSortFunctor<SearchKey> CompareKeys;
 template unsigned int FindFirstGreaterEqualSorted<SearchKey, CompareKeys, BSScrapArrayAllocator, SearchKey>(
@@ -4027,7 +4015,6 @@ private:
 };
 
 // src: PC_PDB_2019 arena and allocator type names
-struct BSTObjectArenaScrapAlloc;
 
 template <class T, class Allocator, unsigned int BlockSize>
 class BSTObjectArena
@@ -4078,22 +4065,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 iterator names, with element access inferred from traversal
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    explicit BSTArrayConstIterator(const T* item) : item(item) {}
-    const T& operator*() const { return *item; }
-
-    friend bool operator!=(const BSTArrayConstIterator& left, const BSTArrayConstIterator& right)
-    {
-        return left.item != right.item;
-    }
-
-protected:
-    const T* item;
-};
 
 
 // src: PC_PDB_2019 template name and base classes
@@ -4555,8 +4526,6 @@ public:
     float z;
 };
 
-class BSNavmeshInfo;
-class BSPathingCell;
 
 
 template <class T>
@@ -6642,7 +6611,6 @@ uint32_t FetchConnectedNavmeshinfoFunctor::FetchConnectedNavmeshinfoFunctor_BSTA
 
 // @f4 0x1407737d0
 namespace ns_FetchNavmeshInfo_BSScrapArrayAllocator_operator_call {
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -7352,12 +7320,6 @@ uint32_t BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Add_Pathfind(KeywordPointe
 
 // @f4 0x140774480
 namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_Add {
-// ParentSpaceNode
-struct ParentSpaceNode {
-    uint64_t value0;
-    uint64_t value1;
-    uint64_t value2;
-};
 
 // BSTArray<ParentSpaceNode, BSTArrayHeapAllocator>
 struct ParentSpaceNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -8228,7 +8190,6 @@ bool FloatScrapArray::BSTArray_float_BSScrapArrayAllocator_Insert(uint32_t aiInd
 // @f4 0x140775220
 namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Insert {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* scrapHeap;      // 0x00

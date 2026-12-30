@@ -41,6 +41,19 @@
 #include "shared/CombatBehaviorStack.h"
 #include "Actor.h"
 #include "BSPointerHandle.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSAttackData.h"
+#include "types/CombatGroup.h"
+#include "types/CombatInventory.h"
+#include "types/TESCombatStyle.h"
+#include "shared/CombatViewController.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatAttackData.h"
+#include "types/BGSEquipSlot.h"
+#include "shared/TESObjectWEAP.h"
+#include "types/CombatBlackboard.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // @f4 0x1411649e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -394,7 +407,6 @@ class BSTArray : public Allocator, public BSTArrayBase
 {
 };
 
-class BGSAttackData;
 
 class CombatAttackData
 {
@@ -1222,11 +1234,6 @@ class BSPointerHandle : public Handle {
 
 
 
-class Actor : public TESObjectREFR {
-public:
-    bool IsMovementAnimationDriven() const;
-    void ForceRepath();
-};
 
 
 template <class T, class Manager>
@@ -1296,12 +1303,8 @@ void CombatBlackboard::Set<AITimeStamp>(const CombatBlackboardKey<AITimeStamp>& 
 // "LastAnimationDrivenAttackTimeStamp" (registered by its static initializer at 0x142abe4c0).
 extern CombatBlackboardKey<AITimeStamp> CombatLastAnimationDrivenAttackTimeStampKey;
 
-class CombatGroup;
 class CombatState;
-class CombatInventory;
-class TESCombatStyle;
 class CombatAimController;
-class CombatViewController;
 class CombatArea;
 class CombatTargetSelector;
 class CombatController {
@@ -1382,7 +1385,6 @@ public:
     static CombatController* GetCurrentCombatController();
 };
 
-class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     void* pUnknown000;
@@ -1441,18 +1443,8 @@ inline CombatController* CombatBehaviorController::GetCurrentCombatController()
     return CombatBehaviorController_pCurrentThread->pController->pCombatController;
 }
 
-class BGSAttackData;
 
 
-class CombatAttackData {
-public:
-    BGSAttackData* pAttackData;    // +0x00
-    NiPoint3 AttackVector;         // +0x08
-    NiPoint3 AttackTranslation;    // +0x14
-    float fAttackDistance;         // +0x20
-    float fAttackTime;             // +0x24
-    AITimer RecoveryTimer;         // +0x28
-};
 
 class CombatBehaviorContextMelee {
 public:
@@ -1503,7 +1495,6 @@ public:
   unsigned formID;
   char formState[8];
 };
-class BGSEquipSlot;
 class BGSEquipIndex {
 public:
   unsigned int uiIndex;
@@ -1720,7 +1711,6 @@ void CombatBehaviorContextMelee::GatherAttackData() {
 
 // @f4 0x141166da0
 namespace ns_CombatBehaviorAttack_Enter {
-class TESObjectWEAP;
 
 class BSHandleRefObject : public NiRefObject
 {
@@ -2020,7 +2010,6 @@ void CombatBehaviorAttack::Enter()
 
 // @f4 0x141167020
 namespace ns_CombatBehaviorAttack_Update {
-class TESObjectWEAP;
 
 class BSHandleRefObject : public NiRefObject
 {
@@ -2409,12 +2398,7 @@ public:
 };
 
 
-class CombatGroup;
-class CombatInventory;
-class CombatBlackboard;
-class TESCombatStyle;
 class CombatAimController;
-class CombatViewController;
 class CombatArea;
 class CombatTargetSelector;
 class CombatController {
@@ -2499,7 +2483,6 @@ public:
     CombatController* pCombatController;      // +0x68
 };
 
-class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     void* pUnknown000;
@@ -2638,11 +2621,6 @@ public:
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
-class Actor : public TESObjectREFR
-{
-public:
-    void ForceRepath();
-};
 
 template <class T>
 class NiPointer
@@ -3080,7 +3058,6 @@ void CombatBehaviorAttack::LoadGame(BGSLoadFormBuffer* apBuffer)
 
 // @f4 0x141167760
 namespace ns_CombatBehaviorSpecialAttack_Enter {
-class TESObjectWEAP;
 
 class BSHandleRefObject : public NiRefObject
 {
@@ -3426,7 +3403,6 @@ public:
 };
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
@@ -4053,7 +4029,6 @@ struct RetargetAttackFunctor {
 extern void CombatGroup_ForEachTargetT_lambda_6c9e92a3(CombatGroup *self,
                           const RetargetAttackFunctor &f,
                           Actor *apIgnoreMember) throw();
-class CombatAttackData;
 class CombatBehaviorAttack {
 public:
   void *attackState;
@@ -4123,7 +4098,6 @@ public:
 };
 
 // One running behavior tree.  src: RTTI
-class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -4362,7 +4336,6 @@ public:
 };
 
 // One running behavior tree.  src: RTTI
-class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -4466,14 +4439,6 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMelee>::Enter(Comb
 
 // @f4 0x14116c480
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMelee_LoadGame {
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual uint8_t GetVersion();
-    void LoadDataEndian(void* apDst, uint32_t auiSize, uint32_t auiElemSize);
-    bool LoadFormID(uint32_t& aruiFormID);
-};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
 
 

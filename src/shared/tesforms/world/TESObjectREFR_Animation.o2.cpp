@@ -8,6 +8,7 @@
 #include <emmintrin.h>
 #include "BSSpinLock.h"
 #include "IAnimationGraphManagerHolder.h"
+#include "types/NiCamera.h"
 
 // @f4 0x140430ae0
 namespace ns_TESObjectREFR_InitAnimation {
@@ -55,7 +56,6 @@ protected:
     void InitAnimation(); // src: PC_PDB_2019 0x140430ae0
 };
 
-class NiCamera;
 struct NiUpdateData {
     float fTime;
     uint32_t gap04;

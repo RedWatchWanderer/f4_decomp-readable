@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkaAnimation.h"
 
 
 class hkaSignedQuaternion
@@ -8,11 +9,6 @@ public:
     static void unpackSignedQuaternion32(const unsigned char* data, hkQuaternionf* out);
 };
 
-class hkaAnimation
-{
-public:
-    virtual ~hkaAnimation();
-};
 
 class hkaSplineCompressedAnimation : public hkaAnimation
 {

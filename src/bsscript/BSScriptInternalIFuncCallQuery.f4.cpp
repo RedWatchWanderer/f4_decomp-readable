@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x142794710
 namespace ns_BSScript_Internal_IFuncCallQuery_PreSave {
@@ -17,7 +18,6 @@ public:
 };
 
 // src: PC_PDB_2019 (class name)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : allocator(0), data(0), capacity(0) {}

@@ -13,6 +13,13 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include "shared/MovementMessage.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/BSNavmeshEdgeLocation.h"
+#include "types/BSPathingRequest.h"
+#include "types/CombatPathingRequest.h"
+#include "types/BSNavmesh.h"
+#include "types/BSPathingSolution.h"
 
 // @f4 0x1411e2f40
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -22,9 +29,6 @@ namespace ns_CombatRayCastPath_BuildPath_BSScrapArray_BSNavmeshEdgeLocation_BSPa
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
 
-class BSNavmeshInfo;
-class BSPathingCell;
-struct BSNavmeshEdgeLocation;
 
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -118,13 +122,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 };
 
-struct BSNavmeshEdgeLocation
-{
-    uint64_t pNavMeshInfo;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
 
 class BSPathingNode
 {
@@ -280,19 +277,7 @@ namespace ns_CombatRayCastPath_GetResult_BSPathingLocation {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-// The counted, polymorphic base of every pathing request.  // src: PC_PDB_2019
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();                         // releases the request through its vtable
 
-    uint32_t uiRefCount;                                 // 0x08
-};
-
-// A pathing request issued by the combat path builder.  // src: PC_PDB_2019
-class CombatPathingRequest : public BSPathingRequest
-{
-};
 
 // An intrusive counted pointer: copying takes a reference, destruction drops it.  // src: CommonLibF4
 template <class T, template <class> class RefCount>
@@ -329,11 +314,6 @@ public:
     NiPoint3 kTangent;                                                                    // 0x38
 };
 
-// A navmesh edge the ray cast walks.  // src: PC_PDB_2019
-struct BSNavmeshEdgeLocation
-{
-    uint32_t uiHandle;                                   // 0x00
-};
 
 // The engine's dynamic array: the allocator and the element count are its bases.  // src: PC_PDB_2019
 template <class T, class Allocator>
@@ -473,10 +453,6 @@ struct FindTriangleForLocationWaterFilter : FindTriangleForLocationFilter {
     char filterParameters[32];
     FindTriangleForLocationWaterFilter(float, unsigned char, float, float) throw();
 };
-class BSNavmesh {
-public:
-    bool ComputeTriangleZForLocation(unsigned short, const NiPoint3&, float&) const throw();
-};
 struct BSNavmeshInfo {
     char navigationData[64];
     BSNavmesh* pNavMesh;
@@ -510,11 +486,6 @@ public:
     BSPathingLocation& GetGoalLocation() { return goalLocation; }
     char movementData[0x6b];
     float goalHeight;
-};
-class BSPathingSolution {
-public:
-    char pathData[0xad];
-    bool bRequestGoalUnused;
 };
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {

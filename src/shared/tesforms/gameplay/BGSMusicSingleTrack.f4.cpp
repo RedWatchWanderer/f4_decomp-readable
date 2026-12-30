@@ -1,6 +1,7 @@
 // Functions of shared/tesforms/gameplay/BGSMusicSingleTrack in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x1404b8e30
 namespace ns_BGSMusicSingleTrack_ctor {
@@ -26,7 +27,6 @@ struct Pair {
     Pair() : a(0), b(0) {}
 };
 
-class TESCondition;
 class BGSMusicTrack {
 public:
     BGSMusicTrack();

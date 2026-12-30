@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include "Setting.h"
 #include "NiPointer.h"
+#include "types/NiCamera.h"
+#include "types/BGSCameraShot.h"
 
 // @f4 0x14083bbb0
 namespace ns_DialogueCameraState_UpdateCamera {
@@ -39,7 +41,6 @@ public:
   void ToRotation(NiMatrix3 &rot) const throw();
 };
 
-class NiCamera;
 class NiUpdateData {
 public:
   NiUpdateData() throw()
@@ -113,7 +114,6 @@ public:
   void CollideAndFadeOutActor(NiPoint3 &, Actor *&, bool) throw();
   NiQuaternion ApplyCameraShake(const NiQuaternion &) throw();
 };
-class BGSCameraShot;
 extern NiAVObject *BGSCameraShot_GetLocationNode(const BGSCameraShot *) throw();
 class DialogueCameraState : public TESCameraState {
   char thirdPersonData[0x148 - sizeof(TESCameraState)];

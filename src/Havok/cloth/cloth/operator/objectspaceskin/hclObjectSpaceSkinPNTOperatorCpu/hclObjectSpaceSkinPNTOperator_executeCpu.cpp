@@ -1,5 +1,6 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hclTransformSet.h"
 
 extern unsigned long hkMonitorStream_m_instance; // Monitor stream TLS slot.
 extern const char str_Et[]; // Monitor stream timer-end command.
@@ -36,7 +37,6 @@ private:
     char* m_capacity;
 };
 
-class hclTransformSet;
 class hclBuffer
 {
 public:

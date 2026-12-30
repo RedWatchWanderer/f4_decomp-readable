@@ -2,11 +2,11 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkbPhysicsInterface.h"
 
 // @f4 0x14198c0b0
 namespace ns_hkbCharacterControllerDriver_drive {
 class hkbContext;
-class hkbPhysicsInterface;
 class hkbGeneratorOutput;
 
 struct hkbCharacterControllerControlData {

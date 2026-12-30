@@ -26,6 +26,15 @@
 #include "shared/NiTMallocInterface.h"
 #include "fields/NiControllerSequence.h"
 #include "fields/NiStringPalette.h"
+#include "types/NiRTTI.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiStream.h"
+#include "types/NiControllerManager.h"
+#include "types/BSAnimNote.h"
+#include "types/NiInterpolator.h"
+#include "types/NiStringPalette.h"
+#include "types/NiInterpController.h"
+#include "types/NiBlendInterpolator.h"
 
 // @f4 0x141c125c0
 namespace ns_NiControllerSequence_LinkObject {
@@ -94,25 +103,8 @@ void NiControllerSequence_LinkObject(SeqTarget* self, SeqSource* src)
 
 // @f4 0x141c126b0
 namespace ns_NiControllerSequence_RegisterStreamables {
-class NiRTTI;
-class NiCloningProcess;
 class NiObject;
 
-class NiStream
-{
-public:
-    // Virtual names and order: src: modding community (CommonLibF4 layout); slot positions confirmed by the match.
-    virtual ~NiStream();
-    virtual bool Load(NiBinaryStream* a_stream);
-    virtual bool Load(char* a_buffer, uint64_t a_size);
-    virtual bool Load(const char* a_fileName);
-    virtual bool Save(NiBinaryStream* a_stream);
-    virtual bool Save(char*& a_buffer, uint64_t& a_size);
-    virtual bool Save(const char* a_fileName);
-    virtual bool RegisterFixedString(const BSFixedString& a_string);
-    virtual bool RegisterSaveObject(NiObject* a_object);
-    virtual void ChangeObject(NiObject* a_object);
-};
 
 class NiObject : public NiRefObject
 {
@@ -512,9 +504,7 @@ public:
 };
 
 class NiTextKeyExtraData;
-class NiControllerManager;
 class NiStringPalette;
-class BSAnimNote;
 
 
 // src: PC_PDB_2019 (class name)
@@ -1793,14 +1783,6 @@ void NiControllerSequence_ClearTargets(Object* seq, void* extra1, void* extra2, 
 
 // @f4 0x141c15670
 namespace ns_NiControllerSequence_Activate {
-// src: PC_PDB_2019 (class name).  Reasoned field.
-class NiInterpolator {
-public:
-    virtual ~NiInterpolator();
-
-    uint8_t unk08[0x18 - 0x08];
-    float m_fLastTime;
-};
 
 class NiTextKeyExtraData;
 class NiControllerSequence;
@@ -1811,7 +1793,6 @@ protected:
     friend class NiControllerSequence;
     void NotifySequenceActivate(NiControllerSequence* pkSequence);
 };
-class NiStringPalette;
 class BSAnimNote;
 
 
@@ -2337,7 +2318,6 @@ void Sequence::NiControllerSequence_PostLinkObject(BinaryStream* stream)
 
 // @f4 0x141c169a0
 namespace ns_NiControllerSequence_ChangeBlendInterpolator {
-class NiRTTI {};
 class NiTimeController;
 class NiInterpolator;
 struct IDTag;
@@ -2824,17 +2804,8 @@ namespace ns_NiControllerSequence_InterpArrayItem_IsEqual {
 
 
 
-// src: PDB 1.10.155 (base)
-class NiInterpolator : public NiObject
-{
-};
 
-// src: PDB 1.10.155 (base)
-class NiInterpController : public NiObject
-{
-};
 
-class NiBlendInterpolator;
 
 // src: PDB 1.10.155 (the nested InterpArrayItem: members, IsEqual and its parameter)
 class NiControllerSequence

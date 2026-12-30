@@ -23,13 +23,21 @@
 #include "BSPointerHandle.h"
 #include "BSTEventSink.h"
 #include "IAnimationGraphManagerHolder.h"
+#include "types/BGSKeyword.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSLocation.h"
+#include "types/TESObjectCELL.h"
+#include "types/BGSEquipSlot.h"
+#include "Actor.h"
+#include "shared/BGSPackageDataList.h"
+#include "types/BaseExtraList.h"
 
 // @f4 0x1404c94e0
 namespace ns_Script_CurrentFurnitureHasKeywordConditionFunction {
 class TESObjectCELL;
 class Actor;
 class TESObjectREFR;
-class BGSKeyword;
 class TBO_InstanceData;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -60,9 +68,7 @@ public:
 
 class TESBoundObject;
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
-class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -107,7 +113,6 @@ public:
 
 
 // src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0, the members start at 2d0)
-class BGSLocation;
 class Actor : public TESObjectREFR
 {
 public:
@@ -443,7 +448,6 @@ bool Script::GetWeaponAnimTypeConditionFunction(ConditionCheckParams& params, vo
 
 // @f4 0x1404cddf0
 namespace ns_Script_GetVATSTargetHeightConditionFunction {
-class TESObjectCELL;
 class Actor;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -1231,7 +1235,6 @@ class EquippedItemData : public NiRefObject
 
 // One entry of an actor's equipped-item array.  src: PC_PDB_2019
 class TESForm;
-class BGSEquipSlot;
 struct EquippedItem
 {
     TESForm* pObject;                                       // 0x00
@@ -1275,8 +1278,6 @@ public:
 class TESObjectREFR;
 class TESQuest;
 class BGSStoryEvent;
-class Actor;
-class BGSPackageDataList;
 struct ConditionCheckParams
 {
     void* pActionRef;         // 0x00
@@ -1371,7 +1372,6 @@ bool Script::GetIsWeaponOutConditionFunction(ConditionCheckParams& arData, void*
 
 // @f4 0x1404d7850
 namespace ns_Script_GetCombatTargetHasKeywordConditionFunction {
-class BGSKeyword;
 class TBO_InstanceData;
 class CombatGroup;
 class ConsoleLog;
@@ -2117,7 +2117,6 @@ struct BSReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
     static void Unlock(T& lock) { lock.UnlockRead(); }
 };
-class BaseExtraList { public: bool HasExtra(unsigned char aeType) const; uint64_t unk00, SourceFiles_pArray, unk10; };
 class ExtraDataList {
 public:
     bool HasType(unsigned char aeType) const {

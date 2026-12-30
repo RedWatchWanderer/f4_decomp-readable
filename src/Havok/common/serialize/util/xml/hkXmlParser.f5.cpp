@@ -1,6 +1,8 @@
 // Functions of Havok/common/serialize/util/xml/hkXmlParser in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkSeekableStreamReader.h"
+#include "types/hkStreamReader.h"
 
 // @f4 0x141943f50
 #pragma push_macro("RETURN_FAILURE_IF")
@@ -10,20 +12,8 @@ namespace ns_hkXmlParser_nextNode {
 // Written after the Havok 2013.2 source (hkXmlParser.cpp) and the Havok 2014.1.0 SDK
 // headers; the stand-in types the kit does not ship follow those headers.
 
-class hkSeekableStreamReader;
 template <class hkTreeValue> class hkTree;
 
-// src: Havok 2014.1.0 SDK, Common/Base/System/Io/Reader/hkStreamReader.h
-class hkStreamReader : public hkReferencedObject
-{
-public:
-    hkStreamReader() {}
-    virtual hkBool isOk() const = 0;
-    virtual int read(void*, int) = 0;
-    virtual int skip(int);
-    virtual int peek(void*, int);
-    virtual hkSeekableStreamReader* isSeekTellSupported();
-};
 
 // src: Havok 2014.1.0 SDK, Common/Base/System/Io/IStream/hkIStream.h
 class hkIstream : public hkReferencedObject

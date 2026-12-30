@@ -6,6 +6,7 @@
 #include <new>
 #include "havok_base.h"
 #include <Windows.h>
+#include "types/hkcdPlanarEntityDebugger.h"
 
 // @f4 0x141efb750
 namespace ns_hkcdPlanarCsgOperand_dtor {
@@ -206,7 +207,6 @@ __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 // src: Havok Content Tools 2012.1.0
 class hkcdPlanarGeometryPlanesCollection;
-class hkcdPlanarEntityDebugger;
 class hkcdConvexCellsTree3D;
 
 struct HkRefBase {
@@ -1238,7 +1238,6 @@ namespace ns_hkcdPlanarCsgOperand_createOperandWithSharedDataAndClonedPlanes {
 
 // Havok 2014.1 hkcdPlanarEntity.h, hkcdPlanarGeometryPlanesCollection.h, hkcdPlanarGeometry.h, hkcdPlanarSolid.h,
 // hkcdConvexCellsTree.h, hkcdConvexCellsTree3D.h, hkcdPlanarCsgOperand.h, only what this function uses.
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometryPolygonCollection
 {
 	public:

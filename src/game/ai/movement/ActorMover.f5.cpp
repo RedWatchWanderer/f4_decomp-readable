@@ -34,6 +34,14 @@
 #include "shared/BSPathingActorAttributes.h"
 #include "AIProcess.h"
 #include "SEX.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/BSPathingStreamWrite.h"
+#include "types/IMovementParameters.h"
+#include "types/BSPathingSearchAreaRestrictions.h"
+#include "types/BSPathingRestrictions.h"
+#include "types/TESRace.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x140f1ff70
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -92,8 +100,6 @@ public:
 };
 
 // bspathfinding/bspathinglocation.h (0x30)
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingLocation
 {
 public:
@@ -161,7 +167,6 @@ public:
 };
 
 // bspathfinding/bspathingrequest.h (0x140)
-class BSPathingLockData;
 class BSPathingRequest : public BSIntrusiveRefCounted
 {
 public:
@@ -358,10 +363,7 @@ namespace ns_ActorMover_RequestRotateActor_BSTSmartPointer_BSPathingRequest {
 // src: fnv_decomp src/fallout/ai/movement/actormover.cpp:491 ActorMover::RequestRotateActor
 
 
-class BSNavmeshInfo;
 class BSPathingAvoidNodeArray;
-class BSPathingStreamWrite;
-class IMovementParameters;
 class Pathing;
 
 extern BSFixedString IMovementQueryPathingState_TypeString; // IMovementQueryPathingState
@@ -491,19 +493,7 @@ public:
     float Tangent;
 };
 
-class BSPathingSearchAreaRestrictions
-{
-public:
-    NiPoint3 Center;
-    float fRadius;
-};
 
-class BSPathingRestrictions
-{
-public:
-    BSPathingAvoidNodeArray* spAvoidNodeArray;
-    BSPathingSearchAreaRestrictions AreaRestrictions;
-};
 
 
 
@@ -700,16 +690,11 @@ namespace ns_ActorMover_RequestRotateActor_NiPoint3_BSTSmartPointer {
 // src: fnv_decomp src/fallout/ai/movement/actormover.cpp:491 ActorMover::RequestRotateActor
 
 class Actor;
-class BSNavmeshInfo;
 class BSPathingAvoidNodeArray;
 class BSPathingSolution;
-class BSPathingStreamRead;
-class BSPathingStreamWrite;
-class BSTArrayHeapAllocator;
 class IDebugText;
 class IMovementParameters;
 class Pathing;
-template<class T0, class T1> class BSTArray;
 
 extern BSFixedString IMovementQueryPathingState_TypeString; // IMovementQueryPathingState
 extern BSFixedString IMovementSetGoal_TypeString; // IMovementSetGoal
@@ -839,19 +824,7 @@ public:
     float Tangent;
 };
 
-class BSPathingSearchAreaRestrictions
-{
-public:
-    NiPoint3 Center;
-    float fRadius;
-};
 
-class BSPathingRestrictions
-{
-public:
-    BSPathingAvoidNodeArray* spAvoidNodeArray;
-    BSPathingSearchAreaRestrictions AreaRestrictions;
-};
 
 
 
@@ -1223,11 +1196,9 @@ public:
     void ToRotation(NiMatrix3& mat) const;
     float m_fW, m_fX, m_fY, m_fZ;
 };
-class TESRace;
 class TESFurniture;
 class TESObjectREFR;
 class Actor;
-class BGSKeyword;
 class ReferenceKeywordInterface {
 public:
     virtual void unk_vfunc_000();
@@ -1507,8 +1478,6 @@ namespace InteractionUtils {
     bool SphereCast(const NiPoint3& arStart, const NiPoint3& arEnd, bool, const TESObjectREFR& arRef, float, float, bool,
                     TESObjectREFR**, bool);
 }
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingLocation {
 public:
     NiPoint3 position;

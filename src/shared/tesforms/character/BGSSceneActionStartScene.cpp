@@ -11,6 +11,8 @@
 #include "shared/NiRefObj.h"
 #include "shared/TableEntry.h"
 #include "shared/TESCondition.h"
+#include "types/BGSScene.h"
+#include "types/STARTSCENEACTIONDATA.h"
 
 // @f4 0x1402c8390
 namespace ns_BGSSceneActionStartScene_lambda_3917b636_operator_call {
@@ -499,17 +501,8 @@ extern "C" unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 
 
-struct BGSScene; // src: PDB 1.10.155
 struct TESQuest; // src: PDB 1.10.155
 
-// One queued "start scene" action entry.  src: PDB 1.10.155
-struct STARTSCENEACTIONDATA
-{
-    BGSScene* pScene;
-    unsigned __int16 usSceneStartPhase;
-    TESQuest* pParentQuest;
-    TESCondition SceneConditions;
-};
 
 // BSTArray<STARTSCENEACTIONDATA*, BSTArrayHeapAllocator> // src: PDB 1.10.155
 struct StartSceneActionArray : BSTArrayHeapAllocator, BSTArrayBase

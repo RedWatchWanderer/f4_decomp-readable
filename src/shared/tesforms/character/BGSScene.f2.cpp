@@ -11,6 +11,8 @@
 #include "shared/HandleManager.h"
 #include "BSPointerHandle.h"
 #include "shared/BGSSceneAction.h"
+#include "types/TESConditionItem.h"
+#include "types/MenuTopicManager.h"
 
 // @f4 0x14058d1b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -276,7 +278,6 @@ struct ConditionCheckParams {
   void *conditions[0x68 / 8];
   ConditionCheckParams(TESObjectREFR *, TESObjectREFR *, const TESForm *);
 };
-class TESConditionItem;
 struct TESCondition {
   TESConditionItem* pHead;
   bool IsTrue(ConditionCheckParams &) const;
@@ -290,7 +291,6 @@ public:
   bool StartPhase(BGSScene *, unsigned);
   bool EndPhase(BGSScene *, unsigned, bool);
 };
-class MenuTopicManager;
 extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern void MenuTopicManager_ComputeCenterPoint(MenuTopicManager *);
 extern BGSScene *PlayerCharacter_QSceneAllowsDialogueCamera(PlayerCharacter *);
@@ -504,7 +504,6 @@ template <class T> struct SceneArray : BSTArrayHeapAllocator, BSTArrayBase {
   T *begin() const { return empty() ? 0 : static_cast<T *>(data); }
   T *end() const { return empty() ? 0 : static_cast<T *>(data) + size; }
 };
-class TESConditionItem;
 class BGSScene {
 public:
   char formAndKeywords[0x28];

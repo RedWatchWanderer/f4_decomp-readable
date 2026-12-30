@@ -5,6 +5,7 @@
 #include "BSReadWriteLock.h"
 #include "Actor.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/BGSInventoryItem.h"
 
 void BSTArrayBase_ctor(BSTArrayBase* apArray);
 void BSTArrayBase_dtor(BSTArrayBase* apArray);
@@ -21,13 +22,6 @@ enum ForEachResult
 };
 }
 
-// src: PC_PDB_2019 (BGSInventoryItem, 16 bytes)
-class BGSInventoryItem
-{
-public:
-    TESBoundObject* pObject;
-    void* pStackData;
-};
 
 bool HasIndexedStackActivity(const void* apItem, unsigned int auiStackIndex);
 

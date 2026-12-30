@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
+#include "types/ActorPackageData.h"
 
 // @f4 0x140e30650
 namespace ns_AIProcess_ProcessAmbushWait_Low {
@@ -180,7 +181,6 @@ inline NiPointer<TESObjectREFR> LookupRefByHandle(BSPointerHandle<TESObjectREFR>
 
 // src: PC_PDB_2019 (ActorPackage; 0x30 bytes)
 // src: reasoned name (the members after the lock and the package; only the package is used here)
-class ActorPackageData;
 class ActorPackage
 {
 public:

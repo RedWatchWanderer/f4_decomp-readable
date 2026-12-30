@@ -15,6 +15,9 @@
 #include "shared/HashEntry.h"
 #include "shared/HashTable.h"
 #include "fields/BGSScene.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSSoundOutput.h"
+#include "types/TESTopic.h"
 
 // @f4 0x1402c0c20
 namespace ns_BGSSceneActionConversationBase_lambda_3917b636_operator_call {
@@ -322,13 +325,7 @@ public:
     TESQuest* m_ownerQuest;     // 40
 };
 
-class BGSKeyword : public TESForm
-{
-};
 
-class BGSSoundOutput : public TESForm
-{
-};
 
 template <class T>
 inline bool FixupForm(T*& form, BGSScene* scene)
@@ -897,7 +894,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_BGSSoundOutput_DEFINED
 #define F4_FORM_REFERENCE_BGSSoundOutput_DEFINED
-class BGSSoundOutput : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);
@@ -936,7 +932,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_TESTopic_DEFINED
 #define F4_FORM_REFERENCE_TESTopic_DEFINED
-class TESTopic : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);
@@ -1071,9 +1066,6 @@ _1402c1da0_ExtraObj::~_1402c1da0_ExtraObj() {
 
 // @f4 0x1402c1e00
 namespace ns_TESForm_DefaultFormIDResolver_BGSSoundOutput_operator_call {
-// src: RTTI
-class BGSSoundOutput : public TESForm {
-};
 
 struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
@@ -1087,9 +1079,6 @@ BGSSoundOutput* TESForm_DefaultFormIDResolver_BGSSoundOutput_operator_call(Conte
 
 // @f4 0x1402c1e30
 namespace ns_TESForm_DefaultFormIDResolver_TESTopic_operator_call {
-// src: RTTI
-class TESTopic : public TESForm {
-};
 
 struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);

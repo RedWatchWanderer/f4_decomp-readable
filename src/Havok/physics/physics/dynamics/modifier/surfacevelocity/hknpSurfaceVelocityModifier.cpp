@@ -6,6 +6,7 @@
 #include "hknpCollisionTypes.h"
 #include "hknpSolverInfo.h"
 #include "havok_base.h"
+#include "types/hknpSurfaceVelocity.h"
 
 // @f4 0x14177f8d0
 namespace ns_hknpSurfaceVelocityModifier_ctor {
@@ -62,12 +63,6 @@ namespace ns_computeSurfaceVelocity {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 
-class hknpSurfaceVelocity : public hkReferencedObject
-{
-public:
-    virtual void calcSurfaceVelocity(const hkVector4f&, const hkVector4f&,
-        const hkTransformf&, hkVector4f*, hkVector4f*) const = 0;
-};
 
 class hknpMaterial
 {
@@ -99,8 +94,6 @@ public:
     hkTransformf transform;
 };
 
-class hknpBodyQuality;
-class hknpShape;
 struct hknpCdBodyBase
 {
     const hknpBody* body;

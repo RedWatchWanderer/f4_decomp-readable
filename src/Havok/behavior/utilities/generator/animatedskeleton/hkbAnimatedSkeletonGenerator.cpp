@@ -66,7 +66,6 @@ hkbAnimatedSkeletonGenerator::hkbAnimatedSkeletonGenerator(const hkbAnimatedSkel
 }   // namespace ns_hkbAnimatedSkeletonGenerator_ctor_2
 
 // @f4 0x141f42fc0
-namespace ns_hkbAnimatedSkeletonGenerator_update {
 // src: PC_PDB_2019 0x141f42fc0
 // hkbAnimatedSkeletonGenerator::update
 
@@ -119,7 +118,6 @@ void hkbAnimatedSkeletonGenerator::update(hkbContext const& context, float times
     tls = (TimerBuf*)TlsGetValue(hkMonitorStream_m_instance);
     timer_begin(tls, str_Et);
 }
-}   // namespace ns_hkbAnimatedSkeletonGenerator_update
 
 // @f4 0x141f43060
 namespace ns_hkbAnimatedSkeletonGenerator_cloneNode {

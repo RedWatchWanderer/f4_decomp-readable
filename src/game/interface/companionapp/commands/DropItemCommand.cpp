@@ -11,6 +11,8 @@
 #include "shared/NiRefObj.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "types/PipboyCommandResult.h"
+#include "types/PipboyCommand.h"
 
 // @f4 0x1409f7e40
 namespace ns_DropItemCommand_lambda_3917b636_operator_call {
@@ -124,7 +126,6 @@ public:
 };
 }
 
-class PipboyCommandResult;
 
 // A BSTArray of 32-bit values on the heap allocator.
 class Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -143,17 +144,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 PipboyCommand
-class PipboyCommand {
-public:
-    virtual ~PipboyCommand();
-    virtual void Init(Json::Value& arParams) = 0;
-
-    uint32_t uiId;
-    const PipboyCommandResult* pValidationResult;
-    const PipboyCommandResult* pExecutionResult;
-    bool IsReadOnly;
-};
 
 // src: PC_PDB_2019 DropItemCommand
 class DropItemCommand : public PipboyCommand {

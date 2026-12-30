@@ -13,6 +13,18 @@
 #include "shared/hknpConstraintIdDiscriminant.h"
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "hknpCollisionTypes.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/hkDataWorld.h"
+#include "types/hkDataClassImpl.h"
+#include "types/hkClassNameRegistry.h"
+#include "types/hkFreeList.h"
+#include "types/hkDataArray.h"
+#include "types/hkDataObjectImpl.h"
+#include "types/hkDataArrayImpl.h"
+#include "types/hkDataRefCounted.h"
+#include "types/UidItem.h"
+#include "types/hkClass.h"
 
 // @f4 0x1417f4ea0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -141,16 +153,6 @@ hkVersionPatchManager::hkVersionPatchManager() : m_section(0)
 // @f4 0x1417f5030
 namespace ns_hkVersionPatchManager_applyPatches {
 // Windows critical section (the kit has no windows.h)
-class _RTL_CRITICAL_SECTION_DEBUG;
-struct _RTL_CRITICAL_SECTION
-{
-	_RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-	long LockCount;
-	long RecursionCount;
-	void* OwningThread;
-	void* LockSemaphore;
-	unsigned __int64 SpinCount;
-};
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* section);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION* section);
 
@@ -189,13 +191,7 @@ class hkCriticalSectionLock
 		hkCriticalSection* m_section;
 };
 
-class hkDataWorld;
-class hkDataClassImpl;
 
-// Havok 2014.1 hkClassNameRegistry.h
-class hkClassNameRegistry : public hkReferencedObject
-{
-};
 
 // Havok 2014.1 hkVersionPatchManager.h
 class hkVersionPatchManager : public hkReferencedObject, public hkSingleton<hkVersionPatchManager>
@@ -474,26 +470,6 @@ class hkStorageStringMap : public hkStringMap<V, Allocator>
 {
 };
 
-// src: Havok 2013.2 Common/Base/Memory/Allocator/FreeList/hkFreeList.h
-class hkFreeList
-{
-	protected:
-		void* m_free;
-		hk_size_t m_elementSize;
-		void* m_lastIncrementalBlock;
-		void* m_activeBlocks;
-		void* m_freeBlocks;
-		hk_size_t m_blockSize;
-		hk_size_t m_align;
-		hk_size_t m_numBlockElements;
-		hkUint8* m_top;
-		hkUint8* m_blockEnd;
-		hkMemoryAllocator* m_elementAllocator;
-		hkMemoryAllocator* m_blockAllocator;
-		hk_size_t m_totalNumElements;
-	public:
-		hk_size_t m_numFreeElements;
-};
 
 // src: Havok 2013.2 Common/Serialize/TypeManager/hkTypeManager.h
 struct hkLegacyType
@@ -557,11 +533,8 @@ class hkTypeManager : public hkReferencedObject
 
 // src: Havok 2013.2 Common/Serialize/Data/hkDataObjectDeclarations.h
 class hkDataObject;
-class hkDataArray;
 class hkDataClass;
 class hkDataWorld;
-class hkDataObjectImpl;
-class hkDataArrayImpl;
 class hkDataClassImpl;
 struct _hkDataObject_MemberHandle;
 typedef const _hkDataObject_MemberHandle* hkDataObject_MemberHandle;
@@ -575,15 +548,6 @@ struct hkDataClass_MemberInfo
 	const void* m_valuePtr;
 };
 
-// src: Havok 2013.2 Common/Serialize/Data/hkDataObjectImpl.h
-class hkDataRefCounted
-{
-	public:
-		virtual ~hkDataRefCounted() {}
-		mutable hkUint16 m_memSize;
-		mutable hkInt16 m_externalCount;
-		mutable hkInt32 m_count;
-};
 
 class hkDataClassImpl : public hkDataRefCounted
 {
@@ -815,11 +779,6 @@ class HeapArray
 		hkArray<Elem> m_elems;
 };
 
-struct UidItem
-{
-	hkUint64 uid;
-	int patchIndex;
-};
 
 hkBool32 isValidPatch(const hkVersionPatchManager::PatchInfo* patch);
 void setAllDependeciesToDo(HeapArray<UidItem>& todo, const char* classname, int version,
@@ -1064,8 +1023,6 @@ hkResult hkVersionPatchManager::preparePatches(hkDataWorld& worldToUpdate, Class
 
 // @f4 0x1417f7080
 namespace ns_hkDefaultClassWrapper_ctor {
-class hkClass;
-class hkDataClassImpl;
 
 
 template <class T>
@@ -1076,9 +1033,6 @@ public:
     T* m_pntr;
 };
 
-class hkClassNameRegistry : public hkReferencedObject
-{
-};
 
 class hkBuiltinTypeRegistry
 {
@@ -1139,7 +1093,6 @@ struct _hkDataObject_MemberHandle;
 typedef const _hkDataObject_MemberHandle* hkDataObject_MemberHandle;
 
 class hkDataObjectImpl;
-class hkDataArrayImpl;
 class hkDataClassImpl;
 class hkDataWorld;
 

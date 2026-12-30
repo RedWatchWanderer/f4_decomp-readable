@@ -2,14 +2,15 @@
 #include "hkPlanarPrelude.h"
 #include "hkbContext.h"
 #include "shared/hkbEvent.h"
+#include "types/hkbCustomIdSelector.h"
+#include "types/hkbEventPayload.h"
+#include "types/hkbBehaviorGraphData.h"
+#include "shared/hkPseudoRandomGenerator.h"
 
 // src: PC_PDB_2019 layouts of hkbStateMachine, hkbBehaviorGraph and hkbContext; other members by offset
 
 class hkbStateMachine;
 class hkbSymbolIdMap;
-class hkbCustomIdSelector;
-class hkbEventPayload;
-class hkbBehaviorGraphData;
 
 class hkbNode : public hkReferencedObject
 {
@@ -36,7 +37,6 @@ public:
     hkUint64 unk80;
 };
 
-class hkPseudoRandomGenerator;
 class hkbBehaviorGraph : public hkbGenerator
 {
 public:

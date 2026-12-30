@@ -28,6 +28,11 @@
 #include "BSTSingletonSDM.h"
 #include "shared/FixedString.h"
 #include "Actor.h"
+#include "types/TESDeathEvent.h"
+#include "types/TESLoadGameEvent.h"
+#include "types/BGSStoryEvent.h"
+#include "types/CombatGroup.h"
+#include "types/BGSWorldLocation.h"
 
 // @f4 0x141457220
 namespace ns_BGSGameScriptBasicEventHandler_lambda_3763db3e_ctor {
@@ -197,7 +202,6 @@ struct TESCommandModeCompleteCommandEvent;
 struct TESCommandModeEnterEvent;
 struct TESCommandModeExitEvent;
 struct TESCommandModeGiveCommandEvent;
-struct TESDeathEvent;
 struct TESDeferredKillEvent;
 struct TESDestructionStageChangedEvent;
 struct TESEnterBleedoutEvent;
@@ -209,7 +213,6 @@ struct TESFurnitureEvent;
 struct TESGrabReleaseEvent;
 struct TESConsciousnessEvent;
 struct TESLimbCrippleEvent;
-struct TESLoadGameEvent;
 struct TESLocationClearedEvent;
 struct TESLockChangedEvent;
 struct TESObjectLoadedEvent;
@@ -2067,7 +2070,6 @@ template <class T> struct AliasArray : BSTArrayHeapAllocator, BSTArrayBase {
   iterator end() const { return empty() ? 0 : entries() + size; }
 };
 
-class BGSStoryEvent;
 struct TESQuest : TESForm {
   char questData[0x50];
   AliasArray<QuestAlias *> pAliasesA;
@@ -2508,12 +2510,8 @@ bool PackStruct(const Src& src, VarArray& outArr) {
 namespace ns_BGSGameScriptBasicEventHandler_lambda_1e19f6a5_operator_call {
 extern __declspec(thread) int32_t etMemContextS;
 
-struct CombatGroup;
 struct Actor;
 
-struct BGSWorldLocation {
-    uint8_t unk00[0x20];
-};
 
 struct VTable {
     uint8_t unk00[0x790];

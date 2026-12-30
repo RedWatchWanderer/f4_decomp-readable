@@ -13,6 +13,16 @@
 #include "BSPointerHandle.h"
 #include "shared/BGSEquipIndex.h"
 #include "shared/ActorStance.h"
+#include "types/ActiveEffectList.h"
+#include "types/ActorCause.h"
+#include "types/ActorMagicCaster.h"
+#include "types/ActorMover.h"
+#include "types/BGSAnimationSequencer.h"
+#include "types/BGSBehaviorRootData.h"
+#include "types/BGSDecalGroup.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSKeyword.h"
 
 class TESObjectREFR;
 
@@ -224,22 +234,12 @@ public:
 enum ACTOR_LIFE_STATE;
 enum ACTOR_LOS_LOCATION;
 class AIProcess;
-class ActiveEffectList;
 class Actor;
 struct ActorCPMEvent;
-class ActorCause;
-class ActorMagicCaster;
 struct ActorMotionFeedbackData;
 struct ActorMotionFeedbackOutput;
-class ActorMover;
 class ActorValueInfo;
 class AlchemyItem;
-class BGSAnimationSequencer;
-struct BGSBehaviorRootData;
-class BGSDecalGroup;
-class BGSDialogueBranch;
-class BGSEquipSlot;
-class BGSKeyword;
 class BGSLocation;
 class BGSObjectInstance;
 class BGSOutfit;

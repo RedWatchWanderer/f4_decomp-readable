@@ -33,6 +33,13 @@
 #include "shared/TESCondition.h"
 #include "shared/DFALL.h"
 #include "MemoryManager.h"
+#include "types/TESConditionItem.h"
+#include "types/IDLE_ANIM_ROOT.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSAction.h"
+#include "types/BGSActionData.h"
+#include "types/EVENT_COLLECT_FILTER.h"
+#include "types/IDLE_REPLAY_DELAY.h"
 
 // @f4 0x1405a9f10
 namespace ns_TESIdleManager_lambda_3763db3e_ctor {
@@ -211,7 +218,6 @@ public:
 
 class BGSAction : public TESForm {};
 
-class TESConditionItem;
 class NiFormArray;
 class TESIdleForm : public TESForm {
 public:
@@ -225,7 +231,6 @@ public:
     BSFixedString AnimFileName;
 };
 
-class IDLE_ANIM_ROOT;
 
 class TESIdleManager {
 public:
@@ -549,7 +554,6 @@ public:
     const char* data;
 };
 
-class IDLE_ANIM_ROOT;
 
 
 class TESModel
@@ -610,7 +614,6 @@ public:
     const char* data;
 };
 
-class IDLE_ANIM_ROOT;
 
 class TESForm
 {
@@ -1068,7 +1071,6 @@ void FormListMap::TESIdleManager_RemoveAsActionRoot(TESForm* form)
 // @f4 0x1405ab170
 namespace ns_TESIdleManager_GetIdleToPlay_TESObjectREFR {
 // Scrap-heap allocator of a local array: heap pointer, entry pointer, capacity.
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -1205,14 +1207,6 @@ Match* TESIdleManager_GetIdleToPlay_TESObjectREFR(void* source, Form* form, void
 
 // @f4 0x1405ab4d0
 namespace ns_TESIdleManager_CollectIdles_BGSActionData {
-class TESObjectREFR;
-class BGSAction;
-struct BGSActionData {
-    void* vtable;
-    TESObjectREFR* spRef;
-    TESObjectREFR* spTargetRef;
-    BGSAction* pAction;
-};
 struct IdleArray;
 class TESIdleManager {
 public:
@@ -1235,9 +1229,7 @@ bool TESIdleManager::CollectIdles(BGSActionData& actionData, IdleArray& idleArra
 namespace ns_TESIdleManager_CollectActionIdlesForRoot {
 // src: PC_PDB_2019 0x1405ab7c0
 
-class TESConditionItem;
 class TESIdleForm;
-class BGSAction;
 
 namespace BSContainer {
     enum ForEachResult {
@@ -1246,11 +1238,6 @@ namespace BSContainer {
 }
 
 
-class BGSAction : public TESForm {
-public:
-    BSFixedString kKeywordString;
-    uint32_t uiIndex;
-};
 
 class NiFormArray {
 public:
@@ -1271,10 +1258,6 @@ public:
     BSFixedString BehaviorGraphName;
 };
 
-struct EVENT_COLLECT_FILTER {
-    uint32_t AnimationFilter;
-    bool bDefaultCheckConditions;
-};
 
 
 class BGSDefaultObjectManager : public TESForm, public BSTSingletonImplicit<BGSDefaultObjectManager> {
@@ -1614,7 +1597,6 @@ void TESIdleManager_GetBehaviorGraphNameFromModelAnd3D(__int64 obj, __int64 valu
 
 // @f4 0x1405abb00
 namespace ns_TESIdleManager_GetIdleForSequence {
-struct IDLE_REPLAY_DELAY;
 template <class T, int N> class BSTSmallArray;
 struct ConditionCheckParams {
     ConditionCheckParams(TESObjectREFR* apSubject, TESObjectREFR* apTarget, const TESForm* apForm);
@@ -1757,7 +1739,6 @@ extern "C" int TESIdleManager_lambda_eb0f7f22_helper_func_cdecl(void** self, uin
 
 // @f4 0x1405abd10
 namespace ns_TESIdleManager_lambda_75c70356_operator_call {
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* scrapHeap;
@@ -2286,7 +2267,6 @@ bool ConditionItemIsTrueForActivateObjectCheck_operator_call(const void* apSelf,
 void TESCondition_ScriptScopeData_ctor(void* apSelf, ConditionCheckParams& arParams) throw();
 void TESCondition_ScriptScopeData_dtor(void* apSelf) throw();
 
-class EVENT_COLLECT_FILTER;
 struct ConditionItemIsTrueForActivateObjectCheck
 {
     const EVENT_COLLECT_FILTER* pFilter;

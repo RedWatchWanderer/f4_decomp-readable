@@ -1,12 +1,11 @@
 #include "hkPlanarPrelude.h"
+#include "types/hkClassNameRegistry.h"
+#include "types/hkClass.h"
+#include "types/hkPackfileSectionHeader.h"
+#include "types/hkPackfileHeader.h"
 
 class hkTypeInfoRegistry;
-class hkClassNameRegistry;
 
-class hkClass {
-public:
-    const hkVariant* getAttribute(const char* id) const;
-};
 
 struct hkBuiltinTypeRegistry {
     virtual ~hkBuiltinTypeRegistry();
@@ -17,31 +16,9 @@ struct hkBuiltinTypeRegistry {
     virtual const hkClassNameRegistry* getClassNameRegistry() const;
 };
 
-struct hkPackfileSectionHeader {
-    char m_sectionTag[19];
-    char m_nullByte;
-    int m_absoluteDataStart;
-    int m_localFixupsOffset;
-    int m_globalFixupsOffset;
-    int m_virtualFixupsOffset;
-    int m_exportsOffset;
-    int m_importsOffset;
-    int m_endOffset;
-    hkUint8 m_pad30[0x10];
-};
 
 extern "C" const hkPackfileSectionHeader* hkPackfileHeader_getSectionHeader(const void* hdr, const void* buf, int sectionIndex);
 
-struct hkPackfileHeader {
-    hkUint8 m_pad0[0x14];
-    int m_numSections;
-    int m_contentsSectionIndex;
-    int m_contentsSectionOffset;
-    hkUint8 m_pad20[0x18];
-    int m_flags;
-
-    const hkPackfileSectionHeader* getSectionHeader(const void* buf, int sectionIndex) const;
-};
 
 struct PackfileObjectEntry;
 

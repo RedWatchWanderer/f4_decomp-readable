@@ -41,14 +41,15 @@
 #include "TESObjectREFR.h"
 #include "shared/ScatterEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/HolotapeChatterEvent.h"
+#include "types/TESContainerChangedEvent.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x141326980
 namespace ns_GameScript_InventoryEventHandler_ctor {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-struct HolotapeChatterEvent;
 struct HolotapePlayEvent;
-struct TESContainerChangedEvent;
 struct TESEquipEvent;
 
 template <class Event>
@@ -459,7 +460,6 @@ void GameScript::InventoryEventHandler::DumpEventInformationToLog(
 namespace ns_SimpleFormPassesFilter {
 class TESForm;
 class BGSKeyword;
-class TBO_InstanceData;
 template <class T1, class T2> struct BSTTuple;
 
 namespace BGSTypedFormValuePair
@@ -1772,7 +1772,6 @@ public:
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 
-class TESObjectREFR;
 struct HolotapeChatterEvent {
     TESObjectREFR* source;
     BSFixedString chatter;
@@ -2929,7 +2928,6 @@ void BSTScatterTableBase_ForEachImpl_lambda_cfa19c96(BSTScatterTableBase* apThis
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_cfa19c96
 
 // @f4 0x14132c060
-namespace ns_BSTScatterTableBase_ForEachImpl_lambda_8d8b4e27 {
 // src: PC_PDB_2019 0x14132c060
 //
 // Iteration over the set of form IDs whose inventory event could not be handled. The table is a
@@ -2943,10 +2941,6 @@ extern "C" void BSFixedString_ctor(void* apString);    // BSFixedString ctor
 extern "C" void BSFixedString_dtor(void* apString);    // BSFixedString dtor
 extern "C" void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(void* apLogger, void const* apMessage, bool abError);
 
-class TESForm {
-public:
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
-};
 
 struct InventoryTableEntry {
     unsigned int key;
@@ -3029,7 +3023,6 @@ void BSTScatterTableBase_ForEachImpl_lambda_8d8b4e27(InventoryFormSetTable const
         do { p += 1; } while (p < end1 && p->next == 0);
     } while (p != end2);
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_8d8b4e27
 
 // @f4 0x14132c170
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_eef4d553 {

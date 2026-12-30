@@ -54,6 +54,23 @@
 #include "shared/BSPointerHandleManagerInterface.h"
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/Form.h"
+#include "types/TESObjectCELL.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSPrimitive.h"
+#include "types/BGSObjectInstanceExtra.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BGSLocation.h"
+#include "types/BGSLocationRefType.h"
+#include "types/ExtraDataList.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BaseExtraList.h"
+#include "types/BGSSaveLoadFormHeader.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSConstructibleObject.h"
+#include "types/TESFullName.h"
 
 // @f4 0x1401ee010
 namespace ns_Workshop_lambda_3917b636_operator_call {
@@ -759,7 +776,6 @@ public:
 
 class Actor;
 class ActorValueInfo;
-class BGSKeyword;
 class TESObjectREFR;
 
 class ActorValue {
@@ -1845,23 +1861,8 @@ namespace ns_Workshop_SetIsWorkshopItem {
 // Read it with `python3 f4check.py --disasm 0x1401f5770` (from your own executable),
 // write it below, then check with `python3 f4check.py starter.cpp --pack .`
 
-class BGSKeyword;
-class BGSLocationRefType;
-class BGSLocation;
 
-class TESObjectREFR
-{
-public:
-    void SetLinkedRef(TESObjectREFR* apRef, BGSKeyword* apKeyword);
-    BGSLocationRefType* GetBaseLocationRefType() const;
-    BGSLocation* GetCurrentLocation() const;
-};
 
-class BGSLocation
-{
-public:
-    void AddNewSpecialRef(TESObjectREFR* apRef, BGSLocationRefType* apType);
-};
 
 extern BGSKeyword* Workshop_WorkshopItemKeyword_pForm;
 
@@ -2269,13 +2270,6 @@ bool MatchesStoredReferenceHandle(TESObjectREFR* reference)
 namespace ns_Workshop_CalculatePowerRating {
 
 
-// The head/tail of an extra-data chain.  src: PDB 1.10.155
-struct BaseExtraList
-{
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
-};
 
 // Reference-counted list of extras attached to a reference.  src: PDB 1.10.155
 struct ExtraDataList
@@ -2551,7 +2545,6 @@ public:
 
 
 // src: PC_PDB_2019 (BaseExtraList)
-class BSExtraData;
 class BaseExtraList
 {
 public:
@@ -2841,12 +2834,6 @@ public:
     iterator end() { return iterator(!size ? 0 : (T*)this->data + size); }
 };
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    unsigned char type;
-};
 
 namespace Workshop {
 class ExtraData : public BSExtraData {
@@ -2898,12 +2885,6 @@ public:
     iterator end() { return iterator(!size ? 0 : (T*)this->data + size); }
 };
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    unsigned char type;
-};
 
 namespace Workshop {
 class ExtraData : public BSExtraData {
@@ -3282,10 +3263,6 @@ public:
     unsigned int iBufferPosition;
 };
 
-struct BGSSaveLoadFormHeader
-{
-    uint8_t unknown000[0x9];
-};
 
 class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
@@ -3396,19 +3373,7 @@ void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator) throw();
 void BSTArrayBase_ctor(BSTArrayBase* base) throw();
 bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, const Unknown_Functor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
-// A save game being read.  src: f4decomp_symbols.json (BGSLoadGameBuffer members)
-class BGSLoadGameBuffer {
-public:
-    virtual void Unk_00();
-    virtual uint8_t GetVersion();
 
-    bool LoadFormID(uint32_t& arFormID);
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
-
-// The save game buffer of one form.  src: PC_PDB_2019 0x1401f8020 (parameter type)
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 // The end marker of an empty scatter table.
 extern uint8_t BSTScatterTableKernel_deadbeef_BSTSet;
@@ -3976,13 +3941,7 @@ namespace ns_Workshop_WorkshopMenuNode_CheckForValidChildren {
 // The form's type as the engine's enum.
 inline ENUM_FORM_ID GetFormTypeOf(const TESForm* apForm) { return static_cast<ENUM_FORM_ID>(apForm->cFormType); }
 
-class BGSKeyword : public TESForm
-{
-};
 
-class BGSConstructibleObject : public TESForm
-{
-};
 
 // A form list: only its forms (PC_PDB_2019 layout: ArrayOfForms at 0x20, its size at 0x30).
 class BGSListForm : public TESForm
@@ -4214,7 +4173,6 @@ bool TreeNode::Workshop_WorkshopMenuNode_FindLocation(uint32_t searchId, uint16_
 }   // namespace ns_Workshop_WorkshopMenuNode_FindLocation
 
 // @f4 0x1401f8dc0
-namespace ns_Workshop_GetPathTextToWorkshopMenuNode {
 // candidate for Workshop::GetPathTextToWorkshopMenuNode (0x1401f8dc0)
 
 enum { MAX_PATH_LENGTH = 260 };
@@ -4222,13 +4180,7 @@ enum { MAX_PATH_LENGTH = 260 };
 extern "C" __declspec(dllimport) errno_t __cdecl strncpy_s(char* apDest, size_t auiDestSize, const char* apSrc, size_t auiCount);
 extern "C" __declspec(dllimport) errno_t __cdecl strcat_s(char* apDest, size_t auiDestSize, const char* apSrc);
 
-class BGSKeyword;
-class BGSConstructibleObject;
 
-class TESFullName {
-public:
-    static const char* GetFullName(const TESForm* apForm);
-};
 
 namespace Workshop {
 class WorkshopMenuNode;
@@ -4330,7 +4282,6 @@ bool Workshop::GetPathTextToWorkshopMenuNode(char* pPath, char const* pDelimiter
         return true;
     return false;
 }
-}   // namespace ns_Workshop_GetPathTextToWorkshopMenuNode
 
 // @f4 0x1401f8fb0
 namespace ns_Workshop_GetSelectedNodeInRowHasChildren {
@@ -4774,7 +4725,6 @@ namespace ns_SetHightlightedItem {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
-struct NiAVObject;
 
 struct VatsEffectTarget
 {
@@ -5648,7 +5598,6 @@ void BaseExtraList_RemoveExtra_uchar(ExtraDataList* list, uint8_t type);
 Reference* ExtraDataList_GetLinkedRef(InventoryOwner* owner, InventoryEntry* entry, bool create);
 extern InventoryEntry* Workshop_WorkshopItemKeyword_pForm;
 
-class BSExtraData;
 struct ExtraDataList
 {
     void* head;
@@ -6060,9 +6009,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
 struct TESObjectCELL;
 struct TESWorldSpace;
 class TESBoundObject;
-class BGSPrimitive;
 class INSTANCE_FILTER;
-class BGSObjectInstanceExtra;
 struct NEW_REFR_DATA {
     NEW_REFR_DATA(const NiPoint3& arLocation, const NiPoint3& arDirection, TESBoundObject* apObject, TESObjectCELL* apInterior, TESWorldSpace* apWorld)
         : location(arLocation), direction(arDirection), object(apObject), interior(apInterior), world(apWorld), reference(0), addPrimitive(0), additionalData(0), instanceFilter(0),
@@ -6475,7 +6422,6 @@ int32_t Visitor::Workshop_lambda_e509066e_operator_call(Item* item)
 
 // @f4 0x1402022e0
 namespace ns_Workshop_lambda_b5d9fab4_operator_call {
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -7460,7 +7406,6 @@ enum ForEachResult {
 };
 }
 
-struct BSTObjectArenaScrapAlloc {};
 
 template <class T, class Alloc, int N>
 class BSTObjectArena {
@@ -7817,12 +7762,8 @@ uint32_t Workshop_lambda_7d192be0_operator_call(const ReleaseVisitor* visitor, R
 
 // @f4 0x140203c80
 namespace ns_PowerUtils_ConnectToRadiator {
-struct BGSKeyword;
-struct BGSLocation;
-struct BGSLocationRefType;
 struct TESObjectREFR;
 struct ActorValue;
-struct ExtraDataList;
 
 namespace Workshop
 {
@@ -7848,10 +7789,6 @@ struct TESObjectREFR
     ExtraDataList* spExtraList_pPtr;
 };
 
-struct ExtraDataList
-{
-    TESObjectREFR* GetLinkedRef(BGSKeyword* apKeyword, bool abIncludeDisabled) const;
-};
 
 extern "C" ActorValue* BSTSingletonImplicit_ActorValue_QInstance(void);
 extern "C" bool Workshop_IsWorkshopItem(const TESObjectREFR& arRef);
@@ -8226,7 +8163,6 @@ public:
     virtual void Disable();
 };
 
-class ExtraDataList;
 
 extern TESForm* WorkshopAcousticSpaceKeyword_DO_pForm;
 
@@ -8256,7 +8192,6 @@ void LinkedRefHolder::SoundUtils_DisableAcousticSpaceForRef() {
 
 // @f4 0x140203fe0
 namespace ns_SoundUtils_EnableAcousticSpaceForRef {
-class BGSKeyword;
 
 class TESForm
 {
@@ -8268,7 +8203,6 @@ public:
     char pad1b[0xc0 - 0x1b];
 };
 
-class BGSKeyword : public TESForm {};
 
 extern TESForm* WorkshopAcousticSpaceKeyword_DO_pForm;
 
@@ -8336,8 +8270,6 @@ public:
     BSPointerHandle(const Handle& aRhs) : Handle(aRhs) {}
 };
 
-class BGSKeyword : public TESForm {
-};
 
 class TESObjectREFR;
 
@@ -8346,8 +8278,6 @@ public:
     TESObjectREFR* GetLinkedRefChild(BGSKeyword* apKeyword, TESObjectREFR* apParent);
 };
 
-class TESObjectCELL;
-class LOADED_REF_DATA;
 class BGSInventoryList;
 class TESObjectREFR : public TESForm {
 public:
@@ -9205,7 +9135,6 @@ public:
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent
 {
     class Event;
@@ -9430,7 +9359,6 @@ fail:
 
 // @f4 0x140205540
 namespace ns_Workshop_GetRestrictedBuildRadius {
-class Actor;
 struct TESForm;
 struct TESObjectREFR;
 
@@ -9441,11 +9369,6 @@ extern float Workshop_fWorkshopRestrictedBuildMaxTurretRadius_uValue_str;
 
 bool Workshop_IsMannequin(TESObjectREFR* apRef);
 
-class Actor
-{
-public:
-    bool IsImmobile() const;
-};
 
 struct NiBound
 {
@@ -10419,13 +10342,6 @@ private:
 };
 
 
-class BSExtraData;
-struct BaseExtraList
-{
-    BSExtraData* head;    // 00
-    void* tail;    // 08
-    void* presence; // 10
-};
 
 bool BaseExtraList_HasExtra(BaseExtraList* list, uint8_t type);
 BSExtraData* BaseExtraList_AddExtra(BaseExtraList* list, BSExtraData* extra);
@@ -10443,30 +10359,6 @@ enum
 };
 
 class TESFileArray;
-class TESForm
-{
-public:
-    virtual void Unk_00();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange(uint32_t flag); // 68
-
-    TESFileArray* sourceFiles;        // 08
-    uint32_t flags;           // 10
-    uint32_t formID;          // 14
-    uint16_t inGameFormFlags; // 18
-    uint8_t formType;         // 1A
-};
 
 class ObjectRefHandle
 {
@@ -10476,9 +10368,7 @@ public:
     uint32_t handle;
 };
 
-class TESObjectCELL;
 class TESBoundObject;
-class LOADED_REF_DATA;
 class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -10833,7 +10723,6 @@ void Workshop_ResetItemLocalSpaceTransl()
 namespace ns_Workshop_SetAdjustmentMode {
 // src: PC_PDB_2019 0x14020b410
 
-struct TESObjectCELL;
 struct TESWorldSpace;
 
 namespace Workshop
@@ -12337,7 +12226,6 @@ bool Workshop_HasEnoughBeds(RateOwner* owner)
 namespace ns_Workshop_HandleTurretLifeStateChange {
 class Actor;
 class ActorValueInfo;
-class BGSKeyword;
 class TESObjectREFR;
 
 class ActorValue {
@@ -12839,7 +12727,6 @@ uint32_t RegisterFormFunctor::Workshop_lambda_42820167_operator_call(TESForm* fo
 
 // @f4 0x140211ef0
 namespace ns_Workshop_lambda_2225447f_operator_call {
-struct TESForm;
 struct WorkshopChildren : BSTArrayHeapAllocator, BSTArrayBase {};
 extern const char *TESFullName_GetFullName_TESForm(TESForm *);
 extern int BGSListForm_GetItemIndex(TESForm *, TESForm *);

@@ -11,6 +11,9 @@
 #include "BSTEventSource.h"
 #include "shared/BSTOptional.h"
 #include "shared/BSTValueRequestEvent.h"
+#include "types/HUDModeInitParams.h"
+#include "types/HUDComponentBase.h"
+#include "types/BSFixedStringCS.h"
 
 // @f4 0x140b34630
 #pragma push_macro("SF_INLINE")
@@ -261,7 +264,6 @@ public:
 };
 
 // The HUD modes a part shows in.  src: PC_PDB_2019 (struct name)
-struct HUDModeInitParams;
 
 // The base of the HUD's parts.  src: PC_PDB_2019 (class name and layout)
 class HUDComponentBase : public BSGFxShaderFXTarget {
@@ -776,22 +778,7 @@ public:
 };
 
 // The HUD modes a HUD part shows in.  src: PC_PDB_2019 (struct name)
-struct HUDModeInitParams;
 
-// One part of the HUD.  src: PC_PDB_2019 (class name); size src: reasoned (the first member of each part at +0xF8)
-class HUDComponentBase : public BSGFxShaderFXTarget {
-public:
-    // HUDComponentBase::HUDComponentBase  // src: PC_PDB_2019 0x140a22a70
-    HUDComponentBase(const Scaleform::GFx::Value& value, const char* name, const HUDModeInitParams& params);
-
-protected:
-    // HUDComponentBase::SetDisplayWarningColor  src: PC_PDB_2019 (bound name)
-    void SetDisplayWarningColor(bool warning);
-
-public:
-
-    uint8_t padB0[0x48];
-};
 
 // The HUD modes of each HUD part.  src: PC_PDB_2019 (namespace name)
 namespace nsHUDModes {
@@ -1158,12 +1145,6 @@ namespace Scaleform
     }
 }
 
-// src: PC_PDB_2019
-class BSFixedStringCS
-{
-public:
-    void* pData;   // 00 BSStringPool::Entry*
-};
 
 class UsesBSGFXFunctionHandler;
 
@@ -1261,18 +1242,6 @@ template void UsesBSGFXFunctionHandler::AddFunction<FlashHitIndicator>(
 
 // @f4 0x140b36670
 namespace ns_BSTValueEventSink_ConditionBoyEvent_dtor {
-// Holds a spin lock for its lifetime.  src: modding community (CommonLibF4)
-struct BSAutoLock {
-    explicit BSAutoLock(BSSpinLock& spinLock) : lock(&spinLock) { lock->Lock(); }
-    ~BSAutoLock()
-    {
-        if (lock) {
-            lock->Unlock();
-        }
-    }
-
-    BSSpinLock* lock;
-};
 
 
 // src: modding community (Buffout 4 PDB)
@@ -1281,23 +1250,6 @@ class ConditionBoyEvent;
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
 struct BSTValueEventValue;
-// A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
-    ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
-
-    // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
-
-    // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
-    // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_dtor();
-
-    void* data;
-};
 
 template <>
 struct BSTValueEventValue<ConditionBoyEvent> {

@@ -27,6 +27,13 @@
 #include "shared/HandleManager.h"
 #include "shared/IProcedureTreeExecState.h"
 #include "SEX.h"
+#include "types/TESRace.h"
+#include "types/PackageTarget.h"
+#include "types/BSPathingCell.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/Calendar.h"
+#include "types/BGSAIOperationsMeter.h"
+#include "types/BSPathingNode.h"
 
 // @f4 0x1406f46d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -48,9 +55,7 @@ class Actor;
 class AIProcess;
 class TESObjectCELL;
 class TESWorldSpace;
-class TESRace;
 class BSPathingAvoidNodeArray;
-class PackageTarget;
 
 template <class THandleObject, class THandleType = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public THandleType
@@ -116,14 +121,7 @@ public:
     T* pPtr;
 };
 
-class BSPathingCell
-{
-public:
-    virtual ~BSPathingCell();
-    unsigned int uiRefCount;
-};
 
-class BSNavmeshInfo;
 class BSPathingLocation
 {
 public:
@@ -831,20 +829,8 @@ TESObjectCELL* Pathing_GetCell(Pathing* apPathing, const BSTSmartPointer<BSPathi
 TESWorldSpace* Pathing_GetWorldSpace(Pathing* apPathing, const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>& arspCell);
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 
-class Calendar
-{
-public:
-    float GetHour() const;
-};
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 
-class BGSAIOperationsMeter
-{
-public:
-    bool CheckPermissionForPathing();
-    void LogPathing();
-    bool CheckAndLogPermissionForPathing();
-};
 extern BGSAIOperationsMeter* BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;
 
 template<class Handle> class BSPointerHandleManager;
@@ -1676,12 +1662,6 @@ public:
     __forceinline T* back() const { return !this->size ? 0 : &(*this)[this->size - 1]; }
 };
 
-class BSPathingNode {
-public:
-    BSPathingLocation Location;
-    class MovementMessage* spActionAtNode;
-    NiPoint3 Tangent;
-};
 
 class BSPathingSolution : public BSIntrusiveRefCounted {
 public:

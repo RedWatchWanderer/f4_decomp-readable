@@ -7,6 +7,7 @@
 #include "shared/BSTValueEventSink.h"
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
+#include "types/HUDComponentBase.h"
 
 // @f4 0x140a21620
 namespace ns_HUDCompassMarker_ctor {
@@ -209,20 +210,6 @@ public:
 // The HUD modes a HUD part shows in.  src: PC_PDB_2019 (struct name)
 struct HUDModeInitParams;
 
-// One part of the HUD.  src: PC_PDB_2019 (class name); size src: reasoned (the first member of each part at +0xF8)
-class HUDComponentBase : public BSGFxShaderFXTarget {
-public:
-    // HUDComponentBase::HUDComponentBase  // src: PC_PDB_2019 0x140a22a70
-    HUDComponentBase(const Scaleform::GFx::Value& value, const char* name, const HUDModeInitParams& params);
-
-protected:
-    // HUDComponentBase::SetDisplayWarningColor  src: PC_PDB_2019 (bound name)
-    void SetDisplayWarningColor(bool warning);
-
-public:
-
-    uint8_t padB0[0x48];
-};
 
 // The HUD modes of each HUD part.  src: PC_PDB_2019 (namespace name)
 namespace nsHUDModes {

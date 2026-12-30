@@ -9,6 +9,8 @@
 #include <Windows.h>
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "types/NiNode.h"
+#include "types/BSSubIndexTriShape.h"
 
 // @f4 0x1402afa50
 namespace ns_BGSDismembermentManager_DismemberState_dtor {
@@ -36,11 +38,7 @@ public:
 
 
 
-class NiNode : public NiRefObject
-{
-};
 
-class BSSubIndexTriShape;
 
 // BSTArray<NiPointer<BSSubIndexTriShape> >: its destructor is out of line in the game.
 class BSSubIndexTriShapePtrArray;

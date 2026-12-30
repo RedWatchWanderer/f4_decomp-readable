@@ -4,6 +4,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "shared/HandleManager.h"
+#include "types/BSGFxShaderFXTarget.h"
 
 class TESAmmo;
 class BGSProjectile;
@@ -163,7 +164,6 @@ public:
   ContainerHandle hContainerRef;
   unsigned int handleAlignment;
 };
-class BSGFxShaderFXTarget;
 class ContainerMenu : public ContainerMenuBase {
   BSGFxShaderFXTarget* pPickpocketInfo_mc;
   unsigned int uiValueStolenFromContainer;

@@ -1,25 +1,17 @@
 // Functions of shared/ai/PackageDataFollow in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "shared/TESPackageData.h"
+#include "types/PackageLocation.h"
+#include "types/TESFollowPackageData.h"
 
 // @f4 0x140723660
-namespace ns_TESFollowPackageData_Compare {
 // src: PC_PDB_2019 0x140723660
 
 extern unsigned char TESFollowPackageData_RTTI_Type_Descriptor[];
 extern unsigned char TESPackageData_RTTI_Type_Descriptor[];
 extern "C" bool PackageLocation_Compare(void* apA, void* apB);
 
-class PackageLocation;
 
-class TESFollowPackageData : public TESPackageData
-{
-public:
-	virtual bool Compare(TESPackageData* apCompare);
-
-	PackageLocation* pStartLocation;	// 0x08
-	float fTriggerRadius;				// 0x10
-};
 
 bool TESFollowPackageData::Compare(TESPackageData* apCompare)
 {
@@ -40,4 +32,3 @@ bool TESFollowPackageData::Compare(TESPackageData* apCompare)
 	}
 	return false;
 }
-}   // namespace ns_TESFollowPackageData_Compare

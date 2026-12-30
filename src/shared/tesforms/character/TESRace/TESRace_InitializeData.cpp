@@ -5,10 +5,12 @@
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include <string.h>
+#include "types/BGSDebris.h"
+#include "types/BGSImpactDataSet.h"
+#include "types/TESModel.h"
+#include "shared/TESObjectWEAP.h"
 
 class BGSExplosion;
-class BGSDebris;
-class BGSImpactDataSet;
 enum RACE_SIZE : int { kMediumRace = 1 };
 enum BIPED_OBJECT : int { kNoBipedObject = -1 };
 struct RACE_DATA {
@@ -70,14 +72,6 @@ public:
   bool IsFlagSet(unsigned bit) const { return (uFlags >> bit) & 1; }
   ActorValue::AVType eAVType;
 };
-class TESModel : public BaseFormComponent {
-public:
-  BSFixedString cModel;
-  void *pTexturesA, *pMaterialsA;
-  unsigned *pAddonsA;
-  unsigned char uiNumTextures, uiNumTexturesSRGB, uiNumAddons, NumMaterials,
-      cFlags;
-};
 class BGSPropertySheet : public BaseFormComponent {
 public:
   void SetPropertyValue(const ActorValueInfo &, float);
@@ -126,7 +120,6 @@ class RaceFormComponents : public TESForm {
   char fullName[16], description[24], spellList[16], skinForm[16];
   char bipedObjectForm[16], keywordForm[32], attackDataForm[16];
 };
-class TESObjectWEAP;
 class TESQuest;
 class TESRace : public RaceFormComponents, public BGSPropertySheet {
 public:

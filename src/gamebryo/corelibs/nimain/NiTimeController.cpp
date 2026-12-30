@@ -11,13 +11,15 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "fields/NiTimeController.h"
+#include "types/NiNode.h"
+#include "types/BSGeometry.h"
+#include "NiObjectNET.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141ba6410
 namespace ns_NiTimeController_CopyMembers {
 class NiObject;
 class NiCloningProcess;
-class NiNode;
-class BSGeometry;
 
 extern "C" void BSCRC32_GenerateCRC_uint64(unsigned int&, unsigned __int64, unsigned int);
 
@@ -395,7 +397,6 @@ bool NiTimeController::NiTimeController_RegisterStreamables(NiStream& stream)
 // @f4 0x141ba6730
 namespace ns_NiTimeController_SaveBinary {
 // NiTimeController // src: PDB 1.10.155
-class NiObjectNET;
 struct NiTimeController
 {
     void* vtbl;                     // 0x0
@@ -1123,7 +1124,6 @@ extern "C" void* NiTimeController_scalar_deleting_dtor(NiTimeController_141ba708
 
 // @f4 0x141ba7160
 namespace ns_NiTimeController_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiTimeController_ms_RTTI;
 
 class NiTimeController {

@@ -33,6 +33,22 @@
 #include "IMovementInterface.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "fields/MovementControllerNPC.h"
+#include "types/ScrapHeap.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/MovementMessage.h"
+#include "BSPathingLocation.h"
+#include "types/OptWarpToMessage.h"
+#include "types/IdleResultMovementData.h"
+#include "types/BGSAction.h"
+#include "types/MovementControllerActiveSetDescription.h"
+#include "types/IMovementMessageInterface.h"
+#include "types/IMovementMotionDrivenControl.h"
+#include "types/IMovementSelectIdle.h"
+#include "types/IMovementDirectControl.h"
+#include "types/IMovementPlannerDirectControl.h"
+#include "types/IMovementQueryAnimDeltas.h"
+#include "types/MovementAgent.h"
 
 // @f4 0x140f27460
 namespace ns_MovementControllerNPC_lambda_3917b636_operator_call {
@@ -468,7 +484,6 @@ struct InteractionData {
   const TESIdleForm &rIdleToPlay;
 };
 } // namespace InteractionUtils
-class BGSAction;
 struct ISelectIdleFilter {
   virtual ~ISelectIdleFilter();
   virtual const IdleResultMovementData *Select(const IdleArena &) = 0;
@@ -998,15 +1013,10 @@ struct ThreadContext {
   void restore() { etMemContextS = previous; }
 };
 
-struct MovementControllerActiveSetDescription;
 extern const MovementControllerActiveSetDescription *BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenFlightActorDescription;
 extern const MovementControllerActiveSetDescription *BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenFlightLowActorDescription;
 extern const MovementControllerActiveSetDescription *BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenLandLowActorDescription;
 
-class Actor {
-public:
-  bool IsPlayingPathingInterruptibleIdle() const;
-};
 
 class MovementControllerAI {
 public:
@@ -1015,16 +1025,6 @@ public:
   char pad08[0x118];
 };
 
-class IMovementMessageInterface { public: virtual ~IMovementMessageInterface(); };
-class IMovementMotionDrivenControl {
-public:
-  virtual ~IMovementMotionDrivenControl();
-  virtual void SetMotionDriven() = 0;
-};
-class IMovementSelectIdle { public: virtual ~IMovementSelectIdle(); };
-class IMovementDirectControl { public: virtual ~IMovementDirectControl(); };
-class IMovementPlannerDirectControl { public: virtual ~IMovementPlannerDirectControl(); };
-class IMovementQueryAnimDeltas { public: virtual ~IMovementQueryAnimDeltas(); };
 
 class MovementControllerNPC : public MovementControllerAI, public IMovementMessageInterface, public IMovementMotionDrivenControl,
     public IMovementSelectIdle, public IMovementDirectControl, public IMovementPlannerDirectControl, public IMovementQueryAnimDeltas {
@@ -1303,23 +1303,6 @@ unsigned char MovementControllerNPC_GetControlsDriven(void* self)
 namespace ns_MovementControllerNPC_FinishLoadGame {
 // src: PC_PDB_2019 0x140f29870
 
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-    virtual void GetAgentType();
-    virtual void GetAgentSaveType();
-    virtual void GetPipelineStageInterface();
-    virtual void RegisterWithController();
-    virtual void GetDebugRenderingInterface();
-    virtual void Activate();
-    virtual void Init();
-    virtual void Kill();
-    virtual void Deactivate();
-    virtual void UnregisterWithController();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void FinishLoadGame();
-};
 
 template <size_t N>
 class BSTSmallArrayHeapAllocator {
@@ -3602,7 +3585,6 @@ public:
 class IMovementMessageInterface { public: virtual ~IMovementMessageInterface(); };
 class IMovementMotionDrivenControl { public: virtual ~IMovementMotionDrivenControl(); };
 class IMovementSelectIdle { public: virtual ~IMovementSelectIdle(); };
-class IMovementDirectControl { public: virtual ~IMovementDirectControl(); };
 class IMovementPlannerDirectControl { public: virtual ~IMovementPlannerDirectControl(); };
 class IMovementQueryAnimDeltas {
 public:
@@ -4018,7 +4000,6 @@ uint32_t MovementControllerNPC_lambda_14ecec96_operator_call(Functor* self, Form
 // @f4 0x140f2b730
 namespace ns_BSTArray_OptWarpToMessage_BSScrapArrayAllocator_ctor_MovementControllerNPC {
 struct OptWarpToMessage; // src: PC_PDB_2019 0x140f2b730
-class ScrapHeap; // src: RTTI
 
 // src: PC_PDB_2019 0x140f2b730
 class BSScrapArrayAllocator {
@@ -6965,12 +6946,6 @@ void BSTArray_Clear_MovementControllerNPC(RefCountedArray* array, bool freeMemor
 
 // @f4 0x140f2ea10
 namespace ns_BSTObjectArena_Clear_IdleResultMovementData {
-// The scrap heap: a fast per-thread heap for short-lived blocks.  src: RTTI
-class ScrapHeap {
-public:
-    // ScrapHeap::Deallocate  // src: PC_PDB_2019 0x141b14580
-    void Deallocate(void* block);
-};
 
 // The page allocator of an object arena: aligned pages from the scrap heap.  src: PC_PDB_2019 (class name)
 template <uint32_t ALIGN>
@@ -7114,8 +7089,6 @@ struct NiPoint3 {
 };
 extern const NiPoint3 NiPoint3_ZERO;
 
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingLocation;
 extern void BSPathingLocation_ctor(BSPathingLocation*) throw();
 template<class T, class Allocator> class BSTArray;
@@ -7167,8 +7140,6 @@ struct NiPoint3 {
 };
 extern const NiPoint3 NiPoint3_ZERO;
 
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingLocation;
 extern void BSPathingLocation_ctor(BSPathingLocation*) throw();
 template<class T, class Allocator> class BSTArray;
@@ -8063,7 +8034,6 @@ namespace ns_BSTSingletonImplicit_QInstance_MovementMessage {
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-class MovementMessage;
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_MovementMessage;
@@ -8360,17 +8330,7 @@ struct BSPathingStreamRead  // src: PDB 1.10.155
     virtual bool DoRead_5(unsigned int* value) = 0;
 };
 
-struct BSPathingLocation  // src: PDB 1.10.155, 48 bytes
-{
-    char pad[0x30];
-};
 
-struct OptWarpToMessage  // src: PDB 1.10.155
-{
-    BSPathingLocation Location;  // offset 0, 48 bytes
-    NiPoint3 Angle;              // offset 0x30
-    unsigned int uiMessageCount; // offset 0x3C
-};
 
 // BSPathingLocation::Read  // src: PDB 1.10.155
 extern void BSPathingLocation_Read(BSPathingLocation* aLoc, BSPathingStreamRead* arStream);
@@ -8392,7 +8352,6 @@ namespace ns_BSPathingStream_Trait_Read_OptWarpToMessage {
 // src: PC_PDB_2019 0x140f2fc70
 
 class BSNavmeshInfo;
-class BSPathingCell;
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -8661,11 +8620,6 @@ public:
     ScrapHeap* heap;  // src: reasoned (the pointer the free call is made on)
 };
 
-// class key unknown (no RTTI)
-class IdleResultMovementData {
-public:
-    uint8_t bytes[0xE0];  // src: reasoned (the page holds 32 items)
-};
 
 // An arena of objects in pages of N items, used as a queue: items are added at the back and removed from the front.
 // src: modding community (Buffout 4 PDB)
@@ -8717,16 +8671,7 @@ void BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 3
 
 // @f4 0x140f300c0
 namespace ns_BSTObjectArena_Reserve_IdleResultMovementData {
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t aSize, size_t aAlign);
-};
 
-struct IdleResultMovementData
-{
-    char data[0xe0];
-};
 
 template <unsigned int ALIGN>
 class BSTObjectArenaScrapAlignAlloc

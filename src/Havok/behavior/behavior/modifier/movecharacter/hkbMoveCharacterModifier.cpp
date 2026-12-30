@@ -309,7 +309,6 @@ void hkbMoveCharacterModifier::predictiveModify(const hkbContext& context, hkbGe
 }   // namespace ns_hkbMoveCharacterModifier_predictiveModify
 
 // @f4 0x141ef1800
-namespace ns_hkbMoveCharacterModifier_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141ef1800
 // hkbMoveCharacterModifier's load-finish constructor: it calls the hkbNode
 // base constructor, installs the vtable, then marks the object during
@@ -332,7 +331,6 @@ hkbMoveCharacterModifier::hkbMoveCharacterModifier(hkFinishLoadedObjectFlag flag
     if (flag.m_finishing != 0)
         m_flags40.b3 = 0x54;
 }
-}   // namespace ns_hkbMoveCharacterModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141ef1840
 namespace ns_hkbMoveCharacterModifier_operator_new {

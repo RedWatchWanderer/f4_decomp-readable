@@ -12,6 +12,7 @@
 #include <xmmintrin.h>
 
 #include "NiPointer.h"
+#include "types/CombatState.h"
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 struct HandleEntry {
@@ -50,10 +51,6 @@ public:
 };
 
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
-class CombatState {
-public:
-  bool GetTargetLastVisibleLocation(NiPoint3 &arLastVisibleLocation) const;
-};
 class CombatController {
 public:
   unsigned char pad_0000[0x48];

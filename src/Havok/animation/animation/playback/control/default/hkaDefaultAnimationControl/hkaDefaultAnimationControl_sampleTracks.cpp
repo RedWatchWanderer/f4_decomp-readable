@@ -1,16 +1,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkaAnimation.h"
 
-// src: PC_PDB_2019 (hkaAnimation)
-class hkaAnimation : public hkReferencedObject
-{
-public:
-    virtual void sampleTracks(hkReal time, hkQsTransformf* transformTracksOut, hkReal* floatTracksOut) const;
-
-    int m_type;
-    hkReal m_duration;
-    int m_numberOfTransformTracks;
-};
 
 // src: PC_PDB_2019 (hkaAnimationBinding)
 class hkaAnimationBinding : public hkReferencedObject

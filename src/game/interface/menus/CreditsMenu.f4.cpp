@@ -9,6 +9,7 @@
 #include "shared/SWFToCodeFunctionHandler.h"
 #include "BSFixedString.h"
 #include "BSTEventSink.h"
+#include "types/UIMessage.h"
 
 // @f4 0x14126a1a0
 namespace ns_CreditsMenu_ctor {
@@ -93,7 +94,6 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-class UIMessage;
 class IMenu;
 
 // Loads the menus' movies.  src: PC_PDB_2019 (class name)

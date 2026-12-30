@@ -6,12 +6,12 @@
 #include "IKeywordFormBase.h"
 #include "BSScrapArray.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/IRaceSubGraphDataFunctor.h"
 
 
 
 
 class TESRace : public TESForm {};
-class IRaceSubGraphDataFunctor;
 
 
 

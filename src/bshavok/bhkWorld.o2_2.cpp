@@ -4,7 +4,6 @@
 #include "havok_base.h"
 
 // @f4 0x141d6fcc0
-namespace ns_bhkWorld_BuildClothJobsForStep {
 namespace BSClothUtils {
 struct BSTransformSet;
 }
@@ -113,4 +112,3 @@ void bhkWorld::BuildClothJobsForStep(BSJobs::JobList* apJobList, bool (*apFilter
     }
     MonitorTimer(pStream, str_Et);
 }
-}   // namespace ns_bhkWorld_BuildClothJobsForStep

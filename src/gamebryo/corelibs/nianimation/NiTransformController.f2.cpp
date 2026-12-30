@@ -8,6 +8,8 @@
 #include "NiObjectNET.h"
 #include "NiPointer.h"
 #include "fields/NiTransformInterpolator.h"
+#include "types/NiCamera.h"
+#include "types/NiUpdateData.h"
 
 // @f4 0x141c26390
 namespace ns_NiTransformController_Update {
@@ -54,15 +56,6 @@ public:
 };
 
 // src: PC_PDB_2019 (class and member names)
-class NiCamera;
-class NiUpdateData {
-public:
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 
 // src: PC_PDB_2019 (class name).  Reasoned: the transform Update is virtual slot 40, AlwaysUpdate slot 57.

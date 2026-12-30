@@ -6,6 +6,24 @@
 #include "shared/TESEnchantableForm.h"
 #include "shared/TESLeveledList.h"
 #include "shared/TESModel.h"
+#include "types/TESAIForm.h"
+#include "types/TESActorBaseData.h"
+#include "types/TESAttackDamageForm.h"
+#include "types/BGSBipedObjectForm.h"
+#include "types/BGSIdleCollection.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSEquipType.h"
+#include "types/BGSMessageIcon.h"
+#include "types/BGSPickupPutdownSounds.h"
+#include "types/BGSSkinForm.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSBlockBashData.h"
+#include "types/BGSMenuDisplayObject.h"
+#include "types/BGSAttackDataForm.h"
+#include "types/BGSOverridePackCollection.h"
+#include "types/BGSPerkRankArray.h"
+#include "types/BGSInstanceNamingRulesForm.h"
+#include "types/BGSPropertySheet.h"
 
 // @f4 0x140147480
 extern "C" {
@@ -37,11 +55,7 @@ public:
     virtual ~TESForm();
     FormMethods& Methods() { return **reinterpret_cast<FormMethods**>(this); }
 };
-class TESAIForm {};
-class TESActorBaseData {};
-class TESAttackDamageForm {};
 class TESBipedModelForm {};
-class BGSBipedObjectForm {};
 class TESDescription {};
 class TESFullName {};
 class TESHealthForm {};
@@ -52,22 +66,8 @@ class TESSpellList {};
 class TESValueForm {};
 class TESWeightForm {};
 class TESReactionForm {};
-class BGSIdleCollection {};
-class BGSDestructibleObjectForm {};
-class BGSEquipType {};
 class TESImageSpaceModifiableForm {};
 template<int Count> class TESImageSpaceModifiableCountForm {};
-class BGSMessageIcon {};
-class BGSPickupPutdownSounds {};
-class BGSSkinForm {};
-class BGSKeywordForm {};
-class BGSBlockBashData {};
-class BGSMenuDisplayObject {};
-class BGSAttackDataForm {};
-class BGSOverridePackCollection {};
-class BGSPerkRankArray {};
-class BGSInstanceNamingRulesForm {};
-class BGSPropertySheet {};
 
 extern void* TESForm_GetFormComponent_2(TESForm*, unsigned);
 

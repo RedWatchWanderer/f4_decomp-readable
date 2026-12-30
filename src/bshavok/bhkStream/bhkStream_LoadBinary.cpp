@@ -14,15 +14,15 @@
 #include "shared/NiBinaryStream.h"
 #include "NiObject.h"
 #include "shared/hkTypeInfo.h"
+#include "types/BSPointerAllocator.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiSearchPath.h"
 
 template<class T0, int V1> class BSTSmallArray;
 template<class T0> class NiTLargePrimitiveArray;
 template<class T0, class T1> class NiTPointerMap;
 template<class T0> class NiTPointerAllocator;
 template<class T0, class T1, class T2> class NiTMapBase;
-class BSPointerAllocator;
-class NiObjectGroup;
-class NiSearchPath;
 class NiStream;
 class hkClass;
 class hkClassEnum;
@@ -114,10 +114,6 @@ template<> class NiTLargePrimitiveArray<unsigned int> : public NiTLargeArray<uns
 public:
 };
 
-class BSPointerAllocator
-{
-public:
-};
 
 template<> class NiTPointerAllocator<unsigned __int64> : public BSPointerAllocator
 {

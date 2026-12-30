@@ -11,6 +11,7 @@
 #include "shared/IFormFactory.h"
 #include "shared/ScrapBuffer.h"
 #include "TESForm.h"
+#include "types/TESEffectShader.h"
 
 // @f4 0x14038d6c0
 namespace ns_BGSReferenceEffect_ctor {
@@ -317,10 +318,8 @@ void BGSReferenceEffect_InitItemImpl(BGSReferenceEffect* self)
 }   // namespace ns_BGSReferenceEffect_InitItemImpl
 
 // @f4 0x14038d9c0
-namespace ns_BGSReferenceEffect_InitializeData {
 struct FormSourceFiles;
 struct BGSArtObject;
-struct TESEffectShader;
 
 
 struct BGSReferenceEffect : TESForm
@@ -338,7 +337,6 @@ void BGSReferenceEffect::InitializeData()
     effectShader = 0;
     effectFlags = 0;
 }
-}   // namespace ns_BGSReferenceEffect_InitializeData
 
 // @f4 0x14038d9e0
 namespace ns_BGSReferenceEffect_Data_Clear {

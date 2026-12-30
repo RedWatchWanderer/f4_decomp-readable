@@ -9,23 +9,21 @@
 #include <functional>
 #include <type_traits>
 #include "shared/HandleManager.h"
+#include "types/BSPathingLOSGridMap.h"
+#include "types/CombatBlackboard.h"
+#include "types/CombatTarget.h"
+#include "types/BGSWorldLocation.h"
 
 // src: PC_PDB_2019 0x141026dc0
 class CombatGroup;
 class CombatGroupDetectionListener;
 class CombatCluster : public NiRefObject {};
-class BSPathingLOSGridMap;
 template<> class BSTSmartPointer<BSPathingLOSGridMap, BSTSmartPointerIntrusiveRefCount>
 {
 public:
     BSPathingLOSGridMap* pPtr;
 };
 
-class CombatBlackboard
-{
-public:
-    void Merge(const CombatBlackboard&);
-};
 
 class CombatGroupMergedEvent
 {
@@ -118,11 +116,6 @@ private:
     T* pointer;
 };
 
-// src: reasoned from the strides and the handle and location accesses
-class CombatTarget
-{
-    std::aligned_storage<208, 8>::type targetData;
-};
 
 class CombatMember
 {
@@ -131,12 +124,6 @@ public:
     std::aligned_storage<20, 4>::type memberData;
 };
 
-class BGSWorldLocation
-{
-public:
-    void* pWorld;
-    NiPoint3 position;
-};
 
 class CombatSearchLocation
 {

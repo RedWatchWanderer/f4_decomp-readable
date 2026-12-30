@@ -8,6 +8,9 @@
 #include <stdint.h>
 #include <string.h>
 #include "fields/BGSLOSData.h"
+#include "types/BGSLOSData.h"
+#include "types/BGSLOSUtilities.h"
+#include "types/BitReader.h"
 
 // @f4 0x1407fd5c0
 namespace ns_BGSLOSData_dtor {
@@ -59,7 +62,6 @@ BGSLOSData::~BGSLOSData()
 }   // namespace ns_BGSLOSData_dtor
 
 // @f4 0x1407fd660
-namespace ns_BGSLOSData_CheckLOS {
 bool IsBitSet(const unsigned char* data, unsigned int bit);
 
 static unsigned int CountZeros(unsigned int word)
@@ -70,16 +72,6 @@ static unsigned int CountZeros(unsigned int word)
     return zeros;
 }
 
-class BGSLOSData : public NiRefObject
-{
-public:
-    unsigned char* pLOSData;
-    unsigned short* pQuadGridOffsetArray;
-    unsigned int uiLOSDataSize;
-    unsigned short usIndexCount;
-
-    bool CheckLOS(unsigned int auiOffset, unsigned short ausIndex) const;
-};
 
 // src: PC_PDB_2019 0x1407fd660
 bool BGSLOSData::CheckLOS(unsigned int auiOffset, unsigned short ausIndex) const
@@ -106,31 +98,9 @@ bool BGSLOSData::CheckLOS(unsigned int auiOffset, unsigned short ausIndex) const
     } while (total <= ausIndex);
     return state;
 }
-}   // namespace ns_BGSLOSData_CheckLOS
 
 // @f4 0x1407fd750
-namespace ns_BGSLOSData_GetFullLOSData {
-// src: PC_PDB_2019 0x1407fd750
-class BGSLOSData : public NiRefObject
-{
-public:
-    void GetFullLOSData(unsigned int auiOffset, unsigned char* apFullLOSData,
-        unsigned int auiStartBit, unsigned int auiCount) const;
 
-private:
-    unsigned char* pLOSData;
-    unsigned short* pQuadGridOffsetArray;
-    unsigned int uiLOSDataSize;
-    unsigned short usIndexCount;
-};
-
-// src: PC_PDB_2019 0x1407fde70
-class BGSLOSUtilities
-{
-public:
-    static void SetBit(unsigned char* data, unsigned int bit, bool value);
-    static bool TestBit(unsigned char* data, unsigned int bit);
-};
 
 // src: PC_PDB_2019 0x1407fd750
 void BGSLOSData::GetFullLOSData(unsigned int auiOffset, unsigned char* apFullLOSData,
@@ -178,7 +148,6 @@ void BGSLOSData::GetFullLOSData(unsigned int auiOffset, unsigned char* apFullLOS
         outputBit += runLength;
     }
 }
-}   // namespace ns_BGSLOSData_GetFullLOSData
 
 // @f4 0x1407fd8a0
 namespace ns_BGSLOSData_SetLOSData {
@@ -256,22 +225,10 @@ void* BGSLOSData_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 
 // @f4 0x1407fda50
-namespace ns_BitReader_ReadGolombCode {
 // src: PC_PDB_2019 0x1407fda50
 
 // Private stand-ins until include/ has the types.
 
-// src: PDB 1.10.155 (members, ReadGolombCode, LoadValue and CountTrailingZeros with their parameters)
-class BitReader
-{
-public:
-    unsigned int ReadGolombCode(unsigned int auiFactor);
-    unsigned int LoadValue(unsigned int auiOffset) const;
-    unsigned int CountTrailingZeros(unsigned int auiValue) const;
-
-    unsigned char* pInput;
-    unsigned int uiPosition;
-};
 
 unsigned int BitReader::LoadValue(unsigned int auiOffset) const
 {
@@ -299,4 +256,3 @@ unsigned int BitReader::ReadGolombCode(unsigned int auiFactor)
     uiValue >>= uiQuotient + 1;
     return ((uiValue & ((1u << uiBits) - 1)) | (1u << uiBits)) - (1u << auiFactor);
 }
-}   // namespace ns_BitReader_ReadGolombCode

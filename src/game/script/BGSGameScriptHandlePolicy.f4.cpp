@@ -25,11 +25,18 @@
 #include "shared/HandleManager.h"
 #include "NiPointer.h"
 #include "BSIntrusiveRefCounted.h"
+#include "types/BGSInventoryItem.h"
+#include "types/ActiveEffect.h"
+#include "types/BGSBaseAlias.h"
+#include "types/TESContainer.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BSInputEnableLayer.h"
 
 // @f4 0x1412e2370
 namespace ns_GameScript_HandlePolicy_GetHandleForObject {
 class Actor;
-class BGSInventoryItem;
 class ExtraDataList;
 class TESBoundObject;
 class TESForm;
@@ -212,13 +219,6 @@ public:
   TESBoundObject *pObjectReference;
   char placement[0x100 - 0xe8];
   ExtraDataList *spExtraList;
-};
-class ActiveEffect {
-public:
-  char effectData[0x58];
-  MagicTarget *pTarget;
-  char timeAndFlags[0x8c - 0x60];
-  unsigned short usUniqueID;
 };
 struct Alias {
   char aliasState[16];
@@ -557,7 +557,6 @@ struct ActiveEffectList
     char cIterating;                                                         // 0x18
 };
 
-class BGSBaseAlias;
 
 
 TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);   // TESForm::GetFormByNumericID (a static member; the shared TESForm does not declare it)
@@ -1300,13 +1299,9 @@ public:
 
 
 
-class TESContainer;
 
 class TESFile;
 class TESBoundObject;
-class BGSSaveFormBuffer;
-class BGSLoadFormBuffer;
-class TBO_InstanceData;
 class TESObjectREFR;
 template <class T0, class T1> struct BSTDefaultScatterTable;
 template <class T0, class T1, template <class, class> class T2> class BSTHashMap;
@@ -1929,7 +1924,6 @@ namespace ns_GameScript_HandlePolicy_DropAllPersistenceData {
 typedef unsigned __int64 Handle;
 extern __declspec(thread) unsigned etMemContextS;
 
-class BSInputEnableLayer;
 extern unsigned int BSInputEnableLayer_DecRef(BSInputEnableLayer *self) throw();
 struct MemoryManager {
   void UpdateInitState(unsigned *) throw();
@@ -2405,13 +2399,9 @@ public:
 
 
 
-class TESContainer;
 
 class TESFile;
 class TESBoundObject;
-class BGSSaveFormBuffer;
-class BGSLoadFormBuffer;
-class TBO_InstanceData;
 class TESObjectREFR;
 template <class T0, class T1> struct BSTDefaultScatterTable;
 template <class T0, class T1, template <class, class> class T2> class BSTHashMap;
@@ -2804,7 +2794,7 @@ bool PersistObject(uint64_t auiHandle) {
 // @f4 0x1412e5b40
 namespace ns_BSTArray_ForEach_FindActiveEffectFunctor {
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
-class ActiveEffect:public BSIntrusiveRefCounted {public:virtual ~ActiveEffect();unsigned char omittedMembers[128];unsigned short usUniqueID;};struct BSTSmartPointerIntrusiveRefCount;
+struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class P=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {
  T* pPtr;
 public:

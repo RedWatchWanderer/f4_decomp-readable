@@ -1,8 +1,8 @@
 #include "hkPlanarPrelude.h"
+#include "types/hkClass.h"
 
 extern "C" void hkError_messageWarning(int id, const char* description, const char* file, int line);
 
-class hkClass {};
 
 struct hkPackfilePatchNode {
     hkUint16 m_tag;

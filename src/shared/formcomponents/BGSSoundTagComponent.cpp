@@ -23,6 +23,7 @@
 #include "BaseFormComponent.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "MemoryManager.h"
+#include "types/BGSSoundTagSet.h"
 
 // @f4 0x140055000
 namespace ns_BGSSoundTagComponent_ctor {
@@ -436,7 +437,6 @@ released:
 
 // @f4 0x140055530
 namespace ns_BGSSoundTagComponent_InitComponent {
-class BGSSoundTagSet : public TESForm {};
 class BGSSoundTagComponent { public: virtual void InitComponent(TESForm* owner); };
 struct TESFile;
 extern "C" void* RTDynamicCast(void*, long, const void*, const void*, int);
@@ -804,7 +804,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_BGSSoundTagSet_DEFINED
 #define F4_FORM_REFERENCE_BGSSoundTagSet_DEFINED
-class BGSSoundTagSet : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);

@@ -33,6 +33,10 @@
 #include "shared/StringHandle.h"
 #include "hknpCollisionTypes.h"
 #include "Setting.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "havok_base.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x1400d8a70
 namespace ns_BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_Begin {
@@ -1903,8 +1907,6 @@ BSFixedStringBSTSmartPointerExtraAnimSounds_SoundDataBSTSmartPointerIntrusiveRef
 
 // @f4 0x1400da140
 namespace ns_BGSRefAlias_HasKeyword {
-class BGSKeyword;
-class TBO_InstanceData;
 class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();
@@ -3912,7 +3914,6 @@ void ExtraGuardedRefData_GuardInfoArray::BSTArray_ExtraGuardedRefData_GuardInfo_
 
 // @f4 0x1400dc1e0
 namespace ns_BSTArray_RemoveFast_ExtraLinkedRef_LinkedRef_BSTSmallArrayHeapAllocator_16_BSTArrayIterator {
-class BGSKeyword;
 class ExtraLinkedRef {
 public:
     struct LinkedRef {
@@ -4157,12 +4158,6 @@ void SimpleList::BSSimpleList_SayOnceTopicInfos_RemoveHead(NodeDeleter deleter, 
 
 // @f4 0x1400dc4d0
 namespace ns_BSTObjectArena_RemoveHeadPage_BSTTuple_BSFixedString_SubgraphIdentifier_BSTObjectArenaHeapAlloc {
-// The page allocator of an object arena: pages from the game heap.  src: modding community (Buffout 4 PDB)
-class BSTObjectArenaHeapAlloc {
-public:
-    // BSTObjectArenaHeapAlloc::Deallocate  // src: modding community (Buffout 4 PDB)
-    void Deallocate(void* block);
-};
 
 // A stand-in for BSTTuple<BSTTuple<BSFixedString,bool>,SubgraphIdentifier> (24 bytes, read from the page size).  src: reasoned
 struct BSTTupleBSTTupleBSFixedStringBoolSubgraphIdentifierItem {
@@ -5464,16 +5459,6 @@ void BSTArrayInternal_SwapItems_ExtraLinkedRef_LinkedRef_16_Swap(void* apA, void
 
 // @f4 0x1400ddd10
 namespace ns_hkArrayBase_hknpBodyId_clearAndDeallocate {
-// Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
-class hkMemoryAllocator {
-public:
-    // Slot order: src: reasoned (bufFree is slot 4)
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* block, int numBytes);
-    virtual void* bufAlloc(int& numBytes);
-    virtual void bufFree(void* buffer, int numBytes);
-};
 
 
 // The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)

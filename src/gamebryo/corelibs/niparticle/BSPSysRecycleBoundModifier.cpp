@@ -21,6 +21,9 @@
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/NiParticleSystem.h"
+#include "types/NiRTTI.h"
+#include "types/BSPSysRecycleBoundModifier.h"
 
 // @f4 0x141c7eba0
 namespace ns_BSPSysRecycleBoundModifier_CopyMembers {
@@ -260,7 +263,6 @@ extern "C" char BSPSysRecycleBoundModifier_ModifierTagS[];
 
 // A recycle-bound modifier: two radius triples and a trailing pointer.
 // src: RTTI (BSPSysRecycleBoundModifier)
-class NiAVObject;
 struct BSPSysRecycleBoundModifier
 {
     void*  m_pVtable;      // +0x00
@@ -472,7 +474,6 @@ void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
 }
 
 
-class NiParticleSystem;
 
 
 template <class Key, class Value> struct BSTScatterTableEntry {
@@ -632,21 +633,14 @@ Object* BSPSysRecycleBoundModifier_scalar_deleting_dtor(Object* apThis, unsigned
 }   // namespace ns_BSPSysRecycleBoundModifier_scalar_deleting_dtor
 
 // @f4 0x141c7f5f0
-namespace ns_BSPSysRecycleBoundModifier_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSPSysRecycleBoundModifier_ms_RTTI;
 
-class BSPSysRecycleBoundModifier {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* BSPSysRecycleBoundModifier::GetRTTI() const
 {
     return &BSPSysRecycleBoundModifier_ms_RTTI;
 }
-}   // namespace ns_BSPSysRecycleBoundModifier_GetRTTI
 
 // @f4 0x142af3f60
 namespace ns_init_BSPSysRecycleBoundModifier_ModifierTagS {

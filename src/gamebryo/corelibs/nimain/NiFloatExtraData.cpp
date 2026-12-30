@@ -118,7 +118,6 @@ void NiFloatExtraData_RegisterStreamables(void)
 }
 
 // @f4 0x141bd13f0
-namespace ns_NiFloatExtraData_SaveBinary {
 // Writes float extra data: its base data, then its float.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -173,7 +172,6 @@ void NiFloatExtraData::SaveBinary(NiStream& stream)
     NiExtraData::SaveBinary(stream);
     stream.ostr->Write(&floatData, sizeof(floatData));
 }
-}   // namespace ns_NiFloatExtraData_SaveBinary
 
 // @f4 0x141bd1520
 namespace ns_NiFloatExtraData_ctor {

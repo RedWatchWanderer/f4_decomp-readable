@@ -1,19 +1,15 @@
 #include "MemoryManager.h"
 #include <string.h>
+#include "types/ScrapHeap.h"
+#include "types/ID3D11Buffer.h"
+#include "types/ID3D11ShaderResourceView.h"
+#include "shared/BSEventFlag.h"
 
-class ScrapHeap {
-public:
-  void *Allocate(size_t aSize, size_t aAlignment);
-  void Deallocate(void *apMem);
-};
 
 extern __declspec(thread) unsigned BSGraphics_uiStreamingDynamicFlags;
 extern __declspec(thread) bool BSD3DResourceCreator_bCreateBypassHeap;
 
-struct ID3D11Buffer;
-struct ID3D11ShaderResourceView;
 struct ID3D11UnorderedAccessView;
-class BSEventFlag;
 
 namespace BSGraphics {
 class Buffer {

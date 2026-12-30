@@ -31,6 +31,14 @@
 #include "BSExtraData.h"
 #include "shared/HandleManager.h"
 #include "BSIntrusiveRefCounted.h"
+#include "types/BaseExtraList.h"
+#include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/TESRace.h"
+#include "types/Perks.h"
+#include "types/BipedAnim.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x140e0eaa0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -1618,16 +1626,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class BSExtraData;
-class BaseExtraList
-{
-public:
-    bool HasExtra(unsigned char aucType) const;
-
-    BSExtraData* pHead;
-    void* pTail;
-    void* pPresence;
-};
 
 class ExtraDataList
 {
@@ -1800,14 +1798,6 @@ namespace ns_Actor_GetMount {
 
 
 
-class BaseExtraList {
-public:
-    bool HasExtra(unsigned char aeType) const;
-
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    void* pFlags;
-};
 
 class ExtraDataList {
 public:
@@ -1851,9 +1841,7 @@ public:
 
 class RefrInteraction;
 
-class TESObjectCELL;
 class TESBoundObject;
-class LOADED_REF_DATA;
 class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -1940,10 +1928,6 @@ enum EXTRA_DATA_TYPE {
     EXTRA_INTERACTION = 0xA9
 };
 
-class TESForm;
-class TESRace;
-class Perks;
-class BipedAnim;
 class Actor : public TESObjectREFR {
 public:
     bool GetMount(NiPointer<Actor>& arspMount) const;
@@ -2614,8 +2598,6 @@ static __forceinline void* MemoryManagerAllocate(size_t size) throw()
     return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
 }
 
-class BGSKeyword;
-class TBO_InstanceData;
 
 class IKeywordFormBase
 {

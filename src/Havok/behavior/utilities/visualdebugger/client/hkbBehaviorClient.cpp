@@ -19,6 +19,7 @@
 #include "shared/hkStringMapOperations.h"
 #include "shared/hkTypeIsClass.h"
 #include "fields/hkbBehaviorClient.h"
+#include "types/hkbBehaviorClient.h"
 
 // @f4 0x141f43da0
 namespace ns_hkbBehaviorClient_ctor {
@@ -1128,7 +1129,6 @@ void hkbBehaviorClient::computeAabb(unsigned __int64 id, hkAabb& aabb)
 
 // @f4 0x141f45030
 #pragma push_macro("g_vectorfConstants")
-namespace ns_hkbBehaviorClient_computeWorldSpaceTransform {
 #define g_vectorfConstants g_vectorfConstants_2
 
 class hkbClientCharacterState : public hkReferencedObject {
@@ -1141,11 +1141,6 @@ public:
   hkArray<hkQsTransformf> m_rigidAttachmentTransforms;
 };
 
-class hkbBehaviorClient : public hkReferencedObject {
-public:
-  hkbClientCharacterState *getCharacterStateById(hkUint64 id) const throw();
-  void computeWorldSpaceTransform(hkUint64 characterId, unsigned short boneIndex, hkQsTransformf &out);
-};
 
 // src: PC_PDB_2019 0x141f45030
 void hkbBehaviorClient::computeWorldSpaceTransform(hkUint64 characterId, unsigned short boneIndex, hkQsTransformf &out) {
@@ -1154,7 +1149,6 @@ void hkbBehaviorClient::computeWorldSpaceTransform(hkUint64 characterId, unsigne
   if (state && boneIndex < state->m_poseModelSpace.getSize())
     out.setMul(state->m_worldFromModel, state->m_poseModelSpace[boneIndex]);
 }
-}   // namespace ns_hkbBehaviorClient_computeWorldSpaceTransform
 #pragma pop_macro("g_vectorfConstants")
 
 // @f4 0x141f451c0
@@ -1581,57 +1575,11 @@ void hkbBehaviorClient_handleCharacterSelectedInfo(int64_t self,int64_t info)
 
 // @f4 0x141f47330
 namespace ns_hkArrayUtil_constructWithArray_hkRefPtr_hkbAuxiliaryNodeInfo {
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-    void addReference() const
-    {
-        if (m_memSizeAndFlags != 0)
-        {
-            long oldValue;
-            long newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                const unsigned long value = static_cast<unsigned long>(oldValue);
-                newValue = static_cast<long>((value & 0xffff0000UL) | ((value + 1) & 0xffffUL));
-            } while (_InterlockedCompareExchange(
-                         &m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-private:
-    union
-    {
-        struct
-        {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        mutable volatile long m_memSizeAndRefCount;
-    };
-};
 
 class hkbAuxiliaryNodeInfo : public hkReferencedObject
 {
 };
 
-template <class T>
-class hkRefPtr
-{
-public:
-    hkRefPtr(const hkRefPtr& other)
-    {
-        if (other.m_pntr)
-            other.m_pntr->addReference();
-        m_pntr = other.m_pntr;
-    }
-
-private:
-    T* m_pntr;
-};
 
 namespace hkTrait
 {
@@ -2756,34 +2704,6 @@ public:
 	virtual void Unknown00();
 };
 
-class hkReferencedObject
-{
-public:
-	void* m_vtable;
-
-	union
-	{
-		mutable volatile long m_memSizeAndRefCount;
-		struct
-		{
-			unsigned short m_refCount;
-			unsigned short m_memSize;
-		};
-	};
-
-	void addReference() const
-	{
-		if (m_memSize == 0)
-			return;
-		for (;;)
-		{
-			long old = m_memSizeAndRefCount;
-			long value = (long)((((unsigned int)old + 1) ^ (unsigned int)old) & 0xFFFF) ^ old;
-			if (_InterlockedCompareExchange(&m_memSizeAndRefCount, value, old) == old)
-				break;
-		}
-	}
-};
 
 class hkbBehaviorGraph : public hkReferencedObject
 {
@@ -2844,34 +2764,6 @@ public:
 	virtual void Unknown00();
 };
 
-class hkReferencedObject
-{
-public:
-	void* m_vtable;
-
-	union
-	{
-		mutable volatile long m_memSizeAndRefCount;
-		struct
-		{
-			unsigned short m_refCount;
-			unsigned short m_memSize;
-		};
-	};
-
-	void addReference() const
-	{
-		if (m_memSize == 0)
-			return;
-		for (;;)
-		{
-			long old = m_memSizeAndRefCount;
-			long value = (long)((((unsigned int)old + 1) ^ (unsigned int)old) & 0xFFFF) ^ old;
-			if (_InterlockedCompareExchange(&m_memSizeAndRefCount, value, old) == old)
-				break;
-		}
-	}
-};
 
 class hkbClientCharacterState : public hkReferencedObject
 {
@@ -3067,51 +2959,8 @@ struct hkContainerHeapAllocator
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject() const;
 
-    void removeReference() const
-    {
-        if ((m_memSizeAndRefCount >> 16) & 0xffff)
-        {
-            long expected;
-            long desired;
-            do
-            {
-                expected = m_memSizeAndRefCount;
-                desired = (expected & ~0xffff) | ((expected - 1) & 0xffff);
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, desired, expected) != expected);
-            if ((desired & 0xffff) == 0)
-                deleteThisReferencedObject();
-        }
-    }
 
-    mutable long m_memSizeAndRefCount;
-};
-
-template <class T>
-class hkRefPtr
-{
-public:
-    ~hkRefPtr()
-    {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-
-    T* m_pntr;
-};
-
-// A reference to any referenced object (it also keeps its class, not used here).
-class hkRefVariant : public hkRefPtr<hkReferencedObject>
-{
-};
 
 namespace hkArrayUtil
 {
@@ -3318,9 +3167,6 @@ struct hkRefPtr {
     }
 };
 
-struct hkMemoryAllocator {
-    void* vtbl;
-};
 
 extern "C" void hkArrayUtil_reserve(hkResult* outRes, hkMemoryAllocator& alloc, void* arr, int32_t numElem, int32_t sizeElem);
 

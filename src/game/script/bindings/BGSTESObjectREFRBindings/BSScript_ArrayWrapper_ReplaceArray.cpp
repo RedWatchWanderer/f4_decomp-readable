@@ -4,10 +4,10 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
+#include "types/BGSLocationRefType.h"
 
 class ScrapHeap;
 class BGSLocation;
-class BGSLocationRefType;
 class TESObjectREFR;
 
 

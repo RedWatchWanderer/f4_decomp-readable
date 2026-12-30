@@ -1,12 +1,13 @@
 // Functions of bsmain/BSMultiBoundNode in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/NiCloningProcess.h"
+#include "types/BSMultiBound.h"
 
 // @f4 0x141cd8430
 namespace ns_BSMultiBoundNode_CreateClone {
 // src: PC_PDB_2019 0x141cd8430
 
 class BSMultiBoundNode;
-class NiCloningProcess;
 
 class MemoryManager {
 public:
@@ -32,7 +33,6 @@ public:
     uint8_t unk008[0x140 - 0x008];
 };
 
-class BSMultiBound;
 
 class BSMultiBoundNode : public BSNiNode {
 public:

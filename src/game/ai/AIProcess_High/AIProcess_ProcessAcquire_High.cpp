@@ -3,6 +3,11 @@
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
 #include "shared/HandleManager.h"
+#include "types/BGSListForm.h"
+#include "types/CachedValues.h"
+#include "types/HighProcessData.h"
+#include "types/MiddleLowProcessData.h"
+#include "types/PackageLocation.h"
 // Equivalent typed-handle lifetime to the untyped handle's reset-on-destruction:
 // CommonLibF4, RE/Bethesda/BSPointerHandle.h (BSUntypedPointerHandle).
 // The shared layout omits this special member. Confined to this partial declaration.
@@ -19,11 +24,7 @@ static_assert(sizeof(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5
 #include "ActorPackage.h"
 #include "BSSimpleList.h"
 
-class BGSListForm;
-class CachedValues;
-struct HighProcessData;
 struct MiddleHighProcessData;
-struct MiddleLowProcessData;
 struct ObjectstoAcquire;
 class TESBoundObject;
 class TESPackage;
@@ -89,7 +90,6 @@ public:
 
 #include "NiPointer.h"
 
-class PackageLocation;
 class TESBoundObject : public TESForm {};
 
 enum FormType { kLight = 0x22, kActorReference = 0x41 };

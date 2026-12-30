@@ -1,6 +1,7 @@
 // Functions of bsshader/BSShaderProperty in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
+#include "types/BSShaderProperty.h"
 
 // @f4 0x1427bc430
 extern float real_3f800000;
@@ -29,15 +30,9 @@ float BSShaderProperty_SetAlpha(uint64_t self, float afAlpha)
 }
 
 // @f4 0x1427bc8e0
-namespace ns_BSShaderProperty_ProcessFadingLODFeature {
 template<class T> inline T Smaller(const T& a, const T& b) { return a < b ? a : b; }
 template<class T> inline T Larger(const T& a, const T& b) { return a > b ? a : b; }
 
-class BSShaderProperty
-{
-protected:
-    static bool ProcessFadingLODFeature(float afCurrentLod, float afFadeStart, float afFadeEnd, float& afFadeAmount);
-};
 
 // src: PC_PDB_2019 0x1427bc8e0
 bool BSShaderProperty::ProcessFadingLODFeature(float afCurrentLod, float afFadeStart, float afFadeEnd, float& afFadeAmount)
@@ -58,4 +53,3 @@ bool BSShaderProperty::ProcessFadingLODFeature(float afCurrentLod, float afFadeS
     }
     return true;
 }
-}   // namespace ns_BSShaderProperty_ProcessFadingLODFeature

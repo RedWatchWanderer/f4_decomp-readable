@@ -14,6 +14,10 @@
 #include <math.h>
 #include <new>
 #include <string.h>
+#include "types/BSNavmeshVertex.h"
+#include "types/BSNavmesh.h"
+#include "types/BSFastNavmeshVertHandle.h"
+#include "shared/AngleSinCos.h"
 
 // @f4 0x1425648e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -23,7 +27,6 @@
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_VelocityObstacle_Utilities_OffsetEdgeList {
 #define NDEBUG
 #define BS_USE_DIRECTX_MATH
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -37,37 +40,11 @@ namespace ns_VelocityObstacle_Utilities_OffsetEdgeList {
 template<class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 
 
-// src: PC_PDB_2019 BSNavmeshVertex, a containing structure, not a Point3 base.
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
-};
 
-// src: PC_PDB_2019 actual primary base and virtual destructor.
-// Existing-object prefix only; never constructed, copied, destroyed or claimed520B.
-class BSNavmesh : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~BSNavmesh();
-    BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator> Vertices;
-};
 
-// src: PC_PDB_2019 BSFastNavmeshVertHandle.
-struct BSFastNavmeshVertHandle
-{
-    BSNavmesh* pNavMesh;
-    unsigned short usVertex;
-};
 
 // The native reads this global. Its mathematical ZERO identity is inferred.
 
-// src: PC_PDB_2019 AngleSinCos, absent from the supplied headers.
-struct AngleSinCos
-{
-    float fCos;
-    float fSin;
-    void DivideBy2();
-};
 
 extern const float AngleSinCos_fAngleSinCosDefaultToleranceC;
 extern const float DEG_45_VelocityObstacle;
@@ -303,7 +280,6 @@ static_assert(sizeof(BSIntrusiveRefCounted) == 4 && sizeof(BSNavmeshVertex) == 1
               sizeof(BSFastNavmeshVertHandle) == 16 &&
               sizeof(VelocityObstacle::Utilities::EdgeData) == 24,
               "PDB handle and edge layouts");
-}   // namespace ns_VelocityObstacle_Utilities_OffsetEdgeList
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BS_USE_DIRECTX_MATH")
 #pragma pop_macro("NDEBUG")

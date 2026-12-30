@@ -3,23 +3,12 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "types/BSNavmeshMath.h"
 
 // @f4 0x1424c5a50
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
-namespace ns_BSNavmeshMath_TriTriIntersectionLine {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class BSNavmeshMath {
-public:
-  static bool ComputeIntervalIntersectionLine(float const *const aV0, float const *const aV1, float const *const aV2,
-                                              float afVp0, float afVp1, float afVp2, float afD0, float afD1,
-                                              float afD2, float afD0D1, float afD0D2, float *apIsect0,
-                                              float *apIsect1, float *const aIntersection0,
-                                              float *const aIntersection1);
-  static bool TriTriIntersectionLine(const NiPoint3 &aV0, const NiPoint3 &aV1, const NiPoint3 &aV2,
-                                     const NiPoint3 &aU0, const NiPoint3 &aU1, const NiPoint3 &aU2,
-                                     NiPoint3 &aIsect0a, NiPoint3 &aIsect0b);
-};
 
 static inline void CopyPoint(NiPoint3 &dest, const NiPoint3 &src) {
   dest.x = src.x;
@@ -325,5 +314,4 @@ bool BSNavmeshMath::TriTriIntersectionLine(const NiPoint3 &aV0, const NiPoint3 &
     return true;
   }
 }
-}   // namespace ns_BSNavmeshMath_TriTriIntersectionLine
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

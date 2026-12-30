@@ -81,7 +81,6 @@ hkResult hkBsdSocket::listenSocket(int port) {
 
 // @f4 0x141a60a10
 #pragma push_macro("INVALID_SOCKET")
-namespace ns_hkBsdSocket_pollForNewClient {
 typedef unsigned __int64 SOCKET;
 #define INVALID_SOCKET ((SOCKET)(~0))
 
@@ -173,5 +172,4 @@ hkBsdSocket* hkBsdSocket::pollForNewClient() {
     }
     return 0;
 }
-}   // namespace ns_hkBsdSocket_pollForNewClient
 #pragma pop_macro("INVALID_SOCKET")

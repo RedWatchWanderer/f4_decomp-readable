@@ -13,6 +13,7 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/HashMap.h"
 #include "shared/BGSChangeFlags.h"
+#include "types/BGSFormChanges.h"
 
 // @f4 0x140cd7f70
 namespace ns_BGSSaveLoadChangesMap_ctor {
@@ -526,15 +527,6 @@ struct BSAutoWriteLock
 };
 
 
-// src: PC_PDB_2019 (layout from the code)
-class BGSFormChanges
-{
-public:
-    BGSFormChanges() : pChangeData(0) {}
-
-    BGSChangeFlags ChangeFlags; // 00
-    void* pChangeData;          // 08
-};
 
 typedef BSTScatterTableTraits<uint32_t, BGSFormChanges, BSTScatterTableDefaultKVStorage,
                               BSTScatterTableDefaultHashPolicy<uint32_t>,
@@ -1158,7 +1150,6 @@ void BSTHashMapBase_QContainsKey_BGSFormChanges(Object* apArg1)
 
 // @f4 0x140cd9800
 namespace ns_BSTScatterTableKernel_QContainsKey_BGSFormChanges {
-struct BGSFormChanges;
 
 
 template <class T>
@@ -1206,10 +1197,6 @@ bool BSTScatterTableKernel<int>::QContainsKey(BSTScatterTableEntry const* apTabl
 namespace ns_BSTScatterTableBase_QContainsKeyImpl_BGSFormChanges {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
-struct BGSFormChanges
-{
-	uint8_t pad0[0x10];
-};
 
 struct BSTScatterTableEntry
 {

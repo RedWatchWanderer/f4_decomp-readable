@@ -1,19 +1,15 @@
 #include "f4_common.h"
 #include "BSExtraData.h"
 #include "TESForm.h"
+#include "types/ExtraPromotedRef.h"
 
 class ExtraDataList;
-class ExtraPromotedRef;
 class MemoryManager;
 class ExtraDataList {
 public:
     ::BSExtraData * AddExtra(::BSExtraData *);
     ::BSExtraData * GetExtraData(unsigned char) const;
     void AddPromotedRefOwner(::TESForm * apOwner);
-};
-class ExtraPromotedRef {
-public:
-    void AddOwner(::TESForm *);
 };
 class MemoryManager {
     friend class ::ExtraDataList;

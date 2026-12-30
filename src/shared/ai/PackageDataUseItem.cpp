@@ -101,7 +101,6 @@ bool TESUseItemPackageData::Compare(TESPackageData* pkOtherData)
 }   // namespace ns_TESUseItemPackageData_Compare
 
 // @f4 0x140723dc0
-namespace ns_TESUseItemPackageData_InitItem {
 // src: RTTI .?AVTESUseItemPackageData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class TESUseItemPackageData {
@@ -113,7 +112,6 @@ public:
 void TESUseItemPackageData::InitItem()
 {
 }
-}   // namespace ns_TESUseItemPackageData_InitItem
 
 // @f4 0x140723dd0
 namespace ns_TESUseItemPackageData_SaveGame {

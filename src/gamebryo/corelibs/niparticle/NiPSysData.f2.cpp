@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <cmath>
 #include <math.h>
+#include "types/NiParticleInfo.h"
 
 // @f4 0x141c63fc0
 namespace ns_NiPSysData_IsEqual {
@@ -9,10 +10,6 @@ namespace ns_NiPSysData_IsEqual {
 // matches, both have or lack rotation speeds, every particle info (and
 // rotation speed) is equal, and the max-added and added counts are the same.
 
-struct NiParticleInfo
-{
-	char data[0x20];
-};
 
 bool NiParticleInfo_IsEqual(NiParticleInfo* info, NiParticleInfo* other);
 

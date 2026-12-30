@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkDataObjectImpl.h"
 
 struct _hkDataObject_MemberHandle;
 
@@ -13,11 +14,7 @@ struct hkTypeManager
 };
 
 class hkDataClassDict;
-class hkReferencedObject;
 
-class hkDataObjectImpl : public hkReferencedObject
-{
-};
 
 class hkDataObjectDict : public hkDataObjectImpl
 {

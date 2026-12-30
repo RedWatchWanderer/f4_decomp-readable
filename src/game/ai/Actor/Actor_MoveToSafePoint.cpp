@@ -21,6 +21,10 @@ inline void operator delete(void* apPtr)
 #include "NiPointer.h"
 
 #include <DirectXMath.h>
+#include "types/BSPathingAvoidNode.h"
+#include "types/BSNavmesh.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/IAITarget.h"
 
 extern const __m128 DirectX_g_XMInfinity;   // DirectX::g_XMInfinity
 
@@ -71,7 +75,6 @@ class TESBoundObject;
 class Actor;
 class TESPackage;
 class PackageLocation;
-class BSPathingAvoidNode;
 class BSPathingCell;
 class BSPathingRequest;
 class BSPathingSolution;
@@ -102,7 +105,6 @@ public:
     BSPathingCell* pPtr;
 };
 
-struct BSNavmesh;
 
 struct FindTriangleForLocationFilter
 {
@@ -112,7 +114,6 @@ struct FindTriangleForLocationFilter
     float unknown00c;
 };
 
-class BSNavmeshInfo;
 class BSPathingLocation
 {
 public:
@@ -626,7 +627,6 @@ public:
     virtual ~IVisitProcedures();
 };
 
-class IAITarget;
 class BGSVisitProceduresInitActorLocation : public IVisitProcedures
 {
 public:

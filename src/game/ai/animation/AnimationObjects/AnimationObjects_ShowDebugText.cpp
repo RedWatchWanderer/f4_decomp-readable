@@ -9,6 +9,8 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "BSIntrusiveRefCounted.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BGSModelMaterialSwap.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -22,7 +24,6 @@ class NiAVObject;
 class QueuedAnimationObject;
 class SimpleAnimationGraphManagerLoadingTask;
 class TESObjectREFR;
-struct BSAnimationGraphEvent;
 
 // src: PDB 1.10.155 (base, the copy constructor and the default constructor): a private stand-in
 // because the shared header declares the layout only, with no constructors
@@ -261,12 +262,6 @@ struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, TOperations<
 {
 };
 
-// src: PDB 1.10.155 (base; the size, 0x40)
-class BGSModelMaterialSwap
-{
-public:
-    uint8_t unknown000[0x40];
-};
 
 // src: PDB 1.10.155 (bases, members, the size, 0x70)
 class TESObjectANIO : public TESForm, public BGSModelMaterialSwap

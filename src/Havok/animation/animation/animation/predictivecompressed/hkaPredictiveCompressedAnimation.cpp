@@ -9,6 +9,8 @@
 #include <Windows.h>
 #include <windows.h>
 #include "shared/hkFixedArray.h"
+#include "types/hkaAnimatedReferenceFrame.h"
+#include "types/hkaAnimation.h"
 
 // @f4 0x142016290
 namespace ns_hkaPredictiveCompressedAnimation_TrackCompressionParams_ctor {
@@ -409,7 +411,6 @@ void hkaPredictiveCompressedAnimation::recoverChunkData(const DataChunk* chunks,
 namespace ns_hkaPredictiveCompressedAnimation_sampleFullPose {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-class hkaAnimatedReferenceFrame;
 struct hkaAnnotationTrack;
 class hkaBone;
 
@@ -531,7 +532,6 @@ uint32_t hkaPredictiveCompressedAnimation_getSizeInBytes(const Layout* self)
 
 // @f4 0x142019980
 namespace ns_hkaPredictiveCompressedAnimation_getCompressedDataOffset {
-class hkaAnimation:public hkReferencedObject { public: unsigned __int64 field10,field18,field20,field28,field30; };
 struct OffsetPair { unsigned short low,high; };
 class hkaPredictiveCompressedAnimation:public hkaAnimation {
 public:

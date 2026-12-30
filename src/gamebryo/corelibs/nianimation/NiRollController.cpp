@@ -8,6 +8,14 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "NiObjectNET.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiNode.h"
+#include "types/NiCamera.h"
+#include "types/NiUpdateData.h"
+#include "types/NiFloatData.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c44060
 namespace ns_NiRollController_CreateClone {
@@ -31,7 +39,6 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-class NiCloningProcess;
 
 // base class NiTimeController (ctor at 0x141ba68d0)
 class NiTimeController_ctor_
@@ -208,8 +215,6 @@ void* NiRollController_CreateObject()
 // @f4 0x141c44260
 namespace ns_NiRollController_Update {
 
-class NiTimeController;
-class NiExtraDataContainer;
 
 
 class NiMatrix3 {
@@ -263,7 +268,6 @@ inline DirectX::XMMATRIX NiMatrixRotationZ(float Angle)
     return M;
 }
 
-class NiNode;
 
 class NiAVObject : public NiObjectNET {
 public:
@@ -273,16 +277,7 @@ public:
     NiMatrix3 m_kRotate;
 };
 
-class NiCamera;
 
-class NiUpdateData {
-public:
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 class NiAnimationKey {
 public:
@@ -295,31 +290,7 @@ public:
         unsigned char ucSize);
 };
 
-class NiFloatData;
 
-class NiTimeController : public NiObject {
-public:
-    virtual void Start();
-    virtual void Stop();
-    virtual void v42();
-    virtual void SetTarget(NiObjectNET* pkTarget);
-    virtual void IsTransformController();
-    virtual void Update(NiUpdateData& UpdateData);
-
-    bool DontDoUpdate(float fTime);
-
-    unsigned short m_uFlags;
-    float m_fFrequency;
-    float m_fPhase;
-    float m_fLoKeyTime;
-    float m_fHiKeyTime;
-    float m_fStartTime;
-    float m_fLastTime;
-    float m_fWeightedLastTime;
-    float m_fScaledTime;
-    NiObjectNET* m_pkTarget;
-    NiPointer<NiTimeController> m_spNext;
-};
 
 class NiFloatController : public NiTimeController {
 public:
@@ -481,7 +452,6 @@ void* NiRollController_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c44590
 namespace ns_NiFloatController_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiFloatController_ms_RTTI;
 
 class NiFloatController {

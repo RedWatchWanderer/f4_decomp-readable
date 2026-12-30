@@ -21,6 +21,18 @@
 #include "NiExtraData.h"
 #include "shared/NiTFlags.h"
 #include "shared/BSTArrayConstIterator.h"
+#include "types/BSGeometrySegmentData.h"
+#include "types/BSGeometry.h"
+#include "types/BSCombinedTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSFadeNode.h"
+#include "types/BSFlattenedBoneTree.h"
+#include "types/BSLines.h"
+#include "types/BSMergeInstancedTriShape.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/BSGeometrySegmentSharedData.h"
 
 // @f4 0x140299a10
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -154,26 +166,9 @@ public:
 extern const NiColorA NiColorA_WHITE;
 extern const NiPoint2 NiPoint2_ZERO;
 
-class BSGeometrySegmentData {
-public:
-  unsigned GetStartIndex(unsigned auiSegmentIndex, unsigned auiSubSegmentIndex) const;
-  unsigned GetNumPrimitives(unsigned auiSegmentIndex, unsigned auiSubSegmentIndex) const;
-};
 
 #define VIRTUAL_PAD4(n) virtual void Unk##n##0(); virtual void Unk##n##1(); virtual void Unk##n##2(); virtual void Unk##n##3();
 #define VIRTUAL_PAD16(n) VIRTUAL_PAD4(n##0) VIRTUAL_PAD4(n##1) VIRTUAL_PAD4(n##2) VIRTUAL_PAD4(n##3)
-class BSGeometry {
-public:
-  VIRTUAL_PAD16(0)
-  VIRTUAL_PAD16(1)
-  VIRTUAL_PAD16(2)
-  VIRTUAL_PAD4(30)
-  VIRTUAL_PAD4(31)
-  virtual void PostAttachUpdate();
-  virtual void OnVisible();
-  virtual void UpdatePropertyControllers();
-  virtual BSGeometrySegmentData *GetSegmentData();
-};
 
 #undef VIRTUAL_PAD4
 #undef VIRTUAL_PAD16
@@ -593,17 +588,6 @@ namespace ns_BSDismemberUtils_lambda_8f881acc_operator_call {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 // src: PDB 1.10.155 0x14029ddd0 (the target)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots and template arguments of the stand-in types; template parameter names are ours; bytes with no member names are gaps named by their offset)
-class BSCombinedTriShape;
-class BSDynamicTriShape;
-class BSFadeNode;
-class BSFlattenedBoneTree;
-class BSGeometry;
-class BSGeometrySegmentData;
-class BSLines;
-class BSMergeInstancedTriShape;
-class BSMultiBoundNode;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
 class BSTriShape;
 class NiAVObject;
 class NiAlphaProperty;
@@ -634,7 +618,6 @@ namespace BSGraphics
 {
     class IndexBuffer;
 }
-class BSGeometrySegmentSharedData;
 template <class T> class BSTSmartPointerIntrusiveRefCount;
 class NiExtraDataContainer;
 class NiProperty;

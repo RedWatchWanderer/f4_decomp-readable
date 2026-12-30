@@ -1,11 +1,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkClass.h"
 
-class hkClass
-{
-public:
-    const char* getName() const;
-};
 
 class hkRootLevelContainer
 {

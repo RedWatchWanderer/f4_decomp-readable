@@ -1,15 +1,11 @@
 #include "f4_common.h"
+#include "types/CombatController.h"
+#include "types/CombatDialogueManager.h"
 
 class CombatBehaviorContextFlee;
-class CombatController;
-class CombatDialogueManager;
 class CombatBehaviorContextFlee {
 public:
     bool StartFlee() const;
-};
-class CombatDialogueManager {
-public:
-    bool StartDialogue(::CombatController *, int, int, bool, float) const;
 };
 
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_CombatDialogueManager;

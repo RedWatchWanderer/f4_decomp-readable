@@ -14,6 +14,10 @@
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpShapeQueryInfo.h"
 #include "hknpSolverInfo.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hkGeometry.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x1414dab00
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -194,7 +198,6 @@ namespace ns_hknpBody_setBodyToMotionTranslation {
 #endif
 
 class hkRefCountedProperties;
-struct hknpBodyIdBaseDiscriminant;
 struct hknpBodyQualityIdBaseDiscriminant;
 struct hknpMaterialIdBaseDiscriminant;
 struct hknpMotionIdBaseDiscriminant;
@@ -204,10 +207,6 @@ class hkRefCountedProperties
 public:
     struct Entry;
     hkArray<hkRefCountedProperties::Entry,hkContainerHeapAllocator> m_entries;   // 0x0
-};
-// havok/source/physics/physics/dynamics/body/hknpbodyid.h:17  (size 0x1)
-struct hknpBodyIdBaseDiscriminant
-{
 };
 // havok/source/physics/physics/dynamics/motion/hknpmotionid.h:17  (size 0x1)
 struct hknpMotionIdBaseDiscriminant
@@ -248,15 +247,12 @@ namespace ns_hknpBody_updateComCenteredBoundingRadius {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 template<class T0> class hkBlockStream;
-class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
 	struct Block;
 }
 namespace hkBlockStreamBase {
 	class Stream;
 }
-struct hkGeometry;
-class hkRefCountedProperties;
 namespace hkcdGsk {
 	struct Cache;
 }

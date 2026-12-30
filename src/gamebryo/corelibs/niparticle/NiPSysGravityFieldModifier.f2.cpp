@@ -6,6 +6,8 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include <cmath>
+#include "types/NiParticleInfo.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x141c72920
 namespace ns_NiPSysGravityFieldModifier_IsEqual {
@@ -32,16 +34,6 @@ bool NiPSysGravityFieldModifier_IsEqual(NiPSysGravityFieldModifier* self, NiPSys
 namespace ns_NiPSysGravityFieldModifier_Update {
 using namespace DirectX;
 
-class NiParticleInfo {
-public:
-    NiPoint3 m_kVelocity;
-    float m_fAge;
-    float m_fLifeSpan;
-    float m_fLastUpdate;
-    unsigned short m_usGeneration;
-    unsigned short m_usCode;
-    unsigned int unknown1C;
-};
 
 class NiPSysData {
 public:
@@ -51,7 +43,6 @@ public:
     NiParticleInfo* m_pkParticleInfo;  // 0x90
 };
 
-class NiColorA;
 
 class NiPSysGravityFieldModifier {
 public:

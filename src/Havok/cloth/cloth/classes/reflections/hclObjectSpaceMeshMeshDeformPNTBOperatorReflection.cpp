@@ -24,7 +24,6 @@ void cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNTBOperator(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNTBOperator
 
 // @f4 0x141dfdc90
-namespace ns_hclObjectSpaceMeshMeshDeformPNTBOperator_ctor_hkFinishLoadedObjectFlag {
 // The default constructor of hclObjectSpaceMeshMeshDeformPNTBOperator: the hclOperator part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (33).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -60,7 +59,6 @@ hclObjectSpaceMeshMeshDeformPNTBOperator::hclObjectSpaceMeshMeshDeformPNTBOperat
 {
     type = 33;
 }
-}   // namespace ns_hclObjectSpaceMeshMeshDeformPNTBOperator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141dfdcd0
 namespace ns_hkArray_dtor_hclObjectSpaceDeformer_LocalBlockPNTB {

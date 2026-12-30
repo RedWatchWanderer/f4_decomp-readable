@@ -121,7 +121,6 @@ hkbSpatialQueryInterface* hkbCharacter::getSpatialQueryInterface() const
 }   // namespace ns_hkbCharacter_getSpatialQueryInterface
 
 // @f4 0x14187e220
-namespace ns_hkbCharacter_setWorld {
 class hkbWorld;
 
 // src: PC_PDB_2019 (hkbCharacter; only the world pointer at 0xa0 is used here)
@@ -139,7 +138,6 @@ void hkbCharacter::setWorld(hkbWorld* world)
 {
     m_world = world;
 }
-}   // namespace ns_hkbCharacter_setWorld
 
 // @f4 0x14187e3d0
 #pragma push_macro("hkSse_floatHalf")

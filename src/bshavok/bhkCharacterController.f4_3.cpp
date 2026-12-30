@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "NiPoint3.h"
 #include "hknpCollisionTypes.h"
+#include "types/BSBound.h"
 
 // @f4 0x141d9c8d0
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -27,11 +28,6 @@ struct MemoryContext {
     ~MemoryContext() { etMemContextS = previous; }
 };
 
-class BSBound {
-public:
-    unsigned char extraData[0x18];
-    NiPoint3 Center, Extents;
-};
 
 
 class hknpShapeInstance {

@@ -7,6 +7,9 @@
 #include <stdlib.h>
 #include "TESObjectREFR.h"
 #include "TESForm.h"
+#include "types/ExtraDataList.h"
+#include "types/GridCellArray.h"
+#include "types/BGSStoryTeller.h"
 
 // @f4 0x140d3f5c0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -16,9 +19,7 @@ namespace ns_Main_InitStartCell {
 class TESFile;
 class TESWorldSpace;
 class TESObjectLAND;
-class ExtraDataList;
 class NavMeshArray;
-class GridCellArray;
 
 // src: PC_PDB_2019
 class BSFixedString {
@@ -97,11 +98,6 @@ public:
     void SetMasterFileLargeBuffer(int size);
 };
 
-// src: PC_PDB_2019
-class GridCellArray {
-public:
-    void AttachAllLand3D();
-};
 
 // src: PC_PDB_2019
 class TES {
@@ -118,11 +114,6 @@ public:
     GridCellArray* gridCells;
 };
 
-// src: PC_PDB_2019
-class BGSStoryTeller {
-public:
-    void RunStartUpQuests();
-};
 
 // src: PC_PDB_2019
 class Main {

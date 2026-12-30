@@ -10,6 +10,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/ManagedObject.h"
 #include "shared/ScatterEntry.h"
+#include "types/BSInputEventReceiver.h"
 
 // @f4 0x140bbf720
 namespace ns_StartMenuBase_SendInputMappings {
@@ -964,11 +965,6 @@ public:
 };
 }
 
-struct BSInputEventReceiver
-{
-    void* vtable;
-    void* pad;
-};
 
 namespace nsStartMenu_InputMapping
 {

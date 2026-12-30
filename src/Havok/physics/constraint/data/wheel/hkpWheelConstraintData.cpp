@@ -9,6 +9,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "havok_base.h"
+#include "types/hkp2dAngConstraintAtom.h"
 
 // @f4 0x14192d7a0
 namespace ns_hkMath_quadSin_hkpWheelConstraintData {
@@ -573,10 +574,6 @@ struct hkpLinLimitConstraintAtom : public hkpConstraintAtom {
     unsigned char m_axisIndex;       // +02
     float m_min;                     // +04
     float m_max;                     // +08
-};
-struct hkp2dAngConstraintAtom : public hkpConstraintAtom {
-    HK_FORCE_INLINE hkp2dAngConstraintAtom() : hkpConstraintAtom(TYPE_2D_ANG) {}
-    unsigned char m_freeRotationAxis;  // +02
 };
 
 // The base of constraint data.  src: modding community (Buffout 4 PDB)

@@ -4,6 +4,8 @@
 #include "hkPlanarPrelude.h"
 #include <emmintrin.h>
 #include "shared/hkStridedVertices.h"
+#include "types/hkGeometry.h"
+#include "types/hclShape.h"
 
 // @f4 0x141f82920
 namespace ns_hclConvexGeometryShape_dtor {
@@ -267,7 +269,6 @@ public:
 
 
 
-struct hkGeometry;
 
 // src: PC_PDB_2019 (hkgpConvexHull, only what this function uses)
 class hkgpConvexHull
@@ -346,10 +347,6 @@ namespace ns_hclConvexGeometryShape_getClosestPoint_ConvexGridSizeN {
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #define g_vectorfConstants g_vectorfConstants_2
 
-class hclShape : public hkReferencedObject
-{
-    int m_type;
-};
 struct ConvexGridSizeN;
 extern const hkVector4fComparison hkVector4fComparison_maskToComparison_4_hclConvexGeometryShape;
 extern const hkVector4f magicQuad_hclConvexGeometryShape;
@@ -483,9 +480,6 @@ namespace ns_hclConvexGeometryShape_getClosestPoint_ConvexGridSizeOne {
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #define g_vectorfConstants g_vectorfConstants_2
 
-class hclShape : public hkReferencedObject {
-  int m_type;
-};
 struct ConvexGridSizeOne;
 extern const hkVector4fComparison hkVector4fComparison_maskToComparison_4_hclConvexGeometryShape;
 class hclConvexGeometryShape : public hclShape {

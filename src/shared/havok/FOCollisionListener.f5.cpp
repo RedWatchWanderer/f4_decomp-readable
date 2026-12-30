@@ -9,6 +9,8 @@
 #include "NiAVObject.h"
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/hknpEvent.h"
+#include "types/GrenadeProjectile.h"
 
 // @f4 0x140630c70
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -92,10 +94,6 @@ struct hknpEventHandlerInput
 {
     hknpWorld* m_world;
 };
-struct hknpEvent
-{
-    unsigned header[2];
-};
 struct hknpStreamContactJacobian
 {
     unsigned short flags;
@@ -151,9 +149,6 @@ class bhkNPCollisionObject
     NiAVObject* GetTarget() const { return target; }
 };
 extern TESObjectREFR* TESObjectREFR_FindReferenceFor3D(NiAVObject*);
-class GrenadeProjectile : public TESObjectREFR
-{
-};
 // The primary table supplies the two type tests at slots 182 and 199.
 struct ReferenceQueries
 {

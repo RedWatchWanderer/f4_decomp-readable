@@ -13,17 +13,15 @@
 #include "shared/HandleManager.h"
 #include "BSPointerHandle.h"
 #include "NiObjectNET.h"
+#include "types/NiRTTI.h"
+#include "types/NiTimeController.h"
+#include "shared/BGSOpenCloseForm.h"
+#include "types/MemoryManager.h"
+#include "types/NiUpdateData.h"
 
 // @f4 0x1401430f0
 namespace ns_BGSOpenCloseForm_HandleAnimEnd_bool {
 class TESObjectREFR;
-class NiRTTI;
-class NiTimeController;
-class NiObjectNET {
-public:
-  NiTimeController *GetController(const NiRTTI *) const;
-  void RemoveController(NiTimeController *);
-};
 extern NiRTTI BSAutoCloseController_ms_RTTI;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 template <class T> class NiPointer {
@@ -258,29 +256,8 @@ void BGSOpenCloseForm::HandleAnimEnd(TESObjectREFR *apAnimRef, bool abOpen) {
 }   // namespace ns_BGSOpenCloseForm_HandleAnimEnd_bool
 
 // @f4 0x1401435d0
-namespace ns_BGSOpenCloseForm_AutoCloseRef {
 typedef uint64_t vfunc_t(...);
 
-class BGSOpenCloseForm;
-class MemoryManager;
-class NiObjectNET;
-class NiRTTI;
-class NiTimeController;
-class BGSOpenCloseForm {
-public:
-    static void AutoCloseRef(TESObjectREFR * apRef);
-};
-class MemoryManager {
-    friend class BGSOpenCloseForm;
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
-class NiObjectNET {
-public:
-    NiTimeController * GetController(NiRTTI const *) const;
-};
 
 extern float fAutoCloseDelay_uValue_str;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -344,7 +321,6 @@ void BGSOpenCloseForm::AutoCloseRef(TESObjectREFR * apRef)
     }
     return;
 }
-}   // namespace ns_BGSOpenCloseForm_AutoCloseRef
 
 // @f4 0x140143c30
 namespace ns_BGSOpenCloseForm_DoSetOpenState {
@@ -991,27 +967,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-class NiUpdateData;
 
-// The base of every Gamebryo object.  src: PC_PDB_2019 NiObject (via NiRefObject)
-// An object that animates its target over time.  src: PC_PDB_2019 NiTimeController
-class NiTimeController : public NiObject {
-public:
-    virtual ~NiTimeController();
-    virtual void Update(NiUpdateData& arData);
-
-    uint16_t m_uFlags;
-    float m_fFrequency;
-    float m_fPhase;
-    float m_fLoKeyTime;
-    float m_fHiKeyTime;
-    float m_fStartTime;
-    float m_fLastTime;
-    float m_fWeightedLastTime;
-    float m_fScaledTime;
-    NiObjectNET* m_pkTarget;
-    NiPointer<NiTimeController> m_spNext;
-};
 
 // Forms that open and close.  src: PC_PDB_2019 BGSOpenCloseForm
 class BGSOpenCloseForm {

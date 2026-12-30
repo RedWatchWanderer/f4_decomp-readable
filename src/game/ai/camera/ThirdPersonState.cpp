@@ -28,6 +28,7 @@
 #include "NiAVObject.h"
 #include "shared/Form.h"
 #include "fields/ThirdPersonState.h"
+#include "types/NiNode.h"
 
 // @f4 0x1412509a0
 namespace ns_ThirdPersonState_lambda_3763db3e_ctor {
@@ -182,8 +183,6 @@ public:
 };
 
 // ThirdPersonState::ThirdPersonState  // src: RTTI
-class NiAVObject;
-class NiNode;
 class ThirdPersonState : public TESCameraState {
 public:
     ThirdPersonState(TESCamera* cameraPtr, uint32_t stateId);
@@ -411,14 +410,6 @@ void ThirdPersonState::ProcessWeaponDrawnChange(bool abDrawn) {
 
 // @f4 0x141251eb0
 namespace ns_ThirdPersonState_UpdateTranslation {
-struct NiQuaternion
-{
-    float w;
-    float x;
-    float y;
-    float z;
-    void ToRotation(struct NiMatrix3& rotation) const;
-};
 
 
 extern float NiPoint3_ZERO;
@@ -1141,7 +1132,6 @@ void ThirdPersonState_SetAnimatedBone(Host* self, RefObject* incoming, bool flag
 
 // @f4 0x141252820
 namespace ns_ThirdPersonState_SaveGame {
-class NiNode;
 
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer)

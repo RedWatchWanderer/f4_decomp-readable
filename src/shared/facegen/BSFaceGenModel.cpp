@@ -21,6 +21,10 @@
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
 #include "shared/Part.h"
+#include "types/NiNode.h"
+#include "types/BSTriShape.h"
+#include "types/NiRTTI.h"
+#include "types/BSFaceGenModelExtraData.h"
 
 // @f4 0x14067e7f0
 namespace ns_BSFaceGenModel_lambda_3917b636_operator_call {
@@ -390,8 +394,6 @@ struct FaceGenTriEntry {
 };
 
 // src: PC_PDB_2019 0x14067e890, with members named for the mesh and TRI resources.
-class NiNode;
-class BSTriShape;
 class BSFaceGenModelMeshData {
     long refCount;
     NiNode* mesh;
@@ -1059,21 +1061,14 @@ void* BSFaceGenModelMeshData_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_BSFaceGenModelMeshData_scalar_deleting_dtor
 
 // @f4 0x14067fd10
-namespace ns_BSFaceGenModelExtraData_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSFaceGenModelExtraData_ms_RTTI;
 
-class BSFaceGenModelExtraData {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* BSFaceGenModelExtraData::GetRTTI() const
 {
     return &BSFaceGenModelExtraData_ms_RTTI;
 }
-}   // namespace ns_BSFaceGenModelExtraData_GetRTTI
 
 // @f4 0x14067fd20
 namespace ns_BSFaceGenModelMeshData_GetTri {

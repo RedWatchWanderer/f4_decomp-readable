@@ -346,16 +346,8 @@ void BGSMod_Property_Mod_Load(SavedState* state, LoadBuffer* buffer)
 }   // namespace ns_BGSMod_Property_Mod_Load
 
 // @f4 0x1402fc330
-namespace ns_BGSMod_Property_Mod_Init {
 class TESFile;
 
-class TESForm
-{
-public:
-    TESFile* GetFile(int aiIndex);
-    static void AddCompileIndex(unsigned int& auiFormID, TESFile* apFile);
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
-};
 
 namespace BGSMod
 {
@@ -411,7 +403,6 @@ void BGSMod::Property::Mod::Init(TESForm* apOwner)
         TESForm::AddCompileIndex(Data.uiFormID, apOwner->GetFile(-1));
     }
 }
-}   // namespace ns_BGSMod_Property_Mod_Init
 
 // @f4 0x1402fc3c0
 namespace ns_BGSMod_Property_Mod_ClearData {

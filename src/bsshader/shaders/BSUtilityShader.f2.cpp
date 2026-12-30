@@ -11,6 +11,10 @@
 #include "shared/BSShader.h"
 #include "shared/NiColorA.h"
 #include "NiBound.h"
+#include "types/BSLight.h"
+#include "types/BSLeafAnimNode.h"
+#include "types/BSFadeNode.h"
+#include "types/NiTimeController.h"
 
 // @f4 0x1428bab50
 namespace ns_BSUtilityShader_SetupGeometry {
@@ -18,9 +22,7 @@ namespace ns_BSUtilityShader_SetupGeometry {
 // Classes the shared headers do not declare yet. Names and offsets are the PDB layouts of these classes, cut down to
 // what this function uses.
 class BSInstanceGroupPass;
-class BSLight;
 class BSMergeInstancedTriShape;
-class BSLeafAnimNode;
 
 
 
@@ -357,23 +359,7 @@ public:
     char unknown0C0[0x60];
 };
 
-class BSFadeNode : public NiAVObject
-{
-public:
-    char unknown120[0xA0];
-};
 
-class BSLeafAnimNode : public BSFadeNode
-{
-public:
-    float GetAdjustedAmplitude() const;
-
-    float fSqrDistanceToCamera;   // 0x1C0
-    float fLeafAmplitudeRefr;
-    float fLeafFrequency;         // 0x1C8
-    float fRunningTime;
-    float fPreviousTimer;         // 0x1D0
-};
 
 class BSGeometry : public NiAVObject
 {
@@ -929,7 +915,6 @@ extern void BSGraphics_Renderer_BuildVSBufferSRCommandBuffer_ByteBuffer(void *, 
 extern void BSGraphics_Renderer_BuildVSStructuredBufferSRCommandBuffer(void *, unsigned, void *, void *);
 extern unsigned BSMergeInstancedTriShape_GetStartIndex(const BSMergeInstancedTriShape *, unsigned);
 extern void *BSShader_BuildCommandBuffer(BSShader *, void *);
-class NiTimeController;
 struct NiAlphaProperty {
   char object[0x18];
   NiTimeController* controller;

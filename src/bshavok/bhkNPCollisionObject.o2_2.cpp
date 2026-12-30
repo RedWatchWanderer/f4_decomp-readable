@@ -11,6 +11,8 @@
 #include "hknpCollisionTypes.h"
 #include "shared/NiTFlags.h"
 #include "shared/RefCounted.h"
+#include "types/NiStream.h"
+#include "types/bhkNPCollisionObjectBase.h"
 
 // @f4 0x141d82040
 namespace ns_bhkNPCollisionObject_lambda_d0384080_helper_func_cdecl {
@@ -366,16 +368,8 @@ void NiBinaryStreamLoad_NiTFlags_unsigned_short_bhkNPCollisionObjectBase(Stream*
 
 // @f4 0x141d824e0
 namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_bhkNPCollisionObjectBase {
-// Reads and writes Gamebryo object files.  src: RTTI
-class NiStream {
-public:
-    uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
-};
 
 // src: RTTI (class key)
-class bhkNPCollisionObjectBase;
 
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
@@ -717,7 +711,6 @@ LocalLinkExtraData* LocalLinkExtraData::bhkNPCollisionObjectUnlinked_LinkExtraDa
 }   // namespace ns_bhkNPCollisionObjectUnlinked_LinkExtraData_ctor
 
 // @f4 0x141d829c0
-namespace ns_bhkNPCollisionObject_ctor {
 // src: PC_PDB_2019 0x141d829c0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -745,7 +738,6 @@ bhkNPCollisionObject::bhkNPCollisionObject()
     spSystem.unk00 = 0;
     uiSystemBodyIdx = (unsigned int)0xffffffff;
 }
-}   // namespace ns_bhkNPCollisionObject_ctor
 
 // @f4 0x141d82a00
 namespace ns_bhkNPCollisionObjectBase_ctor {

@@ -1,12 +1,8 @@
 #include "f4_common.h"
+#include "types/TESRegionPoint.h"
+#include "types/TESRegionPointList.h"
 
-class TESRegionPoint;
-class TESRegionPointList;
 bool RegionSetIntersectTester_operator_call(uint64_t *a1,int64_t a2);
-class TESRegionPointList {
-public:
-    bool IsInsideRegion(::TESRegionPoint const *) const;
-};
 
 inline bool bit_5(uint32_t f) { return (f >> 5) & 1; }
 

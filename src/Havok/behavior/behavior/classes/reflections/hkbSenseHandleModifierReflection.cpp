@@ -6,6 +6,8 @@
 #include "shared/hkRefObj.h"
 #include "shared/hkbClipTrigger.h"
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141de6e20
 namespace ns_finishLoadedObjecthkbSenseHandleModifierRange {
@@ -142,14 +144,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIn
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;  // hkMemoryRouter::s_memoryRouter (TLS slot of the thread's router)
 
-// src: Havok (hkMemoryAllocator)
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 // src: Havok (hkMemoryRouter, one per thread, found through a TLS slot)
 class hkMemoryRouter
@@ -162,45 +156,8 @@ public:
     hkMemoryAllocator* m_heap;  // 58
 };
 
-// src: Havok (hkReferencedObject, reduced: 16-bit reference count in the low half of the word at +8, memory size
-// and flags in the high half; a size of 0 marks an object that is never freed)
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void Unk01();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject() const;   // slot 3
-
-    void removeReference() const
-    {
-        if (m_memSizeAndFlags != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_countAndSize;
-                newValue = ((oldValue - 1) ^ oldValue) & 0xffff ^ oldValue;
-            } while (_InterlockedCompareExchange(&m_countAndSize, newValue, oldValue) != oldValue);
-            if ((short)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union
-    {
-        mutable volatile long m_countAndSize;   // 08
-        struct
-        {
-            short m_referenceCount;             // 08
-            unsigned short m_memSizeAndFlags;   // 0a
-        };
-    };
-};
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 // src: Havok (hkbEventBase / hkbEventProperty)
 class hkbEventBase

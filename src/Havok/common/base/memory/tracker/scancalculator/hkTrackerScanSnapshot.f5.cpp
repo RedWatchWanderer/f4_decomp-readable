@@ -1,13 +1,12 @@
 // Functions of Havok/common/base/memory/tracker/scancalculator/hkTrackerScanSnapshot in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkTrackerTypeTreeNode.h"
 
 // @f4 0x141aba970
-namespace ns_hkTrackerScanSnapshot_calcTotalUsed {
 // Source: disassembly of 0x141aba970 and 0x141abaa40 + Havok 2014.1 hkTrackerScanSnapshot.h (kit SDK copy); bodies written from the game's code
 
 // Havok 2014.1 hkTrackerScanSnapshot.h
-class hkTrackerTypeTreeNode;
 class hkTrackerScanSnapshot : public hkReferencedObject
 {
 	public:
@@ -59,4 +58,3 @@ hk_size_t __cdecl hkTrackerScanSnapshot::calcTotalUsed(const Block*const* blocks
 	orderBlocks(blocks.begin(), blocks.getSize());
 	return calcOrderedTotalUsed(blocks.begin(), numBlocks);
 }
-}   // namespace ns_hkTrackerScanSnapshot_calcTotalUsed

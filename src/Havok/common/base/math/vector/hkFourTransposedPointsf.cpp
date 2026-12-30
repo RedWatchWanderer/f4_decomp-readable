@@ -407,7 +407,6 @@ template hkFourTransposedPointsf* hkArray<hkFourTransposedPointsf, hkContainerHe
 
 // @f4 0x141802c70
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkFourTransposedPointsf_set {
 // src: PC_PDB_2019 0x141802c70
 // src: Havok 2014.1 SDK (hk2014_1_0_r1), Source/Common/Base/Math/Vector/hkFourTransposedPointsf.inl (set);
 // HK_TRANSPOSE4f from Common/Base/Math/Types/Sse/hkSseMathTypes.h expands to _MM_TRANSPOSE4_PS.
@@ -436,5 +435,4 @@ void hkFourTransposedPointsf::set(hkVector4fParameter vA, hkVector4fParameter vB
     m_vertices[1] = v1;
     m_vertices[2] = v2;
 }
-}   // namespace ns_hkFourTransposedPointsf_set
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

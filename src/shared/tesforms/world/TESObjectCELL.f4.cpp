@@ -64,6 +64,28 @@
 #include "TESFileContainer.h"
 #include "hknpCollisionTypes.h"
 #include "BSTSingletonSDM.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSLines.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/BSTriShape.h"
+#include "types/BSPortalGraph.h"
+#include "types/ScrapHeap.h"
+#include "types/LOADED_CELL_DATA.h"
+#include "types/ExtraDataList.h"
+#include "types/INTERIOR_DATA.h"
+#include "types/TESObjectLAND.h"
+#include "types/NavMeshArray.h"
+#include "types/TESFullName.h"
+#include "types/BGSLightingTemplate.h"
+#include "types/EXTERIOR_DATA.h"
+#include "types/BGSLargeRefData.h"
+#include "types/BGSLocation.h"
+#include "types/BaseExtraList.h"
+#include "types/ShadowSceneNode.h"
+#include "types/BGSZoneTargetListener.h"
+#include "types/BSLight.h"
 
 // @f4 0x1403ac3c0
 namespace ns_CELLJobs_BuildParticleUpdateJobList {
@@ -1178,7 +1200,6 @@ public:
 
 
 class TESObjectCELL;
-class BSPortalGraph;
 class bhkWorld;
 class TESObjectLAND;
 
@@ -2639,13 +2660,8 @@ struct Unknown_Array {
     BSTArrayBase base;
 };
 
-struct LOADED_CELL_DATA;
 
 // A cell of the world.  src: PC_PDB_2019 TESObjectCELL
-class ExtraDataList;
-class INTERIOR_DATA;
-class TESObjectLAND;
-class NavMeshArray;
 class TESObjectCELL : public TESForm {
 public:
     void RemoveReference(TESObjectREFR* apRef);
@@ -3805,10 +3821,6 @@ public:
     }
 };
 
-class TESFullName : public BaseFormComponent {
-public:
-    const char* cFullName;
-};
 
 
 class NiUpdateData {
@@ -3855,12 +3867,6 @@ public:
     TESForm* pObjectReference;
 };
 
-class ExtraDataList;
-class INTERIOR_DATA;
-class TESObjectLAND;
-class NavMeshArray;
-class LOADED_CELL_DATA;
-class BGSLightingTemplate;
 class TESObjectCELL : public TESForm, public TESFullName {
 private:
     void CellRefLockEnter();
@@ -4892,11 +4898,6 @@ public:
     void AddToSky(TESObjectREFR* apRef);
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    const char* cFullName;
-};
 
 namespace BGSWaterCollisionManager
 {
@@ -4904,15 +4905,7 @@ namespace BGSWaterCollisionManager
     class BGSWaterUpdateI;
 }
 
-class ExtraDataList;
-class TESObjectLAND;
-class NavMeshArray;
 
-struct EXTERIOR_DATA
-{
-    int iCellX;
-    int iCellY;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName
 {
@@ -5910,9 +5903,6 @@ TESObjectREFR* TESObjectCELL::CreateLootBagAtRef(TESObjectREFR* reference)
 namespace ns_TESObjectCELL_LoadAllTempData {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 class BGSEncounterZone;
-class BGSLargeRefData;
-class BGSLocation;
-class BaseExtraList;
 class ExtraDataList;
 class IOManager;
 class TESFile;
@@ -5960,9 +5950,6 @@ public:
 };
 extern IOManager *pIOManager_2;
 extern bool bAllowPluginPreCalcDataWipe_uValue_str;
-class BaseExtraList {
-  char nodes[0x18];
-};
 class ExtraDataList {
 public:
   void *base;
@@ -7016,10 +7003,6 @@ class TESFileArray;
 
 
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-public:
-    void CullChildMarkers(bool cull);
-};
 
 template <class T> class NiPointer {
 public:
@@ -7759,14 +7742,8 @@ BSPortalGraph* TESObjectCELL::CreatePortalGraph()
 
 // @f4 0x1403c2b40
 namespace ns_TESObjectCELL_ClearPortalGraph {
-class BSPortalGraph;
-class ShadowSceneNode;
 class TESObjectCELL;
 class TESWorldSpace;
-class ShadowSceneNode {
-public:
-    void SetPortalGraph(BSPortalGraph *);
-};
 class TESObjectCELL {
 public:
     void ClearPortalGraph();
@@ -9605,9 +9582,6 @@ static inline void *Allocate(size_t size, unsigned alignment) {
 class bhkTrapListener {
   void *vtable;
 };
-class BGSZoneTargetListener {
-  char listenerData[16];
-};
 class TESTrapListener : public BGSZoneTargetListener, public bhkTrapListener {
   char trapData[16];
 
@@ -10445,7 +10419,6 @@ public:
 
 class TESObjectLIGH;
 class NiLight;
-class BSLight;
 
 // src: PC_PDB_2019 (TESObjectREFR: its BSHandleRefObject at 0x20, the base object at 0xe0)
 class TESObjectREFR
@@ -10465,9 +10438,6 @@ class NiLight : public NiRefObject
 {
 };
 
-class BSLight : public NiRefObject
-{
-};
 
 // src: PC_PDB_2019 (REFR_LIGHT: the reference's light, its renderer light and a fade; field names assumed)
 struct REFR_LIGHT
@@ -12337,14 +12307,8 @@ BSContainer::ForEachResult NiNode::ForEachChild(const lambda_838016aff36c66bc8d9
 namespace ns_NiNode_ForEachChild_lambda_0693e0c7 {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
-class BSDynamicTriShape;
 class BSFadeNode;
 class BSGeometry;
-class BSLines;
-class BSMultiBoundNode;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class BSTriShape;
 class NiCloningProcess;
 class NiControllerManager;
 class NiGeometry;
@@ -12502,7 +12466,6 @@ class NiUpdateData {
     unsigned Flags, RenderObjects, FadeNodeDepth;
     NiUpdateData() : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 };
-class BSPortalGraph;
 class TESWorldSpace;
 struct LOADED_CELL_DATA {
     char pad[0xc0];
@@ -13172,12 +13135,6 @@ Entry* Map::NiExtraDataContainer_GetOrCreate_lambda_d3d174a3(const void* key)
 
 // @f4 0x1403d4b20
 namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_dtor {
-// The scrap heap: a fast per-thread heap for short-lived blocks.  src: RTTI
-class ScrapHeap {
-public:
-    // ScrapHeap::Deallocate  // src: PC_PDB_2019 0x141b14580
-    void Deallocate(void* block);
-};
 
 // The base of the scrap-heap page allocators: holds the heap.  src: PC_PDB_2019 (class name)
 struct BSTObjectArenaScrapAllocBase {
@@ -13195,9 +13152,6 @@ struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
 
 
 
-// src: PC_PDB_2019 (class name)
-class BSTriShape : public NiRefObject {
-};
 
 // An arena of objects in pages of N items, used as a queue: items are added at the back and removed from the front.
 // src: PC_PDB_2019 (class name)

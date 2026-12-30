@@ -11,9 +11,36 @@
 #include "NiObjectNET.h"
 #include "shared/NiRect.h"
 #include "NiPointer.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSFadeNode.h"
+#include "types/BSGeometry.h"
+#include "types/BSLines.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/BSTriShape.h"
+#include "types/NiAlphaProperty.h"
+#include "types/BSCullingProcess.h"
+#include "types/NiCamera.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiControllerManager.h"
+#include "types/NiCullingProcess.h"
+#include "types/NiGeometry.h"
+#include "types/NiNode.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiParticleSystem.h"
+#include "types/NiParticles.h"
+#include "types/NiRTTI.h"
+#include "types/NiStream.h"
+#include "types/NiSwitchNode.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiTriStrips.h"
+#include "types/NiUpdateData.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/BSSceneGraph.h"
 
 // @f4 0x141cde800
-namespace ns_BSSceneGraph_SetViewDistanceBasedOnFrameRate {
 // src: PC_PDB_2019 0x141cde800 (function name, parameter and the locals)
 // src: PDB 1.10.155 (class, member, method, parameter and enumeration names and the layouts of the stand-in types; untouched ranges are gaps named by their offset)
 
@@ -35,38 +62,11 @@ inline float NiAbs(float fValue)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes no
 // member names are gaps named by their offset)
-class BSDynamicTriShape;
-class BSFadeNode;
-class BSGeometry;
-class BSLines;
-class BSMultiBoundNode;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class BSTriShape;
-class NiAlphaProperty;
-class BSCullingProcess;
-class NiCamera;
-class NiCloningProcess;
-class NiControllerManager;
-class NiCullingProcess;
-class NiGeometry;
 class NiLight;
-class NiNode;
-class NiObjectGroup;
-class NiParticleSystem;
-class NiParticles;
-class NiRTTI;
-class NiStream;
-class NiSwitchNode;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiTriStrips;
-class NiUpdateData;
 class NiVisibleArray;
 class PerformOpFunc;
 class bhkBlendCollisionObject;   // no PDB type record: the class key is not known
 class bhkLimitedHingeConstraint;   // no PDB type record: the class key is not known
-class bhkNPCollisionObject;
 class bhkNiCollisionObject;   // no PDB type record: the class key is not known
 class bhkRigidBody;   // no PDB type record: the class key is not known
 
@@ -76,78 +76,9 @@ class bhkRigidBody;   // no PDB type record: the class key is not known
 
 // src: PDB 1.10.155 (base, the destructor, the constructor, the members used, at their offsets, static members, the size, 0x1a0, gaps named by their offset)
 
-class NiCamera : public NiAVObject
-{
-public:
-    NiCamera();
-
-    void SetViewFrustum(const NiFrustum& kFrustum);
-    const NiFrustum& GetViewFrustum() const;
-
-    virtual ~NiCamera();
-
-    static const NiRTTI ms_RTTI;
-
-    float m_aafWorldToCam[4][4];
-    NiFrustum m_kViewFrustum;
-    float m_fMinNearPlaneDist;
-    float m_fMaxFarNearRatio;
-    NiRect<float> m_kPort;
-    float m_fLODAdjust;
-    unsigned char unknown198[0x8];
-};
 
 
-// src: PDB 1.10.155 (base, the destructor, the constructor, virtual slots 58 to 66 (overload groups in descending slot order), parameter names, static members, the size, 0x140, gaps named by their offset)
-class NiNode : public NiAVObject
-{
-public:
-    NiNode(unsigned int uiNumChildren);
 
-    virtual ~NiNode();
-    virtual void AttachChild(NiAVObject* pkChild, bool bFirstAvail);
-    virtual void InsertChildAt(unsigned int i, NiAVObject* pkChild);
-    virtual void DetachChild(NiAVObject* pkChild);
-    virtual void DetachChild(NiAVObject* pkChild, NiPointer<NiAVObject>& aspAVObject);
-    virtual void DetachChildAt(unsigned int i);
-    virtual void DetachChildAt(unsigned int i, NiPointer<NiAVObject>& aspAVObject);
-    virtual void SetAt(unsigned int i, NiAVObject* pkChild);
-    virtual void SetAt(unsigned int i, NiAVObject* pkChild, NiPointer<NiAVObject>& aspAVObject);
-    virtual void UpdateUpwardPass(NiUpdateData& arData);
-
-    static const NiRTTI ms_RTTI;
-
-    unsigned char unknown120[0x20];
-};
-
-// src: PDB 1.10.155 (base, the destructor, the constructor, virtual slots 67 to 69 (overload groups in descending slot order), parameter names, members at their offsets, static members, the size, 0x160)
-class BSSceneGraph : public NiNode
-{
-public:
-    BSSceneGraph(const char* apSceneGraphName, bool abMenuSceneGraph, NiCamera* apCamera);
-
-    virtual ~BSSceneGraph();
-    virtual float GetFarDistance();
-    virtual float GetNearDistance();
-    virtual void SetViewDistanceBasedOnFrameRate(float afTime);
-
-    static const NiRTTI ms_RTTI;
-    static SettingT<INISettingCollection> fNoLODFarDistanceMin;
-    static SettingT<INISettingCollection> fNoLODFarDistanceMax;
-    static SettingT<INISettingCollection> fNoLODFarDistancePct;
-    static SettingT<INISettingCollection> fNearDistance;
-    static SettingT<INISettingCollection> fNear1stPersonDistance;
-    static SettingT<INISettingCollection> fDefaultWorldFOV;
-    static SettingT<INISettingCollection> fDefault1stPersonFOV;
-    static SettingT<INISettingCollection> fPipboy1stPersonFOV;
-    static const float fLODFarDistance;
-
-    NiPointer<NiCamera> spCamera;
-    NiVisibleArray* pVisArray;
-    BSCullingProcess* pCuller;
-    bool bMenuSceneGraph;
-    float fCurrentFOV;
-};
 
 // src: PC_PDB_2019 0x141cde800 (function name, parameter and the locals)
 void BSSceneGraph::SetViewDistanceBasedOnFrameRate(float afTime)
@@ -186,4 +117,3 @@ void BSSceneGraph::SetViewDistanceBasedOnFrameRate(float afTime)
         spCamera->SetViewFrustum(frustum);
     }
 }
-}   // namespace ns_BSSceneGraph_SetViewDistanceBasedOnFrameRate

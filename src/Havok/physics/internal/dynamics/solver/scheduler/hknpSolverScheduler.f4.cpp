@@ -3,6 +3,7 @@
 #include <new.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkBlockStreamAllocator.h"
 
 // @f4 0x1419e0980
 namespace ns_hknpSolverScheduler_addSolverTasks {
@@ -240,7 +241,6 @@ public:
 	hkPadSpu<int> m_numLinks;
 };
 
-class hkBlockStreamAllocator;
 class hknpSimulationContext;
 class hknpSolverData;
 class hknpSolverInfo;

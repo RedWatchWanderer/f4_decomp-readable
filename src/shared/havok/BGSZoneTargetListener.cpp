@@ -22,6 +22,7 @@
 #include "BSPointerHandle.h"
 #include "fields/ZoneEntry.h"
 #include "fields/BGSZoneTargetListener.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
 
 // @f4 0x14062f710
 namespace ns_ZoneEntry_ctor {
@@ -97,7 +98,6 @@ inline void operator delete(void* apPtr)
 class bhkWorld;
 class TargetEntry;
 class ZoneEntry;
-struct hknpBodyIdBaseDiscriminant;
 
 // src: PDB 1.10.155 (class template, base, the constructor and assignment declarations; the copy constructor
 // copies the base handle's bits): a private stand-in for the flag-only kit header, which declares no
@@ -1197,7 +1197,6 @@ public:
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > REFRHandle;
 
-struct hknpBodyIdBaseDiscriminant;
 
 struct hkVector4f
 {

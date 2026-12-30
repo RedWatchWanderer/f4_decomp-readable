@@ -105,6 +105,8 @@
 #include "shared/CombatPathingSearchPolicyFlank.h"
 #include "shared/BGSSaveGameBuffer.h"
 #include "fields/CombatBehaviorContextChargingMovement.h"
+#include "types/BSNavmesh.h"
+#include "types/CombatPathingGoalPolicyDistract.h"
 
 // @f4 0x140845f20
 namespace ns_CombatBehaviorChargingMovement_lambda_3917b636_operator_call {
@@ -1130,21 +1132,6 @@ namespace ns_CombatBehaviorContextChargingMovement_QCanSideswipe {
 // CombatBehaviorContextChargingMovement::QCanSideswipe: the thread's current combat attacker may sideswipe when its
 // combat style allows it and it is not mobility-crippled.
 
-// src: RTTI (BSHandleRefObject: NiRefObject whose low 10 count bits are the reference count)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject() throw();
-    virtual void DeleteThis() throw();
-
-    void DecRefCount() throw()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long refCount;  // 08
-};
 
 // src: RTTI (Actor; its BSHandleRefObject base sits at +0x20)
 class Actor
@@ -8668,7 +8655,6 @@ struct NiPoint3 {
     NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
 };
 
-class BSNavmesh;
 
 struct BSFastNavmeshTriHandle {
     BSNavmesh* pNavMesh;
@@ -19002,7 +18988,6 @@ public:
 class CombatPathingGoalPolicyReturnToCombatArea;
 class CombatPathingGoalPolicyInvestigateLocation;
 class CombatPathingSearchPolicyCharge;
-class CombatPathingGoalPolicyDistract;
 class CombatPathingSearchPolicyDistract;
 class CombatPathingGoalPolicyFindTargetLocation;
 class CombatPathingGoalPolicyFlank;

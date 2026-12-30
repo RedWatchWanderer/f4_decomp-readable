@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <Windows.h>
+#include "types/hkSemaphore.h"
 
 // @f4 0x1418eef60
 #pragma push_macro("CUSTOM_JOB_TYPE_MAX")
@@ -942,7 +943,6 @@ public:
 	int m_elementsInUse;
 };
 
-class hkSemaphore;
 typedef hkSemaphore hkSemaphoreBusyWait;
 class hkSpuThreadPool;
 class hkExternalJobProfiler;

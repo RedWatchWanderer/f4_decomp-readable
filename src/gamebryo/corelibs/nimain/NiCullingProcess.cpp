@@ -6,6 +6,9 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include <xmmintrin.h>
+#include "types/NiCamera.h"
+#include "types/NiPlane.h"
+#include "types/NiFrustumPlanes.h"
 
 // @f4 0x141bc4a40
 namespace ns_NiCullingProcess_dtor {
@@ -48,7 +51,6 @@ public:
     NiFrustumPlanes() : m_uiActivePlanes(0x3f), m_uiBasePlaneStates(0x3f) {}
 };
 class NiVisibleArray;
-class NiCamera;
 class NiCullingProcess {
 public:
     virtual ~NiCullingProcess();
@@ -175,7 +177,6 @@ struct NiFrustumPlanes {
     NiFrustumPlanes() : m_uiActivePlanes(0x3f), m_uiBaseActive(0x3f) {}
 };
 struct NiVisibleArray;
-struct NiCamera;
 class NiCullingProcess {
 public:
     virtual ~NiCullingProcess();
@@ -334,20 +335,7 @@ NiCullingProcess* NiCullingProcess::NiCullingProcess_scalar_deleting_dtor(uint32
 
 // @f4 0x141bc4eb0
 namespace ns_NiFrustumPlanes_DisablePlane {
-// NiPlane  // src: PDB 1.10.155
-struct NiPlane
-{
-    float a[4];
-};
 
-// NiFrustumPlanes  // src: PDB 1.10.155
-struct NiFrustumPlanes
-{
-    NiPlane m_akCullingPlanes[6];
-    unsigned int m_uiActivePlanes;
-    unsigned int m_uiBasePlaneStates;
-    unsigned int m_Pad[2];
-};
 
 // NiFrustumPlanes::DisablePlane  // src: PDB 1.10.155
 void NiFrustumPlanes_DisablePlane(NiFrustumPlanes* this_, int ePlane)

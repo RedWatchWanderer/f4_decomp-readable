@@ -6,6 +6,8 @@
 #include <stdint.h>
 #include <new>
 #include "shared/NiAnimationKey.h"
+#include "types/NiTCBPosKey.h"
+#include "types/NiPosKey.h"
 
 // @f4 0x141c52d50
 namespace ns_NiTCBPosKey_RegisterLoader {
@@ -321,19 +323,8 @@ void NiTCBPosKey::Interpolate(float fraction, const NiAnimationKey* startKey, co
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x141c53800
-namespace ns_NiTCBPosKey_InterpolateD1 {
 
 
-class NiTCBPosKey
-{
-public:
-    static void InterpolateD1(float fTime, const NiAnimationKey* pKey0, const NiAnimationKey* pKey1, void* pResult);
-
-    char pad00[0x28];
-    NiPoint3 m_DD;    // 0x28
-    NiPoint3 m_A;     // 0x34
-    NiPoint3 m_B;     // 0x40
-};
 
 // src: PC_PDB_2019 0x141c53800
 void NiTCBPosKey::InterpolateD1(float fTime, const NiAnimationKey* pKey0, const NiAnimationKey* pKey1, void* pResult)
@@ -342,7 +333,6 @@ void NiTCBPosKey::InterpolateD1(float fTime, const NiAnimationKey* pKey0, const 
     NiPoint3* result = (NiPoint3*)pResult;
     *result = (key->m_A * 2.0f + key->m_B * (fTime * 3.0f)) * fTime + key->m_DD;
 }
-}   // namespace ns_NiTCBPosKey_InterpolateD1
 
 // @f4 0x141c538a0
 namespace ns_NiTCBPosKey_InterpolateD2 {
@@ -357,10 +347,6 @@ public:
 };
 
 
-class NiPosKey : public NiAnimationKey {
-public:
-    NiPoint3 m_Pos;
-};
 
 class NiTCBPosKey : public NiPosKey {
 public:

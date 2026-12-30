@@ -7,6 +7,8 @@
 #include "BSTArray_inst.h"
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
+#include "types/ObjectListItem.h"
+#include "types/IAITarget.h"
 
 // @f4 0x1406ae9e0
 namespace ns_ObjectListItem_operator_gt {
@@ -51,7 +53,6 @@ extern "C" bool ObjectListItem_operator_ge(TargetStruct* self, TargetStruct* oth
 // @f4 0x1406aee30
 namespace ns_BGSPackageDataObjectList_Compare {
 // One entry of a package data object list.  src: PC_PDB_2019
-class ObjectListItem;
 
 
 // The AI target a package data item is bound to.  src: RTTI
@@ -162,9 +163,6 @@ public:
 };
 
 
-// A package target: both interfaces.  src: RTTI (vtables ??_7IAITarget@@6BIAIWorldLocationHandle@@@ / 6BIPackageData@@@)
-class IAITarget : public IAIWorldLocationHandle, public IPackageData {
-};
 
 // One entry of a package's object list, kept sorted by acquire type, then by distance.  src: PC_PDB_2019 (layout)
 class ObjectListItem : public IAITarget {

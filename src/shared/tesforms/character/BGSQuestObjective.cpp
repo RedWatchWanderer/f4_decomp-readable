@@ -31,6 +31,12 @@
 #include "shared/ConditionCheckParams.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/TESCondition.h"
+#include "types/BGSQuestObjective.h"
+#include "types/TESQuestTarget.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/ScrapHeap.h"
+#include "types/TESConditionItem.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x140577150
 namespace ns_BGSQuestObjective_lambda_3917b636_operator_call {
@@ -365,12 +371,6 @@ void ItemList::BGSQuestObjective_RemoveTarget(ListItem* item)
 
 // @f4 0x140577760
 namespace ns_BGSQuestObjective_ClearTargetList {
-struct BGSQuestObjective
-{
-    uint8_t pad0[0x10];
-    void* pTargetsA;
-    unsigned int uiNumTargets;
-};
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -572,7 +572,6 @@ void Holder_BGSQuestObjective_UpdateCurrentTargetList::BGSQuestObjective_UpdateC
 // @f4 0x1405779c0
 namespace ns_BGSQuestObjective_UpdateCurrentTargetList_BSScrapArray {
 struct TESQuest {};
-struct TESQuestTarget {};
 
 template <class T>
 struct BSScrapArray
@@ -630,7 +629,6 @@ void BGSQuestObjective::UpdateCurrentTargetList(BSScrapArray<TESQuestTarget*>& a
 
 // @f4 0x140577a40
 namespace ns_BGSQuestObjective_SetORedObjectiveStates {
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Alloc, unsigned N>
 class BSTObjectArena : private Alloc {
@@ -1238,7 +1236,6 @@ namespace ns_BGSQuestObjective_VisitTargets_TargetListUpdater_BSScrapArrayAlloca
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 (layout)
 class BSScrapArrayAllocator {
@@ -1296,8 +1293,6 @@ public:
 };
 
 // A target of a quest objective.  src: PC_PDB_2019 (layout)
-class TESConditionItem;
-class BGSKeyword;
 class TESQuestTarget {
 public:
     void UpdateTargetArray(const TESQuest& arQuest, ConditionCheckParams* apParams, bool abForce);
@@ -1371,7 +1366,6 @@ struct Unknown_Functor {
 
 class TESQuest;
 class TESQuestTarget;
-struct ConditionCheckParams;
 
 // A BSTArray of quest targets.  src: PC_PDB_2019 (BSTArray<TESQuestTarget*, BSTArrayHeapAllocator>)
 class Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1412,8 +1406,6 @@ public:
 };
 
 // A target of a quest objective.  src: PC_PDB_2019 (layout)
-class TESConditionItem;
-class BGSKeyword;
 class TESQuestTarget {
 public:
     void UpdateTargetArray(const TESQuest& arQuest, ConditionCheckParams* apParams, bool abForce);
@@ -1702,7 +1694,6 @@ void BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_dtor(ObjectAre
 // @f4 0x140578b40
 namespace ns_TargetListUpdater_TESQuestTarget_BSScrapArrayAllocator_operator_call {
 class TESQuest {};
-struct BGSKeyword {};
 struct REF_DATA {};
 
 namespace BSContainer {
@@ -1897,7 +1888,6 @@ uint32_t BSTArray_BSTEventSink_ObjectiveState_Event_BSTArrayHeapAllocator_Add(Po
 // @f4 0x140578e40
 namespace ns_BSTArray_TESQuestTarget_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

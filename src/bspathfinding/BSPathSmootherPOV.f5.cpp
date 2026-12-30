@@ -14,6 +14,9 @@
 #include <new>
 #include "BSTArray.h"
 #include "NiPoint2.h"
+#include "types/Sphere.h"
+#include "types/Segment.h"
+#include "types/BSNavmesh.h"
 
 // @f4 0x1424cf7a0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -541,23 +544,8 @@ struct AngleSinCosArc
     ANGLE_DIRECTION Dir;
 };
 
-struct Sphere
-{
-    NiPoint3 Center;
-    float fRadius;
-};
 
-struct Segment
-{
-    NiPoint3 Start;
-    NiPoint3 End;
-};
 
-class BSNavmesh
-{
-public:
-    bool GetEdgeVertices(unsigned short ausTriangle, int aiEdge, NiPoint3* apStart, NiPoint3* apEnd);
-};
 
 struct BSFastNavmeshTriHandle
 {

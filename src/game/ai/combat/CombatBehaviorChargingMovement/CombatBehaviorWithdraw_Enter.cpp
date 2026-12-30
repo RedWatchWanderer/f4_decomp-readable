@@ -13,6 +13,7 @@
 #include <intrin.h>
 #include "shared/BGSSaveGameBuffer.h"
 #include "shared/CombatBehaviorAction.h"
+#include "types/BGSLoadGameBuffer.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
@@ -201,7 +202,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return MemoryManager_Instance_cbuffer;
 }
 
-class BGSLoadGameBuffer;
 
 // src: PC_PDB_2019 CombatObject  (game/ai/combat/combatobject.h)
 class CombatObject : public NiRefObject

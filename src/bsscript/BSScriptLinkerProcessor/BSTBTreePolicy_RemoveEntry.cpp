@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // src: PC_PDB_2019 BSFixedString::QString and BSFixedString::~BSFixedString
 const char* BSFixedString_QString(const BSFixedString* string);
@@ -26,10 +27,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019
-struct BSTObjectArenaScrapAlloc {
-    class ScrapHeap* pHeap; // src: reasoned from the scrap allocator's role
-};
 
 // src: PC_PDB_2019
 template <class Key, class Value, class Entry, class Allocator, unsigned int PageSize,

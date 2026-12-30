@@ -19,6 +19,13 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/NiBinaryStream.h"
+#include "types/BSHash.h"
+#include "types/BSFileEntry.h"
+#include "types/BSDirectoryEntry.h"
+#include "types/BSArchiveHeader.h"
+#include "types/BSArchive.h"
+#include "types/internal_state.h"
+#include "types/z_stream_s.h"
 
 // @f4 0x141b5a370
 namespace ns_ArchiveManager_OpenMasterArchives {
@@ -254,11 +261,6 @@ Archive* ArchiveManager::GetArchive(const char* apArchiveName)
 // @f4 0x141b5aea0
 namespace ns_ArchiveManager_GetFile {
 enum ARCHIVE_TYPE { ARCHIVE_ALL = 0xffff };
-class BSHash {
-public:
-  unsigned char cLast, cLast2, cLength, cFirst;
-  unsigned iCRC;
-};
 class ArchiveFile;
 struct ArchiveRef {
   virtual ~ArchiveRef();
@@ -405,11 +407,6 @@ ArchiveFile *ArchiveManager::GetFile(const char *apFileName,
 // @f4 0x141b5b130
 namespace ns_ArchiveManager_GetArchiveForFile {
 enum ARCHIVE_TYPE { ARCHIVE_ALL = 0xffff };
-class BSHash {
-public:
-  unsigned char cLast, cLast2, cLength, cFirst;
-  unsigned iCRC;
-};
 struct ArchiveRef {
   virtual ~ArchiveRef();
   virtual void DeleteThis();
@@ -701,22 +698,6 @@ public:
   unsigned iCRC;
 };
 
-class BSFileEntry;
-class BSDirectoryEntry : public BSHash {
-public:
-  unsigned uiFiles;
-  BSFileEntry *pFiles;
-};
-class BSArchiveHeader {
-public:
-  unsigned uiTag, uiVersion, uiHeaderSize, oFlags;
-  unsigned uiDirectories, uiFiles, uiDirectoryNamesLength, uiFileNamesLength;
-  unsigned short usArchiveType;
-};
-class BSArchive : public BSArchiveHeader {
-public:
-  BSDirectoryEntry *pDirectories;
-};
 
 // The file base precedes the reference-counted subobject at offset 0x1b0.
 class BSFile {
@@ -734,7 +715,6 @@ public:
   char *GetFileString(size_t, size_t);
 };
 
-template <class T> class NiPointer;
 template <> class NiPointer<Archive> {
 public:
   Archive *m_pObject;
@@ -937,13 +917,6 @@ public:
     CRITICAL_SECTION CriticalSection;
 };
 
-class BSArchiveHeader
-{
-public:
-    unsigned char unknown000[0x20];
-    unsigned short usArchiveType;
-    unsigned char unknown022[6];
-};
 
 class BSArchive : public BSArchiveHeader
 {
@@ -1657,23 +1630,6 @@ protected:
 };
 
 // zlib's stream, as its public header declares it (zlib 1.2.7).  src: zlib.h
-struct internal_state;
-struct z_stream_s {
-    const unsigned char* next_in;
-    unsigned int avail_in;
-    unsigned long total_in;
-    unsigned char* next_out;
-    unsigned int avail_out;
-    unsigned long total_out;
-    const char* msg;
-    internal_state* state;
-    void* zalloc;
-    void* zfree;
-    void* opaque;
-    int data_type;
-    unsigned long adler;
-    unsigned long reserved;
-};
 // zlib's inflateInit_ and inflateEnd, called by placeholder (the shared symbol map does not bind them).
 // src: modding community (Buffout 4 PDB names)
 int inflateInit_2(z_stream_s* strm, const char* version, int stream_size);

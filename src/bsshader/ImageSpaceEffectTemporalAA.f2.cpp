@@ -3,15 +3,14 @@
 #include <math.h>
 #include "shared/ImageSpaceEffectParam.h"
 #include "shared/NiTPrimitiveArray.h"
+#include "types/ImageSpaceTexture.h"
 
 // @f4 0x1428742e0
-namespace ns_ImageSpaceEffectTemporalAA_UpdateParams {
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {
 public:
   void SetPixelConstant(int aiIndex, float afVal0, float afVal1, float afVal2,
                         float afVal3);
 };
-class ImageSpaceTexture;
 extern int ImageSpaceTexture_GetRenderTarget(const ImageSpaceTexture *self);
 
 class ImageSpaceEffect {
@@ -153,4 +152,3 @@ bool ImageSpaceEffectTemporalAA::UpdateParams(ImageSpaceEffectParam *__formal) {
   PreviousInvTexSizeY = invHeight;
   return true;
 }
-}   // namespace ns_ImageSpaceEffectTemporalAA_UpdateParams

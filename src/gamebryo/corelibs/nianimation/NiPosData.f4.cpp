@@ -1,9 +1,9 @@
 // Functions of gamebryo/corelibs/nianimation/NiPosData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "types/NiPosKey.h"
 
 // @f4 0x141c2fea0
-namespace ns_NiPosData_dtor {
 extern volatile long NiRefObject_ms_uiObjects; // NiRefObject's count of live objects
 // NiPosData's key delete functions, indexed by key type
 typedef void (*NiKeyDeleteFunction)(void* keys) throw();
@@ -19,7 +19,6 @@ public:
 };
 
 // src: RTTI (NiPosData): animation keys of one key type
-class NiPosKey;
 class NiPosData : public NiRefObject {
 public:
     virtual ~NiPosData();
@@ -35,4 +34,3 @@ NiPosData::~NiPosData()
     if (m_pKeys)
         NiAnimationKey_ms_deletes_6[m_eType](m_pKeys);
 }
-}   // namespace ns_NiPosData_dtor

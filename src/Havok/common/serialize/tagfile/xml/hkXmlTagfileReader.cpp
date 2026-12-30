@@ -17,6 +17,10 @@
 #include "shared/Scratch.h"
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEventProperty.h"
+#include "types/hkDataClassImpl.h"
+#include "types/hkTypeManager.h"
+#include "types/hkDataArrayImpl.h"
+#include "types/hkDataArray.h"
 
 // @f4 0x1417ecdb0
 namespace ns_hkXmlTagfileReader_load {
@@ -709,10 +713,6 @@ private:
     mutable int m_refCount;
 };
 
-// src: PC_PDB_2019 0x1417eeee0
-class hkDataClassImpl : public hkDataRefCounted
-{
-};
 
 class hkDataObjectImpl : public hkDataRefCounted
 {
@@ -759,7 +759,6 @@ private:
     hkDataObjectImpl* m_impl;
 };
 
-class hkTypeManager;
 
 // src: reasoned declarations from the data world virtual interface
 class hkDataWorld
@@ -970,7 +969,6 @@ class hkDataObject;
 class hkDataClass;
 class hkDataWorld;
 class hkDataObjectImpl;
-class hkDataArrayImpl;
 class hkDataClassImpl;
 
 struct _hkDataObject_MemberHandle;
@@ -1276,29 +1274,7 @@ struct hkXmlStreamParser {
     Token m_token;
 };
 
-struct hkDataArrayImpl {
-    virtual void reserved0() = 0;
-    virtual void reserved1() = 0;
-    virtual void reserved2() = 0;
-    virtual void reserved3() = 0;
-    virtual void reserved4() = 0;
-    virtual int getSize() const = 0;
-    virtual void reserved6() = 0;
-    virtual void reserved7() = 0;
-    virtual void reserved8() = 0;
-    virtual void reserved9() = 0;
-    virtual void reserved10() = 0;
-    virtual void reserved11() = 0;
-    virtual void reserved12() = 0;
-    virtual void reserved13() = 0;
-    virtual void reserved14() = 0;
-    virtual void reserved15() = 0;
-    virtual void setReal(int index, float value) = 0;
-};
 
-struct hkDataArray {
-    hkDataArrayImpl* m_impl;
-};
 
 namespace {
 
@@ -1483,33 +1459,6 @@ public:
     Token getToken() const { return *(const Token*)((const char*)this + 0xb0); }
 };
 
-class hkDataArrayImpl
-{
-public:
-    virtual ~hkDataArrayImpl();
-    virtual void getType();
-    virtual void clear();
-    virtual void reserve();
-    virtual void setSize();
-    virtual void getSize();
-    virtual void getClass();
-    virtual void getWorld();
-    virtual void asStridedBasicArray();
-    virtual void getUnderlyingIntegerSize();
-    virtual void swizzleObjectMember();
-    virtual void asVec();
-    virtual void setVec();
-    virtual void asString();
-    virtual void setString();
-    virtual void asReal();
-    virtual void setReal();
-    virtual void asInt();
-    virtual void setInt();
-    virtual void asInt64();
-    virtual void setInt64();
-    virtual void asObject();
-    virtual void setObject(int index, void* obj);
-};
 
 // src: PC_PDB_2019 (hkDataArray_Value)
 struct hkDataArray_Value

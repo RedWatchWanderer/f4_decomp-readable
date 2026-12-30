@@ -7,6 +7,8 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "Setting.h"
+#include "types/NiRTTI.h"
+#include "types/BSXFlags.h"
 
 // @f4 0x141cadd00
 namespace ns_BSXFlags_CreateClone {
@@ -286,21 +288,14 @@ void* NiIntegerExtraData::BSXFlags_scalar_deleting_dtor(unsigned int flags)
 }   // namespace ns_BSXFlags_scalar_deleting_dtor
 
 // @f4 0x141cadfd0
-namespace ns_BSXFlags_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSXFlags_ms_RTTI;
 
-class BSXFlags {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* BSXFlags::GetRTTI() const
 {
     return &BSXFlags_ms_RTTI;
 }
-}   // namespace ns_BSXFlags_GetRTTI
 
 // @f4 0x141cadfe0
 namespace ns_BSXFlags_KeepForExport {

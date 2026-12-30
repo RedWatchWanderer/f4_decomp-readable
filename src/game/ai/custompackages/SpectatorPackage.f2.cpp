@@ -7,21 +7,19 @@
 #include <math.h>
 #include "NiPoint3.h"
 #include "TESForm.h"
+#include "types/TESPackage.h"
+#include "NiAVObject.h"
+#include "types/SpectatorPackage.h"
 
 // @f4 0x140f5a890
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_SpectatorPackage_ComputeCenterPoint {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class TESPackage : public TESForm {
-    unsigned char packageData[0xA8];
-};
 
-class NiAVObject;
 class SpectatorThreatInfo {
 public:
     int source;
@@ -36,17 +34,6 @@ public:
     NiAVObject* debugGeometry;
 };
 
-class SpectatorPackage : public TESPackage {
-    void ComputeCenterPoint();
-
-    uint64_t iLastPathRequestTime;
-    float fTimer;
-    float fConversationTimer;
-    float fEventRadius;
-    bool bFlagCompleted;
-    NiPoint3 EventCenter;
-    BSTArray<SpectatorThreatInfo, BSTArrayHeapAllocator> ThreatInfoList;
-};
 
 // src: PC_PDB_2019 0x140f5a890
 void SpectatorPackage::ComputeCenterPoint()
@@ -149,7 +136,6 @@ void SpectatorPackage::ComputeCenterPoint()
     EventCenter = low;
     fEventRadius = sqrtf(bestSq) + bestRadius;
 }
-}   // namespace ns_SpectatorPackage_ComputeCenterPoint
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

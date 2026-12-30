@@ -5,6 +5,7 @@
 #include "shared/hkbVariableBindingSet.h"
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEvent.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 class hkbNodeInternalStateInfo;
 class hkbStateMachine;
@@ -14,7 +15,6 @@ class hkbTransitionEffect;
 class hkbCondition;
 class hkbStateListener;
 class hkbEventsArray;
-struct BSTObjectArenaScrapAlloc;
 
 // Stack-allocated array from the Havok SDK: the buffer comes from the thread's LIFO allocator.
 template <typename T>

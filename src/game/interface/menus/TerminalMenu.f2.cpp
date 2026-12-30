@@ -1,5 +1,6 @@
 // Functions of game/interface/menus/TerminalMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/ButtonEvent.h"
 
 // @f4 0x140bca740
 namespace ns_TerminalMenu_HandleEvent {
@@ -11,7 +12,6 @@ public:
     const char* text;
 };
 
-class ButtonEvent;
 
 class IMenu
 {

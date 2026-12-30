@@ -11,6 +11,8 @@
 #include <emmintrin.h>
 #include "shared/Member38_Object.h"
 #include "shared/hkTimerCommand.h"
+#include "types/hclTransformSet.h"
+#include "types/hclVectorBuffer.h"
 
 // @f4 0x141e69c70
 namespace ns_hclBoneSpaceSkinPNTOperator_ctor_hclBoneSpaceSkinPNTOperatorCpu {
@@ -128,7 +130,6 @@ private:
     char* m_capacity;
 };
 
-class hclTransformSet;
 class hclBuffer
 {
 public:
@@ -4075,13 +4076,6 @@ static __forceinline void hkTimerBeginBoneSpace(hkMonitorStream& stream)
 	}
 }
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	unsigned int m_numElements;
-	unsigned char m_stride;
-	unsigned int m_flags;
-};
 
 struct hclTriangleBuffer
 {
@@ -4548,13 +4542,6 @@ static __forceinline void hkTimerBeginBoneSpace(hkMonitorStream& stream)
 	}
 }
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	unsigned int m_numElements;
-	unsigned char m_stride;
-	unsigned int m_flags;
-};
 
 struct hclTriangleBuffer
 {
@@ -5021,13 +5008,6 @@ static __forceinline void hkTimerBeginBoneSpace(hkMonitorStream& stream)
 	}
 }
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	unsigned int m_numElements;
-	unsigned char m_stride;
-	unsigned int m_flags;
-};
 
 struct hclTriangleBuffer
 {
@@ -5500,13 +5480,6 @@ static __forceinline void hkTimerBeginBoneSpace(hkMonitorStream& stream)
 	}
 }
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	unsigned int m_numElements;
-	unsigned char m_stride;
-	unsigned int m_flags;
-};
 
 struct hclTriangleBuffer
 {
@@ -5986,13 +5959,6 @@ static __forceinline void hkTimerBeginBoneSpace(hkMonitorStream& stream)
 	}
 }
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	unsigned int m_numElements;
-	unsigned char m_stride;
-	unsigned int m_flags;
-};
 
 struct hclTriangleBuffer
 {
@@ -6459,13 +6425,6 @@ static __forceinline void hkTimerBeginBoneSpace(hkMonitorStream& stream)
 	}
 }
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	unsigned int m_numElements;
-	unsigned char m_stride;
-	unsigned int m_flags;
-};
 
 struct hclTriangleBuffer
 {
@@ -6932,13 +6891,6 @@ static __forceinline void hkTimerBeginBoneSpace(hkMonitorStream& stream)
 	}
 }
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	unsigned int m_numElements;
-	unsigned char m_stride;
-	unsigned int m_flags;
-};
 
 struct hclTriangleBuffer
 {
@@ -7405,13 +7357,6 @@ static __forceinline void hkTimerBeginBoneSpace(hkMonitorStream& stream)
 	}
 }
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	unsigned int m_numElements;
-	unsigned char m_stride;
-	unsigned int m_flags;
-};
 
 struct hclTriangleBuffer
 {
@@ -7839,12 +7784,6 @@ public:
 };
 
 
-struct hclVectorBuffer {
-    void* m_bufferStart;
-    uint32_t m_numElements;
-    uint8_t m_stride;
-    uint32_t m_flags;
-};
 
 static __forceinline void Prefetch128(const void* p)
 {
@@ -8044,13 +7983,6 @@ namespace ns_hclBoneSpaceDeformer_boneSpaceDeformOneBlendBlock_LocalBlockPNT_Pac
 // src: PC_PDB_2019 0x141e71b20
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	unsigned int m_numElements;
-	unsigned char m_stride;
-	unsigned int m_flags;
-};
 
 namespace hclNSBoneSpaceDeformer
 {
@@ -8232,13 +8164,6 @@ namespace ns_hclBoneSpaceDeformer_boneSpaceDeformOneBlendBlock_LocalBlockPNT_Pac
 // src: PC_PDB_2019 0x141e71cf0
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	unsigned int m_numElements;
-	unsigned char m_stride;
-	unsigned int m_flags;
-};
 
 namespace hclNSBoneSpaceDeformer
 {
@@ -8440,13 +8365,6 @@ namespace ns_hclBoneSpaceDeformer_boneSpaceDeformOneBlendBlock_LocalBlockPNT_Pac
 // src: PC_PDB_2019 0x141e71ed0
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	unsigned int m_numElements;
-	unsigned char m_stride;
-	unsigned int m_flags;
-};
 
 namespace hclNSBoneSpaceDeformer
 {
@@ -8680,12 +8598,6 @@ public:
 };
 
 
-struct hclVectorBuffer {
-    void* m_bufferStart;
-    uint32_t m_numElements;
-    uint8_t m_stride;
-    uint32_t m_flags;
-};
 
 static __forceinline void Prefetch128(const void* p)
 {
@@ -8885,13 +8797,6 @@ namespace ns_hclBoneSpaceDeformer_boneSpaceDeformOneBlendBlock_LocalBlockUnpacke
 // src: PC_PDB_2019 0x141e72240
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	unsigned int m_numElements;
-	unsigned char m_stride;
-	unsigned int m_flags;
-};
 
 namespace hclNSBoneSpaceDeformer
 {
@@ -9073,13 +8978,6 @@ namespace ns_hclBoneSpaceDeformer_boneSpaceDeformOneBlendBlock_hclBoneSpaceSkinP
 // src: PC_PDB_2019 0x141e723c0
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	unsigned int m_numElements;
-	unsigned char m_stride;
-	unsigned int m_flags;
-};
 
 namespace hclNSBoneSpaceDeformer
 {
@@ -9281,13 +9179,6 @@ namespace ns_hclBoneSpaceDeformer_boneSpaceDeformOneBlendBlock_hclBoneSpaceSkinP
 // src: PC_PDB_2019 0x141e72540
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	unsigned int m_numElements;
-	unsigned char m_stride;
-	unsigned int m_flags;
-};
 
 namespace hclNSBoneSpaceDeformer
 {

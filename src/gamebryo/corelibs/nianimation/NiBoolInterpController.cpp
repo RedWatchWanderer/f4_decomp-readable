@@ -6,6 +6,9 @@
 #include "NiObject.h"
 #include <new>
 #include "shared/ConstructedObject.h"
+#include "types/NiSingleInterpController.h"
+#include "types/NiBoolInterpController.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c55660
 namespace ns_NiBoolInterpController_CopyMembers {
@@ -74,70 +77,31 @@ void NiBoolInterpController::NiSingleInterpController_LinkObject(NiStream& kStre
 }   // namespace ns_NiBoolInterpController_LinkObject
 
 // @f4 0x141c55690
-namespace ns_NiBoolInterpController_RegisterStreamables {
-// src: PC_PDB_2019 0x141c1f8c0
-class NiSingleInterpController
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);
-};
 
-class NiBoolInterpController : public NiSingleInterpController
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream) override;
-};
 
 // src: PC_PDB_2019 0x141c55690
 bool NiBoolInterpController::RegisterStreamables(NiStream& kStream)
 {
     return NiSingleInterpController::RegisterStreamables(kStream);
 }
-}   // namespace ns_NiBoolInterpController_RegisterStreamables
 
 // @f4 0x141c556a0
-namespace ns_NiBoolInterpController_SaveBinary {
-// src: PC_PDB_2019 0x141c1f910
-class NiSingleInterpController
-{
-public:
-    virtual void SaveBinary(NiStream& kStream);
-};
 
-class NiBoolInterpController : public NiSingleInterpController
-{
-public:
-    virtual void SaveBinary(NiStream& kStream) override;
-};
 
 // src: PC_PDB_2019 0x141c556a0
 void NiBoolInterpController::SaveBinary(NiStream& kStream)
 {
     NiSingleInterpController::SaveBinary(kStream);
 }
-}   // namespace ns_NiBoolInterpController_SaveBinary
 
 // @f4 0x141c556b0
-namespace ns_NiBoolInterpController_IsEqual {
-// src: PC_PDB_2019 0x141c1f950
-class NiSingleInterpController
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);
-};
 
-class NiBoolInterpController : public NiSingleInterpController
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject) override;
-};
 
 // src: PC_PDB_2019 0x141c556b0
 bool NiBoolInterpController::IsEqual(NiObject* pkObject)
 {
     return NiSingleInterpController::IsEqual(pkObject);
 }
-}   // namespace ns_NiBoolInterpController_IsEqual
 
 // @f4 0x141c55730
 namespace ns_NiBoolInterpController_SynchronizePoseInterpolator {
@@ -338,7 +302,6 @@ void* ScalarDeletingDestructor(NiBoolInterpControllerDtorView* object, unsigned 
 
 // @f4 0x141c558e0
 namespace ns_NiBoolInterpController_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiBoolInterpController_ms_RTTI;
 
 class NiBoolInterpController {

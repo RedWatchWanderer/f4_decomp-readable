@@ -1,7 +1,7 @@
 #include "BSTArray.h"
 #include <new>
+#include "types/ScrapHeap.h"
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pScrapHeap;

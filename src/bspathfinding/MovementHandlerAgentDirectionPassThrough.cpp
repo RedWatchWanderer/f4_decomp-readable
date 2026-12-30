@@ -11,6 +11,8 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "IMovementState.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x142548490
 namespace ns_MovementHandlerAgentDirectionPassThrough_ctor {
@@ -84,12 +86,8 @@ unsigned char MovementHandlerAgentDirectionPassThrough_QClassAgentSaveType() { r
 
 // @f4 0x1425485b0
 namespace ns_MovementHandlerAgentDirectionPassThrough_UpdateSmallDelta {
-struct IMovementState {
-    void GetRotation(NiMatrix3& arRotation) const;
-};
 
 class ScrapHeap;
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Allocator, unsigned int N>
 class BSTObjectArena : public Allocator {
@@ -307,7 +305,6 @@ AutoRegisterCreator<MovementHandlerAgentDirectionPassThrough, BSTCreateFactoryMa
 
 // @f4 0x142548770
 namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentDirectionPassThrough {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class MovementAgent;
@@ -480,7 +477,6 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 }   // namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentDirectionPassThrough
 
 // @f4 0x142548990
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentDirectionPassThrough {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -510,7 +506,6 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementHandlerAgentDirectionPassT
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentDirectionPassThrough
 
 // @f4 0x1425489e0
 extern int MemoryManager_Instance_uiinitFence;

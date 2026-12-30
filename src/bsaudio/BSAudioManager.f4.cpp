@@ -38,6 +38,17 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/Sound.h"
+#include "types/BSGameSound.h"
+#include "types/BSMultisound.h"
+#include "types/BSSoundInfo.h"
+#include "types/SoundMessageList.h"
+#include "types/SoundMessageStack.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BSAudioDataSrcBase.h"
+#include "types/NiObjectGarbage.h"
+#include "types/BSAudio.h"
+#include "types/BSNullImplAudio.h"
 
 // @f4 0x141ac96b0
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -250,8 +261,6 @@ extern char MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 void BSAudioAPIInitializer_InitSDM();
 
-class BSAudio {};
-class BSNullImplAudio : public BSAudio {};
 extern BSNullImplAudio NullAudioPlatform;
 
 class BSAudioManager {
@@ -441,7 +450,6 @@ public:
     }
 };
 
-class BSGameSound;
 
 // The sounds waiting on one loading request.
 struct PendingSoundRequest {
@@ -453,15 +461,7 @@ struct PendingSoundRequest {
 extern int32_t AudioLoadTask_uiTaskCount;                         // audio requests still being served
 extern BSTArray<PendingSoundRequest> PendingIOA;   // requests waiting for their sounds
 
-class SoundMessageList {
-public:
-    void Clear();
-};
 
-class SoundMessageStack {
-public:
-    void Clear();
-};
 
 class BSAudioManagerThread {
 public:
@@ -1007,7 +1007,6 @@ template<class T> struct ReadLockPolicy {
 };
 extern BSReadWriteLock StateMapRWLock;
 namespace BSCRC32 { void GenerateCRC(unsigned int&,unsigned int,unsigned int); }
-class BSSoundInfo { unsigned char soundState[37];public: bool bIsPaused; };
 template<class Key,class Value> class BSTDefaultScatterTable {};
 template<class Key,class Value,template<class,class>class Table=BSTDefaultScatterTable> class BSTHashMap {
  unsigned char policyState[12];
@@ -1730,7 +1729,6 @@ struct MemoryContextScope {
   MemoryContextScope() : previous(etMemContextS) { etMemContextS = 0x2f; }
   ~MemoryContextScope() { etMemContextS = previous; }
 };
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Alloc, unsigned N> class BSTObjectArena : public Alloc {
 public:
@@ -2550,7 +2548,6 @@ public:
     unsigned int bitForwarded : 1;
 };
 
-class SoundMessageList;
 
 class SoundMessageStack
 {
@@ -2782,11 +2779,6 @@ class BSTSmallArray<BSAudioMonitor::Request, 3>
 };
 
 class BSSoundMessage;
-class SoundMessageList
-{
-    BSSoundMessage* uiUnknown00;  // meaning unknown
-    BSSoundMessage* uiUnknown08;  // meaning unknown
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class RefManager>
@@ -2795,7 +2787,6 @@ class BSTSmartPointer
     T* pPtr;
 };
 
-class BSAudioDataSrcBase;
 
 class BSGameSound
 {
@@ -2910,9 +2901,6 @@ template <class K, class V, class T> struct BSTHashMapTraits {};
 template <class K, class V, template <class, class> class Table = BSTDefaultScatterTable>
 class BSTHashMap : public BSTHashMapTraits<K,V,Table<K,V> >, public Table<K,V> {};
 
-class SoundMessageStack;
-class BSSoundInfo;
-class BSMultisound;
 
 class BSAudioManager
 {
@@ -3111,11 +3099,6 @@ protected:
     static void UpdateInitState(char* pBuffer, unsigned int* pFence);
 };
 
-class BSGameSound;
-class BSMultisound;
-class BSSoundInfo;
-class SoundMessageList;
-class SoundMessageStack;
 namespace BSResource { struct ID; }
 
 class BSAudio
@@ -3466,7 +3449,6 @@ namespace BSCRC32 {
 }
 
 // src: PC_PDB_2019 (class name).  Reasoned layout.
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void Deallocate();
@@ -3569,7 +3551,6 @@ void BSAudioManager::GetForwardingList(unsigned int auiSoundID, BSScrapArray<uns
 
 // @f4 0x141ad3330
 namespace ns_BSAudioManager_UpdateMultisounds {
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Alloc, unsigned N>
 class BSTObjectArena : private Alloc {
@@ -3593,7 +3574,6 @@ public:
 
 extern BSReadWriteLock MultisoundMapRWLock;
 
-class BSMultisound;
 class BSAudioManager;
 
 struct MultisoundEntry {
@@ -3931,7 +3911,6 @@ public:
 
 
 class BSSoundMessage;
-class BSAudioDataSrcBase;
 class BSGameSound {
 public:
     virtual ~BSGameSound();
@@ -4128,11 +4107,6 @@ struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
     BSTScatterTableEntry* pNext;
 };
 
-// src: PDB 1.10.155 (struct template BSTScatterTableHeapAllocator)
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 namespace BSCRC32
 {
@@ -4899,11 +4873,6 @@ BSSoundInfo* FreeSoundInfoStack::Pop(){
 // @f4 0x142bfcbf0
 namespace ns_atexit_NullMessageC {
 
-class NiObjectGarbage
-{
-public:
-    static bool Add(const NiPointer<NiRefObject>& arObject);
-};
 
 // A pointer whose object is handed to the garbage list when the pointer goes away.
 class NiGarbagePointer : public NiPointer<NiRefObject>

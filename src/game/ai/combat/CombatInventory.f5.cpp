@@ -18,6 +18,9 @@
 #include <utility>
 #include "TESForm.h"
 #include "shared/HandleManager.h"
+#include "types/CombatController.h"
+#include "types/EquipSlotData.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x14103f5c0
 namespace ns_CombatInventory_FindCurrentMaximumScoreItem {
@@ -116,7 +119,6 @@ public:
     CombatInventoryItemSlot Slot;
 };
 
-class CombatController;
 
 class CombatInventory
 {
@@ -202,7 +204,6 @@ namespace ns_CombatInventory_DetermineEquipment {
 class CombatController;
 class ActorValueInfo;
 class TESBoundObject;
-class EquipSlotData;
 class CombatInventoryItem;
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -312,10 +313,6 @@ public:
 // Actor::CanMove  src: PC_PDB_2019 0x140d89c60
 bool Actor_CanMove(const Actor* actor);
 
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-    virtual ~TBO_InstanceData();
-};
 
 class BGSObjectInstance {
 public:

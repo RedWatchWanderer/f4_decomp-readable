@@ -11,6 +11,10 @@
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpShapeQueryInfo.h"
 #include "hknpSolverInfo.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hkGeometry.h"
+#include "types/hkLocalFrame.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x1414db1e0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -23,16 +27,12 @@ namespace ns_hknpBodyCinfo_ctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 template<class T0> class hkBlockStream;
-class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
 	struct Block;
 }
 namespace hkBlockStreamBase {
 	class Stream;
 }
-struct hkGeometry;
-class hkLocalFrame;
-class hkRefCountedProperties;
 namespace hkcdGsk {
 	struct Cache;
 }
@@ -77,10 +77,6 @@ struct hknpBodyQualityIdBaseDiscriminant
 };
 struct hknpMaterialIdBaseDiscriminant
 {
-};
-class hkLocalFrame : public hkReferencedObject
-{
-public:
 };
 hknpBodyCinfo::hknpBodyCinfo()
 {

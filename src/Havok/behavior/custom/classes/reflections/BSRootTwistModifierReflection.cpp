@@ -1,5 +1,6 @@
 // Functions of Havok/behavior/custom/classes/reflections/BSRootTwistModifierReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141df29b0
 // Same code as 0x1414d8440 (matched). Original name unknown.
@@ -33,11 +34,6 @@ void cleanupLoadedObjectBSRootTwistModifier(Object* apArg1)
 namespace ns_getVtableBSRootTwistModifier {
 // src: PC_PDB_2019 0x141df29e0
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_i;
-};
 
 class BSRootTwistModifier
 {

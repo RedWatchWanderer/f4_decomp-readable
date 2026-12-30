@@ -27,6 +27,12 @@
 #include "shared/IBSTCreator.h"
 #include "BSTSingletonImplicit.h"
 #include "fields/BGSProcedureHoldPositionExecState.h"
+#include "types/BGSProcessContext.h"
+#include "types/CombatController.h"
+#include "shared/IAIWorldLocation.h"
+#include "types/IPackageDataAIWorldLocationHandle.h"
+#include "types/TESPackage.h"
+#include "types/CustomActorPackageData.h"
 
 // @f4 0x1406e3dd0
 namespace ns_BGSProcedureHoldPosition_lambda_3763db3e_ctor {
@@ -147,11 +153,6 @@ uint32_t BGSProcedureHoldPosition::GetNumParamsExpected()
 namespace ns_BGSProcedureHoldPosition_Process {
 class BGSProcedureBase;
 class BGSProcedureHoldPosition;
-class BGSProcessContext;
-class CombatController;
-class IAIWorldLocation;
-class IPackageDataAIWorldLocationHandle;
-class TESPackage;
 class BGSProcedureBase {
 public:
     IPackageDataAIWorldLocationHandle * AllocateLocation(BGSProcessContext &, unsigned int, IAIWorldLocation const *&) const;
@@ -159,14 +160,6 @@ public:
 class BGSProcedureHoldPosition {
 public:
     virtual void Process(BGSProcessContext & arContext) const;
-};
-class BGSProcessContext {
-public:
-    void SetNodeFailed();
-};
-class CombatController {
-public:
-    void StartHoldPosition(TESPackage *, IAIWorldLocation const *, IAIWorldLocation const *, IAIWorldLocation const *);
 };
 
 // src: PC_PDB_2019 0x1406e3ef0
@@ -466,7 +459,6 @@ public:
     uint8_t pad18[0x30 - 0x18];
 };
 
-class CustomActorPackageData;
 
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
@@ -613,7 +605,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer
 {
 };
 
-class CustomActorPackageData;
 
 // src: RTTI (IAIWorldLocation)
 class IAIWorldLocation

@@ -13,6 +13,7 @@
 #include <xmmintrin.h>
 #include "shared/CFilter.h"
 #include "hknpCollisionTypes.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x141da5810
 extern float real_43800000;
@@ -80,7 +81,6 @@ extern const XMVECTORI32 g_XMMask3;
 }   // namespace DirectX
 
 // src: PC_PDB_2019 (hknpShape and its bases)
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -233,7 +233,6 @@ struct hkcdRay
 };
 
 // src: reasoned (hknpShapeCastQuery)
-class hknpBody;
 struct hknpShapeCastQuery : public hknpCollisionQuery
 {
     hknpShapeCastQuery(const hknpShape& arShape, hkVector4fParameter arStart, hkVector4fParameter arEnd)
@@ -390,7 +389,6 @@ struct hkRelArray
 };
 
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:

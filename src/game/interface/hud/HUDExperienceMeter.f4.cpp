@@ -10,6 +10,8 @@
 #include "BSTEventSink.h"
 #include "Actor.h"
 #include "shared/BSTValueRequestEvent.h"
+#include "types/HUDModeInitParams.h"
+#include "types/ExperienceMeterDisplayData.h"
 
 // @f4 0x140a2e380
 namespace ns_HUDExperienceMeter_ctor {
@@ -206,7 +208,6 @@ public:
 };
 
 // The HUD modes a HUD part shows in.  src: PC_PDB_2019 (struct name)
-struct HUDModeInitParams;
 
 // One part of the HUD.  src: PC_PDB_2019 (class name); size src: reasoned (the first member of each part at +0xF8)
 class HUDComponentBase : public BSGFxShaderFXTarget {
@@ -420,13 +421,6 @@ public:
     bool hasValue;
 };
 
-struct ExperienceMeterDisplayData
-{
-    unsigned int XPAmount;   // 00
-    float ProgressPercent;   // 04
-    bool ShowLevelUp;        // 08
-    bool SyncedXP;           // 09
-};
 
 struct ExperienceMeterDisplayEvent;
 

@@ -13,6 +13,8 @@
 #include "shared/ManagedObject.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "types/NiNode.h"
+#include "types/BSNiNode.h"
 
 // @f4 0x141cadff0
 namespace ns_BSValueNode_CreateClone {
@@ -315,20 +317,8 @@ void BSValueNode_NiNode_SaveBinary::BSValueNode_SaveBinary(Stream* stream)
 }   // namespace ns_BSValueNode_SaveBinary
 
 // @f4 0x141cae260
-namespace ns_BSValueNode_IsEqual {
-class NiObject;  // src: PC_PDB_2019 0x141cae260
 
-// src: PC_PDB_2019 0x141cae260
-class NiNode {
-public:
-    virtual bool IsEqual(NiObject* apObject);
-};
 
-// src: reasoned
-class BSNiNode : public NiNode {
-public:
-    uint8_t padBSNiNode[0x138];  // src: reasoned
-};
 
 // src: PC_PDB_2019 0x141cae260
 class BSValueNode : public BSNiNode {
@@ -351,7 +341,6 @@ bool BSValueNode::IsEqual(NiObject* apObject) {
     }
     return bEqual;
 }
-}   // namespace ns_BSValueNode_IsEqual
 
 // @f4 0x141cae2c0
 namespace ns_BSValueNode_CreateObject {

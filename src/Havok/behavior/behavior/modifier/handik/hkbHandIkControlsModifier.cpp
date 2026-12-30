@@ -9,6 +9,7 @@
 #include "shared/HashSlot.h"
 #include "shared/ThreadData.h"
 #include "hkbContext.h"
+#include "types/hkbHandle.h"
 
 // @f4 0x141edf850
 namespace ns_hkbHandIkControlsModifier_deactivate {
@@ -59,7 +60,6 @@ void hkbHandIkControlsModifier_modify(void* apArg1, void* apArg2, void* apArg3)
 }
 
 // @f4 0x141edfaa0
-namespace ns_hkbHandIkControlsModifier_ctor_hkFinishLoadedObjectFlag {
 class hkbNode {
 public:
   virtual ~hkbNode();
@@ -84,7 +84,6 @@ hkbHandIkControlsModifier::hkbHandIkControlsModifier(hkFinishLoadedObjectFlag f)
 {
   if (f.m_finishing) m_flagByte = 0x4e;
 }
-}   // namespace ns_hkbHandIkControlsModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141edffc0
 namespace ns_hkArray_hkbHandIkControlsModifier_Hand_hkContainerHeapAllocator_dtor {
@@ -433,7 +432,6 @@ public:
     int m_capacityAndFlags;
 };
 
-class hkbHandle;
 
 struct hkbHandIkControlData
 {

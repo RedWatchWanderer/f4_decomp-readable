@@ -7,6 +7,10 @@
 #include <xmmintrin.h>
 #include "fields/hkMonitorStream.h"
 #include "fields/hknpSdfDetectorTimers.h"
+#include "hknpCollisionTypes.h"
+#include "types/hknpCvxCvxDetectorTimers.h"
+#include "types/hknpSdfDetectorTimers.h"
+#include "types/hknpCvxCompositeTimers.h"
 
 // @f4 0x1419d1870
 namespace ns_hknpCvxCvxDetectorTimers_exportTimers {
@@ -605,22 +609,9 @@ namespace ns_hknpCollideTimers_clear {
 #define g_vectorfConstants g_vectorfConstants_2
 #undef g_vectorfConstants
 
-class hkMonitorStream;
 
-struct hknpCvxCvxDetectorTimers {
-    void exportTimers(hkMonitorStream* stream);
-    hkUint32 m_timerWords[42];
-};
 
-struct hknpSdfDetectorTimers {
-    void exportTimers(hkMonitorStream* stream);
-    hkUint32 m_timerWords[12];
-};
 
-struct hknpCvxCompositeTimers {
-    void exportTimers(hkMonitorStream* stream);
-    hkUint32 m_timerWords[100];
-};
 
 struct hknpCompositeCompositeTimers {
     void exportTimers(hkMonitorStream* stream);

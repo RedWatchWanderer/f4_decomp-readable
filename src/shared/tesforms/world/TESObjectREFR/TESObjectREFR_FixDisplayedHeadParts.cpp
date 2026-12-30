@@ -10,11 +10,11 @@
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "SEX.h"
 #include "TESObjectREFR.h"
+#include "types/BSGeometrySegmentData.h"
 
 class BGSBodyPart;
 class BGSHeadPart;
 class BSGeometry;
-class BSGeometrySegmentData;
 class ExtraDataList;
 class NiNode;
 class TESBoundObject;
@@ -88,10 +88,6 @@ public:
   virtual void unresolved_vfunc_57();
   virtual void unresolved_vfunc_58();
   virtual BSGeometrySegmentData *GetSegmentData() const;
-};
-class BSGeometrySegmentData {
-public:
-  void EnableAllSegments();
 };
 template <class T> class NiTObjectArray {
 public:

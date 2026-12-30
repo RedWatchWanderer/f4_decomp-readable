@@ -9,6 +9,12 @@
 #include "TESForm.h"
 #include <xmmintrin.h>
 #include "Actor.h"
+#include "types/NiNode.h"
+#include "types/NiRTTI.h"
+#include "NiObject.h"
+#include "NiObjectNET.h"
+#include "NiPoint4.h"
+#include "shared/NiQuaternion.h"
 
 // @f4 0x1402001f0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -41,20 +47,8 @@ public:
     uint8_t unknown020[0xf0];
 };
 
-class NiNode;
-class NiRTTI;
 
-// src: PDB 1.10.155 (base; the size, 0x10)
-class NiObject : public NiRefObject
-{
-};
 
-// src: PDB 1.10.155 (base; the size, 0x28)
-class NiObjectNET : public NiObject
-{
-public:
-    uint8_t unknown010[0x18];
-};
 
 // src: PDB 1.10.155 (base, the conversion to __m128, the constructor from __m128, the operators; the size, 0x10)
 class __declspec(align(16)) NiPoint3A : public NiPoint3 // aligned point, as in the game's 16-byte aligned copies (without alignment 487 vs 484 bytes)
@@ -71,12 +65,6 @@ public:
     NiPoint3A operator+(const NiPoint3A& pt) const { return NiPoint3A(_mm_add_ps(pt, *this)); }
 };
 
-// src: PDB 1.10.155 (members)
-class NiPoint4
-{
-public:
-    float m_pt[4];
-};
 
 // src: PDB 1.10.155 (member)
 class NiMatrix3
@@ -121,19 +109,7 @@ public:
     uint8_t unknown0b0[0x70];
 };
 
-// src: PDB 1.10.155 (base; the size, 0x140)
-class NiNode : public NiAVObject
-{
-public:
-    uint8_t unknown120[0x20];
-};
 
-// src: PDB 1.10.155 (members)
-class NiQuaternion
-{
-public:
-    uint8_t unknown000[0x10];
-};
 
 namespace BSConnectPoint
 {

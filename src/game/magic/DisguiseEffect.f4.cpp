@@ -8,6 +8,8 @@
 #include "shared/HandleManager.h"
 #include "BSTSingletonSDM.h"
 #include "shared/BSSemaphore.h"
+#include "types/PositionPlayerEvent.h"
+#include "types/DetectionListener.h"
 
 // @f4 0x140c5b5d0
 namespace ns_DisguiseEffect_CheckTarget {
@@ -510,14 +512,12 @@ public:
     }
 };
 
-struct PositionPlayerEvent;
 
 
 
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
-class DetectionListener;
 
 enum DETECTION_PRIORITY // src: PC_PDB_2019 (name); the one value used here
 {

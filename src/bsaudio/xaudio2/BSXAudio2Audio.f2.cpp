@@ -1,6 +1,7 @@
 // Functions of bsaudio/xaudio2/BSXAudio2Audio in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <math.h>
+#include "types/XAUDIO2FX_REVERB_I3DL2_PARAMETERS.h"
 
 // @f4 0x141af40f0
 namespace ns_MonitorAPO_Process {
@@ -85,21 +86,6 @@ struct XAUDIO2FX_REVERB_PARAMETERS {
 	int DisableLateField;
 };
 
-struct XAUDIO2FX_REVERB_I3DL2_PARAMETERS {
-	float WetDryMix;
-	int Room;
-	int RoomHF;
-	float RoomRolloffFactor;
-	float DecayTime;
-	float DecayHFRatio;
-	int Reflections;
-	float ReflectionsDelay;
-	int Reverb;
-	float ReverbDelay;
-	float Diffusion;
-	float Density;
-	float HFReference;
-};
 
 void ReverbConvertI3DL2ToNative(const XAUDIO2FX_REVERB_I3DL2_PARAMETERS* pI3DL2, XAUDIO2FX_REVERB_PARAMETERS* pNative)
 {

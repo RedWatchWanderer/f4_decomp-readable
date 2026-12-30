@@ -47,6 +47,9 @@
 #include "fields/CombatPathingRequestAdapter.h"
 #include "fields/CombatPathingRequestMultiGoal.h"
 #include "fields/BGSSaveGameBuffer.h"
+#include "types/BSNavmesh.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BSPathingStreamWrite.h"
 
 // @f4 0x1411ed3e0
 namespace ns_CombatPathingRequest_lambda_3917b636_operator_call {
@@ -1140,7 +1143,6 @@ extern void PathingStreamSaveGame_dtor(PathingStreamSaveGame *);
 struct CombatObject;
 extern void CombatObjectT_Save_CombatObject(BGSSaveGameBuffer *, CombatObject *);
 extern void CombatFlagsT_int_SaveGame(const void *flags, BGSSaveGameBuffer *);
-struct BSPathingStreamWrite;
 extern void BSPathingRequest_Write(const void *, PathingStreamSaveGame &);
 
 class BSPathingRequest {
@@ -3736,7 +3738,6 @@ AutoRegisterFactory<BSTDerivedCreator<CombatPathingSearchArea, CombatObjectBase 
 }   // namespace ns_AutoRegisterFactory_ctor_CombatPathingSearchArea
 
 // @f4 0x1411f19b0
-namespace ns_AutoRegisterPathBuilderFactory_ctor_CombatPathingRequestMultiGoal {
 class CombatPathingRequestMultiGoal;
 class CombatPathingRequestBuilder;
 
@@ -3774,7 +3775,6 @@ AutoRegisterPathBuilderFactory<Request, Builder>::AutoRegisterPathBuilderFactory
 }
 
 template AutoRegisterPathBuilderFactory<CombatPathingRequestMultiGoal, CombatPathingRequestBuilder>::AutoRegisterPathBuilderFactory(unsigned int);
-}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_CombatPathingRequestMultiGoal
 
 // @f4 0x1411f1a70
 namespace ns_AutoRegisterPathBuilderFactory_ctor_CombatPathingRequestStandard {
@@ -4236,7 +4236,6 @@ public:
 };
 
 // src: PC_PDB_2019 (CombatPathingGoalPolicyMultiGoal, reduced)
-class BSNavmesh;
 class CombatPathingGoalPolicyMultiGoal
 {
 public:
@@ -7227,7 +7226,6 @@ public:
     }
 };
 
-class BSNavmesh;
 struct BSFastNavmeshTriLocation {
     BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -7243,9 +7241,6 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk1c;
 };
 
-struct BSFastNavmeshEdgeHandle {
-    uint64_t pNavMesh;
-};
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
 public:

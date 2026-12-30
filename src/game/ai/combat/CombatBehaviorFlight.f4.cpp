@@ -39,6 +39,18 @@
 #include "shared/CombatBehaviorStack.h"
 #include "BSTSingletonSDM.h"
 #include "shared/BSSemaphore.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/CombatGroup.h"
+#include "types/CombatBlackboard.h"
+#include "types/TESCombatStyle.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "shared/CombatBehaviorContextChild.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/PositionPlayerEvent.h"
 
 // @f4 0x14114ea40
 namespace ns_CombatBehaviorTakeoff_Enter {
@@ -748,7 +760,6 @@ public:
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-class BGSLoadGameBuffer;
 
 class CombatObjectBase : public NiRefObject
 {
@@ -835,10 +846,6 @@ class BSPointerHandle : public Handle {
 
 
 
-class Actor : public TESObjectREFR {
-public:
-    bool IsMidAction();
-};
 
 
 template <class T, class Manager>
@@ -882,13 +889,9 @@ public:
     T* pPtr;
 };
 
-class CombatGroup;
 class CombatState;
 class CombatInventory;
-class CombatBlackboard;
-class TESCombatStyle;
 class CombatAimController;
-class CombatViewController;
 class CombatArea;
 class CombatTargetSelector;
 class CombatController {
@@ -969,7 +972,6 @@ public:
     static CombatController* GetCurrentCombatController();
 };
 
-class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     void* pUnknown000;
@@ -1028,7 +1030,6 @@ inline CombatController* CombatBehaviorController::GetCurrentCombatController()
     return CombatBehaviorController_pCurrentThread->pController->pCombatController;
 }
 
-class BGSLoadGameBuffer;
 
 class CombatPath : public NiRefObject {
 public:
@@ -1102,40 +1103,6 @@ public:
 };
 
 
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; 0x110 bytes)
-// src: reasoned layout (the members from 30 are not used here)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    uint64_t unk30;                     // 30
-    uint64_t unk38;                     // 38
-    uint64_t unk40;                     // 40
-    uint64_t unk48;                     // 48
-    uint64_t unk50;                     // 50
-    uint64_t unk58;                     // 58
-    uint64_t unk60;                     // 60
-    uint64_t pSinksA_pBuffer;                     // 68
-    uint64_t unk70;                     // 70
-    uint64_t unk78;                     // 78
-    uint64_t pPendingRegistersA_pBuffer;                     // 80
-    uint64_t unk88;                     // 88
-    uint64_t unk90;                     // 90
-    uint64_t pPendingUnregistersA_pBuffer;                     // 98
-    uint64_t unka0;                     // a0
-    uint64_t unka8;                     // a8
-    uint64_t unkb0;                     // b0
-    uint64_t pParentCell;                     // b8
-    uint64_t unkc0;                     // c0
-    uint64_t unkc8;                     // c8
-    uint64_t unkd0;                     // d0
-    uint64_t unkd8;                     // d8
-    uint64_t data_pObjectReference;                     // e0
-    uint64_t unke8;                     // e8
-    uint64_t pLoadedData;                     // f0
-    uint64_t pInventoryList;                     // f8
-    uint64_t spExtraList_pPtr;                    // 100
-    uint64_t unk108;                    // 108
-};
 
 
 // src: RTTI (ActorState)
@@ -1641,7 +1608,6 @@ public:
     T Flags;
 };
 
-class BGSLoadGameBuffer;
 
 // src: PC_PDB_2019 CombatObject  (game/ai/combat/combatobject.h)
 class CombatObject : public NiRefObject
@@ -1701,8 +1667,6 @@ public:
     TESForm* pSpace;
 };
 
-class BSNavmeshInfo;
-class BSPathingCell;
 
 // src: PC_PDB_2019 FindTriangleForLocationFilter  (bspathfinding/bspathfind.h)
 struct FindTriangleForLocationFilter
@@ -1827,13 +1791,6 @@ public:
 // placeholder name).  src: PC_PDB_2019 0x1458cee98
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
-class CombatBehaviorStack
-{
-public:
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize;
-    unsigned int uiSize;
-};
 
 // src: PC_PDB_2019 BSTTuple<T1,T2>  (bscore/bsttuple.h)
 template <class T1, class T2>
@@ -2006,10 +1963,6 @@ public:
 extern unsigned int CombatBehaviorTrackedFlightAction_uiActiveCount;
 extern unsigned int CombatBehaviorTrackedFlightAction_CombatBehaviorLand_uiActiveCount;
 
-template <class TContext, class TParent>
-class CombatBehaviorContextChild : public TParent
-{
-};
 
 template <class TContext>
 class CombatBehaviorContextAction
@@ -2170,12 +2123,6 @@ public:
     Handle m_handle;
 };
 
-// src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0)
-class Actor : public TESObjectREFR
-{
-public:
-    void ClearFurniture();     // src: PC_PDB_2019 0x140d79c60
-};
 
 // src: PC_PDB_2019 (NiPointer<Actor>)
 // Q14: this stand-in has no destructor; the reference it holds is dropped by BSScopedHandleRef below.
@@ -2640,7 +2587,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
 };
 
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value>
 struct BSTScatterTableKernel : BSTScatterTableTraits<Key, Value>, BSTScatterTableDefaultHashPolicy<Key>
@@ -3688,7 +3634,6 @@ public:
     }
 };
 
-struct PositionPlayerEvent;
 
 
 
@@ -3824,7 +3769,6 @@ public:
     T* m_pObject;
 };
 
-class Actor;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
 template <class T, class Manager>
@@ -3834,17 +3778,6 @@ public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer) throw();
 };
 
-// src: PC_PDB_2019 (Actor: its BSHandleRefObject at 0x20)
-class Actor
-{
-public:
-    float GetRadius() const throw();
-    void IncRefCount() { kHandleRefObject.IncRefCount(); }
-    void DecRefCount() { kHandleRefObject.DecRefCount(); }
-
-    char cFormData[0x20];
-    BSHandleRefObject kHandleRefObject;   // 0x20
-};
 
 // An actor looked up from its handle, held while the holder lives.
 class ActorPtr
@@ -3940,8 +3873,6 @@ public:
 };
 
 // A position on the navmesh.  src: PC_PDB_2019 BSPathingLocation
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingLocation {
 public:
     BSPathingLocation(const BSPathingLocation& other);
@@ -4005,13 +3936,7 @@ uint32_t Unknown_Array::BSTArray_BSPathingGoal_BSScrapArrayAllocator_Add(const B
 
 // @f4 0x14115b060
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_LoadGame {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-};
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 
 
@@ -4029,7 +3954,6 @@ class CombatTrackTargetAimController : public NiRefObject {
 };
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -4156,13 +4080,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorHover>::LoadGame(CombatBehav
 
 // @f4 0x14115b260
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorOrbitDistant_LoadGame {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-};
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 
 
@@ -4176,7 +4094,6 @@ class CombatPath : public CombatObject {
 };
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>

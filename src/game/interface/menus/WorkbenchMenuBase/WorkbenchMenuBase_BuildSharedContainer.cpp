@@ -4,10 +4,10 @@
 #include "TESObjectREFR.h"
 #include "MemoryManager.h"
 #include <new>
+#include "types/BGSKeyword.h"
+#include "types/TESContainer.h"
 
-class BGSKeyword;
 class BGSLocation;
-class TESContainer;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 struct InventoryItems : BSTArrayHeapAllocator, BSTArrayBase {};
 class BGSInventoryList {

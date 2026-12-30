@@ -6,7 +6,6 @@
 
 // @f4 0x14200fb40
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hclBendStiffnessConstraintSetMx_solveSingles {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 // src: reasoned from the timer entries and the thread-local monitor stream
@@ -96,5 +95,4 @@ void hclBendStiffnessConstraintSetMx::_solveSingles(hkVector4f* __restrict posit
         stream->m_end = timer + 1;
     }
 }
-}   // namespace ns_hclBendStiffnessConstraintSetMx_solveSingles
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

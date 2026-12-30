@@ -21,6 +21,7 @@
 
 #include <DirectXMath.h>
 #include "shared/HandleManager.h"
+#include "AIProcess.h"
 
 // src: PC_PDB_2019 0x1402ae970 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -324,12 +325,6 @@ public:
     uint8_t unknown0f0[0x20];
 };
 
-// src: PDB 1.10.155 (class AIProcess, StoreDismemberedLimbNode)
-class AIProcess
-{
-public:
-    void StoreDismemberedLimbNode(BGSBodyPartDefs::LIMB_ENUM aeLimb, NiNode* apNode);
-};
 
 // src: PDB 1.10.155 (base, the non-virtual members this function calls, the members at their offsets, the size, 0x490;
 // a private copy of the flag-only kit header, counted debt)

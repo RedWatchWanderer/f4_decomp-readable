@@ -9,6 +9,9 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSMultiBound.h"
+#include "types/BSMultiBoundSphere.h"
 
 // @f4 0x140e92af0
 namespace ns_HighActorCuller_lambda_3917b636_operator_call {
@@ -56,9 +59,6 @@ extern "C" void* HighActorCuller_vftable;
 extern "C" void* BSFadeNodeCuller_vftable;
 extern "C" void NiCullingProcess_ctor(void* self, uint32_t value);
 
-class BSMultiBoundNode;
-class BSMultiBound;
-class BSMultiBoundSphere;
 struct HighActorCuller {
     void* vtable;
     uint32_t eType;
@@ -142,7 +142,6 @@ public:
 class BSFadeNodeCuller : public NiCullingProcess {
   char cullerState[256];
 };
-class BSMultiBound;
 class TESObjectREFR {};
 class Actor : public TESObjectREFR {
 public:

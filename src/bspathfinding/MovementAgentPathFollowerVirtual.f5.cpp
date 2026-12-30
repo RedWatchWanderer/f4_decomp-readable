@@ -5,6 +5,8 @@
 #include <float.h>
 #include <intrin.h>
 #include <limits.h>
+#include "types/BSPathingGoal.h"
+#include "shared/BSPathingLockData.h"
 
 // @f4 0x142543110
 namespace ns_MovementAgentPathFollowerVirtual_ProcessFollowingVirtualPath {
@@ -61,17 +63,6 @@ struct ScopedPathingLocation : BSPathingLocation {
   ~ScopedPathingLocation() { BSPathingLocation_dtor(this); }
 };
 
-class BSPathingGoal {
-public:
-  float GetZAngle(const NiPoint3 &arLocation, float afOnFailureValue) const;
-  NiPoint3 TargetPoint;
-  float fTargetAngleTolerance;
-  BSPathingLocation Location;
-  float fZDelta;
-  float fGoalRadius;
-  float fNormalizedSpeedAtGoal;
-};
-class BSPathingLockData;
 class BSPathingActorAttributes {
 public:
   float fRadius;

@@ -3,6 +3,7 @@
 #include "shared/Texture.h"
 #include "shared/ImageSpaceEffectParam.h"
 #include "shared/NiTPrimitiveArray.h"
+#include "types/ImageSpaceTexture.h"
 
 // @f4 0x1428d0890
 namespace ns_ImageSpaceEffectDepthOfField_dtor {
@@ -457,13 +458,6 @@ void ImageSpaceEffectDepthOfField_BorrowTextures(Object* param)
 }   // namespace ns_ImageSpaceEffectDepthOfField_BorrowTextures
 
 // @f4 0x1428d1530
-namespace ns_ImageSpaceEffectDepthOfField_ReturnTextures {
-// src: PC_PDB_2019 (ImageSpaceTexture)
-class ImageSpaceTexture
-{
-public:
-    void ClearTexture();
-};
 
 
 // src: PC_PDB_2019 (ImageSpaceEffect, reduced)
@@ -505,7 +499,6 @@ void ImageSpaceEffectDepthOfField::ReturnTextures()
     if (TextureA.GetAt(5))
         TextureA.SetAt(5, 0);
 }
-}   // namespace ns_ImageSpaceEffectDepthOfField_ReturnTextures
 
 // @f4 0x1428d1620
 extern int MemoryManager_Instance_uiinitFence;

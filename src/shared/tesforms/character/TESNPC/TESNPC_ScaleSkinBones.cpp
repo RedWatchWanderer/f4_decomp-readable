@@ -9,6 +9,7 @@
 #include "BSReadWriteLock.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "SEX.h"
+#include "types/BGSInventoryItem.h"
 
 class BipedAnim;
 struct BipedPtr {
@@ -93,12 +94,6 @@ template <class L> struct ReadPolicy {
   static void Unlock(L &l) { BSReadWriteLock_UnlockRead(&l); }
 };
 
-class BGSInventoryItem {
-public:
-  TESBoundObject *pObject;
-  void *spStackData;
-  bool IsEquipped(unsigned) const;
-};
 
 class BGSInventoryList {
 public:

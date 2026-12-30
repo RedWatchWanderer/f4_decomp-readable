@@ -8,13 +8,13 @@
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
 #include "NiAVObject.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x141627370
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_BShkbAnimationGraph_ChangeMotionOnAttachmentsImpl {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 template <class T, class Allocator, int PageSize>
 class BSTObjectArena : private Allocator {
 public:

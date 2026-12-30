@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "SEX.h"
+#include "types/BGSDialogueBranch.h"
 
 namespace BSStringPool
 {
@@ -87,7 +88,6 @@ public:
     };
 };
 
-class BGSDialogueBranch;
 class TESRace;
 class Actor;
 

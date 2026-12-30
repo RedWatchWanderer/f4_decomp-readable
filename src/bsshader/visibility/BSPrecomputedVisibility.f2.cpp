@@ -11,6 +11,7 @@
 #include "shared/NiTNewInterface.h"
 #include "NiPointer.h"
 #include "shared/BSTArrayConstIterator.h"
+#include "types/BSGeometry.h"
 
 // @f4 0x1427ad1f0
 namespace ns_BSPrecomputedVisibility_CellVisibilityData_CheckPointInTome {
@@ -236,9 +237,6 @@ public:
     uint8_t unknown11c[0x4];
 };
 
-class BSGeometry : public NiAVObject
-{
-};
 
 class NiNode : public NiAVObject
 {
@@ -821,9 +819,6 @@ public:
     uint8_t unknown11c[0x4];
 };
 
-class BSGeometry : public NiAVObject
-{
-};
 
 class NiNode : public NiAVObject
 {

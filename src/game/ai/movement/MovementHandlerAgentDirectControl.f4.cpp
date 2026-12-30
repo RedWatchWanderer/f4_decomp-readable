@@ -5,6 +5,7 @@
 #include <new>
 #include <math.h>
 #include <stdint.h>
+#include "shared/IMovementControllerRegisterInterface.h"
 
 // @f4 0x140f37e60
 namespace ns_MovementHandlerAgentDirectControl_UpdateSmallDelta {
@@ -63,7 +64,6 @@ public:
 };
 class MovementHandlerAgent : public MovementAgent,
                              public IMovementHandlerAgent {};
-class IMovementControllerRegisterInterface;
 class MovementHandlerAgentDirectControl : public MovementHandlerAgent {
 public:
   struct StateData {

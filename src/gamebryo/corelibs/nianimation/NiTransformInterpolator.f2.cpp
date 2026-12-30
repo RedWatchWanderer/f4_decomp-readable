@@ -7,6 +7,7 @@
 #include <cmath>
 #include <math.h>
 #include "NiPointer.h"
+#include "types/NiKeyBasedInterpolator.h"
 
 // @f4 0x141c1fde0
 namespace ns_NiTransformInterpolator_LoadBinary {
@@ -188,7 +189,6 @@ bool NiTransformInterpolator_Update_NiQuatTransform(Interpolator* self, float ti
 }   // namespace ns_NiTransformInterpolator_Update_NiQuatTransform
 
 // @f4 0x141c20600
-namespace ns_NiTransformInterpolator_GetChannelPosed {
 extern "C" { extern float real_ff7fffff; }
 
 struct InterpBase {
@@ -294,7 +294,6 @@ bool NiTransformInterpolator::GetChannelPosed(unsigned short usChannel) const
         return false;
     }
 }
-}   // namespace ns_NiTransformInterpolator_GetChannelPosed
 
 // @f4 0x141c206b0
 namespace ns_NiTransformInterpolator_Collapse {
@@ -368,13 +367,6 @@ public:
   NiRotKey *m_pkRotKeys;
   NiPosKey *m_pkPosKeys;
   NiFloatKey *m_pkScaleKeys;
-};
-class NiKeyBasedInterpolator {
-public:
-  virtual void Collapse();
-
-private:
-  char interpolatorState[0x10];
 };
 class NiTransformInterpolator : public NiKeyBasedInterpolator {
 public:

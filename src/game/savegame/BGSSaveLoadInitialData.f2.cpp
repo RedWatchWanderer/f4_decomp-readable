@@ -4,6 +4,8 @@
 #include "NiAVObject.h"
 #include "ENUM_FORM_ID.h"
 #include "BSPointerHandle.h"
+#include "types/BGSPrimitive.h"
+#include "types/BGSObjectInstanceExtra.h"
 
 // @f4 0x140ceb4a0
 namespace ns_BGSSaveLoadInitialData_LoadInitialData {
@@ -348,9 +350,7 @@ inline Actor *AsActor(TESForm *apForm) {
   return apForm->cFormType == 0x41 ? static_cast<Actor *>(apForm) : 0;
 }
 
-class BGSPrimitive;
 class INSTANCE_FILTER;
-class BGSObjectInstanceExtra;
 struct NEW_REFR_DATA {
   virtual void HandlePre3D(TESObjectREFR *) {}
   NiPoint3 Location;

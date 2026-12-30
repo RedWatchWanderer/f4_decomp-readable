@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "shared/IOTask.h"
 #include "shared/QueuedFile.h"
+#include "types/QueuedChildren.h"
 
 // Layouts: PC_PDB_2019 class facts (credit mathisto), names and offsets as the PDB gives them.
 
@@ -47,7 +48,6 @@ enum BS_TASK_STATE {};
 
 
 
-class QueuedChildren;
 
 
 namespace BSResource {

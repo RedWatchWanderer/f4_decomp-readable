@@ -26,6 +26,7 @@
 #include "shared/BSPathingRequest.h"
 #include "shared/IProcedureTreeExecState.h"
 #include "MemoryManager.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x1406e5060
 namespace ns_BGSProcedureHover_lambda_3763db3e_ctor {
@@ -175,7 +176,6 @@ extern "C" void BGSProcedureHover_InitExecState(void* self, Cls* obj)
 
 // @f4 0x1406e5200
 namespace ns_BGSProcedureHover_InitActorLocation {
-class TESObjectCELL;
 class TESWorldSpace;
 
 enum FLY_STATE {

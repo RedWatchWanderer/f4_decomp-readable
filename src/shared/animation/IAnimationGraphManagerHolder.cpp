@@ -24,6 +24,9 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "NiAVObject.h"
 #include "shared/NiQuaternion.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BSAnimationGraphChannel.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x14081cd10
 namespace ns_IAnimationGraphManagerHolder_lambda_3917b636_operator_call {
@@ -784,9 +787,6 @@ public:
       delete p;
   }
 };
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
-  void *Allocate(unsigned) const;
-};
 template <class T, class Alloc, unsigned N> class BSTObjectArena : public Alloc {
   struct Page {
     T values[N];
@@ -836,7 +836,6 @@ public:
   static void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 };
 typedef BSTSmartPointer<BSAnimationGraphManager> ManagerPointer;
-class BSAnimationGraphChannel;
 class IAnimationGraphManagerHolder {
 public:
   virtual ~IAnimationGraphManagerHolder();
@@ -3770,7 +3769,6 @@ void* IAnimationGraphManagerLoadingTask_scalar_deleting_dtor(Object* apArg1, int
 // @f4 0x140820b40
 namespace ns_BSTArray_NiAVObject_BSScrapArrayAllocator_Add_IAnimationGraphManagerHolder {
 // The allocator state of a scrap-heap array: the heap, the block and how many elements fit.
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

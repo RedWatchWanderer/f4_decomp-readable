@@ -53,7 +53,6 @@ bool FOScriptFunctions_lambda_4b841932_operator_call(void* unused, Record** reco
 }   // namespace ns_FOScriptFunctions_lambda_4b841932_operator_call
 
 // @f4 0x1404c61f0
-namespace ns_FOScriptFunctions_GetParamIsTESForm {
 // Script function descriptor.  src: PC_PDB_2019 0x1404c61f0
 struct FUNCTION_DATA {
 	unsigned short iFunction;
@@ -87,7 +86,6 @@ bool FOScriptFunctions::GetParamIsTESForm(FUNCTION_DATA const& arFuncData, unsig
 	}
 	return bIsForm;
 }
-}   // namespace ns_FOScriptFunctions_GetParamIsTESForm
 
 // @f4 0x1404c6210
 namespace ns_FOScriptFunctions_GetVATSValueFunction {

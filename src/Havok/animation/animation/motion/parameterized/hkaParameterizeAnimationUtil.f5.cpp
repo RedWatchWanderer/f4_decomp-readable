@@ -3,20 +3,15 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkaAnimatedReferenceFrame.h"
+#include "types/hkaParameterizeAnimationUtil.h"
 
 // @f4 0x142013880
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
-namespace ns_hkaParameterizeAnimationUtil_computeTurnParameters {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define g_vectorfConstants g_vectorfConstants_2
 
-class hkaAnimatedReferenceFrame : public hkReferencedObject {
-public:
-    virtual void getReferenceFrame(float time, hkQsTransformf& motionOut) const = 0;
-    virtual void getDeltaReferenceFrame(float start, float end, int loops, hkQsTransformf& delta, float cropStart, float cropEnd) const = 0;
-    virtual float getDuration() const = 0;
-};
 
 template<class T> class hkLocalBuffer {
 public:
@@ -35,15 +30,6 @@ void hkaParameterizeAnimationUtil_projectPointOntoCircle(const hkVector4f& point
     pointOut.add(center);
 }
 
-class hkaParameterizeAnimationUtil {
-protected:
-    static hkResult fitCircle(const hkVector4f* points, int numPoints, const hkVector4f& sideAxis,
-                              const hkVector4f& forwardAxis, hkVector4f& centerOut, float& radiusOut);
-public:
-    static hkBool computeTurnParameters(const hkaAnimatedReferenceFrame* motion, float step, const hkVector4f& side,
-                                        const hkVector4f& forward, const hkVector4f& up, float& angleOut,
-                                        float& radiusOut, hkVector4f& directionOut);
-};
 
 // src: shared symbol map, 0x142013880
 hkBool hkaParameterizeAnimationUtil::computeTurnParameters(const hkaAnimatedReferenceFrame* motion, float step,
@@ -101,6 +87,5 @@ hkBool hkaParameterizeAnimationUtil::computeTurnParameters(const hkaAnimatedRefe
     angleOut = ((length / hkSimdFloat32::fromFloat(radiusOut)) * sign).getReal();
     return true;
 }
-}   // namespace ns_hkaParameterizeAnimationUtil_computeTurnParameters
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")

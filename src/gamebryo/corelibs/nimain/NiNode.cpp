@@ -21,6 +21,32 @@
 #include "NiPointer.h"
 #include "NiObjectNET.h"
 #include "shared/NiBinaryStream.h"
+#include "types/NiRTTI.h"
+#include "types/NiSwitchNode.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSGeometry.h"
+#include "types/NiTriStrips.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/NiGeometry.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiParticles.h"
+#include "types/NiParticleSystem.h"
+#include "types/BSLines.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiControllerManager.h"
+#include "types/NiStream.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiCamera.h"
+#include "types/NiCullingProcess.h"
 
 // @f4 0x141b984c0
 namespace ns_NiNode_CopyMembers {
@@ -198,33 +224,13 @@ namespace ns_NiNode_LinkObject {
 
 class NiAVObject;
 
-class NiRTTI;
 class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
 class NiStream;
-class NiObjectGroup;
-class NiControllerManager;
 
 
 // src: CommonLibF4 NiStream.h (BSStreamHeader)
@@ -331,31 +337,12 @@ namespace ns_NiNode_RegisterStreamables {
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
 class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
-class NiStream;
 
 // Gamebryo's base object: its virtual slots 00-1F after CommonLibF4 NiObject.h and NiRefObject.h.
 class NiObject
@@ -449,30 +436,12 @@ namespace ns_NiNode_SaveBinary {
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
 class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
 class NiStream;
 
 
@@ -918,9 +887,6 @@ class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> > {
 
 class NiNode;
 
-class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
 class NiAVObject : public NiRefObject {
     friend class NiNode;
 
@@ -1368,8 +1334,6 @@ void NiNode_UpdateControllers(Node2* self, Visitor* visitor)
 namespace ns_NiNode_UpdateDownwardPass {
 class NiNode;
 class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
 
 template <class T>
 class NiPointer
@@ -1380,9 +1344,7 @@ public:
 };
 
 class NiRTTI;
-class BSGeometry;
 class NiSwitchNode;
-class BSFadeNode;
 
 class NiUpdateData
 {
@@ -1573,7 +1535,6 @@ struct NiBound {
     };
 };
 
-struct NiCamera;
 
 struct NiUpdateData {
     float fTime;
@@ -2278,7 +2239,6 @@ namespace ns_NiNode_OnVisible {
 
 
 // Private stand-ins until include/ has the types.
-class NiCullingProcess;
 
 // Layout after CommonLibF4 NiBound.h.
 class NiBound
@@ -2675,10 +2635,6 @@ void NiNode_AttachProperty(BGSDecalNode* node, SceneVisitContext* context)
 }   // namespace ns_NiNode_AttachProperty
 
 // @f4 0x141b99e70
-namespace ns_NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_ctor {
-class NiAVObject;
-template <class T> class NiPointer;
-template <class T> class NiTNewInterface;
 
 NiPointer<NiAVObject>* NiTNewInterface_NiPointer_NiAVObject_Allocate(unsigned int count);
 
@@ -2712,7 +2668,6 @@ NiTArray<T, Allocator>::NiTArray(unsigned int initialCapacity, unsigned int grow
 }
 
 template NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject> > >::NiTArray(unsigned int, unsigned int);
-}   // namespace ns_NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_ctor
 
 // @f4 0x141b99ec0
 namespace ns_NiTObjectArray_NiPointer_NiAVObject_ctor {

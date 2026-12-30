@@ -2,10 +2,10 @@
 #include <stddef.h>
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "types/TESShout.h"
 
 class SpellItem : public TESForm {};
 class TESLevSpell : public TESForm {};
-class TESShout : public TESForm {};
 class BGSLoadGameBuffer;
 extern unsigned BGSLoadGameBuffer_LoadVariableSizedValue(BGSLoadGameBuffer *);
 extern bool BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer *, unsigned &);

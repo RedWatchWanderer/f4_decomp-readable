@@ -10,6 +10,9 @@
 #include "NiRefObject.h"
 #include <float.h>
 #include <math.h>
+#include "types/BSNavmeshVertex.h"
+#include "types/BSNavmeshTriangle.h"
+#include "types/BSNavmeshGrid.h"
 
 typedef __declspec(align(16)) NiPoint3A AlignedPoint;
 
@@ -78,26 +81,8 @@ struct UShortScrapSet : BSTObjectArenaScrapAlloc {
   void Add(const unsigned short &key) { BSTBTreePolicy_SetAtImpl_ushort_BSTScrapSet(this, key, key); }
 };
 
-struct BSNavmeshVertex {
-  NiPoint3 Location;
-};
 
-struct BSNavmeshTriangle {
-  unsigned short Vertices[3];
-  unsigned short Triangles[3];
-  float fHeight;
-  unsigned TriangleFlags;
-  unsigned char ucTraversalFlags;
-};
 
-struct BSNavmeshGrid {
-  unsigned iGridSize;       // 0xd0
-  float fColumnSectionLen;  // 0xd4
-  float fRowSectionLen;     // 0xd8
-  NiPoint3 GridBoundsMin;   // 0xdc
-  NiPoint3 GridBoundsMax;   // 0xe8
-  BSTArray<unsigned short, BSTArrayHeapAllocator> *GridData; // 0xf8
-};
 struct BSNavmeshObstacleData : NiRefObject {
   char obstacleState[0x10];
   NiPoint3A kPos; // 0x20

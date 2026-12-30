@@ -10,6 +10,8 @@
 #include "shared/BSInputEventUser.h"
 #include "shared/SWFToCodeFunctionHandler.h"
 #include "shared/BSGFxShaderFXTarget.h"
+#include "types/TESFullName.h"
+#include "types/BSFixedStringCS.h"
 
 // @f4 0x140b14dc0
 #pragma push_macro("LocalBSInputEventUser")
@@ -129,18 +131,8 @@ LocalExamineConfirmMenu::ExamineConfirmMenu_ctor()
 #pragma pop_macro("LocalValue")
 
 // @f4 0x140b15730
-namespace ns_ExamineConfirmMenu_lambda_739269c8_operator_call {
-class TESForm;
 
-class TESFullName {
-public:
-    static const char* GetFullName(const TESForm* form) throw();
-};
 
-class BSFixedStringCS {
-public:
-    const char* QString() const throw();
-};
 
 namespace Scaleform {
 namespace GFx {
@@ -224,7 +216,6 @@ int ExamineConfirmClosure::operator()(const ExamineComponent& aComponent) const 
     host.pOI->Invoke(host.pObj, 0, "AddComponentSource", args, 4, isObject);
     return 1;
 }
-}   // namespace ns_ExamineConfirmMenu_lambda_739269c8_operator_call
 
 // @f4 0x140b15a70
 namespace ns_ExamineConfirmMenu_lambda_fb438109_operator_call {

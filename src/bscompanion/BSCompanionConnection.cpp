@@ -20,6 +20,7 @@
 #include "shared/CopyableBlock.h"
 #include "shared/BSSemaphore.h"
 #include "shared/BSPrecisionTimer.h"
+#include "types/BSByteBuffer.h"
 
 // @f4 0x141b0ab70
 namespace ns_BSCompanionConnection_ctor {
@@ -1024,13 +1025,6 @@ union MessageSizeStorage
     uint32_t Low;
 };
 
-struct BSByteBuffer // src: PDB 1.10.155
-{
-    char Pad00[0x18];         // 0x00
-    unsigned char* pData;     // 0x18
-    char Pad20[0x8];          // 0x20
-    uint64_t Offset;          // 0x28
-};
 
 struct BSCompanionConnection // src: PDB 1.10.155
 {

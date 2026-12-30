@@ -5,6 +5,7 @@
 #include "havok_base.h"
 #include <emmintrin.h>
 #include "hknpCollisionTypes.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x141900110
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -15,9 +16,6 @@ namespace ns_hknpWeldingUtil_neighborWeldConvex {
 typedef hkUint32 hknpShapeKey;
 typedef hkUint16 hknpShapeTag;
 
-class hkcdVertex : public hkVector4f
-{
-};
 
 template <typename T>
 struct hkRelArray
@@ -270,8 +268,6 @@ public:
 	const hknpShape* m_shape;          // 0x48
 };
 
-class hknpMotion;
-class hknpMaterial;
 
 struct hknpCdBodyBase
 {
@@ -533,7 +529,6 @@ namespace hknpShapeType { enum Enum : int; }
 class hknpShapeSignals;
 struct hkcdGsk { struct Cache; };
 template<class T> class hkBlockStream { public: class Writer; };
-class hkRefCountedProperties;
 struct hknpShape : hkReferencedObject {
     enum ScaleMode { Surface, Vertices };
     unsigned short m_flags;

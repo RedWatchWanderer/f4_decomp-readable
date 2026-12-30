@@ -10,6 +10,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/BSGFxDisplayObject.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x1420f1f40
 namespace ns_BSGFxShaderFXTarget_SetGameColors {
@@ -131,9 +132,6 @@ public:
 };
 
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
-{
-};
 
 // src: PC_PDB_2019 (BSTObjectArena<T, Allocator, N>: pages of N items; the destructor is out of line)
 template <class T, class Allocator, unsigned int N>

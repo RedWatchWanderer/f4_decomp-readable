@@ -3,6 +3,7 @@
 #include "TESObjectREFR.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
+#include "types/TESObjectCELL.h"
 
 namespace BSScript {
 class ICachedErrorMessage {
@@ -42,7 +43,6 @@ public:
 };
 }
 class NiAVObject;
-class TESObjectCELL;
 class TESWorldSpace;
 extern class NiAVObject *BSUtilities_GetObjectByName(class NiAVObject *apScene, class BSFixedString const &aName,
                                        bool bTestScenegraph, bool abDefer);

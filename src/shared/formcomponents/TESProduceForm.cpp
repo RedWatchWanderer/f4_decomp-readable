@@ -14,6 +14,8 @@
 #include "NiPointer.h"
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BSTriShape.h"
 
 // @f4 0x140161dc0
 namespace ns_TESProduceForm_lambda_3917b636_operator_call {
@@ -162,7 +164,6 @@ namespace ns_TESProduceForm_InitializeDataComponent {
 
 
 // Private stand-ins until include/ has the types; fields after CommonLibF4 FormComponents.h.
-class BGSSoundDescriptorForm;
 class TESBoundObject;
 
 // src: RTTI (TESProduceForm)
@@ -1444,7 +1445,6 @@ namespace ns_BSVisit_TraverseScenegraphGeometries_FloraAlphaTestSetter {
 class NiNode;
 class BSShaderProperty;
 class BSGeometry;
-class BSTriShape;
 
 class NiAVObject
 {

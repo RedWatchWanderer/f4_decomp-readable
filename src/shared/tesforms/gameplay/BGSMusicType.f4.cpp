@@ -13,6 +13,7 @@
 #include <string.h>
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "types/BSIMusicTrack.h"
 
 // @f4 0x1404bb2b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -318,17 +319,6 @@ template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
 };
 
-class BSIMusicTrack {
-public:
-    virtual ~BSIMusicTrack();
-    virtual void DoUpdate();
-    virtual void DoPlay();
-    virtual void DoPause();
-    virtual void DoFinish();
-    virtual void DoApplyDuckingAttenuation();
-    virtual void DoClearDucking();
-    virtual bool TestCanPlay() const;
-};
 
 namespace BGSMusicUtil {
 bool QualifyTracks(const BSTArray<BSIMusicTrack*, BSTArrayHeapAllocator>& arTracks, BSScrapArray<unsigned int>& arIndices, bool abFlag, unsigned int auiIndex);

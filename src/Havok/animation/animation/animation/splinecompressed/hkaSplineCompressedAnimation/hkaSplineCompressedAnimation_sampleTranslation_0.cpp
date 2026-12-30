@@ -1,13 +1,9 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "types/hkaAnimation.h"
 
 
-class hkaAnimation
-{
-public:
-    char pad[56];
-};
 
 class hkaSplineCompressedAnimation : public hkaAnimation
 {

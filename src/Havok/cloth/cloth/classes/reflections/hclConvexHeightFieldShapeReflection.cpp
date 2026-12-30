@@ -72,7 +72,6 @@ void* getVtablehclConvexHeightFieldShape()
 }   // namespace ns_getVtablehclConvexHeightFieldShape
 
 // @f4 0x141dfb110
-namespace ns_hclConvexHeightFieldShape_ctor {
 // src: RTTI
 class hclShape
 {
@@ -96,7 +95,6 @@ public:
 hclConvexHeightFieldShape::hclConvexHeightFieldShape() : hclShape(5)
 {
 }
-}   // namespace ns_hclConvexHeightFieldShape_ctor
 
 // @f4 0x141dfb130
 void* hclConvexHeightFieldShape_operator_new(const void* context, void* value)

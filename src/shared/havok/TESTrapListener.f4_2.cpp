@@ -8,6 +8,13 @@
 #include "BSHandleRefObject.h"
 #include "shared/HandleManager.h"
 #include "BSTSingletonImplicit.h"
+#include "NiRefObject.h"
+#include "NiPointer.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "NiAVObject.h"
+#include "shared/BSPrecisionTimer.h"
 
 // @f4 0x140641870
 #pragma push_macro("VSLOT")
@@ -16,38 +23,8 @@ namespace ns_ActiveTriggers_BodyInTrigger {
 void BSTArrayBase_ctor(BSTArrayBase* apArray);
 void BSTArrayBase_dtor(BSTArrayBase* apArray);
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if (((uint32_t)_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
 
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
 class BSUntypedPointerHandle
@@ -72,8 +49,6 @@ public:
     static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& aspSmartPointerOut);
 };
 
-class BGSKeyword;
-class TBO_InstanceData;
 
 class IKeywordFormBase
 {
@@ -85,7 +60,6 @@ public:
 class BSTEventSinkA_ { public: virtual void ProcessEventA_(); };
 class BSTEventSinkB_ { public: virtual void ProcessEventB_(); };
 class BSTEventSinkC_ { public: virtual void ProcessEventC_(); };
-class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
 
 class TESForm
 {
@@ -102,7 +76,6 @@ class TESBoundObject : public TESForm
 public:
 };
 
-class NiAVObject;
 
 class TESActorBaseData
 {
@@ -218,11 +191,6 @@ public:
 template <class T, class Allocator>
 uint32_t AddUnique(BSTArray<T, Allocator>& arArray, const T& arItem);
 
-class BSPrecisionTimer
-{
-public:
-    static int64_t GetTimer();
-};
 
 class BSPrecisionTimeStamp
 {

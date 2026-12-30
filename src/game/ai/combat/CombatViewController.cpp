@@ -26,6 +26,8 @@
 #include "shared/BGSSaveGameBuffer.h"
 #include "shared/IBSTCreator.h"
 #include "BSTArray_inst.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x1409bbce0
 namespace ns_CombatViewController_lambda_3763db3e_ctor {
@@ -2151,8 +2153,6 @@ public:
 };
 
 class CombatObject;
-class CombatObjectSaveLoadManager;
-class BGSLoadGameBuffer;
 
 // src: RTTI
 template <class T, class SaveLoadManager, class SaveBuffer, class LoadBuffer>

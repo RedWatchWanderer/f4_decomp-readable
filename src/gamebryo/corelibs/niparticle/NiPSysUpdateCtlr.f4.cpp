@@ -3,6 +3,7 @@
 #include "NiObject.h"
 #include <intrin.h>
 #include <new>
+#include "types/NiCloningProcess.h"
 
 // @f4 0x141c67540
 namespace ns_NiPSysUpdateCtlr_CreateClone {
@@ -24,7 +25,6 @@ protected:
 
 
 extern __declspec(thread) unsigned int etMemContextS;
-class NiCloningProcess;
 class MemoryContext {
 public:
     explicit MemoryContext(unsigned int current) : previous(etMemContextS) { etMemContextS = current; }

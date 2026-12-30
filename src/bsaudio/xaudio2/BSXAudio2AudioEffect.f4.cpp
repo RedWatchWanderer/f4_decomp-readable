@@ -2,10 +2,10 @@
 #include "f4_common.h"
 #include <math.h>
 #include <string.h>
+#include "types/XAPO_REGISTRATION_PROPERTIES.h"
 
 // @f4 0x141b03d50
 namespace ns_BSCXAPOCache_BSStateVariableFilter_XAPO_16_ctor {
-struct XAPO_REGISTRATION_PROPERTIES;
 
 class CXAPOBase
 {

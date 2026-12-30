@@ -9,6 +9,9 @@
 #include "hkPlanarPrelude.h"
 #include "hknpSolverInfo.h"
 #include "hknpCollisionTypes.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpMaterialIdBaseDiscriminant.h"
 
 // @f4 0x141997c10
 extern __m128 hkMath_hkSse_floatThree;
@@ -351,7 +354,6 @@ namespace ns_hknpMxContactJacobianUtil_setSurfaceVelocity {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 template<int V0> struct hknpMxContactJacobianBase;
-class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
 	struct Block;
 }
@@ -361,10 +363,8 @@ namespace hkBlockStreamBase {
 namespace hkcdGsk {
 	struct Cache;
 }
-struct hknpBodyIdBaseDiscriminant;
 struct hknpContactFrictionJacobian;
 struct hknpContactJacobianTypes;
-struct hknpMaterialIdBaseDiscriminant;
 namespace hkcdGsk {
 	struct Cache
 	{
@@ -372,12 +372,6 @@ namespace hkcdGsk {
 		unsigned char m_dimAb;
 	};
 }
-struct hknpBodyIdBaseDiscriminant
-{
-};
-struct hknpMaterialIdBaseDiscriminant
-{
-};
 struct hknpContactFrictionJacobian
 {
 	float m_frictionEffMass[3];

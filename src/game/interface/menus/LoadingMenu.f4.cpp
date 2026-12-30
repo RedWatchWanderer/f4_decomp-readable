@@ -17,6 +17,13 @@
 #include "shared/IMenu.h"
 #include "NiAVObject.h"
 #include "NiPointer.h"
+#include "types/BGSLocation.h"
+#include "types/Main.h"
+#include "types/TESLoadScreen.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/NiNode.h"
+#include "types/ProcessObjectsCheck.h"
+#include "types/ImageSpaceLUTData.h"
 
 // @f4 0x1412989e0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -27,7 +34,6 @@ namespace ns_LoadingMenu_PopulateLoadScreens {
 
 
 class TESLoadScreen;
-class BGSLocation;
 struct PlayerCharacter
 {
     char playerState[0xcc8];
@@ -102,14 +108,6 @@ struct CollectGoodLoadingScreensFunctor
 };
 class LoadScreenSortFunc
 {
-};
-class Main
-{
-public:
-    void* methods;
-    char sortedVisibleHighActorsA[24];
-    unsigned uiLocalMapRenderDelay;
-    bool bQuitGame, bResetGame;
 };
 extern Main* appMain;
 
@@ -252,9 +250,6 @@ void LoadingMenu::PopulateLoadScreens()
 namespace ns_LoadingMenu_ToggleHoloMode {
 // src: PC_PDB_2019 0x1412999d0
 
-class BGSLocation;
-class TESLoadScreen;
-class BGSModelMaterialSwap;
 
 extern "C" bool VatsEffectControl_bAlwaysRenderMask;
 
@@ -307,8 +302,6 @@ public:
 
 
 
-class NiNode : public NiAVObject {
-};
 
 class VatsEffectTarget : public BSIntrusiveRefCounted {
 public:
@@ -373,13 +366,7 @@ public:
     uint64_t unk00[28];
 };
 
-struct ProcessObjectsCheck {
-    uint64_t unk00[2];
-};
 
-struct ImageSpaceLUTData {
-    uint64_t unk00[14];
-};
 
 
 

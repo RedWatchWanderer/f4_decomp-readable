@@ -26,133 +26,17 @@
 #include "NiAVObject.h"
 #include "NiObjectNET.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/NiSearchPath.h"
+#include "types/NiStream.h"
+#include "NiBound.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
 
 // @f4 0x141bb25f0
 namespace ns_BSSkin_BoneData_LoadBinary {
 
-class NiSearchPath;
-class BSFixedString;
-class NiStream {
-public:
-    virtual ~NiStream();
-
-    void* pUnknown008;
-    void* pUnknown010;
-    void* pUnknown018;
-    void* pUnknown020;
-    void* pUnknown028;
-    void* pUnknown030;
-    void* pUnknown038;
-    void* pUnknown040;
-    void* pUnknown048;
-    void* pUnknown050;
-    void* pUnknown058;
-    void* pUnknown060;
-    void* pUnknown068;
-    void* pUnknown070;
-    void* pUnknown078;
-    void* pUnknown080;
-    void* pUnknown088;
-    void* pUnknown090;
-    void* pUnknown098;
-    void* pUnknown0A0;
-    void* pUnknown0A8;
-    void* pUnknown0B0;
-    void* pUnknown0B8;
-    void* pUnknown0C0;
-    void* pUnknown0C8;
-    void* pUnknown0D0;
-    void* pUnknown0D8;
-    void* pUnknown0E0;
-    void* pUnknown0E8;
-    void* pUnknown0F0;
-    void* pUnknown0F8;
-    void* pUnknown100;
-    void* pUnknown108;
-    void* pUnknown110;
-    void* pUnknown118;
-    void* pUnknown120;
-    void* pUnknown128;
-    void* pUnknown130;
-    void* pUnknown138;
-    void* pUnknown140;
-    void* pUnknown148;
-    void* pUnknown150;
-    void* pUnknown158;
-    void* pUnknown160;
-    void* pUnknown168;
-    void* pUnknown170;
-    void* pUnknown178;
-    void* pUnknown180;
-    void* pUnknown188;
-    void* pUnknown190;
-    void* pUnknown198;
-    void* pUnknown1A0;
-    void* pUnknown1A8;
-    void* pUnknown1B0;
-    void* pUnknown1B8;
-    void* pUnknown1C0;
-    void* pUnknown1C8;
-    void* pUnknown1D0;
-    void* pUnknown1D8;
-    void* pUnknown1E0;
-    void* pUnknown1E8;
-    void* pUnknown1F0;
-    void* pUnknown1F8;
-    void* pUnknown200;
-    void* pUnknown208;
-    void* pUnknown210;
-    void* pUnknown218;
-    void* pUnknown220;
-    void* pUnknown228;
-    void* pUnknown230;
-    void* pUnknown238;
-    void* pUnknown240;
-    void* pUnknown248;
-    void* pUnknown250;
-    void* pUnknown258;
-    void* pUnknown260;
-    void* pUnknown268;
-    void* pUnknown270;
-    void* pUnknown278;
-    void* pUnknown280;
-    void* pUnknown288;
-    void* pUnknown290;
-    void* pUnknown298;
-    void* pUnknown2A0;
-    void* pUnknown2A8;
-    void* pUnknown2B0;
-    void* pUnknown2B8;
-    void* pUnknown2C0;
-    void* pUnknown2C8;
-    void* pUnknown2D0;
-    void* pUnknown2D8;
-    void* pUnknown2E0;
-    void* pUnknown2E8;
-    void* pUnknown2F0;
-    void* pUnknown2F8;
-    void* pUnknown300;
-    void* pUnknown308;
-    NiSearchPath* pUnknown310;
-    void* pUnknown318;
-    void* pUnknown320;
-    void* pUnknown328;
-    void* pUnknown330;
-    void* pUnknown338;
-    void* pUnknown340;
-    void* pUnknown348;
-    void* pUnknown350;
-    void* pUnknown358;
-    void* pUnknown360;
-    void* pUnknown368;
-    void* pUnknown370;
-    void* pUnknown378;
-    BSFixedString* pUnknown380;
-    void* pUnknown388;
-    void* pUnknown390;
-    NiBinaryStream* m_pkIstr;
-    NiBinaryStream* m_pkOstr;
-};
 
 class NiObject {
 public:
@@ -164,26 +48,7 @@ public:
     long m_uiRefCount;
 };
 
-class NiBound {
-public:
-    void LoadBinary(NiStream& arStream);
 
-    float fCenterX;
-    float fCenterY;
-    float fCenterZ;
-    float fRadius;
-};
-
-class NiTransform {
-public:
-    void LoadBinary(NiStream& arStream);
-
-    float m_pEntry[3][3];
-    float fTranslateX;
-    float fTranslateY;
-    float fTranslateZ;
-    float fScale;
-};
 
 namespace BSSkin {
 
@@ -706,7 +571,6 @@ public:
     bool SetSize(unsigned int auiSize);
 };
 
-class NiCloningProcess;
 
 class NiObject : public NiRefObject
 {
@@ -1594,7 +1458,6 @@ namespace ns_BSSkin_Instance_MakeBonesReal {
 class NiNode;
 
 
-class NiCollisionObject;
 class NiAVObject : public NiObjectNET
 {
 public:
@@ -1823,9 +1686,6 @@ void BSSkin_Instance_SetNumBones(Object* apThis, unsigned int auiArg1)
 
 // @f4 0x141bb38b0
 namespace ns_BSSkin_Instance_PostCopy {
-class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
 struct NiAVObject : NiObject {
   const char *name;
   NiTimeController* controllers;
@@ -2436,10 +2296,7 @@ int32_t BSSkinInstance_lambda_9ad5cb3a_operator_call_Functor::BSSkinInstance_lam
 
 // @f4 0x141bb4300
 namespace ns_BSTArray_ForEach_lambda_03bbe8c9 {
-class NiStream;
 
-struct NiBound { void SaveBinary(NiStream& kStream); char data[0x10]; };
-struct NiTransform { void SaveBinary(NiStream& kStream); char data[0x40]; };
 
 struct BoundTransform
 {

@@ -7,6 +7,9 @@
 #include "shared/HandleManager.h"
 #include "ENUM_FORM_ID.h"
 #include "TESForm.h"
+#include "Actor.h"
+#include "types/BGSEntryPointFunctionDataActivateChoice.h"
+#include "types/IMultiActivateUser.h"
 
 // @f4 0x140832870
 namespace ns_ActivateChoiceListener_UpdatePickRef {
@@ -81,8 +84,6 @@ public:
     TBO_InstanceData* pInstanceData;
 };
 
-class Actor : public TESObjectREFR {
-};
 
 class PlayerCharacter : public Actor {
 public:
@@ -93,7 +94,6 @@ public:
 // The player (set at run time).
 extern PlayerCharacter* pPlayer_2;
 
-class BGSEntryPointFunctionDataActivateChoice;
 
 class BGSEntryPoint {
 public:
@@ -137,13 +137,6 @@ struct PickRefUpdateEvent {
     bool ConnectionTypeChange;
 };
 
-class IMultiActivateUser {
-public:
-    virtual ~IMultiActivateUser();
-    virtual void UpdatePickRef(const PickRefUpdateEvent& arEvent) = 0;
-
-    long uiRefCount;
-};
 
 class ActivateChoiceListener : public IMultiActivateUser {
 public:

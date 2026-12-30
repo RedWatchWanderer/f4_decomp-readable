@@ -12,6 +12,7 @@
 #include "shared/HkReferencedObject.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "types/hkbNodeInfo.h"
 
 // @f4 0x141a661a0
 namespace ns_hkbProceduralBlenderGenerator_ctor_hkbNodeType {
@@ -304,7 +305,6 @@ void hkbProceduralBlenderGenerator::getChildren(int flags, ChildrenInfo &childre
 #pragma pop_macro("s_alloc")
 
 // @f4 0x141a66590
-namespace ns_hkbProceduralBlenderGenerator_isValid {
 // src: PC_PDB_2019 0x141a66590
 
 class hkbCharacter;
@@ -322,7 +322,6 @@ bool hkbProceduralBlenderGenerator::isValid(hkbCharacter const* character, hkStr
 {
     return true;
 }
-}   // namespace ns_hkbProceduralBlenderGenerator_isValid
 
 // @f4 0x141a665a0
 namespace ns_hkbProceduralBlenderGenerator_precompute {
@@ -788,7 +787,6 @@ public:
 };
 
 class hkbNode;
-class hkbNodeInfo;
 
 struct hkbNodeChildInfo
 {

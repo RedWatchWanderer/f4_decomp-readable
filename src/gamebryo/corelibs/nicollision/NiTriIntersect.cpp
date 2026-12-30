@@ -10,6 +10,7 @@
 #include <string.h>
 #include <windows.h>
 #include "shared/Vector3.h"
+#include "types/NiTriIntersect.h"
 
 // @f4 0x141bf3d70
 namespace ns_NiTriIntersect_ctor {
@@ -713,104 +714,6 @@ bool NiTriIntersect_TestNxE1(TrianglePrismTest* query)
 }   // namespace ns_NiTriIntersect_TestNxE1
 
 // @f4 0x141bf6320
-namespace ns_NiTriIntersect_TestNxE2 {
-class NiTriIntersect {
-public:
-    const NiPoint3* m_apkP[3];
-    const NiPoint3& m_rkV0;
-    const NiPoint3* m_apkQ[3];
-    const NiPoint3& m_rkV1;
-    NiPoint3 m_kD;
-    NiPoint3 m_kW;
-    NiPoint3 m_kNxM;
-    float m_fNxMdNxM;
-    NiPoint3 m_kE0xF0;
-    NiPoint3 m_kE0xF1;
-    NiPoint3 m_kE1xF0;
-    NiPoint3 m_kE1xF1;
-    float m_fE0xF0dD;
-    float m_fE0xF1dD;
-    float m_fE0xF2dD;
-    float m_fE1xF0dD;
-    float m_fE1xF1dD;
-    float m_fE1xF2dD;
-    float m_fE2xF0dD;
-    float m_fE2xF1dD;
-    float m_fE2xF2dD;
-    float m_fE0xF0dW;
-    float m_fE0xF1dW;
-    float m_fE0xF2dW;
-    float m_fE1xF0dW;
-    float m_fE1xF1dW;
-    float m_fE1xF2dW;
-    float m_fE2xF0dW;
-    float m_fE2xF1dW;
-    float m_fE2xF2dW;
-    NiPoint3 m_kE0;
-    NiPoint3 m_kE1;
-    NiPoint3 m_kN;
-    NiPoint3 m_kNxE0;
-    NiPoint3 m_kNxE1;
-    NiPoint3 m_kNxE2;
-    float m_fNdN;
-    float m_fNdF0;
-    float m_fNdF1;
-    float m_fNdF2;
-    float m_fNdD;
-    float m_fNdW;
-    float m_fNxE0dD;
-    float m_fNxE1dD;
-    float m_fNxE2dD;
-    float m_fNxE0dW;
-    float m_fNxE1dW;
-    float m_fNxE2dW;
-    float m_fNxE0dF0;
-    float m_fNxE0dF1;
-    float m_fNxE0dF2;
-    float m_fNxE1dF0;
-    float m_fNxE1dF1;
-    float m_fNxE1dF2;
-    float m_fNxE2dF0;
-    float m_fNxE2dF1;
-    float m_fNxE2dF2;
-    NiPoint3 m_kF0;
-    NiPoint3 m_kF1;
-    NiPoint3 m_kM;
-    NiPoint3 m_kMxF0;
-    NiPoint3 m_kMxF1;
-    NiPoint3 m_kMxF2;
-    float m_fMdM;
-    float m_fMdE0;
-    float m_fMdE1;
-    float m_fMdE2;
-    float m_fMdD;
-    float m_fMdW;
-    float m_fMxF0dD;
-    float m_fMxF1dD;
-    float m_fMxF2dD;
-    float m_fMxF0dW;
-    float m_fMxF1dW;
-    float m_fMxF2dW;
-    float m_fMxF0dE0;
-    float m_fMxF0dE1;
-    float m_fMxF0dE2;
-    float m_fMxF1dE0;
-    float m_fMxF1dE1;
-    float m_fMxF1dE2;
-    float m_fMxF2dE0;
-    float m_fMxF2dE1;
-    float m_fMxF2dE2;
-    unsigned int m_uiAxis;
-    float m_afPSort[3];
-    float m_afQSort[3];
-    int m_aiPIndex[3];
-    int m_aiQIndex[3];
-    float m_fTime;
-    float m_fIntrTime;
-    NiPoint3 m_kIntrPt;
-protected:
-    bool TestNxE2();
-};
 
 // src: PC_PDB_2019 0x141bf6320
 bool NiTriIntersect::TestNxE2()
@@ -855,7 +758,6 @@ bool NiTriIntersect::TestNxE2()
     }
     return true;
 }
-}   // namespace ns_NiTriIntersect_TestNxE2
 
 // @f4 0x141bf6410
 namespace ns_NiTriIntersect_FindN {

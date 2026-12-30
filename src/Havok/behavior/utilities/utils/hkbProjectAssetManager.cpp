@@ -18,6 +18,7 @@
 #include "shared/hkbProjectData.h"
 #include "shared/hkArr.h"
 #include "fields/hkbBehaviorGraph.h"
+#include "types/hkbScriptAssetLoader.h"
 
 // @f4 0x14198e600
 namespace ns_hkbProjectAssetManager_ctor {
@@ -560,15 +561,11 @@ void* hkbProjectAssetManager_accessScriptAssetLoader(Object* apArg1)
 }   // namespace ns_hkbProjectAssetManager_accessScriptAssetLoader
 
 // @f4 0x141991f40
-namespace ns_hkbProjectAssetManager_setScriptAssetLoader {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
 
 
-class hkbScriptAssetLoader : public hkReferencedObject
-{
-};
 
 class hkbProjectAssetManager : public hkReferencedObject
 {
@@ -602,7 +599,6 @@ void hkbProjectAssetManager::setScriptAssetLoader(hkbScriptAssetLoader* scriptAs
 {
     m_scriptLoader = scriptAssetLoader;
 }
-}   // namespace ns_hkbProjectAssetManager_setScriptAssetLoader
 
 // @f4 0x141991fd0
 namespace ns_hkbProjectAssetManager_loadAnimations {
@@ -988,7 +984,6 @@ struct Object2;
 struct Object3;
 
 class hkbAssetLoader;
-class hkbScriptAssetLoader;
 struct hkbProjectAssetManager
 {
     void init(void* assetLoader, void* physicsInterface, unsigned char assetManagementMode);
@@ -1507,9 +1502,6 @@ void* hkStorageStringMap_ctor(void* pThis)
 namespace ns_hkStorageStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_ctor {
 // src: PC_PDB_2019 0x1419933b0
 
-struct hkContainerHeapAllocator
-{
-};
 
 template<class T, class Alloc>
 class hkStorageStringMap : public hkCachedHashMap<hkStringMapOperations, Alloc>
@@ -2661,7 +2653,6 @@ struct hkContainerHeapAllocator
     static Allocator hkContainerHeapAllocator_s_alloc;
 };
 
-struct hkStringMapOperations;
 
 class Dummy;
 

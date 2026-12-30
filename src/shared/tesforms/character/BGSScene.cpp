@@ -46,6 +46,16 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "BSTSingletonImplicit.h"
 #include "NiRefObject.h"
+#include "types/BGSKeywordForm.h"
+#include "types/SCENE_QUESTSTAGEDATA.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSBaseAlias.h"
+#include "types/TESConditionItem.h"
+#include "types/BGSScenePhase.h"
+#include "types/TESPackage.h"
+#include "types/BGSSceneActionPlayerDialogue.h"
+#include "types/BGSScene.h"
 
 // @f4 0x14058a4a0
 namespace ns_BGSScene_lambda_3917b636_operator_call {
@@ -169,15 +179,8 @@ void BGSScene_dtor(uint64_t *self)
 
 // @f4 0x14058a7e0
 namespace ns_BGSScene_KillSDM {
-class BGSKeywordForm;
 class BGSScene;
 
-// src: reasoned layout (8 bytes: the quest-stage table entries are 0x18 long); field names are guesses
-struct SCENE_QUESTSTAGEDATA
-{
-    uint32_t uiQuestStage;
-    uint32_t uiFlags;
-};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -715,8 +718,6 @@ bool BGSScene_HasKeyword(__int64 self, __int64 apKeyword, __int64 apData)
 
 // @f4 0x14058b0a0
 namespace ns_BGSScene_CollectAllKeywords {
-class BGSKeyword;
-class TBO_InstanceData;
 template <class T> class BSScrapArray;
 
 
@@ -802,7 +803,6 @@ void BGSScene::CollectAllKeywords(BSScrapArray<const BGSKeyword*>& keywords, con
 
 // @f4 0x14058b8f0
 namespace ns_BGSScene_InitItemImpl {
-class BGSBaseAlias;
 class BGSScene;
 class BGSStoryEventManager;
 class TESFile;
@@ -846,7 +846,6 @@ public:
     unsigned int GetEventIndex(unsigned int eventCode) const;
 };
 
-class TESConditionItem;
 class TESCondition {
 public:
     void InitItem(TESForm* owner);
@@ -1837,7 +1836,6 @@ BGSSceneAction* BGSScene::BGSScene_GetActionFromID(unsigned int aiUniqueID)
 
 // @f4 0x14058c9e0
 namespace ns_BGSScene_ComputeSceneActorFlagValue {
-struct TESObjectREFR;
 struct TESQuest;
 struct BGSBaseAlias;
 struct BGSScene;
@@ -2980,7 +2978,6 @@ struct SceneArray : BSTArrayHeapAllocator, BSTArrayBase {
     T* end() { return size ? static_cast<T*>(data) + size : 0; }
 };
 
-class BGSScenePhase;
 class BGSScene
 {
 public:
@@ -6610,7 +6607,6 @@ public:
 };
 
 class BGSScene;
-class TESPackage;
 
 // src: PC_PDB_2019 (class name).  Reasoned layout and virtual functions: alias, phase range, flags and run status.
 class BGSSceneAction {
@@ -6740,8 +6736,6 @@ uint32_t EntryArray::BSTArray_ForEach_ResetAllSceneActionsFunctor()
 
 // @f4 0x140592db0
 namespace ns_BSTArray_ForEach_ResetSpeechChallengeInfosFunctor {
-class BGSSceneAction;
-class BGSSceneActionPlayerDialogue;
 class BGSScene;
 
 extern "C" int BSTArray_ForEach_ResetSpeechChallengeInfosFunctor(BGSScene* object, BGSScene* functor);
@@ -6775,11 +6769,6 @@ public:
     uint8_t unknown018[0x58];
 };
 
-class BGSSceneActionPlayerDialogue : public BGSSceneActionBase
-{
-public:
-    void ResetSpeechChallengeInfo();
-};
 
 int BSTArray_ForEach_ResetSpeechChallengeInfosFunctor(BGSScene* object, BGSScene* functor)
 {
@@ -6817,7 +6806,6 @@ public:
 };
 
 class BGSScene;
-class TESPackage;
 
 // src: PC_PDB_2019 (class name).  Reasoned layout and virtual functions: alias, phase range, flags and run status.
 class BGSSceneAction {
@@ -6923,7 +6911,6 @@ public:
 };
 
 class BGSScene;
-class TESPackage;
 
 // src: PC_PDB_2019 (class name).  Reasoned layout and virtual functions: alias, phase range, flags and run status.
 class BGSSceneAction {
@@ -7125,7 +7112,6 @@ public:
 };
 
 class BGSScene;
-class TESPackage;
 
 // src: PC_PDB_2019 (class name).  Reasoned layout and virtual functions: alias, phase range, flags and run status.
 class BGSSceneAction {
@@ -7277,7 +7263,6 @@ namespace ns_TESDataHandler_ForEachFormOfType_lambda_639945cf {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-class BGSScenePhase;
 
 class BGSScene
 {
@@ -7430,20 +7415,7 @@ bool BSTScatterTableKernel_GetAt_BGSScene_2(Table* table, TableEntry* entries, u
 namespace ns_TESForm_InitItemTT_BGSScene_TESForm_DefaultFormIDResolver_BGSScene {
 class TESFile;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
 
-    TESFile* GetFile(int aIndex);
-    static void AddCompileIndex(unsigned int& aFormID, TESFile* apFile);
-};
-
-class BGSScene : public TESForm
-{
-public:
-    virtual ~BGSScene();
-};
 
 TESForm* TESForm_GetFormByNumericID(unsigned int aFormID);
 
@@ -10973,14 +10945,7 @@ void BSTScatterTableBase_SetAtImpl_BGSScene_BGSKeywordForm_BSTScatterTableHeapAl
 
 // @f4 0x140596b40
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSScene_SCENE_QUESTSTAGEDATA_BSTScatterTableHeapAllocator {
-struct BGSScene;
 
-// SCENE_QUESTSTAGEDATA  // src: PDB 1.10.155
-struct SCENE_QUESTSTAGEDATA
-{
-    uint16_t usBeginStageID;
-    uint16_t usEndStageID;
-};
 
 
 

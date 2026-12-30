@@ -5,6 +5,8 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkcdPlanarEntityDebugger.h"
+#include "types/hkcdPlanarEntity.h"
 
 // @f4 0x141f2b390
 #pragma push_macro("HK_FORCE_INLINE")
@@ -33,8 +35,6 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 
 
-class hkcdPlanarEntityDebugger : public hkReferencedObject {
-};
 class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject {
 };
 // The base of planar geometry objects.  src: PC_PDB_2019 (class name)
@@ -172,8 +172,6 @@ public:
     }
 };
 
-class hkcdPlanarEntityDebugger : public hkReferencedObject {
-};
 class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject {
 };
 // The base of planar geometry objects.  src: PC_PDB_2019 (class name)
@@ -467,7 +465,6 @@ public:
 };
 }
 
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometryPlanesCollection;
 class hkcdConvexCellsCollection {
 public:
@@ -480,9 +477,6 @@ public:
 typedef hkHandle<unsigned,0,hkcdConvexCellsCollection::CellIdDiscriminant> CellId;
 typedef hkHandle<unsigned,0,hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> PolygonId;
 typedef hkArray<PolygonId> Polygons;
-class hkcdPlanarEntity : public hkReferencedObject {
-    hkcdPlanarEntityDebugger *m_debugger;
-};
 class hkcdPlanarGeometry : public hkcdPlanarEntity {
 public:
     void setPlanesCollection(hkcdPlanarGeometryPlanesCollection *,const int *__restrict);

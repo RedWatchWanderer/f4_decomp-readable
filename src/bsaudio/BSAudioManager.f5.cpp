@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <math.h>
 #include "NiPoint3.h"
+#include "types/BSAudio.h"
 
 // @f4 0x141ae0280
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -170,12 +171,6 @@ public:
     unsigned int uiDescriptorID;   // 0x9c
 };
 
-// src: PC_PDB_2019 (BSAudio: the platform audio)
-class BSAudio
-{
-public:
-    const NiPoint3& GetListenerPosition();   // BSAudio::GetListenerFront: the listener vector the distance is measured from
-};
 
 extern BSAudio* tPlatformInstanceS;   // BSAudio::_tPlatformInstanceS, the platform audio
 

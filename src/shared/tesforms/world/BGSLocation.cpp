@@ -51,6 +51,20 @@
 #include "ENUM_FORM_ID.h"
 #include "BSTArray_inst.h"
 #include "fields/TESObjectREFR.h"
+#include "types/TESFaction.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSSaveGameBuffer.h"
+#include "types/SpecialRefMetaData.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSLocationRefType.h"
+#include "types/BGSListForm.h"
+#include "types/Calendar.h"
+#include "types/BGSLocation.h"
+#include "types/TESObjectCELL.h"
+#include "BSExtraData.h"
+#include "types/BGSEncounterZone.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x14037d400
 namespace ns_BGSLocation_lambda_3917b636_operator_call {
@@ -230,7 +244,6 @@ public:
 
 class TESFaction;
 class BGSMusicType;
-class BGSEncounterZone;
 class QueuedPromoteLocationReferencesTask;
 
 class BGSLocation : public TESForm, public TESFullName, public BGSKeywordForm {
@@ -390,7 +403,6 @@ uint64_t BGSLocation_LoadPartial(uint64_t self)
 namespace ns_BGSLocation_FindInFileFast {
 // Forward declarations
 struct TESFile;
-struct BGSLocation;
 
 enum ENUM_FORM_ID : __int32
 {
@@ -404,14 +416,6 @@ struct TESFile
     unsigned int m_currentform_iFormID; // FORM::iFormID at offset 0x2A8
 };
 
-// Minimal BGSLocation - only what this function needs
-struct BGSLocation
-{
-    char _pad[0x14];
-    unsigned int iFormID;          // offset 0x14 (from TESForm) // src: PDB 1.10.155
-    char _pad2[0xF4];
-    unsigned int uiFileOffset;     // offset 0x10C // src: PDB 1.10.155
-};
 
 // Callee declarations // src: PDB 1.10.155
 bool __fastcall TESFile_GetMaster(TESFile *apFile);           // TESFile::GetMaster
@@ -1261,7 +1265,6 @@ struct VTable13
     void* vf13;
 };
 
-class ExtraDataList;
 struct TESObjectREFR
 {
     VTable13* vtable;
@@ -1346,7 +1349,6 @@ namespace ns_BGSLocation_AddNewSpecialRef {
 // BGSLocation::AddNewSpecialRef
 
 class BGSLocation;
-class BGSLocationRefType;
 class ExtraDataList;
 class TESObjectREFR;
 
@@ -1514,14 +1516,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (TESForm)
-class TESForm
-{
-public:
-    bool IsCreated() const;
-
-    char cTESForm[0x20];
-};
 
 class BGSLocation;
 
@@ -2459,13 +2453,7 @@ void BGSLocation::RemoveLocationLink(const BGSLocation &arLoc1,
 // @f4 0x140381530
 namespace ns_BGSLocation_AreLocationsLinked {
 
-// BGSLocation  // src: PDB 1.10.155
-struct BGSLocation : TESForm {
-};
 
-// BGSKeyword  // src: PDB 1.10.155
-struct BGSKeyword : TESForm {
-};
 
 // BSTTuple<unsigned int, unsigned int>  // src: PDB 1.10.155
 struct LocPair {
@@ -2668,11 +2656,6 @@ extern BSReadWriteLock MetaMapLock;
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock *);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock *);
 
-class BGSSaveGameBuffer {
-public:
-  void SaveVariableSizedValue(unsigned aiVariableValue);
-  void SaveFormID(unsigned aiFormID, unsigned aiUnusuedMetaDataArg);
-};
 
 template <class T> struct Slot {
   unsigned key;
@@ -2793,10 +2776,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
 
-struct SpecialRefMetaData {
-    uint32_t flags;
-    uint32_t seenTime;
-};
 
 void BSTArrayBase_dtor(BSTArrayBase* array);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
@@ -3060,16 +3039,6 @@ struct BSTTuple
 template <>
 bool BSTArray<uint32_t, BSTArrayHeapAllocator>::SetSize(uint32_t count);
 
-// src: PC_PDB_2019 (BGSLoadGameBuffer)
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    uint32_t LoadVariableSizedValue();
-    bool LoadFormID(uint32_t& formID);
-
-    uint8_t pad00[0x28];
-};
 
 // src: PC_PDB_2019 (BGSLoadFormData)
 class BGSLoadFormData
@@ -3117,13 +3086,7 @@ public:
     uint8_t pad08[0x20 - 0x08];
 };
 
-class BGSKeyword : public TESForm
-{
-};
 
-class BGSLocationRefType : public TESForm
-{
-};
 
 class BGSLocation : public TESForm
 {
@@ -3662,8 +3625,6 @@ uint32_t BGSLocation_lambda_6733fb5b_operator_call(uint64_t self, uint64_t apFor
 namespace ns_BGSLocation_lambda_b6e3d904_operator_call {
 // src: PC_PDB_2019 0x140382ce0
 
-class BGSListForm;
-class Calendar;
 class ConsoleLog
 {
 public:
@@ -4195,7 +4156,6 @@ uint32_t BGSLocation_lambda_04c0e35e_operator_call(Context* self, const CachedVa
 namespace ns_AddUnique_BSTTuple_BGSLocationRefType_unsigned_int_BSTArrayHeapAllocator {
 // src: PC_PDB_2019 0x140383830
 
-class BGSLocationRefType;
 
 template <class T, class U>
 struct BSTTuple
@@ -4352,7 +4312,6 @@ extern "C" void AllocateSufficient_UnloadedRefData_BSTArrayHeapAllocator(TwelveB
 namespace ns_BSTArray_ConditionalRemove_SpecialRefData {
 // One special reference of a location: the reference type, the reference and its position.
 // src: PC_PDB_2019 0x140383e10
-class BGSLocationRefType;
 struct SpecialRefData {
     BGSLocationRefType* pType;
     uint32_t iRefID;
@@ -5687,8 +5646,7 @@ void BSTSetBase_ForEach_lambda_af5c56db(void* self, void* value)
 // @f4 0x140384ee0
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_765fab1f {
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
- class BGSLocation;
-class TESQuest:public TESForm {public:BGSLocation* NonDormantLocation()const{return *reinterpret_cast<BGSLocation*const*>(reinterpret_cast<const char*>(this)+216);}void SetWantDormant(bool);};
+ class TESQuest:public TESForm {public:BGSLocation* NonDormantLocation()const{return *reinterpret_cast<BGSLocation*const*>(reinterpret_cast<const char*>(this)+216);}void SetWantDormant(bool);};
 class WakeLocationQuests {public:BGSLocation* location;};template<class T>class BSTArrayConstIterator {const T* item;public:BSTArrayConstIterator():item(0){}explicit BSTArrayConstIterator(const T*p):item(p){}const T& operator*()const{return *item;}bool operator!=(const T*end)const{return item!=end;}BSTArrayConstIterator& operator++(){++item;return *this;}};
 template<class T,class A=BSTArrayHeapAllocator>class BSTArray:public A,public BSTArrayBase {public:BSTArrayConstIterator<T> begin()const{if(size==0)return BSTArrayConstIterator<T>();return BSTArrayConstIterator<T>(static_cast<const T*>(this->data));}const T*end()const{if(size==0)return 0;return static_cast<const T*>(this->data)+size;}};
 class TESDataHandler {public:
@@ -5766,7 +5724,6 @@ public:
 
 
 // A location.  src: RTTI
-class BGSLocation;
 
 // An encounter zone.  src: RTTI; layout src: modding community (CommonLibF4 ENCOUNTER_ZONE_DATA, location at +0x28)
 class BGSEncounterZone : public TESForm {
@@ -5818,9 +5775,7 @@ void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_870b8723<ResetZones
 
 // @f4 0x140384fe0
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_9923557d {
-enum ENUM_FORM_ID : int32_t {};
 
-class BGSLocation;
 struct TESQuest
 {
     uint8_t unk00[0xd8];
@@ -5922,9 +5877,6 @@ enum ENUM_FORM_ID {
     kLCTN = 0x6b
 };
 
-// A location.  src: RTTI
-class BGSLocation : public TESForm {
-};
 
 // _lambda_15106a3c1d8b865cc749c66cef9b00d1_: the work done on each location (its type has no name in C++).
 struct LocationWork15106a3c {
@@ -5999,21 +5951,7 @@ struct ArrayElementDeleter {
 }
 
 
-// The buffer a save game is written to.  src: modding community (Buffout 4 PDB, name)
-class BGSSaveGameBuffer {
-public:
-    // BGSSaveGameBuffer::SaveFormID  // src: modding community (Buffout 4 PDB)
-    void SaveFormID(uint32_t formID, uint32_t flags);
-    // BGSSaveGameBuffer::SaveFormID  // src: modding community (Buffout 4 PDB)
-    void BGSSaveGameBuffer_SaveFormID_TESForm(TESForm* form, uint32_t flags);
-    // BGSSaveGameBuffer::SaveDataEndian  // src: modding community (Buffout 4 PDB)
-    void SaveDataEndian(void* data, uint32_t size, uint32_t elementSize, uint32_t flags);
-};
 
-// The data of a special reference.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (8 bytes)
-struct SpecialRefMetaData {
-    uint32_t data[2];
-};
 
 // A hash table: form ids to special reference data.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
@@ -6082,22 +6020,9 @@ namespace ns_BSTScatterTableBase_ForEachImpl_lambda_af5c56db {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
 
 // The base of every form.  src: PC_PDB_2019 (BaseFormComponent, TESForm layouts), f4decomp_symbols.json
 class TESFileArray;
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    static TESForm* GetFormByNumericID(uint32_t auiFormID);
-
-    TESFileArray* pSourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 // The scrap-heap block of a BSTArray.  src: PC_PDB_2019 (BSScrapArrayAllocator layout)
 class BSScrapArrayAllocator {
@@ -6239,7 +6164,6 @@ public:
     unsigned char formType;   // 1a
 };
 
-class BGSLocation;
 
 // src: PC_PDB_2019 (BSTArray<T, BSTArrayHeapAllocator>, reduced to iteration)
 template <class T>
@@ -6372,12 +6296,6 @@ namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
 }
 
-class BGSLocation;
-class TESObjectCELL {
-public:
-    BGSLocation* GetLocation();
-    void SetDetachTime(unsigned int detachTime, bool update);
-};
 
 struct ResetDetachTime {
     BGSLocation* location;
@@ -6446,7 +6364,6 @@ struct ReadScope
     }
 };
 
-class BSExtraData;
 struct ExtraDataList
 {
     void* first;
@@ -6461,7 +6378,6 @@ struct EntryArray
     uint32_t allocatorState;
     uint32_t count;
 };
-struct Visitor;
 struct ExtraData
 {
     void* vtable;
@@ -7013,7 +6929,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_TESFaction_DEFINED
 #define F4_FORM_REFERENCE_TESFaction_DEFINED
-class TESFaction : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);
@@ -8836,9 +8751,6 @@ RefCounted** NiPointer_QueuedPromoteLocationReferencesTask_operator_assign(RefCo
 
 // @f4 0x140388900
 namespace ns_TESForm_DefaultFormIDResolver_TESFaction_operator_call {
-// src: RTTI
-class TESFaction : public TESForm {
-};
 
 struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
@@ -9288,7 +9200,6 @@ namespace ns_BSTArray_BGSLocation_BSScrapArrayAllocator_Add {
 struct ArrayItem;
 
 // Allocator that keeps its items in the scrap heap's block.
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* scrapHeap;

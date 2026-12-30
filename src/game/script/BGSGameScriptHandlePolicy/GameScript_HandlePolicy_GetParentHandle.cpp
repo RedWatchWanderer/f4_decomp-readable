@@ -1,11 +1,12 @@
 #include "f4_common.h"
 #include "TESObjectREFR.h"
 #include "OBJ_REFR.h"
+#include "types/EffectSetting.h"
+#include "types/ActiveEffect.h"
 
 // Stand-ins for the types the shared headers do not carry yet.
 class TESBoundObject : public TESForm {};
 class TESActorBase : public TESBoundObject {};
-class EffectSetting : public TESForm {};
 
 // src: PC_PDB_2019 0x14008f820
 class ExtraDataList
@@ -14,12 +15,6 @@ public:
     TESActorBase* GetLevCreaOriginalBase() const;
 };
 
-// src: PC_PDB_2019 0x140c4eb80
-class ActiveEffect
-{
-public:
-    EffectSetting* QEffectSetting() const;
-};
 
 namespace BSScript
 {

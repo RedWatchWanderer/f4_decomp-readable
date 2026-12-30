@@ -14,6 +14,7 @@
 #include "shared/ManagedObject.h"
 #include "TESForm.h"
 #include "BSScrapArray.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x14013fdb0
 namespace ns_BGSIdleCollection_lambda_3917b636_operator_call {
@@ -52,7 +53,6 @@ bool BGSIdleCollection_lambda_4b841932_operator_call(void* context, ManagedObjec
 }   // namespace ns_BGSIdleCollection_lambda_4b841932_operator_call
 
 // @f4 0x14013fe50
-namespace ns_BGSIdleCollection_ctor {
 // Constructs an empty idle collection.
 // Written after the matched Skyrim SE source of the same constructor (skyrim_decomp, CC0).
 
@@ -84,7 +84,6 @@ BGSIdleCollection::BGSIdleCollection() :
     timerCheckForIdle(0.0f)
 {
 }
-}   // namespace ns_BGSIdleCollection_ctor
 
 // @f4 0x14013fe80
 namespace ns_BGSIdleCollection_dtor {
@@ -494,7 +493,6 @@ BGSIdleCollection_scalar_deleting_dtor::BGSIdleCollection_scalar_deleting_dtor(i
 // @f4 0x140140e40
 namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_Add_BGSIdleCollection {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

@@ -10,6 +10,8 @@
 #include "NiObject.h"
 #include "MemoryManager.h"
 #include "fields/NiBSplineData.h"
+#include "types/NiBSplineBasisData.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c35240
 namespace ns_NiBSplineData_LoadBinary {
@@ -311,7 +313,6 @@ public:
     float values[4];
 };
 
-class NiBSplineBasisData;
 CubicSplineBasis* NiBSplineBasisData_GetDegree3Basis(NiBSplineBasisData* basisData);
 
 // B-spline control point data (an NiObject): control point floats after the ref count.
@@ -932,7 +933,6 @@ void CubicSplineBasis::ComputeBasisWeights(float time, int& start, int& end)
 
 // @f4 0x141c362f0
 namespace ns_NiBSplineData_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiBSplineData_ms_RTTI;
 
 class NiBSplineData {

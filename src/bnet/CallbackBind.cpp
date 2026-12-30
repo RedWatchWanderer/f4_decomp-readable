@@ -6591,15 +6591,6 @@ void bnet_CallbackBind_Call_SessionResumeFlow(Obj* self) {
 namespace ns_bnet_CallbackBind_Clone_SessionResumeFlow {
 class LocalCallbackBind;
 
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
-{
-public:
-    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
 
 // bnet::UniquePtr of the concrete callback.
 class CallbackBind_Ptr

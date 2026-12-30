@@ -29,6 +29,26 @@
 #include "shared/BSAutoLockWriteLockPolicy.h"
 #include "shared/BSTMessageQueue.h"
 #include "fields/IOManager.h"
+#include "types/HolotapeDataManager.h"
+#include "types/MenuTopicManager.h"
+#include "types/MultiActivateManager.h"
+#include "types/UISaveLoadManager.h"
+#include "types/VATS.h"
+#include "types/ActorMediator.h"
+#include "types/BGSImpactManager.h"
+#include "types/BGSStoryManager.h"
+#include "types/BGSStoryTeller.h"
+#include "types/BSPathEventManager.h"
+#include "types/FOCollisionListener.h"
+#include "types/FlatScreenModel.h"
+#include "types/HUDScreenModel.h"
+#include "types/RangeFollowerInfo.h"
+#include "types/RangeLeaderInfo.h"
+#include "types/ScrapHeap.h"
+#include "types/BSPackedTask.h"
+#include "Setting.h"
+#include "types/TESSleepStartEvent.h"
+#include "types/PositionPlayerEvent.h"
 
 // @f4 0x140d4aed0
 namespace ns_BSTArray_AddUninitialized_MainStatus {
@@ -1243,8 +1263,6 @@ struct BSTSingletonSDM
 extern const uint32_t BSTScatterTableKernel_deadbeef_RangeFollowerInfo;  // deadbeef sentinel
 extern const uint32_t BSTScatterTableKernel_deadbeef_RangeLeaderInfo;  // deadbeef sentinel
 
-struct RangeFollowerInfo;
-struct RangeLeaderInfo;
 
 class BGSRangeFormationsSingleton : public BSTSingletonSDM<BGSRangeFormationsSingleton, BSTSingletonSDMOpStaticBuffer>
 {
@@ -1920,16 +1938,7 @@ bool BSTCommonMessageQueue_BSPackedTask_DoTryPop(BSTCommonMessageQueue<BSPackedT
 
 // @f4 0x140d4ce90
 namespace ns_BSTCommonScrapHeapMessageQueue_BSPackedTask_DoTryPop {
-class ScrapHeap
-{
-public:
-    void Deallocate(void* memory);
-};
 
-struct BSPackedTask
-{
-    uint64_t data[16];
-};
 
 struct BSPackedTaskNode
 {
@@ -2256,7 +2265,6 @@ extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 extern "C" void* SettingT_RegSettingCollection_pCollection;
 extern "C" uint8_t RegSettingCollection_vftable[];
 
-class Setting;
 struct RegSettingCollection {
     void* vftable;
     uint8_t unk08;
@@ -4480,11 +4488,6 @@ void BSTSingletonSDM_ActorEquipManager_BSTSingletonSDMOpStaticBuffer_KillSDM()
 
 // @f4 0x140d4ee20
 namespace ns_BSTSingletonSDM_ActorMediator_BSTSingletonSDMOpStaticBuffer_KillSDM {
-// ActorMediator: the singleton object (destroyed through its virtual destructor).
-class ActorMediator {
-public:
-    virtual ~ActorMediator();
-};
 
 extern ActorMediator* BSTSingletonSDMBase_pinstanceS_ActorMediator_global;  // the singleton, constructed in a static buffer
 
@@ -4607,11 +4610,6 @@ void BSTSingletonSDM_BGSGrassManager_BSTSingletonSDMOpStaticBuffer_KillSDM()
 
 // @f4 0x140d4ef80
 namespace ns_BSTSingletonSDM_BGSImpactManager_BSTSingletonSDMOpStaticBuffer_KillSDM {
-// BGSImpactManager: the singleton object (destroyed through its virtual destructor).
-class BGSImpactManager {
-public:
-    virtual ~BGSImpactManager();
-};
 
 extern BGSImpactManager* BSTSingletonSDMBase_pinstanceS_BGSImpactManager_global;  // the singleton, constructed in a static buffer
 
@@ -4710,11 +4708,6 @@ void BSTSingletonSDM_KillSDM_BGSSceneFillerSingleton()
 
 // @f4 0x140d4f070
 namespace ns_BSTSingletonSDM_BGSStoryManager_BSTSingletonSDMOpStaticBuffer_KillSDM {
-// BGSStoryManager: the singleton object (destroyed through its virtual destructor).
-class BGSStoryManager {
-public:
-    virtual ~BGSStoryManager();
-};
 
 extern BGSStoryManager* BSTSingletonSDMBase_pinstanceS_BGSStoryManager;  // the singleton, constructed in a static buffer
 
@@ -4736,11 +4729,6 @@ void BGSStoryManagerSDM::KillSDM()
 
 // @f4 0x140d4f0a0
 namespace ns_BSTSingletonSDM_BGSStoryTeller_BSTSingletonSDMOpStaticBuffer_KillSDM {
-// BGSStoryTeller: the singleton object (destroyed through its virtual destructor).
-class BGSStoryTeller {
-public:
-    virtual ~BGSStoryTeller();
-};
 
 extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;  // the singleton, constructed in a static buffer
 
@@ -4848,11 +4836,6 @@ void BSTSingletonSDM_BSMaterialManager_BSTSingletonSDMOpStaticBuffer_KillSDM()
 
 // @f4 0x140d4f1d0
 namespace ns_BSTSingletonSDM_BSPathEventManager_BSTSingletonSDMOpStaticBuffer_KillSDM {
-// BSPathEventManager: the singleton object (destroyed through its virtual destructor).
-class BSPathEventManager {
-public:
-    virtual ~BSPathEventManager();
-};
 
 extern BSPathEventManager* BSTSingletonSDMBase_pinstanceS_BSPathEventManager;  // the singleton, constructed in a static buffer
 
@@ -5061,11 +5044,6 @@ void BSTSingletonSDM_DynamicNavmesh_BSTSingletonSDMOpStaticBuffer_KillSDM()
 
 // @f4 0x140d4f410
 namespace ns_BSTSingletonSDM_KillSDM_FOCollisionListener {
-// FOCollisionListener: the singleton object (destroyed through its virtual destructor).
-class FOCollisionListener {
-public:
-    virtual ~FOCollisionListener();
-};
 
 extern FOCollisionListener* BSTSingletonSDMBase_pinstanceS_FOCollisionListener;  // the singleton, constructed in a static buffer
 
@@ -5105,11 +5083,6 @@ void BSTSingletonSDM_FavoritesManager_BSTSingletonSDMOpStaticBuffer_KillSDM()
 
 // @f4 0x140d4f470
 namespace ns_BSTSingletonSDM_FlatScreenModel_BSTSingletonSDMOpStaticBuffer_KillSDM {
-// FlatScreenModel: the singleton object (destroyed through its virtual destructor).
-class FlatScreenModel {
-public:
-    virtual ~FlatScreenModel();
-};
 
 extern FlatScreenModel* BSTSingletonSDMBase_pinstanceS_FlatScreenModel;  // the singleton, constructed in a static buffer
 
@@ -5183,11 +5156,6 @@ void GameVMSDM::KillSDM()
 
 // @f4 0x140d4f500
 namespace ns_BSTSingletonSDM_HUDScreenModel_BSTSingletonSDMOpStaticBuffer_KillSDM {
-// HUDScreenModel: the singleton object (destroyed through its virtual destructor).
-class HUDScreenModel {
-public:
-    virtual ~HUDScreenModel();
-};
 
 extern HUDScreenModel* BSTSingletonSDMBase_pinstanceS_HUDScreenModel;  // the singleton, constructed in a static buffer
 
@@ -5227,11 +5195,6 @@ void BSTSingletonSDM_HelpMessageManager_BSTSingletonSDMOpStaticBuffer_KillSDM()
 
 // @f4 0x140d4f560
 namespace ns_BSTSingletonSDM_KillSDM_HolotapeDataManager {
-// HolotapeDataManager: the singleton object (destroyed through its virtual destructor).
-class HolotapeDataManager {
-public:
-    virtual ~HolotapeDataManager();
-};
 
 extern HolotapeDataManager* BSTSingletonSDMBase_pinstanceS_HolotapeDataManager;  // the singleton, constructed in a static buffer
 
@@ -5447,11 +5410,6 @@ void BSTSingletonSDM_MenuCursor_BSTSingletonSDMOpStaticBuffer_KillSDM()
 
 // @f4 0x140d4f750
 namespace ns_BSTSingletonSDM_MenuTopicManager_BSTSingletonSDMOpStaticBuffer_KillSDM {
-// MenuTopicManager: the singleton object (destroyed through its virtual destructor).
-class MenuTopicManager {
-public:
-    virtual ~MenuTopicManager();
-};
 
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;  // the singleton, constructed in a static buffer
 
@@ -5544,11 +5502,6 @@ void BSTSingletonSDM_KillSDM_MovementNavmeshBoundsManager()
 
 // @f4 0x140d4f840
 namespace ns_BSTSingletonSDM_KillSDM_MultiActivateManager {
-// MultiActivateManager: the singleton object (destroyed through its virtual destructor).
-class MultiActivateManager {
-public:
-    virtual ~MultiActivateManager();
-};
 
 extern MultiActivateManager* BSTSingletonSDMBase_pinstanceS_MultiActivateManager;  // the singleton, constructed in a static buffer
 
@@ -5816,11 +5769,6 @@ void BSTSingletonSDM_UIMessageQueue_BSTSingletonSDMOpStaticBuffer_KillSDM()
 
 // @f4 0x140d4fac0
 namespace ns_BSTSingletonSDM_UISaveLoadManager_BSTSingletonSDMOpStaticBuffer_KillSDM {
-// UISaveLoadManager: the singleton object (destroyed through its virtual destructor).
-class UISaveLoadManager {
-public:
-    virtual ~UISaveLoadManager();
-};
 
 extern UISaveLoadManager* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;  // the singleton, constructed in a static buffer
 
@@ -5842,11 +5790,6 @@ void UISaveLoadManagerSDM::KillSDM()
 
 // @f4 0x140d4faf0
 namespace ns_BSTSingletonSDM_VATS_BSTSingletonSDMOpStaticBuffer_KillSDM {
-// VATS: the singleton object (destroyed through its virtual destructor).
-class VATS {
-public:
-    virtual ~VATS();
-};
 
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;  // the singleton, constructed in a static buffer
 
@@ -5905,11 +5848,6 @@ void BSTSingletonSDMBase_KillSDM_ActorEquipManager()
 
 // @f4 0x140d4fb80
 namespace ns_BSTSingletonSDMBase_KillSDM_ActorMediator {
-// ActorMediator: the singleton object (destroyed through its virtual destructor).
-class ActorMediator {
-public:
-    virtual ~ActorMediator();
-};
 
 extern ActorMediator* BSTSingletonSDMBase_pinstanceS_ActorMediator;  // the singleton, constructed in a static buffer
 
@@ -6032,11 +5970,6 @@ void BSTSingletonSDMBase_KillSDM_BGSGrassManager()
 
 // @f4 0x140d4fce0
 namespace ns_BSTSingletonSDMBase_KillSDM_BGSImpactManager {
-// BGSImpactManager: the singleton object (destroyed through its virtual destructor).
-class BGSImpactManager {
-public:
-    virtual ~BGSImpactManager();
-};
 
 extern BGSImpactManager* BSTSingletonSDMBase_pinstanceS_BGSImpactManager;  // the singleton, constructed in a static buffer
 
@@ -6136,11 +6069,6 @@ void BSTSingletonSDMBase_KillSDM_BGSSceneFillerSingleton()
 
 // @f4 0x140d4fdd0
 namespace ns_BSTSingletonSDMBase_KillSDM_BGSStoryManager {
-// BGSStoryManager: the singleton object (destroyed through its virtual destructor).
-class BGSStoryManager {
-public:
-    virtual ~BGSStoryManager();
-};
 
 extern BGSStoryManager* BSTSingletonSDMBase_pinstanceS_BGSStoryManager;  // the singleton, constructed in a static buffer
 
@@ -6162,11 +6090,6 @@ void BGSStoryManagerSDMBase::KillSDM()
 
 // @f4 0x140d4fe00
 namespace ns_BSTSingletonSDMBase_KillSDM_BGSStoryTeller {
-// BGSStoryTeller: the singleton object (destroyed through its virtual destructor).
-class BGSStoryTeller {
-public:
-    virtual ~BGSStoryTeller();
-};
 
 extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;  // the singleton, constructed in a static buffer
 
@@ -6266,11 +6189,6 @@ void BSTSingletonSDMBase_KillSDM_BSMaterialManager()
 
 // @f4 0x140d4ff30
 namespace ns_BSTSingletonSDMBase_KillSDM_BSPathEventManager {
-// BSPathEventManager: the singleton object (destroyed through its virtual destructor).
-class BSPathEventManager {
-public:
-    virtual ~BSPathEventManager();
-};
 
 extern BSPathEventManager* BSTSingletonSDMBase_pinstanceS_BSPathEventManager;  // the singleton, constructed in a static buffer
 
@@ -6479,11 +6397,6 @@ void BSTSingletonSDMBase_KillSDM_DynamicNavmesh()
 
 // @f4 0x140d50170
 namespace ns_BSTSingletonSDMBase_KillSDM_FOCollisionListener {
-// FOCollisionListener: the singleton object (destroyed through its virtual destructor).
-class FOCollisionListener {
-public:
-    virtual ~FOCollisionListener();
-};
 
 extern FOCollisionListener* BSTSingletonSDMBase_pinstanceS_FOCollisionListener;  // the singleton, constructed in a static buffer
 
@@ -6523,11 +6436,6 @@ void BSTSingletonSDMBase_KillSDM_FavoritesManager()
 
 // @f4 0x140d501d0
 namespace ns_BSTSingletonSDMBase_KillSDM_FlatScreenModel {
-// FlatScreenModel: the singleton object (destroyed through its virtual destructor).
-class FlatScreenModel {
-public:
-    virtual ~FlatScreenModel();
-};
 
 extern FlatScreenModel* BSTSingletonSDMBase_pinstanceS_FlatScreenModel;  // the singleton, constructed in a static buffer
 
@@ -6601,11 +6509,6 @@ void GameVMSDMBase::KillSDM()
 
 // @f4 0x140d50260
 namespace ns_BSTSingletonSDMBase_KillSDM_HUDScreenModel {
-// HUDScreenModel: the singleton object (destroyed through its virtual destructor).
-class HUDScreenModel {
-public:
-    virtual ~HUDScreenModel();
-};
 
 extern HUDScreenModel* BSTSingletonSDMBase_pinstanceS_HUDScreenModel;  // the singleton, constructed in a static buffer
 
@@ -6645,11 +6548,6 @@ void BSTSingletonSDMBase_KillSDM_HelpMessageManager()
 
 // @f4 0x140d502c0
 namespace ns_BSTSingletonSDMBase_KillSDM_HolotapeDataManager {
-// HolotapeDataManager: the singleton object (destroyed through its virtual destructor).
-class HolotapeDataManager {
-public:
-    virtual ~HolotapeDataManager();
-};
 
 extern HolotapeDataManager* BSTSingletonSDMBase_pinstanceS_HolotapeDataManager;  // the singleton, constructed in a static buffer
 
@@ -6866,11 +6764,6 @@ void BSTSingletonSDMBase_KillSDM_MenuCursor()
 
 // @f4 0x140d504b0
 namespace ns_BSTSingletonSDMBase_KillSDM_MenuTopicManager {
-// MenuTopicManager: the singleton object (destroyed through its virtual destructor).
-class MenuTopicManager {
-public:
-    virtual ~MenuTopicManager();
-};
 
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;  // the singleton, constructed in a static buffer
 
@@ -6963,11 +6856,6 @@ void BSTSingletonSDMBase_KillSDM_MovementNavmeshBoundsManager()
 
 // @f4 0x140d505a0
 namespace ns_BSTSingletonSDMBase_KillSDM_MultiActivateManager {
-// MultiActivateManager: the singleton object (destroyed through its virtual destructor).
-class MultiActivateManager {
-public:
-    virtual ~MultiActivateManager();
-};
 
 extern MultiActivateManager* BSTSingletonSDMBase_pinstanceS_MultiActivateManager;  // the singleton, constructed in a static buffer
 
@@ -7231,11 +7119,6 @@ void BSTSingletonSDMBase_KillSDM_UIMessageQueue()
 
 // @f4 0x140d50820
 namespace ns_BSTSingletonSDMBase_KillSDM_UISaveLoadManager {
-// UISaveLoadManager: the singleton object (destroyed through its virtual destructor).
-class UISaveLoadManager {
-public:
-    virtual ~UISaveLoadManager();
-};
 
 extern UISaveLoadManager* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;  // the singleton, constructed in a static buffer
 
@@ -7257,11 +7140,6 @@ void UISaveLoadManagerSDMBase::KillSDM()
 
 // @f4 0x140d50850
 namespace ns_BSTSingletonSDMBase_KillSDM_VATS {
-// VATS: the singleton object (destroyed through its virtual destructor).
-class VATS {
-public:
-    virtual ~VATS();
-};
 
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;  // the singleton, constructed in a static buffer
 
@@ -8013,14 +7891,7 @@ enum BSEventNotifyControl
     kControlContinue = 0
 };
 
-struct TESSleepStartEvent
-{
-    float fStartTime;
-    float fDesiredEndTime;
-    int   hBed;
-};
 
-class PositionPlayerEvent;
 class TESSleepStopEvent;
 class TESWaitStartEvent;
 class TESWaitStopEvent;
@@ -8182,14 +8053,7 @@ enum BSEventNotifyControl
     kControlContinue = 0
 };
 
-struct TESSleepStartEvent
-{
-    float fStartTime;
-    float fDesiredEndTime;
-    int   hBed;
-};
 
-class PositionPlayerEvent;
 class TESSleepStopEvent;
 class TESWaitStartEvent;
 struct TESWaitStopEvent
@@ -8416,11 +8280,9 @@ enum BSEventNotifyControl {
 
 
 
-struct TESSleepStartEvent;
 struct TESSleepStopEvent;
 struct TESWaitStartEvent;
 struct TESWaitStopEvent;
-struct PositionPlayerEvent;
 
 // A BSTArray<BSPointerHandle<Actor>, BSTArrayHeapAllocator>.
 struct Unknown_HandleArray {
@@ -9380,10 +9242,6 @@ uint32_t InitThread::VMInitThread_ThreadProc()
 
 // @f4 0x140d536c0
 namespace ns_BSTCommonMessageQueue_BSPackedTask_TryPop {
-struct BSPackedTask
-{
-    char pTaskDataA[128];
-};
 
 
 template <class T>

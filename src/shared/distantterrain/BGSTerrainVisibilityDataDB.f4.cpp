@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "types/BGSTerrainVisibilityData.h"
 
 // @f4 0x1407cbac0
 namespace ns_BGSTerrainVisibilityDataDB_DBTraits_Create {
@@ -298,7 +299,6 @@ public:
   void* data;
 };
 
-class BGSTerrainVisibilityData;
 
 namespace BGSTerrainVisibilityDataDB {
   struct DBTraits {};
@@ -562,7 +562,6 @@ struct EntryDBTraits {
 
 }  // namespace BSResource
 
-class BGSTerrainVisibilityData;
 
 namespace BGSTerrainVisibilityDataDB {
 struct DBTraits {
@@ -787,7 +786,6 @@ public:
     const char* data;
 };
 
-class BGSTerrainVisibilityData;
 
 namespace BGSTerrainVisibilityDataDB
 {
@@ -1085,7 +1083,6 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
 
 // @f4 0x1407cfbc0
 namespace ns_BSResource_Streamer_ReleaseRequest_BGSTerrainVisibilityData {
-class BGSTerrainVisibilityData;
 class BSFixedString {
 public:
     const char* data;
@@ -1196,7 +1193,6 @@ void BSResource::Streamer<BSResource::TargetHandle, 64>::ReleaseRequest(
 
 // @f4 0x1407cfc70
 namespace ns_BSResource_Streamer_ReleaseRequestList_BGSTerrainVisibilityData {
-class BGSTerrainVisibilityData;
 class BSFixedString {
 public:
     const char* data;

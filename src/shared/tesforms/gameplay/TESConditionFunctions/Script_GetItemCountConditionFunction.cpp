@@ -7,6 +7,8 @@
 #include "Actor.h"
 #include "shared/BGSPackageDataList.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
+#include "types/BGSStoryEvent.h"
+#include "types/TESContainer.h"
 
 namespace BSContainer {
     enum ForEachResult {
@@ -16,8 +18,6 @@ namespace BSContainer {
 }
 
 class TESQuest;
-struct BGSStoryEvent;
-class TESContainer;
 namespace BGSMod { namespace Template {
     class Item;
 }}

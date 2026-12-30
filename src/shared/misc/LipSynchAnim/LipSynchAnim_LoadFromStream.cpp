@@ -1,10 +1,10 @@
 #include "f4_common.h"
 #include <new>
 #include "BSFixedString.h"
+#include "types/BSSmallBlockAllocator.h"
 
 // src: PC_PDB_2019 MemoryManager. All used allocation methods have canonical bindings.
-class IMemoryHeap; class BSSmallBlockAllocator;
-namespace CompactingStore { class Store; }
+class IMemoryHeap; namespace CompactingStore { class Store; }
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;

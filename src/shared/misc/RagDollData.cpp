@@ -12,6 +12,12 @@
 #include "NiPoint4.h"
 #include "NiPointer.h"
 #include "stddef.h"
+#include "types/RagDollBone.h"
+#include "types/BSFadeNode.h"
+#include "types/NiCamera.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiCullingProcess.h"
 
 // @f4 0x1401e3110
 namespace ns_RagDollData_ctor {
@@ -110,7 +116,6 @@ class Actor : public TESObjectREFR {};
 inline Actor *TESObjectREFR::AsActor() {
     return cFormType == 0x41 ? static_cast<Actor *>(this) : 0;
 }
-class RagDollBone;
 class RagDollData {
     unsigned char iBoneCount;
     RagDollBone *pBoneArray;
@@ -236,7 +241,6 @@ struct NiTransform {
 };
 
 class NiNode;
-class BSFadeNode;
 class NiAVObject {
 public:
   virtual ~NiAVObject();
@@ -346,9 +350,7 @@ bool RagDollData::UpdateRagDollDataFromNode(NiNode *apNode,
 // @f4 0x1401e3cd0
 namespace ns_RagDollData_UpdateNodeFromRagDollData {
 class NiNode;
-class NiCamera;
 class NiSwitchNode;
-class BSFadeNode;
 
 class __declspec(align(16)) NiPoint4
 {
@@ -663,12 +665,9 @@ void ReadActorRootChildEulerAngles(ActorRootChildEulerAngles* outAngles, TESForm
 namespace ns_ApplyRotationToFirstChild {
 class NiNode;
 class NiRTTI;
-class NiCloningProcess;
 class NiStream;
 class NiTimeController;
 class NiExtraDataContainer;
-class NiCollisionObject;
-class NiCullingProcess;
 
 // src: PC_PDB_2019 0x1401e4070 for the matrix layout.
 class NiPoint4
@@ -716,7 +715,6 @@ public:
 
 
 // src: reasoned names for the update time and optional update context.
-class NiCamera;
 struct NiUpdateData
 {
     float fTime;

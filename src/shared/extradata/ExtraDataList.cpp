@@ -34,6 +34,28 @@
 #include "shared/HandleManager.h"
 #include "shared/BSPointerHandleManagerInterface.h"
 #include "fields/BSExtraData.h"
+#include "types/BaseExtraList.h"
+#include "types/ExtraCulledBone.h"
+#include "types/REFR_LIGHT.h"
+#include "types/ExtraCharge.h"
+#include "types/RagDollData.h"
+#include "types/BGSMessage.h"
+#include "types/TESFaction.h"
+#include "types/ExtraFactionChanges.h"
+#include "types/BGSSoundOutput.h"
+#include "types/TESCombatStyle.h"
+#include "types/BGSRefAlias.h"
+#include "types/TESObjectCELL.h"
+#include "types/TBO_InstanceData.h"
+#include "types/ExtraRefractionProperty.h"
+#include "types/BGSKeyword.h"
+#include "types/BSLight.h"
+#include "types/TESTopic.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/NiControllerSequence.h"
+#include "types/BGSMusicType.h"
+#include "types/TESImageSpace.h"
+#include "types/BGSLoadGameSubBuffer.h"
 
 // @f4 0x14007fc10
 namespace ns_ExtraDataList_lambda_3917b636_operator_call {
@@ -1173,17 +1195,7 @@ void ItemRegistry::ExtraDataList_RemoveCulledBone(void* item)
 namespace ns_ExtraDataList_RemoveCulledBonesForParent {
 typedef uint64_t vfunc_t(...);
 
-class BaseExtraList;
-class ExtraCulledBone;
 class ExtraDataList;
-class BaseExtraList {
-public:
-    BSExtraData * UnlinkExtra(unsigned char);
-};
-class ExtraCulledBone {
-public:
-    void RemoveCulledBonesForParent(BSFixedString const &);
-};
 class ExtraDataList {
 public:
     bool HasExtra(unsigned char) const;
@@ -1238,7 +1250,6 @@ public:
     void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
 };
 
-struct REFR_LIGHT;
 
 struct ExtraLight
 {
@@ -1558,14 +1569,6 @@ namespace ns_ExtraDataList_SetCurrentCharge {
 struct MemoryManager;
 struct ExtraDataList;
 
-struct ExtraCharge
-{
-    void* pVtable;
-    ExtraCharge* pNext;
-    uint8_t ucType;
-    uint32_t uiFlags;
-    float fCharge;
-};
 
 extern __declspec(thread) int32_t etMemContextS;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2267,7 +2270,6 @@ extern void* MemoryManager_Allocate(void* aPool, unsigned aSize, unsigned aAlign
 // MemoryManager::UpdateInitState  // src: PDB 1.10.155
 extern void MemoryManager_UpdateInitState(void* aBuffer, void* aFence);
 
-class RagDollData;
 struct ExtraRagDollData
 {
     char pad[0x18];
@@ -2666,12 +2668,6 @@ extern __declspec(thread) uint32_t etMemContextS;
 
 
 
-class BaseExtraList {
-public:
-    BSExtraData* UnlinkExtra(uint8_t aeType) throw();
-    BSExtraData* pData;   // +0x08
-    char pad[0x10];       // +0x10
-};
 
 template <unsigned BITS, unsigned SHIFT>
 class BSUntypedPointerHandle {
@@ -2788,9 +2784,7 @@ public:
 extern "C" BSFixedStringCS BSFixedStringCS_QEmptyString_empty;
 
 class TESQuest;
-class BGSMessage;
 
-struct BaseExtraList { void* pData; char pad[0x10]; };
 
 struct ExtraTextDisplayData {
     void* vtable;
@@ -2958,7 +2952,6 @@ void ExtraDataList::SetModRank(uint32_t value) throw()
 
 // @f4 0x1400896f0
 namespace ns_ExtraDataList_SetActivateText {
-class BGSMessage;
 
 // src: reasoned names for the extra-data kind and its allocation context
 enum : unsigned char
@@ -3072,7 +3065,6 @@ void ExtraDataList::SetActivateText(BGSMessage* apText)
 
 // @f4 0x1400897f0
 namespace ns_ExtraDataList_AddLargeRefOwnerCell {
-class TESObjectCELL : public TESForm {};
 class ExtraDataList;
 
 
@@ -3406,7 +3398,6 @@ public:
     unsigned char ucType;
 };
 
-class TBO_InstanceData;
 
 class TESBoundObject;
 class ExtraInstanceData : public BSExtraData
@@ -3856,11 +3847,6 @@ extern void* MemoryManager_Allocate(void* aPool, unsigned aSize, unsigned aAlign
 // MemoryManager::UpdateInitState  // src: PDB 1.10.155
 extern void MemoryManager_UpdateInitState(void* aBuffer, void* aFence);
 
-struct ExtraRefractionProperty
-{
-    char pad[0x18];
-    float fRefractionPower; // src: PDB 1.10.155
-};
 
 // Saves the thread-local marker on construction; the caller restores it when done.
 struct Marker
@@ -4107,16 +4093,6 @@ void* ExtraDataList_GetOwnerFaction(void* a) { void* r = ExtraDataList_GetExtraD
 namespace ns_ExtraDataList_GetOwner {
 class TESNPC;
 
-// Partial form layout. src: PC_PDB_2019 0x14008afa0
-class TESForm {
-public:
-    static TESForm* GetFormByNumericID(uint32_t aiSearchID);
-    unsigned char baseAndSourceFiles[16];
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 class TESNPC : public TESForm {};
 class Actor : public TESForm {
@@ -6798,7 +6774,6 @@ public:
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-class BGSKeyword;
 
 template <uint32_t Bytes> class BSTSmallArrayHeapAllocator
 {
@@ -8264,7 +8239,6 @@ public:
 };
 
 class NiLight;
-class BSLight;
 struct REFR_LIGHT
 {
     REFR_LIGHT& operator=(const REFR_LIGHT& other) throw();
@@ -9553,7 +9527,6 @@ public:
 };
 
 
-class TESTopic;
 
 class ExtraSayToTopicInfo : public BSExtraData
 {
@@ -9639,10 +9612,7 @@ struct ExtraDataList;
 
 struct DialogueTopic;
 struct DialogueTopicInfo;
-struct Actor;
 
-class BGSDialogueBranch;
-class NiControllerSequence;
 struct ExtraSayToTopicInfo {
     const void* dispatch;
     ExtraSayToTopicInfo* next;
@@ -10441,7 +10411,6 @@ public:
     void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
 };
 
-class BGSMusicType;
 
 struct BSExtraData
 {
@@ -10632,7 +10601,6 @@ public:
     void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
 };
 
-class TESImageSpace;
 
 struct BSExtraData
 {
@@ -10934,11 +10902,6 @@ namespace ns_ExtraDataList_RestoreSavedAnimation {
 extern __declspec(thread) int32_t etMemContextS; // current allocation context of this thread
 
 
-class BGSLoadGameSubBuffer
-{
-public:
-    void* pBuffer;
-};
 
 
 // Extra data holding a saved animation graph state.
@@ -11508,7 +11471,6 @@ extern __declspec(thread) uint32_t etMemContextS;
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 
-class TESForm;
 class ExtraStartingWorldOrCell;
 
 extern bool ExtraDataList_RemoveExtra_uchar(void* list, uint8_t type) throw();
@@ -11890,18 +11852,7 @@ inline void* AllocateExtra(size_t size)
 
 
 
-class TESFaction;
 
-class ExtraFactionChanges : public BSExtraData
-{
-public:
-    bool bRemoveCrimeFaction;
-    uint8_t pad19[7];
-    BSTArray<FACTION_RANK, BSTArrayHeapAllocator> FactionChangesA;
-    TESFaction* pCrimeFaction;
-
-    void AddFactionChanges(const BSTArray<FACTION_RANK, BSTArrayHeapAllocator>& changes);
-};
 
 class ExtraDataList;
 BSExtraData* ExtraDataList_AddExtra(ExtraDataList* list, BSExtraData* extra);
@@ -12042,8 +11993,6 @@ float ExtraDataList_GetOverrideRangeMinDistance(void* unused)
 
 // @f4 0x140097000
 namespace ns_ExtraDataList_AddSoundOutputOverrideExtra {
-// src: PC_PDB_2019 0x140097000
-class BGSSoundOutput { public: char pad[80]; };
 extern "C" {
     extern char MemoryManager_Instance_cbuffer[];
     extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -12158,7 +12107,6 @@ namespace ns_ExtraDataList_SetCombatStyle {
 struct BSExtraDataVtbl;
 
 class BSExtraData;
-class TESCombatStyle;
 struct ExtraCombatStyle
 {
     BSExtraDataVtbl* __vftable; // 0x00
@@ -13136,7 +13084,6 @@ uint64_t ExtraDataList_GetForcedVoiceType(uint64_t self)
 
 // @f4 0x140098c20
 namespace ns_ExtraDataList_IsInAlias {
-class BGSRefAlias;
 class TESQuest;
 
 

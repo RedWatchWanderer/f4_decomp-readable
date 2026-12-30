@@ -37,6 +37,14 @@
 #include "shared/HandleManager.h"
 #include "BSPointerHandle.h"
 #include "shared/BSISoundDescriptor.h"
+#include "types/ActiveEffect.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "shared/BGSLocalizedString.h"
+#include "types/NiNode.h"
+#include "types/EffectItem.h"
+#include "types/ActiveEffectReferenceEffectController.h"
+#include "types/ScrapHeap.h"
+#include "shared/BSStringT.h"
 
 // @f4 0x140c4e190
 namespace ns_ActiveEffect_lambda_3917b636_operator_call {
@@ -669,7 +677,6 @@ bool ActiveEffect_CheckDisplacementSpellOnTarget(Owner* owner)
 
 // @f4 0x140c4ede0
 namespace ns_ActiveEffect_Dispel {
-struct ActiveEffect; // src: PDB 1.10.155
 
 extern "C" {
 char ActiveEffect_ShouldUpdate(ActiveEffect *pEffect); // src: PDB 1.10.155 (ShouldUpdate)
@@ -677,12 +684,6 @@ void ActiveEffect_UpdateEffect(ActiveEffect *pEffect, float afValue); // reasone
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 }
 
-struct ActiveEffect // src: PDB 1.10.155
-{
-    void *vtable;
-    char pad8[0x7C];
-    unsigned int uiFlags; // offset 0x84
-};
 
 void ActiveEffect_Dispel(ActiveEffect *pEffect, char abForceNow) // src: PDB 1.10.155 (Dispel)
 {
@@ -1285,7 +1286,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 };
 
-class BGSLoadFormBuffer;
 
 // src: PDB 1.10.155 (the virtual destructor)
 class TESForm
@@ -1481,13 +1481,6 @@ extern "C" bool ActiveEffect_IsCaster(void* self, void* other)
 
 // @f4 0x140c4fd20
 namespace ns_ActiveEffect_Compare {
-class BGSLocalizedString
-{
-public:
-	const char*	QString() const;	// 00
-private:
-	const char*	pString;		// 00
-};
 
 // Effect setting flags used for sorting: bit 9 flags an effect without a duration,
 // bit 10 one without a magnitude. Both sort as if they held the largest value.
@@ -1526,9 +1519,7 @@ public:
 	const BGSLocalizedString&	GetEffectName() const;
 };
 
-class NiNode;
 class MagicItem;
-class MagicTarget;
 class ActiveEffect
 {
 public:
@@ -1615,20 +1606,11 @@ void ActiveEffect::ForEachHitEffect(HitEffectVisitor& arVisitor)
 // @f4 0x140c4fee0
 namespace ns_ActiveEffect_InRange {
 class Actor;
-class EffectItem;
 class MagicItem;
 class MagicTarget;
 class NiNode;
 
 
-// src: PC_PDB_2019 ActiveEffect layout
-class ActiveEffectReferenceEffectController {
-    // The controller is embedded. Its internals are unused here.
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-};
 
 
 // src: PC_PDB_2019 GetSmartPointer declaration
@@ -1693,11 +1675,6 @@ public:
 // src: PC_PDB_2019 Actor layout
 class Actor : public TESObjectREFR {};
 
-// src: PC_PDB_2019 callee declaration
-class EffectItem {
-public:
-    int GetArea() const;
-};
 
 // src: PC_PDB_2019 callee declaration
 class MagicTarget {
@@ -2409,36 +2386,8 @@ extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // An effect running on a magic target.  src: PC_PDB_2019 ActiveEffect (usUniqueID at 0x8c)
-class NiNode;
 class MagicItem;
-class EffectItem;
-class MagicTarget;
 class TESBoundObject;
-class ActiveEffect {
-public:
-    virtual ~ActiveEffect();
-
-    uint32_t refCount;
-    void* hitEffectControllerVtable;
-    ActiveEffect* hitEffectControllerEffect;
-    void* hitEffectControllerTarget;
-    void* hitEffectControllerAttach;
-    void* PersistentSound;
-    uint32_t hCaster;
-    NiNode* spSourceNode;
-    MagicItem* pSpell;
-    EffectItem* pEffect;
-    MagicTarget* pTarget;
-    TESBoundObject* pSource;
-    void* pHitEffects;
-    MagicItem* pDisplacementSpell;
-    float fElapsedSeconds;
-    float fDuration;
-    float fMagnitude;
-    uint32_t uiFlags;
-    uint32_t eConditionStatus;
-    uint16_t usUniqueID;
-};
 
 // A reference to an ActiveEffect.  src: PC_PDB_2019 BSTSmartPointer<ActiveEffect>
 struct Unknown_Ptr {
@@ -2632,12 +2581,6 @@ namespace ns_ReplaceTagsWithText_ActiveEffectReplaceTagsFunc {
 // src: PDB 1.10.155 (MemoryManager::Instance, BSStringT's template arguments, members and member functions,
 //      the parameter names)
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t aSize, size_t aAlignment);
-    void Deallocate(void* apMemory);
-};
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -2657,8 +2600,6 @@ protected:
     static void UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
 };
 
-template <class, int> class DynamicMemoryManagementPol;
-template <class, int, template <class, int> class> class BSStringT;
 
 template <>
 class BSStringT<char, -1, DynamicMemoryManagementPol>
@@ -2987,11 +2928,6 @@ public:
     ActorValueInfo* health;
 };
 
-class Actor
-{
-public:
-    float DifficultyLevelAdjustHealthModifier(float value);
-};
 
 struct TESForm
 {

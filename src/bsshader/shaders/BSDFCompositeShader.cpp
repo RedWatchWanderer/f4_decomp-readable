@@ -1294,7 +1294,6 @@ void ImageSpacePass::BSDFCompositeShader_SetupDecalGeometry(PassMaterial* materi
 }   // namespace ns_BSDFCompositeShader_SetupDecalGeometry
 
 // @f4 0x142878120
-namespace ns_BSDFCompositeShader_RestoreGeometry {
 // Shader virtual function slot 3: render state setup for a technique,
 // then runs the shared technique setup.
 
@@ -1370,7 +1369,6 @@ void BSDFCompositeShader::RestoreGeometry()
     }
     StateOf(BSGraphics_pCurContext).SetBlendMode(3);
 }
-}   // namespace ns_BSDFCompositeShader_RestoreGeometry
 
 // @f4 0x1428781b0
 namespace ns_BSDFCompositeShader_GetShaderDeclFromID {

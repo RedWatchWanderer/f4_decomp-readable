@@ -35,6 +35,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/FixedString.h"
 #include "shared/BSAnimationDBData.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140549c10
 namespace ns_BSScrapArray_BSScript_Variable_dtor {
@@ -2263,11 +2264,6 @@ public:
     T* m_pObject;
 };
 
-class NiBinaryStream
-{
-public:
-    size_t PutS(const char* s);
-};
 
 int FormatTextBuffer(char* buf, size_t size, const char* fmt, ...);
 
@@ -4257,7 +4253,6 @@ unsigned int BSTArray_BSTriShape_BSScrapArrayAllocator_Add(Object* apThis, Arg1*
 // @f4 0x14054d8f0
 namespace ns_BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

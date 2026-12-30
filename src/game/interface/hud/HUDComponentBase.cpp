@@ -20,6 +20,8 @@
 #include "shared/RegistryKey.h"
 #include "shared/BSGFxDisplayObject.h"
 #include "fields/HUDComponentBase.h"
+#include "types/BSGFxShaderFXTarget.h"
+#include "types/HUDComponentBase.h"
 
 // @f4 0x140a229d0
 namespace ns_HUDComponentBase_lambda_3917b636_operator_call {
@@ -505,29 +507,16 @@ bool HUDComponentBase_lambda_6622243a_helper_func_cdecl(ManagedObject* const& ob
 }
 
 // @f4 0x140a23090
-namespace ns_HUDComponentBase_vector_deleting_dtor {
 // src: RTTI, primary display object and color update sink
 struct ApplyColorUpdateEvent;
 
 
-class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent>
-{
-public:
-    virtual ~BSGFxShaderFXTarget();
-};
 
-// src: PC_PDB_2019 0x140a23090
-class HUDComponentBase : public BSGFxShaderFXTarget
-{
-public:
-    virtual ~HUDComponentBase();
-};
 
 // The virtual destructor also supplies the secondary color update sink entry.
 HUDComponentBase::~HUDComponentBase()
 {
 }
-}   // namespace ns_HUDComponentBase_vector_deleting_dtor
 
 // @f4 0x140a230a0
 namespace ns_HUDComponentBase_scalar_deleting_dtor {

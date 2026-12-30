@@ -9,6 +9,7 @@
 #include "shared/IPathBuilder.h"
 #include "shared/ArrayQuickSortFunctor.h"
 #include "shared/BSPathingSolution.h"
+#include "types/BSNavmeshEdgeLocation.h"
 
 // @f4 0x1411e3880
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -40,7 +41,6 @@ public:
 };
 
 // src: PC_PDB_2019 BSScrapArray base layout and BSNavmeshEdgeLocation declaration.
-struct BSNavmeshEdgeLocation;
 
 template<class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {

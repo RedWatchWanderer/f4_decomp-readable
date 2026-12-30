@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
+#include "types/hkBool.h"
 
 // @f4 0x141a78a10
 #pragma push_macro("HK_FORCE_INLINE")
@@ -645,12 +646,6 @@ public:
     int m_capacityAndFlags;
 };
 
-// src: Havok (hkBool)
-class hkBool
-{
-public:
-    char m_bool;
-};
 
 class hkBaseObject
 {

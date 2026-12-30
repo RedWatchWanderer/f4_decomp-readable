@@ -7,13 +7,13 @@
 #include <new>
 #include "shared/ListNode.h"
 #include "shared/Member8_Object.h"
+#include "types/TESRegionObject.h"
+#include "types/TESLandTexture.h"
 
 // @f4 0x140295a70
-namespace ns_TESRegionObjectList_ctor {
 struct SimpleListHead { SimpleListHead() : head(0), tail(0) {} void* head; void* tail; };
 class TESRegionObjectList : public SimpleListHead { public: TESRegionObjectList(bool owns); virtual ~TESRegionObjectList(); bool ownsObjects; uint32_t count; };
 TESRegionObjectList::TESRegionObjectList(bool owns) : ownsObjects(owns), count(0) {}
-}   // namespace ns_TESRegionObjectList_ctor
 
 // @f4 0x140295aa0
 namespace ns_TESRegionObjectList_dtor {
@@ -138,10 +138,6 @@ namespace ns_TESRegionObjectList_Clear {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-struct TESRegionObject
-{
-    virtual ~TESRegionObject() {}
-};
 
 struct BSSimpleList_TESRegionObject
 {
@@ -200,9 +196,6 @@ void TESRegionObjectList_Clear(TESRegionObjectList* self)
 
 // @f4 0x140295e30
 namespace ns_TESRegionObjectList_IsInListTOL {
-class TESLandTexture : public TESForm
-{
-};
 
 struct Entry;
 struct EntryGroup;

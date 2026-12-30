@@ -9,6 +9,8 @@
 #include "NiObject.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "types/BGSTerrainNode.h"
+#include "types/BGSTerrainChunk.h"
 
 // @f4 0x1407b8e10
 namespace ns_BGSBtrDB_Request {
@@ -369,7 +371,6 @@ public:
 class BSStream : public NiStream {
 };
 
-class BGSTerrainNode;
 
 struct MemoryContextScope {
     MemoryContextScope(int32_t aiContext)
@@ -888,7 +889,6 @@ public:
     ~BSFixedString();
 };
 
-class BGSTerrainChunk;
 namespace BGSBtrDB {
 struct DBTraits {
     struct ArgsType {
@@ -987,8 +987,6 @@ public:
     ~BSFixedString();
 };
 
-class BGSTerrainChunk;
-class BGSTerrainNode;
 namespace BGSBtrDB {
     struct DBTraits {
         class ArgsType {
@@ -1248,8 +1246,6 @@ struct EntryDBTraits {
 
 }  // namespace BSResource
 
-class BGSTerrainNode;
-class BGSTerrainChunk;
 
 namespace BGSBtrDB {
 struct DBTraits {
@@ -1592,7 +1588,6 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
 
 // @f4 0x1407bf810
 namespace ns_BSResource_Streamer_ReleaseRequestList_BGSTerrainChunk {
-class BGSTerrainChunk;
 class BSFixedString {
 public:
     const char* data;
@@ -1719,7 +1714,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-class BGSTerrainChunk;
 
 namespace BGSBtrDB {
     struct DBTraits {

@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "shared/QueuedFile.h"
 
 // @f4 0x1407d1710
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -19,7 +20,6 @@ namespace ns_BGSAutoWater_GenerateMultibounds {
 extern const float real_ff7fffff;
 
 class TESObjectCELL;
-class QueuedFile;
 class TESObjectLAND : public TESForm {
 public:
     char childCellData[8];

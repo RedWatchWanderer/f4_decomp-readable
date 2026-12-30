@@ -16,16 +16,12 @@
 #include "NiObjectNET.h"
 #include "NiMatrix3.h"
 #include "shared/NiTFlags.h"
+#include "types/NiQuatTransform.h"
+#include "types/NiInterpolator.h"
 
 // @f4 0x141c27cf0
 namespace ns_NiBlendAccumTransformInterpolator_Update_NiQuatTransform {
-class NiObjectNET;
 extern const float NiBlendInterpolator_INVALID_TIME;   // INVALID_TIME (-FLT_MAX)
-class NiQuatTransform;
-class NiInterpolator {
-public:
-    virtual ~NiInterpolator();
-};
 class NiBlendInterpolator {
 public:
     enum { ONLY_USE_HIGHEST_WEIGHT_MASK = 1 };
@@ -164,12 +160,6 @@ extern "C" {
     extern float real_ff7fffff;
 }
 
-class NiInterpolator
-{
-public:
-    virtual ~NiInterpolator() {}
-    char m_pad08[0x10];
-};
 
 class NiQuatTransform
 {
@@ -480,10 +470,6 @@ public:
   char remainingState[0x80 - 0x44];
 };
 
-class NiInterpolator : public NiRefObject {
-public:
-  float m_fLastTime;
-};
 
 class NiBlendInterpolator : public NiInterpolator {
 public:
@@ -692,13 +678,6 @@ namespace ns_NiBlendAccumTransformInterpolator_CalculateValue {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class NiInterpolator : public NiObject
-{
-public:
-    void GetActiveTimeRange(float& begin, float& end, bool) const;
-protected:
-    float m_fLastTime;
-};
 
 
 class NiQuaternion

@@ -48,6 +48,11 @@
 #include "shared/ContainerObject.h"
 #include "fields/AIProcess.h"
 #include "fields/Actor.h"
+#include "shared/BSISoundDescriptor.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSEquipSlot.h"
+#include "types/EquippedItemData.h"
+#include "types/BSAudioManager.h"
 
 // @f4 0x140e27ec0
 namespace ns_AIProcess_lambda_3917b636_operator_call {
@@ -3490,9 +3495,7 @@ void AIProcess::SetEquippedItem(Actor* apActor, const BGSObjectInstance& arItem,
 // @f4 0x140e2ca00
 namespace ns_AIProcess_NotifyItemEquipped {
 class NiAVObject { public: char pad[0xa0]; NiPoint3 worldTranslate; };
-class BSISoundDescriptor { public: struct ExtraResolutionData; virtual ~BSISoundDescriptor(); };
 class TESForm { public: virtual ~TESForm(); char pad08[0x12]; unsigned char formType; };
-class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor {};
 class TESAmmo;
 class TESBoundObject : public TESForm {};
 class TBO_InstanceData { public: virtual ~TBO_InstanceData(); };
@@ -3523,8 +3526,6 @@ struct BGSObjectInstance {
     TBO_InstanceData* pInstanceData;
 };
 
-class BGSEquipSlot;
-class EquippedItemData;
 class EquippedItem {
 public:
     BGSObjectInstance Item;
@@ -3678,11 +3679,6 @@ public:
     virtual NiAVObject* Get3D() const;
 };
 
-class BSAudioManager {
-public:
-    float GetListenerDistance(const NiPoint3& arEmitterPosition) const;
-    void PrecacheDescriptor(const BSISoundDescriptor& arDescriptor, float afDistance, unsigned int auiUsageFlags, BSISoundDescriptor::ExtraResolutionData* apData);
-};
 class BSAudio : public BSAudioManager {};
 extern BSAudio& BSAudioManager_QInstance();
 static inline float GetListenerDistance(const NiPoint3& arPosition) { return BSAudioManager_QInstance().GetListenerDistance(arPosition); }
@@ -6229,8 +6225,6 @@ unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, 
 
 class TESBoundObject;
 class BGSInstanceData;
-class BGSEquipSlot;
-class EquippedItemData;
 class BGSEquipIndex { public: unsigned index; };
 class EquippedItem {
 public:

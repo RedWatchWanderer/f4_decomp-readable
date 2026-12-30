@@ -61,6 +61,17 @@
 #include "shared/ScatterEntry.h"
 #include "shared/NoOpFunctor.h"
 #include "fields/BShkbAnimationGraph.h"
+#include "types/ScrapHeap.h"
+#include "types/bhkPhysicsSystem.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
+#include "types/BSFlattenedBoneRef.h"
+#include "types/BSBoneLODSetting.h"
+#include "types/hkbEventPayload.h"
+#include "types/hkbRagdollInterface.h"
+#include "types/hkbnpSerializedRagdollInterface.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x14161b6b0
 namespace ns_BSAnimationGraphEventUtils_QStateEnterPayload {
@@ -456,13 +467,8 @@ namespace BShkbHkxDB {
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
-struct BSMovementDataChangedEvent;
-struct BSSubGraphActivationUpdate;
 struct BSTransformDeltaEvent;
-struct BSFlattenedBoneRef;
 class BShkNonTransformController;
-struct BSBoneLODSetting;
 
 class BShkbAnimationGraph :
     public BSIRagdollDriver,
@@ -652,12 +658,7 @@ void BShkbAnimationGraph_PushiState(Graph* self, int stateId, int key, const Sta
 // @f4 0x14161c070
 namespace ns_BShkbAnimationGraph_PopiState {
 class hkbStateMachine;
-struct BSFixedString;
 
-struct BSMovementDataChangedEvent
-{
-    char data[8];
-};
 
 struct PushediStateInfo
 {
@@ -2199,7 +2200,6 @@ struct BSTScatterTableDefaultHashPolicy<BSTSmartPointer<T, BSTSmartPointerIntrus
     }
 };
 
-struct hkbEventPayload;
 class hkbNode;
 
 class hkbEvent
@@ -3237,7 +3237,6 @@ public:
     int m_numConstraintIds;                     // 38 (hkArray size)
 };
 
-class hkbRagdollInterface;
 
 // src: Havok (hkbnpRagdollInterface, reduced)
 class hkbnpRagdollInterface
@@ -3453,7 +3452,6 @@ namespace ns_BShkbAnimationGraph_ReleaseRagdollImpl {
 extern "C" __declspec(thread) char bhkAutoWorldMark_UseEmptyMarks;
 extern "C" unsigned long hkMemoryRouter_s_memoryRouter; // hkMemoryRouter::s_memoryRouter slot
 
-class hkbRagdollInterface;
 class hknpRagdollData;
 class hkbnpRagdollInterface;
 
@@ -3479,9 +3477,6 @@ public:
     PhysicsInterface* m_physicsInterface;
 };
 
-class hkbnpSerializedRagdollInterface : public hkReferencedObject
-{
-};
 extern "C" hkbnpSerializedRagdollInterface* __cdecl hkbnpSerializedRagdollInterface_ctor(void* mem, hknpRagdollData* data);
 
 struct Character
@@ -4501,7 +4496,6 @@ struct SavedLookAtModifierBoneData {
 } // namespace BShkbUtils
 
 // An array buffer taken from the thread's scrap heap.
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pScrapHeap;
@@ -4536,7 +4530,6 @@ namespace ns_BSTArray_CopyTo_BShkbUtils {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 (layout)
 class BSScrapArrayAllocator {
@@ -4717,11 +4710,6 @@ struct LoadedBehavior
     BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount> spBehaviorGraph;
 };
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc
-{
-    ScrapHeap* pAllocator;
-};
 
 // A heap allocator with a local buffer of N bytes, used until the array outgrows it (top bit of the size).
 template <int N>
@@ -7042,9 +7030,6 @@ struct ScatterEntry {
     unsigned long long       hash;    // +0x70
 };                                    // 0x78
 
-struct ScrapHeap {
-    void Deallocate(void* p);
-};
 
 struct ScatterTable {
     unsigned char _pad0[4];   // +0x00
@@ -7096,7 +7081,6 @@ void ScatterTable::KillTable(void (&aFunctor)(BSFixedString const&, SavedTweener
 namespace ns_BSTScatterTableBase_KillTable_BShkbAnimationGraph {
 void BSFixedString_dtor(FixedString* string);
 
-struct ScrapHeap;
 
 void ScrapHeap_Deallocate(ScrapHeap* heap, void* memory);
 
@@ -10020,7 +10004,6 @@ namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_e7b98a6f {
 // own name cannot be spelled in source, so this instance is written as a plain function under its placeholder name.
 
 class NiNode;
-class bhkPhysicsSystem;
 
 // src: PC_PDB_2019 (NiCollisionObject); slot 25 tells whether the object is in a physics world
 class NiAVObject;
@@ -10496,7 +10479,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkMemoryRouter_easyFree(void* heap, void* p);
 
-class hkMemoryAllocator;
 struct hkMemoryRouter {
     uint64_t unk00[11];
     hkMemoryAllocator* m_heap;
@@ -12257,7 +12239,6 @@ void* BSTObjectArena_ctor_SavedLayerData(void* apArg1)
 
 // @f4 0x1416308a0
 namespace ns_BSTScatterTableBase_ctor_short_BSTScatterTableScrapAllocator {
-class ScrapHeap;
 struct MemoryManager {
     ScrapHeap* GetThreadScrapHeap();
 };
@@ -12336,7 +12317,6 @@ ScrapTable::ScrapTable(uint32_t initialSize)
 
 // @f4 0x141630990
 namespace ns_BSTScatterTableBase_ctor_BSFixedString_short {
-class ScrapHeap;
 struct MemoryManager {
     ScrapHeap* GetThreadScrapHeap();
 };
@@ -12415,7 +12395,6 @@ ScrapTable::ScrapTable(uint32_t initialSize)
 
 // @f4 0x141630a80
 namespace ns_BSTScatterTableBase_ctor_BSFixedString_float {
-class ScrapHeap;
 struct MemoryManager {
     ScrapHeap* GetThreadScrapHeap();
 };
@@ -12494,7 +12473,6 @@ ScrapTable::ScrapTable(uint32_t initialSize)
 
 // @f4 0x141630b70
 namespace ns_BSTScatterTableBase_ctor_ClipGeneratorSaveData {
-class ScrapHeap;
 struct MemoryManager {
     ScrapHeap* GetThreadScrapHeap();
 };
@@ -12573,7 +12551,6 @@ ScrapTable::ScrapTable(uint32_t initialSize)
 
 // @f4 0x141630c60
 namespace ns_BSTScatterTableBase_ctor_SavedDirectAtModifierData {
-class ScrapHeap;
 struct MemoryManager {
     ScrapHeap* GetThreadScrapHeap();
 };
@@ -12689,7 +12666,6 @@ Entry* BSTScatterTableBase_ctor_SavedLayerGeneratorData(Entry* entry)
 
 // @f4 0x141630dc0
 namespace ns_BSTScatterTableBase_ctor_SavedLookAtModifierData {
-class ScrapHeap;
 struct MemoryManager {
     ScrapHeap* GetThreadScrapHeap();
 };
@@ -12768,7 +12744,6 @@ ScrapTable::ScrapTable(uint32_t initialSize)
 
 // @f4 0x141630eb0
 namespace ns_BSTScatterTableBase_ctor_SavedManualSelectorGeneratorData {
-class ScrapHeap;
 struct MemoryManager {
     ScrapHeap* GetThreadScrapHeap();
 };
@@ -12850,7 +12825,6 @@ namespace ns_BSTScatterTableBase_ctor_SavedPoseMatchingGenData {
 // Scatter table of saved pose-matching records in the animation graph.
 // Real name: BSTScatterTableBase<BSTScatterTableTraits<BSFixedString,BShkbUtils::SavedPoseMatchingGenData,...> >::BSTScatterTableBase  // src: PDB 1.10.155
 
-struct ScrapHeap;  // src: PDB 1.10.155
 
 // BSTScatterTableEntry<BSFixedString,BShkbUtils::SavedPoseMatchingGenData,BSTScatterTableDefaultKVStorage>  // src: PDB 1.10.155
 struct ScatterEntry
@@ -12935,7 +12909,6 @@ ScatterTable* BSTScatterTableBase_ctor_SavedPoseMatchingGenData(ScatterTable* pT
 
 // @f4 0x141631090
 namespace ns_BSTScatterTableBase_ctor_SavedStateMachineData {
-class ScrapHeap;
 struct MemoryManager {
     ScrapHeap* GetThreadScrapHeap();
 };
@@ -13014,7 +12987,6 @@ ScrapTable::ScrapTable(uint32_t initialSize)
 
 // @f4 0x141631180
 namespace ns_BSTScatterTableBase_ctor_SavedSyncClipGenData {
-class ScrapHeap;
 struct MemoryManager {
     ScrapHeap* GetThreadScrapHeap();
 };
@@ -13093,7 +13065,6 @@ ScrapTable::ScrapTable(uint32_t initialSize)
 
 // @f4 0x141631280
 namespace ns_BSTScatterTableBase_ctor_SavedTweenerModifierData {
-class ScrapHeap;
 struct MemoryManager {
     ScrapHeap* GetThreadScrapHeap();
 };
@@ -15641,7 +15612,6 @@ void BSTArrayBase_ctor(void* array);
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
 
-class ScrapHeap;
 
 // BSScrapArrayAllocator: a BSTArray block taken from a scrap heap.  src: modding community (Buffout 4 PDB)
 class BSScrapArrayAllocator {

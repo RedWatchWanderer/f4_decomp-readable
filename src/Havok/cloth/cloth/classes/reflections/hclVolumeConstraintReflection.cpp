@@ -59,7 +59,6 @@ const void* const* getVtablehclVolumeConstraint()
 }   // namespace ns_getVtablehclVolumeConstraint
 
 // @f4 0x141e04be0
-namespace ns_hclVolumeConstraint_ctor_hkFinishLoadedObjectFlag {
 // The default constructor of hclVolumeConstraint: the hclConstraintSet part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (6).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -95,7 +94,6 @@ hclVolumeConstraint::hclVolumeConstraint()
 {
     type = 6;
 }
-}   // namespace ns_hclVolumeConstraint_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141e04c20
 namespace ns_hkArray_hclVolumeConstraint_ApplyData_hkContainerHeapAllocator_dtor {

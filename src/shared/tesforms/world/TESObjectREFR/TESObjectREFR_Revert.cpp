@@ -20,6 +20,8 @@
 #include "shared/BGSTypedKeywordValue.h"
 #include "shared/BGSLocalizedString.h"
 #include "shared/BGSNavmeshableObject.h"
+#include "types/BGSInventoryItem.h"
+#include "types/BGSForcedLocRefType.h"
 
 namespace BGSInventoryListEvent {
     struct Event;
@@ -38,7 +40,6 @@ namespace BSModelDB {
 }
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
-class BGSInventoryItem;
 class BGSInventoryList;
 class BGSKeyword;
 class BGSLoadFormBuffer;
@@ -439,12 +440,6 @@ public:
     BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator>* pProperties;   // 0x8
 };
 
-// src: PC_PDB_2019 BGSForcedLocRefType (shared/formcomponents/bgsforcedlocreftype.h:25, size 0x10)
-class BGSForcedLocRefType : public BaseFormComponent
-{
-public:
-    BGSLocationRefType* pForcedType;   // 0x8
-};
 
 // src: PC_PDB_2019 BGSNativeTerminalForm (shared/formcomponents/bgsnativeterminalform.h:25, size 0x10)
 class BGSNativeTerminalForm : public BaseFormComponent

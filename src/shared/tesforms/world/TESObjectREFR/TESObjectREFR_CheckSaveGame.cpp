@@ -12,14 +12,17 @@
 #include "OBJ_REFR.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "NiAVObject.h"
+#include "types/BGSLoadGameSubBuffer.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BGSNumericIDIndex.h"
+#include "types/BGSSaveLoadFormInfo.h"
+#include "types/BGSSaveGameBuffer.h"
 
 class BGSInventoryList;
-class BGSLoadGameSubBuffer;
 class ExtraDataList;
 class TESObjectCELL;
 struct LOADED_REF_DATA;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 namespace BGSInventoryListEvent { struct Event; }
 
@@ -43,17 +46,7 @@ public:
 	int iFlags;
 };
 
-struct BGSNumericIDIndex
-{
-	unsigned char cData1;
-	unsigned char cData2;
-	unsigned char cData3;
-};
 
-struct BGSSaveLoadFormInfo
-{
-	unsigned char cData;
-};
 
 // The header is packed: its change flags start three bytes into it.
 #pragma pack(push, 1)
@@ -66,17 +59,6 @@ struct BGSSaveLoadFormHeader
 };
 #pragma pack(pop)
 
-// src: PDB 1.10.155 (members, the virtual destructor)
-class BGSSaveGameBuffer
-{
-public:
-	virtual ~BGSSaveGameBuffer();
-
-protected:
-	char* pBuffer;            // 0x8
-	unsigned int iBufferSize;     // 0x10
-	unsigned int iBufferPosition;   // 0x14
-};
 
 // src: PDB 1.10.155 (the header and form members; the size, 0x30)
 class BGSSaveFormBuffer : public BGSSaveGameBuffer

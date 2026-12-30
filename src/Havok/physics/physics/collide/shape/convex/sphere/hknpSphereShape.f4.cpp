@@ -1,14 +1,14 @@
 // Functions of Havok/physics/physics/collide/shape/convex/sphere/hknpSphereShape in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkGeometry.h"
+#include "types/hknpShapeKeyMask.h"
 
 // @f4 0x141578420
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpSphereShape_buildSurfaceGeometry {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hkGeometry;
-class hknpShapeKeyMask;
 class hknpShapeProperties;
 class hkgpConvexHullImpl;
 

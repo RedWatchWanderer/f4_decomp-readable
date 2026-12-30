@@ -14,6 +14,7 @@
 #include "BSSpinLock.h"
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x14065cbf0
 namespace ns_AiFormulas_GetSpeechChallengeChance {
@@ -230,7 +231,6 @@ public:
       DeleteThis();
   }
 };
-class ExtraDataList;
 struct __declspec(align(16)) NiPoint3A : NiPoint3 {
   float w;
   __m128 Packed() const { return _mm_load_ps(&x); }
@@ -327,11 +327,6 @@ public:
       return static_cast<FollowerInfo *>(data)[i];
     }
   } ActorFollowerArray;
-};
-class ExtraDataList {
-public:
-  char extraData[0x20];
-  BSReadWriteLock ExtraRWLock;
 };
 struct FollowerDist {
   Actor *pActor;

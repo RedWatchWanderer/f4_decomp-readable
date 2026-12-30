@@ -11,6 +11,7 @@
 #include "NiPoint3.h"
 #include "NiTransform.h"
 #include <new>
+#include "types/BSShaderMaterial.h"
 
 // The engine routes every heap allocation through its memory manager.
 inline void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
@@ -234,7 +235,6 @@ public:
     uint64_t unkd8;
 };
 
-class BSShaderMaterial;
 class NiColor;
 
 // Stand-in: the shader property.

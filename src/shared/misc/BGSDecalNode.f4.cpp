@@ -17,6 +17,12 @@
 #include "shared/BSTAtomicValue.h"
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiNode.h"
+#include "types/NiCollisionObject.h"
+#include "types/TESObjectCELL.h"
+#include "types/BSTempEffect.h"
 
 // @f4 0x14018a690
 namespace ns_BGSDecalNode_ctor_NiNode {
@@ -46,7 +52,6 @@ extern BSFixedString FixedStrings_strDecalNode;
 extern uint32_t S19_BGSDecalNode;
 extern NiUpdateData UpdateData;
 
-class NiAVObject;
 class NiNode;
 
 extern void NiObjectNET_SetName(NiNode* apThis, const BSFixedString& arName);
@@ -140,18 +145,6 @@ BGSDecalNode::BGSDecalNode(NiNode* apNode, bool abSkinnedNode)
 
 // @f4 0x14018a790
 namespace ns_BGSDecalNode_dtor {
-class NiTimeController; class NiExtraDataContainer; class NiNode; class NiCollisionObject;
-class NiNode : public NiAVObject {
-public:
-    NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;
-    BSTAtomicValue<unsigned int> DirtyState;
-    float fMeshLODFadeAmount;
-    virtual ~NiNode();
-};
-class TESObjectCELL;
-class BSTempEffect : public NiObject {
-public: float fLifetime; TESObjectCELL* pCell; float fAge; bool bInitialized; unsigned int uiEffectID;
-};
 void BSTArrayBase_dtor(BSTArrayBase*);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
 template<class T,class Allocator=BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {

@@ -7,6 +7,8 @@
 #include "shared/BGSSaveLoadBuffer.h"
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
+#include "TESForm.h"
+#include "types/BGSSaveFormBuffer.h"
 
 // @f4 0x140029f00
 namespace ns_BGSSceneFillerData_SaveGame {
@@ -146,15 +148,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -214,10 +207,6 @@ protected:
     unsigned int iBufferPosition;
 };
 
-// src: PDB 1.10.155 (base)
-class BGSSaveFormBuffer : public BGSSaveGameBuffer
-{
-};
 
 // src: PDB 1.10.155 (SaveGame; the size, 0x4)
 class AITimeStamp

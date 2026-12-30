@@ -18,6 +18,7 @@
 #include "shared/HandleOwner.h"
 #include "shared/ManagedObject.h"
 #include "NiPointer.h"
+#include "types/BSSystemMonitorMessage.h"
 
 // @f4 0x142924b50
 namespace ns_IntersectScreenBounds {
@@ -387,17 +388,6 @@ void BSSystemMonitor_TerminateThreads(Worker* worker)
 
 // @f4 0x142927030
 namespace ns_BSSystemMonitor_ProcessSocketBuffer {
-class BSSystemMonitorMessage
-{
-public:
-    enum TYPE
-    {
-        TYPE_None = 0
-    };
-    unsigned int uiEndianFlag;
-    unsigned int uiMsgSize;
-    TYPE eType;
-};
 
 class BSSystemMonitor
 {

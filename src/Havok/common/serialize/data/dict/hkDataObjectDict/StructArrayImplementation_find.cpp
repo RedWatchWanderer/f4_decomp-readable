@@ -2,11 +2,13 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "shared/hkStringMapOperations.h"
+#include "types/hkDataObjectDict.h"
+#include "types/hkDataObjectImpl.h"
+#include "types/hkDataArrayImpl.h"
+#include "types/hkDataClassImpl.h"
+#include "types/hkDataRefCounted.h"
+#include "types/hkDataWorld.h"
 
-class hkDataObjectDict;
-class hkDataObjectImpl;
-class hkDataArrayImpl;
-class hkDataClassImpl;
 class hkDataClassDict;
 class hkDataWorldDict;
 
@@ -100,31 +102,9 @@ public:
     typedef hkDataObject_MemberHandle MemberHandle;
 };
 
-// hkDataObjectImpl.h
-class hkDataRefCounted
-{
-public:
-    virtual ~hkDataRefCounted();
 
-    mutable hkUint16 m_memSize;
-    mutable hkInt16 m_externalCount;
-    mutable hkInt32 m_count;
-};
 
-class hkDataClassImpl : public hkDataRefCounted
-{
-public:
-};
 
-class hkDataObjectImpl : public hkDataRefCounted
-{
-public:
-    typedef hkDataObject_MemberHandle MemberHandle;
-};
-
-class hkDataWorld : public hkReferencedObject
-{
-};
 
 class hkDataWorldDict : public hkDataWorld
 {
@@ -179,16 +159,6 @@ inline void Union::clear(hkDataObject::Type typeIn, hkBool32 destroyStructs)
     Union_clearArray(typeIn, this, 1, destroyStructs);
 }
 
-class hkDataArrayImpl : public hkDataRefCounted
-{
-public:
-    typedef hkDataObject_Type Type;
-
-    virtual Type getType() const = 0;
-    virtual void clear() = 0;
-    virtual void reserve(int n) = 0;
-    virtual void setSize(int size) = 0;
-};
 
 class hkDataClassDict : public hkDataClassImpl
 {

@@ -21,6 +21,8 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include <cmath>
+#include "types/BSNavmeshVertex.h"
+#include "types/BSNavmeshTriangle.h"
 
 // @f4 0x1424b09f0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -54,17 +56,7 @@ public:
     }
 };
 
-struct BSNavmeshVertex {
-    NiPoint3 Location;
-};
 
-struct BSNavmeshTriangle {
-    unsigned short Vertices[3];
-    unsigned short Triangles[3];
-    float fHeight;
-    unsigned int TriangleFlags;
-    unsigned char ucTraversalFlags;
-};
 
 class BSNavmeshGrid {
 public:
@@ -332,18 +324,7 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (member)
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
-};
 
-// src: PDB 1.10.155 (member; the range this function does not touch is a gap)
-struct BSNavmeshTriangle
-{
-    unsigned short Vertices[3];
-    uint8_t unknown006[0x12];
-};
 
 // src: PDB 1.10.155 (members, GetGridRowAndColumn, GetTriangleArray and their parameters)
 struct BSNavmeshGrid
@@ -566,7 +547,6 @@ struct BSNavmeshClosedDoorInfo {
 
 class BSNavmeshClosedDoorInfoArray : public NavmeshArray<BSNavmeshClosedDoorInfo, BSTArrayHeapAllocator> {};
 
-struct BSNavmeshVertex;
 
 class BSNavmesh : public BSIntrusiveRefCounted {
 public:
@@ -694,10 +674,6 @@ struct BSNavmeshTriangle
     char pad0C[12];
 };
 
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
-};
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase

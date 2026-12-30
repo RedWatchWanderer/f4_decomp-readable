@@ -1,15 +1,11 @@
 #include "f4_common.h"
 #include "Actor.h"
+#include "types/ExtraDataList.h"
 
 namespace BSScript {
 class IVirtualMachine;
 }
 
-class ExtraDataList
-{
-public:
-    void SetTalkToPlayer(bool abAllow);   // stores the choice in an extra data entry
-};
 
 namespace GameScript {
 

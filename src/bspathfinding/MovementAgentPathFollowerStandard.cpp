@@ -35,6 +35,16 @@
 #include "IMovementInterface.h"
 #include "NiAVObject.h"
 #include "fields/MovementAgentPathFollowerStandard.h"
+#include "types/ScrapHeap.h"
+#include "types/BSPathingRequest.h"
+#include "types/MovementPathManagerUpdateData.h"
+#include "types/MovementPathManagerAgentReturnData.h"
+#include "types/BSPathingFaceTarget.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/BSPathingNode.h"
+#include "IMovementState.h"
+#include "types/ICheckEndReachedFunctor.h"
 
 // @f4 0x142503a80
 namespace ns_IMovementSelectIdle_dtor {
@@ -327,8 +337,6 @@ public:
     bool ComputeLocationFromParameter(float afParameter, NiPoint3A& arLocation) const;
 };
 
-class BSPathingRequest;
-class IMovementControllerRegisterInterface;
 struct PathFollowerStateUpdateData {
     NiPoint3A CurrentLocation;
     NiPoint3A CurrentEuler;
@@ -1387,18 +1395,7 @@ struct PathRequest
     float radius;
 };
 
-struct MovementPathManagerUpdateData
-{
-    float fTimeDelta;
-    int eUpdateType;
-};
 
-struct MovementPathManagerAgentReturnData
-{
-    int eResult;
-    char pad[56];
-    float fFailureRadius;
-};
 
 struct Agent
 {
@@ -2473,11 +2470,6 @@ int32_t PathFollower::MovementAgentPathFollowerStandard_GetNumNodesRemaining() c
 namespace ns_MovementAgentPathFollowerStandard_IsPathFollowerTurningInPlace {
 extern char IMovementQueryState_TypeString;
 
-class BSPathingFaceTarget
-{
-public:
-    bool HasFaceTarget() const;
-};
 
 struct FaceTargetHolder
 {
@@ -3428,23 +3420,7 @@ public:
 
 struct BSTSmartPointerIntrusiveRefCount {};
 
-class BSNavmeshInfo;
-class BSPathingCell;
 class MovementMessage;
-class BSPathingNode {
-public:
-    bool IsTeleportDoorNode() const;
-
-    void* pUnknown00;
-    void* pUnknown08;
-    BSNavmeshInfo* pUnknown10;
-    void* pUnknown18;
-    BSPathingCell* pUnknown20;
-    void* pUnknown28;
-    MovementMessage* pUnknown30;
-    void* pUnknown38;
-    void* pUnknown40;
-};
 
 class BSPathingSolution {
 public:
@@ -3501,11 +3477,8 @@ public:
     float fUnknown90;
 };
 
-class IMovementState;
 class PathIdleData;
-class ICheckEndReachedFunctor;
 class hknpSphereShape;
-class IMovementControllerRegisterInterface;
 class MovementAgentPathFollowerStandard {
 public:
     enum PATH_FOLLOWER_STATE {
@@ -3623,7 +3596,6 @@ class MovementMessage;
 struct PathFollowerStateUpdateData;
 
 // src: PDB 1.10.155
-class BSNavmeshInfo;
 class BSPathingNode
 {
 public:
@@ -4198,7 +4170,6 @@ public:
     float ComputeDistanceBetweenParameters(float afFrom, float afTo) const;
 };
 
-class BSPathingRequest;
 class MovementAgentPathFollowerStandard {
 private:
     char pad00[0x190];
@@ -4971,7 +4942,6 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 }   // namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementAgentPathFollowerStandard
 
 // @f4 0x14250ba40
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementAgentPathFollowerStandard {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5001,7 +4971,6 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementAgentPathFollowerStandard_
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementAgentPathFollowerStandard
 
 // @f4 0x14250ba90
 namespace ns_CheckEndReachedFunctorMapper_scalar_deleting_dtor {
@@ -5389,7 +5358,6 @@ void* ReleaseSubobjectsAndFree(void* object, uint32_t flags)
 // @f4 0x14250bf40
 namespace ns_BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

@@ -1,15 +1,9 @@
 // Functions of bspathfinding/BSNavmeshMath in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "types/BSNavmeshMath.h"
 
 // @f4 0x1424c7ee0
-namespace ns_BSNavmeshMath_CheckSegmentsOverlap {
-class BSNavmeshMath
-{
-public:
-    static bool CheckSegmentsOverlap(const NiPoint3& arSegment1Start, const NiPoint3& arSegment1End,
-                                     const NiPoint3& arSegment2Start, const NiPoint3& arSegment2End);
-};
 
 // src: PC_PDB_2019 0x1424c7ee0
 bool BSNavmeshMath::CheckSegmentsOverlap(const NiPoint3& arSegment1Start, const NiPoint3& arSegment1End,
@@ -32,4 +26,3 @@ bool BSNavmeshMath::CheckSegmentsOverlap(const NiPoint3& arSegment1Start, const 
     }
     return overlap;
 }
-}   // namespace ns_BSNavmeshMath_CheckSegmentsOverlap

@@ -14,6 +14,8 @@
 #include "hknpCollisionTypes.h"
 #include "shared/Stats.h"
 #include "fields/hknpCsContactJacWriter.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpMaterialIdBaseDiscriminant.h"
 
 // @f4 0x1416b2a20
 extern int StreamContactSolver_sizeoOfJacFriction_frictionDataSize[];
@@ -495,8 +497,6 @@ namespace hkBlockStreamBase {
 namespace hkcdGsk {
 	struct Cache;
 }
-struct hknpBodyIdBaseDiscriminant;
-struct hknpMaterialIdBaseDiscriminant;
 struct hknpStreamContactJacobian;
 namespace hkcdGsk {
 	struct Cache
@@ -505,12 +505,6 @@ namespace hkcdGsk {
 		unsigned char m_dimAb;
 	};
 }
-struct hknpBodyIdBaseDiscriminant
-{
-};
-struct hknpMaterialIdBaseDiscriminant
-{
-};
 struct hknpStreamContactJacobian
 {
 	unsigned char m_type;
@@ -1533,7 +1527,6 @@ void hknpStreamContactSolver_setMergeFriction()
 namespace ns_hknpStreamContactSolver_injectJacobian {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-class hknpModifierManager;
 class hknpCsContactJacWriter;
 struct hknpStreamContactJacobian;
 struct hknpCollisionFlags {
@@ -1582,7 +1575,6 @@ public:
     return friction;
   }
 };
-class hknpBodyQuality;
 class hknpShape;
 struct hknpCdBodyBase {
   const hknpBody *m_body;
@@ -3725,7 +3717,6 @@ template <int PadSize> struct hknpPaddedManifold : hknpManifoldBase {
     hkVector4f m_invInertiaAndMassFactorA, m_invInertiaAndMassFactorB;
 };
 struct hknpManifold : hknpPaddedManifold<0> {};
-struct hknpCollisionFlags : hkFlags<void, int> {};
 class hknpMotion {
 public:
     hkVector4f m_centerOfMassAndMassFactor;
@@ -3761,7 +3752,6 @@ struct hknpStreamContactJacobian {
 };
 class hknpSimulationThreadContext;
 class hknpModifierSharedData;
-struct hknpCollisionCacheDestructReason { enum Enum {}; };
 class hknpModifier {
 public:
     struct ManifoldCreatedCallbackInput;
@@ -12694,8 +12684,6 @@ void* StreamContactSolver_WriterHelper_1_ctor(Object* apArg1, Object2* apArg2, v
 }   // namespace ns_StreamContactSolver_WriterHelper_1_ctor
 
 // @f4 0x1416d15c0
-namespace ns_hknpContactSolverEvent_ctor {
-struct hknpBodyIdBaseDiscriminant;
 
 struct hknpEventType
 {
@@ -12777,7 +12765,6 @@ hknpContactSolverEvent::hknpContactSolverEvent(
       m_jacobianType(JACOBIAN_TYPE_INVALID)
 {
 }
-}   // namespace ns_hknpContactSolverEvent_ctor
 
 // @f4 0x1416d1600
 namespace ns_hknpCsContactJacRange_ctor {

@@ -18,6 +18,10 @@
 #include "BSIntrusiveRefCounted.h"
 #include <new>
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/BSNavmeshTriangle.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x140768c10
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -66,13 +70,6 @@ public:
     volatile long uiRefCount;
 };
 
-// src: reasoned (0x18 bytes; only the vertex indices are used here)
-struct BSNavmeshTriangle
-{
-    unsigned short Vertices[3];   // 0x00
-    unsigned short Edges[3];      // 0x06
-    unsigned int Data[3];         // 0x0c
-};
 
 class BSNavmesh
 {
@@ -87,7 +84,6 @@ public:
     BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> Triangles;        // 0x28, src: reasoned
 };
 
-class BSNavmeshInfo;
 class BSPathingLocation
 {
 public:
@@ -195,8 +191,6 @@ namespace ns_Pathing_GetCoverPoints {
 // src: PC_PDB_2019 0x140769e40 (function name, parameter and local names, class layouts of Pathing and the arrays)
 // Private stand-ins until include/ has these types; layouts from the offsets this function reads.
 
-class BSNavmeshInfo;
-class BSPathingCell;
 
 // src: PDB 1.10.155 (bases, destructor, SetAllocSize, insertion, operator[])
 template <class T, class StoragePolicy>
@@ -429,9 +423,6 @@ public:
     NiPoint3 kSearchLocation;             // 0x170
 };
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
-{
-};
 
 // src: PC_PDB_2019 (BSTObjectArena<T, Allocator, N>; layout, iterator, begin and end)
 template <class T, class Allocator, int N>

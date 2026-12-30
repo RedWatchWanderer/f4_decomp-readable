@@ -34,6 +34,8 @@
 #include "shared/Form.h"
 #include "fields/Actor.h"
 #include "fields/CombatController.h"
+#include "types/CombatBlackboard.h"
+#include "types/CombatGroup.h"
 
 // @f4 0x141083fd0
 namespace ns_CombatManager_lambda_3763db3e_ctor {
@@ -406,7 +408,6 @@ struct LocalActorTargetingMap {
   }
 };
 
-class CombatBlackboard;
 
 class CombatManager {
 public:
@@ -732,7 +733,6 @@ uint32_t CombatManager_CountCombatants(const RegisteredGroups* registry, const R
 
 // @f4 0x141084f90
 namespace ns_CombatManager_GetTargetLostPercentage {
-class Actor;
 
 class CombatGroup
 {
@@ -2899,7 +2899,6 @@ void* NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_scalar_deleting_dtor(A
 namespace ns_NiTPrimitiveArray_CombatGroup_scalar_deleting_dtor {
 // src: RTTI (the vftable ??_7?$NiTArray@PEAVCombatGroup@@V?$NiTMallocInterface@PEAVCombatGroup@@@@@@6B@).
 // NiTArray<CombatGroup*, NiTMallocInterface<CombatGroup*>> teardown entry point (virtual slot 0).
-class CombatGroup;
 
 
 template <class T, class Allocator>

@@ -8,6 +8,7 @@
 #include "AITimer.h"
 #include <intrin.h>
 #include "shared/HandleManager.h"
+#include "types/BSPathingAvoidNode.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -112,7 +113,6 @@ public:
     T* pPtr;
 };
 
-class BSPathingAvoidNode;
 class BSPathingAvoidNodeArray : public BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>
 {
 public:

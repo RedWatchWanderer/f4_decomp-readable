@@ -28,6 +28,8 @@
 #include "BSTArray_inst.h"
 #include "shared/ContainerObject.h"
 #include "shared/BGSPackageDataList.h"
+#include "types/IAITarget.h"
+#include "types/ObjectListItem.h"
 
 // @f4 0x1406ae3c0
 namespace ns_BGSPackageDataObjectList_lambda_3763db3e_ctor {
@@ -942,11 +944,6 @@ public:
     bool NextChunk();
 };
 
-class IAITarget
-{
-public:
-    virtual ~IAITarget();
-};
 
 class IPackageData
 {
@@ -964,7 +961,6 @@ private:
     const char* name;
 };
 
-struct ObjectListItem;
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 
@@ -1848,8 +1844,6 @@ struct RefHandle {
     unsigned int iBits;
 };
 
-class IAITarget : public IAIWorldLocationHandle, public IPackageData {
-};
 
 class ObjectListItem : public IAITarget {
 public:
@@ -2478,9 +2472,6 @@ public:
 };
 
 
-// A package target: both interfaces.  src: RTTI (vtables ??_7IAITarget@@6BIAIWorldLocationHandle@@@ / 6BIPackageData@@@)
-class IAITarget : public IAIWorldLocationHandle, public IPackageData {
-};
 
 // One entry of a package's object list, kept sorted by acquire type, then by distance.  src: PC_PDB_2019 (layout)
 class ObjectListItem : public IAITarget {
@@ -2767,18 +2758,6 @@ void ObjectListItem_InitItem()
 namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_Insert {
 
 
-struct ObjectListItem : public IAIWorldLocationHandle, public IPackageData
-{
-    ObjectListItem(const ObjectListItem& other)
-        : hRef_iBits(other.hRef_iBits), pObject(other.pObject), iAmount(other.iAmount), uiAcquireType(other.uiAcquireType), fSortDist(other.fSortDist), fRadius(other.fRadius) {}
-
-    uint32_t hRef_iBits;
-    uint64_t pObject;
-    uint32_t iAmount;
-    uint32_t uiAcquireType;
-    uint32_t fSortDist;
-    uint32_t fRadius;
-};
 
 struct ObjectList : public BSTArrayHeapAllocator
 {

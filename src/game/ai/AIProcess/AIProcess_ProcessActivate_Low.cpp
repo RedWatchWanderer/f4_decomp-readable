@@ -5,6 +5,11 @@
 #include "Actor.h"
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
+#include "types/BGSIdleCollection.h"
+#include "types/ExtraDataList.h"
+#include "types/MiddleLowProcessData.h"
+#include "types/MiddleHighProcessData.h"
+#include "types/HighProcessData.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -126,7 +131,6 @@ struct PACK_SCHED_DATA
 
 // src: PC_PDB_2019 (TESPackage)
 class TESPackageData;
-class BGSIdleCollection;
 class TESConditionItem;
 class TESCombatStyle;
 class TESQuest;
@@ -162,7 +166,6 @@ public:
 class TESBoundObject;
 
 // src: PC_PDB_2019 (ObjectstoAcquire)
-class ExtraDataList;
 struct ObjectstoAcquire
 {
     ObjectRefHandle hRef;        // 0x0
@@ -342,9 +345,6 @@ bool Actor_SetPathfindingGoal_TESObjectREFR(Actor* apActor, TESObjectREFR* apGoa
 bool Actor_IsPathing(const Actor* apActor);
 
 // src: PC_PDB_2019 (AIProcess)
-class MiddleLowProcessData;
-class MiddleHighProcessData;
-class HighProcessData;
 class AIProcess
 {
 public:

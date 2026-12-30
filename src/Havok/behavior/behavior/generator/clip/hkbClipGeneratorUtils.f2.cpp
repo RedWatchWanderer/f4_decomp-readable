@@ -2,20 +2,16 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkaAnimation.h"
+#include "types/hkbClipGeneratorUtils.h"
 
 // @f4 0x1419acf50
-namespace ns_hkbClipGeneratorUtils_blendInFloatSlots {
-class hkaAnimation;
 class hkaAnimationBinding : public hkReferencedObject {
 public:
   hkStringPtr m_originalSkeletonName;
   hkRefPtr<hkaAnimation> m_animation;
   hkArray<short> m_transformTrackToBoneIndices;
   hkArray<short> m_floatTrackToFloatSlotIndices;
-};
-class hkbClipGeneratorUtils {
-public:
-  static void blendInFloatSlots(int, float *, int, const hkaAnimationBinding &, float, float *);
 };
 
 // src: PC_PDB_2019 0x1419acf50
@@ -35,4 +31,3 @@ void hkbClipGeneratorUtils::blendInFloatSlots(int numFloatTracks, float *floatTr
     }
   }
 }
-}   // namespace ns_hkbClipGeneratorUtils_blendInFloatSlots

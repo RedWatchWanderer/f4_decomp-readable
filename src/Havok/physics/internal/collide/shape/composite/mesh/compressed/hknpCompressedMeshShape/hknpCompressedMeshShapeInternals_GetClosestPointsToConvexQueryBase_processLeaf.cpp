@@ -6,6 +6,9 @@
 
 #include "hknpCollisionTypes.h"
 #include "shared/hknpCollisionQueryContext.h"
+#include "types/hknpBodyIdPair.h"
+#include "types/hknpCompositeShape.h"
+#include "types/hknpShapeKeyMask.h"
 
 extern const hkVector4f hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint;  // 1/2047, 1/2047, 1/1023
 extern const hkVector4f hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_ushort;  // 1/31, 1/31, 1/63
@@ -16,8 +19,6 @@ extern const char str_P_P4_Other_DevRel_Clients_Bethesda_Insti[];      // source
 namespace hknpCollisionQueryType {
 enum Enum { GET_CLOSEST_POINTS = 4 };
 }
-struct hknpBodyIdPair;
-class hknpCompositeShape : public hknpShape {};
 
 // The shared shape declaration lacks the nested ScaleMode enum. Pass its integer value.
 extern void hknpShapeUtil_calcScalingParameters(hknpShapeType::Enum shapeType, const hkcdVertex *__restrict vertices, int numVertices,
@@ -29,11 +30,6 @@ GetClosestPointStatus getClosestPoint(const hkcdVertex *, int, const hkcdVertex 
                                       const GetClosestPointInput &, Cache *__restrict, GetClosestPointOutput &);
 } // namespace hkcdGsk
 
-struct hknpShapeKeyMask : hkBaseObject {
-    virtual void setShapeKeyEnabled(unsigned key, bool enabled);
-    virtual bool commitChanges();
-    virtual bool isShapeKeyEnabled(unsigned key) const;
-};
 struct hknpQueryFilterData {
     __forceinline hknpQueryFilterData() {
         m_materialId = hknpMaterialId(0xffff);

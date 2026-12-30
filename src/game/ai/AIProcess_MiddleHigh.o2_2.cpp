@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "Actor.h"
 #include "TESForm.h"
+#include "types/BGSSaveLoadFile.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_AIProcess_MiddleHigh[64];
 
 // @f4 0x140e79f30
@@ -13,7 +14,6 @@ namespace ns_AIProcess_SaveCharController {
 
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_AIProcess_MiddleHigh
 
-class BGSSaveLoadFile;
 
 
 class BGSSaveGameBuffer

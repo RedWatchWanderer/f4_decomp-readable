@@ -22,6 +22,8 @@
 #include "shared/hknpSparseCompactMap.h"
 #include "shared/hkBitFieldStorage.h"
 #include "shared/hknpConstraintIdDiscriminant.h"
+#include "types/hknpShapeKeyMask.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x14157ca90
 namespace ns_hknpCompressedMeshShape_queryAabbImpl_hknpCollisionQueryCollector {
@@ -8473,14 +8475,6 @@ class hknpShape;
 class hknpCollisionQueryDispatcherBase;
 class hknpCollisionQueryCollector;
 
-class hknpShapeKeyMask : public hkBaseObject
-{
-	public:
-
-		virtual void setShapeKeyEnabled(hknpShapeKey key, bool isEnabled) = 0;
-		virtual bool commitChanges() = 0;
-		virtual bool isShapeKeyEnabled(hknpShapeKey key) const = 0;
-};
 
 
 
@@ -8529,7 +8523,6 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 	hkVector4f m_direction;
 };
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 	public:

@@ -32,6 +32,11 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "ENUM_FORM_ID.h"
 #include "shared/Form.h"
+#include "TESObjectREFR.h"
+#include "types/TESObject.h"
+#include "NiAVObject.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x1403234d0
 namespace ns_TESObject_lambda_3763db3e_ctor {
@@ -560,15 +565,7 @@ int TESObject_GetScaledModelFileName(void* self, void* arg, char* buffer)
 }   // namespace ns_TESObject_GetScaledModelFileName
 
 // @f4 0x140323970
-namespace ns_TESObject_GetLODFlatFileName {
-class TESObjectREFR;
 
-class TESObject
-{
-public:
-    const char* GetModelFileName(TESObjectREFR* apRef);
-    void GetLODFlatFileName(TESObjectREFR* apRef, char* pnewFileName);
-};
 
 // src: PC_PDB_2019 0x140323970
 void TESObject::GetLODFlatFileName(TESObjectREFR* apRef, char* pnewFileName)
@@ -579,7 +576,6 @@ void TESObject::GetLODFlatFileName(TESObjectREFR* apRef, char* pnewFileName)
     size_t len = strlen(pnewFileName);
     strcpy_s(pnewFileName + len - 4, 0x104 - strlen(pnewFileName), "_lod_flat.NIF");
 }
-}   // namespace ns_TESObject_GetLODFlatFileName
 
 // @f4 0x140323a00
 namespace ns_TESObject_GetDirectionalMaterialFilename {
@@ -792,10 +788,6 @@ float TBO_InstanceData_GetColorRemappingIndex()
 }   // namespace ns_TBO_InstanceData_GetColorRemappingIndex
 
 // @f4 0x140324280
-namespace ns_TBO_InstanceData_PostAttach3D {
-class NiAVObject;
-class TESObjectREFR;
-class BGSKeyword;
 
 // src: PC_PDB_2019
 namespace BGSKeywordFunc {
@@ -819,30 +811,6 @@ public:
     uint32_t uiNumKeywords;
 };
 
-// Instance data of a templated object.  src: PC_PDB_2019
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    virtual BGSKeywordForm* GetKeywordData() const;
-    virtual void DeleteKeywordData();
-    virtual void CreateKeywordData();
-    virtual void GetBlockBashData();
-    virtual void DeleteBlockBashData();
-    virtual void CreateBlockBashData();
-    virtual void GetEnchantmentArray();
-    virtual void DeleteEnchantmentArray();
-    virtual void CreateEnchantmentArray();
-    virtual void GetMaterialSwapArray();
-    virtual void DeleteMaterialSwapArray();
-    virtual void CreateMaterialSwapArray();
-    virtual void GetWeight();
-    virtual void GetValue();
-    virtual void GetHealth();
-    virtual void GetColorRemappingIndex();
-    virtual void PostAttach3D(NiAVObject* ap3D, TESObjectREFR* apRef) const;
-
-    uint32_t uiRefCount;
-};
 
 // src: PC_PDB_2019 0x140324280
 void TBO_InstanceData::PostAttach3D(NiAVObject* ap3D, TESObjectREFR* apRef) const
@@ -856,7 +824,6 @@ void TBO_InstanceData::PostAttach3D(NiAVObject* ap3D, TESObjectREFR* apRef) cons
             BGSKeywordFunc::InterpretKeyword(ap3D, pDefault);
     }
 }
-}   // namespace ns_TBO_InstanceData_PostAttach3D
 
 // @f4 0x140324300
 namespace ns_TBO_InstanceData_PostApplyMods {

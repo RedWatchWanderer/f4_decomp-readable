@@ -20,6 +20,9 @@
 #include "shared/RolloverSuppressedEvent.h"
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
+#include "types/ScrapHeap.h"
+#include "types/BSFixedStringCS.h"
+#include "types/InventoryItemDisplayData.h"
 
 // @f4 0x140aa08d0
 namespace ns_InventoryUserUIInterfaceEntry_AddStackID {
@@ -802,7 +805,6 @@ namespace ns_BSTArray_Clear_BGSInventoryItem_Stack {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 
 // src: PC_PDB_2019 (BSScrapArrayAllocator)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -1082,23 +1084,9 @@ void BSTValueEventSource_RolloverSuppressedEvent_ClearValue(ValueSourceFieldsF9L
 
 // @f4 0x140aa1760
 namespace ns_BSTArray_ConstructDefaultItems_InventoryItemDisplayData {
-class BSFixedStringCS {
-    const char* data;
-};
 
-class InventoryItemDisplayData;
 extern InventoryItemDisplayData* InventoryItemDisplayData_ctor_InventoryUserUIInterface(InventoryItemDisplayData*);
 
-class InventoryItemDisplayData {
-    BSFixedStringCS itemName;
-    unsigned itemCount;
-    unsigned equipState;
-    unsigned filterFlag;
-    bool isLegendary;
-    bool isFavorite;
-    bool isTaggedForSearch;
-    bool isBetterThanEquippedItem;
-};
 
 template <unsigned int Bytes> class BSTSmallArrayHeapAllocator {
 protected:
@@ -1462,7 +1450,6 @@ void BSTArray_BSTTuple_float_TESForm_BSTArrayHeapAllocator_DestructItems()
 
 // @f4 0x140aa1b60
 namespace ns_BSTArray_DestructItems_BGSInventoryItem {
-class ScrapHeap;
 
 template<unsigned N>
 class BSTSmallArrayHeapAllocator {

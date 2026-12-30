@@ -2,11 +2,11 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkaAnimatedReferenceFrame.h"
 
 // @f4 0x141fa8070
 namespace ns_hkaQuantizedAnimation_ctor_hkaAnimationBinding_TrackCompressionParams {
 class hkaSkeleton;
-class hkaAnimatedReferenceFrame;
 class hkaAnnotationTrack;
 
 class hkaAnimation : public hkReferencedObject {
@@ -108,7 +108,6 @@ hkaQuantizedAnimation::hkaQuantizedAnimation(
 
 // @f4 0x141fa8270
 namespace ns_hkaQuantizedAnimation_ctor_PerTrackCompressionParams {
-class hkaAnimatedReferenceFrame;
 class hkaAnimation : public hkReferencedObject {
   protected:
     hkaAnimation(const hkaAnimation &);

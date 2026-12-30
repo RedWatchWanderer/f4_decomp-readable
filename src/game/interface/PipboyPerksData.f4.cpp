@@ -8,6 +8,9 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "BSTEventSink.h"
 #include "shared/PipboyDataGroup.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BGSPerk.h"
+#include "types/BGSSoundDescriptorForm.h"
 
 // @f4 0x140c334d0
 namespace ns_PipboyPerksData_Populate {
@@ -71,11 +74,6 @@ public:
     }
 };
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
-{
-public:
-    void* Allocate(uint32_t auiSize) const;
-};
 
 template <class K, class V, class E, class A, int BLOCK, int FLAGS>
 class BSTBTreePolicy
@@ -117,7 +115,6 @@ public:
     BSTBTreePolicy<T, T, Entry, BSTObjectArenaScrapAlloc, 128, 0> kTree;
 };
 
-class BGSPerk;
 
 class TESDataHandler
 {
@@ -209,7 +206,6 @@ class TESDescription {
 class PipboyObject;
 class PipboyArray;
 class TESConditionItem;
-class BGSSoundDescriptorForm;
 class BGSPerk : public TESForm {
   public:
     void* fullNameComponent;

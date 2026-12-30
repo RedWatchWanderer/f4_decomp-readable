@@ -14,27 +14,31 @@
 #include "ActorValueOwner.h"
 #include "BSTEventSource.h"
 #include "BSFixedString.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSLocation.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSTransformDeltaEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
+#include "types/MovementMessageUpdateRequestImmediate.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "IPostAnimationChannelUpdateFunctor.h"
+#include "types/BSAnimationGraphManager.h"
+#include "types/BSAnimationGraphChannel.h"
+#include "types/BShkbAnimationGraph.h"
 
 // src: PC_PDB_2019 0x140dc3450 (function name and parameter)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and layout names of the stand-in
 // types; untouched ranges are gaps named by their offset)
 
 class ActorValueInfo;
-class BGSKeyword;
-class BGSLocation;
 class BGSInventoryList;
-struct LOADED_REF_DATA;
 class TESObjectCELL;
-struct BSMovementDataChangedEvent;
-struct BSTransformDeltaEvent;
-struct BSSubGraphActivationUpdate;
 struct bhkCharacterMoveFinishEvent;
 struct bhkNonSupportContactEvent;
 struct bhkCharacterStateChangeEvent;
-struct MovementMessageUpdateRequestImmediate;
 struct ActorCPMEvent;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 
 namespace BGSInventoryListEvent
 {
@@ -150,17 +154,8 @@ public:
 };
 
 
-// src: PDB 1.10.155 (class IPostAnimationChannelUpdateFunctor: the virtual destructor)
-class IPostAnimationChannelUpdateFunctor
-{
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();
-};
 
 
-class BSAnimationGraphManager;
-class BSAnimationGraphChannel;
-class BShkbAnimationGraph;
 class NiAVObject;
 template <class TElement> class BSScrapArray;
 template <class T, template <class> class TRef> class BSTSmartPointer;

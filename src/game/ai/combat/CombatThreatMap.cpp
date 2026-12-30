@@ -41,6 +41,8 @@
 #include "shared/BGSSaveLoadBuffer.h"
 #include "shared/BGSSaveGameBuffer.h"
 #include "shared/Point3.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x1410a6260
 namespace ns_CombatThreatMap_lambda_3917b636_operator_call {
@@ -1083,7 +1085,6 @@ public:
     unsigned int uiFlags;
 };
 
-class BGSLoadGameBuffer;
 
 class CombatThreat {
 public:
@@ -1668,11 +1669,6 @@ public:
 };
 
 
-class TESObjectREFR
-{
-public:
-    float GetHealth() const;
-};
 
 class Actor : public TESObjectREFR
 {
@@ -1706,7 +1702,6 @@ class CombatThreat : public CombatObject
 };
 
 
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -2660,13 +2655,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint32_t auiKey, uint32_t auiSeed);
 }
 
-// src: PC_PDB_2019
-class BGSLoadGameBuffer
-{
-public:
-    uint32_t LoadVariableSizedValue();
-    bool LoadFormID(uint32_t& arFormID);
-};
 
 // src: PC_PDB_2019
 class AITimeStamp
@@ -8099,7 +8087,6 @@ uint32_t CombatThreatProjectile_GetObjectType() {
 
 // @f4 0x1410ad8b0
 namespace ns_BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_Insert {
-struct ScrapHeap;
 
 // CombatThreat // src: PDB 1.10.155
 struct CombatThreat

@@ -7,21 +7,19 @@
 #include <intrin.h>
 #include "BSIntrusiveRefCounted.h"
 #include "shared/BSFastNavmeshTriHandle.h"
+#include "types/BSNavmesh.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BSFastNavmeshTriLocation.h"
+#include "types/BSPathingNode.h"
+#include "types/IPathSmootherRayCast.h"
 
 // @f4 0x1411e74e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_CombatPathBuilderUtilities_SmoothPath {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class BSNavmesh;
 
-struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
-    int iEdgeIndex;
-};
 
-struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
-    NiPoint3 Location;
-};
 typedef BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator> EdgeArray;
 
 // The array copy constructor receives the scrap array first, then the heap array.
@@ -58,7 +56,6 @@ template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator
     }
 };
 
-class BSPathingNode;
 // Both constructors take the location storage first. The copy returns that storage
 // for Add, which takes ownership of the indirect by-value location argument.
 // The destructor runs on the original location at the end of each iteration.
@@ -129,9 +126,6 @@ class CombatPathBuilder {
     BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator> BadLinkArray;
 };
 
-struct IPathSmootherRayCast {
-    virtual ~IPathSmootherRayCast();
-};
 
 class PathSmootherRayCastUseTrianglePath : public IPathSmootherRayCast {
     const BSScrapArray<BSFastNavmeshTriLocation> &rTrianglePath;

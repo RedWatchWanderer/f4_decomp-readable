@@ -19,6 +19,13 @@
 #include "shared/HandleManager.h"
 #include "shared/NiTMapItem.h"
 #include "shared/DFALL.h"
+#include "types/BGSDebris.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/ExtraDataList.h"
+#include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/DestructibleObjectStage.h"
+#include "types/BGSSaveLoadGame.h"
 
 // @f4 0x140139bd0
 namespace ns_BGSDestructibleObjectForm_InitComponent {
@@ -30,7 +37,6 @@ template <class A, class B> struct BSTTuple;
 class TESForm;
 class TESFile;
 class BGSExplosion;
-class BGSDebris;
 class BGSModelMaterialSwap;
 
 
@@ -148,10 +154,6 @@ public:
     float Data_fDamage;                  // 0x120
 };
 
-class BGSDebris : public TESForm
-{
-public:
-};
 
 class BGSModelMaterialSwap
 {
@@ -265,7 +267,6 @@ class BGSInventoryList;
 class TESModel {};
 class BGSModelMaterialSwap : public TESModel {};
 class BGSExplosion;
-class BGSDebris;
 
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -284,7 +285,6 @@ public:
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 
@@ -466,10 +466,6 @@ namespace ns_BGSDestructibleObjectForm_CalcDestructionStage {
 class TESBoundObject : public TESForm {
 };
 
-class ExtraDataList {
-public:
-    float GetObjectHealth();
-};
 
 template <class T, class RefCount>
 class BSTSmartPointer {
@@ -488,8 +484,6 @@ public:
     uint64_t unk28;                   // +0x28
 };
 
-class TESObjectCELL;
-class LOADED_REF_DATA;
 class BGSInventoryList;
 
 class TESObjectREFR {
@@ -502,11 +496,6 @@ public:
     BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;  // +0x100
 };
 
-class DestructibleObjectStage {
-public:
-    uint8_t cIndex;             // +0x0
-    uint8_t cHealthPercentage;  // +0x1
-};
 
 class DestructibleObjectData {
 public:
@@ -603,11 +592,8 @@ bool LocalFn(void* self) {
 }   // namespace ns_BGSDestructibleObjectForm_IsDangerousObject
 
 // @f4 0x14013cb90
-namespace ns_BGSDestructibleObjectForm_CalculateDangerousExplosionDamage_TESObjectREFR {
 class BGSDestructibleObjectForm;
 class BGSExplosion;
-class ExtraDataList;
-class TESForm;
 class TESObjectREFR;
 float FloatCeil(float);
 class BGSDestructibleObjectForm {
@@ -615,10 +601,6 @@ public:
     static BGSDestructibleObjectForm * GetDestructionForm(TESForm *);
     static float CalculateDangerousExplosionDamage(TESObjectREFR * apRef, float afRequiredRadius, float afRequiredDamage, BGSExplosion ** apOutExplosion);
     float CalculateDangerousExplosionDamage(unsigned char, float, float, BGSExplosion **);
-};
-class ExtraDataList {
-public:
-    float GetObjectHealth();
 };
 
 inline bool bit_24(uint32_t f) { return (f >> 24) & 1; }
@@ -647,7 +629,6 @@ float BGSDestructibleObjectForm::CalculateDangerousExplosionDamage(TESObjectREFR
     }
     return v3;
 }
-}   // namespace ns_BGSDestructibleObjectForm_CalculateDangerousExplosionDamage_TESObjectREFR
 
 // @f4 0x14013cd60
 namespace ns_BGSDestructibleObjectForm_CalculateDangerousExplosionTerminalTime {
@@ -1127,11 +1108,6 @@ public:
     DestructibleObjectData* pData;
 };
 
-class BGSSaveLoadGame
-{
-public:
-    bool SetThreadAllowChanges(bool abAllow);
-};
 
 class TES
 {

@@ -18,6 +18,8 @@
 #include <xmmintrin.h>
 #include "OBJ_REFR.h"
 #include "shared/HandleManager.h"
+#include "types/BGSAIOperationsMeter.h"
+#include "types/BGSProcedureTravelExecState.h"
 
 // @f4 0x1406d5660
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -729,14 +731,9 @@ public:
     BGSProcessContextData* pData;
 };
 extern bool BGSProcedureBase_MountOrDismountHorse(BGSProcessContext&, bool) throw();
-class BGSAIOperationsMeter {
-public:
-    bool CheckAndLogPermissionForPathing() throw();
-};
 extern BGSAIOperationsMeter* BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;
 extern float fAIDistanceRadiusMinLocation_uValue_str, fFleeDoneDistanceInterior_uValue_str, fFleeDoneDistanceExterior_uValue_str;
 
-class BGSProcedureTravelExecState;
 class BGSProcedureFleeExecState {
 public:
     virtual ~BGSProcedureFleeExecState() throw();

@@ -9,6 +9,9 @@
 #include "CHUNK_ID.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
+#include "types/FORM.h"
+#include "types/TESObjectCELL.h"
+#include "types/FORM_GROUP.h"
 
 // @f4 0x1402a4bc0
 namespace ns_BGSCharacterTint_Entries_Sort {
@@ -270,15 +273,6 @@ enum TES_RETURN_CODE {
     kTESReturn_None = 0
 };
 
-struct FORM {
-    uint32_t form;
-    uint32_t length;
-    uint32_t flags;
-    uint32_t formID;
-    uint32_t versionControl;
-    uint16_t formVersion;
-    uint16_t vcVersion;
-};
 
 struct TESFileHeader {
     float version;
@@ -286,9 +280,7 @@ struct TESFileHeader {
     uint32_t nextObjectID;
 };
 
-class TESObjectCELL;
 class TESBitArrayFile;
-struct FORM_GROUP;
 
 class BSFile;
 class TESFile {

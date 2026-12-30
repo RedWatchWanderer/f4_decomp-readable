@@ -9,6 +9,7 @@
 #include <string.h>
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1426e3d10
 namespace ns_BSScript_ObjectBindPolicy_GetBoundInfoSize {
@@ -41,7 +42,6 @@ public:T* pObject;
  ~BSTSmartPointer(){T* object=pObject;if(object&&_InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount))==0)delete object;}
  T* get()const{return pObject;}
 };
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:ScrapHeap* pScrapHeap;void* pBuffer;unsigned uiAllocSize;
  BSScrapArrayAllocator():pScrapHeap(0),pBuffer(0),uiAllocSize(0){}
@@ -156,7 +156,6 @@ public:
 	bool UseStreamBuffer;
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

@@ -3,10 +3,11 @@
 #include <string.h>
 #include "shared/FixedLengthMemoryManagementPol.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x141b45af0
 namespace ns_FilePathUtilities_RelPath {
-class ScrapHeap;
 
 // src: PDB 1.10.155 (class template BSStringT<char,260,FixedLengthMemoryManagementPol>: the members pString, sLen and sMaxLen; the inline buffer stands in for the policy base, whose member the PDB names pMemberString; the size, 0x118)
 template <class T, int kSize, class Policy>
@@ -37,10 +38,6 @@ struct BSTTuple
 };
 
 
-// src: PDB 1.10.155 (struct BSTObjectArenaScrapAlloc, base BSTObjectArenaScrapAllocBase)
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
-{
-};
 
 // A list of fixed-size pages of objects; new objects go to the current page.
 // src: PDB 1.10.155 (class template BSTObjectArena<BSTTuple<const char*,unsigned __int64>,BSTObjectArenaScrapAlloc,32>: the base, the members pHead, ppTail, pCurr, pAvail, pCurrAddPos, pCurrHeadPos and Size at their offsets, the size, 0x40; the page and iterator types are stand-ins of ours: the PDB's page is a 512-byte buffer and a next pointer, and its position members are char pointers)

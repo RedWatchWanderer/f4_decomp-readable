@@ -39,6 +39,7 @@
 #include "shared/RefStub.h"
 #include "shared/HandleManager.h"
 #include "NiPointer.h"
+#include "types/BSPackedTaskQueue.h"
 
 // @f4 0x140d57f00
 namespace ns_TaskQueueInterface_lambda_3917b636_operator_call {
@@ -5122,7 +5123,6 @@ void TaskQueueInterface::QueueProcessWorkshopSwitchEvent(TESObjectREFR* self, TE
 
 // @f4 0x140d5f430
 namespace ns_TaskQueueInterface_QueueProcessWorkshopDestructionEvent {
-struct TESObjectREFR;
 struct BSPackedTask {
     unsigned int type;
     unsigned int pad4;
@@ -5139,7 +5139,6 @@ struct TaskQueue {
     virtual void v0();
     virtual bool Push(const BSPackedTask& t);
 };
-class BSPackedTaskQueue;
 struct TaskQueueInterface {
     BSPackedTaskQueue* pad0;
     BSPackedTaskQueue* pad8;

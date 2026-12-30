@@ -5,13 +5,14 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 #include "hkPlanarPrelude.h"
+#include "types/hkStreamReader.h"
+#include "types/hkProcessHandler.h"
 
 class hkCommandRouter;
 class hkDebugDisplayHandler;
 class hkDisplaySerializeIStream;
 class hkIArchive;
 class hkProcess;
-class hkStreamReader;
 
 #include "hkMultiMap.h"
 
@@ -29,10 +30,6 @@ inline hkMultiMap<hkUint64, hkUint64>::Iterator hkMultiMap<hkUint64, hkUint64>::
         }
     }
 }
-class hkStreamReader : public hkReferencedObject
-{
-public:
-};
 
 class hkReplayStreamReader : public hkStreamReader
 {
@@ -67,7 +64,6 @@ public:
 };
 
 class hkDisplaySerializeOStream;
-class hkProcessHandler { public: virtual ~hkProcessHandler(); };
 
 class hkProcess
 {

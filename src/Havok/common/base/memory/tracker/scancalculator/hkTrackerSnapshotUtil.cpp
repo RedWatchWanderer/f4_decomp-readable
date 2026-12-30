@@ -1,6 +1,8 @@
 // Functions of Havok/common/base/memory/tracker/scancalculator/hkTrackerSnapshotUtil in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "havok_base.h"
+#include "types/hkTrackerSnapshot.h"
+#include "types/hkTrackerScanSnapshot.h"
 
 // @f4 0x141a9dd10
 extern uint64_t makeSnapshot(uint64_t);
@@ -36,8 +38,6 @@ uint64_t hkTrackerSnapshotUtil_createSnapshot_hkMemoryAllocator(uint64_t mem)
 
 // @f4 0x141a9dd90
 namespace ns_hkTrackerSnapshotUtil_createSnapshot_hkTrackerSnapshot {
-class hkTrackerSnapshot;
-class hkTrackerScanSnapshot;
 class hkTrackerLayoutCalculator;
 
 class hkTrackerTypeTreeCache : public hkReferencedObject

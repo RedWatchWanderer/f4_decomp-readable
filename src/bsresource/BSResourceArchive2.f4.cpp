@@ -21,6 +21,8 @@
 #include "shared/BSTSetKeyValuePolicy.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x141b6f390
 namespace ns_BSResource_RegisterArchiveRegisteredEventSink {
@@ -1169,14 +1171,8 @@ bool Retrieve(BSResource::SDirectory2::Cursor& arCursor, BSTSmartPointer<BSResou
 namespace ns_BSResource_SDirectory2_ReplicateDirTo {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
-class ScrapHeap;
 
 
-// src: PDB 1.10.155 (the scrap allocator: its private base and the allocate call)
-struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase {
-public:
-  void *Allocate(unsigned int auiSize) const;
-};
 
 // src: PDB 1.10.155 (the arena: its pages, iterator, members and the entry allocation)
 template <typename TEntryType, typename TAllocatorType, unsigned int CountC>
@@ -3823,7 +3819,6 @@ void PGFSEDL<ArchiveEntry, BSResource::ID, 4096>::InsertSplit(LeafNode* __restri
 }   // namespace ns_BSBTreeFile_PGFSEDL_InsertSplit_Archive2
 
 // @f4 0x141b7a0c0
-namespace ns_BSResource_Archive2_Index_ProcessEvent_ClearRegistryEvent {
 extern "C" unsigned int BSTSmallIndexScatterTableUtil_uiInvalidTableA;
 
 
@@ -3839,10 +3834,6 @@ struct BSAutoWriteLock {
     }
 };
 
-class BSTSmallIndexScatterTableUtil {
-public:
-    static void InitializeToUnoccupied(unsigned int* table, unsigned int size);
-};
 
 namespace BSResource {
     struct ID {
@@ -3991,7 +3982,6 @@ uint32_t Index::Clear() {
 
 }
 }
-}   // namespace ns_BSResource_Archive2_Index_ProcessEvent_ClearRegistryEvent
 
 // @f4 0x141b7a2b0
 namespace ns_BSResource_Archive2_Index_ProcessEvent_RegisteredEvent {

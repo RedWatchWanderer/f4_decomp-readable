@@ -2,18 +2,13 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hclShape.h"
 
 // @f4 0x141f84130
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclConvexHeightFieldShape_getClosestPointWithDist {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-// src: PDB 1.10.155 (class, base)
-class hclShape : public hkReferencedObject
-{
-public:
-	hkUint64 m_type;
-};
 
 // src: PDB 1.10.155 (class, members and methods)
 class hclConvexHeightFieldShape : public hclShape

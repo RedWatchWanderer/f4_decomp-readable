@@ -30,6 +30,7 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
+#include "types/PlayerRegionState.h"
 
 // @f4 0x140128760
 namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_BShkbHkxDB {
@@ -1629,11 +1630,6 @@ void BSTSingletonSDM_KillSDM_BGSCreatedObjectManager()
 
 // @f4 0x140129980
 namespace ns_BSTSingletonSDM_PlayerRegionState_BSTSingletonSDMOpStaticBuffer_KillSDM {
-// PlayerRegionState: the singleton object (destroyed through its virtual destructor).
-class PlayerRegionState {
-public:
-    virtual ~PlayerRegionState();
-};
 
 extern PlayerRegionState* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;  // the singleton, constructed in a static buffer
 
@@ -1670,11 +1666,6 @@ void BSTSingletonSDMBase_KillSDM_BGSCreatedObjectManager()
 
 // @f4 0x1401299e0
 namespace ns_BSTSingletonSDMBase_KillSDM_PlayerRegionState {
-// PlayerRegionState: the singleton object (destroyed through its virtual destructor).
-class PlayerRegionState {
-public:
-    virtual ~PlayerRegionState();
-};
 
 extern PlayerRegionState* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;  // the singleton, constructed in a static buffer
 

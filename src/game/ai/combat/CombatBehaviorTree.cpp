@@ -9,6 +9,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "types/CombatBehaviorTreeNode.h"
 
 // @f4 0x1410c9390
 namespace ns_CombatBehaviorTree_lambda_3917b636_operator_call {
@@ -118,7 +119,6 @@ extern "C" void BSFixedString_ctor_char(void* self);
 extern "C" void* BSTSingletonImplicit_CombatBehaviorTreeManager_QInstance();
 extern "C" void CombatBehaviorTreeManager_RegisterBehaviorTree(void* self, void* obj);
 
-class CombatBehaviorTreeNode;
 struct CombatBehaviorTree {
     void* vtable;
     uint64_t Name_pData;
@@ -141,7 +141,6 @@ namespace ns_CombatBehaviorTree_dtor {
 extern "C" void* CombatBehaviorTree_vftable;
 extern "C" void BSFixedString_dtor(void* self);
 
-class CombatBehaviorTreeNode;
 struct CombatBehaviorTree {
     void* vtable;
     uint64_t Name_pData;

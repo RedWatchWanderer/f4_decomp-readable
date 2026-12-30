@@ -1,19 +1,8 @@
 #include "f4_common.h"
 #include <vector>
 #include "MemoryManager.h"
+#include "types/FutBinaryFileC.h"
 
-// src: PDB 1.10.155
-class FutBinaryFileC {
-public:
-    virtual ~FutBinaryFileC();
-    virtual bool openForRead(const void*);
-    virtual bool openForOverwrite(const void*);
-    virtual bool openForUpdate(const void*);
-    virtual bool openForAppend(const void*);
-    virtual bool writeHeader(const void*, unsigned, unsigned);
-    virtual bool readHeader(void*, unsigned, unsigned);
-    virtual bool write(const void*, unsigned, unsigned);
-};
 
 // src: PDB 1.10.155
 template <class T>

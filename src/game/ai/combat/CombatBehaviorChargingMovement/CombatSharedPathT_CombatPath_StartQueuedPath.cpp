@@ -3,6 +3,7 @@
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
 #include "shared/BGSSaveGameBuffer.h"
+#include "types/BGSLoadGameBuffer.h"
 
 class Actor;
 
@@ -123,7 +124,6 @@ public:
     T Flags;
 };
 
-class BGSLoadGameBuffer;
 
 // CombatPath layout follows the PDB records.
 class CombatObjectBase : public NiRefObject

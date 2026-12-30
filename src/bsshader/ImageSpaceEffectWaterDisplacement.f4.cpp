@@ -5,11 +5,11 @@
 #include "NiPointer.h"
 #include "shared/ImageSpaceEffectParam.h"
 #include "shared/NiTMallocInterface.h"
+#include "types/BSTriShape.h"
 
 // @f4 0x14288ed40
 namespace ns_ImageSpaceEffectWaterDisplacement_ctor {
 
-class BSTriShape : public NiRefObject {};
 
 
 class ImageSpaceTexture;

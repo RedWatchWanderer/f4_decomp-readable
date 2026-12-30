@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include <type_traits>
 #include "shared/MovementMessage.h"
+#include "types/BSPathingNode.h"
+#include "types/BSVirtualPathingNode.h"
 
 typedef BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> PathingCellPtr;
 
@@ -49,15 +51,7 @@ extern BSPathingCellManager* BSTSingletonExplicit_BSPathingCellManager_Qinstance
 extern const PathingCellPtr* BSPathingLocation_GetCell(const BSPathingLocation* location);
 extern void BSPathingLocation_SetLocationAndCell(BSPathingLocation* location, const NiPoint3& point, const PathingCellPtr& cell);
 
-class BSPathingNode;
 
-// src: PDB 1.10.155 and PC_PDB_2019 node symbols.
-class BSVirtualPathingNode {
-public:
-    BSPathingLocation Location;
-    // src: reasoned from GetActionAtNode and the node stride.
-    MovementMessage* pActionAtNode;
-};
 
 // src: PC_PDB_2019 BSVirtualPathingNode::IsVirtualTeleportDoorNode.
 extern bool BSVirtualPathingNode_IsVirtualTeleportDoorNode(const BSVirtualPathingNode* node);

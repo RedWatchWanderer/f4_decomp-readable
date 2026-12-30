@@ -15,18 +15,39 @@
 #include "shared/BGSPreloadable.h"
 #include "shared/BGSLocalizedStringDL.h"
 #include "Actor.h"
+#include "types/BGSImpactDataSet.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSZoomData.h"
+#include "types/BGSEquipSlot.h"
+#include "types/DestructibleObjectData.h"
+#include "types/BGSTransform.h"
+#include "types/BGSPreviewTransform.h"
+#include "types/BGSSoundTagComponent.h"
+#include "types/TESObject.h"
+#include "types/TESFullName.h"
+#include "types/TESModel.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/TESTexture.h"
+#include "types/TESIcon.h"
+#include "types/TESEnchantableForm.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSEquipType.h"
+#include "types/BGSMessageIcon.h"
+#include "types/BGSPickupPutdownSounds.h"
+#include "types/BGSMaterialType.h"
+#include "types/BGSBlockBashData.h"
+#include "types/BGSKeywordForm.h"
+#include "types/TESDescription.h"
+#include "types/BGSInstanceNamingRules.h"
+#include "types/BGSInstanceNamingRulesForm.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x14065f340
 namespace ns_CombatFormulas_CalcWeaponAttacksPerSecond {
 class ActorValueInfo;
-class BGSImpactDataSet;
-class BGSKeyword;
-class BGSMaterialSwap;
-class BGSSoundDescriptorForm;
-class BGSZoomData;
-class BGSEquipSlot;
 class BGSProjectile;
-class DestructibleObjectData;
 class EnchantmentItem;
 class TESAmmo;
 class TESLevItem;
@@ -47,13 +68,7 @@ class Items : public BaseFormComponent {
 }
 }
 
-class BGSTransform;
-class BGSPreviewTransform : public BaseFormComponent {
-    BGSTransform* uiUnknown08; // meaning unknown
-};
 
-class BGSSoundTagComponent : public BaseFormComponent {};
-class TESObject : public TESForm {};
 
 // Layout from the PC_PDB_2019 class data for 0x14003cdc0.
 class TESBoundObject : public TESObject {
@@ -72,78 +87,21 @@ class TESBoundObject : public TESObject {
 };
 
 
-class TESFullName : public BaseFormComponent {
-    BGSLocalizedString uiUnknown08; // meaning unknown
-};
-
-class TESModel : public BaseFormComponent {
-    BSFixedString cModel;
-    BSResource::ID* pTexturesA;
-    BSResource::ID* pMaterialsA;
-    unsigned int* pAddonsA;
-    unsigned char uiNumTextures;
-    unsigned char uiNumTexturesSRGB;
-    unsigned char uiNumAddons;
-    unsigned char NumMaterials;
-    unsigned char cFlags;
-};
-
-class BGSModelMaterialSwap : public TESModel {
-    BGSMaterialSwap* uiUnknown30; // meaning unknown
-    float uiUnknown38; // meaning unknown
-};
-
-class TESTexture : public BaseFormComponent {
-    BSFixedString uiUnknown08; // meaning unknown
-};
-
-class TESIcon : public TESTexture {};
-
-class TESEnchantableForm : public BaseFormComponent {
-    EnchantmentItem* uiUnknown08; // meaning unknown
-    uint32_t uiUnknown10; // meaning unknown
-};
-
-class BGSDestructibleObjectForm : public BaseFormComponent {
-    DestructibleObjectData* pData;
-};
-
-class BGSEquipType : public BaseFormComponent {
-    BGSEquipSlot* uiUnknown08; // meaning unknown
-};
 
 
-class BGSMessageIcon : public BaseFormComponent {
-    TESIcon uiUnknown08; // meaning unknown
-};
-
-class BGSPickupPutdownSounds : public BaseFormComponent {
-    BGSSoundDescriptorForm* uiUnknown08; // meaning unknown
-    BGSSoundDescriptorForm* uiUnknown10; // meaning unknown
-};
-
-class BGSMaterialType;
-class BGSBlockBashData : public BaseFormComponent {
-    BGSImpactDataSet* uiUnknown08; // meaning unknown
-    BGSMaterialType* uiUnknown10; // meaning unknown
-};
-
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-    BGSKeyword** pKeywordsA;
-    unsigned int uiNumKeywords;
-};
 
 
-class TESDescription : public BaseFormComponent {
-    unsigned int uiFileOffset;
-    unsigned int uiChunkOffset;
-    BGSLocalizedStringDL DescriptionText;
-};
 
-class BGSInstanceNamingRules;
-class BGSInstanceNamingRulesForm : public BaseFormComponent {
-    BGSInstanceNamingRules* uiUnknown08; // meaning unknown
-};
+
+
+
+
+
+
+
+
+
+
 
 extern const float TESObjectWEAP_fDefaultFireSeconds;
 extern const float TESObjectWEAP_fDefaultReloadSeconds;
@@ -154,10 +112,6 @@ extern SettingT<GameSettingCollection> fDispRoFShotsPerFile;
 
 class TESObjectWEAP;
 
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-    virtual ~TBO_InstanceData();
-};
 
 template<class T>
 struct BSTSmartPointerIntrusiveRefCount {

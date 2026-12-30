@@ -326,7 +326,6 @@ void NiTCBFloatKey_Interpolate(float value, const BlendInputA* a, const BlendInp
 }   // namespace ns_NiTCBFloatKey_Interpolate
 
 // @f4 0x141c52a30
-namespace ns_NiTCBFloatKey_FillDerivedVals {
 class NiFloatKey : public NiAnimationKey {
 protected:
     float value;
@@ -364,7 +363,6 @@ void NiTCBFloatKey::FillDerivedVals(NiAnimationKey* animationKeys, unsigned int 
     const unsigned int previous = keyCount - 2;
     CalculateDVals(keys[last], keys[previous].value, keys[last].value * 2.0f - keys[previous].value, 1.0f, 1.0f);
 }
-}   // namespace ns_NiTCBFloatKey_FillDerivedVals
 
 // @f4 0x141c52b40
 namespace ns_NiTCBFloatKey_CalculateDVals {

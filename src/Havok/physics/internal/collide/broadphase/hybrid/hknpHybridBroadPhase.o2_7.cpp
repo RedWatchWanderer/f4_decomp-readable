@@ -7,6 +7,8 @@
 #include "shared/hknpShapeKeyPath.h"
 #include "hkAabb16.h"
 #include "shared/hknpCollisionQueryContext.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hknpCollisionQuery.h"
 
 // @f4 0x14178e6c0
 namespace ns_hknpHybridBroadPhase_updateVolatileTree {
@@ -148,7 +150,6 @@ struct hkRelArrayVertices {
     }
 };
 
-class hkRefCountedProperties;
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
 public:
     uint16_t m_flags;
@@ -191,11 +192,6 @@ public:
     hknpBodyId m_id;
 };
 
-struct hknpCollisionQuery {
-    hkPadSpu<void*> m_filter;
-    hknpQueryFilterData m_filterData;
-    uint8_t m_levelOfDetail;
-};
 
 struct hknpClosestPointsQuery : public hknpCollisionQuery {
     hkPadSpu<const hknpShape*> m_shape;

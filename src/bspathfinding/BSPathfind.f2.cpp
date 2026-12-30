@@ -17,6 +17,11 @@
 #include "shared/SavedContext.h"
 #include "shared/FindTriangleForLocationFilter.h"
 #include "shared/BSPathingActorAttributes.h"
+#include "types/BSNavmeshTriangle.h"
+#include "types/BSNavmesh.h"
+#include "types/IMovementParameters.h"
+#include "types/MovementMessage.h"
+#include "types/BSPathingNode.h"
 
 // @f4 0x14248c560
 namespace ns_FindTriangleForLocationFilterCheckDeltaZ_IsValidTri {
@@ -58,26 +63,7 @@ bool FindTriangleForLocationFilterCheckDeltaZ::IsValidTri(const NiPoint3& locati
 
 // @f4 0x14248c5f0
 namespace ns_FindTriangleForLocationTraversableFilter_IsValidTri {
-// src: PDB 1.10.155
-struct BSNavmeshTriangle
-{
-    unsigned short Vertices[3];
-    unsigned short Triangles[3];
-    float fHeight;
-    unsigned int TriangleFlags;
-    unsigned char ucTraversalFlags;
-};
 
-// src: PC_PDB_2019 0x14248c5f0
-class BSNavmesh : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~BSNavmesh();
-    virtual unsigned int QNavmeshID() const = 0;
-
-    BSTArray<void*, BSTArrayHeapAllocator> Vertices;
-    BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> Triangles;
-};
 
 // src: PC_PDB_2019 0x14248c5f0
 struct FindTriangleForLocationFilter
@@ -554,7 +540,6 @@ public:
     bool HasHeading() const { return (Location.uiClientData & 3) == 1; }
 };
 
-class IMovementParameters;
 class BSPathingRequest {
 public:
     void* requestState[2];
@@ -576,13 +561,6 @@ public:
     }
 };
 
-class MovementMessage;
-class BSPathingNode {
-public:
-    BSPathingLocation Location;
-    MovementMessage* spActionAtNode;
-    NiPoint3 Tangent;
-};
 
 class BSPathingSolution {
 public:
@@ -673,13 +651,6 @@ public:
     unsigned char padE0[0x60];                  // 0xe0
 };
 
-struct BSPathingNode
-{
-    BSPathingLocation Location;   // 0x00
-    unsigned char pad30[0x08];
-    NiPoint3 Tangent;             // 0x38
-    unsigned int uiFlags;         // 0x44
-};
 
 class BSPathingSolution : public BSIntrusiveRefCounted
 {
@@ -786,7 +757,6 @@ public:
 };
 extern bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(const BSPathingLocation *, MeshPtr *,
                           unsigned short &) throw();
-class MovementMessage;
 class BSPathingNode {
 public:
   BSPathingLocation Location;

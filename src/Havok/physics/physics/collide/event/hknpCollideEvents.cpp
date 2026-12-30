@@ -19,6 +19,11 @@
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpShapeQueryInfo.h"
 #include "shared/hknpSimulation.h"
+#include "types/_LIST_ENTRY.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/hkBlockStreamCommandWriter.h"
+#include "types/hknpManifoldProcessedEvent.h"
 
 // @f4 0x141739a00
 void hkOstream_operator_shl_char_2(void*, const char*, void*);
@@ -114,9 +119,6 @@ template<class T0, class T1, class T2> struct hkSignal3;
 template<class T0> class hknpGrid;
 template<class T0, class T1, int V2, class T3> struct hkFreeListArray;
 template<class T0> struct hkFreeListArrayElement;
-struct _LIST_ENTRY;
-struct _RTL_CRITICAL_SECTION;
-struct _RTL_CRITICAL_SECTION_DEBUG;
 class hkBitField;
 namespace hkBlockStreamBase {
 	struct Block;
@@ -133,7 +135,6 @@ namespace hkBlockStreamBase {
 namespace hkBlockStreamBase {
 	class Writer;
 }
-class hkBlockStreamCommandWriter;
 class hkCommand;
 class hkCriticalSection;
 class hkIntSpaceUtil;
@@ -376,15 +377,6 @@ public:
 	hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_mutableShapeInfos;
 	hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_freeMutableShapeInfos;
 	hkBool m_isAnyShapeMutated;
-};
-struct _RTL_CRITICAL_SECTION
-{
-	_RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-	long LockCount;
-	long RecursionCount;
-	void* OwningThread;
-	void* LockSemaphore;
-	unsigned __int64 SpinCount;
 };
 class hkCriticalSection
 {
@@ -957,23 +949,12 @@ void hknpManifoldProcessedEvent::getManifold(const hknpWorld& world, hkcdManifol
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141739d60
-namespace ns_hknpManifoldProcessedEvent_printCommand {
 // src: PC_PDB_2019 0x141739d60  hknpManifoldProcessedEvent::printCommand (Havok 2014.1, hknpEvents.cpp)
 
 class hknpWorld;
 
 
 
-class hknpManifoldProcessedEvent
-{
-public:
-    void printCommand(hknpWorld* world, hkOstream& out) const;
-
-    hkUint8 m_header[0x8];
-    hknpBodyId m_bodyIds[2];
-    hkUint8 m_pad10[0x30 - 0x10];
-    hkcdManifold4 m_manifold;
-};
 
 void hknpManifoldProcessedEvent::printCommand(hknpWorld* world, hkOstream& out) const
 {
@@ -991,7 +972,6 @@ void hknpManifoldProcessedEvent::printCommand(hknpWorld* world, hkOstream& out) 
         out << "\n Reused Jacobian.";
     }
 }
-}   // namespace ns_hknpManifoldProcessedEvent_printCommand
 
 // @f4 0x141739e80
 namespace ns_hknpTriggerEvent_printCommand {

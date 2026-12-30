@@ -7,17 +7,14 @@
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
 #include "BSFixedString.h"
+#include "types/ScrapHeap.h"
+#include "types/TESContainerChangedEvent.h"
 
 typedef unsigned __int64 VMHandle;
 enum BSEventNotifyControl { kContinue, kStop };
 class GameVM;
-class ScrapHeap {
-public:
-  void *Allocate(uint64_t size, uint64_t alignment);
-};
 struct HolotapePlayEvent;
 struct TESEquipEvent;
-struct TESContainerChangedEvent;
 
 struct HolotapeChatterEvent {
   TESForm *chatterForm;

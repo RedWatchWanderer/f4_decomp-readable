@@ -2,6 +2,11 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "types/NiCamera.h"
+#include "types/BSCompoundFrustum.h"
+#include "types/NiRTTI.h"
+#include "types/BSFadeNode.h"
+#include "types/BSGeometry.h"
 
 // @f4 0x141ccdac0
 namespace ns_BSCullingGroup_ProcessNodeCuller {
@@ -12,7 +17,6 @@ extern bool BSFadeNode_bFadeEnabled; // fade nodes with zero current fade skip t
 
 class NiNode;
 class BSFadeNode;
-class NiCamera;
 class BSCullingGroup;
 
 namespace CullingJob
@@ -84,7 +88,6 @@ struct GeometryFlags
     uint8_t flagData[3];
 };
 
-class BSCompoundFrustum;
 class BSCuller
 {
 public:
@@ -359,11 +362,7 @@ done:
 
 // @f4 0x141ccf370
 namespace ns_NiNode_ForEachChild_lambda_e672c220 {
-class NiRTTI;
 class NiNode;
-class BSFadeNode;
-class BSGeometry;
-class NiCamera;
 
 namespace CullingJob
 {
@@ -438,12 +437,6 @@ public:
 };
 
 
-class BSFadeNode : public NiNode
-{
-public:
-    void OnVisible(const NiCamera& arCamera, bool abFlag);
-    void OnVisibleFadeInOnly();
-};
 
 // Tests one bit of an object's flags.  src: reasoned
 static inline bool IsFlagSet(unsigned __int64 auiFlags, unsigned int auiBit) { return (auiFlags >> auiBit) & 1; }

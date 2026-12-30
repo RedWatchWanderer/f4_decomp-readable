@@ -7,6 +7,8 @@
 #include <stddef.h>
 #include <new>
 #include "shared/RefCounted.h"
+#include "types/NiBoolTimelineInterpolator.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c348d0
 void NiBoolInterpolator_LoadBinary();
@@ -59,16 +61,6 @@ struct MemoryManager {
     void* Allocate(size_t size, uint32_t align, bool aligned) throw();
 };
 
-struct NiBoolTimelineInterpolator {
-    void* vtable;
-    uint64_t f08;
-    uint64_t f10;
-    uint64_t f18;
-    uint64_t m_spBoolData_m_pObject;
-    uint64_t f28;
-    uint32_t m_uiPreviousIdx;
-    uint8_t m_bPreviousValue;
-};
 
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -226,7 +218,6 @@ void* NiBoolTimelineInterpolator_scalar_deleting_dtor(void** self, uint32_t flag
 
 // @f4 0x141c34cd0
 namespace ns_NiBoolTimelineInterpolator_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiBoolTimelineInterpolator_ms_RTTI;
 
 class NiBoolTimelineInterpolator {

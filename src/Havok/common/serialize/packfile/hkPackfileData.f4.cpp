@@ -7,6 +7,8 @@
 #include "shared/hkTypeIsClass.h"
 #include "shared/hkTypeIsPod.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkClassNameRegistry.h"
+#include "types/hkClass.h"
 
 // @f4 0x14193f120
 #pragma push_macro("HK_FORCE_INLINE")
@@ -417,14 +419,6 @@ public:
 class hkRefVariant : public hkRefPtr<hkReferencedObject> {
 };
 
-// An enum kept in a smaller integer.  src: modding community (Havok headers)
-template <typename ENUM, typename STORAGE>
-class hkEnum {
-public:
-    HK_FORCE_INLINE hkEnum() {}
-    HK_FORCE_INLINE hkEnum(ENUM e) : m_storage(static_cast<STORAGE>(e)) {}
-    STORAGE m_storage;
-};
 
 // A hash map from pointer-sized keys.  src: modding community (Buffout 4 PDB); fields src: modding community (Havok
 // headers)
@@ -454,9 +448,6 @@ public:
 class hkTypeInfoRegistry;
 class hkVtableClassRegistry;
 class hkTypeInfo;
-// The names of the classes a packfile was saved with.  src: PC_PDB_2019 (class)
-class hkClassNameRegistry : public hkReferencedObject {
-};
 // The type registries built into the program.  src: modding community (Buffout 4 PDB)
 class hkBuiltinTypeRegistry : public hkReferencedObject {
 public:
@@ -481,7 +472,6 @@ public:
     };
 };
 // An object and its class.  src: modding community (Buffout 4 PDB)
-class hkClass;
 struct hkVariant {
     void* m_object;
     const hkClass* m_class;

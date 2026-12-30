@@ -1110,16 +1110,10 @@ unsigned char TESForm_GetFormTypeByNumericID(int id)
 }   // namespace ns_TESForm_GetFormTypeByNumericID
 
 // @f4 0x140152c90
-namespace ns_TESForm_GetFormByNumericID {
 // src: PC_PDB_2019 0x140152c90
 // Shared/FormComponents/TESForm.cpp
 // Looks up a form by its numeric form ID in the global form table.
 
-class TESForm
-{
-public:
-    static TESForm* GetFormByNumericID(unsigned int aiSearchID);
-};
 
 namespace BSCRC32
 {
@@ -1198,7 +1192,6 @@ TESForm* TESForm::GetFormByNumericID(unsigned int aiSearchID)
     TESForm_AllFormsMapLock.UnlockRead();
     return pForm;
 }
-}   // namespace ns_TESForm_GetFormByNumericID
 
 // @f4 0x140152d40
 namespace ns_TESForm_GetFormByEditorID_BSFixedString {

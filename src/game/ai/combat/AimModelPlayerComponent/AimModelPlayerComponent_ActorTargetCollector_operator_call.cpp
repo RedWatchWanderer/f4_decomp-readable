@@ -8,13 +8,8 @@
 #include <float.h>
 #include <math.h>
 #include "shared/HandleManager.h"
+#include "Actor.h"
 
-class Actor : public TESObjectREFR
-{
-public:
-    float GetHeight() const;
-    bool GetHostileToActor(Actor*);
-};
 
 template<class T>
 class NiPointer

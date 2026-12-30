@@ -45,6 +45,12 @@
 #include "shared/HandleManager.h"
 #include "BSReadWriteLock.h"
 #include "BaseFormComponent.h"
+#include "types/ExtraDataList.h"
+#include "types/TESContainer.h"
+#include "types/BSGFxShaderFXTarget.h"
+#include "types/InventoryUserUIInterfaceEntry.h"
+#include "types/InventoryUserUIInterface.h"
+#include "types/BGSInventoryItem.h"
 
 // @f4 0x140af96f0
 namespace ns_BarterMenu_lambda_3917b636_operator_call {
@@ -155,10 +161,6 @@ public:
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;
-class ExtraDataList {
-public:
-  bool CompareListForUI(const ExtraDataList &) const;
-};
 class BGSInventoryItem {
 public:
   class Stack {
@@ -451,7 +453,6 @@ void BarterMenu_ClearTradingData(Manager* selfArg)
 
 // @f4 0x140afa220
 namespace ns_BarterMenu_CompleteTrade {
-class TESContainer;
 class Actor;
 class TESObjectREFR;
 class BarterMenu;
@@ -719,7 +720,6 @@ struct BarterMap {
     }
   }
 };
-class BSGFxShaderFXTarget;
 class BarterMenu : public ContainerMenuBase {
   BarterMap BarteredItems;
   BSGFxShaderFXTarget* pCapsTransferInfo_mc;
@@ -806,10 +806,6 @@ public:
   unsigned id() const { return this->handle; }
 };
 typedef BSPointerHandle<TESObjectREFR> ObjectHandle;
-class ExtraDataList {
-public:
-  void AddExtraInvestedGold(unsigned) throw();
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -982,7 +978,6 @@ protected:
   ObjectHandle hContainerRef;
   void SetContainerRef(ObjectHandle) throw();
 };
-class BSGFxShaderFXTarget;
 class BarterMenu : public ContainerMenuBase {
   char BarteredItems[0x30];
   BSGFxShaderFXTarget* pCapsTransferInfo_mc;
@@ -1373,17 +1368,7 @@ namespace InventoryInterface {
     };
 }
 
-struct InventoryUserUIInterfaceEntry {
-    uint64_t fields[4];
-};
 
-class InventoryUserUIInterface {
-public:
-    uint64_t baseFields[12];
-    BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator> StackedEntriesA;
-    bool bEntriesInvalid;
-    uint8_t tailFlags[7];
-};
 
 struct BarterMenuTentativeInventoryUIInterface : public InventoryUserUIInterface {
     const InventoryUserUIInterfaceEntry* begin() const {
@@ -1431,7 +1416,6 @@ struct BarterMenuTentativeInventoryUIInterface : public InventoryUserUIInterface
     }
 };
 
-struct BGSInventoryItem;
 
 class ContainerMenuBase {
 public:
@@ -1564,7 +1548,6 @@ public:
     Entry* pEntries;
 };
 
-class BSGFxShaderFXTarget;
 class BarterMenu : public ContainerMenuBase {
 public:
     struct ItemBarterData;
@@ -1758,14 +1741,11 @@ namespace ns_BarterMenu_lambda_d7954a8b_operator_call {
 // addr: 0x140afce90
 // src: PC_PDB_2019 0x140afce90
 // src: reasoned from disassembly
-class TESForm;
 struct ExtraDataListBase { char pad[8]; };
-class ExtraDataList : public ExtraDataListBase { public: TESForm* GetOwner() const; };
 struct Stack { char pad[0x10]; Stack* next; ExtraDataList* extra; };
 struct PlayerBase { char pad[8]; };
 class PlayerCharacter : public PlayerBase { public: bool IsFriendAnOwner(TESForm* f, int v) const; };
 struct InvBase { void* a; void* b; };
-class BGSInventoryItem : public InvBase { public: int GetInventoryValue(unsigned int a, bool b) const; };
 extern PlayerCharacter* pPlayer_2;
 struct Functor { bool* result; BGSInventoryItem* item; unsigned int* count; };
 int BarterMenu_lambda_d7954a8b_operator_call(Functor* f, Stack* s)
@@ -2521,11 +2501,6 @@ int BarterMenu_lambda_6c362d60_operator_call(CompareObject* cmp, Subject* subjec
 
 // @f4 0x140afe570
 namespace ns_BarterMenu_lambda_e2ab53a6_operator_call {
-class BSExtraData;
-class ExtraDataList {
-public:
-    bool CompareList(const ExtraDataList& other, bool (*filter)(const BSExtraData*)) const;
-};
 
 extern bool ContainerExcludeOriginalRefQualifier(const BSExtraData*);
 
@@ -3634,12 +3609,6 @@ public:
     const T& operator[](unsigned int index) const { return static_cast<const T*>(this->data)[index]; }
 };
 
-class InventoryUserUIInterfaceEntry {
-public:
-    unsigned int hInvHandle;
-    unsigned short usStackIndexA[4];
-    unsigned char remainder[20];
-};
 class ContainerMenuBase {
 public:
     class ItemSorter {
@@ -3698,13 +3667,6 @@ unsigned int FindFirstGreaterEqualSorted<InventoryUserUIInterfaceEntry, Containe
 
 // @f4 0x140b00150
 namespace ns_FindFirstGreaterEqualSorted_InventoryUserUIInterfaceEntry_ContainerMenuBase_ItemSorter_bool {
-class InventoryUserUIInterfaceEntry {
-public:
-    uint64_t hInvHandle;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
 
 class ContainerMenuBase {
 public:
@@ -5515,9 +5477,7 @@ namespace ns_BGSInventoryItem_ForEachStack_lambda_d7954a8b {
 // addr: 0x140b01480
 // src: PC_PDB_2019 0x140b01480
 // src: reasoned from disassembly
-class TESForm;
 struct ExtraDataListBase { char pad[8]; };
-class ExtraDataList : public ExtraDataListBase { public: TESForm* GetOwner() const; };
 struct Stack { char pad[0x10]; Stack* next; ExtraDataList* extra; };
 struct InvBase { void* pObject; Stack* stack; };
 class BGSInventoryItem : public InvBase { public: int GetInventoryValue(unsigned int a, bool b) const; };

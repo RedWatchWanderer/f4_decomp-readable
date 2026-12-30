@@ -591,7 +591,6 @@ StorePlannerOutputFactory* StorePlannerOutputFactory::AutoRegisterFactory_ctor_M
 
 // @f4 0x142550f20
 namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentStorePlannerOutput {
-struct BSFixedString;   // src: PDB 1.10.155
 
 // BSTFactoryManager<BSFixedString,IBSTCreator<MovementAgent>,64,BSTSingletonImplicit> // src: PDB 1.10.155
 struct FactoryManager
@@ -757,7 +756,6 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 }   // namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentStorePlannerOutput
 
 // @f4 0x142551170
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentStorePlannerOutput {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -787,7 +785,6 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementHandlerAgentStorePlannerOu
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentStorePlannerOutput
 
 // @f4 0x1425511c0
 namespace ns_MovementHandlerAgentStorePlannerOutput_scalar_deleting_dtor {

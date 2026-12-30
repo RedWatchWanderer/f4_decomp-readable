@@ -56,6 +56,20 @@
 #include "ActorState.h"
 #include "shared/BGSEquipIndex.h"
 #include "shared/TESCamera.h"
+#include "types/BGSGrassManager.h"
+#include "types/BGSLocation.h"
+#include "types/BGSStoryTeller.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BGSKeyword.h"
+#include "types/TESObjectCELL.h"
+#include "types/BSInputEnableManager.h"
+#include "types/BGSAction.h"
+#include "types/BGSCameraPathManager.h"
+#include "types/BGSCameraPath.h"
+#include "types/BipedAnim.h"
+#include "types/VATS.h"
 
 // @f4 0x140e9ac60
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -72,14 +86,9 @@ namespace ns_PlayerCharacter_HandlePositionPlayerRequest {
 class Actor;
 class ActorPackage;
 class AIProcess;
-class BGSGrassManager;
 class BGSKeyword;
-class BGSLocation;
 class BGSSaveLoadManager;
-class BGSStoryTeller;
 class BSAnimationGraphManager;
-class BSNavmeshInfo;
-class BSPathingCell;
 class DoorTeleportData;
 class ExtraDataList;
 class IOManager;
@@ -94,7 +103,6 @@ class TESWaterSystem;
 class TESWorldSpace;
 struct BGSInventoryList;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 namespace BGSInventoryListEvent { struct Event; }
 namespace BSJobs { class JobList; }
@@ -648,13 +656,6 @@ public:
     void SkipHighListFadeIn();
 };
 
-class BGSStoryTeller : public BSTSingletonSDM<BGSStoryTeller, BSTSingletonSDMOpStaticBuffer>
-{
-public:
-    void RunStartUpQuests();
-    void FindQuestsForAllEventsInQueue();
-    void UpdateRunningQuests(BSJobs::JobList* apJobs);
-};
 
 class BGSSaveLoadManager
 {
@@ -701,11 +702,6 @@ public:
     void SetUnderwaterVariables(bool abFirst, float afValue);
 };
 
-class BGSGrassManager : public BSTSingletonSDM<BGSGrassManager, BSTSingletonSDMOpStaticBuffer>
-{
-public:
-    void ProcessAttachQueue();
-};
 
 class MemoryLevelManager
 {
@@ -1372,7 +1368,6 @@ public:
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;
-class BGSKeyword;
 class ActorValueInfo;
 class ActorValueOwner {
 public:
@@ -1389,7 +1384,6 @@ public:
   virtual ~MagicTarget();
   bool IsTakingHealthDamageFromActiveEffect();
 };
-class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceState[0x50 - 0x30];
@@ -1428,7 +1422,6 @@ public:
   bool Set(const Char *, unsigned __int64 = 0);
 };
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
-class BSInputEnableManager;
 class BGSSynchronizedAnimationManager {
 public:
   bool IsReferenceInSynchronizedScene(ObjectHandle) const;
@@ -1605,10 +1598,7 @@ inline const ReferenceVirtuals* Virtuals(TESObjectREFR* ref) {
 }
 
 class BGSScene;
-class BGSAction;
 class TaskQueueInterface;
-class BGSCameraPathManager;
-class BGSCameraPath;
 class PlayerCharacter : public Actor {
   public:
     char playerState[0xa60 - sizeof(Actor)];
@@ -1900,8 +1890,6 @@ namespace ns_PlayerCharacter_UpdateAnimation {
 // Stand-in declarations of the classes this function touches; fields the shared headers do not have yet
 // are named at their offsets.
 class Actor;
-class BipedAnim;
-class NiPoint3;
 struct BSTSmartPointerIntrusiveRefCount;
 
 // The engine's reference-counting pointer.
@@ -3236,7 +3224,6 @@ void PlayerCharacter::UpdateMouseSprings() {
 
 // @f4 0x140eb9410
 namespace ns_PlayerCharacter_ShowPipboyLight {
-class BGSKeyword;
 class NiAVObject;
 class NiNode;
 class NiLight;
@@ -4014,11 +4001,6 @@ public:
     void Get1stPersonGeometryOffset(NiPoint3& kOffset) const;
 };
 
-class VATS
-{
-public:
-    float GetPlayerUpdateMult() const;
-};
 
 class hkbBlendCurveUtils
 {

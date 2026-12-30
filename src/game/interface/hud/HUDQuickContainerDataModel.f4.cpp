@@ -30,6 +30,10 @@
 #include "shared/HandleManager.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "shared/DynamicMemoryManagementPol.h"
+#include "types/MenuOpenCloseEvent.h"
+#include "types/TESContainerChangedEvent.h"
+#include "types/IUIMessageData.h"
+#include "types/QuickContainerStateRequiresUpdate.h"
 
 // @f4 0x140a90fb0
 namespace ns_HUDQuickContainerDataModel_ProcessInputEventQueue {
@@ -155,9 +159,7 @@ public:
 };
 
 
-struct MenuOpenCloseEvent;
 struct HUDModeEvent;
-struct TESContainerChangedEvent;
 struct ClearQuickContainerEvent;
 struct MenuModeChangeEvent;
 
@@ -211,10 +213,6 @@ private:
     UI_MESSAGE_TYPE type;
 };
 
-class IUIMessageData : public UIMessage {
-public:
-    static void operator delete(void* storage);
-};
 
 class OpenContainerMenuMessage : public IUIMessageData {
 public:
@@ -1112,7 +1110,6 @@ void HUDQuickContainerDataModel::TakeSelectedItem() {
 
 // @f4 0x140a93040
 namespace ns_HUDQuickContainerDataModel_NavigateUp {
-class QuickContainerStateRequiresUpdate;
 
 namespace BSTGlobalEvent
 {
@@ -2811,14 +2808,7 @@ namespace BSTGlobalEvent {
     struct KillSDMEvent;
     template <class T> class EventSource;
 }
-class RolloverSuppressedEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();

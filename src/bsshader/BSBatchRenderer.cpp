@@ -12,6 +12,10 @@
 #include "NiPoint3.h"
 #include "shared/HandleOwner.h"
 #include "NiBound.h"
+#include "shared/BSTSmallIndexScatterTableUtil.h"
+#include "types/BSRenderPass.h"
+#include "NiExtraData.h"
+#include "types/BSShaderProperty.h"
 
 // @f4 0x14287daf0
 namespace ns_BSBatchRenderer_ctor {
@@ -317,10 +321,6 @@ namespace ns_BSBatchRenderer_ClearPassGroups {
 extern __declspec(thread) int32_t etMemContextS; // current allocation context of this thread
 extern uint32_t BSTSmallIndexScatterTableUtil_uiInvalidTableA;                    // shared empty-table sentinel
 
-struct BSTSmallIndexScatterTableUtil
-{
-    static void InitializeToUnoccupied(uint32_t* apTable, uint32_t auiSize);
-};
 
 // Remembers the thread's allocation context while another one is active.
 struct AllocationContextScope
@@ -659,7 +659,6 @@ void DrawPass::BSBatchRenderer_Draw()
 
 // @f4 0x14287f380
 namespace ns_BSBatchRenderer_RenderBatches {
-class BSRenderPass;
 
 extern unsigned int BSGraphics_gState_uiFrameCount;
 
@@ -899,7 +898,6 @@ bool BSBatchRenderer::RenderPassImmediately(BSRenderPass* apPass, unsigned int a
 
 // @f4 0x14287f8d0
 namespace ns_BSBatchRenderer_RenderPassImmediatelySameTechnique {
-class NiExtraData;
 
 // Views of engine types. Types whose spelling appears in a mangled symbol keep
 // their real class/struct form; the rest are anonymous typedef structs.
@@ -1831,7 +1829,6 @@ struct MemoryContextScope
     int iOld;
 };
 
-class BSRenderPass;
 
 template <class T>
 struct BSTArrayIterator
@@ -2009,7 +2006,6 @@ void GeometryGroup::ClearAndFreePasses(int aiShader)
 
 // @f4 0x1428808f0
 namespace ns_BSBatchRenderer_GeometryGroup_Render {
-struct BSRenderPass;
 
 struct PersistentPassList {
   BSRenderPass* pHead;
@@ -2170,7 +2166,6 @@ void BSBatchRenderer_SortAlphaPasses(Obj* self) { PersistentPassList_AlphaSort(&
 }   // namespace ns_BSBatchRenderer_SortAlphaPasses
 
 // @f4 0x1428813f0
-namespace ns_BSBatchRenderer_GetNextAlphaDepth {
 // src: PC_PDB_2019 0x1428813f0
 
 
@@ -2180,11 +2175,6 @@ public:
     NiBound kWorldBound;
 };
 
-class BSRenderPass {
-public:
-    char unk00[0x18];
-    BSGeometry* pGeometry;
-};
 
 class BSBatchRenderer {
 public:
@@ -2229,7 +2219,6 @@ float BSBatchRenderer::GetNextAlphaDepth(const NiPoint3& arViewDir, float afRadi
         fDepth = pGroupingAlphasGroup[uiGroupingAlphasGroupCount - 1].fDepth;
     return fDepth;
 }
-}   // namespace ns_BSBatchRenderer_GetNextAlphaDepth
 
 // @f4 0x1428814a0
 namespace ns_BSBatchRenderer_RenderNextAlpha {
@@ -3042,7 +3031,6 @@ BSBatchRenderer::CommandBufferPassesData* BSBatchRenderer::AllocateCommandBuffer
 
 // @f4 0x142881fc0
 namespace ns_GetSegmentedShapeParams {
-class BSRenderPass;
 
 // src: PC_PDB_2019 (BSGeometrySegmentData; only what is used here)
 class BSGeometrySegmentData
@@ -3068,13 +3056,6 @@ public:
     bool bSingleDraw;                // 0x3d
 };
 
-// src: reasoned layout (the shader property's 64-bit flags at 0x30)
-class BSShaderProperty
-{
-public:
-    char unk00[0x30];
-    unsigned __int64 ulFlags;   // 0x30
-};
 
 // src: PC_PDB_2019 (BSTriShape : BSGeometry, 0x170)
 class BSTriShape
@@ -3148,13 +3129,6 @@ public:
     unsigned short VertexCount;          // 0x164
 };
 
-// src: PC_PDB_2019 (BSRenderPass; only the accumulation hint is read)
-class BSRenderPass
-{
-public:
-    char unk00[0x4c];
-    unsigned char eAccumulationHint;   // 0x4c
-};
 
 extern bool BSSubIndexTriShape_bDisableSegmentedTriShapes;            // src: reasoned name (segmented draws disabled)
 extern unsigned int BSShaderManager_usRenderMode;    // src: reasoned name (the current render mode)
@@ -3260,11 +3234,6 @@ public:
     void* pRendererData;
     unsigned char unk150[0x10];
     unsigned int TriangleCount;
-};
-class BSRenderPass {
-public:
-    unsigned char unk000[0x4c];
-    unsigned char eAccumulationHint;
 };
 extern bool BSSubIndexTriShape_bDisableSegmentedTriShapes;
 extern unsigned int BSShaderManager_usRenderMode;
@@ -4234,11 +4203,6 @@ public:
     };
 };
 
-struct BSTSmallIndexScatterTableUtil
-{
-    static unsigned int* NewTable(unsigned int auiSize);
-    static void DeleteTable(unsigned int* apTable);
-};
 
 template <class Container, class Access>
 struct BSTSmallIndexScatterTableTraits
@@ -4357,11 +4321,6 @@ public:
     };
 };
 
-struct BSTSmallIndexScatterTableUtil
-{
-    static unsigned int* NewTable(unsigned int auiSize);
-    static void DeleteTable(unsigned int* apTable);
-};
 
 template <class Container, class Access>
 struct BSTSmallIndexScatterTableTraits

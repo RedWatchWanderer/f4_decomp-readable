@@ -16,6 +16,7 @@
 #include "shared/Segment.h"
 #include "shared/SegmentSource.h"
 #include "shared/Vector3.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x140987140
 namespace ns_CombatMathUtilities_InitializeShapes_CombatMathUtilities_Box {
@@ -709,11 +710,6 @@ void InitializeShapes<Sphere>(const char* apName) {
 
 // @f4 0x140987c20
 namespace ns_CombatMathUtilities_LoadShape_AABB {
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-};
 
 namespace CombatMathUtilities {
 
@@ -757,11 +753,6 @@ template void LoadShape<SweptShape<SweptShape<AABB> >>(BGSLoadGameBuffer* buffer
 
 // @f4 0x140987c40
 namespace ns_CombatMathUtilities_LoadShape_Box {
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-};
 
 namespace CombatMathUtilities {
 
@@ -809,11 +800,6 @@ template void LoadShape<SweptShape<SweptShape<Box> >>(BGSLoadGameBuffer* buffer,
 namespace ns_CombatMathUtilities_LoadShape_Capsule {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void CombatMathUtilities_LoadShape_Capsule(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -828,11 +814,6 @@ void CombatMathUtilities_LoadShape_Capsule(BGSLoadGameBuffer* buffer, unsigned* 
 namespace ns_CombatMathUtilities_LoadShape_Cone {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void CombatMathUtilities_LoadShape_Cone(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -847,11 +828,6 @@ void CombatMathUtilities_LoadShape_Cone(BGSLoadGameBuffer* buffer, unsigned* rec
 namespace ns_CombatMathUtilities_LoadShape_HalfSpace {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void CombatMathUtilities_LoadShape_HalfSpace(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -866,11 +842,6 @@ void CombatMathUtilities_LoadShape_HalfSpace(BGSLoadGameBuffer* buffer, unsigned
 namespace ns_CombatMathUtilities_LoadShape_Point {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void CombatMathUtilities_LoadShape_Point(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -885,11 +856,6 @@ void CombatMathUtilities_LoadShape_Point(BGSLoadGameBuffer* buffer, unsigned* re
 namespace ns_CombatMathUtilities_LoadShape_Sphere {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void CombatMathUtilities_LoadShape_Sphere(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -904,11 +870,6 @@ void CombatMathUtilities_LoadShape_Sphere(BGSLoadGameBuffer* buffer, unsigned* r
 namespace ns_CombatMathUtilities_LoadShape_AABB_2 {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void CombatMathUtilities_LoadShape_AABB_2(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -923,11 +884,6 @@ void CombatMathUtilities_LoadShape_AABB_2(BGSLoadGameBuffer* buffer, unsigned* r
 namespace ns_CombatMathUtilities_LoadShape_Box_2 {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void CombatMathUtilities_LoadShape_Box_2(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -942,11 +898,6 @@ void CombatMathUtilities_LoadShape_Box_2(BGSLoadGameBuffer* buffer, unsigned* re
 namespace ns_CombatMathUtilities_LoadShape_Capsule_2 {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void CombatMathUtilities_LoadShape_Capsule_2(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -961,11 +912,6 @@ void CombatMathUtilities_LoadShape_Capsule_2(BGSLoadGameBuffer* buffer, unsigned
 namespace ns_CombatMathUtilities_LoadShape_Cone_2 {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void CombatMathUtilities_LoadShape_Cone_2(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -980,11 +926,6 @@ void CombatMathUtilities_LoadShape_Cone_2(BGSLoadGameBuffer* buffer, unsigned* r
 namespace ns_CombatMathUtilities_LoadShape_HalfSpace_2 {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void CombatMathUtilities_LoadShape_HalfSpace_2(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -999,11 +940,6 @@ void CombatMathUtilities_LoadShape_HalfSpace_2(BGSLoadGameBuffer* buffer, unsign
 namespace ns_CombatMathUtilities_LoadShape_Point_2 {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void CombatMathUtilities_LoadShape_Point_2(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -1018,11 +954,6 @@ void CombatMathUtilities_LoadShape_Point_2(BGSLoadGameBuffer* buffer, unsigned* 
 namespace ns_CombatMathUtilities_LoadShape_Sphere_2 {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void CombatMathUtilities_LoadShape_Sphere_2(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -1037,11 +968,6 @@ void CombatMathUtilities_LoadShape_Sphere_2(BGSLoadGameBuffer* buffer, unsigned*
 namespace ns_CombatMathUtilities_LoadShape_CombatMathUtilities_AABB {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void CombatMathUtilities_LoadShape_CombatMathUtilities_AABB(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -1056,11 +982,6 @@ void CombatMathUtilities_LoadShape_CombatMathUtilities_AABB(BGSLoadGameBuffer* b
 namespace ns_CombatMathUtilities_LoadShape_CombatMathUtilities_Box {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void CombatMathUtilities_LoadShape_CombatMathUtilities_Box(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -1075,11 +996,6 @@ void CombatMathUtilities_LoadShape_CombatMathUtilities_Box(BGSLoadGameBuffer* bu
 namespace ns_CombatMathUtilities_LoadShape_CombatMathUtilities_Capsule {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void CombatMathUtilities_LoadShape_CombatMathUtilities_Capsule(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -1094,11 +1010,6 @@ void CombatMathUtilities_LoadShape_CombatMathUtilities_Capsule(BGSLoadGameBuffer
 namespace ns_CombatMathUtilities_LoadShape_CombatMathUtilities_Cone {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void CombatMathUtilities_LoadShape_CombatMathUtilities_Cone(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -1113,11 +1024,6 @@ void CombatMathUtilities_LoadShape_CombatMathUtilities_Cone(BGSLoadGameBuffer* b
 namespace ns_CombatMathUtilities_LoadShape_CombatMathUtilities_HalfSpace {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void CombatMathUtilities_LoadShape_CombatMathUtilities_HalfSpace(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -1132,11 +1038,6 @@ void CombatMathUtilities_LoadShape_CombatMathUtilities_HalfSpace(BGSLoadGameBuff
 namespace ns_CombatMathUtilities_LoadShape_CombatMathUtilities_Point {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void CombatMathUtilities_LoadShape_CombatMathUtilities_Point(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -1151,11 +1052,6 @@ void CombatMathUtilities_LoadShape_CombatMathUtilities_Point(BGSLoadGameBuffer* 
 namespace ns_CombatMathUtilities_LoadShape_CombatMathUtilities_Sphere {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void CombatMathUtilities_LoadShape_CombatMathUtilities_Sphere(BGSLoadGameBuffer* buffer, unsigned* record)

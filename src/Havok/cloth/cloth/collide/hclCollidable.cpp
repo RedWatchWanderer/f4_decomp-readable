@@ -84,7 +84,6 @@ void hclCollidable::implicitSet(const hkTransformf& goal, const hkVector4f& line
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hclCollidable_implicitSet_bool {
 #define g_vectorfConstants g_vectorfConstants_2
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
@@ -122,7 +121,6 @@ void hclCollidable::implicitSet(const hkTransformf& goal, const hkTransformf& tr
     inverseTimeStep.setAll(1.0f / timeStep);
     m_linearVelocity.mul(inverseTimeStep);
 }
-}   // namespace ns_hclCollidable_implicitSet_bool
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")

@@ -14,6 +14,9 @@
 #include "shared/IProcedureTreeExecState.h"
 #include "shared/IAIWorldLocation.h"
 #include "shared/BSPathingRequest.h"
+#include "types/BGSVisitProceduresInitActorLocation.h"
+#include "types/TESPackage.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x1406ff250
 #pragma push_macro("VF1")
@@ -210,7 +213,6 @@ public:
     PackageContext *pPackageContext;
 };
 
-class BGSVisitProceduresInitActorLocation;
 extern void BGSVisitProceduresInitActorLocation_SetInitialTarget(BGSVisitProceduresInitActorLocation *self, const IAITarget *apTarg);
 
 class BGSProcedureBase {
@@ -264,7 +266,6 @@ void BGSProcedureSit::InitActorLocation(BGSProcessContext &arContext, BGSVisitPr
 // @f4 0x1407003d0
 namespace ns_BGSProcedureSitSleepExecState_ProcessHigh {
 class Actor;
-class TESPackage;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   bool HasFormFlag(unsigned bit) const { return (iFormFlags >> bit) & 1; }
@@ -562,7 +563,6 @@ public:
       DeleteThis();
   }
 };
-class TESObjectCELL;
 class TESWorldSpace;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

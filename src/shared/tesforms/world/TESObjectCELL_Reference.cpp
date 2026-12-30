@@ -49,6 +49,13 @@
 #include "shared/HandleManager.h"
 #include "shared/RefCounted.h"
 #include "fields/TESObjectCELL.h"
+#include "types/NiNode.h"
+#include "types/BGSLightingTemplate.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BSAnimationGraphChannel.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSAnimationGraphVariableCache.h"
 
 // @f4 0x1403df4a0
 namespace ns_TESObjectCELL_Reference_lambda_3917b636_operator_call {
@@ -1896,7 +1903,6 @@ public:
     BSMultiBoundShape *(*GetShape)(BGSPrimitive *, const NiPoint3 &);
   } *methods;
 };
-class BGSLightingTemplate;
 class ExtraDataList {
 public:
   Handle GetMasterRoom() throw();
@@ -2842,11 +2848,6 @@ public:
 
 extern const BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull;   // the invalid reference handle
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc
-{
-    ScrapHeap* pAllocator;
-};
 
 // Objects stored in pages of PAGE_SIZE, each page ending with the link to the next.
 // src: PC_PDB_2019 (BSTObjectArena<T, Allocator, PAGE_SIZE>)
@@ -4419,14 +4420,9 @@ public:
     }
 };
 
-class BSAnimationGraphChannel;
-struct BSAnimationGraphEvent;
 
 
 
-struct BSAnimationGraphVariableCache {
-    std::aligned_storage<0x40, 8>::type variables;
-};
 
 struct BSAnimationGraphEventQueueEntry {
     const char* eventName;
@@ -7298,18 +7294,6 @@ extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
 extern void MemoryManager_Deallocate(MemoryManager*, void*, bool);
 extern void BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_dtor(void*);
 
-class NiNode {
-public:
-    virtual ~NiNode();
-    virtual void DeleteThis();
-    long refCount;
-    void DecRefCount()
-    {
-        unsigned newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-};
 
 namespace {
 class QueuedNodeAttaches {
@@ -7815,7 +7799,6 @@ void* BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_PageEndT(void*
 namespace ns_QueuedAttachData_PerformAttach {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-class NiNode;
 
 class TESObjectREFR
 {

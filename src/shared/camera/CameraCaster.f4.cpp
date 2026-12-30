@@ -13,6 +13,7 @@
 #include "hknpCollisionTypes.h"
 #include "hkcdRay.h"
 #include "shared/hknpCollisionQueryContext.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x140823860
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
@@ -96,7 +97,6 @@ public:
     hkMonitorStream* m_stream;
 };
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -1894,7 +1894,6 @@ template void shapeCastFlipped<&castShapeFunc<hknpStaticCompoundShape> >(hknpCol
 }   // namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpStaticCompoundShape_CameraCaster
 
 // @f4 0x14082c130
-namespace ns_bhkCharacterController_GetShape {
 // src: PC_PDB_2019 0x14082c130
 
 
@@ -1913,7 +1912,6 @@ hknpShape* bhkCharacterController::GetShape() const
 {
     return eShapeType < 2 ? spShapes[eShapeType] : hkRefPtr<hknpShape>(0);
 }
-}   // namespace ns_bhkCharacterController_GetShape
 
 // @f4 0x142bc2c60
 // src: PC_PDB_2019 0x142a6ccc0: fActorFadeOutBoundMax. One definition, two functions: its dynamic initializer 0x142a6ccc0 and its atexit

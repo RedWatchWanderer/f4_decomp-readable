@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
+#include "types/hkLocalFrameCollector.h"
 
 // @f4 0x141ef3140
 #pragma push_macro("HK_FORCE_INLINE")
@@ -438,9 +439,6 @@ class hkbCharacter;
 class hkLocalFrameGroup;
 class hkLocalFrame;
 
-class hkLocalFrameCollector : public hkReferencedObject {
-public:
-};
 
 class hkLocalFrame : public hkReferencedObject {
 public:

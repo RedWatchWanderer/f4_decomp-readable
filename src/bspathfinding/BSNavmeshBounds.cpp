@@ -13,6 +13,9 @@
 #include "shared/ArrayCount.h"
 #include "shared/InitializedOwner.h"
 #include "shared/LookupKey.h"
+#include "types/ScrapHeap.h"
+#include "types/EditorNavMeshBoundsTriangle.h"
+#include "types/BSNavmeshTriangle.h"
 
 // @f4 0x142510190
 namespace ns_BSNavmeshBounds_dtor {
@@ -49,11 +52,6 @@ extern "C" void BSNavmeshBounds_dtor(Cls* self)
 
 // @f4 0x142510220
 namespace ns_BSNavmeshBounds_Read {
-class ScrapHeap {
-public:
-  void *Allocate(size_t, size_t);
-  void Deallocate(void *);
-};
 class MemoryManager {
 public:
   ScrapHeap *GetThreadScrapHeap();
@@ -262,7 +260,6 @@ void BSNavmeshBounds_Clear(Object* apArg1)
 
 // @f4 0x142510bf0
 namespace ns_BSNavmeshBounds_CopyTo {
-class ScrapHeap;
 
 class MemoryManager
 {
@@ -678,9 +675,6 @@ struct EditorNavMeshBoundsVertex {
     BSScrapArray<void*> unk10;
 };
 
-struct EditorNavMeshBoundsTriangle {
-    uint64_t unk00;
-};
 
 class EditorNavMeshBounds {
 public:
@@ -767,7 +761,6 @@ public:
     BSTArrayBase Base;
 };
 
-struct EditorNavMeshBoundsTriangle;
 struct EditorNavMeshBoundsVertex {
     float Position[4];
     BSScrapArray<EditorNavMeshBoundsTriangle*> Triangles;
@@ -1098,14 +1091,6 @@ struct BSNavmeshVertex {
     NiPoint3 Location;
 };
 
-// A triangle of a navmesh.  src: PC_PDB_2019 BSNavmeshTriangle
-struct BSNavmeshTriangle {
-    uint16_t Vertices[3];
-    uint16_t Triangles[3];
-    float fHeight;
-    uint32_t TriangleFlags;
-    uint8_t ucTraversalFlags;
-};
 
 // A BSTArray<T, BSTArrayHeapAllocator>.
 template <class T>
@@ -1617,10 +1602,6 @@ void PointerSet::EditorNavMeshBounds_RemoveVertex(void* value) {
 
 // @f4 0x142513240
 namespace ns_EditorNavMeshBounds_AddNewTri {
-class ScrapHeap {
-public:
-    void* Allocate(size_t size, size_t alignment);
-};
 
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2229,7 +2210,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
 // BSTArrayBase::~BSTArrayBase (protected in BSTArray.h; called through its placeholder)
 void BSTArrayBase_dtor(BSTArrayBase* pBase);
 
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -2255,7 +2235,6 @@ public:
     }
 };
 
-struct EditorNavMeshBoundsTriangle;
 
 struct EditorNavMeshBoundsVertex
 {

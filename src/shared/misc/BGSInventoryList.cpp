@@ -31,6 +31,13 @@
 #include "BSTEventSource.h"
 #include "shared/BGSChangeFlags.h"
 #include "TESObjectREFR.h"
+#include "types/TESContainer.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSRefAlias.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSInventoryItem.h"
+#include "types/TBO_InstanceData.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1401aafd0
 namespace ns_BGSInventoryList_lambda_3763db3e_ctor {
@@ -169,7 +176,6 @@ public:
     BSTEventSource_InventoryListEvent() throw() : notifying(false) {}
 };
 
-class TESContainer;
 
 struct BSPointerHandle_TESObjectREFR
 {
@@ -434,11 +440,6 @@ class TESBoundObject;
 
 
 
-class ExtraDataList
-{
-public:
-	bool HasQuestObjectAlias() const;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -1124,7 +1125,6 @@ void BGSInventoryList::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 namespace ns_BGSInventoryList_RemoveQuestAlias {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-class BGSRefAlias;
 
 template <uint32_t Bits, uint32_t Gen>
 class BSUntypedPointerHandle {
@@ -2788,7 +2788,6 @@ uint32_t ElementArray::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_l
 
 // @f4 0x1401af000
 namespace ns_BGSInventoryList_ForEach_lambda_3c52449b {
-class BGSLoadFormBuffer;
 class TESBoundObject;
 class InventoryStack;
 
@@ -2809,11 +2808,6 @@ struct InventoryReadLock {
     }
 };
 
-class BGSInventoryItem {
-public:
-    TESBoundObject* object;
-    InventoryStack* stack;
-};
 
 void BGSInventoryItem_InitLoadGame(void*, void*);
 
@@ -3225,10 +3219,6 @@ enum ForEachResult {
 // One entry of an inventory list: the stored object and the data that follows it.
 // src: PDB 1.10.155
 class TESBoundObject;
-struct BGSInventoryItem {
-    TESBoundObject* pObject;    // +0x00
-    char pad08[8];    // +0x08
-};
 
 // What the name lookup lambda captures: where the found name is written, the
 // stack id to look the item up under, and the object the item has to hold.
@@ -3956,7 +3946,6 @@ uint32_t ElementArray::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_l
 
 // @f4 0x1401afa20
 namespace ns_BGSInventoryList_ForEach_lambda_e7988c4d {
-class BGSLoadFormBuffer;
 class TESBoundObject;
 class InventoryStack;
 
@@ -3977,13 +3966,6 @@ struct InventoryReadLock {
     }
 };
 
-class BGSInventoryItem {
-public:
-    TESBoundObject* object;
-    InventoryStack* stack;
-
-    void FinishLoadGame(BGSLoadFormBuffer* buffer);
-};
 
 struct InventoryArray : BSTArrayHeapAllocator, BSTArrayBase {
     struct Iterator {
@@ -4042,11 +4024,6 @@ enum ForEachResult {
 };
 }
 
-// class key unknown (no RTTI)
-class BGSInventoryItem {
-public:
-    uint8_t bytes[0x10];
-};
 
 namespace BGSInventoryList {
 // src: RTTI (class key)
@@ -4197,14 +4174,7 @@ struct ArrayElementDeleter {
 class TESBoundObject;
 
 // The instance data of a base object (its mods).  src: RTTI
-class TBO_InstanceData;
 
-// src: RTTI
-class ExtraDataList {
-public:
-    // ExtraDataList::GetInstanceData  // src: modding community (Buffout 4 PDB)
-    TBO_InstanceData* GetInstanceData();
-};
 
 // The state of one inventory stack.  src: modding community (Buffout 4 PDB, name)
 struct InventoryStackState {
@@ -4366,14 +4336,7 @@ struct ArrayElementDeleter {
 class TESBoundObject;
 
 // The instance data of a base object (its mods).  src: RTTI
-class TBO_InstanceData;
 
-// src: RTTI
-class ExtraDataList {
-public:
-    // ExtraDataList::HasQuestObjectAlias  // src: modding community (Buffout 4 PDB)
-    bool HasQuestObjectAlias();
-};
 
 // The state of one inventory stack.  src: modding community (Buffout 4 PDB, name)
 struct InventoryStackState {
@@ -4862,7 +4825,6 @@ uint32_t BSTEventSinkBGSInventoryListEvent_EventPtrArray::BSTArray_Add_BGSInvent
 // @f4 0x1401b0680
 namespace ns_BSTArray_BGSInventoryItem_Stack_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

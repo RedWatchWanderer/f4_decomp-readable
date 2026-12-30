@@ -12,6 +12,15 @@
 #include "shared/BGSSaveGameBuffer.h"
 #include "shared/CombatRange.h"
 #include "shared/IBSTCreator.h"
+#include "types/CombatAcquireObject.h"
+#include "AIProcess.h"
+#include "types/CombatBehaviorAcquireFurniture.h"
+#include "types/CombatBehaviorFollowPath.h"
+#include "types/CombatBehaviorSequence.h"
+#include "types/CombatBehaviorRepeat.h"
+#include "types/OpEquals.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x1410d0fe0
 namespace ns_CombatBehaviorTreeAcquireObject_Initialize {
@@ -32,13 +41,8 @@ public:
 };
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...) throw();
 
-class CombatAcquireObject;
 class CombatPath;
 
-class AIProcess {
-public:
-    bool IsInCombatFurniture() const;
-};
 
 class CombatBehaviorContextAcquireObject {
 public:
@@ -86,16 +90,11 @@ public:
 typedef CombatBehaviorTreeNode_ctor_ TreeNode;
 
 
-class CombatBehaviorAcquireFurniture;
 class CombatBehaviorAcquireItem;
-class CombatBehaviorFollowPath;
 class CombatBehaviorFindObject;
 class CombatBehaviorUseTurret;
-class CombatBehaviorSequence;
-class CombatBehaviorRepeat;
 class IndexChildSelector;
 template <class S> class CombatBehaviorChildSelector;
-struct OpEquals;
 
 template <class C, class F, class A>
 class CombatBehaviorMemberFunc1 {
@@ -351,8 +350,6 @@ public:
     virtual ~CombatObjectBase();
 };
 
-class CombatObjectSaveLoadManager;
-class BGSLoadGameBuffer;
 template<class T, class Manager, class Save, class Load>
 class CombatObjectT : public CombatObjectBase {};
 class CombatObject : public CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> {};

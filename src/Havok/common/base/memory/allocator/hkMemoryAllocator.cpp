@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "havok_base.h"
 
 // @f4 0x14174c980
 namespace ns_hkMemoryAllocator_dtor {
@@ -47,22 +48,11 @@ void hkMemoryAllocator_bufAlloc(Object* apArg1, Object2* apArg2)
 }   // namespace ns_hkMemoryAllocator_bufAlloc
 
 // @f4 0x14174c9c0
-namespace ns_hkMemoryAllocator_bufRealloc {
 namespace hkMemUtil
 {
     void memCpy(void* dst, const void* src, int nbytes);
 }
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-    virtual void* bufRealloc(void* pold, int oldNumBytes, int& reqNumBytesInOut);
-};
 
 // src: PC_PDB_2019 0x14174c9c0
 void* hkMemoryAllocator::bufRealloc(void* pold, int oldNumBytes, int& reqBytesInOut)
@@ -76,19 +66,8 @@ void* hkMemoryAllocator::bufRealloc(void* pold, int oldNumBytes, int& reqBytesIn
     bufFree(pold, oldNumBytes);
     return pnew;
 }
-}   // namespace ns_hkMemoryAllocator_bufRealloc
 
 // @f4 0x14174ca40
-namespace ns_hkMemoryAllocator_blockAllocBatch {
-// src: PC_PDB_2019 0x14174ca40
-// Allocates numPtrs blocks of blockSize bytes and stores them in ptrsOut.
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockAllocBatch(void** ptrsOut, int numPtrs, int blockSize);
-};
 
 void hkMemoryAllocator::blockAllocBatch(void** ptrsOut, int numPtrs, int blockSize)
 {
@@ -97,7 +76,6 @@ void hkMemoryAllocator::blockAllocBatch(void** ptrsOut, int numPtrs, int blockSi
         ptrsOut[i] = blockAlloc(blockSize);
     }
 }
-}   // namespace ns_hkMemoryAllocator_blockAllocBatch
 
 // @f4 0x14174cab0
 namespace ns_hkMemoryAllocator_blockFreeBatch {

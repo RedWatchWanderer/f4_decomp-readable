@@ -16,6 +16,13 @@
 #include "shared/BSFastNavmeshTriHandle.h"
 #include "shared/AStarSearchBase.h"
 #include "shared/BSPathingRequest.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/Sphere.h"
+#include "types/BSFastNavmeshTriLocation.h"
+#include "types/IPathSmootherRayCast.h"
+#include "types/ISmoothingRayValidator.h"
+#include "types/IPathingNodeGenerator.h"
+#include "types/IPathSmootherTracker.h"
 
 // @f4 0x1424cca70
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -59,9 +66,6 @@ struct BSFastNavmeshTriHandle {
 };
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
   NiPoint3 Location;
-};
-struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
-  int iEdge;
 };
 struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
   NiPoint3 Location;
@@ -278,11 +282,6 @@ struct AngleSinCos
     float fSin;
 };
 
-struct Sphere
-{
-    NiPoint3 Center;
-    float fRadius;
-};
 
 struct Segment
 {
@@ -292,15 +291,7 @@ struct Segment
 };
 
 
-struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle
-{
-    NiPoint3 Location;
-};
 
-struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle
-{
-    int iEdgeIndex;
-};
 
 struct BSPathSmootherPOV
 {
@@ -467,10 +458,6 @@ struct POVSearchState : AStarSearchBase
     bool bIsRunningInTasklet;
 };
 
-class IPathSmootherRayCast;
-class ISmoothingRayValidator;
-class IPathingNodeGenerator;
-class IPathSmootherTracker;
 
 class BSPathSmootherPOVSearch : public POVSearchState
 {
@@ -914,13 +901,6 @@ enum ANGLE_DIRECTION
     AD_COUNT = 2
 };
 
-struct AngleSinCos
-{
-    float fCos;
-    float fSin;
-
-    void DivideBy2();
-};
 
 struct AngleSinCosArc
 {

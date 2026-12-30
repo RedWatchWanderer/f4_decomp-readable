@@ -9,6 +9,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/hkbVariableBindingSet.h"
+#include "types/hkbCompiledExpressionSet.h"
 
 // @f4 0x141fcb530
 namespace ns_hkbEvaluateExpressionModifier_createInternalState {
@@ -82,7 +83,6 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 class hkbBindable;
 class hkbNodeInfo;
 class hkbExpressionDataArray;
-class hkbCompiledExpressionSet;
 
 // src: Havok (hkbBindable)
 class hkbBindable : public hkReferencedObject
@@ -214,7 +214,6 @@ public:
     int m_capacityAndFlags; // 0x0c
 };
 
-struct hkContainerHeapAllocator {};
 
 template <typename T, typename Allocator>
 class hkArray : public hkArrayBase<T>
@@ -262,7 +261,6 @@ struct hkTrait {
     template <bool B> struct TraitBool {};
 };
 
-class hkMemoryAllocator;
 
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);

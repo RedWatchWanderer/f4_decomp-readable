@@ -56,7 +56,6 @@ hkbNamedEventPayload::hkbNamedEventPayload(hkFinishLoadedObjectFlag flag)
 }   // namespace ns_hkbNamedEventPayload_ctor
 
 // @f4 0x1419865a0
-namespace ns_hkbStringEventPayload_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x1419865a0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -82,7 +81,6 @@ hkbStringEventPayload::hkbStringEventPayload(hkFinishLoadedObjectFlag flag)
     : m_data(flag)
 {
 }
-}   // namespace ns_hkbStringEventPayload_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141986980
 namespace ns_hkbNamedEventPayload_scalar_deleting_dtor {

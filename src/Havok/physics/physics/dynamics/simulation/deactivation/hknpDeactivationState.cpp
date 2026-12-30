@@ -5,23 +5,16 @@
 #include "hkPlanarPrelude.h"
 #include "hknpSolverInfo.h"
 #include "hknpCollisionTypes.h"
+#include "shared/hknpDeactivationState.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpSolverIdDiscriminant.h"
+#include "types/hknpMotionPropertiesIdBaseDiscriminant.h"
 
 // @f4 0x141771ba0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hknpDeactivationState_initDeactivationState {
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #endif
-struct hknpDeactivationState
-{
-    void initDeactivationState(int random, bool enableDeactivation);
-    unsigned int m_referencePosition;
-    unsigned int m_referenceOrientation;
-    short m_accumVelocityDiff;
-    unsigned char m_frameCounter;
-    unsigned char m_numDeactivationChecks;
-    unsigned char m_velocityScaleSquared[2];
-};
 // src: PDB 1.10.155
 void hknpDeactivationState::initDeactivationState(int random, bool enableDeactivation)
 {
@@ -53,33 +46,17 @@ void hknpDeactivationState::initDeactivationState(int random, bool enableDeactiv
     i2.setConvertSaturateS16ToU8(i2, i2);
     i2.store<1>(&m_referenceOrientation);
 }
-}   // namespace ns_hknpDeactivationState_initDeactivationState
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141771c80
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hknpDeactivationState_checkMotionForDeactivation {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hknpBodyIdBaseDiscriminant;
-struct hknpSolverIdDiscriminant;
-struct hknpMotionPropertiesIdBaseDiscriminant;
 
 
 
 
 
-struct hknpDeactivationState
-{
-    int checkMotionForDeactivation(hknpMotion& motion, hknpMotionProperties const* allMotionProperties, hkVector4f const& prevLinearVelocity);
-
-    unsigned int m_referencePosition;
-    unsigned int m_referenceOrientation;
-    short m_accumVelocityDiff;
-    unsigned char m_frameCounter;
-    unsigned char m_numDeactivationChecks;
-    unsigned char m_velocityScaleSquared[2];
-};
 
 // Packs a position into 10:10:10 bits, written through an out-reference
 static inline void packPosition(hkVector4fParameter position, hkSimdFloat32Parameter invBlockSize, hkUint32& packedOut)
@@ -357,5 +334,4 @@ done:
     m_numDeactivationChecks = hkUint8(numChecks);
     return (props.m_numDeactivationFrequencyPasses * 4 - m_numDeactivationChecks) >> 31;
 }
-}   // namespace ns_hknpDeactivationState_checkMotionForDeactivation
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

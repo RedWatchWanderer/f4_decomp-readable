@@ -6,6 +6,8 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "Setting.h"
+#include "types/NiCamera.h"
+#include "types/BSPortalGraphEntry.h"
 
 // @f4 0x1428ca600
 namespace ns_BSShadowDirectionalLight_dtor {
@@ -15,9 +17,6 @@ namespace ns_BSShadowDirectionalLight_dtor {
 
 
 
-class NiCamera : public NiRefObject
-{
-};
 
 // src: PC_PDB_2019 (BSCullingProcess, reduced: the destructor is virtual slot 24)
 class BSCullingProcess
@@ -50,7 +49,6 @@ public:
     virtual ~BSCullingProcess();
 };
 
-class BSPortalGraphEntry;
 class BSGeometryListCullingProcess : public BSCullingProcess
 {
 public:

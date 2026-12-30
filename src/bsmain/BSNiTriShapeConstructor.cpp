@@ -11,6 +11,7 @@
 #include "NiPoint3.h"
 #include "shared/RefCounted.h"
 #include "shared/NiColorA.h"
+#include "types/NiNode.h"
 
 // @f4 0x141d02e20
 namespace ns_BSNiTriShapeConstructor_ctor {
@@ -185,7 +186,6 @@ public:
     T const& operator[](unsigned int i) const { return m_pData[i]; }
 };
 
-class NiNode;
 class BSNiTriShapeConstructor {
     NiNode* spParentNode;
     NiPoint3* pVertexArray;

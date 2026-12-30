@@ -1,10 +1,9 @@
 // Functions of Havok/common/base/system/io/istream/hkIStream in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkStreamReader.h"
 
 // @f4 0x1417c9470
-namespace ns_hkIstream_ctor_char {
-class hkStreamReader;
 
 // Havok 2014.1 hkFileSystem.h
 class hkFileSystem : public hkReferencedObject
@@ -21,9 +20,6 @@ public:
     virtual hkRefNew<hkStreamReader> openReader(const char* name, OpenFlags flags = OPEN_DEFAULT_READ) = 0;
 };
 
-class hkStreamReader : public hkReferencedObject
-{
-};
 
 extern hkFileSystem* hkSingleton_hkFileSystem_s_instance;   // hkSingleton<hkFileSystem>::s_instance (static member name not in the symbol map)
 
@@ -43,7 +39,6 @@ hkIstream::hkIstream(const char* fname)
 {
     m_streamReader = hkSingleton_hkFileSystem_s_instance->openReader(fname);
 }
-}   // namespace ns_hkIstream_ctor_char
 
 // @f4 0x1417c9c00
 namespace ns_hkIstream_operator_shr_hkStringPtr {

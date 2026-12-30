@@ -8,7 +8,6 @@
 #include "havok_base.h"
 
 // @f4 0x141fca370
-namespace ns_hkbComputeDirectionModifier_createInternalState {
 extern void* (__stdcall *imp_TlsGetValue)(unsigned long index);   // TlsGetValue import slot
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter TLS index
 
@@ -44,7 +43,6 @@ hkReferencedObject* hkbComputeDirectionModifier::createInternalState()
 {
     return new hkbComputeDirectionModifierInternalState();
 }
-}   // namespace ns_hkbComputeDirectionModifier_createInternalState
 
 // @f4 0x141fca3c0
 namespace ns_hkbComputeDirectionModifier_getInternalState {

@@ -12,6 +12,11 @@
 #include "shared/NiTLargeArray.h"
 #include "shared/NiTLargeObjectArray.h"
 #include "shared/BSStreamHeader.h"
+#include "types/NiTransformController.h"
+#include "types/NiTextKeyExtraData.h"
+#include "types/NiRTTI.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiSearchPath.h"
 
 // @f4 0x141c44fb0
 namespace ns_NiSequence_dtor {
@@ -105,13 +110,7 @@ class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> >
 {
 };
 
-class NiTransformController : public NiObject
-{
-};
 
-class NiTextKeyExtraData : public NiObject
-{
-};
 
 class NiSequence : public NiObject
 {
@@ -141,12 +140,6 @@ NiSequence::~NiSequence()
 
 // @f4 0x141c451f0
 namespace ns_NiSequence_CreateFromKFFile_NiStream {
-// src: PC_PDB_2019 NiRTTI
-class NiRTTI {
-public:
-    const char* m_pcName;   // 0x0
-    const NiRTTI* m_pkBaseRTTI;   // 0x8
-};
 
 // src: PC_PDB_2019 NiObject
 class NiObject : public NiRefObject {
@@ -190,8 +183,6 @@ template <class T, int N>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> > {
 };
 
-class NiObjectGroup;   // src: PC_PDB_2019 (NiStream::m_kGroups element)
-class NiSearchPath;   // src: PC_PDB_2019 (NiStream::m_pkSearchPath)
 
 
 // src: PC_PDB_2019 NiStream (fields up to m_kTopObjects)
@@ -248,9 +239,6 @@ void NiSequence::CreateFromKFFile(const NiStream& kStream, unsigned int uiIndex,
 // @f4 0x141c460e0
 namespace ns_NiTArray_SetSize_NiTransformController {
 
-// src: RTTI (class key)
-class NiTransformController : public NiRefObject {
-};
 
 
 // Gamebryo's array allocator that uses new and delete.  src: PC_PDB_2019 (class name)

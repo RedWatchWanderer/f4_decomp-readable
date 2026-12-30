@@ -2779,7 +2779,6 @@ void NVFlex_Simulation_ExplosionArray::MoveItems(uint32_t destIndex, uint32_t sr
 }   // namespace ns_BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140270340
-namespace ns_FlexExtSmoothTimeStepper_Pull {
 struct FlexExtSmoothTimeStepper
 {
     float mData[128];
@@ -2802,7 +2801,6 @@ float FlexExtSmoothTimeStepper::Pull() const
 
     return sum / count;
 }
-}   // namespace ns_FlexExtSmoothTimeStepper_Pull
 
 // @f4 0x1402703d0
 namespace ns_FlexExtSmoothTimeStepper_Push {

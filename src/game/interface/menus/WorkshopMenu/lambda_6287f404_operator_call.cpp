@@ -2,28 +2,16 @@
 #include "TESForm.h"
 #include "Workshop_WorkshopMenuNode.h"
 #include "shared/BGSLocalizedString.h"
+#include "types/TESConditionItem.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSPickupPutdownSounds.h"
+#include "types/TESDescription.h"
+#include "types/BGSListForm.h"
 
-class TESConditionItem;
 class ConstructibleItemArray;
-class BGSSoundDescriptorForm;
 class TESDataHandler;
 
-// src: RTTI and the recipe's inherited sound component.
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-public:
-    BGSSoundDescriptorForm* pickupSound;
-    BGSSoundDescriptorForm* putdownSound;
-};
 
-// src: RTTI and the recipe's inherited description component.
-class TESDescription : public BaseFormComponent
-{
-public:
-    unsigned int fileOffset;
-    unsigned int chunkOffset;
-    BGSLocalizedString* description;
-};
 
 // src: PC_PDB_2019 0x140243fc0
 template <int KeywordType>
@@ -49,12 +37,6 @@ public:
     BGSTypedKeywordValueArray<9> filterKeywords;
 };
 
-// src: PC_PDB_2019 0x1404b0880
-class BGSListForm : public TESForm
-{
-public:
-    TESForm* GetItemAtIndex(unsigned int index);
-};
 
 namespace Workshop
 {

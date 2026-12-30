@@ -24,6 +24,7 @@
 #include "shared/ScatterEntry.h"
 #include "shared/BSAudio.h"
 #include "BSFixedString.h"
+#include "types/BSAudioListener.h"
 
 // @f4 0x141af1270
 namespace ns_BSXAudio2Audio_GetSystemName {
@@ -71,7 +72,6 @@ extern "C" void* BSXAudio2Audio_vftable;
 extern "C" void BSXAudio2GameSound_ClearDefaultOutputMatrices();
 extern "C" void BSAudio_dtor(void* self);
 
-class BSAudioListener;
 struct BSXAudio2Audio {
     void* vtable;
     BSAudioListener* pListener;
@@ -788,7 +788,6 @@ AutoRegisterCreator<BSXAudio2Audio, BSTCreateFactoryManager<BSFixedString, BSAud
 // @f4 0x141af2440
 namespace ns_AutoRegisterFactory_ctor_BSXAudio2Audio {
 class BSAudio;
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class BSXAudio2Audio;

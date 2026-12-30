@@ -26,6 +26,16 @@
 #include "NiAVObject.h"
 #include "BSTEventSink.h"
 #include "shared/Form.h"
+#include "types/NiControllerManager.h"
+#include "NiObjectNET.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadGameSubBuffer.h"
+#include "types/NiNode.h"
+#include "types/SimpleAnimationGraphManagerHolder.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/ReferenceEffect.h"
+#include "types/NiCamera.h"
 
 // @f4 0x140c85120
 namespace ns_SummonCreatureEffect_lambda_3917b636_operator_call {
@@ -1211,7 +1221,6 @@ public:
 };
 
 // src: PC_PDB_2019
-class NiControllerManager;
 class BGSSaveGameBuffer;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -1221,15 +1230,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (NiPointer<T>; released explicitly here)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    T* m_pObject;
-};
 
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -1298,16 +1298,8 @@ public:
     uint32_t m_size;        // 14
 };
 
-class NiAVObject;
-class NiObjectNET;
 class BGSArtObject;
 
-// src: PC_PDB_2019
-class NiControllerManager
-{
-public:
-    static NiControllerManager* GetNiControllerManager(const NiObjectNET* apObject);
-};
 
 // src: PC_PDB_2019 (NiPointer<NiAVObject>)
 struct NiAVObjectPointer
@@ -1349,14 +1341,6 @@ public:
     BGSSaveGameBuffer* pSaveGameBuffer;     // 08
 };
 
-// src: PC_PDB_2019
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-
-    bool SaveAnimationGraphManager(IAnimationStreamWrite& arStream, bool abSaveAll) const;
-};
 
 // src: PC_PDB_2019
 class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder
@@ -1476,22 +1460,7 @@ void SummonPlacementEffect::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 
 // @f4 0x140c86d80
 namespace ns_SummonPlacementEffect_LoadGame {
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer() throw();
-    bool LoadFormID(uint32_t& formID) throw();
-    void LoadDataEndian(void* data, uint32_t size, uint32_t endianSize) throw();
 
-    uint8_t Buffer[24];
-    uint32_t iBufferSize;
-    uint32_t iBufferPosition;
-};
-
-class BGSLoadGameSubBuffer {
-public:
-    void LoadGame(BGSLoadGameBuffer* buf) throw();
-    void* pData;
-};
 
 class TESForm {
 public:
@@ -1505,7 +1474,6 @@ public:
 };
 
 
-class NiNode {};
 class BGSArtObjectCloneTask {};
 
 class TESModel {
@@ -1634,12 +1602,7 @@ public:
     uint8_t pad38[0x10];
 };
 
-class SimpleAnimationGraphManagerHolder {
-public:
-    uint8_t pad00[0x18];
-};
 
-class BSAnimationGraphEvent;
 
 class SummonPlacementEffect : public ReferenceEffect, public SimpleAnimationGraphManagerHolder, public BSTEventSink<BSAnimationGraphEvent> {
 public:
@@ -1928,11 +1891,6 @@ class BSAnimationGraphEventSink {
 public:
   virtual ~BSAnimationGraphEventSink();
 };
-class ReferenceEffect {
-public:
-  virtual ~ReferenceEffect();
-  char pad_0008[0x40];
-};
 
 class BGSArtObject;
 class SummonPlacementEffect : public ReferenceEffect, public SimpleAnimationGraphManagerHolder, public BSAnimationGraphEventSink {
@@ -1982,7 +1940,6 @@ bool SummonPlacementEffect::CheckArtReady() {
 
 // @f4 0x140c872d0
 namespace ns_SummonPlacementEffect_SetupAnimEventSinks {
-struct BSAnimationGraphEvent;
 template<class T> class BSTEventSource { public: void RegisterSink(BSTEventSink<T>* sink); };
 
 struct BShkbAnimationGraph {
@@ -1991,7 +1948,6 @@ struct BShkbAnimationGraph {
 };
 template<class T> struct BSTSmartPointer { T* pPtr; };
 
-struct ReferenceEffect { virtual void r0(); char pad[0x40]; };
 struct SimpleAnimationGraphManagerHolder {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
     virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8();
@@ -2018,7 +1974,6 @@ bool SummonPlacementEffect::SetupAnimEventSinks(const BSTSmartPointer<BShkbAnima
 // @f4 0x140c87320
 namespace ns_AttachPlacementVisual {
 // What an update pass hands to the scene graph.  src: modding community (NiUpdateData)
-class NiCamera;
 struct NiUpdateData {
     NiUpdateData() : time(0.0f), camera(0), unk10(0), flags(0) {}
     float time;
@@ -2027,7 +1982,6 @@ struct NiUpdateData {
     uint32_t flags;
 };
 
-class NiAVObject;
 void NiAVObject_Update(NiAVObject* object, NiUpdateData& data);
 void TaskQueueInterface_QueueNodeAttach(void* manager, NiAVObject* object, void* target, bool first, bool second);
 

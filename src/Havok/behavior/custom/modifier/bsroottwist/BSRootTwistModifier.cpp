@@ -45,7 +45,6 @@ BSRootTwistModifier::BSRootTwistModifier()
 }   // namespace ns_BSRootTwistModifier_ctor
 
 // @f4 0x141f75480
-namespace ns_BSRootTwistModifier_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141f75480
 
 extern const __m128 g_vectorfConstants_32_m128_f32_0;
@@ -80,7 +79,6 @@ BSRootTwistModifier::BSRootTwistModifier(hkFinishLoadedObjectFlag aFlag) : hkbNo
     if (aFlag.m_finishing)
         m_type = 0x79;
 }
-}   // namespace ns_BSRootTwistModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f754e0
 namespace ns_BSRootTwistModifier_cloneNode {

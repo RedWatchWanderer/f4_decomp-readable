@@ -8,6 +8,8 @@
 #include "NiPointer.h"
 #include "NiPoint3.h"
 #include <new>
+#include "types/ActorMover.h"
+#include "types/BGSSoundDescriptorForm.h"
 extern BSFixedString fsjumpStateSC;
 extern unsigned int S93_Actor;
 extern void __cdecl atexit_Actor_InitiateDismountPackage_fsjumpStateSC();
@@ -16,9 +18,7 @@ extern "C" int __cdecl atexit(void (__cdecl*)());
 class Actor;
 class TESObjectREFR;
 class TESPackage;
-class ActorMover;
 class hknpBSWorld;
-class BGSSoundDescriptorForm;
 
 // stand-in reference handle with its own copy constructor (returned and passed through an address, as the callees' decorated names show)
 template <> class BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > : public BSUntypedPointerHandle<21, 5>
@@ -717,11 +717,6 @@ public:
     uint64_t unknown488;   // 0x488
 };
 
-class ActorMover
-{
-public:
-    bool IsPathingComplete() const;
-};
 
 class PlayerCharacter : public Actor
 {

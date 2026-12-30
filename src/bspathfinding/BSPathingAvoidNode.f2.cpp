@@ -11,7 +11,6 @@
 // @f4 0x1425193f0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_BSPathingAvoidNode_GetCostForPoint {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
@@ -75,7 +74,6 @@ float BSPathingAvoidNode::GetCostForPoint(const NiPoint3& arPoint) const
     }
     return fDistSqr < fRadiusSqr ? (1.0f - fDistSqr / fRadiusSqr) * fCost : 0.0f;
 }
-}   // namespace ns_BSPathingAvoidNode_GetCostForPoint
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 

@@ -14,6 +14,8 @@
 #include "shared/TableEntry.h"
 #include "shared/NoOpFunctor.h"
 #include "shared/FixedString.h"
+#include "types/BSFixedStringCS.h"
+#include "types/BSInputEventQueue.h"
 
 // @f4 0x141b2f9b0
 namespace ns_BSInputDevice_GetButtonNameFromID {
@@ -91,10 +93,6 @@ namespace BSStringPool {
 struct Entry;
 }
 
-class BSFixedStringCS {
-public:
-    BSStringPool::Entry* pData;
-};
 
 struct ButtonNameIDEntry {
     BSFixedStringCS key;
@@ -470,16 +468,9 @@ void GenerateCRC(unsigned& crc, unsigned value, unsigned seed);
 
 enum INPUT_DEVICE : int;
 
-class BSInputEventQueue {
-public:
-    void AddButtonEvent(INPUT_DEVICE device, int deviceIndex, int button, float value, float heldTime);
-};
 
 extern BSInputEventQueue* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 
-class BSFixedStringCS {
-    const char* data;
-};
 
 class BSInputDevice {
 public:

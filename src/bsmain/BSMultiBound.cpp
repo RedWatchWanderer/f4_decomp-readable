@@ -8,6 +8,9 @@
 #include "BSSpinLock.h"
 #include "shared/Pointer.h"
 #include "NiPointer.h"
+#include "types/NiStream.h"
+#include "types/BSMultiBoundShape.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141caa600
 namespace ns_BSMultiBound_CopyMembers {
@@ -92,11 +95,8 @@ void BSMultiBound_LoadBinary(void* apArg1, void* apArg2)
 }
 
 // @f4 0x141caa6a0
-namespace ns_BSMultiBound_LinkObject {
 
 
-class NiStream;
-class BSMultiBoundShape;
 
 // src: RTTI
 class BSMultiBound : public NiRefObject
@@ -108,10 +108,6 @@ public:
     NiPointer<BSMultiBoundShape> shape; // 0x18
 };
 
-// src: RTTI
-class BSMultiBoundShape : public NiRefObject
-{
-};
 
 void               NiObject_LinkObject(BSMultiBound* object, NiStream& stream); // the base class LinkObject
 BSMultiBoundShape* NiStream_GetObjectFromLinkID(NiStream& stream);                       // next linked object from the stream
@@ -123,7 +119,6 @@ void BSMultiBound::LinkObject(NiStream& stream)
     NiObject_LinkObject(this, stream);
     shape = NiStream_GetObjectFromLinkID(stream);
 }
-}   // namespace ns_BSMultiBound_LinkObject
 
 // @f4 0x141caa700
 namespace ns_BSMultiBound_RegisterStreamables {
@@ -466,7 +461,6 @@ Object* BSMultiBound_scalar_deleting_dtor(Object* object, uint32_t flags)
 
 // @f4 0x141caaa00
 namespace ns_BSMultiBound_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSMultiBound_ms_RTTI;
 
 class BSMultiBound {

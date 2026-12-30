@@ -1,10 +1,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkbEventPayload.h"
 
-// src: hkArrayBase<hkbClipTrigger>::copyFromArray sibling
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 class hkbEventBase
 {

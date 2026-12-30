@@ -1,13 +1,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkClass.h"
 
-// Havok 2014.1 hkClass.h
-class hkClass
-{
-	public:
-		int getNumMembers() const;
-		const hkClassMember& getMember( int i ) const;
-};
 
 // file-static hkClassMember::TypeProperties table in hkClassMember.cpp (not in the shared symbol map)
 extern "C" const hkClassMember::TypeProperties ClassMemberProperties[];

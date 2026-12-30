@@ -9,6 +9,7 @@
 #include "shared/DispatchSink.h"
 #include "shared/Dispatcher.h"
 #include "shared/ManagedObject.h"
+#include "types/ExpressionOperand.h"
 
 // @f4 0x1404c4980
 namespace ns_Expression_lambda_3763db3e_ctor {
@@ -112,10 +113,6 @@ struct ExpressionOperator {
 
 extern ExpressionOperator scriptOperators[];
 
-struct ExpressionOperand {
-  char Type;
-  union { int eoLong; float eoDouble; };
-};
 
 template <class T, unsigned Capacity> struct Stack {
   T items[Capacity];
@@ -283,11 +280,6 @@ struct ExpressionOperator
 
 extern ExpressionOperator scriptOperators[EO_COUNT];
 
-struct ExpressionOperand
-{
-    bool bFloat;
-    int iValue;
-};
 
 template <class T, unsigned int Capacity>
 struct Stack

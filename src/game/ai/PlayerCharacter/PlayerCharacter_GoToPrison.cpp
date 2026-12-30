@@ -1,6 +1,10 @@
 #include "Actor.h"
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
+#include "types/FACTION_CRIME_DATA.h"
+#include "types/TESFaction.h"
+#include "types/BGSLocation.h"
+#include "types/BGSStoryEventManager.h"
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
@@ -82,23 +86,13 @@ class PlayerCharacter : public Actor {
 
     virtual void GoToPrison(TESFaction *apFaction, bool abRemoveItems, bool abRealJail);
 };
-struct FACTION_CRIME_DATA {
-    TESObjectREFR *pFactionJailMarker;
-};
 
-class TESFaction : public TESForm {
-  public:
-    char factionState[0x60 - sizeof(TESForm)];
-    FACTION_CRIME_DATA CrimeData;
-};
 
 class DoorTeleportData {
   public:
     TESObjectCELL *pTransitionCell;
     RefHandle hLinkedDoor;
 };
-class BGSLocation;
-class BGSStoryEventManager;
 extern void ExtraDataList_RemoveTrespassPackage(ExtraDataList *);
 extern void MagicTarget_DispelAllSpells(MagicTarget *, bool);
 extern BGSLocation *TESObjectREFR_GetCurrentLocation(const TESObjectREFR *);

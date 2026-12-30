@@ -12,6 +12,8 @@
 #include "TESForm.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/TESContainer.h"
+#include "AIProcess.h"
 
 typedef BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> BSAutoReadLock;
 
@@ -87,7 +89,6 @@ public:
 };
 
 class TESBoundObject : public TESForm {};
-class TESContainer;
 enum ITEM_REMOVE_REASON { ITEM_REMOVE_REASON_REMOVE = 0 };
 
 class BGSInventoryItem {
@@ -134,10 +135,6 @@ struct ConditionCheckParams {
 
 class Actor;
 
-class AIProcess {
-public:
-    void ProcessRemoveWorn(Actor* apActor, bool abForce);
-};
 
 class MagicTarget {
 public:

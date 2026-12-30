@@ -6,6 +6,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "shared/hkbGeneratorPartitionInfo.h"
+#include "types/hkaAnimation.h"
 
 // @f4 0x141f6fd90
 namespace ns_BSOffsetAnimationGenerator_ctor {
@@ -502,13 +503,6 @@ void BSOffsetAnimationGenerator_updateSync(Host* self, Arg2* arContext) {
 namespace ns_BSOffsetAnimationGenerator_SampleOffsetData {
 #define g_vectorfConstants g_vectorfConstants_2
 
-class hkaAnimation : public hkReferencedObject
-{
-public:
-    virtual void sampleTracks(float time, hkQsTransformf* transforms, float* floats) const;
-    virtual void samplePartialTracks(float time, unsigned int numTransformTracks, hkQsTransformf* transforms,
-                                     unsigned int numFloatTracks, float* floats) const;
-};
 
 class hkaAnimationBinding
 {

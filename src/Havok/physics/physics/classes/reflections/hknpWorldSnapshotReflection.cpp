@@ -2,6 +2,14 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
+#include "types/hknpConstraint.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hknpMaterialLibrary.h"
+#include "types/hknpMotionPropertiesLibrary.h"
+#include "types/hknpBroadPhaseConfig.h"
+#include "types/hknpShapeTagCodec.h"
+#include "types/hknpConstraintCinfo.h"
 
 // @f4 0x141e0a0e0
 // Same code as 0x1414d8440 (matched). Original name unknown.
@@ -36,18 +44,9 @@ namespace ns_getVtablehknpWorldSnapshot {
 // src: PC_PDB_2019 0x141e0a110
 
 
-class hknpBody;
-class hknpMotion;
-class hknpConstraint;
-class hkBlockStreamAllocator;
-class hknpMaterialLibrary;
-class hknpMotionPropertiesLibrary;
 class hknpBodyQualityLibrary;
-class hknpBroadPhaseConfig;
 class hknpCollisionFilter;
-class hknpShapeTagCodec;
 class hkStringPtr;
-class hknpConstraintCinfo;
 class hknpWorldSnapshot
 {
 public:

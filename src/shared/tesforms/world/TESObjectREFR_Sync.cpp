@@ -24,6 +24,11 @@
 #include "NiExtraData.h"
 #include "shared/NiTObjectArray.h"
 #include "NiObjectNET.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/NiRTTI.h"
+#include "types/NiTimeController.h"
+#include "types/NiCollisionObject.h"
 
 // @f4 0x1404872b0
 namespace ns_TESObjectREFR_Sync_lambda_3917b636_operator_call {
@@ -624,28 +629,6 @@ public:
   unsigned iBits;
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
-struct hknpBodyIdBaseDiscriminant;
-class bhkNPCollisionObject {
-public:
-  hknpBodyId GetBodyId() const throw();
-  bool IsTrigger() const throw();
-};
-class NiRTTI;
-class NiTimeController;
-class NiObjectNET {
-public:
-  NiTimeController *GetController(const NiRTTI *pkRTTI) const throw();
-  void RemoveController(NiTimeController *pkControl) throw();
-};
-class NiAVObject : public NiObjectNET {};
-class NiTimeController : public NiRefObject {
-public:
-  unsigned short m_uFlags;
-  float m_fFrequency, m_fPhase, m_fLoKeyTime, m_fHiKeyTime;
-  float m_fStartTime, m_fLastTime, m_fWeightedLastTime, m_fScaledTime;
-  NiObjectNET *m_pkTarget;
-  NiTimeController *m_spNext;
-};
 inline void *AllocateDefaultAlignedBytes(size_t size) throw() {
   return MemoryManager::Instance().Allocate(size, 0, false);
 }
@@ -851,7 +834,6 @@ namespace ns_BSVisit_TraverseScenegraphAVObjects_BSVisitControl {
 class NiAVObject;
 class NiNode;
 class NiTimeController;
-class NiCollisionObject;
 struct NiRTTI;
 
 template <class T>

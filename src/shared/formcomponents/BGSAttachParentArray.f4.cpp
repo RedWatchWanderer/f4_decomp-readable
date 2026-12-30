@@ -7,6 +7,7 @@
 #include <string.h>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x140047410
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -27,7 +28,6 @@ private:
     char pad08[0x10];
 };
 
-class BGSKeyword;
 
 template <class T, class U>
 struct BSTTuple;

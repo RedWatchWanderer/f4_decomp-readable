@@ -24,6 +24,8 @@
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
 #include "IAnimationGraphManagerHolder.h"
+#include "types/EffectItem.h"
+#include "types/ActiveEffect.h"
 
 // @f4 0x140d57540
 namespace ns_SpawnHazardEffect_lambda_3917b636_operator_call {
@@ -231,9 +233,7 @@ bool SpawnHazardEffect_lambda_12215d00_helper_func_cdecl(ManagedObject* const& o
 
 // @f4 0x140d57950
 namespace ns_SpawnHazardEffect_ctor {
-class Actor;
 class MagicItem;
-class EffectItem;
 struct ActorCause;
 
 extern "C" {
@@ -425,15 +425,7 @@ public:
 };
 
 class MagicItem;
-class EffectItem;
 
-// src: RTTI.
-class ActiveEffect
-{
-public:
-    virtual ~ActiveEffect();
-    char pad08[0x98 - 8];
-};
 
 // src: RTTI.
 class SpawnHazardEffect : public ActiveEffect

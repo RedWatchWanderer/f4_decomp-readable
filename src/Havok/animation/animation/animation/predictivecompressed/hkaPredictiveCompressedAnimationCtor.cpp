@@ -13,6 +13,9 @@
 #include "shared/ThreadData.h"
 #include "shared/ValueBuffer.h"
 #include "fields/hkaPredictiveCompressedAnimation.h"
+#include "types/hkaInterleavedUncompressedAnimation.h"
+#include "types/hkaAnimatedReferenceFrame.h"
+#include "types/hkaAnimation.h"
 
 // @f4 0x141fa3a80
 namespace ns_hkaPredictiveCompressedAnimation_ctor_hkaAnimationBinding_hkaSkeleton {
@@ -150,20 +153,8 @@ void* hkaPredictiveCompressedAnimation_ctor_hkFinishLoadedObjectFlag(Object* apA
 // @f4 0x141fa5dd0
 namespace ns_hkaPredictiveCompressedAnimation_computeMaxCompressedBytesPerFrame {
 class hkaSkeleton;
-class hkaAnimatedReferenceFrame;
 class hkaAnnotationTrack;
 
-// Havok 2014.1 hkaAnimation.h
-class hkaAnimation : public hkReferencedObject
-{
-	public:
-		hkInt32 m_type;
-		hkReal m_duration;
-		int m_numberOfTransformTracks;
-		int m_numberOfFloatTracks;
-		hkRefPtr<hkaAnimatedReferenceFrame> m_extractedMotion;
-		hkArray<hkaAnnotationTrack> m_annotationTracks;
-};
 
 // Havok 2014.1 hkaPredictiveCompressedAnimation.h
 class hkaPredictiveCompressedAnimation : public hkaAnimation
@@ -321,13 +312,6 @@ namespace ns_hkMemoryAllocator_bufAlloc_hkaPredictiveCompressedAnimationUtil_Ran
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 
-struct hkMemoryAllocator
-{
-    virtual void unknown000();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void* bufAlloc(int& size);
-};
 
 hkMatrix3f* hkMemoryAllocator_bufAlloc_hkaPredictiveCompressedAnimationUtil_Range(hkMemoryAllocator* object, int& size)
 {
@@ -716,12 +700,6 @@ class hkaSkeleton;
 
 
 
-class hkaAnimation
-{
-public:
-    virtual ~hkaAnimation() throw();
-    char pad08[0x30];
-};
 
 class __declspec(novtable) hkaPredictiveCompressedAnimation : public hkaAnimation
 {
@@ -1426,13 +1404,6 @@ template void hkArray<hkArray<short, hkContainerTempAllocator>, hkContainerTempA
 namespace ns_hkArray_clearAndDeallocate_StorageClass {
 // src: PC_PDB_2019 0x140060630 (twin 0x141fa7220)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1440,22 +1411,6 @@ struct Elem {
     uint32_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_StorageClass
@@ -1642,7 +1597,6 @@ float hkaPredictiveCompressedAnimationUtil::Remapper::frameValue(int frame, int 
 namespace ns_hkaPredictiveCompressedAnimationUtil_Remapper_getDynamicTolerance {
 struct hkaBone;
 class hkaAnimationBinding;
-class hkaInterleavedUncompressedAnimation;
 
 class hkaSkeleton : public hkReferencedObject
 {

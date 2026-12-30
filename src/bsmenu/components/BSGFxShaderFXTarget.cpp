@@ -461,12 +461,6 @@ public:
     unsigned int uiSize;
 };
 
-class BSGFxDisplayObject
-{
-protected:
-    float GetBlendedAlpha() const;
-    char pad00[0x50];
-};
 
 class BSGFxShaderFXTarget : public BSGFxDisplayObject
 {
@@ -572,14 +566,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (class BSGFxDisplayObject, 0x50 bytes); only what is used here is declared
-class BSGFxDisplayObject
-{
-protected:
-    float GetAlphaNormalized() const;
-
-    char pad00[0x50];
-};
 
 class BSGFxShaderFXTarget : public BSGFxDisplayObject
 {

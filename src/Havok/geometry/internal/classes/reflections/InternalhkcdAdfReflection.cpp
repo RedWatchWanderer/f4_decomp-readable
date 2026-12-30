@@ -21,7 +21,6 @@ void cleanupLoadedObjecthkcdAdf(void)
 }
 
 // @f4 0x141dea2a0
-namespace ns_hkcdAdf_ctor {
 class hkcdAdf {
 public:
     hkcdAdf(class hkFinishLoadedObjectFlag);
@@ -30,7 +29,6 @@ public:
 hkcdAdf::hkcdAdf(class hkFinishLoadedObjectFlag)
 {
 }
-}   // namespace ns_hkcdAdf_ctor
 
 // @f4 0x141dea350
 namespace ns_hkcdAdf_operator_delete {

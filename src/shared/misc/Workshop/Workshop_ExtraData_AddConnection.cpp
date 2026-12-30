@@ -6,6 +6,7 @@
 #include <functional>
 #include <new>
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 typedef BSTArray<unsigned, BSTArrayHeapAllocator> FormArray;
 struct RefSet;
@@ -85,7 +86,6 @@ static inline FormIterator begin(const FormArray &grids) {
 static inline FormIterator end(const FormArray &grids) {
   return Empty(grids) ? 0 : static_cast<unsigned *>(grids.data) + grids.size;
 }
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 extern void *BSTObjectArenaScrapAlloc_Allocate(BSTObjectArenaScrapAlloc const *self, unsigned int auiSize);
 extern class TESForm *TESForm_GetFormByNumericID(unsigned int aiSearchID);
 // Both key and value refer to the same reference in the set.

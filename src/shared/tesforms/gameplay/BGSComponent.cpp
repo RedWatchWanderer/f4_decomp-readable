@@ -11,6 +11,8 @@
 #include "shared/NiRefObj.h"
 #include "shared/ScrapBuffer.h"
 #include "shared/TESModel.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/TESValueForm.h"
 
 // @f4 0x1402cd340
 namespace ns_BGSComponent_lambda_3917b636_operator_call {
@@ -258,7 +260,6 @@ public:
     uint8_t pad08[0x10 - 0x08];
 };
 
-class BGSSoundDescriptorForm;
 class TESObjectMISC;
 class TESGlobal;
 
@@ -268,13 +269,6 @@ public:
     uint8_t pad20[0x68 - 0x20];
 };
 
-class TESValueForm
-{
-public:
-    virtual ~TESValueForm();
-
-    int32_t m_value;                                // 08
-};
 
 class BGSCraftingUseSound
 {

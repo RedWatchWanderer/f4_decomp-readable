@@ -11,6 +11,9 @@
 #include <DirectXMath.h>
 #include "NiPointer.h"
 #include "hknpCollisionTypes.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x1402fdd10
 namespace ns_BGSStaticCollection_CreateClone {
@@ -254,11 +257,6 @@ public:
 	uint8_t pad00[0x68];
 };
 
-class BGSModelMaterialSwap
-{
-public:
-	uint8_t pad00[0x40];
-};
 
 class BGSStaticCollection : public TESBoundObject, public BGSModelMaterialSwap
 {
@@ -487,7 +485,6 @@ public:
 };
 
 class NiTimeController;
-class NiExtraDataContainer;
 class NiAVObject : public NiRefObject
 {
 public:
@@ -539,10 +536,6 @@ public:
 };
 
 class ScrapHeap;
-struct BSTObjectArenaScrapAlloc
-{
-    ScrapHeap* pHeap;
-};
 
 template <class T, class Alloc, unsigned int N>
 class BSTObjectArena : public Alloc
@@ -730,7 +723,6 @@ struct NiTransform {
 };
 
 class NiTimeController;
-class NiExtraDataContainer;
 class NiAVObject : public NiRefObject {
 public:
     __forceinline void SetCollisionObject(NiCollisionObject* apObject)

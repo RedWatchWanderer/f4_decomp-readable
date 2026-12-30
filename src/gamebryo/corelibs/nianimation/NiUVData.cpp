@@ -8,6 +8,9 @@
 #include "shared/NiBinaryStream.h"
 #include "NiObject.h"
 #include "shared/BSStreamHeader.h"
+#include "shared/NiAnimationKey.h"
+#include "types/NiFloatKey.h"
+#include "types/NiUVData.h"
 
 // @f4 0x141c47000
 namespace ns_NiUVData_LoadBinary {
@@ -261,62 +264,15 @@ void NiUVData::SaveBinary(NiStream& kStream)
 }   // namespace ns_NiUVData_SaveBinary
 
 // @f4 0x141c47440
-namespace ns_NiUVData_IsEqual {
 // src: PC_PDB_2019 0x141c47440
 
 
-class NiAnimationKey
-{
-public:
-    enum KeyType
-    {
-        NOINTERP = 0,
-        LINKEY,
-        BEZKEY,
-        TCBKEY,
-        EULERKEY,
-        STEPKEY,
-        CONSTKEY,
-        NUMKEYTYPES
-    };
-};
 
-class NiFloatKey : public NiAnimationKey
-{
-public:
-    float m_fTime;
-};
 
 // Tests two keys of the same type for equality; NiAnimationKey_ms_equals is the table of those tests per KeyType.
 typedef bool (*NiKeyEqualFunc)(const NiFloatKey* pkKey0, const NiFloatKey* pkKey1);
 extern NiKeyEqualFunc NiAnimationKey_ms_equals[];
 
-class NiUVData : public NiObject
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);
-
-    unsigned int m_uiNumUOffsetKeys;
-    NiFloatKey* m_pkUOffsetKeys;
-    NiAnimationKey::KeyType m_eUOffsetType;
-    unsigned int m_uiNumVOffsetKeys;
-    NiFloatKey* m_pkVOffsetKeys;
-    NiAnimationKey::KeyType m_eVOffsetType;
-    unsigned int m_uiNumUTilingKeys;
-    NiFloatKey* m_pkUTilingKeys;
-    NiAnimationKey::KeyType m_eUTilingType;
-    unsigned int m_uiNumVTilingKeys;
-    NiFloatKey* m_pkVTilingKeys;
-    NiAnimationKey::KeyType m_eVTilingType;
-    float m_fLastUOffset;
-    float m_fLastVOffset;
-    float m_fLastUTiling;
-    float m_fLastVTiling;
-    unsigned char m_ucUOffsetSize;
-    unsigned char m_ucVOffsetSize;
-    unsigned char m_ucUTilingSize;
-    unsigned char m_ucVTilingSize;
-};
 
 bool NiUVData::IsEqual(NiObject* pkObject)
 {
@@ -389,7 +345,6 @@ bool NiUVData::IsEqual(NiObject* pkObject)
 
     return true;
 }
-}   // namespace ns_NiUVData_IsEqual
 
 // @f4 0x141c476d0
 namespace ns_NiUVData_ctor {
@@ -693,7 +648,6 @@ void NiUVData::ReplaceUTilingAnim(NiFloatKey* pkKeys, unsigned int uiNumKeys, Ni
 // @f4 0x141c479e0
 namespace ns_NiUVData_ReplaceVTilingAnim {
 /* NiFloatKey forward — src: PDB 1.10.155 */
-struct NiFloatKey;
 
 /* NiAnimationKey::KeyType — src: PDB 1.10.155 */
 enum NiAnimationKeyType {
@@ -701,14 +655,6 @@ enum NiAnimationKeyType {
 };
 
 /* NiUVData partial layout (fields used by this function) — src: PDB 1.10.155 */
-struct NiUVData {
-    char        pad_0[0x44];
-    unsigned int m_uiNumVTilingKeys;
-    NiFloatKey  *m_pkVTilingKeys;
-    int         m_eVTilingType;
-    char        pad_54[0x13];
-    unsigned __int8 m_ucVTilingSize;
-};
 
 /* Image base data block — the original loads address of lambda_1472f570_operator_call_helper into r14,
    then indexes ms_deletes at +0x5c0b360 and ms_keysizes at +0x5c0b7e0 — src: reasoned */

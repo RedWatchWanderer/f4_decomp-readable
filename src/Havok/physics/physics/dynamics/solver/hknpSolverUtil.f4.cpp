@@ -5,6 +5,12 @@
 #include "hknpSolverInfo.h"
 #include "hknpCollisionTypes.h"
 #include "shared/hknpDeactivationState.h"
+#include "types/hknpIdxRange.h"
+#include "types/hknpCsJacGridSchedulerInfo.h"
+#include "types/hknpCsAbstractJacGrid.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hknpConstraint.h"
+#include "shared/hknpBroadPhase.h"
 
 // @f4 0x141894c10
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -96,11 +102,6 @@ public:
     hkHalf m_invMassIntertia;
 };
 
-struct hknpIdxRange
-{
-    int m_start;
-    int m_numElements;
-};
 
 class hknpThreadSafetyCheck
 {
@@ -127,20 +128,7 @@ struct hknpWriteAccess
     hknpThreadSafetyCheck& m_check;
 };
 
-class hknpCsJacGridSchedulerInfo
-{
-public:
-    int m_flags;
-    hkUint8 m_priority;
-};
 
-class hknpCsAbstractJacGrid
-{
-public:
-    int m_stride;
-    int m_size;
-    hkUint8* m_ranges;
-};
 
 class __declspec(align(16)) hknpCsJacRange
 {
@@ -165,11 +153,6 @@ struct hknpSolverStep
     hkSimdFloat32 m_stepFlags;
 };
 
-class hkBlockStreamAllocator;
-class hknpBody;
-class hknpMotion;
-class hknpBodyQuality;
-class hknpConstraint;
 class hknpSolverStepInfo
 {
 public:
@@ -422,7 +405,6 @@ struct hkIntSpaceUtil
     hkVector4f m_aabbMax;
 };
 
-class hknpBroadPhase;
 class hknpWorld
 {
 public:

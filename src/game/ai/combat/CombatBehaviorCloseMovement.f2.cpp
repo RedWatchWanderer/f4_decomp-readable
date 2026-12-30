@@ -29,6 +29,9 @@
 #include "shared/CombatPathingSearchPolicyTunnel.h"
 #include "shared/CombatPathingGoalPolicy.h"
 #include "BSScrapArray.h"
+#include "Actor.h"
+#include "types/CombatDelegateBase.h"
+#include "types/CombatEventSource.h"
 
 // @f4 0x1410f7a60
 namespace ns_CombatBehaviorContextCloseMovement_CheckShouldFallbackToRanged {
@@ -158,11 +161,6 @@ public:
     T* m_pObject;
 };
 
-class Actor : public TESObjectREFR
-{
-public:
-    bool IsPointInAimCone(const NiPoint3& arPoint, float afAngle) const throw();
-};
 
 struct HandleEntry
 {
@@ -314,14 +312,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 };
 }
 
-class CombatDelegateBase;
-class CombatEventSource
-{
-    Private::BSTHashMap<unsigned, Private::BSTSmallArray<CombatDelegateBase, 2>*> Map;  // +00
-    BSSpinLock Lock;                                                   // +30
-    unsigned int uiRegisteredEvents;                                   // +38
-    unsigned int uiModifiedCount;                                      // +3C
-};
 
 enum COMBAT_STANCE : int;
 

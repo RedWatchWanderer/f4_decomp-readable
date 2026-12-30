@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "Setting.h"
 #include "havok_base.h"
+#include "types/ImageSpaceEffectVatsTarget.h"
 
 // @f4 0x1401ef130
 namespace ns_Workshop_GetObjectCount {
@@ -154,11 +155,6 @@ extern Setting bWorkshopShaderOutlineByDefault;  // a bool: fade direction
 extern Setting fWorkshopShaderOutlineBurstAmount;  // fade value A
 extern Setting fWorkshopShaderSolidBurstAmount;  // fade value B
 
-// src: PC_PDB_2019 (class and member names)
-class ImageSpaceEffectVatsTarget {
-public:
-    static void SetOverrideColor(float afRed, float afGreen, float afBlue);
-};
 
 namespace Workshop {
     // src: PC_PDB_2019 (class and member names)

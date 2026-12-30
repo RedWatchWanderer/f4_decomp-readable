@@ -19,6 +19,8 @@
 #include "NiAVObject.h"
 #include "shared/HandleManager.h"
 #include "shared/TESCamera.h"
+#include "types/BGSCameraPath.h"
+#include "AIProcess.h"
 
 // Names and layouts: src: PC_PDB_2019
 
@@ -27,7 +29,6 @@ class TESQuest;
 class NiNode;
 class bhkWorld;
 class ImageSpaceModifierInstanceForm;
-class BGSCameraPath;
 class DialogueItem;
 class DialogueResponse;
 
@@ -187,11 +188,6 @@ public:
     DialogueResponse* GetCurrentResponse() const;
 };
 
-class AIProcess
-{
-public:
-    DialogueItem* GetGreetingInfo();
-};
 
 class TESObjectCELL : public TESForm
 {

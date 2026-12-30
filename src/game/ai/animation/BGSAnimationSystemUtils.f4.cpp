@@ -21,6 +21,34 @@
 #include "Actor.h"
 #include <string.h>
 #include "TESForm.h"
+#include "types/TESRace.h"
+#include "types/BGSBehaviorRootData.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "NiPoint3A.h"
+#include "BSTArray_inst.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "BSHandleRefObject.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/ExtraDataList.h"
+#include "OBJ_REFR.h"
+#include "ActorState.h"
+#include "IPostAnimationChannelUpdateFunctor.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSTransformDeltaEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
+#include "types/bhkCharacterMoveFinishEvent.h"
+#include "types/bhkCharacterStateChangeEvent.h"
+#include "types/MovementMessageUpdateRequestImmediate.h"
+#include "types/BGSLocation.h"
+#include "shared/NiTFlags.h"
+#include "shared/SubgraphIdentifier.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x140f90350
 namespace ns_BGSAnimationSystemUtils_InitSDM {
@@ -407,22 +435,9 @@ void SaveActiveDynamicIdlesForActor(const Actor &arActorC,
 
 // @f4 0x140f90cc0
 namespace ns_BGSAnimationSystemUtils_SaveUnrecoverableSubgraphsForActor {
-class TESRace;
 class AIProcess;
-struct BGSBehaviorRootData;
 
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-    ~BSTObjectArenaScrapAllocBase();
 
-    uint64_t uiUnknown00;   // meaning unknown
-};
-
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
-{
-};
 
 template <class T, class Alloc, uint32_t N>
 class BSTObjectArena : public Alloc
@@ -495,52 +510,8 @@ protected:
 // other functions of this project; members not marked are reasoned names.
 class TESBoundObject;
 class TESFileArray;
-class TESForm
-{
-public:
-    // Placeholder slots 0x008 to 0x248 (not used here).
-    virtual ~TESForm();
-    virtual void UnknownVirtual008(); virtual void UnknownVirtual010(); virtual void UnknownVirtual018();
-    virtual void UnknownVirtual020(); virtual void UnknownVirtual028(); virtual void UnknownVirtual030();
-    virtual void UnknownVirtual038(); virtual void UnknownVirtual040(); virtual void UnknownVirtual048();
-    virtual void UnknownVirtual050(); virtual void UnknownVirtual058(); virtual void UnknownVirtual060();
-    virtual void UnknownVirtual068(); virtual void UnknownVirtual070(); virtual void UnknownVirtual078();
-    virtual void UnknownVirtual080(); virtual void UnknownVirtual088(); virtual void UnknownVirtual090();
-    virtual void UnknownVirtual098(); virtual void UnknownVirtual0A0(); virtual void UnknownVirtual0A8();
-    virtual void UnknownVirtual0B0(); virtual void UnknownVirtual0B8(); virtual void UnknownVirtual0C0();
-    virtual void UnknownVirtual0C8(); virtual void UnknownVirtual0D0(); virtual void UnknownVirtual0D8();
-    virtual void UnknownVirtual0E0(); virtual void UnknownVirtual0E8(); virtual void UnknownVirtual0F0();
-    virtual void UnknownVirtual0F8(); virtual void UnknownVirtual100(); virtual void UnknownVirtual108();
-    virtual void UnknownVirtual110(); virtual void UnknownVirtual118(); virtual void UnknownVirtual120();
-    virtual void UnknownVirtual128(); virtual void UnknownVirtual130(); virtual void UnknownVirtual138();
-    virtual void UnknownVirtual140(); virtual void UnknownVirtual148(); virtual void UnknownVirtual150();
-    virtual void UnknownVirtual158(); virtual void UnknownVirtual160(); virtual void UnknownVirtual168();
-    virtual void UnknownVirtual170(); virtual void UnknownVirtual178(); virtual void UnknownVirtual180();
-    virtual void UnknownVirtual188(); virtual void UnknownVirtual190(); virtual void UnknownVirtual198();
-    virtual void UnknownVirtual1A0(); virtual void UnknownVirtual1A8(); virtual void UnknownVirtual1B0();
-    virtual void UnknownVirtual1B8(); virtual void UnknownVirtual1C0(); virtual void UnknownVirtual1C8();
-    virtual void UnknownVirtual1D0(); virtual void UnknownVirtual1D8(); virtual void UnknownVirtual1E0();
-    virtual void UnknownVirtual1E8(); virtual void UnknownVirtual1F0(); virtual void UnknownVirtual1F8();
-    virtual void UnknownVirtual200(); virtual void UnknownVirtual208(); virtual void UnknownVirtual210();
-    virtual void UnknownVirtual218(); virtual void UnknownVirtual220(); virtual void UnknownVirtual228();
-    virtual void UnknownVirtual230(); virtual void UnknownVirtual238(); virtual void UnknownVirtual240();
-    virtual void UnknownVirtual248();
 
-    TESFileArray* pSourceFiles;               // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short usInGameFormFlags; // +18
-    unsigned char cFormType;          // +1A
-};
 
-struct __declspec(align(16)) NiPoint3A : public NiPoint3
-{
-};
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-};
 
 template <class T>
 class BSTSmartPointer
@@ -549,52 +520,18 @@ public:
     T* pPtr;  // guess
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
-
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSTArray<BSTEventSink<Event>*> Sinks;               // +00 guess
-    BSTArray<BSTEventSink<Event>*> PendingRegisters;    // +18 guess
-    BSTArray<BSTEventSink<Event>*> PendingUnregisters;  // +30 guess
-    BSSpinLock Lock;                                    // +48 guess
-    bool bNotifying;                                    // +50 guess
-};
 
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
+
 
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
-class TESObjectCELL;
-class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
 
-struct OBJ_REFR
-{
-    NiPoint3A Angle;                    // +00 guess
-    NiPoint3A Location;                 // +10 guess
-    TESBoundObject* pObjectReference;   // +20 guess
-};
 
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
@@ -647,38 +584,12 @@ public:
 };
 
 
-class ActorState
-{
-public:
-    virtual ~ActorState();
 
-    unsigned int uiFlags01;  // +08 guess
-    unsigned int uiFlags02;  // +0C guess
-};
 
-class IPostAnimationChannelUpdateFunctor
-{
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();
-};
-
-class BSMovementDataChangedEvent;
-class BSTransformDeltaEvent;
-class BSSubGraphActivationUpdate;
-class bhkCharacterMoveFinishEvent;
 class bhkNonSupportContactEvent;
-class bhkCharacterStateChangeEvent;
-class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;
-class BGSLocation;
 
-template <class T, class Owner>
-class NiTFlags
-{
-public:
-    T Flags;  // guess
-};
 
 class Actor : public TESObjectREFR,
               public MagicTarget,
@@ -1212,9 +1123,6 @@ void Owner_BGSAnimationSystemUtils_ApplyUnrecoverableSubgraphsForLoadedActor::Up
 
 // @f4 0x140f91d20
 namespace ns_BGSAnimationSystemUtils_GatherAnimationSubGraph {
-class TESRace;
-class IKeywordFormBase;
-struct SubgraphIdentifier;
 template <class T> class BSScrapArray;
 template <class T, unsigned int Count> class BSTSmallArray;
 
@@ -1223,24 +1131,8 @@ public:
     enum Role : int;
 };
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
 
-private:
-    const char* entry;
-};
 
-class BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArenaScrapAllocBase();
-
-private:
-    class ScrapHeap* heap;
-};
-
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Allocator, unsigned int BlockSize>
 class BSTObjectArena : public Allocator {
@@ -1646,7 +1538,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-class FixedLengthMemoryManagementPol {};
 
 template <class T, uint32_t N, class AllocPolicy>
 class BSStringT {
@@ -2534,12 +2425,6 @@ void BGSAnimationSystemUtils_CheckActorAfterLoadAndInitializeIfNecessary(Actor* 
 namespace ns_BGSAnimationSystemUtils_lambda_338fdea3_operator_call {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* QString() const;
-    void* pData;
-};
 
 class BSTSmallArrayHeapAllocatorCore {
 public:
@@ -2596,11 +2481,6 @@ public:
     }
 };
 
-struct SubgraphIdentifier {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
-};
 
 struct SubGraphData {
     SubGraphData();
@@ -2914,21 +2794,10 @@ namespace ns_GetDynamicIdleFullFilePath {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
-class TESRace : public TESForm {};
-class BGSKeyword : public TESForm {};
 // The race comes from the actor virtual dispatch before reading the process.
 struct ActorMethods {
     void *preceding[145];
     TESRace *(*GetRace)(Actor *);
-};
-struct SubgraphIdentifier {
-    unsigned __int64 ulIdentifier;
-};
-struct BGSBehaviorRootData {
-    BSFixedString IdleManagerRootToUse;
-    BSFixedString BehaviorRootFilename;
-    SubgraphIdentifier Identifier;
-    bool bFirstPerson;
 };
 template <class T> class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
   public:
@@ -2954,7 +2823,6 @@ template <class T> class BSScrapArray : public BSScrapArrayAllocator, public BST
 };
 
 extern const char str_empty[];
-class FixedLengthMemoryManagementPol;
 template <class Char, int N, class Policy> class BSStringT {
   public:
     Char buffer[N];
@@ -3352,12 +3220,6 @@ BSContainer::ForEachResult BSTObjectArena_ForEach_lambda_338fdea3(const Behavior
 namespace ns_BSTObjectArena_ForEach_lambda_d31be99f {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSFixedString {
-public:
-  ~BSFixedString();
-  const char *QString() const;
-  const char *pData;
-};
 
 class BSTSmallArrayHeapAllocatorCore {
 public:
@@ -3403,11 +3265,7 @@ template <class T> struct SmallArray : BSTSmallArrayHeapAllocatorCore, BSTArrayB
   }
 };
 
-class BGSKeyword;
 
-struct SubgraphIdentifier {
-  unsigned __int64 ulIdentifier;
-};
 
 struct SubGraphData {
   SubGraphData();
@@ -3457,11 +3315,6 @@ public:
   unsigned int iBufferPosition;
 };
 
-struct BGSBehaviorRootData {
-  void *pad00[2];
-  SubgraphIdentifier Identifier;
-  void *pad18;
-};
 
 namespace BSContainer {
 enum ForEachResult { kStop = 0, kContinue = 1 };
@@ -3726,8 +3579,6 @@ namespace ns_BSTObjectDictionary_ctor {
 // (BGSAnimationSystemUtils.cpp): registers the singleton, constructs the empty definition map and its lock, then lets
 // the initialization policy preload the responses.
 
-class BSFixedString;
-class Actor;
 class DoNothingUnhandledPolicy;
 struct BSTSmartPointerIntrusiveRefCount;
 struct BSTDefaultScatterTable;

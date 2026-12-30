@@ -4,6 +4,7 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclMeshMeshDeformOperatorCpu
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hclVectorBuffer.h"
 
 // @f4 0x141eb3c40
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -14,13 +15,6 @@ namespace ns_meshMesDeformGeneric_FloatMeshMeshDeformOutput_EmptyMeshMeshDeformO
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclMeshMeshDeformOperatorCpu
 
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkUint32 m_flags;
-};
 
 struct hclTriangleBuffer
 {
@@ -360,12 +354,6 @@ namespace ns_meshMesDeformGeneric_SimdMeshMeshDeformOutput_EmptyMeshMeshDeformOu
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclMeshMeshDeformOperatorCpu
 
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-};
 
 class hclBuffer : public hkReferencedObject
 {

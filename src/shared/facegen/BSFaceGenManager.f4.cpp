@@ -31,6 +31,22 @@
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
 #include "shared/QueuedFile.h"
+#include "types/BSFaceGenModelMeshData.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/ScrapHeap.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiProperty.h"
+#include "types/NiShadeProperty.h"
+#include "types/BSShaderMaterial.h"
+#include "types/BSFadeNode.h"
+#include "types/BSEffectShaderData.h"
+#include "types/BSRenderPass.h"
+#include "types/BSLightingShaderProperty.h"
+#include "types/TESModelTri.h"
+#include "types/ACTOR_BASE_DATA.h"
+#include "types/BSFaceGenNiNode.h"
+#include "types/NiNode.h"
 
 // @f4 0x1406788d0
 namespace ns_BSFaceGenManager_GetFaceGenModel {
@@ -81,7 +97,6 @@ public:
 };
 
 
-class BSFaceGenModelMeshData;
 class BSFaceGenModel;
 void NiPointer_BSFaceGenModel_operator_assign_BSFaceGenManager(NiPointer<BSFaceGenModel>*, BSFaceGenModel*);
 void* AllocateDefaultAlignedBytes(size_t size);
@@ -144,13 +159,6 @@ void BSFaceGenManager::GetFaceGenModel(const char* apNIFFilename, const char* ap
 
 // @f4 0x140678e40
 namespace ns_BSFaceGenManager_RefreshMeshFromBaseMorphExtraData {
-class BSDynamicTriShape;
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t bytes, size_t alignment);
-    void Deallocate(void* block);
-};
 
 class MemoryManager
 {
@@ -220,12 +228,6 @@ public:
     unsigned short vertexCount;
 };
 
-class BSDynamicTriShape : public BSTriShape
-{
-public:
-    void UpdateDynamicPositions(NiPoint3* positions, bool updateBounds);
-    void UpdateDynamicPositionsEyeData(NiPoint3* positions, float* eyeData, bool updateBounds);
-};
 
 class BSFaceGenBaseMorphExtraData : public NiExtraData
 {
@@ -277,16 +279,8 @@ public:
     BSFixedString m_kName;
 };
 
-class NiTimeController;
-class NiExtraDataContainer;
 
 
-class NiProperty : public NiObjectNET {};
-class NiShadeProperty : public NiProperty {};
-class BSShaderMaterial;
-class BSFadeNode;
-class BSEffectShaderData;
-class BSRenderPass;
 
 class BSShaderProperty : public NiShadeProperty
 {
@@ -319,23 +313,6 @@ public:
     virtual void SetTextureFilename(BSShaderProperty::TextureTypeEnum aeType, const char* apFilename);
 };
 
-// The base fields are established by BSShaderMaterial construction and copying.
-class BSShaderMaterial
-{
-public:
-    virtual ~BSShaderMaterial();
-    unsigned int uiUnknown08; // meaning unknown
-    unsigned int uiUnknown0C; // meaning unknown
-    unsigned int uiUnknown10; // meaning unknown
-    unsigned int uiUnknown14; // meaning unknown
-    unsigned int uiUnknown18; // meaning unknown
-    unsigned int uiUnknown1C; // meaning unknown
-    unsigned int uiUnknown20; // meaning unknown
-    unsigned int uiUnknown24; // meaning unknown
-    unsigned int uiUnknown28; // meaning unknown
-    unsigned int uiUnknown2C; // meaning unknown
-    unsigned int uiUnknown30; // meaning unknown
-};
 
 class BSLightingShaderMaterialBase : public BSShaderMaterial
 {
@@ -375,7 +352,6 @@ public:
     NiPointer<NiTexture> spUnknownC0; // meaning unknown
 };
 
-class BSLightingShaderProperty : public BSShaderProperty {};
 
 class TESTexture : public BaseFormComponent
 {
@@ -601,7 +577,6 @@ struct TESModel {
   BSFixedString model;
   char modelData[0x20];
 };
-struct TESModelTri : TESModel {};
 struct BSTextureSet {
   struct Dispatch {
     void *inherited[40];
@@ -1104,13 +1079,6 @@ public:
 
 // src: PC_PDB_2019 TESActorBase/TESNPC used prefixes. Unused components retain their measured byte ranges.
 class TESBoundObject : public TESForm {};
-struct ACTOR_BASE_DATA
-{
-    int iActorBaseFlags;
-    short sXPValueOffset;
-    unsigned short sLevel,usCalcLevelMin,usCalcLevelMax,usBaseDisposition,sTemplateUseFlags;
-    short sBleedoutOverride;
-};
 class TESActorBase : public TESBoundObject
 {
 public:
@@ -1491,7 +1459,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 }
 
 class TESNPC;
-class BSFaceGenNiNode;
 
 
 
@@ -1742,7 +1709,6 @@ namespace BSResource
 	};
 }
 
-class NiNode;
 
 namespace BSModelDB
 {
@@ -1779,7 +1745,6 @@ public:
 extern BSFaceGenManager* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 extern bool BSFaceGenManager_bUseFaceGenPreprocessedHeads_uValue_str;
 
-class BSFaceGenNiNode;
 
 class BSFaceGenPendingHeadData : public QueuedFile
 {

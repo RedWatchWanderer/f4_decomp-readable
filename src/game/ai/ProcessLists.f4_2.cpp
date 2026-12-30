@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "shared/BGSSaveLoadScrapBuffer.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x140f0fdb0
 namespace ns_ProcessLists_LoadTempEffects {
@@ -54,16 +55,6 @@ public:
 };
 
 
-class BGSLoadGameBuffer {
-public:
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiEndianSize);
-    uint32_t LoadVariableSizedValue();
-
-    void* vtable;
-    BGSSaveLoadScrapBuffer Buffer;
-    uint32_t iBufferSize;
-    uint32_t iBufferPosition;
-};
 
 enum TEMP_EFFECT_TYPE { TEMP_EFFECT_TYPE_COUNT = 7 };
 

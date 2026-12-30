@@ -897,7 +897,6 @@ namespace hkcdGsk {
         GetClosestPointOutput& output);
 }
 
-class hknpCollisionQueryContext;
 
 extern "C" {
     extern const __m128 hkMath_hkSse_floatThree;

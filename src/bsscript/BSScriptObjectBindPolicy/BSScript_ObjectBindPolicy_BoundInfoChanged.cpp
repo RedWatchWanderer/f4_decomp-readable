@@ -12,6 +12,8 @@
 #include <intrin.h>
 #include <new>
 #include <string.h>
+#include "types/ScrapHeap.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // src: PC_PDB_2019 0x1426e2b50 (function name, parameters and the locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -23,12 +25,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 }
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t auiSize, size_t auiAlignment);
-    void Deallocate(void* apMem);
-};
 
 inline bool operator==(const BSFixedString& arA, const BSFixedString& arB)
 {
@@ -113,12 +109,6 @@ struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
     BSTScatterTableEntry* pNext;
 };
 
-// src: PDB 1.10.155 (struct template, the static member)
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-    static const bool bAllocatorFreeMemoryOnClearC;
-};
 
 // src: PDB 1.10.155 (class template, the static member, the member, the constructor and Deallocate with its parameter)
 template <class TEntry>

@@ -8,6 +8,9 @@
 #include "shared/hkaRaycastInterface.h"
 #include "shared/hkbSpatialQueryInterface.h"
 #include "shared/hkFixedArray.h"
+#include "types/hkRootLevelContainer.h"
+#include "types/hkSimplePropertyValue.h"
+#include "types/hkbPhysicsInterface.h"
 
 // @f4 0x1418a7160
 namespace ns_hkbRagdollUtils_addCharacterPropertyToRagdollRigidBodies {
@@ -669,7 +672,6 @@ public:
 	static float getRagdollRigidBodySpeedSum(hkbPhysicsInterface * physicsInterface, hkbRagdollInterface const * ragdollInterface);
 };
 class hkbCharacterSetup;
-class hkRootLevelContainer;
 class hkbCharacterController;
 struct hkbCharacterControllerSetup;
 struct hkbCharacterControllerInstanceSetup;
@@ -1018,53 +1020,8 @@ extern "C" void hkLocalBuffer_hkBool_dtor(hkLocalBuffer<hkBool>* pBuffer) {
 }   // namespace ns_hkLocalBuffer_hkBool_dtor
 
 // @f4 0x1418a9130
-namespace ns_hkbPhysicsInterface_setRigidBodyProperty {
-class hkReferencedObject;
 
-// The 8-byte value a rigid body property carries.
-union hkSimplePropertyValue
-{
-    void* m_p;
-    uint64_t m_value;
-};
 
-class hkbPhysicsInterface
-{
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject();
-    virtual void createRagdollInterface();
-    virtual void createCharacterController();
-    virtual void createRagdollController();
-    virtual void isRigidBodyInWorld();
-    virtual void isCollisionEnabled();
-    virtual void getGravity();
-    virtual void step();
-    virtual void endFrame();
-    virtual void getRigidBodyCenterOfMassImpl();
-    virtual void setRigidBodyTransformImpl();
-    virtual void getRigidBodyTransformImpl();
-    virtual void getRigidBodyFutureTransformImpl();
-    virtual void getRigidBodyLocalFrameImpl();
-    virtual void setRigidBodyLinearVelocityImpl();
-    virtual void getRigidBodyLinearVelocityImpl();
-    virtual void setRigidBodyAngularVelocityImpl();
-    virtual void getRigidBodyAngularVelocityImpl();
-    virtual void getRigidBodyTypeImpl();
-    virtual void setRigidBodyTypeImpl();
-    virtual void getRigidBodyCollisionFilterInfoImpl();
-    virtual void setRigidBodyCollisionFilterInfoImpl();
-    virtual void disableRigidBodyCollisionImpl();
-    virtual void getRigidBodyPropertyImpl();
-    virtual void setRigidBodyPropertyImpl(hkReferencedObject* rigidBody, unsigned short key,
-                                          hkSimplePropertyValue value) const;   // vtable slot 27
-
-    void setRigidBodyProperty(hkReferencedObject* rigidBody, unsigned short key, hkSimplePropertyValue value) const;
-
-    uint8_t m_unused08[0x10];   // 0x08
-};
 
 // src: PC_PDB_2019 0x1418a9130
 void hkbPhysicsInterface::setRigidBodyProperty(hkReferencedObject* rigidBody, unsigned short key,
@@ -1072,4 +1029,3 @@ void hkbPhysicsInterface::setRigidBodyProperty(hkReferencedObject* rigidBody, un
 {
     setRigidBodyPropertyImpl(rigidBody, key, value);
 }
-}   // namespace ns_hkbPhysicsInterface_setRigidBodyProperty

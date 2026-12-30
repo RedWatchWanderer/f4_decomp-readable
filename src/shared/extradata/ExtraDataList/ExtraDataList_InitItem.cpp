@@ -10,6 +10,14 @@
 #include "TESObjectREFR.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "shared/HandleManager.h"
+#include "types/BGSMessage.h"
+#include "types/BGSLocationRefType.h"
+#include "types/BGSMusicType.h"
+#include "types/BGSEncounterZone.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/BGSGodRays.h"
+#include "types/DoorTeleportData.h"
+#include "types/ExtraRoomRefData.h"
 
 // src: PC_PDB_2019 0x140084700  ExtraDataList::InitItem (Shared/ExtraData/ExtraDataList.cpp)
 // Turns the form IDs that the list's extra data read from the file into pointers and handles, and removes the
@@ -121,16 +129,10 @@ inline ReferenceFunctions* Functions(TESObjectREFR* reference) { return reinterp
 class TESKey : public TESForm {};
 class TESGlobal : public TESForm {};
 class AlchemyItem : public TESForm {};
-class BGSMessage : public TESForm {};
 class TESImageSpace : public TESForm {};
 class BGSAcousticSpace : public TESForm {};
 class TESWaterForm : public TESForm {};
-class BGSLocationRefType : public TESForm {};
-class BGSMusicType : public TESForm {};
-class BGSEncounterZone : public TESForm {};
-class BGSMaterialSwap : public TESForm {};
 class TESWorldSpace : public TESForm {};
-class BGSGodRays : public TESForm {};
 
 // Extra data that holds one form: the form's ID until this function has run.
 template <class T> class ExtraForm : public BSExtraData
@@ -146,7 +148,6 @@ public:
 };
 struct REFR_LOCK { unsigned char cBaseLevel; TESKey* pKey; };
 class ExtraLock : public BSExtraData { public: REFR_LOCK* pLock; };
-class DoorTeleportData { public: bool InitItem(TESForm*); };
 class ExtraTeleport : public BSExtraData { public: DoorTeleportData* pData; };
 class MapMarkerData
 {
@@ -255,7 +256,6 @@ struct RoomRefData
     TESForm* pLightingTemplate;
     TESForm* pImageSpace;
 };
-class ExtraRoomRefData : public BSExtraData { public: RoomRefData* pData; };
 
 struct REF_ACTIVATE_DATA
 {

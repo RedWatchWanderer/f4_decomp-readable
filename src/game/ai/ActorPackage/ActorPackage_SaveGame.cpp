@@ -7,8 +7,10 @@
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
 #include "shared/IProcedureTreeExecState.h"
+#include "Actor.h"
+#include "types/PACKAGE_DATA.h"
+#include "types/TESPackage.h"
 
-class Actor : public TESObjectREFR {};
 
 class BGSSaveGameBuffer {
 public:
@@ -106,19 +108,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
   return spSmartPointerOut.m_pObject != 0;
 }
 
-struct PACKAGE_DATA {
-    unsigned iPackFlags;
-    char cPackType;
-};
-class TESPackage : public TESForm {
-public:
-    virtual bool IsActorAtLocation(Actor*, bool, float, bool);
-    virtual bool IsActorAtSecondLocation(Actor*, Actor*, bool, float, bool);
-    virtual bool IsActorAtRefTarget(Actor*, int);
-    virtual bool IsTargetAtLocation(Actor*, int);
-    virtual bool IsPackageOwner(Actor*);
-    PACKAGE_DATA PackData;
-};
 class TESDataHandler {
 public:
     bool IsFormIDCreated(unsigned);

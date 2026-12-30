@@ -20,6 +20,13 @@
 #include "shared/FindTriangleForLocationFilter.h"
 #include "shared/BSNavmeshEdgeExtraInfo.h"
 #include "NiPointer.h"
+#include "types/BSNavmeshTriangle.h"
+#include "types/BSNavmeshVertex.h"
+#include "types/BSNavmeshMath.h"
+#include "types/BSNavmeshGrid.h"
+#include "types/BSNavmeshTriangleDoorPortal.h"
+#include "types/BSNavmeshClosedDoorInfo.h"
+#include "types/BSNavmeshCoverEdge.h"
 
 // @f4 0x1424b06b0
 namespace ns_BSNavmesh_ComputeLogicalBounds {
@@ -502,12 +509,6 @@ struct EdgeEndpoints {
   unsigned short start, end;
 };
 
-struct BSNavmeshTriangle {
-  unsigned short Vertices[3], Triangles[3];
-  float fHeight;
-  unsigned TriangleFlags;
-  unsigned char ucTraversalFlags;
-};
 
 class BSNavmesh : public BSIntrusiveRefCounted {
 public:
@@ -590,19 +591,7 @@ bool BSNavmesh::FindClosestOpenEdgeForLocation(const NiPoint3 &aLocation,
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1424b3360
-namespace ns_BSNavmesh_ComputeTriangleZForLocation {
-// A navmesh vertex: its position, 12 bytes (index * 3, then * 4 in the code).
-struct BSNavmeshVertex { NiPoint3 Location; };
 
-// A navmesh triangle: its three vertices, its three neighbours, 24 bytes (index * 3, then * 8).
-struct BSNavmeshTriangle
-{
-    uint16_t Vertices[3];
-    uint16_t Triangles[3];
-    float fHeight;
-    uint32_t TriangleFlags;
-    uint8_t ucTraversalFlags;
-};
 
 class BSNavmesh : public BSIntrusiveRefCounted
 {
@@ -648,7 +637,6 @@ bool BSNavmesh::ComputeTriangleZForLocation(unsigned short ausTriangleIndex, con
     }
     return false;
 }
-}   // namespace ns_BSNavmesh_ComputeTriangleZForLocation
 
 // @f4 0x1424b3720
 namespace ns_BSNavmesh_FindRandomPointAroundRadius {
@@ -780,12 +768,6 @@ namespace ns_BSNavmesh_MoveAwayFromEdge {
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 
-class BSNavmeshMath {
-public:
-  static float DistanceFromLine(const NiPoint3A &arPointC,
-                                const NiPoint3A &arLineStartC,
-                                const NiPoint3A &arLineEndC);
-};
 
 struct FindTriangleForLocationFilterCheckDeltaZ
     : FindTriangleForLocationFilter {
@@ -798,9 +780,6 @@ public:
 };
 extern BSPathing *BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 
-struct BSNavmeshVertex {
-  NiPoint3 Location;
-};
 struct BSNavmeshTriangle {
   unsigned short Vertices[3];
   unsigned short Triangles[3];
@@ -817,19 +796,6 @@ class BSNavmesh;
 unsigned short BSNavmesh_FindTriangleForLocation_float(const BSNavmesh *self, const NiPoint3 &arLocation,
                              FindTriangleForLocationFilter &arFilter,
                              float &arfOutZDiff);
-class BSNavmeshGrid {
-public:
-  unsigned iGridSize;
-  float fColumnSectionLen, fRowSectionLen;
-  NiPoint3 GridBoundsMin, GridBoundsMax;
-  BSTArray<unsigned short, BSTArrayHeapAllocator> *GridData;
-  void GetTriangleData(
-      const NiPoint3 &aLoc,
-      const BSTArray<unsigned short, BSTArrayHeapAllocator> *&apArray) const;
-};
-struct BSNavmeshTriangleDoorPortal;
-struct BSNavmeshClosedDoorInfo;
-struct BSNavmeshCoverEdge;
 
 class BSNavmesh : public BSIntrusiveRefCounted {
 public:
@@ -983,15 +949,6 @@ struct BSNavmeshTriangle
     unsigned char otherData[12];  // Only the vertex indices are used here.
 };
 
-class BSNavmeshMath
-{
-public:
-    static bool IsPointInsideTriangle(const NiPoint3A& arVert0, const NiPoint3A& arVert1, const NiPoint3A& arVert2,
-                                      const NiPoint3A& arPoint, float& arDeltaZ, float afMaxDeltaZ, float afTolerance);
-    static bool Find2DIntersection(const NiPoint3& arStartA, const NiPoint3& arEndA, const NiPoint3& arStartB,
-                                   const NiPoint3& arEndB, NiPoint3* apIntersection);
-    static float DistanceFromSegment2D(const NiPoint3& arPoint, const NiPoint3& arStart, const NiPoint3& arEnd);
-};
 
 class BSNavmesh : public BSIntrusiveRefCounted
 {
@@ -1477,17 +1434,6 @@ bool BSNavmesh::GetClosedDoorClosestToPoint(
 }   // namespace ns_BSNavmesh_GetClosedDoorClosestToPoint
 
 // @f4 0x1424bfbe0
-namespace ns_BSNavmeshGrid_GetGridIndex {
-struct BSNavmeshGrid
-{
-public:
-    unsigned int GetGridIndex(const NiPoint3& aLoc) const;
-private:
-    unsigned int iGridSize;
-    float fColumnSectionLen;
-    float fRowSectionLen;
-    NiPoint3 GridBoundsMin;
-};
 
 // src: PC_PDB_2019 0x1424bfbe0
 unsigned int BSNavmeshGrid::GetGridIndex(const NiPoint3& aLoc) const
@@ -1508,7 +1454,6 @@ unsigned int BSNavmeshGrid::GetGridIndex(const NiPoint3& aLoc) const
         row = 0;
     return column + iGridSize * row;
 }
-}   // namespace ns_BSNavmeshGrid_GetGridIndex
 
 // @f4 0x1424bfc90
 namespace ns_BSNavmeshGrid_GetGridRowAndColumn {

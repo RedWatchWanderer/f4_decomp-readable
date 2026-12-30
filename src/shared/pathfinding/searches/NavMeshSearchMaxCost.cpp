@@ -5,6 +5,9 @@
 #include <string.h>
 #include "shared/DispatchObject.h"
 #include "shared/AStarNode.h"
+#include "types/BSFastNavmeshTriLocation.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
 
 // @f4 0x14078c1b0
 namespace ns_NavMeshSearchMaxCost_ctor {
@@ -233,14 +236,8 @@ void BSTHashMapBase_Clear_BSFastNavmeshTriLocation(Outer* object, bool release)
 
 // @f4 0x14078cca0
 namespace ns_AStarSearch_ClearSearchData_BSFastNavmeshTriLocation {
-struct BSFastNavmeshTriLocation;
-struct BSFastNavmeshEdgeHandle;
 
 
-struct BSTObjectArenaHeapAlloc
-{
-    void Deallocate(void* apMem) const;
-};
 
 template <class K, class V, class E, class A, int PAGE_SIZE, int FLAGS>
 class BSTBTreePolicy : public A

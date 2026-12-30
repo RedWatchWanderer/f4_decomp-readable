@@ -21,6 +21,7 @@
 #include "TESForm.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "shared/BGSLocalizedString.h"
+#include "types/BGSPerk.h"
 
 // @f4 0x140561350
 namespace ns_BGSEntryPointFunction_lambda_3917b636_operator_call {
@@ -705,7 +706,6 @@ protected:
     static void AddActivateChoiceFunction(TESObjectREFR* apPerkOwner, ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount, void** apFunctionArgument, void* apData);
 };
 
-class BGSPerk;
 class BGSEntryPointFunctionDataActivateChoice {
 public:
     virtual void UnknownVirtual00();
@@ -1576,7 +1576,6 @@ void BGSEntryPointFunctionDataActivateChoice::ResolveSpellItem(TESForm* owner)
 // @f4 0x140562990
 namespace ns_BGSEntryPointFunctionDataActivateChoice_LoadImpl {
 class BSFile;
-class BGSPerk;
 class SpellItem;
 class TESObjectCELL;
 class TESBitArrayFile;
@@ -2051,7 +2050,6 @@ void BGSLocalizedString_SetString(void* string, const char* value);
 // `vftable' of BGSEntryPointFunctionDataActivateChoice  // src: PDB 1.10.155
 extern const unsigned char BGSEntryPointFunctionDataActivateChoice_vftable[];
 
-struct BGSPerk;    // src: PDB 1.10.155
 struct SpellItem;  // src: PDB 1.10.155
 
 
@@ -2622,7 +2620,6 @@ unsigned int BGSEntryPointFunctionDataActivateChoice_GetRunImmediately(const Rec
 }   // namespace ns_BGSEntryPointFunctionDataActivateChoice_GetRunImmediately
 
 // @f4 0x140563860
-namespace ns_BGSEntryPointFunctionDataAVAndValue_GetType {
 // src: RTTI .?AVBGSEntryPointFunctionDataAVAndValue@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSEntryPointFunctionDataAVAndValue {
@@ -2635,10 +2632,8 @@ uint32_t BGSEntryPointFunctionDataAVAndValue::GetType()
 {
     return 8;
 }
-}   // namespace ns_BGSEntryPointFunctionDataAVAndValue_GetType
 
 // @f4 0x140563870
-namespace ns_BGSEntryPointFunctionDataActivateChoice_GetType {
 // src: RTTI .?AVBGSEntryPointFunctionDataActivateChoice@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSEntryPointFunctionDataActivateChoice {
@@ -2651,7 +2646,6 @@ uint32_t BGSEntryPointFunctionDataActivateChoice::GetType()
 {
     return 4;
 }
-}   // namespace ns_BGSEntryPointFunctionDataActivateChoice_GetType
 
 // @f4 0x140563880
 namespace ns_BGSEntryPointFunctionDataBooleanGraphVariable_GetType {
@@ -2670,7 +2664,6 @@ uint32_t BGSEntryPointFunctionDataBooleanGraphVariable::GetType()
 }   // namespace ns_BGSEntryPointFunctionDataBooleanGraphVariable_GetType
 
 // @f4 0x140563890
-namespace ns_BGSEntryPointFunctionDataLeveledList_GetType {
 // src: RTTI .?AVBGSEntryPointFunctionDataLeveledList@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSEntryPointFunctionDataLeveledList {
@@ -2683,7 +2676,6 @@ uint32_t BGSEntryPointFunctionDataLeveledList::GetType()
 {
     return 3;
 }
-}   // namespace ns_BGSEntryPointFunctionDataLeveledList_GetType
 
 // @f4 0x1405638a0
 namespace ns_BGSEntryPointFunctionDataOneValue_GetType {
@@ -2718,7 +2710,6 @@ uint32_t BGSEntryPointFunctionDataSpellItem::GetType()
 }   // namespace ns_BGSEntryPointFunctionDataSpellItem_GetType
 
 // @f4 0x1405638c0
-namespace ns_BGSEntryPointFunctionDataText_GetType {
 // src: RTTI .?AVBGSEntryPointFunctionDataText@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSEntryPointFunctionDataText {
@@ -2731,10 +2722,8 @@ uint32_t BGSEntryPointFunctionDataText::GetType()
 {
     return 7;
 }
-}   // namespace ns_BGSEntryPointFunctionDataText_GetType
 
 // @f4 0x1405638d0
-namespace ns_BGSEntryPointFunctionDataTwoValue_GetType {
 // src: RTTI .?AVBGSEntryPointFunctionDataTwoValue@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSEntryPointFunctionDataTwoValue {
@@ -2747,7 +2736,6 @@ uint32_t BGSEntryPointFunctionDataTwoValue::GetType()
 {
     return 2;
 }
-}   // namespace ns_BGSEntryPointFunctionDataTwoValue_GetType
 
 // @f4 0x1405638e0
 namespace ns_BGSEntryPointFunctionDataTwoValue_GetValue1 {
@@ -2799,7 +2787,6 @@ float BGSEntryPointFunctionDataOneValue_GetValue(BGSEntryPointFunctionDataOneVal
 }   // namespace ns_BGSEntryPointFunctionDataOneValue_GetValue
 
 // @f4 0x140563910
-namespace ns_BGSEntryPointFunctionData_InitItem {
 // src: RTTI .?AVBGSEntryPointFunctionData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSEntryPointFunctionData {
@@ -2812,7 +2799,6 @@ public:
 void BGSEntryPointFunctionData::InitItem()
 {
 }
-}   // namespace ns_BGSEntryPointFunctionData_InitItem
 
 // @f4 0x140563920
 namespace ns_BGSEntryPointFunctionDataAVAndValue_QActorValue {

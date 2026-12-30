@@ -23,6 +23,14 @@
 #include "shared/BSStaticStringT.h"
 #include "MemoryManager.h"
 #include "BSHandleRefObject.h"
+#include "types/BGSFootstepSet.h"
+#include "types/TESRace.h"
+#include "types/BGSListForm.h"
+#include "types/OBJ_ARMA.h"
+#include "types/TESModel.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/TESObject.h"
+#include "types/TESRaceForm.h"
 
 // @f4 0x14032dd10
 namespace ns_TESObjectARMA_lambda_3763db3e_ctor {
@@ -117,7 +125,6 @@ bool TESObjectARMA_lambda_4b841932_operator_call(void* context, ManagedObject* c
 namespace ns_TESObjectARMA_ctor {
 class BGSTextureSet;
 class BGSListForm;
-class BGSFootstepSet;
 class BGSArtObject;
 class TESRace;
 
@@ -223,24 +230,10 @@ TESObjectARMA::TESObjectARMA()
 
 // @f4 0x14032e080
 namespace ns_TESObjectARMA_InitializeData {
-class TESRace;
 class BGSTextureSet;
-class BGSListForm;
-class BGSFootstepSet;
 class BGSArtObject;
 class BSScaleModifierMap;
 
-// Field names are guesses; this function only clears the whole record.
-struct OBJ_ARMA {
-    uint8_t ucMalePriority;
-    uint8_t ucFemalePriority;
-    uint8_t ucMaleWeaponAdjust;
-    uint8_t ucFemaleWeaponAdjust;
-    uint16_t usDetectionSoundValue;
-    uint8_t ucFlags;
-    uint8_t ucPad07;
-    float fWeaponAdjust;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -419,7 +412,6 @@ public:
 };
 class TESRace : public TESForm {};
 class BGSTextureSet : public TESForm {};
-class BGSListForm : public TESForm {};
 class BGSArtObject : public TESForm {};
 class BGSFootstepSet : public TESForm {};
 extern TESForm *TESForm_GetFormByNumericID(unsigned);
@@ -915,28 +907,8 @@ void TESObjectARMA::AddToBiped(const BGSObjectInstanceT<TESObjectARMO> &arArmor,
 
 // @f4 0x14032efa0
 namespace ns_TESObjectARMA_GetBipedTESModel_TESForm {
-class TESModel {
-public:
-    virtual ~TESModel();
-    BSFixedString cModel;
-    void* pTexturesA;
-    void* pMaterialsA;
-    uint32_t* pAddonsA;
-    uint8_t uiNumTextures;
-    uint8_t uiNumTexturesSRGB;
-    uint8_t uiNumAddons;
-    uint8_t NumMaterials;
-    uint8_t cFlags;
-    uint8_t ucPad2D[3];
-};
 
 class BGSMaterialSwap;
-class BGSModelMaterialSwap : public TESModel {
-public:
-    BGSMaterialSwap* pSwapForm;
-    float fColorRemappingIndex;
-    uint32_t uiPad3C;
-};
 
 class TESObjectREFR : public TESForm {
 public:
@@ -1064,15 +1036,7 @@ struct BGSModelMaterialSwap
     char pad08[0x38];
 };
 
-struct TESObject
-{
-    char pad00[0x20];
-};
 
-struct TESRaceForm
-{
-    char pad00[0x10];
-};
 
 struct BGSBipedObjectForm
 {

@@ -10,6 +10,7 @@
 #include "shared/hkObj.h"
 #include "shared/hkbVariableBindingSet.h"
 #include "hkbGeneratorOutput.h"
+#include "hkbContext.h"
 
 // @f4 0x141ed4e60
 namespace ns_hkbExtractRagdollPoseModifier_ctor {
@@ -270,7 +271,6 @@ void hkbExtractRagdollPoseModifier::modify(const hkbContext& context, hkbGenerat
 }   // namespace ns_hkbExtractRagdollPoseModifier_modify
 
 // @f4 0x141ed5180
-namespace ns_hkbExtractRagdollPoseModifier_ctor_hkFinishLoadedObjectFlag {
 class hkbNode {
 public:
     hkbNode(hkFinishLoadedObjectFlag flag);
@@ -294,7 +294,6 @@ hkbExtractRagdollPoseModifier::hkbExtractRagdollPoseModifier(hkFinishLoadedObjec
     if (flag.m_finishing)
         m_type = HKB_NODE_TYPE_EXTRACT_RAGDOLL_POSE_MODIFIER;
 }
-}   // namespace ns_hkbExtractRagdollPoseModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141ed51c0
 namespace ns_hkbExtractRagdollPoseModifier_operator_new {
@@ -371,9 +370,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbExtractRagdollPoseModifier_scalar_deleting_dtor
 
 // @f4 0x141ed52a0
-namespace ns_hkbRagdollDriver_extractRagdollPose {
-class hkbContext;
-class hkbGeneratorOutput;
 class hkbRagdollDriver;
 
 class hkbRagdollDriver
@@ -392,4 +388,3 @@ void hkbRagdollDriver::extractRagdollPose(const hkbContext& context, hkbGenerato
 {
     extractRagdollPoseInternal(context, out, 0.0, 0.0, false, computeWorldFromModel, poseMatchingBone0, poseMatchingBone1, poseMatchingBone2);
 }
-}   // namespace ns_hkbRagdollDriver_extractRagdollPose

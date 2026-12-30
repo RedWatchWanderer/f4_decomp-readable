@@ -65,6 +65,18 @@
 #include "shared/CombatBehaviorStack.h"
 #include "fields/CombatEnterCoverPathController.h"
 #include "fields/CombatPath.h"
+#include "types/CombatCoverEdgeSegment.h"
+#include "shared/CombatPathingGoalPolicy.h"
+#include "types/CombatCoverEdge.h"
+#include "types/CombatCoverUtilities.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/CombatNavmeshSearchNode.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/BSNavmesh.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSNavmeshEdgeHandle.h"
+#include "types/NavMeshInfo.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x141007f70
 namespace ns_CombatCoverUtilities_lambda_3917b636_operator_call {
@@ -370,12 +382,6 @@ public:
     }
 };
 
-class BSNavmesh;
-struct BSFastNavmeshEdgeHandle {
-    BSNavmesh* pTri;
-    unsigned short usTriIndex;
-    int iEdgeIndex;
-};
 
 class CombatNavmeshCoverEdge {
 public:
@@ -428,7 +434,6 @@ public:
     }
 };
 
-class BSNavmesh;
 struct BSFastNavmeshEdgeHandle {
     void* pTri;
     unsigned short usTriIndex;
@@ -441,14 +446,6 @@ public:
     virtual unsigned int GetNavMeshIndex() const;
 };
 
-class BSNavmeshInfo;
-struct BSNavmeshEdgeHandle {
-    BSNavmeshInfo* pNavmesh;
-    unsigned short usTriIndex;
-    unsigned char pad0a[6];
-    int iEdgeIndex;
-    unsigned char pad14[4];
-};
 
 extern "C" void BSNavmeshEdgeHandle_ctor(BSNavmeshEdgeHandle* apThis, const BSFastNavmeshEdgeHandle& arEdge);
 
@@ -551,10 +548,6 @@ public:
 
 float GetAngleDelta(float afAngle1, float afAngle2);
 
-class BSNavmeshEdgeHandle {
-public:
-    uint64_t unk00[3];
-};
 
 class CombatCoverEdge {
 public:
@@ -717,31 +710,8 @@ bool CombatCoverEdge::CheckLocationBlocked(const NiPoint3& arLocation) const
 
 // @f4 0x141008c50
 namespace ns_CombatCoverEdge_SaveGame {
-class BSNavmeshInfo;
-struct BSNavmeshEdgeHandle  // src: PDB 1.10.155
-{
-    BSNavmeshInfo* pNavMeshInfo;
-    unsigned short usTriangle;
-    unsigned short padA;
-    int padC;
-    int iEdgeIndex;
-};
 
-struct NavMeshInfo  // src: PDB 1.10.155
-{
-    unsigned int NavMeshID;
-};
 
-struct CombatCoverEdge  // src: PDB 1.10.155
-{
-    BSNavmeshEdgeHandle hEdge;
-    NiPoint3 VertexArray[2];
-    NiPoint3 Normal;
-    NiPoint3 EdgeVector;
-    float fLength;
-    unsigned int uiCoverKey;
-    unsigned short usCoverEdgeIndexArray[2];
-};
 
 struct BGSSaveGameBuffer  // src: PDB 1.10.155
 {
@@ -1362,8 +1332,6 @@ public:
     uint32_t uiRefCount;        // 08
 };
 
-class CombatObjectSaveLoadManager;
-class BGSLoadGameBuffer;
 
 // src: symbol map (CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>)
 template <class T, class Manager, class SaveBuffer, class LoadBuffer>
@@ -1686,15 +1654,7 @@ struct CoverLock
     volatile uint32_t lockCount;
 };
 
-struct CombatCoverEdge
-{
-    uint32_t unk00;
-};
 
-struct CombatCoverEdgeSegment
-{
-    uint32_t eCoverType;
-};
 
 
 // The search's working data: three pointers, the edge list it walks, and a zeroed key.
@@ -1957,7 +1917,6 @@ void CombatCoverSearch_ClearDebugData()
 
 // @f4 0x14100b060
 namespace ns_CombatCoverSearch_CalculateCoverRank {
-class Actor;
 class CombatAimController;
 
 enum COVER_TYPE {
@@ -1970,23 +1929,6 @@ enum COVER_TYPE {
     COVER_HIGH = 6
 };
 
-class CombatCoverEdge {
-public:
-    unsigned int GetDirection(float afOffset, const NiPoint3& arLocation) const; // src: PC_PDB_2019 0x14101e670
-
-    uint64_t hEdge_pNavMeshInfo;
-    uint64_t unk08;
-    uint64_t unk10;
-    NiPoint3 LeftPoint;
-    NiPoint3 RightPoint;
-    NiPoint3 Normal;
-    NiPoint3 Direction;
-    float fLength;
-    unsigned int uiKey;
-    unsigned short usTriangle;
-    unsigned short usEdge;
-    uint32_t unk54;
-};
 
 class CombatCoverEdgeSegment {
 public:
@@ -2559,9 +2501,6 @@ void CombatCoverSearchResult_SaveGame(Object* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x14100b720
 namespace ns_CombatCoverSearchResult_LoadGame {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-};
 
 
 
@@ -2576,7 +2515,6 @@ public:
 };
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
-class CombatObjectSaveLoadManager;
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> {
@@ -2846,8 +2784,6 @@ public:
     uint32_t uiRefCount;        // 08
 };
 
-class CombatObjectSaveLoadManager;
-class BGSLoadGameBuffer;
 
 // src: symbol map (CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>)
 template <class T, class Manager, class SaveBuffer, class LoadBuffer>
@@ -3130,15 +3066,7 @@ struct CombatCoverEdgeLocation
     float value;
 };
 
-struct CombatCoverEdge
-{
-    uint8_t pad[0x58];
-};
 
-struct CombatCoverEdgeSegment
-{
-    uint8_t pad[0x18];
-};
 
 struct CombatCoverSearch
 {
@@ -3184,7 +3112,6 @@ bool CombatCoverUtilities_CheckCoverLocation_CombatNavmeshSearchNode(CombatNavme
 }   // namespace ns_CombatCoverUtilities_CheckCoverLocation_CombatNavmeshSearchNode
 
 // @f4 0x14100cb20
-namespace ns_CombatCoverUtilities_CheckCoverAngle {
 extern const float DEG_1_CombatCoverUtilities; // const float DEG_1
 extern const float DEG_180_CombatCoverUtilities; // const float DEG_180
 extern const float fCombatCoverEdgeAimHeadingInnerAngleMax_uValue_str; // 30.0f
@@ -3194,24 +3121,7 @@ extern const float fCombatCoverAimHeadingAngle_uValue_str; // 65.0f
 
 float GetAngleDelta(float afFrom, float afTo); // 0x1406c7d90
 
-class CombatCoverEdge {
-public:
-    unsigned char hEdge[24];
-    NiPoint3 VertexArray[2];
-    NiPoint3 Normal;
-    NiPoint3 EdgeVector;
-    float fLength;
-    unsigned int uiCoverKey;
-    unsigned short usCoverEdgeIndexArray[2];
-};
 
-class CombatCoverUtilities {
-public:
-    // src: PC_PDB_2019 0x14100cb20
-    static bool CheckCoverAngle(CombatCoverEdge const& arCoverEdge, NiPoint3 const& arAttackLocation,
-                                NiPoint3 const& arThreatLocation, bool abUseEdge, unsigned int auiDirection,
-                                float afAngleOffset);
-};
 
 bool CombatCoverUtilities::CheckCoverAngle(CombatCoverEdge const& arCoverEdge, NiPoint3 const& arAttackLocation,
                                            NiPoint3 const& arThreatLocation, bool abUseEdge, unsigned int auiDirection,
@@ -3240,7 +3150,6 @@ bool CombatCoverUtilities::CheckCoverAngle(CombatCoverEdge const& arCoverEdge, N
     }
     return bResult;
 }
-}   // namespace ns_CombatCoverUtilities_CheckCoverAngle
 
 // @f4 0x14100d3b0
 namespace ns_CombatCoverUtilities_CalculateReservationWidth {
@@ -4471,7 +4380,6 @@ public:
 };
 
 struct BSFastNavmeshTriLocation;
-struct BSFastNavmeshEdgeHandle;
 template <class T, unsigned int Capacity> class BSTSmallArray;
 typedef AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> CoverSearchNode;
 
@@ -4581,15 +4489,6 @@ extern SettingT<GameSettingCollection> fCombatCoverGoalHeuristicOutsideRangeMult
 extern SettingT<GameSettingCollection> fCombatCoverGoalHeuristicOutsideRangePenalty;
 extern SettingT<GameSettingCollection> fCombatCoverGoalHeuristicCoverRankMult;
 
-class CombatNavmeshSearchNode
-{
-public:
-    uint64_t BaseLocationData[4];
-    float fDistance;
-    unsigned short usUserData;
-    unsigned char ucGoalIndex;
-    char Flags;
-};
 
 template <class Node, class Link>
 struct AStarNode
@@ -5345,7 +5244,6 @@ public:
     uint32_t uiRefCount;        // 08
 };
 
-class CombatObjectSaveLoadManager;
 class BGSLoadGameBuffer;
 
 // src: symbol map (CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>)
@@ -5596,7 +5494,6 @@ void CombatCoverSearchDebugData_LoadGame(Object* apArg1, void* apArg2)
 
 // @f4 0x1410139d0
 namespace ns_CombatCoverUtilities_lambda_d07c7cfd_operator_call {
-struct BSNavmesh;
 
 struct BSFastNavmeshEdgeHandle {
     BSNavmesh* navmesh;
@@ -11324,7 +11221,6 @@ AutoRegisterFactory<BSTDerivedCreator<CombatMantlePathController, CombatObjectBa
 }   // namespace ns_AutoRegisterFactory_ctor_CombatMantlePathController
 
 // @f4 0x141017be0
-namespace ns_AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyFindCover {
 template <class T0, class T1>
 class CombatPathingRequestGeneric;
 
@@ -11362,7 +11258,6 @@ AutoRegisterPathBuilderFactory<Request, Builder>::AutoRegisterPathBuilderFactory
 }
 
 template AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathingRequestBuilder>::AutoRegisterPathBuilderFactory(unsigned int);
-}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyFindCover
 
 // @f4 0x141017ca0
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFindCover {
@@ -11986,18 +11881,8 @@ class CombatPath
 {
 };
 
-class CombatPathingGoalPolicyFindCover
-{
-};
 
-class CombatPathingSearchPolicyStandard
-{
-};
 
-template <class GoalPolicy, class SearchPolicy>
-class CombatPathRequestGeneric
-{
-};
 
 class CombatPathBase_CombatSharedPathT_CombatPath_ctor_CombatBehaviorChargingMovement
 {
@@ -12997,15 +12882,6 @@ void SmallArray::BSTSmallArray_BSTTuple_unsigned_char_float_64_dtor()
 
 // @f4 0x1410192f0
 namespace ns_BSTSmallArray_CombatCoverEdgeSegment_16_dtor {
-// A cover edge segment held by a combat cover array.  src: PDB 1.10.155
-struct CombatCoverEdgeSegment {
-    uint32_t eCoverType;
-    uint8_t ucMinCoverHeight;
-    uint8_t ucMaxCoverHeight;
-    uint16_t Flags;
-    float fOffsetArray[2];
-    float fLOSOffsetArray[2];
-};
 
 // The count and storage core of a small-array allocator with an inline buffer.  src: PDB 1.10.155
 struct BSTSmallArrayHeapAllocatorCore {
@@ -17596,15 +17472,6 @@ uint32_t BSTArray_CombatCoverEdgeSegment_BSTSmallArrayHeapAllocator_384_Add(Reco
 
 // @f4 0x14101b3e0
 namespace ns_BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_Add {
-// CombatCoverEdgeSegment
-struct CombatCoverEdgeSegment {
-    uint32_t value0;
-    uint32_t value1;
-    uint32_t value2;
-    uint32_t value3;
-    uint32_t value4;
-    uint32_t value5;
-};
 
 // BSTArray<CombatCoverEdgeSegment, BSTArrayHeapAllocator>
 struct CombatCoverEdgeSegmentArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -18892,9 +18759,6 @@ class CombatPath
 {
 };
 
-class CombatPathingGoalPolicyFindCover
-{
-};
 
 
 
@@ -20380,10 +20244,6 @@ struct CombatPathRequestData {
     char data[0x1d0];
 };
 
-// the goal policy base subobject.  src: reasoned (named by the type string below)
-struct CombatPathingGoalPolicy {
-    uint32_t unk00;
-};
 
 struct CombatPathRequest : CombatPathRequestData, CombatPathingGoalPolicy {
 };

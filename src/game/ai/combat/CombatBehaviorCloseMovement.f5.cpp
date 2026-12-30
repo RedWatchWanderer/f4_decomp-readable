@@ -11,6 +11,11 @@
 #include "MemoryManager.h"
 #include "Actor.h"
 #include "AITimer.h"
+#include "types/CombatInventory.h"
+#include "types/CombatState.h"
+#include "types/CombatGroup.h"
+#include "types/CombatBlackboard.h"
+#include "types/CombatTargetMap.h"
 
 // @f4 0x1410f9cc0
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -108,26 +113,12 @@ static inline float Heading(const Actor *actor) {
   return (*reinterpret_cast<const ActorQueries *const *>(actor))->GetHeading(actor);
 }
 
-class CombatInventory {
-public:
-  char inventoryState[0x1b4];
-  float fOptimalMinRange;
-};
-class CombatState {
-public:
-  char trackingState[0x22];
-  bool bTargetKnown;
-  char moveFlags[4];
-  bool bTarget360LOS;
-};
-class CombatGroup;
 class CombatBehaviorController;
 template <class T> class CombatFlagsT {
 public:
   T flags;
   CombatFlagsT(T value) : flags(value) {}
 };
-class CombatBlackboard;
 class CombatController {
 public:
   char controllerState[0x40];
@@ -215,7 +206,6 @@ public:
 struct CombatTargetLocationAngle {
   float angle, width, start, end;
 };
-class CombatTargetMap;
 extern CombatTargetMap *BSTSingletonSDMBase_pinstanceS_CombatTargetMap;
 extern float DEG_60_CombatBehaviorCloseMovement, fCombatCircleViewConeAngle_uValue_str, DEG_1_CombatBehaviorCloseMovement, fCombatCircleMinMovementDistance_uValue_str,
     DEG_360_CombatBehaviorCloseMovement, AITimer_fTimer;

@@ -9,7 +9,6 @@
 #include "BSSpinLock.h"
 
 // @f4 0x141bd4b10
-namespace ns_NiStringsExtraData_CreateClone {
 struct NiStringsExtraData;
 void NiExtraData_ctor(NiStringsExtraData* data);
 
@@ -54,4 +53,3 @@ NiStringsExtraData* NiStringsExtraData::CreateClone(void* cloneContext)
     NiStringsExtraData_CopyMembers(this, clone, cloneContext);
     return clone;
 }
-}   // namespace ns_NiStringsExtraData_CreateClone

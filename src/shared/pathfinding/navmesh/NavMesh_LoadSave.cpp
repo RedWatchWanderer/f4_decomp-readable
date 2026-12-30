@@ -21,9 +21,9 @@
 #include "BSScrapArray.h"
 #include "shared/ArrayQuickSortFunctor.h"
 #include "shared/Less.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140749cb0
-namespace ns_NavMesh_Save {
 // src: RTTI .?AVNavMesh@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class NavMesh {
@@ -38,7 +38,6 @@ public:
 void NavMesh::Save()
 {
 }
-}   // namespace ns_NavMesh_Save
 
 // @f4 0x140749cc0
 namespace ns_NavMesh_SetDelete {
@@ -549,7 +548,6 @@ template unsigned int AddUnique<unsigned short, BSScrapArrayAllocator>(BSTArray<
 
 // @f4 0x14074ac10
 namespace ns_ArrayPartitionRecursive_ushort {
-class ScrapHeap;
 class BSScrapArrayAllocator {
 protected:
     ScrapHeap* pScrapHeap;

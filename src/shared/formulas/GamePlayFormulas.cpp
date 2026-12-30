@@ -9,18 +9,18 @@
 #include "IKeywordFormBase.h"
 #include "shared/HandleManager.h"
 #include "BSTSingletonImplicit.h"
+#include "types/BGSKeyword.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // @f4 0x1406649f0
 namespace ns_GamePlayFormulas_CalculateItemValue {
 class ActorValueInfo;
-class BGSKeyword;
 class TBO_InstanceData;
 
 
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 struct Event;
 }

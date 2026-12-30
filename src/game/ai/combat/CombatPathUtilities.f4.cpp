@@ -44,6 +44,18 @@
 #include "shared/CombatPathingGoalPolicy.h"
 #include "shared/MovementMessage.h"
 #include "shared/CombatPathBuilder.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/TESObjectCELL.h"
+#include "types/BGSWorldLocation.h"
+#include "types/CombatPathingRequest.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BSNavmesh.h"
+#include "types/BSFastNavmeshTriLocation.h"
+#include "types/CombatPathingGoalPolicyLocation.h"
+#include "types/CombatPathingGoalPolicyStandard.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/CombatPathingGoalPolicyFollow.h"
 
 // @f4 0x1411f85f0
 namespace ns_CombatPathUtilities_CreateAnimatedPath {
@@ -210,16 +222,7 @@ CombatPath* CombatPathUtilities::CreateOrbitPath(Actor* apActor, const BGSWorldL
 namespace ns_CombatPathUtilities_CreateLandingPath_TESObjectREFR {
 class BGSInventoryList;
 class CombatPath;
-struct LOADED_REF_DATA;
-class TESObjectCELL;
 
-// A world position and the cell or worldspace it belongs to (0x18 bytes).
-class BGSWorldLocation
-{
-public:
-    NiPoint3 Point;   // 00
-    TESForm* pSpace;  // 10
-};
 
 // Path destination holding a world location and goal radius (0x20 bytes).
 class CombatPathDestinationLocation
@@ -241,29 +244,7 @@ public:
     T Flags;
 };
 
-class CombatPathingRequest : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~CombatPathingRequest();
-};
 
-// Private stand-in of the flag-only TESObjectREFR.h, which does not declare GetWorldLocation.
-class TESObjectREFR
-{
-public:
-    BGSWorldLocation GetWorldLocation() const;
-
-    uint8_t unk00[0xb8];
-    TESObjectCELL* pParentCell;         // b8
-    OBJ_REFR data;                      // c0
-    LOADED_REF_DATA* pLoadedData;       // f0
-    BGSInventoryList* pInventoryList;   // f8
-    uint8_t unk100[0x8];                // 100
-    unsigned short usRefScale;          // 108
-    unsigned char eModelState;          // 10a
-    bool bPredestroyed;                 // 10b
-    uint8_t unk10c[4];
-};
 
 // CombatPath::DEFAULT_RADIUS (-1.0f), unnamed in the shared symbol map.
 extern const float CombatPath_DEFAULT_RADIUS;
@@ -927,7 +908,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 };
 
-class BGSLoadGameBuffer;
 class CombatObject;
 class CombatObjectSaveLoadManager;
 
@@ -1032,7 +1012,6 @@ void CombatApproachTargetPathController::SaveGame(BGSSaveGameBuffer* apSaveGameB
 namespace ns_CombatFollowTargetPathController_Start {
 class HandleManager;
 class CombatController;
-class BGSLoadGameBuffer;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
@@ -1444,7 +1423,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 };
 
-class BGSLoadGameBuffer;
 class CombatObject;
 class CombatObjectSaveLoadManager;
 
@@ -1800,15 +1778,9 @@ namespace BSPathingStream {
     };
 }
 
-class BSNavmesh;
 class CombatNavmeshSearch;
 
 
-// A point on a navmesh triangle.  src: PC_PDB_2019 BSFastNavmeshTriLocation
-class BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
-public:
-    NiPoint3 Location;
-};
 
 // A path an actor follows and how far along it is.  src: PC_PDB_2019 CombatPathingSolution
 class CombatPathingSolution {
@@ -1839,15 +1811,7 @@ public:
 };
 
 
-// src: PC_PDB_2019 CombatPathingGoalPolicyLocation
-class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy {
-public:
-    BSFastNavmeshTriLocation Goal;
-};
 
-// src: PC_PDB_2019 CombatPathingGoalPolicyStandard
-class CombatPathingGoalPolicyStandard : public CombatPathingGoalPolicyLocation {
-};
 
 // A goal policy that follows a target actor.  src: PC_PDB_2019 CombatPathingGoalPolicyFollow
 class CombatPathingGoalPolicyFollow : public CombatPathingGoalPolicyStandard {
@@ -1887,9 +1851,7 @@ struct Unknown_Functor {
     BSTSmallArrayHeapAllocatorCore* allocator;
 };
 
-class BSNavmeshInfo;
 class Unknown_NavmeshArray;
-class BSPathingCell;
 
 // A position on the navmesh.  src: PC_PDB_2019 BSPathingLocation
 class BSPathingLocation {
@@ -1986,8 +1948,6 @@ public:
     static void operator delete(void* p);
     char pad[0x1c8];
 };
-// src: RTTI
-class CombatPathingGoalPolicyFollow {};
 // src: RTTI
 template<class B, class G, class S> class CombatPathBuilderT : public B {
 public:
@@ -3264,7 +3224,6 @@ struct NiPointer {
     T* object;
 };
 
-class CombatPathingRequest;
 void BSPathingRequest_CopyTo(NiRefObject* request, void* adapter);
 
 class __declspec(novtable) PathingRequestAdapter {
@@ -4467,7 +4426,6 @@ public:
 };
 
 // The goals of a path request with several goals.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class CombatPathingRequest;
 class CombatPathRequestMultiGoal {
 public:
     CombatPathRequestMultiGoal() : actor(0) {}

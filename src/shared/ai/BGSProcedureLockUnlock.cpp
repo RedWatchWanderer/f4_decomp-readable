@@ -25,6 +25,7 @@
 #include "BSTSingletonImplicit.h"
 #include "shared/BSPathingRequest.h"
 #include "Actor.h"
+#include "types/CustomActorPackageData.h"
 
 // @f4 0x1406e8250
 namespace ns_BGSProcedureLockUnlock_lambda_3763db3e_ctor {
@@ -873,7 +874,6 @@ protected:
 };
 
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
-class CustomActorPackageData;
 
 class IAIWorldLocation
 {
@@ -961,7 +961,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer
 {
 };
 
-class CustomActorPackageData;
 
 // src: RTTI (IAIWorldLocation)
 class IAIWorldLocation

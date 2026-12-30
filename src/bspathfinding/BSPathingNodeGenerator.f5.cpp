@@ -5,6 +5,8 @@
 #include <math.h>
 #include "shared/FindMatchingEdgeFunctorUseHandles.h"
 #include "shared/BSFastNavmeshTriHandle.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/AngleSinCosArc.h"
 
 // @f4 0x1425581f0
 namespace ns_GroundPathPathingNodeGenerator_GenerateNodesForSegment {
@@ -81,9 +83,6 @@ public:
 class BSNavmesh;
 
 
-struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
-    int iEdgeIndex;
-};
 
 struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
     NiPoint3 Location;
@@ -141,7 +140,6 @@ public:
     BSScrapArray<BSPathingNode>& rNodes;
 };
 
-struct AngleSinCosArc;
 struct BSPathSmootherPOV;
 struct GenerateNodeForArcParameters;
 
@@ -268,9 +266,6 @@ struct GenerateNodeForArcParameters;
 class BSNavmesh;
 
 
-struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
-    int iEdgeIndex;
-};
 
 struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
     NiPoint3 Location;

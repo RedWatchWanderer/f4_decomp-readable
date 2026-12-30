@@ -17,6 +17,7 @@
 #include "shared/BSTDerivedCreator.h"
 #include "BSScrapArray.h"
 #include "fields/BGSAutoWeaponSoundDef.h"
+#include "types/BGSSoundCategory.h"
 
 // @f4 0x1402cb2f0
 namespace ns_BGSAutoWeaponSoundDef_ctor {
@@ -353,7 +354,6 @@ public:
 
 class TESFileArray;
 class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor {};
-class BGSSoundCategory;
 
 class BGSSoundDescriptor : public BSISoundDescriptor {
     BGSSoundCategory* category; // inferred from InitItem
@@ -1890,7 +1890,6 @@ int BSTArray_QAllocSize_BGSAutoWeaponSoundDef(Owner* p) { return p->value; }
 }   // namespace ns_BSTArray_QAllocSize_BGSAutoWeaponSoundDef
 
 // @f4 0x1402ccd30
-namespace ns_BSTSingletonImplicit_QInstance_BGSSoundDescriptor {
 // src: PC_PDB_2019 0x1402ccd30
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BGSSoundDescriptor>,64,BSTSingletonImplicit> >::QInstance
 
@@ -1976,7 +1975,6 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
     }
     return BSTSingletonImplicit_instance_BGSSoundDescriptor;
 }
-}   // namespace ns_BSTSingletonImplicit_QInstance_BGSSoundDescriptor
 
 // @f4 0x1402cce80
 namespace ns_BSTFactoryManager_RegisterFactory_BGSSoundDescriptor {

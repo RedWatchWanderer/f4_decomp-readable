@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
+#include "types/bhkNPCollisionObject.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_Actor[64];
 
 // @f4 0x140d866a0
@@ -14,10 +15,6 @@ namespace ns_Actor_GetHeight {
 
 extern "C" const float fHk2BSScaleSC_Actor;
 
-class bhkNPCollisionObject {
-public:
-    bool GetAabb(hkAabb&) const;
-};
 
 enum PROCESS_TYPE { kInvalidProcess = -1, kHighProcess = 0 };
 

@@ -5,6 +5,7 @@
 #include <windows.h>
 #include <new>
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141dee340
 namespace ns_hkcdStaticMeshTreeBase_staticClass {
@@ -104,13 +105,6 @@ void finishLoadedObjecthkcdStaticMeshTreeBaseSection() {
 namespace ns_cleanupLoadedObjecthkcdStaticMeshTreeBaseSection {
 // src: PC_PDB_2019 0x140060630 (twin 0x141dee3f0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 

@@ -7,6 +7,7 @@
 #include <math.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "types/NiCloningProcess.h"
 
 // @f4 0x1402af2d0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -112,7 +113,6 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();
 extern void* MemoryManager_Allocate(MemoryManager* self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired) throw();
 
-class NiCloningProcess {};
 class BSCloningProcess : public NiCloningProcess {};
 
 class NiRefObject {

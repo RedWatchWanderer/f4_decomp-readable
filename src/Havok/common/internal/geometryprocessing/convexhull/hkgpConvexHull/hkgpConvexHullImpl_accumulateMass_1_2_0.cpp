@@ -1,9 +1,9 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "types/hkVector4f.h"
+#include "types/hkSimdFloat32.h"
+#include "types/hkMatrix4f.h"
 
-struct hkVector4f { __m128 m_quad; };
-struct hkSimdFloat32 { __m128 m_real; };
-struct hkMatrix4f { hkVector4f m_col0, m_col1, m_col2, m_col3; };
 
 #define SPLAT(v, i) _mm_shuffle_ps(v, v, _MM_SHUFFLE(i, i, i, i))
 

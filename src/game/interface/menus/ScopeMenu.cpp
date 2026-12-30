@@ -20,6 +20,13 @@
 #include "shared/SWFToCodeFunctionHandler.h"
 #include "shared/BSInputEventUser.h"
 #include "fields/ScopeMenu.h"
+#include "types/BSInputDeviceManager.h"
+#include "types/HUDModeType.h"
+#include "types/BSInputEnableLayer.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSDefaultObject.h"
 
 // @f4 0x140bb6d50
 namespace ns_ScopeMenu_lambda_3917b636_operator_call {
@@ -201,9 +208,7 @@ public:
 } // namespace Scaleform
 using Scaleform::GFx::Value;
 
-class BSInputDeviceManager;
 class BSKeyboardDevice;
-class HUDModeType;
 class IFadeDoneCallback;
 class IMenu;
 class ImageSpaceModifierInstance;
@@ -363,7 +368,6 @@ public:
   Value menuObj;
   char gameMenuData[0xa0];
 };
-class BSInputEnableLayer;
 class ScopeMenu : public IMenu {
 public:
   virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage &) throw();
@@ -683,16 +687,7 @@ void ScopeMenu_OnExitingFade(uint8_t* self)
 
 // @f4 0x140bb7aa0
 namespace ns_ScopeMenu_PlayIronSightsSound {
-class BGSKeyword;
-class BGSSoundDescriptorForm;
-class TBO_InstanceData;
 
-// src: Fallout 4 RTTI (BGSDefaultObject)
-class BGSDefaultObject : public TESForm
-{
-public:
-    TESForm* pForm;   // 20
-};
 
 // src: Fallout 4 RTTI (IKeywordFormBase)
 class IKeywordFormBase

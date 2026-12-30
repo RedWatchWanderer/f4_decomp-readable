@@ -9,6 +9,7 @@
 #include <new>
 #include <intrin.h>
 #include "shared/BSPathingLockData.h"
+#include "types/BSNavmeshInfo.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t aSize)
@@ -368,7 +369,6 @@ public:
     virtual void ForcePathFailure();
 };
 
-class BSNavmeshInfo;
 class BSTArrayHeapAllocator;
 template <class T, class TAllocator> class BSTArray;
 

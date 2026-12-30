@@ -21,6 +21,13 @@
 #include "shared/HandleManager.h"
 #include "NiPoint3A.h"
 #include "OBJ_REFR.h"
+#include "types/CombatPosition.h"
+#include "types/BGSSaveGameBuffer.h"
+#include "types/CombatPathStateChangeEvent.h"
+#include "types/CombatObjectBase.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "shared/CombatPathController.h"
 
 // @f4 0x1408bfa20
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -435,11 +442,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiData, unsigned int auiSeed);
 }
 
-// The reserved position value (16 bytes per the entry size; its fields are not used here).
-struct CombatPosition {
-    uint64_t uiData0;  // 00 (placeholder: not used here)
-    uint64_t uiData8;  // 08 (placeholder: not used here)
-};
 
 class CombatPositionMap {
 public:
@@ -697,11 +699,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiData, unsigned int auiSeed);
 }
 
-// The reserved position value (16 bytes per the entry size; its fields are not used here).
-struct CombatPosition {
-    uint64_t uiData0;  // 00 (placeholder: not used here)
-    uint64_t uiData8;  // 08 (placeholder: not used here)
-};
 
 class CombatPositionMap {
 public:
@@ -859,31 +856,7 @@ inline NiPointer<Actor> LookupActorByHandle(BSPointerHandle<Actor> handle)
     return spref;
 }
 
-// src: PC_PDB_2019 (BGSSaveGameBuffer; its members are not needed here)
-class BGSSaveGameBuffer
-{
-public:
-    // src: PC_PDB_2019 0x140d09c70
-    void SaveVariableSizedValue(unsigned int auiValue);
-    // src: PC_PDB_2019 0x140d09aa0
-    void SaveFormID(const TESForm* apForm, unsigned int auiFlags);
-    // src: PC_PDB_2019 0x140d09eb0
-    void SaveDataEndian(const void* apData, unsigned int auiSize, unsigned int auiAlign, unsigned int auiFlags);
-};
 
-// src: PC_PDB_2019 (CombatPosition; 0x10 bytes)
-// src: reasoned names (four values its own SaveGame writes; they are not read here)
-class CombatPosition
-{
-public:
-    // src: PC_PDB_2019 0x1408bf8a0
-    void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
-
-    float fData0;               // 00
-    float fData1;               // 04
-    float fData2;               // 08
-    float fData3;               // 0c
-};
 
 // src: PC_PDB_2019 (BSTScatterTableDefaultHashPolicy<Key>)
 template <class Key>
@@ -1217,7 +1190,6 @@ public:
     BSPointerHandle<Actor> hActor;   // 68
 };
 
-class CombatPathStateChangeEvent;
 class CombatMovementEvent;
 
 extern unsigned int CombatEventT_CombatPathStateChangeEvent_uiEventID;   // CombatPathStateChangeEvent's combat event ID
@@ -1481,16 +1453,6 @@ extern uint32_t CombatEventT_CombatMovementEvent_uiEventID;
 // src: PC_PDB_2019 (CombatPositionMap* pinstanceS)
 extern CombatPositionMap* BSTSingletonSDMBase_pinstanceS_CombatPositionMap;
 
-// src: PC_PDB_2019 (CombatObjectBase)
-// src: reasoned layout (the virtual table, then a reference count)
-class CombatObjectBase
-{
-public:
-    // src: PC_PDB_2019 0x14108a530
-    virtual ~CombatObjectBase();
-
-    uint32_t uiRefCount;                // 08
-};
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public CombatObjectBase
@@ -1527,8 +1489,6 @@ CombatPositionTracker::~CombatPositionTracker()
 // @f4 0x1408c1f10
 namespace ns_CombatPositionTracker_ProcessEvent {
 
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingLocation // src: PDB 1.10.155
 {
 public:
@@ -1565,7 +1525,6 @@ public:
     CombatRequestFlags Flags;
 };
 
-class CombatPathController;
 class CombatPath // src: PDB 1.10.155
 {
 public:

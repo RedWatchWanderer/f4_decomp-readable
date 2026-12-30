@@ -13,6 +13,7 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "NiMatrix3.h"
 #include "Actor.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // @f4 0x140d20130
 namespace ns_ChainExplosion_ctor {
@@ -28,7 +29,6 @@ public:
     uint8_t pad1B[5];
 };
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
     struct Event;
 }

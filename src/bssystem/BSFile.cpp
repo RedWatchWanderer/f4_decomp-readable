@@ -12,6 +12,8 @@
 #include "shared/NiBinaryStream.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/BSEventFlag.h"
+#include "types/BSFixedStringWCS.h"
+#include "types/BSFixedStringCS.h"
 
 // @f4 0x141b544c0
 namespace ns_BSFile_PageCache_dtor {
@@ -1025,11 +1027,6 @@ unsigned __int64 BSFile::WriteString(BSStringT<char, -1, DynamicMemoryManagement
 namespace ns_BSFile_WriteString_BSFixedStringWCS {
 // src: PC_PDB_2019 0x141b557d0
 
-class BSFixedStringWCS {
-public:
-    unsigned int QLength() const;
-    wchar_t const* QString() const;
-};
 
 class NiBinaryStream {
 public:
@@ -1070,14 +1067,6 @@ unsigned __int64 BSFile::WriteString(BSFixedStringWCS const& arString, bool abBi
 
 // @f4 0x141b55840
 namespace ns_BSFile_WriteString_BSFixedStringCS {
-// src: PC_PDB_2019 0x141b55840
-class BSFixedStringCS
-{
-public:
-    unsigned int QLength() const;
-    const char* QString() const;
-    void* pData;
-};
 
 class BSFile
 {

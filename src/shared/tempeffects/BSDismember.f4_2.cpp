@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include "NiTransform.h"
 #include "NiRefObject.h"
+#include "types/BSGeometrySegmentData.h"
 
 // @f4 0x1402accb0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -74,11 +75,6 @@ static inline __m128 TransformPosition(const NiTransform &transform, __m128 p) {
     return _mm_add_ps(_mm_mul_ps(r, factor), origin);
 }
 
-class BSGeometrySegmentData {
-public:
-    unsigned GetSubSegmentCount(unsigned auiSegmentIndex) const;
-    unsigned GetNumPrimitives(unsigned auiSegmentIndex, unsigned auiSubSegmentIndex) const;
-};
 
 namespace BSGraphics {
 class VertexBuffer;

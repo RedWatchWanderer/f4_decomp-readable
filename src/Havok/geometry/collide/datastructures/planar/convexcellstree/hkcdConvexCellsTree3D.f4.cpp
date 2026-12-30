@@ -1,10 +1,10 @@
 // Functions of Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdConvexCellsTree3D in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkcdPlanarEntityDebugger.h"
 
 // @f4 0x141fd8e80
 namespace ns_hkcdConvexCellsTree3D_buildSolidFromSubsetOfCells {
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometryPlanesCollection;
 
 class hkcdPlanarGeometryPolygonCollection
@@ -139,7 +139,6 @@ namespace ns_hkcdConvexCellsTree3D_markBoundaryCells {
 //     hkcdPlanarEntityDebugger* debugger)
 // src: PC_PDB_2019 0x141fda150
 
-class hkcdPlanarEntityDebugger;
 
 class hkcdPlanarGeometryPrimitivesCollection
 {
@@ -330,7 +329,6 @@ void hkcdConvexCellsTree3D::markBoundaryCells(
 
 // @f4 0x141fdb350
 namespace ns_hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D {
-class hkcdPlanarEntityDebugger;
 
 class hkcdPlanarEntity : public hkReferencedObject {
 public:
@@ -341,7 +339,6 @@ private:
     hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;
 };
 
-class hkcdPlanarEntityDebugger : public hkReferencedObject {};
 
 class hkcdPlanarGeometry : public hkcdPlanarEntity {
 public:

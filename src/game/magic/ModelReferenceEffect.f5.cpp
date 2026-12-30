@@ -14,6 +14,11 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "shared/HandleManager.h"
 #include "NiObjectNET.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/TESObjectCELL.h"
+#include "types/NiUpdateData.h"
+#include "types/NiControllerSequence.h"
+#include "types/BGSLoadGameSubBuffer.h"
 
 // @f4 0x140c75f20
 namespace ns_ModelReferenceEffect_CheckArtReady {
@@ -72,13 +77,11 @@ class TESFile;
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 
 
 
 
-class TESObjectCELL;
 
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
@@ -125,15 +128,6 @@ public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject);
 };
 
-class NiUpdateData
-{
-public:
-    float fTime;
-    class NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 class NiAVObject : public NiRefObject
 {
@@ -164,13 +158,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-class NiControllerSequence
-{
-public:
-    bool Activate(char cPriority, bool bStartOver, float fWeight, float fEaseInTime,
-                  NiControllerSequence* pkTimeSyncSeq, bool bTransition);   // guess: parameter names
-    void SetPhase(float fPhase, bool bEaseIn);   // guess: parameter names
-};
 
 
 class NiControllerManager
@@ -247,7 +234,6 @@ protected:
 };
 
 struct RefAttachTechniqueInput { unsigned char ucUnknown00[0x48]; };   // meaning unknown
-struct BGSLoadGameSubBuffer { void* pBuffer; };   // guess: name
 class BGSArtObject;
 
 extern unsigned __int64 appTimer_uiLastTime;   // a millisecond timer, meaning unknown

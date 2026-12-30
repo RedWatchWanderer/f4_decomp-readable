@@ -7,6 +7,8 @@
 #include <float.h>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "hknpCollisionTypes.h"
+#include "NiAVObject.h"
 
 class hknpCollisionFilter;
 struct hknpQueryFilterData {
@@ -26,12 +28,6 @@ struct hknpCollisionQuery {
     m_filter = 0;
     m_levelOfDetail = 0;
   }
-};
-struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {
-    typedef hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> Base;
-    hknpBodyId() {}
-    explicit hknpBodyId(unsigned v): Base(v) {}
-    static hknpBodyId invalid() { return hknpBodyId(0x7fffffff); }
 };
 struct hknpCollisionResult {
     struct BodyInfo {
@@ -106,10 +102,6 @@ struct ReadAccess {
   hknpThreadSafetyCheck &check;
   ReadAccess(hknpThreadSafetyCheck &c) : check(c) { check.acquireReadAccess(); }
   ~ReadAccess() { check.releaseReadAccess(); }
-};
-struct hknpModifierManager {
-  char m_modifiers[0x5e8];
-  hknpCollisionFilter *m_collisionFilter;
 };
 class hknpWorld {
 public:
@@ -187,7 +179,6 @@ public:
     bhkWorld* GetbhkWorld() const;
 };
 struct BGSExplosion { char explosionData[0x134]; unsigned flags; };
-class NiAVObject;
 // FindReferenceFor3D takes only the scene object and returns a raw reference.
 extern TESObjectREFR* TESObjectREFR_FindReferenceFor3D(NiAVObject* apAVObjectIn);
 class Explosion : public TESObjectREFR {

@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "types/hkJob.h"
 
 // @f4 0x1418f0010
 namespace ns_hkJobQueue_getNextJob {
@@ -242,12 +243,6 @@ enum hkJobType
     HK_JOB_TYPE_MAX = 28
 };
 
-// src: Havok (hkJob)
-struct hkJob
-{
-    unsigned short m_jobSubType;
-    unsigned char m_jobType;
-};
 
 // src: Havok (hkQueue)
 template <class T>
@@ -1960,10 +1955,6 @@ static inline void MonitorTimer(hkMonitorStream* apStream, const char* apName)
     }
 }
 
-struct hkJob {
-    uint8_t pad[4];
-    uint16_t m_size;
-};
 
 
 struct hkJobArray {

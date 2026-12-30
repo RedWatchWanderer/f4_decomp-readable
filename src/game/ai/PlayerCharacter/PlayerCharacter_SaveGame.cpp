@@ -7,6 +7,8 @@
 #include "BSSimpleList.h"
 #include "BSTEventSink.h"
 #include "shared/BSTValueRequestEvent.h"
+#include "types/BGSQuestObjective.h"
+#include "types/BGSInstancedQuestObjective.h"
 template <class T> struct BSTOptional {
     T value;
     bool engaged;
@@ -197,13 +199,6 @@ static_assert(sizeof(SpeechEntry) == 0x18 && offsetof(SpeechEntry, next) == 0x10
 static_assert(offsetof(SpeechEntry, stamp) == 4, "speech timestamp");
 struct FriendshipFactionsStruct { uint16_t friendCounts[4]; };
 struct FactionEntry { const TESFaction* faction; FriendshipFactionsStruct value; FactionEntry* next; };
-class BGSQuestObjective;
-struct BGSInstancedQuestObjective {
-    void SaveGame(BGSSaveFormBuffer*) const;
-    BGSQuestObjective* objective;
-    uint32_t instanceID;
-    int32_t state;
-};
 typedef BGSInstancedQuestObjective Objective;
 class EquippedItem {
 public:

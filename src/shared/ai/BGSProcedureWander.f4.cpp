@@ -20,6 +20,7 @@
 #include "NiPointer.h"
 #include "shared/IAIWorldLocation.h"
 #include "shared/BSPathingActorAttributes.h"
+#include "types/BGSAIOperationsMeter.h"
 
 // @f4 0x140715270
 namespace ns_BGSProcedureWanderExecState_Init_TESObjectREFR {
@@ -241,10 +242,6 @@ float Float(float aMin, float aMax);
 float FloatNeg1To1();
 float Float0To1();
 } // namespace BSRandom
-class BGSAIOperationsMeter {
-  public:
-    bool CheckAndLogPermissionForPathing();
-};
 class TES {
   public:
     float GetWaterHeight(const NiPoint3 &arPos);

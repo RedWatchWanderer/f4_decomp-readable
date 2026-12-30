@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <math.h>
 #include "NiPoint3.h"
+#include "TESForm.h"
+#include "types/BGSWorldLocation.h"
 
 // @f4 0x140390df0
 namespace ns_BGSWorldLocation_GetDistance {
@@ -32,12 +34,6 @@ float BGSWorldLocation_GetDistance(PositionedPoint* a, PositionedPoint* b)
 
 // @f4 0x140390ea0
 namespace ns_BGSWorldLocation_GetModifiedDistance {
-class TESForm;
-struct BGSWorldLocation // src: PDB 1.10.155
-{
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 extern const float real_7f7fffff;
 

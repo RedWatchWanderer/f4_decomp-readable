@@ -4,9 +4,9 @@
 #include "shared/BSTFactoryManager.h"
 #include "shared/BSTScatterTable.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "types/MovementAgent.h"
 
 // @f4 0x142aaed20
-namespace ns_init_autoRegisterMovementHandlerAgentPlayerControlsActionTrigger {
 class BSFixedString {
 public:
     const char* data;
@@ -17,10 +17,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
 }
 
-class MovementAgent {
-public:
-    static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
-};
 
 
 extern "C" {
@@ -69,4 +65,3 @@ int InitMovementHandlerAgentPlayerControlsActionTriggerCreator() {
     }
     return atexit(atexit_autoRegisterMovementHandlerAgentPlayerControlsActionTrigger);
 }
-}   // namespace ns_init_autoRegisterMovementHandlerAgentPlayerControlsActionTrigger

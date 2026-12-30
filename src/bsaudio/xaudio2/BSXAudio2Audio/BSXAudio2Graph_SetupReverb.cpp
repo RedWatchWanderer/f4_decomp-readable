@@ -1,18 +1,7 @@
 #include "f4_common.h"
 #include <xaudio2.h>
+#include "types/XAUDIO2FX_REVERB_I3DL2_PARAMETERS.h"
 
-// XAudio2 2.7 layouts (DirectX SDK): the Windows 8 SDK headers have the 2.8 forms (0x38-byte native reverb
-// parameters, different IXAudio2 slots), the game uses the 0x34-byte 2.7 form.
-struct XAUDIO2FX_REVERB_I3DL2_PARAMETERS
-{
-    float WetDryMix;
-    int Room, RoomHF;
-    float RoomRolloffFactor, DecayTime, DecayHFRatio;
-    int Reflections;
-    float ReflectionsDelay;
-    int Reverb;
-    float ReverbDelay, Diffusion, Density, HFReference;
-};
 
 struct XAUDIO2FX_REVERB_PARAMETERS
 {

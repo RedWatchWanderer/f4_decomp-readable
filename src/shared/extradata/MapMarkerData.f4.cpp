@@ -5,9 +5,9 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <math.h>
+#include "shared/BGSLocalizedString.h"
 
 // @f4 0x1400de9f0
-namespace ns_MapMarkerData_SetLocationName {
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -18,12 +18,6 @@ struct MemoryContextScope {
     uint32_t saved;
 };
 
-// class key unknown (no RTTI)
-class BGSLocalizedString {
-public:
-    // BGSLocalizedString::SetString(char*)  // src: modding community (Buffout 4 PDB)
-    void SetString(char* value);
-};
 
 // class key unknown (no RTTI)
 class MapMarkerData {
@@ -40,4 +34,3 @@ void MapMarkerData::SetLocationName(char* value)
     MemoryContextScope context(98);
     bGSLocalizedString.SetString(value);
 }
-}   // namespace ns_MapMarkerData_SetLocationName

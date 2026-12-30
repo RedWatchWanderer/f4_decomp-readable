@@ -23,6 +23,8 @@
 #include "shared/hkbEventProperty.h"
 #include "fields/hkMonitorStreamFrameInfo.h"
 #include "fields/hkMonitorStreamColorTable.h"
+#include "types/hkMonitorStreamAnalyzerPrintByTypeInfo.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141a9e400
 namespace ns_hkMonitorStreamStringMap_ctor_hkMonitorStreamAnalyzer {
@@ -2599,9 +2601,6 @@ namespace ns_hkStringMap_ctor_hkMonitorStreamAnalyzerPrintByTypeInfo {
 // src: PC_PDB_2019 0x141aa61b0
 
 
-struct hkMonitorStreamAnalyzerPrintByTypeInfo
-{
-};
 
 template<class T, class Alloc>
 class hkStringMap : public hkCachedHashMap<hkStringMapOperations, Alloc>
@@ -4216,9 +4215,6 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 
 
@@ -5232,9 +5228,6 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 
 

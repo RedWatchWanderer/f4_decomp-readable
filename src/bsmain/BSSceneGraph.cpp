@@ -15,6 +15,19 @@
 #include "NiObjectNET.h"
 #include "shared/NiTFlags.h"
 #include "shared/NiTObjectArray.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSGeometry.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/BSLines.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiControllerManager.h"
+#include "types/NiAlphaProperty.h"
+#include "types/NiCollisionObject.h"
+#include "types/BSCullingProcess.h"
 
 // @f4 0x141cde650
 namespace ns_BSSceneGraph_dtor {
@@ -125,13 +138,10 @@ void BSSceneGraph_dtor(Object* apArg1)
 
 // @f4 0x141cde720
 namespace ns_BSSceneGraph_SetCameraScene {
-class NiRTTI; class NiNode; class NiSwitchNode; class BSFadeNode; class BSMultiBoundNode;
-class BSGeometry; class NiTriStrips; class BSTriShape; class BSDynamicTriShape; class BSSegmentedTriShape;
-class BSSubIndexTriShape; class NiGeometry; class NiTriBasedGeom; class NiTriShape; class NiParticles;
-class NiParticleSystem; class BSLines; class NiLight; class bhkNiCollisionObject; class bhkBlendCollisionObject;
-class bhkRigidBody; class bhkLimitedHingeConstraint; class bhkNPCollisionObject; class NiCloningProcess;
-class NiStream; class NiObjectGroup; class NiControllerManager; class NiTimeController; class NiExtraDataContainer;
-class PerformOpFunc; class NiAlphaProperty; class NiCullingProcess; class NiCollisionObject; class NiCamera;
+class NiRTTI; class NiNode; class NiSwitchNode; class NiTriStrips; class NiGeometry; class NiTriBasedGeom; class NiTriShape; class NiParticles;
+class NiParticleSystem; class NiLight; class bhkNiCollisionObject; class bhkBlendCollisionObject;
+class bhkRigidBody; class bhkLimitedHingeConstraint; class bhkNPCollisionObject; class NiStream; class NiObjectGroup; class NiTimeController; class NiExtraDataContainer;
+class PerformOpFunc; class NiCullingProcess; class NiCamera;
 class NiUpdateData;
 template<class T> struct NiPointer { T* m_pObject; };
 class NiAVObject : public NiObjectNET {
@@ -183,8 +193,7 @@ public:
     unsigned int RenderObjects;
     unsigned int FadeNodeDepth;
 };
-class NiVisibleArray; class BSCullingProcess;
-class BSSceneGraph : public NiNode {
+class NiVisibleArray; class BSSceneGraph : public NiNode {
 public:
     void SetCameraScene();
     NiPointer<NiCamera> spCamera;

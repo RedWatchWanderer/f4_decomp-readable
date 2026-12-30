@@ -3,9 +3,9 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
+#include "types/hkcdGsk_Vector4Shape.h"
 
 // @f4 0x14150e680
-namespace ns_hkcdGsk_rayCast_hkFourTransposedPointsf {
 
 class hkFourTransposedPointsf
 {
@@ -46,11 +46,6 @@ namespace hkcdGsk
                  RayCastOutput& output);
 }
 
-struct hkcdGsk_Vector4Shape
-{
-    const hkcdVertex* m_vertices;
-    int m_numVertices;
-};
 
 class hkcdGskBase
 {
@@ -69,4 +64,3 @@ bool hkcdGsk::rayCast(const hkFourTransposedPointsf* points, int numVertices, co
     const hkcdGsk_Vector4Shape shape = { vertices.begin(), numVertices };
     return hkcdGskBase::castRay(&shape, input, output.m_fraction, output.m_normal);
 }
-}   // namespace ns_hkcdGsk_rayCast_hkFourTransposedPointsf

@@ -14,6 +14,11 @@
 #include "SEX.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "types/DoorTeleportData.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x1412be630
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -23,7 +28,6 @@ namespace ns_UIUtils_GetHUDTextForCommandOnTarget {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
 class Actor;
-class DoorTeleportData;
 class TESRace;
 
 enum COMMAND_TYPE {
@@ -1083,9 +1087,6 @@ struct Unknown_HeapFunctor {
     BSTArrayHeapAllocator* allocator;
 };
 
-class ScrapHeap;
-class BGSKeyword;
-class TBO_InstanceData;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
 class BSScrapArrayAllocator {
@@ -1161,11 +1162,6 @@ public:
     virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData);
 };
 
-// src: f4decomp_symbols.json (ExtraDataList::GetInstanceData)
-class ExtraDataList {
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 // src: PC_PDB_2019 TESObjectREFR, Actor (the members this function reads)
 class Unknown_Form {

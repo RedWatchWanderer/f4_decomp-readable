@@ -303,14 +303,6 @@ template hkArrayOut<Elem, hkContainerHeapAllocator>::~hkArrayOut();
 
 // @f4 0x1419b4940
 namespace ns_hkbCharacterStringData_dtor {
-class hkMemoryAllocator {
-public:
-    virtual void f00();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 extern "C" char hkContainerHeapAllocator_s_alloc[];
 
@@ -438,11 +430,6 @@ namespace ns_hkArrayBase_hkbAssetBundleStringData_clearAndDeallocate {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -629,11 +616,6 @@ namespace ns_hkArrayBase_hkbAssetBundleStringData_clear {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {

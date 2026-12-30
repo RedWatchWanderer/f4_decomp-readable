@@ -12,6 +12,14 @@
 #include "shared/BSGFxShaderFXTarget.h"
 #include "BSTEventSink.h"
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "shared/NiColor.h"
+#include "types/UIMessage.h"
+#include "types/IMenu.h"
+#include "types/HUDModeType.h"
+#include "TESObjectREFR.h"
+#include "types/NiNode.h"
+#include "types/TESContainer.h"
+#include "types/ControlMap.h"
 
 // @f4 0x140bea0e0
 namespace ns_WorkbenchMenuBase_ctor {
@@ -58,14 +66,6 @@ enum BackgroundColorTypes {
     kBackgroundColor_Normal = 0,
     kBackgroundColor_HUD = 1,
 };
-// A colour.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class NiColor {
-public:
-    NiColor(float r, float g, float b) : r(r), g(g), b(b) {}
-    float r;
-    float g;
-    float b;
-};
 
 
 // A movie object the game holds.  src: PC_PDB_2019 (class name)
@@ -104,9 +104,6 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-class UIMessage;
-class IMenu;
-class HUDModeType;
 
 // Loads the menus' movies.  src: PC_PDB_2019 (class name)
 class BSScaleformManager {
@@ -137,23 +134,6 @@ extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 // The alpha of the shaded objects.  src: reasoned
 extern float real_3f800000;
 
-// A menu.  src: PC_PDB_2019 (class name, bases and field names)
-class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void SetMenuCanBeVisible(bool canBeVisible);
-
-    Scaleform::GFx::Value MenuObj;                         // +20
-    Scaleform::Ptr<Scaleform::GFx::Movie> pUIMovie;        // +40
-    BSFixedString CustomRendererName;                      // +48
-    BSFixedString MenuName;                                // +50
-    unsigned int uiMenuFlags;                              // +58
-    uint8_t pad5C[8];
-    unsigned char ucDepthPriority;                         // +64
-    uint8_t pad65[3];
-    unsigned int eInputContext;                            // +68
-    uint8_t pad6C[4];
-};
 // A menu with shader-effect objects and a button bar.  src: PC_PDB_2019 (class name)
 class GameMenuBase : public IMenu {
 protected:
@@ -205,7 +185,6 @@ public:
 template <class T, class Untyped = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Untyped {
 };
-class TESObjectREFR;
 // The empty handle.  src: reasoned
 extern const BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull;
 
@@ -216,7 +195,6 @@ public:
     NiPointer(T* object = 0) : object(object) {}
     T* object;
 };
-class NiNode;
 
 // The counting policy of a counted pointer.  src: PC_PDB_2019 (class name)
 struct BSTSmartPointerIntrusiveRefCount {
@@ -260,7 +238,6 @@ public:
     Inventory3DManager();
     uint8_t pad000[0x140];
 };
-class TESContainer;
 // A list of the items in a container.  src: PC_PDB_2019 (class name)
 class BGSInventoryList {
 public:
@@ -268,7 +245,6 @@ public:
     BGSInventoryList(const TESContainer* container, BSPointerHandle<TESObjectREFR> owner);
     uint8_t pad00[0x80];
 };
-class TESForm;
 
 // The controller rumble.  src: PC_PDB_2019 (namespace name)
 namespace Rumble {
@@ -290,12 +266,6 @@ namespace UserEvents {
         kContext_Menu = 3,
     };
 }
-// The map of the game's controls.  src: PC_PDB_2019 (class name)
-class ControlMap {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void PushInputContext(UserEvents::INPUT_CONTEXT_ID context);
-};
 // The control map.  src: PC_PDB_2019 (ControlMap* pinstanceS)
 extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 

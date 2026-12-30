@@ -10,6 +10,8 @@
 #include <stddef.h>
 #include "NiObject.h"
 #include "shared/NiBinaryStream.h"
+#include "types/NiStream.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141bd8f90
 void NiObject_LinkObject();
@@ -682,12 +684,6 @@ namespace ns_NiAdditionalGeometryData_NiAGDDataBlock_SaveBinary {
 // NiAdditionalGeometryData::NiAGDDataBlock::SaveBinary (PDB 1.10.155)
 
 
-class NiStream
-{
-public:
-    unsigned char m_aucHeader[0x3a0];
-    NiBinaryStream* m_pkOstr;
-};
 
 inline void NiStreamSaveBinary(NiStream& kStream, const unsigned int& uiValue)
 {
@@ -1033,7 +1029,6 @@ NiAdditionalGeometryData* NiAdditionalGeometryData::NiAdditionalGeometryData_sca
 
 // @f4 0x141bda370
 namespace ns_NiAdditionalGeometryData_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiAdditionalGeometryData_ms_RTTI;
 
 class NiAdditionalGeometryData {

@@ -10,6 +10,9 @@
 #include <float.h>
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
 
 // @f4 0x1400b7e30
 namespace ns_REFR_LOCK_IsBroken {
@@ -259,8 +262,6 @@ public:
     virtual BSFadeNode* GetAsBSFadeNode();
 };
 
-class NiTimeController;
-class NiExtraDataContainer;
 class NiObjectNET : public NiObject
 {
 public:
@@ -269,7 +270,6 @@ public:
     NiExtraDataContainer* m_spExtraData;
 };
 
-class NiCollisionObject;
 class NiAVObject : public NiObjectNET
 {
 public:
@@ -696,7 +696,6 @@ bool ExtraRangedDistOverride_CompareImpl(const Cmp2* a, const Cmp2* b)
 }   // namespace ns_ExtraRangedDistOverride_CompareImpl
 
 // @f4 0x1400c6340
-namespace ns_ExtraRadioReceiver_CompareImpl {
 
 namespace TESObjectACTIDefs {
 struct RadioReceiverData
@@ -729,7 +728,6 @@ bool ExtraRadioReceiver::CompareImpl(const BSExtraData& arCompare) const
     const ExtraRadioReceiver& other = static_cast<const ExtraRadioReceiver&>(arCompare);
     return !(Data == other.Data);
 }
-}   // namespace ns_ExtraRadioReceiver_CompareImpl
 
 // @f4 0x1400c6570
 namespace ns_ExtraRadioRepeater_CompareImpl {

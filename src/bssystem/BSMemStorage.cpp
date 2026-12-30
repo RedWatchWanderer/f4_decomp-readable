@@ -3,6 +3,12 @@
 #include <string.h>
 #include <stdlib.h>
 #include <stdint.h>
+#include "types/internal_state.h"
+#include "types/z_stream_s.h"
+#include "types/gz_header_s.h"
+#include "types/code.h"
+#include "types/inflate_state.h"
+#include "types/BSStorage.h"
 
 // @f4 0x141b58420
 #pragma push_macro("Assert")
@@ -8038,77 +8044,10 @@ int ZEXPORT inflateSync(z_streamp strm)
 // @f4 0x141b58cd0
 namespace ns_inflateSyncPoint {
 // zlib 1.2.7 zlib.h / inftrees.h / inflate.h: the stream, the gzip header and the inflate state.
-struct internal_state;
 
-struct z_stream_s {
-    unsigned char* next_in;
-    unsigned avail_in;
-    unsigned long total_in;
-    unsigned char* next_out;
-    unsigned avail_out;
-    unsigned long total_out;
-    char* msg;
-    internal_state* state;
-};
 
-struct gz_header_s {
-    int text;
-    unsigned long time;
-    int xflags;
-    int os;
-    unsigned char* extra;
-    unsigned extra_len;
-    unsigned extra_max;
-    unsigned char* name;
-    unsigned name_max;
-    unsigned char* comment;
-    unsigned comm_max;
-    int hcrc;
-    int done;
-};
 
-struct code {
-    unsigned char op;
-    unsigned char bits;
-    unsigned short val;
-};
 
-struct inflate_state {
-    int mode;
-    int last;
-    int wrap;
-    int havedict;
-    int flags;
-    unsigned dmax;
-    unsigned long check;
-    unsigned long total;
-    gz_header_s* head;
-    unsigned wbits;
-    unsigned wsize;
-    unsigned whave;
-    unsigned wnext;
-    unsigned char* window;
-    unsigned long hold;
-    unsigned bits;
-    unsigned length;
-    unsigned offset;
-    unsigned extra;
-    code const* lencode;
-    code const* distcode;
-    unsigned lenbits;
-    unsigned distbits;
-    unsigned ncode;
-    unsigned nlen;
-    unsigned ndist;
-    unsigned have;
-    code* next;
-    unsigned short lens[320];
-    unsigned short work[288];
-    code codes[1444];
-    int sane;
-    int back;
-    unsigned was;
-};
 
 // src: zlib 1.2.7 inflate.c, inflateSyncPoint (true at a stored block with no bits pending; mode 13 is STORED)
 int inflateSyncPoint(z_stream_s* strm)
@@ -10872,19 +10811,6 @@ namespace BSStorageDefs
     };
 }
 
-// src: PC_PDB_2019 (BSStorage, reduced)
-class BSStorage
-{
-public:
-    virtual ~BSStorage();
-    virtual unsigned __int64 GetSize() const;
-    virtual unsigned __int64 GetPosition() const;
-    virtual BSStorageDefs::ErrorCode Seek(__int64 aiOffset, BSStorageDefs::SeekMode aeSeekMode) const = 0;
-
-    unsigned int uiRefCount;    // 08
-    void* pStreamBuffer;        // 10
-    bool bUseStreamBuffer;      // 18
-};
 
 // src: PC_PDB_2019 (BSCounterStorage: counts bytes without storing them)
 class BSCounterStorage : public BSStorage
@@ -11041,19 +10967,6 @@ namespace BSStorageDefs
     };
 }
 
-// src: PC_PDB_2019 (BSStorage, reduced)
-class BSStorage
-{
-public:
-    virtual ~BSStorage();
-    virtual unsigned __int64 GetSize() const;
-    virtual unsigned __int64 GetPosition() const;
-    virtual BSStorageDefs::ErrorCode Seek(__int64 aiOffset, BSStorageDefs::SeekMode aeSeekMode) const = 0;
-
-    unsigned int uiRefCount;    // 08
-    void* pStreamBuffer;        // 10
-    bool bUseStreamBuffer;      // 18
-};
 
 // src: PC_PDB_2019 (BSCounterStorage: counts bytes without storing them)
 class BSCounterStorage : public BSStorage

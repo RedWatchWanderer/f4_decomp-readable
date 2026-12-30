@@ -1,12 +1,11 @@
 #include "TESForm.h"
 #include "OBJ_REFR.h"
+#include "shared/TESCondition.h"
+#include "types/TESObject.h"
+#include "types/TESObjectCELL.h"
+#include "TESObjectREFR.h"
 
-class TESCondition {
-public:
-    bool IsTrue(TESObjectREFR* apActionRef, TESObjectREFR* apTargetRef) const;
-};
 
-class TESObject : public TESForm {};
 class TESBoundObject : public TESObject {};
 class TESBoundAnimObject : public TESBoundObject {};
 
@@ -17,15 +16,6 @@ public:
 };
 
 
-class TESObjectCELL;
-class TESObjectREFR : public TESForm {
-public:
-    bool QIsUpright() const;
-
-    uint64_t refrBaseFields[19];
-    TESObjectCELL* pParentCell;
-    OBJ_REFR data;
-};
 
 // src: PC_PDB_2019 0x140328bd0
 bool TESObjectACTI::GetCanInteract(TESObjectREFR& arActorRef, TESObjectREFR& arActivatorRef) {

@@ -8,6 +8,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "shared/NiQuaternion.h"
+#include "types/NiCloningProcess.h"
 
 // @f4 0x141c49400
 namespace ns_BSRotAccumTransfInterpolator_CreateClone {
@@ -32,7 +33,6 @@ public:
     uint32_t uiPrevious;
 };
 
-class NiCloningProcess;
 
 class NiRefObject
 {

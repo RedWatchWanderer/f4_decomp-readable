@@ -6,6 +6,12 @@
 #include <new>
 #include "NiRefObject.h"
 #include "NiBound.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiFrustumPlanes.h"
+#include "types/NiCamera.h"
+#include "types/BSCompoundFrustum.h"
+#include "types/BSPortalGraphEntry.h"
+#include "types/NiAccumulator.h"
 
 // @f4 0x1429771c0
 namespace ns_BSParabolicCullingProcess_ctor {
@@ -166,7 +172,6 @@ void BSParabolicCullingProcess::BSParabolicCullingProcess_dtor()
 // @f4 0x1429772b0
 namespace ns_BSParabolicCullingProcess_Process {
 class BSCullingProcess;
-class NiCollisionObject;
 class NiAVObject {
 public:
   struct Methods {
@@ -187,12 +192,7 @@ public:
       m_uFlags &= ~(uint64_t(1) << 42);
   }
 };
-struct NiFrustumPlanes {
-  float m_akCullingPlanes[6][4];
-  unsigned m_uiActivePlanes, m_uiBasePlaneStates, m_Pad[2];
-};
 class NiVisibleArray;
-class NiCamera;
 class NiCullingProcess {
 public:
   struct Methods {
@@ -214,20 +214,9 @@ public:
 protected:
   void DoCulling(NiAVObject *);
 };
-struct BSCompoundFrustum {
-  char kPlanes[24], kFunctionOperators[24];
-  NiFrustumPlanes kViewFrustum;
-  float kViewPosition[3];
-  NiCamera* pCamera;
-  void *pCPUFeatures;
-  int iFreePlane, iFreeOp, iFirstOp;
-  bool bSkipViewFrustum;
-};
 extern void BSCompoundFrustum_GetActivePlaneState(BSCompoundFrustum *, int *__restrict, unsigned);
 extern bool BSCompoundFrustum_Process_NiAVObject(BSCompoundFrustum *, NiAVObject *);
 extern void BSCompoundFrustum_SetActivePlaneState(BSCompoundFrustum *, int *, unsigned);
-class BSPortalGraphEntry;
-class NiAccumulator;
 class BSCullingProcess : public NiCullingProcess {
 protected:
   char kRoomSharedMap[48];

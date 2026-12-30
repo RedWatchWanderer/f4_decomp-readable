@@ -7,6 +7,7 @@
 #include <emmintrin.h>
 #include "hknpCollisionTypes.h"
 #include "shared/hkDiagonalizedMassProperties.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x1416583f0
 namespace ns_hknpCapsuleShape_createCapsuleShape {
@@ -16,7 +17,6 @@ enum DispatchTypeEnum
     kDispatchConvex = 1
 };
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:

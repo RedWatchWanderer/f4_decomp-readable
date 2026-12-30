@@ -12,6 +12,7 @@
 #include "AIProcess.h"
 #include "Actor.h"
 #include "NiPointer.h"
+#include "types/NiCamera.h"
 
 // @f4 0x140efc210
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -21,7 +22,6 @@ namespace ns_PlayerCharacter_UpdateGunBlocked {
 
 
 class PlayerCharacter;
-class NiCamera;
 
 class HandleRefObject {
 public:

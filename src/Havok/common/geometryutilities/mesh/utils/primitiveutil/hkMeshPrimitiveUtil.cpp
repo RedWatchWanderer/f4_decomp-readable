@@ -2,6 +2,9 @@
 #include "f4_common.h"
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "types/hkMeshVertexBuffer.h"
+#include "types/hkMeshMaterial.h"
+#include "types/hkMeshBoneIndexMapping.h"
 
 // @f4 0x141ffe7c0
 int hkMeshPrimitiveUtil_calculateNumIndices(int kind, int value)
@@ -44,9 +47,6 @@ namespace ns_hkMeshPrimitiveUtil_appendTriangleIndices_hkArrayBase {
 // src: PC_PDB_2019 0x141ffe830
 // Havok/Common/GeometryUtilities/Mesh/Utils/PrimitiveUtil/hkMeshPrimitiveUtil.cpp
 
-class hkMeshVertexBuffer;
-class hkMeshMaterial;
-struct hkMeshBoneIndexMapping;
 
 struct hkMeshSection
 {
@@ -155,9 +155,6 @@ namespace ns_hkMeshPrimitiveUtil_appendTriangleIndices_PrimitiveType_uint {
 // src: PC_PDB_2019 0x141ffe970
 // Havok/Common/GeometryUtilities/Mesh/Utils/PrimitiveUtil/hkMeshPrimitiveUtil.cpp
 
-class hkMeshVertexBuffer;
-class hkMeshMaterial;
-struct hkMeshBoneIndexMapping;
 
 struct hkMeshSection
 {
@@ -266,9 +263,6 @@ namespace ns_hkMeshPrimitiveUtil_appendTriangleIndices16 {
 // src: PC_PDB_2019 0x141ffeac0
 // Havok/Common/GeometryUtilities/Mesh/Utils/PrimitiveUtil/hkMeshPrimitiveUtil.cpp
 
-class hkMeshVertexBuffer;
-class hkMeshMaterial;
-struct hkMeshBoneIndexMapping;
 
 struct hkMeshSection
 {
@@ -388,9 +382,6 @@ namespace ns_hkMeshPrimitiveUtil_appendTriangleIndices32 {
 // src: PC_PDB_2019 0x141ffec70
 // Havok/Common/GeometryUtilities/Mesh/Utils/PrimitiveUtil/hkMeshPrimitiveUtil.cpp
 
-class hkMeshVertexBuffer;
-class hkMeshMaterial;
-struct hkMeshBoneIndexMapping;
 
 struct hkMeshSection
 {

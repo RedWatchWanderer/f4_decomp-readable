@@ -19,6 +19,8 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "MemoryManager.h"
 #include "shared/FixedString.h"
+#include "types/BGSAnimationSequencer.h"
+#include "types/ActionOutput.h"
 
 // @f4 0x14016adf0
 namespace ns_BGSAnimationSequencer_dtor {
@@ -84,31 +86,13 @@ void BGSAnimationSequencer_dtor(RecordRegistry* registry)
 }   // namespace ns_BGSAnimationSequencer_dtor
 
 // @f4 0x14016ae90
-namespace ns_BGSAnimationSequencer_EvaluateSequence {
 extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char* a, const char* b, size_t n);
 extern const char str_NA[];
 
-class BGSAnimationSequencer;
 class BGSActionData;
 
 class TESIdleForm;
-struct ActionOutput
-{
-    BSFixedString AnimEvent;
-    BSFixedString TargetAnimEvent;
-    int iResult;
-    TESIdleForm* pSequence;
-    const TESIdleForm* pAnimObjIdle;
-    unsigned int uiSequenceIndex;
-};
 
-class BGSAnimationSequencer
-{
-public:
-    static bool EvaluateSequence(BGSActionData& arData);
-private:
-    void AddSequence(const BGSActionData& arData) throw();
-};
 
 class BGSActionData
 {
@@ -146,7 +130,6 @@ bool BGSAnimationSequencer::EvaluateSequence(BGSActionData& arData)
     }
     return arData.Output.iResult > result;
 }
-}   // namespace ns_BGSAnimationSequencer_EvaluateSequence
 
 // @f4 0x14016b150
 namespace ns_BGSAnimationSequencer_AddSequence {

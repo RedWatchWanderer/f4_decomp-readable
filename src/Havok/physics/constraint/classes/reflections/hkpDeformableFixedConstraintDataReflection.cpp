@@ -1,6 +1,7 @@
 // Functions of Havok/physics/constraint/classes/reflections/hkpDeformableFixedConstraintDataReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
+#include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141df1e80
 namespace ns_finishLoadedObjecthkpDeformableFixedConstraintDataAtoms {
@@ -50,11 +51,6 @@ void cleanupLoadedObjecthkpDeformableFixedConstraintData(Object* apArg1)
 namespace ns_getVtablehkpDeformableFixedConstraintData {
 // src: PC_PDB_2019 0x141df1ee0
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_i;
-};
 
 // The class constructor is reached by its address.
 void hkpConstraintData_ctor(void* object, hkFinishLoadedObjectFlag flag);

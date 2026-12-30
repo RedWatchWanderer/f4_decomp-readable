@@ -1314,7 +1314,6 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedurePlayIdleExecState(Polymorphi
 }   // namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSProcedurePlayIdleExecState
 
 // @f4 0x140014170
-namespace ns_BSTDerivedCreator_BGSProcedurePlayIdle_IProcedure_scalar_deleting_dtor {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1343,7 +1342,6 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedurePlayIdle_ScalarDeletingDe
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedurePlayIdle_IProcedure_scalar_deleting_dtor
 
 // @f4 0x1400141c0
 namespace ns_BSTEventSink_TESPickNewIdleEvent_scalar_deleting_dtor {

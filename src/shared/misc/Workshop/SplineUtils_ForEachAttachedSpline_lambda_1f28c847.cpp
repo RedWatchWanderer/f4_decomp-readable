@@ -14,6 +14,8 @@
 #include "shared/HandleManager.h"
 #include "NiPointer.h"
 #include "shared/BSPointerHandleManagerInterface.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/BaseExtraList.h"
 
 class TESObjectCELL;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefrHandle;
@@ -51,7 +53,6 @@ public:
 };
 
 // A loaded reference.  src: PC_PDB_2019 (shared/tesforms/world/tesobjectrefr.h)
-class LOADED_REF_DATA;
 class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -194,14 +195,6 @@ public:
 
 extern const BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;   // BSUntypedPointerHandle<21, 5>::hNull
 
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char) const;
-    BSExtraData* head;
-    BSExtraData** tail;
-    unsigned char* flags;
-};
 
 class ExtraDataList : public BSIntrusiveRefCounted
 {

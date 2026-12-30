@@ -7,6 +7,9 @@
 #include <windows.h>
 #include <intrin.h>
 #include "shared/hkpSolverResults.h"
+#include "types/hkpConstraintData.h"
+#include "types/hkp2dAngConstraintAtom.h"
+#include "types/hkpConstraintMotor.h"
 
 // @f4 0x1417bf590
 namespace ns_hkMath_quadAsin_hkpConstraintDataUtils {
@@ -210,15 +213,6 @@ hkVector4f getLargestLinearImpulse(hkpConstraintData::ConstraintType constraintT
 
 // @f4 0x1417c0720
 namespace ns_hkpConstraintDataUtils_getSizeOfRuntime {
-class hkpConstraintData
-{
-public:
-    virtual ~hkpConstraintData();
-    virtual void v1();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject();
-    virtual int getType() const;
-};
 namespace hkpConstraintDataUtils { int getSizeOfRuntime(const hkpConstraintData* dataIn); }
 // src: PC_PDB_2019 0x1417c0720
 int hkpConstraintDataUtils::getSizeOfRuntime(const hkpConstraintData* dataIn)
@@ -1784,10 +1778,6 @@ struct __declspec(align(16)) hkpAngLimitConstraintAtom : public hkpConstraintAto
     hkReal m_angularLimitsTauFactor;
 };
 
-struct __declspec(align(16)) hkp2dAngConstraintAtom : public hkpConstraintAtom
-{
-    hkUint8 m_freeRotationAxis;
-};
 
 // src: PC_PDB_2019 0x14192fa20
 class hkpRagdollConstraintData : public hkpConstraintData
@@ -1939,7 +1929,6 @@ class hkpPointToPlaneConstraintData : public hkpConstraintData {};
 class hkpPulleyConstraintData : public hkpConstraintData {};
 class hkpHingeLimitsData : public hkpConstraintData {};
 class hkpRagdollLimitsData : public hkpConstraintData {};
-class hkpConstraintMotor : public hkReferencedObject {};
 class hkpLimitedHingeConstraintData : public hkpConstraintData {
 public:
     hkpConstraintMotor* getMotor() const {
@@ -3307,7 +3296,6 @@ struct hkpConstraintAtom
 };
 
 
-struct hkpConstraintMotor;
 
 struct hkpRagdollMotorConstraintAtom : hkpConstraintAtom
 {

@@ -16,6 +16,14 @@
 #include "shared/ManagedObject.h"
 #include "shared/TESCondition.h"
 #include "shared/TESDataHandler.h"
+#include "types/ScrapHeap.h"
+#include "types/MemoryManager.h"
+#include "types/TESFullName.h"
+#include "types/TESEffectShader.h"
+#include "types/BGSImpactDataSet.h"
+#include "types/BGSReferenceEffect.h"
+#include "types/BGSPerk.h"
+#include "types/TESConditionItem.h"
 
 // @f4 0x14006e5e0
 namespace ns_EffectSetting_ctor {
@@ -228,13 +236,6 @@ struct ScrapBuffer
     char* data;
 };
 
-class ScrapHeap;
-class MemoryManager
-{
-public:
-    ScrapHeap* GetThreadScrapHeap();
-    void* Allocate(uint64_t size, uint32_t align, bool aligned);
-};
 
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -274,12 +275,6 @@ public:
     uint64_t unk18;
 };
 
-class TESFullName
-{
-public:
-    virtual void Unk00();
-    uint64_t name;
-};
 
 class EffectSetting;
 
@@ -540,14 +535,10 @@ public:
 };
 
 class TESObjectLIGH : public TESForm {};
-class TESEffectShader : public TESForm {};
 class BGSExplosion : public TESForm {};
 class BGSArtObject : public TESForm {};
-class BGSImpactDataSet : public TESForm {};
 class BGSDualCastData : public TESForm {};
-class BGSReferenceEffect : public TESForm {};
 class SpellItem : public TESForm {};
-class BGSPerk : public TESForm {};
 class TESImageSpaceModifier : public TESForm {};
 class ActorValueInfo : public TESForm {};
 class BGSProjectile : public TESForm {
@@ -788,22 +779,16 @@ public:
 class ActorValueInfo;
 class ActorValueInfo;
 class TESObjectLIGH;
-class TESEffectShader;
-class TESEffectShader;
 class ActorValueInfo;
 class BGSProjectile;
 class BGSExplosion;
 class ActorValueInfo;
 class BGSArtObject;
 class BGSArtObject;
-class BGSImpactDataSet;
 class BGSDualCastData;
 class BGSArtObject;
-class BGSReferenceEffect;
-class BGSReferenceEffect;
 class SpellItem;
 class TESImageSpaceModifier;
-class BGSPerk;
 
 struct EffectSettingData {
     uint32_t flags;
@@ -854,7 +839,6 @@ struct BGSLocalizedString {
     const char* text;
     void BSFixedStringCS_operator_assign(const BGSLocalizedString&) throw();
 };
-class TESConditionItem;
 struct TESCondition {
     TESConditionItem* head;
     void Copy(const TESCondition&, void*) throw();
@@ -982,14 +966,6 @@ struct SoundPairArray
     BSTArrayBase base;
 };
 
-class TESConditionItem;
-class TESCondition
-{
-public:
-    void ClearAllConditionItems();
-
-    TESConditionItem* head;                          // src: CommonLibF4 TESCondition.h
-};
 
 // src: RTTI (EffectSetting)
 class EffectSetting
@@ -2606,7 +2582,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_BGSPerk_DEFINED
 #define F4_FORM_REFERENCE_BGSPerk_DEFINED
-class BGSPerk : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);
@@ -2645,7 +2620,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_BGSReferenceEffect_DEFINED
 #define F4_FORM_REFERENCE_BGSReferenceEffect_DEFINED
-class BGSReferenceEffect : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);
@@ -3078,7 +3052,6 @@ BGSDualCastData* LookupDualCastData(void* context, const uint32_t* formID)
 
 // @f4 0x1400715a0
 namespace ns_TESForm_DefaultFormIDResolver_BGSPerk_operator_call {
-class BGSPerk : public TESForm {};
 extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // src: RTTI for TESForm and BGSPerk; looks up a form and checks the requested type.
@@ -3091,9 +3064,6 @@ BGSPerk* LookupPerk(void* context, const uint32_t* formID)
 
 // @f4 0x1400715d0
 namespace ns_TESForm_DefaultFormIDResolver_BGSReferenceEffect_operator_call {
-class BGSReferenceEffect : public TESForm
-{
-};
 
 struct FormID
 {

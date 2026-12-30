@@ -36,6 +36,10 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "shared/Geometry.h"
+#include "types/NiNode.h"
+#include "types/BGSTerrainNode.h"
+#include "types/BSCullingProcess.h"
+#include "types/BGSDistantObjectBlock.h"
 
 // @f4 0x1407a6dc0
 namespace ns_BGSBtoDB_DBTraits_ArgsType_ctor {
@@ -622,10 +626,6 @@ int BGSBtoDB_Demand(void* arResult, Source* apNode, uint32_t aiLevel, uint16_t a
 
 // @f4 0x1407a7900
 namespace ns_BGSDistantObjectBlock_dtor {
-struct NiNode {
-    void* __vftable;
-    unsigned int m_uiRefCount;
-};
 struct BGSDistantObjectBlock;
 
 struct NiPointer_NiNode {
@@ -637,7 +637,6 @@ struct BSTArray_uint {
     BSTArrayBase base;
 };
 
-class BGSTerrainNode;
 struct __declspec(align(8)) BGSDistantObjectBlock {
     BGSTerrainNode* pNode;                        // offset 0
     NiPointer_NiNode spNode;           // offset 8
@@ -756,7 +755,6 @@ public:
     float fWorldZ;
 };
 
-class BSCullingProcess;
 class BGSDistantObjectBlock;
 
 extern __declspec(thread) int32_t etMemContextS; // current allocation context of this thread
@@ -3783,7 +3781,6 @@ SlotTable::SlotTable()
 
 // @f4 0x1407aaa50
 namespace ns_BSResource_Streamer_ctor_BGSDistantObjectBlock {
-class BGSDistantObjectBlock;class BGSTerrainNode;
 class BSFixedString {public: BSFixedString();const char* data;};
 namespace BSResource {
 template<class Traits> class EntryDB;

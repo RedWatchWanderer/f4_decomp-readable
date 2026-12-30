@@ -2,6 +2,9 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "types/TBO_InstanceData.h"
+#include "TESForm.h"
+#include "types/ContainerItemExtra.h"
 
 // @f4 0x14007ea90
 namespace ns_ContainerItemExtra_Compare {
@@ -71,7 +74,6 @@ public:
 
 class TESGlobal;
 class TESBoundObject;
-class TBO_InstanceData;
 
 class TESHealthForm
 {
@@ -167,22 +169,8 @@ void ContainerItemExtra::AddToExtraDataList(BSTSmartPointer<ExtraDataList, BSTSm
 }   // namespace ns_ContainerItemExtra_AddToExtraDataList
 
 // @f4 0x14007ede0
-namespace ns_ContainerItemExtra_AdjustHealthPercent {
-class TESForm;
 class TESGlobal;
 
-class ContainerItemExtra
-{
-public:
-    TESForm* pOwnerForm;
-    union
-    {
-        TESGlobal* pOwnerGlobal;
-        int iOwnerRank;
-    };
-    float fHealthMult;
-    void AdjustHealthPercent(float afHealthPerc);
-};
 
 template<class T> inline T Smaller(const T& a, const T& b) { return b < a ? b : a; }
 template<class T> inline T Larger(const T& a, const T& b) { return b > a ? b : a; }
@@ -192,4 +180,3 @@ void ContainerItemExtra::AdjustHealthPercent(float afHealthPerc)
 {
     fHealthMult = Larger(Smaller(afHealthPerc, 2.0f), 0.0f);
 }
-}   // namespace ns_ContainerItemExtra_AdjustHealthPercent

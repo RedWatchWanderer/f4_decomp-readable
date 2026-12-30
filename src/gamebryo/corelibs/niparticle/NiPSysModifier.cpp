@@ -13,6 +13,7 @@
 #include "shared/Member10_Object.h"
 #include "BSFixedString.h"
 #include "shared/NiBinaryStream.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c64e00
 namespace ns_NiPSysModifier_CopyMembers {
@@ -625,7 +626,6 @@ void* NiPSysModifier_scalar_deleting_dtor(Object* apArg1, int apArg2)
 
 // @f4 0x141c65310
 namespace ns_NiPSysModifier_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysModifier_ms_RTTI;
 
 class NiPSysModifier {

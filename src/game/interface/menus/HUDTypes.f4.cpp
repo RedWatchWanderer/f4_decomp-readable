@@ -6,6 +6,8 @@
 #include <new>
 #include "shared/XPChangeData.h"
 #include "shared/QUEST_DATA.h"
+#include "types/BGSLocation.h"
+#include "types/BGSQuestObjective.h"
 
 // @f4 0x140b37bc0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -77,7 +79,6 @@ public:
 
 
 // Partial declaration: only the fields up to the quest data, at their real offsets.
-class BGSLocation;
 class TESGlobal;
 class TESQuest {
 public:
@@ -106,7 +107,6 @@ public:
     QUEST_DATA data;
 };
 
-class BGSQuestObjective;
 
 enum MARKER_TYPE : int;
 

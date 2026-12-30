@@ -16,6 +16,10 @@
 #include "BSTArray.h"
 #include "shared/DispatchObject.h"
 #include "shared/BSPathingSolution.h"
+#include "types/IMovementParameters.h"
+#include "types/BSPathingGoal.h"
+#include "types/BSPathingFaceTarget.h"
+#include "types/MovementTweenerAgentOutputData.h"
 
 // @f4 0x142569f40
 namespace ns_PathFollowerStateTurnToAngle_ctor {
@@ -96,10 +100,6 @@ namespace ns_PathFollowerStateTurnToAngle_Update {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 
-class IMovementParameters : public BSIntrusiveRefCounted {
-public:
-  virtual ~IMovementParameters();
-};
 template <> class BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount> {
 public:
   IMovementParameters *value;
@@ -128,12 +128,6 @@ public:
   }
 };
 typedef BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount> ParameterRef;
-struct BSPathingGoal {
-  NiPoint3 TargetPoint;
-  float fTargetAngleTolerance;
-  BSPathingLocation Location;
-  float fZDelta, fGoalRadius, fNormalizedSpeedAtGoal;
-};
 
 class BSPathingRequest {
 public:
@@ -147,7 +141,6 @@ public:
 // The state interface omits these two nonvirtual methods from its declaration.
 extern bool IMovementState_RequestedMoving(const IMovementState *self);
 extern float IMovementState_DenormalizeSpeed(const IMovementState *self, float fSpeed);
-class BSPathingFaceTarget;
 class IMovementFaceTargetInterface : public IMovementInterface {
 public:
   virtual const BSPathingFaceTarget *GetFaceTarget() const;
@@ -202,16 +195,7 @@ public:
   float fPredictedGoalPathingDistance, fPredictedGoalSpeedAtGoal, fDistanceUntilAction, fRequestedSpeedAtAction;
   bool bValidGoalData, bPredictedGoalSoftGoalRadius, bValidActionData;
 };
-struct MovementTweenerAgentOutputData;
 
-class BSPathingFaceTarget {
-public:
-  bool IsWithinTolerance(const IMovementState &arState) const;
-  void ComputeTargetAngle(const IMovementState &arState, NiPoint3 &arRetAngle) const;
-  int eType;
-  NiPoint3 Point;
-  float fAngle, fAngleToleranceCCW, fAngleToleranceCW;
-};
 class IPathFollowerState {
 public:
   enum PATH_FOLLOWER_STATE_RESULT { PFSR_CONTINUE = 0, PFSR_FINISHED = 1 };

@@ -12,6 +12,8 @@
 #include <atomic>
 #include <string.h>
 #include <stdint.h>
+#include "types/ActorCause.h"
+#include "types/BGSLoadFormBuffer.h"
 
 // @f4 0x140facda0
 namespace ns_Explosion_Revert {
@@ -56,10 +58,6 @@ public:
   }
 };
 
-class ActorCause {
-public:
-  void DecRefCount() throw();
-};
 
 template <class T> class BSTSmartPointer {
 public:
@@ -73,7 +71,6 @@ public:
   }
 };
 
-class BGSLoadFormBuffer;
 
 class TESObjectREFR {
 public:

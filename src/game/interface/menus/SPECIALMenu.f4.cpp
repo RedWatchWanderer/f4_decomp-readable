@@ -15,6 +15,12 @@
 #include "shared/SWFToCodeFunctionHandler.h"
 #include "shared/NiColor.h"
 #include "BSTEventSink.h"
+#include "types/UIMessage.h"
+#include "types/HUDModeType.h"
+#include "types/ControlMap.h"
+#include "types/TESFullName.h"
+#include "TESObjectREFR.h"
+#include "types/NiNode.h"
 
 // @f4 0x140bb8780
 namespace ns_SPECIALMenu_ctor {
@@ -107,9 +113,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-class UIMessage;
 class IMenu;
-class HUDModeType;
 
 // Loads the menus' movies.  src: PC_PDB_2019 (class name)
 class BSScaleformManager {
@@ -187,12 +191,6 @@ namespace UserEvents {
         kContext_Menu = 3,
     };
 }
-// The map of the game's controls.  src: PC_PDB_2019 (class name)
-class ControlMap {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void PushInputContext(UserEvents::INPUT_CONTEXT_ID context);
-};
 // The control map.  src: PC_PDB_2019 (ControlMap* pinstanceS)
 extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
@@ -411,20 +409,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The name part of a form.  src: PC_PDB_2019 (class name); virtual order src: reasoned (the name at slot 8)
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    virtual void VirtualSlot01();
-    virtual void VirtualSlot02();
-    virtual void VirtualSlot03();
-    virtual void VirtualSlot04();
-    virtual void VirtualSlot05();
-    virtual void VirtualSlot06();
-    virtual void VirtualSlot07();
-    // The name.  src: modding community (CommonLibF4 TESFullName::GetFullName)
-    virtual const char* GetFullName() const;
-};
 
 // The parts of an NPC form before its name.  src: reasoned (the name at +120)
 class TESNPCHead {
@@ -446,12 +430,6 @@ public:
 // The player.  src: reasoned
 extern Actor* pPlayer_2;
 
-// Maps input to user events.  src: PC_PDB_2019 (class name)
-class ControlMap {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void SetTextEntryMode(bool enabled);
-};
 // The control map.  src: PC_PDB_2019 (ControlMap* pinstanceS)
 extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
@@ -581,20 +559,6 @@ public:
 }   // namespace GFx
 }   // namespace Scaleform
 
-// src: PC_PDB_2019 (TESFullName)
-class TESFullName
-{
-public:
-    virtual void Unk00();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void GetFullNameLength();
-    virtual const char* GetFullName() const;   // slot 8
-};
 
 // src: PC_PDB_2019 (TESNPC, reduced to its TESFullName part)
 class TESNPC
@@ -983,14 +947,6 @@ void SPECIALMenu::ConfirmReset()
 
 // @f4 0x140bba330
 namespace ns_SPECIALMenu_TryAccept {
-class TESFullName : public BaseFormComponent // src: RTTI and named virtual functions
-{
-public:
-    virtual unsigned int GetFullNameLength() const;
-    virtual const char* GetFullName() const;
-
-    BSFixedString fullName;
-};
 
 class TESActorBaseComponents : public TESForm // src: RTTI, with the component offset recovered from the calls
 {
@@ -1000,11 +956,6 @@ class TESActorBaseComponents : public TESForm // src: RTTI, with the component o
 
 class TESActorBase : public TESActorBaseComponents, public TESFullName {}; // src: RTTI
 class TESNPC : public TESActorBase {}; // src: RTTI
-class TESObjectREFR // src: PC_PDB_2019 0x14040bc60
-{
-public:
-    const char* GetBaseFullName() const;
-};
 
 class Actor : public TESObjectREFR // src: PC_PDB_2019 0x140da4320
 {
@@ -1182,7 +1133,6 @@ public:
     T* pPtr;
 };
 
-class NiNode;
 class TESCamera // src: RTTI and modding community
 {
 public:

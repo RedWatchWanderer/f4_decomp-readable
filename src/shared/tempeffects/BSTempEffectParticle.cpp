@@ -29,6 +29,17 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "NiMatrix3.h"
 #include "shared/NiTObjectArray.h"
+#include "types/NiNode.h"
+#include "types/BGSImpactData.h"
+#include "types/BGSDecalEmitter.h"
+#include "types/TESFullName.h"
+#include "types/TESObjectCELL.h"
+#include "types/BSTempEffect.h"
+#include "types/TaskQueueInterface.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/NiRTTI.h"
+#include "types/BSTempEffectParticle.h"
+#include "types/BGSParticleObjectCloneTask.h"
 
 // @f4 0x140734370
 namespace ns_BSTempEffectParticle_lambda_3917b636_operator_call {
@@ -189,26 +200,8 @@ namespace ns_BSTempEffectParticle_Spawn_NiMatrix3 {
 #define NIPOINT4_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class NiNode;
-class BGSImpactData;
-class BGSDecalEmitter;
 
-// src: PC_PDB_2019 0x140734770
-class TESFullName : public BaseFormComponent
-{
-public:
-    BSFixedString fullName;
-};
 
-class TESObjectCELL : public TESForm, public TESFullName
-{
-public:
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-    unsigned short sCellGameFlags;
-    unsigned char cCellState;
-};
 
 namespace BSModelDB
 {
@@ -378,16 +371,6 @@ public:
     unsigned int status;
 };
 
-// src: inferred from the base constructor at 0x14072e570 and Update at 0x14072e620
-class BSTempEffect : public NiRefObject
-{
-public:
-    float fLifetime;
-    TESObjectCELL* pCell;
-    float fAge;
-    bool bInitialized;
-    unsigned int uiEffectID;
-};
 
 
 // src: PC_PDB_2019 0x140734770
@@ -1004,9 +987,6 @@ public:
 };
 
 
-class NiNode : public NiAVObject
-{
-};
 
 namespace BSResource
 {
@@ -1091,13 +1071,7 @@ public:
 // ModelLoader* pinstanceS
 extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
-class BGSDecalEmitter;
 
-class TaskQueueInterface
-{
-public:
-    void QueueAddDecalEmitter(BGSDecalEmitter* apEmitter);
-};
 
 // The task queue interface singleton.
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
@@ -1712,7 +1686,6 @@ public:
     }
 };
 
-struct BSTObjectArenaScrapAlloc;
 template<class K, class V, class E, class A, int N, int M>
 class BSTBTreePolicy
 {
@@ -2749,21 +2722,14 @@ unsigned int NiParticleSystem_GetModifierCount(C* self)
 }   // namespace ns_NiParticleSystem_GetModifierCount
 
 // @f4 0x140736d10
-namespace ns_BSTempEffectParticle_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSTempEffectParticle_ms_RTTI;
 
-class BSTempEffectParticle {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* BSTempEffectParticle::GetRTTI() const
 {
     return &BSTempEffectParticle_ms_RTTI;
 }
-}   // namespace ns_BSTempEffectParticle_GetRTTI
 
 // @f4 0x140736d20
 namespace ns_NiTListBase_GetSize {
@@ -2879,20 +2845,11 @@ bool Object::BGSParticleObjectCloneTask_Process()
 }   // namespace ns_BGSParticleObjectCloneTask_Process
 
 // @f4 0x140736ef0
-namespace ns_BGSParticleObjectCloneTask_Run {
-// src: RTTI .?AVBGSParticleObjectCloneTask@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSParticleObjectCloneTask {
-public:
-    virtual void Run();  // vtable slot 2
-    virtual void Finish();  // vtable slot 3
-};
 
 // Does nothing in this class.
 void BGSParticleObjectCloneTask::Run()
 {
 }
-}   // namespace ns_BGSParticleObjectCloneTask_Run
 
 // @f4 0x140736f00
 namespace ns_BSTScrapSet_Entry_Set_NiAVObject {

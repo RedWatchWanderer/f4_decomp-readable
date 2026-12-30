@@ -10,6 +10,7 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/SaveSource.h"
 #include "shared/TESMagicTargetForm.h"
+#include "types/BGSMaterialSwap.h"
 
 // @f4 0x140327b50
 namespace ns_TESObjectACTI_ctor {
@@ -287,7 +288,6 @@ public:
   char pad0[0x28];
   static void LoadModelChunk(TESModel *, TESFile *);
 };
-class BGSMaterialSwap;
 class BGSModelMaterialSwap : public TESModel {
 public:
   void *pMaterialSwap;

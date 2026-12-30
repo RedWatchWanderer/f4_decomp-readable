@@ -4,6 +4,7 @@
 #include "shared/HashSlot.h"
 #include "shared/ValueBuffer.h"
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141a9c9e0
 namespace ns_hkResource_getContents_hkReferencedObject {
@@ -61,9 +62,6 @@ public:
 	unsigned int m_rules;
 };
 
-struct hkContainerHeapAllocator
-{
-};
 
 // A growable array. The capacity sits in the low bits of m_capacityAndFlags; the high bit
 // marks an array whose storage is not owned by the array itself.
@@ -176,12 +174,6 @@ void hkArrayBase_hkObjectSerialize_LocalFixup_clearAndDeallocate(ValueBuffer* bu
 
 // @f4 0x141a9cbc0
 namespace ns_hkArrayBase_hkObjectSerialize_GlobalFixup_expandOne {
-// src: PC_PDB_2019 0x141a9cbc0
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-};
 
 class hkArrayUtil
 {
@@ -409,7 +401,6 @@ public:
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator {};
 
 class hkArrayUtil
 {
@@ -417,14 +408,6 @@ public:
     static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
 };
 
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class Element, class Allocator>
 class hkArray : public hkArrayBase<Element>
@@ -520,13 +503,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[24];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {

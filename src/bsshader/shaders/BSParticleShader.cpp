@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 #include "shared/BSShader.h"
+#include "types/ID3D11Buffer.h"
 
 // @f4 0x1428bee80
 uint64_t BSShader_ctor(uint64_t, uint64_t);
@@ -359,8 +360,6 @@ void BSParticleShader_GetTechniqueName(void* self, uint32_t kind, char* buffer, 
 }
 
 // @f4 0x1428bfd90
-namespace ns_BSParticleShader_GeometrySetupConstantWorldViewProj {
-struct ID3D11Buffer;
 
 namespace DirectX {
 struct __declspec(align(16)) XMMATRIX {
@@ -470,7 +469,6 @@ void BSParticleShader::GeometrySetupConstantWorldViewProj(unsigned int technique
         *destination = transpose;
     }
 }
-}   // namespace ns_BSParticleShader_GeometrySetupConstantWorldViewProj
 
 // @f4 0x1428bff30
 namespace ns_BSParticleShader_scalar_deleting_dtor {

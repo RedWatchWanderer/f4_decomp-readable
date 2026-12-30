@@ -18,6 +18,8 @@
 #include "shared/RegistryKey.h"
 #include "TESForm.h"
 #include "Actor.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSEquipSlot.h"
 
 // @f4 0x140842090
 namespace ns_AimModel_lambda_3917b636_operator_call {
@@ -853,8 +855,6 @@ public:
 };
 
 
-class TBO_InstanceData;
-class BGSEquipSlot;
 
 
 // src: PC_PDB_2019 (BGSEntryPoint::HandleEntryPoint)

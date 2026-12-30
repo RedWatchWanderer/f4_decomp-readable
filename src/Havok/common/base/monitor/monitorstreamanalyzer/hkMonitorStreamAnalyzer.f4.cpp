@@ -84,7 +84,6 @@ void hkMonitorStreamAnalyzer::writeStatistics(hkOstream& outStream, int reportLe
 }   // namespace ns_hkMonitorStreamAnalyzer_writeStatistics
 
 // @f4 0x141a9f380
-namespace ns_hkMonitorStreamAnalyzer_writeRawStatistics {
 // Havok 2014.1 hkMonitorStream.h
 class hkMonitorStream
 {
@@ -294,7 +293,6 @@ void hkMonitorStreamAnalyzer::writeRawStatistics(hkOstream& os)
 		}
 	}
 }
-}   // namespace ns_hkMonitorStreamAnalyzer_writeRawStatistics
 
 // @f4 0x141a9f9f0
 namespace ns_hkMonitorStreamAnalyzer_drawThreadsToTga {

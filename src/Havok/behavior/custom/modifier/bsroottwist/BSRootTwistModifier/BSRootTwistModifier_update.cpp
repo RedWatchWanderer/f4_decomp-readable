@@ -1,6 +1,6 @@
 #include "hkPlanarPrelude.h"
+#include "hkbContext.h"
 
-class hkbContext;
 class hkbModifier
 {
 public:

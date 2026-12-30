@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "shared/hkStringMapOperations.h"
+#include "types/hkMonitorStreamColorTable.h"
 
 // @f4 0x141aa0b10
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -608,7 +609,6 @@ namespace ns_hkMonitorStreamAnalyzer_writeStatisticsDetailsToTexture {
 #endif
 
 class hkMonitorStreamAnalyzer;
-struct hkMonitorStreamColorTable;
 struct hkMonitorStreamFrameInfo;
 // havok/source/common/base/monitor/monitorstreamanalyzer/hkmonitorstreamanalyzer.h:175  (size 0x30)
 class hkMonitorStreamAnalyzer
@@ -674,13 +674,6 @@ struct hkMonitorStreamFrameInfo
     int m_threadId;   // 0x1c
     int m_frameStreamStart;   // 0x20
     int m_frameStreamEnd;   // 0x24
-};
-// havok/source/common/base/monitor/monitorstreamanalyzer/hkmonitorstreamanalyzer.h:128  (size 0x28)
-struct hkMonitorStreamColorTable : public hkReferencedObject
-{
-    struct ColorPair;
-    hkArray<hkMonitorStreamColorTable::ColorPair,hkContainerHeapAllocator> m_colorPairs;   // 0x10
-    unsigned int m_defaultColor;   // 0x20
 };
 extern "C" int hkString_memSet(void const * buf1, void const * buf2, int n);   // hkString::memCmp (its decorated name ?memCmp@hkString@@YAHPEBX0H@Z is not in the checker's symbol map, so the call binds by address)
 extern "C" void drawNumber(int nr, int currentY, int outputPixelWidth, int* texture);   // drawNumber (signature not parsed)
@@ -858,7 +851,6 @@ namespace ns_hkMonitorStreamAnalyzer_getTimerLimits {
 #endif
 
 class hkMonitorStreamAnalyzer;
-struct hkMonitorStreamColorTable;
 struct hkMonitorStreamFrameInfo;
 // havok/source/common/base/monitor/monitorstreamanalyzer/hkmonitorstreamanalyzer.h:175  (size 0x30)
 class hkMonitorStreamAnalyzer
@@ -916,13 +908,6 @@ struct hkMonitorStreamFrameInfo
     int m_threadId;   // 0x1c
     int m_frameStreamStart;   // 0x20
     int m_frameStreamEnd;   // 0x24
-};
-// havok/source/common/base/monitor/monitorstreamanalyzer/hkmonitorstreamanalyzer.h:128  (size 0x28)
-struct hkMonitorStreamColorTable : public hkReferencedObject
-{
-    struct ColorPair;
-    hkArray<hkMonitorStreamColorTable::ColorPair,hkContainerHeapAllocator> m_colorPairs;   // 0x10
-    unsigned int m_defaultColor;   // 0x20
 };
 static void rebase(hkArray<hkMonitorStreamAnalyzer::Node *,hkContainerHeapAllocator>& rootNodes, double hdt, double dt);   // _rebase (PDB 1.10.155, hkMonitorStreamAnalyzer.cpp:2736-2746)
 static bool needsRebase(hkArray<hkMonitorStreamAnalyzer::Node *,hkContainerHeapAllocator>& rootNodes, double halfRange, double& maxSoFar);   // _needsRebase (PDB 1.10.155, hkMonitorStreamAnalyzer.cpp:2749-2760)

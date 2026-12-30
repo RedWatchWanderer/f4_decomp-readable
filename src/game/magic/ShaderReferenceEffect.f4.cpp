@@ -13,6 +13,10 @@
 #include "shared/ReferenceEffectController.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "types/BSEffectShaderData.h"
+#include "types/NiNode.h"
+#include "NiObject.h"
+#include "types/BSMagicShaderParticles.h"
 
 // @f4 0x140c7ffb0
 namespace ns_ShaderReferenceEffect_ctor {
@@ -190,7 +194,6 @@ extern PlayerCharacter *pPlayer_2;
 
 class TESEffectShader;
 class TESBoundObject;
-class BSEffectShaderData;
 
 class ReferenceEffectController;
 struct ControllerMethods {
@@ -291,7 +294,6 @@ namespace ns_ShaderReferenceEffect_UpdatePosition {
 class NiNode;
 class NiRTTI;
 class TESObjectCELL;
-class BSEffectShaderData;
 class TESBoundObject;
 
 // A reference-counted object.  src: RTTI (NiRefObject)
@@ -668,8 +670,6 @@ void ShaderReferenceEffect::UpdatePosition()
 namespace ns_ShaderReferenceEffect_Update3D {
 // addr: 0x140c80d20
 
-class NiNode;
-class BSEffectShaderData;
 
 struct Handle
 {
@@ -686,15 +686,6 @@ struct HandleRefObject
     volatile long count;
 };
 
-class NiObject
-{
-public:
-    virtual void v0();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void v3();
-    virtual NiNode* IsNode() throw();
-};
 
 class TESObjectREFR
 {
@@ -1377,11 +1368,9 @@ void ShaderReferenceEffect::ClearTarget() {
 // @f4 0x140c81400
 namespace ns_ShaderReferenceEffect_GetStackableMatch {
 class NiTexture;
-class NiNode;
 class TESObjectCELL;
 class TESObjectREFR;
 class TESEffectShader;
-class BSEffectShaderData;
 
 
 
@@ -1510,9 +1499,6 @@ protected:
     uint16_t referenceFlags;
 };
 
-class BSMagicShaderParticles {
-    unsigned char particleState[0x20];
-};
 
 class TESBoundObject;
 class ShaderReferenceEffect : public ReferenceEffect {
@@ -2114,20 +2100,6 @@ public:
     static __declspec(noalias) bool GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& pointer);
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 class NiTexture : public NiRefObject {};
 

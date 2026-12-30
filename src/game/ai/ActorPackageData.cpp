@@ -9,21 +9,15 @@
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "types/ActorPackageData.h"
 
 // @f4 0x140e228d0
-namespace ns_ActorPackageData_dtor {
 // The destructor of ActorPackageData: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
-// src: RTTI
-class ActorPackageData {
-public:
-    virtual ~ActorPackageData();
-};
 
 ActorPackageData::~ActorPackageData()
 {
 }
-}   // namespace ns_ActorPackageData_dtor
 
 // @f4 0x140e229c0
 namespace ns_ActorPackageData_CreateActorPackageDataFromType {

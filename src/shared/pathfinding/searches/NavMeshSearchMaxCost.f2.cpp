@@ -7,11 +7,12 @@
 #include "shared/NavmeshSearchLedgeFilter.h"
 #include "shared/BSPathingRequest.h"
 #include "shared/INavmeshSearchFilterSet.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/NavmeshSearchBadNodeFilter.h"
 
 // @f4 0x14078c5b0
 namespace ns_NavMeshSearchMaxCost_FindClosestPoint {
-struct BSFastNavmeshEdgeHandle;
-class BSNavmeshInfo;
 class BSPathingAvoidNodeArray;
 class BSTSmallArrayHeapAllocatorCore;
 class NiPoint3 {
@@ -108,10 +109,6 @@ struct NavmeshSearchDoorFilter {
     if (p && !_InterlockedDecrement(&p->refCount))
       delete p;
   }
-};
-struct NavmeshSearchBadNodeFilter {
-  const BSScrapArray<BSFastNavmeshEdgeHandle> *rBadNodes;
-  float fBadNodeCostMultiplier;
 };
 struct NavmeshSearchTriangleFlagFilter {
   BSTSmallArrayHeapAllocatorCore allocator;

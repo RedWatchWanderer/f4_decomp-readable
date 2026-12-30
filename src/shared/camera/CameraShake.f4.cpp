@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "Setting.h"
 #include "NiPointer.h"
+#include "types/NiNode.h"
 
 // @f4 0x14082e300
 namespace ns_ShakeData_ctor {
@@ -139,9 +140,6 @@ namespace
 
 // @f4 0x14082e420
 namespace ns_ShakeData_dtor {
-class NiNode : public NiRefObject
-{
-};
 
 
 namespace BSModelDB

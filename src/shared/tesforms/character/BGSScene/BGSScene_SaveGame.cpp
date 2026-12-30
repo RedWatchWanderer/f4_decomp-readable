@@ -1,6 +1,7 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "types/BGSScenePhase.h"
 
 class BGSSaveGameBuffer {
 public:
@@ -108,10 +109,6 @@ public:
 template <class T, class Alloc = BSTArrayHeapAllocator> class BSTArray : public Alloc, public BSTArrayBase {
 public:
     T& operator[](unsigned int i) { return static_cast<T*>(this->data)[i]; }
-};
-class BGSScenePhase {
-public:
-    void SaveGame(BGSSaveFormBuffer*);
 };
 class BGSSceneAction {
 public:

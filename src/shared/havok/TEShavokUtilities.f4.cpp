@@ -8,6 +8,10 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "types/hknpMotionIdBaseDiscriminant.h"
+#include "types/bhkPhysicsSystem.h"
+#include "types/NiCollisionObject.h"
+#include "types/bhkNPCollisionObjectBase.h"
 
 // @f4 0x14063bfc0
 namespace ns_TESHavokUtilities_SetTelekinesisObject {
@@ -333,7 +337,6 @@ namespace ns_TEShavokUtilities_lambda_4e443c26_operator_call {
 // src: PC_PDB_2019 0x14063e170 (lambda in Shared/Havok/TEShavokUtilities.cpp)
 
 struct hknpBodyIdBaseDiscriminant;
-struct hknpMotionIdBaseDiscriminant;
 
 
 
@@ -600,7 +603,6 @@ struct Monitor
     }
 };
 
-class bhkPhysicsSystem;
 class hknpCollisionQueryDispatcherBase;
 class hknpBSWorld
 {
@@ -609,13 +611,6 @@ class hknpBSWorld
     const hknpCollisionQueryDispatcherBase *m_collisionQueryDispatcher;
 };
 
-struct hknpBody
-{
-    hkTransformf m_transform;
-    unsigned m_pad40;
-    unsigned m_flags;
-    const hknpShape *m_shape;
-};
 class bhkNPCollisionObject;
 struct hknpQueryFilterData
 {
@@ -762,7 +757,6 @@ struct hknpBodyId
     hknpBodyId() : m_serialAndIndex(0x7fffffff) {}
     unsigned m_serialAndIndex;
 };
-class NiAVObject;
 class bhkNPCollisionObject
 {
   public:
@@ -1127,20 +1121,7 @@ public:
 };
 
 
-// src: RTTI
-// src: modding community
-class NiCollisionObject : public NiObject
-{
-private:
-    class NiAVObject* m_pkTarget;
-};
 
-// src: PC_PDB_2019
-class bhkNPCollisionObjectBase : public NiCollisionObject
-{
-private:
-    uint16_t m_flags;
-};
 
 
 // src: PC_PDB_2019
@@ -1429,12 +1410,6 @@ public:
     hknpThreadSafetyCheck& m_check;
 };
 
-struct hknpBodyId
-{
-    unsigned int value() const { return m_serialAndIndex; }
-
-    unsigned int m_serialAndIndex;
-};
 
 class hkBitField
 {
@@ -1447,21 +1422,7 @@ public:
     int m_numBits;
 };
 
-template <class KEY>
-struct hkMapOperations
-{
-};
 
-template <class KEY, class VAL, class OPS>
-class hkMapBase
-{
-public:
-    VAL getWithDefault(KEY key, VAL def) const;
-
-    void* m_elem;
-    int m_numElems;
-    int m_hashMod;
-};
 
 class hknpBodyManager
 {

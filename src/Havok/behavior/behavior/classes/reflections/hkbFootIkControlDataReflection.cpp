@@ -35,7 +35,6 @@ void* Obj::hkbFootIkControlData_ctor()
 }   // namespace ns_hkbFootIkControlData_ctor
 
 // @f4 0x141de8dc0
-namespace ns_hkbFootIkGains_ctor {
 class hkbFootIkGains {
 public:
     hkbFootIkGains(class hkFinishLoadedObjectFlag);
@@ -44,7 +43,6 @@ public:
 hkbFootIkGains::hkbFootIkGains(class hkFinishLoadedObjectFlag)
 {
 }
-}   // namespace ns_hkbFootIkGains_ctor
 
 // @f4 0x141de8dd0
 namespace ns_hkbFootIkControlData_operator_new {

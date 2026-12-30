@@ -1,13 +1,9 @@
 #include "f4_common.h"
 #include "BSExtraData.h"
+#include "types/ExtraDataList.h"
 
-class ExtraDataList;
 class MemoryManager;
 void ExtraDataList_AddRoomLinkedPortalRef(uint8_t *self,int *a2);
-class ExtraDataList {
-public:
-    ::BSExtraData * GetExtraData(unsigned char) const;
-};
 class MemoryManager {
     friend void ::ExtraDataList_AddRoomLinkedPortalRef(uint8_t *self,int *a2);
 public:

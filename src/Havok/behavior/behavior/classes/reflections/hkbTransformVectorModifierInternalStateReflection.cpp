@@ -5,6 +5,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141de8890
 namespace ns_finishLoadedObjecthkbTransformVectorModifierInternalState {
@@ -116,12 +117,6 @@ void hkbTransformVectorModifierInternalState_operator_delete(GameObject* object,
 namespace ns_hkbTransformVectorModifierInternalState_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 class hkMemoryRouter {
 public:

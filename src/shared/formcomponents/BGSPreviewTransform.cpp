@@ -5,12 +5,11 @@
 #include <xmmintrin.h>
 #include <stdint.h>
 #include "TESForm.h"
+#include "types/BGSTransform.h"
 
 // @f4 0x1400549e0
-namespace ns_BGSPreviewTransform_ctor {
 class BGSPreviewTransform;
 
-class BGSTransform;
 class BGSPreviewTransform {
 public:
     BGSPreviewTransform();
@@ -23,7 +22,6 @@ BGSPreviewTransform::BGSPreviewTransform()
 {
     transformData = 0;
 }
-}   // namespace ns_BGSPreviewTransform_ctor
 
 // @f4 0x140054a00
 namespace ns_BGSPreviewTransform_InitializeDataComponent {
@@ -182,7 +180,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_BGSTransform_DEFINED
 #define F4_FORM_REFERENCE_BGSTransform_DEFINED
-class BGSTransform : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);

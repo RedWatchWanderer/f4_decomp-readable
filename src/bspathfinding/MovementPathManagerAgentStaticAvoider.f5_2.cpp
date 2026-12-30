@@ -13,6 +13,11 @@
 #include "BSPathingLocation.h"
 #include "IMovementState.h"
 #include "shared/BSPathingActorAttributes.h"
+#include "types/MovementErrorTracker.h"
+#include "types/BSPathingRequest.h"
+#include "types/MovementAgent.h"
+#include "types/IMovementQueryStaticAvoider.h"
+#include "types/IMovementSetStaticAvoider.h"
 
 // @f4 0x14252e6e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -32,16 +37,6 @@ extern BSPathingLocation *BSPathingLocation_ctor_NiPoint3(BSPathingLocation *, c
 extern BSPathingLocation &BSPathingLocation_operator_assign(BSPathingLocation *, const BSPathingLocation &);
 extern void BSPathingLocation_dtor(BSPathingLocation *);
 
-class MovementErrorTracker {
-  public:
-    char Frames[24];
-    float fTimeWindow, fTotalTime, fTotalError, fTotalErrorXY;
-    float fTotalPredictedDisplacement, fTotalActualDisplacement;
-    unsigned short ErrorBufferSize, ErrorFrameCurrentIndex;
-    bool Buffering;
-    void AddFrame(const NiPoint3 &, const NiPoint3 &, float);
-    bool IsActorStuck() const;
-};
 
 class BSPathingAvoidNode {
   public:
@@ -81,11 +76,6 @@ unsigned BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_Add(AvoidNode
 }
 
 
-class BSPathingRequest {
-  public:
-    char requestData[192];
-    BSPathingActorAttributes ActorAttributes;
-};
 
 class MovementMessage {
   public:
@@ -152,11 +142,6 @@ struct MovementPathManagerAgentReturnData {
     float fFailureRadius;
 };
 
-struct MovementAgent {
-    virtual ~MovementAgent();
-    long uiRefCount;
-    IMovementState *pMovementState;
-};
 
 struct IMovementPathManagerAgent {
     virtual void PathManagerUpdate(const MovementPathManagerUpdateData &,
@@ -165,13 +150,7 @@ struct IMovementPathManagerAgent {
 
 struct MovementPathManagerAgent : MovementAgent, IMovementPathManagerAgent {};
 
-struct IMovementQueryStaticAvoider {
-    virtual ~IMovementQueryStaticAvoider();
-};
 
-struct IMovementSetStaticAvoider {
-    virtual ~IMovementSetStaticAvoider();
-};
 
 class MovementPathManagerAgentStaticAvoider : public MovementPathManagerAgent,
                                               public IMovementQueryStaticAvoider,

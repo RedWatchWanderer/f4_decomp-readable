@@ -13,6 +13,9 @@
 #include "shared/hkObj.h"
 #include "shared/hkStringMapOperations.h"
 #include "fields/hkbBehaviorGraph.h"
+#include "types/hkbCompiledExpressionSet.h"
+#include "hkbContext.h"
+#include "types/hkbExpressionDataArray.h"
 
 // @f4 0x141ed09a0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -72,7 +75,6 @@ public:
     hkArray<hkbExpressionData> m_expressionsData;   // 10
 };
 
-class hkbCompiledExpressionSet;
 
 // src: Havok (hkbNodeType)
 enum hkbNodeType
@@ -283,7 +285,6 @@ void hkbEvaluateExpressionModifier::update(const hkbContext &context, float time
 // @f4 0x141ed0f90
 namespace ns_hkbEvaluateExpressionModifier_activate {
 // The context the behaviour graph activates a modifier in.
-class hkbContext;
 
 // One expression of an evaluate-expression modifier.
 struct hkbExpressionData
@@ -733,7 +734,6 @@ void hkbEvaluateExpressionModifier::removeWhiteSpacesFromBeginAndEnd(hkStringBuf
 }   // namespace ns_hkbEvaluateExpressionModifier_removeWhiteSpacesFromBeginAndEnd
 
 // @f4 0x141ed1d50
-namespace ns_hkbEvaluateExpressionModifier_ctor_hkFinishLoadedObjectFlag {
 class hkbNode {
 public:
   virtual ~hkbNode();
@@ -768,7 +768,6 @@ hkbEvaluateExpressionModifier::hkbEvaluateExpressionModifier(hkFinishLoadedObjec
   if (f.m_finishing) m_flagByte = 0x49;
   m_flags |= 2;
 }
-}   // namespace ns_hkbEvaluateExpressionModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141ed1ea0
 namespace ns_hkbEvaluateExpressionModifier_copyResultToVariable_signed_char {
@@ -909,13 +908,7 @@ class hkbModifier : public hkbNode
 {
 };
 
-class hkbExpressionDataArray : public hkReferencedObject
-{
-};
 
-class hkbCompiledExpressionSet : public hkReferencedObject
-{
-};
 
 class hkbEvaluateExpressionModifier : public hkbModifier
 {

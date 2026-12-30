@@ -8,6 +8,9 @@
 #include "havok_base.h"
 #include "hkbContext.h"
 #include "shared/hkbVariableValue.h"
+#include "types/hkbSequencedData.h"
+#include "types/hkbEventPayload.h"
+#include "types/hkbSymbolIdMap.h"
 
 // @f4 0x141a789e0
 namespace ns_hkbEventSequencedData_ctor_hkbSequencedData {
@@ -25,12 +28,6 @@ public:
     int m_capacityAndFlags;
 };
 
-class hkbSequencedData : public hkReferencedObject
-{
-public:
-    hkbSequencedData() {}
-    virtual ~hkbSequencedData();
-};
 
 class hkbEventSequencedData : public hkbSequencedData
 {
@@ -51,7 +48,6 @@ hkbEventSequencedData::hkbEventSequencedData()
 
 // @f4 0x141a78c30
 namespace ns_hkbEventSequencedData_update {
-class hkbEventPayload;
 class hkbNode : public hkReferencedObject {};
 class hkbSequence : public hkbNode {};
 
@@ -103,10 +99,6 @@ private:
 
 class hkbEventQueue : public hkQueue<hkbEvent> {};
 
-class hkbSymbolIdMap : public hkReferencedObject {
-public:
-    virtual int getExternal(int internalId) const;
-};
 
 class hkbEventSequencedData : public hkReferencedObject {
 public:
@@ -337,10 +329,6 @@ private:
     hkbBehaviorGraph* m_rootBehavior;
 };
 
-// src: PC_PDB_2019 0x141a79110 (base class)
-class hkbSequencedData : public hkReferencedObject
-{
-};
 
 // src: PC_PDB_2019 0x141a79110 (layout)
 class hkbBoolVariableSequencedData : public hkbSequencedData
@@ -648,7 +636,6 @@ hkArray<hkbRealVariableSequencedData::Sample, hkContainerHeapAllocator>::operato
 namespace ns_hkArray_operator_assign_hkbEventSequencedData {
 #define s_alloc hkContainerHeapAllocator_s_alloc
 
-class hkbEventPayload;
 class hkbNode;
 
 struct hkbEvent

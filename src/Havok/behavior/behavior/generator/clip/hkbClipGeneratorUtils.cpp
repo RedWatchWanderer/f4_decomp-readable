@@ -7,6 +7,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "shared/hkBitFieldStorage.h"
+#include "types/hkbClipGeneratorUtils.h"
 
 // @f4 0x1419ac9f0
 namespace ns_hkbClipGeneratorUtils_convertTrackPoseToBonePose {
@@ -304,7 +305,6 @@ void hkbClipGeneratorUtils::initializeFloatSlots(hkbGeneratorOutput& output, int
 }   // namespace ns_hkbClipGeneratorUtils_initializeFloatSlots
 
 // @f4 0x1419ae160
-namespace ns_hkbClipGeneratorUtils_decompressAnimation {
 class hkQsTransformf;
 
 class hkaAnimation
@@ -332,18 +332,12 @@ public:
     hkaAnimationBinding* m_binding;
 };
 
-class hkbClipGeneratorUtils
-{
-public:
-    static void decompressAnimation(const hkbClipGenerator& clip, int echoIndex, float localTime, const hkQsTransformf* referencePose, const float* referenceFloats, int numTransformTracks, int numFloatTracks, hkQsTransformf* transformTracks, float* floatTracks);
-};
 
 // src: PC_PDB_2019 0x1419ae160
 void hkbClipGeneratorUtils::decompressAnimation(const hkbClipGenerator& clip, int echoIndex, float localTime, const hkQsTransformf* referencePose, const float* referenceFloats, int numTransformTracks, int numFloatTracks, hkQsTransformf* transformTracks, float* floatTracks)
 {
     clip.m_binding->m_animation->sampleTracks(localTime, numTransformTracks, transformTracks, numFloatTracks, floatTracks);
 }
-}   // namespace ns_hkbClipGeneratorUtils_decompressAnimation
 
 // @f4 0x1419ae1a0
 namespace ns_hkbClipGeneratorUtils_applyUserPartitions {

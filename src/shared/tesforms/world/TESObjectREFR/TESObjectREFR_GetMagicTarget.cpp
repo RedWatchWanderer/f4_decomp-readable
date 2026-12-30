@@ -14,14 +14,15 @@
 #include "MemoryManager.h"
 #include <new>
 #include "shared/TESMagicTargetForm.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/BaseExtraList.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
 }
 class BGSInventoryList;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
-struct LOADED_REF_DATA;
 class TESObjectCELL;
 namespace BGSInventoryListEvent {
     struct Event;
@@ -63,14 +64,6 @@ class TESBoundObject : public TESForm {
 
 
 
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(unsigned char aucType) const;
-    BSExtraData* AddExtra(BSExtraData* apExtra);
-    BSExtraData* pHead;   // 0x0
-    BSExtraData** ppTail;   // 0x8
-    unsigned char* pPresence;   // 0x10
-};
 
 class ExtraDataList {
 public:

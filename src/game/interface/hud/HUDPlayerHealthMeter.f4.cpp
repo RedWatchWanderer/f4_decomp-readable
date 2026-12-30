@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSTEventSink.h"
 #include "shared/BSTValueRequestEvent.h"
+#include "types/CurrentRadsPercentOfLethal.h"
 
 // @f4 0x140a81ac0
 namespace ns_HUDPlayerHealthMeter_UpdateRadsBar {
@@ -48,9 +49,6 @@ public:
 	bool bHasValue;
 };
 
-struct CurrentRadsPercentOfLethal
-{
-};
 
 // A value event as the sink hands it out: the latest value (if any) and whether it changed since the last read.
 template <class T>

@@ -8,6 +8,8 @@
 #include "shared/hkObj.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkStreamReader.h"
+#include "types/hkSeekableStreamReader.h"
 
 // @f4 0x141749970
 namespace ns_hkBufferedStreamReader_ctor {
@@ -401,28 +403,11 @@ hkResult hkBufferedStreamReader_seek(hkBufferedStreamReader* object, uint64_t of
 }   // namespace ns_hkBufferedStreamReader_seek
 
 // @f4 0x141749d60
-namespace ns_hkBufferedStreamReader_tell {
 
 
 
 
-class hkStreamReader : public hkReferencedObject {
-public:
-    virtual hkBool isOk() const = 0;
-    virtual int read(void* buf, int nbytes) = 0;
-    virtual int skip(int nbytes);
-    virtual int peek(void* buf, int nbytes);
-};
 
-class hkSeekableStreamReader : public hkStreamReader {
-public:
-    enum SeekWhence {
-    };
-
-    virtual hkSeekableStreamReader* isSeekTellSupported();
-    virtual hkResult seek(int offset, SeekWhence whence) = 0;
-    virtual int tell() const = 0;
-};
 
 class hkBufferedStreamReader : public hkSeekableStreamReader {
 public:
@@ -449,7 +434,6 @@ int hkBufferedStreamReader::tell() const
         return childPos - m_buf.m_count + m_buf.m_position;
     return -1;
 }
-}   // namespace ns_hkBufferedStreamReader_tell
 
 // @f4 0x141749da0
 namespace ns_hkBufferedStreamReader_Buffer_ctor {

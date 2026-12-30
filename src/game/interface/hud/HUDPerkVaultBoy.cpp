@@ -23,6 +23,7 @@
 #include "BSTEventSource.h"
 #include "MemoryManager.h"
 #include "BSTEventSink.h"
+#include "shared/BSGFxDisplayObject.h"
 
 // @f4 0x140a764d0
 namespace ns_HUDPerkVaultBoy_ctor {
@@ -137,7 +138,6 @@ struct HUDComponentState
     bool hidden;
 };
 
-class BSGFxDisplayObject;
 struct HUDPerkVaultBoy
 {
     const void* const* dispatch;

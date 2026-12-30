@@ -31,6 +31,9 @@
 #include "shared/ScatterTableEntry.h"
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
+#include "types/NiNode.h"
+#include "types/NiRTTI.h"
+#include "types/NiCollisionObject.h"
 
 // @f4 0x141ba13a0
 namespace ns_BSFlattenedBoneTree_GetBoneByTransform {
@@ -542,10 +545,6 @@ public:
     }
 };
 
-class NiNode {
-public:
-    uint64_t ullNodeData[40];
-};
 
 class BSFlattenedBoneTree : public NiNode {
 public:
@@ -768,12 +767,6 @@ namespace ns_BSFlattenedBoneTree_Find {
 
 class NiNode;
 
-// Run-time type information of a scene graph class.  src: modding community (class name)
-class NiRTTI {
-public:
-    const char* name;
-    const NiRTTI* baseRTTI;
-};
 
 // Base of the scene graph objects.  src: PC_PDB_2019 (class name)
 class NiAVObject {
@@ -2089,7 +2082,6 @@ uint32_t Anonymous_namespace_ChildBoneAccumArrayScrap::AddUninitialized()
 
 // @f4 0x141ba33b0
 namespace ns_CanBeCollapsed {
-class NiCollisionObject;
 class NiNode;
 class NiTimeController;
 
@@ -2191,7 +2183,6 @@ void NiCamera::BSTArray_ChildBoneAccum_BSScrapArrayAllocator_Clear(bool enable)
 
 // @f4 0x141ba3490
 namespace ns_BSFlattenedBoneTree_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSFlattenedBoneTree_ms_RTTI;
 
 class BSFlattenedBoneTree {

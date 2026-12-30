@@ -6,6 +6,15 @@
 #include "BSSimpleList.h"
 #include <new>
 #include "BSTArray.h"
+#include "TESForm.h"
+#include "TESObjectREFR.h"
+#include "types/TESTopic.h"
+#include "types/TESTopicInfo.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSStoryTeller.h"
+#include "types/DialogueItem.h"
+#include "types/BGSTopicSubtypeUnion.h"
 
 // @f4 0x1405a0e50
 namespace ns_BGSTopicSubtypeUnion_ctor {
@@ -45,14 +54,6 @@ namespace ns_BGSTopicSubtypeUnion_GetTopicInfo {
 // addr: 0x1405a0e70
 // src: Fallout 4 0x1405a0e70
 
-struct TESForm;
-struct TESObjectREFR;
-struct TESTopic;
-struct TESTopicInfo;
-struct BGSDialogueBranch;
-struct BGSKeyword;
-struct BGSStoryTeller;
-struct DialogueItem;
 
 struct SubtypeData
 {
@@ -60,15 +61,6 @@ struct SubtypeData
     int pad[9];
 };
 
-struct BGSTopicSubtypeUnion
-{
-    int eMode;
-    union
-    {
-        int eGeneralTopicSubtype;
-        unsigned int uiSpecificTopicID;
-    };
-};
 
 extern SubtypeData pTopicSubtypeData_0_eType[];
 extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;

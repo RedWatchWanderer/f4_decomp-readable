@@ -1,6 +1,7 @@
 // Functions of Havok/animation/physicsbridge/penetration/hkaNpRagdollPenetrationDetector in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkaNpRagdollRaycastInterface.h"
 
 // @f4 0x141e19e50
 namespace ns_hkaNpRagdollPenetrationDetector_ctor {
@@ -11,7 +12,6 @@ public:
     hkArray<short> m_parentIndices;
     hkArray<hkaBone> m_bones;
 };
-class hkaNpRagdollRaycastInterface;
 class hkaNpRagdollPenetrationDetector:public hkReferencedObject {
 public:
     struct Setup {const hkaSkeleton* m_ragdollSkeleton;hkaNpRagdollRaycastInterface* m_raycastInterface;};

@@ -6,6 +6,7 @@
 #include <new>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "types/BSInstanceTriShape.h"
 
 // @f4 0x1403c5c00
 namespace ns_CellGrassData_dtor {
@@ -69,9 +70,6 @@ public:
     void* pData;
 };
 
-class BSInstanceTriShape : public NiRefObject
-{
-};
 
 
 class CellGrassData

@@ -9,6 +9,7 @@
 #include "shared/BSPathingRequest.h"
 #include "shared/MovementMessage.h"
 #include "shared/IPathBuilder.h"
+#include "types/BSVirtualPathingNode.h"
 
 // The two location calls take the receiver first. The shared layout has no methods.
 extern bool BSPathingLocation_ResolveNavMeshInfoOnly(BSPathingLocation *self);
@@ -104,11 +105,6 @@ template <> class BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCo
     MovementMessage *pPtr;
 };
 
-class BSVirtualPathingNode {
-  public:
-    BSPathingLocation Location;
-    BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> spActionAtNode;
-};
 
 template <class T, int N> class BSTSmallArray;
 template <>

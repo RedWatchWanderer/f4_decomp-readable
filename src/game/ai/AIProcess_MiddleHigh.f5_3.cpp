@@ -5,13 +5,13 @@
 #include <intrin.h>
 #include "shared/HandleManager.h"
 #include "NiPointer.h"
+#include "types/Calendar.h"
+#include "types/DoorTeleportData.h"
 
 // @f4 0x140e80ba0
 namespace ns_AIProcess_ProcessActivate_MiddleHigh {
 class AIProcess;
 class Actor;
-class Calendar;
-class DoorTeleportData;
 class ObjectstoAcquire;
 class TESObjectCELL;
 class TESPackage;

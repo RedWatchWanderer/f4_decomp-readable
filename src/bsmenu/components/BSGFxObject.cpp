@@ -4,6 +4,8 @@
 #include <memory>
 #include <stdint.h>
 #include <string.h>
+#include "types/BSGFxFunctionBase.h"
+#include "types/BSFixedStringCS.h"
 
 // @f4 0x1420f0690
 namespace ns_BSGFxObject_BSGFxObjectInit_ctor {
@@ -274,7 +276,6 @@ private:
 extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern "C" void BSTArrayBase_ctor(BSTArrayBase* array);
 
-class BSGFxFunctionBase;
 
 template <class T, class Allocator>
 class BSTArray {
@@ -294,10 +295,6 @@ class UsesBSGFXFunctionHandler {
     BSTArray<std::unique_ptr<BSGFxFunctionBase>, BSTArrayHeapAllocator> functions;
 };
 
-class BSFixedStringCS {
-public:
-    const char* QString() const;
-};
 
 class BSGFxObject : public Scaleform::GFx::Value, public UsesBSGFXFunctionHandler {
 public:

@@ -58,6 +58,15 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "BSExtraData.h"
 #include "Actor.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "TESForm.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/TESObjectCELL.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpMaterialIdBaseDiscriminant.h"
 
 // @f4 0x140235c90
 namespace ns_BSTScatterTableBase_ConstIterator_ctor_BSTSet {
@@ -1732,11 +1741,6 @@ public:
 };
 
 
-class BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
-{
-public:
-    void* Allocate(unsigned int auiSize) const;
-};
 
 template <class T, class A, unsigned int N>
 class BSTObjectArena;
@@ -2107,8 +2111,6 @@ hknpUniqueBodyIdHitCollector::hknpUniqueBodyIdHitCollector()
 
 // @f4 0x140237c20
 namespace ns_Workshop_hknpWorkshopCastCollector_ctor {
-struct hknpBodyIdBaseDiscriminant;
-struct hknpMaterialIdBaseDiscriminant;
 namespace hknpCollisionQueryType { enum Enum { DEFAULT=0 }; }
 struct hknpCollisionResult {
  struct BodyInfo {
@@ -2232,9 +2234,6 @@ protected:
 class hknpAnyHitCollector : public hknpClosestHitCollector {
 public:
     __forceinline hknpAnyHitCollector(const CollectorMethods *finalMethods) { reset(); m_hints |= 1; methods = finalMethods; }
-};
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
-    void *Allocate(unsigned) const;
 };
 template<class T, class Alloc, unsigned N> class BSTObjectArena : private Alloc {
     struct Page { T values[N]; Page *next; };
@@ -7061,18 +7060,6 @@ int Visitor::Workshop_RecalculateResourcesLinkedRefChildVisitor_operator_call(vo
 namespace ns_Workshop_RequestStoreCallback_operator_call {
 // src: RTTI and modding community
 class TESFileArray;
-class TESForm {
-public:
-    virtual ~TESForm();
-    bool IsCreated() const;
-
-private:
-    TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 class NiRefObject {
 public:
@@ -7113,7 +7100,6 @@ private:
 };
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 struct Event;
 }
@@ -7124,7 +7110,6 @@ struct ActorValueChangedEvent;
 
 
 
-class TESObjectCELL;
 class TESBoundObject;
 class BGSInventoryList;
 struct LoadedRefData;
@@ -9395,7 +9380,6 @@ uint32_t PowerUtils_PowerGridPtrArray::BSTArray_PowerUtils_PowerGrid_BSTArrayHea
 // @f4 0x14023ec30
 namespace ns_BSTArray_TESObjectREFR_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -14371,26 +14355,7 @@ public:
     bool SetSize(uint32_t newSize);
 };
 
-// src: PC_PDB_2019 (class name)
-class BGSLoadGameBuffer
-{
-public:
-    virtual void Unk00();
-    // Returns the version of the save being read.  src: reasoned name
-    virtual uint8_t GetVersion();
 
-    // src: PC_PDB_2019 0x140d06e20
-    void LoadDataEndian(void* dest, uint32_t size, uint32_t elementSize);
-    // src: PC_PDB_2019 0x140d06bc0
-    bool LoadFormID(uint32_t& formID);
-    // src: PC_PDB_2019 0x140d06dc0
-    uint32_t LoadVariableSizedValue();
-};
-
-// src: PC_PDB_2019 (class name)
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
 
 namespace PowerUtils
 {

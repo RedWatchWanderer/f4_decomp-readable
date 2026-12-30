@@ -5,6 +5,7 @@
 #include "shared/BSTIteratorBase.h"
 #include "shared/HandleManager.h"
 #include "NiPointer.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 class lambda_0d39bfce63e7ffad3cb80d3f85470f55;
 
@@ -73,10 +74,6 @@ struct BSTScatterTableDefaultHashPolicy<BSPointerHandle<T, Handle> >
     }
 };
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits

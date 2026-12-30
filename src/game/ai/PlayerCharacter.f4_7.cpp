@@ -11,16 +11,16 @@
 #include "OBJ_REFR.h"
 #include "NiPointer.h"
 #include "hknpCollisionTypes.h"
+#include "types/NiRTTI.h"
+#include "types/NiCamera.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x140ea55b0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_PlayerCharacter_HasLOSToTarget {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class NiRTTI;
 class NiNode;
-class NiCamera;
-class TESObjectCELL;
 
 template <class T>
 class NiTArray

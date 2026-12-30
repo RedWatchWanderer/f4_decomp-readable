@@ -8,6 +8,9 @@
 #include "MemoryManager.h"
 #include "shared/NiBinaryStream.h"
 #include "shared/NiTFlags.h"
+#include "types/NiStream.h"
+#include "types/NiLightColorController.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c3c200
 namespace ns_NiLightColorController_CopyMembers {
@@ -435,16 +438,8 @@ void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLightColorController(Stream* a
 
 // @f4 0x141c3c720
 namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiLightColorController {
-// Reads and writes Gamebryo object files.  src: RTTI
-class NiStream {
-public:
-    uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
-};
 
 // src: RTTI (class key)
-class NiLightColorController;
 
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
@@ -647,7 +642,6 @@ NiLightColorController* NiLightColorController_scalar_deleting_dtor(NiLightColor
 
 // @f4 0x141c3c8b0
 namespace ns_NiLightColorController_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiLightColorController_ms_RTTI;
 
 class NiLightColorController {

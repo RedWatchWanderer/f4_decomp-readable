@@ -3,6 +3,7 @@
 #include "BSSpinLock.h"
 #include "havok_base.h"
 #include <Windows.h>
+#include "types/HeapBlockFreeHead.h"
 
 // @f4 0x141e22090
 namespace ns_bhkThreadMemorySource_blockAllocBatch {
@@ -42,7 +43,6 @@ public:
     size_t previousSize;
 };
 
-class HeapBlockFreeHead;
 
 // src: PC_PDB_2019 0x141b0efd0
 class MemoryManager

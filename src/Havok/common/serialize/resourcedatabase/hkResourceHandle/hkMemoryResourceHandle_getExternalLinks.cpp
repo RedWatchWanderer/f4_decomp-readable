@@ -1,13 +1,10 @@
 #include "hkPlanarPrelude.h"
+#include "types/hkClass.h"
 
 extern "C" void hkError_messageWarning(int id, const char* description, const char* file, int line);
 extern "C" const char* hkString_strChr(const char* s, int c);
 extern "C" void hkString_memCpy(void* dst, const void* src, int n);
 
-class hkClass {
-public:
-    const hkClassMember* getMemberByName(const char* name) const;
-};
 
 class hkClassMemberAccessor {
 public:

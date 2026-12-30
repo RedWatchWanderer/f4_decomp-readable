@@ -1,14 +1,10 @@
 #include "f4_common.h"
+#include "types/ScrapHeap.h"
 
 // Storage of the memory manager singleton and its initialisation state (2 = ready).
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-class ScrapHeap
-{
-public:
-    void* Allocate(unsigned __int64 size, unsigned __int64 alignment);
-};
 
 class MemoryManager
 {

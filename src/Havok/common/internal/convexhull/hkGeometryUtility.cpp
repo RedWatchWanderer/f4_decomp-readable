@@ -10,6 +10,7 @@
 #include <limits.h>
 #include <locale.h>
 #include <windows.h>
+#include "havok_base.h"
 
 // @f4 0x14169e4a0
 namespace ns_hkGeometryUtility_createConvexGeometry {
@@ -743,7 +744,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkMemoryRouter_alignedFree(void* heap, void* p);
 
-class hkMemoryAllocator;
 struct hkMemoryRouter {
     uint64_t unk00[11];
     hkMemoryAllocator* m_heap;

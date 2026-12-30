@@ -14,6 +14,13 @@
 #include "shared/hkSignal.h"
 #include "shared/hknpBroadPhase.h"
 #include "havok_base.h"
+#include "types/_LIST_ENTRY.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hkBlockStreamCommandWriter.h"
+#include "types/hkCommand.h"
+#include "types/hkCriticalSection.h"
 
 // @f4 0x1418f3df0
 namespace ns_hknpSolverData_ctor {
@@ -263,11 +270,7 @@ template<class T0> struct hkSignal1;
 template<class T0, class T1> struct hkSignal2;
 template<class T0, class T1, class T2> struct hkSignal3;
 template<int V0> struct hknpMxContactJacobianBase;
-struct _LIST_ENTRY;
-struct _RTL_CRITICAL_SECTION;
-struct _RTL_CRITICAL_SECTION_DEBUG;
 class hkBitField;
-class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
     struct Block;
 }
@@ -283,9 +286,6 @@ namespace hkBlockStreamBase {
 namespace hkBlockStreamBase {
     class Writer;
 }
-class hkBlockStreamCommandWriter;
-class hkCommand;
-class hkCriticalSection;
 class hkIntSpaceUtil;
 class hkPrimaryCommandDispatcher;
 class hkRefCountedProperties;
@@ -521,10 +521,6 @@ namespace hkBlockStreamBase {
         unsigned char m_data[4064];   // 0x20
     };
 }
-class hkBlockStreamAllocator : public hkReferencedObject
-{
-public:
-};
 class hkThreadLocalBlockStreamAllocator
 {
 public:
@@ -544,15 +540,6 @@ public:
     {
     public:
     };
-};
-class hkCommand
-{
-public:
-    enum PrimaryType {};
-    unsigned short m_sizePaddedTo16;   // 0x0
-    unsigned char m_filterBits;   // 0x2
-    hkEnum<hkCommand::PrimaryType,unsigned char> m_primaryType;   // 0x3
-    unsigned short m_secondaryType;   // 0x4
 };
 class hknpCommandGrid : public hknpGrid<hkBlockStreamBase::LinkedRange>
 {
@@ -697,20 +684,6 @@ public:
     hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_mutableShapeInfos;   // 0x0
     hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_freeMutableShapeInfos;   // 0x10
     hkBool m_isAnyShapeMutated;   // 0x20
-};
-struct _RTL_CRITICAL_SECTION
-{
-    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;   // 0x0
-    long LockCount;   // 0x8
-    long RecursionCount;   // 0xc
-    void* OwningThread;   // 0x10
-    void* LockSemaphore;   // 0x18
-    unsigned __int64 SpinCount;   // 0x20
-};
-class hkCriticalSection
-{
-public:
-    _RTL_CRITICAL_SECTION m_section;   // 0x0
 };
 class hknpThreadSafetyCheck
 {
@@ -1149,11 +1122,6 @@ class hkSecondaryCommandDispatcher : public hkReferencedObject
 {
 public:
 };
-class hkBlockStreamCommandWriter : public hkSecondaryCommandDispatcher
-{
-public:
-    hkBlockStream<hkCommand>::Writer m_writer;   // 0x10
-};
 struct hknpBodyIdBaseDiscriminant
 {
 };
@@ -1194,23 +1162,6 @@ struct hkpConstraintAtom
 {
     enum AtomType {};
     hkEnum<hkpConstraintAtom::AtomType,unsigned short> m_type;   // 0x0
-};
-struct _LIST_ENTRY
-{
-    _LIST_ENTRY* Flink;   // 0x0
-    _LIST_ENTRY* Blink;   // 0x8
-};
-struct _RTL_CRITICAL_SECTION_DEBUG
-{
-    unsigned short Type;   // 0x0
-    unsigned short CreatorBackTraceIndex;   // 0x2
-    _RTL_CRITICAL_SECTION* CriticalSection;   // 0x8
-    _LIST_ENTRY ProcessLocksList;   // 0x10
-    unsigned long EntryCount;   // 0x20
-    unsigned long ContentionCount;   // 0x24
-    unsigned long Flags;   // 0x28
-    unsigned short CreatorBackTraceIndexHigh;   // 0x2c
-    unsigned short SpareWORD;   // 0x2e
 };
 namespace hknpConstraintAtomSolverSetup {
     void buildJacobianMt(hknpSimulationThreadContext const & tl, hknpWorld * world, hknpConstraint * constraint, hknpCsAtomJacGrid & grid, hkBlockStream<unsigned char> * stream, hkBlockStream<unsigned char> * tempsStream, hknpCdPairStream * activeStream);   // callee 0x1418f83f0

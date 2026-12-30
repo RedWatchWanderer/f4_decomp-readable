@@ -7,6 +7,12 @@
 #include "shared/hkSubString.h"
 #include "shared/hkCachedHashMap.h"
 #include "shared/hkDataClass.h"
+#include "types/hkDataClassImpl.h"
+#include "types/hkParserBuffer.h"
+#include "types/hkStreamReader.h"
+#include "types/hkXmlLexAnalyzer.h"
+#include "types/hkDataWorld.h"
+#include "types/hkStridedBasicArray.h"
 
 // @f4 0x1417ed050
 namespace ns_Reader_dtor_hkXmlTagfileReader {
@@ -487,7 +493,6 @@ public:
 
 class hkDataObjectImpl;
 class hkDataArrayImpl;
-class hkDataClassImpl;
 class hkDataObject;
 class hkDataArray;
 class hkDataObject_Value;
@@ -780,7 +785,6 @@ struct hkSubString
     hkBool operator==(const char* text) const;
 };
 
-class hkDataClassImpl;
 
 namespace
 {
@@ -944,9 +948,6 @@ namespace ns_Reader_parseArrayItems {
 #endif
 
 template<class T0, class T1> class hkStringMap;
-class hkParserBuffer;
-class hkStreamReader;
-class hkXmlLexAnalyzer;
 class hkXmlStreamParser;
 
 // Havok/common/base/container/stringmap/hkcachedhashmap.h:14  (size 0x18)
@@ -967,28 +968,7 @@ public:
     hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator> m_map;   // 0x0
 };
 
-// Havok/common/serialize/util/xml/hkparserbuffer.h:18  (size 0x40)
-class hkParserBuffer : public hkReferencedObject
-{
-public:
-    virtual ~hkParserBuffer();   // slot 0 (+0x0)
-    int m_bufferStart;   // 0x10
-    int m_lexemeStart;   // 0x14
-    char* m_pos;   // 0x18
-    hkArray<char, hkContainerHeapAllocator> m_buffer;   // 0x20
-    hkStreamReader* m_reader;   // 0x30
-    int m_row;   // 0x38
-    int m_col;   // 0x3c
-};
 
-// Havok/common/serialize/util/xml/hkxmllexanalyzer.h:13  (size 0x58)
-class hkXmlLexAnalyzer : public hkReferencedObject
-{
-public:
-    virtual ~hkXmlLexAnalyzer();   // slot 0 (+0x0)
-    hkParserBuffer m_buffer;   // 0x10
-    int m_state;   // 0x50
-};
 
 // Havok/common/serialize/util/xml/hkxmlstreamparser.h:18  (size 0xb8)
 class hkXmlStreamParser : public hkReferencedObject
@@ -1023,11 +1003,6 @@ public:
     hkXmlStreamParser::Token m_token;   // 0xb0
 };
 
-// Havok/common/base/system/io/reader/hkstreamreader.h:20  (size 0x10)
-class hkStreamReader : public hkReferencedObject
-{
-public:
-};
 
 // src: Havok 2013.2 Common/Serialize/TypeManager/hkTypeManager.h
 class hkTypeManager
@@ -1077,11 +1052,9 @@ __forceinline int hkTypeManager::Type::getTupleSize() const { return hkTypeManag
 // src: Havok 2013.2 Common/Serialize/Data/hkDataObjectDeclarations.h
 class hkDataObject;
 class hkDataArray;
-class hkDataWorld;
 class hkDataObjectImpl;
 class hkDataArrayImpl;
 class hkDataClassImpl;
-struct hkStridedBasicArray;
 
 struct _hkDataObject_MemberHandle;
 typedef const _hkDataObject_MemberHandle* hkDataObject_MemberHandle;

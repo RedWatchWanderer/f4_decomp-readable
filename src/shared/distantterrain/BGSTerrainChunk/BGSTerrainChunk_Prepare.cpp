@@ -3,6 +3,7 @@
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include "Setting.h"
+#include "types/BGSTerrainNode.h"
 
 // src: PDB 1.10.155 (operator new and its parameter)
 inline void* operator new(size_t aSize)
@@ -277,7 +278,6 @@ extern BSResource::RHandleType<
 extern bool TESWaterSystem_bUseWaterReflections_uValue_str;
 extern bool TESWaterSystem_bUseCubeMapReflections_uValue_str;
 
-class BGSTerrainNode;
 
 // src: PDB 1.10.155 (member layout, the private function Prepare)
 class BGSTerrainChunk

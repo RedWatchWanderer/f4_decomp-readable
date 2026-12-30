@@ -32,6 +32,12 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/ScrapHeap.h"
+#include "types/bhkPhysicsSystem.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/hkGeometry.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x141d8bbc0
 namespace ns_hkProductFeatures_initialize {
@@ -722,10 +728,8 @@ class hknpWorld;
 struct hknpShapeCollector;
 class hknpTriangleShape;
 class hknpBody;
-class hkcdVertex;
 class hknpShapeSignals;
 class hknpShapeKeyMask;
-class hknpCdBody;
 template <class T> struct hkBlockStream;
 
 // src: Havok 2014.1.0 SDK, hkRelArray.h
@@ -771,21 +775,7 @@ protected:
     unsigned short m_offset;
 };
 
-// src: PDB 1.10.155 (class, the base, the assignment and assign)
-class hkcdVertex : public hkVector4f
-{
-public:
-    hkcdVertex& operator=(const hkcdVertex& other)
-    {
-        hkVector4f::operator=(other);
-        return *this;
-    }
-    void assign(const hkVector4f& v) { hkVector4f::operator=(v); }
-    int getId() const { return getInt24W(); }
-};
 
-// src: PDB 1.10.155 (struct, the discriminant, the base)
-struct hknpBodyIdBaseDiscriminant {};
 
 // src: PDB 1.10.155 (struct, the discriminant, the base)
 struct hknpMaterialIdBaseDiscriminant {};
@@ -1421,7 +1411,6 @@ struct hknpBody {
     const hknpShape *m_shape;
     char boundsAndMotion[0x90 - 0x50];
 };
-struct hknpBodyIdBaseDiscriminant;
 struct hknpBodyManager {
     char bodyPoolState[0x10];
     hkArray<hknpBody> m_bodies;
@@ -2421,7 +2410,6 @@ namespace ns_bhkUtilFunctions_lambda_55b07c92_operator_call {
 extern const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
 // src: PDB 1.10.155
-class ScrapHeap;
 struct BSScrapArrayAllocator
 {
     ScrapHeap*    pScrapHeap;
@@ -2646,7 +2634,6 @@ int bhkUtilFunctions_lambda_f19d660e_operator_call(Outer* outer, Source* source)
 
 // @f4 0x141d8fd10
 namespace ns_bhkUtilFunctions_lambda_4187f77e_operator_call {
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* scrapHeap;
@@ -2694,7 +2681,6 @@ namespace ns_bhkUtilFunctions_lambda_e0a6c0a9_operator_call {
 // src: PC_PDB_2019 0x141d8fde0
 
 
-class bhkPhysicsSystem;
 class bhkNPCollisionObject
 {
 public:
@@ -2820,7 +2806,6 @@ struct hknpBody {
     unsigned short m_flags;
 };
 
-struct bhkNPCollisionObject; // src: CommonLibF4
 
 // Captures of the visitor that drives the angular velocities of NPC collision
 // objects. // src: PDB 1.10.155
@@ -3036,11 +3021,6 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc; // hkContainerHeapAll
 
 
 
-class bhkPhysicsSystem
-{
-public:
-    hknpBodyId GetBodyId(unsigned int auiIndex) const;
-};
 
 struct Lambda
 {
@@ -3225,7 +3205,6 @@ void GetMaterial(const Shape* apParentShape, const Shape* apChildShape, unsigned
 // @f4 0x141d90bf0
 namespace ns_AddUnique_bhkPhysicsSystem_BSScrapArrayAllocator {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* scrapHeap;      // 0x00
@@ -5358,10 +5337,8 @@ Object* CombinedData_ctor(Object* apArg1)
 }   // namespace ns_CombinedData_ctor
 
 // @f4 0x141d93640
-namespace ns_hknpDefaultCompressedMeshShapeCinfo_ctor {
 // src: PC_PDB_2019 0x141d93640
 
-struct hkGeometry;
 struct hknpShapeInstance;
 
 class hknpCompressedMeshShapeCinfo {
@@ -5387,7 +5364,6 @@ hknpDefaultCompressedMeshShapeCinfo::hknpDefaultCompressedMeshShapeCinfo(const h
     m_convexShapes = convexShapes;
     m_numConvexShapes = numConvexShapes;
 }
-}   // namespace ns_hknpDefaultCompressedMeshShapeCinfo_ctor
 
 // @f4 0x141d936a0
 namespace ns_hknpShapeInstance_ctor_hknpShape {
@@ -6979,15 +6955,7 @@ void Cls::BSTScatterTableBase_Rehash_MaterialData()
 
 // @f4 0x141d951f0
 namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Reserve {
-class hknpBody;
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc
-{
-    void* Allocate(unsigned int aSize) const;
-
-    ScrapHeap* pHeap;
-};
 
 template <class T, class Allocator, unsigned int N>
 class BSTObjectArena : public Allocator

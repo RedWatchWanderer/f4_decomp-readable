@@ -1,13 +1,12 @@
 #include "f4_common.h"
 #include "BSSimpleList.h"
+#include "types/ACTION_OBJECT.h"
+#include "types/Script.h"
+#include "types/SCRIPT_EFFECT_DATA.h"
 
 // src: PC_PDB_2019 0x1404e0a80
 // Shared/TESForms/Gameplay/TESScript.cpp
 
-struct ACTION_OBJECT
-{
-    uint32_t m_unk00; // +0x00
-};
 
 extern "C"
 {
@@ -39,8 +38,6 @@ public:
     }
 };
 
-class Script;
-class SCRIPT_EFFECT_DATA;
 class ScriptLocals
 {
 public:

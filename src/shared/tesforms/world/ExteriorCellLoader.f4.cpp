@@ -18,6 +18,11 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
+#include "types/ExteriorCellLoader.h"
+#include "types/CellLoaderTask.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/TESObjectCELL.h"
+#include "types/CELL_LOAD_DATA.h"
 
 // @f4 0x140391390
 namespace ns_CellLoaderTask_ctor_int {
@@ -68,7 +73,6 @@ public:
     TESObjectCELL* GetCellFromKey(unsigned int key) const;
 };
 
-class ExteriorCellLoader;
 
 template <class T> class NiPointer
 {
@@ -158,7 +162,6 @@ private:
     BSReadWriteLock* pLock;
 };
 
-class CellLoaderTask;
 
 
 struct QueuedCellEntry {
@@ -1382,9 +1385,6 @@ struct Cursor : ScatterIteratorBase {
   }
 };
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
-  void *Allocate(unsigned) const;
-};
 template <class T, class Allocator, int PageSize>
 class BSTObjectArena : private Allocator {
 public:
@@ -1588,7 +1588,6 @@ namespace BSCRC32 {
 }
 
 class TESWorldSpace;
-class TESObjectCELL;
 class ExteriorCellLoader;
 
 // src: PC_PDB_2019 IOTask
@@ -1623,17 +1622,6 @@ public:
     bool bPausable;
 };
 
-// src: PC_PDB_2019 CELL_LOAD_DATA
-struct CELL_LOAD_DATA {
-    TESWorldSpace* pWorld;
-    TESObjectCELL* pCell;
-    int iX;
-    int iY;
-    unsigned int uiState;
-    bool bFull3D;
-    bool bInterior;
-    bool bPreload;
-};
 
 // src: PC_PDB_2019 CellLoaderTask
 class CellLoaderTask : public IOTask {
@@ -2001,26 +1989,6 @@ public:
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
 
-class CellLoaderTask {
-public:
-    virtual ~CellLoaderTask();
-
-    void IncRefCount() { _InterlockedIncrement(&iRefCount); }
-    long DecRefCount()
-    {
-        long count = _InterlockedDecrement(&iRefCount);
-        if (!count)
-            delete this;
-        return count;
-    }
-
-    uint64_t iKey;
-    uint64_t pLeft;
-    uint64_t pRight;
-    uint64_t ppRoot;
-    uint64_t uiParentAndBlack;
-    volatile long iRefCount;
-};
 
 
 class ExteriorCellLoader {
@@ -2052,13 +2020,6 @@ namespace BSCRC32 {
 
 
 
-class CellLoaderTask {
-    void *unk08, *unk10, *unk18, *unk20, *uiParentAndBlack;
-    long refCount;
-public:
-    virtual ~CellLoaderTask();
-    void DecRefCount() { if (_InterlockedDecrement(&refCount) == 0) delete this; }
-};
 template<class K> struct BSTScatterTableDefaultHashPolicy {
     static unsigned int GetHash(const K& key) {
         unsigned int hash;

@@ -7,6 +7,8 @@
 #include <new>
 #include "TESForm.h"
 #include "shared/TESPackageData.h"
+#include "types/PackageLocation.h"
+#include "types/TESTopic.h"
 
 // @f4 0x140722760
 namespace ns_TESDialoguePackageData_ctor_PackageDataDialogue {
@@ -100,7 +102,6 @@ namespace ns_TESDialoguePackageData_dtor {
 extern "C" void* TESDialoguePackageData_vftable;
 extern "C" void* TESPackageData_vftable;
 
-class PackageLocation;
 struct TESDialoguePackageData {
     void* vtable;
     uint64_t unk08;
@@ -241,9 +242,6 @@ uint64_t TESDialoguePackageData_InitItem(uint64_t self, uint64_t apOwner)
 // @f4 0x140722a70
 namespace ns_TESDialoguePackageData_SaveGame {
 
-class TESTopic : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
 class BGSSaveGameBuffer

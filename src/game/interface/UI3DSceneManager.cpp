@@ -21,6 +21,14 @@
 #include "NiAVObject.h"
 #include "fields/UI3DSceneManager.h"
 #include "fields/MenuLight.h"
+#include "types/BSLight.h"
+#include "types/NiNode.h"
+#include "types/NiCamera.h"
+#include "types/ImageSpaceModifierInstance.h"
+#include "types/ShadowSceneNode.h"
+#include "types/UI3DSceneManager.h"
+#include "types/BSCullingProcess.h"
+#include "types/MenuLight.h"
 
 // @f4 0x1412b6090
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -46,8 +54,6 @@ public:
     }
   }
 };
-class BSLight : public NiRefObject {};
-class NiNode;
 class MenuLight {
 public:
   float Color[3];
@@ -76,9 +82,6 @@ public:
   } *methods;
 };
 class BSShaderAccumulator : public NiRefObject {};
-class NiCamera : public NiRefObject {};
-class ImageSpaceModifierInstance : public NiRefObject {};
-class ShadowSceneNode : public NiRefObject {};
 class UI3DSceneManager;
 extern UI3DSceneManager *BSTSingletonSDMBase_pinstanceS_UI3DSceneManager;
 template <class T> class BSTSingletonSDM {
@@ -131,11 +134,6 @@ extern "C" void BSFixedString_dtor(void* pString);
 extern "C" void BSShaderProperty_SetFlagRecurse(void* pObject, int flag, bool bEnable, bool bOther, unsigned int count);
 extern "C" void BSShaderUtil_ClearRenderPasses(void* pObject);
 
-// src: PDB 1.10.155
-struct UI3DSceneManager {
-    char pad[0x88];
-    int eLightScheme;
-};
 
 struct NiAVObject {
     void** vtable;
@@ -282,16 +280,7 @@ enum INTERFACE_LIGHT_SCHEME {
     kLightScheme_None = 0
 };
 
-class BSCullingProcess;
 struct BSShaderAccumulator;
-struct NiCamera;
-struct ShadowSceneNode {
-    void ProcessQueuedLights(BSCullingProcess* apCullingProcess);
-};
-struct NiNode;
-struct MenuLight {
-    void ClearLights();
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 struct BSTArray : Allocator, BSTArrayBase {
@@ -626,7 +615,6 @@ class NiCamera : public NiAVObject
 };
 
 
-class BSCullingProcess;
 class BSShaderAccumulator;
 class UI3DSceneManager
 {
@@ -686,7 +674,6 @@ public:
 // The 3D scene the interface renders into (288 bytes). Layout from the PDB up to the camera; the base
 // (BSTSingletonSDM<UI3DSceneManager, BSTSingletonSDMOpStaticBuffer>) keeps its size as an unnamed field until its
 // type is in include/.
-class BSCullingProcess;
 class BSShaderAccumulator;
 class UI3DSceneManager
 {
@@ -1194,51 +1181,17 @@ template <class T> struct NiPointer
 };
 
 
-class NiNode;
 class NiLight;
 
 
-// The node interface proper: the children operations follow NiAVObject's slots.
-class NiNode : public NiAVObject
-{
-public:
-    virtual void AttachChild(NiAVObject* pkChild, bool bUseFirstFreeIndex);      // 58
-    virtual void Unused59();
-    virtual void DetachChild(NiAVObject* pkChild);                                // 60
-    virtual void DetachChild(NiAVObject* pkChild, NiPointer<NiAVObject>& spObject);   // 61
-    virtual void DetachChildAt(unsigned int uiIndex, NiPointer<NiAVObject>& spObject);  // 62
-    virtual void Unused63();
-    virtual void SetAt(unsigned int uiIndex, NiAVObject* pkChild, NiPointer<NiAVObject>& spObject);  // 64
-    virtual void Unused65();
-    virtual void Unused66();
-
-    uint8_t pad0[0x120];
-    void* m_kChildren;        // 0x120
-    uint8_t pad128[0x14];
-    float fMeshLODFadeAmount; // 0x13c
-};
 
 class NiLight : public NiAVObject
 {
 };
 
-class ShadowSceneNode : public NiNode
-{
-};
 
-class NiCamera;
 class BSShaderAccumulator;
 
-class BSCullingProcess;
-struct UI3DSceneManager
-{
-    void* pUnused0;                                   // 0x00
-    BSCullingProcess* p3dInterfaceCullingProcess;                 // 0x08
-    NiPointer<BSShaderAccumulator> sp3dInterfaceAccum;  // 0x10
-    NiPointer<NiCamera> spUICamera;                   // 0x18
-    BSSpinLock ScenegraphLock;                        // 0x20
-    ShadowSceneNode* pShadowNode;                     // 0x28
-};
 
 extern UI3DSceneManager* BSTSingletonSDMBase_pinstanceS_UI3DSceneManager;
 
@@ -1727,7 +1680,6 @@ extern "C" long _InterlockedDecrement(long volatile* value);
 
 
 
-class ImageSpaceModifierInstance : public NiRefObject {};
 template <class T, class Allocator> class BSTArray;
 template <> class BSTArray<NiPointer<ImageSpaceModifierInstance>, BSTArrayHeapAllocator>
     : public BSTArrayHeapAllocator, public BSTArrayBase {

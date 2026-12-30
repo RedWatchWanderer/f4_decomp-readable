@@ -19,6 +19,13 @@
 #include "shared/hkbVariableBindingSet.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "shared/hkbEvent.h"
+#include "types/ScrapHeap.h"
+#include "types/hkbEventPayload.h"
+#include "types/hkbCustomIdSelector.h"
+#include "types/hkbEventQueue.h"
+#include "types/hkbAttachmentManager.h"
+#include "types/hkbCharacterSetup.h"
+#include "hkbGeneratorOutput.h"
 
 // @f4 0x14172a9b0
 namespace ns_BShkbUtils_GraphInspectionFunctor_operator_call_hkbStateMachine {
@@ -69,7 +76,6 @@ namespace ns_BShkbUtils_SearchAllStateMachineChildrenFunctor_operator_call {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
 struct Unknown_Functor {
@@ -114,15 +120,11 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
 class hkbBindable;
 class hkbNodeInfo;
 class hkbGeneratorSyncInfo;
-class hkbEventPayload;
-class hkbCustomIdSelector;
 class hkbCharacter;
 class hkbBehaviorGraph;
-class hkbEventQueue;
 class hkbSharedEventQueue;
 class hkbGeneratorOutputListener;
 class hkbSyncVariableSetup;
-class hkbAttachmentManager;
 class hkbStateListener;
 class hkbNode;
 
@@ -355,8 +357,6 @@ public:
   char m_graphState[0x30];
   hkbSymbolIdMap *m_variableIdMap, *m_characterPropertyIdMap;
 };
-class hkbCharacterSetup;
-class hkbGeneratorOutput;
 class hkbCharacter {
 public:
   char m_configuration[0x30];

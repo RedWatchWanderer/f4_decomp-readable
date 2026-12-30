@@ -2,6 +2,7 @@
 #include "MemoryManager.h"
 #include <functional>
 #include "BSHandleRefObject.h"
+#include "BSTSingletonSDM.h"
 
 class ScrapHeap
 {
@@ -382,13 +383,7 @@ namespace std
     };
 }
 
-template <class T, class S>
-struct BSTSingletonSDM
-{
-    bool bInitialized;
-};
 
-struct BSTSingletonSDMOpStaticBuffer;
 
 namespace GameScript
 {

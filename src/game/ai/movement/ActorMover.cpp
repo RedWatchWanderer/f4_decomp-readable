@@ -32,6 +32,10 @@
 #include "IMovementInterface.h"
 #include "shared/RefBase.h"
 #include "shared/Form.h"
+#include "types/ActorMover.h"
+#include "types/IMovementSetGoal.h"
+#include "types/IMovementParameters.h"
+#include "types/MovementParameters.h"
 
 // @f4 0x140f1ebd0
 namespace ns_ActorMover_lambda_3917b636_operator_call {
@@ -289,12 +293,6 @@ struct Object2;
 struct Object3;
 struct Object4;
 
-class Actor;
-struct ActorMover
-{
-    uint8_t pad0[0x8];
-    Actor* pActor;
-};
 
 struct Object2
 {
@@ -608,7 +606,6 @@ releaseController:
 namespace ns_ActorMover_ClearPath {
 // ActorMover_ClearPath: ActorMover::ClearPath  // src: PDB 1.10.155
 
-struct Actor; // src: PDB 1.10.155
 
 struct ActorMover { // src: PDB 1.10.155
     void* vftable;  // +0
@@ -617,7 +614,6 @@ struct ActorMover { // src: PDB 1.10.155
     void ClearPath(); // src: PDB 1.10.155
 };
 
-struct IMovementSetGoal; // src: PDB 1.10.155
 
 // MovementControllerNPC vtable order. // src: PDB 1.10.155
 struct MovementControllerNPC {
@@ -629,14 +625,6 @@ struct MovementControllerNPC {
     volatile long refCount; // +8  (BSIntrusiveRefCounted) // src: PDB 1.10.155
 };
 
-// IMovementSetGoal vtable order. // src: PDB 1.10.155
-struct IMovementSetGoal {
-    virtual void DestroyInterface() = 0;                        // +0x00 dtr_IMovementInterface
-    virtual bool SetGoal(const void* request) = 0;              // +0x08
-    virtual void SetRequestRestrictions(const void* request) = 0; // +0x10
-    virtual void SetPath(const void* a, const void* b) = 0;      // +0x18
-    virtual void ClearGoal() = 0;                                // +0x20
-};
 
 // Actor::QMovementControllerNPC result. // src: PDB 1.10.155
 struct MovementControllerHolder {
@@ -2161,8 +2149,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorM
 namespace ns_AutoRegisterCreator_ctor_MovementParameters {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
-class IMovementParameters;
-class MovementParameters;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
 template <class T>
@@ -2301,15 +2287,7 @@ AutoRegisterCreator<MovementParametersFixed, BSTSmartPointerPathingFactoryManage
 namespace ns_AutoRegisterFactory_ctor_MovementParameters {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
-class IMovementParameters;
-class MovementParameters;
 
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>

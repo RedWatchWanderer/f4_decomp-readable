@@ -25,6 +25,7 @@
 #include "shared/BSPathingRequest.h"
 #include "shared/IAIWorldLocation.h"
 #include "shared/IProcedureTreeExecState.h"
+#include "types/CustomActorPackageData.h"
 
 // @f4 0x1406d8760
 namespace ns_BGSProcedureFlightGrab_lambda_3763db3e_ctor {
@@ -828,7 +829,6 @@ public:
     uint8_t pad18[0x30 - 0x18];
 };
 
-class CustomActorPackageData;
 
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)

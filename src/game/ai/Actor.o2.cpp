@@ -66,6 +66,30 @@
 #include "BSScrapArray.h"
 #include "shared/NiRefObj.h"
 #include "fields/Actor.h"
+#include "types/BGSEquipSlot.h"
+#include "types/CombatController.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/ActorMover.h"
+#include "types/BGSAnimationSequencer.h"
+#include "types/MovementCorrection.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/TESPackage.h"
+#include "types/Calendar.h"
+#include "types/TESObjectCELL.h"
+#include "shared/BGSPackageDataList.h"
+#include "types/BGSLocation.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
+#include "types/MovementMessageUpdateRequestImmediate.h"
+#include "types/bhkCharacterMoveFinishEvent.h"
+#include "types/bhkCharacterStateChangeEvent.h"
+#include "types/TESWaterForm.h"
+#include "types/PACK_SCHED_DATA.h"
+#include "types/PackageSchedule.h"
+#include "shared/TESPackageData.h"
+#include "types/PackageLocation.h"
+#include "types/PackageTarget.h"
+#include "types/BGSIdleCollection.h"
 
 // @f4 0x140da6680
 namespace ns_Actor_HasPerkEntries {
@@ -662,7 +686,6 @@ namespace ns_Actor_SetPlayerTeammate {
 // src: PC_PDB_2019 0x140da7170
 
 class Actor;
-class TESPackage;
 class ActorValueInfo;
 class bhkCharacterController;
 
@@ -728,9 +751,6 @@ public:
     unsigned int uiFlags; // 0x1d8
 };
 
-class Calendar {
-public:
-};
 
 class PlayerCharacter {
 public:
@@ -2086,12 +2106,7 @@ void Actor_DisplaySubTitleCallback()
 // @f4 0x140daa180
 namespace ns_Actor_RememberPackageStartLocation {
 class TESWorldSpace;
-class TESObjectCELL;
 
-struct BGSPackageDataList
-{
-    bool QUsesCurrLoc() const;
-};
 
 class TESCustomPackageData
 {
@@ -3322,7 +3337,6 @@ namespace ns_Actor_CalculateLOS_NiPoint3_2 {
 
 
 class Actor;
-class BGSLocation;
 
 // src: PC_PDB_2019 0x140e72d50
 class bhkCharacterController;
@@ -3820,12 +3834,6 @@ public:
     std::aligned_storage<0x50, 8>::type referenceState;
 };
 
-class AIProcess
-{
-public:
-    float GetActorLightLevel() const;  // src: PC_PDB_2019 0x140e460c0
-    void SetShouldCalculateLight();  // src: PC_PDB_2019 0x140e76f40
-};
 
 class Actor : public TESObjectREFR
 {
@@ -4671,7 +4679,6 @@ namespace ns_Actor_RequestRotate {
 // src: PC_PDB_2019 0x140daea10
 // Actor::RequestRotate(float afTargetAngle, float afAngleTolerance)
 
-class ActorMover;
 
 template <uint32_t Size, uint64_t Index>
 class BSUntypedPointerHandle
@@ -4702,11 +4709,6 @@ public:
 	BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> GetPathLookAtTarget() const;
 };
 
-class ActorMover
-{
-public:
-	bool RequestRotateActor(float afTargetAngle, float afAngleTolerance);
-};
 
 class Actor
 {
@@ -7396,7 +7398,6 @@ class TESIdleForm;
 
 class ActorState;
 struct ActionQueue;
-class BGSAnimationSequencer;
 class ActionInput {
 public:
   enum ACTIONPRIORITY { Normal = 2 };
@@ -7461,12 +7462,6 @@ class TESIdleForm : public TESForm {
 public:
     char idleData[0x30];
     BSFixedString AnimEventName;
-};
-class MovementCorrection {
-public:
-    int eCorrectionType;
-    NiPoint3 Parameters[10];
-    float fCorrectionStartTime, fCorrectionEndTime, fCorrectionStartRotateTime, fCorrectionEndRotateTime, fTotalTime;
 };
 class IMovementPlayIdleResult {
 public:
@@ -8831,7 +8826,6 @@ struct InteractionArray
 
 void BSTArray_ForEach_lambda_8fcb0e5b(InteractionArray* apArray, IsRiddenByFunctor& aFunctor);
 
-class BSExtraData;
 class ExtraInteraction
 {
 public:
@@ -11434,7 +11428,6 @@ extern BSFixedString FixedStrings_strAimLookingMaxUp;        // graph variable: 
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 struct BGSInventoryListEvent;
 
 // src: PC_PDB_2019 (IAnimationGraphManagerHolder; slots 17 and 19 read cached bool / named float graph variables)
@@ -12401,12 +12394,6 @@ float Actor_GetDesiredSpeed(char* self)
 
 // @f4 0x140db8860
 namespace ns_Actor_GetDirection {
-// class key unknown (no RTTI)
-class AIProcess {
-public:
-    // AIProcess::GetDirection(void)  // src: modding community (Buffout 4 PDB)
-    float GetDirection();
-};
 
 // src: RTTI
 class Actor {
@@ -12457,12 +12444,6 @@ float Actor::GetPitch()
 
 // @f4 0x140db88a0
 namespace ns_Actor_GetRoll {
-// class key unknown (no RTTI)
-class AIProcess {
-public:
-    // AIProcess::GetRoll(void)  // src: modding community (Buffout 4 PDB)
-    float GetRoll();
-};
 
 // src: RTTI
 class Actor {
@@ -13037,7 +13018,6 @@ void Actor_OnHeadInitialized(char* self)
 namespace ns_Actor_ResetHavokPhysics {
 class Actor;
 class ModelHandleList;
-class TESWaterForm;
 
 struct LOADED_REF_DATA {
     ModelHandleList* handleList;
@@ -13715,19 +13695,6 @@ enum DAYS_OF_THE_WEEK {
 struct PackageDating {
   int iHour, iDay, iMonth, iYear;
 };
-struct PACK_SCHED_DATA {
-  char eMonth, eDayOfWeek, cDate, cHour, cMin;
-  int iDuration;
-};
-class PackageSchedule {
-public:
-  PACK_SCHED_DATA PSData;
-  float GetPackageStartTime();
-};
-class TESPackageData;
-class PackageLocation;
-class PackageTarget;
-class BGSIdleCollection;
 class TESPackage {
 public:
   char formData[32];
@@ -14447,7 +14414,6 @@ uint8_t Actor_ShouldUpdateAnimation(const void* object)
 
 // @f4 0x140dbc790
 namespace ns_Actor_ModifyInitialAnimationStateImpl {
-class TESObjectCELL;
 class Actor;
 
 class TESFileArray;
@@ -14674,17 +14640,6 @@ public:
     virtual ~BGSInventoryListEventSink();
 };
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-    virtual bool NotifyAnimationGraphImpl();
-    virtual void EventSuccessfullyProcessed();
-protected:
-    virtual void ModifyInitialAnimationStateImpl(bool abAllowWhileLoadingC);
-public:
-    bool HasAnimationGraphManager() const;
-};
 
 
 
@@ -16202,22 +16157,6 @@ extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 float Calendar_GetHour(const Calendar* calendar);   // hour of day
 char Calendar_GetDay(const Calendar* calendar);    // day of month
 
-class AIProcess {
-public:
-    int GetProcessedDay() const;
-    int GetProcessedMonth() const;
-
-    uint64_t unk0;
-    uint64_t unk8;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    float fHourLastProcessed;  // +0x48
-};
 
 int AIProcess_GetProcessedYear(const AIProcess* process);  // processed year
 
@@ -16873,14 +16812,8 @@ bool Actor::DoSetSitSleepState(SIT_SLEEP_STATE aeState)
 namespace ns_Actor_DoGetSitSleepState {
 // DoGetSitSleepState: Actor's sit/sleep state from the interaction state bits and the current process furniture.
 
-class BGSLocation;
 struct ActorCPMEvent;
-struct BSMovementDataChangedEvent;
-struct BSSubGraphActivationUpdate;
 class BSTransformDeltaEvent;
-class MovementMessageUpdateRequestImmediate;
-class bhkCharacterMoveFinishEvent;
-class bhkCharacterStateChangeEvent;
 class bhkNonSupportContactEvent;
 namespace PerkValueEvents {
     struct PerkEntryUpdatedEvent;
@@ -16900,11 +16833,6 @@ enum SIT_SLEEP_STATE
     SIT_SLEEP_STATE_WANT_TO_WAKE = 8
 };
 
-class AIProcess
-{
-public:
-    bool GetIsFurnitureForSleeping(bool abOccupied) const;
-};
 
 unsigned int* AIProcess_GetOccupiedFurniture(const AIProcess* apProcess, unsigned int* apHandle);
 bool HasOptionalByteAt8Offset4B7(const unsigned char* const* apData);
@@ -17906,22 +17834,7 @@ namespace ns_Actor_DoGetFaceTargetSource {
 
 
 
-// src: PC_PDB_2019 (NiAVObject, reduced)
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();
 
-    char pad08[0x70 - 0x08];
-    NiTransform m_kWorld;    // 70
-};
-
-// src: PC_PDB_2019 (AIProcess, reduced)
-class AIProcess
-{
-public:
-    NiAVObject* GetFaceTargetSourceNode() const throw();
-};
 
 
 
@@ -19512,7 +19425,6 @@ void CachedUtils_SetCachedEyeLevel(Object* apThis, float afArg1)
 }   // namespace ns_CachedUtils_SetCachedEyeLevel
 
 // @f4 0x140dc5e00
-namespace ns_CachedUtils_SetCachedOwnerIsNPC {
 struct CachedValues
 {
     uint8_t pad0[0x28];
@@ -19520,24 +19432,12 @@ struct CachedValues
     uint32_t flags2; // +0x2c
 };
 
-struct AIProcess
-{
-    uint8_t pad0[0x58];
-    CachedValues* pCachedValues; // +0x58
-
-    CachedValues* QCachedValues() const; // src: PDB 1.10.155
-};
 
 inline CachedValues* AIProcess::QCachedValues() const
 {
     return pCachedValues;
 }
 
-struct Actor
-{
-    uint8_t pad0[0x300];
-    AIProcess* pCurrentProcess; // +0x300
-};
 
 void CachedUtils_SetCachedOwnerIsNPC(const Actor* apThis, bool abVal)
 {
@@ -19556,7 +19456,6 @@ void CachedUtils_SetCachedOwnerIsNPC(const Actor* apThis, bool abVal)
         }
     }
 }
-}   // namespace ns_CachedUtils_SetCachedOwnerIsNPC
 
 // @f4 0x140dc5e40
 namespace ns_CachedUtils_SetCachedOwnerIsUndead {
@@ -21673,9 +21572,7 @@ bool Actor_lambda_af75cfe1_operator_call(void** source, void* target)
 // @f4 0x140dc7e70
 namespace ns_Actor_lambda_419dc0a2_operator_call {
 class Actor;
-class BGSEquipSlot;
 class BipedAnim;
-class CombatController;
 class TESObjectCELL;
 struct ActorVTable;
 
@@ -22234,7 +22131,6 @@ uint64_t Actor_lambda_f19ded63_operator_call(uint64_t *self,int64_t *arEquippedW
 
 // @f4 0x140dc9040
 namespace ns_Actor_lambda_8c509d59_operator_call {
-class BGSSoundDescriptorForm;
 
 
 class TESObjectWEAP {

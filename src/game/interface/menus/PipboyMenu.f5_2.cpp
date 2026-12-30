@@ -6,6 +6,8 @@
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "shared/HandleManager.h"
+#include "types/BGSListForm.h"
+#include "Actor.h"
 
 // @f4 0x140b969b0
 namespace ns_nsPipboyMenu_CheckHardcoreFastTravel {
@@ -16,10 +18,6 @@ public:
     float value;
 };
 
-class BGSListForm : public TESForm {
-public:
-    int GetItemIndex(const TESForm* form) const;
-};
 
 
 
@@ -92,10 +90,6 @@ public:
 
 enum DifficultyLevel { kSurvival = 6 };
 
-class Actor : public TESObjectREFR {
-public:
-    bool IsOnMount() const;
-};
 
 class PlayerCharacter : public Actor {
 public:

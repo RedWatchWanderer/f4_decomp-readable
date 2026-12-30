@@ -873,7 +873,6 @@ void TESConditionItem_SetValueIsGlobal(Object* object, uint8_t value)
 }   // namespace ns_TESConditionItem_SetValueIsGlobal
 
 // @f4 0x14072c440
-namespace ns_TESConditionItem_GetComparisonValue {
 // src: PC_PDB_2019 0x14072c440
 struct CONDITION_ITEM_DATA { float comparisonValue; uint8_t pad04[0x2C]; };
 class TESConditionItem { public: TESConditionItem* pNext; CONDITION_ITEM_DATA Data; float GetComparisonValue() const; };
@@ -888,7 +887,6 @@ float TESConditionItem::GetComparisonValue() const {
     }
     return Data.comparisonValue;
 }
-}   // namespace ns_TESConditionItem_GetComparisonValue
 
 // @f4 0x14072c470
 namespace ns_TESConditionItem_GetComparisonValueGlobal {

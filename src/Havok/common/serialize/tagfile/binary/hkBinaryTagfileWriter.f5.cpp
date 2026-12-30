@@ -1,6 +1,9 @@
 // Functions of Havok/common/serialize/tagfile/binary/hkBinaryTagfileWriter in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkDataClassImpl.h"
+#include "types/hkDataWorld.h"
+#include "types/hkStridedBasicArray.h"
 
 // @f4 0x1417e82c0
 namespace ns_Writer_worthWriting_hkDataArray_Value {
@@ -36,7 +39,6 @@ public:
 };
 
 class hkDataObjectImpl : public hkDataRefCounted {};
-class hkDataClassImpl;
 class hkDataWorld;
 struct hkStridedBasicArray;
 
@@ -197,11 +199,8 @@ public:
     mutable int refCount;
 };
 
-class hkDataClassImpl;
-class hkDataWorld;
 class hkDataObject_Value;
 struct _hkDataObject_MemberHandle;
-struct hkStridedBasicArray;
 
 class hkDataArrayImpl : public hkDataRefCounted
 {

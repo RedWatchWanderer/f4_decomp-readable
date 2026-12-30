@@ -14,6 +14,7 @@
 #include "BaseFormComponent.h"
 #include "Actor.h"
 #include "MemoryManager.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x140169a30
 namespace ns_TESValueForm_ctor {
@@ -107,26 +108,6 @@ void TESValueForm::CopyComponent(BaseFormComponent* copy)
 // @f4 0x140169b10
 namespace ns_TESValueForm_GetFormValue {
 
-// src: PC_PDB_2019 (TBO_InstanceData: the per-instance data of an object, a weapon's or armor's)
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    virtual void unresolved_vfunc_1();
-    virtual void unresolved_vfunc_2();
-    virtual void unresolved_vfunc_3();
-    virtual void unresolved_vfunc_4();
-    virtual void unresolved_vfunc_5();
-    virtual void unresolved_vfunc_6();
-    virtual void unresolved_vfunc_7();
-    virtual void unresolved_vfunc_8();
-    virtual void unresolved_vfunc_9();
-    virtual void unresolved_vfunc_10();
-    virtual void unresolved_vfunc_11();
-    virtual void unresolved_vfunc_12();
-    virtual void unresolved_vfunc_13();
-    virtual int GetValue() const;   // slot 14 (+0x70): name assumed (-1 = none)
-};
 
 // src: PC_PDB_2019 (TESValueForm: the gold value component)
 class TESValueForm : public BaseFormComponent

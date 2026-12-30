@@ -72,10 +72,8 @@ void TESRaceForm_ClearDataComponent()
 }   // namespace ns_TESRaceForm_ClearDataComponent
 
 // @f4 0x140164d20
-namespace ns_TESRaceForm_CopyComponent {
 // src: FO4 RTTI identifies BaseFormComponent and TESRaceForm.
 class TESRaceForm:public BaseFormComponent{public:void* race;void CopyComponent(BaseFormComponent*);};void TESRaceForm::CopyComponent(BaseFormComponent* value){TESRaceForm* other=dynamic_cast<TESRaceForm*>(value);if(other)race=other->race;}
-}   // namespace ns_TESRaceForm_CopyComponent
 
 // @f4 0x140164d70
 namespace ns_TESRaceForm_InitComponent {

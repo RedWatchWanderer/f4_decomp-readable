@@ -35,7 +35,6 @@ struct hknpBody
     uint32_t m_flags;
 };
 
-class hknpBodyQuality;
 struct hknpCdBody
 {
     const hknpBody* m_body;

@@ -55,6 +55,26 @@
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
 #include "fields/Actor.h"
+#include "types/ExtraDataList.h"
+#include "types/ActorCause.h"
+#include "types/BGSAnimationSequencer.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSLocation.h"
+#include "types/BGSOutfit.h"
+#include "types/BGSScene.h"
+#include "types/DialogueResponse.h"
+#include "types/MagicCaster.h"
+#include "types/TESPackage.h"
+#include "types/TESTopicInfo.h"
+#include "types/BGSBehaviorRootData.h"
+#include "types/BGSDecalGroup.h"
+#include "types/TESFaction.h"
+#include "AIProcess.h"
+#include "types/BSAnimationUpdateData.h"
+#include "types/BSFaceGenNiNode.h"
+#include "types/BipedAnim.h"
+#include "types/NiNode.h"
 
 // @f4 0x141386200
 namespace ns_BGSActorBindings_lambda_3917b636_operator_call {
@@ -278,7 +298,6 @@ public:
 
 }
 
-class AIProcess;
 struct Actor
 {
     uint8_t pad00[0x300];
@@ -658,10 +677,6 @@ bool GameScript_mem_Actor_DispelSpell(void* parent, void* category, const Source
 // @f4 0x141387560
 namespace ns_GameScript_mem_Actor_HasMagicEffect {
 
-// The magic-target part of an actor (at +0x110).
-struct MagicTarget {
-    bool HasEffect(EffectSetting* effect);
-};
 
 
 // A cached string handle (one pointer).
@@ -1862,7 +1877,6 @@ namespace ns_GameScript_mem_Actor_IsAlarmed {
 
 
 // Private stand-ins until include/ has the types.
-class Actor;   // src: RTTI (the callee reads its process at +0x300, CommonLibF4 Actor.h currentProcess)
 
 // src: CommonLibF4 TESPackages.h
 struct PACKAGE_DATA
@@ -1958,24 +1972,10 @@ namespace BSScript {
 class IVirtualMachine;
 }
 
-class ActorCause;
-class BGSAnimationSequencer;
-struct BGSBehaviorRootData;
-class BGSDialogueBranch;
-class BGSEquipSlot;
-class BGSLocation;
-class BGSOutfit;
-class BGSScene;
 enum BIPED_OBJECT;
-struct BSAnimationUpdateData;
-class BSFaceGenNiNode;
-class BipedAnim;
-class DialogueResponse;
 class Explosion;
 enum IO_TASK_PRIORITY;
 enum ITEM_REMOVE_REASON;
-class MagicCaster;
-class NiNode;
 class Projectile;
 enum RESET_3D_FLAGS;
 class TESActorBase;
@@ -1986,7 +1986,6 @@ class TESTopicInfo;
 class TargetEntry;
 class TrapData;
 class TrapEntry;
-class ExtraDataList;
 class TESObjectCELL;
 class TESBoundObject;
 namespace BGSInventoryItem
@@ -3786,7 +3785,6 @@ enum Severity { kInfo, kWarning, kError };
 }
 class TESForm {};
 enum RESET_3D_FLAGS { RESET_3D_MODEL = 1 };
-class BGSOutfit;
 class AIProcess {
 public:
     void Set3DUpdateFlag(RESET_3D_FLAGS flag);
@@ -4381,11 +4379,6 @@ namespace BSScript {
 class IVirtualMachine;
 }
 
-class Actor
-{
-public:
-    bool TrapSoul(Actor* apTarget);
-};
 
 namespace GameScript {
 
@@ -4868,15 +4861,6 @@ namespace BSScript {
 class IVirtualMachine;
 }
 
-class ActorCause;
-class BGSAnimationSequencer;
-struct BGSBehaviorRootData;
-class BGSDecalGroup;
-class BGSDialogueBranch;
-class BGSEquipSlot;
-class BGSLocation;
-class BGSOutfit;
-class BGSScene;
 enum BIPED_OBJECT;
 struct BSAnimationUpdateData;
 class BSFaceGenNiNode;
@@ -5073,11 +5057,6 @@ namespace BSScript {
 class IVirtualMachine;
 }
 
-class Actor
-{
-public:
-    void StartDeferredKill(bool abDeferred);
-};
 
 namespace GameScript {
 
@@ -6352,15 +6331,6 @@ namespace BSScript {
 class IVirtualMachine;
 }
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    void DispelAllSpells(bool abIgnoreSaved);
-};
-class Actor : public TESObjectREFR, public MagicTarget
-{
-};
 
 namespace GameScript {
 
@@ -6409,11 +6379,6 @@ namespace BSScript {
 class IVirtualMachine;
 }
 
-class Actor
-{
-public:
-    void SetProcessMe(bool abEnable, bool abPauseVoice);
-};
 
 namespace GameScript {
 
@@ -6627,11 +6592,6 @@ namespace BSScript {
 class IVirtualMachine;
 }
 
-class Actor
-{
-public:
-    bool IsBeingRiddenBy(Actor* apRider) const;
-};
 
 namespace GameScript {
 
@@ -6662,24 +6622,12 @@ namespace BSScript {
 class IVirtualMachine;
 }
 
-class ActorCause;
-class BGSAnimationSequencer;
-class BGSDialogueBranch;
-class BGSEquipSlot;
-class BGSLocation;
-class BGSOutfit;
-class BGSScene;
 enum BIPED_OBJECT;
-class DialogueResponse;
 enum ITEM_REMOVE_REASON;
-class MagicCaster;
 enum RESET_3D_FLAGS;
-class TESPackage;
-class TESTopicInfo;
 class TargetEntry;
 class TrapData;
 class TrapEntry;
-class ExtraDataList;
 class TESBoundObject;
 namespace BGSInventoryItem
 {
@@ -6864,11 +6812,6 @@ namespace BSScript {
 class IVirtualMachine;
 }
 
-class Actor
-{
-public:
-    bool GetHostileToActor(Actor* apOther);
-};
 
 namespace GameScript {
 
@@ -6904,16 +6847,7 @@ class IVirtualMachine;
 }
 
 enum ACTOR_LIFE_STATE;
-class ActorCause;
 class ActorValueInfo;
-class BGSAnimationSequencer;
-struct BGSBehaviorRootData;
-class BGSDecalGroup;
-class BGSDialogueBranch;
-class BGSEquipSlot;
-class BGSLocation;
-class BGSOutfit;
-class BGSScene;
 enum BIPED_OBJECT;
 struct BSAnimationUpdateData;
 class BSFaceGenNiNode;
@@ -7469,13 +7403,7 @@ namespace BSScript {
 class IVirtualMachine;
 }
 
-class TESFaction;
 
-class Actor
-{
-public:
-    void RemoveFaction(TESFaction* apFaction);
-};
 
 namespace GameScript {
 
@@ -7506,11 +7434,6 @@ namespace BSScript {
 class IVirtualMachine;
 }
 
-class Actor
-{
-public:
-    void SetAlert(bool abAlerted);
-};
 
 namespace GameScript {
 
@@ -7569,13 +7492,7 @@ namespace BSScript {
 class IVirtualMachine;
 }
 
-class TESFaction;
 
-class Actor
-{
-public:
-    void SetCrimeTrackingFaction(TESFaction* apFaction);
-};
 
 namespace GameScript {
 
@@ -7594,11 +7511,6 @@ namespace BSScript {
 class IVirtualMachine;
 }
 
-class Actor
-{
-public:
-    void SetCommandState(bool abCommanded, bool abWorkshopMode);
-};
 
 namespace GameScript {
 
@@ -7617,11 +7529,6 @@ namespace BSScript {
 class IVirtualMachine;
 }
 
-class Actor
-{
-public:
-    void SetGhost(bool abGhost);
-};
 
 namespace GameScript {
 
@@ -7640,11 +7547,6 @@ namespace BSScript {
 class IVirtualMachine;
 }
 
-class Actor
-{
-public:
-    void SetHasChargenSkeleton(bool abHasSkeleton, bool abUpdate);
-};
 
 namespace GameScript {
 
@@ -7673,11 +7575,6 @@ namespace BSScript {
 class IVirtualMachine;
 }
 
-class Actor
-{
-public:
-    void SetNoBleedoutRecovery(bool abNoRecovery);
-};
 
 namespace GameScript {
 
@@ -7696,11 +7593,6 @@ namespace BSScript {
 class IVirtualMachine;
 }
 
-class Actor
-{
-public:
-    void SetNotShowOnStealthMeter(bool abNotShown);   // sets or clears the flag
-};
 
 namespace GameScript {
 
@@ -7719,11 +7611,6 @@ namespace BSScript {
 class IVirtualMachine;
 }
 
-class Actor
-{
-public:
-    void SetPlayerTeammate(bool abTeammate, bool abCanDoFavor, bool abGivePlayerXP);
-};
 
 namespace GameScript {
 
@@ -8326,12 +8213,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    char GetQuickkeyIndex() const;
-};
 
 // src: PC_PDB_2019 (BGSInventoryItem, 16 bytes; a stack's next stack at 0x10, extra data at 0x18, count at 0x20)
 class BGSInventoryItem
@@ -9298,12 +9179,6 @@ public:
 
 class TESBoundObject;
 
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    char GetQuickkeyIndex() const;
-};
 
 // src: PC_PDB_2019 (BGSInventoryItem, 16 bytes; a stack's next stack at 0x10, its extra data list at 0x18)
 class BGSInventoryItem
@@ -9463,12 +9338,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    char GetQuickkeyIndex() const;
-};
 
 // src: PC_PDB_2019 (BGSInventoryItem, 16 bytes; a stack's next stack at 0x10, extra data at 0x18, count at 0x20)
 class BGSInventoryItem

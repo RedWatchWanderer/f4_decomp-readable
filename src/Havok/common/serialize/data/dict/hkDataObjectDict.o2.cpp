@@ -14,6 +14,7 @@
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 #include "shared/hkStringMapOperations.h"
 #include "shared/Container.h"
+#include "types/hkDataArrayImpl.h"
 
 // @f4 0x1417d4c70
 namespace ns_ArrayOfTuplesImplementation_View_getType {
@@ -4515,18 +4516,11 @@ void hkDataArrayImpl::setAll(unsigned short const* p, int n)
 }   // namespace ns_hkDataArrayImpl_setAll_uchar
 
 // @f4 0x1417d7340
-namespace ns_hkDataArrayImpl_setAll_short {
-class hkDataArrayImpl
-{
-public:
-    virtual void setAll(short const* p, int n);
-};
 
 // src: PC_PDB_2019 0x1417d7340
 void hkDataArrayImpl::setAll(short const* p, int n)
 {
 }
-}   // namespace ns_hkDataArrayImpl_setAll_short
 
 // @f4 0x1417d7350
 namespace ns_hkDataArrayImpl_setAll_ushort {

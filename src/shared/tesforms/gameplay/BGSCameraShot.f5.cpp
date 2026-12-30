@@ -31,6 +31,18 @@
 #include "NiObjectNET.h"
 #include "shared/TESCameraState.h"
 #include "shared/TESCondition.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/TESModel.h"
+#include "types/TESImageSpaceModifiableForm.h"
+#include "types/BSInputEventReceiver.h"
+#include "types/UserEventEnabledEvent.h"
+#include "types/OtherEventEnabledEvent.h"
+#include "hknpCollisionTypes.h"
+#include "types/BSSceneGraph.h"
+#include "types/TESConditionItem.h"
 
 // @f4 0x1404a4050
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -109,9 +121,6 @@ inline AlignedPoint operator-(const NiPoint3A& a, const NiPoint3A& b)
 
 // ---- scene graph (PC_PDB_2019 layouts) ----
 class NiNode;
-class NiCollisionObject;
-class NiTimeController;
-class NiExtraDataContainer;
 class NiCamera;
 class NiUpdateData;
 class NiAVObject : public NiObjectNET
@@ -182,7 +191,6 @@ public:
 
 // ---- references ----
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
-class bhkNPCollisionObject;
 
 // The reference virtuals follow the shared form slots (74 of them) in the primary table; placeholders are ours.
 #define DECLARE_SLOT(n) virtual void slot##n();
@@ -316,12 +324,6 @@ static inline const NiPoint3A& GetAngleOnReference(const TESObjectREFR* referenc
 static inline AIProcess* GetCurrentProcess(const Actor* actor) { return actor->pCurrentProcess; }
 static inline Actor* AsActor(TESObjectREFR* reference) { return reference->cFormType == 0x41 ? static_cast<Actor*>(reference) : 0; }
 
-class bhkNPCollisionObject
-{
-public:
-    bool GetAabb(hkAabb& arAabb) const;
-    bool IsAddedToWorld() const;
-};
 bhkNPCollisionObject* AIProcess_GetPoseBound(const AIProcess* process);
 bool Actor_IsOnMovingObject(const Actor* actor, bool aCheckMinimumSpeed);
 TESObjectREFR* TESObjectREFR_FindReferenceFor3D(NiAVObject* object);
@@ -401,26 +403,7 @@ public:
     // Q14: Pass the handle by const reference to model the indirect argument of the nontrivial value type.
     bool IsReferenceInSynchronizedScene(const ObjectRefHandle& ahReference) const;
 };
-// ---- camera shot ----
-class TESModel : public BaseFormComponent
-{
-public:
-    BSFixedString cModel;                   // 0x8
-    void* pTexturesA;                       // 0x10
-    void* pMaterialsA;                      // 0x18
-    unsigned int* pAddonsA;                 // 0x20
-    unsigned char uiNumTextures;            // 0x28
-    unsigned char uiNumTexturesSRGB;        // 0x29
-    unsigned char uiNumAddons;              // 0x2a
-    unsigned char NumMaterials;             // 0x2b
-    unsigned char cFlags;                   // 0x2c
-};
 class TESImageSpaceModifier;
-class TESImageSpaceModifiableForm : public BaseFormComponent
-{
-public:
-    TESImageSpaceModifier* pFormImageSpaceModifying;   // 0x8
-};
 
 class TESCamera
 {
@@ -433,16 +416,7 @@ public:
     TESCameraState* spCurrentState;         // 0x28
     bool bEnabled;                          // 0x30
 };
-class BSInputEventReceiver
-{
-public:
-    virtual ~BSInputEventReceiver();
-    unsigned int uiCurrInputTimeCount;                     // 0x8 (no name in the PDB facts)
-};
 struct IdleInputEvent;
-struct UserEventEnabledEvent;
-struct OtherEventEnabledEvent;
-class hknpShape;
 class hknpBSWorld;
 class PlayerCamera : public TESCamera, public BSInputEventReceiver, public BSTEventSink<IdleInputEvent>,
     public BSTEventSink<UserEventEnabledEvent>, public BSTEventSink<OtherEventEnabledEvent>
@@ -467,13 +441,11 @@ public:
     float fWorldFOV;                        // 0x168
 };
 
-class BSSceneGraph;
 class BSShaderUtil { public: static void SetCameraFOV(BSSceneGraph* apSceneGraph, float afFOV, bool ab, NiCamera* apCamera, bool abApply); };
 class BSShaderManager { public: static void SetFOV(float afFOV); };
 NiCamera* Main_WorldRootCamera();   // Main::MenuRootCamera
 
 // src: PC_PDB_2019 TESCondition
-class TESConditionItem;
 
 // src: PDB 1.10.155 (BGSCameraShot, its enumerations, CAMERA_SHOT_DATA)
 class BGSCameraShot : public TESForm, public TESModel, public TESImageSpaceModifiableForm

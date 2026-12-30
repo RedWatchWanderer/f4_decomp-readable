@@ -3,8 +3,8 @@
 #include "BSSpinLock.h"
 #include "shared/CombatCoveredPath.h"
 #include "shared/CombatPathRequestMultiGoal.h"
+#include "types/CombatPathDestinationLocations.h"
 
-class CombatPathDestinationLocations {};
 
 // Covered combat path with multiple goals and a list of destination locations.  src: RTTI (vtable/class key)
 template <class TPath, class TRequest, class TDestination>

@@ -9,6 +9,7 @@
 #include <xmmintrin.h>
 #include "havok_base.h"
 #include "fields/hkPseudoRandomGenerator.h"
+#include "shared/hkPseudoRandomGenerator.h"
 
 // @f4 0x141891cc0
 extern float real_2f800000;
@@ -252,16 +253,9 @@ void hkPseudoRandomGenerator::getRandomVectorRange(const hkVector4f &minimum, co
 }   // namespace ns_hkPseudoRandomGenerator_getRandomVectorRange
 
 // @f4 0x1418920f0
-namespace ns_hkPseudoRandomGenerator_getRandomPointInTriangle {
 extern const __m128 g_vectorfConstants_3_m128_f32_0;
 
 
-class hkPseudoRandomGenerator
-{
-public:
-    float getRandReal01();
-    void getRandomPointInTriangle(hkVector4f const& A, hkVector4f const& B, hkVector4f const& C, hkVector4f& vecOut);
-};
 
 // src: PC_PDB_2019 0x1418920f0
 void hkPseudoRandomGenerator::getRandomPointInTriangle(hkVector4f const& A, hkVector4f const& B, hkVector4f const& C, hkVector4f& vecOut)
@@ -280,22 +274,12 @@ void hkPseudoRandomGenerator::getRandomPointInTriangle(hkVector4f const& A, hkVe
     result = _mm_add_ps(result, _mm_mul_ps(C.m_quad, v));
     vecOut.m_quad = result;
 }
-}   // namespace ns_hkPseudoRandomGenerator_getRandomPointInTriangle
 
 // @f4 0x141892240
-namespace ns_hkPseudoRandomGenerator_getRandReal11 {
 extern const float real_40000000;   // 2.0f
 extern const float real_3f800000;   // 1.0f
-class hkPseudoRandomGenerator {
-public:
-    float getRandReal01();
-    float getRandReal11();
-    unsigned m_seed;
-    unsigned m_current;
-};
 
 // src: PC_PDB_2019 0x141892240
 float hkPseudoRandomGenerator::getRandReal11() {
     return getRandReal01() * real_40000000 - real_3f800000;
 }
-}   // namespace ns_hkPseudoRandomGenerator_getRandReal11

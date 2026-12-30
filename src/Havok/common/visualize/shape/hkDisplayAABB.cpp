@@ -238,7 +238,6 @@ void hkDisplayAABB::getWireframeGeometry(hkArrayBase<hkVector4f>& lines, hkMemor
 }   // namespace ns_hkDisplayAABB_getWireframeGeometry
 
 // @f4 0x14192a3d0
-namespace ns_hkDisplayAABB_getMinExtent {
 // src: PC_PDB_2019 0x14192a3d0
 class hkVector4f;
 class hkDisplayAABB {
@@ -250,7 +249,6 @@ class hkVector4f const & hkDisplayAABB::getMinExtent()
 {
     return *reinterpret_cast<class hkVector4f const*>(reinterpret_cast<const char*>(this) + 0x70);
 }
-}   // namespace ns_hkDisplayAABB_getMinExtent
 
 // @f4 0x14192a3e0
 namespace ns_hkDisplayAABB_getMaxExtent {

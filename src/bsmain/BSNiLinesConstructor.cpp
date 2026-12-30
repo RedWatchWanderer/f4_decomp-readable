@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include <string.h>
 #include "shared/NiColorA.h"
+#include "types/BSNiLinesConstructor.h"
+#include "types/NiNode.h"
 
 // @f4 0x141d03510
 namespace ns_BSNiLinesConstructor_ctor {
@@ -146,14 +148,6 @@ void BSNiLinesConstructor_dtor(Object* apArg1)
 // @f4 0x141d03700
 namespace ns_BSNiLinesConstructor_AddLine {
 
-// Accumulates line vertices, colors and flags before flushing them to a scene graph node.
-struct BSNiLinesConstructor             // src: PDB 1.10.155
-{
-    unsigned int uiVertexCount;
-    NiPoint3* pVertexArray;
-    NiColorA* pColorArray;
-    unsigned char* pBoolArray;
-};
 
 void BSNiLinesConstructor_Flush(BSNiLinesConstructor* aThis);  // src: PDB 1.10.155 (BSNiLinesConstructor::Flush)
 
@@ -189,21 +183,8 @@ void BSNiLinesConstructor_AddLine(BSNiLinesConstructor* aThis, const NiPoint3* a
 }   // namespace ns_BSNiLinesConstructor_AddLine
 
 // @f4 0x141d03800
-namespace ns_BSNiLinesConstructor_AddLines_uint {
 
-class NiNode;
 
-class BSNiLinesConstructor {
-public:
-    void AddLines(unsigned int auiVertexCount, const NiPoint3* apVertexArray, const NiColorA* apColorArray, const unsigned char* apBoolArray);
-    void Flush();
-
-    unsigned int uiVertexCount;      // 00
-    NiPoint3* pVertexArray;          // 08
-    NiColorA* pColorArray;           // 10
-    unsigned char* pBoolArray;       // 18
-    NiNode* spParentNode;            // 20
-};
 
 // src: PC_PDB_2019 0x141d03800
 void BSNiLinesConstructor::AddLines(unsigned int auiVertexCount, const NiPoint3* apVertexArray, const NiColorA* apColorArray, const unsigned char* apBoolArray) {
@@ -214,7 +195,6 @@ void BSNiLinesConstructor::AddLines(unsigned int auiVertexCount, const NiPoint3*
     memcpy(&pBoolArray[uiVertexCount], apBoolArray, auiVertexCount * sizeof(unsigned char));
     uiVertexCount += auiVertexCount;
 }
-}   // namespace ns_BSNiLinesConstructor_AddLines_uint
 
 // @f4 0x141d038b0
 namespace ns_BSNiLinesConstructor_AddLines_BSScrapArray {

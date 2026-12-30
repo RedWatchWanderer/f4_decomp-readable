@@ -17,10 +17,13 @@
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
 #include "IAnimationGraphManagerHolder.h"
+#include "types/TBO_InstanceData.h"
+#include "types/ExtraDataList.h"
+#include "types/TESObjectCELL.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // @f4 0x14037abb0
 namespace ns_BGSLoadedReferenceCollection_lambda_b7509ea5_operator_call {
-class TBO_InstanceData;
 class TESObjectREFR;
 
 template <int A, int B>
@@ -268,11 +271,6 @@ public:
 };
 
 
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 class FindObjectIterator;
 
@@ -431,7 +429,6 @@ public:
 };
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
-class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -590,7 +587,6 @@ struct __declspec(align(16)) NiPoint3A : public NiPoint3
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;

@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiUVData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "Setting.h"
+#include "types/NiFloatKey.h"
 
 // @f4 0x141c475f0
 namespace ns_NiUVData_CreateObject {
@@ -53,7 +54,6 @@ protected:
     NiObject();
 };
 
-class NiFloatKey;
 
 class NiAnimationKey
 {

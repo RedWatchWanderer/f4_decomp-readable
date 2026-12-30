@@ -205,7 +205,6 @@ bool IsEqual(NiFloatDataView* data, NiFloatDataView* other)
 }   // namespace ns_NiFloatData_IsEqual
 
 // @f4 0x141c1d5a0
-namespace ns_NiFloatData_ReplaceAnim {
 class NiFloatData;
 class NiFloatKey;
 namespace NiAnimationKey {
@@ -245,7 +244,6 @@ void NiFloatData::ReplaceAnim(NiFloatKey * pkKeys, unsigned int uiNumKeys, NiAni
     self[0x24] = w_NVar1.v;
     return;
 }
-}   // namespace ns_NiFloatData_ReplaceAnim
 
 // @f4 0x141c1d640
 namespace ns_NiFloatData_SetAnim {

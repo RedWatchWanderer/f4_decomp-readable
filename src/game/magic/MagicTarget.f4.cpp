@@ -14,6 +14,10 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/BSPointerHandleManagerInterface.h"
 #include "shared/HandleManager.h"
+#include "types/ActiveEffect.h"
+#include "types/NiNode.h"
+#include "types/EffectItem.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x140c6ac60
 namespace ns_ActiveEffectList_Insert {
@@ -277,7 +281,6 @@ public:
     }
 };
 
-class ActiveEffect;
 class TESObjectREFR;
 
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
@@ -385,7 +388,6 @@ struct Unknown_Functor {
 
 class MagicTarget;
 class MagicItem;
-class NiNode;
 
 // ActiveEffectReferenceEffectController: the hit effects of an active effect.  src: PC_PDB_2019 (32 bytes)
 struct Unknown_Controller {
@@ -396,7 +398,6 @@ struct Unknown_Controller {
 };
 
 // A magic effect active on a target.  src: PC_PDB_2019 (class ActiveEffect: BSIntrusiveRefCounted at 0x08, uiFlags at 0x84)
-class EffectItem;
 class TESBoundObject;
 class ActiveEffect {
     friend class MagicTarget;
@@ -541,11 +542,6 @@ public:
     uint8_t ucIterating;
 };
 
-// src: PC_PDB_2019 TESObjectCELL
-class TESObjectCELL {
-public:
-    NiNode* Get3D() const;
-};
 
 // src: PC_PDB_2019 TESObjectREFR (formType at 0x1a, parentCell at 0xb8; Actor currentProcess at 0x300)
 class Unknown_Ref {

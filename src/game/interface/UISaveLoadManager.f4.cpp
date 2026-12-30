@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "types/BGSSaveLoadFileEntry.h"
 
 // @f4 0x1412bc300
 namespace ns_UISaveLoadManager_StartSaveLoadListLoading {
@@ -617,11 +618,6 @@ private:
 }
 }
 
-class BGSSaveLoadFileEntry
-{
-public:
-    const char* GetPlayTime();
-};
 
 int BSsprintf(char* buffer, unsigned __int64 size, const char* format, ...);
 

@@ -11,6 +11,7 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/RADIO_DATA.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
@@ -22,10 +23,6 @@ static inline bool IsDisabled(const TESObjectREFR &ref) {
 static inline bool IsDeleted(const TESObjectCELL &cell) {
   return ((cell.iFormFlags >> 4) & 1) != 0;
 }
-struct RADIO_DATA {
-  float fRadioStation, fMinWeakSignalRange, fMaxWeakSignalRange;
-  bool bIgnoreDistanceCheck;
-};
 
 struct RangeInfo {
   NiPoint3 transLoc, recLoc;

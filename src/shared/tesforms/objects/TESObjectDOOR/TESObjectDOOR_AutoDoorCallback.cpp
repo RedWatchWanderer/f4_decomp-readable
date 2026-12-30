@@ -4,10 +4,10 @@
 #include <new>
 #include "NiAVObject.h"
 #include "AIProcess.h"
+#include "types/BSInputEnableManager.h"
 
 class ExtraDataList;
 class UI;
-class BSInputEnableManager;
 struct ObjectRefHandle {
   unsigned int value;
 };

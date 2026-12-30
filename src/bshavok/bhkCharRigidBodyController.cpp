@@ -20,6 +20,12 @@
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
 #include "BSTEventSink.h"
+#include "types/hknpCharacterRigidBodyListener.h"
+#include "types/hknpEventHandlerInput.h"
+#include "types/hknpEvent.h"
+#include "types/ScrapHeap.h"
+#include "types/NiRTTI.h"
+#include "types/bhkCharacterRigidBody.h"
 
 // @f4 0x141dc98f0
 namespace ns_bhkCharRigidBodyControllerCinfo_ctor {
@@ -140,7 +146,6 @@ extern const void* bhkCharacterRigidBody_vftable[];
 extern uint32_t bhkCharacterRigidBody_uiCountS;
 
 // Rigid-body wrapper embedded in the controller; its base part is built out of line.
-class hkReferencedObject;
 struct bhkCharacterRigidBody
 {
     const void* const* vtable;
@@ -1311,11 +1316,6 @@ public:
     unsigned char pad2[0x450 - 0x1e0];
 };
 
-class hknpCharacterRigidBodyListener
-{
-public:
-    unsigned char pad0[0x10];
-};
 
 class bhkCharRigidBodyControllerCinfo : public bhkCharacterControllerCinfo
 {
@@ -1635,13 +1635,6 @@ bool bhkCharRigidBodyController_SetShapeImpl(Object* apArg1, void* apArg2)
 namespace ns_bhkCharRigidBodyController_SetWorldImpl {
 class bhkWorld;
 
-class hknpCharacterRigidBodyListener
-{
-public:
-    virtual ~hknpCharacterRigidBodyListener();
-
-    char pad08[8];
-};
 
 class hknpCharacterRigidBody
 {
@@ -1851,7 +1844,6 @@ namespace ns_bhkCharRigidBodyController_SetPositionImpl {
 class bhkNPCollisionObject;
 
 class bhkWorld;
-class hknpShape;
 struct hknpBody {
   hkTransformf m_transform;
   unsigned m_flags, m_collisionFilterInfo;
@@ -2832,8 +2824,6 @@ struct hknpEventType {
     enum Enum { CONTACT_IMPULSE = 3 };
 };
 
-struct hknpEventHandlerInput;
-struct hknpEvent;
 
 template <class P0, class P1> class hkSignal2 {
 public:
@@ -2952,11 +2942,6 @@ public:
     char controllerTail[0x450 - 0xd8];
 };
 
-class hknpCharacterRigidBodyListener {
-public:
-    virtual ~hknpCharacterRigidBodyListener();
-    char listenerData[8];
-};
 
 class bhkCharRigidBodyController : public bhkCharacterController, public hknpCharacterRigidBodyListener {
 public:
@@ -3561,7 +3546,6 @@ void* hkSignal2_unsubscribe_bhkCharRigidBodyController(void* a, void* b, void* c
 
 // @f4 0x141dccf40
 namespace ns_BSScrapArray_NiPointer_bhkCharProxyController_ctor_uint {
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     const ScrapHeap* vtable;
@@ -4194,21 +4178,14 @@ uint32_t BSTArray_AddUninitialized_bhkCharRigidBodyManager(char* self)
 }
 
 // @f4 0x141dcd720
-namespace ns_bhkCharacterRigidBody_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI bhkCharacterRigidBody_ms_RTTI;
 
-class bhkCharacterRigidBody {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* bhkCharacterRigidBody::GetRTTI() const
 {
     return &bhkCharacterRigidBody_ms_RTTI;
 }
-}   // namespace ns_bhkCharacterRigidBody_GetRTTI
 
 // @f4 0x141dcd730
 namespace ns_bhkCharacterRigidBody_GetSimulatedBody {
@@ -4253,7 +4230,6 @@ class hknpWorld
 		mutable hknpThreadSafetyCheck m_threadSafetyCheck; // 690
 };
 
-class hknpShape;
 class hknpCharacterRigidBody
 {
 	public:
@@ -4910,7 +4886,6 @@ void bhkCharacterPointCollector_setCharBody(Record* record, int value)
 }   // namespace ns_bhkCharacterPointCollector_setCharBody
 
 // @f4 0x141dcdac0
-namespace ns_hkContactPoint_setNormalOnly {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 class hkVector4f;
@@ -4930,7 +4905,6 @@ void hkContactPoint::setNormalOnly(const hkVector4f& normal)
     value = _mm_shuffle_ps(value, mixed, 0xc4);
     _mm_store_ps((float*)this + 4, value);
 }
-}   // namespace ns_hkContactPoint_setNormalOnly
 
 // @f4 0x141dcdae0
 namespace ns_hkLocalArray_hknpCharacterRigidBody_ContactPointInfo_wasReallocated {

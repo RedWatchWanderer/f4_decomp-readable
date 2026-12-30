@@ -6,6 +6,10 @@
 #include "hknpSolverInfo.h"
 #include "hknpCollisionTypes.h"
 #include "shared/hknpShapeQueryInfo.h"
+#include "types/hknpMotionIdBaseDiscriminant.h"
+#include "types/hknpConstraintSolver.h"
+#include "types/hknpCollisionDetector.h"
+#include "types/hknpInternalMotionUtil.h"
 
 // @f4 0x1419996e0
 void hknpSolverIntegrator_subIntegrateBatch();
@@ -20,15 +24,12 @@ void hknpSolverIntegrator_subIntegrate(void)
 namespace ns_hknpSolverIntegrator_subIntegrateBatch {
 class hknpSimulationThreadContext;
 class hknpModifier;
-struct hknpMotionIdBaseDiscriminant;
 struct hknpMotionPropertiesIdBaseDiscriminant;
 struct hknpAabbQuery;
 class hknpContactJacobian;
 struct hknpStreamContactJacobian;
 class hkpSolverResults;
 class hknpWeldingModifier;
-class hknpConstraintSolver;
-class hknpCollisionDetector;
 class hknpCollisionFilter;
 namespace hknpCollisionCacheDestructReason
 {
@@ -683,15 +684,9 @@ void hkMxVectorf_4_scatter_128(hkMxVectorf<4>* self, hkVector4f* dst, const int*
 
 // @f4 0x1419a1dc0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hknpInternalMotionUtil_integrateMotionTransform {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 
-class hknpInternalMotionUtil {
-public:
-    static void _integrateMotionTransform(const hkVector4f& linVel, const hkVector4f& angVelLocal,
-        const hkSimdFloat32& deltaTime, hkVector4f* massCenterOut, hknpMotion* motionsInOut);
-};
 
 // src: PC_PDB_2019 0x1419a1dc0
 void hknpInternalMotionUtil::_integrateMotionTransform(const hkVector4f& linVel,
@@ -717,7 +712,6 @@ void hknpInternalMotionUtil::_integrateMotionTransform(const hkVector4f& linVel,
     orientation.scatter<sizeof(hknpMotion)>(&motionsInOut->m_orientation);
     motionsInOut->m_centerOfMassAndMassFactor = *massCenterOut;
 }
-}   // namespace ns_hknpInternalMotionUtil_integrateMotionTransform
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1419a31e0

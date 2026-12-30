@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <new>
+#include "types/ScrapHeap.h"
 
 extern __declspec(thread) uint32_t etMemContextS;
 extern TESForm* pPlayer_2;
@@ -75,11 +76,6 @@ public:
 template <class T>
 class BSScrapArray;
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t auiSize, size_t auiAlign);
-};
 
 struct BSTThreadScrapSTLAllocatorVoid
 {

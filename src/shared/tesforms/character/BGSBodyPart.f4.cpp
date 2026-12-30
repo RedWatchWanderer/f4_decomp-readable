@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "shared/BGSLocalizedString.h"
 #include "shared/Point3.h"
+#include "types/BGSMaterialType.h"
 
 // @f4 0x14055c0d0
 namespace ns_BGSBodyPart_ctor {
@@ -37,7 +38,6 @@ public:
 };
 
 class BGSArtObject;
-class BGSMaterialType;
 class BGSTextureSet;
 // src: PC_PDB_2019 (namespace name)
 namespace BGSBodyPartDefs {

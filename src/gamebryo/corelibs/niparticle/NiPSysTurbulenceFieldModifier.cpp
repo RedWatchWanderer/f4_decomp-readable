@@ -11,6 +11,13 @@
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "shared/SavedContext.h"
+#include "NiObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiParticleInfo.h"
+#include "types/NiParticleSystem.h"
+#include "NiAVObject.h"
+#include "types/NiPSysFieldModifier.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c7ad10
 namespace ns_NiPSysTurbulenceFieldModifier_CreateClone {
@@ -31,8 +38,6 @@ extern const float real_38d1b717;
 extern const float real_3f800000;
 extern void* NiPSysTurbulenceFieldModifier_vftable;  // NiPSysTurbulenceFieldModifier vtable
 
-struct NiObject;
-struct NiCloningProcess;
 
 struct ContextSave_NiPSysTurbulenceFieldModifier_CreateClone
 {
@@ -277,7 +282,6 @@ namespace ns_NiPSysTurbulenceFieldModifier_ProcessClone {
 // NiPSysTurbulenceFieldModifier::ProcessClone (vtable slot 32): the clone takes the
 // cloned field object when one was made, else keeps the original one.
 
-struct NiObject;
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 void NiPSysModifier_ProcessClone(NiObject* self, void* cloning);
@@ -387,17 +391,6 @@ inline NiPoint3& operator+=(NiPoint3& a, const NiPoint3& b) { a.x += b.x; a.y +=
 
 namespace BSRandom { float Float(float afMin, float afMax); }
 
-class NiParticleInfo
-{
-public:
-    NiPoint3 m_kVelocity;          // 00
-    float m_fAge;                  // 0c
-    float m_fLifeSpan;             // 10
-    float m_fLastUpdate;           // 14
-    unsigned short m_usGeneration; // 18
-    unsigned short m_usCode;       // 1a
-    unsigned char alignmentPadding[4];
-};
 
 class NiParticlesData : public NiRefObject
 {
@@ -416,22 +409,6 @@ public:
     unsigned short m_usAddedParticlesBase;
 };
 
-class NiParticleSystem;
-class NiAVObject;
-class NiPSysFieldModifier : public NiRefObject
-{
-public:
-    BSFixedString name;
-    unsigned int order;
-    NiParticleSystem* particleSystem;
-    bool active;
-    NiAVObject* fieldObject;
-    float m_fMagnitude;
-    float attenuation;
-    bool useMaxDistance;
-    float maxDistance;
-    float maxDistanceSquared;
-};
 
 class NiPSysTurbulenceFieldModifier : public NiPSysFieldModifier
 {
@@ -717,7 +694,6 @@ void* NiPSysTurbulenceFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg
 
 // @f4 0x141c7bab0
 namespace ns_NiPSysTurbulenceFieldModifier_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysTurbulenceFieldModifier_ms_RTTI;
 
 class NiPSysTurbulenceFieldModifier {

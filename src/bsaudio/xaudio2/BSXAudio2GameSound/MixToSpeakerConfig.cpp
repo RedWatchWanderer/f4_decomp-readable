@@ -4,13 +4,8 @@
 #include <new>
 #include "shared/BSIntToType.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "types/ScrapHeap.h"
 
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-    void Deallocate(void* apMem);
-};
 
 
 namespace BSCRC32

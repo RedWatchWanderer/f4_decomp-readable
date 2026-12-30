@@ -1,6 +1,7 @@
 // Functions of shared/formcomponents/BGSMod_Container in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x14004c2f0
 namespace ns_BGSMod_Container_lambda_bb911f9f_operator_call {
@@ -12,7 +13,6 @@ extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 extern uint32_t iLootJoyEpicCollectionLevelsAllowedBelow_uValue_str;
 
 // The scrap-heap block of a BSScrapArray.  src: f4decomp_symbols.json (BSScrapArrayAllocator::Deallocate)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : pAllocator(nullptr), data(nullptr), capacity(0) {}

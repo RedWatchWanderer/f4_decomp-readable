@@ -2,6 +2,8 @@
 #include "havok_base.h"
 #include "shared/CriticalSection.h"
 #include "shared/IMemoryStore.h"
+#include "types/HeapBlock.h"
+#include "types/HeapBlockFreeHead.h"
 
 extern "C" __declspec(dllimport) void EnterCriticalSection(CriticalSection *);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(CriticalSection *);
@@ -24,8 +26,6 @@ public:
 
 struct __declspec(novtable) IMemoryHeap : public IMemoryStore {};
 
-class HeapBlock;
-struct HeapBlockFreeHead;
 
 class bhkThreadMemorySource : public hkMemoryAllocator, public IMemoryHeap {
 public:

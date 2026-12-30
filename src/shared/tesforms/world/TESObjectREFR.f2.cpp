@@ -34,13 +34,53 @@
 #include "TESObjectREFR.h"
 #include "Actor.h"
 #include "shared/NiColor.h"
+#include "types/BSLight.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/TBO_InstanceData.h"
+#include "types/ExtraDataList.h"
+#include "types/TESWeightForm.h"
+#include "types/BGSSoundCategory.h"
+#include "types/NiRTTI.h"
+#include "types/NiNode.h"
+#include "types/NiSwitchNode.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSGeometry.h"
+#include "types/NiTriStrips.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/NiGeometry.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiParticles.h"
+#include "types/NiParticleSystem.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiStream.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiCamera.h"
+#include "types/NiUpdateData.h"
+#include "types/NiTextKeyExtraData.h"
+#include "types/TESObjectCELL.h"
+#include "types/BGSSoundOutput.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BGSLocation.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/TESObjectLAND.h"
+#include "types/BGSSaveLoadGame.h"
+#include "types/ScrapHeap.h"
+#include "types/TESEffectShader.h"
+#include "types/ShaderReferenceEffect.h"
+#include "types/BaseExtraList.h"
+#include "Modifiers.h"
 
 // @f4 0x1403eebb0
 namespace ns_TESObjectREFR_UpdateSoundCallBack {
 class Actor;
 class ExtraDataList;
 class BGSSoundOutput;
-class BGSSoundCategory;
 class DialogueResponse;
 class TESTopic;
 class BGSScene : public TESForm {
@@ -244,22 +284,6 @@ namespace ns_TESObjectREFR_SetSequencePosition {
 // Moves a reference's animation sequence to a given time: activates the named sequence alone, clamps the time
 // to its key range, resets the Havok simulation and updates the 3D once at that time.
 
-class NiRTTI;
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
 class NiLines;
 class NiLight;
 class bhkNiCollisionObject;
@@ -267,29 +291,9 @@ class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
-class NiCloningProcess;
-class NiStream;
-class NiObjectGroup;
 class NiControllerManager;
-class NiCamera;
 
-// The root of the scene-graph classes.  src: RTTI (NiObject); virtual function names: modding community
-// src: PC_PDB_2019 (NiUpdateData)
-class NiUpdateData {
-public:
-    float fTime;          // src: modding community
-    NiCamera* pCamera;    // src: modding community
-    uint32_t uiFlags;     // src: reasoned name
-    uint32_t RenderObjects;
-    uint32_t FadeNodeDepth;
-};
 
-// src: PC_PDB_2019 (NiAVObject)
-class NiAVObject : public NiObject {
-public:
-    // src: PC_PDB_2019 0x141ba3be0
-    void Update(NiUpdateData& arData);
-};
 
 // src: PC_PDB_2019 (bhkNPCollisionObject)
 class bhkNPCollisionObject {
@@ -299,7 +303,6 @@ public:
 };
 
 // src: PC_PDB_2019 (NiControllerSequence)
-class NiTextKeyExtraData;
 class NiControllerSequence : public NiObject {
 public:
     enum AnimState {
@@ -420,7 +423,6 @@ extern __declspec(thread) TESObjectREFR* TESObjectREFR_pBackgroundLoadingRef;
 extern __declspec(thread) NiAVObject* TESObjectREFR_pBackgroundLoading3D;
 
 // src: RTTI (TESObjectREFR: TESForm, BSHandleRefObject, ...); only the first two bases are modelled
-class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     // src: PC_PDB_2019 0x140405e50
@@ -565,7 +567,6 @@ void TESObjectREFR_SaveControllerManager(Form* form, void* writer, float scale)
 // @f4 0x1403f7b20
 namespace ns_TESObjectREFR_UpdateInDialogue {
 class BGSScene;
-class BGSSoundOutput;
 class BSAudio;
 class BSAudioManager;
 class BSISoundDescriptor;
@@ -683,7 +684,6 @@ public:
   unsigned CurrentResponse;
   bool bEndResponse, bCanSkip;
 };
-class BGSDialogueBranch;
 class ExtraSayToTopicInfo {
 public:
   char header[24];
@@ -1038,7 +1038,6 @@ void TESObjectREFR::PauseCurrentDialogue()
 // @f4 0x1403f84e0
 namespace ns_TESObjectREFR_ResumeCurrentDialogue {
 
-class ExtraDataList;
 
 BSExtraData* GetSayToTopicInfoExtraData(const ExtraDataList* list);
 
@@ -1094,7 +1093,6 @@ class NiAVObject;
 class TESObjectREFR;
 class TESForm;
 
-class NiCamera;
 class NiUpdateData
 {
 public:
@@ -1212,7 +1210,6 @@ void TESObjectREFR::SetScale(float afNewscale)
 
 // @f4 0x1403f87c0
 namespace ns_TESObjectREFR_SetStartingPosition {
-struct BGSLocation;
 struct ExtraDataList;
 struct PlayerCharacter;
 struct TESBoundObject;
@@ -2471,7 +2468,6 @@ class TESObjectREFR;
 class TESNPC;
 class TBO_InstanceData;
 class BGSKeyword;
-class BGSDialogueBranch;
 class ActorValueInfo;
 
 enum COMMAND_REFUSAL_TYPE { AllowCommand, RefuseCommand };
@@ -2819,7 +2815,6 @@ struct NiBound {
     };
 };
 
-class NiCamera;
 struct NiUpdateData {
     float fTime;
     NiCamera* pCamera;
@@ -2854,8 +2849,6 @@ public:
     }
 };
 
-class NiTimeController;
-class NiExtraDataContainer;
 class NiAVObject : public NiRefObject {
 public:
     const char* name;
@@ -2875,10 +2868,6 @@ public:
     NiAVObject* pSceneObject;
 };
 
-class TESObjectLAND {
-public:
-    NiPoint2 GetMinMaxLandHeight() throw();
-};
 
 class TESObjectCELL {
 public:
@@ -2909,10 +2898,6 @@ public:
     TESObjectCELL* GetCellFromWorldCoord(float afX, float afY, TESWorldSpace* apWorldSpace, bool abCreateCell) throw();
 };
 
-class BGSSaveLoadGame {
-public:
-    bool SetThreadAllowChanges(bool abValue) throw();
-};
 
 
 struct LOADED_REF_DATA {
@@ -3004,7 +2989,6 @@ extern uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* self, BSTArrayBase::
                               uint32_t auiElemSize) throw();
 
 // The scrap-heap array allocator: heap, block and capacity.
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pHeap;
@@ -3402,13 +3386,7 @@ bool TESObjectREFR::UpdateMultiboundShapeTransformsRecursive(
 
 // @f4 0x1404114c0
 namespace ns_TESObjectREFR_AttachEnchantmentVisuals {
-class TESEffectShader;
-class ShaderReferenceEffect;
 
-class ExtraDataList {
-public:
-    float GetCurrentCharge() const;
-};
 
 class EffectSetting;
 
@@ -3736,16 +3714,7 @@ namespace ns_TESObjectREFR_CheckActorValueStorage {
 
 
 
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(unsigned char type) const;
-    bool RemoveExtra(unsigned char type);
-    unsigned char reserved[0x18];
-};
 
-struct Modifiers {
-    bool GetAllZero() const;
-};
 
 class ActorValueInfo {
 public:
@@ -3860,7 +3829,6 @@ public:
     virtual NiLight* IsLight(); // slot 20
 };
 
-class BSLight;
 class ShadowSceneNode
 {
 public:
@@ -3909,7 +3877,6 @@ enum ENUM_FORM_ID
 	FORM_TERM = 0x37  // BGSTerminal
 };
 
-class BGSSoundDescriptorForm;
 
 class TESForm
 {
@@ -4009,17 +3976,7 @@ namespace BSContainer {
 }
 
 class TESBoundObject : public TESForm {};
-class TBO_InstanceData;
-class ExtraDataList {
-public:
-    bool HasQuestObjectAlias() const;
-    TBO_InstanceData* GetInstanceData() const;
-};
 
-class TESWeightForm {
-public:
-    static float GetFormWeight(const TESForm*, const TBO_InstanceData*);
-};
 
 class BSTSmartPointerIntrusiveRefCount;
 template<class T, class Policy = BSTSmartPointerIntrusiveRefCount>

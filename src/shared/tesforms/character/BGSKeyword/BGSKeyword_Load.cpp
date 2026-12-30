@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "types/BGSAttractionRule.h"
 enum RecordChunk {
     kDATA = 0x41544144,
     kVMAD = 0x44414d56,
@@ -61,7 +62,6 @@ class BGSKeyword : public TESForm {
     BSFixedString cFormEditorID;
     virtual bool Load(TESFile *);
 };
-class BGSAttractionRule;
 // The table stores two pointers and a link in each 24-byte entry.
 struct RuleEntry {
     const BGSKeyword *key;

@@ -11,6 +11,9 @@
 #include <math.h>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/BSAudioManager.h"
+#include "shared/BSISoundDescriptor.h"
+#include "BSSoundHandle.h"
 
 // @f4 0x14016cc90
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -19,7 +22,6 @@ namespace ns_PlayAnimSound {
 
 class TESObjectREFR;
 class BGSSoundDescriptorForm;
-class BSAudioManager;
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& ruiHash, unsigned int uiKey, unsigned int uiSeed);
@@ -32,24 +34,7 @@ bool BGSSoundDescriptorForm_GetIsLoop(const BGSSoundDescriptorForm* pDescriptor)
 extern float real_3f8ccccd;
 extern unsigned char BSTScatterTableKernel_deadbeef_AnimSoundEntry;
 
-class BSISoundDescriptor
-{
-public:
-    struct ExtraResolutionData;
-    virtual ~BSISoundDescriptor();
-};
 
-class BSSoundHandle
-{
-public:
-    void SetObjectToFollow(NiAVObject* pObjectToFollow);
-    bool Play();
-
-    unsigned int iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
-    unsigned char unknown006[2];
-};
 
 class BGSSoundDescriptor;
 class BGSSoundDescriptorForm
@@ -62,12 +47,6 @@ public:
     BGSSoundDescriptor* pImpl;
 };
 
-class BSAudioManager
-{
-public:
-    float GetListenerDistanceSq(const NiPoint3& rPoint) const;
-    bool GetSoundHandle(BSSoundHandle& rSoundHandle, const BSISoundDescriptor& rDescriptor, float fDistance, unsigned int uiFlags, BSISoundDescriptor::ExtraResolutionData* pExtraResolutionData);
-};
 
 class TESObjectREFR
 {

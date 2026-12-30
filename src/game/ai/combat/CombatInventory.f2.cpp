@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include "Actor.h"
 #include "BSTArray_inst.h"
+#include "types/CombatController.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x14103d710
 namespace ns_CombatEquipment_CheckItemRange {
@@ -95,8 +97,6 @@ extern "C" bool CombatInventory_CheckMinimumRange(Cls* self, void* obj)
 // @f4 0x1410451d0
 namespace ns_CombatInventoryResourceManager_CheckResourceUnused {
 class ActorValueInfo;
-class CombatController;
-class ScrapHeap;
 
 
 class CombatInventoryItemResource {

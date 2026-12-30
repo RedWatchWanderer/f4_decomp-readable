@@ -14,6 +14,8 @@
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
 #include "shared/BSSemaphore.h"
+#include "types/BINKTEXTURESET.h"
+#include "types/MoviePlayer.h"
 
 // @f4 0x142485000
 namespace ns_Movie_OpenBink {
@@ -206,15 +208,7 @@ namespace ns_Movie_LoadBink {
 // Opens the Bink video described by the playback settings and rebuilds the
 // scaling and offset values used to draw it.
 
-struct BINKTEXTURESET;
 
-class MoviePlayer
-{
-public:
-    float CalculateScale(unsigned int uiWidth, unsigned int uiHeight, bool abFullscreen);
-    float CalculateXOffset(float fScale, unsigned int uiWidth, bool abFullscreen);
-    float CalculateYOffset(float fScale, unsigned int uiHeight, bool abFullscreen);
-};
 
 extern MoviePlayer* pMoviePlayer;
 

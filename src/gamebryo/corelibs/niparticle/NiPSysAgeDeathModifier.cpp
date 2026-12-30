@@ -5,6 +5,9 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include <new>
+#include "types/NiCloningProcess.h"
+#include "types/NiPSysSpawnModifier.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c69ee0
 namespace ns_NiPSysAgeDeathModifier_CreateClone {
@@ -14,9 +17,7 @@ namespace ns_NiPSysAgeDeathModifier_CreateClone {
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-struct NiCloningProcess;
 
-class NiPSysSpawnModifier;
 struct NiPSysAgeDeathModifier
 {
 	void* vtbl;
@@ -308,7 +309,6 @@ public:
 struct Ptr { Ptr() throw() : p(0) {} void* p; };
 
 // src: RTTI (class name)
-class NiPSysSpawnModifier;
 class NiPSysAgeDeathModifier : public NiPSysModifier_ctor_
 {
 public:
@@ -479,7 +479,6 @@ void* NiPSysAgeDeathModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c6a640
 namespace ns_NiPSysAgeDeathModifier_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysAgeDeathModifier_ms_RTTI;
 
 class NiPSysAgeDeathModifier {

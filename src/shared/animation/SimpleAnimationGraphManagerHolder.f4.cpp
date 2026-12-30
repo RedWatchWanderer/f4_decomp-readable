@@ -11,6 +11,9 @@
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
 #include "IAnimationGraphManagerHolder.h"
+#include "types/ScrapHeap.h"
+#include "types/QueuedChildren.h"
+#include "types/BSAnimationGraphManager.h"
 
 // @f4 0x1408217b0
 namespace ns_SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_BSScrapArray {
@@ -44,7 +47,6 @@ public:
 
 enum IO_TASK_PRIORITY {};
 enum BS_TASK_STATE {};
-class ScrapHeap;
 template<class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 
 template<class T> class NiPointer {
@@ -79,7 +81,6 @@ public:
     BS_TASK_STATE eState;
     const bool bPausable;
 };
-class QueuedChildren;
 class QueuedFile : public IOTask {
 public:
     void QueueMe();
@@ -147,7 +148,6 @@ public:
 private:
     SimpleAnimationGraphManagerHolder* holder;
 };
-class BSAnimationGraphManager;
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class Policy> class BSTSmartPointer { T* pPtr; };
 class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder {
@@ -184,7 +184,6 @@ extern "C" __declspec(thread) int etMemContextS;      // src: PDB 1.10.155
 extern "C" const unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];       // BSTArrayBase::IAllocatorFunctor vftable  // src: PDB 1.10.155
 extern "C" const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];       // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> vftable  // src: PDB 1.10.155
 
-struct ScrapHeap;                                     // src: PDB 1.10.155
 struct BSScrapArrayAllocator                          // src: PDB 1.10.155
 {
     ScrapHeap* pScrapHeap;       // +0x00

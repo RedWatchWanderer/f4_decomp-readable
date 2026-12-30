@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "shared/IPathFollowerState.h"
 #include "shared/IMovementPlayIdleResult.h"
+#include "types/BSPathingSolution.h"
 
 // @f4 0x142567c00
 namespace ns_PathFollowerStatePlayIdle_Init_NiPoint3 {
@@ -99,7 +100,6 @@ struct MovementRequest {
   unsigned char ucFlags;
 };
 
-class BSPathingSolution;
 struct PathFollowerStateUpdateData {
   char pad[0x20];
   MovementRequest *pRequest;

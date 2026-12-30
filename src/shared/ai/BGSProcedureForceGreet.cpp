@@ -18,6 +18,10 @@
 #include "shared/IAIWorldLocation.h"
 #include "shared/IProcedureTreeExecState.h"
 #include "BSFixedString.h"
+#include "AIProcess.h"
+#include "types/TESPackage.h"
+#include "types/IPackageDataAIWorldLocationHandle.h"
+#include "shared/HandleTarget.h"
 
 // @f4 0x1406e0c10
 namespace ns_BGSProcedureForceGreet_lambda_3763db3e_ctor {
@@ -276,7 +280,6 @@ bool BGSProcedureForceGreet_ValidateExecState(void* context, Object* object)
 // @f4 0x1406e0e00
 namespace ns_BGSProcedureForceGreet_InitExecState {
 
-class AIProcess;
 class Actor
 {
 public:
@@ -297,8 +300,6 @@ struct NiPointerHolder
     }
 };
 
-class TESPackage;
-class IPackageDataAIWorldLocationHandle;
 
 struct BGSProcessParams
 {
@@ -1071,11 +1072,6 @@ template BGSProcedureTyped<BGSProcedureBase, kProcedureForceGreetParamTypes>::BG
 namespace ns_BGSProcedureForceGreet_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureForceGreet)
 
-struct BGSProcedureParamInfo
-{
-    const char* name;
-    uint32_t type;
-};
 
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1446,7 +1442,6 @@ void MenuTopicManager_SetForceCameraRotation(FlagSetter* target, uint8_t value)
 
 // @f4 0x142a5bbc0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureForceGreet {
-struct HandleTarget;
 
 struct HandleEntry {
     HandleTarget* target;

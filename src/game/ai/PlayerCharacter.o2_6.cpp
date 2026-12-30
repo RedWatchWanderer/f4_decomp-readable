@@ -18,6 +18,16 @@
 #include "TESObjectREFR.h"
 #include "shared/BSTArrayIterator.h"
 #include "BSTEventSink.h"
+#include "types/SayOnceTimeStampStruct.h"
+#include "types/TESFaction.h"
+#include "types/CrimeGoldStruct.h"
+#include "types/TESQuestTarget.h"
+#include "shared/ConditionCheckParams.h"
+#include "types/NiNode.h"
+#include "types/NiFogProperty.h"
+#include "types/TESObjectCELL.h"
+#include "types/TESFullName.h"
+#include "types/PositionPlayerEvent.h"
 
 // @f4 0x140ed0030
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_2dc2248e {
@@ -167,10 +177,6 @@ struct ArrayElementDeleter {
 }
 
 
-// When a say-once topic was last said.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (12 bytes)
-struct SayOnceTimeStampStruct {
-    uint32_t data[3];
-};
 
 // A hash table: topic ids to their last times.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
@@ -367,12 +373,7 @@ struct ArrayElementDeleter {
 
 
 // A faction.  src: RTTI
-class TESFaction;
 
-// The crime gold owed to a faction.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (16 bytes)
-struct CrimeGoldStruct {
-    uint32_t data[4];
-};
 
 // A hash table: factions to crime gold.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
@@ -634,17 +635,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_be787e3e(EffectTargetMap* apTable) /
 // @f4 0x140ed0730
 namespace ns_BSTScatterTableBase_ForEachImpl_CheckForQuestTargetsUpdateFunctor {
 class TESQuest : public TESForm {};
-class TESQuestTarget
-{
-public:
-    void UpdateTargetRef(TESObjectREFR*);
-};
 
-struct ConditionCheckParams
-{
-    TESObjectREFR* pSubject; // inferred from the constructor
-    void InitFromForm(const TESForm*);
-};
 
 
 template <class T, class Allocator>
@@ -923,37 +914,19 @@ BSContainer::ForEachResult TES::ForEachLoadedCell(const void* arFunctor, const N
 // @f4 0x140ed0b50
 namespace ns_TES_ForEachLoadedCell_lambda_b3adb1ec {
 struct GridDistantArray;
-struct NiNode;
 struct NiDirectionalLight;
-struct NiFogProperty;
 class LambdaB3adb1ec;
 typedef LambdaB3adb1ec LoadedRefFunc;
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
 using BSContainer::ForEachResult;
-class TESObjectCELL;
 class GridCellArray {
 public:
     ForEachResult ForEachAttachedCell();
 };
 
-struct TESFullName {
-    virtual ~TESFullName();
-    const char* cFullName;
-};
 
-class TESObjectCELL : public TESForm, public TESFullName {
-public:
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-    unsigned short sCellGameFlags;
-    unsigned char cCellState;
-    void QueueReferences(bool abArg);
-    void QueueGrassData();
-};
 
 namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
-class PositionPlayerEvent;
 
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
 public:

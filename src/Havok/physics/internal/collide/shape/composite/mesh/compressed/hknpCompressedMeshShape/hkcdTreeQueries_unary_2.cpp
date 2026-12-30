@@ -5,6 +5,7 @@
 #define HK_DISABLE_OLD_VECTOR4_INTERFACE
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #include "hkcdRay.h"
+#include "types/hkRefCountedProperties.h"
 
 extern const hkIntVector hkcdStaticTree_Codec3Axis_v_mask;
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
@@ -601,7 +602,6 @@ namespace hkcdGsk
 	bool rayCast(const hkcdVertex* vertices, int numVertices, const RayCastInput& input, RayCastOutput& output);
 }
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:

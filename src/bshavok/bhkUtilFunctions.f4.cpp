@@ -17,6 +17,15 @@
 #include "NiAVObject.h"
 #include "hknpCollisionTypes.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/hknpShapeInstanceIdDiscriminant.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/hkpConstraintData.h"
+#include "types/hkpConstraintAtom.h"
+#include "types/hknpConstraint.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/bhkPhysicsSystem.h"
+#include "types/hknpConstraintCinfo.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
 
 // @f4 0x141d8bcd0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -583,7 +592,6 @@ struct hknpShapeInstance {
     hkUint8 m_padding[30];
 };
 
-struct hknpShapeInstanceIdDiscriminant;
 typedef hkHandle<hkInt16, 0x7fff, hknpShapeInstanceIdDiscriminant> hknpShapeInstanceId;
 
 class hknpCompoundShape : public hknpShape {
@@ -810,9 +818,6 @@ public:
   int m_initialCapacity;
 };
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
-  void *Allocate(unsigned) const;
-};
 
 template <class T, class Alloc, unsigned N>
 class BSTObjectArena : public Alloc {
@@ -875,25 +880,6 @@ template <int Mode> struct hknpThreadSafetyCheck::Accessor {
   }
   ~Accessor() { m_owner.releaseReadAccess(); }
 };
-class hkpConstraintData : public hkReferencedObject {
-public:
-  virtual int getType() const;
-};
-class hkpConstraintAtom;
-class hknpConstraint {
-public:
-  hknpBodyId m_bodyIdA, m_bodyIdB;
-  hkpConstraintData *m_data;
-  hknpConstraintId m_id;
-  unsigned short m_immediateId;
-  unsigned char m_flags, m_type;
-  hkpConstraintAtom* m_atoms;
-  unsigned short m_sizeOfAtoms, m_sizeOfSchemas;
-  unsigned char m_numSolverResults, m_numSolverElemTemps;
-  unsigned short m_runtimeSize;
-  void *m_runtime;
-  hkUlong m_userData;
-};
 
 class hknpConstraintManager {
 public:
@@ -933,10 +919,6 @@ public:
   hknpConstraintManager m_constraintManager;
   char worldSystems[0x690 - 0x121];
   hknpThreadSafetyCheck m_threadSafetyCheck;
-};
-class bhkNPCollisionObject {
-public:
-  hknpBodyId GetBodyId() const throw();
 };
 typedef BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32>
     CollisionArena;
@@ -1014,9 +996,6 @@ public:
   int m_initialCapacity;
 };
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
-  void *Allocate(unsigned) const;
-};
 
 template <class T, class Alloc, unsigned N>
 class BSTObjectArena : public Alloc {
@@ -1079,25 +1058,6 @@ template <int Mode> struct hknpThreadSafetyCheck::Accessor {
   }
   ~Accessor() { m_owner.releaseReadAccess(); }
 };
-class hkpConstraintData : public hkReferencedObject {
-public:
-  virtual int getType() const;
-};
-class hkpConstraintAtom;
-class hknpConstraint {
-public:
-  hknpBodyId m_bodyIdA, m_bodyIdB;
-  hkpConstraintData *m_data;
-  hknpConstraintId m_id;
-  unsigned short m_immediateId;
-  unsigned char m_flags, m_type;
-  hkpConstraintAtom* m_atoms;
-  unsigned short m_sizeOfAtoms, m_sizeOfSchemas;
-  unsigned char m_numSolverResults, m_numSolverElemTemps;
-  unsigned short m_runtimeSize;
-  void *m_runtime;
-  hkUlong m_userData;
-};
 
 class hknpConstraintManager {
 public:
@@ -1122,10 +1082,6 @@ public:
   hknpConstraintManager m_constraintManager;
   char worldSystems[0x690 - 0x121];
   hknpThreadSafetyCheck m_threadSafetyCheck;
-};
-class bhkNPCollisionObject {
-public:
-  hknpBodyId GetBodyId() const throw();
 };
 typedef BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32>
     CollisionArena;
@@ -1190,9 +1146,6 @@ class hknpBSWorld;
 
 
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
-  void *Allocate(unsigned int auiSize) const;
-};
 
 template <class Key> class BSTScrapSet {
 public:
@@ -1284,8 +1237,6 @@ void GatherAttachedAndConstrainedSystemBodies(const hknpBSWorld &arWorld, hknpBo
 // @f4 0x141d90260
 namespace ns_GatherConstrainedSystemBodiesHelper {
 class hknpBSWorld;
-class bhkPhysicsSystem;
-struct hknpConstraintCinfo;
 
 // src: PDB 1.10.155 (struct BSContainer and its ForEachResult enumerators)
 struct BSContainer
@@ -1299,29 +1250,10 @@ struct BSContainer
 };
 
 // src: PDB 1.10.155 (struct hknpBodyId, its base hkHandle and the discriminant type)
-struct hknpBodyIdBaseDiscriminant;
 
 // src: PDB 1.10.155 (class hkpConstraintData, from the member type of hknpConstraintCinfo)
-class hkpConstraintData;
 
-// src: PDB 1.10.155 (struct hknpConstraintCinfo, its members at their offsets and the size)
-struct hknpConstraintCinfo
-{
-    hkRefPtr<hkpConstraintData> m_constraintData;
-    hknpBodyId m_bodyA;
-    hknpBodyId m_bodyB;
-    unsigned char unknown010[8];
-};
 
-// src: PDB 1.10.155 (class bhkPhysicsSystem and the size; the two constraint accessors have no shared-map name)
-class bhkPhysicsSystem
-{
-public:
-    unsigned int GetNumConstraintCinfo() const; // bhkPhysicsSystem::GetNumConstraintCinfo
-    const hknpConstraintCinfo& GetConstraintCinfo(unsigned int auiConstraintIdx) const; // bhkPhysicsSystem::GetConstraintCinfo
-
-    unsigned char unknown000[0x28];
-};
 
 // src: PDB 1.10.155 (class NiPointer over its object pointer)
 template <class T>
@@ -1347,11 +1279,6 @@ public:
     unsigned int uiSystemBodyIdx;
 };
 
-// src: PDB 1.10.155 (struct BSTObjectArenaScrapAlloc, its base and Allocate)
-struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase
-{
-    void* Allocate(unsigned int auiSize) const;
-};
 
 template <class TMapKey, class TMapValue, class TEntry, class TAllocator, unsigned int NodeSizeParam, unsigned int NodeOrderParam>
 class BSTBTreePolicy;

@@ -5,6 +5,7 @@
 #include "NiAVObject.h"
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
+#include "TESForm.h"
 
 // @f4 0x1405911d0
 namespace ns_BGSScene_FindCenterPointFunctor_operator_call {
@@ -30,11 +31,6 @@ public:
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;
-class TESForm {
-public:
-  virtual ~TESForm() throw();
-  char formData[0x18];
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   struct Methods {

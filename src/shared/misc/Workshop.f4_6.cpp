@@ -10,6 +10,9 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "NiExtraData.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiNode.h"
+#include "NiAVObject.h"
 
 // @f4 0x1401fe530
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -88,7 +91,6 @@ public:
 
 
 class NiTimeController;
-class NiExtraDataContainer;
 class NiObjectNET
 {
 public:
@@ -102,15 +104,6 @@ public:
     NiExtraDataContainer* m_extra;             // 0x20
 };
 
-class NiNode;
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_parent;        // 0x28
-    NiTransform m_local;   // 0x30
-    NiTransform m_world;   // 0x70
-    NiBound m_kWorldBound; // 0xB0
-};
 
 struct BSIntrusiveRefCounted
 {

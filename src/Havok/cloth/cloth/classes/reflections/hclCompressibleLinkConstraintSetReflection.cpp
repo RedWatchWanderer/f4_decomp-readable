@@ -30,7 +30,6 @@ void cleanupLoadedObjecthclCompressibleLinkConstraintSet(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthclCompressibleLinkConstraintSet
 
 // @f4 0x141dfa460
-namespace ns_hclCompressibleLinkConstraintSet_ctor_hkFinishLoadedObjectFlag {
 // The default constructor of hclCompressibleLinkConstraintSet: the hclConstraintSet part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (20).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -66,7 +65,6 @@ hclCompressibleLinkConstraintSet::hclCompressibleLinkConstraintSet()
 {
     type = 20;
 }
-}   // namespace ns_hclCompressibleLinkConstraintSet_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141dfa4a0
 namespace ns_hkArray_dtor_hclCompressibleLinkConstraintSet {

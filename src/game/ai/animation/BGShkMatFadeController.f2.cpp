@@ -1,16 +1,11 @@
 // Functions of game/ai/animation/BGShkMatFadeController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiAVObject.h"
+#include "hkbGeneratorOutput.h"
+#include "types/BSShaderUtil.h"
 
 // @f4 0x140f9a9d0
-namespace ns_BGShkMatFadeController_Sync {
-class hkbGeneratorOutput;
 
-class BSShaderUtil
-{
-public:
-    static void SetMaterialAlpha(NiAVObject* object, float alpha, bool recurse);  // src: PC_PDB_2019
-};
 
 class BShkFloatController
 {
@@ -62,4 +57,3 @@ void BGShkMatFadeController::Sync(const hkbGeneratorOutput& arOutput)
     if (!culled)
         BSShaderUtil::SetMaterialAlpha(object, alpha, false);
 }
-}   // namespace ns_BGShkMatFadeController_Sync

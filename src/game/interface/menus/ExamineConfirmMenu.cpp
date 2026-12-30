@@ -20,6 +20,8 @@
 #include "shared/TableEntry.h"
 #include "TESForm.h"
 #include "BSTArray_inst.h"
+#include "types/IUIMessageData.h"
+#include "types/HUDModeType.h"
 
 // @f4 0x140b14ba0
 namespace ns_ExamineConfirmMenu_InitData_ctor {
@@ -383,7 +385,6 @@ enum UI_MESSAGE_RESULTS {
     kMessageResult_Handled = 0,
 };
 
-class IUIMessageData;
 
 // A message to a menu.  src: PC_PDB_2019 (class name and layout)
 class UIMessage {
@@ -397,9 +398,6 @@ public:
     UI_MESSAGE_TYPE eType;        // +10
 };
 
-// The data of a UI message.  src: PC_PDB_2019 (class name)
-class IUIMessageData : public UIMessage {
-};
 
 class BSString;
 
@@ -417,7 +415,6 @@ public:
 };
 
 // A kind of HUD mode.  src: PC_PDB_2019 (class name)
-class HUDModeType;
 
 // The HUD's modes.  src: PC_PDB_2019 (namespace name)
 namespace HUDMode {

@@ -25,6 +25,15 @@
 #include "shared/BSTArrayConstIterator.h"
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
+#include "types/BGSInventoryItem.h"
+#include "types/InventoryUserUIInterfaceEntry.h"
+#include "types/BGSKeyword.h"
+#include "types/TESWaterForm.h"
+#include "types/ExtraDataList.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/ScrapHeap.h"
+#include "types/TESObject.h"
+#include "types/TESContainer.h"
 
 // @f4 0x140aec980
 namespace ns_InventoryUserUIInterfaceEntry_GetEquipState {
@@ -351,7 +360,6 @@ public:
     void Clear(bool abFreeMemory);
 };
 
-struct BGSInventoryItem { char data[0x10]; };
 struct ItemIter { BGSInventoryItem* ptr; };
 
 struct BGSInventoryList {
@@ -378,7 +386,6 @@ public:
 };
 }
 
-class InventoryUserUIInterfaceEntry;
 
 class InventoryUserUIInterface {
 public:
@@ -441,7 +448,6 @@ void InventoryUserUIInterface::UpdateInventory_Full()
 
 // @f4 0x140aed6d0
 namespace ns_InventoryUserUIUtils_PopulateMenuObj {
-class BGSInventoryItem;
 
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle {
@@ -508,8 +514,6 @@ namespace ns_InventoryUserUIUtils_GetIsBetterThanEquipped {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
 class BGSInventoryInterface;
-class BGSKeyword;
-class TESWaterForm;
 
 // src: PC_PDB_2019 (BSTTuple)
 template <class First, class Second>
@@ -652,12 +656,6 @@ public:
     BGSKeywordForm keywords;          // 0x210
 };
 
-// src: PC_PDB_2019 (ExtraDataList::GetInstanceData)
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 // src: PC_PDB_2019 (BGSInventoryItem and its stacks)
 class BGSInventoryItem
@@ -1050,7 +1048,6 @@ namespace Scaleform
 // Scaleform::GFx::Movie::CreateObject (src: PDB 1.10.155): the shared map has no name at this address.
 void Scaleform_GFx_Movie_CreateObject(Scaleform::GFx::Movie* apMovie, Scaleform::GFx::Value* apValue, const char* apClassName, const Scaleform::GFx::Value* apArgs, unsigned int auiArgCount);
 
-class BGSInventoryItem;
 
 // src: PDB 1.10.155 (enum BSContainer::ForEachResult)
 namespace BSContainer
@@ -1327,7 +1324,6 @@ namespace Scaleform
 // Scaleform::GFx::Movie::CreateObject (src: PDB 1.10.155): the shared map has no name at this address.
 void Scaleform_GFx_Movie_CreateObject(Scaleform::GFx::Movie* apMovie, Scaleform::GFx::Value* apValue, const char* apClassName, const Scaleform::GFx::Value* apArgs, unsigned int auiArgCount);
 
-class BGSInventoryItem;
 
 // src: PDB 1.10.155 (enum BSContainer::ForEachResult)
 namespace BSContainer
@@ -1466,10 +1462,6 @@ public:
   BGSObjectInstanceT(TESForm *apObject, TBO_InstanceData *apInstanceData) throw() : BGSObjectInstance(apObject, apInstanceData) {}
 };
 
-class ExtraDataList {
-public:
-  float GetHealthPerc() const throw();
-};
 
 class BGSInventoryItem {
 public:
@@ -1623,7 +1615,6 @@ public:
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
@@ -1892,7 +1883,6 @@ public:
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
@@ -2297,7 +2287,6 @@ namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0c8d
 // The heap allocator's buffer accessors, which BSTArray.h declares, with the bodies of the game's own copies
 // (0x140011fe0, 0x1400248f0); the game's code inlines them.
 
-class ScrapHeap;
 
 
 // src: PDB 1.10.155 (enumerators)
@@ -2377,10 +2366,6 @@ struct BSTTuple
 };
 
 
-// src: PDB 1.10.155 (base); a private stand-in until include/ has it
-class TESObject : public TESForm
-{
-};
 
 // src: PDB 1.10.155 (base); a private stand-in until include/ has it
 class TESBoundObject : public TESObject
@@ -2736,19 +2721,11 @@ namespace BSContainer
     };
 }
 
-class TESObject
-{
-};
 
 class TESBoundObject : public TESObject
 {
 };
 
-class ExtraDataList
-{
-public:
-    bool CompareListForUI(const ExtraDataList& arOther) const;
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -2884,11 +2861,6 @@ namespace InventoryUserUIUtils
     }
 }
 
-class TESContainer
-{
-public:
-    static bool IsGold(const TESObject* apObject);
-};
 
 struct QuickContainerGroupedStack
 {

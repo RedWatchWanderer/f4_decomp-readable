@@ -651,9 +651,6 @@ class TBO_InstanceData;
 
 
 
-class Actor : public TESObjectREFR
-{
-};
 
 class TESBoundObject : public TESForm
 {

@@ -1,6 +1,8 @@
 // Functions of Havok/physics/constraint/data/wheel/hkpWheelConstraintData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkpConstraintData.h"
+#include "types/hkp2dAngConstraintAtom.h"
 
 // @f4 0x14192e2a0
 #pragma push_macro("hkSse_DP1")
@@ -48,11 +50,6 @@ namespace ns_hkpWheelConstraintData_setSteeringAngle {
 #undef hkSse_floatHalf
 #undef hkSse_intOne
 
-// src: Havok constraint data and atom names.
-class hkpConstraintData : public hkReferencedObject
-{
-    hkUlong m_userData;
-};
 
 struct hkpSetLocalTransformsConstraintAtom
 {
@@ -90,11 +87,6 @@ struct hkpSetLocalRotationsConstraintAtom
     hkRotationf m_rotationB;
 };
 
-struct hkp2dAngConstraintAtom
-{
-    hkUint16 m_type;
-    hkUint8 m_freeRotationAxis;
-};
 
 // src: PC_PDB_2019 0x14192e2a0
 class hkpWheelConstraintData : public hkpConstraintData

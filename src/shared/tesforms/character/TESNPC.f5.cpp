@@ -29,6 +29,10 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "NiPointer.h"
 #include "shared/BGSLocalizedString.h"
+#include "types/BGSHeadPart.h"
+#include "types/BGSAttackDataMap.h"
+#include "types/BSFaceGenNiNode.h"
+#include "types/NiCamera.h"
 
 // @f4 0x1405b1900
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -387,8 +391,6 @@ namespace ns_TESNPC_SwitchRace {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class BGSHeadPart;
-class BGSAttackDataMap;
 class TESRace;
 
 // The scrap-allocated array's members (the game's inline forms).
@@ -745,8 +747,6 @@ namespace ns_TESNPC_ApplyAllCustomizationMorphs {
 // src: PDB 1.10.155 (class, struct, member, method, parameter and template argument names and layouts of the
 // stand-in types; untouched ranges are gaps named by their offset)
 
-class BGSHeadPart;
-class BSFaceGenNiNode;
 class BGSTextureSet;
 class TESRace;
 class BSFaceGenManager;
@@ -1159,7 +1159,6 @@ class BSTransformExtra : public NiExtraData {
         return MemoryManager::Instance().Allocate(size, 0, false);
     }
 };
-class NiCamera;
 class NiUpdateData {
   public:
     float fTime;

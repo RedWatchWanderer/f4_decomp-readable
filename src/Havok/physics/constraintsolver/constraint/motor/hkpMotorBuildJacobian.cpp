@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include <float.h>
 #include "havok_base.h"
+#include "types/hkp1dMotorSolverInfo.h"
 
 // @f4 0x141a7ac90
 namespace ns_hkCalcMotorData {
@@ -323,7 +324,6 @@ void* hkPadSpu_hkpConstraintQueryStepInfo_operator_arrow::getPtr() const
 
 // @f4 0x141a7b080
 namespace ns_hkpJacobian1dLinearMotorSchema_init1dLinearMotor {
-struct hkp1dMotorSolverInfo;
 
 struct hkp1Lin2AngJacobian
 {

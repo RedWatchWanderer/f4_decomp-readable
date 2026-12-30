@@ -10,10 +10,15 @@
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
 #include "shared/Less.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
+#include "types/hknpBodyIdPair.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpMotionIdBaseDiscriminant.h"
+#include "types/hknpMaterialIdBaseDiscriminant.h"
+#include "types/hknpBodyQualityIdBaseDiscriminant.h"
 
 // @f4 0x1418ed640
 namespace ns_hknpCollisionCacheSorter_mergeCacheRanges {
-class hkThreadLocalBlockStreamAllocator;
 
 class hkBlockStreamBase
 {
@@ -167,9 +172,6 @@ void hknpCollisionCacheSorter::mergeCacheRanges(const hknpSimulationThreadContex
 
 // @f4 0x1418edc40
 namespace ns_hknpCacheSorter_sortCachesByLinkAndBodyId {
-struct hknpBodyIdPair {
-  hknpBodyId m_bodyA, m_bodyB;
-};
 struct CacheInfo {
   int m_linkIndex;
   hknpBodyIdPair m_bodyPair;
@@ -689,10 +691,6 @@ namespace ns_hknpCacheSorter_putCacheInfosIntoArrayForSorting {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #endif
 
-struct hknpBodyIdBaseDiscriminant {};
-struct hknpMotionIdBaseDiscriminant {};
-struct hknpMaterialIdBaseDiscriminant {};
-struct hknpBodyQualityIdBaseDiscriminant {};
 
 
 
@@ -702,11 +700,6 @@ class hknpMotionManager;
 
 
 
-struct hknpBodyIdPair
-{
-    hknpBodyId m_bodyA; // 0x0
-    hknpBodyId m_bodyB; // 0x4
-};
 
 struct CacheInfo
 {
@@ -953,11 +946,6 @@ void hkAlgorithm_quickSort_CacheInfo_hkAlgorithm_less_CacheInfo(CacheInfo *pArr,
 // @f4 0x1418ee3e0
 namespace ns_hkAlgorithm_quickSortRecursive_CacheInfo {
 
-struct hknpBodyIdPair
-{
-	hknpBodyId m_bodyA;
-	hknpBodyId m_bodyB;
-};
 
 struct CacheInfo
 {

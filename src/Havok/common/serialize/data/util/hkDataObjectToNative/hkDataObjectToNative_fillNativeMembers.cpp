@@ -5,6 +5,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "shared/hkDataObject_Handle.h"
+#include "types/hkClassNameRegistry.h"
+#include "types/hkClass.h"
 
 #ifndef HK_NULL
 #define HK_NULL 0
@@ -37,7 +39,6 @@ class hkDataArray_Value;
 class hkDataObject;
 class hkDataArray;
 class hkDataWorld;
-class hkClassNameRegistry;
 
 struct hkStridedBasicArray
 {
@@ -67,16 +68,6 @@ namespace hkDataObjectUtil
     int getExtraStorageSize(const hkClass* klass, const hkDataObject& obj);
 }
 
-class hkClassNameRegistry
-{
-public:
-    virtual ~hkClassNameRegistry();
-    virtual void v1();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject();
-    virtual void getName();
-    virtual const hkClass* getClassByName(const char* name) const = 0;   // slot 5 (+0x28)
-};
 
 class hkTypeManager
 {
@@ -392,17 +383,6 @@ inline const hkDataObject_Value hkDataObject::operator[](const char* name) const
 inline hkDataArray_Value hkDataArray::operator[](int i) { return hkDataArray_Value(m_impl, i); }
 inline const hkDataArray_Value hkDataArray::operator[](int i) const { return hkDataArray_Value(m_impl, i); }
 
-class hkClass
-{
-public:
-    const char* getName() const;
-    int getDescribedVersion() const;
-    int getObjectSize() const;
-    hkBool isSuperClass(const hkClass& k) const;
-    const hkClassMember& getDeclaredMember(int i) const;
-    hkBool32 hasDeclaredDefault(int memberIndex) const;
-    const void* getDeclaredDefault(int memberIndex) const;
-};
 
 int hkClass_getNumDeclaredMembers(const hkClass* klass);              // hkClass::getNumDeclaredMembers (0x1414ffa70)
 const hkClass* hkClass_getParent(const hkClass* klass);   // hkClass::getParent (0x1414ff420)

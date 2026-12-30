@@ -8,6 +8,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "types/hkSocket.h"
 
 // @f4 0x1419976d0
 namespace ns_hkSocket_getAddress {
@@ -369,12 +370,6 @@ Object* hkSocket_asyncSelect(void* apArg1, Object* apArg2)
 }   // namespace ns_hkSocket_asyncSelect
 
 // @f4 0x141997c00
-namespace ns_hkSocket_canRead {
-// src: PC_PDB_2019 (hkSocket), 64 bytes
-class hkSocket {
-public:
-    virtual bool canRead();
-};
 
 // The base socket cannot be read from.
 // src: PC_PDB_2019 0x141997c00
@@ -382,4 +377,3 @@ bool hkSocket::canRead()
 {
     return false;
 }
-}   // namespace ns_hkSocket_canRead

@@ -6,6 +6,8 @@
 #include "hkAabb16.h"
 #include "hkcdRay.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpBodyIdPair.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x1417a0130
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -79,7 +81,6 @@ struct hknpCollisionQueryType {
     enum Enum { CAST_RAY = 1 };
 };
 class hknpWorld;
-struct hknpBodyIdPair;
 class hknpCollisionFilter : public hkReferencedObject {
   public:
     struct FilterInput;
@@ -172,7 +173,6 @@ template <class T> class hkBlockStream {
   public:
     class Writer;
 };
-class hkRefCountedProperties;
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
   public:
     enum ScaleMode { Surface, Vertices };

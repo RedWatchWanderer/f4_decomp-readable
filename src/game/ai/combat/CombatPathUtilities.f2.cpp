@@ -20,6 +20,8 @@
 #include "shared/BSPathingSolution.h"
 #include "shared/BSTTuple3.h"
 #include "shared/CombatPathingSearchPolicyStandard.h"
+#include "types/BSPathingLOSMap.h"
+#include "types/CombatPathingGoalPolicyFollow.h"
 
 // @f4 0x1411f9780
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -1506,7 +1508,6 @@ public:
                                            CombatFlagsT<char>) throw();
 };
 class BSPathingLOSGridMap;
-class BSPathingLOSMap;
 template <class T> class BSPointerHandle {
 public:
   unsigned int uiHandle;
@@ -1867,7 +1868,6 @@ public:
                                            CombatFlagsT<char>) throw();
 };
 class BSPathingLOSGridMap;
-class BSPathingLOSMap;
 template <class T> class BSPointerHandle {
 public:
   unsigned int uiHandle;
@@ -2098,7 +2098,6 @@ void BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Insert(Array<Item24>
 void BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(void* arr1a8, Item40* item);
 }
 
-struct CombatPathingGoalPolicyFollow {};
 template <class T0, class T1>
 struct CombatNavmeshSearchTunnel {
     uint8_t pad000[0x178];

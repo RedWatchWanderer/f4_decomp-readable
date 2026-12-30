@@ -20,6 +20,12 @@
 #include "BSTEventSource.h"
 #include "BSPointerHandle.h"
 #include "BSIntrusiveRefCounted.h"
+#include "types/BGSLocation.h"
+#include "types/ActorMover.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/ActorMagicCaster.h"
+#include "types/BGSLoadFormBuffer.h"
 
 // @f4 0x140c7b5e0
 namespace ns_ReanimateEffect_Start {
@@ -344,16 +350,11 @@ struct BSNonReentrantSpinLock
 class AIProcess;
 class MagicItem;
 class NiAVObject;
-class BGSLocation;
-class ActorMover;
-class BGSKeyword;
 class MovementControllerNPC;
 class TESPackage;
 class CombatController;
 class TESFaction;
-class BGSDialogueBranch;
 class SpellItem;
-class ActorMagicCaster;
 class CastPowerItem;
 class TESRace;
 class Perks;
@@ -948,7 +949,6 @@ public:
         BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(ahHandle, *this);
     }
 };
-class BGSLoadFormBuffer;
 
 
 class ActiveEffect;

@@ -5,6 +5,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #include "hkPlanarPrelude.h"
+#include "types/hkcdPlanarEntityDebugger.h"
 
 // src: Havok 2014.1.0 SDK (Source/Common/Base/Container/LocalArray/hkLocalBuffer.h:14-100)
 template <typename T>
@@ -459,7 +460,6 @@ protected:
     class hkCriticalSection* m_criticalAccess;
 };
 
-class hkcdPlanarEntityDebugger;
 
 // src: Havok 2014.1.0 SDK (Source/Geometry/Collide/DataStructures/Planar/hkcdPlanarEntity.h:45-106)
 class hkcdPlanarEntity : public hkReferencedObject

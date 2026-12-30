@@ -13,6 +13,12 @@
 #include "shared/RegistryKey.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "types/BGSDistantObjectBlock.h"
+#include "types/BGSTerrainChunk.h"
+#include "types/ImageSpaceBaseData.h"
+#include "types/ImageSpaceManager.h"
+#include "types/TESWaterReflections.h"
+#include "types/BGSTerrainNode.h"
 
 // @f4 0x140840b60
 namespace ns_WorldCameraMode_lambda_3917b636_operator_call {
@@ -479,28 +485,9 @@ void WorldCameraMode_DoCameraMoveTransition()
 
 // @f4 0x140840fa0
 namespace ns_WorldCameraMode_UndoCameraMoveTransition {
-class BGSDistantObjectBlock;
-class BGSTerrainChunk;
-struct ImageSpaceBaseData;
-class ImageSpaceManager;
 class Sky;
-class TESWaterReflections;
 class TESWaterSystem;
 class WorldCameraMode;
-class BGSDistantObjectBlock {
-public:
-    static void SetMapMode(bool);
-};
-class BGSTerrainChunk {
-public:
-    static void AttachWater(bool);
-    static void SetMapMode(bool);
-};
-class ImageSpaceManager {
-public:
-    void SetOverrideBaseData(ImageSpaceBaseData const *);
-    void ResetToBaseData();
-};
 class Sky {
 public:
     enum WeatherStateOperation {};
@@ -827,7 +814,6 @@ TESWorldSpace* WorldCameraMode::DetermineMapWorld()
 // @f4 0x1408412d0
 namespace ns_WorldCameraMode_SwitchWorldToLOD {
 class TESWorldSpace;
-class BGSTerrainNode;
 class TESObjectCELL;
 
 class BGSTerrainManager
@@ -851,11 +837,6 @@ public:
     BGSTerrainNode* pRootNode;
 };
 
-class BGSTerrainNode
-{
-public:
-    void Show(bool abShow);
-};
 
 class BGSTerrainChunk
 {

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x140092690
 namespace ns_ExtraDataList_SetLightEndDistanceCap {
@@ -317,7 +318,6 @@ void ExtraDataList::SetNorthRotation(float afVal)
 }   // namespace ns_ExtraDataList_SetNorthRotation
 
 // @f4 0x1400979b0
-namespace ns_ExtraDataList_SetHeadTrackingWeight {
 extern __declspec(thread) uint32_t etMemContextS;
 extern const float real_3f800000;
 
@@ -357,17 +357,8 @@ public:
     float fWeight;
 };
 
-class ExtraDataList;
 extern "C" BSExtraData* ExtraDataList_GetExtraData(ExtraDataList* apList, uint8_t aucType);
 
-class ExtraDataList
-{
-public:
-    bool RemoveExtra(uint8_t aucType);
-    BSExtraData* AddExtra(BSExtraData* apExtra);
-
-    void SetHeadTrackingWeight(float afWeight);
-};
 
 struct MemoryManagerAutoContext
 {
@@ -406,4 +397,3 @@ void ExtraDataList::SetHeadTrackingWeight(float afWeight)
         pExtra->fWeight = afWeight;
     }
 }
-}   // namespace ns_ExtraDataList_SetHeadTrackingWeight

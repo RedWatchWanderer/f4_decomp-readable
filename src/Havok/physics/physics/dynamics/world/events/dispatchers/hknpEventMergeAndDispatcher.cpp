@@ -9,6 +9,9 @@
 #include "shared/GameObject.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
+#include "types/hkCommand.h"
+#include "types/hknpEvent.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1417745b0
 namespace ns_hknpEventMergeAndDispatcher_ctor {
@@ -37,13 +40,6 @@ EventDispatcher* hknpEventMergeAndDispatcher_ctor(EventDispatcher* object)
 
 // @f4 0x1417745f0
 namespace ns_hknpEventMergeAndDispatcher_exec {
-class hkCommand {
-public:
-  unsigned short m_sizePaddedTo16;
-  unsigned char m_filterBits, m_primaryType;
-  unsigned short m_secondaryType;
-};
-struct hknpEvent : hkCommand {};
 struct hknpBinaryBodyEvent : hknpEvent {
   int m_bodyIds[2];
 };
@@ -170,7 +166,6 @@ struct hknpPendingEvent : public hkCommand {
 
 class hknpWorld;
 class hknpSolverData;
-class hknpSimulationThreadContext;
 struct hknpEventHandlerInput {
     hknpWorld* m_world;
     hknpSolverData* m_solverData;

@@ -11,6 +11,9 @@
 #include <emmintrin.h>
 #include "shared/RefBase.h"
 #include "MemoryManager.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiNode.h"
+#include "types/NiCollisionObject.h"
 
 // @f4 0x1428dc1a0
 namespace ns_NVFlex_DebrisInstanceData_ctor {
@@ -339,9 +342,6 @@ struct Bound {
 };
 
 class NiTimeController;
-class NiExtraDataContainer;
-class NiNode;
-class NiCollisionObject;
 struct BSGeometry : NiRefObject { // src: RTTI
     const char* name;
     NiTimeController* controller;

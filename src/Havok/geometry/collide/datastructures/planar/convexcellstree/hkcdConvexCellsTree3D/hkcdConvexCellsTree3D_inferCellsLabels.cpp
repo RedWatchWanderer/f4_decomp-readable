@@ -6,6 +6,8 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 #include "hkPlanarPrelude.h"
+#include "types/hkcdPlanarEntity.h"
+#include "types/hkcdPlanarEntityDebugger.h"
 
 namespace hkcdPlanarGeometryPrimitives {
     template<int V0> class Collection;
@@ -14,18 +16,10 @@ namespace hkcdPlanarGeometryPrimitives {
 template<class T0, class T1, class T2> class hkcdConvexCellsTree;
 class hkcdConvexCellsCollection;
 class hkcdConvexCellsTree3D;
-class hkcdPlanarEntity;
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometry;
 class hkcdPlanarGeometryPlanesCollection;
 class hkcdPlanarGeometryPolygonCollection;
 
-// src: PC_PDB_2019 hkcdPlanarEntity (size 0x18)
-class hkcdPlanarEntity : public hkReferencedObject
-{
-public:
-    hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;   // 0x10
-};
 
 namespace hkcdPlanarGeometryPrimitives {
     // src: PC_PDB_2019 hkcdPlanarGeometryPrimitives::Collection<28> (size 0xd90);

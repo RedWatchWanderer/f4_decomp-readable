@@ -8,6 +8,8 @@
 #include "MemoryManager.h"
 #include "shared/QueuedFile.h"
 #include "NiPointer.h"
+#include "types/BGSKeywordForm.h"
+#include "types/NiNode.h"
 
 // @f4 0x140077740
 namespace ns_MagicItem_dtor {
@@ -125,15 +127,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (class name)
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-public:
-    // src: PC_PDB_2019 0x140140f30
-    virtual ~BGSKeywordForm();
-
-    uint64_t pKeywordsA;
-    uint64_t unk18;
-};
 
 class EffectItem;
 
@@ -864,7 +857,6 @@ namespace AnimationSystemUtils
 
 // @f4 0x14007afa0
 namespace ns_BSTArray_Clear_BSModelDB_48 {
-class NiNode;
 class BSFixedString {
 public:
     const char* data;

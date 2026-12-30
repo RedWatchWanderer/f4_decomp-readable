@@ -8,7 +8,7 @@
 #define hkPackedUnitVector_m_offset hkPackedUnitVector_m_offset_2
 #include "hkPlanarPrelude.h"
 #include "hkAabb16.h"
-class hkRefCountedProperties;
+#include "types/hkRefCountedProperties.h"
 class hknpBody;
 struct hknpBodyId;
 struct hknpBodyIdBaseDiscriminant;

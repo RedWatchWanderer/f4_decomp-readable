@@ -8,6 +8,10 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include "shared/BGSLocalizedString.h"
+#include "types/BGSHeadPart.h"
+#include "types/BGSLocationRefType.h"
+#include "types/BGSListForm.h"
+#include "types/BGSOutfit.h"
 
 // src: PC_PDB_2019 0x1405af310, Shared/TESForms/Character/TESNPC.cpp (names, layouts, local names).
 
@@ -17,7 +21,6 @@ class TESPackage;
 class TESFaction;
 class TESGlobal;
 class TESObjectARMO;
-class BGSHeadPart;
 class ActorValueInfo;
 class CreatureSounds;
 
@@ -312,13 +315,10 @@ struct HeadPartPointer
 };
 
 class TESRace;
-class BGSLocationRefType;
 class BGSTerminal;
 class TESClass;
-class BGSListForm;
 class TESCombatStyle;
 class TESFurniture;
-class BGSOutfit;
 class TESNPC : public TESForm
 {
 public:

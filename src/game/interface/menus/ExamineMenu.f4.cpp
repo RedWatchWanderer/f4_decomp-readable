@@ -54,6 +54,38 @@
 #include "shared/ContainerObject.h"
 #include "shared/HandleManager.h"
 #include "shared/BSAutoLockWriteLockPolicy.h"
+#include "types/NiNode.h"
+#include "types/TESObject.h"
+#include "types/BaseLoadedInventoryModel.h"
+#include "types/LoadedInventoryModel.h"
+#include "types/BGSInventoryItem.h"
+#include "types/BGSKeyword.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/TESContainer.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSConstructibleObject.h"
+#include "types/BSFixedStringCS.h"
+#include "types/INSTANCE_FILTER.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BSInputEnableLayer.h"
+#include "types/UIMessage.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSMessageIcon.h"
+#include "types/BGSPickupPutdownSounds.h"
+#include "types/BGSMessage.h"
+#include "types/BGSFeaturedItemMessage.h"
+#include "types/BGSPerk.h"
+#include "types/BGSObjectInstanceExtra.h"
+#include "types/IUIMessageData.h"
+#include "types/ControlMap.h"
+#include "types/TESObjectARMA.h"
+#include "Actor.h"
+#include "types/TESDescription.h"
+#include "types/NiRTTI.h"
+#include "types/NiExtraDataContainer.h"
 
 // @f4 0x140b176c0
 namespace ns_ExamineMenu_ctor_UIMessage {
@@ -113,7 +145,6 @@ class BSTArray : public BSTArrayHeapAllocator_ctor_, public BSTArrayBase_ctor_
 };
 
 class TESBoundObject;
-class BGSKeyword;
 class BGSComponent;
 
 class ExtraDataList
@@ -177,9 +208,7 @@ public:
 
 template <class A, class B> struct BSTTuple { A first; B second; };
 
-class BSInputEnableLayer;
 
-class UIMessage;
 
 class ExamineMenu : public WorkbenchMenuBase
 {
@@ -901,7 +930,6 @@ public:
 
 // src: PDB 1.10.155 (member, the conversion)
 class TESObjectREFR;
-class BGSKeyword;
 
 namespace BSStringPool
 {
@@ -944,19 +972,11 @@ public:
 // src: PDB 1.10.155 (the form components before the keyword form in TESObjectMISC: bases and sizes)
 class TESFullName : public BaseFormComponent { public: uint64_t unk008; };
 // src: PDB 1.10.155 (class, base, size)
-class BGSModelMaterialSwap : public BaseFormComponent { public: uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; };
-// src: PDB 1.10.155 (class, base, size)
 class TESIcon : public BaseFormComponent { public: uint64_t unk008; };
 // src: PDB 1.10.155 (class, base, size)
 class TESValueForm : public BaseFormComponent { public: uint64_t unk008; };
 // src: PDB 1.10.155 (class, base, size)
 class TESWeightForm : public BaseFormComponent { public: uint64_t unk008; };
-// src: PDB 1.10.155 (class, base, size)
-class BGSDestructibleObjectForm : public BaseFormComponent { public: uint64_t unk008; };
-// src: PDB 1.10.155 (class, base, size)
-class BGSMessageIcon : public BaseFormComponent { public: uint64_t unk008; uint64_t unk010; };
-// src: PDB 1.10.155 (class, base, size)
-class BGSPickupPutdownSounds : public BaseFormComponent { public: uint64_t unk008; uint64_t unk010; };
 // src: PDB 1.10.155 (class, base, size)
 class TESDescription : public BaseFormComponent { public: uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; };
 
@@ -982,16 +1002,7 @@ public:
     unsigned int uiNumKeywords;
 };
 
-class BGSMessage;
 
-// src: PC_PDB_2019 0x140049c00 (GetFeaturedItemMessage); src: PDB 1.10.155 (base, size)
-class BGSFeaturedItemMessage : public BaseFormComponent
-{
-public:
-    static BGSMessage* GetFeaturedItemMessage(TESForm* apForm);
-
-    uint64_t pFeaturedItemMessage;
-};
 
 // src: PDB 1.10.155 (bases, members up to the keyword form)
 class TESObjectMISC : public TESBoundObject, public TESFullName, public BGSModelMaterialSwap, public TESIcon,
@@ -1002,18 +1013,7 @@ public:
     uint64_t pComponentDataA; uint64_t unk160;
 };
 
-// src: PDB 1.10.155 (bases, member)
-class BGSMessage : public TESForm, public TESFullName, public TESDescription
-{
-public:
-    BSFixedStringCS SWFFile;  // 68
-    uint64_t ShortName_StringData_pData; uint64_t unk078;
-};
 
-// src: PDB 1.10.155 (base)
-class BGSKeyword : public TESForm
-{
-};
 
 // src: PDB 1.10.155 (base, members, QForm)
 class BGSDefaultObject : public TESForm
@@ -1265,7 +1265,6 @@ namespace BGSMod
     }
 }
 
-class BGSPerk;
 class TBO_InstanceData;
 
 // src: PDB 1.10.155 (size)
@@ -1364,7 +1363,6 @@ enum EQUIP_TYPE
     ET_WILL_EQUIP_AGAIN = 5
 };
 class TESBoundObject;
-class BGSObjectInstanceExtra;
 class ExtraDataList;
 
 namespace Scaleform
@@ -2297,7 +2295,6 @@ enum UI_MESSAGE_RESULTS {
     kMessageResult_PassOn = 2,
 };
 
-class IUIMessageData;
 
 // A message to a menu.  src: PC_PDB_2019 (class name and layout)
 class UIMessage {
@@ -2311,9 +2308,6 @@ public:
     UI_MESSAGE_TYPE eType;        // +10
 };
 
-// The data of a UI message.  src: PC_PDB_2019 (class name)
-class IUIMessageData : public UIMessage {
-};
 
 // The handle bits of a reference.  src: PC_PDB_2019 (class name)
 template <int IndexBits, int AgeBits>
@@ -2786,12 +2780,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The game's input mapping.  src: modding community (Buffout 4 PDB)
-class ControlMap {
-public:
-    // ControlMap::SetTextEntryMode  // src: modding community (Buffout 4 PDB)
-    void SetTextEntryMode(bool on);
-};
 
 // The input mapping.  src: reasoned
 extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
@@ -2903,7 +2891,6 @@ public:
   }
 };
 class TESBoundObject : public TESForm {};
-class TESObjectARMA;
 struct ArmorAddon {
   unsigned short usIndex;
   TESObjectARMA *pArmorAddon;
@@ -2938,7 +2925,6 @@ public:
       delete data;
   }
 };
-class ExtraDataList;
 class BGSInventoryItem {
 public:
   TESBoundObject *pObject;
@@ -2948,11 +2934,9 @@ public:
 struct ModelHandle {
   void *pEntry;
 };
-class Actor;
 extern Actor *pPlayer_2;
 extern int Actor_GetSex(const Actor *);
 extern const char *TESObjectARMA_GetBipedModel(TESObjectARMA *, int);
-class BGSObjectInstanceExtra;
 extern void BGSObjectInstanceExtra_CreateBaseInstanceData(const BGSObjectInstanceExtra *,
                           const TESBoundObject *, InstancePtr &);
 namespace BSModelDB {
@@ -2975,7 +2959,6 @@ public:
   void QueueLoad3D(const BGSInventoryItem &, unsigned, TESForm *);
 };
 extern void UIUtils_SetText(Value &, const char *, bool, bool);
-class TESDescription {};
 class BGSMessage : public TESForm {
 public:
   char nameData[0x10];
@@ -3856,7 +3839,6 @@ extern void MemoryManager_UpdateInitState(MemoryManager *, int *) throw();
 extern void MemoryManager_Deallocate(MemoryManager *, void *, bool) throw();
 
 class TESBoundObject;
-class BGSObjectInstanceExtra;
 
 class TBO_InstanceData {
 public:
@@ -4487,11 +4469,8 @@ public:
 using Scaleform::GFx::Value;
 
 class TESBoundObject;
-class BGSKeyword;
-class ExtraDataList;
 class Inventory3DManager;
 
-class BGSObjectInstanceExtra;
 extern BGSObjectInstanceExtra *BGSObjectInstanceExtra_MakeCopy(const BSExtraData &arCopy);
 extern void VatsEffectControl_ClearTargets();
 extern void VatsEffectControl_Disable(bool abClearTargets);
@@ -4802,21 +4781,9 @@ public:
 }
 }
 
-class NiNode;
-class NiRTTI;
 
 
-// The base of the scene graph objects.  src: PC_PDB_2019 NiObject
-class NiObject : public NiRefObject {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-};
 
-// A scene graph object.  src: PC_PDB_2019 NiAVObject
-class NiAVObject : public NiObject {
-};
 
 // A smart pointer to a scene graph object.  src: PC_PDB_2019 NiPointer
 template <class T>
@@ -4865,7 +4832,6 @@ public:
 // The parts that were not reparented.
 extern Unknown_ObjectArray VatsEffectControl_EffectOccluders;
 
-class BGSKeyword;
 
 // One slot object: the 3D and its attach point keyword.  src: PC_PDB_2019 BSTTuple<NiAVObject*,BGSKeyword const*>
 struct Unknown_SlotObject {
@@ -5332,7 +5298,6 @@ public:
 
 // A named scene graph object.  src: PC_PDB_2019 NiObjectNET
 class NiTimeController;
-class NiExtraDataContainer;
 class NiObjectNET : public NiObject {
 public:
     NiExtraData* GetExtraData(const BSFixedString& arKey) const;
@@ -6494,12 +6459,6 @@ namespace ns_ExamineMenu_GetCurrent3D {
 
 
 
-// src: PDB 1.10.155 (base; the size, 0x140)
-class NiNode : public NiAVObject
-{
-public:
-    uint8_t unknown120[0x20];
-};
 
 
 // src: PDB 1.10.155 (class template over the shared allocator and base: operator[] and GetLast)
@@ -6592,10 +6551,6 @@ namespace BSResource
     }
 }
 
-// src: PDB 1.10.155 (base, the size, 0x20)
-class TESObject : public TESForm
-{
-};
 
 // src: PDB 1.10.155 (base, the size, 0x68)
 class TESBoundObject : public TESObject
@@ -6615,19 +6570,7 @@ private:
     uint8_t unknown008[0x8];
 };
 
-// src: PDB 1.10.155 (member; the size, 0x40)
-struct BaseLoadedInventoryModel
-{
-    uint8_t unknown000[0x10];
-    NiPointer<NiAVObject> spModel;  // 10
-    uint8_t unknown018[0x28];
-};
 
-// src: PDB 1.10.155 (base; the size, 0xA0)
-struct LoadedInventoryModel : public BaseLoadedInventoryModel
-{
-    uint8_t unknown040[0x60];
-};
 
 
 
@@ -6784,7 +6727,6 @@ public:
 
 
 // An item in an inventory.  src: PC_PDB_2019 (class name)
-class BGSInventoryItem;
 
 // An inventory entry as the menus show it (0x20 bytes).  src: PC_PDB_2019 (class name); layout src: reasoned (the
 // handle +0, the stack indexes as a small array +8)
@@ -7041,7 +6983,6 @@ public:
     }
 };
 
-class BGSKeyword;
 class BGSComponent;
 
 // A form and a count.  src: PC_PDB_2019 (class name)
@@ -7958,7 +7899,6 @@ namespace BSContainer {
     };
 }
 
-class ScrapHeap;
 
 // A BSTArray in scrap memory.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -7991,7 +7931,6 @@ public:
 
 
 class TESBoundObject;
-class BGSSoundDescriptorForm;
 
 // A pair of values.  src: PC_PDB_2019 (class name)
 template <class A, class B>
@@ -8000,8 +7939,6 @@ struct BSTTuple {
     B second;
 };
 
-class TESContainer;
-class ExtraDataList;
 
 // The handle bits of a reference.  src: PC_PDB_2019 (class name)
 template <int IndexBits, int AgeBits>
@@ -8051,12 +7988,6 @@ public:
 };
 typedef BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> RecipeComponentArray;
 
-// An item in an inventory.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class BGSInventoryItem {
-public:
-    TESBoundObject* object;
-    void* stacks;
-};
 
 // The items of a reference.  src: PC_PDB_2019 (class name and layout)
 class BGSInventoryList {
@@ -8112,7 +8043,6 @@ public:
 };
 }
 }
-class BGSConstructibleObject;
 
 // A menu.  src: PC_PDB_2019 (class name)
 class IMenu {
@@ -8417,12 +8347,6 @@ ExamineMenu::FXExamineMenu::FXExamineMenu(const Scaleform::GFx::Value& value)
 
 // @f4 0x140b22470
 namespace ns_ExamineMenu_FXExamineMenu_ShowFeaturedItemVaultBoy {
-class BSFixedStringCS {
-    const char* data;
-
-public:
-    const char* QString() const;
-};
 
 namespace Scaleform {
 namespace GFx {
@@ -8925,70 +8849,6 @@ public:
 void NiObjectNET_SetName_2(NiAVObject* apObject, const BSFixedString& arName);
 
 
-class BGSKeyword
-{
-public:
-	virtual ~BGSKeyword();
-	virtual void GetFormComponentType();
-	virtual void InitializeDataComponent();
-	virtual void ClearDataComponent();
-	virtual void InitComponent();
-	virtual void Unk28();
-	virtual void Unk30();
-	virtual void InitializeData();
-	virtual void ClearData();
-	virtual void Load();
-	virtual void LoadPartial();
-	virtual void LoadEdit();
-	virtual void CreateDuplicateForm();
-	virtual void AddChange();
-	virtual void RemoveChange();
-	virtual void FindInFileFast();
-	virtual void CheckSaveGame();
-	virtual void SaveGame();
-	virtual void LoadGame();
-	virtual void InitLoadGame();
-	virtual void FinishLoadGame();
-	virtual void Revert();
-	virtual void InitItemImpl();
-	virtual void GetRevertFile();
-	virtual void GetDescriptionOwnerFile();
-	virtual void GetSavedFormType();
-	virtual void GetFormDetailedString();
-	virtual void GetKnown();
-	virtual void GetRandomAnim();
-	virtual void GetPlayable();
-	virtual void IsHeadingMarker();
-	virtual void IsHeadtrackMarker();
-	virtual void GetDangerous();
-	virtual void QHasCurrents();
-	virtual void GetObstacle();
-	virtual void QIsLODLandObject();
-	virtual void GetOnLocalMap();
-	virtual void GetMustUpdate();
-	virtual void SetOnLocalMap();
-	virtual void GetIgnoredBySandbox();
-	virtual void SetDelete();
-	virtual void SetAltered();
-	virtual void SaveObjectBound();
-	virtual void LoadObjectBound();
-	virtual void SavePreviewTransform();
-	virtual void LoadPreviewTransform();
-	virtual void IsBoundObject();
-	virtual void IsObject();
-	virtual void IsMagicItem();
-	virtual void IsWater();
-	virtual void Unk190();
-	virtual void Unk198();
-	virtual void GetRefCount();
-	virtual void GetTextForParsedSubTag();
-	virtual void Copy();
-	virtual void BelongsInGroup();
-	virtual void CreateGroupData();
-	virtual void GetFormEditorIDLength();
-	virtual const char* GetFormEditorID() const;   // 1D0
-	const char* GetDisplayName() const;
-};
 
 template <class T1, class T2>
 struct BSTTuple
@@ -9201,11 +9061,6 @@ struct BSTTuple
     T2 second;
 };
 
-class BGSKeyword
-{
-public:
-    const char* GetDisplayName() const;
-};
 
 namespace Scaleform
 {
@@ -10773,14 +10628,6 @@ struct BSTSmartPointerIntrusiveRefCount
     }
 };
 
-// src: PC_PDB_2019 0x140080790 (the destructor); src: PDB 1.10.155 (base; the size, 0x28)
-class ExtraDataList : public BSIntrusiveRefCounted
-{
-public:
-    ~ExtraDataList();
-
-    uint8_t unknown004[0x24];
-};
 
 // src: PC_PDB_2019 0x140ba7c70 (the assignment of a pointer); src: PDB 1.10.155 (member, the constructors, the destructor)
 template <class T, template <class> class RefCountPolicy>
@@ -11028,7 +10875,6 @@ public:
     BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator>* pComponentDataA;  // 158
 };
 
-struct INSTANCE_FILTER;
 
 // src: PDB 1.10.155 (base; the size, 0x110; AddInventoryItem)
 class TESObjectREFR : public TESForm
@@ -11361,7 +11207,6 @@ struct BSTTuple {
 };
 
 class TESBoundObject;
-class TESContainer;
 class BGSInventoryItem;
 
 class TESFullName {
@@ -11762,7 +11607,6 @@ public:
 } // namespace Scaleform
 using Scaleform::GFx::Value;
 
-class TESForm;
 class BGSInventoryInterface;
 
 class BGSInventoryItem {
@@ -12546,7 +12390,6 @@ public:
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
@@ -13357,70 +13200,6 @@ public:
 void NiObjectNET_SetName_2(NiAVObject* apObject, const BSFixedString& arName);
 
 
-class BGSKeyword
-{
-public:
-	virtual ~BGSKeyword();
-	virtual void GetFormComponentType();
-	virtual void InitializeDataComponent();
-	virtual void ClearDataComponent();
-	virtual void InitComponent();
-	virtual void Unk28();
-	virtual void Unk30();
-	virtual void InitializeData();
-	virtual void ClearData();
-	virtual void Load();
-	virtual void LoadPartial();
-	virtual void LoadEdit();
-	virtual void CreateDuplicateForm();
-	virtual void AddChange();
-	virtual void RemoveChange();
-	virtual void FindInFileFast();
-	virtual void CheckSaveGame();
-	virtual void SaveGame();
-	virtual void LoadGame();
-	virtual void InitLoadGame();
-	virtual void FinishLoadGame();
-	virtual void Revert();
-	virtual void InitItemImpl();
-	virtual void GetRevertFile();
-	virtual void GetDescriptionOwnerFile();
-	virtual void GetSavedFormType();
-	virtual void GetFormDetailedString();
-	virtual void GetKnown();
-	virtual void GetRandomAnim();
-	virtual void GetPlayable();
-	virtual void IsHeadingMarker();
-	virtual void IsHeadtrackMarker();
-	virtual void GetDangerous();
-	virtual void QHasCurrents();
-	virtual void GetObstacle();
-	virtual void QIsLODLandObject();
-	virtual void GetOnLocalMap();
-	virtual void GetMustUpdate();
-	virtual void SetOnLocalMap();
-	virtual void GetIgnoredBySandbox();
-	virtual void SetDelete();
-	virtual void SetAltered();
-	virtual void SaveObjectBound();
-	virtual void LoadObjectBound();
-	virtual void SavePreviewTransform();
-	virtual void LoadPreviewTransform();
-	virtual void IsBoundObject();
-	virtual void IsObject();
-	virtual void IsMagicItem();
-	virtual void IsWater();
-	virtual void Unk190();
-	virtual void Unk198();
-	virtual void GetRefCount();
-	virtual void GetTextForParsedSubTag();
-	virtual void Copy();
-	virtual void BelongsInGroup();
-	virtual void CreateGroupData();
-	virtual void GetFormEditorIDLength();
-	virtual const char* GetFormEditorID() const;   // 1D0
-	const char* GetDisplayName() const;
-};
 
 template <class T1, class T2>
 struct BSTTuple
@@ -13655,19 +13434,11 @@ namespace BSContainer
     };
 }
 
-class TESObject
-{
-};
 
 class TESBoundObject : public TESObject
 {
 };
 
-class ExtraDataList
-{
-public:
-    bool CompareListForUI(const ExtraDataList& arOther) const;
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -13796,11 +13567,6 @@ namespace InventoryUserUIUtils
     bool IsValidItem(const BGSInventoryItem& arItem, uint32_t auiStackIndex);
 }
 
-class TESContainer
-{
-public:
-    static bool IsGold(const TESObject* apObject);
-};
 
 struct QuickContainerGroupedStack
 {
@@ -14853,7 +14619,6 @@ void RemoveUsedCountFunc_Visit(InventoryCountState* state, unsigned int index, S
 // @f4 0x140b32230
 namespace ns_ApplyChangesFunctor_WriteDataImpl {
 class TESBoundObject;
-class TBO_InstanceData;
 class BGSAttachParentArray;
 
 namespace BGSMod { namespace Attachment {

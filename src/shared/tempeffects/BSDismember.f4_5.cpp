@@ -1,6 +1,9 @@
 // Functions of shared/tempeffects/BSDismember in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "types/BSCloningProcess.h"
+#include "types/NiCollisionObject.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1402bec40
 namespace ns_BSDismember_CloneBoneFunctor_DoClone {
@@ -9,9 +12,7 @@ public:
   const char *data;
 };
 extern const char *FixedStrings_strLimbNodeName;
-class BSCloningProcess;
 struct NodeMethods;
-class NiCollisionObject;
 class NiNode {
 public:
   NodeMethods *methods;
@@ -30,7 +31,6 @@ struct NodeMethods {
   void *sceneMethods[51];
   void (*attachChild)(NiNode *, NiNode *, bool);
 };
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
   ScrapHeap* heap;

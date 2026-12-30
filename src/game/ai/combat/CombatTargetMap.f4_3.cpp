@@ -11,6 +11,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "Actor.h"
 #include "shared/BGSSaveGameBuffer.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x141093330
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -21,7 +22,6 @@ namespace ns_CombatTargetLocationSearch_ReserveGoalLocation {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class BGSLoadGameBuffer;
 class CombatObject;
 class CombatObjectBase;
 class CombatObjectSaveLoadManager;

@@ -5,7 +5,6 @@
 #include <intrin.h>
 
 // @f4 0x141fa1d90
-namespace ns_hkaInterleavedUncompressedAnimation_samplePartialWithDataChunks {
 class hkMonitorStream {
 public:
     struct TimerCommand {
@@ -102,4 +101,3 @@ void hkaInterleavedUncompressedAnimation::samplePartialWithDataChunks(
         stream->m_end = reinterpret_cast<char*>(command + 1);
     }
 }
-}   // namespace ns_hkaInterleavedUncompressedAnimation_samplePartialWithDataChunks

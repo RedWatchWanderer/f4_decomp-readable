@@ -6,6 +6,9 @@
 #include <new>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "types/BGSStoryEvent.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSDialogueBranch.h"
 
 // @f4 0x1407f8ab0
 namespace ns_BGSStoryTeller_dtor {
@@ -68,7 +71,6 @@ struct WaitTable {
 };
 
 class TESQuest;
-class BGSStoryEvent;
 
 struct TESQuestStageItemDoneEvent;
 template <class E> class BSTEventSink {
@@ -180,8 +182,6 @@ enum DIALOGUE_SUBTYPE
     DIALOGUE_SUBTYPE_NONE = 0x7d
 };
 
-class BGSKeyword;
-class BGSDialogueBranch;
 class TESTopic;
 class TESTopicInfo;
 class TESObjectREFR;

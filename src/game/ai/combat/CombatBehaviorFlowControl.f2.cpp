@@ -3,7 +3,6 @@
 #include <intrin.h>
 
 // @f4 0x1410c4df0
-namespace ns_CombatBehaviorRepeat_Update {
 extern "C" const volatile float real_ff7fffff;
 extern "C" const volatile float AITimer_fTimer;
 
@@ -78,4 +77,3 @@ void CombatBehaviorRepeat::Update()
         CombatBehaviorController_pCurrentThread->Descend(false);
     }
 }
-}   // namespace ns_CombatBehaviorRepeat_Update

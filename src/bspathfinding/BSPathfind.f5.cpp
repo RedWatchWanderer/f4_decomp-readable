@@ -31,11 +31,16 @@
 #include "shared/MovementMessage.h"
 #include "shared/BSFastNavmeshTriHandle.h"
 #include "shared/BSTArrayConstIterator.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/BSPathingNode.h"
+#include "types/BSNavmesh.h"
+#include "types/BSFastNavmeshTriLocation.h"
+#include "types/BSNavmeshTriangle.h"
+#include "types/BSNavmeshVertex.h"
 
 // @f4 0x14248d0a0
 namespace ns_BSPathing_ComputeApproxPathLengthFromInfoSearchResults {
-class BSNavmeshInfo;
-class BSPathingCell;
 template<class T, class A> class BSTArray : public A, public BSTArrayBase {
 public:
     const T& operator[](unsigned index) const { return static_cast<const T*>(this->data)[index]; }
@@ -80,11 +85,6 @@ struct BSScrapNavmeshInfoPath {
     BSTArray<DoorPtr, BSScrapArrayAllocator> DoorArray;
 };
 
-class BSNavmeshInfo {
-public:
-    unsigned NavMeshID;
-    NiPoint3 ApproxLocation;
-};
 extern __declspec(thread) unsigned etMemContextS;
 class MemoryContext {
 public:
@@ -1272,12 +1272,6 @@ struct BSVirtualPathingNode
     BSPathingLocation Location;
     BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> spActionAtNode;
 };
-struct BSPathingNode
-{
-    BSPathingLocation Location;
-    BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> spActionAtNode;
-    NiPoint3 Tangent;
-};
 class BSPathingSolution : public BSIntrusiveRefCounted
 {
   public:
@@ -1349,11 +1343,6 @@ template <class T> class SmoothingArray : public BSTArray<T, BSTAlignedScrapArra
 typedef SmoothingArray<SegmentData> SegmentArray;
 typedef SmoothingArray<TangentData> TangentArray;
 
-class BSNavmesh : public BSIntrusiveRefCounted
-{
-  public:
-    virtual ~BSNavmesh();
-};
 template <> class BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>
 {
   public:
@@ -1387,10 +1376,6 @@ class FindMatchingEdgeFunctorKeepSmartPointers
   public:
     explicit FindMatchingEdgeFunctorKeepSmartPointers(MeshArray &meshes) : rKeepMeshes(meshes) {}
     MeshArray &rKeepMeshes;
-};
-struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle
-{
-    NiPoint3 Location;
 };
 
 static_assert(sizeof(BSPathingSolution) == 176 && sizeof(BSPathingNode) == 72, "path");
@@ -1655,13 +1640,6 @@ template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator
 
 typedef NiPoint3 BSNavmeshVertex;
 
-struct BSNavmeshTriangle {
-    unsigned short Vertices[3];
-    unsigned short Triangles[3];
-    float fHeight;
-    unsigned int uiTriangleFlags;
-    unsigned char cFlags;
-};
 
 class BSNavmesh {
   public:
@@ -1906,9 +1884,6 @@ public:
 };
 template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 
-struct BSNavmeshVertex {
-    NiPoint3 Location;
-};
 struct BSNavmeshTriangle {
     bool IsTraversable(unsigned char aucActorTraversalFlags) const
     {
@@ -1984,7 +1959,6 @@ struct FoundEdge : BSFastNavmeshEdgeLocation {
     float fHeight;
 };
 
-class BSNavmeshInfo;
 struct BSNavmeshTriangleHandle {
     BSNavmeshTriangleHandle() {}
     BSNavmeshTriangleHandle(const BSNavmeshTriangleHandle& arHandle) : pNavMeshInfo(arHandle.pNavMeshInfo), usTriangle(arHandle.usTriangle) {}

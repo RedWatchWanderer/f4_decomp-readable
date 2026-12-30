@@ -44,6 +44,23 @@
 #include "BSTEventSource.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "TESFileContainer.h"
+#include "types/CombatController.h"
+#include "types/TBO_InstanceData.h"
+#include "types/ActorCause.h"
+#include "types/BGSAnimationSequencer.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSLocation.h"
+#include "types/BGSScene.h"
+#include "types/BSFaceGenNiNode.h"
+#include "types/BGSOutfit.h"
+#include "types/DialogueResponse.h"
+#include "types/ExtraDataList.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/EffectItem.h"
+#include "types/TaskQueueInterface.h"
+#include "types/BGSStoryEventManager.h"
+#include "types/MagicCaster.h"
 
 // @f4 0x140fcada0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -86,7 +103,6 @@ class BGSEquipIndex {
 public:
   unsigned index;
 };
-class CombatController;
 class TESObjectREFR;
 struct ActorMethods {
   void *formVirtuals[139];
@@ -180,7 +196,6 @@ public:
   unsigned flags;
   float gravity, speed;
 };
-class TBO_InstanceData;
 class TESAmmo;
 class ProjectileLaunchData {
 public:
@@ -484,17 +499,7 @@ inline void operator delete(void* apPtr)
 // src: PC_PDB_2019 0x140fcb850 (function name)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and template argument names of the stand-in types,
 // and the layouts of the stand-in types whose members are named; untouched ranges are gaps named by their offset)
-class ActorCause;
-class BGSAnimationSequencer;
-class BGSDialogueBranch;
-class BGSEquipSlot;
-class BGSLocation;
-class BGSScene;
 class BSAnimationGraphManager;
-class BSFaceGenNiNode;
-class BGSOutfit;
-class DialogueResponse;
-class ExtraDataList;
 class MagicCaster;
 class MagicTarget;
 class NiAVObject;
@@ -507,7 +512,6 @@ class TargetEntry;
 class TrapData;
 class TrapEntry;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent
 {
     struct Event;
@@ -877,12 +881,10 @@ class TESBoundObject;
 class LOADED_REF_DATA;
 class BGSInventoryList;
 class ExtraDataList;
-class BGSLocation;
 class NiNode;
 class NiAVObject;
 class bhkNPCollisionObject;
 class NiLight;
-class ActorCause;
 class QueuedFile;
 class BGSExplosion;
 class MagicItem;
@@ -892,7 +894,6 @@ class TESAmmo;
 class TESObjectWEAP;
 class TBO_InstanceData;
 class TESIdleForm;
-class BGSDialogueBranch;
 namespace MagicSystem { enum CastingSource : int; }
 namespace BGSBodyPartDefs { enum LIMB_ENUM : int; }
 enum DIALOGUE_TYPE : int;
@@ -1024,7 +1025,6 @@ public:
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 
@@ -1099,7 +1099,6 @@ class bhkCharacterStateChangeEvent;
 class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;
-class BGSLocation;
 
 class Actor : public TESObjectREFR,
               public MagicTarget,
@@ -1458,7 +1457,6 @@ class TESObjectCELL;
 class NiNode;
 class bhkNPCollisionObject;
 class NiLight;
-class ActorCause;
 
 
 template <class T>
@@ -1528,7 +1526,6 @@ class BSTArray : public Allocator, public BSTArrayBase
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 
@@ -1708,12 +1705,9 @@ class Projectile;
 #define NIPOINT3A_SPECIAL_MEMBERS
 
 class BGSExplosion;
-class EffectItem;
 class EffectSetting;
 class MagicItem;
 class Explosion;
-class TaskQueueInterface;
-class BGSStoryEventManager;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;
 
 static inline void SetRow(NiPoint4& dst, float x, float y, float z, float w) {
@@ -1773,7 +1767,6 @@ public:
     float explosionScale;
 };
 
-class MagicCaster;
 struct SpawnExplosionData {
     BGSExplosion *pExplosion;
     TESObjectCELL *pCell;

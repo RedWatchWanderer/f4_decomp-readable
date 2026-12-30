@@ -10,6 +10,7 @@
 #include "shared/EntryManager.h"
 #include "shared/ManagedObject.h"
 #include "shared/FixedString.h"
+#include "types/CombatBehaviorTreeNode.h"
 
 // @f4 0x1410cb7f0
 namespace ns_CombatBehaviorTreeNode_lambda_3763db3e_ctor {
@@ -650,17 +651,6 @@ namespace ns_CombatBehaviorTreeRootNode_Validate {
 
 // Private stand-ins until include/ has the types.
 
-// src: RTTI (CombatBehaviorTreeNode); the fields are named by their offset
-class CombatBehaviorTreeNode
-{
-public:
-    virtual ~CombatBehaviorTreeNode();
-
-    unsigned char unknown008[0x8];
-    CombatBehaviorTreeNode* pParent;   // 010
-    unsigned char unknown018[0x8];
-    uint32_t uiChildCount;                  // 020
-};
 
 // src: RTTI (CombatBehaviorTreeRootNode)
 class CombatBehaviorTreeRootNode : public CombatBehaviorTreeNode

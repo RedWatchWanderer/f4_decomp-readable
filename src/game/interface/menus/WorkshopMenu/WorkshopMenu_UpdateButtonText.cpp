@@ -5,6 +5,8 @@
 
 #include "Scaleform_GFx_Value.h"
 #include "Workshop_WorkshopMenuNode.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSPerk.h"
 
 using Scaleform::GFx::Value;
 class MenuValue;
@@ -50,8 +52,6 @@ public:
 };
 static_assert(sizeof(MenuValue) == sizeof(Value), "Menu arguments retain the movie value stride");
 
-class BGSKeyword;
-class BGSPerk;
 
 // The primary table supplies IsDead and the keyword base supplies HasKeyword.
 struct ReferenceMethods {

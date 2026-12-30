@@ -4,7 +4,6 @@
 #include "shared/hclConstraintSet.h"
 
 // @f4 0x14200fd80
-namespace ns_hclBendStiffnessConstraintSetMx_solveSinglesRestPoseConfig {
 // src: RTTI for hkMonitorStream, reasoned timer record and stream field names.
 class hkMonitorStream
 {
@@ -136,4 +135,3 @@ void hclBendStiffnessConstraintSetMx::_solveSinglesRestPoseConfig(hkVector4f* __
         stream->m_end = reinterpret_cast<char*>(timer + 1);
     }
 }
-}   // namespace ns_hclBendStiffnessConstraintSetMx_solveSinglesRestPoseConfig

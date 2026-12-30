@@ -14,6 +14,9 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "shared/hkStringMapOperations.h"
+#include "types/hkClass.h"
+#include "types/hkPackfileSectionHeader.h"
+#include "types/hkPlatformObjectWriter.h"
 
 // @f4 0x1417dfdc0
 namespace ns_hkBinaryPackfileWriter_ctor {
@@ -88,12 +91,6 @@ namespace hkString
     int strLen(const char* s);
 }
 
-class hkClass
-{
-public:
-    const char* getName() const;
-    unsigned int getSignature(int = 0) const;
-};
 
 
 class hkBinaryPackfileWriter
@@ -357,26 +354,9 @@ void hkArrayUtil::destruct<hkRelocationInfo>(
 
 // @f4 0x1417e1430
 namespace ns_getArraySizeInBytes_hkPackfileSectionHeader {
-struct hkPackfileSectionHeader
-{
-    char m_sectionTag[19];
-    char m_nullByte;
-    int m_absoluteDataStart;
-    int m_localFixupsOffset;
-    int m_globalFixupsOffset;
-    int m_virtualFixupsOffset;
-    int m_exportsOffset;
-    int m_importsOffset;
-    int m_endOffset;
-    int m_pad[4];
-};
 
 
 
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-};
 
 namespace
 {
@@ -771,9 +751,6 @@ struct hkPackfileWriterOptions {
     int m_flags;
 };
 
-struct hkPackfileSectionHeader {
-    unsigned char m_data[64];
-};
 
 struct WriteLocation {
     unsigned char m_data[8];
@@ -792,10 +769,6 @@ struct hkCachedHashMap {
     unsigned char m_data[24];
 };
 
-struct hkPlatformObjectWriter {
-    virtual ~hkPlatformObjectWriter() throw();
-    unsigned char m_data[24];
-};
 
 struct AllocatorVtbl {
     void* m_reserved[4];
@@ -2693,7 +2666,6 @@ void hkArray_hkRelocationInfo_Import_hkContainerHeapAllocator_swap(uint64_t *sel
 }
 
 // @f4 0x1417e2970
-namespace ns_hkSubStreamWriter_tell {
 // src: PC_PDB_2019 0x1417e2970
 
 // The Havok stream writer classes are not part of the shared headers, so the part of them this
@@ -2716,7 +2688,6 @@ int hkSubStreamWriter::tell() const
 {
     return m_pWriter->tell() - m_startOffset;
 }
-}   // namespace ns_hkSubStreamWriter_tell
 
 // @f4 0x1417e2990
 namespace ns_hkSubStreamWriter_write {

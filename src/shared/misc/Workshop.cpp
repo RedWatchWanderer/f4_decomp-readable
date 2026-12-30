@@ -74,6 +74,28 @@
 #include "shared/hknpShapeQueryInfo.h"
 #include "shared/HashEntry.h"
 #include "havok_base.h"
+#include "types/ScrapHeap.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
+#include "types/ExtraDataList.h"
+#include "types/TESObjectCELL.h"
+#include "types/NiNode.h"
+#include "types/NiFogProperty.h"
+#include "types/TESFullName.h"
+#include "types/PositionPlayerEvent.h"
+#include "types/BaseExtraList.h"
+#include "types/BGSLocationRefType.h"
+#include "types/BGSMusicType.h"
+#include "types/BGSEncounterZone.h"
+#include "types/OverrideData.h"
+#include "types/BSFixedStringCS.h"
+#include "types/BGSKeywordForm.h"
+#include "NiAVObject.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hknpBodyIdPair.h"
+#include "types/hkGeometry.h"
 
 // @f4 0x14021d3b0
 namespace ns_Workshop_lambda_a0bd3c64_operator_call {
@@ -1515,7 +1537,6 @@ uint32_t AddUnique_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Workshop(PagedEntry
 // @f4 0x14021ee80
 namespace ns_AddUnique_TESObjectREFR_BSScrapArrayAllocator {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* scrapHeap;      // 0x00
@@ -2364,8 +2385,6 @@ bool Unknown_ScrapArray::BSTArray_CopyTo_Workshop(Unknown_Array& arDestArray) co
 
 // @f4 0x1402204a0
 namespace ns_BSTObjectArena_CopyTo_bhkNPCollisionObject {
-class bhkNPCollisionObject;
-class ScrapHeap;
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -2415,9 +2434,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 BSTObjectArenaScrapAlloc
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
-};
 
 // BSTObjectArena<bhkNPCollisionObject*, BSTObjectArenaScrapAlloc, 32>: objects kept in pages of 32.
 // src: PC_PDB_2019 0x1402204a0
@@ -3683,7 +3699,6 @@ void FindFirstGreaterEqualSorted_Workshop(void* apA, void* apB, void* apC)
 
 // @f4 0x140221670
 namespace ns_FindFirstGreaterEqualSorted_Workshop_WorkshopMenuNode_lambda_2225447f_bool {
-struct TESForm;
 struct WorkshopMenuNode;
 struct WorkshopNodePointer {
   WorkshopMenuNode *node;
@@ -5455,16 +5470,8 @@ enum ForEachResult
 };
 }
 
-class BGSKeyword;
-class TBO_InstanceData;
 class TESBoundObject;
 
-// src: PC_PDB_2019 (ExtraDataList::GetInstanceData 0x14008a430)
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 // IKeywordFormBase.h layout, plus its HasKeyword (slot 1; the shared header leaves the slot unnamed)
 class IKeywordFormBase
@@ -7331,7 +7338,6 @@ uint32_t EntryArray::TESContainer_ForEachContainerObject_lambda_36a0db9a(FindFun
 
 // @f4 0x140224820
 namespace ns_TESContainer_ForEachContainerObject_lambda_8b423114 {
-class BGSKeyword;
 class TBO_InstanceData;
 
 class ExtraDataList {
@@ -8946,7 +8952,6 @@ struct ExtraFormList
     }
 };
 
-class BSExtraData;
 struct ExtraDataList
 {
     void* first;
@@ -9054,7 +9059,6 @@ struct ExtraFormList
     }
 };
 
-class BSExtraData;
 struct ExtraDataList
 {
     void* first;
@@ -9296,10 +9300,6 @@ namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_0d86108d {
 // addr: 0x14053fd70
 // src: Fallout4 PC_PDB_2019 0x14053fd70 TES::ForEachLoadedCell
 
-struct TESObjectCELL {
-    char pad[0x44];
-    unsigned char cCellState;
-};
 
 struct ForEachReferenceFunc {
     void* pLambda;
@@ -9337,10 +9337,6 @@ namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_e6d372fb {
 // addr: 0x14053fd70
 // src: Fallout4 PC_PDB_2019 0x14053fd70 TES::ForEachLoadedCell
 
-struct TESObjectCELL {
-    char pad[0x44];
-    unsigned char cCellState;
-};
 
 struct ForEachReferenceFunc {
     void* pLambda;
@@ -9415,7 +9411,6 @@ struct BSTScatterTableBase : BSTScatterTableKernel<T> {
 template <class T>
 struct BSTSet : BSTHashMapTraits<T>, BSTScatterTableBase<T> {};
 
-class ExtraDataList;
 class TESObjectLAND;
 class NavMeshArray;
 namespace BGSWaterCollisionManager { class AutoWater; class BGSWaterUpdateI; }
@@ -9520,9 +9515,7 @@ ForEachResult TES::ForEachLoadedCell<lambda_1b331e4343800d0e4e1fa335c350a4a7>(co
 // @f4 0x140226c20
 namespace ns_TES_ForEachLoadedCell_lambda_d67039b4 {
 struct GridDistantArray;
-struct NiNode;
 struct NiDirectionalLight;
-struct NiFogProperty;
 class LambdaD67039b4 { public: void* pArg; };
 typedef LambdaD67039b4 LoadedRefFunc;
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
@@ -9533,10 +9526,6 @@ public:
     ForEachResult ForEachAttachedCell(LoadedRefFunc const& arFunc);
 };
 
-struct TESFullName {
-    virtual ~TESFullName();
-    const char* cFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
@@ -9549,7 +9538,6 @@ public:
 };
 
 namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
-class PositionPlayerEvent;
 
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
 public:
@@ -9602,9 +9590,7 @@ template<> ForEachResult TES::ForEachLoadedCell(const LoadedRefFunc& arFunc, TES
 // @f4 0x140226cb0
 namespace ns_TES_ForEachLoadedReference_lambda_0d86108d {
 struct GridDistantArray;
-struct NiNode;
 struct NiDirectionalLight;
-struct NiFogProperty;
 class Lambda0d86108d;
 typedef Lambda0d86108d LoadedRefFunc;
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
@@ -9615,10 +9601,6 @@ public:
     ForEachResult GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0d86108d(const ForEachReferenceFunc<LoadedRefFunc>& func);
 };
 
-struct TESFullName {
-    virtual ~TESFullName();
-    const char* cFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
@@ -9631,7 +9613,6 @@ public:
 };
 
 namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
-class PositionPlayerEvent;
 
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
 public:
@@ -9682,9 +9663,7 @@ done:
 // @f4 0x140226d40
 namespace ns_TES_ForEachLoadedReference_lambda_e6d372fb {
 struct GridDistantArray;
-struct NiNode;
 struct NiDirectionalLight;
-struct NiFogProperty;
 class lambda_3f2169ccefc70eb09a2669d4a0b9edc6 {};
 class lambda_e6d372fb0353050c23c27b164e4f5965 : public lambda_3f2169ccefc70eb09a2669d4a0b9edc6 {};
 typedef lambda_e6d372fb0353050c23c27b164e4f5965 LoadedRefFunc;
@@ -9696,10 +9675,6 @@ public:
     ForEachResult GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_e6d372fb(const ForEachReferenceFunc<LoadedRefFunc>& func);
 };
 
-struct TESFullName {
-    virtual ~TESFullName();
-    const char* cFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
@@ -9712,7 +9687,6 @@ public:
 };
 
 namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
-class PositionPlayerEvent;
 
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
 public:
@@ -10277,14 +10251,7 @@ public:
 };
 
 
-// src: PC_PDB_2019 (TESForm::GetFormByNumericID)
-class TESForm
-{
-public:
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
-};
 
-struct BSTObjectArenaScrapAlloc;
 
 // src: PC_PDB_2019 (BSTBTreePolicy)
 template <class Key, class Value, class Entry, class Allocator, int NODE_SIZE, int FLAGS>
@@ -10401,7 +10368,6 @@ namespace ns_ExtraDataList_ForEachPowerLink_SplineUtils_FindOtherEndpointFunc {
 // src: public symbol name, PC_PDB_2019 0x140227430
 // ExtraDataList::ForEachPowerLink<SplineUtils::FindOtherEndpointFunc>(arFunc)
 
-class BaseExtraList;
 class TESForm;
 struct Handle;
 
@@ -10434,10 +10400,6 @@ public:
     BSReadWriteLock* lock;
 };
 
-class BaseExtraList {
-public:
-    uint8_t pad[0x18];
-};
 
 struct PowerLink {
     uint32_t formId;
@@ -10699,7 +10661,6 @@ struct SpinLock
     uint32_t depth;
 };
 
-class BSExtraData;
 struct ExtraDataList
 {
     void* first;
@@ -10738,7 +10699,6 @@ struct InventoryExtra
 };
 
 struct InventoryVisitor;
-struct Form;
 struct FormHandle
 {
     uint32_t value;
@@ -11093,13 +11053,8 @@ using BSContainer::ForEachResult;
 using BSContainer::kContinue;
 using BSContainer::kStop;
 
-class BGSLocationRefType;
-class BGSKeyword;
 class TESFaction;
-class BGSMusicType;
-class BGSEncounterZone;
 struct UniqueNPCData;
-struct OverrideData;
 
 template<int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
@@ -11134,18 +11089,9 @@ public:
 };
 template<class T, class U> struct BSTTuple;
 
-class BSFixedStringCS {
-public:
-    BSStringPool::Entry* pData;
-};
 class TESFullName : public BaseFormComponent {
 public:
     BGSLocalizedString strFullName;
-};
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-public:
-    BGSKeyword** pKeywordsA;
-    unsigned uiNumKeywords;
 };
 class BGSLocation : public TESForm, public TESFullName, public BGSKeywordForm {
 public:
@@ -11211,13 +11157,7 @@ template<> ForEachResult BGSLocation::ForEachSpecialRef(WorkshopVisitor& aVisito
 // @f4 0x140228590
 namespace ns_BGSInventoryItem_ForEachStack_lambda_2a35e3c5 {
 class TESBoundObject;
-class TBO_InstanceData;
-class BGSKeyword;
 
-class ExtraDataList {
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 
 class IKeywordFormBase {
@@ -14180,7 +14120,6 @@ bool BSTBTreePolicy_RemoveEntry_TESObjectREFR(Pool* self, Node** pp, void* a, vo
 
 // @f4 0x14022a640
 namespace ns_BSTBTreePolicy_RemoveEntry_TESObjectREFR_uint {
-class ScrapHeap;
 
 template <class T>
 class BSTScrapSet
@@ -14193,9 +14132,6 @@ public:
 };
 
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase
-{
-};
 
 template <class Key, class Value, class EntryType, class Allocator, unsigned int SIZE, unsigned int FLAGS>
 class BSTBTreePolicy : public Allocator
@@ -15189,13 +15125,7 @@ namespace BSVisit {
 enum BSVisitControl { kContinue = 0, kStop = 1 };
 }
 
-class NiAVObject;
-class NiNode;
 
-class bhkNPCollisionObject {
-public:
-    bool GetAabb(hkAabb& aabb) const;
-};
 
 extern hkVector4 Workshop_EditItemAABB;
 extern hkVector4 Workshop_EditItemAABB_m_max_m_quad_m128_f32_0;
@@ -18020,7 +17950,6 @@ struct hknpShapeKeyPath
     int m_size;
 };
 
-class hkRefCountedProperties;
 class hknpShape
 {
 public:
@@ -18221,7 +18150,6 @@ struct hknpShapeKeyPath
     int m_size;
 };
 
-class hkRefCountedProperties;
 class hknpShape
 {
 public:
@@ -18429,7 +18357,6 @@ struct hknpShapeKeyPath
     int m_size;
 };
 
-class hkRefCountedProperties;
 class hknpShape
 {
 public:
@@ -18634,7 +18561,6 @@ struct hknpShapeKeyPath
     int m_size;
 };
 
-class hkRefCountedProperties;
 class hknpShape
 {
 public:
@@ -18808,8 +18734,6 @@ namespace ns_unwrapLodShapeShapeCastFunc_2_Workshop {
 class hknpShapeKeyMask;
 class hknpCollisionQueryCollector;
 class hknpCollisionQueryDispatcherBase;
-class hkRefCountedProperties;
-struct hknpBodyIdPair;
 class hknpWorld;
 
 struct hknpCollisionQueryContext
@@ -19086,7 +19010,6 @@ struct hknpAabbQuery;
 struct hknpQueryFilterData;
 struct hknpShapeQueryInfo;
 struct hknpSolverInfo;
-struct hkGeometry;
 template <class T> class hkBlockStream { public: class Writer; };
 
 class __declspec(align(16)) hknpShape : public hkReferencedObject
@@ -19380,7 +19303,6 @@ struct hknpAabbQuery;
 struct hknpQueryFilterData;
 struct hknpShapeQueryInfo;
 struct hknpSolverInfo;
-struct hkGeometry;
 template <class T> class hkBlockStream { public: class Writer; };
 
 class __declspec(align(16)) hknpShape : public hkReferencedObject

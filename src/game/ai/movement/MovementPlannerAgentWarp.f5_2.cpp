@@ -15,6 +15,11 @@
 #include "MemoryManager.h"
 #include <float.h>
 #include "shared/FindTriangleForLocationFilter.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSNavmesh.h"
+#include "types/BSPathingNode.h"
+#include "types/BSPathingRequest.h"
+#include "types/BSActorPathingMessageQueue.h"
 
 // @f4 0x140f3cf00
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -45,7 +50,6 @@ template <int Tag>
 struct VPad<0, Tag> {};
 
 class NiCamera;
-class BSNavmeshInfo;
 extern const void* FindTriangleForLocationFilter_vftable[];
 extern const void* FindTriangleForLocationFilterCheckDeltaZ_vftable[];
 struct FindTriangleForLocationTraversableFilter : FindTriangleForLocationFilter {
@@ -62,12 +66,6 @@ extern void FindTriangleForLocationTraversableFilter_ctor(FindTriangleForLocatio
 struct BSNavmeshTriangle {
     unsigned short vertices[3];
     char adjacencyAndFlags[0x12];
-};
-class BSNavmesh : public BSIntrusiveRefCounted {
-public:
-    virtual ~BSNavmesh();
-    BSTArray<NiPoint3, BSTArrayHeapAllocator> Vertices;
-    BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> Triangles;
 };
 class MovementMessage : public BSIntrusiveRefCounted {
 public:
@@ -109,12 +107,6 @@ struct PathLoc : BSPathingLocation {
     ~PathLoc() { BSPathingLocation_dtor(this); }
 };
 
-class BSPathingNode {
-public:
-    BSPathingLocation Location;
-    MovementMessage* spActionAtNode;
-    NiPoint3 Tangent;
-};
 // The node supplies a single intrusive action pointer through the second argument.
 extern bool BSPathingNode_GetActionAtNode(const BSPathingNode* self, RefPtr<MovementMessage>& aspRetAction);
 extern unsigned MovementMessageJump_GetClassType();
@@ -193,7 +185,6 @@ struct SolutionPtr {
 class BSActorPathingMessage;
 extern void BSActorPathingMessage_ctor_BSPathManager(BSActorPathingMessage* self);
 extern void BSActorPathingMessage_dtor(BSActorPathingMessage* self);
-class BSPathingRequest;
 class BSActorPathingMessage {
 public:
     int eType;
@@ -202,7 +193,6 @@ public:
     BSActorPathingMessage() { BSActorPathingMessage_ctor_BSPathManager(this); }
     ~BSActorPathingMessage() { BSActorPathingMessage_dtor(this); }
 };
-class BSActorPathingMessageQueue;
 extern bool BSActorPathingMessageQueue_TryPop(BSActorPathingMessageQueue* self, BSActorPathingMessage& arMessage);
 extern bool BSActorPathingMessageQueue_Push(BSActorPathingMessageQueue* self, const BSActorPathingMessage& arMessage);
 

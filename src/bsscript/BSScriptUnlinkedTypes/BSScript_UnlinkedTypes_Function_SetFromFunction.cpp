@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include <stdlib.h>
 #include <new>
+#include "types/ScrapHeap.h"
 
 class BSFixedString
 {
@@ -18,11 +19,6 @@ public:
     const char* pData;
 };
 
-class ScrapHeap
-{
-public:
-    void Deallocate(void* apMem);
-};
 
 // The per-thread memory context (TLS 0x9c0), set for the scope.
 extern __declspec(thread) unsigned int etMemContextS;

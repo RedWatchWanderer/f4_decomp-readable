@@ -1,6 +1,6 @@
 #include "NiPoint2.h"
 #include "BSSimpleList.h"
-class MemoryManager;
+#include "types/MemoryManager.h"
 void *operator new[](unsigned __int64 aSize);
 class TESRegionPoint {
 public:

@@ -34,6 +34,10 @@
 #include "shared/BSPathingRequest.h"
 #include "BSPointerHandle.h"
 #include "shared/ArrayEqualFunctor.h"
+#include "types/Calendar.h"
+#include "types/BGSProcedureSandboxExecState.h"
+#include "types/CustomActorPackageData.h"
+#include "types/BSActorPathingMessageQueue.h"
 
 // @f4 0x1406f2fd0
 namespace ns_BGSProcedureSandbox_lambda_3763db3e_ctor {
@@ -913,7 +917,6 @@ void BGSProcedureSandboxExecState::SetProcedureAndTarget(BGSProcessContext& arCo
 namespace ns_BGSProcedureSandboxExecState_IsActivityFinished {
 // BGSProcedureSandboxExecState::IsActivityFinished  // src: PDB 1.10.155
 
-struct Calendar;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Calendar;
 extern const float real_41c00000;  // 24.0f
 extern const float real_c1c00000;  // -24.0f
@@ -921,15 +924,6 @@ extern const float real_c1c00000;  // -24.0f
 uint32_t Calendar_GetMidnightsPassed(Calendar* calendar);
 float Calendar_GetHour(Calendar* calendar);
 
-struct BGSProcedureSandboxExecState
-{
-    unsigned char pad00[0xc4];
-    unsigned int iActivityStartDay;   // 0xc4  // src: PDB 1.10.155
-    float fActivityStartHour;         // 0xc8  // src: PDB 1.10.155
-    float fActivityDuration;          // 0xcc  // src: PDB 1.10.155
-    unsigned char padD0[8];
-    int eActivity;                    // 0xd8  // src: PDB 1.10.155
-};
 
 bool BGSProcedureSandboxExecState_IsActivityFinished(BGSProcedureSandboxExecState* state, bool* abJustEndedTodayOut)
 {
@@ -1209,7 +1203,6 @@ public:
     uint8_t pad18[0x30 - 0x18];
 };
 
-class CustomActorPackageData;
 
 
 // src: RTTI (PathingRequest)
@@ -1361,7 +1354,6 @@ public:
 };
 
 class PackageTarget;
-class BSActorPathingMessageQueue;
 
 namespace BGSSandbox
 {

@@ -17,11 +17,11 @@
 #include "shared/HandleManager.h"
 #include "shared/BSPointerHandleManagerInterface.h"
 #include "NiAVObject.h"
+#include "types/BGSLoadGameBuffer.h"
 
 extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
 
-class BGSLoadGameBuffer;
 class GridDistantArray;
 class PositionPlayerEvent;
 class TESObjectCELL;

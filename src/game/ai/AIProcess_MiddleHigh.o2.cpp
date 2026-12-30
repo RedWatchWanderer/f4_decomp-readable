@@ -39,6 +39,14 @@
 #include "shared/SubgraphIdentifier.h"
 #include "shared/QueuedFile.h"
 #include "Actor.h"
+#include "types/NiNode.h"
+#include "types/NiTimeController.h"
+#include "types/NiCollisionObject.h"
+#include "types/BSClothExtraData.h"
+#include "types/NiRTTI.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x140e8af70
 namespace ns_IsInObjectArena_SubgraphIdentifier {
@@ -156,62 +164,15 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_6edc2712(TraversalNode* node, Tra
 
 // @f4 0x140e8b180
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_c0f2f1cc {
-class NiNode;
-class NiTimeController;
-class NiCollisionObject;
-class BSClothExtraData;
-struct NiRTTI;
-
-// src: RTTI and PC_PDB_2019 member names
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual const NiRTTI* GetStreamableRTTI() const;
-    virtual NiNode* IsNode();
-};
-
-// src: PC_PDB_2019 GetExtraData declaration and reasoned layout
-class NiObjectNET : public NiObject
-{
-public:
-    NiExtraData* GetExtraData(const BSFixedString& name) const;
-
-    BSFixedString m_kName;
-    NiTimeController* m_spControllers;
-    NiExtraData** m_ppkExtraData;
-};
 
 
 
-// src: PC_PDB_2019 NiAVObject layout
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiCollisionObject* m_spCollisionObject;
-    uint64_t m_uFlags;
-    uint64_t uiUserData;
-    float fFadeAmount;
-    uint8_t eMultType;
-    uint8_t cMeshLODFadingLevel;
-    uint8_t ucCurrentMeshLODLevel;
-    uint8_t ucPreviousMeshLODLevel;
-};
 
 
-class NiNode : public NiAVObject
-{
-public:
-    NiTObjectArray<NiAVObject*> m_kChildren;
-};
+
+
 
 // src: PC_PDB_2019 Reserve declaration and BSTObjectArena Add symbols
-struct BSTObjectArenaScrapAlloc;
 
 template <class T, class Allocator, unsigned int BlockSize>
 class BSTObjectArena

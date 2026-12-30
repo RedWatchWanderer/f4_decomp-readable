@@ -15,6 +15,7 @@
 #include "shared/hkObj.h"
 #include "shared/HashSlot.h"
 #include "shared/HashTable.h"
+#include "types/hkStreamReader.h"
 
 // @f4 0x1418e2ac0
 namespace ns_hkMemoryTrack_dtor {
@@ -641,7 +642,6 @@ int hkArrayStreamWriter::write(void const* mem, int size)
 }   // namespace ns_hkArrayStreamWriter_write
 
 // @f4 0x1418e32e0
-namespace ns_hkArrayStreamWriter_seek {
 
 
 
@@ -698,7 +698,6 @@ hkResult hkArrayStreamWriter::seek(int offset, SeekWhence whence)
     }
     return HK_FAILURE;
 }
-}   // namespace ns_hkArrayStreamWriter_seek
 
 // @f4 0x1418e3420
 namespace ns_hkAllocateChunk_unsigned_char {
@@ -923,10 +922,6 @@ struct hkMemoryTrack {
     int m_extent;
 };
 
-struct hkStreamReader {
-    virtual ~hkStreamReader() {}
-    void* m_reserved08;
-};
 
 class hkMemoryTrackStreamReader : public hkStreamReader {
 public:

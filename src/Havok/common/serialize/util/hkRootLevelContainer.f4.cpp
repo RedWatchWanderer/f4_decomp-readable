@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEventProperty.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141748d10
 namespace ns_hkRootLevelContainer_NamedVariant_ctor_hkVariant {
@@ -298,9 +299,6 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 
 

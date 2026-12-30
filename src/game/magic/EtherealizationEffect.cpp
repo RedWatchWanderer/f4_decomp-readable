@@ -9,6 +9,8 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "Actor.h"
+#include "MagicTarget.h"
 
 // @f4 0x140c5d430
 namespace ns_EtherealizationEffect_lambda_3917b636_operator_call {
@@ -106,19 +108,7 @@ namespace ns_EtherealizationEffect_Start {
 
 // Private stand-ins until include/ has the types.
 
-// src: RTTI (Actor)
-class Actor
-{
-public:
-    void SetGhost(bool ghost);   // makes the actor a ghost or not
-};
 
-// src: RTTI (MagicTarget; a base of Actor at +0x110)
-class MagicTarget
-{
-public:
-    Actor* GetTargetAsActor();   // the target as an actor, or null
-};
 
 // src: RTTI (ActiveEffect; BSIntrusiveRefCounted at +8); the effect item and target fields are named in our own words
 class ActiveEffect
@@ -156,19 +146,7 @@ namespace ns_EtherealizationEffect_Finish {
 
 // Private stand-ins until include/ has the types.
 
-// src: RTTI (Actor)
-class Actor
-{
-public:
-    void SetGhost(bool ghost);   // makes the actor a ghost or not
-};
 
-// src: RTTI (MagicTarget; a base of Actor at +0x110)
-class MagicTarget
-{
-public:
-    Actor* GetTargetAsActor();   // the target as an actor, or null
-};
 
 // src: RTTI (ActiveEffect; BSIntrusiveRefCounted at +8); the effect item and target fields are named in our own words
 class ActiveEffect

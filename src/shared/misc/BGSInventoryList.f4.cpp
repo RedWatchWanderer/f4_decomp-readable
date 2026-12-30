@@ -25,6 +25,15 @@
 #include "NiPointer.h"
 #include "TESFileContainer.h"
 #include "BSExtraData.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BaseExtraList.h"
+#include "types/INSTANCE_FILTER.h"
+#include "types/BGSInventoryItem.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSEquipSlot.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSSaveFormBuffer.h"
 
 // @f4 0x1401ab350
 namespace ns_BGSInventoryList_BuildFromContainer {
@@ -218,11 +227,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class ExtraDataList
-{
-public:
-    bool HasQuestObjectAlias() const;
-};
 
 
 class TESBoundObject : public TESForm
@@ -305,7 +309,6 @@ unsigned int BGSInventoryList::GetQuestItemCount(const TESBoundObject* apObject)
 namespace ns_BGSInventoryList_EquipItem {
 class TESBoundObject;
 class ExtraDataList;
-class BGSEquipSlot;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -499,8 +502,6 @@ namespace ns_BGSInventoryList_ProcessShouldEquipItems {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 class TESBoundObject;
-class ExtraDataList;
-class ScrapHeap;
 class BSTSmartPointerIntrusiveRefCount;
 
 template<class T, class Manager = BSTSmartPointerIntrusiveRefCount>
@@ -1227,7 +1228,6 @@ void BGSInventoryList::FindAndWriteStackDataForItem(TESBoundObject* apObject,
 
 // @f4 0x1401acaa0
 namespace ns_BGSInventoryList_SetItemOriginalReference {
-class BGSInventoryItem;
 
 template <uint32_t IndexBits, uint32_t AgeBits>
 class BSUntypedPointerHandle {
@@ -1467,17 +1467,8 @@ private:
     BSReadWriteLock* pLock;
 };
 
-class BGSLoadFormBuffer;
 
 class TESBoundObject;
-class BGSInventoryItem
-{
-public:
-    void FinishLoadGame(BGSLoadFormBuffer* apBuffer);
-
-    TESBoundObject* pObject;
-    void* pStackData;
-};
 
 class BGSInventoryList
 {
@@ -1615,7 +1606,6 @@ void BGSInventoryList_RemoveItem(BGSInventoryList* self, uint32_t index) {
 // @f4 0x1401adc30
 namespace ns_BGSInventoryList_lambda_6706c004_operator_call {
 class ExtraDataList;
-class BGSEquipSlot;
 class TESBoundObject;
 
 template <unsigned int IndexBits, unsigned int AgeBits>
@@ -1770,7 +1760,6 @@ public:
     uint32_t Add(A1 first, A2 second, A3 third);
 };
 
-class ExtraDataList;
 class TESBoundObject;
 
 // src: PC_PDB_2019
@@ -1822,7 +1811,6 @@ private:
     BSReadWriteLock* pLock;
 };
 
-class BGSSaveFormBuffer;
 
 class SaveGameFunctor
 {
@@ -1831,14 +1819,6 @@ public:
 };
 
 class TESBoundObject;
-class BGSInventoryItem
-{
-public:
-    void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
-
-    TESBoundObject* pObject;
-    void* pStackData;
-};
 
 class BGSInventoryList
 {
@@ -1900,12 +1880,6 @@ public:
     template<class A, class B, class C> unsigned Add(A, B, C);
 };
 
-class TBO_InstanceData;
-class BaseExtraList {
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pPresenceBits;
-};
 extern char MemoryManager_Instance_cbuffer[];       // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence; // uiinitFence
 
@@ -1932,7 +1906,6 @@ public:
     BSReadWriteLock ExtraRWLock;
 };
 
-struct INSTANCE_FILTER;
 namespace BGSMod { namespace Template {
 class Item;
 class Items : public BaseFormComponent {
@@ -1944,7 +1917,6 @@ public:
 
 namespace BGSInventoryListEvent { class Event; }
 
-class BGSInventoryItem;
 class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event> {
 public:
     BSTArray<BGSInventoryItem> Items; // inferred name

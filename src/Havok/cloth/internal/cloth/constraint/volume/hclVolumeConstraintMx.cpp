@@ -52,7 +52,6 @@ void hclVolumeConstraint::hclVolumeConstraintMx_calculateSinglesFramePosition(Lo
 }   // namespace ns_hclVolumeConstraintMx_calculateSinglesFramePosition
 
 // @f4 0x142011510
-namespace ns_hclVolumeConstraintMx_applySinglesForces {
 
 class hclVolumeConstraintMx : public hclConstraintSet {
 public:
@@ -85,4 +84,3 @@ void hclVolumeConstraintMx::_applySinglesForces(hkTransformf const& instanceTran
         positionsInOut[particleIndex].addMul(stiffness, delta);
     }
 }
-}   // namespace ns_hclVolumeConstraintMx_applySinglesForces

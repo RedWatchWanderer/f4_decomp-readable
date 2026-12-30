@@ -22,6 +22,8 @@
 #include <DirectXMath.h>
 #include "shared/NiColor.h"
 #include "NiAVObject.h"
+#include "types/NiNode.h"
+#include "types/BSBezierCurve.h"
 
 // @f4 0x141cd94a0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -142,11 +144,6 @@ public:
     void UpdateDynamicPositions(NiPoint3* apPositions, bool abUpdateBound);
 };
 
-class NiNode : public NiAVObject
-{
-public:
-    virtual void AttachChild(NiAVObject* apChild, bool abFirstAvail);   // slot 0x1d0
-};
 
 class BSShaderMaterial
 {
@@ -250,13 +247,6 @@ public:
     static void DeallocateColors(TPtrAllocation<NiColorA>& kAlloc);
 };
 
-class BSBezierCurve
-{
-public:
-    float QApproximateLength() const;
-    NiPoint3 GetPosition(float afT) const;
-    void GetPositionAtDistance(float afDistance, NiPoint3& arPosition) const;
-};
 
 // Q14: stand-in for the object behind the global that builds tri shapes from raw arrays (slot 1)
 class TriShapeFactory

@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "types/BGSPerkEntry.h"
 
 // The engine heap.  src: f4decomp_symbols.json (MemoryManager members)
 class MemoryManager {
@@ -174,14 +175,6 @@ public:
     bool Load(TESFile* apFile);
 };
 
-// One perk entry.  src: PC_PDB_2019 BGSPerkEntry
-class BGSPerkEntry {
-public:
-    virtual ~BGSPerkEntry();
-
-    uint8_t cRank;
-    uint8_t cPriority;
-};
 
 // src: PC_PDB_2019 EntryPointPerkEntryData
 struct EntryPointPerkEntryData {

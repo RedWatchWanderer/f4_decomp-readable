@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include "shared/NiBinaryStream.h"
 #include "NiExtraData.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141bd0330
 namespace ns_NiBooleanExtraData_CopyMembers {
@@ -254,7 +255,6 @@ void* NiBooleanExtraData::NiBooleanExtraData_scalar_deleting_dtor(unsigned int f
 
 // @f4 0x141bd05a0
 namespace ns_NiBooleanExtraData_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiBooleanExtraData_ms_RTTI;
 
 class NiBooleanExtraData {

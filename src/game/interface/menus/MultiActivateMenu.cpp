@@ -23,6 +23,11 @@
 #include "NiRefObject.h"
 #include "shared/BSTValueRequestEvent.h"
 #include "BSTEventSink.h"
+#include "types/UI.h"
+#include "types/UIMessageQueue.h"
+#include "types/MultiActivateManager.h"
+#include "types/IUIMessageData.h"
+#include "types/PlayerControls.h"
 
 // @f4 0x140b7a790
 namespace ns_MultiActivateMenu_lambda_3763db3e_ctor {
@@ -132,21 +137,10 @@ bool MultiActivateMenu_lambda_4b841932_operator_call(const void*, Asset* const& 
 
 // @f4 0x140b7abf0
 namespace ns_MultiActivateManager_ProcessEvent_MenuOpenCloseEvent {
-class BSFixedString;
 
-// src: modding community (UI: the menu manager; GetMenuOpen is UI::GetMenuOpen)
-class UI {
-public:
-    bool GetMenuOpen(const BSFixedString& menu);
-};
 
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;  // the UI singleton (modding community: UI::GetSingleton)
 
-// src: modding community (UIMessageQueue; AddMessage is AddMessage)
-class UIMessageQueue {
-public:
-    void AddMessage(const BSFixedString& menu, uint32_t type);
-};
 
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;  // the UI message queue (modding community: UIMessageQueue::GetSingleton)
 
@@ -155,7 +149,6 @@ struct MultiActivateMenuEvent {
     const void* menuName;   // 00 (a BSFixedString)
 };
 
-class MultiActivateManager;
 const BSFixedString& InterfaceStrings_QMultiActivateMenu();                 // the multi-activate menu's name
 bool nsMultiActivateMenu_CanShowMenu();                                 // whether the menu stays up
 void MultiActivateManager_ClearButtons(MultiActivateManager* manager);    // clears the manager's choices
@@ -420,7 +413,6 @@ enum UI_MESSAGE_RESULTS {
     kMessageResult_Handled = 0,
 };
 
-class IUIMessageData;
 
 // A message to a menu.  src: PC_PDB_2019 (class name and layout)
 class UIMessage {
@@ -572,11 +564,6 @@ public:
     int y;
 };
 
-class PlayerControls
-{
-public:
-    void SetCameraAutoRotation(float horizontal, float vertical);
-};
 
 class MultiActivateMenu
 {

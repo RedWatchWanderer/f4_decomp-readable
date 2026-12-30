@@ -3,6 +3,7 @@
 #include "NiPoint3.h"
 #include <cmath>
 #include <math.h>
+#include "types/NiCamera.h"
 
 // @f4 0x141bc4ce0
 namespace ns_NiCullingProcess_DoCulling {
@@ -99,7 +100,6 @@ public:
 
 // src: RTTI
 class NiVisibleArray;
-class NiCamera;
 class NiCullingProcess {
 public:
     void DoCulling(NiAVObject* object);

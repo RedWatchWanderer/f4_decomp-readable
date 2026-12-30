@@ -1,9 +1,9 @@
 // Functions of Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkaMirroredSkeleton.h"
 
 // @f4 0x141987010
-namespace ns_hkaMirroredSkeleton_setAllBoneInvariantsFromReferencePose {
 class hkaBone;
 class hkaSkeleton : public hkReferencedObject {
 public:
@@ -38,21 +38,12 @@ public:
     void setToReferencePose();
 };
 extern const hkArray<hkQsTransformf>& hkaPose_getSyncedPoseModelSpace(const hkaPose*);
-class hkaMirroredSkeleton : public hkReferencedObject {
-    short* m_bonePairMap;
-    short* m_partitionPairMap;
-    const hkaSkeleton* m_skeleton;
-public:
-    void setAllBoneInvariantsFromSymmetricPose(const hkQuaternionf&, float, const hkQsTransformf*);
-    void setAllBoneInvariantsFromReferencePose(const hkQuaternionf&, float);
-};
 // src: PC_PDB_2019 0x141987010
 void hkaMirroredSkeleton::setAllBoneInvariantsFromReferencePose(const hkQuaternionf& worldAxis, float tolerance) {
     hkaPose pose(m_skeleton);
     pose.setToReferencePose();
     setAllBoneInvariantsFromSymmetricPose(worldAxis, tolerance, hkaPose_getSyncedPoseModelSpace(&pose).begin());
 }
-}   // namespace ns_hkaMirroredSkeleton_setAllBoneInvariantsFromReferencePose
 
 // @f4 0x141987a10
 namespace ns_hkaMirroredSkeleton_computePartitionPairingFromNames {

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "NiTransform.h"
 #include <string.h>
+#include "types/NiCamera.h"
 
 // @f4 0x141cc45a0
 namespace ns_BSMultiStreamInstanceTriShape_OnVisible {
@@ -192,11 +193,6 @@ struct __declspec(align(16)) XMFLOAT4A : XMFLOAT4 {
 };
 }
 
-class NiCamera {
-public:
-    uint8_t field_00[0x70];
-    NiTransform m_kWorld;
-};
 
 class BSMultiBoundAABB {
 public:

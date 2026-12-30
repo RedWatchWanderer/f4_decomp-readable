@@ -1,15 +1,9 @@
 #include "f4_common.h"
+#include "types/BSGameSound.h"
+#include "shared/BSISoundOutputModel.h"
 typedef uint64_t vfunc_t(...);
 
-class BSGameSound;
-class BSISoundOutputModel;
 void OverrideCacheValues(int64_t a1,uint8_t *a2);
-class BSGameSound {
-public:
-    void SetVolume(float);
-    void CalcInitialFrequency();
-    void SetOutputModel(::BSISoundOutputModel const *);
-};
 
 bool BSTArray_CopyTo_BSAudioMonitor(uint8_t *, uint8_t *);
 

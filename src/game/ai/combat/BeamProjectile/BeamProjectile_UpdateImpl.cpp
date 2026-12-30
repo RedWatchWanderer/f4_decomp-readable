@@ -12,6 +12,8 @@
 #include <xmmintrin.h>
 #include "shared/hknpQueryFilterData.h"
 #include "shared/HandleManager.h"
+#include "types/RACE_DATA.h"
+#include "types/BGSProjectileData.h"
 
 class hknpCollisionFilter;
 struct hknpCollisionQuery {
@@ -325,20 +327,11 @@ public:
 };
 typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > ObjectRefSmartPointer;
 
-struct RACE_DATA {
-    unsigned char pad_0000[0x20];
-    int iFlags;
-};
 class TESRace {
 public:
     unsigned char pad_0000[0x180];
     bool GetFlag(int aiFlag) const { return (Data.iFlags & aiFlag) != 0; }
     RACE_DATA Data;
-};
-struct BGSProjectileData {
-    unsigned int iFlags;
-    unsigned char pad_0004[0x64];
-    float fLifetime;
 };
 class BGSProjectile {
 public:

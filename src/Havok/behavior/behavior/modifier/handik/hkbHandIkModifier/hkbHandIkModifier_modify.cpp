@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "hkbContext.h"
 #include "havok_base.h"
+#include "types/hkLocalFrame.h"
 
 extern const char str_TtHandIkModifier[];
 extern unsigned long hkMonitorStream_m_instance;
@@ -195,7 +196,6 @@ struct hkbCharacterSetup { char m_pad[0x20]; hkRefPtr<const hkaSkeleton> m_anima
 class hkbCharacter { public: char m_pad[0x78]; hkRefPtr<hkbCharacterSetup> m_setup; __forceinline const hkbCharacterSetup* getSetup() const { return m_setup; } };
 // hkbContext::getCharacterSetup() (hkbContext.inl), as a free function over the kit's data-only class.
 static __forceinline const hkbCharacterSetup* getCharacterSetup(const hkbContext& context) { return context.m_character->getSetup(); }
-class hkLocalFrame;
 class hkbHandle : public hkReferencedObject {
 public:
     const hkLocalFrame* m_frame;

@@ -26,6 +26,11 @@
 #include "ENUM_FORM_ID.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/BGSChangeFlags.h"
+#include "types/QueuedPromoteQuestTask.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSStoryEvent.h"
+#include "types/PeriodicUpdateTimer.h"
+#include "types/BGSSaveLoadGame.h"
 
 // @f4 0x1407f88e0
 namespace ns_BGSStoryTeller_lambda_3917b636_operator_call {
@@ -1164,7 +1169,6 @@ uint32_t ActorReleaseVisitor::BGSStoryTeller_lambda_b6de64c6_operator_call(Actor
 
 // @f4 0x1407fb460
 namespace ns_BGSStoryTeller_lambda_a8a72435_operator_call {
-class QueuedPromoteQuestTask;
 struct TESQuest
 {
     uint8_t pad00[0x14];
@@ -1322,14 +1326,6 @@ int Lambda::BGSStoryTeller_lambda_c8d321f0_operator_call(FormId* formId, ItemLis
 
 // @f4 0x1407fb670
 namespace ns_LoadQuestArrayHelper {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer, f4decomp_symbols.json (BGSLoadGameBuffer methods)
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer();
-
-    bool LoadFormID(uint32_t& auiFormID);
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
 
 // The base of every form.  src: RTTI, f4decomp_symbols.json (TESForm::GetFormByNumericID)
 class TESForm {
@@ -2097,8 +2093,6 @@ template void TESDataHandler::ForEachFormOfType(ENUM_FORM_ID, RunQuestsFunctor&)
 
 // @f4 0x1407fc570
 namespace ns_TESDataHandler_ForEachFormOfType_StartUpStartUpQuestsFunctor {
-class BGSStoryEvent;
-class PeriodicUpdateTimer;
 
 
 struct TESQuestData
@@ -2143,11 +2137,6 @@ public:
     void SetEnabled(bool abEnabled);
 };
 
-class BGSSaveLoadGame
-{
-public:
-    bool GetChange(TESForm* apForm, BGSChangeFlags akFlags);
-};
 
 class BGSStoryTeller
 {

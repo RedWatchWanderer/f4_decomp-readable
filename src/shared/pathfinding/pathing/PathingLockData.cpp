@@ -678,7 +678,6 @@ AutoRegisterCreator<PathingLockData, BSTSmartPointerPathingFactoryManager<BSPath
 
 // @f4 0x14077a830
 namespace ns_AutoRegisterFactory_ctor_PathingLockData {
-class BSPathingLockData;
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
 class PathingLockData;
@@ -1117,7 +1116,6 @@ void BSTScatterTableKernel_NoOpFunctor_BSPathingLockData()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPathingLockData
 
 // @f4 0x14077afb0
-namespace ns_BSTSingletonImplicit_QInstance_BSPathingLockData {
 // src: PC_PDB_2019 0x14077afb0
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSPathingLockData>,64,BSTSingletonImplicit> >::QInstance
 
@@ -1202,7 +1200,6 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
     }
     return BSTSingletonImplicit_instance_BSPathingLockData;
 }
-}   // namespace ns_BSTSingletonImplicit_QInstance_BSPathingLockData
 
 // @f4 0x14077b0e0
 namespace ns_BSTFactoryManager_RegisterFactory_BSPathingLockData {

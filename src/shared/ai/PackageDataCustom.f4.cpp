@@ -5,6 +5,9 @@
 #include "shared/IProcedureTreeItem.h"
 #include "BSFixedString.h"
 #include "shared/IBSTCreator.h"
+#include "types/BGSPackageDataNameMap.h"
+#include "types/TESPackage.h"
+#include "shared/BGSPackageDataList.h"
 
 // @f4 0x14071ff90
 namespace ns_TESCustomPackageData_ctor_PackageDataCustom {
@@ -35,8 +38,6 @@ public:
     T* pObject;
 };
 
-class BGSPackageDataNameMap;
-class TESPackage;
 
 class BGSPackageDataList
 {
@@ -104,11 +105,6 @@ public:
     bool GetFlag(unsigned bit) const { return ((formFlags >> bit) & 1) != 0; }
 };
 
-class BGSPackageDataList {
-public:
-    void Copy(const BGSPackageDataList& apSource) throw();
-    void* data[3];
-};
 
 class IProcedureTreeItem {
 public:
@@ -157,7 +153,6 @@ public:
     T* ptr;
 };
 
-class TESPackage;
 
 class TESCustomPackageData : public TESPackageData {
 public:

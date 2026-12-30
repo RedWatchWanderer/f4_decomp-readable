@@ -10,6 +10,11 @@
 #include "NiPointer.h"
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
+#include "shared/NiQuaternion.h"
+#include "types/AnimationBoneTransform.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiNode.h"
 
 // @f4 0x1416ae1d0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -20,26 +25,8 @@ namespace ns_AnimationStanceDataUtils_TransformData {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class NiQuaternion
-{
-public:
-    void ToRotation(NiMatrix3& arRot) const;
 
-    float m_fW;
-    float m_fX;
-    float m_fY;
-    float m_fZ;
-};
 
-struct AnimationBoneTransform
-{
-    NiQuaternion Rotation;
-    NiPoint3 Translation;
-};
-
-class NiTimeController;
-class NiExtraDataContainer;
-class NiNode;
 
 
 

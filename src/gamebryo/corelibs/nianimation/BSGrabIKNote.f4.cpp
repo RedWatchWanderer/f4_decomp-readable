@@ -5,6 +5,9 @@
 #include <stdlib.h>
 #include "BSFixedString.h"
 #include "NiExtraData.h"
+#include "types/NiTextKey.h"
+#include "types/BSAnimNote.h"
+#include "types/BSGrabIKNote.h"
 
 // @f4 0x141c485a0
 namespace ns_BSGrabIKNote_CreateObject {
@@ -56,14 +59,6 @@ NiObject* BSGrabIKNote::CreateObject()
 }   // namespace ns_BSGrabIKNote_CreateObject
 
 // @f4 0x141c48850
-namespace ns_BSGrabIKNote_ParseTextKey {
-// src: PC_PDB_2019 NiTextKey, size 0x10: m_fTime at 0x0, m_kText at 0x8
-class NiTextKey
-{
-public:
-	float m_fTime;
-	BSFixedString m_kText;
-};
 
 // src: PC_PDB_2019 NiString, size 0x8: m_kHandle at 0x0
 class NiString
@@ -77,28 +72,7 @@ private:
 	char* m_kHandle;
 };
 
-// src: PC_PDB_2019 BSAnimNote, size 0x18: eType at 0x10, fTime at 0x14
-class BSAnimNote
-{
-public:
-	virtual bool ParseTextKey(const NiTextKey* apTextKey);
 
-protected:
-	char pad_08[8];
-	int eType;
-	float fTime;
-};
-
-// src: PC_PDB_2019 BSGrabIKNote, size 0x28: eArm (GRABIK_ARM) at 0x18, fGain at 0x1c, eState (GRABIK_STATE) at 0x20
-class BSGrabIKNote : public BSAnimNote
-{
-public:
-	virtual bool ParseTextKey(const NiTextKey* apTextKey);
-
-	int eArm;
-	float fGain;
-	int eState;
-};
 
 // src: PC_PDB_2019 0x141c48850
 bool BSGrabIKNote::ParseTextKey(const NiTextKey* apTextKey)
@@ -145,4 +119,3 @@ bool BSGrabIKNote::ParseTextKey(const NiTextKey* apTextKey)
 	}
 	return bret;
 }
-}   // namespace ns_BSGrabIKNote_ParseTextKey

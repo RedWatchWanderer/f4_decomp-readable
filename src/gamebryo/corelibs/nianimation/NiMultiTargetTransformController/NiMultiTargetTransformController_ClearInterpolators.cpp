@@ -1,6 +1,8 @@
 #include "f4_common.h"
 #include <intrin.h>
-class MemoryManager;
+#include "types/MemoryManager.h"
+#include "NiAVObject.h"
+#include "types/NiInterpController.h"
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
@@ -21,10 +23,6 @@ inline void *operator new[](size_t size) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), size, 0, false);
 }
-class NiAVObject;
-class NiInterpController {
-    char controllerState[72];
-};
 class NiMultiTargetTransformController : public NiInterpController {
     NiBlendTransformInterpolator *m_pkBlendInterps;
     NiAVObject **m_ppkTargets;

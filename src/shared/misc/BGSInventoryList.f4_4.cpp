@@ -9,6 +9,8 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
+#include "BSExtraData.h"
+#include "types/BaseExtraList.h"
 
 // @f4 0x1401adef0
 namespace ns_StackConditionFunctions_IsNotAliased {
@@ -145,16 +147,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
 
 typedef BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> BSAutoReadLock;
 
-class BSExtraData;
-class BaseExtraList
-{
-public:
-    bool HasExtra(unsigned char aeType) const;
-
-    BSExtraData* pHead;
-    void* pTail;
-    void* pPresenceBits;
-};
 
 class ExtraDataList
 {

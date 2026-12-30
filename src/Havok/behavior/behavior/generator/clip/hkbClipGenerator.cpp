@@ -27,6 +27,12 @@
 #include "shared/hkbVariableBindingSet.h"
 #include "hkbGeneratorOutput.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
+#include "types/hkbClipTriggerArray.h"
+#include "types/hkaDefaultAnimationControlMapperData.h"
+#include "types/hkbEventPayload.h"
+#include "types/hkbCustomIdSelector.h"
+#include "types/hkbCondition.h"
+#include "types/hkaAnimationControl.h"
 
 // @f4 0x1418aa030
 // Same code as 0x1400d9fc0 (matched). Original name unknown.
@@ -474,8 +480,6 @@ public:
     }
 };
 
-class hkbClipTriggerArray;
-class hkaDefaultAnimationControlMapperData;
 
 class hkbClipGenerator : public hkReferencedObject
 {
@@ -2208,10 +2212,7 @@ public:
 
 class hkbNodeInfo;
 class hkbGeneratorSyncInfo;
-class hkbEventPayload;
-class hkbCustomIdSelector;
 class hkbTransitionEffect;
-class hkbCondition;
 class hkbStateListener;
 class hkbStateMachineEventPropertyArray;
 enum hkbNodeType {};
@@ -2247,9 +2248,7 @@ public:
     char m_pad[4]; // the Havok header's own member
 };
 
-class hkbClipTriggerArray;
 class hkaDefaultAnimationControlListener;
-class hkaDefaultAnimationControlMapperData;
 class hkaAnimationBinding;
 class hkaAnimationControlListener;
 
@@ -2261,17 +2260,6 @@ namespace hkMath
     __forceinline float min2(float x, float y) { return _mm_cvtss_f32(_mm_min_ss(_mm_load_ss(&x), _mm_load_ss(&y))); }
 }
 
-class hkaAnimationControl : public hkReferencedObject
-{
-public:
-    float m_localTime;
-    float m_weight;
-    hkArray<hkUint8, hkContainerHeapAllocator> m_transformTrackWeights;
-    hkArray<hkUint8, hkContainerHeapAllocator> m_floatTrackWeights;
-    hkRefPtr<const hkaAnimationBinding> m_binding;
-    hkArray<hkaAnimationControlListener*, hkContainerHeapAllocator> m_listeners;
-    float m_motionTrackWeight;
-};
 
 class hkaDefaultAnimationControl : public hkaAnimationControl
 {

@@ -13,6 +13,10 @@
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
+#include "types/BGSScene.h"
+#include "types/TESConditionItem.h"
+#include "types/STARTSCENEACTIONDATA.h"
+#include "types/TESTopicInfo.h"
 
 // @f4 0x1402c8460
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -40,7 +44,6 @@ struct BGSSceneAction {
     }
 };
 
-class BGSScene;
 struct BGSSceneActionStartScene : public BGSSceneAction {
     class ScenesAType : public BSTArrayHeapAllocator, public BSTArrayBase {
     public:
@@ -98,7 +101,6 @@ public:
   static void *Allocate(unsigned __int64 aSize) { return GetSingleton()->Allocate(aSize, 0, false); }
 };
 
-class TESConditionItem;
 class TESCondition {
 public:
   TESCondition();
@@ -106,7 +108,6 @@ public:
   TESConditionItem* pHead;
 };
 
-class BGSScene;
 class TESQuest;
 struct STARTSCENEACTIONDATA {
   STARTSCENEACTIONDATA() {
@@ -223,11 +224,9 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-class BGSScene;
 class TESQuest;
 
 // A list of conditions.  src: f4decomp_symbols.json (TESCondition constructor, TESCondition::Copy)
-class TESConditionItem;
 class TESCondition {
 public:
     TESCondition();
@@ -320,7 +319,6 @@ void BGSSceneActionStartScene::Copy(BGSSceneAction* apCopy)
 
 // @f4 0x1402c89e0
 namespace ns_BGSSceneActionStartScene_FindScene {
-class BGSScene;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -405,10 +403,6 @@ public:
     BSPointerHandle<TESObjectREFR> GetAliasedRef(unsigned int auiAliasID) const;   // src: PC_PDB_2019 0x1405dcf60
 };
 
-// src: PC_PDB_2019 (BGSScene: its TESForm base is at 0)
-class BGSScene : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (ConditionCheckParams; its stack frame keeps 0x70 bytes for the object)
 struct ConditionCheckParams
@@ -433,7 +427,6 @@ struct ConditionCheckParams
 };
 
 // src: PC_PDB_2019 (TESCondition)
-class TESConditionItem;
 class TESCondition
 {
 public:
@@ -499,8 +492,6 @@ namespace ns_BGSSceneActionStartScene_StartAction {
 class Actor;
 class BGSScene;
 class BGSSceneActionStartScene;
-class STARTSCENEACTIONDATA;
-class TESTopicInfo;
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase

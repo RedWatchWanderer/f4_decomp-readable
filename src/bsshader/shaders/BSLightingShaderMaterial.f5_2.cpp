@@ -8,9 +8,40 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "NiObjectNET.h"
+#include "types/NiStream.h"
+#include "types/BSShaderData.h"
+#include "types/BSShaderProperty.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSEffectShaderData.h"
+#include "types/BSFadeNode.h"
+#include "types/BSGeometry.h"
+#include "types/BSLines.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSRenderPass.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/BSTriShape.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiControllerManager.h"
+#include "types/NiGeometry.h"
+#include "types/NiNode.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiParticleSystem.h"
+#include "types/NiParticles.h"
+#include "types/NiRTTI.h"
+#include "types/NiSwitchNode.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiTriStrips.h"
+#include "types/NiUpdateData.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/NiProperty.h"
+#include "types/NiShadeProperty.h"
+#include "types/BSShaderMaterial.h"
+#include "types/BSLightingShaderMaterialEnvmap.h"
+#include "types/BSLightingShaderMaterialBase.h"
 
 // @f4 0x142826350
-namespace ns_BSLightingShaderMaterialBase_ReceiveValuesFromRootMaterial {
 // Copies the wetness control values from the root material named by a shader property when they are still at
 // their unset value, then lets this material receive the root values it uses.
 // src: PC_PDB_2019 0x142826350
@@ -24,7 +55,6 @@ namespace BSStringPool
 
 class NiTexture;
 class BSTextureSet;
-class NiStream;
 
 
 
@@ -58,8 +88,6 @@ namespace BSMaterialDB
     };
 }
 
-class BSShaderData;
-class BSShaderProperty;
 
 namespace BSResource
 {
@@ -247,128 +275,18 @@ namespace BSMaterialDB
     BSResource::ErrorCode Demand(const char* apNameText, BSResource::MaterialHandle& arResult, bool abForceReload);
 }
 
-// src: PDB 1.10.155 (class, base, members at their offsets, the size 0x1e0)
-class BSShaderData : public BSIntrusiveRefCounted
-{
-public:
-    uint8_t unknown004[0x38];
-    float fWetnessControl_SpecScale_ShaderDataEntry;
-    float fWetnessControl_SpecPowerScale_ShaderDataEntry;
-    float fWetnessControl_SpecMin_ShaderDataEntry;
-    float fWetnessControl_EnvMapScale_ShaderDataEntry;
-    float fWetnessControl_FresnelPower_ShaderDataEntry;
-    float fWetnessControl_Metalness_ShaderDataEntry;
-    uint8_t unknown054[0x18c];
-};
 
-class BSDynamicTriShape;
-class BSEffectShaderData;
-class BSFadeNode;
-class BSGeometry;
-class BSLines;
-class BSMultiBoundNode;
-class BSRenderPass;
-class BSSegmentedTriShape;
 class BSShaderAccumulator;
-class BSSubIndexTriShape;
-class BSTriShape;
-class NiCloningProcess;
-class NiControllerManager;
-class NiGeometry;
 class NiLight;
-class NiNode;
-class NiObjectGroup;
-class NiParticleSystem;
-class NiParticles;
-class NiRTTI;
-class NiSwitchNode;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiTriStrips;
-class NiUpdateData;
 class bhkBlendCollisionObject;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
 class bhkNiCollisionObject;
 class bhkRigidBody;
 
 
-// src: PDB 1.10.155 (class, base and virtual slots 40 to 41)
-class NiProperty : public NiObjectNET
-{
-public:
-    virtual int Type() const = 0;
-    virtual void Update(NiUpdateData& UpdateData);
 
-    static const NiRTTI ms_RTTI;
-};
 
-// src: PDB 1.10.155 (class, base, virtual slot 42 and the Type override)
-class NiShadeProperty : public NiProperty
-{
-public:
-    virtual bool SetupGeometry(BSGeometry*);
-    virtual int Type() const;
 
-    static const NiRTTI ms_RTTI;
-    static NiPointer<NiShadeProperty> ms_spDefault;
-};
-
-class BSShaderMaterial;
-
-// src: PDB 1.10.155 (class, base, nested RenderPassArray, virtual slots 43 to 63, members at their offsets, the size 0x70)
-class BSShaderProperty : public NiShadeProperty
-{
-public:
-    class ForEachVisitor;
-
-    // src: PDB 1.10.155 (class and member)
-    class RenderPassArray
-    {
-    public:
-        BSRenderPass* pPassList;
-    };
-
-    virtual ~BSShaderProperty();
-    virtual BSShaderProperty::RenderPassArray* GetRenderPasses(BSGeometry*, unsigned int, BSShaderAccumulator*) = 0;
-    virtual BSShaderProperty::RenderPassArray* GetRenderPasses_ShadowMapOrMask(BSGeometry*, unsigned int, BSShaderAccumulator*);
-    virtual BSShaderProperty::RenderPassArray* GetRenderPasses_LocalMap(BSGeometry*, unsigned int, BSShaderAccumulator*);
-    virtual BSRenderPass* CreateVatsMaskRenderPass(BSGeometry*);
-    virtual unsigned short GetNumberofPasses(BSGeometry* apGeom);
-    virtual BSRenderPass* GetRenderDepthPass(BSGeometry*);
-    virtual bool CanMerge(const BSShaderProperty*) const;
-    virtual void SetMaterialAlpha(float);
-    virtual float QMaterialAlpha() const;
-    virtual const BSFixedString& GetRootName() const;
-    virtual int ForEachTexture(BSShaderProperty::ForEachVisitor&);
-    virtual int QShader() const;
-    virtual void ClearUnusedMaterialValues();
-    virtual BSShaderProperty* ClarifyShader(BSGeometry*, bool, bool);
-    virtual NiTexture* GetBaseTexture() const;
-    virtual BSShaderProperty::RenderPassArray* GetWaterFogPassList(BSGeometry*);
-    virtual bool AcceptsEffectData() const;
-    virtual void PrecacheTextures();
-    virtual unsigned int DetermineUtilityShaderDecl() const;
-    virtual unsigned int GetMaterialType() const;
-    virtual void DoClearRenderPasses();
-
-    static const NiRTTI ms_RTTI;
-    static BSFadeNode* pIsolateFadeNode;
-    static float fDepthBiasUnit;
-    static const int CLEAR_RENDER_PASS_STATE;
-
-    float fAlpha;
-    int iLastRenderPassState;
-    unsigned __int64 ulFlags;
-    BSShaderProperty::RenderPassArray kRenderPassList;
-    BSShaderProperty::RenderPassArray kDebugRenderPassList;
-    BSFadeNode* pFadeNode;
-    BSEffectShaderData* pEffectData;
-    BSShaderMaterial* pMaterial;
-    unsigned int uiLastAccumTime;
-    float fLODFade;
-    BSNonReentrantSpinLock ClearRenderPassesLock;
-};
 
 namespace BSGraphics
 {
@@ -384,71 +302,8 @@ namespace BSGraphics
     };
 }
 
-class BSLightingShaderMaterialEnvmap;
 
-// src: PDB 1.10.155 (class, base, virtual slots 0 to 8, the size 0x38)
-class BSShaderMaterial : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~BSShaderMaterial();
-    virtual BSShaderMaterial* Create() const;
-    virtual void CopyMembers(const BSShaderMaterial* apSource);
-    virtual unsigned int ComputeCRC32(unsigned int auiUnique, bool) const;
-    virtual BSShaderMaterial* GetDefault() const;
-    virtual unsigned int GetFeature() const;
-    virtual unsigned int GetType() const;
-    virtual void ReceiveValuesFromRootMaterial(BSShaderProperty* apProp);
-    virtual bool DoIsCopy(const BSShaderMaterial* apSource) const;
 
-    static BSShaderMaterial* pDefault;
-
-    uint8_t unknown00c[0x2c];
-};
-
-// src: PDB 1.10.155 (class, base, virtual slot 17 and the ReceiveValuesFromRootMaterial override, members at their offsets, the size 0xc0)
-class BSLightingShaderMaterialBase : public BSShaderMaterial
-{
-public:
-    virtual void ReceiveValuesFromRootMaterial(BSShaderProperty* apShaderProp);
-
-    virtual ~BSLightingShaderMaterialBase();
-    virtual const BSLightingShaderMaterialEnvmap* IsLightingShaderMaterialEnvmap() const;
-    virtual void ClearTextures();
-    virtual unsigned int GetTextures(NiTexture** apTextures, unsigned int auiArraySize) const;
-    virtual void SaveBinary(NiStream& kStream);
-    virtual void LoadBinary(NiStream& kStream);
-    virtual void OnPrefetchTextures(BSResource::TextureHandle* apOutHandles, const BSTextureSet* apTextureSet) const;
-    virtual void OnLoadTextureSet(const BSTextureSet* apTextureSet);
-    virtual void OnLoadTextureSet(const BSTextureSet* apTextureSet, BSResource::TextureHandle* apInHandles);
-    virtual void DoReceiveValuesFromRootMaterial(const BSShaderData& arRootData);
-
-    static BSLightingShaderMaterialBase* pLightingDefault;
-
-    NiColor kSpecularColor;
-    NiPointer<NiTexture> spDiffuseTexture;
-    NiPointer<NiTexture> spNormalTexture;
-    NiPointer<NiTexture> spRimSoftLightingTexture;
-    NiPointer<NiTexture> spSmoothnessSpecMaskTexture;
-    NiPointer<NiTexture> spLookupTexture;
-    BSGraphics::TextureAddressMode eTextureClampMode;
-    NiPointer<BSTextureSet> spTextureSet;
-    float fMaterialAlpha;
-    float fRefractionPower;
-    float fSmoothness;
-    float fSpecularColorScale;
-    float fFresnelPower;
-    float fWetnessControl_SpecScale;
-    float fWetnessControl_SpecPowerScale;
-    float fWetnessControl_SpecMin;
-    float fWetnessControl_EnvMapScale;
-    float fWetnessControl_FresnelPower;
-    float fWetnessControl_Metalness;
-    float fSubSurfaceLightRolloff;
-    float fRimLightPower;
-    float fBackLightPower;
-    float fLookupScale;
-    BSNonReentrantSpinLock LoadTextureSetLock;
-};
 
 // src: PC_PDB_2019 0x142826350
 void BSLightingShaderMaterialBase::ReceiveValuesFromRootMaterial(BSShaderProperty* apShaderProp)
@@ -481,4 +336,3 @@ void BSLightingShaderMaterialBase::ReceiveValuesFromRootMaterial(BSShaderPropert
         }
     }
 }
-}   // namespace ns_BSLightingShaderMaterialBase_ReceiveValuesFromRootMaterial

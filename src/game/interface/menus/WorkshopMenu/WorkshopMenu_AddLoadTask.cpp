@@ -3,6 +3,7 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include "TESForm.h"
+#include "shared/QueuedFile.h"
 
 // vftables of nsInventory3DManager::WorkshopMenuItemLoadTask (PostFlushNotify and QueuedFile bases)
 extern uint64_t nsInventory3DManager_WorkshopMenuItemLoadTask_vftable_BSResource;
@@ -31,11 +32,6 @@ struct WorkshopOwnerSource {
     TESForm* owner;
 };
 
-// src: RTTI
-class QueuedFile {
-public:
-    void QueueMe();                                    // src: PC_PDB_2019 0x141ca7d50
-};
 
 namespace nsInventory3DManager {
     // src: RTTI (0xf8 bytes; QueuedFile at +0x00, BSResource::IEntryDB::PostFlushNotify at +0x60)

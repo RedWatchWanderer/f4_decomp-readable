@@ -31,11 +31,11 @@
 #include "shared/HandleManager.h"
 #include "AIProcess.h"
 #include "shared/BSPathingActorAttributes.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingDoor.h"
+#include "types/BGSAction.h"
 
-class BSNavmeshInfo;
 class BSPathingCell;
-class BSPathingDoor;
-class BGSAction;
 
 template<class T0> struct BSTSmartPointerIntrusiveRefCount
 {

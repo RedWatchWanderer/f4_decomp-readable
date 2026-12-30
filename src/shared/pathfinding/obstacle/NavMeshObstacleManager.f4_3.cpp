@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
+#include "types/BSNavmeshInfo.h"
+#include "types/BSNavmesh.h"
 
 // @f4 0x14075a7f0
 namespace ns_NavMeshObstacleManager_UpdateObstacle {
@@ -41,7 +43,6 @@ template <class T> struct EntryArray : BSTArrayHeapAllocator, BSTArrayBase {
       new (entries() + index) T(item);
   }
 };
-class BSNavmeshInfo;
 class BSNavmeshObstacleData {
 public:
   char geometryAndTransforms[224];
@@ -81,7 +82,6 @@ extern bool ObstacleTaskData_AddOperation(ObstacleTaskData *,
 class NavMeshObstacleManager {
   void UpdateObstacle(NiPointer<BSNavmeshObstacleData> &spObstacle);
 };
-class BSNavmesh;
 extern BSNavmeshInfo *BSNavmesh_QNavmeshInfo(const BSNavmesh *);
 struct NavMesh {
   virtual ~NavMesh();

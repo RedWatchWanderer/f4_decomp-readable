@@ -13,6 +13,15 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "shared/IFormFactory.h"
+#include "types/TESModel.h"
+#include "types/TESConditionItem.h"
+#include "types/TESModelTri.h"
+#include "shared/TESCondition.h"
+#include "types/TESFullName.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/BGSColorForm.h"
+#include "types/BGSListForm.h"
+#include "types/BGSHeadPart.h"
 
 // @f4 0x140566000
 namespace ns_BGSHeadPart_lambda_3917b636_operator_call {
@@ -74,14 +83,8 @@ extern "C" void BGSModelMaterialSwap_dtor(void* swap);
 extern "C" void BSFixedStringCS_dtor(void* fullName);
 extern "C" void TESForm_dtor(void* self);
 
-// One TESModel subobject.  src: reasoned name
-struct TESModel
-{
-    uint8_t m_auBytes[0x30];
-};
 
 // A BGSHeadPart object.  src: RTTI (??_7BGSHeadPart@@6B@)
-class TESConditionItem;
 struct BGSHeadPart
 {
     void* m_pVtable;                       // 0x000
@@ -174,17 +177,6 @@ extern "C" void BGSHeadPart_InitializeData(Cls* self)
 // @f4 0x140566300
 namespace ns_BGSHeadPart_ClearData {
 namespace BSResource { struct ID; }
-class TESModel : public BaseFormComponent {
-public:
-    BSFixedString cModel;
-    BSResource::ID* pTexturesA;
-    BSResource::ID* pMaterialsA;
-    unsigned int* pAddonsA;
-    unsigned char uiNumTextures,uiNumTexturesSRGB,uiNumAddons,NumMaterials,cFlags;
-    virtual void ClearDataComponent();
-};
-class TESModelTri : public TESModel {};
-class TESCondition { public: void* head; void ClearAllConditionItems(); };
 template<class T,class A=BSTArrayHeapAllocator> class BSTArray : public A,public BSTArrayBase {
 public:
     void Clear() { if(this->data) { this->Deallocate(); this->size=0; } }
@@ -239,45 +231,16 @@ public:
     uint8_t pad18[0x20 - 0x18];
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    BSFixedString strFullName;   // 0x08
-};
 
-class TESModel : public BaseFormComponent
-{
-public:
-    virtual const char* GetModel();                 // slot 7 (+0x38), src: reasoned name (unnamed in the map)
-    virtual void SetModel(const char* apModel);     // slot 8 (+0x40)
 
-    BSFixedString cModel;   // 0x08
-    uint8_t pad10[0x30 - 0x10];
-};
 
-class BGSModelMaterialSwap : public TESModel
-{
-public:
-    uint8_t pad30[0x40 - 0x30];
-};
-
-class TESModelTri : public TESModel
-{
-};
 
 class BGSTextureSet : public TESForm
 {
 };
 
-class BGSColorForm : public TESForm
-{
-};
 
-class BGSListForm : public TESForm
-{
-};
 
-class TESConditionItem;
 class TESCondition
 {
 public:
@@ -962,8 +925,6 @@ namespace ns_ConcreteObjectFormFactory_BGSHeadPart_15_52_5_ctor {
 // Registers a form factory in the game's factory table.  src: IFormFactory_RegisterFormFactory in the executable
 void IFormFactory_RegisterFormFactory(unsigned char index, void* factory);
 
-// src: RTTI (class BGSHeadPart)
-class BGSHeadPart {};
 
 // src: RTTI (vftable of ConcreteFormFactory<BGSHeadPart, 15>)
 template <class T, int FormType>

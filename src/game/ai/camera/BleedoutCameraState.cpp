@@ -9,6 +9,11 @@
 #include "shared/NiQuaternion.h"
 #include "shared/NiRefObj.h"
 #include "Actor.h"
+#include "BSSoundHandle.h"
+#include "shared/BSISoundDescriptor.h"
+#include "types/BSAudioManager.h"
+#include "types/HUDModeType.h"
+#include "types/NiCamera.h"
 
 // @f4 0x1412423e0
 namespace ns_BleedoutCameraState_lambda_3917b636_operator_call {
@@ -99,23 +104,6 @@ template <class T> struct NiPointer {
   }
 };
 
-class BSSoundHandle {
-public:
-  bool Play() throw();
-  unsigned int uiID;
-  bool bAssumeSuccess;
-  int eState;
-};
-class BSISoundDescriptor {
-public:
-  struct ExtraResolutionData;
-};
-class BSAudioManager {
-public:
-  void GetSoundHandleByName(BSSoundHandle &arHandle, const char *apSoundName, float afDistance,
-                            unsigned int auiUsageFlags,
-                            BSISoundDescriptor::ExtraResolutionData *apData) throw();
-};
 extern BSAudioManager *BSAudioManager_QInstance() throw();
 extern const char *sDeathCameraEffect_uValue_str;
 
@@ -133,7 +121,6 @@ NiAVObject *GetBodyPart3D(const Actor &arActor, const BGSBodyPartDefs::LIMB_ENUM
                           bool abTarget) throw();
 }
 
-class HUDModeType;
 namespace HUDMode {
 const HUDModeType &QVATSPlayback() throw();
 }
@@ -312,7 +299,6 @@ struct Actor {
   BSHandleRefObject handle;
   void release() { handle.release(); }
 };
-class NiCamera;
 struct NiUpdateData {
   NiUpdateData()
       : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
@@ -403,10 +389,6 @@ void BleedoutCameraState::Update(BSTSmartPointer<TESCameraState> &) {
 
 // @f4 0x141242b20
 namespace ns_BleedoutCameraState_UpdateRotation {
-class NiQuaternion {
-public:
-    void FromEulerAnglesXYZ(float x, float y, float z);
-};
 
 class Actor;
 

@@ -9,6 +9,7 @@
 #include <xmmintrin.h>
 #include <float.h>
 #include <algorithm>
+#include "IMovementState.h"
 
 // @f4 0x140837680
 namespace ns_CompanionWarpUtil_CheckDistancesWarpRequest {
@@ -165,11 +166,6 @@ public:
 };
 
 
-struct IMovementState {
-    virtual ~IMovementState();
-    // IMovementState::CurrentlyMoving
-    bool RequestedMoving() const;
-};
 
 class Actor : public TESObjectREFR, public MagicTarget, public IMovementState {
 public:

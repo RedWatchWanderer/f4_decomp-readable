@@ -12,6 +12,7 @@
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
 #include "shared/HandleTarget.h"
+#include "types/IUIMessageData.h"
 
 // @f4 0x140ba13b0
 namespace ns_PlayBinkMenu_dtor {
@@ -704,13 +705,6 @@ void BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_dtor(RegisteredObje
 
 // @f4 0x140ba2400
 namespace ns_nsPlayBinkMenu_InitDataMessage_dtor {
-// Stand-in for the IUIMessageData base; its vftable symbol comes from the executable's RTTI.  src: RTTI
-class IUIMessageData {
-public:
-    IUIMessageData() {}
-    virtual void messageDataMethod();
-    unsigned char reserved[0x10];
-};
 
 struct MessageHolder {
     IUIMessageData header;

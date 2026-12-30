@@ -2,21 +2,16 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkaSignedQuaternion
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkaSignedQuaternion.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkaSignedQuaternion[16 * 4]; }
 
 // @f4 0x141fbf210
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("hkVector4Comparison_maskToLastIndex")
-namespace ns_hkaSignedQuaternion_packSignedQuaternion40 {
 // this unit's copies of the comparison tables (hkaSignedQuaternion.obj)
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkaSignedQuaternion
 #define hkVector4Comparison_maskToLastIndex hkVector4Comparison_maskToLastIndex_2
 
-class hkaSignedQuaternion
-{
-public:
-    static void packSignedQuaternion40(const hkQuaternionf* in, hkUint8* out);
-};
 
 // src: PC_PDB_2019 0x141fbf210
 void hkaSignedQuaternion::packSignedQuaternion40(const hkQuaternionf* in, hkUint8* out)
@@ -49,21 +44,14 @@ void hkaSignedQuaternion::packSignedQuaternion40(const hkQuaternionf* in, hkUint
     out[3] = hkUint8(quantized[2]);
     out[4] = hkUint8((((negative << 2) | largest) << 4) | (quantized[2] >> 8));
 }
-}   // namespace ns_hkaSignedQuaternion_packSignedQuaternion40
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("hkVector4Comparison_maskToLastIndex")
 
 // @f4 0x141fbf380
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkaSignedQuaternion_packSignedQuaternion48 {
 // this unit's copies of the comparison tables (hkaSignedQuaternion.obj)
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkaSignedQuaternion
 
-class hkaSignedQuaternion
-{
-public:
-    static void packSignedQuaternion48(const hkQuaternionf* in, hkUint8* out8);
-};
 
 // src: PC_PDB_2019 0x141fbf380
 void hkaSignedQuaternion::packSignedQuaternion48(const hkQuaternionf* in, hkUint8* out8)
@@ -96,21 +84,14 @@ void hkaSignedQuaternion::packSignedQuaternion48(const hkQuaternionf* in, hkUint
     out[1] = hkInt16(((largest >> 1) << 15) | quantized[1]);
     out[2] = hkInt16((negative << 15) | quantized[2]);
 }
-}   // namespace ns_hkaSignedQuaternion_packSignedQuaternion48
 #pragma pop_macro("HK_MASKTOCMP_F")
 
 // @f4 0x141fbf6d0
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkaSignedQuaternion_unpackSignedQuaternion32 {
 // The float comparison mask table (hkVector4fComparison_maskToComparison) is 16-byte aligned.
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkaSignedQuaternion
 
 
-class hkaSignedQuaternion
-{
-public:
-    static void unpackSignedQuaternion32(const hkUint8* in8, hkQuaternionf* out);
-};
 
 // src: PC_PDB_2019 0x141fbf6d0
 // Layout of the 32 bits: bits 0-17 pack the two angles, bits 18-27 the real part, bits 28-31 the component signs.
@@ -150,5 +131,4 @@ void hkaSignedQuaternion::unpackSignedQuaternion32(const hkUint8* in8, hkQuatern
     hkVector4fComparison signs; signs.set(static_cast<hkVector4ComparisonMask::Mask>(signBits));
     out->m_vec.setFlipSign(q, signs);
 }
-}   // namespace ns_hkaSignedQuaternion_unpackSignedQuaternion32
 #pragma pop_macro("HK_MASKTOCMP_F")

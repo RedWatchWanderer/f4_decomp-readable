@@ -3,6 +3,7 @@
 #include <functional>
 #include <memory>
 #include "shared/DynamicMemoryManagementPol.h"
+#include "types/BSStorage.h"
 
 extern void *AllocateDefaultAlignedBytes(size_t);
 inline void operator delete[](void *p) { MemoryManager::Instance().Deallocate(p, false); }
@@ -13,11 +14,6 @@ class BSSystemFile {
     static ErrorCode DeleteFileA(const char *);
     unsigned uiFlags;
     void *hFile;
-};
-class BSStorage {
-  public:
-    virtual ~BSStorage();
-    char streamState[24];
 };
 class BSSystemFileStorage : public BSStorage {
   public:

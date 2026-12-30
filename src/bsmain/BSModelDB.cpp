@@ -19,6 +19,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/VolInt.h"
 #include "NiPointer.h"
+#include "types/NiNode.h"
 
 // @f4 0x141c8d6b0
 namespace ns_BSModelDB_NameContext_ctor {
@@ -513,9 +514,6 @@ namespace BSModelDB
 
 // @f4 0x141c8e0c0
 namespace ns_BSModelDB_Demand {
-class NiNode : public NiRefObject
-{
-};
 
 
 namespace BSModelDB
@@ -1370,12 +1368,6 @@ public:
   template <class F> ResourceEntry *Acquire(const ID &, const F &);
 };
 } // namespace BSResource
-class NiNode;
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
-};
 namespace BSModelDB {
 struct DBTraits;
 }

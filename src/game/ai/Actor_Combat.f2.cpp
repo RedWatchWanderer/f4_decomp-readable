@@ -13,6 +13,9 @@
 #include "shared/ProcessLists.h"
 #include "shared/BGSEquipIndex.h"
 #include "shared/ActorStance.h"
+#include "types/CombatController.h"
+#include "types/ScrapHeap.h"
+#include "types/ActorKnowledge.h"
 
 // @f4 0x140dfe680
 namespace ns_Actor_GetDamagePerSecond {
@@ -177,11 +180,6 @@ public:
     bool SetGraphVariable(const BSFixedString& arName, int aiValue); // SetGraphVariable(int)
 };
 
-class AIProcess
-{
-public:
-    void SetStaggerDirection(float afMagnitude); // AIProcess::SetStaggerMagnitude
-};
 
 struct ReferenceBase
 {
@@ -245,7 +243,6 @@ struct TESObjectREFR;
 struct TESForm;
 struct TESNPC;
 struct ActorValueInfo;
-struct CombatController;
 struct MagicItem;
 
 // The reference count block of a reference (TESObjectREFR + 0x20).  src: PDB 1.10.155 (BSHandleRefObject)
@@ -385,7 +382,6 @@ struct SweepAttackFunctor {
     float reach;
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* scrapHeap;
@@ -717,17 +713,6 @@ bool Actor_GetStanceLocationOffset(Actor* actor, unsigned int aeStanceLocation, 
 }   // namespace ns_Actor_GetStanceLocationOffset
 
 // @f4 0x140e0d710
-namespace ns_ActorKnowledge_GetDamagePerSecond {
-class ActorKnowledge
-{
-public:
-    float GetDamagePerSecond();  // src: PC_PDB_2019 0x140e0d710
-protected:
-    float CalculateDamagePerSecond();  // src: PC_PDB_2019 0x140f5df50
-private:
-    char pad0[0x20];
-    float fDamagePerSecond;
-};
 
 float ActorKnowledge::GetDamagePerSecond()
 {
@@ -736,4 +721,3 @@ float ActorKnowledge::GetDamagePerSecond()
         return this->CalculateDamagePerSecond();
     return result;
 }
-}   // namespace ns_ActorKnowledge_GetDamagePerSecond

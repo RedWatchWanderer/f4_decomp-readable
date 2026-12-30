@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "types/EffectItem.h"
 
 // @f4 0x140c4d0d0
 namespace ns_AccumulatingValueModifierEffect_ctor {
@@ -30,11 +31,6 @@ public:
 
 class MagicItem;
 
-class EffectItem
-{
-public:
-    float GetMagnitude() const;
-};
 
 class EffectSetting
 {

@@ -1,17 +1,11 @@
 #include "f4_common.h"
 #include "BSTArray_inst.h"
+#include "types/NavMeshInfo.h"
+#include "types/BSNavmesh.h"
 
-class NavMeshInfo;
 template<class T0> struct BSTSmartPointerIntrusiveRefCount;
 template<class T0, template<class> class T1> class BSTSmartPointer;
 
-// The navmesh part of a NavMesh (at 0x28 in it); only the accessor used here is declared.
-class BSNavmesh
-{
-public:
-    // BSNavmesh::QNavmeshInfo (the 2019 PC symbols' name; the shared map has no entry for it yet).
-    NavMeshInfo* QNavmeshInfo() const;
-};
 
 // A navmesh; its first 0x28 bytes are not modelled here.
 class NavMesh

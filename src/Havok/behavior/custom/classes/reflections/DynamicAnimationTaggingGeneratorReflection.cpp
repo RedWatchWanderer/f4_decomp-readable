@@ -1,5 +1,6 @@
 // Functions of Havok/behavior/custom/classes/reflections/DynamicAnimationTaggingGeneratorReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141df30d0
 // Same code as 0x1414d8440 (matched). Original name unknown.
@@ -33,11 +34,6 @@ void cleanupLoadedObjectDynamicAnimationTaggingGenerator(Object* apArg1)
 namespace ns_getVtableDynamicAnimationTaggingGenerator {
 // src: PC_PDB_2019 0x141df3100
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_i;
-};
 
 class DynamicAnimationTaggingGenerator
 {

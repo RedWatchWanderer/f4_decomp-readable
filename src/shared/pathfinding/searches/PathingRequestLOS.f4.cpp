@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "types/BSPathingLOSGridMap.h"
 
 // @f4 0x140796c60
 namespace ns_PathingRequestLOS_ctor {
@@ -39,7 +40,6 @@ template <class T>
 struct BSTArray : BSTArrayHeapAllocatorPart, BSTArrayBasePart {
 };
 
-class BSPathingLOSGridMap;
 
 // A pathing request that needs a line of sight.  src: PC_PDB_2019
 class PathingRequestLOS : public PathingRequest {

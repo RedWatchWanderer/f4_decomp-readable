@@ -24,6 +24,7 @@
 #include "TESFileContainer.h"
 #include "shared/BSTArrayIterator.h"
 #include "Setting.h"
+#include "BSSoundHandle.h"
 
 // @f4 0x1407d3150
 namespace ns_BGSWaterAudio_ctor {
@@ -422,13 +423,6 @@ namespace BSContainer
     };
 }
 
-class BSSoundHandle
-{
-public:
-    bool Release(bool release);
-
-    uint8_t unknown000[0x8];
-};
 
 struct SoundIDReleaseFunc
 {

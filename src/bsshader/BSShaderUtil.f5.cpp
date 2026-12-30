@@ -9,6 +9,8 @@
 #include "shared/BSShader.h"
 #include "shared/ImageSpaceEffectParam.h"
 #include "NiAVObject.h"
+#include "types/BSCuller.h"
+#include "types/BSCompoundFrustum.h"
 
 // @f4 0x14281b3c0
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
@@ -29,8 +31,6 @@ class BSTriShape;
 class BSShaderProperty;
 class ImageSpaceEffect;
 class ImageSpaceEffectScalableAmbientObscuranceCS;
-class BSCuller;
-class BSCompoundFrustum;
 class BSRenderPass;
 
 namespace CullingJob

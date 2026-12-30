@@ -385,7 +385,6 @@ hkResult hkaSkeletonMapperUtils::lockTranslationsAutomatically(
 
 // @f4 0x1419a8990
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkaSkeletonMapperUtils_computeMappingTransform {
 // src: rebuilt from the listing and PDB layouts; type 0 hand-inlines Havok 2014 SDK hkQsTransformf.inl:112-124 (setInverse) and :260-270 (setMul)
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
@@ -526,7 +525,6 @@ void hkaSkeletonMapperUtils::computeMappingTransform(hkaSkeletonMapperData::Mapp
         hkError_messageWarning(0xabba10fc, assertBuf, "Mapper\\hkaSkeletonMapperUtils.cpp", 1172);
     }
 }
-}   // namespace ns_hkaSkeletonMapperUtils_computeMappingTransform
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1419aa010

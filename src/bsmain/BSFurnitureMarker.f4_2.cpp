@@ -9,6 +9,10 @@
 #include "NiObject.h"
 #include <stdlib.h>
 #include "NiPoint3.h"
+#include "types/NiCloningProcess.h"
+#include "types/BGSKeyword.h"
+#include "types/BSFurnitureMarker.h"
+#include "NiExtraData.h"
 
 // @f4 0x141cc66d0
 namespace ns_BSFurnitureMarkerUtils_GetFurnitureAnimationFilterName {
@@ -67,21 +71,10 @@ const BSFixedString& GetFurnitureAnimationFilterName(FurnitureAnimationFilterTyp
 // @f4 0x141cc6860
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-namespace ns_BSFurnitureMarkerNode_CopyMembers {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class NiCloningProcess;
-class BGSKeyword;
 
-// src: PC_PDB_2019 (BSFurnitureMarker, 0x20 bytes; field names reasoned)
-struct BSFurnitureMarker
-{
-    NiPoint3 kOffset;          // 0x00
-    BGSKeyword* pKeyword;      // 0x10
-    float fHeading;            // 0x18
-    unsigned int uiFlags;      // 0x1c
-};
 
 namespace
 {
@@ -113,16 +106,6 @@ namespace
     };
 }
 
-// src: PC_PDB_2019 (NiExtraData)
-class NiExtraData
-{
-public:
-    void CopyMembers(NiExtraData* apDest, NiCloningProcess& arCloning);
-
-    void* pVtable;           // 0x00
-    unsigned int uiRefCount; // 0x08
-    void* pName;             // 0x10
-};
 
 // src: PC_PDB_2019 (BSFurnitureMarkerNode: the markers at 0x18)
 class BSFurnitureMarkerNode : public NiExtraData
@@ -144,6 +127,5 @@ void BSFurnitureMarkerNode::CopyMembers(BSFurnitureMarkerNode* apDest, NiCloning
     for (uint32_t i = 0; i < uiCount; ++i)
         rDestMarkers.Add(kMarkers[i]);
 }
-}   // namespace ns_BSFurnitureMarkerNode_CopyMembers
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

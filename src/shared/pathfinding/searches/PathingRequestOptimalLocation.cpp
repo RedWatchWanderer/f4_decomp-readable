@@ -482,7 +482,6 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 }   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequestOptimalLocation
 
 // @f4 0x140797eb0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PathingRequestOptimalLocation {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -512,7 +511,6 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestOptimalLocation_S
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PathingRequestOptimalLocation
 
 // @f4 0x140797f00
 namespace ns_PathingRequestOptimalLocation_scalar_deleting_dtor {

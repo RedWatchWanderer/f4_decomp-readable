@@ -1,9 +1,10 @@
 // src: Havok 2013.2.0 SDK, Common/Serialize/Data/Util/hkDataObjectUtil.cpp
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkClassNameRegistry.h"
+#include "types/hkPackfileData.h"
+#include "types/hkClass.h"
 
-class hkClassNameRegistry;
-class hkPackfileData;
 
 // hkDataObjectDeclarations.h
 struct hkDataObject_Handle
@@ -23,13 +24,6 @@ struct hkMapOperations<hkDataObject_Handle>
     inline static hkBool32 equal(hkDataObject_Handle key0, hkDataObject_Handle key1) { return key0 == key1; }
 };
 
-// hkClass.h (the two members this function calls, declared only)
-class hkClass
-{
-public:
-    hkBool hasVtable() const;
-    hkBool isSuperClass(const hkClass& k) const;
-};
 
 // hkReferencedObjectClass: the SDK's `extern const hkClass hkReferencedObjectClass;` (function-local in
 // Copier::isReferencedObject); the shared map has no name at this address, so it is read through its placeholder.

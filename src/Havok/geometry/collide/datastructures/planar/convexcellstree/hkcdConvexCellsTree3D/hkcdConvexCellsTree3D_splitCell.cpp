@@ -10,17 +10,17 @@
 #endif
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdConvexCellsTree3D
 #include "hkPlanarPrelude.h"
+#include "types/hkCriticalSection.h"
+#include "types/hkcdPlanarEntity.h"
+#include "types/hkcdPlanarEntityDebugger.h"
 
 namespace hkcdPlanarGeometryPrimitives
 {
 	template<int LogMaxN> class Collection;
 }
 template<class CellType, class CellIdType, class CellStorage> class hkcdConvexCellsTree;
-class hkCriticalSection;
 class hkcdConvexCellsCollection;
 class hkcdConvexCellsTree3D;
-class hkcdPlanarEntity;
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometry;
 class hkcdPlanarGeometryPlanesCollection;
 class hkcdPlanarGeometryPolygonCollection;
@@ -214,15 +214,7 @@ public:
 	}
 };
 
-class hkcdPlanarEntity : public hkReferencedObject
-{
-public:
-	hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;
-};
 
-class hkcdPlanarEntityDebugger : public hkReferencedObject
-{
-};
 
 // src: Havok 2014.1 SDK hkcdPlanarGeometryPlanesCollection.h:21-165, .inl:12-25
 class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject

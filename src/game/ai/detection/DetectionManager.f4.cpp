@@ -15,6 +15,8 @@
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
 #include "shared/DetectionLevels.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTempEffect.h"
 
 // @f4 0x140f5fba0
 namespace ns_DetectionManager_RunDetection {
@@ -24,7 +26,6 @@ extern __declspec(thread) unsigned etMemContextS;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern float BSPrecisionTimer_fFrequencyMS, BSPrecisionTimer_fFrequencyMSRecip, AITimer_fTimer;
-class ScrapHeap;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern ScrapHeap *MemoryManager_GetThreadScrapHeap(MemoryManager *);
 extern void ScrapHeap_SetKeepPages(ScrapHeap *);
@@ -603,8 +604,6 @@ namespace ns_BSTArray_AppendTo_DetectionState {
 #define BSTARRAY_SPECIAL_MEMBERS
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
-class BSTempEffect : public NiRefObject {
-};
 
 
 typedef NiPointer<BSTempEffect> TempEffectPointer;

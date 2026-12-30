@@ -20,6 +20,10 @@
 #include "shared/TESObjectWEAP.h"
 #include "shared/BGSEquipIndex.h"
 #include "fields/WeaponEnchantmentController.h"
+#include "types/TESEffectShader.h"
+#include "types/NiNode.h"
+#include "types/EffectSetting.h"
+#include "types/BGSEquipSlot.h"
 
 // @f4 0x140c7ce20
 namespace ns_ReferenceEffectControllers_lambda_3763db3e_ctor {
@@ -780,12 +784,6 @@ char* OwnedController_GetAttachRoot(char* self)
 
 // @f4 0x140c7d3a0
 namespace ns_OwnedController_LoadGame {
-// src: RTTI
-class TESEffectShader : public TESForm
-{
-public:
-    virtual ~TESEffectShader();
-};
 
 // src: RTTI
 class BGSArtObject : public TESForm
@@ -1350,7 +1348,6 @@ public:
     virtual uint32_t GetState();       // 0x348
 };
 
-class NiNode;
 class ActiveEffect
 {
 public:
@@ -1582,14 +1579,7 @@ namespace ns_ActiveEffectReferenceEffectController_GetHitEffectShader {
 // Private stand-ins until include/ has the types.
 
 // src: RTTI (TESEffectShader)
-class TESEffectShader;
 
-// src: RTTI (EffectSetting)
-class EffectSetting
-{
-public:
-    TESEffectShader* GetEffectShader(bool option) const;   // the effect's shader for a reference
-};
 
 // A bit of a flag word.
 inline bool IsBitSet(uint32_t flags, uint32_t bit)
@@ -2159,7 +2149,6 @@ namespace ns_WeaponEnchantmentController_GetAttachRoot {
 // src: PC_PDB_2019 0x140c7de00
 // WeaponEnchantmentController::GetAttachRoot -- virtual function slot 15.
 
-class BGSEquipSlot;
 
 namespace MagicSystem { enum CastingSource { kCastingSource_Default = 0 }; }
 
@@ -2771,9 +2760,6 @@ uint32_t ReferenceEffectControllers_lambda_5c2f1f68_operator_call(Functor* self,
 
 // @f4 0x140c7e800
 namespace ns_BGSLoadGameBuffer_LoadFormID_TESEffectShader {
-// src: RTTI
-class TESEffectShader : public TESForm {
-};
 
 struct Reader;
 bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);

@@ -8,6 +8,9 @@
 #include <math.h>
 #include "shared/BSTPointDefaultOps.h"
 #include "shared/NiFrustum.h"
+#include "types/NiPlane.h"
+#include "types/NiCamera.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x141c94140
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -18,18 +21,8 @@ namespace ns_BSUtilities_ReflectCameraAboutArbitraryPlane {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 
-class NiPlane {
-public:
-  NiPoint3 m_kNormal;
-  float m_fConstant;
-};
 
 
-class NiCamera : public NiAVObject {
-public:
-  float m_aafWorldToCam[4][4];
-  NiFrustum m_kViewFrustum;
-};
 
 class NiUpdateData {
 public:
@@ -138,11 +131,6 @@ void BSUtilities_ReflectCameraAboutArbitraryPlane(const NiCamera &source, const 
 
 // @f4 0x141c946d0
 namespace ns_BSUtilities_GenerateConvexHull2D {
-class ScrapHeap {
-public:
-  void *Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment);
-  void Deallocate(void *apMem);
-};
 
 template <class T, class Ops = BSTPointDefaultOps<T>> class BSTPoint2 {
 public:

@@ -11,6 +11,7 @@
 #include "havok_base.h"
 #include "hkAabb16.h"
 #include "shared/hkDiagonalizedMassProperties.h"
+#include "types/hkGeometry.h"
 
 class hkMonitorStream;
 extern hkThreadLocalData<hkMonitorStream *> hkMonitorStream__m_instance;
@@ -617,7 +618,6 @@ struct hknpPointQuery;
 struct hknpAabbQuery;
 struct hknpCdBody;
 class hknpSolverInfo;
-struct hkGeometry;
 class hknpShapeSignals;
 struct hknpShapeCollector;
 namespace hknpShapeType {

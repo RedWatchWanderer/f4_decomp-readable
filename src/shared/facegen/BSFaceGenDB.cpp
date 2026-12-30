@@ -39,6 +39,9 @@
 #include "shared/FixedString.h"
 #include "shared/RefPtr.h"
 #include "shared/RefObj.h"
+#include "types/TESModel.h"
+#include "types/TESModelTri.h"
+#include "types/FanFgFileDataS.h"
 
 // @f4 0x14066b440
 namespace ns_BSFaceGenDB_lambda_3917b636_ctor {
@@ -825,11 +828,6 @@ struct HandleArray {
   }
 };
 
-class TESModel : public BaseFormComponent {
-public:
-  virtual const char *GetModel() const;
-};
-class TESModelTri : public TESModel {};
 namespace BSFaceGenDB {
 namespace TRI {
 struct DBTraits {
@@ -5829,11 +5827,6 @@ namespace BSStringPool {
     struct Entry;
 }
 
-// Facegen coordinate file payload; its destructor is FanFgFileDataS_dtor. // src: PDB 1.10.155
-struct FanFgFileDataS {
-    unsigned int egmKey;
-    unsigned int egtKey;
-};
 
 
 namespace BSFaceGenDB {

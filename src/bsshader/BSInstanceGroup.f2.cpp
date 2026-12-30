@@ -6,6 +6,8 @@
 #include "NiPoint2.h"
 #include <emmintrin.h>
 #include "shared/NiColor.h"
+#include "types/BSFadeNode.h"
+#include "types/BSEffectShaderData.h"
 
 // @f4 0x1428a1670
 namespace ns_BSInstanceGroup_CullInstances_BSCuller {
@@ -19,11 +21,6 @@ struct BSLightingShaderMaterialBase {
     char lighting[0xac - 0x90];
     float fSubSurfaceLightRolloff, fRimLightPower, fBackLightPower;
 };
-struct BSFadeNode {
-    char sceneData[0x1a0];
-    float fCurrentFade, fCurrentDecalFade;
-};
-class BSEffectShaderData;
 struct BSLightingShaderProperty {
     char shadeProperty[0x30];
     unsigned __int64 ulFlags;

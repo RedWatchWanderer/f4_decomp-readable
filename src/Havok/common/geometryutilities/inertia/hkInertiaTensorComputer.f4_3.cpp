@@ -7,7 +7,6 @@ extern "C" const __declspec(align(16)) int hkVector4fComparison_maskToComparison
 // @f4 0x141766ef0
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("g_vectorfConstants")
-namespace ns_hkInertiaTensorComputer_computeVertexCloudMassProperties {
 #define g_vectorfConstants g_vectorfConstants_2
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_32_hkInertiaTensorComputer
 
@@ -84,6 +83,5 @@ hkResult hkInertiaTensorComputer::computeVertexCloudMassProperties(
   result.m_inertiaTensor.setCols(columnX, columnY, columnZ);
   return HK_SUCCESS;
 }
-}   // namespace ns_hkInertiaTensorComputer_computeVertexCloudMassProperties
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("g_vectorfConstants")

@@ -11,6 +11,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "hkbGeneratorOutput.h"
+#include "types/hkbRagdollInterface.h"
 
 // @f4 0x141ed7a00
 namespace ns_hkbFootIkControlsModifier_activate {
@@ -199,7 +200,6 @@ private:
 };
 
 class hkbRagdollDriver;
-class hkbRagdollInterface;
 class hkbCharacterControllerDriver;
 
 class hkbFootIkDriver {

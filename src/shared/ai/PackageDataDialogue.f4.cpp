@@ -2,11 +2,12 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <stddef.h>
+#include "types/TESTopic.h"
 
 // @f4 0x140722c00
 namespace ns_TESDialoguePackageData_LoadGame {
 struct Buffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID(unsigned*);};
-class TESTopic:public TESForm{};TESForm* TESForm_GetFormByNumericID(unsigned);
+TESForm* TESForm_GetFormByNumericID(unsigned);
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;
 struct Part_PackageLocation_ctor{char data[32];Part_PackageLocation_ctor();void PackageLocation_LoadGame(Buffer*);static void* operator new(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}};
 struct Object{void* p0;unsigned f8,fc;TESTopic* topic;Part_PackageLocation_ctor* part;unsigned char f20,f21,f22,f23;unsigned f24;unsigned char f28;unsigned f2c;void TESDialoguePackageData_LoadGame(Buffer*);};

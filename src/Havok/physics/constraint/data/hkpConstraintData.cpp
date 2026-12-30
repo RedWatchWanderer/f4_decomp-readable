@@ -7,6 +7,8 @@
 #include "shared/Stats.h"
 #include "shared/hkpConstraintInfo.h"
 #include "havok_base.h"
+#include "types/hkpConstraintQueryOut.h"
+#include "types/hkpConstraintAtom.h"
 
 // @f4 0x1419c8270
 int hkMath_max2_int_int_hkpConstraintData(int apArg1, int apArg2)
@@ -241,9 +243,7 @@ void hkpConstraintData::buildJacobian(hkpConstraintQueryIn const& in, hkpConstra
 }   // namespace ns_hkpConstraintData_buildJacobian
 
 // @f4 0x1419c83a0
-namespace ns_hkpConstraintData_buildJacobianCallback {
 class hkpConstraintQueryIn;
-class hkpConstraintQueryOut;
 
 class hkpConstraintData {
 public:
@@ -252,7 +252,6 @@ public:
 
 // src: PC_PDB_2019 0x1419c83a0
 void hkpConstraintData::buildJacobianCallback(hkpConstraintQueryIn const& in, hkpConstraintQueryOut const& out) {}
-}   // namespace ns_hkpConstraintData_buildJacobianCallback
 
 // @f4 0x1419c83b0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -919,7 +918,6 @@ void hkpConeLimitConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 }
 
 // @f4 0x1419c87e0
-namespace ns_hkpDeformableAngConstraintAtom_addToConstraintInfo {
 // src: PC_PDB_2019 0x1419c87e0
 // hkpDeformableAngConstraintAtom::addToConstraintInfo
 // Adds the size and the solver counts of this constraint atom to the constraint info.
@@ -935,7 +933,6 @@ void hkpDeformableAngConstraintAtom::addToConstraintInfo(hkpConstraintInfo& info
     infoOut.m_numSolverResults += 3;
     infoOut.m_numSolverElemTemps += 3;
 }
-}   // namespace ns_hkpDeformableAngConstraintAtom_addToConstraintInfo
 
 // @f4 0x1419c87f0
 namespace ns_hkpDeformableLinConstraintAtom_addToConstraintInfo {
@@ -1171,9 +1168,7 @@ struct hkpConstraintAtom * hkpBallSocketConstraintAtom::next() const
 }   // namespace ns_hkpAngLimitConstraintAtom_next
 
 // @f4 0x1419c8900
-namespace ns_hkpAngMotorConstraintAtom_next {
 // src: PC_PDB_2019 0x1419c8900
-struct hkpConstraintAtom;
 class hkpAngMotorConstraintAtom {
 public:
     struct hkpConstraintAtom * next() const;
@@ -1183,7 +1178,6 @@ struct hkpConstraintAtom * hkpAngMotorConstraintAtom::next() const
 {
     return reinterpret_cast<struct hkpConstraintAtom *>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x28);
 }
-}   // namespace ns_hkpAngMotorConstraintAtom_next
 
 // @f4 0x1419c8910
 namespace ns_hkpBallSocketConstraintAtom_next {
@@ -1339,9 +1333,7 @@ void* hkpRackAndPinionConstraintAtom_next(void* pThis) {
 }
 
 // @f4 0x1419c89c0
-namespace ns_hkpRagdollMotorConstraintAtom_next {
 // src: PC_PDB_2019 0x1419c89c0
-struct hkpConstraintAtom;
 class hkpRagdollMotorConstraintAtom {
 public:
     struct hkpConstraintAtom * next() const;
@@ -1351,7 +1343,6 @@ struct hkpConstraintAtom * hkpRagdollMotorConstraintAtom::next() const
 {
     return reinterpret_cast<struct hkpConstraintAtom *>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x60);
 }
-}   // namespace ns_hkpRagdollMotorConstraintAtom_next
 
 // @f4 0x1419c89d0
 namespace ns_hkpSetLocalRotationsConstraintAtom_next {

@@ -8,6 +8,9 @@
 #include "shared/ManagedObject.h"
 #include "shared/ScrapBuffer.h"
 #include "fields/TESFile.h"
+#include "types/BGSDualCastDataDEF.h"
+#include "types/BGSImpactDataSet.h"
+#include "types/TESEffectShader.h"
 
 // @f4 0x14006b480
 namespace ns_BGSDualCastDataDEF_LoadFrom {
@@ -265,11 +268,6 @@ public:
     uint8_t pad20[0x68 - 0x20];
 };
 
-// src: PC_PDB_2019 (size only)
-struct BGSDualCastDataDEF
-{
-    uint8_t pad[0x30];
-};
 
 // src: PC_PDB_2019
 class BGSDualCastData : public TESBoundObject
@@ -607,7 +605,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_BGSImpactDataSet_DEFINED
 #define F4_FORM_REFERENCE_BGSImpactDataSet_DEFINED
-class BGSImpactDataSet : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);
@@ -685,7 +682,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_TESEffectShader_DEFINED
 #define F4_FORM_REFERENCE_TESEffectShader_DEFINED
-class TESEffectShader : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);
@@ -842,7 +838,6 @@ BGSExplosion* LookupExplosionForm(void* context, const uint32_t* formID)
 
 // @f4 0x14006c0a0
 namespace ns_TESForm_DefaultFormIDResolver_BGSImpactDataSet_operator_call {
-class BGSImpactDataSet : public TESForm {};
 extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // src: RTTI for TESForm and BGSImpactDataSet; looks up a form and checks the requested type.
@@ -868,7 +863,6 @@ BGSProjectile* LookupProjectileForm(void* context, const uint32_t* formID)
 
 // @f4 0x14006c100
 namespace ns_TESForm_DefaultFormIDResolver_TESEffectShader_operator_call {
-class TESEffectShader : public TESForm {};
 extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // src: RTTI for TESForm and TESEffectShader; looks up a form and checks the requested type.

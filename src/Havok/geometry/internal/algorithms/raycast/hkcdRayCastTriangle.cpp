@@ -631,7 +631,6 @@ hkBool32 hkcdRayCastTriangle::sphereCastTriangle(
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1417b9c00
-namespace ns_hkFourTransposedPointsf_setCross {
 class hkFourTransposedPointsf
 {
 public:
@@ -663,7 +662,6 @@ void hkFourTransposedPointsf::setCross(const hkVector4f& n, const hkFourTranspos
     m_vertices[1] = y;
     m_vertices[2] = z;
 }
-}   // namespace ns_hkFourTransposedPointsf_setCross
 
 // @f4 0x142ae1a50
 extern __m128 hkcdRayCastTriangle_g_defaultTolerance;

@@ -1,6 +1,7 @@
 #include "IKeywordFormBase.h"
 #include "TESForm.h"
 #include "Workshop_WorkshopMenuNode.h"
+#include "types/BGSConstructibleObject.h"
 
 using Workshop::WorkshopMenuNode;
 enum WorkshopFormType { ActorForm = 0x2d, ArtObjectForm = 0x81, RecipeForm = 0x8f };
@@ -38,11 +39,6 @@ class TESNPC : public TESForm {
     BGSKeywordForm keywords;
 };
 
-class BGSConstructibleObject : public TESForm {
-  public:
-    char craftingComponents[0x60 - sizeof(TESForm)];
-    TESForm *pCreatedItem;
-};
 extern BGSArtObject *BGSConstructibleObject_GetMenuArt(const BGSConstructibleObject *);
 extern bool Workshop_CheckWire(BGSConstructibleObject *);
 

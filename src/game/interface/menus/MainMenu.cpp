@@ -27,6 +27,7 @@
 #include "BSTEventSink.h"
 #include "BSScaleformExternalTexture.h"
 #include "BSSoundHandle.h"
+#include "types/BGSSoundCategory.h"
 
 // @f4 0x14129fe90
 namespace ns_MainMenu_lambda_3917b636_operator_call {
@@ -223,27 +224,12 @@ public:
     virtual ~TESFullName();
     const char* fullName;
 };
-// A sound category form.  src: PC_PDB_2019 (class name); bases src: reasoned (the category at +30)
-class BGSSoundCategory : public TESForm, public TESFullName, public BSISoundCategory {
-};
 // The game's audio.  src: PC_PDB_2019 (namespace name)
 namespace BGSAudio {
     // BGSAudio::QMasterSoundCategory  // src: PC_PDB_2019 0x14082fc20
     BGSSoundCategory* QMasterSoundCategory();
 }
 
-// A handle on a playing sound.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class BSSoundHandle {
-public:
-    // BSSoundHandle::IsValid  // src: PC_PDB_2019 0x141ac81f0
-    bool IsValid() const;
-    // src: PC_PDB_2019 (bound name)
-    void SetSoundCategory(const BSISoundCategory* category, unsigned short fadeTime);
-
-    uint32_t soundID;
-    bool assumeSuccess;
-    uint8_t state;
-};
 // The main menu's music.  src: reasoned
 extern BSSoundHandle nsMainMenu_hMainMenuMusicHandle;
 // The music's category was set.  src: reasoned
@@ -441,7 +427,6 @@ void MainMenu_OpenMainMenuAfterInstallScreen()
 
 // @f4 0x1412a1d60
 namespace ns_MainMenu_ProcessEvent {
-class BSSoundHandle;
 class BSSystemUtility;
 class MainMenu;
 namespace BSPlatform {
@@ -476,10 +461,6 @@ public:
 };
 }
 }
-class BSSoundHandle {
-public:
-    bool FadeOutAndRelease(unsigned short);
-};
 class BSSystemUtility {
 public:
     static BSSystemUtility & QInstance();

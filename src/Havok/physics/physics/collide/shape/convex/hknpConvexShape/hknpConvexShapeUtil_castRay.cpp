@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include "hkAabb16.h"
+#include "types/hkRefCountedProperties.h"
 
 // src: Havok 2014.1.0 SDK, hkMonitorStream.h
 class hkMonitorStream
@@ -878,7 +879,6 @@ struct hknpShapeType
 // src: PDB 1.10.155 (class, base, nested enumeration, members m_flags to m_properties, the layout); a private
 // stand-in until include/ has the class
 struct hknpCollisionDispatchType { enum Enum {}; };
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:

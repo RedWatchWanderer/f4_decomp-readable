@@ -13,14 +13,18 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "shared/CombatBlackboardKey.h"
+#include "types/CombatController.h"
+#include "types/TESTopic.h"
+#include "types/TESTopicInfo.h"
+#include "types/CombatGroup.h"
+#include "types/BGSSoundOutput.h"
+#include "types/DialogueResponse.h"
+#include "types/BSFixedStringCS.h"
 
 // @f4 0x141022f20
 namespace ns_CombatDialogueManager_StartDialogue_TESTopicInfo {
 class Actor;
 class CombatBlackboard;
-class CombatController;
-class TESTopic;
-class TESTopicInfo;
 
 // src: PC_PDB_2019 (AIProcess)
 class AIProcess
@@ -93,19 +97,7 @@ public:
     BSReadWriteLock* pLock;
 };
 
-// The combat group a speaker fights for; its member lock guards the group.  // src: reasoned
-struct CombatGroup
-{
-    char pad0[0x120];     // 0x000
-    BSReadWriteLock Lock; // 0x120
-};
 
-class CombatController
-{
-public:
-    char pad0[0x40];           // 0x000
-    CombatGroup* pCombatGroup; // 0x040
-};
 
 struct CombatManager
 {
@@ -222,12 +214,6 @@ public:
     CombatController* pCombatController; // 0x328
 };
 
-class TESTopicInfo
-{
-public:
-    char pad0[0x20];        // 0x000
-    TESTopic* pParentTopic; // 0x020
-};
 
 // The combat dialogue manager: its own lock guards the shared dialogue state.  // src: PDB 1.10.155
 class CombatDialogueManager
@@ -334,9 +320,7 @@ bool CombatDialogueManager::StartDialogue(Actor* apSpeaker, TESObjectREFR* apTar
 
 // @f4 0x1410235c0
 namespace ns_CombatDialogueManager_StartPlayerDialogue {
-class BGSSoundOutput;
 class DialogueItem;
-class DialogueResponse;
 class PlayerCharacter;
 class TESQuest;
 class TESTopic;
@@ -365,20 +349,7 @@ enum TOPIC_INFO_RESULT_SCRIPT
 };
 
 
-class BSFixedStringCS : public BSFixedString
-{
-public:
-    unsigned int QLength() const;
-};
 
-class DialogueResponse
-{
-public:
-    BSFixedStringCS cText;          // 0x00
-    BGSKeyword* pAnimFaceArchType;  // 0x08
-    unsigned short uiPercent;       // 0x10
-    BSFixedString strVoice;         // 0x18
-};
 
 class DialogueItem
 {

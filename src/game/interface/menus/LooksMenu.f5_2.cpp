@@ -9,6 +9,13 @@
 #include "shared/BSInputEventUser.h"
 #include "shared/SWFToCodeFunctionHandler.h"
 #include "BSTSingletonSDM.h"
+#include "types/KinectEvent.h"
+#include "types/DeviceConnectEvent.h"
+#include "types/ThumbstickEvent.h"
+#include "types/CursorMoveEvent.h"
+#include "types/MouseMoveEvent.h"
+#include "types/CharacterEvent.h"
+#include "types/BSInputEventSingleUser.h"
 
 // @f4 0x140b3c000
 namespace ns_LooksInputRepeatHandler_HandleEvent {
@@ -429,12 +436,6 @@ namespace UserEvents
     const BSFixedString& QKeyRight();
 }
 
-class KinectEvent;
-class DeviceConnectEvent;
-class ThumbstickEvent;
-class CursorMoveEvent;
-class MouseMoveEvent;
-class CharacterEvent;
 
 // src: PDB 1.10.155 (class, the virtual destructor, ShouldHandleEvent and the event handlers, member)
 class BSInputEventUser
@@ -802,10 +803,6 @@ protected:
     bool InputEventHandlingEnabled;
 };
 
-// src: PDB 1.10.155 (class, bases)
-class BSInputEventSingleUser : public BSInputEventReceiver, public BSInputEventUser
-{
-};
 
 class MenuCursor;
 

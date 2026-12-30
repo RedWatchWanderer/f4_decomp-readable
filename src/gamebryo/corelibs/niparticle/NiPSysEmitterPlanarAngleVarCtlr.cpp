@@ -2,6 +2,10 @@
 #include "f4_common.h"
 #include "shared/DispatchObject.h"
 #include "fields/NiPSysEmitter.h"
+#include "NiObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiRTTI.h"
+#include "types/NiPSysEmitterPlanarAngleVarCtlr.h"
 
 // @f4 0x141c714e0
 namespace ns_NiPSysEmitterPlanarAngleVarCtlr_CreateClone {
@@ -19,8 +23,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern void* NiPSysEmitterPlanarAngleVarCtlr_vftable;  // NiPSysEmitterPlanarAngleVarCtlr vtable
 
-struct NiObject;
-struct NiCloningProcess;
 
 struct ContextSave_NiPSysEmitterPlanarAngleVarCtlr_CreateClone
 {
@@ -295,21 +297,14 @@ void* NiPSysEmitterPlanarAngleVarCtlr_scalar_deleting_dtor(void* apArg1, int apA
 }
 
 // @f4 0x141c71870
-namespace ns_NiPSysEmitterPlanarAngleVarCtlr_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysEmitterPlanarAngleVarCtlr_ms_RTTI;
 
-class NiPSysEmitterPlanarAngleVarCtlr {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* NiPSysEmitterPlanarAngleVarCtlr::GetRTTI() const
 {
     return &NiPSysEmitterPlanarAngleVarCtlr_ms_RTTI;
 }
-}   // namespace ns_NiPSysEmitterPlanarAngleVarCtlr_GetRTTI
 
 // @f4 0x141c71880
 // movss dword ptr [rcx + 0x48], xmm1. // src: reasoned name
@@ -321,12 +316,6 @@ void NiPSysEmitter_SetPlanarAngleVar(void* self, float fPlanarAngleVar)
 
 // @f4 0x142af34e0
 namespace ns_init_NiPSysEmitterPlanarAngleVarCtlr_ms_RTTI {
-// A type information block: the class name and the block of its base class.
-struct NiRTTI
-{
-    const char* name;
-    const NiRTTI* base;
-};
 
 extern NiRTTI NiPSysEmitterPlanarAngleVarCtlr_ms_RTTI;   // this controller's block
 extern NiRTTI NiPSysModifierFloatCtlr_ms_RTTI;   // the float controller block it derives from

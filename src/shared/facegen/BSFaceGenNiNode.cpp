@@ -27,6 +27,15 @@
 #include "NiAVObject.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "NiExtraData.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiNode.h"
+#include "types/BSTriShape.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSGeometry.h"
+#include "types/ScrapHeap.h"
+#include "types/BSFaceGenModel.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x140685150
 namespace ns_BSFaceGenNiNode_lambda_3917b636_operator_call {
@@ -105,7 +114,6 @@ public:
 };
 
 
-class NiCloningProcess;
 class NiNode;
 
 
@@ -293,15 +301,6 @@ public:
 
 };
 
-class NiNode {
-
-public:
-
-    virtual ~NiNode();
-
-    uint8_t unk008[0x138];
-
-};
 
 class DoClearMorphingData {
 
@@ -647,7 +646,6 @@ struct BoneMap
 
 // src: PC_PDB_2019 0x140685870
 struct NiNode;
-struct BSTriShape;
 struct BSFaceGenNiNode
 {
     void FixSkinInstances(NiNode* apRoot, BSTriShape* apTri, bool abWarnOnFail);
@@ -810,7 +808,6 @@ void BSFaceGenNiNode_ApplyFacialMorphs(FaceMorphSource* source, FaceMorphTarget*
 
 // @f4 0x140685e30
 namespace ns_BSFaceGenNiNode_ApplyMorphToChildren {
-class BSTriShape;
 
 class BSFaceGenMorphDataHead
 {
@@ -1508,9 +1505,6 @@ namespace ns_BSVisit_TraverseScenegraphGeometries_DoClearMorphingData {
 class NiRTTI;
 class NiNode;
 class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
 class NiAlphaProperty;
 
 // src: PC_PDB_2019 (BSVisit::BSVisitControl)
@@ -1620,13 +1614,6 @@ public:
     NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;  // 120
 };
 
-// src: RTTI (BSGeometry)
-class BSGeometry : public NiAVObject {
-public:
-    uint64_t unk120;
-    uint64_t unk128;
-    NiPointer<NiAlphaProperty> alphaProperty;  // 130
-};
 
 // Extra data names of the face morphing data.
 extern BSFixedString BSFaceGenBaseMorphExtraData_sTag;
@@ -1694,7 +1681,6 @@ void* BSTHashMapBase_ctor_BSFixedString_NiAVObject(void* apArg1)
 
 // @f4 0x140686ad0
 namespace ns_BSTScatterTableBase_ctor_BSFixedString_NiAVObject {
-class ScrapHeap;
 struct MemoryManager {
     ScrapHeap* GetThreadScrapHeap();
 };
@@ -2132,7 +2118,6 @@ bool BSTScatterTableBase_GetAtImpl_NiAVObject_BSTScatterTableScrapAllocator(Hash
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_NiAVObject_BSTScatterTableScrapAllocator
 
 // @f4 0x1406871d0
-namespace ns_BSFaceGenModelExtraData_GetBoneName {
 // Shared data and callees of this function (the unit supplies the same declarations).
 extern const unsigned char str_empty[];   // the "" literal BSFixedString::QEmptyString seeds from
 extern unsigned char BSFixedString_QEmptyString_empty[];         // the shared empty BSFixedString
@@ -2145,7 +2130,6 @@ void atexit_BSFixedString_QEmptyString_empty();                  // the empty st
 
 
 // Bone-name lookup data attached to face-gen models. // src: PDB 1.10.155
-class BSFaceGenModel;
 class BSFaceGenModelExtraData : public NiExtraData
 {
 public:
@@ -2170,7 +2154,6 @@ const BSFixedString* BSFaceGenModelExtraData::GetBoneName(unsigned int auiBone)
 	}
 	return (const BSFixedString*)BSFixedString_QEmptyString_empty;
 }
-}   // namespace ns_BSFaceGenModelExtraData_GetBoneName
 
 // @f4 0x140687270
 namespace ns_BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTScatterTableScrapAllocator {
@@ -2212,7 +2195,6 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTScatterTableScra
 
 // @f4 0x1406872d0
 namespace ns_BSFaceGenNiNode_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSFaceGenNiNode_ms_RTTI;
 
 class BSFaceGenNiNode {

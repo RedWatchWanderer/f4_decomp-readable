@@ -215,7 +215,6 @@ void SkyObject_InitSkyObj(Object* apArg1, Object4* apArg2)
 }   // namespace ns_SkyObject_InitSkyObj
 
 // @f4 0x140658cd0
-namespace ns_SkyObject_Update {
 // src: RTTI .?AVSkyObject@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class SkyObject {
@@ -227,7 +226,6 @@ public:
 void SkyObject::Update()
 {
 }
-}   // namespace ns_SkyObject_Update
 
 // @f4 0x140658ce0
 extern "C" void SkyObject_SetDisplayObject(void* rcx, uint8_t r8)

@@ -18,6 +18,11 @@
 #include "NiPointer.h"
 #include "shared/hkBitFieldStorage.h"
 #include "shared/hkBitFieldBase.h"
+#include "types/hclAction.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/MemoryManager.h"
+#include "types/BSGeometry.h"
+#include "types/BSTriShape.h"
 
 // @f4 0x141dab060
 namespace ns_BSClothUtils_ScaleSkinBones {
@@ -150,7 +155,6 @@ public:
 
 class hclSimClothInstance;
 class hclBuffer;
-class hclAction;
 
 // The cloth instance: its transform sets are walked in the loop below
 // src: PDB 1.10.155 (base, the members at their offsets, the transform set array at +0x40)
@@ -484,7 +488,6 @@ public:
 };
 
 class BSTriShape;
-class BSDynamicTriShape;
 
 // src: PDB 1.10.155 (class NiStringExtraData, base, the member m_kString at 0x18)
 class NiStringExtraData : public NiExtraData {
@@ -735,22 +738,8 @@ hclTransformSetUsage::TransformTracker::TransformTracker(const TransformTracker&
 }   // namespace ns_hclTransformSetUsage_TransformTracker_ctor_BSClothUtils
 
 // @f4 0x141db2020
-namespace ns_BSClothUtils_BSTriShapeBuffer_dtor {
 // Frees the four temporary vertex buffers of a cloth buffer bound to a tri-shape, then drops the shape reference.
 
-// The engine heap.  src: PC_PDB_2019
-class MemoryManager {
-public:
-    // src: PC_PDB_2019 0x1400048a0
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -767,13 +756,7 @@ inline MemoryManager& MemoryManager::Instance()
 
 
 
-// src: RTTI
-class BSGeometry : public NiAVObject {
-};
 
-// src: RTTI
-class BSTriShape : public BSGeometry {
-};
 
 
 
@@ -853,7 +836,6 @@ BSTriShapeBuffer::~BSTriShapeBuffer()
 }
 
 }
-}   // namespace ns_BSClothUtils_BSTriShapeBuffer_dtor
 
 // @f4 0x141db2210
 namespace ns_hclTransformSet_dtor {

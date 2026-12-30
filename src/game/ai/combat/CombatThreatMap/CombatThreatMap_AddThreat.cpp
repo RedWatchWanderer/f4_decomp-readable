@@ -6,9 +6,18 @@
 #include "Actor.h"
 #include "shared/HandleManager.h"
 #include "NiPointer.h"
+#include "types/EffectItem.h"
+#include "types/TESObjectCELL.h"
+#include "types/EffectSetting.h"
+#include "shared/QueuedFile.h"
+#include "types/NiNode.h"
+#include "types/BSMagicShaderParticles.h"
+#include "NiAVObject.h"
+#include "TESForm.h"
+#include "types/TBO_InstanceData.h"
+#include "types/CombatObjectBase.h"
 
 class BGSExplosion;
-class EffectItem;
 
 
 struct HandleEntry
@@ -45,17 +54,6 @@ public:
     }
 };
 
-// src: reasoned (cell flag bit 0 = interior)
-class TESObjectCELL : public TESForm
-{
-public:
-    unsigned int uiUnknown20;
-    unsigned int uiUnknown24;
-    uint64_t uiUnknown28;
-    uint64_t uiUnknown30;
-    uint64_t uiUnknown38;
-    unsigned short sCellFlags;   // 0x40
-};
 
 // src: reasoned (BGSProjectile DATA, laid out as in the Fallout 3 / New Vegas projectile data)
 class TESObjectLIGH;
@@ -141,13 +139,6 @@ public:
     void Traverse(MagicItemTraversalFunctor& arFunctor) const;
 };
 
-class EffectSetting;
-class QueuedFile;
-class NiNode;
-class BSMagicShaderParticles;
-class NiAVObject;
-class TESForm;
-class TBO_InstanceData;
 class TESAmmo;
 class Projectile : public TESObjectREFR
 {
@@ -372,11 +363,6 @@ extern unsigned int CombatThreatProjectile_GetClassType_uiclassType;
 extern unsigned int CombatThreatLOF_GetClassType_local_static_guard;
 extern unsigned int CombatThreatLOF_GetClassType_uiclassType;
 
-class CombatObjectBase
-{
-public:
-    static unsigned int GenerateClassType(const char* apName);
-};
 
 class CombatThreatProjectile : public CombatObjectBase
 {

@@ -3,6 +3,8 @@
 #include <math.h>
 #include <intrin.h>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "types/BSGameSound.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x141accf10
 namespace ns_BSAudioManager_GetListenerDistance {
@@ -156,7 +158,6 @@ public:
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
 
-class BSGameSound;
 
 template <class K>
 struct BSTScrapSet {
@@ -166,9 +167,6 @@ struct BSTScrapSet {
 };
 
 class ScrapHeap;
-struct BSTObjectArenaScrapAlloc {
-    ScrapHeap* heap;
-};
 
 template <class K, class V, class E, class Alloc, unsigned int NodeBytes, unsigned int Flags>
 class BSTBTreePolicy : private Alloc {

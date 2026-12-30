@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "shared/NiBinaryStream.h"
+#include "types/NiCloningProcess.h"
 
 // @f4 0x141bb5fa0
 namespace ns_BSTriShape_CreateClone {
@@ -48,7 +49,6 @@ struct MemoryContextScope {
     uint32_t previous;
 };
 
-class NiCloningProcess;
 
 // src: PC_PDB_2019 (class name)
 class NiRefObject {

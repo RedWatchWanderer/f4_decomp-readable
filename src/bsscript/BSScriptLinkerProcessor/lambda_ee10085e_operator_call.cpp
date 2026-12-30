@@ -9,11 +9,8 @@
 #include <new>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableScrapAllocator.h"
+#include "types/ScrapHeap.h"
 
-class ScrapHeap {
-public:
-    void* Allocate(size_t size, size_t alignment);
-};
 
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& crc, uint64_t data, unsigned int seed);

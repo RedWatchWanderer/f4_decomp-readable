@@ -24,10 +24,11 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/BSStorage.h"
 #include "shared/BSTScatterTableScrapAllocator.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x1426e2200
 namespace ns_BSScript_ObjectBindPolicy_GetBoundInfoDiff {
-class ScrapHeap;
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -699,11 +700,6 @@ public:
     MEM_CONTEXT eOldContext;
 };
 
-class ScrapHeap
-{
-public:
-    void Deallocate(void* apMemory);
-};
 
 namespace BSStringPool
 {
@@ -1185,10 +1181,6 @@ struct BSTScatterTableEntry : public TKVStorage<TLookup, TStored>
     BSTScatterTableEntry* pNext;
 };
 
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 template <class TLookup, class TStored, template <class, class> class TKVStorage, class THashPolicy, class TAllocator, unsigned int uiMinSize>
 struct BSTScatterTableTraits
@@ -1791,7 +1783,6 @@ void ObjectBindPolicy::ClearBoundInfo(unsigned __int64 auiCObjHandle)
 // @f4 0x1426e37c0
 namespace ns_BSScript_ObjectBindPolicy_ClearAllDiskLoadedBoundInfo {
 
-struct BSTObjectArenaScrapAlloc {};
 
 template <typename T, typename Alloc, int N>
 struct BSTObjectArena : public BSTObjectArenaScrapAllocBase {
@@ -3510,7 +3501,6 @@ bool BSScript::ObjectBindPolicy::ReadPropertyValue(const BSStorage& aStorage,
 
 // @f4 0x1426e5db0
 namespace ns_BSScript_ObjectBindPolicy_ReadSingleValue {
-class ScrapHeap;
 
 namespace BSStringPool {
     class Entry;
@@ -3799,14 +3789,6 @@ namespace ns_BSScript_ObjectBindPolicy_WriteSingleValue {
 
 // Writes one bound-script property value to a save stream according to its raw type.
 
-// src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    void* pData;
-};
 
 namespace BSStorageDefs {
 // src: PC_PDB_2019 (enum name)
@@ -3996,7 +3978,6 @@ bool ObjectBindPolicy::WriteSingleValue(TypeInfo::RawType aeValueType, BSStorage
 namespace ns_BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor_CalculatePropertySize {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class ScrapHeap;
 
 namespace BSStringPool { struct Entry; }
 

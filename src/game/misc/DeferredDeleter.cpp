@@ -23,6 +23,13 @@
 #include "BSTSingletonImplicit.h"
 #include "BSTSingletonSDM.h"
 #include "TESObjectREFR.h"
+#include "types/BINKTEXTURESET.h"
+#include "types/MovieResource.h"
+#include "shared/BSPrecisionTimer.h"
+#include "types/MuzzleFlash.h"
+#include "types/BSTempEffect.h"
+#include "types/PositionPlayerEvent.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
 
 // @f4 0x140d24120
 namespace ns_DeferredDeleter_lambda_3917b636_operator_call {
@@ -458,7 +465,6 @@ public:
 };
 
 
-class BSPrecisionTimer { public: static __int64 GetTimer(); };
 
 class IDDQueue
 {
@@ -2038,7 +2044,6 @@ namespace ns_CleanupQueue_ctor_MovieResourceQueuePolicy {
 // CleanupQueue<MovieResourceQueuePolicy, MovieResourceCleanupPolicy, DoNothingProcessPolicy,
 // QueuePostCleanupPolicy>::CleanupQueue() -- Game/Misc/DeferredDeleter.cpp
 
-struct MovieResource;
 class IDDQueueCollection;
 
 extern void* BSTSingletonSDMBase_pinstanceS_MovieResourceQueuePolicy;                       // BSTSingletonSDM<CleanupQueue<MovieResource...>>::pinstanceS
@@ -2193,7 +2198,6 @@ namespace ns_CleanupQueue_ctor_MuzzleFlashQueuePolicy {
 // CleanupQueue<MuzzleFlashQueuePolicy, PointerCleanupPolicy, DoNothingProcessPolicy,
 // DoNothingPostCleanupPolicy>::CleanupQueue() -- Game/Misc/DeferredDeleter.cpp
 
-class MuzzleFlash;
 class IDDQueueCollection;
 
 extern void* BSTSingletonSDMBase_pinstanceS_MuzzleFlashQueuePolicy;                       // BSTSingletonSDM<CleanupQueue<MuzzleFlash...>>::pinstanceS
@@ -3101,7 +3105,6 @@ CloneReserverObjectQueue::CloneReserverObjectQueue() {
 
 // @f4 0x140d27a60
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSTempEffect_4096 {
-class BSTempEffect;
 template <class T>
 class NiPointer {
 public:
@@ -3172,7 +3175,6 @@ ObjQueueBase<
 
 // @f4 0x140d27c30
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSTempEffect_16 {
-class BSTempEffect;
 template <class T>
 class NiPointer {
 public:
@@ -4296,7 +4298,6 @@ struct BSTArray {  // src: RTTI
     }
 };
 
-struct PositionPlayerEvent;  // src: RTTI
 
 template <class Event>
 struct BSTEventSink {  // src: RTTI
@@ -4319,7 +4320,6 @@ struct BSTEventSource {  // src: RTTI
 };
 
 class IDDQueueCollection;  // src: RTTI
-class IGCQueue;  // src: PC_PDB_2019
 extern IDDQueueCollection* BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS;
 
 template <class T>
@@ -4887,11 +4887,6 @@ void DestroyPagedQueue(PagedQueue* q) {
 
 // @f4 0x140d29450
 namespace ns_BSTObjectArena_dtor_BipedAnim {
-// The page allocator of an object arena: pages from the game heap.  src: PC_PDB_2019 (class name)
-struct BSTObjectArenaHeapAlloc {
-    // BSTObjectArenaHeapAlloc::Deallocate  // src: PC_PDB_2019 0x141b137e0
-    void Deallocate(void* block) const;
-};
 
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -8919,11 +8914,6 @@ bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_MuzzleFlash(Object* object, v
 // @f4 0x140d2c660
 namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_MovieResource {
 // src: PC_PDB_2019 0x140d2c660
-class BINKTEXTURESET;
-struct MovieResource {
-    BINKTEXTURESET* pTextureSet;
-    unsigned int uiQueueFrame;
-};
 
 MovieResource* BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Next(void* apQueue);
 void BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Add(void* apQueue, MovieResource* apNode);
@@ -9683,14 +9673,7 @@ namespace ns_CleanupQueue_CleanupNow_MovieResourceQueuePolicy {
 extern __declspec(thread) int32_t etMemContextS;
 extern uint32_t Main_iFrameCounter;
 
-struct BINKTEXTURESET;
 
-struct MovieResource
-{
-    BINKTEXTURESET* pTextureSet;
-    uint32_t uiQueueFrame;
-    uint32_t pad0c;
-};
 
 class Movie
 {

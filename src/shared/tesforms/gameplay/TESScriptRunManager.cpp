@@ -16,11 +16,14 @@
 #include "shared/Dispatcher.h"
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
+#include "types/TESObject.h"
+#include "types/ExpressionOperand.h"
+#include "types/SCRIPT_FUNCTION.h"
+#include "types/ScriptRunner.h"
 
 // @f4 0x140556530
 namespace ns_ScriptRunner_InitActionList {
 class TESGlobal;
-class TESObject;
 
 // src: PC_PDB_2019 callee signature and reasoned layout of a script reference.
 struct SCRIPT_REFERENCED_OBJECT
@@ -57,15 +60,6 @@ public:
 enum EXPRESSION_ERROR : int;
 enum EXPRESSION_OPERATORS : int;
 
-struct ExpressionOperand
-{
-    char Type;
-    union
-    {
-        int eoLong;
-        float eoDouble;
-    } uValue;
-};
 
 template <class T, int Capacity>
 struct Stack
@@ -291,7 +285,6 @@ enum EXPRESSION_ERROR
 	EXPRESSION_ERROR_NONE = 0
 };
 
-class TESObject;
 class TESGlobal;
 class TESForm;
 
@@ -302,10 +295,6 @@ struct SCRIPT_REFERENCED_OBJECT
 	unsigned int m_uiFormID;
 };
 
-struct SCRIPT_FUNCTION
-{
-	const char* pFunctionName;
-};
 
 class ScriptCompiler
 {
@@ -522,11 +511,7 @@ struct SCRIPT_REFERENCED_OBJECT {
     int32_t uiVariableID;
 };
 
-struct SCRIPT_FUNCTION {
-    const char* pFunctionName;
-};
 
-class ScriptLocals;
 class ScriptRunner {
 public:
     uint8_t unk00[0x10];
@@ -595,11 +580,6 @@ struct Script {
     ScriptHeader m_header;
 };
 
-// src: PDB 1.10.155
-struct ScriptRunner {
-    char pad_0[0x5c]; // 92 bytes padding before m_bScriptErrorFound
-    bool m_bScriptErrorFound; // at offset 0x5c, src: PDB 1.10.155
-};
 
 // Function matches ScriptRunner_ScriptError_Script_char, 71 bytes
 // src: PDB 1.10.155

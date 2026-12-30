@@ -6,6 +6,9 @@
 #include "MemoryManager.h"
 #include <xmmintrin.h>
 #include "BSSpinLock.h"
+#include "types/ExtraLightDataStruct.h"
+#include "BSExtraData.h"
+#include "types/ExtraLightData.h"
 
 // @f4 0x140086ec0
 namespace ns_ExtraDataList_SetHealthPerc {
@@ -1033,7 +1036,6 @@ void ExtraDataList_SetWaterCurrentZoneAngularVelocity(void* self, const float* a
 }   // namespace ns_ExtraDataList_SetWaterCurrentZoneAngularVelocity
 
 // @f4 0x14009af60
-namespace ns_ExtraDataList_SetProjectedDecalWidthScale {
 // src: PC_PDB_2019 0x14009af60
 // ExtraDataList::SetProjectedDecalWidthScale(float afScale)
 
@@ -1115,7 +1117,6 @@ void ExtraDataList::SetProjectedDecalWidthScale(float afScale) throw()
     nd->width = afScale;
     ExtraDataList_AddExtra(this, nd);
 }
-}   // namespace ns_ExtraDataList_SetProjectedDecalWidthScale
 
 // @f4 0x14009b080
 namespace ns_ExtraDataList_SetProjectedDecalHeightScale {
@@ -1264,26 +1265,7 @@ extern float ExtraLightDataStruct_fDefaultEndDistanceCap;
 extern float ExtraLightDataStruct_fDefaultSpotNearClip;
 extern float ExtraLightDataStruct_fDefaultVolumetricLightIntensity;
 
-struct ExtraLightDataStruct // src: PDB 1.10.155
-{
-	float fFOV;
-	float fFade;
-	float fEndDistanceCap;
-	float fShadowDepthBias;
-	float fSpotNearClip;
-	float fVolumetricLightIntensity;
-};
 
-class BSExtraData;
-struct ExtraLightData // src: PDB 1.10.155
-{
-	void* vtable;
-	BSExtraData* pNext;
-	unsigned short usFlags;
-	unsigned char cEtype;
-	unsigned char pad[5];
-	ExtraLightDataStruct Data;
-};
 
 // src: PDB 1.10.155 - ExtraLightData::IsDefault
 bool ExtraLightData_IsDefault(ExtraLightData* p)

@@ -11,6 +11,7 @@
 #include "BSHandleRefObject.h"
 #include "shared/HandleManager.h"
 #include "BSTSingletonImplicit.h"
+#include "types/Calendar.h"
 
 // src: PC_PDB_2019 0x140d828f0
 
@@ -30,7 +31,6 @@ class BGSObjectInstance;
 class Crime;
 class ProcessLists;
 class TESDataHandler;
-class Calendar;
 
 namespace PackageNS {
     enum CRIME_TYPE { kCrimeSteal = 0 };
@@ -333,12 +333,6 @@ public:
     BSTArray<TESForm*> pNPCArray; // +0x4a0 (data at +0x4a0, size at +0x4b0)
 };
 
-class Calendar {
-public:
-    char GetDay();
-    float GetHour();
-    unsigned int GetPackedDate() const;
-};
 
 class BGSLocation {
 public:

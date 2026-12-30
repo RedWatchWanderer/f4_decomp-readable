@@ -12,6 +12,7 @@
 #include "shared/TESMagicTargetForm.h"
 #include "shared/BGSPreloadable.h"
 #include "shared/TESObjectWEAP.h"
+#include "types/BGSCollisionLayer.h"
 
 // @f4 0x1402f9e20
 namespace ns_BGSProjectile_ctor {
@@ -113,7 +114,6 @@ class TESObjectLIGH;
 class BGSExplosion;
 class BGSSoundDescriptorForm;
 class BGSTextureSet;
-class BGSCollisionLayer;
 class BGSProjectile;
 // A projectile's data record.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 // The default relaunch interval, 0.25.  src: reasoned (a constant the game reads from memory)

@@ -1,8 +1,8 @@
 #include "f4_common.h"
+#include "BSFixedString.h"
+#include "types/UI.h"
 
-class BSFixedString;
 class BSUIMessageData;
-class UI;
 enum UI_MESSAGE_TYPE {};
 namespace InterfaceStrings { ::BSFixedString const & QMainMenu(); }
 namespace InterfaceStrings { ::BSFixedString const & QPauseMenu(); }
@@ -12,10 +12,6 @@ void RevertUIFromBadSave(void);
 class BSUIMessageData {
 public:
     static void SendUIStringBoolMessage(::BSFixedString const &, ::UI_MESSAGE_TYPE, ::BSFixedString const &, bool);
-};
-class UI {
-public:
-    bool GetMenuOpen(::BSFixedString const &);
 };
 
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;

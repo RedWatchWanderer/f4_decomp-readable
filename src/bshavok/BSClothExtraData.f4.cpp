@@ -20,6 +20,14 @@
 #include "NiAVObject.h"
 #include "shared/NiQuaternion.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/hkClass.h"
+#include "types/hclClothInstance.h"
+#include "types/NiStream.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/hclTransformSet.h"
+#include "types/hclTransformSetUsage.h"
+#include "types/hclAction.h"
 
 // @f4 0x141da5d80
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -34,10 +42,6 @@ struct MemoryContextScope {
     uint32_t uiPrevious;
 };
 
-class hkClass {
-public:
-    const char* getName() const;
-};
 
 class hkRootLevelContainer {
 public:
@@ -49,13 +53,11 @@ void* hkRootLevelContainer_scalar_deleting_dtor(hkRootLevelContainer* apThis, un
 
 class hclClothData : public hkReferencedObject {};
 class hkaSkeleton : public hkReferencedObject {};
-class hclClothInstance : public hkReferencedObject {};
 class hclBSWorld : public hkReferencedObject {};
 
 const hkClass& hclClothData_staticClass();   // hclClothData::staticClass
 const hkClass& hkaSkeleton_staticClass();   // hkaSkeleton::staticClass
 
-class NiStream;
 namespace bhkStream {
     unsigned int LoadBinary(NiStream& arStream, hkRootLevelContainer*& arpRoot);
 }
@@ -367,9 +369,6 @@ public:
 class hclClothData : public hkReferencedObject
 {
 };
-class hclClothInstance : public hkReferencedObject
-{
-};
 class hclBSWorld : public hkReferencedObject
 {
 };
@@ -442,11 +441,6 @@ public:
     void* pEntries;       // 0x28
 };
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc
-{
-    ScrapHeap* pScrapHeap; // name is a guess
-};
 
 template <class T, class Allocator, unsigned int N>
 class BSTObjectArena : public Allocator
@@ -661,7 +655,6 @@ struct HeapScope {
   HeapScope() : previous(etMemContextS) { etMemContextS = 50; }
   ~HeapScope() { etMemContextS = previous; }
 };
-class hclClothInstance : public hkReferencedObject {};
 struct SimCloth {
   char simData[224];
   int runtime;
@@ -829,11 +822,8 @@ namespace ns_BSClothExtraData_SetWorld {
 // src: PC_PDB_2019 0x141da6c30 (function name and parameter)
 class hclClothData;
 class hclBSWorld;
-class hclTransformSet;
-struct hclTransformSetUsage;
 class hclSimClothInstance;
 class hclBuffer;
-class hclAction;
 
 // src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator the code sets)
 enum MEM_CONTEXT
@@ -917,16 +907,6 @@ public:
     BSReadWriteLock WorldLock;
 };
 
-// src: PDB 1.10.155 (base, virtual slots 4 to 6, the size, 0x30, gaps named by their offset)
-class hclTransformSet : public hkReferencedObject
-{
-public:
-    virtual hkResult notifyBeginAccess(const hclTransformSetUsage& );
-    virtual hkResult notifyEndAccess();
-    virtual void getDebugDisplayTransform(hkQsTransformf& ) const;
-
-    unsigned char unknown010[0x20];
-};
 
 namespace BSClothUtils
 {

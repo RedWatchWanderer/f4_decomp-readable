@@ -5,6 +5,9 @@
 #include <intrin.h>
 #include <new>
 #include "shared/hkStringMapOperations.h"
+#include "types/hkbSymbolIdMap.h"
+#include "types/hkbSymbolLinker.h"
+#include "types/hkClass.h"
 
 // @f4 0x1418b1e20
 namespace ns_hkbBehaviorLinkingUtils_allocateBehaviorDataAndStringData {
@@ -229,16 +232,7 @@ void hkbBehaviorLinkingUtils::linkBehaviors(hkArray<hkbBehaviorGraph *, hkContai
 namespace ns_hkbBehaviorLinkingUtils_linkBehaviorAttributes {
 
 
-class hkbSymbolIdMap : public hkReferencedObject
-{
-public:
-};
 
-class hkbSymbolLinker
-{
-public:
-    hkbSymbolIdMap* link(const hkStringPtr* names, int count);
-};
 
 class hkbStringData
 {
@@ -293,7 +287,6 @@ void hkbBehaviorLinkingUtils::linkBehaviorAttributes(hkbBehaviorGraph& behavior,
 
 // @f4 0x1418b26d0
 namespace ns_hkbBehaviorLinkingUtils_linkSequenceEvents {
-class hkClass;
 
 
 

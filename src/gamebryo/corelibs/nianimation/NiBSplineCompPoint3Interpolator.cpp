@@ -4,6 +4,8 @@
 #include "NiRefObject.h"
 #include <float.h>
 #include <stdint.h>
+#include "types/NiBSplineData.h"
+#include "types/NiBSplineBasisData.h"
 
 // @f4 0x141c37790
 namespace ns_NiBSplineCompPoint3Interpolator_CopyMembers {
@@ -191,8 +193,6 @@ public:
     }
 };
 
-class NiBSplineData;
-class NiBSplineBasisData;
 
 class NiBSplineInterpolator : public NiObject
 {

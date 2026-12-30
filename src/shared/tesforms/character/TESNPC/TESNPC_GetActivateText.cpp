@@ -19,6 +19,10 @@
 #include "shared/BSStaticStringT.h"
 #include "shared/BGSEquipIndex.h"
 #include "shared/HandleManager.h"
+#include "types/ActorCause.h"
+#include "types/BGSAnimationSequencer.h"
+#include "types/BGSBehaviorRootData.h"
+#include "types/BGSDialogueBranch.h"
 
 // src: PC_PDB_2019 0x1405b6fe0 (function name, parameter names and the locals)
 // src: PDB 1.10.155 (class, member, method, enumeration and layout names of the stand-in types; template parameter
@@ -27,11 +31,7 @@
 // lists: the virtual calls below need the slots the PDB numbers.
 
 class Actor;
-class ActorCause;
 class ActorValueInfo;
-class BGSAnimationSequencer;
-class BGSBehaviorRootData;
-class BGSDialogueBranch;
 class BGSEquipSlot;
 class BGSLocation;
 class BGSOutfit;

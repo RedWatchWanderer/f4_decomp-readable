@@ -15,6 +15,15 @@
 #include "shared/NiColorA.h"
 #include "NiPointer.h"
 #include "fields/BSLightingShaderProperty.h"
+#include "types/BSEffectShaderPropertyFloatController.h"
+#include "types/BSEffectShaderPropertyColorController.h"
+#include "types/BSEffectShaderProperty.h"
+#include "types/BSGeometry.h"
+#include "types/BSLightingShaderProperty.h"
+#include "types/BSShaderData.h"
+#include "types/BSShaderProperty.h"
+#include "NiAVObject.h"
+#include "types/NiAlphaProperty.h"
 
 // @f4 0x1427bd630
 namespace ns_BSShaderData_ctor {
@@ -64,8 +73,6 @@ class BSShaderTextureSet;
 class BSLightingShaderPropertyFloatController;
 class BSLightingShaderPropertyUShortController;
 class BSLightingShaderPropertyColorController;
-class BSEffectShaderPropertyFloatController;
-class BSEffectShaderPropertyColorController;
 class BSNiAlphaPropertyTestRefController;
 
 template <class T, class Allocator>
@@ -2282,38 +2289,7 @@ extern "C" void BSShaderData_LoadAndApplyMaterialData(Cls* self)
 }   // namespace ns_BSShaderData_LoadAndApplyMaterialData
 
 // @f4 0x1427c4550
-namespace ns_BSShaderData_ApplyMaterialData {
-class BSEffectShaderProperty;
-class BSGeometry;
-class BSLightingShaderProperty;
-class BSShaderData;
-class BSShaderProperty;
-class NiAVObject;
-class NiAlphaProperty;
 void * AllocateDefaultAlignedBytes(unsigned __int64);
-class BSEffectShaderProperty {
-public:
-    void LoadTextures(bool);
-};
-class BSLightingShaderProperty {
-public:
-    void MakeValidForRendering(BSGeometry *);
-    void LoadTextureSet(unsigned int);
-};
-class BSShaderData {
-public:
-    void SetupShaderFlags(BSShaderProperty *, NiAVObject *, bool, bool);
-    void SetupDataEffectMaterial(BSEffectShaderProperty *);
-    void SetupTexturesLightingShader(BSLightingShaderProperty *);
-    void SetupDataLightingShader(BSLightingShaderProperty *);
-    void SetupEffectShaderProperty(BSEffectShaderProperty *);
-    void SetupAlphaProperty(NiAlphaProperty *) const;
-    void ApplyMaterialData(BSGeometry * apTarget, bool abSwap);
-};
-class BSShaderProperty {
-public:
-    void SetFlag(unsigned int, bool);
-};
 
 uint64_t NiAlphaProperty_ctor(uint8_t *);
 
@@ -2393,7 +2369,6 @@ void BSShaderData::ApplyMaterialData(BSGeometry * apTarget, bool abSwap)
     }
     return;
 }
-}   // namespace ns_BSShaderData_ApplyMaterialData
 
 // @f4 0x1427c4800
 namespace ns_BSShaderData_CopyTemplateData {

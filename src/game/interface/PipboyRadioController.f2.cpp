@@ -2,16 +2,10 @@
 #include "f4_common.h"
 #include <float.h>
 #include "BSFixedString.h"
+#include "types/PipboyRadioController.h"
 
 // @f4 0x140c3f2c0
-namespace ns_PipboyRadioController_SetRadioStation {
 
-struct PipboyRadioController
-{
-    float fChaseStation;
-
-    void SetRadioStation(float afStation, bool abTemporary);
-};
 
 struct RadioNode
 {
@@ -106,10 +100,8 @@ void PipboyRadioController::SetRadioStation(float afStation, bool abTemporary)
         }
     }
 }
-}   // namespace ns_PipboyRadioController_SetRadioStation
 
 // @f4 0x140c3f4b0
-namespace ns_PipboyRadioController_UpdateStationChase {
 extern float fRadioStationChaseSpeed_uValue_str;
 extern float real_3f800000;
 extern float real_bf800000;
@@ -119,14 +111,6 @@ namespace RadioManager
     float QCurrentPlayerFreq();
 }
 
-class PipboyRadioController
-{
-public:
-    void SetRadioStation(float afFrequency, bool abChasing);
-    void UpdateStationChase();
-
-    float fChaseStation;    // 0x00
-};
 
 // src: PC_PDB_2019 0x140c3f4b0
 void PipboyRadioController::UpdateStationChase()
@@ -150,4 +134,3 @@ void PipboyRadioController::UpdateStationChase()
         SetRadioStation(cur, fChaseStation != FLT_MAX);
     }
 }
-}   // namespace ns_PipboyRadioController_UpdateStationChase

@@ -11,6 +11,8 @@
 #include <new>
 #include "NiPointer.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/hkTask.h"
+#include "types/hknpCharacterProxyListener.h"
 
 // @f4 0x141dd2380
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -43,11 +45,6 @@ public:
     char* m_capacityMinus16;
 };
 
-class hkTask : public hkReferencedObject
-{
-public:
-    virtual void process() = 0;
-};
 
 struct hkTaskGraph
 {
@@ -159,12 +156,6 @@ public:
     virtual void* GetTriggerSeen();   // slot 64 (+0x200); name is a guess from the task it gates
 };
 
-class hknpCharacterProxyListener
-{
-public:
-    virtual ~hknpCharacterProxyListener();
-    void* pUnknown08;   // meaning unknown
-};
 
 class bhkCharProxyController : public hknpCharacterProxyListener, public bhkCharacterController
 {

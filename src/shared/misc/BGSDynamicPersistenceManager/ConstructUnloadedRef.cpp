@@ -8,13 +8,13 @@
 #include "BSHandleRefObject.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "types/BGSLoadFormBuffer.h"
 
 namespace BGSMod { namespace Template {
     class Items;
 }}
 template<class T0, class T1> struct BSTDefaultScatterTable;
 template<class T0, class T1, template<class, class> class T2> class BSTHashMap;
-class BGSLoadFormBuffer;
 class BGSPreviewTransform;
 class BGSSaveFormBuffer;
 class BGSSoundTagComponent;

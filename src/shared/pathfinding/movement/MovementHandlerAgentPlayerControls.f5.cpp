@@ -16,6 +16,10 @@
 #include "shared/IMovementHandlerAgent.h"
 #include "BSFixedString.h"
 #include "shared/IMovementControllerRegisterInterface.h"
+#include "types/IMovementQueryDesiredDeltas.h"
+#include "types/MovementAgent.h"
+#include "types/MovementHandlerAgent.h"
+#include "types/IMovementSetPlayerControls.h"
 
 // @f4 0x140283b00
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -195,9 +199,6 @@ struct MovementHandlerAgent : MovementAgent, IMovementHandlerAgent {};
 struct IMovementSetPlayerControls {
   enum PLAYER_CONTROLLED_INPUT { kAll, kRotation, kDirection };
   virtual ~IMovementSetPlayerControls();
-};
-struct IMovementQueryDesiredDeltas {
-  virtual ~IMovementQueryDesiredDeltas();
 };
 
 class MovementHandlerAgentPlayerControls : public MovementHandlerAgent,
@@ -445,16 +446,7 @@ struct MovementTweenerAgentOutputData {
 
 
 
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-    unsigned int uiUnknown08; // meaning unknown
-    IMovementState* pMovementState; // inferred from constructor
-};
 
-class MovementHandlerAgent : public MovementAgent, public IMovementHandlerAgent {};
-struct IMovementSetPlayerControls { virtual ~IMovementSetPlayerControls(); };
-struct IMovementQueryDesiredDeltas { virtual ~IMovementQueryDesiredDeltas(); };
 struct IMovementTweenerAgent {
     virtual ~IMovementTweenerAgent();
     virtual const BSFixedString& GetAgentType() const = 0;

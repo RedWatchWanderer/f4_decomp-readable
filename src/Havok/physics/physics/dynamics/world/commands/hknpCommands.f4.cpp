@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
+#include "types/hkCommand.h"
 
 // @f4 0x14176f830
 namespace ns_hknpApiCommandProcessor_exec {
@@ -181,16 +182,6 @@ public:
     mutable hknpThreadSafetyCheck m_threadSafetyCheck;
 };
 
-class hkCommand
-{
-public:
-    enum PrimaryType {};
-
-    hkUint16 m_sizePaddedTo16;
-    hkUint8 m_filterBits;
-    hkEnum<PrimaryType, hkUint8> m_primaryType;
-    hkUint16 m_secondaryType;
-};
 
 struct hknpApiCommand : public hkCommand
 {

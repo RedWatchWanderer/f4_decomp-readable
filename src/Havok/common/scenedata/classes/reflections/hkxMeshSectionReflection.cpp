@@ -8,6 +8,8 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkRefObj.h"
+#include "types/hkContainerTempAllocator.h"
+#include "types/hkClass.h"
 
 // @f4 0x141a863e0
 namespace ns_finishLoadedObjecthkxMeshSection {
@@ -62,9 +64,6 @@ public:
 	virtual void Free(void* p, int numBytes);
 };
 
-class hkContainerTempAllocator : public hkContainerHeapAllocator
-{
-};
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 extern hkContainerTempAllocator hkContainerTempAllocator_s_alloc;
@@ -130,7 +129,6 @@ namespace ns_hkArrayUtil_destruct_hkRefPtr_hkxIndexBuffer {
 
 
 // src: Havok 2014.1.0 SDK, Common/Base/Object/hkReferencedObject.h and .inl
-class hkClass;
 
 
 // src: Havok 2014.1.0 SDK, Common/Base/Types/hkRefPtr.h and .inl
@@ -171,7 +169,6 @@ namespace ns_hkArrayUtil_destruct_hkRefPtr_hkxVertexAnimation {
 
 
 // src: Havok 2014.1.0 SDK, Common/Base/Object/hkReferencedObject.h and .inl
-class hkClass;
 
 
 // src: Havok 2014.1.0 SDK, Common/Base/Types/hkRefPtr.h and .inl

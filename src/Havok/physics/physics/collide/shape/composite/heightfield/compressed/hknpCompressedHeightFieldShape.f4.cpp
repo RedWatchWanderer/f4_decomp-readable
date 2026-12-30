@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpCompositeShape.h"
 
 // @f4 0x1414fe290
 namespace ns_hknpCompressedHeightFieldShape_ctor_hknpHeightFieldShape {
@@ -169,10 +170,6 @@ namespace hknpShapeType { enum Enum : int; }
 class hknpShapeSignals;
 struct hkcdGsk { struct Cache; };
 template<class T> class hkBlockStream { public: class Writer; };
-class hknpCompositeShape : public hknpShape {
-    char m_edgeWeldingMap[40];
-    unsigned m_shapeTagCodecInfo;
-};
 class hknpHeightFieldShapeCinfo;
 class hknpHeightFieldShape : public hknpCompositeShape {
 public:

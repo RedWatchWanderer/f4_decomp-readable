@@ -6,6 +6,7 @@
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
 #include "shared/IAIWorldLocation.h"
+#include "types/ActorPackageData.h"
 
 // @f4 0x140f56bc0
 namespace ns_GuardActorPackageData_LoadGame {
@@ -163,11 +164,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 
 class PackageTarget;
 
-// Per-actor data of a package.  src: PC_PDB_2019 ActorPackageData
-class ActorPackageData {
-public:
-    virtual ~ActorPackageData();
-};
 
 // Per-actor data of a guard package.  src: PC_PDB_2019 GuardActorPackageData (layout)
 class GuardActorPackageData : public ActorPackageData {
@@ -260,11 +256,6 @@ public:
 };
 
 
-class ActorPackageData
-{
-public:
-    const void* const* vtable;
-};
 
 class GuardActorPackageData : public ActorPackageData
 {

@@ -45,6 +45,11 @@
 #include "BSTEventSource.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "types/NiNode.h"
+#include "types/NiDefaultAVObjectPalette.h"
+#include "types/IRendererResourceManager.h"
+#include "shared/BSTSmallIndexScatterTableUtil.h"
 
 // @f4 0x141caeb30
 namespace ns_BSTextureStreamer_ChunkDesc_ctor {
@@ -5551,10 +5556,6 @@ class NiTexture : public NiRefObject {
 };
 
 
-struct BSTObjectArenaHeapAlloc {
-    void* Allocate(unsigned int size) const;
-    void Deallocate(void* ptr) const;
-};
 
 namespace BSTextureStreamer {
     struct TextureModifyBatchNoLimit;
@@ -9057,8 +9058,6 @@ namespace ns_BSTextureStreamer_Manager_GetDesc {
 // layouts of the stand-in types; untouched ranges are gaps named by their offset)
 
 class NiTexture;
-class NiNode;
-class NiDefaultAVObjectPalette;
 
 namespace BSGraphics
 {
@@ -9195,46 +9194,6 @@ public:
     MEM_CONTEXT iOldMemContext;  // 00
 };
 
-// src: PDB 1.10.155 (the destructor in slot 0; the other slots by their offset, the two the game calls named)
-class IRendererResourceManager
-{
-public:
-    virtual ~IRendererResourceManager();
-    virtual void* unknown008();
-    virtual void* unknown010();
-    virtual void* unknown018();
-    virtual void* CreateTriShapeRendererData();
-    virtual void* CreateSubIndexTriShape();
-    virtual void* IncRefTriShape();
-    virtual void* DecRefTriShape();
-    virtual void* unknown040();
-    virtual void* unknown048();
-    virtual void* IncRefDynamicTriShape();
-    virtual void* DecRefDynamicTriShape();
-    virtual void ConvertBSTriShapeToBSDynamicTriShape(NiNode*, NiDefaultAVObjectPalette*) = 0;
-    virtual void ApplyMaterials(NiAVObject*) = 0;
-    virtual void SetTriShapeStreamDynamicFlags(unsigned int) = 0;
-    virtual void* CreateParticleShape() = 0;
-    virtual void* IncRefParticleShape() = 0;
-    virtual void* DecRefParticleShape() = 0;
-    virtual void* CreateLineShape();
-    virtual void* unknown098();
-    virtual void* unknown0a0();
-    virtual void* unknown0a8();
-    virtual void* IncRefLines();
-    virtual void* DecRefLines();
-    virtual void* IncRefDynamicLines();
-    virtual void* DecRefDynamicLines();
-    virtual void* LoadTexture();
-    virtual void* unknown0d8();
-    virtual void CreateStreamingTexture(NiTexture*, const void*, void*) = 0;
-    virtual bool ReadStreamingTextureData(NiTexture*, void*) = 0;
-    virtual bool CreateStreamingTextureArraySlice(NiTexture*, const void*, void*, unsigned int) = 0;
-    virtual bool ReadStreamingTextureDataToArraySlice(NiTexture*, void*, unsigned int) = 0;
-    virtual void* IncRefTexture();
-
-    static IRendererResourceManager* pInstance;
-};
 
 // IRendererResourceManager::pInstance (src: PDB 1.10.155), a static member the shared map does not name
 extern IRendererResourceManager* IRendererResourceManager_pInstance;
@@ -10909,10 +10868,6 @@ template <class T> struct BSTArray {
 };
 
 extern unsigned int BSTSmallIndexScatterTableUtil_uiInvalidTableA[];
-class BSTSmallIndexScatterTableUtil {
-public:
-  static void InitializeToUnoccupied(unsigned int *apTableA, unsigned int auiSize) throw();
-};
 struct BSTSmallIndexScatterTable {
   void *pAccess;
   unsigned int *pTableA;

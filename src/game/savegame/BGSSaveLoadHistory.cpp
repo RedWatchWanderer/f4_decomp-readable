@@ -14,6 +14,8 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSSaveLoadFile.h"
 
 // @f4 0x140ce9b70
 void BSTArrayHeapAllocator_ctor();
@@ -149,15 +151,7 @@ void BGSSaveLoadHistory::AddNoteVarArgs(const char* format, char* args)
 
 // @f4 0x140ce9e10
 namespace ns_BGSSaveLoadHistory_Load {
-class BGSLoadGameBuffer;
-class BGSSaveLoadFile;
 class BGSSaveLoadHistory;
-class BGSLoadGameBuffer {
-public:
-    void Load(BGSSaveLoadFile *);
-    char * LoadStringA(char *);
-    void LoadDataEndian(void *, unsigned int, unsigned int);
-};
 class BGSSaveLoadHistory {
 public:
     void Load(BGSSaveLoadFile * apFile);

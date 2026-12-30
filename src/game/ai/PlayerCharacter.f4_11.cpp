@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "types/BGSEntryPointFunctionDataActivateChoice.h"
 
 // @f4 0x140eba720
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -442,7 +443,6 @@ public:
     BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spInstanceData;
 };
 
-class BGSEntryPointFunctionDataActivateChoice;
 
 // src: PDB 1.10.155 (the entry point used here, HandleEntryPoint and its parameters); a private stand-in until include/
 // has it

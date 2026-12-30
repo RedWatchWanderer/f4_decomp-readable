@@ -2,6 +2,8 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_Actor
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/bhkNPCollisionObject.h"
+#include "AIProcess.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_Actor[16 * 4];
 
 // @f4 0x140d703b0
@@ -35,15 +37,7 @@ private:
     float x, y, z;
 };
 
-class bhkNPCollisionObject {
-public:
-    bool GetAabb(hkAabb& bounds) const;
-};
 
-class AIProcess {
-public:
-    bhkNPCollisionObject* GetPoseBound() const;
-};
 
 class Actor {
 public:

@@ -12,6 +12,8 @@
 #include "shared/VirtualObject.h"
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
+#include "types/NiStream.h"
+#include "types/NiSearchPath.h"
 
 // @f4 0x141db9990
 // Clears the top bit of each 32-bit lane of the vector (the absolute value of four floats) and returns it.
@@ -39,13 +41,6 @@ namespace ns_bhkStream_SaveBinary_hkVector4f {
 // src: PC_PDB_2019 0x141db99d0
 
 
-class NiStream
-{
-public:
-    virtual ~NiStream();
-    uint8_t m_aucHeaderAndState[0x398];
-    NiBinaryStream* m_pkOstr;
-};
 
 
 
@@ -248,7 +243,6 @@ public:
     void Save(const void* buf, unsigned int n) { m_uiStreamPos += Write(buf, n); }
 };
 
-class NiSearchPath;
 class NiStream
 {
 public:
@@ -526,12 +520,6 @@ namespace ns_bhkStream_LoadBinary_hkQsTransformf {
 // translation, a rotation quaternion and a scale (three, four and three floats) from the stream.
 
 
-// src: PC_PDB_2019 (NiStream, reduced)
-class NiStream {
-public:
-    char pad000[0x398];
-    NiBinaryStream* m_pkIstr;   // 398
-};
 
 // src: Gamebryo (NiStreamLoadBinary)
 inline void NiStreamLoadBinary(NiStream& arStream, float& afValue)
@@ -564,13 +552,6 @@ void bhkStream::LoadBinary(NiStream& arStream, hkQsTransformf& arTransf)
 
 // @f4 0x141dbac00
 namespace ns_NiBinaryStreamSave_hkVector4f {
-// Reads and writes Gamebryo object files.  src: RTTI
-class NiStream {
-public:
-    uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
-};
 
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)

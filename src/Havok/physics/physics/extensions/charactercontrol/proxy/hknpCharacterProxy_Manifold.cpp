@@ -19,6 +19,10 @@
 #include "shared/hknpShapeQueryInfo.h"
 #include "shared/hknpSimulation.h"
 #include "havok_base.h"
+#include "types/_LIST_ENTRY.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/hkBlockStreamCommandWriter.h"
 
 // @f4 0x141a8ae50
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -38,9 +42,6 @@ template<class T0, class T1, class T2> struct hkSignal3;
 template<class T0> class hknpGrid;
 template<class T0, class T1, int V2, class T3> struct hkFreeListArray;
 template<class T0> struct hkFreeListArrayElement;
-struct _LIST_ENTRY;
-struct _RTL_CRITICAL_SECTION;
-struct _RTL_CRITICAL_SECTION_DEBUG;
 class hkBitField;
 namespace hkBlockStreamBase {
 	struct Block;
@@ -57,7 +58,6 @@ namespace hkBlockStreamBase {
 namespace hkBlockStreamBase {
 	class Writer;
 }
-class hkBlockStreamCommandWriter;
 class hkCommand;
 class hkCriticalSection;
 class hkIntSpaceUtil;
@@ -300,15 +300,6 @@ public:
 	hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_mutableShapeInfos;
 	hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_freeMutableShapeInfos;
 	hkBool m_isAnyShapeMutated;
-};
-struct _RTL_CRITICAL_SECTION
-{
-	_RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-	long LockCount;
-	long RecursionCount;
-	void* OwningThread;
-	void* LockSemaphore;
-	unsigned __int64 SpinCount;
 };
 class hkCriticalSection
 {
@@ -1409,13 +1400,6 @@ struct LocalAlloc {
 struct Elem {
     uint8_t unk00[64];
 };
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
 public:
@@ -1447,13 +1431,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[64];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {

@@ -25,6 +25,7 @@
 #include "shared/FixedString.h"
 #include "shared/ListNode.h"
 #include "fields/ExtraMissingRefIDs.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x1400ad5b0
 namespace ns_BSTArrayIterator_operator_mul_RefrInteraction {
@@ -273,7 +274,6 @@ TESWorldSpace* LookupWorldSpace(void* context, const uint32_t* formID)
 
 // @f4 0x1400ad810
 namespace ns_LinkedRefFinder_operator_call {
-class BGSKeyword;
 
 struct BSHandleRefObject {
     virtual ~BSHandleRefObject();

@@ -5,6 +5,9 @@
 #include "BSFixedString.h"
 #include "NiExtraData.h"
 #include <float.h>
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "types/bhkICharOrientationController.h"
 
 // @f4 0x141e165c0
 namespace ns_bhkQuadOrientationController_ctor {
@@ -40,11 +43,6 @@ public:
 
 template <class T> class BSTSmartPointer { public: T* pObject; };
 
-class NiObjectNET {
-public:
-    NiExtraData* GetExtraData(const BSFixedString& arName) const;
-};
-class NiAVObject : public NiObjectNET {};
 
 namespace BSConnectPoint {
 class Parent;
@@ -105,10 +103,6 @@ uint32_t GetMaterialForShape(const hknpShape* apShape, uint32_t auiKey);
 extern BSFixedString BSConnectPoint_Parents_TagS;
 extern uint32_t bhkCharacterController_uiBumperMaterialIDS;
 
-class bhkICharOrientationController {
-public:
-    virtual ~bhkICharOrientationController() {}
-};
 
 class bhkQuadOrientationController : public bhkICharOrientationController {
 public:

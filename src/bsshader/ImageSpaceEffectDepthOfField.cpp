@@ -6,6 +6,7 @@
 #include <new>
 #include "shared/ImageSpaceEffectParam.h"
 #include "MemoryManager.h"
+#include "types/ImageSpaceTexture.h"
 
 // @f4 0x1428d0750
 namespace ns_ImageSpaceEffectDepthOfField_ctor {
@@ -150,7 +151,6 @@ template <class T> struct EffectArray {
   }
 };
 
-struct ImageSpaceTexture;
 class ImageSpaceManager;
 class ImageSpaceEffect {
 public:

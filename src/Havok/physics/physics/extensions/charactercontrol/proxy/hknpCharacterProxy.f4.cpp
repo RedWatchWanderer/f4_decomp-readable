@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "shared/hkSignal.h"
+#include "types/hkSurfaceConstraintInteraction.h"
 
 // @f4 0x141a6c310
 #pragma push_macro("hkSse_DP1")
@@ -194,10 +196,6 @@ struct hkPodArray {
     }
 };
 
-class hkSignal {
-public:
-    void unsubscribeAll(void* object);
-};
 
 class hknpWorld : public hkReferencedObject {
 public:
@@ -659,10 +657,6 @@ inline void hkDeallocateStackInline(T* elements, int numElements)
     hkStackAllocator().blockFree(elements, numBytes);
 }
 
-// class key unknown (no RTTI)
-struct hkSurfaceConstraintInteraction {
-    uint8_t data[0x10];  // src: reasoned (the size the code uses)
-};
 
 // Havok's heap allocator for containers.  src: modding community (Buffout 4 PDB)
 class hkMemoryAllocator {

@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/BGSKeyword.h"
 
 // src: PC_PDB_2019 0x140b1b950 (function name, parameter and locals)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -244,7 +245,6 @@ public:
     uint8_t unknownF50[0xD0];
 };
 
-class BGSKeyword;
 class TESContainer;
 
 // src: PDB 1.10.155 (base, size)

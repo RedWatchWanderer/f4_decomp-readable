@@ -9,6 +9,11 @@
 #include "BSPointerHandle.h"
 #include "shared/TESModel.h"
 #include "shared/TESDataHandler.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BaseExtraList.h"
+#include "types/ExtraActivateRefChildren.h"
+#include "types/ExtraGroupConstraint.h"
+#include "types/ExtraActorValueStorage.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 template <class T> class NiPointer {
@@ -70,18 +75,7 @@ class BGSLoadFormData {
     unsigned short usFlags;
     unsigned char FormInfo, cVersion;
 };
-class BGSLoadGameBuffer {
-  public:
-    virtual ~BGSLoadGameBuffer();
-    char Buffer[24];
-    unsigned iBufferSize, iBufferPosition;
-};
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData {};
-class BaseExtraList {
-  public:
-    BSExtraData *pHead, **ppTail;
-    unsigned char *pFlags;
-};
 class ExtraDataList : public BSIntrusiveRefCounted {
   public:
     BaseExtraList ExtraData;
@@ -115,10 +109,6 @@ struct ExtraMapMarker : BSExtraData {
     MapMarkerData *pMapData;
 };
 struct REF_ACTIVATE_DATA;
-struct ExtraActivateRefChildren : BSExtraData {
-    BSSimpleList<REF_ACTIVATE_DATA *> ChildList;
-    float fActivateChildrenTimer;
-};
 class RefrInteraction;
 struct ExtraActorInteraction : BSExtraData {
     BSTArray<BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount>,
@@ -172,19 +162,11 @@ extern BSContainer::ForEachResult BSTArray_ForEach_lambda_6accfa94(void *, const
 extern void BGSDestructibleObjectForm_SetSelfDamage(TESObjectREFR *, unsigned);
 extern bool TESObjectREFR_GetTemporarilyPersistent(const TESObjectREFR *);
 extern void TESObjectREFR_SetRefPersists(TESObjectREFR *, bool);
-class ExtraGroupConstraint : public BSExtraData {
-  public:
-    void Revert(TESObjectREFR *);
-};
 class ExtraScriptedAnimDependence : public BSExtraData {
   public:
     void Revert(TESObjectREFR &);
 };
 extern bool AnimationUtils_CullBoneHelper(TESObjectREFR &, const BSFixedString &, bool, BSFixedString &);
-class ExtraActorValueStorage : public BSExtraData {
-  public:
-    void Revert();
-};
 class ExtraObjectBreakable : public BSExtraData {
   public:
     void Revert(TESObjectREFR &);

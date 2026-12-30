@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include <type_traits>
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // Collects the subgraph root data of an actor whose subgraphs were replaced while the game was loading them.
 // src: PC_PDB_2019 0x140e71d60  (AIProcess::GetLoadedButToBeReplacedRootData)
@@ -39,10 +40,6 @@ struct BGSBehaviorRootData
 void BSTObjectArenaScrapAllocBase_ctor(void* apAllocator);   // BSTObjectArenaScrapAllocBase::BSTObjectArenaScrapAllocBase
 
 
-// src: PDB 1.10.155
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
-{
-};
 
 // A queue of values kept in pages of N, walked with Begin() and End().  src: PDB 1.10.155
 template <class T, class Allocator, unsigned int N>

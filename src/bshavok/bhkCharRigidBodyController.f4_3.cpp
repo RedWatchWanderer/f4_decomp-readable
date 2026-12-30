@@ -9,6 +9,8 @@
 #include "BSTEventSource.h"
 #include "NiPointer.h"
 #include "stddef.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/hknpCharacterRigidBodyListener.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_bhkCharRigidBodyController[16 * 4];
 
 // @f4 0x141dca1a0
@@ -70,7 +72,6 @@ public:
 };
 
 class hknpSolverData;
-class bhkNPCollisionObject;
 
 // src: reasoned (64-byte contact record)
 class hknpCharacterRigidBody
@@ -185,12 +186,6 @@ public:
     hkUint8 m_unk304[0x14c];
 };
 
-class hknpCharacterRigidBodyListener
-{
-public:
-    virtual ~hknpCharacterRigidBodyListener();
-    hkUint8 m_unk08[0x8];
-};
 
 bool bhkNPCollisionObject_IsPendingAddToWorld(bhkCharacterController* apController);   // bhkNPCollisionObject::IsPendingAddToWorld (folded body)
 

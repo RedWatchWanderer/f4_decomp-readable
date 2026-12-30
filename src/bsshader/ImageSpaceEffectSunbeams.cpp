@@ -11,6 +11,7 @@
 #include "shared/ImageSpaceEffectParam.h"
 #include "shared/NiTPrimitiveArray.h"
 #include "shared/NiColor.h"
+#include "types/ImageSpaceEffectSunbeams.h"
 
 // @f4 0x142870e60
 namespace ns_ImageSpaceEffectSunbeams_ctor {
@@ -157,17 +158,11 @@ bool ImageSpaceEffectSunbeams::UpdateParams(ImageSpaceEffectParam*)
 }   // namespace ns_ImageSpaceEffectSunbeams_UpdateParams
 
 // @f4 0x142871410
-namespace ns_ImageSpaceEffectSunbeams_ReturnTextures {
-class ImageSpaceEffectSunbeams {
-public:
-    virtual void ReturnTextures();
-};
 
 // src: RTTI identifies the owner. The modding community documents this ImageSpaceEffect slot.
 void ImageSpaceEffectSunbeams::ReturnTextures()
 {
 }
-}   // namespace ns_ImageSpaceEffectSunbeams_ReturnTextures
 
 // @f4 0x142871420
 namespace ns_ImageSpaceEffectSunbeams_lambda_006046ef_ctor {

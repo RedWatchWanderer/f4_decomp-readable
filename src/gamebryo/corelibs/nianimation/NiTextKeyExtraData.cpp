@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "types/NiTextKey.h"
 
 // @f4 0x141c46af0
 void NiExtraData_LinkObject();
@@ -174,11 +175,6 @@ struct NiExtraData : NiObject
     BSFixedString m_kName;
 };
 
-struct NiTextKey
-{
-    float m_fTime;
-    BSFixedString m_kText;
-};
 
 struct NiTextKeyExtraData : NiExtraData
 {

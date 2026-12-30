@@ -12,6 +12,16 @@
 #include "Setting.h"
 #include "BSTAlignedHeapArrayAllocatorBase.h"
 #include "shared/BSTAtomicValue.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSGeometry.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/BSLines.h"
+#include "types/BSLight.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/BSMultiIndexTriShape.h"
 
 // @f4 0x1427d04c0
 namespace ns_BSFadeNode_ctor {
@@ -113,19 +123,13 @@ class NiControllerManager;
 class NiCollisionObject;
 class NiAVObjectPalette;
 class NiSwitchNode;
-class BSMultiBoundNode;
-class BSGeometry;
 class NiTriStrips;
 class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
 class NiGeometry;
 class NiTriBasedGeom;
 class NiTriShape;
 class NiParticles;
 class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
@@ -140,7 +144,6 @@ class PerformOpFunc;
 class NiAlphaProperty;
 class NiCullingProcess;
 class NiExtraDataContainer;
-class BSLight;
 
 // src: PC_PDB_2019 NiRTTI
 struct NiRTTI
@@ -633,8 +636,6 @@ public:
     T* m_pObject;
 };
 
-class NiTimeController;
-class NiExtraDataContainer;
 class NiObjectNET : public NiRefObject {
 protected:
     NiObjectNET();
@@ -726,7 +727,6 @@ namespace ns_DoBuildGeomArray_Recurse {
 class NiAVObject;
 class NiNode;
 class BSGeometry;
-class BSMultiIndexTriShape;
 class NiSwitchNode;
 class BSFadeNode;
 class BSShaderProperty;

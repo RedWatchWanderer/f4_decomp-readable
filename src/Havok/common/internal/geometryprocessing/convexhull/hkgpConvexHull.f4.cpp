@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <new>
 #include "shared/hkStridedVertices.h"
+#include "types/hkgpConvexHull.h"
 
 // @f4 0x141811d50
 namespace ns_hkgpConvexHull_buildPlanar_hkStridedVertices {
@@ -1794,14 +1795,12 @@ hkSimdFloat32 hkgpConvexHullImpl::getEdgeLengths() const {
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hkgpConvexHullImpl_getOrientedBoundingBox {
 #define g_vectorfConstants g_vectorfConstants_2
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 #define hkSse_floatThree hkMath_hkSse_floatThree
 
 
 class hkFourTransposedPointsf;
-class hkgpConvexHull;
 class hkgpConvexHullImpl {
 public:
   struct HullVertex {
@@ -1904,7 +1903,6 @@ void hkgpConvexHullImpl::getOrientedBoundingBox(
   worldTransform.getTranslation().addMul(
       -halfDepth, worldTransform.getRotation().getColumn<2>());
 }
-}   // namespace ns_hkgpConvexHullImpl_getOrientedBoundingBox
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")

@@ -6,6 +6,14 @@
 #include "TESForm.h"
 #include "shared/BGSAimModel.h"
 #include "shared/BGSPreloadable.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSImpactDataSet.h"
+#include "types/BGSInstanceNamingRules.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/BGSEquipType.h"
+#include "types/BGSBlockBashData.h"
+#include "types/BGSInstanceNamingRulesForm.h"
 
 struct FORM {
   unsigned int form;
@@ -63,11 +71,6 @@ const float kDefaultSightedTransitionSeconds = 0.25f;
 const float kDefaultColorRemappingIndex = 0.0f;
 
 class ActorValueInfo;
-class BGSEquipSlot;
-class BGSImpactDataSet;
-class BGSInstanceNamingRules;
-class BGSKeyword;
-class BGSMaterialSwap;
 class BGSMaterialType;
 class BGSProjectile;
 class BGSSoundDescriptorForm;
@@ -137,12 +140,6 @@ public:
   static void LoadChunk(BGSDestructibleObjectForm *apDestruct,
                         TESFile *apFile);
 };
-class BGSEquipType : public BaseFormComponent {
-public:
-  virtual BGSEquipSlot *GetEquipSlot(const TBO_InstanceData *apData) const;
-  virtual void SetEquipSlot(BGSEquipSlot *apSlot);
-  BGSEquipSlot *pEquipSlot;
-};
 class BGSMessageIcon : public BaseFormComponent {
 public:
   TESIcon Icon;
@@ -152,11 +149,6 @@ class BGSPickupPutdownSounds : public BaseFormComponent {
 public:
   BGSSoundDescriptorForm *pPickupSound;
   BGSSoundDescriptorForm *pPutdownSound;
-};
-class BGSBlockBashData : public BaseFormComponent {
-public:
-  BGSImpactDataSet *pBlockBashImpactDataSet;
-  BGSMaterialType *pAltBlockMaterialType;
 };
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
 public:
@@ -170,10 +162,6 @@ public:
   unsigned int uiChunkOffset;
   unsigned int DescriptionText; // a deferred-load localized string id
   static void LoadDescriptionData(TESDescription *apDesc, TESFile *apFile);
-};
-class BGSInstanceNamingRulesForm : public BaseFormComponent {
-public:
-  BGSInstanceNamingRules *pInstanceNamingRules;
 };
 class BGSAttachParentArray : public BaseFormComponent {
 public:

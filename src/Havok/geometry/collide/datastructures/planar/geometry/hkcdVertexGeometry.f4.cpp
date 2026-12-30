@@ -3,12 +3,13 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkcdPlanarEntityDebugger.h"
+#include "types/hkcdPlanarEntity.h"
 
 // @f4 0x141fdd9d0
 namespace ns_hkcdVertexGeometry_ctor {
 // src: PC_PDB_2019 0x141fdd9d0
 
-class hkcdPlanarEntityDebugger;
 
 
 
@@ -19,12 +20,6 @@ public:
     virtual ~hkcdPlanarGeometryPlanesCollection();
 };
 
-// The debugger an entity reports to.
-class hkcdPlanarEntityDebugger : public hkReferencedObject
-{
-public:
-    virtual ~hkcdPlanarEntityDebugger();
-};
 
 // Havok's planar entity base: a reference to its debugger.
 class hkcdPlanarEntity : public hkReferencedObject
@@ -160,11 +155,6 @@ hkcdVertexGeometry::~hkcdVertexGeometry() {
 
 // @f4 0x141fde220
 namespace ns_hkcdVertexGeometry_weldIdenticalVertices {
-class hkcdPlanarEntityDebugger;
-class hkcdPlanarEntity : public hkReferencedObject
-{
-    hkRefPtr<hkcdPlanarEntityDebugger> uiUnknown10; // meaning unknown
-};
 class hkcdPlanarGeometryPlanesCollection;
 class hkcdVertexGeometry : public hkcdPlanarEntity
 {
@@ -219,11 +209,6 @@ void hkcdVertexGeometry::weldIdenticalVertices()
 // @f4 0x141fe0fb0
 namespace ns_hkcdVertexGeometry_weldIdenticalEdges {
 extern const hkVector4fComparison hkVector4fComparison_maskToComparison_28_hkcdVertexGeometry;
-class hkcdPlanarEntity : public hkReferencedObject {
-public:
-    class Debugger;
-    Debugger* m_debugger;
-};
 class hkcdPlanarGeometryPlanesCollection;
 class hkcdVertexGeometry : public hkcdPlanarEntity {
 public:
@@ -291,11 +276,7 @@ public:
     void set(int i) { m_words[i >> 5] |= 1u << (i & 31); }
     int get(int i) const { return (m_words[i >> 5] >> (i & 31)) & 1; }
 };
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometryPlanesCollection;
-class hkcdPlanarEntity : public hkReferencedObject {
-    hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;
-};
 class hkcdVertexGeometry : public hkcdPlanarEntity {
 public:
     typedef hkHandle<unsigned, 0xffffffffu, struct EdgeIdDiscriminant> EdgeId;
@@ -461,7 +442,6 @@ public:
 	hkArray<Plane, hkContainerHeapAllocator> m_planes;
 };
 
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarEntity : public hkReferencedObject
 {
 public:

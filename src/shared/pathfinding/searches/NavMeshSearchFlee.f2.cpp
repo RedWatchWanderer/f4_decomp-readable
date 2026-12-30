@@ -4,6 +4,10 @@
 #include <math.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "types/BSNavmeshVertex.h"
+#include "types/BSNavmeshTriangle.h"
+#include "types/BSFastNavmeshTriLocation.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x1407894c0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -12,29 +16,9 @@ namespace ns_NavMeshSearchFlee_SetNodeData {
 
 class BSNavmesh;
 
-// src: PC_PDB_2019 (BSNavmeshVertex: its location)
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
-};
 
-// src: PC_PDB_2019 (BSNavmeshTriangle, 24 bytes): the three vertex indices first
-struct BSNavmeshTriangle
-{
-    unsigned short Vertices[3];
-    char pad06[0x18 - 6];
-};
 
-// src: PC_PDB_2019 (BSFastNavmeshTriLocation)
-struct BSFastNavmeshTriLocation
-{
-    BSNavmesh* pNavmesh;        // 0x00
-    unsigned short usTriangle;  // 0x08
-    char pad0a[6];
-    NiPoint3 Location;          // 0x10
-};
 
-struct BSFastNavmeshEdgeHandle;
 
 // src: PC_PDB_2019 (AStarNode<T, L>, 96 bytes; the members used here)
 template <class T, class L>

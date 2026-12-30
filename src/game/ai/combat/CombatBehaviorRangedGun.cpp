@@ -52,6 +52,17 @@
 #include "shared/ActorStance.h"
 #include "NiAVObject.h"
 #include "fields/CombatBehaviorThread.h"
+#include "types/CombatController.h"
+#include "types/CombatBehaviorController.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatBehaviorTreeCreateContextNodeBase.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "shared/TESObjectWEAP.h"
+#include "types/TBO_InstanceData.h"
+#include "shared/BGSObjectInstance.h"
 
 // @f4 0x14088e2e0
 namespace ns_CombatBehaviorRangedGun_lambda_3763db3e_ctor {
@@ -994,7 +1005,6 @@ public:
 
 extern "C" __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-class BGSLoadGameBuffer;
 
 class CombatProjectileAimController {
 public:
@@ -1178,46 +1188,16 @@ uint64_t CombatBehaviorContextGun_SaveGame(uint64_t self, uint64_t apSaveGameBuf
 
 // @f4 0x1408904f0
 namespace ns_CombatBehaviorContextGun_LoadGame {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-};
-
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 
 
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
 
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
 };
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -1230,18 +1210,7 @@ public:
 class CombatProjectileAimController : public CombatObject {
 };
 
-class TESForm;
-class TESObjectWEAP;
-class TBO_InstanceData;
 
-// An object with its instance data.  src: PC_PDB_2019 BGSObjectInstance
-class BGSObjectInstance {
-public:
-    void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
-
-    TESForm* pObject;
-    TBO_InstanceData* spInstanceData;
-};
 
 // An object instance of one form type.  src: PC_PDB_2019 BGSObjectInstanceT
 template <class T>
@@ -1249,14 +1218,6 @@ class BGSObjectInstanceT : public BGSObjectInstance {
 };
 
 
-// A timer on the combat AI clock.  src: PC_PDB_2019 AITimer
-class AITimer {
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    float fStartTime;
-    float fTargetTime;
-};
 
 // Reads a four-byte value from a save game.  src: f4decomp_symbols.json (LoadFourByteField)
 void LoadFourByteField(uint32_t& arValue, BGSLoadGameBuffer* apLoadGameBuffer);
@@ -1312,7 +1273,6 @@ void CombatBehaviorContextGun::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 namespace ns_CombatBehaviorGunBurstFire_Enter {
 class TESObjectCELL;
 
-class HandleManager;
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject() throw();
@@ -1758,7 +1718,6 @@ namespace ns_CombatBehaviorGunFire_Enter {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
 class Actor;
-class CombatBehaviorTreeNode;
 template <int A, int B> class BSUntypedPointerHandle;
 template <class T> class NiPointer;
 
@@ -2136,7 +2095,6 @@ void CombatBehaviorGunSuppressiveFire::Exit()
 namespace ns_CombatBehaviorGunFireCharge_Enter {
 class TESObjectCELL;
 
-class HandleManager;
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject() throw();
@@ -2685,12 +2643,7 @@ void CombatBehaviorGunSuppressiveFireCharge::Exit()
 
 // @f4 0x140891880
 namespace ns_CombatBehaviorGunReload_ProcessEvent {
-class Actor;
 
-class Actor {
-public:
-  unsigned int GetCurrentAmmoCount(BGSEquipIndex aIndex);
-};
 
 namespace ActionInput {
 struct Data {
@@ -2884,9 +2837,6 @@ extern "C" void CombatBehaviorGunReloadBehindCover_SaveGame(Target* self, Buffer
 
 // @f4 0x140892740
 namespace ns_CombatBehaviorGunReloadBehindCover_LoadGame {
-class BGSLoadFormBuffer;
-class BGSLoadGameBuffer;
-class CombatObjectSaveLoadManager;
 
 
 
@@ -2913,12 +2863,6 @@ class CombatPath : public CombatObject
 public:
 };
 
-class BGSLoadGameBuffer
-{
-public:
-    // src: PC_PDB_2019 0x140d06e20
-    void LoadDataEndian(void*, unsigned int, unsigned int);
-};
 
 template <class, class, class, class> class CombatObjectT;
 template <>
@@ -2929,9 +2873,6 @@ public:
     static CombatObject* Load(BGSLoadGameBuffer*);
 };
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
 
 // src: PC_PDB_2019 0x140892740 (function name)
 // src: PDB 1.10.155 (parameter names, class names, member names, member types, base classes)
@@ -5869,18 +5810,7 @@ struct CombatBehaviorGunReloadBehindCover : CombatBehaviorGunReload
 };
 
 // src: PDB 1.10.155 (CombatBehaviorThread)
-class CombatController;
-struct CombatBehaviorController
-{
-    char pad0[0x68];
-    CombatController* pCombatController;
-};
 
-struct CombatBehaviorThread
-{
-    char pad0[0x158];
-    CombatBehaviorController* pController;
-};
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
@@ -7109,7 +7039,6 @@ void CombatBehaviorTreeCreateContextNode1_Enter_CombatBehaviorContextGun(Context
 namespace ns_CombatBehaviorTreeNodeObject_Enter_IndexChildSelector {
 
 // src: PDB 1.10.155
-class CombatBehaviorTreeNode;
 struct CombatBehaviorThread
 {
     CombatBehaviorStack Stack;          // 0x000
@@ -7613,7 +7542,6 @@ void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorGunReload(Guarde
 
 // @f4 0x1408976d0
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextGun_Exit {
-class CombatBehaviorTreeNode;
 
 class CombatBehaviorContextGun
 {
@@ -7696,14 +7624,6 @@ public:
     ObjectPtr ContextPtr;                       // 0x128
 };
 
-class CombatBehaviorTreeCreateContextNodeBase
-{
-public:
-    virtual void v0();
-    virtual void GetName();
-    virtual void Enter();
-    char pad08[0x28 - 0x8];
-};
 
 template <class Context>
 class CombatBehaviorTreeCreateContextNode : public CombatBehaviorTreeCreateContextNodeBase
@@ -9370,13 +9290,6 @@ extern "C" void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGunSuppr
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGunSuppressiveFireCharge {
 
 
-// src: PDB 1.10.155
-struct CombatBehaviorThread
-{
-    CombatBehaviorStack Stack;
-    unsigned char StackFrameArray[0x110];
-    unsigned int uiStackPosition;
-};
 
 void CombatBehaviorStack_CheckBuffer(CombatBehaviorStack* stack, unsigned int newSize);
 void AITimer_LoadGame(AITimer* timer, void* buffer);

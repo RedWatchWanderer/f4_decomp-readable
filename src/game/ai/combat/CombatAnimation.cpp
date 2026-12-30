@@ -27,6 +27,9 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "Actor.h"
 #include "BSTSingletonImplicit.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BGSAction.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140ff9560
 namespace ns_CombatAnimation_lambda_3917b636_operator_call {
@@ -439,12 +442,6 @@ public:
     float z;
 };
 
-// src: PC_PDB_2019 (TESObjectREFR, reduced)
-class TESObjectREFR
-{
-public:
-    float GetScale() const;
-};
 
 namespace AnimationSystemUtils
 {
@@ -638,7 +635,6 @@ class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
@@ -747,7 +743,6 @@ bool CombatAnimation::GetLocationForDistance(float afDistance, float& arfTime, N
 
 // @f4 0x140ff9ed0
 namespace ns_CombatAnimation_GetEventTime {
-struct BSFixedString;
 struct CombatAnimation;
 
 bool CombatAnimation_LoadClipData(CombatAnimation* apCombatAnimation);
@@ -947,7 +942,6 @@ namespace ns_CombatAnimation_Execute_TESObjectREFR {
 // CombatAnimation::Execute (Game/AI/Combat/CombatAnimation.cpp): builds a combat animation for the actor and runs its
 // action once.
 
-class BGSAction;
 
 // src: PC_PDB_2019 (BSFixedString)
 class BSFixedString
@@ -1590,7 +1584,6 @@ bool CombatAnimation::CombatAnimation_FindAnimation_lambda_a537aee3(const Finder
 // @f4 0x140ffb070
 namespace ns_Shuffle_TESIdleForm_BSScrapArrayAllocator {
 class TESIdleForm;
-class ScrapHeap;
 
 // The scrap-heap allocator a BSScrapArray draws its block from.  src: CommonLibF4
 class BSScrapArrayAllocator

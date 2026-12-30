@@ -21,16 +21,18 @@
 #include <intrin.h>
 #include "BSTSingletonImplicit.h"
 #include "NiPoint3.h"
+#include "types/UI.h"
+#include "types/IDEvent.h"
+#include "types/ButtonEvent.h"
+#include "types/VATS.h"
+#include "types/NiCamera.h"
+#include "types/CursorMoveEvent.h"
+#include "types/BGSBodyPart.h"
 
 // @f4 0x140bd3c90
 namespace ns_VATSMenu_HandleMenuButton {
 enum UI_MESSAGE_TYPE { UI_MESSAGE_TYPE_HIDE = 4 };
 
-class UI
-{
-public:
-    bool GetMenuOpen(const BSFixedString& arMenuName);
-};
 
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
@@ -55,18 +57,7 @@ namespace VATSMenuPrivate
 bool CanShowMenu();
 }
 
-class IDEvent
-{
-public:
-    char pad00[0x38];
-};
 
-class ButtonEvent : public IDEvent
-{
-public:
-    float fValue;           // 0x38
-    float fHeldDownSecs;    // 0x3c
-};
 
 extern float fVANSButtonHeldThreshold_uValue_str;
 
@@ -390,10 +381,6 @@ public:
   bool IsUp() const throw() { return fValue == 0.0f && fHeldDownSecs >= 0.0f; }
 };
 
-class VATS {
-public:
-  void QuitVATSPlayback(bool abForceQuit, bool abFinishCommandPlayback, bool abForceQuitNow) throw();
-};
 extern VATS *BSTSingletonSDMBase_pinstanceS_VATS;
 
 struct CursorState {
@@ -586,11 +573,6 @@ class NiAVObject {
 public:
   char pad[0x70];
   NiTransform world;
-};
-class NiCamera {
-public:
-  bool WindowPointToRay(long lWx, long lWy, NiPoint3 &kOrigin, NiPoint3 &kDir, float afWindowWidth, float afWindowHeight) const;
-  bool WorldPtToScreenPt3(const NiPoint3 &kPt, float &fBx, float &fBy, float &fBz, float fZeroTolerance) const;
 };
 class Projectile {
 public:
@@ -852,20 +834,7 @@ namespace ns_VATSMenuPrivate_VatsMenuObj_MousePickLimb {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class NiCamera {
-public:
-  bool WindowPointToRay(long lWx, long lWy, NiPoint3 &kOrigin, NiPoint3 &kDir,
-                        float afWindowWidth, float afWindowHeight) const;
-  bool WorldPtToScreenPt3(const NiPoint3 &kPt, float &fBx, float &fBy, float &fBz,
-                          float fZeroTolerance) const;
-};
-class CursorMoveEvent {
-public:
-  char input[0x38];
-  int iCursorPosX, iCursorPosY;
-};
 
-class BGSBodyPart;
 
 namespace VATSMenuPrivate {
 struct PartInfo {

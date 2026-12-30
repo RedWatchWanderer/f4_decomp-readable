@@ -3,16 +3,19 @@
 #include "TESForm.h"
 #include <new>
 #include <string.h>
+#include "types/TESObjectCELL.h"
+#include "types/TESClimate.h"
+#include "types/TESWaterForm.h"
+#include "types/BGSLightingTemplate.h"
+#include "types/BGSMusicType.h"
+#include "types/BGSEncounterZone.h"
+#include "types/BGSLocation.h"
+#include "types/BGSTerrainManager.h"
+#include "types/TESFullName.h"
+#include "types/TESTexture.h"
+#include "types/BGSLargeRefData.h"
 
 class TESFile;
-class TESObjectCELL;
-class TESClimate;
-class TESWaterForm;
-class BGSLightingTemplate;
-class BGSMusicType;
-class BGSEncounterZone;
-class BGSLocation;
-class BGSTerrainManager;
 class TESWorldSpace;
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -39,22 +42,8 @@ class Items;
 }
 }
 
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    void *strFullName;
-};
 
-class TESTexture {
-public:
-    virtual ~TESTexture();
-    void *TextureName;
-};
 
-class BGSLargeRefData {
-public:
-    char largeRefData[0x60];
-};
 
 
 extern int TESFile_GetTESForm(TESFile *self);

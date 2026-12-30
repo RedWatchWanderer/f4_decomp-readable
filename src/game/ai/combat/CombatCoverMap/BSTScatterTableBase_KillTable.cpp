@@ -3,6 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "BSTArray.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "types/BSNavmeshEdgeHandle.h"
 
 extern char MemoryManager_Instance_cbuffer[];          // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
@@ -44,14 +45,6 @@ public:
 };
 
 
-// Layout not used here; the pdb gives only its size (24 bytes).
-class BSNavmeshEdgeHandle
-{
-public:
-    uint64_t uiUnknown00;   // meaning unknown
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-};
 
 class CombatCoverEdge
 {

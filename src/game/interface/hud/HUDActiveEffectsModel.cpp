@@ -19,6 +19,9 @@
 #include "BSTEventSource.h"
 #include "shared/ArrayEqualFunctor.h"
 #include "Setting.h"
+#include "types/BGSKeyword.h"
+#include "types/ActiveEffect.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140a09c70
 namespace ns_HUDActiveEffectsModel_lambda_3917b636_operator_call {
@@ -657,7 +660,6 @@ void HUDActiveEffectsModel_AddActiveEffect(EntryRegistry* registry, EntryKey* co
 
 // @f4 0x140a0a980
 namespace ns_nsHUDActiveEffects_CalculateIconColor {
-class BGSKeyword;
 extern BGSKeyword* HardcoreIconColorKeywordRed_DO_pForm;
 extern BGSKeyword* HardcoreIconColorKeywordOrange_DO_pForm;
 extern BGSKeyword* HardcoreIconColorKeywordYellow_DO_pForm;
@@ -1044,7 +1046,6 @@ int32_t Find_BSTEventSink_EndLoadGameEvent(const PointerArray* array, void* cons
 
 // @f4 0x140a0b360
 namespace ns_Find_PlayerActiveEffectData_ArrayEqualFunctor_BSTSmallArrayHeapAllocator_1024 {
-class ActiveEffect;
 struct PlayerActiveEffectData {
     ActiveEffect* effect;
     unsigned char remainingData[8];
@@ -2032,7 +2033,6 @@ uint32_t BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_Add(Pointe
 // @f4 0x140a0c290
 namespace ns_BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

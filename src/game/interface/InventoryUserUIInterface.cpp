@@ -34,6 +34,13 @@
 #include "BSTSingletonImplicit.h"
 #include "shared/TESCondition.h"
 #include "shared/Caller.h"
+#include "types/ScrapHeap.h"
+#include "types/InventoryUserUIInterfaceEntry.h"
+#include "types/BGSDefaultObject.h"
+#include "types/TESObject.h"
+#include "types/BGSKeyword.h"
+#include "types/ExtraDataList.h"
+#include "ActorValue.h"
 
 // @f4 0x140aec790
 namespace ns_InventoryUserUIInterface_lambda_3917b636_operator_call {
@@ -565,10 +572,7 @@ template <class T, class Untyped = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Untyped {
 };
 
-class TESObject;
 class TESBoundObject;
-class BGSKeyword;
-class ExtraDataList;
 // The keywords of a form.  src: PC_PDB_2019 (class name)
 class BGSKeywordForm {
 public:
@@ -1485,7 +1489,6 @@ struct HandleRefObject
     volatile long count;              // 0x08
 };
 
-class ExtraDataList;
 struct TESObjectREFR
 {
     char pad00[0x20];
@@ -1892,8 +1895,6 @@ struct TESObjectWEAP : TESForm
     uint8_t animationType;
 };
 
-struct BGSKeyword;
-struct ExtraDataList;
 
 struct KeywordForm
 {
@@ -3449,36 +3450,6 @@ struct EffectItem
     TESCondition condition;
 };
 
-struct ActorValue
-{
-    uint64_t pABSORB_CHANCE;
-    uint64_t pACTION_POINTS;
-    uint64_t pAGGRESSION;
-    uint64_t pAGILITY;
-    uint64_t pAIM_STABILITY;
-    uint64_t pALCHEMY;
-    uint64_t pANIMATION_MULT;
-    uint64_t pARMOR_PERKS;
-    uint64_t pASSISTANCE;
-    uint64_t pATTACK_DAMAGE_MULT;
-    uint64_t pBLINDNESS;
-    uint64_t pBLOCK;
-    uint64_t pBLOODY_MESS;
-    uint64_t pBOW_SPEED_BONUS;
-    uint64_t pBOW_STAGGER_BONUS;
-    uint64_t pBRAIN_CONDITION;
-    uint64_t pCARRY_WEIGHT;
-    uint64_t pCHARISMA;
-    uint64_t pCOMBAT_HEALTH_REGEN_MULT;
-    uint64_t pCONFIDENCE;
-    uint64_t pCRITICAL_CHANCE;
-    uint64_t pDAMAGE_RESISTANCE;
-    uint64_t pDEAFNESS;
-    uint64_t pENCHANTING;
-    uint64_t pENDURANCE;
-    uint64_t pENDURANCE_CONDITION;
-    ActorValueInfo* pEXPERIENCE;
-};
 
 extern void* pPlayer_2;
 extern char str_empty[];
@@ -5128,15 +5099,6 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_356d7052
 
 // @f4 0x140af52d0
 namespace ns_BGSInventoryList_ForEach_lambda_356d7052 {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void LockForRead();  // LockForRead
-    void UnlockRead();  // UnlockRead
-
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
 
 // Holds a read lock for its lifetime.
 class BSAutoReadLock {
@@ -6628,10 +6590,6 @@ struct InvInterfaceStateChangeEvent {
     uint32_t value;
 };
 
-// src: PDB 1.10.155
-struct InventoryUserUIInterfaceEntry {
-    uint8_t data[0x20];
-};
 
 // src: PDB 1.10.155
 template <class T, class Allocator>
@@ -7860,7 +7818,6 @@ public:
 
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> String;
 
-class ScrapHeap;
 
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -8001,14 +7958,6 @@ void* ActorValue_QMAGIC_RESISTANCE(void* source)
 
 // @f4 0x140af81c0
 namespace ns_BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_RemoveAt {
-// An element of the array; its fields are not identified yet.  src: PC_PDB_2019 (class name)
-class InventoryUserUIInterfaceEntry
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
 
 // Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -8050,14 +7999,6 @@ template BSTArrayIterator<InventoryUserUIInterfaceEntry> BSTArray<InventoryUserU
 
 // @f4 0x140af8250
 namespace ns_BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
-// An element of the array; its fields are not identified yet.  src: PC_PDB_2019 (class name)
-class InventoryUserUIInterfaceEntry
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
 
 // Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -8469,7 +8410,6 @@ namespace ns_init_Resistances {
 // each entry pairing an actor value with the perk that grants immunity to it.
 
 class ActorValueInfo;
-class BGSDefaultObject;
 struct Perk;
 
 // src: PDB 1.10.155

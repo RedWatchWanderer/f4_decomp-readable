@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkpConstraintMotor.h"
+#include "types/hkpLimitedForceConstraintMotor.h"
 
 // @f4 0x141eca7b0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -23,37 +25,11 @@ public:
 };
 // hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator hkArray grows through)
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 // The thread-local slot of the thread's memory router.  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 
-// The base of the motors that drive constraints.  src: modding community (Buffout 4 PDB)
-class hkpConstraintMotor : public hkReferencedObject {
-public:
-    // src: modding community (Havok headers)
-    enum MotorType {
-        TYPE_INVALID = 0,
-        TYPE_POSITION = 1,
-        TYPE_VELOCITY = 2,
-        TYPE_SPRING_DAMPER = 3,
-        TYPE_CALLBACK = 4,
-        TYPE_MAX = 5
-    };
-    // src: PC_PDB_2019 (bound name)
-    virtual hkpConstraintMotor* clone() const;
-    unsigned char m_type;    // +10
-};
 
-// A motor whose force is clamped to a range.  src: modding community (Buffout 4 PDB)
-class hkpLimitedForceConstraintMotor : public hkpConstraintMotor {
-public:
-    float m_minForce;    // +18
-    float m_maxForce;    // +1C
-};
 
 // A motor that drives toward a target position like a damped spring.  src: modding community (Buffout 4 PDB)
 class hkpPositionConstraintMotor : public hkpLimitedForceConstraintMotor {

@@ -5,6 +5,12 @@
 #include "hknpSolverInfo.h"
 #include "havok_base.h"
 #include "shared/hknpSimulation.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
+#include "types/hkTask.h"
+#include "types/hkTaskGraph.h"
+#include "types/hknpPrepareNarrowPhaseTask.h"
+#include "types/hknpPrepare2ndRoundNarrowPhaseTask.h"
+#include "types/hknpBuildConstraintJacobiansTask.h"
 
 // @f4 0x1417790d0
 namespace ns_hknpMultithreadedSimulation_collideStage1 {
@@ -44,7 +50,6 @@ public:
     char* m_capacityMinus16;
 };
 
-class hkThreadLocalBlockStreamAllocator;
 
 class hkBlockStreamBase
 {
@@ -69,11 +74,6 @@ class hkBlockStream : public hkBlockStreamBase::Stream
 {
 };
 
-class hkTask : public hkReferencedObject
-{
-public:
-    virtual void process() = 0;
-};
 
 class hkTaskGraph
 {
@@ -449,7 +449,6 @@ public:
     int m_initialCapacity;
 };
 
-class hkThreadLocalBlockStreamAllocator;
 
 class hkBlockStreamBase
 {
@@ -638,7 +637,6 @@ public:
     hkThreadLocalBlockStreamAllocator* m_jacobianAllocator;
 };
 
-class hkTaskGraph;
 class hknpSimulationContext
 {
 public:
@@ -668,11 +666,6 @@ public:
     hknpSimulationContext* m_simulationContext;
 };
 
-class hkTask : public hkReferencedObject
-{
-public:
-    virtual void process() = 0;
-};
 
 class hknpNarrowPhaseTask : public hkTask
 {
@@ -933,7 +926,6 @@ public:
     int m_initialCapacity;
 };
 
-class hkThreadLocalBlockStreamAllocator;
 
 class hkBlockStreamBase
 {
@@ -1188,7 +1180,6 @@ public:
     hknpGrid<hkBlockStreamBase::LinkedRange>* m_cacheRangeGrid;
 };
 
-class hkTaskGraph;
 class hknpSimulationContext
 {
 public:
@@ -1218,11 +1209,6 @@ public:
     hknpSimulationContext* m_simulationContext;
 };
 
-class hkTask : public hkReferencedObject
-{
-public:
-    virtual void process() = 0;
-};
 
 class hknpNarrowPhaseTask : public hkTask
 {
@@ -2247,10 +2233,6 @@ public:
 // The container heap allocator's shared instance.
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
 // Last-in first-out allocator for short-lived per-thread buffers.
 class hkLifoAllocator
@@ -2295,29 +2277,6 @@ inline void hkDeallocateStack(T* p, int n)
     hkMemoryRouter::getInstance().stack().fastBlockFree(p, (sizeof(T) * n + 127) & ~127);
 }
 
-template <class T, class Allocator>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3fffffff,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    ~hkArray()
-    {
-        m_size = 0;
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class T>
 class hkLocalArray : public hkArray<T, hkContainerHeapAllocator>
@@ -2365,10 +2324,6 @@ public:
 // The container heap allocator's shared instance.
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
 // Last-in first-out allocator for short-lived per-thread buffers.
 class hkLifoAllocator
@@ -2413,29 +2368,6 @@ inline void hkDeallocateStack(T* p, int n)
     hkMemoryRouter::getInstance().stack().fastBlockFree(p, (sizeof(T) * n + 127) & ~127);
 }
 
-template <class T, class Allocator>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3fffffff,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    ~hkArray()
-    {
-        m_size = 0;
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class T>
 class hkLocalArray : public hkArray<T, hkContainerHeapAllocator>
@@ -2476,52 +2408,9 @@ public:
 // The heap allocator behind hkContainerHeapAllocator.
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-// src: Havok SDK (class name)
-struct hkContainerHeapAllocator {
-};
 
-// src: Havok SDK (class name)
-template <typename T>
-class hkArrayBase {
-public:
-    enum {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
 
-    void clear() { m_size = 0; }
 
-    void _clearAndDeallocate(hkMemoryAllocator& alloc)
-    {
-        clear();
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// src: Havok SDK (class name)
-template <typename T, typename Allocator = hkContainerHeapAllocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    ~hkArray() { clearAndDeallocate(); }
-
-    void clearAndDeallocate() { this->_clearAndDeallocate(hkContainerHeapAllocator_s_alloc); }
-};
-
-// src: Havok SDK (class name)
-template <typename T, unsigned N, typename Allocator = hkContainerHeapAllocator>
-class hkInplaceArrayAligned16 : public hkArray<T, Allocator> {
-public:
-    int m_padding;
-    __declspec(align(16)) uint8_t m_storage[N * sizeof(T)];
-};
 
 // src: PC_PDB_2019 (class name)
 class hknpNarrowPhaseTask {
@@ -2588,39 +2477,7 @@ struct hkContainerHeapAllocator {
     }
 };
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject {
-public:
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual void deleteThis() const;
-
-    union {
-        long m_refCountAndSize;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-    };
-
-    __forceinline void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long oldVal;
-            long nextVal;
-            do {
-                oldVal = m_refCountAndSize;
-                nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_refCountAndSize), nextVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(nextVal) == 0) {
-                deleteThis();
-            }
-        }
-    }
-};
 
 
 template <class T>
@@ -2667,11 +2524,8 @@ struct ConstraintGroups {
 };
 
 class hknpSolverData;
-class hknpPrepareNarrowPhaseTask : public hkReferencedObject {};
 class hknpNarrowPhaseTask : public hkReferencedObject {};
-class hknpPrepare2ndRoundNarrowPhaseTask : public hkReferencedObject {};
 class hknpPrepareConstraintsTask : public hkReferencedObject {};
-class hknpBuildConstraintJacobiansTask : public hkReferencedObject {};
 class hknpSolverTask : public hkReferencedObject {};
 
 // src: PC_PDB_2019 0x14177cd70
@@ -2705,14 +2559,6 @@ hknpMultithreadedSimulation::~hknpMultithreadedSimulation() {
 namespace ns_hknpNarrowPhaseTask_dtor {
 // src: PC_PDB_2019 0x14177d120
 
-class hkMemoryAllocator {
-public:
-    virtual void f00();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 extern "C" char hkContainerHeapAllocator_s_alloc[];
 
@@ -2722,19 +2568,7 @@ struct hkContainerHeapAllocator {
     }
 };
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject {
-public:
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual void deleteThis() const;
-    uint32_t m_memAndRef;
-    uint32_t m_pad0C;
-};
 
 template <class T>
 struct hkPodArray {

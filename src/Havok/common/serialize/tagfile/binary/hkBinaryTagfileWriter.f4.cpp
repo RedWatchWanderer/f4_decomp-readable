@@ -7,6 +7,9 @@
 #include "shared/hkStringMapOperations.h"
 #include "havok_base.h"
 #include "shared/hkCachedHashMap.h"
+#include "types/hkDataWorld.h"
+#include "types/hkStridedBasicArray.h"
+#include "types/hkDataRefCounted.h"
 
 // @f4 0x1417e8790
 namespace ns_Writer_MemberWriteFlags_ctor {
@@ -385,11 +388,9 @@ class hkDataRefCounted
 		mutable hkInt32 m_count;
 };
 
-class hkDataWorld;
 class hkDataClassImpl;
 class hkDataArrayImpl;
 class hkDataClass;
-struct hkStridedBasicArray;
 
 // src: Havok 2014.1.0 SDK, Common/Serialize/Data/hkDataObjectDeclarations.h
 struct hkDataClass_MemberInfo
@@ -1213,7 +1214,6 @@ class hkDataWorld;
 class hkDataClassImpl;
 class hkDataArrayImpl;
 class hkDataClass;
-struct hkStridedBasicArray;
 
 // src: Havok 2014.1.0 SDK, Common/Serialize/Data/hkDataObjectDeclarations.h
 struct hkDataClass_MemberInfo
@@ -1828,7 +1828,6 @@ class hkDataWorld;
 class hkDataClassImpl;
 class hkDataArrayImpl;
 class hkDataClass;
-struct hkStridedBasicArray;
 
 // src: Havok 2014.1.0 SDK, Common/Serialize/Data/hkDataObjectDeclarations.h
 struct hkDataClass_MemberInfo
@@ -2600,7 +2599,6 @@ class hkDataWorld;
 class hkDataClassImpl;
 class hkDataArrayImpl;
 class hkDataClass;
-struct hkStridedBasicArray;
 
 // src: Havok 2014.1.0 SDK, Common/Serialize/Data/hkDataObjectDeclarations.h
 struct hkDataClass_MemberInfo
@@ -3369,16 +3367,6 @@ struct hkDataClass_MemberInfo
 	const void *m_valuePtr;
 };
 
-// src: Havok 2014.1.0 SDK, Common/Serialize/Data/hkDataObjectImpl.h (the members used)
-class hkDataRefCounted
-{
-	public:
-
-		virtual ~hkDataRefCounted() {}
-
-		mutable hkUint32 m_memSizeAndExternalCount;
-		mutable hkInt32 m_count;
-};
 
 class hkDataWorld;
 

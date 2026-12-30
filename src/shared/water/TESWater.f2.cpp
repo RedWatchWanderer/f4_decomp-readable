@@ -4,6 +4,10 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
+#include "types/TESWaterForm.h"
+#include "types/BSWaterShaderMaterial.h"
+#include "types/TESWaterDisplacement.h"
 
 // @f4 0x1407ddf30
 namespace ns_TESWaterSystem_UpdateWaterDisplacementGeometry {
@@ -138,7 +142,6 @@ public:
     T& operator[](unsigned int aIndex) const { return static_cast<T*>(this->data)[aIndex]; }
 };
 
-class BSFixedString;
 class TESWaterSystem {
 public:
     void* unk00;
@@ -169,24 +172,13 @@ TESWaterReflections* TESWaterSystem::FindWaterReflection(const NiPlane& arPlane)
 
 // @f4 0x1407dff90
 namespace ns_TESWaterSystem_FindWaterDisplacement {
-class TESWaterForm;
 
-class BSWaterShaderMaterial;
-class TESWaterDisplacement {
-public:
-    const void* const* vtable;       // +0x00
-    uint32_t refCount;               // +0x08
-    BSWaterShaderMaterial* spWaterMaterial_pPtr;                     // +0x10
-    const TESWaterForm* pWaterType;  // +0x18
-    float fHeight;                   // +0x20
-};
 
 
 template <class T> struct HeapPointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     T& operator[](uint32_t index) { return static_cast<T*>(data)[index]; }
 };
 
-class BSFixedString;
 class TESWaterSystem {
 public:
     TESWaterDisplacement* FindWaterDisplacement(float afHeight, const TESWaterForm* apWaterType);

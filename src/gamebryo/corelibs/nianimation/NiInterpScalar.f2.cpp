@@ -1,16 +1,8 @@
 // Functions of gamebryo/corelibs/nianimation/NiInterpScalar in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/NiInterpScalar.h"
 
 // @f4 0x141c56db0
-namespace ns_NiInterpScalar_AdjustBezier {
-// src: PC_PDB_2019 0x141c56db0
-class NiInterpScalar
-{
-public:
-    static void AdjustBezier(float fLastValue, float fLastTime, float& fLastOut,
-        float fNextValue, float fNextTime, float& fNextIn, float fNewTime, float,
-        float& fNewIn, float& fNewOut);
-};
 
 void NiInterpScalar::AdjustBezier(float fLastValue, float fLastTime,
     float& fLastOut, float fNextValue, float fNextTime, float& fNextIn,
@@ -39,4 +31,3 @@ void NiInterpScalar::AdjustBezier(float fLastValue, float fLastTime,
     fLastOut *= fNewDeltaTA / fOldDeltaT;
     fNextIn *= fNewDeltaTB / fOldDeltaT;
 }
-}   // namespace ns_NiInterpScalar_AdjustBezier

@@ -16,6 +16,9 @@
 #include "shared/PoolState.h"
 #include "shared/TESRegionData.h"
 #include "shared/TargetStruct.h"
+#include "types/TESRegionPointList.h"
+#include "types/TESWeather.h"
+#include "types/TESRegion.h"
 
 // @f4 0x14028ad10
 namespace ns_TESRegion_ctor {
@@ -48,9 +51,7 @@ public:
     char data[0x18];
 };
 
-class TESRegionPointList;
 class TESWorldSpace;
-class TESWeather;
 
 struct NiColor
 {
@@ -1524,7 +1525,6 @@ void BSSimpleList_TESRegionPointList_dtor(ListNode* list)
 
 // @f4 0x14028be00
 namespace ns_ConcreteFormFactory_TESRegion_61_dtor {
-class TESRegion;
 
 // src: RTTI
 class IFormFactory

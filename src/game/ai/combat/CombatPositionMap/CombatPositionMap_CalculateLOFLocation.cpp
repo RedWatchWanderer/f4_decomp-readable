@@ -1,18 +1,9 @@
 #include "f4_common.h"
 #include "Actor.h"
+#include "types/CombatState.h"
+#include "types/CombatController.h"
 
-class CombatState
-{
-public:
-    bool GetTargetLastVisibleLocation(NiPoint3& arLOFLocation) const;
-};
 
-class CombatController
-{
-public:
-    uint8_t unk00[0x48];
-    CombatState* pCombatState;
-};
 
 class PlayerCharacter : public Actor
 {

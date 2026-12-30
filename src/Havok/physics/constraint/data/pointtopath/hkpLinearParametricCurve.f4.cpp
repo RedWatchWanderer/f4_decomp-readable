@@ -1,17 +1,12 @@
 // Functions of Havok/physics/constraint/data/pointtopath/hkpLinearParametricCurve in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkpParametricCurve.h"
 
 // @f4 0x141f75200
-namespace ns_hkpLinearParametricCurve_clone {
 // src: PC_PDB_2019 0x141f75200
 // Havok/Physics/Constraint/Data/PointToPath/hkpLinearParametricCurve.cpp
 
-class hkpParametricCurve : public hkReferencedObject
-{
-public:
-    virtual hkpParametricCurve* clone() = 0;
-};
 
 class hkpLinearParametricCurve : public hkpParametricCurve
 {
@@ -45,4 +40,3 @@ hkpParametricCurve* hkpLinearParametricCurve::clone()
 
     return lpc;
 }
-}   // namespace ns_hkpLinearParametricCurve_clone

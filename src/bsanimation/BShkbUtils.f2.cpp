@@ -10,6 +10,8 @@
 #include "shared/hkPseudoRandomGenerator.h"
 #include "hkbGeneratorOutput.h"
 #include "shared/hkbEventProperty.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141704fc0
 namespace ns_BShkbUtils_GetActiveSyncInfo {
@@ -20,7 +22,6 @@ public:
 };
 
 template <class First, class Second> struct BSTTuple;
-struct BSTObjectArenaScrapAlloc;
 
 template <class T, class Allocator, unsigned int PageSize> class BSTObjectArena {
 public:
@@ -151,7 +152,6 @@ bool GetActiveSyncInfo(const hkbCharacter& arCharacter, const BSTArray<BSFixedSt
 
 // @f4 0x141705910
 namespace ns_BShkbUtils_GetTimeUntilEvent {
-class hkbEventPayload;
 
 class hkbClipTrigger
 {

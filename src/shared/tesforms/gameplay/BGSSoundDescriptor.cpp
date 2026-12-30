@@ -6,21 +6,15 @@
 #include <new>
 #include <stdint.h>
 #include <string.h>
+#include "shared/BSISoundDescriptor.h"
 
 // @f4 0x1404be970
-namespace ns_BGSSoundDescriptor_dtor {
 // The destructor of BSISoundDescriptor: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
-// src: RTTI
-class BSISoundDescriptor {
-public:
-    virtual ~BSISoundDescriptor();
-};
 
 BSISoundDescriptor::~BSISoundDescriptor()
 {
 }
-}   // namespace ns_BGSSoundDescriptor_dtor
 
 // @f4 0x1404be990
 uint64_t TESForm_GetFile(uint64_t, uint32_t);

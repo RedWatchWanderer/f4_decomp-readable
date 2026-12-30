@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "shared/NiFrustum.h"
+#include "types/BSFadeNode.h"
 
 // @f4 0x1428d9510
 namespace ns_BSShadowFrustumLight_dtor {
@@ -422,7 +423,6 @@ public:
 };
 
 // src: RTTI
-class BSFadeNode;
 class BSShadowFrustumLight : public BSShadowLight
 {
 public:

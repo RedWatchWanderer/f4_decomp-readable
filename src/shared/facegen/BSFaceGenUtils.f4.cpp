@@ -46,6 +46,41 @@
 #include "shared/BGSTypedKeywordValue.h"
 #include "shared/BGSPreloadable.h"
 #include "BSTSingletonSDM.h"
+#include "types/NiCamera.h"
+#include "types/BGSColorForm.h"
+#include "types/BSGeometry.h"
+#include "types/BSLight.h"
+#include "types/BSShaderProperty.h"
+#include "types/BGSHeadPart.h"
+#include "types/BSFaceGenPendingHeadData.h"
+#include "types/BSShaderMaterial.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/BGSListForm.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/BGSLocationRefType.h"
+#include "types/BGSAttackDataMap.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSBodyPartData.h"
+#include "types/BGSMaterialType.h"
+#include "types/BGSMovementType.h"
+#include "types/BGSDebris.h"
+#include "types/BGSImpactDataSet.h"
+#include "types/BGSEquipSlot.h"
+#include "types/ACTOR_BASE_DATA.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSPerkRankArray.h"
+#include "types/BGSOverridePackCollection.h"
+#include "types/BGSForcedLocRefType.h"
+#include "types/BGSNativeTerminalForm.h"
+#include "types/BGSBipedObjectForm.h"
+#include "types/BGSBehaviorGraphModel.h"
+#include "types/NiCollisionObject.h"
+#include "NiObjectNET.h"
+#include "types/BSTriShape.h"
+#include "types/BSFaceGenModel.h"
+#include "types/BSFaceGenModelExtraData.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x140687b90
 namespace ns_BSFaceGenUtils_LoadFaceGenGeometry {
@@ -55,7 +90,6 @@ public:
     void RemoveAllExtraData();
 };
 
-class NiCamera;
 class NiUpdateData {
 public:
     float time;
@@ -534,15 +568,7 @@ protected:
 
 extern const NiPoint3 NiPoint3_ZERO; // Zero translation.
 
-class NiBound {
-public:
-    void ComputeFromData(int count, const NiPoint3* points);
 
-    NiPoint3 center;
-    float radius;
-};
-
-class NiCamera;
 class NiUpdateData {
 public:
     NiUpdateData() : time(0.0f), context(nullptr), state(0), updateState(0) {}
@@ -914,13 +940,6 @@ bool ExistsIn(const BSResource::ID&);
 }
 class BSTextureSet;
 class BGSTextureSet;
-class BGSColorForm {
-public:
-    char formData[0x30];
-    float fRemappingIndex;
-    char conditions[12];
-    unsigned uiFlags;
-};
 namespace BGSCharacterMorph { class Group; }
 class TESRace {
 public:
@@ -1372,9 +1391,6 @@ namespace BSTextureArray {
 class StaticTexture : public NiTexture {};
 }  // namespace BSTextureArray
 
-class BSGeometry;
-class BSLight;
-class BSShaderProperty;
 
 class BSShader {
 public:
@@ -1632,7 +1648,6 @@ public:
     uint16_t usFlags;
 };
 
-class BGSHeadPart;
 
 class TESRace {
 public:
@@ -1665,7 +1680,6 @@ public:
     uint8_t uiNumHeadParts;
 };
 
-class BSFaceGenPendingHeadData;
 
 extern bool BSFaceGenManager_bUseRaceMorph_uValue_str;
 extern bool BSFaceGenManager_bUseCustomizationMorphs_uValue_str;
@@ -2548,7 +2562,6 @@ public:
 };
 
 class BSGeometry;
-class BSShaderMaterial;
 
 class NiObjectNET : public NiRefObject {
 public:
@@ -3034,9 +3047,7 @@ extern const NiRTTI BSLightingShaderProperty_ms_RTTI;
 class TESForm;
 class TESFileArray;
 class TESConditionItem;
-class BGSMaterialSwap;
 class BGSTextureSet;
-class BGSListForm;
 
 namespace BSResource {
 struct ID;
@@ -3073,11 +3084,6 @@ public:
     unsigned char cFlags;
 };
 
-class BGSModelMaterialSwap : public TESModel {
-public:
-    BGSMaterialSwap* pSwapForm;
-    float fColorRemappingIndex;
-};
 
 class TESModelTri : public TESModel {};
 
@@ -3121,25 +3127,16 @@ class TESLevItem;
 class BGSVoiceType;
 class TESGlobal;
 class TESPackage;
-class BGSLocationRefType;
 class BGSTerminal;
 class TESClass;
 class DestructibleObjectData;
-class BGSAttackDataMap;
-class BGSKeyword;
 class BGSTransform;
-class BGSBodyPartData;
-class BGSMaterialType;
 class BGSArtObject;
 class BGSSoundDescriptorForm;
 class ActorValueInfo;
 class TESObjectWEAP;
 class TESQuest;
-class BGSMovementType;
 class BGSExplosion;
-class BGSDebris;
-class BGSImpactDataSet;
-class BGSEquipSlot;
 namespace BGSCharacterTint {
 class Entry;
 }
@@ -3178,16 +3175,6 @@ public:
     BGSSoundTagComponent SoundTagComponent;
 };
 
-struct ACTOR_BASE_DATA {
-    int iActorBaseFlags;
-    short sXPValueOffset;
-    unsigned short sLevel;
-    unsigned short usCalcLevelMin;
-    unsigned short usCalcLevelMax;
-    unsigned short usBaseDisposition;
-    unsigned short sTemplateUseFlags;
-    short sBleedoutOverride;
-};
 
 
 class TESActorBaseData : public BaseFormComponent {
@@ -3234,10 +3221,6 @@ public:
 };
 
 
-class BGSDestructibleObjectForm : public BaseFormComponent {
-public:
-    DestructibleObjectData* pData;
-};
 
 class BGSSkinForm : public BaseFormComponent {
 public:
@@ -3245,11 +3228,6 @@ public:
 };
 
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-public:
-    BGSKeyword** pKeywordsA;
-    unsigned int uiNumKeywords;
-};
 
 class BGSAttackDataForm : public BaseFormComponent {
 public:
@@ -3258,11 +3236,6 @@ public:
 
 struct PerkRankData;
 
-class BGSPerkRankArray : public BaseFormComponent {
-public:
-    PerkRankData* pPerksA;
-    unsigned int uiPerkCount;
-};
 
 class BGSPropertySheet : public BaseFormComponent {
 public:
@@ -3281,25 +3254,8 @@ public:
     TESRace* pFormRace;
 };
 
-class BGSOverridePackCollection : public BaseFormComponent {
-public:
-    BGSListForm* pSpectatorOverRidePackList;
-    BGSListForm* pObserveCorpseOverRidePackList;
-    BGSListForm* pGuardWarnOverRidePackList;
-    BGSListForm* pEnterCombatOverRidePackList;
-    BGSListForm* pFollowerCommandPackList;
-    BGSListForm* pElevatorOverRidePackList;
-};
 
-class BGSForcedLocRefType : public BaseFormComponent {
-public:
-    BGSLocationRefType* pForcedType;
-};
 
-class BGSNativeTerminalForm : public BaseFormComponent {
-public:
-    BGSTerminal* pTerminal;
-};
 
 struct MenuOpenCloseEvent;
 
@@ -3349,13 +3305,8 @@ public:
     unsigned int DescriptionText;
 };
 
-class BGSBipedObjectForm : public BaseFormComponent {
-public:
-    unsigned int iBipedObjectSlots;
-};
 
 class BGSTextureModel : public TESModel {};
-class BGSBehaviorGraphModel : public TESModel {};
 
 struct RACE_DATA {
     float fHeight[SEX_COUNT];
@@ -3868,7 +3819,6 @@ public:
 };
 
 class NiNode;
-class NiCollisionObject;
 class BSGeometry : public NiObjectNET {
 public:
     void* pUnknown10;
@@ -3956,29 +3906,9 @@ void BSFaceGenUtils::HighlightHair(BSTriShape* phair)
 namespace ns_GetFaceGenModel {
 
 
-// src: PC_PDB_2019 (NiObjectNET)
-class NiObjectNET : public NiRefObject
-{
-public:
-    NiExtraData* GetExtraData(const BSFixedString& arKey) const;
-};
 
-// src: PC_PDB_2019 (BSTriShape, 368 bytes)
-class BSTriShape : public NiObjectNET
-{
-};
 
-// src: PC_PDB_2019 (BSFaceGenModel)
-class BSFaceGenModel : public NiRefObject
-{
-};
 
-// The face-gen model extra data of a geometry: the model at 0x18.  src: PC_PDB_2019 (BSFaceGenModelExtraData)
-class BSFaceGenModelExtraData : public NiExtraData
-{
-public:
-    NiPointer<BSFaceGenModel> spModel;
-};
 
 extern const BSFixedString BSFaceGenModelExtraData_sTag;   // the name of the face-gen model extra data
 
@@ -4592,7 +4522,6 @@ FR2MatrixVTC<float> FR2MatrixVTC<float>::operator+(const FR2MatrixVTC<float>& m)
 // @f4 0x1406938a0
 namespace ns_BSFaceGenUtils_UpdateFaceCustomizationTexturesFunctor_operator_call {
 class BSRenderData;
-class NiRTTI;
 class NiTexture {
 public:
   char pad[0x38];

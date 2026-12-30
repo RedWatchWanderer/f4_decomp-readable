@@ -19,6 +19,27 @@
 #include "BSTEventSource.h"
 #include "ActorState.h"
 #include "fields/Actor.h"
+#include "types/ExtraDataList.h"
+#include "types/ActorPackageData.h"
+#include "types/MiddleLowProcessData.h"
+#include "types/MiddleHighProcessData.h"
+#include "types/HighProcessData.h"
+#include "types/TESObjectCELL.h"
+#include "TESForm.h"
+#include "types/TESFullName.h"
+#include "types/TESDescription.h"
+#include "types/CachedValues.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "IPostAnimationChannelUpdateFunctor.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSTransformDeltaEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
+#include "types/MovementMessageUpdateRequestImmediate.h"
+#include "types/BGSLocation.h"
+#include "types/ActorMover.h"
+#include "types/BGSKeyword.h"
+#include "types/CombatController.h"
+#include "types/TESFaction.h"
 
 // @f4 0x140df6270
 namespace ns_Actor_RestoreHealth {
@@ -384,11 +405,6 @@ namespace ns_Actor_GetMobilityCrippled {
 class TESRace;
 class Actor;
 
-// src: PC_PDB_2019 (class and member names)
-class ExtraDataList {
-public:
-    TESRace* GetPowerArmorRace() const;
-};
 
 // src: PC_PDB_2019 (class name)
 class ActorValueInfo;
@@ -1292,39 +1308,11 @@ namespace ns_Actor_AlterActorValue_ModBaseActorValueFunctor {
 class Actor;
 class ActorValueInfo;
 class TESPackage;
-class ActorPackageData;
-class MiddleLowProcessData;
-class MiddleHighProcessData;
-class HighProcessData;
-class TESObjectCELL;
 
 class TESFileArray;
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    TESFileArray* pSourceFiles;               // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags;  // +18
-    unsigned char cFormType;          // +1A
-};
 
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-};
 
-class TESDescription : public BaseFormComponent
-{
-public:
-    unsigned int uiFileOffset;     // +08 guess
-    unsigned int uiChunkOffset;    // +0C guess
-    unsigned int uiUnknown10;      // DescriptionText (BGSLocalizedStringDL), not used here
-};
 
 class ActorValueInfo : public TESForm, public TESFullName, public TESDescription
 {
@@ -1365,25 +1353,12 @@ public:
     float fDelta;                 // +10
 };
 
-class CachedValues;
 
 // Both named CachedValues::SetPermanentActorValueDirty in the 2019 symbols; not bound in the symbol map.
 void CachedValues_SetActorValueDirty(CachedValues* pCachedValues, const ActorValueInfo& arInfo);
 void CachedValues_SetPermanentActorValueDirty(CachedValues* pCachedValues, const ActorValueInfo& arInfo);
 
 
-class AIProcess
-{
-public:
-    MiddleLowProcessData* pMiddleLow;    // +00
-    MiddleHighProcessData* pMiddleHigh;  // +08
-    HighProcessData* pHigh;              // +10
-    ActorPackage CurrentPackage;         // +18
-    float fHourLastProcessed;            // +48
-    float fTimeAdjustmentsMade;          // +4C
-    unsigned int iDateLastProcessed;     // +50
-    CachedValues* pCachedValues;         // +58
-};
 
 class ActorValueStorage
 {
@@ -1404,7 +1379,6 @@ public:
 };
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 
@@ -1434,27 +1408,13 @@ public:
 
 
 
-class IPostAnimationChannelUpdateFunctor
-{
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();
-};
 
-class BSMovementDataChangedEvent;
-class BSTransformDeltaEvent;
-class BSSubGraphActivationUpdate;
 class bhkCharacterMoveFinishEvent;
 class bhkNonSupportContactEvent;
 class bhkCharacterStateChangeEvent;
-class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;
-class BGSLocation;
-class ActorMover;
-class BGSKeyword;
 class MovementControllerNPC;
-class CombatController;
-class TESFaction;
 
 namespace ActorUtils
 {
@@ -1566,14 +1526,8 @@ public:
   void SetBaseActorValue(const ActorValueInfo &arInfo, float afValue) throw();
   void RemoveBaseActorValue(const ActorValueInfo &arInfo) throw();
 };
-class CachedValues;
 extern void CachedValues_SetActorValueDirty(CachedValues *self, const ActorValueInfo &arInfo) throw();
 extern void CachedValues_SetPermanentActorValueDirty(CachedValues *self, const ActorValueInfo &arInfo) throw();
-class AIProcess {
-public:
-  char pad0[0x58];
-  CachedValues *pCachedValues;
-};
 class ActorValueOwner {
 public:
   virtual ~ActorValueOwner();

@@ -12,6 +12,11 @@
 #include <math.h>
 #include "shared/HandleManager.h"
 #include "ActorPackage.h"
+#include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingSpline.h"
+#include "types/BGSDeferredPathHelper.h"
 
 // @f4 0x1406c4630
 namespace ns_BGSProcedureActivateExecState_ProcessHigh {
@@ -21,7 +26,6 @@ namespace ns_BGSProcedureActivateExecState_ProcessHigh {
 class TESObjectREFR;
 class Actor;
 class TESBoundObject;
-class TESObjectCELL;
 class TESWorldSpace;
 class TESIdleForm;
 class BSPathingAvoidNodeArray;
@@ -95,7 +99,6 @@ public:
 };
 
 
-class LOADED_REF_DATA;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -427,7 +430,6 @@ struct BSPathingGoal
     }
 };
 
-class BSNavmeshInfo;
 struct BSPathingLocation
 {
     NiPoint3 Location;
@@ -574,15 +576,6 @@ struct Pathing
     BSPathingLocation MakePathingLocation(const NiPoint3&, TESObjectCELL*, TESWorldSpace*);
 };
 
-struct BSPathingSpline
-{
-    NiPoint3 c3;
-    NiPoint3 c2;
-    NiPoint3 c1;
-    NiPoint3 c0;
-    NiPoint3 SplineDelta;
-    float fOneOverDeltaSqrXYLength;
-};
 
 struct BSTSmartPointerPathingSolution;
 
@@ -616,12 +609,6 @@ struct ActivationCompletionInfo
     uint32_t uiType;
 };
 
-struct BGSDeferredPathHelper
-{
-    uint64_t spMessageQueue_pPtr;
-    uint64_t spRequest_pPtr;
-    uint64_t unk10;
-};
 
 class BGSProcedureActivateExecState
 {

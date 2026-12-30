@@ -7,6 +7,12 @@
 #include "NiMatrix3.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "types/BGSKeyword.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/BSLight.h"
+#include "types/BSLensFlareRenderData.h"
+#include "types/BGSLensFlare.h"
+#include "types/BGSSoundDescriptorForm.h"
 
 // @f4 0x140320a60
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -17,7 +23,6 @@ namespace ns_TESObjectLIGH_GenDynamic {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class BGSKeyword;
 class NiNode;
 class NiRTTI;
 class TESObjectCELL;
@@ -96,7 +101,6 @@ public:
     NiPointer<NiTimeController> m_spNext;   // 0x40
 };
 
-class NiExtraDataContainer;
 class NiObjectNET : public NiObject {
 public:
     BSFixedString m_kName;                         // 0x10
@@ -148,8 +152,6 @@ public:
     unsigned char pad188[0x190 - 0x188];
 };
 
-class BSLight : public NiRefObject {
-};
 
 class NiTexture : public NiObject {
 public:
@@ -286,13 +288,7 @@ public:
                            bool abCubeMap, bool abAllowDegrade);
 };
 
-class BSLensFlareRenderData {
-public:
-    float FadeDistRadiusScale;
-};
 
-class BGSLensFlare : public TESForm, public BSLensFlareRenderData {
-};
 
 class BGSGodRays : public TESForm {
 public:
@@ -368,7 +364,6 @@ struct OBJ_LIGH {
     float GodrayNearClipDistance;
 };
 
-class BGSSoundDescriptorForm;
 class TESObjectLIGH : public TESForm {
 public:
     NiLight* GenDynamic(TESObjectREFR* apRequester, NiAVObject* apModel, bool abForceDynamic, bool abUseLightRadius,

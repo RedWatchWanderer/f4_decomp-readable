@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpActionManager.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
 
 // @f4 0x14005b300
 namespace ns_BGSMotorAction_Action_applyAction {
@@ -11,9 +13,7 @@ namespace ns_BGSMotorAction_Action_applyAction {
 // the hknp classes are in source files the Havok 2014.1.0 SDK does not ship
 
 class hknpWorld;
-class hknpActionManager;
 
-struct hknpBodyIdBaseDiscriminant;
 
 
 // src: PDB 1.10.155 (class hknpAction: the enumeration Result, the virtual slots, m_userData)

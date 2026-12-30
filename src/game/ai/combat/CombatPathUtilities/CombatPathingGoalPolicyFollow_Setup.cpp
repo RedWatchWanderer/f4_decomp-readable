@@ -16,6 +16,7 @@
 #include <math.h>
 #include <new>
 #include <float.h>
+#include "shared/HandleManager.h"
 
 extern const float DEG_1_CombatPathUtilities;   // DEG_1
 extern const float DEG_360_CombatPathUtilities;   // DEG_360
@@ -28,7 +29,6 @@ extern SettingT<GameSettingCollection> fCombatFollowTargetAvoidDistanceMult;
 extern SettingT<GameSettingCollection> fCombatFollowTargetMinDistanceMult;
 extern SettingT<GameSettingCollection> fCombatFollowTargetCheckNearPathDistance;
 
-class HandleManager;
 
 template <class Handle> class BSPointerHandleManager;
 template <>

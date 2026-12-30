@@ -11,6 +11,7 @@
 #include "BSTEventSource.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x14270a430
 namespace ns_BSScript_ErrorLogger_GetThreadWarningCount {
@@ -562,9 +563,6 @@ public:
   const char *QString() const;
 };
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
-  void *Allocate(unsigned) const;
-};
 
 template <class T, class Alloc, unsigned N>
 class BSTObjectArena : public Alloc {

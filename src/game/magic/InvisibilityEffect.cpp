@@ -15,6 +15,10 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "BSTSingletonImplicit.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormData.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/ValueModifierEffect.h"
 
 // @f4 0x140c5fe30
 namespace ns_InvisibilityEffect_lambda_3917b636_operator_call {
@@ -120,27 +124,8 @@ void* CreateEffect(void* a, void* b, void* c) {
 
 // @f4 0x140c5ffc0
 namespace ns_InvisibilityEffect_FinishLoadGame {
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual unsigned char GetVersion();
 
-    unsigned long long unk08;
-    unsigned long long unk10;
-    unsigned long long unk18;
-    unsigned long long unk20;
-};
 
-class BGSLoadFormData
-{
-public:
-    Actor* GetActor();
-};
-
-class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
-{
-};
 
 namespace MagicSystem
 {
@@ -169,9 +154,6 @@ public:
     virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
-class ValueModifierEffect : public ActiveEffect
-{
-};
 
 class InvisibilityEffect : public ValueModifierEffect
 {

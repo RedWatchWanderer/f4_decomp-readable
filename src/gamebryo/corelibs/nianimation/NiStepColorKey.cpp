@@ -6,6 +6,8 @@
 #include <new>
 #include "shared/NiAnimationKey.h"
 #include "shared/NiColorA.h"
+#include "types/NiStream.h"
+#include "types/NiColorKey.h"
 
 // @f4 0x141c50570
 namespace ns_NiStepColorKey_RegisterLoader {
@@ -80,17 +82,10 @@ void NiStepColorKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned in
 }
 
 // @f4 0x141c507b0
-namespace ns_NiStepColorKey_SaveToStream {
 // NiStream, declared as an opaque stream object.
-struct NiStream;
 
 
 
-// src: PDB 1.10.155
-struct NiColorKey : NiAnimationKey
-{
-    NiColorA m_Color;
-};
 
 // src: PDB 1.10.155
 struct NiStepColorKey : NiColorKey
@@ -114,7 +109,6 @@ void NiStepColorKey::SaveToStream(NiStream* stream, NiAnimationKey* pkKeys, unsi
         } while (--uiRemaining != 0);
     }
 }
-}   // namespace ns_NiStepColorKey_SaveToStream
 
 // @f4 0x141c50810
 namespace ns_NiStepColorKey_Copy {

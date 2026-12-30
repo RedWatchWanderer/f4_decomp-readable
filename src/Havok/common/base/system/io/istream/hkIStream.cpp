@@ -8,6 +8,7 @@
 #include "shared/Handler.h"
 #include "shared/HkReferencedObject.h"
 #include "shared/ThreadData.h"
+#include "types/hkStreamReader.h"
 
 // @f4 0x1417c9410
 namespace ns_hkIstream_ctor_hkStreamReader {
@@ -526,15 +527,6 @@ int64_t hkIstream_operator_shr_uint64(int64_t argument1,int64_t *argument2)
 }
 
 // @f4 0x1417c9ca0
-namespace ns_hkIstream_getline {
-class hkStreamReader : public hkReferencedObject
-{
-public:
-    virtual hkBool isOk() const = 0;
-    virtual int read(void* buf, int nbytes) = 0;
-    virtual int skip(int nbytes);
-    virtual int peek(void* buf, int n);
-};
 
 void eatWhiteSpace(hkStreamReader& reader);
 
@@ -580,7 +572,6 @@ int hkIstream::getline(char* str, int maxsize, char delim)
     }
     return -1;
 }
-}   // namespace ns_hkIstream_getline
 
 // @f4 0x1417c9d90
 namespace ns_hkIstream_read {
@@ -617,9 +608,6 @@ typedef uint32_t hkUint32;
 
 
 
-class hkStreamReader : public hkReferencedObject
-{
-};
 
 class hkIstream : public hkReferencedObject
 {
@@ -896,9 +884,6 @@ void readInteger_unsigned_int64(Object* object, int64_t* result)
 namespace ns_hkRefPtr_hkStreamReader_dtor {
 
 
-class hkStreamReader : public hkReferencedObject
-{
-};
 
 template <class T>
 class hkRefPtr
@@ -1028,7 +1013,6 @@ template void hkRefPtr<hkStreamReader>::operator=(hkStreamReader* e);
 // @f4 0x1417ca480
 namespace ns_hkRefPtr_hkStreamReader_operator_assign_hkRefNew {
 
-class hkStreamReader : public hkReferencedObject {};
 
 template <typename T>
 class hkRefNew {

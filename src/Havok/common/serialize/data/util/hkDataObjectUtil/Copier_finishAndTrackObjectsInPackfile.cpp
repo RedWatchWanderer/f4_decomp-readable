@@ -1,10 +1,6 @@
 #include "hkPlanarPrelude.h"
+#include "types/hkClass.h"
 
-class hkClass {
-public:
-    const char* getName() const;
-    const hkVariant* getAttribute(const char* id) const;
-};
 
 struct Handle_7ddcf0 {
     hkUint64 m_0;

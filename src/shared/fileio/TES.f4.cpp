@@ -25,6 +25,23 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/TESDataHandler.h"
 #include "shared/ProcessLists.h"
+#include "BSExtraData.h"
+#include "types/BaseExtraList.h"
+#include "types/BSPortalGraph.h"
+#include "types/BSCullingProcess.h"
+#include "types/BGSLocation.h"
+#include "types/BGSEncounterZone.h"
+#include "types/NavMeshObstacleManager.h"
+#include "types/LoadedAreaBound.h"
+#include "types/BGSTerrainNode.h"
+#include "types/MenuControls.h"
+#include "types/MessageMenuManager.h"
+#include "types/PipboyDataManager.h"
+#include "types/IFadeDoneCallback.h"
+#include "types/TESObjectCELL.h"
+#include "types/NiCamera.h"
+#include "types/ScrapHeap.h"
+#include "types/BSShaderData.h"
 
 // @f4 0x1400f4420
 namespace ns_AddCellGrassTask_CreateGrassLoadTaskForCell {
@@ -249,16 +266,6 @@ void TES::InitializeWater()
 namespace ns_TES_ClearTransitionCells {
 
 
-class BSExtraData;
-class BaseExtraList
-{
-public:
-    bool RemoveExtra(unsigned char aucType);
-
-    BSExtraData* pHead;
-    void* pTail;
-    uint8_t* pPresenceBitfield;
-};
 
 class ExtraDataList
 {
@@ -356,9 +363,6 @@ public:
     uint32_t uiFlags;
 };
 
-class BSPortalGraph;
-class BSCullingProcess;
-class BGSLocation;
 class TESWorldSpace;
 
 class NiAVObject
@@ -374,11 +378,6 @@ public:
     uint16_t usChildCount;
 };
 
-class BGSEncounterZone
-{
-public:
-    void DetermineLevel();
-};
 
 class ExtraDataList
 {
@@ -466,11 +465,6 @@ public:
     void LoadQueuedPriority(IO_TASK_PRIORITY aePriority);
 };
 
-class NavMeshObstacleManager
-{
-public:
-    void ForceUpdateAllObstacles();
-};
 
 class BSShaderManager
 {
@@ -498,11 +492,6 @@ namespace BSPrecomputedVisibility
     };
 }
 
-class LoadedAreaBound
-{
-public:
-    void Clear();
-};
 
 struct ExteriorCellData
 {
@@ -789,7 +778,6 @@ public:
 class NiNode;
 class BSPortalGraph;
 class BSGeometry;
-class BGSLocation;
 class TESClimate;
 struct GridCell;
 
@@ -837,7 +825,6 @@ public:
     void AttachAllLand3D();
 };
 
-class BGSTerrainNode;
 class BGSTerrainManager
 {
 public:
@@ -1434,26 +1421,8 @@ public:
     void ProcessMessages();
 };
 
-// src: PC_PDB_2019 (MenuControls)
-class MenuControls
-{
-public:
-    void ForcePauseGame();
-};
 
-// src: PC_PDB_2019 (MessageMenuManager)
-class MessageMenuManager
-{
-public:
-    void ShowMessages();
-};
 
-// src: PC_PDB_2019 (PipboyDataManager)
-class PipboyDataManager
-{
-public:
-    void Clear();
-};
 
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -1471,7 +1440,6 @@ inline UI* UI::GetSingleton()
     return BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 }
 
-class IFadeDoneCallback;
 
 namespace SendUIMessage
 {
@@ -1583,7 +1551,6 @@ public:
 
 extern TESObjectREFR* pPlayer_2;
 
-class BGSLocation;
 
 // src: PC_PDB_2019 (TES)
 class TES
@@ -2691,12 +2658,10 @@ public:
     }
 };
 
-class TESObjectCELL;
 
 template <class T, class Allocator, class U> bool RemoveFirstEqualFast(BSTArray<T, Allocator>& arArray, const U& arValue);
 
 // src: PC_PDB_2019 (NiUpdateData)
-class NiCamera;
 struct NiUpdateData
 {
     NiUpdateData() : fTime(0.0f), pCamera(0), pVisibleSet(0), uiFlags(0) {}
@@ -2730,12 +2695,6 @@ public:
     void EnableQueuedCellAttachDetach(bool abEnable);
 };
 
-// src: PC_PDB_2019 (TESObjectCELL)
-class TESObjectCELL
-{
-public:
-    bool IsRefListLocked();
-};
 
 // src: PC_PDB_2019 (BGSTerrainManager)
 class BGSTerrainManager
@@ -2950,7 +2909,6 @@ public:
     unsigned flags;
     bool HasFlag(unsigned bit) const { return ((flags >> bit) & 1) != 0; }
 };
-class NiCamera;
 class NiUpdateData {
 public:
     NiUpdateData() : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
@@ -3902,7 +3860,6 @@ uint32_t TESObjectCELL_ForEachReference_lambda_563a471e(LocalTESObjectCELL* a_ce
 // @f4 0x1401076a0
 namespace ns_FilterReferencesOfBaseObject_CollectReferences_operator_call {
 
-class ScrapHeap;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
 class BSScrapArrayAllocator {
@@ -3933,7 +3890,6 @@ enum ForEachResult {
 
 // A placed object.  src: PC_PDB_2019 TESObjectREFR (BSHandleRefObject at 0x20, data.pObjectReference at 0xe0)
 class TESFileArray;
-class TESObjectCELL;
 class TESObjectREFR {
 public:
     void* vtable;
@@ -4389,7 +4345,6 @@ struct EntryDBTraits {
 
 }  // namespace BSResource
 
-class BSShaderData;
 
 namespace BSMaterialDB {
 struct DBTraits {
@@ -4449,7 +4404,6 @@ bool BSResource::EntryDBBase<
 
 // @f4 0x14010c740
 namespace ns_BSResource_Streamer_ReleaseRequestList_BSShaderData {
-class BSShaderData;
 class BSFixedString {
 public:
     const char* data;

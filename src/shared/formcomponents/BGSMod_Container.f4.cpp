@@ -10,6 +10,8 @@
 #include "BSTArray_inst.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/ArrayEqualFunctor.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/INSTANCE_FILTER.h"
 
 // @f4 0x14004a8d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -180,10 +182,6 @@ public:
     uint32_t uiSize;
 };
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
-{
-    void* Allocate(unsigned int auiSize) const;
-};
 
 template <class T, class Allocator, int N>
 class BSTObjectArena : public Allocator
@@ -563,9 +561,6 @@ template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator
     }
 };
 
-struct INSTANCE_FILTER {
-    unsigned uiLevelOverride;
-};
 namespace BSRandom {
 unsigned UnsignedInt(unsigned aMax);
 int Int(int aMin, int aMax);

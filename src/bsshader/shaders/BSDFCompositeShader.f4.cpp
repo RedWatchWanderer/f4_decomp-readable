@@ -6,14 +6,12 @@
 #include "Setting.h"
 #include "shared/NiColorA.h"
 #include "NiPointer.h"
+#include "types/BSTriShape.h"
+#include "types/BSReloadShaderI.h"
 
 // @f4 0x1428761e0
-namespace ns_BSDFCompositeShader_ctor {
 
 
-class BSTriShape : public NiRefObject
-{
-};
 
 namespace BSGraphics
 {
@@ -27,11 +25,6 @@ BSTriShape* CreateTriShape(unsigned int auiTriangles, unsigned short* apIndices,
 }
 }
 
-class BSReloadShaderI
-{
-public:
-    virtual void ReloadShaders(void* apStream) = 0;
-};
 
 class BSShader : public NiRefObject, public BSReloadShaderI
 {
@@ -68,7 +61,6 @@ BSDFCompositeShader::BSDFCompositeShader() : BSShader("DFComposite")
     spScreenTriShape = BSGraphics::Utility::CreateTriShape(1, pindices, 3, pos, texcoord, 0, 0, 0, 0, 0, 0, 0, 0,
                                                            0, 0, false);
 }
-}   // namespace ns_BSDFCompositeShader_ctor
 
 // @f4 0x142b4d890
 namespace ns_init_bSSLRMipmapGeneration {

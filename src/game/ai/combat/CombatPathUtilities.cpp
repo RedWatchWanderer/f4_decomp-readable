@@ -81,6 +81,13 @@
 #include "shared/CombatPathRequestGeneric.h"
 #include "shared/CombatPathBuilder.h"
 #include "shared/RefCountedObject.h"
+#include "types/BGSWorldLocation.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/ScrapHeap.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatPathingRequestBuilder.h"
 
 // @f4 0x1411f7700
 namespace ns_CombatPathUtilities_lambda_3917b636_operator_call {
@@ -518,17 +525,6 @@ template <class T1, class T2> struct BSTTuple {
   T2 second;
 };
 
-class BGSWorldLocation {
-public:
-  BGSWorldLocation() {}
-  BGSWorldLocation(const BGSWorldLocation &aRhs) : pSpace(aRhs.pSpace) {
-    Point.x = aRhs.Point.x;
-    Point.y = aRhs.Point.y;
-    Point.z = aRhs.Point.z;
-  }
-  NiPoint3 Point;
-  TESForm *pSpace;
-};
 
 template <class T, class Allocator> class BSTArray;
 extern void BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_BSScrapArrayAllocator(void *self, const void *apRhs) throw();
@@ -1113,12 +1109,6 @@ CombatPath* CombatPathUtilities::CreateRotatePath(
 namespace ns_CombatPathUtilities_CreateLandingPath_BGSWorldLocation {
 // src: PDB 1.10.155
 
-class BGSWorldLocation
-{
-public:
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 class CombatPath;
 
@@ -2901,9 +2891,7 @@ namespace ns_CombatPathingTweener_SaveGame {
 // src: PC_PDB_2019 0x1411fc050
 
 class CombatObject;
-class CombatObjectSaveLoadManager;
 class BGSSaveGameBuffer;
-class BGSLoadGameBuffer;
 
 template <unsigned int Bits, unsigned int Shift>
 class BSUntypedPointerHandle {
@@ -4093,11 +4081,6 @@ void BSTArray<Entry, BSTArrayHeapAllocator>::ConstructItems<const Entry&>(
 // @f4 0x1411fd7c0
 namespace ns_BSTArray_ConstructItems_BSTTuple_BGSWorldLocation {
 
-class BGSWorldLocation {
-public:
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 template<class A, class B>
 struct BSTTuple {
@@ -4190,8 +4173,6 @@ template void BSTArray<BSTTuple3<unsigned, float, NiPoint3>, BSTArrayHeapAllocat
 
 // @f4 0x1411fdb30
 namespace ns_BSTArray_ConstructItems_BSPathingStart_BSPathingLocation {
-class BSNavmeshInfo;
-class BSPathingCell;
 
 class BSPathingLocation
 {
@@ -4225,7 +4206,6 @@ public:
     Cost kCost;                        // 0x30
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -20819,12 +20799,8 @@ template AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathin
 }   // namespace ns_AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyFollow
 
 // @f4 0x141208300
-namespace ns_AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyRetreat {
-class CombatPathingGoalPolicyRetreat;
-class CombatPathingSearchPolicyStandard;
 template <class T0, class T1>
 class CombatPathingRequestGeneric;
-class CombatPathingRequestBuilder;
 
 char* BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase();
 void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
@@ -20860,7 +20836,6 @@ AutoRegisterPathBuilderFactory<Request, Builder>::AutoRegisterPathBuilderFactory
 }
 
 template AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyRetreat, CombatPathingSearchPolicyStandard>, CombatPathingRequestBuilder>::AutoRegisterPathBuilderFactory(unsigned int);
-}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyRetreat
 
 // @f4 0x1412083c0
 namespace ns_AutoRegisterPathing_ctor_CombatPathMovementMessageEvent {
@@ -21325,13 +21300,6 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* base, Unknown_Functor& functor, u
 class TESWorldSpace;
 
 
-// A position in a world space.  src: PC_PDB_2019 BGSWorldLocation
-struct BGSWorldLocation {
-    BGSWorldLocation(const BGSWorldLocation& arLocation) : kLocation(arLocation.kLocation), pWorldSpace(arLocation.pWorldSpace) {}
-
-    NiPoint3 kLocation;
-    TESWorldSpace* pWorldSpace;
-};
 
 // src: PC_PDB_2019 BSTTuple<BGSWorldLocation,float>
 struct Unknown_Tuple {

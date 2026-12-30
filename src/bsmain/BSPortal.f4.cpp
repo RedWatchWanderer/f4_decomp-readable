@@ -1,12 +1,12 @@
 // Functions of bsmain/BSPortal in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "types/BSLight.h"
+#include "types/BSPortal.h"
 
 // @f4 0x141ccb110
 namespace ns_BSPortalSharedNode_ctor {
 // src: PC_PDB_2019 0x141ccb110
-class BSLight;
-class BSPortal;
 
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 extern void BSTArrayBase_ctor(BSTArrayBase*);

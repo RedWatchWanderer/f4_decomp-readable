@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "types/ShortVert.h"
 
 // @f4 0x142935bd0
 namespace ns_CSArray_short_ctor {
@@ -135,10 +136,6 @@ namespace ns_BSTArray_ShortVert_BSScrapArrayAllocator_InitialReserve {
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& functor,
 				   unsigned int reserveSize, unsigned int itemSize);
 
-class ShortVert
-{
-	unsigned char m_storage[6];
-};
 
 
 template <class T, class A = BSScrapArrayAllocator>

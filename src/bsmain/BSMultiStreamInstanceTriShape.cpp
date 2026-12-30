@@ -16,6 +16,13 @@
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
 #include "fields/BSMultiStreamInstanceTriShape.h"
+#include "types/ScrapHeap.h"
+#include "types/MemoryManager.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiNode.h"
+#include "types/NiCollisionObject.h"
+#include "types/IRendererResourceManager.h"
 
 // @f4 0x141cc2f80
 namespace ns_BSMultiStreamInstanceTriShape_CopyMembers {
@@ -141,12 +148,6 @@ int BSMultiStreamInstanceTriShape_GetRenderableTris(int64_t self)
 // @f4 0x141cc33c0
 namespace ns_BSMultiStreamInstanceTriShape_BeginAddingInstances {
 // The engine's heap.  src: modding community (MemoryManager)
-class ScrapHeap;
-struct MemoryManager {
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    void Deallocate(void* memory, bool aligned);
-    ScrapHeap* GetThreadScrapHeap();
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -181,10 +182,6 @@ void GeometryBuilder::BSMultiStreamInstanceTriShape_BeginAddingInstances(uint32_
 // @f4 0x141cc3430
 namespace ns_BSMultiStreamInstanceTriShape_AddInstances {
 // src: RTTI (.?AVBSMultiStreamInstanceTriShape@@); fields from this function
-class NiTimeController;
-class NiExtraDataContainer;
-class NiNode;
-class NiCollisionObject;
 class BSMultiStreamInstanceTriShape {
 public:
     virtual ~BSMultiStreamInstanceTriShape();
@@ -566,53 +563,6 @@ struct GroupAttachTask
     void* pHandles;                            // 0x10
 };
 
-// src: CommonLibF4 (the vtable order the interface was published with)
-class IRendererResourceManager
-{
-public:
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void CreateTriShapeRendererData();
-    virtual void CreateSubIndexTriShape();
-    virtual void IncRefTriShape();
-    virtual void DecRefTriShape();
-    virtual void slot8();
-    virtual void slot9();
-    virtual void IncRefDynamicTriShape();
-    virtual void DecRefDynamicTriShape();
-    virtual void ConvertBSTriShapeToBSDynamicTriShape();
-    virtual void ApplyMaterials();
-    virtual void SetTriShapeStreamDynamicFlags();
-    virtual void CreateParticleShape();
-    virtual void IncRefParticleShape();
-    virtual void DecRefParticleShape();
-    virtual void CreateLineShape();
-    virtual void slot19();
-    virtual void slot20();
-    virtual void slot21();
-    virtual void IncRefLines();
-    virtual void DecRefLines();
-    virtual void IncRefDynamicLines();
-    virtual void DecRefDynamicLines();
-    virtual void LoadTexture();
-    virtual void CreateStreamingTexture();
-    virtual void ReadStreamingTextureData();
-    virtual void CreateStreamingTextureArraySlice();
-    virtual void ReadStreamingTextureDataToArraySlice();
-    virtual void FinishStreamingTexture();
-    virtual void IncRefTexture();
-    virtual void DecRefTexture();
-    virtual void GetTextureWidthHeight();
-    virtual void GetTextureFormat();
-    virtual void UpdateTextureToDesiredMipLevel();
-    virtual void LoadUpgradeTextureData();
-    virtual void UpdateStreamingTextureToDesiredMipLevel();
-    virtual void FinishStreamingTextureUpgade();
-    virtual void CreateVertexBuffer();
-    virtual void DecRefVertexBuffer(void* apRendererData);  // 0x148
-};
 
 extern IRendererResourceManager* IRendererResourceManager_pInstance;
 

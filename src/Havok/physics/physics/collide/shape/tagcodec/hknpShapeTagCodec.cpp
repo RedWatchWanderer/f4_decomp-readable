@@ -7,9 +7,10 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <type_traits>
+#include "hknpCollisionTypes.h"
+#include "shared/hknpQueryFilterData.h"
 
 // @f4 0x1418ebb00
-namespace ns_hknpShapeTagCodec_overrideInitialFilterData {
 // src: PC_PDB_2019 0x1418ebb00
 
 // hknpCollisionQueryType carries the collision query type enum used by
@@ -34,9 +35,7 @@ public:
 };
 
 // Minimal stand-ins for the Havok types named in the signature.
-class hknpBody;
 class hknpShape;
-struct hknpQueryFilterData;
 
 class hknpShapeTagCodec
 {
@@ -54,4 +53,3 @@ void hknpShapeTagCodec::overrideInitialFilterData(hknpCollisionQueryType::Enum q
                                                   hknpQueryFilterData* filterDataOut) const
 {
 }
-}   // namespace ns_hknpShapeTagCodec_overrideInitialFilterData

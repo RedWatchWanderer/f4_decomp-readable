@@ -11,6 +11,8 @@
 #include "shared/BSTIteratorBase.h"
 #include "BSTArray_inst.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/LipSynchAnim.h"
+#include "types/BSAnimationGraphManager.h"
 
 // @f4 0x1409c4890
 namespace ns_RetrieveInternalHandle_uint {
@@ -99,7 +101,6 @@ NMFM_InternalInstanceData* RetrieveInternalHandle(unsigned int auiNumChannels)
 // @f4 0x1409c4b90
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_InitializeInternalHandleData {
-class LipSynchAnim;
 
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
@@ -113,7 +114,6 @@ public:
     unsigned char eState;
 };
 
-class BSAnimationGraphManager;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 template <class T, template <class> class Policy>

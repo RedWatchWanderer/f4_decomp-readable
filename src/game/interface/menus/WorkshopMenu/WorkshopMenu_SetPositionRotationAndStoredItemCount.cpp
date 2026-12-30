@@ -14,6 +14,8 @@
 #include "NiTransform.h"
 #include <xmmintrin.h>
 #include "NiExtraData.h"
+#include "NiObjectNET.h"
+#include "types/EaseOutInterpolator.h"
 
 namespace DirectX {
 void XMScalarSinCos(float *pSin, float *pCos, float Value);
@@ -87,11 +89,6 @@ static inline void CopyRotation(NiMatrix3 &rot, const NiMatrix3 &original) {
   _mm_store_ps(rot.m_pEntry[2].m_pt, loadRow(original.m_pEntry[2]));
 }
 
-class NiObjectNET {
-public:
-  NiExtraData *GetExtraData(const BSFixedString &kKey) const;
-  char objectNet[0x30];
-};
 
 class NiUpdateData;
 struct __declspec(align(16)) AlignedPoint : NiPoint3A {
@@ -157,7 +154,6 @@ public:
   } *methods;
 };
 
-class EaseOutInterpolator;
 class GetCurrentPositionFunctor;
 template <class T, class Easing, class Clock> class BSTInterpolator {
 public:

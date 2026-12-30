@@ -9,6 +9,7 @@
 #include <string.h>
 #include "Setting.h"
 #include <stdlib.h>
+#include "types/NiRTTI.h"
 
 // @f4 0x141cfdb20
 namespace ns_BSPSysSubTexModifier_CopyMembers {
@@ -313,7 +314,6 @@ void* BSPSysSubTexModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141cfe180
 namespace ns_BSPSysSubTexModifier_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSPSysSubTexModifier_ms_RTTI;
 
 class BSPSysSubTexModifier {

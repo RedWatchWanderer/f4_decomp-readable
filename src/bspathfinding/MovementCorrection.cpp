@@ -177,7 +177,6 @@ void MovementCorrection_SetupCorrectionFixedDelta(ShapeRecord* record, const Sou
 }   // namespace ns_MovementCorrection_SetupCorrectionFixedDelta
 
 // @f4 0x142537000
-namespace ns_MovementCorrection_SetupCorrectionUpdateToFaceTarget {
 struct IdleResultMovementData {
     NiPoint3 p0; float pad0;
     NiPoint3 p1; float pad1;
@@ -223,7 +222,6 @@ void MovementCorrection::SetupCorrectionUpdateToFaceTarget(const IdleResultMovem
     eCorrectionType = 3;
     fTotalTime = t;
 }
-}   // namespace ns_MovementCorrection_SetupCorrectionUpdateToFaceTarget
 
 // @f4 0x142537130
 namespace ns_MovementCorrection_ClearCorrection {

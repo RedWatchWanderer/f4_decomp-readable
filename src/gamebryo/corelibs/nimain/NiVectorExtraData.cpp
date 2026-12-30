@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include <intrin.h>
+#include "types/NiRTTI.h"
 
 // @f4 0x141bd7ea0
 namespace ns_NiVectorExtraData_CopyMembers {
@@ -300,7 +301,6 @@ void* NiVectorExtraData::NiVectorExtraData_scalar_deleting_dtor(unsigned int fla
 
 // @f4 0x141bd8300
 namespace ns_NiVectorExtraData_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiVectorExtraData_ms_RTTI;
 
 class NiVectorExtraData {

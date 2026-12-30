@@ -19,6 +19,15 @@
 #include "shared/HashEntry.h"
 #include "shared/HashTable.h"
 #include "fields/NiGeometry.h"
+#include "types/NiStream.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSFadeNode.h"
+#include "types/BSGeometry.h"
+#include "types/BSLines.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/NiSkinInstance.h"
 
 // @f4 0x141bc69c0
 namespace ns_NiGeometry_CopyMembers {
@@ -725,7 +734,6 @@ void NiGeometry::NiGeometry_UpdateSelectedDownwardPass(NiUpdateData& data, uint3
 
 // @f4 0x141bc6fb0
 namespace ns_NiGeometry_UpdateRigidDownwardPass {
-struct NiStream;
 struct NiGeometry {
     char base[0x108];
     unsigned char flags;
@@ -1321,13 +1329,6 @@ class bhkLimitedHingeConstraint;
 class bhkNiCollisionObject;
 class bhkNPCollisionObject;
 class bhkRigidBody;
-class BSDynamicTriShape;
-class BSFadeNode;
-class BSGeometry;
-class BSLines;
-class BSMultiBoundNode;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
 class BSTriShape;
 class NiControllerManager;
 class NiGeometry;
@@ -1606,7 +1607,6 @@ public:
 
 class NiProperty : public NiRefObject {};
 class NiGeometryData : public NiRefObject {};
-class NiSkinInstance : public NiRefObject {};
 
 class NiAVObject_ctor_
 {

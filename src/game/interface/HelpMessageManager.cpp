@@ -10,6 +10,9 @@
 #include "Setting.h"
 #include "BSTEventSink.h"
 #include "fields/HelpMessageManager.h"
+#include "types/BGSMessage.h"
+#include "types/BSInputEventReceiver.h"
+#include "types/ControlsRemappedEvent.h"
 
 // @f4 0x141276af0
 namespace ns_HelpMessageManager_ResetHelpMessage {
@@ -113,10 +116,6 @@ extern BSFixedString* BSFixedString_ctor_char(BSFixedString*, const char*) throw
 extern BSFixedString* BSFixedString_ctor_2(BSFixedString*, const BSFixedString&) throw();
 extern void BSFixedString_dtor(BSFixedString*) throw();
 extern BSFixedString& BSFixedString_operator_assign(BSFixedString*, const BSFixedString&) throw();
-class BGSMessage {
-public:
-    unsigned GetConvertedDescription(BSFixedString&) const throw();
-};
 class TutorialEvent {
 public:
     BSFixedString strEvent;
@@ -327,7 +326,6 @@ void HelpMessageManager_SaveGame(EntryList141276e30* list, SaveBuffer141276e30* 
 }   // namespace ns_HelpMessageManager_SaveGame
 
 // @f4 0x141277120
-namespace ns_HelpMessageManager_FinishLoadGame {
 // HelpMessageManager::FinishLoadGame  src: PDB 1.10.155
 struct HelpMessageManager {
     char pad[0x30];                      // base classes and the active array header
@@ -370,7 +368,6 @@ void HelpMessageManager::FinishLoadGame(void* aUnused)
         }
     }
 }
-}   // namespace ns_HelpMessageManager_FinishLoadGame
 
 // @f4 0x141277320
 namespace ns_HelpMessageManager_EndCurrentShowing {
@@ -843,15 +840,8 @@ public:
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
 };
 
-class BSInputEventReceiver {
-public:
-    virtual ~BSInputEventReceiver();
-
-    uint32_t uiData08;
-};
 
 
-class ControlsRemappedEvent;
 
 class HelpMessageManager : public BSInputEventReceiver, public BSTEventSink<ControlsRemappedEvent> {
 public:
@@ -928,9 +918,6 @@ uint32_t BSTArray_ForEach_HelpMessageManager(Container* container)
 
 // @f4 0x141277d30
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSMessage_HelpMessageManager {
-// src: RTTI
-class BGSMessage : public TESForm {
-};
 
 struct Reader;
 bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);

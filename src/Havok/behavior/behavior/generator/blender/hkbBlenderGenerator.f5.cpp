@@ -4,6 +4,7 @@
 #include "hkbGeneratorOutput.h"
 #include "shared/hkbVariableBindingSet.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
+#include "types/hkbAttachmentManager.h"
 
 // @f4 0x1418cbf70
 namespace ns_hkbBlenderGenerator_updateSync {
@@ -31,7 +32,6 @@ class hkbRagdollInterface;
 class hkbSharedEventQueue;
 struct hkbNodeInternalStateInfo;
 struct hkbSyncVariableSetup;
-class hkbAttachmentManager;
 enum hkbNodeType {};
 
 // src: Havok 2014.1.0 Source/Common/Base/Container/LocalArray/hkLocalArray.h (hkLocalArray)

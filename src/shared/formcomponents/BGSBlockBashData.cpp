@@ -7,6 +7,8 @@
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include "BaseFormComponent.h"
+#include "types/BGSImpactDataSet.h"
+#include "types/BGSSoundDescriptorForm.h"
 
 // @f4 0x140138df0
 namespace ns_BGSBlockBashData_ctor {
@@ -96,9 +98,6 @@ extern "C" void BGSBlockBashData_InitComponent(Cls* self, void* form)
 }   // namespace ns_BGSBlockBashData_InitComponent
 
 // @f4 0x140138f10
-namespace ns_BGSBlockBashData_CopyComponent {
-class BGSImpactDataSet;
-class BGSSoundDescriptorForm;
 
 
 class BGSBlockBashData : public BaseFormComponent
@@ -118,7 +117,6 @@ void BGSBlockBashData::CopyComponent(BaseFormComponent* source)
         blockSound = data->blockSound;
     }
 }
-}   // namespace ns_BGSBlockBashData_CopyComponent
 
 // @f4 0x140138f60
 namespace ns_BGSBlockBashData_GetBlockBashDataForForm {

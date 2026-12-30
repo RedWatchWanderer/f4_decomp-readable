@@ -170,7 +170,6 @@ void hknpShapeInstance_getFullTransform(const hknpShapeInstance* object, hkTrans
 
 // @f4 0x141659c80
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hknpShapeInstance_getFullTransformInverse {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 struct hknpShapeInstance {
     hkTransformf m_transform;
@@ -188,7 +187,6 @@ void hknpShapeInstance::getFullTransformInverse(hkTransformf& transformOut) cons
     transformOut.getTranslation().setNeg<3>(translation);
 }
 
-}   // namespace ns_hknpShapeInstance_getFullTransformInverse
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141659d20

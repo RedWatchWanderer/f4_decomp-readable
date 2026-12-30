@@ -4,6 +4,11 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "types/NiNode.h"
+#include "types/DeferredHideLimb.h"
+#include "Actor.h"
+#include "types/MiddleLowProcessData.h"
+#include "types/MiddleHighProcessData.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -14,10 +19,6 @@ inline void operator delete(void* apMemory)
 }
 
 
-// src: PDB 1.10.155 (the base chain, shortened to NiRefObject, which holds the reference count)
-class NiNode : public NiRefObject
-{
-};
 
 namespace BGSBodyPartDefs
 {
@@ -27,24 +28,7 @@ enum LIMB_ENUM
 };
 }
 
-// src: PDB 1.10.155 (members; the size, 0x28)
-struct DeferredHideLimb
-{
-    float fDismemberTimer;
-    BGSBodyPartDefs::LIMB_ENUM eLimbIndex;
-    NiPointer<NiNode> spDismemberedLimbRoot;
-    NiPointer<NiNode> spReplacementLimb;
-    DeferredHideLimb* pNext;
-    bool bExplosion;
-};
 
-// src: PDB 1.10.155 (HideDismemberedLimb and its parameters)
-class Actor
-{
-public:
-    void HideDismemberedLimb(BGSBodyPartDefs::LIMB_ENUM aeLimbIndex, NiNode* apDismemberedLimbRoot,
-                             NiNode* apReplacementLimb, bool abExplosion);
-};
 
 // src: PDB 1.10.155 (the mode member and its enumeration; the size, 0xd8)
 class VATS
@@ -64,16 +48,7 @@ public:
     uint8_t unknown044[0x94];
 };
 
-class MiddleLowProcessData;
 
-// src: PDB 1.10.155 (members; the size, 0x4c0)
-class MiddleHighProcessData
-{
-public:
-    uint8_t unknown000[0x230];
-    DeferredHideLimb* pHeadDeferredHideLimb;
-    uint8_t unknown238[0x288];
-};
 
 // src: PDB 1.10.155 (members, UpdateDeferredHideDismemberedLimbs and its parameters; the size, 0xe8)
 class AIProcess

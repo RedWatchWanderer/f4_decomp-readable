@@ -12,6 +12,21 @@
 #include "BSHandleRefObject.h"
 #include "ActorValueOwner.h"
 #include "ActorState.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSTransformDeltaEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
+#include "types/BGSActorCellEvent.h"
+#include "AIProcess.h"
+#include "types/DoorTeleportData.h"
+#include "shared/BSTValueRequestEvent.h"
+#include "types/BSPathingSolution.h"
+#include "types/DialoguePackage.h"
+#include "types/CombatGroup.h"
+#include "types/BGSLocation.h"
+#include "types/Crime.h"
+#include "types/EffectSetting.h"
+#include "types/BGSScene.h"
 
 // @f4 0x140e97440
 namespace ns_PlayerCharacter_ctor {
@@ -19,11 +34,7 @@ namespace ns_PlayerCharacter_ctor {
 // their own constructors live in other units, so they are declared novtable and Actor forwards to its constructor.
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
-struct BSMovementDataChangedEvent;
-class BSTransformDeltaEvent;
-struct BSSubGraphActivationUpdate;
 class bhkCharacterMoveFinishEvent;
 class bhkNonSupportContactEvent;
 class bhkCharacterStateChangeEvent;
@@ -33,7 +44,6 @@ class UserEventEnabledEvent;
 class OtherEventEnabledEvent;
 class TESHitEvent;
 namespace PerkValueEvents { struct PerkEntryUpdatedEvent; }
-struct BGSActorCellEvent;
 struct BGSActorDeathEvent;
 struct PositionPlayerEvent;
 struct PickRefUpdateEvent;
@@ -256,7 +266,6 @@ struct ProcessLists {
 };
 
 // src: PC_PDB_2019 PlayerCharacter
-class AIProcess;
 class __declspec(novtable) Actor : public TESObjectREFR,
                                    public MagicTarget,
                                    public ActorState,
@@ -424,7 +433,6 @@ struct BSTSmallArray {
 // src: PC_PDB_2019 PlayerCharacter
 class TESWorldSpace;
 class TESObjectCELL;
-class DoorTeleportData;
 class TESObjectREFR;
 struct PLAYER_TARGET_LOC {
     TESWorldSpace* unk00;
@@ -505,8 +513,6 @@ struct GlobalValueEventSource {
 template <class Event>
 class BSTValueEventSource;
 
-template <class Event>
-struct BSTValueRequestEvent;
 
 extern GlobalValueEventSource* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent;
 extern GlobalValueEventSource BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerCommandTypeEvent;
@@ -631,21 +637,14 @@ extern SettingT<GameSettingCollection> fDialogueChangeRateFOV;   // src: symbol 
 extern SettingT<INISettingCollection> iPlayerCharacterImagespaceModifierAnimCount;    // src: symbol map (iPlayerCharacterImagespaceModifierAnimCount)
 
 // src: PC_PDB_2019 PlayerCharacter
-class BSPathingSolution;
-class DialoguePackage;
 class TESFaction;
 class BGSNote;
 class TESClass;
 class AlchemyItem;
 class TESForm;
-class CombatGroup;
-class BGSLocation;
-class Crime;
 class BGSTextureSet;
 class TESRace;
-class EffectSetting;
 class ActorValueInfo;
-class BGSScene;
 class TESObjectWEAP;
 class PlayerCharacter : public Actor,
                         public BSTEventSource<BGSActorCellEvent>,

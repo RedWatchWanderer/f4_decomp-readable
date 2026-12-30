@@ -4,6 +4,9 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "shared/CombatBehaviorNode.h"
+#include "types/BGSSaveGameBuffer.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/ChildSelectorBase.h"
 
 // @f4 0x1410c3700
 namespace ns_CombatBehaviorSequence_SaveGame {
@@ -20,20 +23,7 @@ public:
     const void* pData;              // 0x00
 };
 
-// The buffer a game is saved to.
-class BGSSaveGameBuffer
-{
-public:
-    // src: PC_PDB_2019 0x140d09b30
-    void SaveString(const char* a_value, unsigned int a_length);
-};
 
-// The buffer a form is saved to.
-class BGSSaveFormBuffer : public BGSSaveGameBuffer
-{
-public:
-    unsigned int unk00;             // 0x00
-};
 
 // One node of a behaviour tree: its vtable, then its name.
 class CombatBehaviorTreeNode
@@ -233,9 +223,6 @@ struct Unknown_Array {
     BSTArrayBase base;
 };
 
-// The base of the ways a combat behavior tree node picks its next child.  src: PC_PDB_2019 (ChildSelectorBase)
-class ChildSelectorBase {
-};
 
 // Picks a child not picked before, each with its own chance.  src: PC_PDB_2019 (RandomChanceChildSelector)
 class RandomChanceChildSelector : public ChildSelectorBase {

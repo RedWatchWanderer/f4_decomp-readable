@@ -17,6 +17,23 @@
 #include "BaseFormComponent.h"
 #include "BSTArray_inst.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSLocationRefType.h"
+#include "types/BGSForcedLocRefType.h"
+#include "types/BGSNativeTerminalForm.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BGSKeyword.h"
+#include "types/MemoryManager.h"
+#include "Actor.h"
+#include "types/BSFixedStringCS.h"
+#include "types/TESFullName.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/DIALOGUE_DATA.h"
+#include "types/TOPIC_INFO_DATA.h"
+#include "types/TESConditionItem.h"
 
 // @f4 0x1406189c0
 namespace ns_TESTopic_ctor {
@@ -54,31 +71,8 @@ public:
     virtual ~TESFullName();
     BGSLocalizedString fullName;   // +08
 };
-// A form's model with material swaps.  src: PC_PDB_2019 (class name)
-class BGSModelMaterialSwap : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSModelMaterialSwap();
-    virtual ~BGSModelMaterialSwap();
-    uint8_t pad08[0x38];
-};
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
 class DestructibleObjectData;
-class BGSDestructibleObjectForm : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSDestructibleObjectForm();
-    virtual ~BGSDestructibleObjectForm();
-    DestructibleObjectData* data;
-};
-// A form with keywords.  src: PC_PDB_2019 (class name)
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSKeywordForm();
-    virtual ~BGSKeywordForm();
-    uint8_t pad10[0x10];
-};
 // A form's property sheet.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class BGSPropertySheet : public BaseFormComponent {
 public:
@@ -87,23 +81,8 @@ public:
     void* properties;   // +08
 };
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
-class BGSLocationRefType;
-class BGSForcedLocRefType : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSForcedLocRefType();
-    virtual ~BGSForcedLocRefType();
-    BGSLocationRefType* forcedType;
-};
 // A form's terminal.  src: PC_PDB_2019 (class name)
 class BGSTerminal;
-class BGSNativeTerminalForm : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSNativeTerminalForm();
-    virtual ~BGSNativeTerminalForm();
-    BGSTerminal* terminal;
-};
 
 // The kinds of dialogue topic.  src: PC_PDB_2019 (enum name); values src: reasoned
 enum DIALOGUE_TYPE {
@@ -118,9 +97,7 @@ public:
     const char* data;
 };
 
-class BGSDialogueBranch;
 class TESQuest;
-class BGSKeyword;
 class TESTopicInfo;
 
 // A dialogue topic: the lines an actor can say about one subject.  src: PC_PDB_2019 (class name, field names)
@@ -299,8 +276,6 @@ extern BSTHashMap<TESTopic*, void*> OldFileFormIDMap;
 extern BSTHashMap<TESTopic*, void*> TESTopic_AllTopicInSceneMap;
 extern TESTopic* TESTopic_pLastTopic;
 
-class BGSDialogueBranch;
-class BGSKeyword;
 class TESTopic : public TESForm, public TESFullName
 {
 public:
@@ -361,17 +336,12 @@ TESTopic::~TESTopic()
 
 // @f4 0x14061a310
 namespace ns_TESTopic_InitDialogueItem {
-struct MemoryManager;
 class TESQuest;
 class TESTopicInfo;
 class TESTopic;
-class Actor;
 struct TESNPC;
 struct BGSVoiceType;
 
-struct BSFixedStringCS {
-    const char* data;
-};
 
 struct DialogueResponse {
     BSFixedStringCS text;
@@ -433,17 +403,6 @@ public:
         BSSimpleList<DialogueItem*>* apConversationList);
 };
 
-struct TESFullName {
-    virtual ~TESFullName();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void VFunc5();
-    virtual void VFunc6();
-    virtual void GetFullNameLength();
-    virtual const char* GetFullName();
-};
 
 struct TESNPC {
     char npcHeader[0x120];
@@ -925,17 +884,10 @@ void TESTopic::InitSDM()
 namespace ns_TESTopic_GetMatchingInfoHelper {
 class TESQuest;
 class TESGlobal;
-class BGSDialogueBranch;
-class BGSKeyword;
 class TESTopic;
 class TESTopicInfo;
-class ScrapHeap;
 
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
-    void *Allocate(unsigned int auiSize) const;
-    void Deallocate(void *apBlock) const;
-};
 
 template <class T, class Alloc, int N> class BSTObjectArena : public Alloc {
   public:
@@ -1037,23 +989,9 @@ template <class T, class Alloc, int N> class BSTObjectArena : public Alloc {
     }
 };
 
-class TESFullName : public BaseFormComponent {
-  public:
-    BSFixedString strFullName;
-};
 
-struct DIALOGUE_DATA {
-    char cFlags;
-    char type;
-    unsigned short iSubtype;
-};
 
-struct TOPIC_INFO_DATA {
-    unsigned short usFlags;
-    unsigned short usTimeUntilReset;
-};
 
-class TESConditionItem;
 class TESTopicInfo : public TESForm {
   public:
     TESTopic *pParentTopic;
@@ -1256,9 +1194,6 @@ TESTopicInfo *TESTopic::GetMatchingInfoHelper(TESQuest *apQuest, bool &abDisposi
 // @f4 0x14061ba30
 namespace ns_TESTopic_GetAllMatchingInfosHelper {
 class TESTopicInfo;
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
-  void *Allocate(unsigned) const;
-};
 template <class T, class Allocator, unsigned N> class BSTObjectArena {
 public:
   struct Chunk {

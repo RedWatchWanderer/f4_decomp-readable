@@ -34,6 +34,19 @@
 #include "NiAVObject.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "shared/BGSLoadFormData.h"
+#include "types/BGSKeyword.h"
+#include "types/Calendar.h"
+#include "types/BGSLocation.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
+#include "types/MovementMessageUpdateRequestImmediate.h"
+#include "types/TESObjectCELL.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/DialogueResponse.h"
+#include "types/TESTopic.h"
+#include "types/BGSAction.h"
+#include "types/BGSAnimationSequencer.h"
+#include "shared/BGSDefaultObjectManager.h"
 
 // @f4 0x140d72ae0
 namespace ns_Actor_IsOnMovingObject {
@@ -186,7 +199,6 @@ class Actor;
 class ActorValueInfo;
 class AIProcess;
 class BGSScene;
-class BGSKeyword;
 class TESObjectREFR;
 class TESPackage;
 
@@ -211,7 +223,6 @@ private:
     uint32_t flags;
 };
 
-class Calendar;
 extern "C" float Calendar_GetHour(const Calendar* calendar); // Elapsed game time in days.
 extern "C" Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern "C" BGSSaveLoadGame* pSaveLoadGame;
@@ -602,11 +613,7 @@ namespace ns_Actor_IsEscortingPlayer {
 // NiPointer<TESObjectREFR>; shared headers TESObjectREFR.h, MagicTarget.h, ActorState.h and the others Actor.h includes
 
 struct ActorCPMEvent;
-class BGSLocation;
-struct BSMovementDataChangedEvent;
-struct BSSubGraphActivationUpdate;
 class BSTransformDeltaEvent;
-class MovementMessageUpdateRequestImmediate;
 class bhkCharacterMoveFinishEvent;
 class bhkCharacterStateChangeEvent;
 class bhkNonSupportContactEvent;
@@ -867,7 +874,6 @@ public:
 };
 
 class Actor;
-class TESObjectCELL;
 class TESObjectREFR;
 class bhkWorld;
 
@@ -1415,7 +1421,6 @@ void Actor::DoDeathStuff() {
 // @f4 0x140da8ba0
 namespace ns_Actor_SetRotation {
 class hknpBSWorld;
-class bhkNPCollisionObject {};
 class bhkCharacterController : public bhkNPCollisionObject {};
 class TESRace {
 public:
@@ -1510,10 +1515,8 @@ class Actor;
 class AIProcess;
 class BGSScene;
 class DialogueItem;
-class DialogueResponse;
 class ExtraDataList;
 class TESObjectREFR;
-class TESTopic;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
@@ -2378,7 +2381,6 @@ class bhkCharacterStateChangeEvent;
 class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;
-class BGSLocation;
 
 class Actor : public TESObjectREFR,
               public MagicTarget,
@@ -2448,7 +2450,6 @@ bool Actor::SetAnimationGraphManagerImpl(const BSTSmartPointer<BSAnimationGraphM
 namespace ns_Actor_PollDefaultArchetypeChange {
 class Actor;
 class AIProcess;
-class BGSAction;
 class TESIdleForm;
 class TESObjectREFR;
 
@@ -2755,9 +2756,7 @@ struct ActionEventName : BSFixedString {
   ActionEventName() throw() { BSFixedString_ctor(this); }
   ~ActionEventName() throw() { BSFixedString_dtor(this); }
 };
-class BGSAction;
 class ActionQueue;
-class BGSAnimationSequencer;
 class ActionInput {
 public:
   enum ACTIONPRIORITY { Normal = 2 };
@@ -2820,10 +2819,6 @@ public:
       : BGSActionData(priority, source, action, target, data) {}
 };
 
-class BGSDefaultObjectManager : public TESForm {
-public:
-  BGSAction *objects[394];
-};
 extern BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance() throw();
 
 class AIProcess;

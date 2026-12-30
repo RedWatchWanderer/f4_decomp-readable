@@ -638,7 +638,6 @@ void hclSphereShape::getClosestPointVirtual(
 // @f4 0x141e02060
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hclSphereShape_getClosestPointVirtual {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 extern const __declspec(align(16)) int hkMath_hkSse_floatThree[4];
@@ -682,7 +681,6 @@ void hclSphereShape::getClosestPointVirtual(
 
     pointOnSurface = pos; normal = nrm; signedDistance = sd;
 }
-}   // namespace ns_hclSphereShape_getClosestPointVirtual
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 

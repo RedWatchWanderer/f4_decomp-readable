@@ -6,6 +6,8 @@
 #include "BSPointerHandle.h"
 #include <float.h>
 #include "shared/BSTArrayIteratorBase.h"
+#include "types/PackageTarget.h"
+#include "types/PackageLocation.h"
 
 // @f4 0x140f54a20
 namespace ns_FleePackage_GetClosestAvoidedRef {
@@ -96,18 +98,10 @@ struct RefPointer : NiPointer<TESObjectREFR> {
     explicit RefPointer(ObjectHandle &h) { BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(h, *this); }
     explicit RefPointer(const ObjectHandle &h) { BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(h, *this); }
 };
-class PackageTarget {
-  public:
-    void SetTargReference(TESObjectREFR *apRef);
-};
 // The target getter returns a handle through a buffer after the object pointer.
 // The setter receives a copy of the handle by address.
 extern RefHandle *PackageTarget_GetTargReference(const PackageTarget *, RefHandle *);
 extern void PackageTarget_SetTargReference_BSPointerHandle(PackageTarget *, ObjectHandle);
-class PackageLocation {
-  public:
-    void SetLocReference(TESObjectREFR *apRef);
-};
 
 typedef BSTArray<ObjectHandle, BSTArrayHeapAllocator> AvoidRefs;
 

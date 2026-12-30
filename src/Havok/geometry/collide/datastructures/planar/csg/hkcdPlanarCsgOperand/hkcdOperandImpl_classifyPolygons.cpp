@@ -4,6 +4,7 @@
 // 0x141fd96b0 text and the SDK.
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkcdPlanarEntityDebugger.h"
 
 namespace hkcdPlanarGeometryPrimitives
 {
@@ -67,7 +68,6 @@ __forceinline const hkcdPlanarGeometryPolygonCollection::Polygon& hkcdPlanarGeom
     return *reinterpret_cast<const Polygon*>(&m_storage[polyId.value()]);
 }
 
-class hkcdPlanarEntityDebugger;
 
 // src: Havok 2014.1.0 SDK, Geometry/Collide/DataStructures/Planar/hkcdPlanarEntity.h
 class hkcdPlanarEntity : public hkReferencedObject

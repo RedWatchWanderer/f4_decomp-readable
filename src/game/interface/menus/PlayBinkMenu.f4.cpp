@@ -14,6 +14,9 @@
 #include "shared/BSGFxShaderFXTarget.h"
 #include "BSTEventSink.h"
 #include "BSFixedString.h"
+#include "types/HUDModeType.h"
+#include "types/IUIMessageData.h"
+#include "types/ControlMap.h"
 
 // @f4 0x140ba11a0
 namespace ns_nsPlayBinkMenu_PlayBink {
@@ -193,7 +196,6 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 class UIMessage;
 class IMenu;
-class HUDModeType;
 
 // Loads the menus' movies.  src: PC_PDB_2019 (class name)
 class BSScaleformManager {
@@ -254,7 +256,6 @@ public:
 
 
 // The data of a UI message.  src: PC_PDB_2019 (class name)
-class IUIMessageData;
 // A message to a menu.  src: PC_PDB_2019 (class name and field names)
 class UIMessage {
 public:
@@ -265,8 +266,6 @@ public:
 
     BSFixedString Menu;           // +08
     UI_MESSAGE_TYPE eType;        // +10
-};
-class IUIMessageData : public UIMessage {
 };
 
 class BinkMovieStoppedPlayingEvent;
@@ -352,7 +351,6 @@ enum UI_MESSAGE_RESULTS {
     kMessageResult_PassOn = 2,
 };
 
-class IUIMessageData;
 
 // A message to a menu.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4 UIMessage)
 class UIMessage {
@@ -366,9 +364,6 @@ public:
     UI_MESSAGE_TYPE type;         // +10
 };
 
-// The data of a UI message.  src: PC_PDB_2019 (class name)
-class IUIMessageData : public UIMessage {
-};
 
 
 // The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name and virtual order)
@@ -410,13 +405,6 @@ namespace UserEvents {
     };
 }
 
-// Maps input to user events.  src: PC_PDB_2019 (class name)
-class ControlMap {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void PushInputContext(UserEvents::INPUT_CONTEXT_ID context);
-    bool PopInputContext(UserEvents::INPUT_CONTEXT_ID context);
-};
 // The control map.  src: PC_PDB_2019 (ControlMap* pinstanceS)
 extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 

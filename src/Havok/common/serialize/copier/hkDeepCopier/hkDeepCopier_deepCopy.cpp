@@ -1,6 +1,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkClass.h"
 
 // src: Havok 2013.2 hkBaseDefs.h
 #define HK_NULL 0
@@ -11,14 +12,6 @@ class hkClassMember;
 class hkRelocationInfo;
 template<typename T, typename A> class hkStorageStringMap;
 
-// src: Havok 2013.2 hkClass.h (the methods this function calls)
-class hkClass
-{
-public:
-    const char* getName() const;
-    hkBool hasVtable() const;
-    const hkVariant* getAttribute(const char* id) const;
-};
 
 // src: Havok 2013.2 hkAttributes.h
 struct hkPostFinishAttribute

@@ -13,6 +13,9 @@
 #include "shared/StringBuffer.h"
 #include "hknpSolverInfo.h"
 #include "havok_base.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hknpShapeSignals.h"
+#include "types/hknpShapeKeyMask.h"
 
 // @f4 0x1414d8550
 extern const char hknpShape_vftable[];
@@ -39,7 +42,6 @@ struct hkAllocator {
 };
 
 // src: Havok thread memory - the allocator lives at offset 0x58.
-class hkMemoryAllocator;
 struct hkThreadMemory {
     void* unk00;
     hkMemoryAllocator* m_memory;
@@ -58,14 +60,7 @@ struct hkThreadMemory {
 // The owned object released by this destructor.
 void hkRefCountedProperties_dtor(void* obj);
 
-// src: RTTI vftable names ??_7hkBaseObject@@6B@ and ??_7hknpShape@@6B@.
-class hkBaseObject {
-public:
-    __declspec(nothrow) ~hkBaseObject() {}
-    virtual void baseVirtual() = 0;
-};
 
-class hkRefCountedProperties;
 class hknpShape : public hkBaseObject {
 public:
     __declspec(nothrow) ~hknpShape();
@@ -128,9 +123,6 @@ struct hkOstream
     uint8_t data[8];
 };
 
-struct hkError
-{
-};
 
 struct hkReferencedObject_4d8660
 {
@@ -206,21 +198,13 @@ void hknpShape_calcAabb()
 }   // namespace ns_hknpShape_calcAabb
 
 // @f4 0x1414d8740
-namespace ns_hknpShape_getMutationSignals {
-class hknpShapeSignals;
 
-class hknpShape
-{
-public:
-    virtual hknpShapeSignals* getMutationSignals();
-};
 
 // src: PC_PDB_2019 0x1414d8740
 hknpShapeSignals* hknpShape::getMutationSignals()
 {
     return NULL;
 }
-}   // namespace ns_hknpShape_getMutationSignals
 
 // @f4 0x1414d8750
 struct StringBuffer;
@@ -462,10 +446,6 @@ struct hkErrStream
     char data[0x20];
 };
 
-struct hknpShapeKeyMask
-{
-    char data[8];
-};
 
 struct hknpShape
 {
@@ -868,40 +848,11 @@ public:
     unsigned long m_slotID;
 };
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
 template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {

@@ -10,6 +10,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "TESObjectREFR.h"
+#include "types/BGSAction.h"
 
 // @f4 0x140c60640
 namespace ns_JetpackEffect_lambda_3917b636_operator_call {
@@ -204,7 +205,6 @@ public:
     BSFixedString() throw();
     ~BSFixedString() throw();
 };
-class BGSAction;
 
 class ActionInput {
 public:

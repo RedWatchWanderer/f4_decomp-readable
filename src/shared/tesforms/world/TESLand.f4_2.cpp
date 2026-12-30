@@ -7,6 +7,9 @@
 #include "shared/TESChildCell.h"
 #include "TESFileContainer.h"
 #include "NiPointer.h"
+#include "types/BGSMaterialType.h"
+#include "types/BGSPreviewTransform.h"
+#include "types/BGSSoundTagComponent.h"
 
 // @f4 0x1403a2be0
 namespace ns_TESObjectLAND_PreloadGrassData {
@@ -14,7 +17,6 @@ class ScrapHeap;
 class NiNode;
 class BSTriShape;
 class BGSTextureSet;
-class BGSMaterialType;
 class BGSTransform;
 class TESFileArray;
 class TESObjectCELL;
@@ -155,15 +157,7 @@ public:
 }
 }
 
-// src: PC_PDB_2019 BGSPreviewTransform (layout)
-class BGSPreviewTransform : public BaseFormComponent {
-public:
-    BGSTransform* pTransform;
-};
 
-// src: PC_PDB_2019 BGSSoundTagComponent
-class BGSSoundTagComponent : public BaseFormComponent {
-};
 
 // src: PC_PDB_2019 TESBoundObject (layout)
 class TESBoundObject : public TESObject {

@@ -1,6 +1,7 @@
 // Functions of Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimationCtor in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkaAnimation.h"
 
 // @f4 0x141fa6380
 #pragma push_macro("g_vectorfConstants")
@@ -26,7 +27,6 @@ public:
   hkArray<LocalFrameOnBone> m_localFrames;
   hkArray<Partition> m_partitions;
 };
-class hkaAnimation {};
 class hkaInterleavedUncompressedAnimation : public hkaAnimation {};
 class hkaAnimationBinding : public hkReferencedObject {
 public:

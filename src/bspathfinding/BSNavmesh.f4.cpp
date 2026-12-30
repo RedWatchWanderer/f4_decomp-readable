@@ -27,13 +27,22 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTSetKeyValuePolicy.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/BSNavmeshGrid.h"
+#include "types/BSPathingCell.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSNavmeshVertex.h"
+#include "types/BSNavmeshTriangleDoorPortal.h"
+#include "types/BSNavmeshTriangle.h"
+#include "types/ScrapHeap.h"
+#include "types/BSNavmeshObstacleData.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BSNavmeshObstacleUndoData.h"
 
 // @f4 0x1424ace00
 namespace ns_BSNavmesh_DoClearNavMesh {
 extern __declspec(thread) unsigned etMemContextS;
 
 class BSNavmesh;
-class BSNavmeshGrid;
 
 extern void BSNavmeshGrid_Clear(BSNavmeshGrid *self);
 extern void BSTScatterTableKernel_NoOpFunctor_ushort_BSTScatterTableHeapAllocator(unsigned short const &arg0, unsigned short const &arg1);
@@ -138,8 +147,6 @@ struct NavLink;
 struct NavWaypoint;
 struct NavGrid { char data[48]; };
 
-class BSPathingCell;
-class BSNavmeshInfo;
 class BSNavmesh {
 public:
     void DoClearNavMesh();
@@ -356,7 +363,6 @@ void BSNavmesh::DeleteExtraEdgeInfo(unsigned short aiExtraInfo)
 
 // @f4 0x1424ad350
 namespace ns_BSNavmesh_CreatePortal {
-struct BSNavmeshVertex;
 
 
 class AutoMemContext {
@@ -1016,13 +1022,6 @@ public:
     virtual void ReadShort(short&) = 0;
     virtual void ReadUShort(unsigned short&) = 0;
 };
-struct BSNavmeshTriangleDoorPortal { class BSPathingDoor* door; unsigned short owningTriangleIndex; };
-struct BSNavmeshTriangle {
-    unsigned short Vertices[3], Triangles[3];
-    float fHeight;
-    unsigned TriangleFlags;
-    unsigned char ucTraversalFlags;
-};
 template<class T> struct MeshArray : BSTArray<T, BSTArrayHeapAllocator> {
     T& operator[](unsigned i) { return static_cast<T*>(data)[i]; }
     void SetSize(unsigned n) {
@@ -1112,7 +1111,6 @@ static inline void ReadPortals(BSPathingStreamRead& aStream, MeshArray<BSNavmesh
     BSTArray_BSNavmeshTriangleDoorPortal_BSTArrayHeapAllocator_SetSize(&DoorPortals, portalCount);
     for (unsigned i = 0; i < portalCount; ++i) BSNavmeshTriangleDoorPortal_Read(&DoorPortals[i], aStream);
 }
-struct BSNavmeshVertex;
 class BSNavmesh {
     virtual ~BSNavmesh();
     unsigned refCount;
@@ -1205,10 +1203,6 @@ struct BSNavmeshEdgeExtraInfo {
   BSNavmeshTriangleEdgePortal Portal;
 };
 
-class BSNavmeshInfo {
-public:
-  unsigned NavMeshID;
-};
 
 template<class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
@@ -1238,7 +1232,6 @@ public:
   }
 };
 
-struct BSNavmeshVertex;
 class BSNavmesh : public BSIntrusiveRefCounted {
 public:
   struct EdgeLocation {
@@ -1306,7 +1299,6 @@ namespace ns_BSNavmesh_CloneTriangleSettings {
 // (0x140011fe0); the game's code inlines it.
 
 
-class ScrapHeap;
 
 
 
@@ -1448,10 +1440,6 @@ public:
     }
 };
 
-struct BSNavmeshVertex
-{
-    float x, y, z;
-};
 
 struct BSNavmeshTriangle
 {
@@ -1581,17 +1569,7 @@ enum MEM_CONTEXT
     MC_NM_DATA = 0x48
 };
 
-struct BSNavmeshVertex;
-struct BSNavmeshEdgeExtraInfo;
 
-struct BSNavmeshTriangle
-{
-    unsigned short Vertices[3];      // 0x00
-    unsigned short Triangles[3];     // 0x06
-    float fHeight;                   // 0x0c
-    unsigned int TriangleFlags;      // 0x10
-    unsigned char ucTraversalFlags;  // 0x14
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount
@@ -1714,7 +1692,6 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-class BSNavmeshObstacleData;
 
 class BSNavmeshObstacleUndoData
 {
@@ -1794,10 +1771,6 @@ public:
   char objectState[16];
   int eState;
   NiPointer<BSNavmeshObstacleData> spObstacle;
-};
-class BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
-public:
-  void *Allocate(unsigned) const;
 };
 class ChunkQueue : private BSTObjectArenaScrapAlloc {
 public:
@@ -1939,9 +1912,6 @@ struct Unknown_Functor {
 };
 
 
-// What an obstacle changed in a navmesh, to undo it.  src: PC_PDB_2019 BSNavmeshObstacleUndoData
-class BSNavmeshObstacleUndoData : public NiRefObject {
-};
 
 // Holds a reference to a BSNavmeshObstacleUndoData.  src: PC_PDB_2019 NiPointer<BSNavmeshObstacleUndoData>
 class Unknown_UndoPtr {
@@ -1977,15 +1947,6 @@ struct Unknown_HashMap {
     void* pEntries;
 };
 
-// src: PC_PDB_2019 BSNavmeshGrid
-struct BSNavmeshGrid {
-    uint32_t iGridSize;
-    float fColumnSectionLen;
-    float fRowSectionLen;
-    NiPoint3 GridBoundsMin;
-    NiPoint3 GridBoundsMax;
-    void* GridData;
-};
 
 // A navmesh, up to its obstacles.  src: PC_PDB_2019 BSNavmesh (layout)
 class BSNavmesh {
@@ -2191,9 +2152,6 @@ struct BSNavmeshClosedDoorInfo {
     uint16_t triangleIndex;
 };
 
-struct BSNavmeshVertex;
-struct BSNavmeshTriangle;
-struct BSNavmeshTriangleDoorPortal;
 
 class BSNavmesh : public BSIntrusiveRefCounted {
 public:
@@ -2951,21 +2909,7 @@ namespace
     };
 }
 
-/// src: PDB 1.10.155 (member; the size, 0xc)
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
-};
 
-// src: PDB 1.10.155 (members; the size, 0x18)
-struct BSNavmeshTriangle
-{
-    unsigned short Vertices[3];
-    unsigned short Triangles[3];
-    float fHeight;
-    unsigned int TriangleFlags;
-    unsigned char ucTraversalFlags;
-};
 
 // src: PDB 1.10.155 (base, the destructor, the constructor, virtual slot 1, the two members used and DeleteVertex with its
 // parameter, at their offsets; the members after them are left out)

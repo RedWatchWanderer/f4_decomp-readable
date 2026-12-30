@@ -5,6 +5,7 @@
 #include "AIProcess.h"
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
+#include "types/TaskQueueInterface.h"
 
 // Actor::DoTrap, Actor vtable slot 113.
 // src: PC_PDB_2019 0x140d8d9b0
@@ -133,11 +134,6 @@ struct ActorVtbl
     bool (*IsDead)(Actor* apSelf, bool abIncludeDead);
 };
 
-class TaskQueueInterface
-{
-public:
-    void QueueActorTriggerPain(Actor* apActor, bool a1, bool a2);
-};
 
 #include "NiPointer.h"
 #include "NiPoint4.h"

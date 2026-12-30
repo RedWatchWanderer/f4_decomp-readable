@@ -6,12 +6,8 @@
 #include <intrin.h>
 #include <new>
 #include <stdlib.h>
+#include "types/ScrapHeap.h"
 
-class ScrapHeap {
-public:
-    void* Allocate(uint64_t size, uint64_t alignment);
-    void Deallocate(void* memory);
-};
 
 namespace BSStringPool {
     class Entry;

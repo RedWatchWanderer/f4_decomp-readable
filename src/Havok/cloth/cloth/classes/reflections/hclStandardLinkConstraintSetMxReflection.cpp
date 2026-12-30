@@ -61,7 +61,6 @@ const void* const* getVtablehclStandardLinkConstraintSetMx()
 }   // namespace ns_getVtablehclStandardLinkConstraintSetMx
 
 // @f4 0x141e02660
-namespace ns_hclStandardLinkConstraintSetMx_ctor_hkFinishLoadedObjectFlag {
 // The default constructor of hclStandardLinkConstraintSetMx: the hclConstraintSet part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (13).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -97,7 +96,6 @@ hclStandardLinkConstraintSetMx::hclStandardLinkConstraintSetMx()
 {
     type = 13;
 }
-}   // namespace ns_hclStandardLinkConstraintSetMx_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141e026a0
 namespace ns_hkArray_dtor_hclStandardLinkConstraintSetMx_Batch {

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <float.h>
+#include "types/NiBox.h"
 
 // @f4 0x141bfd8f0
 namespace ns_CaseNoZeros {
@@ -47,13 +48,6 @@ void Shape::CaseNoZeros(const Vec3* point, const Vec3* dir, void* a, void* b)
 
 // @f4 0x141bfdd70
 namespace ns_Case000 {
-// An oriented box: centre, three unit axes and the half extent along each axis.
-class NiBox {
-public:
-    NiPoint3 m_kCenter;
-    NiPoint3 m_akAxis[3];
-    float m_afExtent[3];
-};
 
 // Clamps a point given in box coordinates to the box, adding the squared distance it moved to rfSqrDistance.
 // src: PC_PDB_2019 0x141bfdd70

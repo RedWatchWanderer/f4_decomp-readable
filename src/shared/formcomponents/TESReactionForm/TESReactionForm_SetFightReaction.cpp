@@ -2,19 +2,13 @@
 #include "BaseFormComponent.h"
 #include "BSSimpleList.h"
 #include "Setting.h"
+#include "TESForm.h"
+#include "types/GROUP_REACTION.h"
 
 // src: PC_PDB_2019 0x140165be0
 // Shared/FormComponents/TESReactionForm.cpp
 
-class TESForm;
 
-class GROUP_REACTION
-{
-public:
-    TESForm* pForm;         // 0x00
-    uint32_t iReaction;         // 0x08
-    int iFightReaction;     // 0x0C
-};
 
 
 extern "C"

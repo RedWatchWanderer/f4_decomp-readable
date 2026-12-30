@@ -6,9 +6,9 @@
 #include "SCRIPT_PARAMETER.h"
 #include "ScriptLocals.h"
 #include <functional>
+#include "types/BGSRefAlias.h"
 
 // Only the reference is walked here.  // src: reasoned
-struct BGSRefAlias;
 
 // What a functor returns to say whether the walk goes on.  // src: reasoned
 namespace BSContainer

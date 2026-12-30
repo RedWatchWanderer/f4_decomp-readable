@@ -37,6 +37,10 @@
 #include "shared/CombatBlackboardKey.h"
 #include "shared/HandleManager.h"
 #include "BSPointerHandle.h"
+#include "types/CombatEventSource.h"
+#include "types/CombatController.h"
+#include "types/ScrapHeap.h"
+#include "types/CombatSuppressiveFireRequest.h"
 
 // @f4 0x1409b5490
 namespace ns_CombatSuppressiveFireBehavior_LoadGame {
@@ -532,14 +536,6 @@ class Actor;
 class CombatSuppressiveFireBehavior;
 class CombatSuppressiveFireRequest;
 
-class CombatEventSource
-{
-public:
-    char pad0000[0x30];
-    BSSpinLock Lock;
-    unsigned int uiRegisteredEvents;
-    unsigned int uiModifiedCount;
-};
 
 class CombatController : public CombatEventSource
 {
@@ -1000,7 +996,6 @@ void AllocateSufficient_Actor(HeapArrayForResize* array, uint32_t count)
 namespace ns_ArrayPartitionRecursive_CombatController {
 // src: PC_PDB_2019 0x1409b7020
 
-class CombatController;
 
 template <class T1, class T2>
 struct BSTTuple {
@@ -1081,7 +1076,6 @@ void ArrayQuickSortRecursive_CombatController(SortedArray10* array, SortCompare1
 
 // @f4 0x1409b7260
 namespace ns_BSTArray_ConstructItems_BSPointerHandle_Actor_BSUntypedPointerHandle {
-class ScrapHeap;
 class BSScrapArrayAllocator {
 protected:
     ScrapHeap* pScrapHeap;
@@ -1145,7 +1139,6 @@ struct BSTTuple
     T2 Second;
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -2204,7 +2197,6 @@ void CombatEventSource_NotifyInternal_CombatSuppressiveFireRequest_CombatTactica
 }
 
 struct Actor;
-struct CombatSuppressiveFireRequest;    // src: PDB 1.10.155
 
 struct MemberArray {            // src: PDB 1.10.155 (BSTArray shape)
     CombatMember* pBuffer;
@@ -2218,7 +2210,6 @@ struct HandleRefObject {        // src: PDB 1.10.155
     volatile long m_uiRefCount;
 };
 
-class CombatController;
 struct Actor {                  // src: PDB 1.10.155
     char pad0[0x20];
     HandleRefObject refObject;
@@ -3370,7 +3361,6 @@ void* AutoRegisterFactory_scalar_deleting_dtor_CombatSuppressiveFireBehavior(Pol
 }   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatSuppressiveFireBehavior
 
 // @f4 0x1409b8d50
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatSuppressiveFireBehavior {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -3400,7 +3390,6 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatSuppressiveFireBehavior_S
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatSuppressiveFireBehavior
 
 // @f4 0x1409b8da0
 extern int MemoryManager_Instance_uiinitFence;

@@ -20,6 +20,8 @@
 #include "shared/ScatterTableEntry.h"
 #include "shared/HashEntry.h"
 #include "shared/hkTimerCommand.h"
+#include "types/bhkIWorldStepListener.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x141dd1f70
 namespace ns_bhkCharProxyManager_RegisterCharProxyController {
@@ -272,11 +274,6 @@ public:
   }
 };
 
-class bhkIWorldStepListener {
-public:
-  virtual ~bhkIWorldStepListener();
-  void *listenerData;
-};
 
 class bhkCharProxyManager : public bhkIWorldStepListener {
 public:
@@ -511,14 +508,6 @@ private:
     }
 };
 
-class bhkIWorldStepListener
-{
-public:
-    virtual ~bhkIWorldStepListener();
-    virtual void BeforeWholePhysicsUpdate_FinishImpl() = 0;
-
-    void* pUnk08;
-};
 
 class bhkCharProxyController;
 
@@ -995,7 +984,6 @@ void* BSTArray_ctor_TriggerVolumeEventCmd(void* array)
 
 // @f4 0x141dd3170
 namespace ns_bhkCharProxyManager_ThreadLocalCharRBDeferredCmds_ctor {
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* heap;

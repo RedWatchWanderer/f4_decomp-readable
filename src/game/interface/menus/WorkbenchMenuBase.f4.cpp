@@ -15,6 +15,14 @@
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
 #include "shared/BSTArrayConstIterator.h"
+#include "types/IMenu.h"
+#include "types/BGSMessage.h"
+#include "types/BSInputEventReceiver.h"
+#include "types/BSTriShape.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSInventoryItem.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x140bea5a0
 #pragma push_macro("SF_INLINE")
@@ -240,28 +248,6 @@ public:
     virtual void MapCodeObjectFunctions();
 };
 
-// A menu.  src: PC_PDB_2019 (class name); virtual order src: PC_PDB_2019 (the vtable's names) and modding community
-// (CommonLibF4 IMenu)
-class IMenu : public SWFToCodeFunctionHandler {
-public:
-    virtual void ProcessMessage();
-    virtual void AdvanceMovie(float timeDelta, uint64_t time);
-    virtual void PreDisplay();
-    virtual void PostDisplay();
-    virtual bool PassesRenderConditionText();
-    virtual void SetIsTopButtonBar(bool isTopButtonBar);
-    virtual void OnMenuStackChanged();
-    virtual void OnMenuDisplayStateChanged();
-    virtual void OnAddedToMenuStack();
-    virtual void OnRemovedFromMenuStack();
-    virtual bool CanAdvanceMovie(bool pauseMenuShowing);
-    virtual bool CanHandleWhenDisabled();
-    virtual bool OnButtonEventRelease();
-    virtual bool CacheShaderFXQuadsForRenderer_Impl();
-    virtual void TransferCachedShaderFXQuadsForRenderer();
-    virtual void SetViewportRect();
-    virtual void AppendShaderFXInfos();
-};
 
 // The base of the crafting menus.  src: PC_PDB_2019 (class name); virtual names src: PC_PDB_2019 (the vtables) where
 // known, reasoned (what the movie's call does) for the others
@@ -544,7 +530,6 @@ public:
     OBJ_REFR data;  // C0
 };
 
-class BGSMessage;
 
 // src: PDB 1.10.155 (members, the constructor and its parameters)
 class TutorialEvent
@@ -573,14 +558,6 @@ class MenuOpenCloseEvent;
 class MenuModeChangeEvent;
 class MenuModeCounterChangedEvent;
 
-// src: PDB 1.10.155 (the virtual destructor, member)
-class BSInputEventReceiver
-{
-public:
-    virtual ~BSInputEventReceiver();
-
-    unsigned int uiCurrInputTimeCount;
-};
 
 
 
@@ -634,7 +611,6 @@ public:
     static ImageSpaceModifierInstanceForm* Trigger(TESImageSpaceModifier* apImod, float afStrength, NiAVObject* apTarget);
 };
 
-class BSTriShape;
 class ImageSpaceManager;
 class ImageSpaceEffectParam;
 
@@ -993,7 +969,6 @@ public:
 
 
 class TESBoundObject;
-class BGSSoundDescriptorForm;
 
 // A pair of values.  src: PC_PDB_2019 (class name)
 template <class A, class B>
@@ -1003,7 +978,6 @@ struct BSTTuple {
 };
 
 class TESContainer;
-class ExtraDataList;
 
 // The handle bits of a reference.  src: PC_PDB_2019 (class name)
 template <int IndexBits, int AgeBits>
@@ -1031,12 +1005,6 @@ public:
 };
 typedef BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> RecipeComponentArray;
 
-// An item in an inventory.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class BGSInventoryItem {
-public:
-    TESBoundObject* object;
-    void* stacks;
-};
 
 // The items of a reference.  src: PC_PDB_2019 (class name and layout)
 class BGSInventoryList {
@@ -1142,12 +1110,7 @@ bool WorkbenchMenuBase::GenerateBestRecipe(RecipeComponentArray* apRequiredItemA
 namespace ns_WorkbenchMenuBase_SendAlchemyTutorialEvent {
 // src: PC_PDB_2019 0x140beb310
 
-class TBO_InstanceData;
 
-class ExtraDataList {
-public:
-    TBO_InstanceData* GetInstanceData() const;  // src: PC_PDB_2019 0x14008a430
-};
 
 class WorkbenchCondition {
 public:

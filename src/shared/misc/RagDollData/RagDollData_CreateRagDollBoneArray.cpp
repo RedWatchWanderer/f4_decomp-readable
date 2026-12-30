@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "types/RagDollBone.h"
 
 struct NiNode;
 struct NiAVObject;
@@ -21,10 +22,6 @@ inline void* operator new[](size_t size)
     return operator_new_array(size);
 }
 
-struct RagDollBone
-{
-    float values[7];
-};
 
 struct NiNodeVTable
 {

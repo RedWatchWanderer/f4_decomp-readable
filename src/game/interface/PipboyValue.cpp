@@ -178,7 +178,6 @@ uint32_t BSBinarySerializer_Serialize_PipboyValue_SERIALIZATION_DATA_TYPE(void**
 }
 
 // @f4 0x140c47c30
-namespace ns_PipboyValue_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -203,4 +202,3 @@ void* ScalarDeletingDestructor(PipboyValue* object, unsigned int flags)
     }
     return object;
 }
-}   // namespace ns_PipboyValue_scalar_deleting_dtor

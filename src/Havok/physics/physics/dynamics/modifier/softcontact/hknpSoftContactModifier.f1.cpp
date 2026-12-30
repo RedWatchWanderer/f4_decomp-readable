@@ -12,6 +12,10 @@
 #include "hkAabb16.h"
 #include "shared/hkSignal.h"
 #include "shared/hknpBroadPhase.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hkBlockStreamCommandWriter.h"
 
 // @f4 0x14177f4b0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -27,10 +31,7 @@ template<class T0> struct hkSignal1;
 template<class T0, class T1, class T2> struct hkSignal3;
 template<class T0> class hknpGrid;
 template<int V0> struct hknpPaddedManifold;
-struct _RTL_CRITICAL_SECTION;
-struct _RTL_CRITICAL_SECTION_DEBUG;
 class hkBitField;
-class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
     struct Block;
 }
@@ -46,7 +47,6 @@ namespace hkBlockStreamBase {
 namespace hkBlockStreamBase {
     class Writer;
 }
-class hkBlockStreamCommandWriter;
 class hkCommand;
 class hkCriticalSection;
 class hkIntSpaceUtil;
@@ -380,15 +380,6 @@ struct hknpSolverInfo
     float m_tauDivDamp;   // 0x134
     float m_dampDivFrictionTau;   // 0x138
     float m_frictionTauDivDamp;   // 0x13c
-};
-struct _RTL_CRITICAL_SECTION
-{
-    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;   // 0x0
-    long LockCount;   // 0x8
-    long RecursionCount;   // 0xc
-    void* OwningThread;   // 0x10
-    void* LockSemaphore;   // 0x18
-    unsigned __int64 SpinCount;   // 0x20
 };
 class hkCriticalSection
 {
@@ -857,10 +848,6 @@ public:
     hkPadSpu<int> m_numFreeBlocks;   // 0x10
     hkBlockStreamBase::Block* m_freeBlocks[8];   // 0x18
 };
-class hkBlockStreamAllocator : public hkReferencedObject
-{
-public:
-};
 namespace hkBlockStreamBase {
     struct Block
     {
@@ -875,11 +862,6 @@ namespace hkBlockStreamBase {
 class hkSecondaryCommandDispatcher : public hkReferencedObject
 {
 public:
-};
-class hkBlockStreamCommandWriter : public hkSecondaryCommandDispatcher
-{
-public:
-    hkBlockStream<hkCommand>::Writer m_writer;   // 0x10
 };
 template<class T0> class hknpGrid
 {

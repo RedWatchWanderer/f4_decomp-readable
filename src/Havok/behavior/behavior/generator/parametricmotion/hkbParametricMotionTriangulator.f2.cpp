@@ -1,9 +1,9 @@
 // Functions of Havok/behavior/behavior/generator/parametricmotion/hkbParametricMotionTriangulator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkbParametricMotionTriangulator.h"
 
 // @f4 0x141a688e0
-namespace ns_hkbParametricMotionTriangulator_findNearestTriangleIndex {
 struct hkGeometry : public hkReferencedObject
 {
 	struct Triangle
@@ -18,11 +18,6 @@ struct hkGeometry : public hkReferencedObject
 	hkArray<Triangle> m_triangles;
 };
 
-class hkbParametricMotionTriangulator
-{
-	public:
-		static int findNearestTriangleIndex( const hkVector4& params, const hkGeometry& geometry, hkVector4* arrCoordinatesOut );
-};
 
 // src: PC_PDB_2019 0x141a688e0
 int hkbParametricMotionTriangulator::findNearestTriangleIndex( const hkVector4& params, const hkGeometry& geometry, hkVector4* arrCoordinatesOut )
@@ -66,4 +61,3 @@ int hkbParametricMotionTriangulator::findNearestTriangleIndex( const hkVector4& 
 
 	return nearestIndex;
 }
-}   // namespace ns_hkbParametricMotionTriangulator_findNearestTriangleIndex

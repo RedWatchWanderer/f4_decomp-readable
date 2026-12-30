@@ -7,6 +7,9 @@
 #include "BSExtraData.h"
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
+#include "types/BSFixedStringCS.h"
+#include "types/BaseExtraList.h"
+#include "types/TESContainer.h"
 
 template <class T> class NiPointer {
   public:
@@ -82,24 +85,12 @@ template <class T> struct WritePolicy {
     static void Unlock(T &lock) { lock.UnlockWrite(); }
 };
 class TESBoundObject : public TESForm {};
-class BSFixedStringCS {
-  public:
-    const char *QString() const;
-};
 class ExtraTextDisplayData : public BSExtraData {
   public:
     char displayData[0x48 - 0x18];
     ExtraTextDisplayData();
     static void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     const BSFixedStringCS &GetDisplayName(TESBoundObject *);
-};
-class BaseExtraList {
-  public:
-    BSExtraData *head;
-    void *tail;
-    void *presence;
-    bool HasExtra(unsigned char) const;
-    BSExtraData *AddExtra(BSExtraData *);
 };
 class ExtraDataList {
   public:
@@ -156,7 +147,6 @@ class BGSInventoryList {
     unsigned hOwner;
     BSReadWriteLock RWLock;
 };
-class TESContainer : public BaseFormComponent {};
 class FindTextDataFunctor;
 struct ContainerVisitor {
     BGSInventoryItem &scratch;

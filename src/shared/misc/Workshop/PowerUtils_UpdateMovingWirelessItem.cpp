@@ -6,6 +6,7 @@
 #include "PowerUtils_GridConnection.h"
 #include "ActorValue.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 template <class T> class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
 public:
@@ -109,7 +110,6 @@ static __forceinline PowerGrid *FindGrid(const Workshop::ExtraData &extra, TESOb
   }
   return result;
 }
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 extern void *BSTObjectArenaScrapAlloc_Allocate(BSTObjectArenaScrapAlloc const *self, unsigned int auiSize);
 struct RefSet;
 // The set arguments point to the tree header, including its arena allocator.

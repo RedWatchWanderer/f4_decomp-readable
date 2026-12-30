@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "Actor.h"
 #include "AIProcess.h"
+#include "types/BGSAIOperationsMeter.h"
 
 // @f4 0x14070a300
 namespace ns_BGSProcedureUseIdleMarkerExecState_StartMoving {
@@ -275,7 +276,6 @@ protected:
   void StartMoving(BGSProcessContext &arContext);
 };
 
-class BGSAIOperationsMeter;
 class MemoryManager;
 extern bool BGSAIOperationsMeter_CheckAndLogPermissionForPathing(BGSAIOperationsMeter *self);
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);

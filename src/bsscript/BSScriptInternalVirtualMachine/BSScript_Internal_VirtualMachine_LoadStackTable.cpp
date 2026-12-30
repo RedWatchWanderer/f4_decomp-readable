@@ -21,6 +21,8 @@ inline void operator delete(void* apPtr)
 #include <intrin.h>
 #include <string.h>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 enum MEM_CONTEXT
 {
@@ -138,11 +140,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aiCRC, unsigned int auiData, unsigned int aInitialValue);
 }
 
-class ScrapHeap
-{
-public:
-    void Deallocate(void* apMemory);
-};
 
 
 template <class TKey>
@@ -655,7 +652,6 @@ public:
     uint8_t unknown00c[0x14];
 };
 
-struct BSTObjectArenaScrapAlloc;
 namespace BSJobs { class JobList; }
 namespace BSScript
 {

@@ -10,6 +10,7 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "shared/ActorHandle.h"
+#include "types/CombatTargetMap.h"
 
 // @f4 0x14123b650
 namespace ns_CombatAIFormulas_lambda_3917b636_operator_call {
@@ -208,7 +209,6 @@ public:
     uint8_t unk490[0xcc4 - 0x490];
     uint32_t uiGroupCount;
 };
-class CombatTargetMap;
 CombatTargetLocation* CombatTargetMap_GetReservedTargetLocation(const CombatTargetMap* pMap, uint32_t auiID, const ActorHandle& arHandle);
 ActorHandle* BSPointerHandleManagerInterface_Actor_HandleManager_GetCurrentHandle(ActorHandle* apOut, const Actor* apActor);
 TESCombatStyle* Actor_GetCombatStyle(const Actor* apActor);

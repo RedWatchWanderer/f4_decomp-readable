@@ -6,18 +6,9 @@
 #include <stdlib.h>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "types/InvMarkerData.h"
 
 // @f4 0x141cfc620
-namespace ns_InvMarkerData_ClampRotation {
-class InvMarkerData {
-    float zoom;
-    uint16_t rotationX;
-    uint16_t rotationY;
-    uint16_t rotationZ;
-
-public:
-    uint16_t ClampRotation(float radians);
-};
 
 // src: PC_PDB_2019 0x141cfc620
 uint16_t InvMarkerData::ClampRotation(float radians)
@@ -29,7 +20,6 @@ uint16_t InvMarkerData::ClampRotation(float radians)
         radians -= fullTurn;
     return static_cast<uint16_t>(radians * 1000.0f);
 }
-}   // namespace ns_InvMarkerData_ClampRotation
 
 // @f4 0x141cfc660
 namespace ns_InvMarkerData_SetXRot {
@@ -52,19 +42,8 @@ void AngleStorage::InvMarkerData_SetXRot(float radians) {
 }   // namespace ns_InvMarkerData_SetXRot
 
 // @f4 0x141cfc6b0
-namespace ns_InvMarkerData_SetYRot {
 extern float NI_TWO_PI_BSInvMarker; // two pi
 
-// InvMarkerData  // src: PDB 1.10.155
-struct InvMarkerData
-{
-    void SetYRot(float afRot);
-
-    float    fScale; // 0x00
-    uint16_t usXRot; // 0x04
-    uint16_t usYRot; // 0x06
-    uint16_t usZRot; // 0x08
-};
 
 // InvMarkerData::SetYRot  // src: PDB 1.10.155
 void InvMarkerData::SetYRot(float afRot)
@@ -76,7 +55,6 @@ void InvMarkerData::SetYRot(float afRot)
         afRot -= twoPi;
     usYRot = (uint16_t)(afRot * 1000.0f);
 }
-}   // namespace ns_InvMarkerData_SetYRot
 
 // @f4 0x141cfc700
 namespace ns_InvMarkerData_SetZRot {

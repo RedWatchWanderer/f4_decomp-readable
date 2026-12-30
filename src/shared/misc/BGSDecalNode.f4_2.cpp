@@ -4,13 +4,13 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "types/BSTempEffect.h"
 
 // @f4 0x14018a600
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSDecalNode_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSTempEffect;
 
 
 // src: modding community (BSTArray over the shared allocator and base)

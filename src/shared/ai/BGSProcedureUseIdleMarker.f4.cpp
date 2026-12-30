@@ -14,6 +14,7 @@
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
 #include "AIProcess.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x140709830
 namespace ns_BGSProcedureUseIdleMarkerExecState_ctor {
@@ -503,7 +504,6 @@ protected:
   void UpdateAtTarget(BGSProcessContext &arContext) throw();
 };
 
-class BGSKeyword;
 class BGSIdleCollection {
 public:
   void *methods;

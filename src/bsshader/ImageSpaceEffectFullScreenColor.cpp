@@ -9,6 +9,7 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include <new>
+#include "types/ImageSpaceEffectFullScreenColor.h"
 
 // @f4 0x1428a0de0
 namespace ns_ImageSpaceEffectFullScreenColor_ctor {
@@ -111,17 +112,11 @@ extern "C" bool ImageSpaceEffectFullScreenColor_UpdateParams(Cls* self)
 }   // namespace ns_ImageSpaceEffectFullScreenColor_UpdateParams
 
 // @f4 0x1428a1060
-namespace ns_ImageSpaceEffectFullScreenColor_ReturnTextures {
-class ImageSpaceEffectFullScreenColor {
-public:
-    virtual void ReturnTextures();
-};
 
 // src: RTTI identifies the owner. The modding community documents this ImageSpaceEffect slot.
 void ImageSpaceEffectFullScreenColor::ReturnTextures()
 {
 }
-}   // namespace ns_ImageSpaceEffectFullScreenColor_ReturnTextures
 
 // @f4 0x1428a1070
 extern int MemoryManager_Instance_uiinitFence;

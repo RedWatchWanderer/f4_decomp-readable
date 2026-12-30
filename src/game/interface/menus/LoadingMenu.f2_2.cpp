@@ -2,6 +2,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "types/NiCamera.h"
 
 // @f4 0x14129a070
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -13,10 +14,6 @@ static inline NiPoint3 operator+(const NiPoint3& a, const NiPoint3& b)
     return NiPoint3(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 
-class NiCamera {
-public:
-    void WorldPtToScreenPtNoClip(const NiPoint3& worldPt, float& screenX, float& screenY, float extentTest) const;
-};
 
 struct LoadingMenu {
     char pad[0x1b0];
@@ -56,10 +53,6 @@ static inline NiPoint3 operator+(const NiPoint3& a, const NiPoint3& b)
     return NiPoint3(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 
-class NiCamera {
-public:
-    void WorldPtToScreenPtNoClip(const NiPoint3& worldPt, float& screenX, float& screenY, float extentTest) const;
-};
 
 struct LoadingMenu {
     char pad[0x1b0];
@@ -101,10 +94,6 @@ static inline NiPoint3 operator+(const NiPoint3& a, const NiPoint3& b)
     return NiPoint3(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 
-class NiCamera {
-public:
-    void WorldPtToScreenPtNoClip(const NiPoint3& worldPt, float& screenX, float& screenY, float extentTest) const;
-};
 
 struct LoadingMenu {
     char pad[0x1b0];

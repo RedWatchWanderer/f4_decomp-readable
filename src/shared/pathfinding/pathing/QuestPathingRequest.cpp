@@ -17,6 +17,9 @@
 #include "shared/BSPathingLockData.h"
 #include "shared/BSPathingRequest.h"
 #include "fields/QuestPathingRequest.h"
+#include "shared/IPathBuilderFactoryBase.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x140288920
 namespace ns_QuestPathingRequest_ctor {
@@ -725,7 +728,6 @@ const void** AutoRegisterFactory_QuestPathingRequest(const void** creator, const
 }   // namespace ns_AutoRegisterFactory_ctor_QuestPathingRequest
 
 // @f4 0x140289450
-namespace ns_AutoRegisterPathBuilderFactory_ctor_QuestPathingRequest {
 class QuestPathingRequest;
 class QuestPathingRequestBuilder;
 
@@ -763,7 +765,6 @@ AutoRegisterPathBuilderFactory<Request, Builder>::AutoRegisterPathBuilderFactory
 }
 
 template AutoRegisterPathBuilderFactory<QuestPathingRequest, QuestPathingRequestBuilder>::AutoRegisterPathBuilderFactory(unsigned int);
-}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_QuestPathingRequest
 
 // @f4 0x140289510
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_QuestPathingRequest {
@@ -1653,13 +1654,11 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 }   // namespace ns_BSTSingletonImplicit_QInstance_BSPathingRequest
 
 // @f4 0x14028a4f0
-namespace ns_BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase {
 // src: PC_PDB_2019 0x14028a4f0
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IPathBuilderFactoryBase,64,BSTSingletonImplicit> >::QInstance
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-class IPathBuilderFactoryBase;
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_IPathBuilderFactoryBase;
@@ -1684,12 +1683,6 @@ public:
     Entry* pEntries;                    // 620 (N = 64)
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 typedef BSTFactoryManager<unsigned int, IPathBuilderFactoryBase, 48, BSTSingletonImplicit> FactoryInstance;
 
@@ -1739,7 +1732,6 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
     }
     return BSTSingletonImplicit_instance_IPathBuilderFactoryBase;
 }
-}   // namespace ns_BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase
 
 // @f4 0x14028a690
 namespace ns_BSTFactoryManager_RegisterFactory_BSPathingRequest {
@@ -1955,12 +1947,6 @@ bool BSTScatterTableKernel_SetAt_QuestPathingRequest_3(ScatterTable* table, Scat
 
 // @f4 0x14028a9c0
 namespace ns_BSTScatterTableKernel_SetAt_QuestPathingRequest_4 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

@@ -4,6 +4,10 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hkDataObject_Handle.h"
 #include "havok_base.h"
+#include "types/hkClassEnum.h"
+#include "types/hkCustomAttributes.h"
+#include "types/hkClass.h"
+#include "types/hkDataObjectImpl.h"
 
 // @f4 0x141939870
 namespace ns_hkDataObjectToNative_findClassOf {
@@ -69,17 +73,9 @@ struct hkResult
     int m_enum;
 };
 
-struct hkClassEnum;
-struct hkCustomAttributes;
 struct hkDataObjectImpl;
 struct _hkDataObject_MemberHandle;
 
-struct hkClass
-{
-    uint8_t pad0[0x50];
-    unsigned int m_flags;
-    int m_describedVersion;
-};
 
 struct hkClassMember
 {
@@ -260,13 +256,6 @@ signed char* hkMemoryAllocator_bufAlloc_hkBool(hkMemoryAllocator* object, int& s
 namespace ns_hkMemoryAllocator_bufAlloc_hkHalf {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
-struct hkMemoryAllocator
-{
-    virtual void unknown000();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void* bufAlloc(int& n);
-};
 
 unsigned short* hkMemoryAllocator_bufAlloc_hkHalf(hkMemoryAllocator* object, int& reqNumInOut)
 {
@@ -282,13 +271,6 @@ namespace ns_hkMemoryAllocator_bufAlloc_hkMatrix3f {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 
-struct hkMemoryAllocator
-{
-    virtual void unknown000();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void* bufAlloc(int& size);
-};
 
 hkMatrix3f* hkMemoryAllocator_bufAlloc_hkMatrix3f(hkMemoryAllocator* object, int& size)
 {
@@ -313,20 +295,6 @@ struct hkaSkeletonMapperData {
     };
 };
 
-struct hkMemoryAllocator {
-    virtual void* unknown000(unsigned int);
-    virtual void* blockAlloc(int);
-    virtual void blockFree(void*, int);
-    virtual void* bufAlloc(int&);
-    virtual void bufFree(void*, int);
-    virtual void* bufRealloc(void*, int, int&);
-    virtual void blockAllocBatch(void**, int, int);
-    virtual void blockFreeBatch(void**, int, int);
-    virtual void getMemoryStatistics(void*);
-    virtual int getAllocatedSize(const void*, int);
-    virtual void resetPeakMemoryStatistics();
-    virtual void* getExtendedInterface();
-};
 
 hkaSkeletonMapperData::SimpleMapping* hkMemoryAllocator_bufAlloc_hkMatrix4f(hkMemoryAllocator* object, int& reqNumInOut)
 {
@@ -368,13 +336,6 @@ namespace ns_hkMemoryAllocator_bufAlloc_hkRotationf {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 
-struct hkMemoryAllocator
-{
-    virtual void unknown000();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void* bufAlloc(int& size);
-};
 
 hkMatrix3f* hkMemoryAllocator_bufAlloc_hkRotationf(hkMemoryAllocator* object, int& size)
 {
@@ -417,20 +378,6 @@ struct hkaSkeletonMapperData {
     };
 };
 
-struct hkMemoryAllocator {
-    virtual void* unknown000(unsigned int);
-    virtual void* blockAlloc(int);
-    virtual void blockFree(void*, int);
-    virtual void* bufAlloc(int&);
-    virtual void bufFree(void*, int);
-    virtual void* bufRealloc(void*, int, int&);
-    virtual void blockAllocBatch(void**, int, int);
-    virtual void blockFreeBatch(void**, int, int);
-    virtual void getMemoryStatistics(void*);
-    virtual int getAllocatedSize(const void*, int);
-    virtual void resetPeakMemoryStatistics();
-    virtual void* getExtendedInterface();
-};
 
 hkaSkeletonMapperData::SimpleMapping* hkMemoryAllocator_bufAlloc_hkTransformf(hkMemoryAllocator* object, int& reqNumInOut)
 {
@@ -1423,12 +1370,6 @@ namespace ns_hkDataObjectToNative_CopyInfoOut_addPointer {
 typedef unsigned int hkUint32;
 typedef hkUint32 hkBool32;
 
-class hkDataObjectImpl
-{
-public:
-    virtual ~hkDataObjectImpl() {}
-    virtual hkDataObject_Handle getHandle() const = 0;
-};
 
 class hkDataObject
 {

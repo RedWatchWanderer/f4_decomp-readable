@@ -50,6 +50,30 @@
 #include "TESFileContainer.h"
 #include "BSTSingletonImplicit.h"
 #include "shared/CombatMember.h"
+#include "types/CombatSearchDoor.h"
+#include "types/BGSWorldLocation.h"
+#include "types/DetectionListener.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/ScrapHeap.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "IPostAnimationChannelUpdateFunctor.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSTransformDeltaEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
+#include "types/MovementMessageUpdateRequestImmediate.h"
+#include "types/BGSLocation.h"
+#include "types/ActorMover.h"
+#include "types/BGSKeyword.h"
+#include "types/TESFaction.h"
+#include "types/BGSSaveGameBuffer.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/BSPathingLOSGridMap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/CombatBlackboard.h"
 
 // @f4 0x141024020
 namespace ns_CombatActor_SaveGame {
@@ -257,10 +281,6 @@ protected:
     unsigned int iBufferPosition;
 };
 
-// src: PDB 1.10.155 (base)
-class BGSSaveFormBuffer : public BGSSaveGameBuffer
-{
-};
 
 class CombatGroup;
 
@@ -438,15 +458,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -506,10 +517,6 @@ protected:
     unsigned int iBufferPosition;
 };
 
-// src: PDB 1.10.155 (base)
-class BGSSaveFormBuffer : public BGSSaveGameBuffer
-{
-};
 
 // src: PDB 1.10.155 (SaveGame; the size, 0x18, 8-byte aligned as its pointer member makes it)
 class BGSWorldLocation
@@ -926,8 +933,6 @@ namespace CombatMathUtilities {
 }
 
 class CombatObject;
-class CombatObjectSaveLoadManager;
-class BGSLoadGameBuffer;
 
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
 class CombatObjectT {
@@ -1090,11 +1095,6 @@ public:
     T uiFlags;
 };
 
-class BGSWorldLocation {
-public:
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 class CombatActor {
 public:
@@ -1171,18 +1171,6 @@ public:
 
 
 
-class BSPathingLOSGridMap {
-public:
-    virtual ~BSPathingLOSGridMap();
-
-    uint64_t aNavMeshToLOSGridMap[6];
-    float fPercentSeen;
-    BSPathingLocation Center;
-    float fRadius;
-    float fSightRadius;
-    BSReadWriteLock Lock;
-    uint32_t iRefCount;
-};
 
 class CombatSearchLocation {
 public:
@@ -1194,13 +1182,6 @@ public:
     CombatFlagsT<int32_t> Flags;
 };
 
-struct CombatSearchDoor {
-    BSPointerHandle<TESObjectREFR> hDoor;
-    BSPointerHandle<TESObjectREFR> hLinkedDoor;
-    uint8_t ucFailedAttempts;
-    bool bInvestigated;
-    bool bReserved;
-};
 
 template <> struct BSTArrayTrivial<CombatTarget> { static const bool value = true; };
 template <> struct BSTArrayTrivial<CombatSearchLocation> { static const bool value = true; };
@@ -1548,10 +1529,6 @@ public:
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(QBuffer())[auiIndex]; }
 };
 
-class Actor : public TESForm, public BSHandleRefObject {
-public:
-    bool CanAttackActor(Actor* apTarget) throw();
-};
 
 
 template <class T, class Manager>
@@ -1594,9 +1571,6 @@ public:
 extern "C" void BSReadWriteLock_StartWriteLock(BSReadWriteLock* apLock) throw();
 
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
-    void* Allocate(unsigned int auiSize) const throw();
-};
 
 template <class A, class B>
 struct BSTTuple {
@@ -2040,7 +2014,6 @@ extern "C" float fCombatDetectionSuspectedDistanceLimit_uValue_str;
 
 
 
-class TESForm;
 class BGSWorldLocation
 {
 public:
@@ -2309,7 +2282,6 @@ void CombatGroup::BuildTargetLastSeenLocationArray(BSTArray<NiPoint3, BSTArrayHe
 
 // @f4 0x14102b110
 namespace ns_CombatGroup_ComputeMemberHealthPercentage {
-class HandleManager;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
@@ -2575,9 +2547,7 @@ Actor* CombatGroup::IsInCombatWithGuard() const
 // @f4 0x14102d020
 namespace ns_CombatGroup_BuildSearchTeleportDoorArray {
 class CombatCluster;
-class CombatBlackboard;
 class CombatGroupDetectionListener;
-class BSPathingLOSGridMap;
 struct BSTSmartPointerIntrusiveRefCount;
 
 
@@ -2604,9 +2574,6 @@ public:
 };
 
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
-{
-};
 
 template <class T, class Alloc, unsigned int PAGE_SIZE> class BSTObjectArena : public Alloc
 {
@@ -2742,16 +2709,7 @@ namespace ns_CombatGroup_AddSearchLocation {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
 class Actor;
-class CombatSearchDoor;
 
-// src: PC_PDB_2019 (layout)
-class BGSWorldLocation {
-public:
-    float GetModifiedDistanceSquared(const BGSWorldLocation& arLocation, const NiPoint3& arModifier) const;
-
-    NiPoint3 Point;    // 0x00
-    TESForm* pSpace;   // 0x10
-};
 
 // The engine's actor handle, with its user copy constructor.  src: reasoned
 template <>
@@ -3134,13 +3092,10 @@ void CombatGroup::UpdateClusters() {
 
 // @f4 0x14102fc80
 namespace ns_CombatGroup_FinishLoadGame {
-class HandleManager;
 class TESPackage;
 class TESObjectCELL;
 class CombatController;
-class DetectionListener;
 class CombatController;
-class BGSLoadGameBuffer;
 class Actor;
 int Actor_GetProcessLevel(const Actor*);
 
@@ -3148,7 +3103,6 @@ enum DETECTION_PRIORITY
 {
     DETECTION_PRIORITY_COMBAT = 3  // name guessed
 };
-class ScrapHeap;
 
 class NiRefObject
 {
@@ -3184,40 +3138,12 @@ public:
     unsigned char cFormType;          // +1A
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;                  // +00
-    void* pSinksA;                     // +08 BSTArray, not used here
-    uint64_t uiUnknown10;              // meaning unknown
-    uint64_t uiUnknown18;              // meaning unknown
-    void* pPendingRegistersA;          // +20 BSTArray, not used here
-    uint64_t uiUnknown28;              // meaning unknown
-    uint64_t uiUnknown30;              // meaning unknown
-    void* pPendingUnregistersA;        // +38 BSTArray, not used here
-    uint64_t uiUnknown40;              // meaning unknown
-    uint64_t uiUnknown48;              // meaning unknown
-    unsigned char cNotifying;          // +50
-};
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 
@@ -3248,26 +3174,13 @@ public:
 
 
 
-class IPostAnimationChannelUpdateFunctor
-{
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();
-};
 
-class BSMovementDataChangedEvent;
-class BSTransformDeltaEvent;
-class BSSubGraphActivationUpdate;
 class bhkCharacterMoveFinishEvent;
 class bhkNonSupportContactEvent;
 class bhkCharacterStateChangeEvent;
-class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;
-class BGSLocation;
-class ActorMover;
-class BGSKeyword;
 class MovementControllerNPC;
-class TESFaction;
 
 class Actor : public TESObjectREFR,
               public MagicTarget,
@@ -4685,12 +4598,6 @@ inline NiPointer<TESObjectREFR> LookupRefByHandle(BSPointerHandle<TESObjectREFR>
     return spref;
 }
 
-class BGSSaveGameBuffer
-{
-public:
-
-    void SaveFormID(const TESForm* apForm, unsigned int auiFlags);
-};
 
 struct lambda_7ac1b1199dc419738dd9bbac4837f23e
 {
@@ -5072,9 +4979,6 @@ bool CombatEventSource_IsRegistered_CombatGroupMergedEvent(LockedHashTable* tabl
 
 // @f4 0x141037970
 namespace ns_CombatBlackboardUtilities_SaveObject_Actor {
-// src: RTTI (Actor)
-class Actor : public TESObjectREFR {
-};
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<Actor>)
 template <class T>
@@ -5115,10 +5019,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -5131,9 +5031,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -5203,12 +5100,6 @@ public:
     }
 };
 
-// The save game being written.  src: PC_PDB_2019 BGSSaveGameBuffer
-class BGSSaveGameBuffer {
-public:
-    // src: f4decomp_symbols.json (BGSSaveGameBuffer::SaveFormID)
-    void SaveFormID(const TESForm* apForm, unsigned int auiFlags);
-};
 
 namespace CombatBlackboardUtilities {
 

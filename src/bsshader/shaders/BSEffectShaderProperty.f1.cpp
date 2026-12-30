@@ -4,7 +4,6 @@
 #include <intrin.h>
 
 // @f4 0x1427cb5a0
-namespace ns_BSEffectShaderProperty_ClearUnusedMaterialValues {
 // src: PC_PDB_2019 0x1427cb5a0
 
 class BSFixedString
@@ -142,4 +141,3 @@ skip_colors:
 done:
     ;
 }
-}   // namespace ns_BSEffectShaderProperty_ClearUnusedMaterialValues

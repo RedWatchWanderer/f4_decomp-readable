@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include <stdlib.h>
 #include <new>
+#include "types/BSInputDeviceManager.h"
 
 // @f4 0x140b94080
 namespace ns_PipboyMenu_Call {
@@ -772,7 +773,6 @@ public:
     virtual bool IsEnabled() const;
 };
 
-class BSInputDeviceManager;
 
 // BSInputDeviceManager: the gamepad handler getter.
 BSPCGamepadDeviceHandler* BSInputDeviceManager_QGamepad(BSInputDeviceManager* apManager);

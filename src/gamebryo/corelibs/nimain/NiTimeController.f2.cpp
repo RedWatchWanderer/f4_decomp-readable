@@ -57,7 +57,6 @@ bool NiTimeController::IsEqual(NiObject* pkObject)
 }   // namespace ns_NiTimeController_IsEqual
 
 // @f4 0x141ba6d40
-namespace ns_NiTimeController_ComputeScaledTime {
 extern __declspec(thread) unsigned seLastCycle;
 extern __declspec(thread) float sfLastHi, sfLastLo, sfLastTime,
     sfLastScaled;
@@ -132,7 +131,6 @@ float NiTimeController::ComputeScaledTime(float time) {
   sfLastScaled = value;
   return value;
 }
-}   // namespace ns_NiTimeController_ComputeScaledTime
 
 // @f4 0x142aeed60
 namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiTimeController {

@@ -9,6 +9,8 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "havok_base.h"
+#include "types/hkp2dAngConstraintAtom.h"
+#include "types/hkpConstraintMotor.h"
 
 // @f4 0x14192e800
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -23,7 +25,6 @@ namespace ns_hkpHingeConstraintData_setInBodySpace {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
-struct hkp2dAngConstraintAtom;
 struct hkpBallSocketConstraintAtom;
 struct hkpConstraintAtom;
 class hkpConstraintData;
@@ -35,11 +36,6 @@ struct hkpConstraintAtom
     enum AtomType {};   // enumerators are not in the PDB facts
     enum SolvingMethod {};   // enumerators are not in the PDB facts
     hkEnum<hkpConstraintAtom::AtomType,unsigned short> m_type;   // 0x0
-};
-struct hkp2dAngConstraintAtom : public hkpConstraintAtom
-{
-    unsigned char m_freeRotationAxis;   // 0x2
-    unsigned char m_padding[12];   // 0x3
 };
 struct hkpBallSocketConstraintAtom : public hkpConstraintAtom
 {
@@ -521,7 +517,6 @@ extern const __m128 g_vectorfConstants_29_m128_f32_0;
 extern const __m128 g_vectorfConstants_30_m128_f32_0;
 extern const __m128 g_vectorfConstants_31_m128_f32_0;
 
-class hkpConstraintMotor;
 
 
 // The largest float value Havok uses as "no limit", and the square root of it.  src: modding community (Havok

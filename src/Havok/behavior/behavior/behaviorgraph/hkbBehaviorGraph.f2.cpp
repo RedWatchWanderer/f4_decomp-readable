@@ -14,6 +14,7 @@
 #include "shared/hkbVariableBindingSet.h"
 #include "shared/hkbVariableBounds.h"
 #include "shared/hkbVariableValue.h"
+#include "types/hkClass.h"
 
 // @f4 0x141741790
 namespace ns_hkbBehaviorGraph_computeTimestepForActiveNodes {
@@ -24,7 +25,6 @@ namespace ns_hkbBehaviorGraph_computeTimestepForActiveNodes {
 // source: Havok/Behavior/Behavior/BehaviorGraph/hkbBehaviorGraph.cpp (submit form: comments, line map and layout checks left out; full header: hklayout.h)
 template<class T0, class T1> class hkStringMap;
 class hkBitField;
-class hkClass;
 struct hkJob;
 class hkaBone;
 class hkaFootPlacementIkSolver;

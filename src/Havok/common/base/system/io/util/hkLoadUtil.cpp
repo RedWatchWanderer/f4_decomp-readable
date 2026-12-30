@@ -5,6 +5,8 @@
 #include "shared/hkRefObj.h"
 #include "shared/hkbClipTrigger.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkStreamReader.h"
+#include "havok_base.h"
 
 // @f4 0x141a82270
 namespace ns_hkLoadUtil_ctor_char {
@@ -57,9 +59,6 @@ public:
     unsigned int m_memSizeAndRefCount;
 };
 
-class hkStreamReader : public hkReferencedObject
-{
-};
 
 class hkLoadUtil
 {
@@ -330,12 +329,6 @@ namespace ns_hkArrayBase_char_trySetSize {
 // src: PC_PDB_2019 0x141a82a30 (hkArrayBase<char>::_trySetSize, Havok/Common/Base/System/Io/Util/hkLoadUtil.cpp);
 // body follows the Havok hkArrayBase template.
 
-// src: Havok (hkResultEnum / hkResult)
-enum hkResultEnum
-{
-	HK_SUCCESS = 0,
-	HK_FAILURE = 1
-};
 
 struct hkResult
 {
@@ -348,12 +341,6 @@ struct hkResult
 	hkResultEnum m_enum;
 };
 
-// src: Havok (hkMemoryAllocator)
-class hkMemoryAllocator
-{
-public:
-	virtual ~hkMemoryAllocator();
-};
 
 // src: Havok (hkArrayUtil)
 struct hkArrayUtil

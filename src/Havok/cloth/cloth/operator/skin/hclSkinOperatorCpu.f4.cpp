@@ -4,6 +4,8 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/hclOperator.h"
+#include "types/LinearBlendSkinning.h"
+#include "types/DualQuaternionSkinning.h"
 
 // @f4 0x141e36b10
 namespace ns_hclSkinOperator_dtor {
@@ -79,7 +81,6 @@ inline hkMonitorStream& hkMonitorStream::getInstance()
 }
 
 class hclWorld;
-class LinearBlendSkinning;
 struct hclDualQuaternion;
 
 class hclBuffer : public hkReferencedObject
@@ -314,7 +315,6 @@ public:
   }
 };
 class hclWorld;
-class DualQuaternionSkinning;
 struct DualQuaternion {
     hkQuaternionf real, dual;
 

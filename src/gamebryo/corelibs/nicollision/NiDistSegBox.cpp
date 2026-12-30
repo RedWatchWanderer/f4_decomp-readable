@@ -4,6 +4,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "types/NiBox.h"
 
 // @f4 0x141bfcb10
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -465,11 +466,6 @@ static inline float &Coordinate(NiPoint3 &point, int axis) { return reinterpret_
 
 static inline float Coordinate(const NiPoint3 &point, int axis) { return (&point.x)[axis]; }
 
-struct NiBox {
-    NiPoint3 m_kCenter;
-    NiPoint3 m_akAxis[3];
-    float m_afExtent[3];
-};
 
 // src: PC_PDB_2019 0x141bfd160
 void Face(const NiBox &kBox, int i0, int i1, int i2, NiPoint3 &rkPnt, const NiPoint3 &rkDir,

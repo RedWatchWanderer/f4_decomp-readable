@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "types/hknpSurfaceVelocity.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1414b09c0
 namespace ns_hknpMaterial_synchronizeFlags {
@@ -69,61 +71,7 @@ void hknpMaterial::synchronizeFlags()
 }   // namespace ns_hknpMaterial_synchronizeFlags
 
 // @f4 0x1414b0a50
-namespace ns_hknpMaterial_mergeWith {
-class hknpSurfaceVelocity;
 
-class hknpMaterial
-{
-public:
-    // src: reasoned (enumerator names; values from the merge order)
-    enum TriggerType
-    {
-        TRIGGER_TYPE_NONE,
-        TRIGGER_TYPE_BROAD_PHASE,
-        TRIGGER_TYPE_NARROW_PHASE,
-        TRIGGER_TYPE_CONTACT_SOLVER
-    };
-
-    enum CombinePolicy
-    {
-        COMBINE_GEOMETRIC_MEAN,
-        COMBINE_MIN,
-        COMBINE_MAX
-    };
-
-    enum MassChangerCategory
-    {
-        MASS_CHANGER_IGNORE,
-        MASS_CHANGER_DEBRIS,
-        MASS_CHANGER_HEAVY
-    };
-
-    void mergeWith(const hknpMaterial& other);
-    void synchronizeFlags();
-
-    hkStringPtr m_name;                                                     // 0x00
-    hkUint32 m_isExclusive;                                                 // 0x08
-    hkUint32 m_flags;                                                       // 0x0c
-    hkEnum<TriggerType, hkUint8> m_triggerType;                             // 0x10
-    hkUFloat8 m_triggerManifoldTolerance;                                   // 0x11
-    hkHalf m_dynamicFriction;                                               // 0x12
-    hkHalf m_staticFriction;                                                // 0x14
-    hkHalf m_restitution;                                                   // 0x16
-    hkEnum<CombinePolicy, hkUint8> m_frictionCombinePolicy;                 // 0x18
-    hkEnum<CombinePolicy, hkUint8> m_restitutionCombinePolicy;              // 0x19
-    hkHalf m_weldingTolerance;                                              // 0x1a
-    hkReal m_maxContactImpulse;                                             // 0x1c
-    hkReal m_fractionOfClippedImpulseToApply;                               // 0x20
-    hkEnum<MassChangerCategory, hkUint8> m_massChangerCategory;             // 0x24
-    hkHalf m_massChangerHeavyObjectFactor;                                  // 0x26
-    hkHalf m_softContactForceFactor;                                        // 0x28
-    hkHalf m_softContactDampFactor;                                         // 0x2a
-    hkUFloat8 m_softContactSeperationVelocity;                              // 0x2c
-    hknpSurfaceVelocity* m_surfaceVelocity;                                 // 0x30
-    hkHalf m_disablingCollisionsBetweenCvxCvxDynamicObjectsDistance;        // 0x38
-    hkUint64 m_userData;                                                    // 0x40
-    hkBool m_isShared;                                                      // 0x48
-};
 
 // src: PC_PDB_2019 0x1414b0a50
 void hknpMaterial::mergeWith(const hknpMaterial& other)
@@ -190,4 +138,3 @@ void hknpMaterial::mergeWith(const hknpMaterial& other)
 
     synchronizeFlags();
 }
-}   // namespace ns_hknpMaterial_mergeWith

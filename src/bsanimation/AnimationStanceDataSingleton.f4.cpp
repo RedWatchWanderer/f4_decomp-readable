@@ -12,6 +12,7 @@
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "shared/BSAutoLockWriteLockPolicy.h"
 #include "BSTSingletonSDM.h"
+#include "types/IAnimationStanceData.h"
 
 // @f4 0x1416aca50
 namespace ns_AnimationStanceDataHelperSingleton_AddStanceDataForSubgraph {
@@ -23,7 +24,6 @@ void GenerateCRC(unsigned int& arCRC, unsigned __int64 aData, unsigned int auiSt
 }
 
 
-class IAnimationStanceData;
 
 // src: PC_PDB_2019 (class name)
 struct BSTSmartPointerIntrusiveRefCount {

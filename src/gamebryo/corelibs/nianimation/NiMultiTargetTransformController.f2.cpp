@@ -5,6 +5,11 @@
 #include <math.h>
 #include <cmath>
 #include "NiObjectNET.h"
+#include "types/NiCamera.h"
+#include "types/NiUpdateData.h"
+#include "types/NiInterpolator.h"
+#include "types/NiBlendTransformInterpolator.h"
+#include "NiAVObject.h"
 
 // @f4 0x141c1c5f0
 namespace ns_NiMultiTargetTransformController_Update {
@@ -69,15 +74,6 @@ public:
 };
 
 // src: PC_PDB_2019 (class and member names)
-class NiCamera;
-class NiUpdateData {
-public:
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 
 // src: PC_PDB_2019 (class name).  Reasoned: the transform Update is virtual slot 40, AlwaysUpdate slot 57.
@@ -201,19 +197,7 @@ void NiMultiTargetTransformController::Update(NiUpdateData& kUpdateData)
 
 // @f4 0x141c1c920
 namespace ns_NiMultiTargetTransformController_ResetTimeExtrema {
-// src: PC_PDB_2019 (class name)
-class NiInterpolator {
-public:
-    virtual ~NiInterpolator();
 
-    void GetActiveTimeRange(float& fLo, float& fHi, bool bIgnoreUnusedKeys) const;
-
-    uint8_t unk08[0x48 - 0x08];
-};
-
-// src: PC_PDB_2019 (class name)
-class NiBlendTransformInterpolator : public NiInterpolator {
-};
 
 // src: PC_PDB_2019 (class name)
 class NiTimeController {
@@ -235,7 +219,6 @@ public:
     virtual void ResetTimeExtrema();
 };
 
-class NiAVObject;
 
 // src: PC_PDB_2019 (class name)
 class NiMultiTargetTransformController : public NiInterpController {

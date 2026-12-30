@@ -6,6 +6,7 @@
 #include "BSPathingLocation.h"
 #include <float.h>
 #include <new>
+#include "shared/CombatPathController.h"
 class CombatState {
 public:
     char UnreachableTargetArray[0x18];
@@ -146,7 +147,6 @@ public:
 typedef BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> SolutionPtr;
 class CombatCoveredPath;
 class CombatPath;
-class CombatPathController;
 class CombatPath : public NiRefObject {
 public:
     ActorHandle hActor;

@@ -4,6 +4,7 @@
 #include "hkbGeneratorOutput.h"
 #include "havok_base.h"
 #include "shared/hkbEventProperty.h"
+#include "types/hkbBindableCollector.h"
 
 // @f4 0x141f63e60
 namespace ns_BSCyclicBlendTransitionGenerator_update {
@@ -32,7 +33,6 @@ struct hkMonitorStream {
     }
 };
 
-class hkbBindableCollector;
 struct hkbSyncVariableSetup;
 class hkbBehaviorGraph;
 class hkbGenerator : public hkReferencedObject {

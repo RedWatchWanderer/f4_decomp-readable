@@ -9,15 +9,12 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "fields/hkMemoryMeshVertexBuffer.h"
+#include "types/hkMeshVertexBuffer.h"
 
 // @f4 0x141f5dab0
 namespace ns_hkMemoryMeshVertexBuffer_ctor {
 
 
-class hkMeshVertexBuffer : public hkReferencedObject
-{
-public:
-};
 
 class hkVertexFormat
 {
@@ -780,9 +777,6 @@ public:
     int m_numElements;
 };
 
-class hkMeshVertexBuffer : public hkReferencedObject
-{
-};
 
 class hkMemoryMeshVertexBuffer : public hkMeshVertexBuffer
 {

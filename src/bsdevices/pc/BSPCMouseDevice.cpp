@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "types/BSInputEventQueue.h"
 
 // @f4 0x141b2f370
 namespace ns_BSPCMouseDevice_Initialize {
@@ -26,12 +27,6 @@ void BSPCMouseDevice::Initialize()
 
 // @f4 0x141b2f380
 namespace ns_BSPCMouseDevice_Poll {
-// src: PC_PDB_2019 0x141b2f380
-class BSInputEventQueue {
-public:
-    void AddMouseMoveEvent(int deviceId, int dx, int dy);
-    void AddCursorMoveEvent(int deviceId, int x, int y);
-};
 
 extern "C" BSInputEventQueue* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 

@@ -31,13 +31,25 @@
 #include "shared/BSTArrayIterator.h"
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
+#include "types/BGSLocation.h"
+#include "types/TESClimate.h"
+#include "types/BGSGrassManager.h"
+#include "types/ActorMover.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/ActorMagicCaster.h"
+#include "types/BGSActorCellEvent.h"
+#include "types/BGSInstancedQuestObjective.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
+#include "types/BSAnimationGraphChannel.h"
+#include "types/BSAnimationGraphVariableCache.h"
 
 // @f4 0x140ea0240
 namespace ns_PlayerCharacter_SetParentCell {
 class TESObjectREFR;
 class Actor;
-class BGSLocation;
-class TESClimate;
 class TESObjectCELL;
 
 template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
@@ -459,11 +471,6 @@ public:
     void UpdateQueuedReferencePriorities(TESObjectCELL* apCell);
 };
 
-class BGSGrassManager
-{
-public:
-    void SetEnabled(bool abEnabled);
-};
 
 class PlayerRegionState
 {
@@ -838,14 +845,9 @@ class bhkCharacterStateChangeEvent;
 struct MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { struct PerkValueChangedEvent; struct PerkEntryUpdatedEvent; }
 struct ActorCPMEvent;
-class BGSLocation;
-class ActorMover;
-class BGSKeyword;
 class TESPackage;
 class CombatController;
 class TESFaction;
-class BGSDialogueBranch;
-class ActorMagicCaster;
 class MagicItem;
 class CastPowerItem;
 class TESRace;
@@ -1120,11 +1122,9 @@ class MenuModeChangeEvent;
 class UserEventEnabledEvent;
 class OtherEventEnabledEvent;
 class TESHitEvent;
-class BGSActorCellEvent;
 class BGSActorDeathEvent;
 class PickRefUpdateEvent;
 class TESQuestStageItem;
-class BGSInstancedQuestObjective;
 class TESQuest;
 class QuestTargetArray;
 struct CrimeGoldStruct; struct StolenItemValueStruct; struct FriendshipFactionsStruct; struct SayOnceTimeStampStruct;
@@ -1803,9 +1803,6 @@ public:
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
-struct BSMovementDataChangedEvent;
-struct BSSubGraphActivationUpdate;
 class BSTransformDeltaEvent;
 
 // Bases from the RTTI of the class; the character at +0x1C8 from its constructor.
@@ -1862,22 +1859,8 @@ namespace
     };
 }
 
-class BSAnimationGraphChannel;
 template <class T1, class T2> struct BSTTuple;
 
-// The variable cache; its layout is not known.
-class BSAnimationGraphVariableCache
-{
-public:
-    uint64_t uiUnknown00;   // meaning unknown
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-    uint64_t uiUnknown20;   // meaning unknown
-    uint64_t uiUnknown28;   // meaning unknown
-    uint64_t uiUnknown30;   // meaning unknown
-    uint64_t uiUnknown38;   // meaning unknown
-};
 
 
 // src: PC_PDB_2019 (layout)

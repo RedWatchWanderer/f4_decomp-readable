@@ -19,7 +19,6 @@ void hkbGenerator_dtor(void** apThis)
 }
 
 // @f4 0x1418a4e20
-namespace ns_hkbGenerator_canRecycleOutput {
 // src: PC_PDB_2019 (hkbGenerator), 136 bytes
 class hkbGenerator {
 public:
@@ -32,7 +31,6 @@ bool hkbGenerator::canRecycleOutput() const
 {
     return false;
 }
-}   // namespace ns_hkbGenerator_canRecycleOutput
 
 // @f4 0x1418a4e30
 namespace ns_hkbGenerator_updateSync {

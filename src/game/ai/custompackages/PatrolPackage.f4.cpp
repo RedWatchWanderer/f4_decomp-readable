@@ -15,6 +15,12 @@
 #include "TESObjectREFR.h"
 #include "Actor.h"
 #include "stddef.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSKeyword.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/PackageLocation.h"
+#include "types/TESObjectCELL.h"
+#include "types/ActorPackageData.h"
 
 // @f4 0x140f57660
 namespace ns_PatrolActorPackageData_SetNextReferenceForPatrol {
@@ -30,7 +36,6 @@ public:
   }
 };
 class Actor;
-class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     char referenceData[0xd0];
@@ -171,30 +176,15 @@ bool PatrolActorPackageData::SetNextReferenceForPatrol(bool abRepeatable, bool a
 // @f4 0x140f57e80
 namespace ns_PatrolActorPackageData_GetInitialReferenceForSetup {
 struct BGSInventoryList;
-struct BGSKeyword;
 struct BSStringPool__Entry;
 struct BSTArray_BSTEventSink_ActorValueEvents__ActorValueChangedEvent____BSTArrayHeapAllocator_;
 struct BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCount_;
-struct ExtraDataList;
-struct LOADED_REF_DATA;
-struct PackageLocation;
 struct TESBoundObject;
 struct TESFileArray;
-struct TESObjectCELL;
 static_assert(sizeof(TESFileContainer) == 8, "size of TESFileContainer");
 static_assert(offsetof(TESFileContainer, pArray) == 0, "pArray offset");
 static_assert(sizeof(BSFixedString) == 8, "size of BSFixedString");
 static_assert(offsetof(BSFixedString, pData) == 0, "pData offset");
-struct BGSKeyword {
-    uint8_t pad_0[8];
-    TESFileContainer SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-    uint8_t pad_1b[5];
-    BSFixedString cFormEditorID;
-};
 static_assert(sizeof(BGSKeyword) == 40, "size of BGSKeyword");
 static_assert(offsetof(BGSKeyword, SourceFiles) == 8, "SourceFiles offset");
 static_assert(offsetof(BGSKeyword, iFormFlags) == 16, "iFormFlags offset");
@@ -223,15 +213,6 @@ static_assert(sizeof(OBJ_REFR) == 48, "size of OBJ_REFR");
 static_assert(offsetof(OBJ_REFR, Angle) == 0, "Angle offset");
 static_assert(offsetof(OBJ_REFR, Location) == 16, "Location offset");
 static_assert(offsetof(OBJ_REFR, pObjectReference) == 32, "pObjectReference offset");
-struct PackageLocation {
-    uint8_t pad_0[8];
-    char eLocType;
-    uint8_t pad_9[3];
-    uint32_t iRad;
-    uint32_t uiRefCollectionIndex;
-    uint8_t pad_14[4];
-    TESForm *pObject;
-};
 static_assert(sizeof(PackageLocation) == 32, "size of PackageLocation");
 static_assert(offsetof(PackageLocation, eLocType) == 8, "eLocType offset");
 static_assert(offsetof(PackageLocation, iRad) == 12, "iRad offset");
@@ -498,11 +479,6 @@ public:
 };
 
 
-// What a package keeps per actor.  src: PC_PDB_2019 ActorPackageData
-class ActorPackageData {
-public:
-    virtual ~ActorPackageData();
-};
 
 // What a patrol package keeps per actor.  src: PC_PDB_2019 PatrolActorPackageData
 class PatrolActorPackageData : public ActorPackageData {
@@ -542,7 +518,6 @@ void PatrolActorPackageData::ClearReservedPatrolRef()
 
 // @f4 0x140f58190
 namespace ns_PatrolActorPackageData_SetCurrentReference {
-class ExtraDataList;
 class PatrolActorPackageData;
 struct BSHandleRefObject {
     virtual ~BSHandleRefObject();

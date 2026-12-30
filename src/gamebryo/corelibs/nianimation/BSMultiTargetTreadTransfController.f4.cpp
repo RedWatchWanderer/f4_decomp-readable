@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "NiObject.h"
 #include <new>
+#include "types/BSBlendTreadTransfInterpolator.h"
 
 // @f4 0x141c1a780
 namespace ns_BSMultiTargetTreadTransfController_CreateObject {
@@ -47,7 +48,6 @@ protected:
 };
 
 // src: RTTI
-class BSBlendTreadTransfInterpolator;
 class BSMultiTargetTreadTransfController : public NiInterpController {
 public:
     BSMultiTargetTreadTransfController() : BlendInterpsA(0), usNumInterps(0), pLinksA(0), usNumLinks(0) {}

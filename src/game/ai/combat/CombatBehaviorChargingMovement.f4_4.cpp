@@ -8,6 +8,12 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 #include "shared/CombatBehaviorAction.h"
+#include "types/BGSWorldLocation.h"
+#include "types/CombatPathDestination.h"
+#include "types/CombatNonSupportContactEvent.h"
+#include "shared/CombatBehaviorContextChild.h"
+#include "types/CombatBehaviorContextChargingMovement.h"
+#include "shared/CombatBehaviorEventSink.h"
 
 // @f4 0x1408499f0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -281,15 +287,6 @@ private:
     unsigned char formType;
 };
 
-// src: PC_PDB_2019 BGSWorldLocation  (shared/tesforms/world/bgsworldlocation.h)
-class BGSWorldLocation
-{
-public:
-    BGSWorldLocation() {}
-
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 // src: modding community reference hierarchy
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -621,10 +618,6 @@ public:
     TSearch SearchData;
 };
 
-// src: PC_PDB_2019 CombatPathDestinationLocation
-class CombatPathDestination
-{
-};
 
 class CombatPathDestinationLocation : public CombatPathDestination
 {
@@ -768,16 +761,8 @@ public:
 };
 
 class CombatDisableActionController;
-class CombatNonSupportContactEvent;
 
-template <class Context, class Action>
-class CombatBehaviorContextChild : public Action
-{
-public:
-    Context* GetContext() const;
-};
 
-class CombatBehaviorContextChargingMovement;
 
 template <class Context>
 class CombatBehaviorContextAction
@@ -785,10 +770,6 @@ class CombatBehaviorContextAction
 {
 };
 
-template <class Action, class Event>
-class CombatBehaviorEventSink
-{
-};
 
 // src: PC_PDB_2019 CombatAIFormulas
 class CombatAIFormulas

@@ -5,7 +5,6 @@
 #include "shared/NiTPrimitiveArray.h"
 
 // @f4 0x142899600
-namespace ns_ImageSpaceEffectGetHit_ctor {
 // src: PC_PDB_2019 0x142899600
 // ImageSpaceEffectGetHit::ImageSpaceEffectGetHit: no data yet, two empty buffers and four texture slots.
 
@@ -59,4 +58,3 @@ ImageSpaceEffectGetHit::ImageSpaceEffectGetHit() : pfData(0)
 {
     m_kTextures.SetSize(4);
 }
-}   // namespace ns_ImageSpaceEffectGetHit_ctor

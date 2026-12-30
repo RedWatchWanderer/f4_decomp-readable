@@ -12,6 +12,9 @@
 #include "BSTEventSink.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "types/CustomActorPackageData.h"
+#include "types/BGSAction.h"
+#include "types/ActionInput.h"
 
 // @f4 0x1400132d0
 namespace ns_BGSProcedurePlayIdleExecState_SaveGame {
@@ -173,7 +176,6 @@ public:
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 };
 
-class CustomActorPackageData;
 // An idle animation form.  src: PC_PDB_2019 TESIdleForm
 class TESIdleForm : public TESForm {
 };
@@ -204,7 +206,6 @@ void BGSProcedurePlayIdleExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer
 
 // @f4 0x140013bf0
 namespace ns_BGSActionData_ctor_BGSProcedurePlayIdle {
-class BGSAction;
 class BSFixedString
 {
 public:
@@ -259,7 +260,6 @@ BGSActionData::BGSActionData() : ActionInput(kDefault, 0, 0, 0, Data()), uiFlags
 
 // @f4 0x140013c70
 namespace ns_BGSActionData_ctor_ActionInput {
-class BGSAction;
 class TESIdleForm;
 
 class BSFixedString
@@ -332,13 +332,6 @@ public:
     unsigned char m_pad_0000[8];
 };
 
-class ActionInput
-{
-public:
-    virtual ~ActionInput();
-
-    unsigned char m_pad_0008[0x20];                         // +0x08
-};
 
 class ActionOutput
 {
@@ -396,20 +389,8 @@ public:
 };
 
 
-class BGSAction;
 class TESIdleForm;
 
-// Only ActionInput's size matters here: its destructor is called out of line.  src: modding community (layout, names)
-class ActionInput
-{
-public:
-    virtual ~ActionInput();
-
-    NiPointer<TESObjectREFR> spSource;
-    NiPointer<TESObjectREFR> spTarget;
-    BGSAction* pAction;
-    unsigned int uiInputType;
-};
 
 // src: modding community (layout, names)
 class ActionOutput
@@ -481,20 +462,8 @@ public:
 };
 
 
-class BGSAction;
 class TESIdleForm;
 
-// Only ActionInput's size matters here: its destructor is called out of line.  src: modding community (layout, names)
-class ActionInput
-{
-public:
-    virtual ~ActionInput();
-
-    NiPointer<TESObjectREFR> spSource;
-    NiPointer<TESObjectREFR> spTarget;
-    BGSAction* pAction;
-    unsigned int uiInputType;
-};
 
 // src: modding community (layout, names)
 class ActionOutput

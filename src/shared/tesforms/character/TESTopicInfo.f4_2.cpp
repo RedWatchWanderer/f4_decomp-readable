@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "types/BSFixedStringCS.h"
 
 // @f4 0x140623f50
 namespace ns_FindPlayerAddressData {
@@ -15,11 +16,6 @@ public:
     void* pData;
 };
 
-class BSFixedStringCS
-{
-public:
-    void* pData;
-};
 
 void BSTArrayBase_dtor(BSTArrayBase*) throw();
 

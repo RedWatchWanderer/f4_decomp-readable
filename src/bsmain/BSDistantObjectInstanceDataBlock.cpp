@@ -11,6 +11,7 @@
 #include "Setting.h"
 #include <stdlib.h>
 #include "fields/BSDistantObjectInstanceDataBlock.h"
+#include "types/NiCloningProcess.h"
 
 // @f4 0x141d025e0
 namespace ns_BSDistantObjectInstanceDataBlock_ctor_uint {
@@ -186,10 +187,6 @@ extern "C" {
     extern unsigned int MemoryManager_Instance_uiinitFence;
 }
 
-class NiCloningProcess {
-public:
-    char pad0[0x10];
-};
 
 class NiObject {
 public:

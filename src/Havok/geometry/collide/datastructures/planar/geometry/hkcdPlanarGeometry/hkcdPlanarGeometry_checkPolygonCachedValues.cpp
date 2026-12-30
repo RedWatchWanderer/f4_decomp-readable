@@ -5,22 +5,16 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #endif
 #include "hkPlanarPrelude.h"
+#include "types/hkcdPlanarEntity.h"
+#include "types/hkcdPlanarEntityDebugger.h"
 
 namespace hkcdPlanarGeometryPrimitives {
     template<int V0> class Collection;
 }
-class hkcdPlanarEntity;
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometry;
 class hkcdPlanarGeometryPlanesCollection;
 class hkcdPlanarGeometryPolygonCollection;
 
-// Havok/geometry/collide/datastructures/planar/hkcdplanarentity.h:45 (size 0x18)
-class hkcdPlanarEntity : public hkReferencedObject
-{
-public:
-    hkRefPtr<hkcdPlanarEntityDebugger> m_debugger; // 0x10
-};
 
 namespace hkcdPlanarGeometryPrimitives {
     // Havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometryprimitivescollection.h:19 (size 0xd90)
@@ -84,11 +78,6 @@ public:
     }
 };
 
-// Havok/geometry/collide/datastructures/planar/hkcdplanarentity.h:22 (size 0x10)
-class hkcdPlanarEntityDebugger : public hkReferencedObject
-{
-public:
-};
 
 // Havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometryplanescollection.h:21 (size 0x40)
 class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject

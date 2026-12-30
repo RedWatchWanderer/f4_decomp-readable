@@ -20,6 +20,9 @@
 #include <string.h>
 #include <new>
 #include "shared/BSTArrayConstIterator.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSDefaultObject.h"
 
 // src: PDB 1.10.155 0x140204c10 (function name and parameters)
 // src: PDB 1.10.155 (class, struct, member, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -37,7 +40,6 @@ namespace BSContainer
 
 class HandleManager;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent
 {
     struct Event;
@@ -252,12 +254,6 @@ public:
     unsigned char unknown10c[0x4];
 };
 
-// src: PDB 1.10.155 (base; the size, 0x28)
-class BGSKeyword : public TESForm
-{
-public:
-    BSFixedString cFormEditorID; // 0x20
-};
 
 template <class T>
 class BSTSingletonImplicit
@@ -276,14 +272,6 @@ public:
     ActorValueInfo* pRESOURCE_BED; // 0x370
 };
 
-// src: PDB 1.10.155 (base, the member and its accessor)
-class BGSDefaultObject : public TESForm
-{
-public:
-    TESForm* QForm() const { return pForm; }
-
-    TESForm* pForm; // 0x20
-};
 
 namespace PowerUtils
 {

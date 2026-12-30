@@ -9,15 +9,15 @@
 #include "shared/CombatPathBuilder.h"
 #include "shared/BSPathingSolution.h"
 #include "shared/ArrayEqualFunctor.h"
+#include "types/BSPathingStreamWrite.h"
+#include "types/BSPathingCell.h"
 
 // src: PC_PDB_2019 0x1411eeac0 (function name, parameter and the matchingEdge local)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, bases and layouts of the stand-in types)
 
 class BSNavmeshInfo;
 class BSNavmesh;
-class BSPathingStreamWrite;
 class CombatNavmeshSearch;
-class BSPathingCell;
 template <class T, class TAllocator>
 class BSTArray;
 template <class T>

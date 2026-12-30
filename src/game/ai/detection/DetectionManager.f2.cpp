@@ -9,6 +9,8 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
+#include "AIProcess.h"
+#include "Actor.h"
 
 // @f4 0x140f60810
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -29,15 +31,6 @@ public:
     AITimeStamp &operator=(const AITimeStamp &rhs) { fTimeStamp = rhs.fTimeStamp; return *this; }
     float fTimeStamp;
     bool operator<(AITimeStamp rhs) const { return fTimeStamp < rhs.fTimeStamp; }
-};
-class AIProcess {
-public:
-    void SetShouldCalculateLight() throw();
-};
-class Actor : public TESForm, public BSHandleRefObject {
-public:
-    unsigned char actorState[0x2d0];
-    AIProcess *pCurrentProcess;
 };
 template<class T> class NiPointer {
 public:

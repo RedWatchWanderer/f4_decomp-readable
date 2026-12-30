@@ -35,6 +35,16 @@
 #include "NiPointer.h"
 #include "NiAVObject.h"
 #include "shared/HandleManager.h"
+#include "types/UIMessage.h"
+#include "types/HUDModeType.h"
+#include "types/Script.h"
+#include "types/UI.h"
+#include "types/TESObjectCELL.h"
+#include "types/BaseExtraList.h"
+#include "types/ExtraDataList.h"
+#include "types/ExtraTimeLeft.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/TESFullName.h"
 
 // @f4 0x14125a720
 #pragma push_macro("SF_INLINE")
@@ -267,9 +277,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-class UIMessage;
 class IMenu;
-class HUDModeType;
 
 // Loads the menus' movies.  src: PC_PDB_2019 (class name)
 class BSScaleformManager {
@@ -782,11 +790,6 @@ namespace BSStringUtilities {
     void SplitString(const char* apInput, const char* apDelimiter, BSTArray<StringT, Allocator>& aOut, bool abKeepEmpty);
 }
 
-class Script {
-public:
-    uint8_t data[0x80];
-    void SetText(const char* apText);
-};
 
 struct ConsoleCommand {
     Script kCommandScript;
@@ -800,10 +803,6 @@ public:
     void PrintLine(const char* apFormat, ...);
 };
 
-class UI {
-public:
-    bool GetMenuOpen(const BSFixedString& aMenuName);
-};
 
 namespace InterfaceStrings {
     const BSFixedString& QConsole();
@@ -895,17 +894,12 @@ void Console::ExecuteCommand(const char* apCommand) {
 
 // @f4 0x14125bd40
 namespace ns_Console_ToggleOpenConsole {
-class BSFixedString;
 
 enum UI_MESSAGE_TYPE {
     UI_MESSAGE_SHOW = 1,
     UI_MESSAGE_HIDE = 3,
 };
 
-class UI {
-public:
-    bool GetMenuOpen(const BSFixedString& arMenuName);
-};
 
 class UIMessageQueue {
 public:
@@ -949,7 +943,6 @@ void Console::ToggleOpenConsole() {
 // @f4 0x14125c670
 namespace ns_Console_DisplayRef {
 class PlayerCharacter;
-class TESObjectCELL;
 class TESKey;
 struct DoorTeleportData;
 struct REFR_LOCK;
@@ -1008,32 +1001,16 @@ struct ReadExtraDataLock {
     }
 };
 
-struct BaseExtraList {
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
-};
-struct ExtraDataList {
-    short GetCount() const;
-
-    unsigned int refCount;
-    BaseExtraList ExtraData;
-    BSReadWriteLock ExtraRWLock;
-};
 template<class T> struct BSTSmartPointer {
     T* pPtr;
     T* get() const { return pPtr; }
     T* operator->() const { return pPtr; }
-};
-struct ExtraTimeLeft : BSExtraData {
-    float fTime;
 };
 struct PromotedRefOwners : BSTArrayHeapAllocator, BSTArrayBase {};
 struct ExtraPromotedRef : BSExtraData {
     PromotedRefOwners owners;
 };
 
-class LOADED_REF_DATA;
 class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -1081,13 +1058,6 @@ public:
     AIProcess* pCurrentProcess;
 };
 
-class TESFullName : public BaseFormComponent {
-public:
-    virtual unsigned int GetFullNameLength() const;
-    virtual const char* GetFullName() const;
-    void* fullName;
-};
-class TESObjectCELL : public TESForm, public TESFullName {};
 class TESKey : public TESForm {
 public:
     unsigned char boundObjectData[0x48];
@@ -2725,16 +2695,6 @@ extern Unknown_Value* Console_pScopeQuest;
 
 // The base of every form.  src: PC_PDB_2019 TESForm
 class TESFileArray;
-class TESForm {
-public:
-    void SetTemporary();
-
-    void* vtable;
-    TESFileArray* SourceFiles_pArray;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    void* unk18;
-};
 
 // A compiled script.  src: PC_PDB_2019 Script
 class SCRIPT_REFERENCED_OBJECT;

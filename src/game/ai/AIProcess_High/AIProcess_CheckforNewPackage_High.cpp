@@ -2,6 +2,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "shared/HandleManager.h"
+#include "types/ActorPackageData.h"
 
 class Actor;
 class AIProcess;
@@ -12,7 +13,6 @@ public:
   unsigned iPackFlags;
   signed char cPackType;
 };
-class ActorPackageData;
 struct ActorPackage {
   BSSpinLock PackageLock;
   TESPackage *pPackage;

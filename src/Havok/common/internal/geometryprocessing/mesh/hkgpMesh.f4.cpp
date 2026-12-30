@@ -6,6 +6,9 @@
 #include "havok_base.h"
 #include <new>
 #include <xmmintrin.h>
+#include "types/hkgpConvexHull.h"
+#include "types/hkGeometry.h"
+#include "types/hkGeometryProcessing.h"
 
 // @f4 0x1419474c0
 namespace ns_hkgpMesh_Location_Region_hasCommonSuperset {
@@ -169,7 +172,6 @@ protected:
     hkgpMeshPool<Triangle> m_triangles;
 };
 
-class hkgpConvexHull;
 
 class hkgpMesh : public hkgpAbstractMesh<hkgpMeshBase::Edge, hkgpMeshBase::Vertex, hkgpMeshBase::Triangle,
                                         hkContainerHeapAllocator> {
@@ -5435,19 +5437,6 @@ void hkcdTreeQueries<STACK_TYPE, N_SIZE, HAS_GET_LEAF_TREE>::unary(const TREE& t
 	}
 }
 
-struct hkGeometry : hkReferencedObject
-{
-	struct Triangle
-	{
-		hkBool::CompileTimeTrueType operator==(const hkTrait::TypeIsPod&) const;
-		int m_a;
-		int m_b;
-		int m_c;
-		int m_material;
-	};
-	hkArray<hkVector4f, hkContainerHeapAllocator> m_vertices;
-	hkArray<Triangle, hkContainerHeapAllocator> m_triangles;
-};
 
 namespace hkgpIndexedMeshDefinitions
 {
@@ -5493,10 +5482,6 @@ namespace hkgpMeshBase
 	};
 }
 
-struct hkGeometryProcessing
-{
-	static hkSimdFloat32 __cdecl squaredDistanceFromPointToTriangle(const hkVector4f& point, const hkVector4f& a, const hkVector4f& b, const hkVector4f& c, hkVector4f& normalOut, hkVector4f* coordsOut);
-};
 
 namespace hkGeometryProcessingInternals
 {

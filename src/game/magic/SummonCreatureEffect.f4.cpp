@@ -26,6 +26,37 @@
 #include "BSTEventSource.h"
 #include "TESObjectREFR.h"
 #include "fields/SummonCreatureEffect.h"
+#include "types/BGSObjectInstanceExtra.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSFadeNode.h"
+#include "types/BSGeometry.h"
+#include "types/BSLines.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/BSTriShape.h"
+#include "types/BSAnimationGraphManager.h"
+#include "types/BShkbAnimationGraph.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiControllerManager.h"
+#include "types/NiGeometry.h"
+#include "types/NiNode.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiParticleSystem.h"
+#include "types/NiParticles.h"
+#include "types/NiRTTI.h"
+#include "types/NiStream.h"
+#include "types/NiSwitchNode.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiTriStrips.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/BGSSaveLoadFormHeader.h"
+#include "types/SimpleAnimationGraphManagerHolder.h"
+#include "types/BGSLoadFormBuffer.h"
 
 // @f4 0x140c85af0
 namespace ns_SummonCreatureEffect_DoSummon {
@@ -122,7 +153,6 @@ public:
 };
 class BGSPrimitive;
 class INSTANCE_FILTER;
-class BGSObjectInstanceExtra;
 struct NEW_REFR_DATA {
     virtual void HandlePre3D(TESObjectREFR*) {}
     NiPoint3 location, direction;
@@ -509,7 +539,6 @@ public:
     unsigned char GetTraversalFlags() const;
 };
 
-class BSNavmeshInfo;
 
 class BSPathingLocation
 {
@@ -698,38 +727,12 @@ namespace ns_SummonCreatureEffect_SaveGame {
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases and layouts of the stand-in types; untouched ranges are gaps named by their offset)
 
 
-struct BSAnimationGraphEvent;
-class BGSLoadGameBuffer;
-class BSDynamicTriShape;
 enum BSEventNotifyControl;
-class BSFadeNode;
-class BSGeometry;
-class BSLines;
-class BSMultiBoundNode;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
 class BSTempEffect;
-class BSTriShape;
-class BSAnimationGraphManager;
-class BShkbAnimationGraph;
-class NiCloningProcess;
-class NiControllerManager;
-class NiGeometry;
 class NiLight;
-class NiNode;
-class NiObjectGroup;
-class NiParticleSystem;
-class NiParticles;
-class NiRTTI;
-class NiStream;
-class NiSwitchNode;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiTriStrips;
 enum TEMP_EFFECT_TYPE;
 class bhkBlendCollisionObject;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
 class bhkNiCollisionObject;
 class bhkRigidBody;
 template <class T0, template <class> class T1> class BSTSmartPointer;
@@ -908,11 +911,6 @@ public:
     unsigned int iBufferPosition;
 };
 
-// src: PDB 1.10.155 (member, the size, 0x10)
-struct BGSSaveLoadFormHeader
-{
-    uint8_t unknown000[0x10];
-};
 
 // src: PDB 1.10.155 (base, the virtual slots, members at their offsets, the size, 0x30)
 class BGSSaveFormBuffer : public BGSSaveGameBuffer
@@ -1019,18 +1017,6 @@ public:
     unsigned char unknown030[0x18];
 };
 
-// src: PDB 1.10.155 (base, the destructor, virtual slot 26, the overrides declared, the size, 0x18, gaps named by their offset)
-class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder
-{
-public:
-    virtual ~SimpleAnimationGraphManagerHolder();
-    virtual void BackgroundTaskFinishedLoading();
-    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arspAnimGraphMgr) const;
-    virtual bool SetAnimationGraphManagerImpl(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arspAnimGraphMgr);
-    virtual bool ConstructAnimationGraph(BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>& aspAnimGraph);
-
-    unsigned char unknown008[0x10];
-};
 
 // src: PDB 1.10.155 (bases, the destructor, the override declared, static member, the size, 0xa0, gaps named by their offset)
 class SummonPlacementEffect : public ReferenceEffect, public SimpleAnimationGraphManagerHolder, public BSTEventSink<BSAnimationGraphEvent>
@@ -1096,17 +1082,11 @@ namespace ns_SummonCreatureEffect_LoadGame {
 typedef uint64_t vfunc_t(...);
 
 class ActiveEffect;
-class BGSLoadFormBuffer;
-class BGSLoadGameBuffer;
 class MemoryManager;
 void SummonCreatureEffect_LoadGame(uint8_t *self,uint8_t *a1);
 class ActiveEffect {
 public:
     virtual void LoadGame(BGSLoadFormBuffer *);
-};
-class BGSLoadGameBuffer {
-public:
-    void LoadDataEndian(void *, unsigned int, unsigned int);
 };
 class MemoryManager {
     friend void SummonCreatureEffect_LoadGame(uint8_t *self,uint8_t *a1);

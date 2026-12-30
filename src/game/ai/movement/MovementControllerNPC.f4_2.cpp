@@ -10,6 +10,12 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "shared/MovementMessage.h"
+#include "types/IMovementMessageInterface.h"
+#include "types/IMovementMotionDrivenControl.h"
+#include "types/IMovementSelectIdle.h"
+#include "types/IMovementDirectControl.h"
+#include "types/IMovementPlannerDirectControl.h"
+#include "types/IMovementQueryAnimDeltas.h"
 
 // @f4 0x140f27500
 namespace ns_MovementControllerNPC_ctor {
@@ -23,12 +29,6 @@ public:
     unsigned char pad[0x118];
 };
 
-class IMovementMessageInterface { public: virtual ~IMovementMessageInterface() {} };
-class IMovementMotionDrivenControl { public: virtual ~IMovementMotionDrivenControl() {} };
-class IMovementSelectIdle { public: virtual ~IMovementSelectIdle() {} };
-class IMovementDirectControl { public: virtual ~IMovementDirectControl() {} };
-class IMovementPlannerDirectControl { public: virtual ~IMovementPlannerDirectControl() {} };
-class IMovementQueryAnimDeltas { public: virtual ~IMovementQueryAnimDeltas() {} };
 
 struct InitSpinLock : BSSpinLock {
     InitSpinLock() {

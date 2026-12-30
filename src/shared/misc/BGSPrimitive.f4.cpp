@@ -11,6 +11,11 @@
 #include "shared/NiColorA.h"
 #include "NiPointer.h"
 #include "NiPoint4.h"
+#include "types/BSFadeNode.h"
+#include "types/NiPlane.h"
+#include "types/NiFrustumPlanes.h"
+#include "types/BSMultiBoundRoom.h"
+#include "types/BSPortalSharedNode.h"
 
 // @f4 0x1401bbe40
 namespace ns_BGSPrimitive_CreateBox {
@@ -28,8 +33,6 @@ public:float x,y,z;
  NiPoint3(){}NiPoint3(float ax,float ay,float az):x(ax),y(ay),z(az){}
  NiPoint3 operator*(float value)const{return NiPoint3(x*value,y*value,z*value);}
 };
-class BSFadeNode;
-template<class T>class NiPointer {public:T* m_pObject;NiPointer():m_pObject(0){}~NiPointer();};
 class BGSPrimitiveBox;
 class BGSPrimitive {
 public:
@@ -135,7 +138,6 @@ struct ContextGuard {
 };
 
 
-class BSFadeNode;
 struct BGSPrimitive {
     void** vtable;
     uint32_t eType;
@@ -223,21 +225,7 @@ public:
 
 
 
-class NiPlane
-{
-public:
-    NiPoint3 m_kNormal;
-    float m_fConstant;
-};
 
-class NiFrustumPlanes
-{
-public:
-    NiPlane aPlanes[6];   // one plane per frustum face
-    unsigned int uiUnknown60;        // meaning unknown
-    unsigned int uiUnknown64;        // meaning unknown
-    unsigned __int64 uiUnknown68;    // meaning unknown
-};
 
 extern const NiPoint3 NiPoint3_ZERO;  // all-zero point (zero-filled data)
 extern const NiMatrix3 NiMatrix3_IDENTITY; // identity rotation (data holds the identity rows)
@@ -266,11 +254,7 @@ public:
     BSOcclusionPlane* pLinkedPlanes[4];
 };
 
-class BSMultiBoundRoom;
 
-class BSPortalSharedNode : public NiObject
-{
-};
 
 class BSPortal : public BSOcclusionPlane
 {

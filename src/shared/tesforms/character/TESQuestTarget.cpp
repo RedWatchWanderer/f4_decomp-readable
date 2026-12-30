@@ -22,6 +22,10 @@
 #include "shared/RefObject.h"
 #include "shared/HandleManager.h"
 #include "shared/TESCondition.h"
+#include "types/BGSKeyword.h"
+#include "types/TESConditionItem.h"
+#include "TESForm.h"
+#include "types/TESQuestTarget.h"
 
 // @f4 0x1405fabe0
 namespace ns_TESQuestTarget_lambda_3917b636_operator_call {
@@ -85,9 +89,7 @@ public:
     LocalBSTArray() throw() {}
 };
 
-class BGSKeyword;
 
-class TESConditionItem;
 class TESCondition
 {
 public:
@@ -164,40 +166,13 @@ void TESQuestTarget_Load(Record* out, Reader* reader)
 }   // namespace ns_TESQuestTarget_Load
 
 // @f4 0x1405fae70
-namespace ns_TESQuestTarget_InitItem {
 // src: PC_PDB_2019 0x1405fae70
 // v3: g_ data names for RTTI (no DAT_ leftovers).
 
 class TESFile;
-class BGSKeyword;
-class TESForm;
 
-class TESConditionItem;
-class TESCondition {
-public:
-	void InitItem(TESForm* apOwner);
 
-	TESConditionItem* pHead;
-};
 
-class TESForm {
-public:
-	TESFile* GetFile(int aiIndex);
-	static void AddCompileIndex(unsigned int& auiFormID, TESFile* apFile);
-	static TESForm* GetFormByNumericID(unsigned int aiFormID);
-};
-
-class TESQuestTarget {
-public:
-	unsigned char cFlags;
-	char _pad01[7];
-	TESCondition objConditions;
-	unsigned int uiTargetAlias;
-	char _pad14[4];
-	BGSKeyword* pKeyword;
-
-	void InitItem(TESForm* apOwner);
-};
 
 extern void* __RTDynamicCast(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);
 extern char TESForm_RTTI_Type_Descriptor;
@@ -218,7 +193,6 @@ void TESQuestTarget::InitItem(TESForm* apOwner)
 			__RTDynamicCast(pForm, 0, &TESForm_RTTI_Type_Descriptor, &BGSKeyword_RTTI_Type_Descriptor, 0));
 	}
 }
-}   // namespace ns_TESQuestTarget_InitItem
 
 // @f4 0x1405faf00
 namespace ns_TESQuestTarget_SetConditions {
@@ -774,7 +748,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > RefHandle;
 typedef NiPointer<TESObjectREFR> RefPointer;
 struct ConditionCheckParams { TESObjectREFR* pActionRef; };
-class TESConditionItem;
 class TESCondition {
 public:
     TESConditionItem* pHead;

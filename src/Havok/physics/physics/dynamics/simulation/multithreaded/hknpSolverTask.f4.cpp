@@ -12,6 +12,14 @@
 #include "havok_base.h"
 #include "shared/hknpConstraintIdDiscriminant.h"
 #include "shared/hknpBodyIdDiscriminant.h"
+#include "types/hkTask.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
+#include "types/hknpConstraint.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hknpIdxRange.h"
+#include "types/hknpSpaceSplitterData.h"
+#include "types/hknpCsAbstractJacGrid.h"
+#include "types/hknpCsJacGridSchedulerInfo.h"
 
 // @f4 0x1418fdc10
 namespace ns_hknpSolverTask_ctor {
@@ -88,11 +96,6 @@ struct hkTaskGraph
 
 typedef hkHandle<hkUint16, 0xffff, hkTaskGraph::TaskIdDiscriminant> hkTaskId;
 
-class hkTask : public hkReferencedObject
-{
-public:
-    virtual void process() = 0;
-};
 
 struct hknpIdxRange
 {
@@ -138,7 +141,6 @@ class hknpSimulationContext;
 class hknpSolverData;
 class hknpSolverStepInfo;
 class hknpSpaceSplitter;
-class hkThreadLocalBlockStreamAllocator;
 
 template <typename T>
 class hkBlockStream
@@ -251,9 +253,7 @@ struct hknpShapeManagerInfo
     int m_capacityAndFlags;
 };
 
-class hknpBody;
 class hknpMotion;
-class hknpConstraint;
 class hknpWorld
 {
 public:
@@ -330,9 +330,7 @@ struct hknpSolverSchedulerTask
     hkUint8 m_data[0x30];
 };
 
-class hkBlockStreamAllocator;
 class hkIntSpaceUtil;
-class hknpBodyQuality;
 class hknpMotionProperties;
 class hknpSolverStepInfo
 {
@@ -676,11 +674,6 @@ HK_FORCE_INLINE void hkDeallocateChunk(T* p, int numElements)
 {
     hkMemoryRouter::getInstance().heap().blockFree(static_cast<void*>(p), numElements * (int)sizeof(T));
 }
-// A range of indices.  src: PC_PDB_2019 (class name); layout src: reasoned
-struct hknpIdxRange {
-    int m_start;
-    int m_numElements;
-};
 // A grid of entries, one per cell.  src: PC_PDB_2019 (class name)
 template <class T>
 class hknpGrid {
@@ -696,11 +689,6 @@ public:
     ~hknpDeactivationStepInfo();
     unsigned char pad00[0x1a0];
 };
-// The work split of one solver thread.  src: PC_PDB_2019 (class name); fields not needed here
-class __declspec(align(16)) hknpSpaceSplitterData {
-public:
-    unsigned char pad00[0x200];
-};
 // The settings of one solver step.  src: PC_PDB_2019 (class name); fields not needed here
 class __declspec(align(16)) hknpSolverStepInfo {
 public:
@@ -708,14 +696,6 @@ public:
     HK_FORCE_INLINE void operator delete(void* p) { hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(hknpSolverStepInfo)); }
     HK_FORCE_INLINE ~hknpSolverStepInfo() {}
     unsigned char pad00[0xd0];
-};
-// A grid of constraint jacobians.  src: PC_PDB_2019 (class name); fields not needed here
-struct hknpCsAbstractJacGrid {
-    unsigned char pad00[0x10];
-};
-// How a jacobian grid is scheduled.  src: PC_PDB_2019 (class name); fields not needed here
-struct hknpCsJacGridSchedulerInfo {
-    unsigned char pad00[0x8];
 };
 class hkSimpleSchedulerTaskBuilder;
 struct hkTaskQueue {

@@ -2,18 +2,10 @@
 #include "BSReadWriteLock.h"
 #include "TESForm.h"
 #include "NiAVObject.h"
+#include "types/BGSLoadGameBuffer.h"
 
 class TESBoundObject : public TESForm {};
 class TESObjectREFR;
-class BGSLoadGameBuffer {
-public:
-  virtual ~BGSLoadGameBuffer();
-  virtual unsigned char GetVersion() const;
-  char Buffer[0x18];
-  unsigned iBufferSize, iBufferPosition;
-  bool LoadFormID(unsigned int &);
-  void LoadDataEndian(void *, unsigned int, unsigned int);
-};
 class BGSLoadFormData {
 public:
   char formData[0x18];

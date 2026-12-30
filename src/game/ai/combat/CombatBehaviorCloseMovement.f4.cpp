@@ -42,6 +42,20 @@
 #include "shared/AStarNode.h"
 #include "BSIntrusiveRefCounted.h"
 #include "shared/AStarSearchBase.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSWorldLocation.h"
+#include "types/CombatBehavior.h"
+#include "types/TESObjectCELL.h"
+#include "types/CombatBehaviorContextCloseMovement.h"
+#include "types/CombatBehaviorMovementIdle.h"
+#include "types/CombatBehaviorFallback.h"
+#include "types/CombatBehaviorFallbackToRanged.h"
+#include "types/CombatBehaviorRepeat.h"
+#include "types/ConditionalChildSelector.h"
+#include "types/CombatNavmeshSearchNode.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/CombatBehaviorTreeNode.h"
 
 // @f4 0x1410f76e0
 namespace ns_CombatBehaviorContextCloseMovement_CheckOutOfPosition {
@@ -1057,11 +1071,6 @@ public:
     T* m_pObject;
 };
 
-class BGSWorldLocation {
-public:
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 class TESObjectREFR {
 public:
@@ -1224,7 +1233,6 @@ public:
 };
 
 class CombatPathController;
-class BGSLoadGameBuffer;
 class __declspec(novtable) CombatObject : public NiRefObject {
 public:
     static void* operator new(size_t size) throw()
@@ -1903,11 +1911,6 @@ void CombatBehaviorFallbackToRanged::Update() {
 
 // @f4 0x1410fa340
 namespace ns_CombatBehaviorCircle_Update {
-class BGSWorldLocation {
-public:
-  NiPoint3 Point;
-  void *pSpace;
-};
 class Actor;
 
 class BSHandleRefObject {
@@ -2268,10 +2271,6 @@ public:
     bool IsFailed() const { return eState == 6; }
     bool IsActive() const { return eState >= 1 && eState <= 4; }
 };
-class CombatBehavior {
-protected:
-    bool CheckTargetChanged();
-};
 class CombatBehaviorAction : public CombatBehavior {};
 class CombatBehaviorBackoff : public CombatBehaviorAction {
 public:
@@ -2327,7 +2326,6 @@ public:
       DeleteThis();
   }
 };
-class TESObjectCELL;
 class TESWorldSpace;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -2539,12 +2537,6 @@ public:
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...) throw();
 
 
-class CombatBehaviorContextCloseMovement {
-public:
-    bool CheckOutOfPosition() const;
-    bool CheckShouldFallbackToRanged() const;
-    bool CheckOutOfRange() const;
-};
 
 bool RandomBoolChance(float chance);
 float CombatAIFormulas_CalcBackoffChance();
@@ -2580,19 +2572,14 @@ public:
     class CombatBehaviorAttacker {};
 };
 
-class CombatBehaviorMovementIdle;
 class CombatBehaviorBackoff;
 class CombatBehaviorCircle;
 class CombatBehaviorCircleDistant;
-class CombatBehaviorFallback;
-class CombatBehaviorFallbackToRanged;
 class CombatBehaviorSurround;
 class CombatBehaviorReposition;
 class CombatBehaviorAdvance;
-class CombatBehaviorRepeat;
 class NextChildSelector;
 class RandomChanceChildSelector;
-class ConditionalChildSelector;
 template <class S> class CombatBehaviorFallbackSelector;
 template <class S> class CombatBehaviorChildSelector;
 
@@ -2808,11 +2795,6 @@ public:
     uint32_t size;
 };
 
-// A behavior that waits while it keeps moving.  src: RTTI
-class CombatBehaviorMovementIdle : public CombatBehaviorIdle {
-public:
-    CombatBehaviorMovementIdle(float duration = 0.25f) : CombatBehaviorIdle(duration) {}
-};
 
 // Makes room for a CombatBehaviorMovementIdle on top of the stack (rounded up to 4 bytes), constructs it there and returns where it is.
 // src: modding community (Buffout 4 PDB)
@@ -2949,8 +2931,6 @@ CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, C
 // @f4 0x1410feaa0
 namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyStandard {
 class CombatNavmeshSearch;
-class CombatNavmeshSearchNode;
-class BSFastNavmeshEdgeHandle;
 class CombatPathingRequest {
 public:
  bool QuerySearchFlag(CombatNavmeshSearch* search) const {
@@ -3162,7 +3142,6 @@ public:
 };
 
 // One running behavior tree.  src: RTTI
-class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -3267,14 +3246,6 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextCloseMovement>::En
 
 // @f4 0x1411040b0
 namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextCloseMovement {
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual uint8_t GetVersion();
-    void LoadDataEndian(void* apDst, uint32_t auiSize, uint32_t auiElemSize);
-    bool LoadFormID(uint32_t& aruiFormID);
-};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
 
 

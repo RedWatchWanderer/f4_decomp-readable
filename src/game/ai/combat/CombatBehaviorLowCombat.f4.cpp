@@ -17,6 +17,12 @@
 #include "Actor.h"
 #include "TESObjectREFR.h"
 #include "shared/CombatState.h"
+#include "types/CombatGroup.h"
+#include "types/CombatController.h"
+#include "types/CombatBehaviorPursueTarget.h"
+#include "types/CombatBehaviorRepeat.h"
+#include "types/ConditionalChildSelector.h"
+#include "types/OpAnd.h"
 
 // @f4 0x14115bcc0
 namespace ns_CombatBehaviorAttackLow_Update {
@@ -444,18 +450,10 @@ public:
 };
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...) throw();
 
-class CombatGroup {
-public:
-    bool IsSearching() const;
-};
 class CombatState {
 public:
     bool QTargetLost() const;
     bool CheckShouldFlee() const;
-};
-class CombatController {
-public:
-    bool CheckCombatArea(Actor* actor) const;
 };
 float CombatUtilities_CalculateDistanceSquared_TESObjectREFR(const TESObjectREFR* a, const TESObjectREFR* b);
 extern float fCombatLowMaxAttackDistance_uValue_str;
@@ -488,12 +486,8 @@ public:
     class CombatBehaviorTarget {};
 };
 
-class CombatBehaviorPursueTarget;
 class CombatBehaviorAttackLow;
-class CombatBehaviorRepeat;
-class ConditionalChildSelector;
 template <class S> class CombatBehaviorDynamicSelector;
-struct OpAnd {};
 template <class C, class F>
 class CombatBehaviorMemberFunc {
 public:

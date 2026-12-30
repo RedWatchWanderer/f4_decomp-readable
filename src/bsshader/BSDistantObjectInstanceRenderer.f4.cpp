@@ -8,6 +8,10 @@
 #include "NiPointer.h"
 #include "MemoryManager.h"
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "types/BSTriShape.h"
+#include "types/BSDistantObjectInstanceDataBlock.h"
+#include "types/BSRenderPass.h"
+#include "types/BSLightingShaderMaterial.h"
 
 // @f4 0x14282fd80
 namespace ns_BSDistantObjectInstanceRenderer_AddBlock {
@@ -18,7 +22,6 @@ extern void BSTArrayBase_dtor(BSTArrayBase *);
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator *);
 
 
-class BSTriShape : public NiRefObject {};
 
 
 extern const void *BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -79,13 +82,6 @@ extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
-class BSDistantObjectInstanceDataBlock {
-public:
-  void *objectInfo[2];
-  void *pData;
-  unsigned *pIDs;
-  unsigned uiInstanceCount, uiObject;
-};
 namespace BSGraphics {
 class StructuredBuffer;
 class Renderer {
@@ -95,8 +91,6 @@ public:
 };
 extern Renderer BSGraphics_gRenderer;
 } // namespace BSGraphics
-class BSRenderPass;
-class BSLightingShaderMaterial;
 class BSDistantObjectInstanceRenderer {
 public:
   struct ID {
@@ -259,9 +253,6 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 };
 
 
-class BSTriShape : public NiRefObject
-{
-};
 
 
 // src: PC_PDB_2019 (BSDistantObjectInstanceRenderer)
@@ -291,7 +282,6 @@ BSDistantObjectInstanceRenderer::InstancedGeom::~InstancedGeom()
 }   // namespace ns_BSDistantObjectInstanceRenderer_InstancedGeom_dtor
 
 // @f4 0x142831250
-namespace ns_BSTArray_Add_InstancedGeom {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -302,31 +292,7 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-// A reference-counted geometry object whose count sits at 0x08.  src: PC_PDB_2019 BSTriShape (NiRefObject base)
-class BSTriShape {
-public:
-    virtual ~BSTriShape();
 
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-
-    uint32_t m_uiRefCount;
-};
-
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& aPtr) : m_pObject(aPtr.m_pObject)
-    {
-        T* object = aPtr.m_pObject;
-        if (object) {
-            object->IncRefCount();
-        }
-        m_pObject = object;
-    }
-
-    T* m_pObject;
-};
 
 // The engine's dynamic array.  src: PC_PDB_2019 BSTArray (layout)
 template <class T, class Allocator>
@@ -366,7 +332,6 @@ uint32_t Unknown_Array::BSTArray_Add_BSDistantObjectInstanceRenderer(const BSDis
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_InstancedGeom
 
 // @f4 0x142831450
 namespace ns_BSTArray_DestructItems_BSDistantObjectInstanceRenderer {
@@ -374,7 +339,6 @@ extern void BSTArrayBase_dtor(BSTArrayBase*);
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
 
 
-class BSTriShape : public NiRefObject {};
 
 
 template<class T, class Allocator>

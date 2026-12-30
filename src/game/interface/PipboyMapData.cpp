@@ -40,6 +40,10 @@
 #include "BSTSingletonImplicit.h"
 #include "shared/CriticalSection.h"
 #include "fields/PipboyMapData.h"
+#include "types/BGSActorCellEvent.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
+#include "types/MapMarkerData.h"
 
 // @f4 0x140c233f0
 namespace ns_PipboyMapData_lambda_3917b636_operator_call {
@@ -940,7 +944,6 @@ struct TravelMarkerStateChange { struct Event; };
 struct PlayerUpdateEvent {
     static void UnregisterSink(BSTEventSink<PlayerUpdateEvent>* apSink) throw();
 };
-struct BGSActorCellEvent;
 struct TESQuestEvent { struct Event; };
 struct PlayerCharacterQuestEvent { struct Event; };
 struct CustomMarkerUpdate { struct Event; };
@@ -1211,8 +1214,6 @@ uint32_t PipboyMapData_ProcessEvent_LocalMapCameraUpdate(char* self)
 
 // @f4 0x140c24950
 namespace ns_PipboyMapData_ProcessEvent_TESLocationClearedEvent {
-class BGSKeyword;
-class TBO_InstanceData;
 class BGSKeywordForm {
 public:
     virtual ~BGSKeywordForm();
@@ -1237,7 +1238,6 @@ public:
 };
 
 class PipboyObject;
-class MapMarkerData;
 struct TravelMarkerTable {
     struct Entry {
         const MapMarkerData* marker;

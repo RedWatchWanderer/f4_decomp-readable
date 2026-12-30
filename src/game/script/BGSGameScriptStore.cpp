@@ -7,6 +7,7 @@
 #include <memory>
 #include "shared/StringHandle.h"
 #include "shared/FixedString.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1413580b0
 namespace ns_GameScript_Store_dtor {
@@ -345,11 +346,6 @@ namespace ns_GameScript_ConvertObjNameToPath {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-class ScrapHeap {
-public:
-    void* Allocate(size_t a_size, size_t a_alignment);
-    void Deallocate(void* a_mem);
-};
 
 class MemoryManager {
 protected:

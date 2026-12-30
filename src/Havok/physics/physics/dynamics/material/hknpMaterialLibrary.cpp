@@ -14,6 +14,8 @@
 #include "shared/hkObj.h"
 #include "hknpCollisionTypes.h"
 #include "havok_base.h"
+#include "types/hknpMaterialIdBaseDiscriminant.h"
+#include "types/hknpSurfaceVelocity.h"
 
 // @f4 0x1414b1450
 namespace ns_hknpMaterialLibrary_addEntry_hknpMaterial {
@@ -21,12 +23,10 @@ namespace ns_hknpMaterialLibrary_addEntry_hknpMaterial {
 
 extern "C" int hkString_memCmp(const void* a, const void* b, int n);
 
-struct hknpMaterialIdBaseDiscriminant {};
 
 typedef hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant> hknpMaterialIdBase;
 
 
-class hknpSurfaceVelocity;
 class hknpMaterial
 {
 public:
@@ -263,22 +263,6 @@ struct Elem {
     uint64_t f[10];
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hknpMaterial

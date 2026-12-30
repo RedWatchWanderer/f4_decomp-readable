@@ -32,6 +32,7 @@
 #include "BSPointerHandle.h"
 #include "shared/FixedString.h"
 #include "shared/IBSTCreator.h"
+#include "types/IAITarget.h"
 
 // @f4 0x1406a93d0
 namespace ns_BGSPackageData_lambda_3917b636_operator_call {
@@ -1346,7 +1347,6 @@ void __fastcall BGSPackageDataLocationWrapper_Copy(BGSPackageDataLocationWrapper
 }   // namespace ns_BGSPackageDataLocationWrapper_Copy
 
 // @f4 0x1406aa100
-namespace ns_BGSPackageDataLocationWrapper_Compare {
 // src: RTTI .?AVBGSPackageDataLocationWrapper@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSPackageDataLocationWrapper {
@@ -1364,7 +1364,6 @@ bool BGSPackageDataLocationWrapper::Compare()
 {
     return true;
 }
-}   // namespace ns_BGSPackageDataLocationWrapper_Compare
 
 // @f4 0x1406aa110
 namespace ns_BGSPackageDataLocationWrapper_Validate {
@@ -2870,12 +2869,6 @@ BGSPackageDataTargetSelector* BGSPackageDataTargetSelector::BGSPackageDataTarget
 
 // @f4 0x1406ab710
 namespace ns_BGSNamedPackageData_IAITarget_dtor {
-// The vftable symbols in the target name the class and both of its bases.
-// src: RTTI (??_7?$BGSNamedPackageData@VIAITarget@@@@, ??_7IPackageData@@6B@,
-//             ??_7IAIWorldLocationHandle@@6B@)
-class IAITarget
-{
-};
 
 // src: RTTI (??1BSFixedString@@QEAA@XZ in the target's call)
 class BSFixedString

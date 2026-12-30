@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include "havok_base.h"
 #include "shared/hclOperator.h"
+#include "types/hclClothInstance.h"
+#include "types/hclVectorBuffer.h"
 
 // @f4 0x141e2f830
 namespace ns_hclUpdateSomeVertexFramesOperator_ctor_hclUpdateSomeVertexFramesOperatorCpu {
@@ -124,7 +126,6 @@ struct hkArray
     int m_capacityAndFlags;
 };
 
-struct hclClothInstance;
 
 
 struct hclUpdateSomeVertexFramesOperator : hclOperator
@@ -1390,12 +1391,6 @@ struct hkMonitorStream {
         return *static_cast<hkMonitorStream *>(TlsGetValue(hkMonitorStream_m_instance));
     }
 };
-struct hclVectorBuffer {
-    void *m_bufferStart;
-    unsigned m_numElements;
-    unsigned char m_stride;
-    unsigned m_flags;
-};
 struct hclTriangleBuffer {
     const void *m_bufferStart;
     unsigned m_numElements;
@@ -1615,17 +1610,6 @@ class hkMonitorStream
     char *m_capacityMinus16;
 };
 extern hkThreadLocalData<hkMonitorStream *> hkMonitorStream__m_instance;
-// Buffer layouts are inferred from the position, normal and tangent streams.
-struct hclVectorBuffer
-{
-    void *m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkUint8 m_unk0d;
-    hkUint16 m_unk0e;
-    hkUint32 m_flags;
-    hkUint32 m_unk14;
-};
 
 struct hclTriangleBuffer
 {

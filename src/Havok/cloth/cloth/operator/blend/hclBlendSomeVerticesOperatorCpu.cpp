@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/hclOperator.h"
+#include "types/hclVectorBuffer.h"
 
 // @f4 0x141eb0060
 namespace ns_hclBlendSomeVerticesOperator_ctor_hclBlendSomeVerticesOperatorCpu {
@@ -113,13 +114,6 @@ extern const char str_Et[];   // "Et"
 
 // --- Havok cloth types of the operator (layouts from the game's PDB, 1.10.155) ---
 
-struct hclVectorBuffer
-{
-    void* m_bufferStart;           // 0x00
-    unsigned int m_numElements;    // 0x08
-    unsigned __int8 m_stride;      // 0x0C
-    unsigned int m_flags;          // 0x10
-};
 
 struct hclTriangleBuffer
 {

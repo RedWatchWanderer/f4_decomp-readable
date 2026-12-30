@@ -20,6 +20,10 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "NiTransform.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSTransformDeltaEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -32,10 +36,6 @@ namespace PerkValueEvents {
     struct PerkValueChangedEvent;
 }
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
-struct BSMovementDataChangedEvent;
-class BSTransformDeltaEvent;
-struct BSSubGraphActivationUpdate;
 class bhkCharacterMoveFinishEvent;
 class bhkNonSupportContactEvent;
 class bhkCharacterStateChangeEvent;

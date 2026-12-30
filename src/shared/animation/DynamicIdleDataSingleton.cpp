@@ -25,6 +25,9 @@
 #include "shared/FixedString.h"
 #include "shared/HashEntry.h"
 #include "shared/HashTable.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/DynamicIdleDataSingletonHelper.h"
 
 // @f4 0x1400376e0
 namespace ns_DynamicIdleDataSingleton_lambda_3763db3e_ctor {
@@ -2206,13 +2209,6 @@ void ClearPointerArray(PointerArrayOwner* self, bool releaseStorage)
 // @f4 0x140039fa0
 namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Clear {
 // The page allocator of an object arena: pages from the scrap heap.  src: PC_PDB_2019 (class name)
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc {
-    // BSTObjectArenaScrapAlloc::Deallocate  // src: PC_PDB_2019 0x141b138c0
-    void Deallocate(void* block) const;
-
-    ScrapHeap* heap;  // src: reasoned (8 bytes before the arena's fields)
-};
 
 // The engine's ref-counted string handle.  src: PC_PDB_2019 (class name)
 class BSFixedString {
@@ -2733,11 +2729,6 @@ void BSTSingletonSDM_KillSDM_DynamicIdleDataSingletonHelper()
 
 // @f4 0x14003aa00
 namespace ns_BSTSingletonSDMBase_KillSDM_DynamicIdleDataSingletonHelper {
-// DynamicIdleDataSingletonHelper: the singleton object (destroyed through its virtual destructor).
-class DynamicIdleDataSingletonHelper {
-public:
-    virtual ~DynamicIdleDataSingletonHelper();
-};
 
 extern DynamicIdleDataSingletonHelper* BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper_global;  // the singleton, constructed in a static buffer
 

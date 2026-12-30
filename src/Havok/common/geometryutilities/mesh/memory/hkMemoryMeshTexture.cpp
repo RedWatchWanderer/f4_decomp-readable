@@ -6,6 +6,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "havok_base.h"
+#include "types/hkClass.h"
 
 // @f4 0x141f5d3f0
 // Empty stub: returns immediately without touching any state.
@@ -296,7 +297,6 @@ void hkMemoryMeshTexture_setUsageHint(Obj* p, char v)
 }   // namespace ns_hkMemoryMeshTexture_setUsageHint
 
 // @f4 0x141f5d600
-namespace ns_hkMemoryMeshTexture_getTextureCoordChannel {
 // src: PC_PDB_2019 0x141f5d600
 class hkMemoryMeshTexture {
 public:
@@ -307,7 +307,6 @@ int hkMemoryMeshTexture::getTextureCoordChannel() const
 {
     return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + 0x2c);
 }
-}   // namespace ns_hkMemoryMeshTexture_getTextureCoordChannel
 
 // @f4 0x141f5d610
 namespace ns_hkMemoryMeshTexture_setTextureCoordChannel {
@@ -348,12 +347,6 @@ void hkMemoryMeshTexture_createSampler(int64_t self)
 namespace ns_hkMemoryMeshTexture_equals {
 // src: PC_PDB_2019 0x141f5d670 (hkMemoryMeshTexture::equals)
 
-// src: Havok (hkClass)
-class hkClass
-{
-public:
-    bool equals(const hkClass* other) const;
-};
 
 extern const hkClass hkMemoryMeshTextureClass;   // hkMemoryMeshTextureClass
 
@@ -382,16 +375,6 @@ inline int compareStrings(const char* a, const char* b)
 }
 
 
-// src: Havok (hkReferencedObject)
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void __first_virtual_table_function__();
-    virtual const hkClass* getClassType() const;
-
-    unsigned int m_memSizeAndRefCount;   // 08
-};
 
 // src: PC_PDB_2019 (hkMeshTexture)
 class hkMeshTexture : public hkReferencedObject

@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <new>
+#include "types/NiRTTI.h"
 
 // @f4 0x141c67620
 void NiTimeController_LoadBinary();
@@ -52,7 +53,6 @@ void NiPSysUpdateCtlr_IsEqual(void)
 }
 
 // @f4 0x141c67720
-namespace ns_NiPSysUpdateCtlr_ctor {
 #pragma pack(push, 4)
 class __declspec(novtable) NiTimeController {
 public:
@@ -78,7 +78,6 @@ public:
 
 NiPSysUpdateCtlr::NiPSysUpdateCtlr() : count(0), flags(0) {
 }
-}   // namespace ns_NiPSysUpdateCtlr_ctor
 
 // @f4 0x141c678c0
 namespace ns_NiPSysUpdateCtlr_SetTarget {
@@ -221,7 +220,6 @@ void* NiPSysUpdateCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c67a30
 namespace ns_NiPSysUpdateCtlr_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysUpdateCtlr_ms_RTTI;
 
 class NiPSysUpdateCtlr {

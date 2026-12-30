@@ -26,6 +26,13 @@
 #include "BSTEventSink.h"
 #include "BSTSingletonSDM.h"
 #include "NiObjectNET.h"
+#include "types/PositionPlayerEvent.h"
+#include "types/BINKTEXTURESET.h"
+#include "types/BSTempEffect.h"
+#include "types/BSCloneReserver.h"
+#include "types/MuzzleFlash.h"
+#include "types/MovieResource.h"
+#include "types/BaseExtraList.h"
 
 // @f4 0x140d24b50
 namespace ns_DDQueueCollection_Add_MuzzleFlash {
@@ -80,7 +87,6 @@ struct MuzzleFlashCleanupQueue {
 
 extern MuzzleFlashCleanupQueue* BSTSingletonSDMBase_pinstanceS_MuzzleFlashQueuePolicy;
 
-struct PositionPlayerEvent;
 
 
 class IDDQueueCollection {
@@ -681,7 +687,6 @@ namespace ns_CleanupQueue_dtor_MovieResourceQueuePolicy {
 // CleanupQueue<MovieResourceQueuePolicy, MovieResourceCleanupPolicy, DoNothingProcessPolicy,
 // QueuePostCleanupPolicy>::~CleanupQueue() -- Game/Misc/DeferredDeleter.cpp
 
-struct BINKTEXTURESET;
 
 class Movie
 {
@@ -1326,10 +1331,6 @@ namespace ns_CleanupQueue_dtor_TempEffectQueuePolicy {
 
 
 
-// src: PDB 1.10.155 (base)
-class BSTempEffect : public NiObject
-{
-};
 
 namespace BSTLocklessQueue
 {
@@ -1370,11 +1371,6 @@ class ObjMultiProdCons : public ObjQueueBase<PtrMultiProdCons<T, Capacity * 2, F
 };
 }
 
-// src: PDB 1.10.155 (Deallocate); a private stand-in until include/ has it
-struct BSTObjectArenaHeapAlloc
-{
-    void Deallocate(void* apMemory) const;
-};
 
 // src: PDB 1.10.155 (base, members, Page with its members, PageEnd, RemoveHeadPage, QEmpty, QFront, ClearFront and
 // their parameters, the destructor); a private stand-in until include/ has it
@@ -1650,23 +1646,7 @@ TempEffectCleanupQueue::~CleanupQueue()
 // @f4 0x140d2abf0
 namespace ns_QueueWithOverflow_NiPointer_BSCloneReserver_64_dtor {
 
-class BSCloneReserver : public NiRefObject
-{
-};
 
-// src: modding community (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 
 template <class T, class ALLOC, unsigned int PAGE_SIZE>
@@ -1826,7 +1806,6 @@ template class QueueWithOverflow<NiPointer<NiAVObject>, 64>;
 namespace ns_DDQueueCollection_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-struct PositionPlayerEvent;
 
 template <class Event>
 class BSTEventSink
@@ -2405,10 +2384,6 @@ namespace BSTLocklessQueue
     };
 }
 
-struct BSTObjectArenaHeapAlloc
-{
-    void Deallocate(void* block) const;
-};
 
 // Paged FIFO; each page holds PageSize items followed by the next-page link.
 template <class T, class Allocator, unsigned int PageSize>
@@ -2565,7 +2540,6 @@ template class QueueWithOverflow<TESBoundObject*, 64>;
 
 // @f4 0x140d31590
 namespace ns_QueueWithOverflow_MuzzleFlash_32_Pop {
-class MuzzleFlash;
 
 namespace BSTLocklessQueue
 {
@@ -2649,10 +2623,6 @@ namespace BSTLocklessQueue
     };
 }
 
-struct BSTObjectArenaHeapAlloc
-{
-    void Deallocate(void* block) const;
-};
 
 // Paged FIFO; each page holds PageSize items followed by the next-page link.
 template <class T, class Allocator, unsigned int PageSize>
@@ -2807,10 +2777,6 @@ public:
 
 } // namespace BSTLocklessQueue
 
-class BSTObjectArenaHeapAlloc {
-public:
-    void Deallocate(void* apMem) const;
-};
 
 template <class T, uint32_t PAGE_SIZE = 256>
 class BSTObjectArena : public BSTObjectArenaHeapAlloc {
@@ -2861,7 +2827,6 @@ public:
     bool Pop(T& arOut);
 };
 
-class BINKTEXTURESET;
 struct MovieResource {
     BINKTEXTURESET* p0;
     uint32_t i1;
@@ -2926,10 +2891,6 @@ public:
 
 } // namespace BSTLocklessQueue
 
-class BSTObjectArenaHeapAlloc {
-public:
-    void Deallocate(void* apMem) const;
-};
 
 template <class T, uint32_t PAGE_SIZE = 256>
 class BSTObjectArena : public BSTObjectArenaHeapAlloc {
@@ -3044,10 +3005,6 @@ public:
 
 } // namespace BSTLocklessQueue
 
-class BSTObjectArenaHeapAlloc {
-public:
-    void Deallocate(void* apMem) const;
-};
 
 template <class T, uint32_t PAGE_SIZE = 256>
 class BSTObjectArena : public BSTObjectArenaHeapAlloc {
@@ -3162,10 +3119,6 @@ public:
 
 } // namespace BSTLocklessQueue
 
-class BSTObjectArenaHeapAlloc {
-public:
-    void Deallocate(void* apMem) const;
-};
 
 template <class T, uint32_t PAGE_SIZE = 256>
 class BSTObjectArena : public BSTObjectArenaHeapAlloc {
@@ -3325,10 +3278,6 @@ public:
 
 } // namespace BSTLocklessQueue
 
-class BSTObjectArenaHeapAlloc {
-public:
-    void Deallocate(void* apMem) const;
-};
 
 template <class T, uint32_t PAGE_SIZE = 256>
 class BSTObjectArena : public BSTObjectArenaHeapAlloc {
@@ -3807,10 +3756,6 @@ public:
 
 } // namespace BSTLocklessQueue
 
-class BSTObjectArenaHeapAlloc {
-public:
-    void Deallocate(void* apMem) const;
-};
 
 template <class T, uint32_t PAGE_SIZE = 256>
 class BSTObjectArena : public BSTObjectArenaHeapAlloc {
@@ -3862,7 +3807,6 @@ public:
 };
 
 
-class BSTempEffect : public NiRefObject {};
 
 typedef QueueWithOverflow<NiPointer<BSTempEffect>, 2048> TargetQueue;
 
@@ -4089,10 +4033,6 @@ public:
 
 } // namespace BSTLocklessQueue
 
-class BSTObjectArenaHeapAlloc {
-public:
-    void Deallocate(void* apMem) const;
-};
 
 template <class T, uint32_t PAGE_SIZE = 256>
 class BSTObjectArena : public BSTObjectArenaHeapAlloc {
@@ -4232,12 +4172,6 @@ extern __declspec(thread) int etMemContextS;
 extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId(void);
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t);
 
-class BINKTEXTURESET;
-struct MovieResource
-{
-    BINKTEXTURESET* pTextureSet;
-    uint32_t uiQueueFrame;
-};
 
 
 struct Object
@@ -4514,14 +4448,6 @@ enum EXTRA_DATA_TYPE
     EXTRA_REFR_INTERACTION = 0xa9,
 };
 
-// src: PC_PDB_2019 (BaseExtraList)
-class BaseExtraList
-{
-public:
-    bool HasExtra(unsigned char aucType) const;
-
-    char cData[0x18];
-};
 
 // src: PC_PDB_2019 (ExtraDataList: its list at 0x08, its lock at 0x20)
 class ExtraDataList

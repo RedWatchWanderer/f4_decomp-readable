@@ -21,13 +21,6 @@ public:
 // The heap allocator behind hkContainerHeapAllocator (no symbol yet).
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc_global;
 
-struct hkContainerHeapAllocator
-{
-	struct Allocator
-	{
-		static hkMemoryAllocator& get(const void*) { return hkContainerHeapAllocator_s_alloc_global; }
-	};
-};
 
 
 namespace hkArrayUtil

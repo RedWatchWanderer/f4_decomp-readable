@@ -1,13 +1,9 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "shared/hkStringMapOperations.h"
+#include "types/hkClass.h"
+#include "types/hkStructureLayout.h"
 
-// Havok 2014.1 hkClass.h
-class hkClass
-{
-	public:
-		const char* getName() const;
-};
 
 // hkClassClass (not in the shared symbol map)
 extern "C" const hkClass hkClassClass;
@@ -20,21 +16,6 @@ extern "C" const char str_Derived_class_will_not_be_serialized_unl[];
 extern "C" const char str_All_saved_pointers_to_this_object_will_b[];
 extern "C" const char str_Saved_file_will_not_generate_warnings_or[];
 
-// Havok 2014.1 hkStructureLayout.h
-class hkStructureLayout
-{
-	public:
-		struct LayoutRules
-		{
-			hkUint8 m_bytesInPointer;
-			hkUint8 m_littleEndian;
-			hkUint8 m_reusePaddingOptimization;
-			hkUint8 m_emptyBaseClassOptimization;
-		};
-
-	protected:
-		LayoutRules m_rules;
-};
 
 // Havok 2014.1 hkRelocationInfo.h
 template<typename T, typename A> class hkStorageStringMap;

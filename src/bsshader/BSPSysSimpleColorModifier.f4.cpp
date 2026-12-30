@@ -3,6 +3,7 @@
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include "shared/NiColorA.h"
+#include "types/NiCloningProcess.h"
 
 // @f4 0x1428c6b10
 namespace ns_BSPSysSimpleColorModifier_CreateClone {
@@ -45,7 +46,6 @@ public:
     static void operator delete(void* memory);
 };
 
-class NiCloningProcess;
 
 
 class NiPSysModifier : public NiObject

@@ -47,7 +47,6 @@ void* Obj::hkSimpleProperty_ctor()
 }   // namespace ns_hkSimpleProperty_ctor
 
 // @f4 0x141de8d00
-namespace ns_hkSimplePropertyValue_ctor {
 class hkSimplePropertyValue {
 public:
     hkSimplePropertyValue();
@@ -56,7 +55,6 @@ public:
 hkSimplePropertyValue::hkSimplePropertyValue()
 {
 }
-}   // namespace ns_hkSimplePropertyValue_ctor
 
 // @f4 0x141de8d10
 namespace ns_hkSimpleProperty_operator_new {

@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "shared/InstancePool.h"
 #include "shared/PoolState.h"
+#include "types/BGSMusicType.h"
 
 // @f4 0x14028f6b0
 namespace ns_TESRegionSound_ctor_TESRegionDataSound {
@@ -209,9 +210,6 @@ public:
     static void AddCompileIndex(uint32_t& formID, TESFile* file);
 };
 
-// src: RTTI
-class BGSMusicType : public TESForm {
-};
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);  // TESForm::GetFormByNumericID
 
@@ -432,15 +430,8 @@ bool TESRegionDataSound_Validate(const TESRegionDataSound*)
 }
 
 // @f4 0x14028ff40
-namespace ns_TESRegionDataSound_lambda_17495aca_operator_call {
 class TESFile;
 
-class TESForm
-{
-public:
-    TESFile* GetFile(int index);
-    static void AddCompileIndex(uint32_t& formId, TESFile* file);
-};
 
 void* BGSAudio_GetSoundDescriptor_uint(uint32_t formId);
 
@@ -466,7 +457,6 @@ int TESRegionDataSound_lambda_17495aca_operator_call(TESForm** owner, FormRef** 
     }
     return 1;
 }
-}   // namespace ns_TESRegionDataSound_lambda_17495aca_operator_call
 
 // @f4 0x14028ffc0
 namespace ns_BSTArray_ConditionalRemove_TESRegionSound {
@@ -574,7 +564,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_BGSMusicType_DEFINED
 #define F4_FORM_REFERENCE_BGSMusicType_DEFINED
-class BGSMusicType : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);
@@ -638,9 +627,6 @@ void TESRegionSoundPtrArray::BSTArray_TESRegionSound_BSTArrayHeapAllocator_dtor(
 
 // @f4 0x140290470
 namespace ns_TESForm_DefaultFormIDResolver_BGSMusicType_operator_call {
-// src: RTTI
-class BGSMusicType : public TESForm {
-};
 
 struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);

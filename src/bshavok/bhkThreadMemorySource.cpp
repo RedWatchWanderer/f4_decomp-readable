@@ -11,6 +11,8 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "shared/CriticalSection.h"
+#include "types/HeapStats.h"
+#include "types/HeapBlock.h"
 
 // @f4 0x141e21cd0
 namespace ns_bhkThreadMemorySource_dtor {
@@ -502,22 +504,6 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITIC
 
 // src: PC_PDB_2019 0x141e227a0
 
-struct HeapStats {
-	const char* pHeapName;
-	unsigned __int64 MemHeapSize;
-	unsigned __int64 MemHeapCommitted;
-	unsigned __int64 iMemAllocatedToBlocks;
-	int iNumBlocks;
-	int iNumFreeBlocks;
-	unsigned __int64 iMemFreeInBlocks;
-	unsigned __int64 iMemUsedInBlocks;
-	unsigned __int64 iSmallestFreeBlock;
-	unsigned __int64 iLargestFreeBlock;
-	unsigned __int64 iHeapOverhead;
-	unsigned __int64 iFreeListOverhead;
-	unsigned __int64 iBlockOverhead;
-	unsigned __int64 iTotalFree;
-};
 
 struct HeapBlock {
 	unsigned __int64 uiMemSize;
@@ -1411,7 +1397,6 @@ struct BSCriticalSection {
     _RTL_CRITICAL_SECTION_DEBUG* CriticalSection;
 };
 
-struct HeapBlock;
 
 struct IMemoryHeap {
     void* vtable;

@@ -3,6 +3,8 @@
 #include "NiObject.h"
 #include <new>
 #include <cfloat>
+#include "types/NiBSplineData.h"
+#include "types/NiBSplineBasisData.h"
 
 // @f4 0x141c36310
 namespace ns_NiBSplineColorInterpolator_CreateClone {
@@ -47,8 +49,6 @@ private:
     uint32_t uiPrevious;
 };
 
-class NiBSplineData;
-class NiBSplineBasisData;
 
 class NiBSplineInterpolator : public NiObject {
 protected:

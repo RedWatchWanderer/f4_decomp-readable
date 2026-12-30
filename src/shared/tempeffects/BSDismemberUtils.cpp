@@ -34,6 +34,14 @@
 #include "SEX.h"
 #include "NiPointer.h"
 #include "shared/RefCounted.h"
+#include "types/ScrapHeap.h"
+#include "types/NiCamera.h"
+#include "types/BSFlattenedBoneTree.h"
+#include "types/NiNode.h"
+#include "types/BGSBodyPart.h"
+#include "types/BSGeometrySegmentSharedData.h"
+#include "types/BSGeometrySegmentData.h"
+#include "types/PART_DATA.h"
 
 // @f4 0x1402991b0
 namespace ns_BSDismemberUtils_lambda_3917b636_operator_call {
@@ -96,7 +104,6 @@ struct NiAVObject : NiRefObject {
     NiTransform m_kWorld;
 };
 
-class NiCamera;
 struct NiUpdateData {
     float fTime;
     NiCamera* pCamera;
@@ -1753,11 +1760,7 @@ namespace std
     __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc(void);
 }
 
-class Actor;
-class BSFlattenedBoneTree;
-class NiNode;
 class ProcessBone;
-struct BGSBodyPart;
 struct BonePartVisitor;
 struct BoneSegmentVisitor;
 struct BoneVisitorFunction;
@@ -1772,56 +1775,11 @@ void BSFlattenedBoneTree_ForEachChild(BSFlattenedBoneTree* apTree, int iBoneInde
 void BSDismemberUtils_lambda_2a0e6c0b_operator_call(ProcessBone* apProcessBone, NiNode* apNode, unsigned int uiSegmentId); // <lambda_2a0e6c0b...>::operator()  // src: PDB 1.10.155
 void BSVisit_TraverseScenegraphNodes_lambda_b23c6cc7(NiNode* apRoot, const BoneSegmentVisitor* pVisitor);                   // BSVisit::TraverseScenegraphNodes<...>  // src: PDB 1.10.155
 
-// A scene graph node; only its name is read here.  // src: PDB 1.10.155
-class NiNode
-{
-public:
-    void* apVtbl;              // 0x00
-    unsigned int m_uiRefCount; // 0x08
-    unsigned int pad0C;        // 0x0C
-    BSFixedString m_kName;     // 0x10
-};
 
 // A skinned mesh's segment table: how many segments it has and whether the
 // dismemberment code treats it as a single one.  // src: PDB 1.10.155
-class BSGeometrySegmentSharedData;
-class BSGeometrySegmentData
-{
-public:
-    struct Segment;
-    struct DrawData;
 
-    void* apVtbl;                             // 0x00
-    unsigned int m_uiRefCount;                // 0x08
-    unsigned int pad0C;                       // 0x0C
-    BSGeometrySegmentSharedData* spSharedData;                       // 0x10
-    Segment* pSegments;                       // 0x18
-    DrawData* pSegmentDrawData;               // 0x20
-    unsigned int uiNumDraws;                  // 0x28
-    unsigned int uiNumSegments;               // 0x2C
-    unsigned int uiTotalNumSegments;          // 0x30
-    unsigned int uiTotalNumPrimitives;        // 0x34
-    unsigned int uiSegToZeroMap;              // 0x38
-    bool bSegmentsChanged;                    // 0x3C
-    bool bIgnoreSegments;                     // 0x3D
-};
 
-// One body part's damage and dismemberment data.  // src: PDB 1.10.155
-struct PART_DATA
-{
-    unsigned char pad00[0x94];              // 0x00: damage, debris and impact data
-    unsigned __int8 cFlags;                 // 0x94
-    unsigned __int8 cType;                  // 0x95
-    unsigned char pad96[0x0A];              // 0x96: the remaining counts
-    unsigned __int8 cGeometrySegmentIndex;  // 0xA0
-};
-
-// A body part of the actor's body part table.  // src: PDB 1.10.155
-struct BGSBodyPart
-{
-    unsigned char pad00[0x80];  // 0x00: names, hit reaction data and the models
-    PART_DATA Data;             // 0x80
-};
 
 // The bone stand-in the visitors of the dismemberment code capture.  // src: PC_PDB_2019
 class ProcessBone
@@ -2950,13 +2908,6 @@ struct ActorRef
     ActorVtable* vtable;
 };
 
-struct BSGeometrySegmentData
-{
-    uint8_t reserved00[0x2c];
-    uint32_t uiNumSegments;
-    uint8_t reserved30[0xd];
-    uint8_t bIgnoreSegments;
-};
 
 struct ProcessBoneCallable;
 struct BGSBodyPart;
@@ -3982,7 +3933,6 @@ extern "C" void* BSDismember_ConnectedTRI_ctor(void* self, void* src)
 
 // @f4 0x14029fa40
 namespace ns_BSDismember_ConnectedTRI_ctor_uint64 {
-class ScrapHeap;
 
 // BSScrapArrayAllocator: a BSTArray block taken from a scrap heap.  src: modding community (Buffout 4 PDB)
 class BSScrapArrayAllocator {
@@ -5240,7 +5190,6 @@ protected:
 };
 
 // src: PC_PDB_2019 (class name).  Reasoned layout.
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void Deallocate();
@@ -5316,7 +5265,6 @@ void* BSDismember_DismembermentData_scalar_deleting_dtor(void* object, uint32_t 
 // @f4 0x1402a0b20
 namespace ns_BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

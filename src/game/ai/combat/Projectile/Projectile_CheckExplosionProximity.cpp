@@ -5,26 +5,16 @@
 #include "BSTArray_inst.h"
 #include "BSIntrusiveRefCounted.h"
 #include <limits.h>
+#include "types/TESFaction.h"
+#include "types/TESObjectCELL.h"
+#include "types/BGSProjectileData.h"
+#include "types/TBO_InstanceData.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > RefHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> > ActorHandle;
 
-class TESFaction;
-class TESObjectCELL {
-public:
-    char cellHeader[0x40];
-    unsigned short sCellFlags;
-};
 class TESBoundObject : public TESForm {
     char boundData[0x68 - sizeof(TESForm)];
-};
-struct BGSProjectileData {
-    unsigned int iFlags;
-    float fGravity, fSpeed, fRange;
-    class TESObjectLIGH* pLight;
-    TESObjectLIGH* pMuzzleFlashLight;
-    float fExplosionProximity;
-    float fExplosionTimer;
 };
 class BGSProjectile : public TESBoundObject {
 public:
@@ -32,10 +22,6 @@ public:
     BGSProjectileData Data;
 };
 
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-    virtual ~TBO_InstanceData();
-};
 class BGSObjectInstance {
 public:
     BGSObjectInstance(TESForm*, TBO_InstanceData*);

@@ -79,7 +79,6 @@ public:
     bool operator==(const BSPointerHandle& other) const { return this->handle == other.handle; }
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -1185,11 +1184,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
 
 class TESBoundObject;
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    const char* GetDisplayFullName();
-};
 
 namespace BSContainer
 {

@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "types/hkVector4f.h"
 
 typedef uint16_t hkUint16;
 
@@ -176,11 +177,6 @@ public:
     }
 };
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
 template<typename T, typename Allocator>
 class hkArray;

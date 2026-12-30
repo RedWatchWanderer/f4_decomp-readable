@@ -6,6 +6,7 @@
 #include "shared/BGSSaveLoadScrapBuffer.h"
 #include "NiPoint3A.h"
 #include "shared/NiQuaternion.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140d069a0
 namespace ns_BGSLoadGameBuffer_ctor {
@@ -108,7 +109,6 @@ void BGSLoadGameBuffer_SetBuffer(char* self, char* arBuffer, uint32_t aiSize, ui
 
 // @f4 0x140d06b20
 namespace ns_BGSLoadGameBuffer_SetBufferSize {
-class ScrapHeap;
 class BGSSaveLoadScrapBuffer
 {
 public:

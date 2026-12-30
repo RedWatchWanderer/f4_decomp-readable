@@ -8,6 +8,8 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include "shared/NiBinaryStream.h"
+#include "types/BSStreamParserData.h"
+#include "types/BSTranslator.h"
 
 // src: PC_PDB_2019 0x140042ee0 (the parameter aSize)
 inline void* operator new[](size_t aSize)
@@ -26,15 +28,6 @@ inline void operator delete[](void* apPtr)
 // value, at offset 0x1570 of the thread's TLS block. The shared map does not name it, so it is bound by its address.
 extern __declspec(thread) unsigned int uiMatchTableG[2048];
 
-// src: PDB 1.10.155 (class, the virtual slots Begin, End and GetStream)
-class BSStreamParserData
-{
-public:
-    virtual ~BSStreamParserData();
-    virtual bool Begin() = 0;
-    virtual void End() = 0;
-    virtual NiBinaryStream* GetStream() const = 0;
-};
 
 // src: PDB 1.10.155 (class template, Allocate and Deallocate)
 template <class T, int MAXLEN>
@@ -341,12 +334,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-// src: PDB 1.10.155 (class, AddTranslation)
-class BSTranslator
-{
-public:
-    void AddTranslation(const BSFixedStringWCS& arString, const BSFixedStringWCS& arTranslation);
-};
 
 namespace Scaleform
 {

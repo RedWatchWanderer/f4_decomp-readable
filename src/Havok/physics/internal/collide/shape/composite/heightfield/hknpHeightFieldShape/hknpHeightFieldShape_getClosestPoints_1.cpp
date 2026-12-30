@@ -8,6 +8,7 @@
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
 #include "shared/hknpSparseCompactMap.h"
+#include "types/hknpBodyIdPair.h"
 
 // Local and helper names are ours where the debug symbols and Havok SDK give no name.
 // Q14: Force the walker, triangle, projection and query helpers inline to keep the original call sites.
@@ -102,7 +103,6 @@ struct hknpShapeQueryInfo {
     hkVector4f m_shapeScaleOffset;
 };
 
-struct hknpBodyIdPair;
 class hknpCollisionFilter : public hkReferencedObject {
   public:
     enum Type : int;

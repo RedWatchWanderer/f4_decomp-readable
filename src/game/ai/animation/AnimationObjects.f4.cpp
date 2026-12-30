@@ -31,6 +31,17 @@
 #include "BSTEventSink.h"
 #include "shared/TESRegionList.h"
 #include "shared/TESDataHandler.h"
+#include "types/ShadowSceneNode.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSInputEnableLayer.h"
+#include "types/SimpleAnimationGraphManagerHolder.h"
+#include "types/BSAnimationGraphManager.h"
+#include "types/NiNode.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
+#include "types/BGSSaveGameBuffer.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x140f8c8f0
 namespace ns_AnimationObject_dtor {
@@ -40,11 +51,6 @@ class NiLight;
 
 
 
-class ShadowSceneNode
-{
-public:
-    void RemoveLight(NiLight* apLight);
-};
 
 
 
@@ -83,7 +89,6 @@ public:
     bool RemoveDependentManager(const BSTSmartPointer<BSAnimationGraphManager>& arspManager);
 };
 
-class BSAnimationGraphEvent;
 class BSTAnimationGraphDataChannel;
 
 class IAnimationGraphManagerHolder
@@ -341,17 +346,7 @@ public:
 
 
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
 
-    uint8_t pad08[0x18];
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 class TESObjectANIO : public TESForm, public TESModel
 {
@@ -510,7 +505,6 @@ public:
     long uiRefCount;
 };
 
-class NiAVObject;
 class AnimationObject : public SimpleAnimationGraphManagerHolder, public BSIntrusiveRefCounted
 {
 public:
@@ -581,7 +575,6 @@ namespace ns_AnimationObjects_DrawAnimationObject {
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-class BSInputEnableLayer;
 class TESObjectANIO;
 class SimpleAnimationGraphManagerLoadingTask;
 
@@ -638,15 +631,6 @@ public:
     virtual ~QueuedAnimationObject();
 };
 
-// src: PDB 1.10.155, graph and loading task members
-class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder
-{
-public:
-    virtual ~SimpleAnimationGraphManagerHolder();
-
-    BSAnimationGraphManager* spAnimationGraphManager;
-    NiPointer<SimpleAnimationGraphManagerLoadingTask> spLoadingTask;
-};
 
 // src: PDB 1.10.155
 class AnimationObject : public SimpleAnimationGraphManagerHolder, public BSIntrusiveRefCounted
@@ -1034,7 +1018,6 @@ public:
     T* pObject;
 };
 
-class BSAnimationGraphManager;
 class SimpleAnimationGraphManagerLoadingTask;
 class AnimationObject {
 public:
@@ -1154,9 +1137,7 @@ void AnimationObjects::ReleaseAnimationObjectForRef(
 // @f4 0x140f8df20
 namespace ns_AnimationObjects_SaveGame {
 class AnimationObject;
-class BSInputEnableLayer;
 class NiAVObject;
-class NiNode;
 
 extern const BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;
 
@@ -1244,9 +1225,6 @@ public:
     void SaveDataEndian(const void*, unsigned int, unsigned int, unsigned int);
 };
 
-class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
 class NiAVObject : public NiRefObject
 {
 public:
@@ -1265,7 +1243,6 @@ public:
     bool GetAppCulled() const { return (m_uFlags & 1) != 0; }
 };
 
-class BSAnimationGraphManager;
 class SimpleAnimationGraphManagerLoadingTask;
 class QueuedAnimationObject;
 class AnimationObject : public IAnimationGraphManagerHolder
@@ -1356,18 +1333,6 @@ public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arSmartPointer);
 };
 
-// src: PC_PDB_2019 (BGSSaveGameBuffer, 0x18 bytes)
-class BGSSaveGameBuffer
-{
-public:
-    void SaveFormID(const TESForm* apForm, unsigned int auiFlags);
-    void SaveFormID(unsigned int auiFormID, unsigned int auiFlags);
-
-    void* pVTable;                // 0x00
-    void* pBuffer;                // 0x08 (BGSSaveLoadBuffer)
-    unsigned int iBufferSize;     // 0x10
-    unsigned int iBufferPosition; // 0x14
-};
 
 // src: PC_PDB_2019 (IAnimationStreamWrite: the writer the animation graphs save through)
 class IAnimationStreamWrite
@@ -1432,7 +1397,6 @@ struct SaveGameVersion
 extern SaveGameVersion* BSTSingletonSDMBase_pinstanceS_AnimationObjects;
 
 // src: PC_PDB_2019 (AnimationObjects, 0x30 bytes)
-class BSInputEnableLayer;
 class AnimationObjects
 {
 public:
@@ -1554,13 +1518,6 @@ inline BSPointerHandle<TESObjectREFR> GetHandle(TESObjectREFR* apRef)
     return BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(apRef);
 }
 
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual uint8_t GetVersion() const;
-
-    bool LoadFormID(unsigned int& arFormID);
-};
 
 struct IAnimationStreamRead_AnimationStreamLoadGame_dtor {
     virtual void Unk00();
@@ -1635,7 +1592,6 @@ public:
 
 class QueuedAnimationObject;
 
-class NiAVObject;
 class AnimationObject : public IAnimationGraphManagerHolder {
 public:
     char pad08[0x1c - 8];
@@ -1670,7 +1626,6 @@ public:
 };
 
 
-class BSInputEnableLayer;
 
 class AnimationObjects : public BSTSingletonSDM<AnimationObjects, BSTSingletonSDMOpStaticBuffer> {
 public:

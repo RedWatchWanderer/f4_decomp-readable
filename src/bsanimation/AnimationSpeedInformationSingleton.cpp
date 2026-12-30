@@ -33,6 +33,7 @@
 #include "shared/SubgraphIdentifier.h"
 #include "shared/BSAutoLockWriteLockPolicy.h"
 #include "BSTSingletonSDM.h"
+#include "types/AnimationSpeedInformation.h"
 
 // @f4 0x14164ae90
 namespace ns_AnimationSpeedInformationSingleton_InitSDM {
@@ -518,7 +519,6 @@ Object* AnimationSpeedInformationDBData_ctor(Object* apThis)
 
 // @f4 0x14164b6f0
 namespace ns_AnimationSpeedInformationHelperSingleton_ctor {
-class AnimationSpeedInformation;
 
 template<class T, class A, unsigned N> class BSTObjectArena : public A {
 public:

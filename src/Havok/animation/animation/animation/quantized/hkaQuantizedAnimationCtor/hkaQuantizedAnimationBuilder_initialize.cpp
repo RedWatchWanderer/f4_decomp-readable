@@ -1,6 +1,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkaAnimatedReferenceFrame.h"
 
 // src: Havok 2014.1.0 SDK, Animation/Animation/Animation/Quantized/hkaQuantizedAnimation.h,
 // Animation/Animation/Animation/hkaAnimation.h, Animation/Animation/Animation/Interleaved/hkaInterleavedUncompressedAnimation.h,
@@ -10,7 +11,6 @@
 class hkaSkeleton;
 class hkaAnimation;
 
-class hkaAnimatedReferenceFrame;
 class hkaAnimation : public hkReferencedObject
 {
 public:

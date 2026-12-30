@@ -20,6 +20,10 @@
 #include "NiAVObject.h"
 #include "shared/hknpQueryFilterData.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/NiNode.h"
+#include "types/TaskQueueInterface.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "BSSoundHandle.h"
 
 
 class hknpBody
@@ -94,15 +98,9 @@ public:
 };
 class MagicItem;
 class BGSExplosion;
-class NiNode;
 class PlayerCharacter : public Actor
 {
 public:
-};
-class TaskQueueInterface
-{
-public:
-    void QueueWaterSplashEffects(float a_scale, const NiPoint3& a_pos);
 };
 
 namespace BGSBodyPartDefs
@@ -280,11 +278,6 @@ public:
 };
 
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
-{
-public:
-    void* Allocate(uint32_t a_size) const;
-};
 
 // src: Loop reads up to eight body IDs, then nine child pointers and the count.
 struct BodyIDNode
@@ -369,14 +362,6 @@ public:
                                         NiPoint3& a_out);
 };
 
-class BSSoundHandle
-{
-public:
-    bool SetPosition(const NiPoint3& a_pos);
-    bool Play();
-    uint32_t soundID;
-    uint32_t state;
-};
 
 class BGSSoundDescriptorForm
 {

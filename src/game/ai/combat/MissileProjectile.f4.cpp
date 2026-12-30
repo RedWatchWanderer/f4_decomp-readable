@@ -18,6 +18,11 @@
 #include "hknpCollisionTypes.h"
 #include "shared/BSTArrayIterator.h"
 #include "NiAVObject.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/BGSMaterialType.h"
+#include "types/NiNode.h"
+#include "types/BGSProjectileData.h"
 
 // @f4 0x140fc3220
 namespace ns_MissileProjectile_ctor_ProjectileLaunchData {
@@ -25,7 +30,6 @@ struct ObjectRefHandle {
   unsigned int value;
 };
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 struct Event;
 }
@@ -85,11 +89,6 @@ extern TargetingSystem *pPlayer_2;
 extern BGSProjectile *Projectile_GetProjectileBase(Projectile const *self);
 extern bool Actor_IsInActiveCombat(Actor const *self);
 
-template <class T> struct NiPointer {
-  T *ptr;
-  NiPointer() : ptr(0) {}
-};
-class bhkNPCollisionObject;
 class MissileProjectile : public Projectile {
   NiMatrix3 DismemberedLimbRotation;
   NiPoint3 DismemberedLimbOffset;
@@ -148,15 +147,7 @@ ObjectRefHandle* TESObjectREFR_GetHandle(TESObjectREFR* refr, ObjectRefHandle* h
 
 
 
-class bhkNPCollisionObject;
-class BGSMaterialType;
-class NiNode;
 
-class BGSProjectileData
-{
-public:
-    unsigned int iFlags;
-};
 
 class BGSProjectile
 {

@@ -11,6 +11,8 @@
 #include "TESObjectREFR.h"
 #include "shared/BSPathingActorAttributes.h"
 #include "shared/TESDataHandler.h"
+#include "types/BSPathingGoal.h"
+#include "types/ActorMover.h"
 
 class BSPathingAvoidNodeArray;
 class TESBoundObject : public TESForm {};
@@ -104,14 +106,6 @@ struct BSPathingStart {
     }
 };
 
-struct BSPathingGoal {
-    NiPoint3 TargetPoint;
-    float fTargetAngleTolerance;
-    BSPathingLocation Location;
-    float fZDelta;
-    float fGoalRadius;
-    float fNormalizedSpeedAtGoal;
-};
 
 
 class IMovementParameters;
@@ -165,7 +159,6 @@ template <class T> class BSPathfindingTemporary : public T {
 
 class Pathing;
 class PackageLocation;
-class ActorMover;
 
 class TESObjectCELL : public TESForm {
   public:

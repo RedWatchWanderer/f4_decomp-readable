@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "shared/BSTArrayIterator.h"
+#include "types/BSSocketError.h"
 
 // @f4 0x141b0d020
 namespace ns_BSCompanionSocket_dtor {
@@ -91,12 +92,6 @@ bool BSCompanionSocket_IsDisconnectionError(uint32_t type, bool flag)
 
 // @f4 0x141b0d0b0
 namespace ns_BSCompanionSocket_Send {
-// The socket error.  src: PC_PDB_2019
-class BSSocketError
-{
-public:
-    int PlatformCode;
-};
 
 // The base socket.  src: PC_PDB_2019
 class BSSocket

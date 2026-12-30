@@ -3,6 +3,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "shared/IGCQueue.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
 
 // src: PDB 1.10.155 0x140d2ce40 (function name; the shared map does not name this address)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and local names, layouts and template arguments of the stand-in types)
@@ -54,11 +55,6 @@ class ObjMultiProdCons : public ObjQueueBase<PtrMultiProdCons<T, Capacity * 2, F
 };
 }
 
-// src: PDB 1.10.155 (Deallocate); a private stand-in until include/ has it
-struct BSTObjectArenaHeapAlloc
-{
-    void Deallocate(void* apMemory) const;
-};
 
 // src: PDB 1.10.155 (base, members, Page with its members, PageEnd, RemoveHeadPage, QEmpty, QFront, ClearFront and
 // their parameters, the destructor); a private stand-in until include/ has it

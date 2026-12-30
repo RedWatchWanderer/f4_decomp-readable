@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "types/hkStreamReader.h"
 
 class hkDataClassImpl;
 struct _hkDataObject_MemberHandle;
@@ -55,7 +56,6 @@ struct hkBinaryTagfile
     };
 };
 
-class hkStreamReader;
 struct hkIArchive
 {
     void* m_vtable;

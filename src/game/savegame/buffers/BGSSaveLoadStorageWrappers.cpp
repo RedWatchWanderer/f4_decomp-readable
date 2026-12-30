@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include <cstdint>
 #include <string.h>
+#include "types/BGSSaveLoadFile.h"
 
 // @f4 0x140d0a4a0
 namespace ns_SaveStorageWrapper_dtor {
@@ -191,7 +192,6 @@ BSStorageDefs::ErrorCode SaveStorageWrapper::Write(unsigned __int64 auiNumBytes,
 
 // @f4 0x140d0a620
 namespace ns_LoadStorageWrapper_ctor {
-struct BGSSaveLoadFile;
 
 extern uint8_t LoadStorageWrapper_vftable[];
 

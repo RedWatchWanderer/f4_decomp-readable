@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include "havok_base.h"
+#include "types/hkTask.h"
 
 // @f4 0x1418e5480
 namespace ns_hkTaskScheduler_init {
@@ -215,7 +216,6 @@ typedef uint32_t hkUint32;
 
 
 
-class hkTask;
 
 class hkTaskGraph
 {
@@ -339,7 +339,6 @@ namespace hkAlgorithm
 	}
 }
 
-class hkTask;
 
 // Havok 2014.1 hkTaskGraph.h
 struct hkTaskGraph

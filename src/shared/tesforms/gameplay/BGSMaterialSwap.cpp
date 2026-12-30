@@ -24,6 +24,7 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/IFormFactory.h"
 #include "MemoryManager.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1402d62f0
 namespace ns_BGSMaterialSwap_ctor {
@@ -1900,7 +1901,6 @@ uint32_t BGSMaterialSwapPtrArray::BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator
 // @f4 0x1402d82b0
 namespace ns_BSTArray_char_BSScrapArrayAllocator_Add_BGSMaterialSwap {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

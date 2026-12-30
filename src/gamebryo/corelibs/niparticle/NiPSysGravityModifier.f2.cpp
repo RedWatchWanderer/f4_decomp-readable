@@ -18,6 +18,12 @@
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
 #include "shared/NiQuaternion.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiNode.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiParticleSystem.h"
+#include "types/NiPSysModifier.h"
 
 // @f4 0x141c5f270
 namespace ns_NiPSysGravityModifier_IsEqual {
@@ -241,18 +247,6 @@ struct FieldTransform {
     }
 };
 
-class NiTimeController;
-class NiExtraDataContainer;
-class NiNode;
-class NiCollisionObject;
-class NiParticleSystem : public NiAVObject {};
-class NiPSysModifier : public NiObject {
-public:
-    BSFixedString m_kName;
-    unsigned int m_uiOrder;
-    NiParticleSystem *m_pkTarget;
-    bool m_bActive;
-};
 class NiParticlesData : public NiObject {
 public:
     bool m_bIsOldRotatingParticlesObject;

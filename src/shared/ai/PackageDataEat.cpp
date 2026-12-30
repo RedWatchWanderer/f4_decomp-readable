@@ -8,6 +8,7 @@
 #include <stddef.h>
 #include "shared/TESPackageData.h"
 #include "TESForm.h"
+#include "types/PackageLocation.h"
 
 // @f4 0x140722df0
 extern void* TESEatPackageData_vftable[];
@@ -122,7 +123,6 @@ bool TESEatPackageData::Compare(TESPackageData* pkOtherData)
 }   // namespace ns_TESEatPackageData_Compare
 
 // @f4 0x140722f90
-namespace ns_TESEatPackageData_InitItem {
 // src: RTTI .?AVTESEatPackageData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class TESEatPackageData {
@@ -134,7 +134,6 @@ public:
 void TESEatPackageData::InitItem()
 {
 }
-}   // namespace ns_TESEatPackageData_InitItem
 
 // @f4 0x140722fa0
 namespace ns_TESEatPackageData_SaveGame {
@@ -254,7 +253,6 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-class PackageLocation;
 struct TESEatPackageData {
     void* vtable;
     PackageLocation* pSearchLocation;

@@ -146,7 +146,6 @@ int64_t NiBinaryStream_PutS(int64_t *self,char *pBuffer)
 }   // namespace ns_NiBinaryStream_PutS
 
 // @f4 0x141b3f2f0
-namespace ns_NiBinaryStream_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -171,4 +170,3 @@ void* ScalarDeletingDestructor(NiBinaryStream* object, unsigned int flags)
     }
     return object;
 }
-}   // namespace ns_NiBinaryStream_scalar_deleting_dtor

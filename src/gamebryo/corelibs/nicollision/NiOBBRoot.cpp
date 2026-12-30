@@ -156,7 +156,6 @@ void NiOBBRoot::Transform(const NiTransform& xform)
 }   // namespace ns_NiOBBRoot_Transform
 
 // @f4 0x141bf3bf0
-namespace ns_NiOBBRoot_TestCollision {
 // src: RTTI (NiOBBRoot, virtual slot 1) and Gamebryo's shape (an OBB root forwards collision tests to its root OBB
 // node, passing both roots' time stamps): false for a missing root or a test against itself. Real name unknown.
 
@@ -188,7 +187,6 @@ bool NiOBBRoot::TestCollision(NiOBBRoot* other, void* a, void* b, uint32_t c, ui
         return false;
     return root->TestCollision(other->root, a, b, c, d, timeStamp, other->timeStamp);
 }
-}   // namespace ns_NiOBBRoot_TestCollision
 
 // @f4 0x141bf3c50
 namespace ns_NiOBBRoot_FindCollisions {

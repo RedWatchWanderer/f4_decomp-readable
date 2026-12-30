@@ -1,6 +1,7 @@
 // Functions of bsshader/ImageSpaceEffectTemporalAA in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "shared/ImageSpaceEffect.h"
+#include "types/ImageSpaceEffectParam.h"
 
 // @f4 0x1428735d0
 namespace ns_ImageSpaceEffectTemporalAA_ctor {
@@ -32,9 +33,6 @@ Object* ImageSpaceEffectTemporalAA_ctor(Object* apThis)
 
 // @f4 0x142873630
 namespace ns_ImageSpaceEffectTemporalAA_dtor {
-struct ImageSpaceEffectParam {
-    virtual ~ImageSpaceEffectParam();
-};
 
 template <class T>
 struct EffectPassArray {

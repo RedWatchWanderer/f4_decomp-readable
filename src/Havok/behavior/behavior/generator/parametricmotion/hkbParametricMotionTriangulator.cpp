@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include <cstdint>
 #include <new>
+#include "types/hkbParametricMotionTriangulator.h"
 
 // @f4 0x141a68510
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -141,19 +142,9 @@ int hkbParametricMotionTriangulator::findTriangleIndex(const hkVector4f& params,
 
 // @f4 0x141a68a90
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkbParametricMotionTriangulator_calcBlendWeights {
 // src: PC_PDB_2019 0x141a68a90
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-// src: PDB 1.10.155 (the class name and its layout)
-class hkbParametricMotionTriangulator {
-private:
-    static void calcBlendWeights(
-        const hkVector4f** velocity,
-        const hkSimdFloat32* duration,
-        const hkVector4f& vP,
-        hkVector4f& outWeights);
-};
 
 void hkbParametricMotionTriangulator::calcBlendWeights(
     const hkVector4f** velocity,
@@ -186,7 +177,6 @@ void hkbParametricMotionTriangulator::calcBlendWeights(
     w[2] = 1.0f - w[0] - w[1];
     outWeights.load<3>(w);
 }
-}   // namespace ns_hkbParametricMotionTriangulator_calcBlendWeights
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141a68bf0

@@ -11,6 +11,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "types/hkBool.h"
 
 // @f4 0x1417f2020
 namespace ns_SeenObjects_dtor {
@@ -150,13 +151,6 @@ public:
     unsigned long m_slotID;
 };
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
 
 template<typename T> class hkThreadLocalData;
@@ -893,7 +887,6 @@ MapBase<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle> >::findOr
 }   // namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_findOrInsertKey
 
 // @f4 0x1417f2c60
-namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_get {
 // src: PC_PDB_2019 0x1417f2c60
 
 struct hkResult
@@ -948,7 +941,6 @@ hkResult hkMapBase<Key, Value, Ops>::get(Key key, Value* out) const
 }
 
 template hkResult hkMapBase<hkDataObject_Handle, int, HandleOps>::get(hkDataObject_Handle key, int* out) const;
-}   // namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_get
 
 // @f4 0x1417f2df0
 namespace ns_SeenObjects_getObjectId {

@@ -10,6 +10,7 @@
 #include <algorithm>
 #include <intrin.h>
 #include "shared/TwoPointers.h"
+#include "types/BSBitWriter.h"
 
 // @f4 0x142788cb0
 namespace ns_BSScript_ByteCode_Argument_operator_assign_BSScriptByteCode {
@@ -419,7 +420,6 @@ Object* BSScript_ByteCode_Argument_CreateMemberVariable(Object* object, uint32_t
 
 // @f4 0x142789360
 namespace ns_BSScript_ByteCode_Argument_WriteBitStream {
-class BSBitWriter;
 
 struct FixedString
 {

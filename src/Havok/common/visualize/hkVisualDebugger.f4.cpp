@@ -6,6 +6,7 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include <cstdint>
+#include "types/hkSocket.h"
 
 // @f4 0x1419c4de0
 namespace ns_hkVisualDebugger_ctor {
@@ -91,31 +92,6 @@ hkVisualDebugger::hkVisualDebugger(const hkArray<hkProcessContext *> &contexts,
 }   // namespace ns_hkVisualDebugger_ctor
 
 // @f4 0x1419c5010
-namespace ns_hkVisualDebugger_serve {
-// Havok 2014.1 hkSocket.h
-class hkSocket : public hkReferencedObject
-{
-	public:
-		enum SOCKET_EVENTS
-		{
-			SOCKET_NOEVENTS = 0,
-			SOCKET_CAN_READ = 1,
-			SOCKET_CAN_WRITE = 2,
-			SOCKET_CONNECT = 4,
-			SOCKET_CLOSED = 8,
-			SOCKET_ALLEVENTS = 0xff
-		};
-
-		virtual hkBool isOk() const = 0;
-		virtual void close() = 0;
-		virtual int read( void* buf, int nbytes) = 0;
-		virtual int write( const void* buf, int nbytes) = 0;
-		virtual hkResult connect( const char* remote, int port) = 0;
-		virtual hkResult listen(int port) = 0;
-		virtual hkResult asyncSelect(void* notificationHandle, hkUint32 message, SOCKET_EVENTS events) { return HK_FAILURE; }
-		virtual bool canRead() { return false; }
-		virtual hkSocket* pollForNewClient() = 0;
-};
 
 // hkSocket::create (static function pointer, not in the shared map)
 extern hkSocket* (*hkSocket_create)();
@@ -175,7 +151,6 @@ void hkVisualDebugger::serve(int listenPort)
 
 	hkSingleton_hkError_s_instance->sectionEnd();
 }
-}   // namespace ns_hkVisualDebugger_serve
 
 // @f4 0x1419c51e0
 namespace ns_hkVisualDebugger_capture_char {

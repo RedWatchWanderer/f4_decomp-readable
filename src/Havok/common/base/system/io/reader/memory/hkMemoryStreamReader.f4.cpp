@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkStreamReader.h"
+#include "types/hkSeekableStreamReader.h"
 
 // @f4 0x1419357e0
 namespace ns_hkMemoryStreamReader_ctor {
@@ -31,13 +33,7 @@ inline hkMemoryRouter& hkMemoryRouter::getInstance() { return *hkMemoryRouter_s_
 void hkString_memCpy(void* dst, const void* src, int nbytes);
 
 
-class hkStreamReader : public hkReferencedObject
-{
-};
 
-class hkSeekableStreamReader : public hkStreamReader
-{
-};
 
 
 // src: PC_PDB_2019 0x1419357e0

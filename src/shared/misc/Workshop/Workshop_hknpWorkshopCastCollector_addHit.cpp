@@ -8,6 +8,8 @@
 #include "TESObjectREFR.h"
 #include "stddef.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/NiCamera.h"
+#include "types/BGSDefaultObject.h"
 
 struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {
 };
@@ -33,8 +35,6 @@ struct hknpCollisionResult {
 };
 
 class hknpShape;
-class NiCamera;
-class BGSDefaultObject;
 class ActorValueInfo;
 
 class TESBoundObject : public TESForm {};

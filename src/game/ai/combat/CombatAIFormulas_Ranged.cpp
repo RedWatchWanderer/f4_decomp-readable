@@ -30,6 +30,29 @@
 #include "Actor.h"
 #include "shared/BGSEquipIndex.h"
 #include "shared/Form.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
+#include "types/BGSLocation.h"
+#include "types/ActorMover.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/ActorMagicCaster.h"
+#include "types/BGSSkinForm.h"
+#include "types/BGSBipedObjectForm.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSAttackDataForm.h"
+#include "types/BGSPropertySheet.h"
+#include "shared/BGSPreloadable.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSEquipType.h"
+#include "types/BGSMessageIcon.h"
+#include "types/BGSPickupPutdownSounds.h"
+#include "types/BGSBlockBashData.h"
+#include "types/BGSInstanceNamingRulesForm.h"
 
 // @f4 0x14123f4d0
 namespace ns_CombatAIFormulas_Ranged_lambda_3917b636_operator_call {
@@ -455,9 +478,6 @@ float CombatAIFormulas::CalcRangedGunSuppressionFireWaitTime(Actor *apActor,
 
 // @f4 0x14123fb70
 namespace ns_CombatAIFormulas_CalcRangedGunBurstFireTime {
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
@@ -488,7 +508,6 @@ public:
     unsigned char cFormType;          // +1A
 };
 
-template <class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 
 template <class T>
 class BSTEventSource
@@ -502,7 +521,6 @@ public:
 };
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
@@ -534,23 +552,16 @@ public:
 };
 
 class IPostAnimationChannelUpdateFunctor { public: virtual ~IPostAnimationChannelUpdateFunctor(); };
-class BSMovementDataChangedEvent;
 class BSTransformDeltaEvent;
-class BSSubGraphActivationUpdate;
 class bhkCharacterMoveFinishEvent;
 class bhkNonSupportContactEvent;
 class bhkCharacterStateChangeEvent;
 struct MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { struct PerkValueChangedEvent; struct PerkEntryUpdatedEvent; }
 struct ActorCPMEvent;
-class BGSLocation;
-class ActorMover;
-class BGSKeyword;
 class TESPackage;
 class CombatController;
 class TESFaction;
-class BGSDialogueBranch;
-class ActorMagicCaster;
 class MagicItem;
 class CastPowerItem;
 class TESRace;
@@ -625,40 +636,11 @@ public:
     uint64_t uiUnknown8;  // meaning unknown
 };
 
-class BGSSkinForm : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown8;  // meaning unknown
-};
 
-class BGSBipedObjectForm : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown8;  // meaning unknown
-};
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    uint64_t uiUnknown10;  // meaning unknown
-    uint64_t uiUnknown18;  // meaning unknown
-};
 
-class BGSAttackDataForm : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown8;  // meaning unknown
-};
 
-class BGSPropertySheet : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown8;  // meaning unknown
-};
 
-class BGSPreloadable : public BaseFormComponent
-{
-};
 
 class TESModel : public BaseFormComponent
 {
@@ -720,17 +702,6 @@ public:
     uint64_t uiUnknown60;  // meaning unknown
 };
 
-class BGSModelMaterialSwap : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown8;   // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-    uint64_t uiUnknown18;  // meaning unknown
-    uint64_t uiUnknown20;  // meaning unknown
-    uint64_t uiUnknown28;  // meaning unknown
-    uint64_t uiUnknown30;  // meaning unknown
-    uint64_t uiUnknown38;  // meaning unknown
-};
 
 class TESIcon : public BaseFormComponent
 {
@@ -745,44 +716,11 @@ public:
     uint64_t uiUnknown10;  // meaning unknown
 };
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown8;  // meaning unknown
-};
 
-class BGSEquipType : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown8;  // meaning unknown
-};
 
-class BGSMessageIcon : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown8;   // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-};
 
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown8;   // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-};
 
-class BGSBlockBashData : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown8;   // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-};
 
-class BGSInstanceNamingRulesForm : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown8;  // meaning unknown
-};
 
 // Projectile record data; only the flags word is named (name is a guess).
 class BGSProjectileData
@@ -1205,9 +1143,6 @@ float CombatAIFormulas::CalcRangedGunSuppressionBurstFireTime(
 
 // @f4 0x141240070
 namespace ns_CombatAIFormulas_CalcRangedGunCooldownTime {
-class ActorMover;
-class BGSKeyword;
-class BGSLocation;
 class CombatController;
 class MovementControllerNPC;
 class TESFaction;
@@ -1633,7 +1568,6 @@ extern float real_7f7fffff;     // FLT_MAX
 
 void AIProcess_ForEachEquippedItem_lambda_4a42bf54(void* manager, char type, MinimumVisitor* visitor);
 
-class AIProcess;
 class Actor
 {
 public:

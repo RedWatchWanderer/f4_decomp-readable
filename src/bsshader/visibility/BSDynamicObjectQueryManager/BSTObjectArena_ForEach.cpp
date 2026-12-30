@@ -1,12 +1,8 @@
 #include "f4_common.h"
+#include "types/BSFadeNode.h"
+#include "types/BSShaderPropertyLightData.h"
 
-class BSFadeNode;
-class BSShaderPropertyLightData;
 uint64_t BSTObjectArena_ForEach_RemoveFencedLightsTask(int64_t *a1);
-class BSShaderPropertyLightData {
-public:
-    void RemoveFencedLights(::BSFadeNode *);
-};
 
 uint64_t BSTObjectArena_ForEach_RemoveFencedLightsTask(int64_t *self)
 {

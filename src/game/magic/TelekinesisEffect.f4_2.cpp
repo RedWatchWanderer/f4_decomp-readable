@@ -23,6 +23,9 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/HandleManager.h"
 #include "shared/BSPointerHandleManagerInterface.h"
+#include "NiAVObject.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x140c89ba0
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -44,7 +47,6 @@ namespace ns_TelekinesisEffect_CreateSpring {
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #define HKVOLATILE_SPECIAL_MEMBERS
 
-class NiAVObject;
 class ExtraDataList;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -682,11 +684,6 @@ namespace MagicUtilities
 class hknpWorld;
 class hknpBSWorld;
 
-class bhkNPCollisionObject
-{
-public:
-    bool GetTransform(hkTransformf& arTransform) const;
-};
 hknpBSWorld* bhkNPCollisionObject_GetWorld(bhkNPCollisionObject* apCollisionObject);
 
 namespace bhkUtilFunctions
@@ -807,7 +804,6 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery
     hkUint64 m_shapeKeyMask;
 };
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:

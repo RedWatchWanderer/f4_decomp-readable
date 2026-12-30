@@ -40,6 +40,15 @@
 #include "shared/CombatBehaviorContext.h"
 #include "shared/BGSSaveGameBuffer.h"
 #include "BSPathingLocation.h"
+#include "types/CombatDelegateBase.h"
+#include "types/CombatGroup.h"
+#include "types/CombatBlackboard.h"
+#include "types/CombatUnreachableTarget.h"
+#include "types/UnreachableLocation.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/CombatPathDestination.h"
+#include "ActorState.h"
+#include "types/ActionInput.h"
 
 // @f4 0x14118b300
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -223,7 +232,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TMapKey, TMapValue, TT
 {
 };
 
-class CombatDelegateBase;
 // src: PDB 1.10.155 (class CombatEventSource: the members at their offsets up to the counted base size)
 class CombatEventSource
 {
@@ -233,9 +241,7 @@ class CombatEventSource
 };
 
 enum COMBAT_STANCE : int;
-class CombatGroup;
 class CombatState;
-class CombatBlackboard;
 class CombatBehaviorController;
 class CombatAimController;
 class CombatArea;
@@ -367,8 +373,6 @@ public:
     static float CalculateDistanceSquared(const TESObjectREFR* apRef, const NiPoint3& arLocation);
 };
 
-class CombatUnreachableTarget;
-class UnreachableLocation;
 class CombatThreat;
 enum ACTOR_LOS_LOCATION : int;
 
@@ -703,7 +707,6 @@ public:
     float fDetectionRange;
 };
 
-class CombatGroup;
 class CombatController
 {
 public:
@@ -847,7 +850,6 @@ public:
 // The combat position map singleton (CombatPositionMap::pinstanceS).
 extern CombatPositionMap* BSTSingletonSDMBase_pinstanceS_CombatPositionMap;
 
-class BGSLoadFormBuffer;
 
 class CombatPath : public NiRefObject
 {
@@ -1855,9 +1857,6 @@ public:
     TESForm* pSpace;
 };
 
-class CombatPathDestination
-{
-};
 
 class CombatPathDestinationLocation : public CombatPathDestination
 {
@@ -2363,9 +2362,6 @@ struct IMovementState
     bool CanStrafe() const;
 };
 
-class ActorState : public IMovementState
-{
-};
 
 // The actor as far as this step reads it: the reference, the magic target and the actor state at 0x128.
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
@@ -2571,17 +2567,6 @@ namespace BSRandom
     float Float0To1();
 }
 
-// src: PC_PDB_2019 ActionInput  (shared/misc/bgsactiondata.h)
-class ActionInput
-{
-public:
-    virtual ~ActionInput() throw();
-
-    uint64_t spRef_m_pObject;
-    uint64_t spTargetRef_m_pObject;
-    uint64_t pAction;
-    uint64_t unk20;
-};
 
 // src: PC_PDB_2019 BGSActionData  (shared/misc/bgsactiondata.h)
 class BGSActionData : public ActionInput

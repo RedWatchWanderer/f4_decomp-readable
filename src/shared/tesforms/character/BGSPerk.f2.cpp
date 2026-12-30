@@ -1,17 +1,17 @@
 // Functions of shared/tesforms/character/BGSPerk in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "TESObjectREFR.h"
+#include "types/BGSStoryEvent.h"
+#include "Actor.h"
+#include "shared/BGSPackageDataList.h"
+#include "types/Script.h"
 
 // @f4 0x140570ef0
-namespace ns_BGSPerk_IsPerkAttainable {
 // src: PC_PDB_2019 0x140570ef0
 // Walks perk conditions; for sex (0x46) runs GetIsSexConditionFunction and keeps the 1.0 result.
 
 
 class TESQuest;
-class BGSStoryEvent;
-class Actor;
-class BGSPackageDataList;
 struct ConditionCheckParams {
 	ConditionCheckParams(TESObjectREFR* apActionRef);
 
@@ -27,14 +27,6 @@ struct ConditionCheckParams {
 	bool bOutDispFailure;
 };
 
-class Script {
-public:
-	static bool GetIsSexConditionFunction(
-		ConditionCheckParams& akParams,
-		void* apValue1,
-		void* apValue2,
-		float& afReturnVal);
-};
 
 // Q5: private types the shared headers lack; offsets from the PDB and target shape.
 struct TESConditionItem {
@@ -72,4 +64,3 @@ bool BGSPerk::IsPerkAttainable(TESObjectREFR* apActionRef) const
 
 	return bresult;
 }
-}   // namespace ns_BGSPerk_IsPerkAttainable

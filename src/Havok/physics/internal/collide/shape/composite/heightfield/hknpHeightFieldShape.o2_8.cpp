@@ -6,6 +6,7 @@
 #include "havok_base.h"
 #include "hkAabb16.h"
 #include "hknpCollisionTypes.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x1414f3c00
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -260,7 +261,6 @@ template <class T> class hkBlockStream
   public:
     class Writer;
 };
-class hkRefCountedProperties;
 struct hknpShape : hkReferencedObject
 {
     unsigned short m_flags;

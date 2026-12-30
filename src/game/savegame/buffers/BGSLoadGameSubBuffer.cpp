@@ -24,6 +24,7 @@
 #include "shared/Vector3.h"
 #include "TESForm.h"
 #include "fields/TESForm.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x140d071c0
 namespace ns_BGSLoadGameSubBuffer_lambda_3917b636_operator_call {
@@ -1435,7 +1436,6 @@ struct TESForm
     unsigned char cFormType; // +0x1a  // src: PDB 1.10.155
 };
 
-class ExtraDataList;
 struct TESObjectREFR : TESForm
 {
     char pad1[0xe5];

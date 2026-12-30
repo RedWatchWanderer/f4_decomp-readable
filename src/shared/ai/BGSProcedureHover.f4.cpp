@@ -7,6 +7,8 @@
 #include "MemoryManager.h"
 #include "AIProcess.h"
 #include "shared/BGSPackageDataList.h"
+#include "types/BGSAIOperationsMeter.h"
+#include "types/CustomActorPackageData.h"
 
 // @f4 0x1406e5650
 namespace ns_BGSProcedureHover_ProcessHigh {
@@ -293,10 +295,6 @@ protected:
     PackageDataArray params;
 };
 
-class BGSAIOperationsMeter {
-public:
-    void LogPathing();
-};
 extern BGSAIOperationsMeter* BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;
 extern __declspec(thread) unsigned etMemContextS;
 
@@ -407,7 +405,6 @@ class TESWorldSpace;
 class BSPathingAvoidNodeArray;
 class TESObjectREFR;
 class BGSProcessContext;
-class CustomActorPackageData;
 
 class NiPoint3 {
 public:

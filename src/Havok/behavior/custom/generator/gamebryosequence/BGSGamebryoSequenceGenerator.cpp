@@ -26,7 +26,6 @@ LumHandle* BGSGamebryoSequenceTrigger_ctor_BGSGamebryoSequenceGenerator(LumHandl
 }   // namespace ns_BGSGamebryoSequenceTrigger_ctor_BGSGamebryoSequenceGenerator
 
 // @f4 0x14171d6f0
-namespace ns_BGSGamebryoSequenceTrigger_ctor_float_int {
 // src: PC_PDB_2019 0x14171d6f0  BGSGamebryoSequenceTrigger::BGSGamebryoSequenceTrigger(float afTime, int aiEventID)
 struct hkbEventBase { int m_iEventId; int m_pad; void* m_pEvent; };
 struct hkbEventProperty : hkbEventBase { hkbEventProperty(int id) { m_iEventId = id; m_pEvent = 0; } };
@@ -37,7 +36,6 @@ struct BGSGamebryoSequenceTrigger {
 };
 BGSGamebryoSequenceTrigger::BGSGamebryoSequenceTrigger(float afTime, int aiEventID)
     : m_fTime(afTime), m_Event(aiEventID) {}
-}   // namespace ns_BGSGamebryoSequenceTrigger_ctor_float_int
 
 // @f4 0x14171d840
 namespace ns_BGSGamebryoSequenceTrigger_ctor_BGSGamebryoSequenceGenerator_2 {

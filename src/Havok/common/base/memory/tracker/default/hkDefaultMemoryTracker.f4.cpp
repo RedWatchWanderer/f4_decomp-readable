@@ -9,20 +9,13 @@
 #include "shared/hkTypeIsPod.h"
 #include "shared/hkDefaultMemoryTrackerAllocator.h"
 #include "havok_base.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/hkFreeList.h"
 
 // @f4 0x141ac3750
 namespace ns_hkDefaultMemoryTracker_addTypeDefinition {
 // Windows critical section (the kit has no windows.h)
-class _RTL_CRITICAL_SECTION_DEBUG;
-struct _RTL_CRITICAL_SECTION
-{
-    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-    long LockCount;
-    long RecursionCount;
-    void* OwningThread;
-    void* LockSemaphore;
-    unsigned __int64 SpinCount;
-};
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* section);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION* section);
 
@@ -61,38 +54,6 @@ protected:
     hkCriticalSection* m_section;
 };
 
-// Havok 2014.1 hkFreeList.h
-class hkFreeList
-{
-public:
-    struct Element
-    {
-        Element* m_next;
-    };
-    struct Block
-    {
-        Block* m_next;
-        hkUint8* m_elementsAlloc;
-        hkUint8* m_elements;
-        hk_size_t m_numElements;
-    };
-
-protected:
-    Element* m_free;
-    hk_size_t m_elementSize;
-    Block* m_lastIncrementalBlock;
-    Block* m_activeBlocks;
-    Block* m_freeBlocks;
-    hk_size_t m_blockSize;
-    hk_size_t m_align;
-    hk_size_t m_numBlockElements;
-    hkUint8* m_top;
-    hkUint8* m_blockEnd;
-    hkMemoryAllocator* m_elementAllocator;
-    hkMemoryAllocator* m_blockAllocator;
-    hk_size_t m_totalNumElements;
-    hk_size_t m_numFreeElements;
-};
 
 
 template <typename Operations, typename Allocator = hkContainerHeapAllocator>

@@ -18,6 +18,10 @@
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "types/TESObjectCELL.h"
+#include "shared/NiQuaternion.h"
+#include "types/NiNode.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x14073a900
 namespace ns_BSTerrainEffect_lambda_3917b636_operator_call {
@@ -73,9 +77,7 @@ namespace ns_BSTerrainEffect_SetupTerrainEffect {
 // src: PC_PDB_2019 0x14073b2c0
 
 class TESObjectREFR;
-class TESObjectCELL;
 class NiPoint3;
-class NiQuaternion;
 class TES;
 
 template <unsigned int BITS, unsigned int SHIFT>
@@ -117,11 +119,6 @@ public:
     NiPoint3& operator=(const NiPoint3& o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
 
-class NiQuaternion {
-public:
-    float w, x, y, z;
-    void FromRotation(const NiMatrix3& m) throw();
-};
 
 class TESObjectREFR {
 public:
@@ -133,8 +130,6 @@ public:
     NiMatrix3& GetOrientation(NiMatrix3& out) const throw();
 };
 
-class TESObjectCELL {
-};
 
 class TES {
 public:
@@ -1344,7 +1339,6 @@ void PhysicsWorldHandler_dtor(Object* apThis)
 namespace ns_EffectBoneFunctor_operator_call {
 // src: PC_PDB_2019 0x14073cdb0
 
-class NiNode;
 
 class NiAVObject
 {
@@ -1446,7 +1440,6 @@ BSVisit::BSVisitControl EffectBoneFunctor::operator()(BSGeometry* apGeometry)
 namespace ns_InstallPhysHandlerFunctor_operator_call {
 void* AllocateDefaultAlignedBytes(uint64_t auiBytes);
 
-class NiRTTI;
 
 
 

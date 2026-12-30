@@ -8,6 +8,7 @@
 #include "shared/HkReferencedObject.h"
 #include "shared/ThreadData.h"
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x1418de6d0
 namespace ns_hknpBreakableConstraintData_ctor_hkpConstraintData {
@@ -153,45 +154,7 @@ void* hknpBreakableConstraintData_dtor(Object* apArg1)
 
 // @f4 0x1418de890
 namespace ns_hkpWrappedConstraintData_dtor {
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() throw() {}
-};
 
-class __declspec(novtable) hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual void Slot1();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject();   // 0x18
-
-    void removeReference()
-    {
-        if (m_memSizeAndFlags)
-        {
-            long expected;
-            long updated;
-            do
-            {
-                expected = m_refAndSize;
-                updated = (((expected - 1) ^ expected) & 0xffff) ^ expected;
-            } while (_InterlockedCompareExchange(&m_refAndSize, updated, expected) != expected);
-            if ((updated & 0xffff) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union
-    {
-        long m_refAndSize;
-        struct
-        {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-    };
-};
 
 class __declspec(novtable) hkpConstraintData : public hkReferencedObject
 {

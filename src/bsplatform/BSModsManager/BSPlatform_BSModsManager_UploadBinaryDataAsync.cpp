@@ -7,6 +7,7 @@
 #include <chrono>
 #include <new>
 #include <memory>
+#include "types/BSStorage.h"
 
 inline void operator delete[](void* apMemory) {
   MemoryManager::Instance().Deallocate(apMemory, false);
@@ -120,14 +121,6 @@ AsyncProxy_bnet_AsyncOperationProxy_ctor bnet_Ugc_UploadContentByChunks(void* ap
                                        uint64_t auiChunkCount, uint8_t* apBuffer, uint64_t auiChunkSize,
                                        uint64_t auiSize, bnet::BaseCallback& aCallback);
 
-class BSStorage {
-public:
-  virtual ~BSStorage();
-  virtual uint64_t GetSize() const;
-  virtual void GetPosition();
-  virtual void Seek();
-  virtual int Read(uint64_t auiBytes, void* apBuffer);
-};
 
 namespace BSPlatform {
 

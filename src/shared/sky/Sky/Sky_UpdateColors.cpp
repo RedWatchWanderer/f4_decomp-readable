@@ -2,10 +2,10 @@
 #include "f4_common.h"
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
+#include "types/BGSLightingTemplate.h"
+#include "types/ExtraDataList.h"
+#include "types/TESObjectCELL.h"
 
-class BGSLightingTemplate;
-class ExtraDataList;
-class TESObjectCELL;
 
 class NiColor {
   public:

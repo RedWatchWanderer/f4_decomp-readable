@@ -105,6 +105,18 @@
 #include "shared/CombatBehaviorStaticBlackboardBase.h"
 #include "shared/CombatStaticBlackboard.h"
 #include "fields/CombatBehaviorSearchTakeCover.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatController.h"
+#include "types/CombatBehaviorController.h"
+#include "types/CombatGroup.h"
+#include "types/BSPathingLOSGridMap.h"
+#include "types/BSPathingLOSMap.h"
+#include "types/CombatBehaviorContextSearch.h"
+#include "types/CombatPathingGoalPolicyReturnToCombatArea.h"
+#include "types/CombatPathingGoalPolicyInvestigateLocation.h"
+#include "types/CombatPathingGoalPolicyDistract.h"
+#include "types/CombatPathingGoalPolicyFindTargetLocation.h"
+#include "types/CombatPathingGoalPolicyFlank.h"
 
 // @f4 0x141195f20
 namespace ns_CombatBehaviorSearch_lambda_3763db3e_ctor {
@@ -1360,7 +1372,6 @@ struct TreeNode {
 };
 struct SearchContext;
 struct CoverLocation;
-struct CombatGroup;
 typedef bool (*BehaviorCallback)(SearchContext*);
 struct GameSetting;
 struct PredicateNode : TreeNode { BehaviorCallback predicate; };
@@ -1862,8 +1873,6 @@ public:
 };
 
 
-class BSPathingLOSGridMap;
-class BSPathingLOSMap;
 
 template <class T>
 class BSTSmartPointerIntrusiveRefCount;
@@ -2129,14 +2138,7 @@ public:
     uint8_t Flags;                  // 27
 };
 
-// src: symbol map (BSPathingLOSMap)
-class BSPathingLOSMap
-{
-public:
-    char GetAt(uint32_t auiNavmeshID, uint16_t ausTriangle) const;
-};
 
-class BSPathingLOSGridMap;
 
 // src: symbol map (CombatThreatMap)
 class CombatThreatMap
@@ -2565,10 +2567,6 @@ public:
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-class CombatBehaviorContextSearch {
-public:
-    unsigned int GetValue() const;
-};
 
 template <class T, class F>
 class CombatBehaviorMemberFunc {
@@ -2742,7 +2740,6 @@ bool CombatBehaviorExpression_operator_cast_bool_bool_CombatGroup(PairCallbackOw
 
 // @f4 0x14119c780
 namespace ns_CombatBehaviorExpression_operator_cast_bool_bool_CombatBehaviorSearch {
-class CombatBehaviorTreeNode;
 class CombatBehaviorThread;
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -2924,7 +2921,6 @@ bool CombatBehaviorUnaryExpression_operator_cast_bool_bool_CombatBehaviorMemberF
 
 // @f4 0x14119c8f0
 namespace ns_CombatBehaviorUnaryExpression_operator_cast_bool_bool_CombatBehaviorContextSearch {
-class CombatBehaviorTreeNode;
 class CombatBehaviorThread;
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -3546,7 +3542,6 @@ AppendHandle* CombatBehaviorStack_Allocate_CombatBehaviorSearchWander_CombatSear
 
 // @f4 0x14119d110
 namespace ns_OpGreaterThan_Apply_CombatBehaviorContextSearch {
-struct CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -3561,7 +3556,6 @@ public:
 };
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 inline CombatBehaviorThread* CombatBehaviorThread::Current(){return CombatBehaviorController_pCurrentThread;}
-class CombatBehaviorContextSearch {};
 template<class Context, class FunctionType> class CombatBehaviorMemberFunc {
 public:
     FunctionType Function;
@@ -4671,12 +4665,6 @@ public:
     uint8_t unknown074[0x4];
 };
 
-// src: PDB 1.10.155 (the member; the size, 0x8)
-class CombatPathingGoalPolicy
-{
-public:
-    CombatNavmeshSearch* pSearch;
-};
 
 // src: PDB 1.10.155 (base, members, the destructor; the size, 0x30)
 class CombatPathingGoalPolicySearchWander : public CombatPathingGoalPolicy
@@ -8050,7 +8038,6 @@ AutoRegisterCreator<CombatSearchLockData, BSTSmartPointerPathingFactoryManager<B
 
 // @f4 0x1411a0ba0
 namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatBehaviorSearch {
-class CombatPathingGoalPolicyInvestigateLocation;
 
 
 template<class Key, class Base, unsigned Capacity> class BSTCreateFactoryManager;
@@ -10104,8 +10091,6 @@ struct CombatNavmeshSearch : AStarSearchBase  // src: PDB 1.10.155
 };
 
 
-class BSPathingLOSGridMap;
-class BSPathingLOSMap;
 struct CombatPathingGoalPolicySearchWander : CombatPathingGoalPolicy  // src: PDB 1.10.155
 {
   unsigned int hActor;         // 08
@@ -11721,12 +11706,7 @@ public:
 };
 
 // src: RTTI (goal policies whose request copy is not inlined)
-class CombatPathingGoalPolicyReturnToCombatArea;
-class CombatPathingGoalPolicyInvestigateLocation;
 class CombatPathingSearchPolicyCharge;
-class CombatPathingGoalPolicyDistract;
-class CombatPathingGoalPolicyFindTargetLocation;
-class CombatPathingGoalPolicyFlank;
 
 
 // src: RTTI (CombatPathRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea, ...>: its copy constructor is a call)
@@ -12771,7 +12751,6 @@ public:
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->GetBuffer())[auiIndex]; }
 };
 
-class CombatBehaviorTreeNode;
 
 // The behavior stack: object storage plus the (node, storage offset) entry of each running node.
 class CombatBehaviorStack {
@@ -12792,29 +12771,7 @@ public:
     uint32_t uiIndex;               // +0x08
 };
 
-class CombatController {
-public:
-    // CombatController::ClearStance
-    void CombatController_ClearStance();
-};
 
-class CombatBehaviorController {
-public:
-    void* pUnknown00;
-    void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-    void* pUnknown20;
-    void* pUnknown28;
-    void* pUnknown30;
-    void* pUnknown38;
-    void* pUnknown40;
-    void* pUnknown48;
-    void* pUnknown50;
-    void* pUnknown58;
-    void* pUnknown60;
-    CombatController* pCombatController;    // +0x68
-};
 
 
 class CombatBehaviorThread : public CombatBehaviorStack {
@@ -12847,7 +12804,6 @@ public:
 };
 
 class CombatCoverLocation;
-class TESForm;
 class CombatBehaviorContextSearch {
 public:
     CombatCoverLocation* pUnknown00;
@@ -13227,7 +13183,6 @@ public:
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->GetBuffer())[auiIndex]; }
 };
 
-class CombatBehaviorTreeNode;
 
 // The behavior stack: object storage plus the (node, storage offset) entry of each running node.
 class CombatBehaviorStack {
@@ -13248,29 +13203,7 @@ public:
     uint32_t uiIndex;               // +0x08
 };
 
-class CombatController {
-public:
-    // CombatController::ClearStance
-    void CombatController_ClearStance();
-};
 
-class CombatBehaviorController {
-public:
-    void* pUnknown00;
-    void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-    void* pUnknown20;
-    void* pUnknown28;
-    void* pUnknown30;
-    void* pUnknown38;
-    void* pUnknown40;
-    void* pUnknown48;
-    void* pUnknown50;
-    void* pUnknown58;
-    void* pUnknown60;
-    CombatController* pCombatController;    // +0x68
-};
 
 
 class CombatBehaviorThread : public CombatBehaviorStack {
@@ -13303,7 +13236,6 @@ public:
 };
 
 class CombatCoverLocation;
-class TESForm;
 class CombatBehaviorContextSearch {
 public:
     CombatCoverLocation* pUnknown00;
@@ -18642,7 +18574,6 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_CombatPathingRequestGeneric_Com
 }   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatPathingRequestGeneric_CombatPathingGoalPolicySearchWander
 
 // @f4 0x1411a6d60
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatSearchLockData {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -18672,7 +18603,6 @@ IBSTCreator<BSPathingLockData>* BSTDerivedCreator_CombatSearchLockData_ScalarDel
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatSearchLockData
 
 // @f4 0x1411a6db0
 namespace ns_CombatBehaviorTreeConditionalNode_scalar_deleting_dtor_CombatBehaviorContextSearch {

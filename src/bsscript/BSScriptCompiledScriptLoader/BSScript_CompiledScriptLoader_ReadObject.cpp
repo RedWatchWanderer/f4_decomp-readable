@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include "shared/BSIntToType.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "types/ScrapHeap.h"
 
 extern "C" int atexit(void (*)(void));
 
@@ -75,12 +76,6 @@ inline void BSSwap(T& arFirst, T& arSecond)
     arFirst = kTemp;
 }
 
-class ScrapHeap
-{
-public:
-    void* Allocate(unsigned __int64 auiSize, unsigned __int64 auiAlignment);
-    void Deallocate(void* apMem);
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {

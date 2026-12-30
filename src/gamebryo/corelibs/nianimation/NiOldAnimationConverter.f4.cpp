@@ -9,6 +9,10 @@
 #include "NiAVObject.h"
 #include "shared/NiQuaternion.h"
 #include "shared/NiTFlags.h"
+#include "types/NiFloatData.h"
+#include "types/NiQuatTransform.h"
+#include "types/NiRTTI.h"
+#include "types/NiPosData.h"
 
 // @f4 0x141c30300
 namespace ns_NiOldAnimationConverter_ConvertLookAtController {
@@ -120,8 +124,6 @@ class NiPosKey;
 class NiFloatKey;
 class NiRotKey;
 class NiPosData : public NiObject {
-};
-class NiFloatData : public NiObject {
 };
 
 class NiInterpolator : public NiObject {
@@ -542,12 +544,6 @@ public:
 };
 
 
-class NiQuatTransform {
-public:
-    NiPoint3 m_kTranslate;
-    NiQuaternion m_kRotate;
-    float m_fScale;
-};
 
 class NiFloatInterpolator : public NiInterpolator {
 public:
@@ -679,12 +675,9 @@ void NiOldAnimationConverter::ConvertRollController(NiRollController* pkControll
 
 // @f4 0x141c30890
 namespace ns_NiOldAnimationConverter_ConvertPathController {
-class NiRTTI;
 class NiObjectNET;
 class NiTimeController;
 class NiInterpolator;
-class NiPosData;
-class NiFloatData;
 
 extern const NiRTTI NiTransformController_ms_RTTI;
 
@@ -818,8 +811,6 @@ public:
     NiTransformController();
 };
 
-class NiPosData : public NiObject {};
-class NiFloatData : public NiObject {};
 
 class NiPathController : public NiTimeController {
 public:

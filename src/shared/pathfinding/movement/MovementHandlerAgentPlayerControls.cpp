@@ -18,6 +18,7 @@
 #include "shared/MovementAgent.h"
 #include "Setting.h"
 #include "fields/MovementHandlerAgentPlayerControls.h"
+#include "types/DesiredMovementData.h"
 
 // @f4 0x1402835a0
 namespace ns_PlayerControlsMovementData_ctor_MovementHandlerAgentPlayerControls {
@@ -979,12 +980,6 @@ struct CurrentMovementData {
     NiPoint3A RotationSpeed;
 };
 
-struct DesiredMovementData {
-    NiPoint3A Position;
-    NiPoint3A Orientation;
-    NiPoint3A MovementSpeed;
-    NiPoint3A RotationSpeed;
-};
 
 namespace Movement {
 struct MaxSpeeds {

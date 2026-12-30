@@ -17,6 +17,8 @@
 #include "shared/OwnedObject.h"
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
+#include "types/FORM.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x1401b8850
 namespace ns_BGSObjectVisibilityManager_ctor {
@@ -154,12 +156,7 @@ public:
     Table<K, V> table;
 };
 
-struct FORM {
-    unsigned form, length, flags, iFormID, iVersionControl;
-    unsigned short sFormVersion, sVCVersion;
-};
 
-class TESObjectCELL;
 class TESFile {
 public:
     unsigned m_lastError;

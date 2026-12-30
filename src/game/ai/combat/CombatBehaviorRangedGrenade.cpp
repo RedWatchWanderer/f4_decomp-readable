@@ -61,6 +61,16 @@
 #include "BSHandleRefObject.h"
 #include "shared/CombatPtr.h"
 #include "fields/CombatBehaviorThread.h"
+#include "types/CombatBehaviorContextGrenade.h"
+#include "types/CombatBehaviorEquipContext.h"
+#include "types/CombatBehaviorTreeCreateContextNodeBase.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/CombatState.h"
+#include "types/CombatSuppressiveFireRequest.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/TBO_InstanceData.h"
+#include "shared/BGSObjectInstance.h"
 
 // @f4 0x140886e20
 namespace ns_CombatBehaviorRangedGrenade_lambda_3763db3e_ctor {
@@ -224,10 +234,6 @@ public:
     T GetValue(const CombatBlackboardKey<T>& key) const; // src: PC_PDB_2019 0x14088a390
 };
 
-class CombatState {
-public:
-    float GetUnreachableTargetDistance(Actor* target) const; // src: PC_PDB_2019 0x14108e920
-};
 
 class CombatGroup {
 public:
@@ -341,7 +347,6 @@ extern SettingT<GameSettingCollection> fCombatRangedGrenadeThrowUnreachableDelay
 
 
 
-class CombatSuppressiveFireRequest;
 
 
 // src: PC_PDB_2019 0x1408874f0
@@ -561,41 +566,10 @@ extern "C" void CombatBehaviorContextGrenade_SaveGame(Cls* self, Dst* dst)
 
 // @f4 0x140887c10
 namespace ns_CombatBehaviorContextGrenade_LoadGame {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-public:
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiEndianSize);
-};
-
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 
 
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
 
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
@@ -606,7 +580,6 @@ class CombatPath : public CombatObject {
 };
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -619,18 +592,7 @@ public:
 class CombatProjectileAimController : public CombatObject {
 };
 
-class TESForm;
-class TESObjectWEAP;
-class TBO_InstanceData;
 
-// An object with its instance data.  src: PC_PDB_2019 BGSObjectInstance
-class BGSObjectInstance {
-public:
-    void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
-
-    TESForm* pObject;
-    TBO_InstanceData* spInstanceData;
-};
 
 // An object instance of one form type.  src: PC_PDB_2019 BGSObjectInstanceT
 template <class T>
@@ -638,13 +600,6 @@ class BGSObjectInstanceT : public BGSObjectInstance {
 };
 
 
-// A time on the combat AI clock.  src: PC_PDB_2019 AITimeStamp
-class AITimeStamp {
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    float fTimeStamp;
-};
 
 // Reads a four-byte value from a save game.  src: f4decomp_symbols.json (LoadFourByteField)
 void LoadFourByteField(uint32_t& arValue, BGSLoadGameBuffer* apLoadGameBuffer);
@@ -669,7 +624,6 @@ class CombatBehaviorContext : public CombatBehaviorStaticBlackboard<Context, Com
 };
 
 // src: PC_PDB_2019 (CombatSuppressiveFireRequest)
-class CombatSuppressiveFireRequest;
 
 
 // The context of the grenade behaviors.  src: PC_PDB_2019 CombatBehaviorContextGrenade
@@ -817,12 +771,6 @@ struct CombatBehaviorController
     CombatController* pCombatController;   // 0x68
 };
 
-// The grenade context a throw node keeps on the behaviour thread's stack.  // src: PDB 1.10.155
-struct CombatBehaviorContextGrenade
-{
-    unsigned char pad00[0x20];
-    BGSEquipIndex EquipIndex;   // 0x20
-};
 
 // Per-thread combat behaviour thread slot.  // src: PDB 1.10.155
 extern "C" __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -1532,10 +1480,6 @@ struct ContextBaseB
     uint64_t unk00;
 };
 
-struct CombatBehaviorContextGrenade : ContextBaseA, ContextBaseB
-{
-    float Test() const;
-};
 
 typedef float (CombatBehaviorContextGrenade::*MemberFunc)() const;
 
@@ -1630,10 +1574,6 @@ struct ContextBaseB
     uint64_t unk00;
 };
 
-struct CombatBehaviorContextGrenade : ContextBaseA, ContextBaseB
-{
-    float Test() const;
-};
 
 typedef float (CombatBehaviorContextGrenade::*MemberFunc)() const;
 
@@ -5266,10 +5206,6 @@ struct ContextBaseB
     uint64_t unk00;
 };
 
-struct CombatBehaviorContextGrenade : ContextBaseA, ContextBaseB
-{
-    float Test() const;
-};
 
 typedef float (CombatBehaviorContextGrenade::*MemberFunc)() const;
 
@@ -5340,8 +5276,6 @@ extern "C" void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorFunc1_bool
 
 // @f4 0x14088c7a0
 namespace ns_CombatBehaviorTreeCreateContextNode1_Enter_CombatBehaviorContextGrenade {
-class CombatBehaviorContextGrenade;
-class CombatBehaviorEquipContext;
 class CombatInventoryItem;
 class CombatBehaviorThread;
 class CombatBehaviorTreeNode;
@@ -5421,8 +5355,6 @@ public:
     uint32_t unk24;
 };
 
-class CombatBehaviorTreeCreateContextNodeBase : public CombatBehaviorTreeNode {
-};
 
 template <class Context>
 class CombatBehaviorTreeCreateContextNode : public CombatBehaviorTreeCreateContextNodeBase {
@@ -5889,14 +5821,6 @@ public:
     ObjectPtr ContextPtr;               // 0x128
 };
 
-class CombatBehaviorTreeCreateContextNodeBase
-{
-public:
-    virtual void v0();
-    virtual void GetName();
-    virtual void Enter();
-    char pad08[0x28 - 0x8];
-};
 
 template <class Context>
 class CombatBehaviorTreeCreateContextNode : public CombatBehaviorTreeCreateContextNodeBase
@@ -6642,9 +6566,7 @@ bool ActorState_IsInCover(const Record* self)
 namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextGrenade {
 // src: PC_PDB_2019 0x14088d560
 
-class BGSLoadFormBuffer;
 class CombatBehaviorThread;
-class CombatBehaviorContextGrenade;
 
 // The per-type static blackboard storage: a BSTArray of member descriptions
 // (count at 0x10) and the byte size of one context's per-instance data (0x18).
@@ -6686,24 +6608,7 @@ public:
     uint64_t           auiContext[2];   // 0x128  ContextPtr
 };
 
-class CombatBehaviorContextGrenade
-{
-public:
-    void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
-};
 
-class CombatBehaviorTreeCreateContextNodeBase
-{
-public:
-    virtual void Unk00(CombatBehaviorThread* apThread) const;
-    virtual void GetName(CombatBehaviorThread* apThread) const;
-    virtual void Enter(CombatBehaviorThread* apThread) const;
-    virtual void Exit(CombatBehaviorThread* apThread) const;
-    virtual void Update(CombatBehaviorThread* apThread) const;
-    virtual void Abort(CombatBehaviorThread* apThread) const;
-    virtual void SaveGame(CombatBehaviorThread* apThread) const;
-    virtual void LoadGame(CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer) const;
-};
 
 template <class T>
 class CombatBehaviorTreeCreateContextNode : public CombatBehaviorTreeCreateContextNodeBase

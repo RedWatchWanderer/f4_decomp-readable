@@ -15,6 +15,11 @@
 #include "TESForm.h"
 #include "BSReadWriteLock.h"
 #include "BSIntrusiveRefCounted.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/TESObjectCELL.h"
+#include "types/TBO_InstanceData.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x140d8a290
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -28,11 +33,7 @@ namespace ActorValueEvents {
     struct ActorValueChangedEvent;
 }
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
-struct LOADED_REF_DATA;
-class TESObjectCELL;
 class TESObjectREFR;
-class TBO_InstanceData;
 namespace BGSInventoryListEvent {
     struct Event;
 }
@@ -64,11 +65,6 @@ public:
 class TESBoundObject : public TESForm {
 };
 
-// src: PC_PDB_2019 ExtraDataList (only the member called here)
-class ExtraDataList {
-public:
-    float GetHealthPerc() const;   // src: PC_PDB_2019 (map 0x14008b320)
-};
 
 
 class TESValueForm {

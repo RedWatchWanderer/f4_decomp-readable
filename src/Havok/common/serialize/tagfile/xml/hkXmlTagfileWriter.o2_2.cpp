@@ -3,6 +3,7 @@
 #include <cstdint>
 #include "shared/ByteBuffer.h"
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x1417f1070
 namespace ns_hkMath_max2_int_int_hkXmlTagfileWriter {
@@ -102,13 +103,6 @@ Object* Indenter_ctor_int(Object* apArg1, int apArg2, unsigned char apArg3)
 namespace ns_hkArray_hkDataClass_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417f1ed0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 

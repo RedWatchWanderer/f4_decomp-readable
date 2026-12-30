@@ -36,6 +36,11 @@
 #include "shared/MapEntry.h"
 #include "Setting.h"
 #include "fields/TESResponse.h"
+#include "types/BSFixedStringCS.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSCameraPath.h"
+#include "types/TESTopic.h"
+#include "types/TESTopicInfo.h"
 
 // @f4 0x140611a00
 namespace ns_TESResponse_lambda_3917b636_operator_call {
@@ -292,11 +297,6 @@ void RESPONSE_DATA_FILE::LoadFrom(const BSStreamer::ScrapStreamer& stream)
 
 // @f4 0x140611d80
 namespace ns_TESResponse_ctor {
-class BSFixedStringCS
-{
-public:
-    const void* entry;
-};
 
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
@@ -495,7 +495,6 @@ public:
     static uint16_t GetIndexForTypedKeyword(const BGSKeyword* apKeyword, KeywordType aeType);
 };
 
-class BGSSoundDescriptorForm;
 
 // The TRDA chunk.  src: symbol map (RESPONSE_DATA_FILE::LoadFrom); field names: reasoned
 struct RESPONSE_DATA_FILE
@@ -1377,7 +1376,6 @@ namespace BSCRC32
 }
 
 
-class BGSSoundDescriptorForm;
 
 // src: symbol map
 template <class Key>
@@ -1585,7 +1583,6 @@ namespace BSCRC32
 }
 
 
-class BGSCameraPath;
 
 // src: symbol map
 template <class Key>
@@ -2674,21 +2671,7 @@ struct TESForm {
 };
 
 class TESQuest;
-struct TESTopic {
-    void* vtbl;
-    unsigned char gap0[0x0c];
-    unsigned int iFormID;       // 0x14
-    unsigned char gap1[0x28];
-    TESQuest* pOwnerQuest;          // 0x40
-};
 
-struct TESTopicInfo {
-    void* vtbl;
-    unsigned char gap0[0x0c];
-    unsigned int iFormID;       // 0x14
-    unsigned char gap1[8];
-    TESTopic* pParentTopic;         // 0x20
-};
 
 struct BSString {
     char* pString;      // 0x00

@@ -57,7 +57,6 @@ const void* const* getVtablehclAntiPinchConstraintSet()
 }   // namespace ns_getVtablehclAntiPinchConstraintSet
 
 // @f4 0x141df3fc0
-namespace ns_hclAntiPinchConstraintSet_ctor_hkFinishLoadedObjectFlag {
 // The default constructor of hclAntiPinchConstraintSet: the hclConstraintSet part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (19).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -93,7 +92,6 @@ hclAntiPinchConstraintSet::hclAntiPinchConstraintSet()
 {
     type = 19;
 }
-}   // namespace ns_hclAntiPinchConstraintSet_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141df4000
 namespace ns_hclConstraintSet_ctor_hkFinishLoadedObjectFlag {

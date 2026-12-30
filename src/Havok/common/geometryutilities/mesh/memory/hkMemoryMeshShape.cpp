@@ -10,6 +10,9 @@
 #include "shared/hkObj.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkMeshVertexBuffer.h"
+#include "types/hkMeshMaterial.h"
+#include "types/hkMeshBoneIndexMapping.h"
 
 // @f4 0x141f5c0c0
 namespace ns_hkMemoryMeshShape_ctor_hkFinishLoadedObjectFlag {
@@ -138,15 +141,7 @@ namespace hkTrait
 }
 
 
-class hkMeshVertexBuffer;
-class hkMeshMaterial;
 
-class hkMeshBoneIndexMapping
-{
-    unsigned short* m_mapping;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkMeshSection
 {

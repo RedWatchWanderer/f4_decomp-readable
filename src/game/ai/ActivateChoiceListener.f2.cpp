@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "Actor.h"
+#include "types/BGSEntryPointFunctionData.h"
 
 // @f4 0x1408329a0
 namespace ns_ActivateChoiceListener_PopulateData {
@@ -160,11 +161,6 @@ public:
   const char *QString() const throw();
 };
 
-class BGSEntryPointFunctionData {
-public:
-  virtual ~BGSEntryPointFunctionData() throw();
-  char pad[0x10];
-};
 class BGSEntryPointFunctionDataActivateChoice : public BGSEntryPointFunctionData {
 public:
   BGSLocalizedString ButtonLabel;

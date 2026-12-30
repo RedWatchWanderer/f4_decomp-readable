@@ -3,6 +3,9 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
+#include "types/NiCloningProcess.h"
+#include "types/BSGeometry.h"
+#include "types/NiCullingProcess.h"
 
 // @f4 0x1428dd170
 namespace ns_BSLODMultiIndexTriShape_CreateClone {
@@ -34,17 +37,7 @@ private:
     MEM_CONTEXT previousContext;
 };
 
-class NiCloningProcess;
 
-class BSGeometry : public NiObject
-{
-protected:
-    unsigned char geometryData[344 - 16];
-    unsigned char ucType;
-
-private:
-    unsigned char tail[352 - 345];
-};
 
 class BSMultiIndexTriShape : public BSGeometry
 {
@@ -106,9 +99,6 @@ namespace ns_BSLODMultiIndexTriShape_OnVisible {
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-class NiCullingProcess {
-    char data[288];
-};
 
 struct LodInfo {
     char pad[0x11d];

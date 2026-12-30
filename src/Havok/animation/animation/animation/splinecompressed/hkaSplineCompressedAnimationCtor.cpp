@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "havok_base.h"
 #include "fields/hkaSplineCompressedAnimation.h"
+#include "types/hkaAnimation.h"
 
 // @f4 0x141ec7b80
 namespace ns_hkaSplineCompressedAnimation_TrackCompressionParams_ctor {
@@ -414,14 +415,6 @@ namespace ns_hkaSplineCompressedAnimation_writeRotation {
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
 class hkaAnnotationTrack;
-class hkaAnimation : public hkReferencedObject {
-public:
-  int m_type;
-  float m_duration;
-  int m_numberOfTransformTracks, m_numberOfFloatTracks;
-  const class hkaAnimatedReferenceFrame *m_extractedMotion;
-  hkArray<hkaAnnotationTrack> m_annotationTracks;
-};
 class hkaSplineCompressedAnimation : public hkaAnimation {
 public:
   int m_numFrames, m_numBlocks, m_maxFramesPerBlock, m_maskAndQuantizationSize;
@@ -530,16 +523,6 @@ void hkaSplineCompressedAnimation::writeRotation(
 
 // @f4 0x141ec83b0
 namespace ns_hkaSplineCompressedAnimation_writePoints {
-// Base animation class: only its size (56 bytes) is known here.
-class hkaAnimation : public hkReferencedObject
-{
-public:
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-    uint64_t uiUnknown20;   // meaning unknown
-    uint64_t uiUnknown28;   // meaning unknown
-    uint64_t uiUnknown30;   // meaning unknown
-};
 
 class hkaSplineCompressedAnimation : public hkaAnimation
 {
@@ -1043,7 +1026,6 @@ int hkaSplineCompressedAnimation_handleEndianKnots(unsigned char apArg1, Object*
 }   // namespace ns_hkaSplineCompressedAnimation_handleEndianKnots
 
 // @f4 0x141ec9e00
-namespace ns_hkaSplineCompressedAnimation_handleEndianScalarControlPoints {
 // src: PC_PDB_2019 0x141ec9e00
 class hkaSplineCompressedAnimation
 {
@@ -1099,7 +1081,6 @@ void hkaSplineCompressedAnimation::handleEndianScalarControlPoints(
         }
     }
 }
-}   // namespace ns_hkaSplineCompressedAnimation_handleEndianScalarControlPoints
 
 // @f4 0x141ec9f00
 namespace ns_hkaSplineCompressedAnimation_handleEndianRotationControlPoints {

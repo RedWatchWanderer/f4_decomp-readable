@@ -4,6 +4,8 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <new>
+#include "shared/HandleManager.h"
+#include "types/BGSSoundDescriptorForm.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -25,8 +27,6 @@ namespace BSContainer
 }
 
 class TESObjectREFR;
-class HandleManager;
-class BGSSoundDescriptorForm;
 
 // src: PDB 1.10.155 (member, IncRef and DecRef)
 struct BSIntrusiveRefCounted

@@ -55,7 +55,6 @@ void cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNTBOperator(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNTBOperator
 
 // @f4 0x141df6bb0
-namespace ns_hclBoneSpaceMeshMeshDeformPNTBOperator_ctor_hkFinishLoadedObjectFlag {
 // The default constructor of hclBoneSpaceMeshMeshDeformPNTBOperator: the hclOperator part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (29).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -91,7 +90,6 @@ hclBoneSpaceMeshMeshDeformPNTBOperator::hclBoneSpaceMeshMeshDeformPNTBOperator()
 {
     type = 29;
 }
-}   // namespace ns_hclBoneSpaceMeshMeshDeformPNTBOperator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141df6bf0
 namespace ns_hkArray_dtor_hclBoneSpaceDeformer_LocalBlockPNTB {
@@ -182,16 +180,6 @@ void* DeletehclBoneSpaceMeshMeshDeformPNTBOperator(void* object, uint32_t flags)
 
 // @f4 0x141df6d90
 namespace ns_hkArrayBase_hclBoneSpaceDeformer_LocalBlockPNTB_clearAndDeallocate {
-// Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
-class hkMemoryAllocator {
-public:
-    // Slot order: src: reasoned (bufFree is slot 4)
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* block, int numBytes);
-    virtual void* bufAlloc(int& numBytes);
-    virtual void bufFree(void* buffer, int numBytes);
-};
 
 // class key unknown (no RTTI)
 class hclBoneSpaceDeformer {

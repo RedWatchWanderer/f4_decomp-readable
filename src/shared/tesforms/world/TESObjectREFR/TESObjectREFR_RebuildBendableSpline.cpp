@@ -10,6 +10,8 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiTransform.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -37,8 +39,6 @@ struct BSXFlags
 class NiAVObject;
 extern "C" BSXFlags* NiObjectNET_GetOrCreateExtraData_lambda_be24b7a4(NiAVObject* object, void* key, uint8_t* created);
 class NiUpdateData;
-class NiTimeController;
-class NiExtraDataContainer;
 class NiAVObject : public NiRefObject
 {
 public:

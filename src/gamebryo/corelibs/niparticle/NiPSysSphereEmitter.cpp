@@ -3,6 +3,7 @@
 #include "NiPoint3.h"
 #include <float.h>
 #include "shared/NiColorA.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c794f0
 namespace ns_NiPSysSphereEmitter_CopyMembers {
@@ -136,7 +137,6 @@ void Record::NiPSysSphereEmitter_SaveBinary(File* file)
 }   // namespace ns_NiPSysSphereEmitter_SaveBinary
 
 // @f4 0x141c796e0
-namespace ns_NiPSysSphereEmitter_ctor_char {
 class NiAVObject;
 
 class NiPSysVolumeEmitter
@@ -165,7 +165,6 @@ NiPSysSphereEmitter::NiPSysSphereEmitter(const char* pcName, NiAVObject* pkEmitt
     , m_fEmitterRadius(fEmitterRadius)
 {
 }
-}   // namespace ns_NiPSysSphereEmitter_ctor_char
 
 // @f4 0x141c797d0
 void NiPSysVolumeEmitter_ProcessClone();
@@ -253,7 +252,6 @@ void* NiPSysSphereEmitter_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c79ac0
 namespace ns_NiPSysSphereEmitter_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysSphereEmitter_ms_RTTI;
 
 class NiPSysSphereEmitter {

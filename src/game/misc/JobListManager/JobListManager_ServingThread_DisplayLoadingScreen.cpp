@@ -1,15 +1,15 @@
 #include "f4_common.h"
+#include "types/BSInputDeviceManager.h"
+#include "types/BSInputEventQueue.h"
+#include "types/BSInputEventReceiver.h"
+#include "types/UI.h"
 
 class BSFaceGenManager;
-class BSInputDeviceManager;
-class BSInputEventQueue;
-class BSInputEventReceiver;
 class BSSystemUtility;
 class GameUIModel;
 class LoadingMenu;
 class PipboyCompanionService;
 class PipboyInventoryData;
-class UI;
 namespace BSGraphics {
 class Context;
 class Renderer;
@@ -37,14 +37,6 @@ class BSFaceGenManager {
 public:
     void UpdatePendingCustomizationTextures();
 };
-class BSInputDeviceManager {
-public:
-    void PollInputDevices(float);
-};
-class BSInputEventQueue {
-public:
-    void StartInputProcessing(::BSInputEventReceiver &);
-};
 class BSSystemUtility {
 public:
     static ::BSSystemUtility & QInstance();
@@ -66,11 +58,6 @@ public:
 class PipboyInventoryData {
 public:
     void RepopulateItemCards(bool);
-};
-class UI {
-public:
-    void ProcessMessages();
-    void AdvanceMenus();
 };
 
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;

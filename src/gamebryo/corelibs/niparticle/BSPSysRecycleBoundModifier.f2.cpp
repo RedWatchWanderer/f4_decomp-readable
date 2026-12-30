@@ -3,6 +3,7 @@
 #include <math.h>
 #include "NiPoint3.h"
 #include <cmath>
+#include "types/NiParticleSystem.h"
 
 // @f4 0x141c7ed40
 namespace ns_BSPSysRecycleBoundModifier_IsEqual {
@@ -13,7 +14,6 @@ inline bool SamePoint(const NiPoint3& a, const NiPoint3& b)
 }
 
 // src: RTTI (.?AVBSPSysRecycleBoundModifier@@); fields from this function, names from the modding community (nif format)
-class NiParticleSystem;
 class BSPSysRecycleBoundModifier {
 public:
     virtual ~BSPSysRecycleBoundModifier();

@@ -5,6 +5,9 @@
 #include <intrin.h>
 #include "shared/DispatchObject.h"
 #include "shared/BSPathingRequest.h"
+#include "types/BSFastNavmeshTriLocation.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BSNavmeshInfo.h"
 
 // @f4 0x14078d3c0
 namespace ns_NavMeshSearchSLPoint_ctor {
@@ -50,9 +53,6 @@ void BSNavmeshSearchFilters_ctor(void* filters, const void* request, const void*
 bool BSNavmeshSearch_BuildNodePath(void* self, const void* start, const void* goal, void* nodes, void* links, void* filters, const void* navmesh);
 void INavmeshSearchFilterSet_dtor(void* p);                       // filter-set base destructor
 
-struct BSFastNavmeshTriLocation { char opaque[32]; };
-struct BSFastNavmeshEdgeHandle { char opaque[8]; };
-struct BSNavmeshInfo { char opaque[8]; };
 
 template <class T> class BSScrapArray { public: char opaque[32]; };
 

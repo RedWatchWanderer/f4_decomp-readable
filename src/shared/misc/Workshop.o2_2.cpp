@@ -57,6 +57,18 @@
 #include "shared/ScatterEntry.h"
 #include "shared/hkDiagonalizedMassProperties.h"
 #include "BSTArray_inst.h"
+#include "types/hkbEventPayload.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/hknpCompositeShape.h"
+#include "shared/hknpCollisionQueryContext.h"
+#include "types/hknpShapeCastQuery.h"
+#include "shared/hknpShapeQueryInfo.h"
+#include "shared/hknpQueryFilterData.h"
+#include "types/BGSKeyword.h"
+#include "types/TaskQueueInterface.h"
+#include "types/ScrapHeap.h"
+#include "types/hkGeometry.h"
+#include "types/hknpClosestPointsQuery.h"
 
 // @f4 0x1402451d0
 namespace ns_BSTArray_BSTEventSink_PickRefUpdateEvent_BSTArrayHeapAllocator_MoveItems {
@@ -2172,7 +2184,6 @@ enum BSEventNotifyControl
     kContinue = 0
 };
 
-class BGSKeyword;
 
 namespace LocationLinked
 {
@@ -2193,7 +2204,6 @@ struct TESObjectREFR : TESForm
     BSHandleRefObject handleRef;   // 0x20
 };
 
-class TaskQueueInterface;
 
 namespace Workshop
 {
@@ -6604,13 +6614,7 @@ void BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(Object
 
 // @f4 0x14024b340
 namespace ns_BSTBTreePolicy_RemoveImpl_TESObjectREFR {
-class TESObjectREFR;
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc
-{
-    ScrapHeap* heap;  // 00
-};
 
 template <class T>
 class BSTScrapSet
@@ -10169,9 +10173,6 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 
 
@@ -10247,7 +10248,6 @@ struct hknpAabbQuery;
 struct hknpQueryFilterData;
 struct hknpShapeQueryInfo;
 struct hknpSolverInfo;
-struct hkGeometry;
 template <class T> class hkBlockStream { public: class Writer; };
 
 class __declspec(align(16)) hknpShape : public hkReferencedObject
@@ -10811,11 +10811,6 @@ void InitializeCastShapeFunctions(int shapeMask, DispatchTable& table) {
 
 // @f4 0x140250dd0
 namespace ns_initializeUnwrapClosestPointsFunctions_Workshop {
-class hknpCollisionQueryContext;
-struct hknpClosestPointsQuery;
-struct hknpShapeQueryInfo;
-class hknpShape;
-struct hknpQueryFilterData;
 class hkTransformf;
 class hknpCollisionQueryCollector;
 
@@ -10902,11 +10897,6 @@ void _initializeUnwrapClosestPointsHandlertions(
 
 // @f4 0x140250f00
 namespace ns_initializeUnwrapShapeCastFunctions_Workshop {
-class hknpCollisionQueryContext;
-struct hknpShapeCastQuery;
-struct hknpShapeQueryInfo;
-class hknpShape;
-struct hknpQueryFilterData;
 class hkTransformf;
 class hknpCollisionQueryCollector;
 
@@ -11051,7 +11041,6 @@ struct hknpCollisionResult
 };
 
 class hknpBSWorld;
-class TESObjectREFR;
 
 struct ObjectHandle
 {
@@ -13021,9 +13010,6 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 
 
@@ -13212,16 +13198,7 @@ hknpCapsuleShape* hknpCapsuleShape::createInPlace(const hkVector4f& posA, const 
 }   // namespace ns_hknpCapsuleShape_createInPlace
 
 // @f4 0x140253090
-namespace ns_hknpTriangleShape_createTriangleShape {
 
-class hknpTriangleShape
-{
-public:
-    static hknpTriangleShape* createEmptyTriangleShape(float radius);
-    void setVertices(hkVector4f const& a, hkVector4f const& b, hkVector4f const& c);
-
-    static hknpTriangleShape* createTriangleShape(hkVector4f const& a, hkVector4f const& b, hkVector4f const& c, float radius);
-};
 
 // src: PC_PDB_2019 0x140253090
 hknpTriangleShape* hknpTriangleShape::createTriangleShape(hkVector4f const& a, hkVector4f const& b, hkVector4f const& c, float radius)
@@ -13230,7 +13207,6 @@ hknpTriangleShape* hknpTriangleShape::createTriangleShape(hkVector4f const& a, h
     shape->setVertices(a, b, c);
     return shape;
 }
-}   // namespace ns_hknpTriangleShape_createTriangleShape
 
 // @f4 0x1402530f0
 namespace ns_std_allocator_deallocate_lambda_054c0f92 {
@@ -13658,7 +13634,6 @@ Object2* hknpClosestPointsQueryResult_getHitBodyId(Object* apArg1, Object2* apAr
 }   // namespace ns_hknpClosestPointsQueryResult_getHitBodyId
 
 // @f4 0x140254280
-namespace ns_hknpShapeCastQueryResult_getHitShapeKey {
 // src: PC_PDB_2019 0x140254280  hknpShapeCastQueryResult::getHitShapeKey
 struct hknpShapeCastQueryResult
 {
@@ -13671,7 +13646,6 @@ unsigned int hknpShapeCastQueryResult::getHitShapeKey() const
 {
     return hitShapeKey;
 }
-}   // namespace ns_hknpShapeCastQueryResult_getHitShapeKey
 
 // @f4 0x140254290
 namespace ns_hknpFlippedShapeCastQueryCollector_getHits {
@@ -13713,22 +13687,15 @@ void* hkTransformf_getIdentity()
 }   // namespace ns_hkTransformf_getIdentity
 
 // @f4 0x1402542b0
-namespace ns_hkMonitorStream_getInstancePtr {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
 extern unsigned long hkMonitorStream_m_instance;  // TLS slot of the per-thread monitor stream
 
-class hkMonitorStream
-{
-public:
-	static hkMonitorStream* getInstancePtr();
-};
 
 // src: PC_PDB_2019 0x1402542b0
 hkMonitorStream* hkMonitorStream::getInstancePtr()
 {
 	return static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
 }
-}   // namespace ns_hkMonitorStream_getInstancePtr
 
 // @f4 0x1402542c0
 namespace ns_hknpLodShape_getLodSubShape {
@@ -14154,9 +14121,6 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 
 
@@ -14204,7 +14168,6 @@ struct hknpCollisionResult
     unsigned int m_hitResult;
 };
 
-struct BSTObjectArenaScrapAlloc { unsigned int m_unk00; unsigned int m_unk04; };
 
 template <class T> class BSTScrapSet;
 
@@ -14376,7 +14339,6 @@ int Workshop_hknpWorkshopCastCollector_reset(Object* apArg1)
 
 // @f4 0x140254800
 namespace ns_hknpLodShape_resolveLod {
-class hknpShape;
 
 extern const uint32_t hknpShapeKeyPath_usedBitsMaskTable[];
 
@@ -14404,7 +14366,6 @@ struct hknpShapeKeyPath
     }
 };
 
-class hknpBody;
 struct hknpShapeQueryInfo
 {
     const hknpBody* m_body;
@@ -14413,22 +14374,7 @@ struct hknpShapeQueryInfo
     hknpShapeKeyPath m_shapeKeyPath;
 };
 
-class hknpShape
-{
-public:
-    void* m_vtable;
-    uint32_t m_memSizeAndRefCount;
-    uint32_t m_padding0C;
-    uint16_t m_flags;
-    uint8_t m_numShapeKeyBits;
-    uint8_t m_dispatchType;
-};
 
-class hknpCompositeShape : public hknpShape
-{
-public:
-    uint8_t m_compositeData[0x48];
-};
 
 class hknpLodShape : public hknpCompositeShape
 {

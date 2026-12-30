@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include "shared/SettingLifetime.h"
+#include "types/BSLog.h"
 
 // @f4 0x1425c3190
 namespace ns_BSPlatform_BSBNetLogger_GetCurrentTimestamp {
@@ -583,12 +584,6 @@ extern const char* szLogFileTitle;
 extern const char* szLogFileFolder;
 extern bool bEnableLocalLogging_uValue_str;
 
-// src: PC_PDB_2019 0x141cf37f0
-class BSLog
-{
-public:
-    bool WriteEntry(const char*, bool);
-};
 
 extern BSLog* BSLog_ctor(BSLog*, const char*, const char*, bool, unsigned int, unsigned int);
 extern BSLog tLog;

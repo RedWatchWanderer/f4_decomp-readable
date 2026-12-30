@@ -30,6 +30,11 @@
 #include "Setting.h"
 #include "shared/Form.h"
 #include "BSTEventSink.h"
+#include "types/TESObjectCELL.h"
+#include "types/NiNode.h"
+#include "types/NiFogProperty.h"
+#include "types/TESFullName.h"
+#include "types/PositionPlayerEvent.h"
 
 // @f4 0x14125a680
 namespace ns_Console_lambda_3917b636_operator_call {
@@ -2316,10 +2321,6 @@ namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_059ee313 {
 // addr: 0x14053fd70
 // src: Fallout4 PC_PDB_2019 0x14053fd70 TES::ForEachLoadedCell
 
-struct TESObjectCELL {
-    char pad[0x44];
-    unsigned char cCellState;
-};
 
 struct ForEachReferenceFunc {
     void* pLambda;
@@ -2355,9 +2356,7 @@ int TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_059ee313(LocalTES* self, F
 // @f4 0x141260870
 namespace ns_TES_ForEachLoadedReference_lambda_059ee313 {
 struct GridDistantArray;
-struct NiNode;
 struct NiDirectionalLight;
-struct NiFogProperty;
 class lambda_059ee31355b11eccdb860613ab8860e8;
 typedef lambda_059ee31355b11eccdb860613ab8860e8 LoadedRefFunc;
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
@@ -2368,10 +2367,6 @@ public:
     ForEachResult GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(const ForEachReferenceFunc<LoadedRefFunc>& func);
 };
 
-struct TESFullName {
-    virtual ~TESFullName();
-    const char* cFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
@@ -2384,7 +2379,6 @@ public:
 };
 
 namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
-class PositionPlayerEvent;
 
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
 public:

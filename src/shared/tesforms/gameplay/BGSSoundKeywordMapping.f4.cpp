@@ -8,11 +8,11 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTSetKeyValuePolicy.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x1402daeb0
 namespace ns_BGSSoundKeywordMapping_GetSortedKeywordArray {
-class ScrapHeap;
-class BGSKeyword;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
 class BSScrapArrayAllocator {

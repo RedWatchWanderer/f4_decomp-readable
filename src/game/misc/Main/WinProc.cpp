@@ -1,5 +1,7 @@
 #include <stdlib.h>
 #include <string.h>
+#include "types/Main.h"
+#include "types/BSInputDeviceManager.h"
 
 // Win32 declarations (no platform SDK header is available to this unit)
 struct HWND__;
@@ -82,15 +84,6 @@ inline WORD HIWORD(unsigned __int64 aValue) { return static_cast<WORD>((aValue >
 void* operator new[](size_t aSize);
 void operator delete[](void* apPtr);
 
-class Main {
-public:
-    void SetActive(bool abValue);
-    char pad00[0x24];
-    bool bQuitGame;       // 0x24
-    bool bResetGame;      // 0x25
-    bool bFullReset;      // 0x26
-    bool bGameActive;     // 0x27
-};
 extern Main* appMain;
 extern void* spcameraPath;
 extern bool needsupdate;
@@ -115,7 +108,6 @@ public:
     void ProcessWinPCRawInput(const tagRAWINPUT* apInputData);
     void ProcessWinPCCharInput(unsigned __int64 awParam, __int64 alParam);
 };
-class BSInputDeviceManager;
 extern BSPCMouseDevice* BSInputDeviceManager_QMouse(BSInputDeviceManager* self);
 extern BSPCKeyboardDevice* BSInputDeviceManager_QKeyboard(BSInputDeviceManager* self);
 extern bool BSInputDeviceManager_IsGamepadConnected(const BSInputDeviceManager* self);

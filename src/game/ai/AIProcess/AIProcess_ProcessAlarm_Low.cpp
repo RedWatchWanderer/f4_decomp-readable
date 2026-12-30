@@ -2,6 +2,7 @@
 #include "BSSimpleList.h"
 #include "Actor.h"
 #include "AIProcess.h"
+#include "types/TESPackage.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 template <class T> class NiPointer {
@@ -83,10 +84,6 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
   return spSmartPointerOut.m_pObject != 0;
 }
 
-class TESPackage : public TESForm {
-public:
-  char packageState[0xc8 - sizeof(TESForm)];
-};
 namespace PackageNS {
 enum CRIME_TYPE : int;
 }

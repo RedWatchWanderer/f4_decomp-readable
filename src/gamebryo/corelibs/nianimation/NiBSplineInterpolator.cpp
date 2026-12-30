@@ -11,6 +11,10 @@
 #include "shared/NiRefObj.h"
 #include "NiPointer.h"
 #include "fields/NiBSplineInterpolator.h"
+#include "types/NiBSplineInterpolator.h"
+#include "types/NiBSplineData.h"
+#include "types/NiBSplineBasisData.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c558f0
 namespace ns_NiBSplineInterpolator_CopyMembers {
@@ -568,31 +572,11 @@ long long NiBSplineInterpolator_GetData(Self* self)
 }   // namespace ns_NiBSplineInterpolator_GetData
 
 // @f4 0x141c55de0
-namespace ns_NiBSplineInterpolator_SetData {
 
 
-struct NiBSplineInterpolator;
-class NiBSplineData;
-class NiBSplineBasisData;
 
-struct NiBSplineInterpolator
-{
-    void SetData(NiBSplineData*, NiBSplineBasisData*);
 
-    uint8_t unknown000[0x20];
-    NiPointer<NiBSplineData> m_spData;
-    NiPointer<NiBSplineBasisData> m_spBasisData;
-};
 
-class NiBSplineData : public NiRefObject
-{
-public:
-};
-
-class NiBSplineBasisData : public NiRefObject
-{
-public:
-};
 
 // src: PC_PDB_2019 0x141c55de0 (function name)
 // src: PDB 1.10.155 (parameter names, class names, member names, member types)
@@ -601,7 +585,6 @@ void NiBSplineInterpolator::SetData(NiBSplineData* data, NiBSplineBasisData* bas
     this->m_spData = data;
     this->m_spBasisData = basisData;
 }
-}   // namespace ns_NiBSplineInterpolator_SetData
 
 // @f4 0x141c55e90
 class NiBSplineColorInterpolator;
@@ -869,7 +852,6 @@ void* NiBSplineInterpolator_scalar_deleting_dtor(Object* apArg1, int apArg2)
 
 // @f4 0x141c56110
 namespace ns_NiBSplineInterpolator_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiBSplineInterpolator_ms_RTTI;
 
 class NiBSplineInterpolator {

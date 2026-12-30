@@ -13,9 +13,10 @@
 #include "shared/NiRefObj.h"
 #include "shared/SWFToCodeFunctionHandler.h"
 #include "shared/RefObject.h"
+#include "types/IUIMessageData.h"
+#include "types/HUDModeType.h"
 
 // @f4 0x1412ad040
-namespace ns_MessageMenuManager_ctor {
 // src: modding community (BSReadWriteLock)
 struct BSReadWriteLock
 {
@@ -59,7 +60,6 @@ MessageMenuManager::MessageMenuManager()
     for (; p != end; ++p)
         *p = 0;
 }
-}   // namespace ns_MessageMenuManager_ctor
 
 // @f4 0x1412ada10
 namespace ns_MessageMenuManager_CreateOKMessage {
@@ -401,7 +401,6 @@ enum UI_MESSAGE_RESULTS {
     kMessageResult_Ignore = 1,
 };
 
-class IUIMessageData;
 
 // A message to a menu.  src: PC_PDB_2019 (class name and layout)
 class UIMessage {
@@ -416,7 +415,6 @@ public:
 };
 
 // A kind of HUD mode.  src: PC_PDB_2019 (class name)
-class HUDModeType;
 
 // The HUD's modes.  src: PC_PDB_2019 (namespace name)
 namespace HUDMode {

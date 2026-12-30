@@ -26,6 +26,9 @@
 #include "shared/ArrayEqualFunctor.h"
 #include "BSTArray_inst.h"
 #include "Setting.h"
+#include "types/BSLeafAnimNode.h"
+#include "types/OBJ_TREE.h"
+#include "types/BSTreeNode.h"
 
 // @f4 0x140694e90
 namespace ns_BSTreeManager_ctor {
@@ -183,7 +186,6 @@ public:
   TESObjectREFR *uiUserData;
 };
 class BSTreeNode : public NiAVObject {};
-class BSLeafAnimNode : public NiAVObject {};
 
 class BSTreeManager {
 public:
@@ -311,21 +313,6 @@ struct BSTreeManager  // src: PDB 1.10.155
     void SetTreeFlexibility(TESObjectTREE* apBaseTree, float afValue, etTreePart aeTreePart);
 };
 
-struct OBJ_TREE  // src: PDB 1.10.155
-{
-    float fTrunkFlexibility;
-    float fBranchFlexibility;
-    float fTrunkAmplitude;
-    float fFrontAmplitude;
-    float fBackAmplitude;
-    float fSideAmplitude;
-    float fFrontFrequency;
-    float fBackFrequency;
-    float fSideFrequency;
-    float fUnused;
-    float fLeafAmplitude;
-    float fLeafFrequency;
-};
 
 struct TESObjectTREE  // src: PDB 1.10.155
 {
@@ -1778,9 +1765,6 @@ void NiPointerBSTreeNodeArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, 
 // @f4 0x1406989d0
 namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_Remove {
 
-// src: RTTI (class key)
-class BSLeafAnimNode : public NiRefObject {
-};
 
 
 // BSTArray<NiPointer<BSLeafAnimNode>, BSTArrayHeapAllocator>
@@ -1815,9 +1799,6 @@ void NiPointerBSLeafAnimNodeArray::Remove(uint32_t index, uint32_t count)
 // @f4 0x140698ab0
 namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Remove {
 
-// src: RTTI (class key)
-class BSTreeNode : public NiRefObject {
-};
 
 
 // BSTArray<NiPointer<BSTreeNode>, BSTArrayHeapAllocator>

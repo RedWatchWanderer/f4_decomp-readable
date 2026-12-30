@@ -226,7 +226,6 @@ void* SeenData_LoadGame(SeenData* self, void* source)
 }   // namespace ns_SeenData_LoadGame
 
 // @f4 0x140d57110
-namespace ns_IntSeenData_ctor {
 // src: PC_PDB_2019 0x140d57110 (class layout from the same build)
 class SeenData
 {
@@ -251,7 +250,6 @@ IntSeenData::IntSeenData(char acSectionX, char acSectionY)
     : cSectionX(acSectionX), cSectionY(acSectionY), pNextSection(0)
 {
 }
-}   // namespace ns_IntSeenData_ctor
 
 // @f4 0x140d57150
 namespace ns_IntSeenData_dtor {

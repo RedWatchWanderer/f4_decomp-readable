@@ -9,6 +9,8 @@
 #include "shared/BSISoundCategory.h"
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/BSIntToType.h"
+#include "NiPoint3.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -31,7 +33,6 @@ namespace BSContainer
     };
 }
 
-class NiPoint3;
 
 
 // src: PC_PDB_2019 0x141b11be0 (Deallocate); src: PDB 1.10.155 (members, Initialize, QAllocSize and QBuffer, with the bodies of the
@@ -161,11 +162,6 @@ struct BSTScatterTableEntry : public TStorage<TLookup, TStored>
     BSTScatterTableEntry* pNext;
 };
 
-// src: PDB 1.10.155 (struct template BSTScatterTableHeapAllocator)
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 namespace BSCRC32
 {

@@ -17,6 +17,11 @@
 #include "ActorState.h"
 #include "AIProcess.h"
 #include "shared/ArrayEqualFunctor.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BGSLocation.h"
+#include "types/ActorMover.h"
+#include "types/BGSKeyword.h"
+#include "types/CombatDelegateBase.h"
 
 // @f4 0x140846430
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1552,7 +1557,6 @@ public:
 };
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
@@ -1606,9 +1610,6 @@ class bhkCharacterStateChangeEvent;
 class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;
-class BGSLocation;
-class ActorMover;
-class BGSKeyword;
 class MovementControllerNPC;
 class TESPackage;
 class CombatController;
@@ -2058,12 +2059,6 @@ public:
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 };
 
-class CombatDelegateBase {
-public:
-    uint64_t pObjectPtr_pPointer;
-    uint64_t unk08;
-    void* pFunction;
-};
 
 class CombatEventSource {
 protected:
@@ -2106,10 +2101,6 @@ extern char MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apInitFence);
 
-class CombatDelegateBase {
-public:
-    void* pad00[3];
-};
 
 
 class BSTSmallArrayHeapAllocatorCore {

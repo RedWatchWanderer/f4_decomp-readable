@@ -6,6 +6,7 @@
 #include <memory>
 #include "MemoryManager.h"
 #include <string.h>
+#include "types/BSGFxFunctionBase.h"
 
 // @f4 0x1420f0290
 namespace ns_BSGFxFunctionHandler_InitFunctionHandler {
@@ -95,7 +96,6 @@ private:
 }
 }
 
-class BSGFxFunctionBase;
 class BSGFxFunctionHandler : public Scaleform::GFx::FunctionHandler
 {
 public:

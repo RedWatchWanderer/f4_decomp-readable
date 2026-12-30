@@ -2,6 +2,8 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkaAnimatedReferenceFrame.h"
+#include "types/hkaParameterizeAnimationUtil.h"
 
 // @f4 0x142013260
 namespace ns_hkaParameterizeAnimationUtil_project {
@@ -71,22 +73,9 @@ void hkaParameterizeAnimationUtil::project(
 }   // namespace ns_hkaParameterizeAnimationUtil_project
 
 // @f4 0x142013390
-namespace ns_hkaParameterizeAnimationUtil_computeLinearSpeed {
 // src: Havok 2014.1 SDK Animation/Animation/Motion/Parameterized/hkaParameterizeAnimationUtil.h:29 (declaration) and Motion/hkaAnimatedReferenceFrame.h:36-42 (virtual order); body rebuilt from the listing and PDB layouts
 
-class hkaAnimatedReferenceFrame : public hkReferencedObject
-{
-public:
-    virtual void getReferenceFrame(float time, hkQsTransformf& motionOut) const = 0;
-    virtual void getDeltaReferenceFrame(float time, float nextTime, int loops, hkQsTransformf& deltaMotionOut, float cropStartAmount, float cropEndAmount) const = 0;
-    virtual float getDuration() const = 0;
-};
 
-class hkaParameterizeAnimationUtil
-{
-public:
-    static void computeLinearSpeed(const hkaAnimatedReferenceFrame* referenceFrame, float& linearSpeedOut);
-};
 
 void hkaParameterizeAnimationUtil::computeLinearSpeed(const hkaAnimatedReferenceFrame* referenceFrame, float& linearSpeedOut)
 {
@@ -99,27 +88,15 @@ void hkaParameterizeAnimationUtil::computeLinearSpeed(const hkaAnimatedReference
     hkSimdFloat32 speed = diff.length<3>() / hkSimdFloat32::fromFloat(referenceFrame->getDuration());
     linearSpeedOut = speed.getReal();
 }
-}   // namespace ns_hkaParameterizeAnimationUtil_computeLinearSpeed
 
 // @f4 0x142013490
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hkaParameterizeAnimationUtil_computeLinearDirection {
 #define g_vectorfConstants g_vectorfConstants_2
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 #define hkSse_floatThree hkMath_hkSse_floatThree
 
-class hkaAnimatedReferenceFrame : public hkReferencedObject {
-public:
-    virtual void getReferenceFrame(float time, hkQsTransformf& out) const = 0;
-    virtual void getDeltaReferenceFrame(float start, float end, int loops, hkQsTransformf& out, float cropStart, float cropEnd) const = 0;
-    virtual float getDuration() const = 0;
-};
-class hkaParameterizeAnimationUtil {
-public:
-    static void computeLinearDirection(const hkaAnimatedReferenceFrame*, const hkVector4f&, const hkVector4f&, float&);
-};
 
 // src: PC_PDB_2019 0x142013490
 void hkaParameterizeAnimationUtil::computeLinearDirection(const hkaAnimatedReferenceFrame* referenceFrame,
@@ -136,18 +113,11 @@ void hkaParameterizeAnimationUtil::computeLinearDirection(const hkaAnimatedRefer
     rotation.decomposeRestAxis(upAxis, rest, angle);
     linearDirectionOut = angle.getReal();
 }
-}   // namespace ns_hkaParameterizeAnimationUtil_computeLinearDirection
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
 // @f4 0x142013cf0
-namespace ns_hkaParameterizeAnimationUtil_computeTurnSpeed {
-class hkaParameterizeAnimationUtil {
-public:
-    static void computeTurnSpeed(float rotationAngleR, float radiusR, float durationR,
-                                 float& outLinearSpeed, float& outAngularSpeed);
-};
 
 // src: PC_PDB_2019 0x142013cf0
 void hkaParameterizeAnimationUtil::computeTurnSpeed(float rotationAngleR, float radiusR,
@@ -178,7 +148,6 @@ void hkaParameterizeAnimationUtil::computeTurnSpeed(float rotationAngleR, float 
         outLinearSpeed = radiusR;
     }
 }
-}   // namespace ns_hkaParameterizeAnimationUtil_computeTurnSpeed
 
 // @f4 0x142014140
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -186,7 +155,6 @@ void hkaParameterizeAnimationUtil::computeTurnSpeed(float rotationAngleR, float 
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_hkaParameterizeAnimationUtil_projectPointOntoCircle {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #define hkSse_floatThree hkMath_hkSse_floatThree
@@ -194,10 +162,6 @@ namespace ns_hkaParameterizeAnimationUtil_projectPointOntoCircle {
 #define g_vectorfConstants g_vectorfConstants_2
 
 
-class hkaParameterizeAnimationUtil {
-public:
-    static void projectPointOntoCircle(const hkVector4f &pointIn, const hkVector4f &center, float radius, hkVector4f &pointOut);
-};
 
 // src: PC_PDB_2019 0x142014140
 void hkaParameterizeAnimationUtil::projectPointOntoCircle(const hkVector4f &pointIn, const hkVector4f &center, float radius, hkVector4f &pointOut) {
@@ -206,7 +170,6 @@ void hkaParameterizeAnimationUtil::projectPointOntoCircle(const hkVector4f &poin
     pointOut.mul(hkSimdFloat32::fromFloat(radius));
     pointOut.add(center);
 }
-}   // namespace ns_hkaParameterizeAnimationUtil_projectPointOntoCircle
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")

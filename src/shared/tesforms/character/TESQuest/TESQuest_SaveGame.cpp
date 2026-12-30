@@ -6,6 +6,9 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/BGSQuestObjective.h"
+#include "types/BGSLocation.h"
+#include "types/QueuedPromoteQuestTask.h"
 
 class BGSSaveGameBuffer {
 public:
@@ -76,12 +79,6 @@ struct TESQuestStage {
     uint8_t cFlags;
 };
 
-struct BGSQuestObjective {
-    uint8_t cPad00[0x1c];
-    uint16_t usIndex;
-    uint8_t cPad1e;
-    int8_t cState;
-};
 
 class BGSQuestInstanceText {
 public:
@@ -93,7 +90,6 @@ public:
     void SaveGame(BGSSaveGameBuffer* apBuffer) const;
 };
 
-class BGSLocation;
 template <class T> struct BSTScatterTableDefaultHashPolicy {};
 template <class K, class V, class S, class H, class A, unsigned int N> struct BSTScatterTableTraits {};
 
@@ -138,7 +134,6 @@ struct ObjectiveArray : BSTArray<BGSQuestObjective*, BSTArrayHeapAllocator> {
     ObjectiveConstIterator end() const { return ObjectiveConstIterator(size == 0 ? 0 : static_cast<BGSQuestObjective* const*>(data) + size); }
 };
 
-class QueuedPromoteQuestTask;
 class TESQuest : public TESForm {
 public:
     struct SaveAliasFunctor {

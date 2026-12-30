@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/Vector4.h"
+#include "types/hkbPosePredictionUtils.h"
 
 // @f4 0x141a89560
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
@@ -36,7 +37,6 @@ extern "C" unsigned long hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 // Per-thread entry of the Havok memory system.
-class hkMemoryAllocator;
 class hkMemoryRouter
 {
 public:
@@ -119,22 +119,11 @@ void hkbPosePredictionUtils::predictWorldFromModel(const hkbCharacter& character
 // @f4 0x141a89860
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_hkbPosePredictionUtils_predictWorldFromModelError {
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #define g_vectorfConstants g_vectorfConstants_2
 
 class hkbCharacter;
 
-class hkbPosePredictionUtils {
-public:
-  static void predictWorldFromModel(const hkbCharacter &character, hkReal timeOffset,
-                                    hkQsTransformf &predictedWorldFromModel);
-  static void predictWorldFromModelError(const hkbCharacter &character, hkReal timeOffset,
-                                         const hkQsTransformf &desiredTransform,
-                                         const hkQsTransformf &modelSpaceOffset,
-                                         hkQsTransformf &predictedError,
-                                         hkQsTransformf *predictedWorldFromModelOut);
-};
 
 // src: PC_PDB_2019 0x141a89860
 void hkbPosePredictionUtils::predictWorldFromModelError(const hkbCharacter &character, hkReal timeOffset,
@@ -152,7 +141,6 @@ void hkbPosePredictionUtils::predictWorldFromModelError(const hkbCharacter &char
     predictedError.setMulMulInverse(predictedError, modelSpaceOffset);
   }
 }
-}   // namespace ns_hkbPosePredictionUtils_predictWorldFromModelError
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")
 
@@ -160,7 +148,6 @@ void hkbPosePredictionUtils::predictWorldFromModelError(const hkbCharacter &char
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hkbPosePredictionUtils_predictWorldFromModelIncrementalError {
 #define g_vectorfConstants g_vectorfConstants_2
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
@@ -169,18 +156,6 @@ extern "C" const hkFloat32 real_3f800000; // 1.0f
 
 class hkbCharacter;
 
-class hkbPosePredictionUtils
-{
-public:
-    static void predictWorldFromModelError(const hkbCharacter& character, float time,
-                                          const hkQsTransformf& worldFromModel,
-                                          const hkQsTransformf& targetWorldFromModel, hkQsTransformf& errorOut,
-                                          hkQsTransformf* predictedWorldFromModel);
-    static void predictWorldFromModelIncrementalError(const hkbCharacter& character, float time, float fraction,
-                                                     const hkQsTransformf& worldFromModel,
-                                                     const hkQsTransformf& targetWorldFromModel, hkQsTransformf& errorOut,
-                                                     hkQsTransformf* predictedWorldFromModel);
-};
 
 // src: PC_PDB_2019 0x141a89e00
 void hkbPosePredictionUtils::predictWorldFromModelIncrementalError(
@@ -218,7 +193,6 @@ void hkbPosePredictionUtils::predictWorldFromModelIncrementalError(
         errorOut.setIdentity();
     }
 }
-}   // namespace ns_hkbPosePredictionUtils_predictWorldFromModelIncrementalError
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")

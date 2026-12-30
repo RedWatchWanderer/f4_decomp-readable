@@ -5,6 +5,9 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpBodyIdPair.h"
+#include "types/hknpCollisionQueryDispatcherBase.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x1414f2b80
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -112,7 +115,6 @@ enum Enum
 }
 struct hknpShape;
 class hknpWorld;
-struct hknpBodyIdPair;
 struct hknpShapeKeyMask;
 struct hknpQueryFilterData
 {
@@ -167,7 +169,6 @@ struct hknpShapeTagCodec : hkReferencedObject
                         const hknpShape* root, const hknpShape* parent, unsigned key, const hknpShape* child,
                         hknpQueryFilterData* data) const;
 };
-class hknpCollisionQueryDispatcherBase;
 struct hknpCollisionQueryContext
 {
     const hknpCollisionQueryDispatcherBase* m_dispatcher;
@@ -193,7 +194,6 @@ template <class T> class hkBlockStream
   public:
     class Writer;
 };
-class hkRefCountedProperties;
 struct hknpShape : hkReferencedObject
 {
     unsigned short m_flags;

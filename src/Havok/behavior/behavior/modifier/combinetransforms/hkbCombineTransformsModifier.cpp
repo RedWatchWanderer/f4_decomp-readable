@@ -9,6 +9,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "hkbContext.h"
 
 // @f4 0x141ecde70
 namespace ns_hkbCombineTransformsModifier_ctor {
@@ -148,7 +149,6 @@ void* hkbCombineTransformsModifier_ctor(hkbCombineTransformsModifier* apThis, Ob
 namespace ns_hkbCombineTransformsModifier_activate {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-class hkbContext;
 
 extern __m128 g_vectorfConstants_32_m128_f32_0;
 
@@ -197,7 +197,6 @@ void hkbCombineTransformsModifier_modify(void)
 }
 
 // @f4 0x141ece040
-namespace ns_hkbCombineTransformsModifier_ctor_hkFinishLoadedObjectFlag {
 class hkbNode {
 public:
   virtual ~hkbNode();
@@ -222,7 +221,6 @@ hkbCombineTransformsModifier::hkbCombineTransformsModifier(hkFinishLoadedObjectF
 {
   if (f.m_finishing) m_flagByte = 0x43;
 }
-}   // namespace ns_hkbCombineTransformsModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141ece080
 namespace ns_hkbCombineTransformsModifier_operator_new {

@@ -9,6 +9,11 @@
 #include "shared/FixedLengthMemoryManagementPol.h"
 #include "NiObjectNET.h"
 #include "BSHandleRefObject.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/NiCamera.h"
+#include "NiAVObject.h"
+#include "types/BaseExtraList.h"
 
 // src: PC_PDB_2019 0x140430040
 
@@ -82,13 +87,7 @@ bool operator==(const BSFixedString& arLeft, const char* apRight);
 extern BSFixedString BGSOpenCloseForm_OpenStringSC;
 extern BSFixedString BGSOpenCloseForm_CloseStringSC;
 
-class BGSLoadGameBuffer {
-public:
-    char* LoadStringA(char* apBuffer);
-};
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 class IAnimationStreamReadBase_AnimationStreamLoadGame_dtor {
 public:
@@ -126,7 +125,6 @@ public:
 };
 
 
-class NiCamera;
 struct NiUpdateData {
     NiUpdateData(float afTime, uint32_t auiFlags) : fTime(afTime), pCamera(0), uiFlags(auiFlags), uiUpdateMask(0), uiRenderObjects(0) {}
 
@@ -137,10 +135,6 @@ struct NiUpdateData {
     uint32_t uiRenderObjects;
 };
 
-class NiAVObject : public NiObjectNET {
-public:
-    void UpdateSelected(NiUpdateData& arData);
-};
 
 class NiControllerManager {
 public:
@@ -169,12 +163,6 @@ public:
     bool bFlag;
 };
 
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(uint8_t aeType) const;
-
-    char pad00[0x18];
-};
 
 class ExtraDataList {
 public:

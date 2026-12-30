@@ -19,13 +19,14 @@
 #include "shared/HandleManager.h"
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
+#include "types/ExtraDataList.h"
 
 extern uint8_t Workshop_ExpandActiveEditRequested;
 extern uint8_t Workshop_MultiSelect;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > WorkshopRefHandle;
 extern WorkshopRefHandle Workshop_hPlacementItem;
-class BGSKeyword;
-class TBO_InstanceData;
 extern BGSKeyword* WorkshopStackedItemParentObject_pForm;
 extern BGSKeyword* Workshop_WorkshopItemKeyword_pForm;
 extern BGSKeyword* Workshop_WorkshopKeyword_pForm;
@@ -258,10 +259,6 @@ NiPoint3A* NiTransform_operator_mul_NiPoint3(const NiTransform* transform, NiPoi
 uint32_t BSTArray_Add_TESObjectREFR(RefArray* array, WorkshopRefSmartPointer aItem);
 void BSTBTreePolicy_IterateNode_lambda_0dd64cbf(ScrapSetNode* node, QueryWrapper** wrapper);
 namespace TESHavokUtilities { TESObjectREFR* FindBodyIdRef(const hknpBSWorld& world, hknpBodyId bodyId); }
-class ExtraDataList {
-public:
-    TESObjectREFR* GetLinkedRef(BGSKeyword* keyword, bool flag) const;
-};
 bool TESObjectREFR_IsSpline(TESObjectREFR* refr);
 bool Actor_IsImmobile(const Actor* refr);
 void BSTBTreePolicy_dtor_TESObjectREFR_BSTScrapSet(ScrapArena* arena);

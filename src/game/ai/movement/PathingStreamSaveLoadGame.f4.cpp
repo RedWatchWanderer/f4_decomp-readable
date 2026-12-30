@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "BSIntrusiveRefCounted.h"
 #include "shared/BSPathingStreamRead.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140f40360
 namespace ns_BSTArray_Add_BSPathingRequest {
@@ -609,16 +610,6 @@ public:
     unsigned int Add(K akKey, V aValue);   // 0x140f40430
 };
 
-// src: PC_PDB_2019 (BSPathingStreamRead: the pathing save-game reader)
-class BSPathingStreamRead
-{
-public:
-    virtual ~BSPathingStreamRead();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void ReadUInt32(unsigned int& auiValue);   // src: reasoned name (reads the 4-byte key)
-};
 
 // src: reasoned (the play-idle results are not created by the stream: the dummy factory reads nothing)
 struct IMovementPlayIdleResultDummyFactory
@@ -913,7 +904,6 @@ struct BSTTuple
     B second;
 };
 
-class ScrapHeap;
 
 class BSScrapArrayAllocator
 {

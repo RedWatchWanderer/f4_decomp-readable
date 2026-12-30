@@ -9,6 +9,11 @@
 #include "shared/TESPackageData.h"
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
+#include "types/TESConditionItem.h"
+#include "types/TESCombatStyle.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSLocation.h"
+#include "types/BGSIdleCollection.h"
 
 // @f4 0x140717de0
 namespace ns_TESPackage_SetNeverRun {
@@ -394,7 +399,6 @@ public:
   void LoadVMData(TESFile *apFile) const;
   void LoadSoundTagComponent(TESFile *apFile);
 };
-class TESConditionItem;
 class TESCondition {
 public:
   TESConditionItem* pHead;
@@ -530,7 +534,6 @@ public:
   TESCustomPackageData(TESFile *apFile, PACK_CUSTOM_DATA aData);
   char state[0x38];
 };
-class TESCombatStyle;
 class TESQuest;
 
 class TESPackage : public TESForm {
@@ -1191,8 +1194,6 @@ TESWorldSpace* TESPackage::GetLocationWorld(Actor* apActor)
 // @f4 0x14071ac90
 namespace ns_TESPackage_GetSecondLocationWorld {
 class TESWorldSpace;
-class BGSKeyword;
-class BGSLocation;
 class TESPackage;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -1474,7 +1475,6 @@ public:
 // src: PC_PDB_2019 (TESPackage: its TESForm base is at 0; 0xc8 bytes)
 class TESPackageData;
 class PackageTarget;
-class BGSIdleCollection;
 class TESConditionItem;
 class TESCombatStyle;
 class TESQuest;

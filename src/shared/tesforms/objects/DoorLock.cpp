@@ -12,6 +12,12 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "types/TESObjectCELL.h"
+#include "TESObjectREFR.h"
+#include "types/REFR_LOCK.h"
+#include "types/ActorLockData.h"
+#include "types/DoorLock.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x14030a220
 namespace ns_DoorLock_lambda_3763db3e_ctor {
@@ -348,49 +354,16 @@ bool Requirement::DoorLock_CanActorIgnoreDoorLock_Actor(Actor* actor, void* unus
 }   // namespace ns_DoorLock_CanActorIgnoreDoorLock_Actor
 
 // @f4 0x14030aaf0
-namespace ns_DoorLock_CanActorUnlockDoorLock_ActorLockData {
 // DoorLock_CanActorUnlockDoorLock_ActorLockData - DoorLock::CanActorUnlockDoorLock
 // src: PC_PDB_2019 0x14030aaf0
 
 // src: PDB 1.10.155
 struct TESKey;
-struct TESForm;
-struct TESObjectCELL;
 struct TESGlobal;
 struct TESActorBase;
-struct TESObjectREFR;
 
-// src: PDB 1.10.155
-struct REFR_LOCK {
-    unsigned __int8 cBaseLevel;
-    TESKey *pKey;
-    char cFlags;
-    unsigned int uiNumTries;
-};
 
-// src: PDB 1.10.155
-struct ActorLockData {
-    TESActorBase *pActorBase;
-    TESKey *pKey1;
-    TESKey *pKey2;
-    TESKey **pOtherKeysA;
-    unsigned __int8 cOtherKeyCount;
-    bool bHasLockPick;
-    bool bIsAlarmed;
-    bool bIsGuard;
-};
 
-// src: PDB 1.10.155
-struct DoorLock {
-    REFR_LOCK LockData;
-    TESObjectCELL *pDoorCell;
-    TESObjectCELL *pTeleportDoorCell;
-    TESForm *pOwnershipForm;
-    int iOwnershipRank;
-    TESGlobal *pOwnershipGlobal;
-
-    bool CanActorUnlockDoorLock(const ActorLockData &arActorLockData, TESObjectREFR *apDoorRef, bool &abOutMustPick) const;
-};
 
 // DoorLock::CanActorIgnoreDoorLock  // src: PC_PDB_2019
 bool DoorLock_CanActorIgnoreDoorLock_ActorLockData(const DoorLock *this_, const ActorLockData *arActorLockData, bool aFlag);
@@ -443,7 +416,6 @@ bool DoorLock::CanActorUnlockDoorLock(const ActorLockData &arActorLockData, TESO
 
     return false;
 }
-}   // namespace ns_DoorLock_CanActorUnlockDoorLock_ActorLockData
 
 // @f4 0x14030acc0
 // src: REASONED initializes the selected object fields to their observed default values.
@@ -1184,7 +1156,6 @@ uint32_t GatherKeysFunctor_operator_call(Obj* self, Form** pp)
 // @f4 0x14030b9c0
 namespace ns_BSTArray_TESKey_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

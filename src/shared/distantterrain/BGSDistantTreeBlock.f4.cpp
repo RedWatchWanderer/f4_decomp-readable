@@ -16,6 +16,17 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "shared/NiBinaryStream.h"
+#include "types/BGSTerrainNode.h"
+#include "types/BSMultiStreamInstanceTriShape.h"
+#include "types/BSTriShape.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiCullingProcess.h"
+#include "types/NiCollisionObject.h"
+#include "types/BGSDistantObjectBlock.h"
+#include "types/BGSTerrainChunk.h"
+#include "types/BGSTerrainManager.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSDistantTreeBlock.h"
 
 // @f4 0x1407af600
 namespace ns_BGSBttDB_DBTraits_Create {
@@ -288,18 +299,7 @@ public:
     __forceinline bool SetAt(const Key& aKey, const Value& aValue) { return this->SetAtImpl(aKey, aValue); }
 };
 
-class BGSTerrainNode;
-class BSMultiStreamInstanceTriShape;
 
-// a counted pointer to a ref-counted object; its default constructor clears it
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (class BGSDistantTreeBlock, 136 bytes)
 class BGSDistantTreeBlock
@@ -375,14 +375,10 @@ void BGSDistantTreeBlock::AddTree(unsigned int uiType, InstanceData const& apIns
 namespace ns_BGSDistantTreeBlock_Attach {
 class NiAVObject;
 class NiNode;
-class BSTriShape;
 class BSGeometry;
 class NiShadeProperty;
 class NiTimeController;
 class NiStream;
-class NiCloningProcess;
-class NiCullingProcess;
-class NiCollisionObject;
 struct NiRTTI;
 
 // src: modding community, intrusive ownership of scene graph objects
@@ -597,10 +593,7 @@ public:
     }
 };
 
-class BGSDistantObjectBlock;
 class BGSDistantTreeBlock;
-class BGSTerrainChunk;
-class BGSTerrainManager;
 
 // src: reasoned from terrain nodes' child links and tile coordinates
 class BGSTerrainNode
@@ -1337,12 +1330,6 @@ void BGSDistantTreeBlock::AllocateStaticData(TESWorldSpace* apWorld)  // src: PC
 namespace ns_BGSDistantTreeBlock_SetupInstanceVB {
 // src: PC_PDB_2019 0x1407b1290
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t bytes, size_t alignment);
-    void Deallocate(void* memory);
-};
 
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer[];
@@ -1601,7 +1588,6 @@ public:
     ~BSFixedString();
 };
 
-class BGSDistantTreeBlock;
 namespace BGSBttDB { struct DBTraits {}; }
 
 namespace BSResource {
@@ -1836,8 +1822,6 @@ struct EntryDBTraits {
 
 }  // namespace BSResource
 
-class BGSTerrainNode;
-class BGSDistantTreeBlock;
 
 namespace BGSBttDB {
 struct DBTraits {
@@ -2203,7 +2187,6 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
 
 // @f4 0x1407b6e60
 namespace ns_BSResource_Streamer_ReleaseRequestList_BGSDistantTreeBlock {
-class BGSDistantTreeBlock;
 class BSFixedString {
 public:
     const char* data;
@@ -2330,7 +2313,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-class BGSDistantTreeBlock;
 
 namespace BGSBttDB {
     struct DBTraits {

@@ -19,6 +19,8 @@
 #include "shared/Vector3.h"
 #include "NiPointer.h"
 #include "Setting.h"
+#include "types/NiCamera.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x1407c0e20
 namespace ns_BGSTerrainManager_lambda_3917b636_operator_call {
@@ -1103,7 +1105,6 @@ static inline XMMATRIX XMMatrixRotationZ(float Angle) {
     M.r[3] = DirectX_g_XMIdentityR2;
     return M;
 }
-class NiCamera;
 class NiUpdateData {
 public:
     float fTime;
@@ -1125,7 +1126,6 @@ class NiDirectionalLight;
 class ShadowSceneNode;
 class TESObjectCELL;
 class TESWorldSpace;
-class ExtraDataList;
 class TES;
 class BSDistantObjectInstanceRenderer;
 

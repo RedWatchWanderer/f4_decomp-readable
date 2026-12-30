@@ -3,8 +3,8 @@
 #include "BSHandleRefObject.h"
 #include "shared/CombatRange.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/HandleManager.h"
 
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>

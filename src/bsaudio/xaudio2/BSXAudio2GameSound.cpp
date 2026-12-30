@@ -35,6 +35,13 @@
 #include "BSTEventSource.h"
 #include "Setting.h"
 #include "fields/BSXAudio2StreamState.h"
+#include "types/BSXAudio2StreamState.h"
+#include "types/BSAudioDataSrcBase.h"
+#include "shared/BSISoundCategory.h"
+#include "shared/BSISoundOutputModel.h"
+#include "shared/BSIAudioEffectChain.h"
+#include "types/BSGameSound.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x141afab40
 namespace ns_BSXAudio2GameSound_ctor {
@@ -108,7 +115,6 @@ public:
 struct IXAudio2VoiceCallback { virtual void OnVoiceProcessingPassStart(uint32_t); };
 struct BSXAudio2StreamEvent;
 struct IXAudio2SourceVoice;
-struct BSXAudio2StreamState;
 template <class T> struct BSTSmartPointer {
     BSTSmartPointer() : pPointer(0) {}
     T* pPointer;
@@ -936,11 +942,6 @@ struct BSXAudio2StreamEvent {
     EventType eType;
 };
 
-// The stream state of a streamed sound.  src: PC_PDB_2019 (BSXAudio2StreamState)
-class BSXAudio2StreamState {
-public:
-    uint32_t GetActivePacketCount() const;  // src: PC_PDB_2019 0x141af7460
-};
 
 // An intrusive smart pointer.  src: PC_PDB_2019 (BSTSmartPointer<BSXAudio2StreamState, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
@@ -952,51 +953,6 @@ public:
 };
 
 // A playing sound.  src: PC_PDB_2019 (BSGameSound, 200 bytes)
-class BSAudioDataSrcBase;
-class BSISoundCategory;
-class BSISoundOutputModel;
-class BSIAudioEffectChain;
-class BSGameSound {
-public:
-    virtual ~BSGameSound();
-
-    // BSTSmallArray<BSAudioMonitor::Request, 3> MonitorsA, not modelled yet.
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t File;
-    uint64_t unk50;
-    uint64_t QueuedMessages_pHead;
-    uint64_t QueuedMessages_pTail;
-    BSAudioDataSrcBase* spSource;
-    const BSISoundCategory* pCategory;
-    const BSISoundOutputModel* pOutputModel;
-    const BSIAudioEffectChain* pEffectChain;
-    uint64_t uiLastPositionSetTime;
-    uint32_t uiSoundID;
-    uint32_t uiSoundTypeFlags;
-    uint32_t uiStateFlags;
-    uint32_t uiSourceID;
-    uint32_t uiAlternateID;
-    float fCurrentVolume;
-    float fDistanceToListener;
-    float fInitialFrequencyMult;
-    float fCurrentFreqModifier;
-    uint16_t usStaticAttenuation;
-    uint16_t usSystemAttenuation;
-    uint16_t usDistanceAttenuation;
-    uint16_t usFaderAttenuation;
-    uint8_t ucFreqBase;
-    uint8_t ucFreqVariance;
-    uint8_t ucPriority;
-    uint8_t ucMaxDistCoeff;
-    uint8_t ucReverbIndex;
-};
 
 // The XAudio2 voice callback interface.  src: PC_PDB_2019 (IXAudio2VoiceCallback)
 class IXAudio2VoiceCallback {
@@ -1658,7 +1614,6 @@ public:
 
 void BSXAudio2StreamState_UnregisterForStreamEvents(void* target, void* argument);
 
-class BSXAudio2StreamState;
 class BSXAudio2GameSound
 {
 public:
@@ -2318,7 +2273,6 @@ void* BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_ctor(void* apArg
 
 // @f4 0x141aff470
 namespace ns_BSTScatterTableBase_ctor_float_BSTScatterTableScrapAllocator {
-class ScrapHeap;
 struct MemoryManager {
     ScrapHeap* GetThreadScrapHeap();
 };

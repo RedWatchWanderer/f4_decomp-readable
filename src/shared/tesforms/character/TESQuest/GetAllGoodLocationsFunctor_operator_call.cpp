@@ -8,6 +8,9 @@
 #include "TESObjectREFR.h"
 #include "shared/TESCondition.h"
 #include "shared/ConditionCheckParams.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSEncounterZone.h"
+#include "types/BGSLocAlias.h"
 
 // Names and layouts: src: PDB 1.10.155 unless noted.
 
@@ -20,11 +23,9 @@ namespace BSContainer
     };
 }
 
-class BGSKeyword;
 class TBO_InstanceData;
 class TESQuest;
 class ExtraDataList;
-class BGSEncounterZone;
 
 // One bit of a flags word.
 template <unsigned Bit>
@@ -64,15 +65,6 @@ public:
 };
 
 
-// The alias of a quest that a location is looked for.
-class BGSLocAlias
-{
-public:
-    unsigned char pad00[0x1c];
-    unsigned int uiFlags;        // 0x1c
-    unsigned char pad20[0x20];
-    TESCondition* pConditions;   // 0x40
-};
 
 // BSTArray<BGSLocation*,BSScrapArrayAllocator>
 typedef BSTArray<BGSLocation*, BSScrapArrayAllocator> LocationArray;

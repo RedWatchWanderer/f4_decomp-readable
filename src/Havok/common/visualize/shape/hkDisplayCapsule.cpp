@@ -11,6 +11,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "types/hkGeometry.h"
 
 // @f4 0x141928e60
 namespace ns_hkDisplayCapsule_ctor {
@@ -18,7 +19,6 @@ struct hkDisplayCapsule;
 struct Object2;
 struct Object3;
 
-class hkGeometry;
 struct hkDisplayCapsule
 {
     void* m0; // +0x0

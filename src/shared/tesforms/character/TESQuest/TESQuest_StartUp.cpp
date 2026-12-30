@@ -15,6 +15,13 @@
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/HandleManager.h"
+#include "types/BGSLocationRefType.h"
+#include "types/BGSKeyword.h"
+#include "types/ScrapHeap.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "shared/QUEST_DATA.h"
 
 // src: PC_PDB_2019 0x1405d9b50 (function name)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases and layouts of the stand-in types; untouched ranges are gaps named by their offset)
@@ -31,18 +38,14 @@ inline void operator delete(void* apPtr)
     MemoryManager::Instance().Deallocate(apPtr, false);
 }
 
-class HandleManager;
 class TESFile;
 class TESObjectREFR;
 class TESQuest;
 class BGSLocation;
-class BGSLocationRefType;
-class BGSKeyword;
 class TESContainer;
 class ExtraDataList;
 class BGSBaseAlias;
 struct SpecialRefData;
-class ScrapHeap;
 
 namespace BSStringPool
 {
@@ -317,19 +320,7 @@ public:
     BSTSmallArray() {}
 };
 
-// src: PDB 1.10.155 (class and member)
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
 
-    ScrapHeap* pScrapHeap;
-};
-
-// src: PDB 1.10.155 (base, Allocate and its parameter)
-struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase
-{
-    void* Allocate(unsigned int auiSize) const;
-};
 
 // src: PDB 1.10.155 (members, the node layout of a 128-byte page: 8 entries and 9 child nodes, with uiAllocatedSize 8)
 template <class KeyType, class StoredType, class EntryType, class NodeAllocator, unsigned int PageBytes, unsigned int Option>
@@ -560,14 +551,6 @@ extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern BSFixedString BGSRefAlias_Type;                 // BGSRefAlias::Type
 extern BSFixedString BGSRefAlias_CollType;                 // BGSRefAlias::CollType
 
-// src: PDB 1.10.155 (struct, members, the size, 0x8)
-struct QUEST_DATA
-{
-    float fQuestDelayTime;        // 00
-    unsigned short usFlags;       // 04
-    unsigned char ucPriority;     // 06
-    unsigned char ucQuestType;    // 07
-};
 
 // src: PDB 1.10.155 (class, base, members at their offsets, the size, 0x2f0)
 class TESQuest : public TESForm

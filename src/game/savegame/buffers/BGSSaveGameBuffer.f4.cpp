@@ -1,6 +1,7 @@
 // Functions of game/savegame/buffers/BGSSaveGameBuffer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "shared/BGSSaveLoadBuffer.h"
 
 // @f4 0x140d0a110
 namespace ns_BGSSaveGameBuffer_ExpandBuffer {
@@ -29,13 +30,6 @@ struct SaveLoadState
 };
 extern SaveLoadState* pSaveLoadManager;
 
-class BGSSaveLoadBuffer
-{
-public:
-    void AllocateBuffer(unsigned int auiSize);
-
-    char* pBuffer;  // 00
-};
 
 class BGSSaveGameBuffer
 {

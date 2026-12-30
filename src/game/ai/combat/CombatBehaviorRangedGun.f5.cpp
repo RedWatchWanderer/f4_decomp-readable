@@ -25,6 +25,9 @@
 #include "shared/TESObjectWEAP.h"
 #include "shared/BGSObjectInstanceT.h"
 #include "shared/HandleManager.h"
+#include "types/CombatGroup.h"
+#include "types/CombatBlackboard.h"
+#include "types/ActionOutput.h"
 
 // @f4 0x14088f050
 namespace ns_CombatBehaviorContextGun_GetDesiredGunState {
@@ -318,8 +321,6 @@ struct ActorRef {
   }
 };
 
-class CombatGroup;
-class CombatBlackboard;
 template <class T> class CombatFlagsT;
 class CombatController {
 public:
@@ -395,14 +396,6 @@ public:
   enum ACTIONPRIORITY {};
   ACTIONPRIORITY ePriority;
   Data ActionData;
-};
-class ActionOutput {
-public:
-  BSFixedString AnimEvent, TargetAnimEvent;
-  int iResult;
-  class TESIdleForm *pSequence;
-  const TESIdleForm *pAnimObjIdle;
-  unsigned uiSequenceIndex;
 };
 class BGSActionData : public ActionInput, public ActionOutput {
 public:

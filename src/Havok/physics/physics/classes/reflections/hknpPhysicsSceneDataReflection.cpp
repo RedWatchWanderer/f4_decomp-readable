@@ -9,6 +9,7 @@
 #include "shared/Geometry.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
+#include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141e06e70
 // Same code as 0x1414d8440 (matched). Original name unknown.
@@ -43,10 +44,6 @@ namespace ns_getVtablehknpPhysicsSceneData {
 // addr: 0x141de5db0
 // src: reasoned from disassembly of hkGeometry construction
 
-struct hkFinishLoadedObjectFlag
-{
-    int m_finishing;
-};
 
 extern "C" {
 void hknpPhysicsSceneData_ctor(Geometry* self, hkFinishLoadedObjectFlag flag);
@@ -95,11 +92,6 @@ void cleanupLoadedObjecthknpRefWorldCinfo(Object* apArg1)
 
 // @f4 0x141e06f00
 namespace ns_getVtablehknpRefWorldCinfo {
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_flag;
-};
 
 struct Target
 {

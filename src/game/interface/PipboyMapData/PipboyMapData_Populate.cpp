@@ -14,6 +14,9 @@
 #include <windows.h>
 #include <new>
 #include <stdlib.h>
+#include "types/BGSActorCellEvent.h"
+#include "AIProcess.h"
+#include "types/ActorMover.h"
 
 // src: PC_PDB_2019 0x140c239f0
 // Game/Interface/PipboyMapData.cpp
@@ -31,7 +34,6 @@ class BGSLocation;
 class BGSKeyword;
 class TESObjectCELL;
 struct PlayerUpdateEvent;
-struct BGSActorCellEvent;
 struct TESLocationClearedEvent;
 namespace ActorValueEvents
 {
@@ -498,8 +500,6 @@ private:
 class TESFileArray;
 class TESBoundObject;
 class TESForm;
-class AIProcess;
-class ActorMover;
 class MovementControllerNPC;
 class TESPackage;
 class CombatController;

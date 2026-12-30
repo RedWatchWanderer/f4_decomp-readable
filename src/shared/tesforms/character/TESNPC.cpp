@@ -68,6 +68,29 @@
 #include "NiPointer.h"
 #include "fields/TESNPC.h"
 #include "fields/Actor.h"
+#include "types/BGSRelationship.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/TESActorBaseData.h"
+#include "types/BGSHeadPart.h"
+#include "types/TESClass.h"
+#include "types/TESPackage.h"
+#include "types/TESRace.h"
+#include "types/BGSPreviewTransform.h"
+#include "types/BGSSoundTagComponent.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BSGeometrySegmentData.h"
+#include "types/TESModel.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSOverridePackCollection.h"
+#include "types/BGSForcedLocRefType.h"
+#include "types/BGSNativeTerminalForm.h"
+#include "types/BGSColorForm.h"
+#include "types/BSFixedStringCS.h"
+#include "types/BSFaceGenNiNode.h"
+#include "types/DismemberedLimb.h"
+#include "types/BGSSaveFormBuffer.h"
 
 // @f4 0x1405ae4c0
 namespace ns_TESNPC_lambda_3917b636_operator_call {
@@ -1469,15 +1492,6 @@ public:
     const char* pData;
 };
 
-class TESModel
-{
-public:
-    virtual ~TESModel();
-    virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6();
-    virtual const char* GetModel();         // slot 7
-
-    char pad08[0x28];
-};
 
 class TESRace
 {
@@ -2525,7 +2539,6 @@ public:
     void UnregisterSink(BSTEventSink<T>* apSink);
 };
 
-class BGSSoundDescriptorForm;
 
 namespace BGSAudio {
 void PlayOneShot(const BGSSoundDescriptorForm* apSound, uint32_t auiFlags, const NiPoint3* apPosition, NiAVObject* apObject);
@@ -2565,23 +2578,8 @@ public:
     TESRace* pFormRace;
 };
 
-class BGSOverridePackCollection {
-public:
-    virtual ~BGSOverridePackCollection();
-    uint8_t pad08[0x30];
-};
 
-class BGSForcedLocRefType {
-public:
-    virtual ~BGSForcedLocRefType();
-    uint8_t pad08[0x08];
-};
 
-class BGSNativeTerminalForm {
-public:
-    virtual ~BGSNativeTerminalForm();
-    uint8_t pad08[0x08];
-};
 
 class TESNPC
     : public TESActorBase
@@ -4207,7 +4205,6 @@ namespace ns_TESNPC_GetHairColor {
 // src: PC_PDB_2019 0x1405b5040 (function name)
 // src: PDB 1.10.155 (class, member, method and enumerator names, bases, layouts)
 
-class BGSColorForm;
 class TESRace;
 
 
@@ -5084,9 +5081,6 @@ namespace ns_TESNPC_ClearStaticData {
 // addr: 0x1405b75e0
 // src: public symbol PC_PDB_2019 0x1405b75e0
 
-struct BSFixedStringCS {
-    const char* data;
-};
 
 struct Entry {
     uint64_t key;
@@ -5223,7 +5217,6 @@ extern "C" void TESNPC_InitValues(Cls* self)
 
 // @f4 0x1405b8d90
 namespace ns_TESNPC_InitParts {
-class BSFaceGenNiNode;
 class TESObjectARMO;
 class TESRace {
 public:
@@ -5255,7 +5248,6 @@ public:
 };
 typedef BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> BipedAnimPtr;
 
-class DismemberedLimb;
 class ExtraDismemberedLimbs {
 public:
   char extraHeader[0x30];
@@ -5593,7 +5585,6 @@ bool TESNPC::GetFaceGenGeomFileName(char* apFileName) const
 
 // @f4 0x1405b9050
 namespace ns_TESNPC_GenerateFlattenedHeadPartArray {
-class BGSHeadPart;
 template <class T>
 class BSScrapArray;
 
@@ -6191,7 +6182,6 @@ struct ScopedMemoryContext
 };
 
 class ActorValueInfo;
-class TESClass;
 
 class ActorValue
 {
@@ -7237,12 +7227,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (TESPackage, 200 bytes)
-class TESPackage : public TESForm
-{
-public:
-    bool QualifyAsCurrentPackage(Actor* apActor);
-};
 
 // src: PC_PDB_2019 (BGSListForm, 72 bytes: ArrayOfForms at 0x20)
 class BGSListForm : public TESForm
@@ -8773,8 +8757,6 @@ void TESNPC_FreeDefaultNPC()
 
 // @f4 0x1405c0110
 namespace ns_TESNPC_QUsingAlternateHeadPartList {
-class BGSHeadPart;
-class TESRace;
 class TESNPC;
 
 namespace BSCRC32 {
@@ -9474,12 +9456,7 @@ public:
 
 class BGSTransform;
 
-class BGSPreviewTransform : public BaseFormComponent {
-public:
-    BGSTransform* transform;
-};
 
-class BGSSoundTagComponent : public BaseFormComponent {};
 
 class TESObject : public TESForm {};
 
@@ -9553,10 +9530,6 @@ public:
 
 class TESLevItem : public TESBoundObject, public TESLeveledList {};
 
-class Actor {
-public:
-    uint16_t GetLevel() const;
-};
 
 class PlayerCharacter : public Actor {};
 
@@ -10891,11 +10864,6 @@ public:
     BSSkin::Instance* spSkinInstance;   // 0x140
 };
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc
-{
-    ScrapHeap* pScrapHeap;
-};
 
 template <class T, class A, int N>
 class BSTObjectArena : public A
@@ -11332,13 +11300,6 @@ class BSGeometry;
 class NiExtraData;
 class BGSBodyPartData;
 
-// Stand-ins at the PDB offsets; virtual slots from the listing.
-class BSGeometrySegmentData {
-public:
-    unsigned int GetNumPrimitives(unsigned int auiSegmentIndex, unsigned int auiSubSegmentIndex) const;
-    char m_object[0x38];
-    unsigned int uiSegToZeroMap;   // 0x38
-};
 class NiObjectNET {
 public:
     virtual ~NiObjectNET();
@@ -13829,16 +13790,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-// src: PC_PDB_2019 (class and member names)
-class BGSRelationship {
-public:
-    enum RELATIONSHIP_LEVEL {
-        RELATIONSHIP_LEVEL_LOVER = 0
-    };
-
-    RELATIONSHIP_LEVEL GetRelationshipLevel() const;
-    static int GetRelationshipValue(RELATIONSHIP_LEVEL aeLevel);
-};
 
 // src: PC_PDB_2019 (class and field names)
 struct FindMinMaxRelationships {
@@ -14785,8 +14736,6 @@ public:
     virtual BSGeometry* IsGeometry();
 };
 
-class NiTimeController;
-class NiExtraDataContainer;
 class NiObjectNET : public NiObject
 {
 public:
@@ -15370,16 +15319,6 @@ struct TESForm {
     uint8_t pad1B[5];
 };
 
-struct TESActorBaseData {
-    virtual void vfunc00();
-    virtual void vfunc01();
-    virtual void vfunc02();
-    virtual void vfunc03();
-    virtual void vfunc04();
-    virtual void vfunc05();
-    virtual void vfunc06();
-    virtual void CopyFromTemplateForms(bool a_arg);
-};
 
 struct TESNPC : TESForm {
     uint64_t unk20[9];
@@ -16010,11 +15949,6 @@ namespace BGSCharacterMorph {
     struct Group;
 }
 
-class TESRace {
-public:
-    BGSCharacterMorph::Preset* GetMorphPreset(uint32_t key) const;
-    const BGSCharacterMorph::Group* GetOwnerMorphGroupForPreset(uint32_t key) const;
-};
 
 struct MorphRaceOwner {
     uint8_t pad00[0x1b8];
@@ -16119,7 +16053,6 @@ struct ScatterTable
 };
 
 // TESNPC::SaveGame lambda functor  // src: PDB 1.10.155
-class BGSSaveFormBuffer;
 struct SaveGameFunctor
 {
     void* apSaveGameBuffer;
@@ -17175,20 +17108,7 @@ extern "C" bool TESFile_GetChunkFormID_TESFurniture(void* self, uint64_t* out)
 namespace ns_TESForm_InitItemTT_BGSHeadPart_TESForm_DefaultFormIDResolver_BGSHeadPart {
 class TESFile;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
 
-    TESFile* GetFile(int aIndex);
-    static void AddCompileIndex(unsigned int& aFormID, TESFile* apFile);
-};
-
-class BGSHeadPart : public TESForm
-{
-public:
-    virtual ~BGSHeadPart();
-};
 
 TESForm* TESForm_GetFormByNumericID(unsigned int aFormID);
 
@@ -18925,7 +18845,6 @@ unsigned __int64 BGSObjectInstanceT_TESObjectARMO_ctor_BGSObjectInstance(unsigne
 // @f4 0x1405ca990
 namespace ns_BSScrapArray_BGSHeadPart_ctor_uint {
 // A scratch-memory allocator: a block pointer, a second pointer and a capacity.
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* field_00;
@@ -20322,9 +20241,6 @@ int BSTHashMapBase_CopyKV_operator_call_BGSCharacterMorph(void* apArg1)
 
 // @f4 0x1405cd110
 namespace ns_TESForm_DefaultFormIDResolver_BGSHeadPart_operator_call {
-// src: RTTI
-class BGSHeadPart : public TESForm {
-};
 
 struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);

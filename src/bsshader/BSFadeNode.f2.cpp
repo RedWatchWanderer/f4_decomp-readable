@@ -7,15 +7,14 @@
 #include <math.h>
 #include "NiPoint3.h"
 #include "NiTransform.h"
+#include "types/NiPlane.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiCamera.h"
+#include "types/NiUpdateData.h"
 
 // @f4 0x1427d0ba0
 namespace ns_BSFadeNode_OnVisible_NiCullingProcess {
 class NiCullingProcess;
-class NiPlane {
-public:
-  NiPoint3 normal;
-  float constant;
-};
 class NiBound {
 public:
   int WhichSide(const NiPlane &plane) const;
@@ -435,7 +434,6 @@ bool BSFadeNode::UpdateFadeAmount(float maxAlpha, const FadeView &view) {
 // @f4 0x1427d1660
 namespace ns_BSFadeNode_DetermineMeshLODLevel {
 struct ObjectFlags { unsigned __int64 value; void clear(unsigned __int64 bit) { value &= ~bit; } void set(unsigned __int64 bit) { value |= bit; } };
-class NiCollisionObject;
 struct NiAVObject {
     unsigned char transformsAndBound[0x100];
     NiCollisionObject* collisionObject;
@@ -529,15 +527,6 @@ void BSFadeNode_DetermineMeshLODLevel(BSFadeNode* object, float distance)
 
 // @f4 0x1427d1970
 namespace ns_BSFadeNode_UpdateSelectedDownwardPass {
-class NiCamera;
-struct NiUpdateData
-{
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 struct BSFadeNode
 {

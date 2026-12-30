@@ -10,6 +10,12 @@
 #include <float.h>
 #include "NiAVObject.h"
 #include "shared/TESDataHandler.h"
+#include "types/BGSMaterialType.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/TESObjectCELL.h"
+#include "types/TESObjectLAND.h"
+#include "types/TESLandTexture.h"
+#include "types/BGSDefaultObject.h"
 
 typedef hkHandle<unsigned short, 0xffff, struct hknpMaterialIdDiscriminant> hknpMaterialId;
 class hknpCollisionFilter;
@@ -86,11 +92,6 @@ public:
   int m_initialCapacity;
 };
 
-class BGSMaterialType {
-public:
-  char materialData[0x68];
-  unsigned uiMaterialID;
-};
 
 class TESWaterForm {
 public:
@@ -98,14 +99,7 @@ public:
   BGSMaterialType *pMaterialType;
 };
 
-struct LOADED_REF_DATA {
-  char sceneData[16];
-  TESWaterForm *pCurrentWaterType;
-};
 
-class TESObjectCELL;
-class TESObjectLAND;
-class TESLandTexture;
 class TESWorldSpace;
 class TES {
 public:
@@ -145,7 +139,6 @@ struct COORD_DATA {
   char textureData[0x12];
 };
 
-class BGSDefaultObject;
 extern BGSDefaultObject Workshop_MaterialTypeTerrain;
 extern TES *tes_2;
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;

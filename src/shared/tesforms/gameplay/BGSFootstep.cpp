@@ -8,6 +8,7 @@
 #include <new>
 #include "TESForm.h"
 #include "shared/IFormFactory.h"
+#include "types/BGSImpactDataSet.h"
 
 // @f4 0x1404a9f80
 namespace ns_BGSFootstep_lambda_b4f61d57_operator_call {
@@ -162,10 +163,6 @@ public:
     unsigned char unknown014[0xC];
 };
 
-// src: RTTI (BGSImpactDataSet)
-class BGSImpactDataSet : public TESForm
-{
-};
 
 // src: RTTI (BGSFootstep); fields after CommonLibF4 TESForms.h.
 class BGSFootstep : public TESForm

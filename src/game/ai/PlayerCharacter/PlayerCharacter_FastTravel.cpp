@@ -4,6 +4,8 @@
 #include "Actor.h"
 #include "AIProcess.h"
 #include "TESObjectREFR.h"
+#include "types/Calendar.h"
+#include "types/BGSKeyword.h"
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 template <class T> class NiPointer {
@@ -59,7 +61,6 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 }
 
 class BGSLocation;
-class Calendar;
 class CombatGroup;
 class PlayerCharacter;
 class ProcessLists;
@@ -268,7 +269,6 @@ struct CombatGroups {
   CombatGroup **groups;
   unsigned short capacity, count;
 };
-class BGSKeyword;
 struct KeywordFilter {
   BGSKeyword **keyword;
   PlayerCharacter *player;

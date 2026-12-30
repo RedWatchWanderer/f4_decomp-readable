@@ -2509,11 +2509,6 @@ void hkArrayBase_hkDebugDisplayHandler_clearAndDeallocate(ValueBuffer* buffer, A
 
 // @f4 0x1418e9c70
 namespace ns_hkArrayBase_hkDebugDisplayHandler_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {

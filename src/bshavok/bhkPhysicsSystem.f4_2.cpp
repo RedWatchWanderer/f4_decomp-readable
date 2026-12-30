@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
+#include "types/hkLocalFrame.h"
 
 // @f4 0x141d85e50
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
@@ -34,9 +35,6 @@ public:
     int m_initialCapacity;
 };
 
-class hkLocalFrame : public hkReferencedObject
-{
-};
 
 
 

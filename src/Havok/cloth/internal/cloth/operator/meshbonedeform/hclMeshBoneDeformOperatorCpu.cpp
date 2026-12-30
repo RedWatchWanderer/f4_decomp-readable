@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/hclOperator.h"
+#include "types/hclTransformSetUsageTracker.h"
 
 // @f4 0x141ebbc40
 namespace ns_hclMeshBoneDeformOperator_ctor_hclMeshBoneDeformOperatorCpu {
@@ -124,14 +125,6 @@ struct hclTransformSetUsage
 
 class hclClothData;
 
-class hclTransformSetUsageTracker
-{
-public:
-    void flagTransformWritten(unsigned int transformSetIndex, unsigned int transformIndex, hclTransformSetUsage::Component component);
-
-    const hclClothData* m_clothData;
-    char m_transformSetTransformUsage[0x10];
-};
 
 
 class hclMeshBoneDeformOperator : public hclOperator

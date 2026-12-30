@@ -29,6 +29,15 @@
 #include "shared/FixedLengthMemoryManagementPol.h"
 #include "Actor.h"
 #include "TESObjectREFR.h"
+#include "types/ScrapHeap.h"
+#include "types/MemoryManager.h"
+#include "types/BGSNumericIDIndex.h"
+#include "types/BGSStoryEvent.h"
+#include "types/BGSStoryEventManager.h"
+#include "TESForm.h"
+#include "types/BGSKeyword.h"
+#include "BSTArray_inst.h"
+#include "types/BGSLocation.h"
 
 // @f4 0x141358bb0
 namespace ns_BGSGameScriptUtils_lambda_3763db3e_ctor {
@@ -978,13 +987,6 @@ struct BSStorage
     BSStorageVtbl* vtable;
 };
 
-// src: PDB 1.10.155
-struct BGSNumericIDIndex
-{
-    unsigned char cData1;
-    unsigned char cData2;
-    unsigned char cData3;
-};
 
 // src: PDB 1.10.155
 struct BSPointerHandle
@@ -6166,26 +6168,12 @@ Result* GameScript_StoryEventArguments_ctor_FormStoryEventArgConverter(Result* o
 
 // @f4 0x141364f00
 namespace ns_GameScript_StoryEventArguments_ctor_KeywordStoryEventArgConverter {
-// src: PC_PDB_2019 0x141364f00
-class BGSStoryEvent
-{
-public:
-    unsigned int uiID;
-    unsigned int uiIndex;
-    uint64_t MemberArray[6];
-};
 
 namespace BSScript
 {
 class IVirtualMachine;
 }
 
-// src: PC_PDB_2019 0x1407ed300
-class BGSStoryEventManager
-{
-public:
-    unsigned int GetEventMemberIndex(unsigned int eventIndex, unsigned int memberID) const;
-};
 
 
 namespace GameScript
@@ -6783,17 +6771,7 @@ ChannelSet* GameScript_StoryEventArguments_ctor_LocationStoryEventArgConverter_B
 
 // @f4 0x141365b90
 namespace ns_GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_6 {
-class BGSStoryEvent {
-public:
-	unsigned int uiID;
-	unsigned int uiIndex;
-	unsigned __int64 MemberArray[6];
-};
 
-class BGSStoryEventManager {
-public:
-	unsigned int GetEventMemberIndex(unsigned int auiEventIndex, unsigned int auiMemberName) const;
-};
 
 
 namespace BSScript {
@@ -8051,8 +8029,6 @@ bool Object2::GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_5(
 
 // @f4 0x141368f20
 namespace ns_GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_6 {
-class TESForm;
-class BGSKeyword;
 class BSTArrayVariableTag;
 
 namespace GameScript {
@@ -8097,7 +8073,6 @@ public:
     BGSKeyword* QKeyword(uint32_t index) const throw();
 };
 
-template <class T, class Allocator> class BSTArray;
 
 template <> class BSTArray<BSScript::Variable, BSScrapArrayAllocator> : public BSScrapArrayAllocator, public BSTArrayBase {
 public:
@@ -8805,8 +8780,6 @@ bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_11(Invocati
 
 // @f4 0x1413699d0
 namespace ns_GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_12 {
-class TESForm;
-class BGSKeyword;
 class BSTArrayVariableTag;
 
 namespace GameScript {
@@ -8851,7 +8824,6 @@ public:
     TESForm* QForm(uint32_t index) const throw();
 };
 
-template <class T, class Allocator> class BSTArray;
 
 template <> class BSTArray<BSScript::Variable, BSScrapArrayAllocator> : public BSScrapArrayAllocator, public BSTArrayBase {
 public:
@@ -8968,7 +8940,6 @@ struct AllocationContextScope
     void Leave() { etMemContextS = previous; }
 };
 
-class TESForm;
 class BGSStoryEvent
 {
 public:
@@ -10975,18 +10946,7 @@ void GameScript_FormStoryEventArgConverter_ConvertVariable(Context* context, voi
 
 // @f4 0x14136bea0
 namespace ns_GameScript_LocationStoryEventArgConverter_ConvertVariable {
-class TESForm;
-class BGSLocation;
 
-class BGSStoryEvent
-{
-public:
-    TESForm* QForm(uint32_t auiIndex) const;
-
-    uint32_t uiID;                  // 0x00
-    uint32_t uiIndex;               // 0x04
-    uint64_t MemberArray[6];        // 0x08
-};
 
 namespace BSScript
 {
@@ -11432,8 +11392,6 @@ int BSString::Format(char* fmt, va_list args) {
 
 // @f4 0x14136c8b0
 namespace ns_std_Func_impl_Copy_FormStoryEventArgConverter_EmptyStoryEventArgConverter {
-class ScrapHeap;
-class MemoryManager { public: ScrapHeap* GetThreadScrapHeap(); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -11478,8 +11436,6 @@ void* std_Func_impl_Copy_FormStoryEventArgConverter_EmptyStoryEventArgConverter(
 
 // @f4 0x14136c940
 namespace ns_std_Func_impl_Copy_KeywordStoryEventArgConverter {
-class ScrapHeap;
-class MemoryManager { public: ScrapHeap* GetThreadScrapHeap(); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -11527,8 +11483,6 @@ void* std_Func_impl_Copy_KeywordStoryEventArgConverter(FuncImpl* apThis, void* a
 
 // @f4 0x14136c9f0
 namespace ns_std_Func_impl_Copy_LocationStoryEventArgConverter_EmptyStoryEventArgConverter {
-class ScrapHeap;
-class MemoryManager { public: ScrapHeap* GetThreadScrapHeap(); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -11573,8 +11527,6 @@ void* std_Func_impl_Copy_LocationStoryEventArgConverter_EmptyStoryEventArgConver
 
 // @f4 0x14136ca80
 namespace ns_std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils {
-class ScrapHeap;
-class MemoryManager { public: ScrapHeap* GetThreadScrapHeap(); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -11611,8 +11563,6 @@ void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136cb10
 namespace ns_std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_2 {
-class ScrapHeap;
-class MemoryManager { public: ScrapHeap* GetThreadScrapHeap(); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -11649,8 +11599,6 @@ void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136cbb0
 namespace ns_std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_3 {
-class ScrapHeap;
-class MemoryManager { public: ScrapHeap* GetThreadScrapHeap(); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -11695,8 +11643,6 @@ void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136cc50
 namespace ns_std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_4 {
-class ScrapHeap;
-class MemoryManager { public: ScrapHeap* GetThreadScrapHeap(); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -11742,8 +11688,6 @@ void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136cce0
 namespace ns_std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_5 {
-class ScrapHeap;
-class MemoryManager { public: ScrapHeap* GetThreadScrapHeap(); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -11789,8 +11733,6 @@ void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136cd70
 namespace ns_std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_6 {
-class ScrapHeap;
-class MemoryManager { public: ScrapHeap* GetThreadScrapHeap(); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -11837,8 +11779,6 @@ void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136ce10
 namespace ns_std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_7 {
-class ScrapHeap;
-class MemoryManager { public: ScrapHeap* GetThreadScrapHeap(); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -11875,8 +11815,6 @@ void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136ceb0
 namespace ns_std_Func_impl_Copy_LocationStoryEventArgConverter_BoolStoryEventArgConverter {
-class ScrapHeap;
-class MemoryManager { public: ScrapHeap* GetThreadScrapHeap(); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -11913,8 +11851,6 @@ void* std_Func_impl_Copy_LocationStoryEventArgConverter_BoolStoryEventArgConvert
 
 // @f4 0x14136cf50
 namespace ns_std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_8 {
-class ScrapHeap;
-class MemoryManager { public: ScrapHeap* GetThreadScrapHeap(); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -11959,8 +11895,6 @@ void* std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136cff0
 namespace ns_std_Func_impl_Copy_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_9 {
-class ScrapHeap;
-class MemoryManager { public: ScrapHeap* GetThreadScrapHeap(); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -14541,8 +14475,6 @@ void* std_Func_impl_Get_UIntStoryEventArgConverter_EmptyStoryEventArgConverter(U
 
 // @f4 0x14136e890
 namespace ns_std_Func_impl_Move_FormStoryEventArgConverter_EmptyStoryEventArgConverter {
-class ScrapHeap;
-class MemoryManager { public: ScrapHeap* GetThreadScrapHeap(); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -14660,8 +14592,6 @@ StoryEventFuncImpl* StoryEventFuncImpl::std_Func_impl_Move_KeywordStoryEventArgC
 
 // @f4 0x14136e9d0
 namespace ns_std_Func_impl_Move_LocationStoryEventArgConverter_EmptyStoryEventArgConverter {
-class ScrapHeap;
-class MemoryManager { public: ScrapHeap* GetThreadScrapHeap(); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -14706,8 +14636,6 @@ void* std_Func_impl_Move_LocationStoryEventArgConverter_EmptyStoryEventArgConver
 
 // @f4 0x14136ea60
 namespace ns_std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils {
-class ScrapHeap;
-class MemoryManager { public: ScrapHeap* GetThreadScrapHeap(); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -14753,8 +14681,6 @@ void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136eaf0
 namespace ns_std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_2 {
-class ScrapHeap;
-class MemoryManager { public: ScrapHeap* GetThreadScrapHeap(); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -14791,8 +14717,6 @@ void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136eb90
 namespace ns_std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_3 {
-class ScrapHeap;
-class MemoryManager { public: ScrapHeap* GetThreadScrapHeap(); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -14837,8 +14761,6 @@ void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136ec30
 namespace ns_std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_4 {
-class ScrapHeap;
-class MemoryManager { public: ScrapHeap* GetThreadScrapHeap(); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -14884,8 +14806,6 @@ void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136ecc0
 namespace ns_std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_5 {
-class ScrapHeap;
-class MemoryManager { public: ScrapHeap* GetThreadScrapHeap(); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -14931,8 +14851,6 @@ void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136ed50
 namespace ns_std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_6 {
-class ScrapHeap;
-class MemoryManager { public: ScrapHeap* GetThreadScrapHeap(); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -14979,8 +14897,6 @@ void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136edf0
 namespace ns_std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_7 {
-class ScrapHeap;
-class MemoryManager { public: ScrapHeap* GetThreadScrapHeap(); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -15017,8 +14933,6 @@ void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136ee90
 namespace ns_std_Func_impl_Move_LocationStoryEventArgConverter_BoolStoryEventArgConverter {
-class ScrapHeap;
-class MemoryManager { public: ScrapHeap* GetThreadScrapHeap(); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -15055,8 +14969,6 @@ void* std_Func_impl_Move_LocationStoryEventArgConverter_BoolStoryEventArgConvert
 
 // @f4 0x14136ef30
 namespace ns_std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_8 {
-class ScrapHeap;
-class MemoryManager { public: ScrapHeap* GetThreadScrapHeap(); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -15101,8 +15013,6 @@ void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScri
 
 // @f4 0x14136efd0
 namespace ns_std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_9 {
-class ScrapHeap;
-class MemoryManager { public: ScrapHeap* GetThreadScrapHeap(); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);

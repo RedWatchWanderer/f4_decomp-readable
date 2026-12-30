@@ -14,6 +14,15 @@
 #include "NiPointer.h"
 #include "shared/BGSEquipIndex.h"
 #include "shared/HandleManager.h"
+#include "types/BGSSoundKeywordMapping.h"
+#include "types/TBO_InstanceData.h"
+#include "types/TESFaction.h"
+#include "types/REFR_LOCK.h"
+#include "types/MiddleLowProcessData.h"
+#include "types/MiddleHighProcessData.h"
+#include "types/HighProcessData.h"
+#include "types/BGSListForm.h"
+#include "types/CachedValues.h"
 
 // @f4 0x140e6eaf0
 namespace ns_EquippedWeaponData_ctor_Actor {
@@ -46,7 +55,6 @@ class MuzzleFlash;
 class NiAVObject;
 class QueuedFile;
 class BSCloneReserver;
-class BGSSoundKeywordMapping;
 
 class BGSAimModel : public TESForm
 {
@@ -350,9 +358,6 @@ static __forceinline bool ResolveActor(const ActorHandle& arHandle, NiPointer<Ac
     return ActorHandleManager::GetSmartPointer(arHandle, arOut);
 }
 
-class TBO_InstanceData;
-class TESFaction;
-struct REFR_LOCK;
 class TESBoundObject : public TESForm {};
 class TESActorBase : public TESForm {};
 class TESNPC : public TESActorBase {};
@@ -485,9 +490,6 @@ static __forceinline void AddTail(BSSimpleList<ObjectstoAcquire*>& arList, Objec
     }
 }
 
-class MiddleLowProcessData;
-class MiddleHighProcessData;
-class HighProcessData;
 class AIProcess
 {
 public:
@@ -640,12 +642,6 @@ struct PACKAGE_DATA
     char cPackType;
 };
 
-class Actor : public TESObjectREFR
-{
-public:
-    int GetCurrentProcessType();
-    int GetDesiredProcessLevel();
-};
 
 class PackageTarget
 {
@@ -673,17 +669,8 @@ struct ObjectstoAcquire
     ACQUIRE_OBJECT_TYPE eType;
 };
 
-struct MiddleHighProcessData
-{
-    unsigned char pad_0000[0x60];
-    ActorPackage RunOncePackage;
-};
 
-class BGSListForm;
-class CachedValues;
 class TESBoundObject;
-struct MiddleLowProcessData;
-struct HighProcessData;
 
 class AIProcess
 {

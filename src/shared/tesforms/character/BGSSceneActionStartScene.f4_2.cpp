@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "types/STARTSCENEACTIONDATA.h"
+#include "types/BGSScene.h"
 
 // @f4 0x1402c84f0
 namespace ns_BGSSceneActionStartScene_dtor {
@@ -32,8 +34,6 @@ public:
     BSTArrayBase base;
 };
 
-struct STARTSCENEACTIONDATA;
-class BGSScene;
 
 void ClearArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator(BSTArray<STARTSCENEACTIONDATA*>& arArray, bool abDelete);
 

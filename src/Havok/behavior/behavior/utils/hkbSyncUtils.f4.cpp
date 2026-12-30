@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkbSyncUtils.h"
 
 // @f4 0x1419ba6a0
 namespace ns_hkbSyncUtils_computeCommonSyncPoints {
@@ -73,7 +74,6 @@ int hkbSyncUtils::computeCommonSyncPoints(hkbGeneratorSyncInfo **syncInfos, int 
 }   // namespace ns_hkbSyncUtils_computeCommonSyncPoints
 
 // @f4 0x1419ba9e0
-namespace ns_hkbSyncUtils_computePlaybackSpeeds {
 template <class T> class hkLocalArray : public hkArray<T> {
 public:
   __forceinline hkLocalArray(int capacity) : m_initialCapacity(capacity) {
@@ -125,15 +125,6 @@ public:
 extern void hkArrayBase_hkbGeneratorSyncInfo_append(hkArrayBase<hkbGeneratorSyncInfo *> *self, hkMemoryAllocator &alloc,
                           hkbGeneratorSyncInfo *const *items, int count);
 
-class hkbSyncUtils {
-public:
-  static void computePlaybackSpeeds(hkbGeneratorSyncInfo **activeSyncInfos,
-                                    hkReal *activeBlendWeights, int numActiveSyncInfos,
-                                    hkbGeneratorSyncInfo **newSyncInfos, hkReal *newBlendWeights,
-                                    int numNewSyncInfos, hkbGeneratorSyncInfo *parentSyncInfo);
-
-  static int computeCommonSyncPoints(hkbGeneratorSyncInfo **, int, int *const);
-};
 
 // The static sync helper takes the parent first, with no object argument.
 // @f4-second-body 0x1419bb570
@@ -275,7 +266,6 @@ void hkbSyncUtils::computePlaybackSpeeds(hkbGeneratorSyncInfo **activeSyncInfos,
                   desiredDurationToNextSyncPoint, commonSyncPointIds);
   }
 }
-}   // namespace ns_hkbSyncUtils_computePlaybackSpeeds
 
 // @f4 0x1419bbc50
 namespace ns_hkLocalPointerMap_int_int_hkContainerHeapAllocator_dtor {

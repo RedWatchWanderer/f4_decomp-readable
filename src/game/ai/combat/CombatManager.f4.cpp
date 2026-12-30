@@ -37,6 +37,19 @@
 #include "ActorState.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "shared/CombatTarget.h"
+#include "types/CombatBlackboard.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSTransformDeltaEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/ExtraDataList.h"
+#include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/bhkCharacterMoveFinishEvent.h"
+#include "types/bhkCharacterStateChangeEvent.h"
+#include "types/MovementMessageUpdateRequestImmediate.h"
+#include "types/BGSSaveGameBuffer.h"
 
 // @f4 0x1410840e0
 namespace ns_CombatManager_ctor {
@@ -328,7 +341,6 @@ bool CombatManager::AddMemberToGroup(Actor& arActor, CombatGroup* apGroup)
 
 // @f4 0x141085af0
 namespace ns_CombatManager_AddLocalActor {
-class CombatBlackboard;
 
 class BSHandleRefObject {
 public:
@@ -1024,7 +1036,6 @@ void CombatManager::TargetLocalActor(Actor* apActor, CombatGroup* apGroup)
 
 // @f4 0x141085eb0
 namespace ns_CombatManager_UntargetLocalActor {
-class CombatBlackboard;
 
 class CombatGroup
 {
@@ -1198,7 +1209,6 @@ class BSPointerHandle : public H {};
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 
@@ -1211,9 +1221,6 @@ class TESObjectCELL;
 class LOADED_REF_DATA;
 class BGSInventoryList;
 
-class BSMovementDataChangedEvent;
-class BSTransformDeltaEvent;
-class BSSubGraphActivationUpdate;
 class bhkCharacterMoveFinishEvent;
 class bhkNonSupportContactEvent;
 class bhkCharacterStateChangeEvent;
@@ -1894,10 +1901,6 @@ void CombatManager::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 
 // @f4 0x141086c80
 namespace ns_CombatManager_FinishLoadGame {
-class BGSLoadGameBuffer {
-    void* vtable;
-    uint8_t data[32];
-};
 
 class CombatGroup;
 
@@ -2005,7 +2008,6 @@ public:
     unsigned short usGrowBy;
 };
 
-class CombatBlackboard;
 class CombatManager {
 public:
     unsigned __int64 singletonState;
@@ -2060,26 +2062,16 @@ public:
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 
 class TESBoundObject;
-class ExtraDataList;
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer { public: T* pPtr; };
 
-class TESObjectCELL;
-class LOADED_REF_DATA;
 class BGSInventoryList;
 
-class BSMovementDataChangedEvent;
-class BSTransformDeltaEvent;
-class BSSubGraphActivationUpdate;
-class bhkCharacterMoveFinishEvent;
 class bhkNonSupportContactEvent;
-class bhkCharacterStateChangeEvent;
-struct MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { struct PerkValueChangedEvent; struct PerkEntryUpdatedEvent; }
 struct ActorCPMEvent;
 class CombatGroup;
@@ -2710,11 +2702,6 @@ public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arSmartPointer);
 };
 
-class BGSSaveGameBuffer
-{
-public:
-    void SaveFormID(const TESForm* apForm, unsigned int auiFlags);
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 

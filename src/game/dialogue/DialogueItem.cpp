@@ -14,6 +14,9 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "types/TESTopicInfo.h"
+#include "types/TESTopic.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x140ca07d0
 namespace ns_DialogueItem_ctor {
@@ -59,10 +62,7 @@ namespace ns_DialogueItem_ctor_TESQuest {
 struct DialogueItem;
 struct Object3;
 
-class TESTopicInfo;
-class TESTopic;
 class TESQuest;
-class TESObjectREFR;
 struct DialogueItem
 {
     void* data;
@@ -579,13 +579,7 @@ void DialogueItem_LogDialogueItem()
 
 // @f4 0x140ca0e60
 namespace ns_DialogueItem_SaveGame {
-class TESTopicInfo : public TESForm
-{
-};
 
-class TESTopic : public TESForm
-{
-};
 
 class TESQuest : public TESForm
 {
@@ -710,29 +704,13 @@ public:
     static TESForm* GetFormByNumericID(uint32_t auiFormID);
 };
 
-// src: PC_PDB_2019
-class TESTopicInfo : public TESForm
-{
-};
 
-// src: PC_PDB_2019
-class TESTopic : public TESForm
-{
-};
 
 // src: PC_PDB_2019
 class TESQuest : public TESForm
 {
 };
 
-// src: PC_PDB_2019
-class BGSLoadGameBuffer
-{
-public:
-    uint32_t LoadVariableSizedValue();
-    bool LoadFormID(uint32_t& arFormID);
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
 
 // src: PC_PDB_2019
 class DialogueResponse

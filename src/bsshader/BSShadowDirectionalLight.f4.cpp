@@ -20,6 +20,7 @@
 #include "NiBound.h"
 #include "NiPointer.h"
 #include "stddef.h"
+#include "types/BSCompoundFrustum.h"
 
 // @f4 0x1428ca1b0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -36,7 +37,6 @@ namespace ns_BSShadowDirectionalLight_ctor {
 
 template<class T, class Allocator=BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {};
 class NiVisibleArray;
-class BSCompoundFrustum;
 class BSShaderAccumulator;
 class BSPortalGraphEntry { public: BSPortalGraphEntry(); };
 class NiCamera : public NiRefObject { public: NiCamera(); };

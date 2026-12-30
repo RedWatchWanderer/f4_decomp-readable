@@ -38,6 +38,17 @@
 #include "shared/MovementMessage.h"
 #include "shared/Less.h"
 #include "shared/BSFastNavmeshTriHandle.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BSFastNavmeshTriLocation.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/ScrapHeap.h"
+#include "types/BSNavmesh.h"
+#include "types/BSPathingNode.h"
+#include "types/BSNavmeshEdgeLocation.h"
+#include "types/BSPathingCell.h"
+#include "types/BSRayCastPathRequest.h"
+#include "types/BSVirtualPathingNode.h"
+#include "types/CombatNavmeshSearchNode.h"
 
 // @f4 0x1411e2870
 namespace ns_CombatPathBuilder_lambda_3763db3e_ctor {
@@ -242,7 +253,6 @@ static inline void Release(RefObject* p)
     }
 }
 
-struct BSPathingNode { uint8_t data[0x48]; };
 
 struct ScrapArray {
     void* heap;
@@ -417,8 +427,6 @@ struct RefCounted {
     volatile long refCount;
 };
 struct CombatPathingRequest {};
-struct BSNavmeshEdgeLocation {};
-struct BSPathingNode { char pad[0x48]; };
 enum RAYCASTPATH_RESULT { RR_OK = 0 };
 
 extern "C" {
@@ -440,7 +448,6 @@ extern "C" {
     void CombatRayCastPath_BuildPath_BSRayCastPathRequest(void*, void*) throw();
 }
 
-class BSPathingCell;
 class BSPathingLocation {
 public:
     BSPathingLocation() throw() { BSPathingLocation_ctor(this); }
@@ -609,7 +616,6 @@ struct BSTSmartPointerIntrusiveRefCount {};
 
 class CombatPathingRequest {};
 
-class BSPathingNode { public: char pad[0x48]; };
 
 
 
@@ -647,10 +653,6 @@ namespace BSPathManagerUtils {
 
 unsigned char* InitializeFields8And10And19And0(unsigned char* apFields) throw();
 
-struct BSRayCastPathRequest {
-    int eType;
-    int iPad;
-};
 
 class CombatRayCastPath {
 public:
@@ -711,11 +713,6 @@ bool CombatRayCastPath::GetResult() throw()
 
 // @f4 0x1411e3440
 namespace ns_CombatRayCastPath_CopyToPath {
-class BSPathingNode  // src: RTTI
-{
-public:
-	uint8_t raw[0x48];
-};
 
 template <class T, class Allocator>
 class BSTArray :  // src: symbol registry
@@ -783,14 +780,6 @@ struct BSPathingNode
 
 
 class BSPathingRequest;
-struct BSRayCastPathRequest
-{
-    uint32_t eType;
-    BSPathingRequest* spInitialPathRequest;
-    BSPathingLocation StartLocation;
-    BSPathingLocation GoalLocation;
-    uint64_t Edges0, Edges8, Edges10;
-};
 
 enum RAYCASTPATH_RESULT
 {
@@ -1466,8 +1455,6 @@ public:
 };
 
 template <class T, class Allocator> class BSTArray;
-class BSPathingCell;
-class BSNavmeshInfo;
 
 // Field names and offsets are from the PDB.
 class BSPathingLocation {
@@ -2093,10 +2080,6 @@ template <class T, unsigned int N>
 class BSTSmallArray : public BSTSmallArrayHeapAllocator<sizeof(T) * N>, public BSTArrayBase {
 };
 
-class BSVirtualPathingNode {
-public:
-    uint64_t unk00[7];
-};
 
 
 class BSPathingSolution : public BSIntrusiveRefCounted {
@@ -2456,7 +2439,6 @@ void CombatPathBuilderStandard_ValidateStartAndGoal(CombatPathBuilder* builder)
 // @f4 0x1411e5c80
 namespace ns_CombatPathBuilderStandard_BuildStraightPath {
 // src: PDB 1.10.155
-struct BSPathingNode;
 
 
 
@@ -2619,14 +2601,6 @@ struct CombatPathingRequest : public BSPathingRequest {
   bool IsFlagSet(unsigned bit) const { return ((SearchParameters.uiFlags >> bit) & 1) != 0; }
 };
 
-struct CombatNavmeshSearchNode {
-  char triangle[0x10];
-  NiPoint3 Location;
-  char locationAlignment[4];
-  float fDistance;
-  unsigned short usUserData;
-  unsigned char ucGoalIndex, Flags;
-};
 struct CombatNavmeshSearchNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
   unsigned GetSize() const { return size; }
   CombatNavmeshSearchNode &Last() { return (*this)[size - 1]; }
@@ -3411,7 +3385,6 @@ struct __declspec(align(8)) BSFastNavmeshTriLocation : BSFastNavmeshTriHandle
 };
 
 // src: PDB 1.10.155
-struct BSFastNavmeshEdgeHandle;
 
 // src: PDB 1.10.155
 struct CombatNavmeshSearchNode : BSFastNavmeshTriLocation
@@ -3574,10 +3547,6 @@ struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
     NiPoint3 Location;
 };
 
-struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle
-{
-    int iEdgeIndex;
-};
 
 template <class T>
 class CombatFlagsT
@@ -3893,8 +3862,6 @@ namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_CombatP
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
-class BSNavmesh;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 (layout)
 class BSScrapArrayAllocator {
@@ -4013,7 +3980,6 @@ extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 class ScrapHeap;
-class BSNavmesh;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 (layout)
 class BSScrapArrayAllocator {
@@ -4290,7 +4256,6 @@ int BSTArray_Add_BSVirtualPathingNode_BSPathingDoor(Object* apArg1, void* apArg2
 namespace ns_BSTArray_Add_BSFastNavmeshTriLocation_CombatNavmeshSearchNode {
 class ScrapHeap;
 class BSScrapArrayAllocator {public: ScrapHeap* pScrapHeap; void* pBuffer; unsigned int uiAllocSize;};
-class BSNavmesh;
 struct BSFastNavmeshTriHandle {
  BSNavmesh* pNavMesh; unsigned short usTriangle;
  BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& h):pNavMesh(h.pNavMesh),usTriangle(h.usTriangle) {}
@@ -4317,7 +4282,6 @@ template<>template<>unsigned int BSTArray<BSFastNavmeshTriLocation,BSScrapArrayA
 
 // @f4 0x1411e8460
 namespace ns_ArrayPartitionRecursive_BSNavmesh {
-class BSNavmesh;
 
 // Reference-counting policy of BSTSmartPointer for objects that carry their own count.  src: PC_PDB_2019 (name)
 struct BSTSmartPointerIntrusiveRefCount {
@@ -4723,7 +4687,6 @@ void BSTBTreePolicy_ClearNode_BSNavmeshInfo(TreeOwner* self, TreeNode** slot, vo
 
 // @f4 0x1411e8d30
 namespace ns_BSTArray_ConstructItems_BSNavmeshEdgeLocation {
-class BSNavmeshInfo;
 struct BSNavmeshTriangleHandle {
     const BSNavmeshInfo* meshInfo;
     unsigned short triangle;
@@ -4814,7 +4777,6 @@ public:
 };
 typedef BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> DoorPointer;
 
-class BSNavmeshInfo;
 class BSVirtualPathingNode;
 extern void BSVirtualPathingNode_ctor_BSTSmartPointer(BSVirtualPathingNode*, const BSNavmeshInfo*, const NiPoint3&, const DoorPointer&) throw();
 
@@ -4864,7 +4826,6 @@ public:
     NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
 };
 
-class BSNavmesh;
 struct BSFastNavmeshTriHandle {
     const BSNavmesh* pNavMesh;
     unsigned short usTriangle;
@@ -4905,7 +4866,6 @@ void BSTArray<BSFastNavmeshTriLocation, BSScrapArrayAllocator>::ConstructItems<C
 
 // @f4 0x1411e90f0
 namespace ns_BSTArray_CopyTo_BSFastNavmeshEdgeHandle {
-class BSNavmeshInfo;
 
 // A navmesh and one of its triangles.
 struct BSNavmeshTriangleHandle
@@ -5368,7 +5328,6 @@ bool BSTArray<BSPathingNode, BSTArrayHeapAllocator>::CopyTo<BSPathingNode, BSTAr
 
 // @f4 0x1411e99d0
 namespace ns_FindFirstGreaterEqualSorted_BSNavmesh {
-class ScrapHeap;
 
 // The block of a BSTArray that lives on a scrap heap.
 class BSScrapArrayAllocator {
@@ -5426,7 +5385,6 @@ unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, 
     return FindFirstGreaterEqualSortedImpl(arArray, arValue, arFunctor, arbFoundExact);
 }
 
-class BSNavmesh;
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class Policy>
 class BSTSmartPointer {
@@ -5958,14 +5916,7 @@ namespace ns_AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_ctor 
 class BSNavmesh;
 
 
-struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
-    int edge;
-};
 
-struct BSFastNavmeshTriLocation {
-    BSFastNavmeshTriHandle handle;
-    NiPoint3 point;
-};
 
 class CombatNavmeshSearchNode {
     BSFastNavmeshTriLocation location;
@@ -7259,7 +7210,6 @@ void* IPathBuilder_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1411eb340
 namespace ns_BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_Add {
-struct BSNavmeshInfo;
 struct BSNavmeshTriHandle {
     BSNavmeshInfo* pNavMeshInfo;
     unsigned short usTriangle;
@@ -7321,7 +7271,6 @@ uint32_t BSNavmeshEdgeLocationArray::AddUninitialized()
 
 // @f4 0x1411eb420
 namespace ns_BSPathingSolution_AddVirtualPathingNode_BSTSmartPointer {
-class BSNavmeshInfo;
 
 // A pathing door, reference counted at +8.  src: reasoned name
 class BSPathingDoor {
@@ -8705,7 +8654,6 @@ public:
     virtual ~BSNavmesh();
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 protected:
     ScrapHeap* pScrapHeap;

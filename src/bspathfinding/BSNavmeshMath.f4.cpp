@@ -4,22 +4,14 @@
 #include "f4_common.h"
 #include <math.h>
 #include "NiPoint3.h"
+#include "types/BSNavmeshMath.h"
 
 // @f4 0x1424c7680
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_BSNavmeshMath_Find2DIntersection_NiPoint3 {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 0x1424c7680 (function name, parameter names)
-// src: PDB 1.10.155 (class key, Find2DIntersection and its parameters)
-class BSNavmeshMath
-{
-public:
-    static bool Find2DIntersection(const NiPoint3& arSegmentAStart, const NiPoint3& arSegmentAEnd, const NiPoint3& arSegmentBStart,
-                                   const NiPoint3& arSegmentBEnd, NiPoint3* apOutIntersection);
-};
 
 // src: PDB 1.10.155 (Cross2D and its parameters)
 // The z component of the cross product of two vectors in the XY plane.
@@ -54,6 +46,5 @@ bool BSNavmeshMath::Find2DIntersection(const NiPoint3& arSegmentAStart, const Ni
     }
     return false;
 }
-}   // namespace ns_BSNavmeshMath_Find2DIntersection_NiPoint3
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

@@ -8,6 +8,8 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/QUEST_DATA.h"
 #include "BSTSingletonImplicit.h"
+#include "types/TESFullName.h"
+#include "types/QUEST_STAGE_DATA.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -248,12 +250,6 @@ public:
     uint8_t unknown024[0x4];
 };
 
-// src: PDB 1.10.155 (base and the member; the size, 0x10)
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint8_t Load[0x8];
-};
 
 // src: PDB 1.10.155 (class TESCondition: the member)
 class TESCondition
@@ -329,13 +325,6 @@ public:
     uint8_t unknown008data[0x20];
 };
 
-// src: PDB 1.10.155 (struct QUEST_STAGE_DATA: the members)
-struct QUEST_STAGE_DATA
-{
-    unsigned short usIndex;
-    unsigned char ucFlags;
-    uint8_t unknown003;
-};
 
 // src: PDB 1.10.155 (the members at their offsets; the size, 0x28)
 class TESQuestStageItem

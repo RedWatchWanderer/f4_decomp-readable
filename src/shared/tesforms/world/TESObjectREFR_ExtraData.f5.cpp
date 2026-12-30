@@ -25,6 +25,20 @@
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "shared/BSAutoLockWriteLockPolicy.h"
 #include "NiPointer.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSSoundOutput.h"
+#include "types/BGSTransform.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSLocationRefType.h"
+#include "types/BGSPreviewTransform.h"
+#include "types/BGSSoundTagComponent.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSPropertySheet.h"
+#include "types/BGSForcedLocRefType.h"
+#include "types/BGSNativeTerminalForm.h"
 
 // @f4 0x14047d4e0
 namespace ns_TESObjectREFR_MakeReceiver {
@@ -238,8 +252,6 @@ void TESObjectREFR::MakeReceiver(float aFreq, float aVolume, BGSSoundOutput* apO
 namespace ns_TESObjectREFR_SetReceiverActive {
 class TESBoundObject;
 class TESWaterForm;
-class BGSSoundDescriptorForm;
-class BGSSoundOutput;
 namespace TESObjectACTIDefs {
 struct RadioReceiverData {
     RadioReceiverData() : pOutputOverride(0), fFrequency(0.0f), fVolume(1.0f), bActive(true), NoStatic(false) {}
@@ -356,11 +368,7 @@ class TESObject : public TESForm
 {
 };
 
-class BGSTransform;
-class BGSMaterialSwap;
 class DestructibleObjectData;
-class BGSKeyword;
-class BGSLocationRefType;
 class BGSTerminal;
 
 namespace BGSMod
@@ -377,15 +385,7 @@ namespace BGSMod
     }
 }
 
-class BGSPreviewTransform : public BaseFormComponent
-{
-public:
-    BGSTransform* pTransform;  // +08 guess
-};
 
-class BGSSoundTagComponent : public BaseFormComponent
-{
-};
 
 class TESBoundObject : public TESObject
 {
@@ -428,44 +428,12 @@ public:
     unsigned char ucNumAddons;        // +2A guess
 };
 
-class BGSModelMaterialSwap : public TESModel
-{
-public:
-    BGSMaterialSwap* pSwapForm;       // +30 guess
-    float fColorRemappingIndex;       // +38 guess
-};
-
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    DestructibleObjectData* pData;  // +08 guess
-};
 
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    BGSKeyword** pKeywords;      // +10 guess
-    unsigned int uiNumKeywords;  // +18 guess
-};
 
-class BGSPropertySheet : public BaseFormComponent
-{
-public:
-    void* pProperties;  // +08 guess
-};
 
-class BGSForcedLocRefType : public BaseFormComponent
-{
-public:
-    BGSLocationRefType* pForcedType;  // +08 guess
-};
 
-class BGSNativeTerminalForm : public BaseFormComponent
-{
-public:
-    BGSTerminal* pTerminal;  // +08 guess
-};
+
 
 class TESObjectACTI : public TESBoundAnimObject,
                       public TESFullName,
@@ -632,7 +600,6 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointe
 {
 };
 
-class BGSSoundOutput;
 
 namespace TESObjectACTIDefs
 {
@@ -842,7 +809,6 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointe
 {
 };
 
-class BGSSoundOutput;
 
 namespace TESObjectACTIDefs
 {

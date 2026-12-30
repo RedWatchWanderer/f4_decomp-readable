@@ -41,6 +41,16 @@
 #include "shared/Form.h"
 #include "shared/NiTObjectArray.h"
 #include "TESFileContainer.h"
+#include "types/ScrapHeap.h"
+#include "types/ContainerItemExtra.h"
+#include "shared/ReadWriteLock.h"
+#include "types/TBO_InstanceData.h"
+#include "types/TESObject.h"
+#include "shared/BSStringT.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "types/TESFullName.h"
+#include "types/EquippedItem.h"
+#include "types/BSGeometrySegmentData.h"
 
 // @f4 0x14003b520
 namespace ns_BGSObjectInstanceExtra_lambda_3917b636_operator_call {
@@ -79,7 +89,6 @@ bool BGSObjectInstanceExtra_lambda_4b841932_operator_call(void* context, Managed
 }   // namespace ns_BGSObjectInstanceExtra_lambda_4b841932_operator_call
 
 // @f4 0x14003b7f0
-namespace ns_BGSObjectInstanceExtra_ctor {
 extern "C" {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -89,7 +98,6 @@ void* MemoryManager_Allocate(void* heap, uint32_t size, uint32_t alignment, uint
 void* BSTDataBuffer_1_BSDataBufferHeapAllocator_ctor_BGSObjectInstanceExtra(void* storage, const void* source);
 }
 
-class BSExtraData;
 class BGSObjectInstanceExtra {
 public:
     BGSObjectInstanceExtra(const BGSObjectInstanceExtra& source);
@@ -127,7 +135,6 @@ BGSObjectInstanceExtra::BGSObjectInstanceExtra(const BGSObjectInstanceExtra& sou
 
     instanceData = 0;
 }
-}   // namespace ns_BGSObjectInstanceExtra_ctor
 
 // @f4 0x14003b8c0
 namespace ns_BGSObjectInstanceExtra_dtor {
@@ -295,7 +302,6 @@ uint8_t BGSObjectInstanceExtra_HasMod(void* p, void* data)
 // @f4 0x14003c840
 namespace ns_BGSObjectInstanceExtra_TryQueue {
 struct ExtraData;
-struct ReadWriteLock;
 
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock) throw();
@@ -390,7 +396,6 @@ struct BSReadLocker {
     BSReadWriteLock* lock;
 };
 
-class BSExtraData;
 struct ExtraDataList {
     void* unk00;
     BSExtraData* data;           // 08
@@ -594,14 +599,8 @@ char LocalBGSObjectInstanceExtra::BGSObjectInstanceExtra_AlreadyAttached(const L
 
 // @f4 0x14003cdc0
 namespace ns_BGSObjectInstanceExtra_GenerateName {
-class TBO_InstanceData;
-class TESObject;
 
-template <class CharT, int MaxSize, template <class> class AllocPolicy>
-class BSStringT;
 
-template <class CharT>
-class DynamicMemoryManagementPol;
 
 template <>
 class BSStringT<char, -1, DynamicMemoryManagementPol> {
@@ -615,19 +614,10 @@ public:
 
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
-class TESObject : public TESForm {
-};
 
 class TESBoundObject : public TESObject {
 };
 
-class TESFullName : public BaseFormComponent {
-public:
-    virtual unsigned int GetFullNameLength() const;
-    virtual const char* GetFullName() const;
-
-    BSFixedString fullName;
-};
 
 namespace BGSMod {
 namespace Template {
@@ -2549,7 +2539,6 @@ int SegmentVisitor::BGSObjectInstanceExtra_lambda_ce141185_operator_call(BSGeome
 // @f4 0x14003eea0
 namespace ns_BGSObjectInstanceExtra_lambda_efe74f4e_operator_call {
 struct ReferenceData;
-struct EquippedItem;
 struct Actor;
 
 class WeightSource
@@ -3178,21 +3167,7 @@ uint32_t FUN_Unknown(void** context, uint32_t* id)
 }   // namespace ns_BGSObjectInstanceExtra_lambda_8d96bcf0_operator_call
 
 // @f4 0x14003f770
-namespace ns_BGSObjectInstanceExtra_lambda_5b40e9bd_operator_call {
 class TESFileArray;
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    static TESForm* GetFormByNumericID(unsigned int aiFormID);
-    unsigned int GetFormID() const { return iFormID; }
-
-    TESFileArray* pSourceFiles;         // 0x08
-    unsigned int iFormFlags;    // 0x10
-    unsigned int iFormID;       // 0x14
-    unsigned short sInGameFormFlags;   // 0x18
-    unsigned char cFormType;    // 0x1a
-};
 
 namespace BSContainer
 {
@@ -3228,7 +3203,6 @@ BSContainer::ForEachResult lambda_5b40e9bd10bb74aa54bc2cb1dfd234a1::operator()(u
     }
     return eResult;
 }
-}   // namespace ns_BGSObjectInstanceExtra_lambda_5b40e9bd_operator_call
 
 // @f4 0x14003f7e0
 namespace ns_BGSObjectInstanceExtra_lambda_2ce7cdb6_operator_call {
@@ -3630,7 +3604,6 @@ uint32_t ScrapArray::BSTArray_BGSMod_Container_BSScrapArrayAllocator_Add_BGSMod_
 // @f4 0x14003fbf0
 namespace ns_AddUnique_BGSMod_Attachment_Mod_BSScrapArrayAllocator_BGSObjectInstanceExtra {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* scrapHeap;      // 0x00
@@ -4016,11 +3989,6 @@ public:
     unsigned int uiModFormID;   // 28
 };
 
-class BSGeometrySegmentData
-{
-public:
-    unsigned int GetNumPrimitives(unsigned int auiSegment, unsigned int auiSubSegment) const;
-};
 
 class BSGeometry;
 
@@ -6598,7 +6566,6 @@ ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_BGSMod_Container_ctor(ArraySto
 
 // @f4 0x140041e10
 namespace ns_BSScrapArray_BGSMod_Attachment_Mod_ctor_uint {
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -8029,7 +7996,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return MemoryManager_Instance_cbuffer;
 }
 
-struct ContainerItemExtra;
 
 struct LEVELED_OBJECT
 {

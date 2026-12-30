@@ -4,17 +4,15 @@
 #include <xmmintrin.h>
 #include "hknpCollisionTypes.h"
 #include "shared/hknpSparseCompactMap.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hknpCompositeShape.h"
+#include "types/hknpShapeInstanceIdDiscriminant.h"
+#include "types/hknpShapeSignals.h"
 
 // @f4 0x1415223a0
 namespace ns_hknpDynamicCompoundShape_updateAabb {
-class hkRefCountedProperties;
 
 
-class hknpCompositeShape : public hknpShape
-{
-    hknpSparseCompactMap<hkUint16> m_edgeWeldingMap;
-    hkUint32 m_shapeTagCodecInfo;
-};
 
 struct hknpShapeInstance
 {
@@ -26,7 +24,6 @@ struct hknpShapeInstance
     hkUint8 m_padding[30];
 };
 
-struct hknpShapeInstanceIdDiscriminant;
 typedef hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant> hknpShapeInstanceId;
 
 template<class T, class Id, int BlockSize, class Operations>
@@ -37,11 +34,6 @@ public:
     hkInt32 uiUnknown10;  // meaning unknown
 };
 
-struct hknpShapeSignals
-{
-    hkUint64 uiUnknown0;  // meaning unknown
-    hkUint64 uiUnknown8;  // meaning unknown
-};
 
 class hknpCompoundShape : public hknpCompositeShape
 {

@@ -4,6 +4,7 @@
 #include "BSTArray_inst.h"
 #include <new>
 #include "Setting.h"
+#include "types/BSNavmeshObstacleData.h"
 
 // @f4 0x14255c4f0
 namespace ns_BSNavmeshObstacleCutter_UndoNavmeshCut {
@@ -69,7 +70,6 @@ struct BSNavmeshTriangle {
     TriangleFlags = (TriangleFlags & ~0xe000u) | (count << 13);
   }
 };
-class BSNavmeshObstacleData : public NiRefObject {};
 struct ObstacleMap {
   struct Entry {
     Index tri;

@@ -1,12 +1,12 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysGrowFadeModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "types/NiParticleSystem.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c739c0
-namespace ns_NiPSysGrowFadeModifier_CopyMembers {
 // Particle modifier that scales a particle by age: it grows from birth, then fades out.
 // Class name from the RTTI vtable ??_7NiPSysGrowFadeModifier@@6B@.
-class NiParticleSystem;
 class NiPSysGrowFadeModifier {
 public:
     void CopyMembers(NiPSysGrowFadeModifier* pkDest);
@@ -42,7 +42,6 @@ void NiPSysGrowFadeModifier::CopyMembers(NiPSysGrowFadeModifier* pkDest)
     pkDest->m_usFadeGeneration = m_usFadeGeneration;
     pkDest->m_fBaseScale = m_fBaseScale;
 }
-}   // namespace ns_NiPSysGrowFadeModifier_CopyMembers
 
 // @f4 0x141c73a10
 namespace ns_NiPSysGrowFadeModifier_LoadBinary {
@@ -291,7 +290,6 @@ void* NiPSysGrowFadeModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c73f30
 namespace ns_NiPSysGrowFadeModifier_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysGrowFadeModifier_ms_RTTI;
 
 class NiPSysGrowFadeModifier {

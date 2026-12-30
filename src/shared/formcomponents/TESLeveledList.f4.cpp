@@ -21,6 +21,26 @@
 #include "shared/BGSPreloadable.h"
 #include "MemoryManager.h"
 #include "TESObjectREFR.h"
+#include "types/ContainerItemExtra.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSImpactDataSet.h"
+#include "types/BGSMaterialType.h"
+#include "types/BGSInstanceNamingRules.h"
+#include "types/BGSPreviewTransform.h"
+#include "types/BGSSoundTagComponent.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSEquipType.h"
+#include "types/BGSMessageIcon.h"
+#include "types/BGSPickupPutdownSounds.h"
+#include "types/BGSBlockBashData.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSInstanceNamingRulesForm.h"
+#include "Actor.h"
+#include "types/LEVELED_OBJECT.h"
 
 // @f4 0x14015bb10
 namespace ns_TESLeveledList_AddLeveledObject {
@@ -36,7 +56,6 @@ struct MemoryScope {
   MemoryScope() : previous(etMemContextS) { etMemContextS = 98; }
   void restore() { etMemContextS = previous; }
 };
-struct ContainerItemExtra;
 struct LEVELED_OBJECT {
   TESForm *form;
   ContainerItemExtra *itemExtra;
@@ -257,20 +276,13 @@ namespace ns_TESLeveledList_AddCalcedObject {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class BGSKeyword;
 class TESGlobal;
 class TESLevItem;
 class TESAmmo;
 class TESObjectSTAT;
 class BGSTransform;
-class BGSMaterialSwap;
 class EnchantmentItem;
 class DestructibleObjectData;
-class BGSEquipSlot;
-class BGSSoundDescriptorForm;
-class BGSImpactDataSet;
-class BGSMaterialType;
-class BGSInstanceNamingRules;
 struct LEVELED_OBJECT;
 
 namespace BGSTypedFormValuePair
@@ -392,16 +404,7 @@ namespace BGSMod
     }
 }
 
-class BGSPreviewTransform : public BaseFormComponent
-{
-public:
-    BGSTransform* pTransform;
-};
 
-class BGSSoundTagComponent : public BaseFormComponent
-{
-public:
-};
 
 class TESObject : public TESForm
 {
@@ -482,12 +485,6 @@ class TESModelTextureSwap : public TESModel
 public:
 };
 
-class BGSModelMaterialSwap : public TESModelTextureSwap
-{
-public:
-    BGSMaterialSwap* pSwapForm;
-    float fColorRemappingIndex;
-};
 
 class TESTexture : public BaseFormComponent
 {
@@ -508,46 +505,13 @@ public:
     uint16_t usCastingType;
 };
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    DestructibleObjectData* pData;
-};
-
-class BGSEquipType : public BaseFormComponent
-{
-public:
-    BGSEquipSlot* pEquipSlot;
-};
 
 
-class BGSMessageIcon : public BaseFormComponent
-{
-public:
-    TESIcon Icon;
-};
-
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-public:
-    BGSSoundDescriptorForm* pPickupSound;
-    BGSSoundDescriptorForm* pPutdownSound;
-};
-
-class BGSBlockBashData : public BaseFormComponent
-{
-public:
-    BGSImpactDataSet* pBlockBashImpactDataSet;
-    BGSMaterialType* pAltBlockMaterialType;
-};
 
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    BGSKeyword** pKeywords;
-    uint32_t uiNumKeywords;
-};
+
+
+
 
 class TESDescription : public BaseFormComponent
 {
@@ -557,11 +521,6 @@ public:
     BGSLocalizedStringDL DescriptionText;
 };
 
-class BGSInstanceNamingRulesForm : public BaseFormComponent
-{
-public:
-    BGSInstanceNamingRules* pInstanceNamingRules;
-};
 
 class TBO_InstanceData
 {
@@ -1269,15 +1228,8 @@ namespace ns_TESLeveledList_CalculateCurrentForm {
 
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BGSKeyword;
-class ContainerItemExtra;
 struct INSTANCE_FILTER;
 
-// src: PC_PDB_2019 (Actor::GetLevel 0x140d79e90)
-class Actor {
-public:
-    unsigned short GetLevel() const;
-};
 
 extern Actor* pPlayer_2; // PlayerCharacter singleton
 
@@ -1347,14 +1299,6 @@ struct INSTANCE_FILTER {
     }
 };
 
-// src: PC_PDB_2019 (LEVELED_OBJECT, size 0x18)
-struct LEVELED_OBJECT {
-    TESForm* pForm;                 // +0x00
-    ContainerItemExtra* pItemExtra; // +0x08
-    unsigned short sCount;          // +0x10
-    unsigned short sLevel;          // +0x12
-    unsigned char cChanceNone;      // +0x14
-};
 
 enum LeveledListAllBelowForce {
     LL_ALL_BELOW_DEFAULT = 0,

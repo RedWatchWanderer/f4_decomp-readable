@@ -19,6 +19,8 @@
 #include "Actor.h"
 #include "BSFixedString.h"
 #include "fields/ActiveEffect.h"
+#include "MagicTarget.h"
+#include "types/ActiveEffect.h"
 
 // @f4 0x141384750
 namespace ns_BGSActiveEffectBindings_lambda_3917b636_operator_call {
@@ -107,18 +109,6 @@ namespace BSScript {
 class IVirtualMachine;
 }
 
-class MagicTarget
-{
-public:
-    Actor* GetTargetAsActor();
-};
-class ActiveEffect
-{
-public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50;
-    MagicTarget* pTarget;   // 0x58
-};
 
 namespace GameScript {
 
@@ -431,7 +421,6 @@ void GameScript_BindActiveEffectToScript(PapyrusVM** machine)
 
 // @f4 0x141384dd0
 namespace ns_GameScript_BindActiveEffectToScript_mem_ActiveMagicEffect_Dispel_ActiveMagicEffect_Dispel {
-class ActiveEffect { public: void Dispel(bool); };
 
 void GameScript_BindActiveEffectToScript_mem_ActiveMagicEffect_Dispel_ActiveMagicEffect_Dispel(void*, void*, ActiveEffect* effect)
 {

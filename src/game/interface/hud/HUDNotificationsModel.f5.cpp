@@ -9,6 +9,10 @@
 #include <utility>
 #include "BSTArray.h"
 #include "shared/CanDisplayNextHUDObjective.h"
+#include "types/BSInputEventReceiver.h"
+#include "types/BSInputEventQueue.h"
+#include "types/HelpMessageManager.h"
+#include "types/HUDQuestVaultBoySwfName.h"
 
 // @f4 0x140a65430
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -88,12 +92,6 @@ struct ReminderCheck {
 // Each predicate receives its own capture block.
 extern bool HUDNotificationsModel_lambda_00dd95b4_operator_call(TutorialCheck *), HUDNotificationsModel_lambda_3d999aff_operator_call(NotificationCheck *),
     HUDNotificationsModel_lambda_7e4df549_operator_call(ReminderCheck *);
-class BSInputEventReceiver {};
-class BSInputEventQueue {
-public:
-  void StartInputProcessing(BSInputEventReceiver &);
-};
-class HelpMessageManager : public BSInputEventReceiver {};
 extern HelpMessageManager *BSTSingletonSDMBase_pinstanceS_HelpMessageManager;
 extern BSInputEventQueue *BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 extern float appTimer_fRealTimeDelta;
@@ -366,7 +364,6 @@ public:
     BSSpinLock kLock_;             // +20
 };
 
-class HUDQuestVaultBoySwfName;
 class HUDObjectiveDisplayEvent;
 
 template <>
@@ -540,7 +537,6 @@ public:
     char pad00[0x28];
 };
 
-class HUDQuestVaultBoySwfName;
 class HUDObjectiveDisplayEvent;
 
 template <>

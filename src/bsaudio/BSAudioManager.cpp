@@ -57,6 +57,15 @@
 #include "shared/SharedObject.h"
 #include "shared/FormEntry.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/BSAudioDataSrcBase.h"
+#include "shared/BSIAudioEffectChain.h"
+#include "types/BSGameSound.h"
+#include "types/SoundMessageStack.h"
+#include "types/BSAudioManagerThread.h"
+#include "types/SoundMessageList.h"
+#include "types/BSSoundInfo.h"
+#include "types/BSMultisound.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x141ac8b60
 namespace ns_BSAudioManager_SyncedPlaybackManager_GetSyncFamily {
@@ -627,53 +636,6 @@ namespace BSCRC32
 }
 
 class BSSoundMessage;
-class BSAudioDataSrcBase;
-class BSISoundCategory;
-class BSISoundOutputModel;
-class BSIAudioEffectChain;
-class BSGameSound
-{
-public:
-    virtual ~BSGameSound();
-
-    void Pause(bool abFromCategory);
-    void UnPause(bool abFromCategory);
-
-    void* unk08;                          // 0x08: BSTSmallArray<BSAudioMonitor::Request, 3> MonitorsA
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    NiPoint3 vBeamEnd;                    // 0x30
-    NiPoint3 BackupPosition;              // 0x3c
-    void* unk48;                          // 0x48: BSResource::ID File
-    void* unk50;
-    BSSoundMessage* QueuedMessages_pHead;                          // 0x58: SoundMessageList QueuedMessages
-    BSSoundMessage* QueuedMessages_pTail;
-    BSAudioDataSrcBase* spSource;                       // 0x68
-    const BSISoundCategory* pCategory;                // 0x70
-    const BSISoundOutputModel* pOutputModel;             // 0x78
-    const BSIAudioEffectChain* pEffectChain;             // 0x80
-    unsigned __int64 uiLastPositionSetTime;   // 0x88
-    unsigned int uiSoundID;               // 0x90
-    unsigned int uiSoundTypeFlags;        // 0x94
-    unsigned int uiStateFlags;            // 0x98
-    unsigned int uiSourceID;              // 0x9c
-    unsigned int uiAlternateID;           // 0xa0
-    float fCurrentVolume;                 // 0xa4
-    float fDistanceToListener;            // 0xa8
-    float fInitialFrequencyMult;          // 0xac
-    float fCurrentFreqModifier;           // 0xb0
-    unsigned short usStaticAttenuation;   // 0xb4
-    unsigned short usSystemAttenuation;   // 0xb6
-    unsigned short usDistanceAttenuation; // 0xb8
-    unsigned short usFaderAttenuation;    // 0xba
-    unsigned char ucFreqBase;             // 0xbc
-    unsigned char ucFreqVariance;         // 0xbd
-    unsigned char ucPriority;             // 0xbe
-    unsigned char ucMaxDistCoeff;         // 0xbf
-    unsigned char ucReverbIndex;          // 0xc0
-};
 
 template <unsigned int T>
 class BSTSmallArrayHeapAllocator;
@@ -740,7 +702,6 @@ class BSAudioManager;
 
 extern BSAudioManager* tManagerInstanceS;   // BSAudioManager* _tManagerInstanceS
 
-class SoundMessageStack;
 class BSAudioManager
 {
 public:
@@ -3347,7 +3308,6 @@ struct BSAudioInit {
     enableAsyncLoads = false;
   }
 };
-class BSAudioManagerThread;
 class BSAudioManager {
   int messageListIndex, messageProcessingListIndex;
   SoundMessageList *messages[2];
@@ -3732,10 +3692,6 @@ void BSAudioManager_HandleUnRegisterMovingSound(AudioManager* manager, uint32_t 
 namespace ns_BSAudioManager_HandleStopMovingSoundOnTarget {
 
 
-class SoundMessageList;
-class SoundMessageStack;
-class BSGameSound;
-class BSSoundInfo;
 
 namespace BSContainer
 {
@@ -4146,11 +4102,6 @@ namespace BSCRC32
 }
 
 
-class BSMultisound
-{
-public:
-    unsigned int QMasterID() const;
-};
 
 template <class TKey, class TValue>
 class BSTScatterTable
@@ -5104,11 +5055,6 @@ struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
     BSTScatterTableEntry* pNext;
 };
 
-// src: PDB 1.10.155 (struct template BSTScatterTableHeapAllocator)
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 namespace BSCRC32
 {
@@ -8156,10 +8102,7 @@ public:
     unsigned int bPlaying : 1;
 };
 
-struct BSTScatterTableDefaultKVStorage;
 template <class Key> struct BSTScatterTableDefaultHashPolicy;
-template <class Key, class Value, class Storage> struct BSTScatterTableEntry;
-template <class Entry> struct BSTScatterTableHeapAllocator;
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int MinSize> struct BSTScatterTableTraits;
 
 namespace
@@ -8325,10 +8268,6 @@ int BSTScatterTableBase_ForEachImpl_lambda_09be600c(EntryTable* table, Visitor* 
 // @f4 0x141ad7750
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_12d2e65b {
 
-class BSGameSound {
-public:
-    bool IsInCategory(const BSISoundCategory* category, bool flag) const;
-};
 
 class BSSoundMessage {
 public:
@@ -8483,17 +8422,8 @@ int BSTScatterTableBase_ForEachImpl_BSMultisound(EntryTable* table, Visitor* vis
 
 // @f4 0x141ad78d0
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_71e87d4c {
-class BSISoundCategory;
 class BSGameSoundSet;
 
-// src: PC_PDB_2019 (BSGameSound), the functions used here
-class BSGameSound
-{
-public:
-    bool IsInCategory(const BSISoundCategory* apCategory, bool abRecursive) const;
-    void Pause(bool abFade);
-    void UnPause(bool abFade);
-};
 
 // BSTBTreePolicy<BSGameSound*, BSGameSound*, BSTScrapSet<BSGameSound*>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl
 bool BSTBTreePolicy_SetAtImpl_BSGameSound_BSTScrapSet(BSGameSoundSet* apSet, BSGameSound* const& akKey, BSGameSound* const& akValue);
@@ -9197,7 +9127,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 };
 
 // src: reasoned names (only the owner at +0x78 and the flags at +0x98 are used here)
-class BSISoundOutputModel;
 class BSGameSound
 {
 public:
@@ -12790,7 +12719,6 @@ uint8_t* InitializeInlineArrayFor8ByteEntries(uint8_t* fields, uint32_t count) {
 
 // @f4 0x141adb870
 namespace ns_BSTArray_BSGameSound_BSScrapArrayAllocator_ctor {
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     const ScrapHeap* vtable;
@@ -13117,12 +13045,6 @@ extern unsigned AudioLoadTask_uiTaskCount;
 
 extern "C" void QueuedFile_ctor(void* queuedFile, int priority, void* source, bool blocking);
 
-// src: PDB 1.10.155
-struct BSGameSound
-{
-    char pad[0xbe];
-    unsigned char ucPriority;
-};
 
 // src: PDB 1.10.155
 struct AudioLoadToCacheTask
@@ -13210,19 +13132,6 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 void* MemoryManager_Allocate(void* apState, unsigned int auiSize, unsigned int auiAlignment, bool abAligned);
 void MemoryManager_UpdateInitState(void* apState, unsigned int* apuiInitFence);
 
-// One entry of the free sound info stack.  // src: PDB 1.10.155
-struct BSSoundInfo
-{
-    BSSoundInfo* pNext;
-    uint64_t uiDuration;
-    float fFrequency;
-    float fVolume;
-    unsigned int iID;
-    unsigned int uiSoundType;
-    unsigned int uiPlaybackPositionMS;
-    bool bIsPlaying;
-    bool bIsPaused;
-};
 
 // FreeSoundInfoStack constructor: pushes auiInitialSize zeroed entries.  // src: PDB 1.10.155
 struct FreeSoundInfoStack
@@ -13762,7 +13671,6 @@ namespace ns_BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 
 // src: PC_PDB_2019 (BSScrapArrayAllocator)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -17326,7 +17234,6 @@ uint32_t BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_Add(SmallPointerArra
 // @f4 0x141ae1370
 namespace ns_BSTArray_BSGameSound_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

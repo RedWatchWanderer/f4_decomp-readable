@@ -11,6 +11,9 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/BGSLocalizedString.h"
 #include "shared/XPChangeData.h"
+#include "types/TESQuestTarget.h"
+#include "types/MapMarkerData.h"
+#include "types/BGSQuestObjective.h"
 
 // @f4 0x140a64330
 namespace ns_ExperienceMeterDisplayData_ctor {
@@ -240,7 +243,6 @@ struct BSStringT {
 };
 
 
-class TESQuestTarget;
 
 class TESQuest {
 public:
@@ -269,7 +271,6 @@ struct BSTOptional {
     BSTOptional() : hasValue(false) {}
 };
 
-struct MapMarkerData;
 
 class HUDNotificationEvent {
 public:
@@ -389,16 +390,6 @@ public:
 
 extern BSFixedString HUDCRC32_HDT_LOCATION_DISCOVERED;
 
-class MapMarkerData
-{
-public:
-    const char* GetLocationName() const throw();
-
-    char LocationName[0x10];
-    unsigned char cFlags;
-    unsigned char cOriginalFlags;
-    unsigned short sType;
-};
 
 
 template <class T>
@@ -415,7 +406,6 @@ struct BSTOptional
 };
 
 class TESQuest;
-class BGSQuestObjective;
 
 struct HUDNotificationEvent
 {

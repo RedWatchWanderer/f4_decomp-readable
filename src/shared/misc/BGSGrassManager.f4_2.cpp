@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include <new>
 #include "NiPointer.h"
+#include "types/BSInstanceTriShape.h"
 
 // @f4 0x140190b70
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -41,7 +42,6 @@ public:
     new (static_cast<T *>(data) + index) T(item);
   }
 };
-class BSInstanceTriShape : public NiRefObject {};
 class GrassModelKeyString : public BSFixedString {
 public:
   GrassModelKeyString() { BSFixedString_ctor(this); }

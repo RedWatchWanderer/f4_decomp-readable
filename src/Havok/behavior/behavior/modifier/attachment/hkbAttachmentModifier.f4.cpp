@@ -6,6 +6,13 @@
 #include <new>
 #include <xmmintrin.h>
 #include "hkbContext.h"
+#include "types/hkbEventPayload.h"
+#include "types/hkLocalFrame.h"
+#include "types/hkbAttachmentSetup.h"
+#include "types/hkbAttachmentInstance.h"
+#include "types/hkbAttachmentManager.h"
+#include "types/hkRootLevelContainer.h"
+#include "types/hkSimplePropertyValue.h"
 
 // @f4 0x141ecaa70
 namespace ns_hkbAttachmentModifier_ctor_2 {
@@ -38,7 +45,6 @@ public:
     hkbEventProperty() : m_id(-1) {}
 
 };
-class hkbEventPayload : public hkReferencedObject {};
 class hkbAttachmentSetup : public hkReferencedObject {
     float m_blendInTime, m_moveAttacherFraction, m_gain, m_extrapolationTimeStep, m_fixUpGain;
     float m_maxLinearDistance, m_maxAngularDistance;
@@ -103,11 +109,6 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // The thread-local slot of the thread's memory router.  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-// The root of Havok's classes with virtual functions.  src: modding community (Buffout 4 PDB)
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
 
 
@@ -149,7 +150,6 @@ protected:
 public:
     bool m_enable;          // +50
 };
-class hkLocalFrame;
 class hkbCharacter;
 class hkbRigidBody : public hkReferencedObject {
 };
@@ -184,9 +184,6 @@ public:
 class hkbEventProperty : public hkbEventBase {
 };
 
-class hkbAttachmentSetup : public hkReferencedObject {
-};
-class hkbAttachmentInstance;
 // How a rigid body moves.  src: modding community (Havok headers)
 class hkbRigidBodySetup {
 public:
@@ -227,14 +224,11 @@ hkbAttachmentModifier::~hkbAttachmentModifier()
 
 // @f4 0x141ecb280
 namespace ns_hkbAttachmentModifier_attach {
-class hkLocalFrame;
 class hkbSymbolIdMap;
 class hkbRagdollDriver;
-class hkbAttachmentManager;
 class hkbEventPayload;
 class hkbRagdollInterface;
 class hkbCharacterSetup;
-class hkRootLevelContainer;
 class hkbCharacterController;
 struct hkbCharacterControllerSetup;
 struct hkbCharacterControllerInstanceSetup;
@@ -243,7 +237,6 @@ struct hkbRagdollControllerSetup;
 struct hkbRagdollControllerInstanceSetup;
 struct hkbConstraintSetup;
 struct hkbConstraintInstanceSetup;
-struct hkSimplePropertyValue;
 struct hkbRigidBodySetup {
   enum Type : int;
 };

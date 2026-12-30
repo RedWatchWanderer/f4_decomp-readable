@@ -11,6 +11,10 @@
 #include "Setting.h"
 #include "shared/HandleManager.h"
 #include "BSTEventSource.h"
+#include "types/BGSKeyword.h"
+#include "types/ExtraDataList.h"
+#include "types/PlayerCamera.h"
+#include "types/BSInputEnableLayer.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -63,17 +67,6 @@ public:
 static_assert(offsetof(PlayerCharacter, hWorkshopTarget) == 0xb1c, "PlayerCharacter::hWorkshopTarget");
 extern NiPointer<PlayerCharacter> pPlayer;   // 0x145aa4388
 
-class BGSKeyword;
-class ExtraDataList;
-class PlayerCamera {
-public:
-    void SetAllowAutoVanityMode(bool abAllow);   // 0x14124a850
-    void Force3rdPerson();                       // 0x14124a520
-};
-class BSInputEnableLayer {
-public:
-    unsigned int DecRef();                       // 0x141b22460
-};
 
 struct ExtraDataVisitor {
     bool* pbFound;

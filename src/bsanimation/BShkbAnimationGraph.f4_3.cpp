@@ -8,6 +8,7 @@
 #include <new>
 #include "shared/hkStringMapOperations.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/AnimationSpeedInformation.h"
 
 // @f4 0x14161ede0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -44,7 +45,6 @@ class hkaMirroredSkeleton;
 class hkLocalFrame : public hkReferencedObject
 {
 };
-class AnimationSpeedInformation;
 class BShkbAnimationGraphSwapData;
 struct SubgraphIdentifier
 {

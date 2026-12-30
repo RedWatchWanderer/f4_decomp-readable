@@ -9,6 +9,7 @@
 #include "Actor.h"
 #include <string.h>
 #include "Setting.h"
+#include "types/BGSSaveLoadFile.h"
 
 // @f4 0x140ce8d40
 namespace ns_BGSSaveLoadHeader_SaveHeader {
@@ -82,7 +83,6 @@ public:
   char pad[0x1b8];
   TESRace *pRace;
 };
-class BGSSaveLoadFile;
 // The save number is read at +0x28 of the manager.
 class BGSSaveLoadManager {
 public:

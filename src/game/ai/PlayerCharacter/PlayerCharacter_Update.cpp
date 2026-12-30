@@ -12,11 +12,11 @@
 #include "BSSoundHandle.h"
 #include "hkPlanarPrelude.h"
 #include "shared/BGSEquipIndex.h"
+#include "types/BGSAction.h"
+#include "types/BSInputEnableManager.h"
 
 #define VPAD(n) virtual void VirtualPad##n();
 
-class BGSAction;
-class BSInputEnableManager;
 class ExtraDataList;
 class NiAVObject;
 class PlayerCamera;

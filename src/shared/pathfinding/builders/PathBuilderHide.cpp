@@ -5,10 +5,9 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "shared/PolymorphicObject.h"
+#include "types/PathingRequestHide.h"
 
 // @f4 0x1407a4cd0
-namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestHide {
-class PathingRequestHide;
 class PathBuilderHide
 {
 public:
@@ -49,7 +48,6 @@ AutoRegisterPathBuilderFactory<Request, Builder>::AutoRegisterPathBuilderFactory
 }
 
 template AutoRegisterPathBuilderFactory<PathingRequestHide, PathBuilderHide::PathBuilderHidePath>::AutoRegisterPathBuilderFactory(unsigned int);
-}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestHide
 
 // @f4 0x1407a4e00
 namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestHide {

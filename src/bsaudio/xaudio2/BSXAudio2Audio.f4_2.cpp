@@ -8,9 +8,9 @@
 #include "BSTArray.h"
 #include <string.h>
 #include "BSFixedString.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x141af1880
-namespace ns_BSXAudio2Audio_CreateMonitor {
 struct MonitorAPO {
   struct Methods {
     void *operations[14];
@@ -67,7 +67,6 @@ extern MonitorAPO *MonitorAPO_ctor(void *, float);
 extern void BSTArrayBase_ctor(BSTArrayBase *);
 extern void BSTArrayBase_dtor(BSTArrayBase *);
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase *, void *, unsigned, unsigned);
-class ScrapHeap;
 struct BSScrapArrayAllocator {
   ScrapHeap* pool;
   float *data;
@@ -179,4 +178,3 @@ unsigned BSXAudio2Audio::CreateMonitor(float afDecayHalflife) {
   }
   return index;
 }
-}   // namespace ns_BSXAudio2Audio_CreateMonitor

@@ -18,6 +18,15 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSTAtomicValue.h"
+#include "types/TESObjectCELL.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/NiNode.h"
+#include "types/BSFadeNode.h"
+#include "types/BSGeometry.h"
+#include "types/QueuedChildren.h"
+#include "types/NiRTTI.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSTriShape.h"
 
 // @f4 0x14035c4d0
 namespace ns_BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_dtor {
@@ -704,7 +713,6 @@ bool BGSCombinedCellGeometryDB::CDX::BatchRequest(const CDXInfoKey& aCellKey, IO
 namespace ns_BGSCombinedCellGeometryDB_CDX_PreloadGrid {
 enum IO_TASK_PRIORITY {};
 class TESFile;
-class TESObjectCELL;
 class TESWorldSpace {
 public:
   TESObjectCELL *GetCellFromKey(unsigned int auiKey) const;
@@ -912,10 +920,6 @@ public:
 };
 } // namespace BSBTreeFile
 
-class BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
-public:
-  void *Allocate(unsigned int auiSize) const;
-};
 
 namespace BGSCombinedCellGeometryDB {
 class Data;
@@ -1999,9 +2003,6 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 
 // @f4 0x140369150
 namespace ns_BGSCombinedCellGeometryDB_LoadTask_CreateData {
-class NiNode : public NiRefObject {};
-class BSFadeNode;
-class BSGeometry;
 
 template <class T>
 class NiPointer
@@ -3559,7 +3560,6 @@ public:
 };
 
 // bsmain/queuedfiles.h
-class QueuedChildren;
 
 class QueuedFile : public IOTask {
 public:
@@ -4732,13 +4732,8 @@ __declspec(dllimport) int __stdcall SetEvent(void* hEvent);
 }
 
 class NiNode;
-class NiRTTI;
 class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
 class NiTriStrips;
-class BSTriShape;
 
 // src: reasoned (Gamebryo NiObject type queries; MSVC orders the IsNode overloads in reverse)
 class NiObject : public NiRefObject
@@ -4759,9 +4754,6 @@ class NiAVObject : public NiObject
 {
 };
 
-class BSGeometry : public NiAVObject
-{
-};
 
 
 template <class T>

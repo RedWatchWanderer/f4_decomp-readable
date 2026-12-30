@@ -2,14 +2,11 @@
 #include "MemoryManager.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "types/ScrapHeap.h"
+#include "BSTArray_inst.h"
+#include "BSNonReentrantSpinLock.h"
 
-class ScrapHeap {
-public:
-    void* Allocate(uint64_t size, uint64_t alignment);
-    void Deallocate(void* memory);
-};
 
-template<class TElement, class TAllocator> class BSTArray;
 
 template<class TElement> class BSTArray<TElement, BSScrapArrayAllocator> : public BSScrapArrayAllocator, public BSTArrayBase
 {
@@ -61,7 +58,6 @@ namespace BSGraphics {
     };
 }
 
-class BSNonReentrantSpinLock;
 
 namespace BSSmallBlockAllocatorUtil {
     template <unsigned int N, class A, class L>

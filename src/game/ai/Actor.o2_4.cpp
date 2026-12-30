@@ -21,6 +21,8 @@
 #include "fields/VATS.h"
 #include "fields/TESFaction.h"
 #include "fields/PlayerCharacter.h"
+#include "types/IDLE_REPLAY_DELAY.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140deabc0
 namespace ns_BSTScatterTableBase_GetAtImpl_BSTFreeListElem {
@@ -7365,9 +7367,6 @@ void BSTArray_RemoveFast_bhkCharacterStateChangeEvent(void* storage, uint32_t fi
 
 // @f4 0x140df2440
 namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_RemoveFast_BSTArrayIterator {
-struct IDLE_REPLAY_DELAY {
-    unsigned char storage[16];
-};
 
 template<unsigned Bytes> class BSTSmallArrayHeapAllocator {
 protected:
@@ -7556,12 +7555,6 @@ void BSTObjectArena_RemoveHeadPage_NiPointer_Actor(NodeQueue* queue, bool releas
 
 // @f4 0x140df26e0
 namespace ns_BSTObjectArena_RemoveHeadPage_BGSBodyPartDefs {
-// The scrap heap: a fast per-thread heap for short-lived blocks.  src: RTTI
-class ScrapHeap {
-public:
-    // ScrapHeap::Deallocate  // src: modding community (Buffout 4 PDB)
-    void Deallocate(void* block);
-};
 
 // The page allocator of an object arena: aligned pages from the scrap heap.  src: modding community (Buffout 4 PDB)
 template <uint32_t ALIGN>

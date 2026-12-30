@@ -21,10 +21,17 @@
 #include "shared/BSAnimationDBData.h"
 #include "shared/OwnedObject.h"
 #include "shared/BSTScatterTableEntry.h"
+#include "types/hkbAnimationBindingWithTriggers.h"
+#include "types/LoadingIdleAnimData.h"
+#include "types/BSAnimationGraphManager.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "types/BSAnimationGraphChannel.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/AnimVariableCacheInfo.h"
+#include "types/BSAnimationGraphVariableCache.h"
 
 // @f4 0x1416a6b70
 namespace ns_AnimationFileManagerSingleton_LoadSavedIdle {
-class BSAnimationDBData;
 
 namespace BShkbHkxDB {
     struct DBTraits {};
@@ -748,7 +755,6 @@ public:
 extern BSTArray<LoadedIdleAnimData> LoadedHandleAndBindingA;   // the loaded idles
 extern BSReadWriteLock LoadedIdleLock;                // guards the idle arrays
 
-class BSAnimationGraphManager;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 // src: PC_PDB_2019 (BSTSmartPointer<T, Policy>: one pointer)
@@ -1650,8 +1656,6 @@ public:
 };
 
 // src: symbol map (BSAutoLockWriteLockPolicy<BSReadWriteLock>::Lock / Unlock)
-template <class T>
-struct BSAutoLockWriteLockPolicy;
 
 template <>
 struct BSAutoLockWriteLockPolicy<BSReadWriteLock> {
@@ -1743,10 +1747,7 @@ public:
 }
 
 class BShkbAnimationGraph;
-class BSAnimationGraphChannel;
-class BSAnimationGraphEvent;
 class hkbVariableValue;
-struct AnimVariableCacheInfo;
 
 // src: PC_PDB_2019 BSAnimationGraphManager and bssystem/bstsmartpointer.h
 template<class T> struct BSTSmartPointerIntrusiveRefCount;
@@ -1823,14 +1824,6 @@ static inline const GraphPointer* GraphData(const GraphArray& graphs)
         : s->buffer.external;
 }
 
-// src: PC_PDB_2019 BSAnimationGraphVariableCache (64 bytes)
-class BSAnimationGraphVariableCache {
-public:
-    BSTArray<AnimVariableCacheInfo, BSTArrayHeapAllocator> VariableCacheA;  // +0x00
-    BSTArray<hkbVariableValue*, BSTArrayHeapAllocator> VariableQuickLookupA;  // +0x18
-    BSSpinLock& rLock;  // +0x30
-    BSTSmartPointer<BShkbAnimationGraph> spGraphToCacheFor;  // +0x38
-};
 
 // src: PC_PDB_2019 BSAnimationGraphManager (224 bytes)
 class BSAnimationGraphManager : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted {
@@ -1964,7 +1957,6 @@ struct BSFixedString {
     ~BSFixedString();
 };
 
-class hkbAnimationBindingWithTriggers : public hkReferencedObject {};
 
 namespace BShkbHkxDB { struct DBTraits {}; }
 
@@ -2091,11 +2083,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (LoadingIdleAnimData, 0x28 bytes)
-struct LoadingIdleAnimData
-{
-    char cData[0x28];
-};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy

@@ -3,9 +3,9 @@
 #include "Actor.h"
 #include "ActorValueOwner.h"
 #include "BSPointerHandle.h"
+#include "types/BGSAction.h"
 
 class ActorValueInfo;
-class BGSAction;
 class BGSBodyPart;
 class ExtraDataList;
 class HitData;

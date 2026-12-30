@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiObject.h"
+#include "types/NiColorData.h"
 
 // @f4 0x141c6dc20
 namespace ns_NiPSysColorModifier_CreateObject {
@@ -49,7 +50,6 @@ protected:
 };
 
 // src: RTTI
-class NiColorData;
 class NiPSysColorModifier : public NiPSysModifier {
 public:
     NiPSysColorModifier() : m_spColorData_m_pObject(0), m_fLoKeyTime(0), m_fHiKeyTime(0.0f) {}

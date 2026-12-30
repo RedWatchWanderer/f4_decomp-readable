@@ -12,6 +12,10 @@
 #include "NiPointer.h"
 #include "NiAVObject.h"
 #include "BSSimpleList.h"
+#include "types/BGSCameraShot.h"
+#include "Actor.h"
+#include "types/BGSCameraPath.h"
+#include "types/ImageSpaceModifierInstanceForm.h"
 
 // @f4 0x14083a850
 extern unsigned char atexit_UserEvents_QForward_ForwardStr[];
@@ -391,21 +395,11 @@ public:
 };
 
 
-class BGSCameraShot {
-public:
-    NiPoint3 GetTargetPos();
-};
 
-class Actor : public TESObjectREFR {
-public:
-    const NiPoint3& GetLocationOnActor() const;
-};
 
 
 extern const NiPoint3 NiPoint3_ZERO;
 class NiNode;
-class BGSCameraPath;
-class ImageSpaceModifierInstanceForm;
 
 
 class TESCameraState {

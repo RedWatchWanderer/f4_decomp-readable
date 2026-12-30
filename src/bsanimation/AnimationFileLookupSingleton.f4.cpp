@@ -17,6 +17,7 @@
 #include "shared/BSTHashMapTraits.h"
 #include "BSTSingletonSDM.h"
 #include "shared/BSStaticStringT.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x1416e8920
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -92,7 +93,6 @@ struct BSTScatterTableEntry : Storage<Key, Value>
 };
 
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator, unsigned N>
 struct BSTScatterTableTraits

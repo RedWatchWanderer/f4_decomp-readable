@@ -5,19 +5,13 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "BSScrapArray.h"
+#include "types/ShortVert.h"
 
 // @f4 0x142935730
 namespace ns_RunLengthEncode {
 // Source: disassembly of 0x142935730 + PC_PDB_2019 (ShortVert layout, RunLengthEncode parameter names)
 // + shared headers BSTArray.h, BSTArray_inst.h, BSScrapArray.h
 
-// facegen/trifileio.cpp (PDB size 6)
-struct ShortVert
-{
-    short sX;   // 0x0
-    short sY;   // 0x2
-    short sZ;   // 0x4
-};
 
 // BSScrapArray<T> (BSScrapArray.h holds only its allocator): a BSTArray on the scrap-heap allocator
 template<class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>

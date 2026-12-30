@@ -40,6 +40,11 @@
 #include "BSTSingletonSDM.h"
 #include "BSScrapArray.h"
 #include "shared/ScatterTableEntry.h"
+#include "types/MenuOpenCloseEvent.h"
+#include "types/LooksMenuEvent.h"
+#include "types/TutorialEvent.h"
+#include "types/BGSMessage.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x141336580
 namespace ns_BGSGameScriptMenuEventHandler_lambda_3917b636_operator_call {
@@ -505,9 +510,6 @@ namespace BSScript
     class IVirtualMachine;
 }
 
-class MenuOpenCloseEvent;
-class LooksMenuEvent;
-class TutorialEvent;
 
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -630,7 +632,6 @@ struct AutoLock {
     }
 };
 
-class BGSMessage;
 struct TutorialEvent {
     uint64_t EventName_pData;
     BGSMessage* msg;
@@ -2159,7 +2160,6 @@ private:
 }   // namespace BSScript
 
 // src: PC_PDB_2019 (BSScrapArrayAllocator: scrap heap, block, capacity)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

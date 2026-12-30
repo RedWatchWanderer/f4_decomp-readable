@@ -9,9 +9,9 @@
 #include "shared/hkbSpatialQueryInterface.h"
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEventProperty.h"
+#include "types/hkbAnimationBindingSet.h"
 
 // @f4 0x141ed8a80
-namespace ns_hkbFootIkModifier_ctor_2 {
 class hkbNode : public hkReferencedObject {
 protected:
   hkbNode(const hkbNode &);
@@ -96,7 +96,6 @@ hkbFootIkModifier::hkbFootIkModifier(const hkbFootIkModifier &mod)
   m_legs = mod.m_legs;
   hkString_memCpy(&m_raycastDistanceUp, &mod.m_raycastDistanceUp, 41);
 }
-}   // namespace ns_hkbFootIkModifier_ctor_2
 
 // @f4 0x141ed8d40
 namespace ns_hkbFootIkModifier_dtor {
@@ -233,7 +232,6 @@ namespace ns_hkbFootIkModifier_setup {
 #undef hkSse_intOne
 #undef s_memoryRouter
 
-class hkbAnimationBindingSet;
 class hkbCharacter;
 class hkbBehaviorGraph;
 class hkbWorld;

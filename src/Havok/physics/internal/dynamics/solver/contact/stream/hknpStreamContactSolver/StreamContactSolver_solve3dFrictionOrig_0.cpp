@@ -9,6 +9,7 @@
 #endif
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
 
 extern const int StreamContactSolver_sizeoOfJacFriction_frictionDataSize[];
 
@@ -22,8 +23,6 @@ struct hknpSolverStep
 	__forceinline unsigned int isLastIteration() const { return (unsigned int)(m_flags & 2); }
 };
 
-// src: PC_PDB_2019
-struct hknpBodyIdBaseDiscriminant {};
 
 
 // src: PC_PDB_2019

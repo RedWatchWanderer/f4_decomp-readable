@@ -34,13 +34,14 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableScrapAllocator.h"
 #include "shared/FACTION_RANK.h"
+#include "types/ActorCause.h"
+#include "types/BGSAnimationSequencer.h"
+#include "types/BGSBehaviorRootData.h"
+#include "types/BGSDecalGroup.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSKeyword.h"
 
-class ActorCause;
-class BGSAnimationSequencer;
-struct BGSBehaviorRootData;
-class BGSDecalGroup;
-class BGSDialogueBranch;
-class BGSEquipSlot;
 class BGSInventoryList;
 class BGSLocation;
 class BGSOutfit;
@@ -168,7 +169,6 @@ public:
     }
 };
 
-class BGSKeyword;
 
 // Which object mods an instance gets.
 struct INSTANCE_FILTER

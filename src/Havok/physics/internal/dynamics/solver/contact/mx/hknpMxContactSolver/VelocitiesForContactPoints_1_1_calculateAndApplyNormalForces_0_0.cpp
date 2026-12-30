@@ -4,8 +4,9 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
+#include "types/hknpContactSolverTemp.h"
 
-struct hknpManifoldCollisionCache;
 struct hknpContactJacobianTypes {
     struct HeaderData {
         hkUint32 m_solverVelIdA, m_solverVelIdB, m_bodyIdA, m_bodyIdB;
@@ -36,9 +37,6 @@ struct hknpMxContactJacobianBase {
         const hkHalf *packed = m_contactPointData[contactPointIdx].m_angular[0];
         hkHalf8Util::unpack<HK_IO_SIMD_ALIGNED>(packed, &angularA, &angularB);
     }
-};
-struct hknpContactSolverTemp {
-    float m_impulseApplied[4][1];
 };
 template <int N, int DynamicB>
 struct VelocitiesForContactPoints {

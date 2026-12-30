@@ -21,6 +21,12 @@
 #include "NiAVObject.h"
 #include "shared/NiTNewInterface.h"
 #include "fields/BSFlattenedBoneRef.h"
+#include "types/NiTimeController.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiRTTI.h"
+#include "types/NiProperty.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiNode.h"
 
 // @f4 0x14284a840
 namespace ns_BSParticleShaderEmitter_dtor {
@@ -76,9 +82,6 @@ namespace ns_BSParticleShaderGeometryEmitter_CollectObjects {
 class BSGeometry;
 class NiAVObject;
 class NiNode;
-class NiTimeController;
-class NiCollisionObject;
-struct NiRTTI;
 
 // src: modding community
 template <class T>
@@ -227,9 +230,6 @@ namespace BSSkin
     };
 }
 
-// src: reasoned names for geometry properties and the effect shader eligibility flag
-class NiProperty : public NiObjectNET
-{};
 class BSShaderProperty : public NiProperty
 {
 public:
@@ -412,8 +412,6 @@ float Float0To1();
 float Float(float min, float max);
 }
 
-class NiTimeController;
-class NiExtraDataContainer;
 class NiAVObject {
 public:
     bool GetAppCulled() const { return (m_uFlags & 1) != 0; }
@@ -597,8 +595,6 @@ float Float(float aMin, float aMax);
 
 static inline float randomSigned() { return BSRandom::Float(-1.0f, 1.0f); }
 
-class NiNode;
-class NiAVObject;
 
 template <> class NiPointer<NiNode> {
   public:
@@ -606,19 +602,7 @@ template <> class NiPointer<NiNode> {
 };
 
 
-class NiAVObject {
-  public:
-    unsigned char objectState[0x28];
-    NiNode *m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    unsigned char worldState[0x70];
-};
 
-class NiNode : public NiAVObject {
-  public:
-    NiTObjectArray<NiPointer<NiAVObject>> m_kChildren;
-};
 
 class BSParticleShaderCollisionEmitter {
   public:

@@ -4,6 +4,8 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include "fields/NiPSysDragFieldModifier.h"
+#include "types/NiStream.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c6e0a0
 namespace ns_NiPSysDragFieldModifier_CreateClone {
@@ -164,9 +166,7 @@ void NiPSysDragFieldModifier_LoadBinary(NiPSysDragFieldModifier* self, NiStream*
 }   // namespace ns_NiPSysDragFieldModifier_LoadBinary
 
 // @f4 0x141c6e260
-namespace ns_NiPSysDragFieldModifier_LinkObject {
 // src: PC_PDB_2019 0x141c6e260
-class NiStream;
 
 // src: PC_PDB_2019 0x141c80410
 class NiPSysFieldModifier
@@ -186,7 +186,6 @@ void NiPSysDragFieldModifier::LinkObject(NiStream& kStream)
 {
     NiPSysFieldModifier::LinkObject(kStream);
 }
-}   // namespace ns_NiPSysDragFieldModifier_LinkObject
 
 // @f4 0x141c6e270
 void NiPSysFieldModifier_RegisterStreamables();
@@ -535,7 +534,6 @@ void* NiPSysDragFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c6ef40
 namespace ns_NiPSysDragFieldModifier_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysDragFieldModifier_ms_RTTI;
 
 class NiPSysDragFieldModifier {

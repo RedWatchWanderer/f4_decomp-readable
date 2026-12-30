@@ -21,6 +21,13 @@
 #include "hknpCollisionTypes.h"
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEventProperty.h"
+#include "types/hknpShapeCastQuery.h"
+#include "types/hknpClosestPointsQuery.h"
+#include "types/hknpRayCastQuery.h"
+#include "types/hkbEventPayload.h"
+#include "types/hknpCollisionQuery.h"
+#include "types/bhkCollisionQueryResultHandle.h"
+#include "types/bhkCollisionQueryResult.h"
 
 // @f4 0x141dbcb40
 namespace ns_bhkCollisionQuery_InitSDM {
@@ -213,10 +220,6 @@ struct hknpCollisionResult
     uint8_t unk00[0x60];
 };
 
-struct bhkCollisionQueryResultHandle
-{
-    unsigned __int64 ullData;
-};
 
 enum bhkCollisionQueryType : uint32_t
 {
@@ -373,7 +376,6 @@ bhkCollisionQuery::ResultsState bhkCollisionQuery::GetResults(bhkCollisionQueryR
 namespace ns_bhkCollisionQueryRequest_ctor {
 struct bhkCollisionQueryRequest;
 
-class hknpShape;
 struct bhkCollisionQueryRequest
 {
     __m128 m0; // +0x0
@@ -608,7 +610,6 @@ bhkCollisionQueryRequest::bhkCollisionQueryRequest(const hknpClosestPointsQuery&
 namespace ns_bhkCollisionQueryRequest_ctor_hkVector4f_float_uint {
 extern __m128 g_vectorfConstants_2_m128_f32_0;
 
-class hknpShape;
 class bhkCollisionQueryRequest
 {
 public:
@@ -644,7 +645,6 @@ bhkCollisionQueryRequest* bhkCollisionQueryRequest_ctor(bhkCollisionQueryRequest
 // @f4 0x141dbf010
 namespace ns_bhkCollisionQueryRequest_ctor_hkVector4f_float_uint_2 {
 class hkVector4f { public: __m128 m_quad; hkVector4f() {} hkVector4f(const hkVector4f& other) : m_quad(other.m_quad) {} };
-class hknpShape;
 class bhkCollisionQueryRequest {
 public:
     hkVector4f From, To, Vec;
@@ -961,7 +961,6 @@ bool bhkCollisionQueryResult::FillCollector(hknpAllHitsCollector& arHitCollector
 }   // namespace ns_bhkCollisionQueryResult_FillCollector_hknpAllHitsCollector
 
 // @f4 0x141dbf620
-namespace ns_bhkCollisionQueryResult_FillCollector_hknpClosestHitCollector {
 // src: PC_PDB_2019 0x141dbf620
 
 struct hknpCollisionResult
@@ -980,14 +979,6 @@ public:
     virtual void addHit(const hknpCollisionResult& arHit);
 };
 
-struct bhkCollisionQueryResult
-{
-    const hknpCollisionResult*  pCollisionResultA;
-    unsigned int                uiResultSize;
-    unsigned int                eQueryType;
-
-    bool FillCollector(hknpClosestHitCollector& arHitCollector) const;
-};
 
 bool bhkCollisionQueryResult::FillCollector(hknpClosestHitCollector& arHitCollector) const
 {
@@ -1013,7 +1004,6 @@ bool bhkCollisionQueryResult::FillCollector(hknpClosestHitCollector& arHitCollec
     }
     return false;
 }
-}   // namespace ns_bhkCollisionQueryResult_FillCollector_hknpClosestHitCollector
 
 // @f4 0x141dbf680
 namespace ns_InitializeCollisionFilter {
@@ -1676,10 +1666,6 @@ public:
 // The thread-local slot of the thread's memory router (its stack allocator comes first).  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-// class key unknown (no RTTI)
-class hknpClosestPointsQuery {
-    uint8_t data[56];  // src: reasoned (the size the code uses)
-};
 
 // Frees numElements Ts taken from the thread's Havok stack allocator (blocks are 128-byte multiples).
 // src: modding community (Buffout 4 PDB)
@@ -1727,10 +1713,6 @@ public:
 // The thread-local slot of the thread's memory router (its stack allocator comes first).  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-// class key unknown (no RTTI)
-class hknpRayCastQuery {
-    uint8_t data[96];  // src: reasoned (the size the code uses)
-};
 
 // Frees numElements Ts taken from the thread's Havok stack allocator (blocks are 128-byte multiples).
 // src: modding community (Buffout 4 PDB)
@@ -1778,10 +1760,6 @@ public:
 // The thread-local slot of the thread's memory router (its stack allocator comes first).  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-// class key unknown (no RTTI)
-class hknpShapeCastQuery {
-    uint8_t data[128];  // src: reasoned (the size the code uses)
-};
 
 // Frees numElements Ts taken from the thread's Havok stack allocator (blocks are 128-byte multiples).
 // src: modding community (Buffout 4 PDB)
@@ -2017,10 +1995,6 @@ inline T* hkAllocateStack(int numElements)
     return static_cast<T*>(allocator.blockAlloc(numBytes));
 }
 
-// class key unknown (no RTTI)
-struct hknpClosestPointsQuery {
-    uint8_t data[0x38];  // src: reasoned (the size the code uses)
-};
 
 // Havok's dynamic array.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -2098,10 +2072,6 @@ inline T* hkAllocateStack(int numElements)
     return static_cast<T*>(allocator.blockAlloc(numBytes));
 }
 
-// class key unknown (no RTTI)
-struct hknpRayCastQuery {
-    uint8_t data[0x60];  // src: reasoned (the size the code uses)
-};
 
 // Havok's dynamic array.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -3042,11 +3012,6 @@ template class hkArrayBase<Elem>;
 // @f4 0x141dc12d0
 namespace ns_hkArrayBase_hknpShapeCastQuery_clearAndDeallocate {
 
-struct hknpShapeCastQuery
-{
-public:
-	uint8_t raw[128];
-};
 
 template <class T> class hkArrayBase
 {
@@ -3169,9 +3134,6 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 
 
@@ -3324,17 +3286,6 @@ public:
     int m_capacityAndFlags;
 };
 class hknpCollisionFilter;
-struct hknpClosestPointsQuery {
-    hknpClosestPointsQuery();
-    const hknpCollisionFilter* m_shape;
-    uint64_t m_filterData;
-    const void* m_filter;
-    uint64_t m_shapeTagCodec;
-    uint64_t m_collisionFilterInfo;
-    uint64_t m_userData;
-    float m_maxDistance;
-    uint32_t m_pad;
-};
 
 // src: PC_PDB_2019 0x141dc1500
 template <>
@@ -3381,11 +3332,6 @@ void PushBack(Array* self, hkMemoryAllocator& alloc, const Query& value)
 
 // @f4 0x141dc1620
 namespace ns_hkArrayBase_hknpShapeCastQuery_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 struct hkArrayUtil
 {
@@ -3410,13 +3356,6 @@ public:
 
 
 
-struct hknpCollisionQuery
-{
-    uint64_t m_filter;
-    uint64_t m_filterData;
-    uint64_t m_userData;
-    uint64_t m_flags;
-};
 
 struct hknpShapeCastQuery : public hknpCollisionQuery
 {
@@ -3551,9 +3490,6 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 
 
@@ -4000,10 +3936,6 @@ struct hkArrayUtil
     static void _reserveMore(hkMemoryAllocator& alloc, void* array, int elemSize);
 };
 
-struct hknpClosestPointsQuery
-{
-    uint64_t q[7];
-};
 
 template <typename T>
 struct hkArray

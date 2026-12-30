@@ -2,7 +2,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSPathingLocation.h"
-class ScrapHeap;
+#include "types/ScrapHeap.h"
 extern void ScrapHeap_Deallocate(ScrapHeap *, void *) throw();
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();

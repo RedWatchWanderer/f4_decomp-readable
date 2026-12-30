@@ -6,6 +6,7 @@
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "TESForm.h"
 #include "BSTArray.h"
+#include "types/BGSKeyword.h"
 
 namespace BSContainer
 {
@@ -25,9 +26,6 @@ enum ExplosiveIndicatorType
 };
 
 
-class BGSKeyword : public TESForm
-{
-};
 
 class TBO_InstanceData;
 class BGSExplosion;

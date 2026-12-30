@@ -12,6 +12,8 @@
 #include "shared/ManagedObject.h"
 #include "BSScaleformExternalTexture.h"
 #include "BSTArray_inst.h"
+#include "types/BGSSaveLoadFileEntry.h"
+#include "types/_FILETIME.h"
 
 // @f4 0x1412bc0e0
 namespace ns_UISaveLoadManager_Shutdown {
@@ -798,13 +800,6 @@ public:
     void CreateOKMessage(const char* apHeader, const char* apBody, IMessageBoxCallback* apCallback, WARNING_TYPES aeType, bool abFlag);
 };
 
-// src: PC_PDB_2019 (class key, IsCorrupt, GetNeedsSync)
-class BGSSaveLoadFileEntry
-{
-public:
-    bool IsCorrupt();
-    bool GetNeedsSync() const;
-};
 
 // src: PC_PDB_2019 (class key, BuildSaveGameList); member names reasoned from their use, offsets from the game
 class BGSSaveLoadManager
@@ -928,10 +923,6 @@ void UISaveLoadManager_DeleteSave(ActiveItem* owner, int32_t index)
 
 // @f4 0x1412bd010
 namespace ns_UISaveLoadManager_ParseDateString {
-struct _FILETIME {
-    unsigned long dwLowDateTime;
-    unsigned long dwHighDateTime;
-};
 
 struct _SYSTEMTIME {
     unsigned short wYear;
@@ -956,10 +947,6 @@ public:
 
 int FormatBSString(BSString* apString, const char* apFormat, ...);
 
-class BGSSaveLoadFileEntry {
-public:
-    void GetSaveCreationFileTime(_FILETIME& arFileTime);
-};
 
 class UISaveLoadManager {
 public:

@@ -8,6 +8,8 @@
 #include <windows.h>
 #include "shared/BSEventFlag.h"
 #include "BSTSingletonSDM.h"
+#include "types/BSSystemMonitorMessage.h"
+#include "types/BSSocketError.h"
 
 // @f4 0x142926930
 namespace ns_BSSystemMonitor_SendScreenshot {
@@ -266,12 +268,6 @@ uint32_t NiTexture_GetTotalSize(const NiTexture*);
 extern NiTexture* NiTexture_ms_pkHead;
 extern char NiTexture_ms_kTextureListCriticalSection[];
 
-class BSSystemMonitorMessage {
-public:
-    uint32_t uiEndianFlag;
-    uint32_t uiMsgSize;
-    int32_t eType;
-};
 struct MsgBool : BSSystemMonitorMessage { bool flag; };
 
 class BSSystemMonitorMessageModelInfoSendBegin : public BSSystemMonitorMessage {};
@@ -327,7 +323,6 @@ struct TlsTagScope {
     uint32_t saved;
 };
 
-struct BSSocketError { char b[8]; };
 struct BSSocket {
     virtual BSSocketError Send(const unsigned char*, size_t);
 };

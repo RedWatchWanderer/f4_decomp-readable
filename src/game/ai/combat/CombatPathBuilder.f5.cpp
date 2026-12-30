@@ -15,6 +15,11 @@
 #include <new>
 #include "shared/IPathBuilder.h"
 #include "shared/FindMatchingEdgeFunctorUseHandles.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSNavmesh.h"
+#include "types/CombatPathingRequest.h"
+#include "shared/BSPrecisionTimer.h"
+#include "types/CombatNavmeshSearchNode.h"
 
 // @f4 0x1411e3cf0
 namespace ns_CombatPathBuilder_FindCloseLocation_BSScrapArray {
@@ -28,7 +33,6 @@ public:
 };
 
 template <class T, class Allocator> class BSTArray;
-class BSNavmeshInfo;
 class BSPathingCell;
 
 // Field names and offsets are from the PDB.
@@ -175,8 +179,6 @@ bool CombatPathBuilder::FindCloseLocation(const NiPoint3& arLocation, float afRa
 
 // @f4 0x1411e40f0
 namespace ns_CombatPathBuilder_CheckNavmeshPath {
-class BSNavmesh;
-class CombatPathingRequest;
 
 struct BSNavmeshTriangle {
   char geometry[0x14];
@@ -326,7 +328,6 @@ namespace ns_CombatNavmeshSearch_SetupSearch {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class BSNavmeshInfo;
 struct FindTriangleForLocationFilter;
 struct BSFastNavmeshTriLocation;
 
@@ -547,11 +548,6 @@ public:
     BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount> spPath;   // 0x10
 };
 
-class BSPrecisionTimer
-{
-public:
-    static int64_t GetTimer();
-};
 
 extern float BSPrecisionTimer_fFrequencyMSRecip;
 extern float BSPrecisionTimer_fFrequencyMS;
@@ -598,7 +594,6 @@ inline float CeilFloat(float value)
     return result;
 }
 
-class CombatNavmeshSearchNode;
 
 template<class TNode, class TEdge>
 class AStarNode

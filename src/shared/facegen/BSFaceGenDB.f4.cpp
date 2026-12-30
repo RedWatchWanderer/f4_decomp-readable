@@ -9,6 +9,8 @@
 #include <new>
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
 #include "NiPointer.h"
+#include "types/FffTriDiffMorphS.h"
+#include "types/FffTriStatMorphS.h"
 
 // @f4 0x14066b550
 namespace ns_BSFaceGenDB_TRI_DBTraits_Create {
@@ -227,16 +229,7 @@ class CSArray : public BSTArray<T, BSTArrayHeapAllocator>
 {
 };
 
-// src: PC_PDB_2019 (FffTriDiffMorphS / FffTriStatMorphS, reduced)
-struct FffTriDiffMorphS
-{
-    char data[0x20];
-};
 
-struct FffTriStatMorphS
-{
-    char data[0x20];
-};
 
 // Defined out of line in the game.
 template <>

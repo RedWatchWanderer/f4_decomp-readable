@@ -10,6 +10,7 @@
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
 #include "shared/TESMagicTargetForm.h"
+#include "types/NiNode.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_ConeProjectile[16 * 4]; }
 
 // @f4 0x140fa80f0
@@ -196,7 +197,6 @@ public:
 };
 
 class TESObjectCELL;
-class NiNode;
 
 struct HeapFunctor {
     const void *const *vtable;

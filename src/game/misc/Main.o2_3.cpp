@@ -12,6 +12,10 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "NiPoint3.h"
+#include "types/HighActorCuller.h"
+#include "types/NiCamera.h"
+#include "types/GridCellArray.h"
+#include "types/DoorTeleportData.h"
 
 // @f4 0x140d360a0
 namespace ns_Main_StartUp {
@@ -782,13 +786,8 @@ struct EngineGlobals {
     BSScaleformRenderer* root;
 };
 
-struct HighActorCuller {
-    uint8_t unknown00[1];
-    void Run(class NiCamera* camera);
-};
 
 
-class NiCamera;
 
 struct Manager {
     uint8_t unknown00[0x140];
@@ -2989,9 +2988,6 @@ struct GridCell
     TESObjectCELL* cell;
 };
 
-struct GridCellArray
-{
-};
 
 struct TES
 {
@@ -3008,7 +3004,6 @@ struct BGSDefaultObjectManager
 };
 
 class TESWorldSpace;
-class DoorTeleportData;
 struct PLAYER_TARGET_LOC
 {
     void* pWorld;

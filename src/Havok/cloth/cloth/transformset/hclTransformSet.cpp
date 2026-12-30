@@ -90,7 +90,6 @@ void hclTransformSet::updateInverseTransposesOrthonormal()
 }   // namespace ns_hclTransformSet_updateInverseTransposesOrthonormal
 
 // @f4 0x141e19b20
-namespace ns_hclTransformSet_updateInverseTransposesGeneric {
 namespace __hkMatrix4UtilAlgo
 {
     hkResult setInverse(const hkMatrix4f& m, hkMatrix4f& out, const hkSimdFloat32& epsilon);
@@ -118,7 +117,6 @@ void hclTransformSet::updateInverseTransposesGeneric()
         m_inverseTransposes[i].transpose();
     }
 }
-}   // namespace ns_hclTransformSet_updateInverseTransposesGeneric
 
 // @f4 0x141e19c00
 namespace ns_hclTransformSet_updateInverseTransposesOrthonormal_hkBitField {

@@ -5,6 +5,8 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "BSNonReentrantSpinLock.h"
+#include "types/TESModel.h"
+#include "types/TESModelTri.h"
 
 // @f4 0x14067ef30
 namespace ns_BSFaceGenModel_ApplyMorphToExistingMesh {
@@ -103,8 +105,6 @@ public:
     virtual void v6();
     virtual const char* GetModel();
 };
-class TESModel : public BaseFormComponent {};
-class TESModelTri : public TESModel {};
 
 class BSFaceGenModelMeshData
 {

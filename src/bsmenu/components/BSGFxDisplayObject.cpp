@@ -7,6 +7,7 @@
 #include <memory>
 #include <windows.h>
 #include <intrin.h>
+#include "types/BSGFxFunctionBase.h"
 
 // @f4 0x14210cf40
 namespace ns_BSGFxDisplayObject_DisplayObjectInit_ctor {
@@ -218,7 +219,6 @@ Object* BSGFxDisplayObject_ctor(Object* apThis)
 }   // namespace ns_BSGFxDisplayObject_ctor
 
 // @f4 0x14210d1c0
-namespace ns_BSGFxDisplayObject_ctor_Scaleform_Value {
 // BSGFxDisplayObject constructor: installs its vtable and caches the "height" and
 // "width" properties of the embedded object.  src: RTTI (??_7BSGFxDisplayObject@@6B@)
 // and the property-name strings in the executable.
@@ -247,7 +247,6 @@ BSGFxDisplayObject::BSGFxDisplayObject()
     this->height = height;
     this->width = width;
 }
-}   // namespace ns_BSGFxDisplayObject_ctor_Scaleform_Value
 
 // @f4 0x14210d240
 namespace ns_BSGFxDisplayObject_ctor_Value_char {
@@ -999,7 +998,6 @@ protected:
     static void UpdateInitState(char* storage, unsigned int* state);
 };
 
-class BSGFxFunctionBase;
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase

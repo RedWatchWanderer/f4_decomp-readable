@@ -8,6 +8,9 @@
 #include <string.h>
 #include "shared/Member28_Object.h"
 #include "shared/Writer.h"
+#include "types/TESObjectCELL.h"
+#include "types/NiRTTI.h"
+#include "types/BSTempEffect.h"
 
 // @f4 0x14072e410
 namespace ns_ITempEffectFactory_GetFactory {
@@ -918,7 +921,6 @@ extern const void* const BSTempEffect_vftable[];
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
-class TESObjectCELL;
 struct BSTempEffect
 {
     const void* const* vtable; // 0x00
@@ -1097,21 +1099,14 @@ BSTempEffect* ConcreteTempEffectFactory_BSTempEffect_7_Create()
 }   // namespace ns_ConcreteTempEffectFactory_BSTempEffect_7_Create
 
 // @f4 0x14072f090
-namespace ns_BSTempEffect_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSTempEffect_ms_RTTI;
 
-class BSTempEffect {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* BSTempEffect::GetRTTI() const
 {
     return &BSTempEffect_ms_RTTI;
 }
-}   // namespace ns_BSTempEffect_GetRTTI
 
 // @f4 0x14072f0a0
 namespace ns_BSTempEffect_GetType {

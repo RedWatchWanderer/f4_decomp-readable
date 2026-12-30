@@ -13,6 +13,7 @@
 #include <float.h>
 #include "shared/DynamicMemoryManagementPol.h"
 #include "Actor.h"
+#include "types/BSFixedStringCS.h"
 
 // @f4 0x140aed830
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -917,14 +918,6 @@ namespace ns_IUUIIUtils_AddItemCardInfoEntry {
 // src: PC_PDB_2019 0x140af17c0 (function name and parameters)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types)
 
-// src: PC_PDB_2019 0x141b42900 (class BSFixedStringCS and QString); src: PDB 1.10.155 (its member)
-class BSFixedStringCS
-{
-public:
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 namespace Scaleform
 {

@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include "havok_base.h"
+#include "types/hkClass.h"
 
 // @f4 0x141aaad10
 namespace ns_hkDisplayMesh_serializeMeshData {
@@ -24,7 +25,6 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 
 
-class hkClass;
 
 
 

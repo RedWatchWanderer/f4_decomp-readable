@@ -8,6 +8,7 @@
 #include "havok_base.h"
 #include "shared/hkbVariableBindingSet.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
+#include "types/hkaDefaultAnimationControlMapperData.h"
 
 // @f4 0x1418df710
 #pragma push_macro("HK_FORCE_INLINE")
@@ -25,7 +26,6 @@ class hkaAnimationBinding : public hkReferencedObject {
 };
 class hkaSkeletonMapper;
 class hkaDefaultAnimationControlListener;
-class hkaDefaultAnimationControlMapperData;
 
 // The base of animation controls: plays one binding.  src: PC_PDB_2019 (class name, constructor)
 class hkaAnimationControl : public hkReferencedObject {
@@ -126,7 +126,6 @@ hkaDefaultAnimationControl::hkaDefaultAnimationControl(const hkaAnimationBinding
 
 // @f4 0x1418df860
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkaDefaultAnimationControl_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -137,7 +136,6 @@ namespace ns_hkaDefaultAnimationControl_ctor {
 class hkaAnimationBinding;
 class hkaSkeletonMapper;
 class hkaDefaultAnimationControlListener;
-class hkaDefaultAnimationControlMapperData;
 
 // The base of animation controls: plays one binding.  src: PC_PDB_2019 (class name, constructor)
 class hkaAnimationControl : public hkReferencedObject {
@@ -224,7 +222,6 @@ hkaDefaultAnimationControl::hkaDefaultAnimationControl(const hkaDefaultAnimation
     m_cropEndAmountLocalTime = other.m_cropEndAmountLocalTime;
     setSkeletonMapper(other.getSkeletonMapper());
 }
-}   // namespace ns_hkaDefaultAnimationControl_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x1418dff00

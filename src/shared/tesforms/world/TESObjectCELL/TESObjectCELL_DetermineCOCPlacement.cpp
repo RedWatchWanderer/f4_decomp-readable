@@ -6,6 +6,8 @@
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
 #include <float.h>
+#include "types/TESFullName.h"
+#include "types/EXTERIOR_DATA.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > DoorHandle;
 template <class H> class BSPointerHandleManager {
@@ -42,9 +44,6 @@ static inline bool IsDeleted(const TESObjectREFR* ref) {
 }
 
 class TESBoundObject : public TESForm {};
-class TESFullName : public BaseFormComponent {
-    const char* strFullName;
-};
 class DoorTeleportData {
 public:
     TESObjectCELL* pTransitionCell;
@@ -78,9 +77,6 @@ public:
 class TESWorldSpace {
 public:
     float GetDefaultWaterHeight();
-};
-struct EXTERIOR_DATA {
-    int iCellX, iCellY;
 };
 class TESObjectCELL : public TESForm, public TESFullName {
     BSSpinLock GrassCreateLock, GrassTaskLock;

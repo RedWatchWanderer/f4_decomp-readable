@@ -4,6 +4,8 @@
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
 #include "shared/hkbnpRefCountedId.h"
+#include "types/hkLocalFrame.h"
+#include "types/hkbRagdollInterface.h"
 
 // @f4 0x1418d67f0
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
@@ -31,7 +33,6 @@ public:
     int m_id;
     hkBool m_wasEnabled;
 };
-class hkLocalFrame : public hkReferencedObject {};
 struct hknpBodyCinfo {
     const hknpShape* m_shape;
     hknpBodyId m_reservedBodyId;
@@ -177,7 +178,6 @@ class hkbRigidBodySetup {
 public:
     enum Type { KEYFRAMED, DYNAMIC, FIXED };
 };
-class hkbRagdollInterface : public hkReferencedObject {};
 class hkbnpRagdollInterface : public hkbRagdollInterface {
 public:
     hkUint64 unk10; hkUint64 unk18; hkUint64 unk20; hkUint64 unk28; hkUint64 unk30; hkUint64 unk38; hkUint64 unk40; hkUint64 unk48; hkUint64 unk50; hkUint64 unk58;

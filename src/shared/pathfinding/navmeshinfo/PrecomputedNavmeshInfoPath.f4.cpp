@@ -10,12 +10,15 @@
 #include "BSTSingletonImplicit.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/ForEachReferenceFunc.h"
+#include "types/BGSKeyword.h"
+#include "types/BSPathingCell.h"
+#include "types/BSNavmesh.h"
+#include "types/BSCompressedNavmeshBounds.h"
+#include "types/BSNavmeshInfo.h"
 
 // @f4 0x140754fc0
 namespace ns_PrecomputedNavmeshInfoPathMap_PrecomputePathsFromRoadMarkers {
 class ScrapHeap;
-class BGSKeyword;
-class BSPathingCell;
 class NavMeshInfoMap;
 
 
@@ -182,25 +185,6 @@ public:
 };
 
 // A navmesh's connection info.  src: PC_PDB_2019 BSNavmeshInfo
-class BSNavmesh;
-class BSCompressedNavmeshBounds;
-class BSNavmeshInfo {
-public:
-    uint32_t NavMeshID;
-    NiPoint3 ApproxLocation;
-    void* pConnectedDoorsA;
-    uint32_t* pAdjacentMeshesA;
-    BSTArrayHeapAllocator AdjacentDynamicMeshesAllocator;
-    BSTArrayBase AdjacentDynamicMeshesA;
-    uint16_t usConnectedDoorCount;
-    uint16_t usAdjacentMeshCount;
-    float fPreferredPercent;
-    BSNavmesh* pNavMesh;
-    BSCompressedNavmeshBounds* pBounds;
-    BSPathingCell* spCell;
-    uint16_t usPreferredStartIndex;
-    uint8_t uiFlags;
-};
 
 // src: PC_PDB_2019 NavMeshInfo, f4decomp_symbols.json (SetAltered)
 class NavMeshInfo : public BSNavmeshInfo {

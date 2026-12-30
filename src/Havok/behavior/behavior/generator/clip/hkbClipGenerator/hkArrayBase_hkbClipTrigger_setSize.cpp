@@ -1,11 +1,8 @@
 #include "f4_common.h"
 
 #include "hkPlanarPrelude.h"
+#include "types/hkbEventPayload.h"
 
-// A game-side payload object; its reference-counting behaviour comes from the shared Havok base.
-struct hkbEventPayload : hkReferencedObject
-{
-};
 
 struct hkbEventBase
 {

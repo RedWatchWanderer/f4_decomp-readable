@@ -951,7 +951,6 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedurePursueParamTypes(void* ap
 }   // namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedurePursueParamTypes
 
 // @f4 0x1406f2dc0
-namespace ns_BSTDerivedCreator_BGSProcedurePursue_IProcedure_scalar_deleting_dtor {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -981,7 +980,6 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedurePursue_ScalarDeletingDest
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedurePursue_IProcedure_scalar_deleting_dtor
 
 // @f4 0x1406f2e10
 namespace ns_BGSProcedurePursue_scalar_deleting_dtor {

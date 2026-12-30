@@ -7,6 +7,10 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include "shared/ConstructedObject.h"
+#include "types/NiPSysModifierFloatCtlr.h"
+#include "NiObjectNET.h"
+#include "types/NiCamera.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c7fec0
 namespace ns_NiPSysModifierFloatCtlr_CopyMembers {
@@ -24,7 +28,6 @@ namespace ns_NiPSysModifierFloatCtlr_LoadBinary {
 // NiPSysModifierFloatCtlr::LoadBinary (vtable slot 27): loads the base modifier-controller
 // data; files older than 10.1.0.104 also carry an interpolator link id.
 
-struct NiPSysModifierFloatCtlr;
 
 struct NiStream
 {
@@ -87,10 +90,8 @@ namespace ns_NiPSysModifierFloatCtlr_Update {
 // NiTimeController::INVALID_TIME (-FLT_MAX).
 extern const float NiInterpController_INVALID_TIME;
 
-class NiObjectNET;
 
 // src: PC_PDB_2019 (NiUpdateData)
-class NiCamera;
 class NiUpdateData
 {
 public:
@@ -571,7 +572,6 @@ ParticleModifierFloatController* ParticleModifierFloatController::NiPSysModifier
 
 // @f4 0x141c802e0
 namespace ns_NiPSysModifierFloatCtlr_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysModifierFloatCtlr_ms_RTTI;
 
 class NiPSysModifierFloatCtlr {

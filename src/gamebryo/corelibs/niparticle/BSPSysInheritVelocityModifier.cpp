@@ -6,6 +6,9 @@
 #include "NiPoint3.h"
 #include <float.h>
 #include <new>
+#include "types/NiParticleSystem.h"
+#include "NiAVObject.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c5c770
 namespace ns_BSPSysInheritVelocityModifier_CopyMembers {
@@ -276,8 +279,6 @@ inline bool SamePoint(const NiPoint3& a, const NiPoint3& b)
 }
 
 // src: RTTI (.?AVBSPSysInheritVelocityModifier@@); compared fields from this function
-class NiParticleSystem;
-class NiAVObject;
 class BSPSysInheritVelocityModifier {
 public:
     virtual ~BSPSysInheritVelocityModifier();
@@ -516,7 +517,6 @@ void* BSPSysInheritVelocityModifier::BSPSysInheritVelocityModifier_scalar_deleti
 
 // @f4 0x141c5cf30
 namespace ns_BSPSysInheritVelocityModifier_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSPSysInheritVelocityModifier_ms_RTTI;
 
 class BSPSysInheritVelocityModifier {

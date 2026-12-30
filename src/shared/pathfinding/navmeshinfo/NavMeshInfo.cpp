@@ -13,6 +13,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/RefObject.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x14074c1b0
 namespace ns_NavMeshInfo_ctor {
@@ -426,7 +427,6 @@ uint32_t BSTSmartPointerBSPathingDoorBSTSmartPointerIntrusiveRefCountArrayScrap:
 // @f4 0x14074d860
 namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_Insert_NavMeshInfo {
 // src: RTTI (class name)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

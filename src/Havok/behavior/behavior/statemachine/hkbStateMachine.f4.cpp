@@ -10,6 +10,7 @@
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEvent.h"
 #include "hkbGeneratorOutput.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141897f80
 #pragma push_macro("HK_FORCE_INLINE")
@@ -1805,7 +1806,6 @@ void hkbStateMachine::StateInfo::addEnterNotifyEvent(int eventId, hkbEventPayloa
 
 // @f4 0x14189ad90
 namespace ns_hkbStateMachine_StateInfo_addExitNotifyEvent {
-class hkbEventPayload : public hkReferencedObject {};
 class hkbEventProperty {
 public:
   int m_id;

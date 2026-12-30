@@ -8,8 +8,14 @@
 #include "shared/BSIAudioEffectChain.h"
 #include "shared/BSISoundCategory.h"
 #include "shared/BSISoundOutputModel.h"
+#include "types/BSAudioDataSrcBase.h"
+#include "types/tWAVEFORMATEX.h"
+#include "types/IXAudio2Voice.h"
+#include "types/IXAudio2VoiceCallback.h"
+#include "types/X3DAUDIO_DISTANCE_CURVE_POINT.h"
+#include "types/X3DAUDIO_DISTANCE_CURVE.h"
+#include "types/BSXAudio2StreamState.h"
 
-class BSAudioDataSrcBase;
 class BSSoundMessage;
 
 namespace BSResource
@@ -111,16 +117,6 @@ static_assert(offsetof(BSGameSound, uiSoundTypeFlags) == 148, "uiSoundTypeFlags"
 typedef long HRESULT;
 #define SUCCEEDED(hr) (((HRESULT)(hr)) >= 0)
 
-struct tWAVEFORMATEX
-{
-    uint16_t wFormatTag;
-    uint16_t nChannels;
-    uint32_t nSamplesPerSec;
-    uint32_t nAvgBytesPerSec;
-    uint16_t nBlockAlign;
-    uint16_t wBitsPerSample;
-    uint16_t cbSize;
-};
 
 // The SDK header packs its structures: XAUDIO2_BUFFER is 44 bytes (pContext at +0x24), XAUDIO2_BUFFER_WMA 12.
 #pragma pack(push, 1)
@@ -148,30 +144,6 @@ struct XAUDIO2_BUFFER_WMA
 #define XAUDIO2_LOOP_INFINITE 0xffu
 #define WAVE_FORMAT_WMAUDIO2 0x161
 
-// IUnknown's three slots first, then the 16 IXAudio2Voice methods, then the source voice's own.
-class IXAudio2Voice
-{
-public:
-    virtual long QueryInterface(const void* apIID, void** appObject) = 0;                       // 0x00
-    virtual unsigned long AddRef() = 0;                                                        // 0x08
-    virtual unsigned long Release() = 0;                                                       // 0x10
-    virtual void GetVoiceDetails(void* apVoiceDetails) = 0;                                    // 0x18
-    virtual HRESULT SetOutputVoices(const void* apSendList) = 0;                               // 0x20
-    virtual HRESULT SetEffectChain(const void* apEffectChain) = 0;                             // 0x28
-    virtual HRESULT EnableEffect(uint32_t auiEffectIndex, uint32_t auiOperationSet) = 0;        // 0x30
-    virtual HRESULT DisableEffect(uint32_t auiEffectIndex, uint32_t auiOperationSet) = 0;       // 0x38
-    virtual void GetEffectState(uint32_t auiEffectIndex, int32_t* apEnabled) = 0;               // 0x40
-    virtual HRESULT SetEffectParameters(uint32_t auiEffectIndex, const void* apParameters, uint32_t auiOperationSet) = 0; // 0x48
-    virtual HRESULT GetEffectParameters(uint32_t auiEffectIndex, void* apParameters, uint32_t auiFlags) = 0; // 0x50
-    virtual HRESULT SetFilterParameters(const void* apParameters, uint32_t auiOperationSet) = 0; // 0x58
-    virtual void GetFilterParameters(void* apParameters) = 0;                                  // 0x60
-    virtual HRESULT SetOutputFilterParameters(IXAudio2Voice* apDestinationVoice, const void* apParameters, uint32_t auiOperationSet) = 0; // 0x68
-    virtual void GetOutputFilterParameters(IXAudio2Voice* apDestinationVoice, void* apParameters) = 0; // 0x70
-    virtual HRESULT SetVolume(float afVolume, uint32_t auiOperationSet) = 0;                   // 0x78
-    virtual void GetVolume(float* apVolume) = 0;                                               // 0x80
-    virtual HRESULT SetChannelVolumes(uint32_t auiChannels, const float* apVolumes, uint32_t auiOperationSet) = 0; // 0x88
-    virtual void GetChannelVolumes(uint32_t auiChannels, float* apVolumes) = 0;                // 0x90
-};
 
 class IXAudio2SourceVoice : public IXAudio2Voice
 {
@@ -187,42 +159,13 @@ public:
     virtual void GetFrequencyRatio(float* apRatio) = 0;                                        // 0xd8
 };
 
-class IXAudio2VoiceCallback
-{
-public:
-    virtual void OnVoiceProcessingPassStart() = 0;         // 0x00
-    virtual void OnVoiceProcessingPassEnd() = 0;           // 0x08
-    virtual void OnStreamEnd() = 0;                        // 0x10
-    virtual void OnBufferStart(void* apBufferContext) = 0; // 0x18
-    virtual void OnBufferEnd(void* apBufferContext) = 0;   // 0x20
-    virtual void OnLoopEnd(void* apBufferContext) = 0;     // 0x28
-    virtual void OnVoiceError(void* apBufferContext, HRESULT ahrError) = 0; // 0x30
-};
 
 #pragma pack(push, 1)
-struct X3DAUDIO_DISTANCE_CURVE_POINT
-{
-    float Distance;
-    float CurveValue;
-};
 
-struct X3DAUDIO_DISTANCE_CURVE
-{
-    X3DAUDIO_DISTANCE_CURVE_POINT* pPoints;
-    uint32_t PointCount;
-};
 #pragma pack(pop)
 
 // ---- the game's audio types this unit uses (not in include/ yet)
 
-class BSAudioDataSrcBase
-{
-public:
-    virtual ~BSAudioDataSrcBase();
-    uint32_t uiRefCount;                           // 0x08
-    uint32_t uiFlags;                         // 0x0c
-    bool IsStreamed() const { return ((uiFlags >> 25) & 1) != 0; }
-};
 
 class BSXAudio2DataSrc : public BSAudioDataSrcBase
 {
@@ -249,16 +192,6 @@ static_assert(offsetof(BSXAudio2DataSrc, pDecodedPacketCumulativeBytes) == 0xc0,
 static_assert(offsetof(BSXAudio2DataSrc, uiAudioBytes) == 0xc8, "uiAudioBytes");
 static_assert(offsetof(BSXAudio2DataSrc, pAudioData) == 0xd0, "pAudioData");
 
-class BSXAudio2StreamState
-{
-public:
-    void ResetStream();
-
-    uint8_t unk00[0x84];                                        // 0x00
-    uint32_t iDesiredDataOffset;                                             // 0x84 (ResetStream sets -1)
-    uint8_t unk88[0xc];                                         // 0x88
-    uint8_t ub96;                                               // 0x96 (ResetStream sets 1)
-};
 
 struct BSXAudio2StreamEvent;
 

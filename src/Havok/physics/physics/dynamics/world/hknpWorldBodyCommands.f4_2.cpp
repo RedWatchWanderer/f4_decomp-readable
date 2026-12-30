@@ -3,6 +3,10 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpMotionIdBaseDiscriminant.h"
+#include "types/hknpBodyIdPair.h"
+#include "types/hknpDeactivationManager.h"
 
 // @f4 0x1414b56f0
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -23,8 +27,6 @@ __forceinline void convertF32toS32(hkIntVector& out, const hkVector4f& v)
     out.m_quad = _mm_xor_si128(_mm_cvttps_epi32(v.m_quad), _mm_castps_si128(overflow));
 }
 
-struct hknpBodyIdBaseDiscriminant;
-struct hknpMotionIdBaseDiscriminant;
 
 
 struct hknpMotionId : public hkHandle<hkUint32, 0x7fffffff, hknpMotionIdBaseDiscriminant>
@@ -32,11 +34,6 @@ struct hknpMotionId : public hkHandle<hkUint32, 0x7fffffff, hknpMotionIdBaseDisc
     enum { STATIC = 0 };
 };
 
-struct hknpBodyIdPair
-{
-    hknpBodyId m_bodyA;
-    hknpBodyId m_bodyB;
-};
 
 // 16-byte aligned like the SDK's own declaration
 struct __declspec(align(16)) hkAabb16
@@ -151,11 +148,6 @@ public:
     virtual void queryAabb(const AabbQuery& query, hkArray<hknpBodyId>& hitsOut) const;
 };
 
-class hknpDeactivationManager
-{
-public:
-    void activateMarkedIslands(bool force);
-};
 
 class hknpMotionManager;
 class hknpBodyManager

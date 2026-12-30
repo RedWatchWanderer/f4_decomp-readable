@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "types/NiCloningProcess.h"
 
 // @f4 0x141c3d1d0
 namespace ns_NiLookAtController_CreateClone {
@@ -30,7 +31,6 @@ public:
     uint32_t uiPrevious;
 };
 
-class NiCloningProcess;
 
 class NiRefObject
 {

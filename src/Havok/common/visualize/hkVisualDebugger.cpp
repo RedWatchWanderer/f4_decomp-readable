@@ -554,7 +554,6 @@ void hkVisualDebugger_addContext(int64_t self,int64_t *context)
 }   // namespace ns_hkVisualDebugger_addContext
 
 // @f4 0x1419c6840
-namespace ns_hkVisualDebugger_addTrackedObjectCallback {
 class hkClass;
 
 extern "C" {
@@ -580,7 +579,6 @@ void hkVisualDebugger::addTrackedObjectCallback(
     m_trackCallbacks._pushBack(hkContainerHeapAllocator_s_alloc, callback);
     m_trackCallbackHandles._pushBack(hkContainerHeapAllocator_s_alloc, userHandle);
 }
-}   // namespace ns_hkVisualDebugger_addTrackedObjectCallback
 
 // @f4 0x1419c68e0
 namespace ns_hkVisualDebugger_removeTrackedObjectCallback {
@@ -767,13 +765,6 @@ void hkVisualDebugger::writeStep(int i, float t)
 namespace ns_hkArray_dtor_hkClass {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419c6fa0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -781,22 +772,6 @@ struct Elem {
     uint64_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hkClass
@@ -923,13 +898,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_hkVisualDebuggerTrackedObject_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1419c7120)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -937,22 +905,6 @@ struct Elem {
     uint64_t f[3];
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkVisualDebuggerTrackedObject_hkContainerHeapAllocator_dtor
@@ -1685,13 +1637,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_clearAndDeallocate_hkVisualDebuggerClient {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419c79d0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1699,22 +1644,6 @@ struct Elem {
     uint64_t f[2];
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkVisualDebuggerClient

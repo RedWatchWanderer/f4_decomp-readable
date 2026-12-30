@@ -21,6 +21,9 @@
 #include "shared/BSTArrayConstIterator.h"
 #include "BSIntrusiveRefCounted.h"
 #include "shared/AlwaysMatchFunctor.h"
+#include "types/MenuOpenCloseEvent.h"
+#include "types/LooksMenuEvent.h"
+#include "types/TutorialEvent.h"
 
 // @f4 0x141336910
 namespace ns_GameScript_MenuEventHandler_DropAllRunningData {
@@ -677,15 +680,7 @@ enum BSEventNotifyControl {
 
 
 
-// Sent when a menu opens or closes.  src: PC_PDB_2019 (MenuOpenCloseEvent)
-class MenuOpenCloseEvent {
-public:
-    BSFixedString MenuName;
-    bool bOpening;
-};
 
-class LooksMenuEvent;
-class TutorialEvent;
 
 
 
@@ -1016,9 +1011,6 @@ bool IsTypeOrParentType(const BSFixedString& aTypeName, const Object& aObject);
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_cf9010ab_vftable[];   // vtable of CachedErrorMessageImpl<lambda_cf9010abb7164ecb03472e086f8f8daa>
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_911f8ecd_vftable[];   // vtable of CachedErrorMessageImpl<lambda_911f8ecd3382cb7f1385e89dbf10f842>
 
-class MenuOpenCloseEvent;
-class LooksMenuEvent;
-class TutorialEvent;
 
 
 

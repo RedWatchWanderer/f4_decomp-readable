@@ -12,6 +12,14 @@
 #include "shared/AStarNode.h"
 #include "shared/BSPrecisionTimer.h"
 #include "shared/AStarSearchBase.h"
+#include "types/BSPathSmootherPOVNode.h"
+#include "types/BSPathSmootherPOVLink.h"
+#include "types/IPathSmootherRayCast.h"
+#include "types/ISmoothingRayValidator.h"
+#include "types/IPathingNodeGenerator.h"
+#include "types/BSNavmeshEdge.h"
+#include "types/BSFastNavmeshTriLocation.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
 
 // @f4 0x1424cd1e0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -21,16 +29,7 @@ namespace ns_BSPathSmootherPOVSearch_AddPOVsFromTrianglePath {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
 class BSNavmesh;
-class BSPathSmootherPOVNode;
-class BSPathSmootherPOVLink;
-class IPathSmootherRayCast;
-class ISmoothingRayValidator;
-class IPathingNodeGenerator;
 
-// src: PC_PDB_2019 BSNavmeshEdge
-struct BSNavmeshEdge {
-    unsigned short Vertices[2];
-};
 
 // src: PC_PDB_2019 BSFastNavmeshVertHandle
 struct BSFastNavmeshVertHandle {
@@ -55,10 +54,6 @@ struct BSFastNavmeshTriHandle {
     unsigned short usTriangle;  // 0x8
 };
 
-// src: PC_PDB_2019 BSFastNavmeshTriLocation
-struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
-    NiPoint3 Location;          // 0x10
-};
 
 // src: PC_PDB_2019 BSFastNavmeshEdgeHandle
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
@@ -76,8 +71,6 @@ struct BSTTuple {   // src: PC_PDB_2019 BSTTuple
     T1 Second;
 };
 
-struct BSTObjectArenaHeapAlloc {   // src: PC_PDB_2019 BSTObjectArenaHeapAlloc
-};
 
 
 template <class T, class ALLOC, int SIZE>

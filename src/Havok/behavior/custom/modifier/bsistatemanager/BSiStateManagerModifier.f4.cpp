@@ -3,6 +3,8 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkbNodeInfo.h"
+#include "types/hkbStateListener.h"
 
 // @f4 0x141f67dc0
 namespace ns_BSIStateManagerModifier_dtor {
@@ -160,7 +162,6 @@ bool BSIStateManagerModifier::isValid(const hkbCharacter* character, hkStringPtr
 
 // @f4 0x141f68130
 namespace ns_BSIStateManagerModifier_ctor_2 {
-class hkbNodeInfo;
 class hkbNode {
 public:
     virtual ~hkbNode();
@@ -179,7 +180,6 @@ public:
     virtual ~hkbModifier();
     hkBool m_enable;
 };
-class __declspec(novtable) hkbStateListener : public hkReferencedObject {};
 class hkbGenerator;
 class BSIStateManagerModifier : public hkbModifier {
 public:

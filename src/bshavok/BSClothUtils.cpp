@@ -37,6 +37,18 @@
 #include "shared/Member20_Object.h"
 #include "shared/Member28_Object.h"
 #include "shared/Visitor.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "NiObject.h"
+#include "NiExtraData.h"
+#include "types/BSClothExtraData.h"
+#include "NiObjectNET.h"
+#include "types/hclTransformSet.h"
+#include "types/hclAction.h"
+#include "types/NiNode.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/ScrapHeap.h"
+#include "types/BSShaderProperty.h"
 
 // @f4 0x141daae30
 namespace ns_BSClothUtils_CreateClothFor3d {
@@ -44,29 +56,12 @@ extern __declspec(thread) int32_t etMemContextS; // current allocation context o
 
 extern BSFixedString BSClothExtraData_ExtraDataStr; // cloth extra-data name
 
-class NiObject {
-public:
-    NiObject* Clone();
-};
-
-class NiExtraData : public NiObject {};
 
 
-class NiAVObject;
 
-class BSClothExtraData : public NiExtraData {
-public:
-    bool CreateInstance(NiAVObject& arCloth3d, const NiTransform& arRootTransf, NiAVObject* apModelRoot);
-};
 
-class NiObjectNET : public NiObject {
-public:
-    NiExtraData* GetExtraData(const BSFixedString& arKey) const;
-    bool RemoveExtraData(const BSFixedString& arKey);
-    bool AddExtraData(NiExtraData* apExtra);
-};
 
-class NiAVObject : public NiObjectNET {};
+
 
 // Visitor state handed to the cloth bone-update walk.
 struct ClothUpdateFunctor {
@@ -620,14 +615,6 @@ BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator>::~BSTArray() throw();  // src
 struct SkinScale;
 struct DeformationBone;
 
-// src: PC_PDB_2019 0x141db2210
-class hclTransformSet
-{
-public:
-    virtual ~hclTransformSet() throw();  // src: PC_PDB_2019 0x141db2210
-
-    char m_pad08[0x28];
-};
 
 namespace BSClothUtils
 {
@@ -1095,8 +1082,6 @@ public:
 class hkClass;
 class hclSimClothInstance;
 class hclBuffer;
-struct hclAction;
-class NiNode;
 
 struct hclTransformSetUsage;
 
@@ -1550,12 +1535,10 @@ bool BSClothUtils_BSTransformSet_QClothSupportsLOD(Object* self)
 // @f4 0x141daf3e0
 namespace ns_BSClothUtils_BSTransformSet_GatherDeformationBones {
 
-class NiNode;
 class hkaSkeleton;
 
 
 // src: PC_PDB_2019 0x140df2780
-struct BSTObjectArenaScrapAlloc;
 template <class T, class Allocator, unsigned int BlockSize>
 class BSTObjectArena
 {
@@ -1585,12 +1568,6 @@ private:
     int m_numBits;
 };
 
-// src: PC_PDB_2019 hclTransformSet layout
-class hclTransformSet : public hkReferencedObject
-{
-    hkArray<hkTransformf> m_transforms;
-    hkArray<hkRotationf> m_inverseTransposes;
-};
 
 namespace BSClothUtils
 {
@@ -1746,7 +1723,6 @@ namespace ns_BSClothUtils_ConvertBSTriShapeToBSDynamicTriShape {
 // buffers, builds the new shape from them, moves it into the old shape's
 // parent with the old shape's properties, then frees the buffers.
 
-class ScrapHeap;
 
 class MemoryManager
 {
@@ -1754,11 +1730,6 @@ public:
     ScrapHeap* GetThreadScrapHeap();
 };
 
-class BSShaderProperty
-{
-public:
-    void SetFlag(uint32_t flag, bool on);
-};
 
 class NiRefObject
 {
@@ -1775,7 +1746,6 @@ public:
     void* owner;        // +0x10
 };
 
-class NiNode;
 
 class BSGeometry : public NiRefObject
 {
@@ -2160,14 +2130,6 @@ static inline void copyRotation(NiMatrix3 &dest, const NiMatrix3 &src) {
     copyRow(dest.m_pEntry[i], src.m_pEntry[i]);
 }
 
-class NiNode;
-class NiAVObject {
-public:
-  unsigned char objectNet[0x28];
-  NiNode *m_pkParent;
-  NiTransform m_kLocal, m_kWorld;
-};
-class NiNode : public NiAVObject {};
 
 // The closure holds the transform reference and receives the node as its first argument.
 struct lambda_2fc68331f553379646c9d22e042eb059 {
@@ -3695,13 +3657,6 @@ struct hclTransformSetUsage {
     };
 };
 
-template <class T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
 
 template <class T, class Allocator = hkContainerHeapAllocator>
 class hkArray : public hkArrayBase<T> {
@@ -4806,11 +4761,6 @@ template void hkArrayBase<hclTransformSetUsage::TransformTracker>::_setSize(hkMe
 
 // @f4 0x141db3350
 namespace ns_hkArrayBase_hkMatrix4f_setSize_BSClothUtils {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
 struct hkResult
 {
@@ -4819,11 +4769,6 @@ struct hkResult
     hkResultEnum m_enum;
 };
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -5199,16 +5144,6 @@ void hkArrayBase_hclTransformSetUsage_TransformTracker_copy(Element* aDestinatio
 
 // @f4 0x141db3910
 namespace ns_BSClothUtils_BSTriShapeBuffer_fillInitialBuffers {
-class BSTriShape {
-public:
-  char geometry[0x150];
-  unsigned __int64 uiVertexDesc;
-  unsigned char ucType;
-  char geometryFlags[7];
-  unsigned TriangleCount;
-  unsigned short VertexCount;
-};
-class BSDynamicTriShape : public BSTriShape {};
 struct hclBuffer {
   char bufferDescription[0x40];
   unsigned numNormals;

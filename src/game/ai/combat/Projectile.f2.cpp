@@ -27,14 +27,24 @@
 #include "shared/Hazard.h"
 #include "NiAVObject.h"
 #include "fields/Projectile.h"
+#include "types/BSFadeNode.h"
+#include "IPostAnimationChannelUpdateFunctor.h"
+#include "types/BSAnimationUpdateData.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "types/BGSProjectileData.h"
+#include "types/ActorCause.h"
+#include "TESObjectREFR.h"
+#include "types/Projectile.h"
+#include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/ExtraDataList.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/BGSDecalGroup.h"
+#include "types/BGSImpactDataSet.h"
+#include "types/BGSImpactManager.h"
 
 // @f4 0x140fcc3b0
 namespace ns_Projectile_Update {
-class BSFadeNode {
-public:
-  char nodeState[0x1a0];
-  float fCurrentFade;
-};
 class NiAVObject {
 public:
   virtual ~NiAVObject();
@@ -48,28 +58,7 @@ public:
   unsigned __int64 m_uFlags;
   bool TestFlag(unsigned bit) const { return ((m_uFlags >> bit) & 1) != 0; }
 };
-class NiPoint3;
-class IPostAnimationChannelUpdateFunctor;
-struct BSAnimationUpdateData {
-  float fDeltaTime;
-  const NiPoint3* pOptionalEyePosition;
-  IPostAnimationChannelUpdateFunctor* pUpdateFunctor;
-  unsigned short usMinUpdateBones;
-  bool bForceUpdate, bCanInterpolate, bVisible, bEnableFootIK;
-};
-class IAnimationGraphManagerHolder {
-public:
-  bool UpdateAnimationGraphManager(const BSAnimationUpdateData &) throw();
-  void *interfaceData;
-};
 class TESBoundObject : public TESForm {};
-class BGSProjectileData {
-public:
-  char flightParameters[0x3c];
-  float fFadeOutTime;
-  char timingParameters[0x68 - 0x40];
-  float fLifetime;
-};
 class BGSProjectile : public TESBoundObject {
 public:
   char formData[0xc0 - sizeof(TESBoundObject)];
@@ -237,7 +226,6 @@ extern bool BSSoundHandle_Stop(BSSoundHandle *) throw();
 namespace CELLJobs {
 struct AnimatedRefJobData;
 }
-class ActorCause;
 class Projectile : public TESObjectREFR {
 public:
   virtual void ProjectileSlot141();
@@ -395,22 +383,12 @@ void Projectile::Update(CELLJobs::AnimatedRefJobData &arData) {
 }   // namespace ns_Projectile_Update
 
 // @f4 0x140fce290
-namespace ns_Projectile_SetProjectileOrientation {
 // src: PC_PDB_2019 0x140fce290
 
 extern float DEG_1_Projectile;
 
 
-class TESObjectREFR {
-public:
-	void SetAngleOnReferenceX(float afx);
-	void SetAngleOnReferenceZ(float afz);
-};
 
-class Projectile : public TESObjectREFR {
-public:
-	void SetProjectileOrientation(const NiMatrix3& aRot);
-};
 
 void Projectile::SetProjectileOrientation(const NiMatrix3& aRot)
 {
@@ -430,7 +408,6 @@ void Projectile::SetProjectileOrientation(const NiMatrix3& aRot)
 		SetAngleOnReferenceX(fClamped);
 	}
 }
-}   // namespace ns_Projectile_SetProjectileOrientation
 
 // @f4 0x140fd0a80
 // The base limit.  src: reasoned name
@@ -458,18 +435,11 @@ float Projectile_SetLooking(void* self, float afAngle)
 
 // @f4 0x140fd0ac0
 namespace ns_Projectile_ApplyGravity {
-class TESObjectCELL;
 class TESBoundObject;
-class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
-class bhkNPCollisionObject;
 
 extern const float DEG_1_Projectile;   // DEG_1 (degrees to radians, this unit's copy)
 
-class __declspec(align(16)) NiPoint3A : public NiPoint3
-{
-};
 
 
 
@@ -1093,11 +1063,8 @@ void Projectile_Sync3DWithReference(Projectile* projectile, bool rotate, bool el
 namespace ns_Projectile_SpawnCollisionEffects {
 class Actor;
 class ActorCause;
-class BGSDecalGroup;
 class BGSHazard;
 class BGSImpactData;
-class BGSImpactDataSet;
-class BGSImpactManager;
 class BGSMaterialType;
 class BSTempEffectParticle;
 class MagicItem;

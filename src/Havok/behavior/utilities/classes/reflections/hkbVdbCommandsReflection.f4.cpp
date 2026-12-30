@@ -449,7 +449,6 @@ hkbCameraVariablesChangedCommand::~hkbCameraVariablesChangedCommand() {
 }   // namespace ns_hkbCameraVariablesChangedCommand_dtor
 
 // @f4 0x141debb00
-namespace ns_hkbCharacterAddedInfo_dtor {
 // src: PC_PDB_2019 0x141debb00
 
 
@@ -482,7 +481,6 @@ inline void destroyCharacterAddedInfo(hkbCharacterAddedInfo* p) {
 }
 
 void (*g_keepDtor)(hkbCharacterAddedInfo*) = &destroyCharacterAddedInfo;
-}   // namespace ns_hkbCharacterAddedInfo_dtor
 
 // @f4 0x141debea0
 namespace ns_hkbSetBehaviorCommand_dtor {

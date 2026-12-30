@@ -10,6 +10,9 @@
 #include "shared/CombatTargetLocationAngle.h"
 #include "shared/BGSSaveGameBuffer.h"
 #include "Actor.h"
+#include "types/CombatObjectBase.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x141094f60
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -21,10 +24,6 @@ namespace ns_CombatTargetReservation_ReserveArc {
 // src: PC_PDB_2019 DEG_360
 extern const float DEG_360_CombatTargetMap;
 
-// src: RTTI base classes
-class CombatObjectBase : public NiRefObject {};
-class CombatObjectSaveLoadManager;
-class BGSLoadGameBuffer;
 template<class Object, class SaveLoadManager, class SaveBuffer, class LoadBuffer>
 class CombatObjectT : public CombatObjectBase {};
 class CombatObject : public CombatObjectT<CombatObject, CombatObjectSaveLoadManager,

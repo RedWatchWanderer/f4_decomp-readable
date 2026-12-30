@@ -18,6 +18,11 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTHashMapTraits.h"
 #include "fields/BSFaceGenModel.h"
+#include "types/BSShaderMaterial.h"
+#include "types/BSShaderProperty.h"
+#include "NiObject.h"
+#include "NiObjectNET.h"
+#include "types/BSFaceGenModelMeshData.h"
 
 // @f4 0x14067e8b0
 namespace ns_BSFaceGenModelMeshData_dtor {
@@ -210,30 +215,14 @@ BSFaceGenModel::~BSFaceGenModel()
 
 // @f4 0x14067ecc0
 namespace ns_BSFaceGenModel_CreateNewMesh {
-class BSShaderMaterial;
-class BSShaderProperty;
 class MemoryManager;
-class NiObject;
-class NiObjectNET;
 bool BSFaceGenModel_CreateNewMesh(uint8_t *self,uint8_t *a1);
-class BSShaderProperty {
-public:
-    void SetMaterial(BSShaderMaterial *, bool);
-};
 class MemoryManager {
     friend bool BSFaceGenModel_CreateNewMesh(uint8_t *self,uint8_t *a1);
 public:
     void * Allocate(unsigned __int64, unsigned int, bool);
 protected:
     static void UpdateInitState(char *, unsigned int *);
-};
-class NiObject {
-public:
-    NiObject * Clone();
-};
-class NiObjectNET {
-public:
-    bool AddExtraData(NiExtraData *);
 };
 
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -901,7 +890,6 @@ public:
 };
 
 
-class BSFaceGenModelMeshData : public NiRefObject {};
 
 struct BSTSmartPointerIntrusiveRefCount {};
 

@@ -7,6 +7,8 @@
 #include "shared/BSGFxShaderFXTarget.h"
 #include "shared/BSInputEventUser.h"
 #include "shared/SWFToCodeFunctionHandler.h"
+#include "types/ControlMap.h"
+#include "types/IUIMessageData.h"
 
 // @f4 0x140bbba70
 namespace ns_StartMenuBase_ctor {
@@ -105,13 +107,6 @@ namespace UserEvents {
     };
 }
 
-// Maps input to user events.  src: PC_PDB_2019 (class name)
-class ControlMap {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void PushInputContext(UserEvents::INPUT_CONTEXT_ID context);
-    bool PopInputContext(UserEvents::INPUT_CONTEXT_ID context);
-};
 // The control map.  src: PC_PDB_2019 (ControlMap* pinstanceS)
 extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
@@ -290,13 +285,6 @@ namespace UserEvents {
     };
 }
 
-// Maps input to user events.  src: PC_PDB_2019 (class name)
-class ControlMap {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void PushInputContext(UserEvents::INPUT_CONTEXT_ID context);
-    bool PopInputContext(UserEvents::INPUT_CONTEXT_ID context);
-};
 // The control map.  src: PC_PDB_2019 (ControlMap* pinstanceS)
 extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
@@ -447,7 +435,6 @@ enum UI_MESSAGE_RESULTS {
     kMessageResult_Handled = 0,
 };
 
-class IUIMessageData;
 
 // A message to a menu.  src: PC_PDB_2019 (class name and layout)
 class UIMessage {

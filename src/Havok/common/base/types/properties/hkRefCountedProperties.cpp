@@ -10,6 +10,7 @@
 #include "havok_base.h"
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEventProperty.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x1414d7350
 namespace ns_hkRefCountedProperties_ctor {
@@ -1230,9 +1231,6 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 
 

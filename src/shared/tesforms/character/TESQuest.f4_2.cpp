@@ -10,6 +10,8 @@
 #include "MemoryManager.h"
 #include "shared/QUEST_DATA.h"
 #include "shared/IOTask.h"
+#include "types/BGSStoryEvent.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1405d4500
 namespace ns_TESQuest_dtor {
@@ -145,7 +147,6 @@ extern EventEntry *PartialQuestDataFileMap_pTable, *PartialQuestDataFileMap_pTer
 extern unsigned PartialQuestDataFileMap_uiSize, PartialQuestDataFileMap_uiFree;
 extern void TESQuest_ClearData(TESQuest *self);
 extern void TESQuest_FreeAllChildData(TESQuest *self, bool abForce);
-class BGSStoryEvent;
 class TESQuest : public BGSStoryManagerTreeForm, public TESFullName {
 public:
   QuestArray<class BGSQuestInstanceText *> InstanceDataA;
@@ -220,7 +221,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 extern __declspec(thread) bool TESDataHandler_bSaveLoad;
 
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

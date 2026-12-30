@@ -36,6 +36,11 @@
 #include "shared/ReadWriteLock.h"
 #include "shared/FixedLengthMemoryManagementPol.h"
 #include "BSScaleformExternalTexture.h"
+#include "types/stbi__zhuffman.h"
+#include "types/stbi__zbuf.h"
+#include "types/stbi__pngchunk.h"
+#include "types/ScrapHeap.h"
+#include "types/BSGameDataSystemUtility.h"
 
 // @f4 0x140b46030
 namespace ns_CreationClubMenu_lambda_3917b636_operator_call {
@@ -956,16 +961,6 @@ uint8_t* stbi_convert_format_CreationClubMenu(uint8_t* data, int img_n, int req_
 
 // @f4 0x140b47c60
 namespace ns_stbi_zbuild_huffman_CreationClubMenu {
-// stb_image Huffman table (9-bit fast lookup).  src: stb_image by Sean Barrett (public domain / MIT licence)
-struct stbi__zhuffman
-{
-    uint16_t fast[1 << 9];
-    uint16_t firstcode[16];    // 0x400
-    int maxcode[17];           // 0x420
-    uint16_t firstsymbol[16];  // 0x464
-    uint8_t size[288];         // 0x484
-    uint16_t value[288];       // 0x5a4
-};
 
 // stb_image zlib decoder state.  src: stb_image
 
@@ -1052,29 +1047,7 @@ int stbi_zbuild_huffman_CreationClubMenu(stbi__zhuffman* z, uint8_t* sizelist, i
 
 // @f4 0x140b47fc0
 namespace ns_stbi_zhuffman_decode_slowpath_CreationClubMenu {
-// stb_image zlib decoder state.  src: stb_image (public domain library)
-struct stbi__zbuf
-{
-    uint8_t* zbuffer;
-    uint8_t* zbuffer_end;   // 0x08
-    int num_bits;           // 0x10
-    uint32_t code_buffer;   // 0x14
-    char* zout;             // 0x18
-    char* zout_start;       // 0x20
-    char* zout_end;         // 0x28
-    int z_expandable;       // 0x30
-};
 
-// stb_image Huffman table (9-bit fast lookup).  src: stb_image
-struct stbi__zhuffman
-{
-    uint16_t fast[1 << 9];
-    uint16_t firstcode[16];    // 0x400
-    int maxcode[17];           // 0x420
-    uint16_t firstsymbol[16];  // 0x464
-    uint8_t size[288];         // 0x484
-    uint16_t value[288];       // 0x5a4
-};
 
 // stbi__bitreverse16 (stbi_inline)
 __forceinline int BitReverse16(int n)
@@ -1128,18 +1101,6 @@ inline void* GameHeapRealloc(void* memory, size_t size)
     return MemoryManager_Reallocate_uint(&MemoryManager_Instance_cbuffer, memory, size, 0, false);
 }
 
-// stb_image zlib decoder state.  src: stb_image (public domain library)
-struct stbi__zbuf
-{
-    uint8_t* zbuffer;
-    uint8_t* zbuffer_end;   // 0x08
-    int num_bits;           // 0x10
-    uint32_t code_buffer;   // 0x14
-    char* zout;             // 0x18
-    char* zout_start;       // 0x20
-    char* zout_end;         // 0x28
-    int z_expandable;       // 0x30
-};
 
 // stbi__zexpand: makes room for n more output bytes, doubling the buffer as needed.
 int stbi_zexpand_CreationClubMenu(stbi__zbuf* z, char* zout, int n)
@@ -1171,31 +1132,7 @@ int stbi_zexpand_CreationClubMenu(stbi__zbuf* z, char* zout, int n)
 
 // @f4 0x140b48230
 namespace ns_stbi_parse_huffman_block_CreationClubMenu {
-// stb_image Huffman table (9-bit fast lookup).  src: stb_image (public domain library)
-struct stbi__zhuffman
-{
-    uint16_t fast[1 << 9];
-    uint16_t firstcode[16];    // 0x400
-    int maxcode[17];           // 0x420
-    uint16_t firstsymbol[16];  // 0x464
-    uint8_t size[288];         // 0x484
-    uint16_t value[288];       // 0x5a4
-};
 
-// stb_image zlib decoder state.  src: stb_image
-struct stbi__zbuf
-{
-    uint8_t* zbuffer;
-    uint8_t* zbuffer_end;   // 0x08
-    int num_bits;           // 0x10
-    uint32_t code_buffer;   // 0x14
-    char* zout;             // 0x18
-    char* zout_start;       // 0x20
-    char* zout_end;         // 0x28
-    int z_expandable;       // 0x30
-    stbi__zhuffman z_length;    // 0x34
-    stbi__zhuffman z_distance;
-};
 
 extern const char* stbi_g_failure_reason_CreationClubMenu;  // stbi__g_failure_reason
 extern int stbi_zlength_base_CreationClubMenu[31];      // stbi__zlength_base
@@ -1345,29 +1282,7 @@ typedef unsigned short stbi__uint16;
 #define STBI__ZFAST_BITS 9
 #define STBI__ZFAST_MASK ((1 << STBI__ZFAST_BITS) - 1)
 
-struct stbi__zhuffman
-{
-    stbi__uint16 fast[1 << STBI__ZFAST_BITS];  // 000
-    stbi__uint16 firstcode[16];                // 400
-    int maxcode[17];                           // 420
-    stbi__uint16 firstsymbol[16];              // 464
-    stbi_uc size[288];                         // 484
-    stbi__uint16 value[288];                   // 5A4
-};
 
-struct stbi__zbuf
-{
-    stbi_uc* zbuffer;          // 00
-    stbi_uc* zbuffer_end;      // 08
-    int num_bits;              // 10
-    unsigned int code_buffer;  // 14
-    char* zout;                // 18
-    char* zout_start;          // 20
-    char* zout_end;            // 28
-    int z_expandable;          // 30
-    stbi__zhuffman z_length;   // 34
-    stbi__zhuffman z_distance; // 818
-};
 
 extern const char* stbi_g_failure_reason_CreationClubMenu;  // stbi__g_failure_reason
 // length_dezigzag: { 16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15 }
@@ -1472,18 +1387,6 @@ int stbi_compute_huffman_codes_CreationClubMenu(stbi__zbuf* a)
 
 // @f4 0x140b48980
 namespace ns_stbi_parse_uncomperssed_block_CreationClubMenu {
-// stb_image zlib decoder state.  src: stb_image (public domain library)
-struct stbi__zbuf
-{
-    uint8_t* zbuffer;
-    uint8_t* zbuffer_end;   // 0x08
-    int num_bits;           // 0x10
-    uint32_t code_buffer;   // 0x14
-    char* zout;             // 0x18
-    char* zout_start;       // 0x20
-    char* zout_end;         // 0x28
-    int z_expandable;       // 0x30
-};
 
 extern const char* stbi_g_failure_reason_CreationClubMenu;  // stbi__g_failure_reason
 
@@ -1560,12 +1463,6 @@ int stbi_parse_uncomperssed_block_CreationClubMenu(stbi__zbuf* a)
 
 // @f4 0x140b48b00
 namespace ns_stbi_parse_zlib_header_CreationClubMenu {
-// stb_image zlib input state; only the input window is used here.  src: stb_image (public domain library)
-struct stbi__zbuf
-{
-    uint8_t* zbuffer;
-    uint8_t* zbuffer_end;  // 0x08
-};
 
 extern const char* stbi_g_failure_reason_CreationClubMenu;  // stbi__g_failure_reason
 
@@ -1620,31 +1517,7 @@ void stbi_init_zdefaults_CreationClubMenu()
 
 // @f4 0x140b48c70
 namespace ns_stbi_parse_zlib_CreationClubMenu {
-// stb_image Huffman table (9-bit fast lookup).  src: stb_image (public domain library)
-struct stbi__zhuffman
-{
-    uint16_t fast[1 << 9];
-    uint16_t firstcode[16];    // 0x400
-    int maxcode[17];           // 0x420
-    uint16_t firstsymbol[16];  // 0x464
-    uint8_t size[288];         // 0x484
-    uint16_t value[288];       // 0x5a4
-};
 
-// stb_image zlib decoder state.  src: stb_image
-struct stbi__zbuf
-{
-    uint8_t* zbuffer;
-    uint8_t* zbuffer_end;   // 0x08
-    int num_bits;           // 0x10
-    uint32_t code_buffer;   // 0x14
-    char* zout;             // 0x18
-    char* zout_start;       // 0x20
-    char* zout_end;         // 0x28
-    int z_expandable;       // 0x30
-    stbi__zhuffman z_length;    // 0x34
-    stbi__zhuffman z_distance;
-};
 
 extern uint8_t stbi_zdefault_length_CreationClubMenu[288];  // stbi__zdefault_length
 extern uint8_t stbi_zdefault_distance_CreationClubMenu[32];   // stbi__zdefault_distance
@@ -1734,14 +1607,7 @@ int stbi_parse_zlib_CreationClubMenu(stbi__zbuf* a, int parse_header)
 
 // @f4 0x140b48e00
 namespace ns_stbi_get_chunk_header_CreationClubMenu {
-struct stbi__context;
 
-// PNG chunk header.  src: stb_image (public domain library)
-struct stbi__pngchunk
-{
-    uint32_t length;
-    uint32_t type;
-};
 
 int stbi_get16be_CreationClubMenu(stbi__context* s);  // stbi__get16be
 
@@ -2321,10 +2187,6 @@ typedef unsigned int stbi__uint32;
 
 
 
-struct stbi__pngchunk {
-    stbi__uint32 length;
-    stbi__uint32 type;
-};
 
 extern const char *stbi_g_failure_reason_CreationClubMenu;
 extern int stbi_de_iphone_flag_CreationClubMenu;
@@ -4747,7 +4609,6 @@ struct GFxValue {
     bool IsManagedValue() const { return ((type >> 6) & 1) != 0; }
 };
 
-class ScrapHeap;
 struct BSScrapArrayAllocator {
     ScrapHeap* allocator;
     void* data;
@@ -5616,22 +5477,6 @@ extern "C" void CreationClub_DoLinkedLogin()
 
 // @f4 0x140b54e70
 namespace ns_CreationClub_InitCreationStagingFolders {
-// src: PDB 1.10.155
-struct BSGameDataSystemUtility {
-    void* __vftable;
-    bool bBootCheck;
-    bool bIsActive;
-    bool bNewGameData;
-    uint32_t eGameDataStatus_;
-    char cGameDataDir[1055];
-    unsigned int _TotalModSpaceKB;
-    unsigned int uiErrNeedSizeKB;
-    const char** pcCacheDrivePartitionPrefixesA;
-    unsigned int uiNumCacheDrivePartitions;
-    unsigned int uiAppType;
-    unsigned int uiAttributes;
-    char cModsStagingDirectory[260];
-};
 
 // src: PDB 1.10.155
 struct FixedLengthMemoryManagementPol_260 {
@@ -7974,15 +7819,6 @@ Obj::Obj(const Obj& o) {
 
 // @f4 0x140b5a710
 namespace ns_CreationClub_DownloadedTextureData_ctor {
-// A texture the game gives to Scaleform movies by name.  src: PC_PDB_2019 (class name)
-class BSScaleformExternalTexture {
-public:
-    // src: PC_PDB_2019 (bound names)
-    BSScaleformExternalTexture();
-    ~BSScaleformExternalTexture();
-
-    void* pad00[3];
-};
 
 // The Creation Club menu's functions.  src: PC_PDB_2019 (namespace name)
 namespace CreationClub {

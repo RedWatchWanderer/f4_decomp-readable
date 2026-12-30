@@ -5,10 +5,10 @@
 #include <intrin.h>
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x140ffbdf0
 namespace ns_CombatAreaReference_Update {
-class TESObjectCELL;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>

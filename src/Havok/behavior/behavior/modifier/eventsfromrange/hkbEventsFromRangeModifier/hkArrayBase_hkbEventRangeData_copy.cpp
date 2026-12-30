@@ -1,15 +1,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkbEventPayload.h"
 #undef copy
 
-// Reference-counted payload of a behavior event.
-// src: PDB 1.10.155
-class hkbEventPayload : public hkReferencedObject
-{
-	public:
-		hkbEventPayload() { }
-		virtual ~hkbEventPayload() { }
-};
 
 // Event id plus its payload, reference counted by hand.
 // src: PDB 1.10.155

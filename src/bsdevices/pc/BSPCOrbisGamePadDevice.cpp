@@ -533,7 +533,6 @@ void BSPCOrbisGamepadDevice_Shutdown(const Object* object)
 }   // namespace ns_BSPCOrbisGamepadDevice_Shutdown
 
 // @f4 0x141b33c60
-namespace ns_BSPCOrbisGamepadDevice_ClearInputState {
 // src: PDB 1.10.155
 __int64 memset_2(__int64, int, int);
 
@@ -555,7 +554,6 @@ void BSPCOrbisGamepadDevice::ClearInputState()
 	memset_2((__int64)&this->PrevState, 0, 0x90);
 	memset_2((__int64)&this->CurrState, 0, 0x90);
 }
-}   // namespace ns_BSPCOrbisGamepadDevice_ClearInputState
 
 // @f4 0x141b33d10
 namespace ns_BSPCOrbisGamepadDevice_SetDeviceLight {

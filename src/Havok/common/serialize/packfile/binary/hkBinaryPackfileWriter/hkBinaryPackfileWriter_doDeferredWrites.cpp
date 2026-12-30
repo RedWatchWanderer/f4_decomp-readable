@@ -2,6 +2,9 @@
 // src: Havok 2013.2 hkBinaryPackfileWriter.cpp:419
 #include "hkPlanarPrelude.h"
 #include "shared/hkStringMapOperations.h"
+#include "types/hkObjectWriter.h"
+#include "types/hkPackfileSectionHeader.h"
+#include "types/hkClass.h"
 
 class hkRelocationInfo;
 class hkObjectCopier;
@@ -26,13 +29,6 @@ private:
 
 extern const hkStructureLayout::LayoutRules hkStructureLayout_HostLayoutRules; // hkStructureLayout::HostLayoutRules
 
-class hkObjectWriter : public hkReferencedObject
-{
-public:
-    virtual hkResult writeObject(hkStreamWriter* stream, const void* data,
-                                 const hkClass& klass, hkRelocationInfo& relocations) = 0;
-    virtual hkResult writeRaw(hkStreamWriter* stream, const void* data, int size) = 0;
-};
 
 class hkPlatformObjectWriter : public hkObjectWriter
 {
@@ -75,20 +71,6 @@ private:
     hkCachedHashMap<hkStringMapOperations, A> m_map;
 };
 
-class hkPackfileSectionHeader
-{
-public:
-    char m_sectionTag[19];
-    char m_nullByte;
-    int m_absoluteDataStart;
-    int m_localFixupsOffset;
-    int m_globalFixupsOffset;
-    int m_virtualFixupsOffset;
-    int m_exportsOffset;
-    int m_importsOffset;
-    int m_endOffset;
-    int m_pad[4];
-};
 
 class hkRelocationInfo
 {
@@ -126,11 +108,6 @@ public:
     hkStorageStringMap<int, hkContainerHeapAllocator>* m_pool;
 };
 
-class hkClass
-{
-public:
-    const char* getName() const;
-};
 
 class hkOArchive : public hkReferencedObject
 {

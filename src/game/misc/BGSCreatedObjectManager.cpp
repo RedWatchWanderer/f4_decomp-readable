@@ -25,6 +25,11 @@
 #include "shared/TESDataHandler.h"
 #include "BSTSingletonImplicit.h"
 #include "shared/EffectItemData.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSSaveLoadGame.h"
+#include "types/TESConditionItem.h"
+#include "types/EffectItem.h"
+#include "types/EffectSetting.h"
 
 // @f4 0x140d139b0
 namespace ns_BGSCreatedObjectManager_ctor {
@@ -494,10 +499,6 @@ void BGSCreatedObjectManager::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) cons
 
 // @f4 0x140d14030
 namespace ns_BGSCreatedObjectManager_LoadGame {
-class BGSLoadGameBuffer {
-public:
-  unsigned int LoadVariableSizedValue();
-};
 class MagicItem;
 
 namespace BSCRC32 {
@@ -1130,20 +1131,10 @@ void BGSCreatedObjectManager_SetEffectItemData(Source* source, Destination* dest
 namespace ns_BGSCreatedObjectManager_LoadEnchantment {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BGSLoadGameBuffer;
-class BGSSaveLoadGame;
 extern bool BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer *, unsigned &);
 extern void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer *, void *, unsigned, unsigned);
 extern unsigned BGSLoadGameBuffer_LoadVariableSizedValue(BGSLoadGameBuffer *);
 
-class TESConditionItem;
-class EffectItem {
-public:
-  char data[16];
-  class EffectSetting *pEffectSetting;
-  float fRawCost;
-  TESConditionItem* Conditions;
-};
 extern bool BSTArray_EffectItem_BSTArrayHeapAllocator_SetSize(void *, unsigned);
 extern void EffectItem_LoadGame(EffectItem *, BGSLoadGameBuffer *);
 extern void EffectItem_dtor(EffectItem *);
@@ -1329,11 +1320,6 @@ namespace ns_MatchesHelper {
 // addr: 0x140d158e0
 // src: public PC_PDB_2019 0x140d158e0
 struct EffectItemBase {};
-class EffectItem : public EffectItemBase {
-public:
-    char pad[0x28];
-    bool Compare(const EffectItem* apOther) const;
-};
 struct EffectArray {
     EffectItem* data;
     unsigned int pad8;
@@ -2211,16 +2197,6 @@ void MagicItemSet::BSTScatterTableBase_ForEachImpl_MagicItem<SetForEachShimFunct
 // @f4 0x140d168d0
 namespace ns_IndexForMatch {
 
-class EffectSetting;
-class TESConditionItem;
-struct EffectItem
-{
-    EffectItemData Data;            // 0x00
-    EffectSetting* pEffectSetting;           // 0x10
-    float fRawCost;                 // 0x18
-    uint32_t uiPadding1C;           // 0x1C
-    TESConditionItem* pConditionsHead;          // 0x20
-};
 
 extern "C" bool EffectItem_Compare(const EffectItem* apLeft, const EffectItem* apRight);
 
@@ -4320,11 +4296,6 @@ void BSTScatterTableBase_SetAtImpl_MagicItem_BSTSetKeyValuePolicy_BSTScatterTabl
 namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_SetSize {
 // src: PC_PDB_2019 0x140d18e60
 
-class EffectItem
-{
-public:
-    uint8_t aucData[0x28];
-};
 
 void EffectItem_dtor(EffectItem* apItem);
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* apAllocator, uint32_t auiCount, uint32_t auiItemSize);

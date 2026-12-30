@@ -20,6 +20,7 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 #include "TESObjectREFR.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140a19b50
 namespace ns_HUDAmmoCountModel_lambda_3917b636_operator_call {
@@ -874,15 +875,6 @@ ForEachResult BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a69
 
 // @f4 0x140a1a7b0
 namespace ns_BGSInventoryList_ForEach_lambda_a69386e2 {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void LockForRead();  // LockForRead
-    void UnlockRead();  // UnlockRead
-
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
 
 // Holds a read lock for its lifetime.
 class BSAutoReadLock {

@@ -9,6 +9,12 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "shared/BSPathingSolution.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingRequest.h"
+#include "types/CombatPathingRequest.h"
+#include "types/BSNavmeshTriHandle.h"
+#include "types/BSNavmeshEdgeHandle.h"
 
 // @f4 0x1411ef6b0
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -17,10 +23,6 @@ namespace ns_CombatPathingDebugData_LoadGame {
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BGSLoadGameBuffer {
-  public:
-    unsigned LoadVariableSizedValue();
-};
 // The calls pass the combat base and the flags field as separate receivers.
 extern void CombatObjectT_LoadGame_CombatObject(void *self, BGSLoadGameBuffer *buf);
 extern void CombatFlagsT_int_LoadGame(void *self, BGSLoadGameBuffer *buf);
@@ -28,7 +30,6 @@ extern void CombatFlagsT_int_LoadGame(void *self, BGSLoadGameBuffer *buf);
 extern void BGSLoadGameBuffer_LoadStringA_BSFixedString(BGSLoadGameBuffer *self, BSFixedStringCS &arFixedString);
 // Only the outer path array uses the out-of-line resize operation.
 extern bool BSTArray_CombatPathingDebugData_PathData_BSTArrayHeapAllocator_SetSize(void *self, unsigned aiNewSize);
-class BSNavmeshInfo;
 class BSNavmeshInfoMap {
   public:
     virtual ~BSNavmeshInfoMap();
@@ -37,11 +38,6 @@ class BSNavmeshInfoMap {
 };
 extern BSNavmeshInfoMap *BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 
-class BSPathingRequest : public BSIntrusiveRefCounted {
-  public:
-    virtual ~BSPathingRequest();
-};
-class CombatPathingRequest : public BSPathingRequest {};
 
 // Only the stream slots used by the path reader have typed arguments here.
 class BSPathingStreamRead {
@@ -86,15 +82,8 @@ template <class T> struct PathArray : public BSTArray<T, BSTArrayHeapAllocator> 
     }
 };
 
-struct BSNavmeshTriHandle {
-    BSNavmeshInfo *pNavMeshInfo;
-    unsigned short usTriangle;
-};
 struct BSNavmeshTriLocation : BSNavmeshTriHandle {
     NiPoint3 Location;
-};
-struct BSNavmeshEdgeHandle : BSNavmeshTriHandle {
-    int iEdgeIndex;
 };
 
 template <class T, class U> struct BSTTuple {

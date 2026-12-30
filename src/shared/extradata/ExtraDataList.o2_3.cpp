@@ -15,6 +15,7 @@
 #include "NiAVObject.h"
 #include "NiPointer.h"
 #include "fields/BSExtraData.h"
+#include "types/TESFaction.h"
 
 // @f4 0x1400b5a30
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
@@ -691,7 +692,6 @@ bool PointerSizedArray::BSTArray_TESForm_BSTArrayHeapAllocator_SetSize(uint32_t 
 
 // @f4 0x1400b61d0
 namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_SetSize {
-class TESFaction;
 struct FACTION_RANK
 {
     FACTION_RANK() throw() : pFaction(0), cRank(0) {}

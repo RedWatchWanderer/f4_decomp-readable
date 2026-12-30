@@ -4,15 +4,11 @@
 #endif
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkClass.h"
+#include "shared/hkDataClass.h"
 
-class hkClass
-{
-public:
-    const hkClassMember* getMemberByName(const char* name) const;
-};
 class hkDataClassImpl;
 class hkDataObjectImpl;
-class hkDataClass;
 class hkDataObject;
 class hkDataWorld;
 class hkDataWorldNative;

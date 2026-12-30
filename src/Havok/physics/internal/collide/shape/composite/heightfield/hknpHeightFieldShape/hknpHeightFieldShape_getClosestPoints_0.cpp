@@ -10,12 +10,12 @@
 
 #include "hknpCollisionTypes.h"
 #include "shared/hknpSparseCompactMap.h"
+#include "types/hknpBodyIdPair.h"
 
 extern const unsigned hknpShapeKeyPath_usedBitsMaskTable[];
 namespace hknpCollisionQueryType {
 enum Enum { GET_CLOSEST_POINTS = 4 };
 }
-struct hknpBodyIdPair;
 namespace hkcdGsk {
 GetClosestPointStatus getClosestPoint(const hkcdVertex *, int, const hkcdVertex *, int,
                                       const GetClosestPointInput &, Cache *__restrict, GetClosestPointOutput &);

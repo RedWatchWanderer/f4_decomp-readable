@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkbFootIkGains.h"
 
 // @f4 0x141726950
 #pragma push_macro("g_vectorfConstants")
@@ -60,10 +61,6 @@ public:
   hkbCharacter *m_character;
 };
 
-struct hkbFootIkGains {
-  float m_pad[9];
-  float m_hipOrientationGain;
-};
 
 class hkbGeneratorOutput {
 public:
@@ -253,7 +250,6 @@ void hkbFootIkDriver::alignWorldFromModelUpWithGroundNormal(const hkbContext &co
 // @f4 0x1417289f0
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hkbFootIkDriver_computePlaneForward {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 #undef hkSse_floatThree
@@ -314,6 +310,5 @@ bool hkbFootIkDriver::computePlaneForward(const hkVector4f points[], int numPoin
     }
     return true;
 }
-}   // namespace ns_hkbFootIkDriver_computePlaneForward
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")

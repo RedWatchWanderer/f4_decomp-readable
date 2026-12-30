@@ -102,12 +102,6 @@ void LooseFileLocation::BuildCannonicalNames(const char* apPath, char* apDirName
 }   // namespace ns_BSResource_LooseFileLocation_BuildCannonicalNames
 
 // @f4 0x141b840c0
-namespace ns_BSResource_LooseFileLocation_RenameFile {
-class BSSystemFile {
-public:
-    enum ErrorCode { SYSERR_NONE = 0 };
-    static ErrorCode RenameFile(const char* apSource, const char* apDest, bool abOverwrite);
-};
 
 namespace BSResource {
     enum ErrorCode {
@@ -179,7 +173,6 @@ BSResource::ErrorCode BSResource::LooseFileLocation::RenameFile(char const* apSo
     default: return kFileError;
     }
 }
-}   // namespace ns_BSResource_LooseFileLocation_RenameFile
 
 // @f4 0x141b84210
 namespace ns_BSResource_LooseFileLocation_DeleteFileA {

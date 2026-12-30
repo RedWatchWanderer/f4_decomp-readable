@@ -4,15 +4,12 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "types/NiProperty.h"
 
 // @f4 0x141bb0ca0
-namespace ns_BSGeometry_dtor {
 
 
 
-class NiProperty : public NiRefObject
-{
-};
 
 class BSGeometry : public NiAVObject
 {
@@ -28,4 +25,3 @@ public:
 BSGeometry::~BSGeometry()
 {
 }
-}   // namespace ns_BSGeometry_dtor

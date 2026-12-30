@@ -7,6 +7,7 @@
 #include "NiAVObject.h"
 #include "NiTransform.h"
 #include "TESObjectREFR.h"
+#include "types/hkRefCountedProperties.h"
 
 typedef hkHandle<unsigned short, 0xffff, struct hknpMaterialIdDiscriminant> hknpMaterialId;
 class hknpCollisionFilter;
@@ -25,7 +26,6 @@ struct hknpCollisionQuery {
         m_levelOfDetail = 0;
     }
 };
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
   public:
     hkUint16 m_flags;

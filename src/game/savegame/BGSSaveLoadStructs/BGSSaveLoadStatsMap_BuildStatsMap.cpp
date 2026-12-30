@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "shared/BGSSaveLoadBuffer.h"
 #include "BSHandleRefObject.h"
+#include "types/BGSSaveGameBuffer.h"
 
 class BGSSaveLoadStatsMap;
 class BGSSaveLoadFormInfo;
@@ -49,13 +50,6 @@ struct ReferenceInitialData {
 };
 
 
-class BGSSaveGameBuffer {
-public:
-    virtual ~BGSSaveGameBuffer();
-    BGSSaveLoadBuffer Buffer;
-    unsigned int iBufferSize;
-    unsigned int iBufferPosition;
-};
 
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 public:

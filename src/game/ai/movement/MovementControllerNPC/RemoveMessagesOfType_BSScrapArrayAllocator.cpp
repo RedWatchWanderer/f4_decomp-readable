@@ -1,14 +1,9 @@
 #include "f4_common.h"
 #include "BSScrapArray.h"
+#include "types/MovementMessage.h"
 
 extern "C" uint32_t MovementMessageWarpToLocation_GetClassType();
 
-class MovementMessage {
-public:
-    virtual ~MovementMessage();
-    virtual void GetMessageType();
-    virtual uint32_t GetType() const;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {};

@@ -1,10 +1,10 @@
 #include "f4_common.h"
 #include "Actor.h"
 #include "TESObjectREFR.h"
+#include "types/TaskQueueInterface.h"
 
 class AIProcess;
 class ModelLoader;
-class TaskQueueInterface;
 class AIProcess {
 public:
     bool QUpdateEditorDeadActorModel() const;
@@ -18,10 +18,6 @@ public:
 class ModelLoader {
 public:
     bool IsReferenceQueued(::TESObjectREFR const *) const;
-};
-class TaskQueueInterface {
-public:
-    void QueueActorUpdateModel(::Actor &, unsigned short);
 };
 
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_ModelLoader;

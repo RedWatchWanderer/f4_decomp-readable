@@ -19,6 +19,8 @@
 #include "shared/PipboyValue.h"
 #include "TESForm.h"
 #include "fields/PipboyArray.h"
+#include "types/BSFixedStringCS.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x140b8d4f0
 namespace ns_PipboyInventoryMenu_lambda_3917b636_operator_call {
@@ -485,7 +487,6 @@ void PipboyInventoryMenu_ToggleComponentFavorite()
 
 // @f4 0x140b8f180
 namespace ns_PipboyInventoryMenu_UpdateConditionalDataEntry {
-class BSFixedStringCS { public: void* pData; };
 namespace Scaleform { namespace GFx { class Value; } }
 
 
@@ -1162,7 +1163,6 @@ private:
     PipboyMemberTable MemberMap;
 };
 
-class ExtraDataList;
 
 class BGSInventoryItem {
 public:

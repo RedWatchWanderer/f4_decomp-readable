@@ -22,6 +22,7 @@
 #include "BSFixedString.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "BSTArray_inst.h"
+#include "types/BGSKeyword.h"
 
 // src: PDB 1.10.155 0x1402172b0 (the target)
 // src: PDB 1.10.155 (class, struct, member, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -292,12 +293,6 @@ public:
     uint8_t unknown110[0x380];
 };
 
-// src: PDB 1.10.155 (base; the size, 0x28)
-class BGSKeyword : public TESForm
-{
-public:
-    BSFixedString cFormEditorID; // 0x20
-};
 
 // src: PDB 1.10.155 (class template BSTSingletonImplicit and its QInstance)
 template <class T>

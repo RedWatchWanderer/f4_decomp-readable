@@ -10,6 +10,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "fields/hkaSplineCompressedAnimation.h"
+#include "types/hkaSplineCompressedAnimation.h"
 
 // @f4 0x141ec3ce0
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
@@ -1380,13 +1381,9 @@ void hkaSplineCompressedAnimation::evaluateSimple(hkReal uR, int p, const hkReal
 
 // @f4 0x141ec5930
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_hkaSplineCompressedAnimation_evaluateSimple1 {
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
-// The shared reciprocal helper reads the float-two vector at this address.
-class hkaSplineCompressedAnimation {static void evaluateSimple1(float,int,float const*,hkVector4f const*,hkVector4f&);};
 // src: PC_PDB_2019 0x141ec5930
 void hkaSplineCompressedAnimation::evaluateSimple1(float uR,int,float const* U,hkVector4f const* P,hkVector4f& out){hkVector4f knots;knots.load<2,HK_IO_NATIVE_ALIGNED>(U);hkSimdFloat32 u=hkSimdFloat32::fromFloat(uR);hkSimdFloat32 left=u-knots.getComponent<0>();hkSimdFloat32 right=knots.getComponent<1>()-u;hkSimdFloat32 width=right+left;hkSimdFloat32 alpha;alpha.setDiv(left,width);out.setInterpolate(P[0],P[1],alpha);}
-}   // namespace ns_hkaSplineCompressedAnimation_evaluateSimple1
 #pragma pop_macro("hkSse_floatTwo")
 
 // @f4 0x141ec59a0

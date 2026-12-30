@@ -2,12 +2,8 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <functional>
+#include "types/ScrapHeap.h"
 
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-};
 
 class BSFixedString;
 

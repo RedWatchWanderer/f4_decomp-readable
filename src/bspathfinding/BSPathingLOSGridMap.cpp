@@ -22,6 +22,7 @@
 #include "shared/Handler.h"
 #include "shared/BSPathingStreamRead.h"
 #include "shared/ScatterEntry.h"
+#include "types/BSPathingLOSGrid.h"
 
 // @f4 0x14251b2f0
 namespace ns_BSPathingLOSGridMap_ctor {
@@ -175,10 +176,6 @@ extern "C" void BSPathingLOSGridMap_Initialize(Cls* self, void* arg, float f)
 
 // @f4 0x14251b480
 namespace ns_BSPathingLOSGridMap_Clear {
-class BSPathingLOSGrid {
-public:
-    virtual ~BSPathingLOSGrid();
-};
 
 
 

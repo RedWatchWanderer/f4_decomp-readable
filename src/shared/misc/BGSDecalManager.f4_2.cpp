@@ -4,6 +4,10 @@
 #include "NiRefObject.h"
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/NiRTTI.h"
+#include "NiAVObject.h"
+#include "shared/NiTObjectArray.h"
+#include "types/NiNode.h"
 
 // @f4 0x140182000
 namespace ns_BGSDecalManager_SaveAllDecals {
@@ -58,7 +62,6 @@ public:
   BSTArrayIterator<T> end() { return BSTArrayIterator<T>(!size ? 0 : static_cast<T *>(data) + size); }
 };
 
-class NiRTTI;
 extern const NiRTTI NiNode_ms_RTTI;
 
 class NiObject : public NiRefObject {
@@ -66,28 +69,8 @@ public:
   virtual const NiRTTI *GetRTTI() const;
 };
 
-class NiAVObject : public NiObject {
-public:
-  char pad10[0x18];
-  NiAVObject *m_pkParent;
-};
 
-struct NiTObjectArray {
-  void *vtable;
-  NiAVObject **m_pBase;
-  unsigned short m_usMaxSize;
-  unsigned short m_usSize;
-  unsigned short m_usESize;
-  unsigned short m_usGrowBy;
-};
 
-class NiNode : public NiAVObject {
-public:
-  char pad30[0x120 - 0x30];
-  NiTObjectArray m_kChildren;
-  unsigned int DirtyState;
-  float fMeshLODFadeAmount;
-};
 
 class BGSDecalNode : public NiNode {
 public:

@@ -3,6 +3,8 @@
 #include "hkPlanarPrelude.h"
 #include <new>
 #include "havok_base.h"
+#include "types/hkbBindableCollector.h"
+#include "hkbContext.h"
 
 // @f4 0x141f68800
 namespace ns_BSInterpValueModifier_ctor {
@@ -123,8 +125,6 @@ void BSInterpValueModifier::activate()
 // @f4 0x141f68900
 namespace ns_BSInterpValueModifier_update {
 class hkbBehaviorGraph;
-class hkbBindableCollector;
-class hkbContext;
 class hkbVariableBindingSet;
 struct hkbNodeInfo;
 struct hkbSyncVariableSetup;

@@ -8,6 +8,7 @@
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hknpShapeSignals.h"
 
 extern const hkInt8 hkcdGskBase_maskToIndex[];
 extern const hkInt8 hkcdGskBase_vertexToEdgeLut[];
@@ -898,7 +899,6 @@ struct hknpShapeType
         NUM_SHAPE_TYPES = 20, INVALID = 21
     };
 };
-struct hknpShapeSignals;
 
 // src: dl hknpCollisionTypes.h (PC_PDB_2019 hknpShape, havok/source/physics/physics/collide/shape/hknpshape.h:45); virtual table prefix up to convertVertexIdsToVertices
 class hknpShape : public hkReferencedObject

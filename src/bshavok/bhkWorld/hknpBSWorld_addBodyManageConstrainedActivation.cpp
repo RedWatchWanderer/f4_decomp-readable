@@ -2,9 +2,10 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hkMultiMap.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpIslandIdDiscriminant.h"
 
 // src: PDB 1.10.155 (the discriminant types, the handle bases and the id members)
-struct hknpBodyIdBaseDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant> hknpBodyIdBase;
 
 // src: PDB 1.10.155 (struct hknpBodyId)
@@ -15,7 +16,6 @@ struct hknpBodyId : public hknpBodyIdBase
 };
 
 // src: PDB 1.10.155 (the discriminant type and the island handle)
-struct hknpIslandIdDiscriminant;
 typedef hkHandle<hkUint16, 0xffff, hknpIslandIdDiscriminant> hknpIslandId;
 
 // src: PDB 1.10.155 (class, the read and write access members, the nested Accessor template)

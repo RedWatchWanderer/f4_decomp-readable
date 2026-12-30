@@ -245,7 +245,6 @@ bool hkbLayerGenerator::isValid(hkbCharacter const* character, hkStringPtr& erro
 }   // namespace ns_hkbLayerGenerator_isValid
 
 // @f4 0x141eebc10
-namespace ns_hkbLayerGenerator_setBoneWeight {
 class hkbVariableBindingSet : public hkReferencedObject
 {
 };
@@ -312,4 +311,3 @@ void hkbLayerGenerator::setBoneWeight(int generatorIndex, int boneIndex, hkReal 
     }
     weights.setSize(last + 1);
 }
-}   // namespace ns_hkbLayerGenerator_setBoneWeight

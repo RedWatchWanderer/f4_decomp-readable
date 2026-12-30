@@ -12,6 +12,8 @@
 #include "NiTransform.h"
 #include "BSSoundHandle.h"
 #include "shared/SubgraphIdentifier.h"
+#include "types/PlayerControls.h"
+#include "types/CachedValues.h"
 
 class NiNode;
 class NiLight;
@@ -19,7 +21,6 @@ class TESObjectLIGH;
 class PlayerCharacter;
 class PipboyManager;
 class PlayerCamera;
-class PlayerControls;
 
 // Constants the heading rotation is built from.  src: reasoned
 extern const __m128 DirectX_g_XMIdentityR2;
@@ -168,12 +169,6 @@ public:
 
 
 
-class CachedValues   // src: reasoned
-{
-public:
-    unsigned char pad_0000[0x2c];
-    unsigned int iFlags;   // 0x2c
-};
 
 
 // One behavior root of the graph an actor runs.  src: PC_PDB_2019

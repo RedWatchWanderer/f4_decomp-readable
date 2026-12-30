@@ -5,6 +5,7 @@
 #include "shared/ImageSpaceEffectParam.h"
 #include "shared/Shader.h"
 #include "fields/ImageSpaceEffectDepthOfFieldSplitScreen.h"
+#include "types/ImageSpaceTexture.h"
 
 // @f4 0x1428d1810
 namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_dtor {
@@ -596,15 +597,6 @@ bool ImageSpaceEffectDepthOfFieldSplitScreen::RestoreRenderStates(ImageSpaceEffe
 namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_BorrowTextures {
 struct ImageSpaceEffectParam;
 class NiTexture;
-struct ImageSpaceTexture {
-    bool forceAniso;
-    NiTexture* texture;
-    int renderTarget, depthBuffer, stencilBuffer;
-    int filterMode, clampMode;
-    bool acquiredTarget;
-    void SetTextureRenderTarget(int target);
-    void SetTextureDepthBuffer(int depth);
-};
 
 template <class T>
 struct EffectArray {
@@ -657,22 +649,8 @@ void ImageSpaceEffectDepthOfFieldSplitScreen::BorrowTextures(ImageSpaceEffectPar
 }   // namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_BorrowTextures
 
 // @f4 0x1428d2e00
-namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_ReturnTextures {
 // src: PC_PDB_2019 (class name)
 class NiTexture;
-class ImageSpaceTexture {
-public:
-    void ClearTexture();
-
-    bool bIsRenderTarget;
-    NiTexture* pTexture;
-    int iRenderTarget;
-    int iDepthTarget;
-    int iStencilTarget;
-    int iFilterMode;
-    int iClampMode;
-    bool bCopied;
-};
 
 // src: PC_PDB_2019 (class name)
 class ImageSpaceEffect {
@@ -712,7 +690,6 @@ void ImageSpaceEffectDepthOfFieldSplitScreen::ReturnTextures()
         kTextures.SetAt(7, nullptr);
     }
 }
-}   // namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_ReturnTextures
 
 // @f4 0x1428d2f40
 extern int MemoryManager_Instance_uiinitFence;

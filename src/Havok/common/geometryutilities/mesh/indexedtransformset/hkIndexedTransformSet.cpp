@@ -9,6 +9,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "havok_base.h"
+#include "types/hkMeshBoneIndexMapping.h"
 
 // @f4 0x141ab6db0
 namespace ns_hkIndexedTransformSet_setMatrices {
@@ -218,14 +219,9 @@ void hkIndexedTransformSet::calculateMatrices(
 }   // namespace ns_hkIndexedTransformSet_calculateMatrices
 
 // @f4 0x141ab77c0
-namespace ns_hkIndexedTransformSet_calculateMatrix {
 // src: PC_PDB_2019 0x141ab77c0
 // Havok/Common/GeometryUtilities/Mesh/IndexedTransformSet/hkIndexedTransformSet.cpp
 
-struct hkMeshBoneIndexMapping
-{
-    hkArray<hkInt16> m_mapping;
-};
 
 class hkIndexedTransformSet : public hkReferencedObject
 {
@@ -252,7 +248,6 @@ void hkIndexedTransformSet::calculateMatrix(int index, hkMatrix4f& matrixOut) co
         matrixOut = matrices[index];
     }
 }
-}   // namespace ns_hkIndexedTransformSet_calculateMatrix
 
 // @f4 0x141ab7d10
 namespace ns_hkIndexedTransformSet_ctor_hkFinishLoadedObjectFlag {
@@ -464,14 +459,6 @@ public:
     static hkResult _reserve(hkMemoryAllocator& allocator, void* array, int capacity, int elementSize);
 };
 
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class Element, class Allocator>
 class hkArray : public hkArrayBase<Element>

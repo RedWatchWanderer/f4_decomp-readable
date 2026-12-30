@@ -7,9 +7,11 @@
 #include "Setting.h"
 #include "shared/HandleManager.h"
 #include "shared/TESPackageData.h"
+#include "types/BGSKeyword.h"
+#include "types/TESObjectCELL.h"
+#include "types/PACKAGE_DATA.h"
+#include "types/PackageLocation.h"
 
-class BGSKeyword;
-class TESObjectCELL;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>)
 // The handle manager's table entry, 0x10 bytes: the entry's handle bits, then the object.
@@ -112,16 +114,6 @@ public:
                                     float afCenterRadius, bool (*apCallback)(TESObjectREFR*, __int64), __int64 aiData);   // 0x1401125e0
 };
 
-// src: PC_PDB_2019 (PACKAGE_DATA, 0x10 bytes)
-struct PACKAGE_DATA
-{
-    unsigned int iPackFlags;                 // 0
-    char cPackType;                          // 4
-    unsigned char cInterruptOverrideType;    // 5
-    unsigned char cMaxSpeed;                 // 6
-    unsigned short sForeignPackFlags;        // 8
-    unsigned short sPackSpecificFlags;       // a
-};
 
 // The escort search's callback data: the object to look for, the escort, and its flag.
 struct EscortContext
@@ -133,7 +125,6 @@ struct EscortContext
     bool bSkipExistingFollowers;     // 10
 };
 
-class PackageLocation;
 
 // src: PC_PDB_2019 (TESPackage: PackData at 20, pPackTarg at 40)
 class TESPackage : public TESForm

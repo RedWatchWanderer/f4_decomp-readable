@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
+#include "types/hkStreamWriter.h"
 
 // @f4 0x141a783c0
 namespace ns_hkVersionReporter_sendVersionInformation {
@@ -138,7 +139,6 @@ LocalResult hkVersionReporter_sendVersionInformation(hkStreamWriter* connection)
 
 // @f4 0x141a785a0
 namespace ns_hkVersionReporter_sendStructureLayout {
-class hkStreamWriter;
 
 struct hkResult
 {

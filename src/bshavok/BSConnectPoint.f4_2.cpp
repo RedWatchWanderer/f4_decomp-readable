@@ -14,6 +14,9 @@
 #include <string.h>
 #include "BSIntrusiveRefCounted.h"
 #include "NiExtraData.h"
+#include "types/NiCamera.h"
+#include "types/NiCollisionObject.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x141d66e10
 namespace ns_BSConnectPoint_Parent_FindOrCreateNode {
@@ -98,7 +101,6 @@ public:
 };
 
 
-class NiCamera;
 
 class NiUpdateData
 {
@@ -112,7 +114,6 @@ public:
 
 class NiNode;
 
-class NiCollisionObject;
 class NiAVObject
 {
 public:
@@ -560,7 +561,6 @@ extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase *, void *, unsigned, unsigned) throw();
 extern const void *BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
   ScrapHeap* heap;

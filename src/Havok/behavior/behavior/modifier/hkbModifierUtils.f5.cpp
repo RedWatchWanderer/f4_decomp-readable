@@ -5,6 +5,7 @@
 #include "hkbGeneratorOutput.h"
 #include "shared/hkbEvent.h"
 #include "shared/hkbVariableBindingSet.h"
+#include "types/hkbBindableCollector.h"
 
 // @f4 0x1418e0990
 namespace ns_hkbModifierUtils_modify {
@@ -32,7 +33,6 @@ public:
 };
 
 struct hkbSyncVariableSetup;
-class hkbBindableCollector;
 class hkbNode;
 class hkbBehaviorGraph {
 public:

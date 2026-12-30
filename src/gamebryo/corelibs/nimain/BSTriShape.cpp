@@ -7,6 +7,11 @@
 #include "NiRefObject.h"
 #include <xmmintrin.h>
 #include "NiAVObject.h"
+#include "types/BSShaderProperty.h"
+#include "types/NiAlphaProperty.h"
+#include "types/NiSkinInstance.h"
+#include "types/NiRTTI.h"
+#include "types/BSDynPosData.h"
 
 // @f4 0x141bb6090
 namespace ns_BSTriShape_CopyMembers {
@@ -214,9 +219,6 @@ bool BSTriShape_IsEqual(const BSTriShape*)
 
 // @f4 0x141bb65f0
 namespace ns_BSTriShape_ctor_uint64 {
-class BSShaderProperty;
-class NiAlphaProperty;
-class NiSkinInstance;
 
 
 class BSGeometry : public NiAVObject {
@@ -488,21 +490,14 @@ Object* BSTriShape_scalar_deleting_dtor(Object* apArg1, int apArg2)
 }   // namespace ns_BSTriShape_scalar_deleting_dtor
 
 // @f4 0x141bb68d0
-namespace ns_BSDynPosData_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSDynPosData_ms_RTTI;
 
-class BSDynPosData {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* BSDynPosData::GetRTTI() const
 {
     return &BSDynPosData_ms_RTTI;
 }
-}   // namespace ns_BSDynPosData_GetRTTI
 
 // @f4 0x141bb68e0
 namespace ns_BSTriShape_GetRTTI {

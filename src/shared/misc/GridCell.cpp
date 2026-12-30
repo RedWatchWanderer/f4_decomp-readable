@@ -11,6 +11,10 @@
 #include "shared/ManagedObject.h"
 #include "shared/SearchValue.h"
 #include "shared/GridArray.h"
+#include "types/TESObjectCELL.h"
+#include "types/GridCell.h"
+#include "types/RunAnimationsParams.h"
+#include "types/TESObjectLAND.h"
 
 // @f4 0x1401d2c30
 namespace ns_GridCellArray_dtor {
@@ -364,7 +368,6 @@ namespace ns_GridCellArray_ClearItem {
 
 // Private stand-ins until include/ has the types.
 
-class TESObjectCELL;
 
 // src: RTTI (GridArray)
 class GridArray
@@ -405,10 +408,6 @@ void GridCellArray::ClearItem(uint32_t x, uint32_t y)
 // @f4 0x1401d3100
 namespace ns_GridCellArray_MoveItem {
 // GridCell holds the loaded cell bound to one slot of the world grid.
-class TESObjectCELL;
-struct GridCell {
-    TESObjectCELL* pLoadedCell;
-};
 
 // GridArray owns the grid dimensions and the virtual interface of the grid.
 class GridArray {
@@ -455,13 +454,7 @@ void GridCellArray::MoveItem(unsigned aiX1, unsigned aiY1, unsigned aiX2, unsign
 
 // @f4 0x1401d3160
 namespace ns_GridCellArray_SwapItem {
-class TESObjectCELL;
 
-// src: PC_PDB_2019, cell entry in GridCellArray
-struct GridCell
-{
-    TESObjectCELL* pCell; // src: reasoned, cell stored in the grid entry
-};
 
 // src: RTTI, base of GridCellArray
 class GridArray
@@ -649,13 +642,7 @@ void CellGrid::GridCellArray_UpdateManagedNodes(float delta, TaskQueue* queue)
 namespace ns_GridCellArray_RunAnimations {
 // src: PC_PDB_2019 0x1401d3690
 
-struct RunAnimationsParams;
 
-class TESObjectCELL
-{
-public:
-	void RunAnimations(const RunAnimationsParams& arParams) const;
-};
 
 struct GridCell
 {
@@ -702,20 +689,7 @@ void GridCellArray::RunAnimations(const RunAnimationsParams& arParams) const
 
 // @f4 0x1401d3720
 namespace ns_GridCellArray_ShowLandBorders {
-// src: PC_PDB_2019 0x1401d3720
-class TESObjectLAND
-{
-public:
-    void DrawLandBorder(bool abShow, unsigned int auiColor);
-};
 
-class TESObjectCELL
-{
-public:
-    char pad[0x44];
-    unsigned char cCellState; // +0x44
-    TESObjectLAND* GetLand();
-};
 
 
 class GridCellArray : public GridArray
@@ -779,7 +753,6 @@ void GridCellArray_EnableQueuedCellAttachDetach(Object* apThis, unsigned char au
 
 // @f4 0x1401d3b90
 namespace ns_GridCellArray_ReleaseCell {
-class TESObjectCELL;
 
 // src: PC_PDB_2019 (class name)
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -817,10 +790,6 @@ public:
 template <class T, class Allocator, class K>
 bool RemoveFirstEqual(BSTArray<T, Allocator>& arArray, const K& arValue);
 
-// src: PC_PDB_2019 (class name)
-struct GridCell {
-    TESObjectCELL* pCell;  // src: reasoned name
-};
 
 // src: PC_PDB_2019 (class name)
 class GridArray {
@@ -900,7 +869,6 @@ void GridCellArray::ReleaseCell(TESObjectCELL* apCell)
 
 // @f4 0x1401d3cf0
 namespace ns_UpdateManagedNodesJob {
-class TESObjectCELL { public: void UpdateManagedNodes(float); };
 extern const float fCellAppTime;
 
 void UpdateManagedNodesJob(TESObjectCELL* cell)

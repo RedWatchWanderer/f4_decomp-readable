@@ -9,6 +9,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "BSTEventSink.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // @f4 0x1409bc0a0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -62,7 +63,6 @@ public:
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 
 class TESObjectREFR : public TESForm,

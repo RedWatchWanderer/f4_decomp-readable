@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "shared/NiFrustum.h"
 #include "NiAVObject.h"
+#include "types/BSCuller.h"
 
 // @f4 0x14288aba0
 namespace ns_BSCubeMapCamera_ctor {
@@ -290,7 +291,6 @@ bool CullingJob_QBatchEnabled();  // batched culling enabled
 void CullingJob_EndBatch();  // wait for the batch
 void CullingJob_WaitBatch();  // wait for the batch's passes
 
-class BSCuller;
 
 template <class T, class Alloc, unsigned int N>
 class BSTObjectArena {

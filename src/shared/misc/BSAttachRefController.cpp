@@ -17,6 +17,14 @@
 #include "TESObjectREFR.h"
 #include "NiMatrix3.h"
 #include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "types/NiCamera.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiNode.h"
+#include "types/BSFadeNode.h"
+#include "types/NiRTTI.h"
+#include "types/BSAttachRefController.h"
 
 // @f4 0x1401c8f80
 namespace ns_BSAttachRefController_lambda_3763db3e_ctor {
@@ -67,8 +75,6 @@ extern "C" void NiTimeController_ctor(void* self);
 extern "C" void NiTransform_MakeIdentity(void* self);
 extern "C" void* BSAttachRefController_vftable;
 
-class TESObjectREFR;
-class NiAVObject;
 struct BSAttachRefController {
     void* vtable;
     uint64_t unk08;
@@ -104,10 +110,6 @@ extern "C" BSAttachRefController* BSAttachRefController_ctor(BSAttachRefControll
 
 // @f4 0x1401c9050
 namespace ns_BSAttachRefController_Update {
-class NiCamera;
-class NiCollisionObject;
-class NiExtraDataContainer;
-class NiNode;
 class NiTimeController;
 
 template <class T>
@@ -370,8 +372,6 @@ struct NiTransform {
 
 extern const NiTransform NiTransform_IDENTITY;
 
-struct NiNode;
-struct BSFadeNode;
 struct NiAVObject {
   virtual ~NiAVObject();
   virtual void DeleteThis();
@@ -636,20 +636,13 @@ void* BSAttachRefController_scalar_deleting_dtor(Object* apArg1, int apArg2)
 }   // namespace ns_BSAttachRefController_scalar_deleting_dtor
 
 // @f4 0x1401c9810
-namespace ns_BSAttachRefController_GetRTTI {
-class NiRTTI;
 extern const NiRTTI BSAttachRefController_ms_RTTI;
 
-class BSAttachRefController {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 const NiRTTI* BSAttachRefController::GetRTTI() const
 {
     return &BSAttachRefController_ms_RTTI;
 }
-}   // namespace ns_BSAttachRefController_GetRTTI
 
 // @f4 0x1401c9820
 namespace ns_NiAVObject_GetSelectiveUpdateTransforms {

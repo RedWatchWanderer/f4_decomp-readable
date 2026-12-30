@@ -4,20 +4,18 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/hkDataObject_Handle.h"
+#include "shared/hkDataObject.h"
+#include "types/hkClassNameRegistry.h"
+#include "types/hkPackfileData.h"
+#include "types/hkClass.h"
 
 // @f4 0x1417dbb30
 namespace ns_hkDataObjectUtil_toObjectWithRegistry {
 class hkObjectResource;
-class hkDataObject;
 class hkTypeInfoRegistry;
 
-// Havok 2014.1 hkClassNameRegistry.h
-class hkClassNameRegistry : public hkReferencedObject
-{
-};
 
 // Copier (hkDataObjectUtil.cpp): turns an hkDataObject tree into native objects.
-class hkPackfileData;
 struct Copier
 {
 	__forceinline Copier(const hkClassNameRegistry* classReg, hkBool32 destroyOnCopy)
@@ -71,12 +69,6 @@ class hkDataObject_Value;
 class hkDataArray;
 
 
-class hkClass
-{
-public:
-    int getNumMembers() const;
-    const hkClassMember& getMember(int i) const;
-};
 
 // hkDataObjectImpl.h:23-52
 class hkDataRefCounted
@@ -200,13 +192,7 @@ int hkDataObjectUtil::getExtraStorageSize(const hkClass* klass, const hkDataObje
 
 // @f4 0x1417dc3e0
 namespace ns_Copier_ctor {
-class hkClassNameRegistry : public hkReferencedObject
-{
-};
 
-class hkPackfileData : public hkReferencedObject
-{
-};
 
 template <class K, class V>
 class hkSerializeMultiMap
@@ -344,7 +330,6 @@ private:
 extern void hkSerializeMultiMap_clear_hkDataObject_Handle(void *self);
 extern void hkMapBase_clear_Copier(void *self);
 
-class hkPackfileData;
 struct Copier {
     struct PointerPatch { void* m_addr; hkBool m_isVariant, m_isOwning; };
     struct LiveObjectInfo { hkVariant m_variant; int m_refCount, m_size; };

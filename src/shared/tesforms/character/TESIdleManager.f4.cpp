@@ -14,6 +14,13 @@
 #include "shared/NiTMallocInterface.h"
 #include "TESObjectREFR.h"
 #include "TESFileContainer.h"
+#include "types/BGSAction.h"
+#include "types/TESConditionItem.h"
+#include "types/BGSStoryEvent.h"
+#include "Actor.h"
+#include "shared/BGSPackageDataList.h"
+#include "types/ScrapHeap.h"
+#include "types/IDLE_DATA.h"
 
 // @f4 0x1405aa020
 namespace ns_IDLE_ANIM_ROOT_ctor {
@@ -197,15 +204,10 @@ namespace ns_TESIdleManager_CollectIdles_TESObjectREFR {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
 class TESIdleForm;
-class BGSAction;
 struct ConditionCheckParams;
-struct TESConditionItem;
 
 
 class TESQuest;
-class BGSStoryEvent;
-class Actor;
-class BGSPackageDataList;
 struct ConditionCheckParams
 {
     ConditionCheckParams(TESObjectREFR* apActionRef, TESObjectREFR* apTargetRef, const TESForm* apForm);
@@ -335,13 +337,6 @@ struct CollectIdleFunctor
     }
 };
 
-class BGSAction
-{
-public:
-    uint8_t unknown000[0x28];
-    uint32_t uiIndex;	// 0x28
-    uint8_t unknown02c[4];
-};
 
 class TESIdleManager : public BSTSingletonSDM<TESIdleManager, BSTSingletonSDMOpStaticBuffer>
 {
@@ -419,7 +414,6 @@ namespace ns_GetEventsFromIdles {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
 class TESFile;
 class NiFormArray;
 
@@ -450,13 +444,6 @@ public:
 
 
 
-// src: PC_PDB_2019 IDLE_DATA
-struct IDLE_DATA {
-    uint8_t cLoopMin;
-    uint8_t cLoopMax;
-    uint8_t cFlags;
-    uint16_t sReplayDelay;
-};
 
 // An idle animation form.  src: PC_PDB_2019 TESIdleForm
 class TESIdleForm : public TESForm {

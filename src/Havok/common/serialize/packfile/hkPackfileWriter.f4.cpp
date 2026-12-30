@@ -11,6 +11,10 @@
 #include "shared/hknpConstraintIdDiscriminant.h"
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "hknpCollisionTypes.h"
+#include "types/hkClass.h"
+#include "types/hkStructureLayout.h"
+#include "types/hkObjectWriter.h"
+#include "types/hkRelocationInfo.h"
 
 // @f4 0x1417c6360
 #pragma push_macro("HK_FORCE_INLINE")
@@ -246,19 +250,6 @@ public:
     hkArray<Value> m_valueChain;    // +00
     M m_indexMap;                   // +10
     int m_freeChainStart;           // +20  name src: reasoned
-};
-class hkClass;
-// The sizes and packing rules of a target platform.  src: modding community (Buffout 4 PDB)
-class hkStructureLayout {
-public:
-    // The four rule bytes.  src: modding community (Havok headers)
-    struct LayoutRules {
-        unsigned char m_bytesInPointer;
-        unsigned char m_littleEndian;
-        unsigned char m_reusePaddingOptimization;
-        unsigned char m_emptyBaseClassOptimization;
-    };
-    LayoutRules m_rules;
 };
 // The class descriptions the writer always knows.  src: reasoned (the addresses the code inserts)
 extern const hkClass hkClassEnumClass;
@@ -652,13 +643,11 @@ public:
     int m_offset;
     int m_eofOffset;
 };
-class hkObjectWriter : public hkReferencedObject {};
 class hkObjectCopier {
 public:
     enum ObjectCopierFlagBits { FLAG_NONE = 0, FLAG_RESPECT_SERIALIZE_IGNORED = 2 };
 };
 
-class hkRelocationInfo;
 class hkPlatformObjectWriter : public hkObjectWriter {
 public:
     class Cache;

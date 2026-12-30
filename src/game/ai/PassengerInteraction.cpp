@@ -32,6 +32,11 @@
 #include "TESObjectREFR.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/Visitor.h"
+#include "types/TESObjectCELL.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSKeyword.h"
+#include "BSExtraData.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x1409c54e0
 namespace ns_PassengerInteraction_lambda_3917b636_operator_call {
@@ -1350,7 +1355,6 @@ uint32_t PassengerInteraction_lambda_e3d09ba7_operator_call(VisitedItem* const& 
 
 // @f4 0x1409c67c0
 namespace ns_PassengerInteraction_lambda_dbc67aaa_operator_call {
-class TESObjectCELL;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -2162,26 +2166,13 @@ public:
     BSContainer::ForEachResult ForEach(const F& functor) const;
 };
 
-class TBO_InstanceData;
 
-// src: PC_PDB_2019 (TESForm: the form type at 0x1a)
-class TESForm
-{
-public:
-    static TESForm* GetFormByEditorID(const BSFixedString& arEditorID);
-
-    char cTESForm[0x1a];
-    unsigned char cFormType;
-};
 
 enum
 {
     FORM_TYPE_KEYWORD = 4,   // 'KYWD'
 };
 
-class BGSKeyword : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (IKeywordFormBase)
 class IKeywordFormBase
@@ -2265,7 +2256,6 @@ template BSContainer::ForEachResult BSTArray<BSTSmartPointer<BSConnectPoint::Par
 
 // @f4 0x1409c72a0
 namespace ns_BSTArray_ForEach_lambda_dbc67aaa {
-class TESObjectCELL;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -2694,7 +2684,6 @@ struct ExtraEntryArray
     uint32_t count;
 };
 
-class BSExtraData;
 struct ExtraDataList
 {
     void* firstEntry;
@@ -3571,12 +3560,6 @@ void BSTScatterTableBase_Rehash_RefrInteraction(void* self)
 
 // @f4 0x1409c8540
 namespace ns_BSTScatterTableKernel_SetAt_PassengerInteraction_2 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

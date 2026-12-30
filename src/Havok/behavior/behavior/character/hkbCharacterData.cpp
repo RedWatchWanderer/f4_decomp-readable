@@ -57,7 +57,6 @@ void hkbCharacterData::setStringData(hkbCharacterStringData* stringData)
 }   // namespace ns_hkbCharacterData_setStringData
 
 // @f4 0x14198d880
-namespace ns_hkbCharacterData_setMirroredSkeletonInfo {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
@@ -101,7 +100,6 @@ void hkbCharacterData::setMirroredSkeletonInfo(hkbMirroredSkeletonInfo* mirrored
 {
     m_mirroredSkeletonInfo = mirroredSkeletonInfo;
 }
-}   // namespace ns_hkbCharacterData_setMirroredSkeletonInfo
 
 // @f4 0x14198db90
 namespace ns_hkbCharacterData_getNumBoneAttachments {
@@ -627,13 +625,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 namespace ns_hkArrayBase_hkMatrix4f_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x14198e450)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 struct Elem {
     uint64_t f[8];

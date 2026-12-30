@@ -19,6 +19,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "NiAVObject.h"
 #include "NiPointer.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
 
 // @f4 0x1427ad130
 namespace ns_BSPrecomputedVisibility_CellVisibilityData_Save {
@@ -873,11 +874,6 @@ namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_AddCellVisibilityDa
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-// src: Windows (CRITICAL_SECTION, 0x28 bytes on x64)
-struct _RTL_CRITICAL_SECTION
-{
-    char cData[0x28];
-};
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* apCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION* apCriticalSection);
 

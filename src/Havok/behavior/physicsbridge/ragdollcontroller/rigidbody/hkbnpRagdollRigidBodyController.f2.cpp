@@ -1,6 +1,7 @@
 // Functions of Havok/behavior/physicsbridge/ragdollcontroller/rigidbody/hkbnpRagdollRigidBodyController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkbRagdollController.h"
 
 // @f4 0x1419c1380
 namespace ns_hkbnpRagdollRigidBodyController_driveToPose {
@@ -109,10 +110,6 @@ public:
     hkQsTransformf uiUnknown80;  // meaning unknown
 };
 
-// src: PC_PDB_2019 layout
-class hkbRagdollController : public hkReferencedObject
-{
-};
 
 class hkbnpRagdollRigidBodyController : public hkbRagdollController
 {

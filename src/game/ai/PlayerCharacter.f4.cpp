@@ -54,6 +54,38 @@
 #include "shared/BSPointerHandleManagerInterface.h"
 #include "shared/TESObjectWEAP.h"
 #include "BSExtraData.h"
+#include "types/BGSKeyword.h"
+#include "IMovementInterface.h"
+#include "types/SubtitleManager.h"
+#include "types/BSAnimationGraphManager.h"
+#include "types/BGSScene.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/EffectShaderData.h"
+#include "types/DoorTeleportData.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSBehaviorRootData.h"
+#include "types/BGSTransform.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/ExtraDataList.h"
+#include "types/Projectile.h"
+#include "types/TESFaction.h"
+#include "types/BGSAnimationSequencer.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BGSLocation.h"
+#include "types/DialogueResponse.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSObjectInstanceExtra.h"
+#include "types/NiNode.h"
+#include "types/ModelReferenceEffect.h"
+#include "types/PlayerCamera.h"
+#include "types/BGSStoryEvent.h"
+#include "types/TeleportPath.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/DialoguePackage.h"
+#include "types/BGSSaveLoadGame.h"
+#include "types/BGSSoundDescriptorForm.h"
 
 // @f4 0x140e99540
 namespace ns_PlayerCharacter_Sleep {
@@ -285,13 +317,9 @@ private:
     unsigned char formType;
 };
 
-class TBO_InstanceData;
-class BGSObjectInstanceExtra;
 class TESObjectARMA;
 class BGSTextureSet;
-class NiNode;
 class WeaponAnimationGraphManagerHolder;
-class ModelReferenceEffect;
 
 struct BGSObjectInstance {
     TESForm* object;
@@ -855,11 +883,6 @@ public:
     uint8_t ucPlayerFlags;
 };
 
-class PlayerCamera
-{
-public:
-    void StartTempForced3rdPerson();
-};
 
 // The player camera singleton.
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
@@ -1143,8 +1166,6 @@ void PlayerCharacter::UpdateFreeCamera(float afDelta, bool abFreezeTime)
 
 // @f4 0x140e9f220
 namespace ns_PlayerCharacter_AddPlayerAddItemEvent {
-class BGSLocation;
-class TBO_InstanceData;
 
 enum AQUIRE_TYPE : int;
 
@@ -1575,7 +1596,6 @@ class TeleportPath;
 class MapMarkerData;
 class TESQuest;
 class QuestTargetArray;
-class BGSStoryEvent;
 namespace BGSMod { namespace Template { class Item; } }
 
 // src: PDB 1.10.155 (member, the default and copy constructors, the destructor, the assignment from a pointer, the
@@ -2157,7 +2177,6 @@ void Host::Remove(uint64_t a_key) {
 
 // @f4 0x140ea54f0
 namespace ns_PlayerCharacter_GetTotalDistanceToTarget {
-class Actor;
 namespace BSPathing { enum DOOR_LOCK_DISPOSITION { DLD_NONE = 0 }; }
 class BSPathingLocation;
 void BSPathingLocation_dtor(BSPathingLocation*);
@@ -2175,7 +2194,6 @@ public:
 };
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern float real_7f7fffff;
-class Actor { public: char pad[0x10]; };
 class PlayerCharacter : public Actor {
 public:
     float GetTotalDistanceToTarget(TESObjectREFR* apTargetRef);
@@ -2325,21 +2343,8 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     return arspPointer.get() != 0;
 }
 
-class TeleportPath
-{
-public:
-    void Clear();
-};
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    bool BuildPathToTarget(TESObjectREFR* apTarget, TeleportPath* apPath, bool abUnk1, bool abUnk2);
-};
 
-class Actor : public TESObjectREFR
-{
-};
 
 extern BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull; // the null reference handle
 
@@ -2393,7 +2398,6 @@ void PlayerCharacter::SetLastUsedPowerArmor(const BSPointerHandle<TESObjectREFR>
 
 // @f4 0x140eab920
 namespace ns_PlayerCharacter_InitLoadGame {
-class BGSLoadFormBuffer;
 class ActorValueInfo;
 class Actor;
 
@@ -2407,12 +2411,7 @@ private:
 };
 
 class TESPackage : public TESForm {};
-class DialoguePackage : public TESPackage {};
 
-class BGSSaveLoadGame {
-public:
-    unsigned int GetChangedFormID(unsigned int formID) const;
-};
 
 extern BGSSaveLoadGame* pSaveLoadGame;
 extern SettingT<GameSettingCollection> fMagicTelekinesisBaseDistance;
@@ -3305,12 +3304,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
 
 class TESBoundObject;
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    bool ActivateRef(TESObjectREFR* apActivator, TESBoundObject* apObjectToGet, int aiCount, bool abDefaultProcessingOnly,
-                     bool abFromScript, bool abLooping);
-};
 
 class Actor : public TESObjectREFR
 {
@@ -3466,8 +3459,6 @@ public:
 class TESObjectREFR;
 class TESRace;
 class TESBoundObject;
-class BGSScene;
-class BGSSoundDescriptorForm;
 class Actor;
 
 enum EXTRA_FLAGS_ENUM { EXTRA_FLAG_ACTIVATING = 1, EXTRA_FLAG_BLOCKED = 2, EXTRA_FLAG_NO_INTERACTION = 8 };
@@ -3518,11 +3509,6 @@ public:
     BSPointerHandle<TESObjectREFR> GetOpenCloseActivateRef();
 };
 
-class BGSScene
-{
-public:
-    bool QAllowDialogueCamera() const;
-};
 
 class TESObjectCELL;
 class DoorTeleportData
@@ -4687,7 +4673,6 @@ namespace ns_PlayerCharacter_AttemptYield {
 
 class Actor;
 class CombatGroup;
-class TESFaction;
 class PlayerCharacter;
 
 // Stand-in: the handle, with the copy constructor that makes a by-value handle go through a copy.
@@ -4772,11 +4757,6 @@ public:
     TESFaction* pFaction;  // 60
 };
 
-class TESFaction
-{
-public:
-    void RemoveResistArrestTimeStamp();
-};
 
 class TESPackage
 {
@@ -5955,7 +5935,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class TESFaction;
 
 // A faction's bounty on the player: the gold owed now, and the infamy that stays.
 struct CrimeGoldStruct
@@ -6596,15 +6575,9 @@ enum COMMAND_REFUSAL_TYPE
 
 class Actor;
 class HandleManager;
-class BGSAnimationSequencer;
-class BGSDialogueBranch;
-class BGSScene;
-class BGSLocation;
-class DialogueResponse;
 class TESPackage;
 class TESTopicInfo;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent
 {
     struct Event;
@@ -7072,7 +7045,6 @@ enum COMMAND_TYPE
 };
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent
 {
     struct Event;
@@ -7536,7 +7508,6 @@ public:
 
     uint32_t uiRefCount;
 };
-class TESFaction;
 
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
 class TESFileArray;
@@ -8382,7 +8353,6 @@ bool PlayerCharacter::IsInFaction(const TESFaction* apFaction) const
 // @f4 0x140eb8c50
 namespace ns_PlayerCharacter_SetLastDialogueInput {
 class Actor;
-class BGSScene;
 class ExtraDataList;
 class MovementControllerNPC;
 class PlayerCamera;
@@ -8460,10 +8430,6 @@ extern bool MovementControllerNPC_GetControlsDriven(MovementControllerNPC const 
 extern void PlayerCharacter_StartDialogueRotation(PlayerCharacter *self, TESObjectREFR *apRef, bool abForce) throw();
 extern bool PlayerCharacter_TryDialogueCamera(PlayerCharacter *self, bool abForceResume, bool abPlayerIsSpeaker) throw();
 
-class BGSScene {
-public:
-  void SetInputActionsScene() throw();
-};
 
 class TESForm {
 public:
@@ -8602,7 +8568,6 @@ namespace ns_PlayerCharacter_StartCommandHealTarget {
 class Actor;
 class TESObjectREFR;
 class TESBoundObject;
-class ExtraDataList;
 
 enum COMMAND_TYPE { kCommandHeal = 9 };
 enum DEFAULT_OBJECT { kHealTeammateIdle = 0x2b };
@@ -8662,14 +8627,6 @@ private:
     T* pointer;
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-protected:
-    volatile long refCount;
-};
 
 
 
@@ -8772,7 +8729,6 @@ void PlayerCharacter::StartCommandHealTarget(Actor& target)
 // @f4 0x140ebaa70
 namespace ns_PlayerCharacter_GetCanTravelToDestByFlyingMount {
 
-class BGSKeyword;
 class TESWorldSpace;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -9489,11 +9445,6 @@ public:
     void EvaluateOutsideActorAction(const TESObjectREFR* actor, ACTOR_ACTION_TYPE type, bool disabled);
 };
 
-class AIProcess {
-public:
-    bool GetIgnoringCombat() const;
-    void SetIgnoringCombat(bool ignore);
-};
 
 class UserEventEnabledEvent {
 public:
@@ -9633,7 +9584,6 @@ namespace ns_PlayerCharacter_UpdateWhenAIControlledOrDead {
 class Actor;
 class TESObjectREFR;
 class TESObjectCELL;
-class BGSKeyword;
 class AIProcess;
 
 // Virtual slots outside the parts of the interfaces used here.
@@ -9767,10 +9717,6 @@ struct BSPathingFaceTarget {
     float rightTolerance;
 };
 
-class IMovementInterface {
-public:
-    virtual ~IMovementInterface();
-};
 
 class IMovementSetState : public IMovementInterface {
 public:
@@ -9894,10 +9840,6 @@ private:
     bool QCameraEquals(unsigned id) const;
 };
 
-class SubtitleManager {
-public:
-    void KillSubtitles();
-};
 
 class BGSSaveLoadManager {
 public:
@@ -10273,7 +10215,6 @@ bool PlayerCharacter_CreateAnimationChannels(void *self, void *arChannelA) {
 
 // @f4 0x140ec01a0
 namespace ns_PlayerCharacter_SetAnimationGraphManagerImpl {
-class BSAnimationGraphManager;
 struct BSTSmartPointerIntrusiveRefCount;
 
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
@@ -10432,7 +10373,6 @@ namespace ns_PlayerCharacter_UpdatePlayerActions {
 class TESObjectREFR;
 class Actor;
 class PlayerCharacter;
-class BGSScene;
 class TESTopic;
 class TESTopicInfo;
 class DialogueItem;
@@ -10696,15 +10636,6 @@ public:
     bool InitDialogueItem(DialogueItem&,TESObjectREFR*,TESObjectREFR*,TESTopicInfo*,TESTopic*,BSSimpleList<DialogueItem*>*);
 };
 extern bool BGSScene_QPlayerDialogueScene(const BGSScene*);
-class BGSScene : public TESForm
-{
-public:
-    void SetPlayerWalkAway(bool);
-    unsigned char unaccessedSceneState[144];
-    BGSScene* pTemplateScene;
-    unsigned int uiFlags;
-    unsigned char unaccessedSceneTail[44];
-};
 class AIProcess
 {
 public:
@@ -11044,12 +10975,6 @@ namespace BSCRC32
 void GenerateCRC(unsigned int& auiCRC, unsigned int auiData, unsigned int auiSeed);   // 0x141b107a0
 }
 
-// src: PC_PDB_2019 (ScrapHeap: the per-thread scrap heap; Deallocate bound in the map)
-class ScrapHeap
-{
-public:
-    void Deallocate(void* apMemory);   // 0x141b14580
-};
 
 // src: PC_PDB_2019 (BSTScatterTable building blocks: an entry is the key/value storage, then the chain pointer)
 template <class Key, class Value>
@@ -11332,9 +11257,6 @@ typedef BSTHashMapBase<BSTHashMapTraits<ObjectRefHandle, VatsEffectTargetPtr, BS
 extern HighlightMap PerkUtilities_HighlightedObjectMap;
 
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
-{
-};
 
 // src: PC_PDB_2019 (BSTObjectArena<T, Allocator, N>: a chain of N-item pages; destructor bound in the map)
 template <class T, class Allocator, unsigned int N>
@@ -11534,7 +11456,6 @@ class QueuedChildren;
 class TESModel;
 class ActorValueInfo;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent
 {
     struct Event;
@@ -11684,11 +11605,6 @@ public:
     BSFixedString TextureName;   // 08
 };
 
-// src: PDB 1.10.155 (the size, 0xa8)
-struct EffectShaderData
-{
-    uint8_t unknown000[0xA8];
-};
 
 // src: PDB 1.10.155 (bases, members, the getters returning their textures; the size, 0x130)
 class TESEffectShader : public TESForm, public TESModel
@@ -12069,7 +11985,6 @@ namespace PerkUtilities
 
 // @f4 0x140ec5230
 namespace ns_PlayerCharacter_lambda_81a98a73_operator_call {
-class DoorTeleportData;
 
 // A counted pointer to a reference-counted object.
 template <class T>
@@ -12308,7 +12223,6 @@ public:
     }
 };
 class ActorEquipManager;
-class BGSEquipSlot;
 extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern PlayerCharacter* pPlayer_2;
 extern float appTimer_fDelta;
@@ -13158,12 +13072,6 @@ void BSTArray<ExtraFollower::FollowerInfo, BSTArrayHeapAllocator>::ConditionalRe
 
 // @f4 0x140eca990
 namespace ns_BSTArray_ConditionalRemove_BGSBehaviorRootData {
-struct BGSBehaviorRootData {
-    BSFixedString IdleManagerRootToUse;
-    BSFixedString BehaviorRootFilename;
-    SubgraphIdentifier Identifier;
-    bool bFirstPerson;
-};
 
 extern void BSFixedString_dtor(BSFixedString*);
 
@@ -13275,7 +13183,6 @@ public:
 
 // src: RTTI (TESBoundObject: TESForm at 0; 0x68 bytes)
 // src: modding-community layout (the members)
-class BGSTransform;
 class TESBoundObject : public TESForm
 {
 public:
@@ -13952,7 +13859,6 @@ template <class K, class V> struct BSTScatterTableDefaultKVStorage
 template <class K, class V, template <class, class> class S>
 struct BSTScatterTableEntry : S<K,V> { BSTScatterTableEntry* pNext; };
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, template <class, class> class S, class Hash, class Alloc, unsigned N>
 struct BSTScatterTableTraits
 {
@@ -14095,10 +14001,6 @@ private:
     BSScopedHandleRef& operator=(const BSScopedHandleRef&);
 };
 
-// src: PC_PDB_2019 (BSTObjectArenaScrapAlloc)
-struct BSTObjectArenaScrapAlloc
-{
-};
 
 // src: PC_PDB_2019 (BSTObjectArena<T,BSTObjectArenaScrapAlloc,32>)
 template <class T, class Alloc, unsigned int PageSize>
@@ -14524,9 +14426,7 @@ public:
 // src: PC_PDB_2019 (NiPoint3)
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
-class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -15545,13 +15445,6 @@ inline long AtomicDecrement(volatile long* v)
 }
 
 
-// TESObjectREFR : TESForm, BSHandleRefObject (+0x20), ...
-class Projectile : public TESForm, public BSHandleRefObject
-{
-public:
-    char pad30[0x224 - 0x30];
-    float fAge;                     // 0x224
-};
 
 
 template <int A, int B> class BSUntypedPointerHandle

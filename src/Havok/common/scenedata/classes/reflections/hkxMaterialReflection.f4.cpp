@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141a97eb0
-namespace ns_hkxMaterial_ctor {
 // src: PC_PDB_2019 0x141a97eb0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -45,4 +44,3 @@ hkxMaterial::hkxMaterial(hkFinishLoadedObjectFlag f)
     : m_name(f)
 {
 }
-}   // namespace ns_hkxMaterial_ctor

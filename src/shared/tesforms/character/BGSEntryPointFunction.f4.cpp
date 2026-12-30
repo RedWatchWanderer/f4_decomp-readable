@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include <cstdint>
 #include "TESObjectREFR.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x140561be0
 namespace ns_BGSEntryPointFunction_AddLeveledListToTargetFunction {
@@ -63,7 +64,6 @@ public:
     BSTArrayBase base;
 };
 
-class BGSKeyword;
 
 template <class T1, class T2>
 struct BSTTuple {

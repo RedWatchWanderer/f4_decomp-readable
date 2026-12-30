@@ -1,22 +1,10 @@
 // Functions of bssystem/BSTaskJobber in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "types/BSTaskJobber.h"
+#include "types/MemoryManager.h"
 
 // @f4 0x141b60c80
-namespace ns_BSTaskJobber_Initialize {
-class BSTaskJobber;
-class MemoryManager;
-class BSTaskJobber {
-public:
-    bool Initialize(BSFixedString const & arName0, BSFixedString const & arName1, unsigned char aPrioritiy, unsigned int aNumThreads, bool abFavorSecondaryIfAvailable);
-};
-class MemoryManager {
-    friend class BSTaskJobber;
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -57,4 +45,3 @@ bool BSTaskJobber::Initialize(BSFixedString const & arName0, BSFixedString const
     *(uint64_t *)(self + 0x10) = (v2 != (uint8_t *)0x0 ? BSJobs_JobList_ctor(v2,a2,aPrioritiy,aNumThreads,*(uint32_t *)(self + 0x38),0,false,(uint8_t *)0x0 ,abFavorSecondaryIfAvailable) : v4);
     return true;
 }
-}   // namespace ns_BSTaskJobber_Initialize

@@ -1,15 +1,11 @@
 #include "f4_common.h"
+#include "types/BSPathBuilder.h"
+#include "NiPoint3.h"
 
-class BSPathBuilder;
-class NiPoint3;
 namespace BSPathing {
 enum UPDATE_DETAILED_PATH_RESULT {};
 }
 uint32_t BSPathing_UpdateSolution(uint8_t *self, uint8_t *a1, uint8_t *a2, uint32_t a3,uint8_t *a4);
-class BSPathBuilder {
-public:
-    ::BSPathing::UPDATE_DETAILED_PATH_RESULT UpdateDetailedPath(unsigned int, ::NiPoint3 const &);
-};
 
 extern __declspec(thread) uint32_t etMemContextS;
 uint8_t BSPathBuilder_ctor(uint8_t *, uint8_t *, uint8_t *);

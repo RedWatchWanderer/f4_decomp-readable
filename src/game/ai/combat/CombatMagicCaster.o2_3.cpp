@@ -25,6 +25,9 @@
 #include "shared/BSTDerivedCreator.h"
 #include "shared/IBSTCreator.h"
 #include "BSTArray_inst.h"
+#include "types/CombatBlackboard.h"
+#include "types/CombatController.h"
+#include "types/EffectItem.h"
 
 // @f4 0x141071b40
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterRestore_CombatObjectBase {
@@ -7655,13 +7658,7 @@ namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic
 // Returns whether this stagger item should be equipped for the given controller.
 
 struct CombatInventoryItemMagicT; // src: PDB 1.10.155
-struct CombatBlackboard;          // src: PDB 1.10.155
 
-struct CombatController // src: PDB 1.10.155
-{
-    unsigned char pad00[0x58];
-    CombatBlackboard* pCombatBlackboard; // src: PDB 1.10.155
-};
 
 
 extern unsigned char MagicStaggerRestrictionTimerKey[]; // MagicStaggerRestrictionTimerKey  // src: PDB 1.10.155
@@ -9013,7 +9010,6 @@ public:
     virtual void lightVirtual();
 };
 
-class EffectItem;
 class CombatInventoryItemMagic {
 public:
     virtual void magicVirtual();

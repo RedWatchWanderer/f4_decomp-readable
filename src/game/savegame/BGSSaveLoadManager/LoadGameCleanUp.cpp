@@ -14,9 +14,11 @@
 #include <new>
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/HandleManager.h"
+#include "types/BGSKeyword.h"
+#include "types/TESContainer.h"
+#include "types/ExtraLinkedRef.h"
+#include "types/BaseExtraList.h"
 
-class BGSKeyword;
-class TESContainer;
 
 namespace BSScript {
     struct IObjectHandlePolicy {
@@ -43,18 +45,7 @@ namespace BSScript {
     };
 }
 
-class ExtraLinkedRef : public BSExtraData {
-public:
-    bool HasLinkedRef(BGSKeyword* apKeyword) const; // 0x1400b9ff0
-};
 
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(uint8_t aeType) const; // 0x140080680
-    uint64_t pHead;
-    uint64_t ppTail;
-    uint64_t pFlags;
-};
 
 class ExtraDataList {
 public:

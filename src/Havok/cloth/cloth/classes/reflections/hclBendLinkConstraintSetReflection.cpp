@@ -62,7 +62,6 @@ void cleanupLoadedObjecthclBendLinkConstraintSet(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthclBendLinkConstraintSet
 
 // @f4 0x141df4480
-namespace ns_hclBendLinkConstraintSet_ctor_hkFinishLoadedObjectFlag {
 // The default constructor of hclBendLinkConstraintSet: the hclConstraintSet part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (3).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -98,7 +97,6 @@ hclBendLinkConstraintSet::hclBendLinkConstraintSet()
 {
     type = 3;
 }
-}   // namespace ns_hclBendLinkConstraintSet_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141df44c0
 namespace ns_hkArray_hclBendLinkConstraintSet_Link_hkContainerHeapAllocator_dtor {

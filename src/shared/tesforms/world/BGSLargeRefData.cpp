@@ -25,6 +25,8 @@
 #include "BSTArray_inst.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
+#include "types/TESObjectCELL.h"
+#include "types/QueuedPromoteLargeReferencesTask.h"
 
 // @f4 0x140374430
 namespace ns_BGSLargeRefData_lambda_3763db3e_ctor {
@@ -761,13 +763,7 @@ namespace BSCRC32
 void GenerateCRC(unsigned int& crc, unsigned int data, unsigned int seed);
 }
 
-class TESObjectCELL
-{
-public:
-    void GetDataXandY(int& x, int& y) const;
-};
 
-class QueuedPromoteLargeReferencesTask;
 
 struct PromoteTaskEntry
 {
@@ -1390,8 +1386,6 @@ void Owner::ExtraLargeRefOwnerCells_ForEachOwner_OwnerCellChecker(void* arg)
 namespace ns_BSContainer_ForEachValue {
 // Calls a functor on every value of a hash map until it asks to stop.
 
-template <class T, class Allocator>
-class BSTArray;
 
 class BGSLargeRefData {
 public:

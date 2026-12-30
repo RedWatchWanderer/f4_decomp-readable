@@ -10,6 +10,7 @@
 #include <xmmintrin.h>
 #include <cmath>
 #include <math.h>
+#include "shared/NiColorA.h"
 
 // @f4 0x141c6a9c0
 namespace ns_NiPSysBombModifier_IsEqual {
@@ -211,7 +212,6 @@ public:
     } *m_pkParticleInfo;
 };
 
-class NiColorA;
 
 class NiPSysBombModifier : public NiPSysModifier {
 public:

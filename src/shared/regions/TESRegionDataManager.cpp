@@ -6,6 +6,8 @@
 #include "BSSpinLock.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/TESRegionData.h"
+#include "types/TESRegion.h"
+#include "types/TESRegionDataManager.h"
 
 // @f4 0x14028e030
 namespace ns_TESRegionDataManager_ctor {
@@ -54,7 +56,6 @@ struct RegionDataHeader
     uint8_t pad06[2];       // 06
 };
 
-class TESRegion;
 class TESFile;
 
 
@@ -162,7 +163,6 @@ TESRegionData* TESRegionDataManager::CreateData(uint32_t type)
 }   // namespace ns_TESRegionDataManager_ConstructRegionData
 
 // @f4 0x14028e220
-namespace ns_TESRegionDataManager_IsRegionDataObjects {
 // The region data as region objects data when its type is 2, else null.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -171,12 +171,6 @@ class TESRegionDataObjects : public TESRegionData
 {
 };
 
-// src: RTTI (TESRegionDataManager)
-class TESRegionDataManager
-{
-public:
-    TESRegionDataObjects* IsRegionDataObjects(TESRegionData* data) const;
-};
 
 TESRegionDataObjects* TESRegionDataManager::IsRegionDataObjects(TESRegionData* data) const
 {
@@ -184,10 +178,8 @@ TESRegionDataObjects* TESRegionDataManager::IsRegionDataObjects(TESRegionData* d
         return static_cast<TESRegionDataObjects*>(data);
     return 0;
 }
-}   // namespace ns_TESRegionDataManager_IsRegionDataObjects
 
 // @f4 0x14028e260
-namespace ns_TESRegionDataManager_IsRegionDataWeather {
 // The region data as region weather data when its type is 3, else null.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -196,12 +188,6 @@ class TESRegionDataWeather : public TESRegionData
 {
 };
 
-// src: RTTI (TESRegionDataManager)
-class TESRegionDataManager
-{
-public:
-    TESRegionDataWeather* IsRegionDataWeather(TESRegionData* data) const;
-};
 
 TESRegionDataWeather* TESRegionDataManager::IsRegionDataWeather(TESRegionData* data) const
 {
@@ -209,10 +195,8 @@ TESRegionDataWeather* TESRegionDataManager::IsRegionDataWeather(TESRegionData* d
         return static_cast<TESRegionDataWeather*>(data);
     return 0;
 }
-}   // namespace ns_TESRegionDataManager_IsRegionDataWeather
 
 // @f4 0x14028e2a0
-namespace ns_TESRegionDataManager_IsRegionDataMap {
 // The region data as region map data when its type is 4, else null.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -221,12 +205,6 @@ class TESRegionDataMap : public TESRegionData
 {
 };
 
-// src: RTTI (TESRegionDataManager)
-class TESRegionDataManager
-{
-public:
-    TESRegionDataMap* IsRegionDataMap(TESRegionData* data) const;
-};
 
 TESRegionDataMap* TESRegionDataManager::IsRegionDataMap(TESRegionData* data) const
 {
@@ -234,10 +212,8 @@ TESRegionDataMap* TESRegionDataManager::IsRegionDataMap(TESRegionData* data) con
         return static_cast<TESRegionDataMap*>(data);
     return 0;
 }
-}   // namespace ns_TESRegionDataManager_IsRegionDataMap
 
 // @f4 0x14028e2e0
-namespace ns_TESRegionDataManager_IsRegionDataLandscape {
 // The region data as region landscape data when its type is 5, else null.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -246,12 +222,6 @@ class TESRegionDataLandscape : public TESRegionData
 {
 };
 
-// src: RTTI (TESRegionDataManager)
-class TESRegionDataManager
-{
-public:
-    TESRegionDataLandscape* IsRegionDataLandscape(TESRegionData* data) const;
-};
 
 TESRegionDataLandscape* TESRegionDataManager::IsRegionDataLandscape(TESRegionData* data) const
 {
@@ -259,10 +229,8 @@ TESRegionDataLandscape* TESRegionDataManager::IsRegionDataLandscape(TESRegionDat
         return static_cast<TESRegionDataLandscape*>(data);
     return 0;
 }
-}   // namespace ns_TESRegionDataManager_IsRegionDataLandscape
 
 // @f4 0x14028e320
-namespace ns_TESRegionDataManager_IsRegionDataGrass {
 // The region data as region grass data when its type is 6, else null.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -271,12 +239,6 @@ class TESRegionDataGrass : public TESRegionData
 {
 };
 
-// src: RTTI (TESRegionDataManager)
-class TESRegionDataManager
-{
-public:
-    TESRegionDataGrass* IsRegionDataGrass(TESRegionData* data) const;
-};
 
 TESRegionDataGrass* TESRegionDataManager::IsRegionDataGrass(TESRegionData* data) const
 {
@@ -284,10 +246,8 @@ TESRegionDataGrass* TESRegionDataManager::IsRegionDataGrass(TESRegionData* data)
         return static_cast<TESRegionDataGrass*>(data);
     return 0;
 }
-}   // namespace ns_TESRegionDataManager_IsRegionDataGrass
 
 // @f4 0x14028e360
-namespace ns_TESRegionDataManager_IsRegionDataSound {
 // The region data as region sound data when its type is 7, else null.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -296,12 +256,6 @@ class TESRegionDataSound : public TESRegionData
 {
 };
 
-// src: RTTI (TESRegionDataManager)
-class TESRegionDataManager
-{
-public:
-    TESRegionDataSound* IsRegionDataSound(TESRegionData* data) const;
-};
 
 TESRegionDataSound* TESRegionDataManager::IsRegionDataSound(TESRegionData* data) const
 {
@@ -309,7 +263,6 @@ TESRegionDataSound* TESRegionDataManager::IsRegionDataSound(TESRegionData* data)
         return static_cast<TESRegionDataSound*>(data);
     return 0;
 }
-}   // namespace ns_TESRegionDataManager_IsRegionDataSound
 
 // @f4 0x14028e3a0
 namespace ns_TESRegionDataManager_LoadRegionData {

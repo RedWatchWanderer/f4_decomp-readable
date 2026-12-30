@@ -28,6 +28,16 @@
 #include "shared/BSTPoint2.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/InputEvent.h"
+#include "types/NiCamera.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiNode.h"
+#include "types/NiTimeController.h"
+#include "shared/TESCameraState.h"
+#include "types/NiUpdateData.h"
+#include "NiAVObject.h"
+#include "types/TESObjectCELL.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x1401dc720
 namespace ns_LocalMap_lambda_3763db3e_ctor {
@@ -222,12 +232,6 @@ namespace ns_LocalMapCamera_SetZRotation {
 extern const __m128 DirectX_g_XMIdentityR2;
 extern const __m128 DirectX_g_XMNegateX;
 
-class NiCamera;
-class NiExtraDataContainer;
-class NiNode;
-class NiTimeController;
-class TESCameraState;
-class NiUpdateData;
 
 template <class T>
 class NiPointer
@@ -237,18 +241,7 @@ public:
 };
 
 
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
 
-    void Update(NiUpdateData& arData);
-};
-
-class NiNode : public NiAVObject
-{
-};
 
 
 
@@ -297,15 +290,6 @@ public:
     float fZRotation;
 };
 
-class NiUpdateData
-{
-public:
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 namespace DirectX
 {
@@ -537,15 +521,6 @@ struct BuildOverlayFunctor
     NiPoint3 maxExtent;             // +0x18
 };
 
-class NiCamera;
-struct NiUpdateData
-{
-    float fTime;                    // +0x0
-    NiCamera* pCamera;                  // +0x8
-    uint32_t Flags;                 // +0x10
-    uint32_t RenderObjects;         // +0x14
-    uint32_t FadeNodeDepth;         // +0x18
-};
 
 struct LocalMapRenderer
 {
@@ -640,12 +615,6 @@ void LocalMapRenderer_SetupFogOfWar(LocalMapRenderer* apThis)
 
 // @f4 0x1401ddeb0
 namespace ns_NearestCellSort {
-// The cell.  src: PC_PDB_2019
-class TESObjectCELL
-{
-public:
-    float GetDistanceFromPoint(const NiPoint3& point);
-};
 
 // The reference point holder.  src: reasoned
 struct PointHolder
@@ -1111,8 +1080,6 @@ int BSTObjectArena_ForEach_lambda_596895a1(SceneArena* arena, AccumulateSceneFun
 
 // @f4 0x1401def90
 namespace ns_BSTObjectArena_ForEach_lambda_74ce9d00 {
-class ScrapHeap;
-class TESObjectCELL;
 
 // What a visitor tells the iteration.  src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer {
@@ -1161,9 +1128,6 @@ struct Unknown_Lambda {
 };
 
 
-// src: PC_PDB_2019 BSTObjectArenaScrapAlloc
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
-};
 
 // BSTObjectArena<TESObjectCELL*, BSTObjectArenaScrapAlloc, 32>: objects kept in pages of 32.
 // src: PC_PDB_2019 0x1401def90
@@ -1898,7 +1862,6 @@ namespace BSContainer
     };
 }
 
-class NiCamera;
 
 // src: PC_PDB_2019 (NiAVObject, reduced)
 class NiAVObject

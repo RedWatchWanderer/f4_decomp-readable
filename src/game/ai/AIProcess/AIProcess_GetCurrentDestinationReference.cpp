@@ -1,5 +1,7 @@
 #include "Actor.h"
 #include "ActorPackage.h"
+#include "types/PackageLocation.h"
+#include "types/PACKAGE_DATA.h"
 template <class T> class NiPointer {
 public:
     T *m_pObject;
@@ -85,16 +87,6 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
     return ResolveHandle(handle, out, 0);
 }
 
-class PackageLocation {
-public:
-    TESObjectREFR *GetLocReference() const;
-};
-struct PACKAGE_DATA {
-    unsigned iPackFlags;
-    char cPackType, cInterruptOverrideType;
-    unsigned char ucMaxSpeed;
-    unsigned short iFOBehaviorFlags, iPackageSpecificFlags;
-};
 class TESPackage : public TESForm {
 public:
     bool IsInterruptPackage();

@@ -6,6 +6,9 @@
 #include "BSPointerHandle.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "types/ParentSpaceNode.h"
+#include "types/TeleportLink.h"
+#include "types/TeleportPath.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 template <class T> class NiPointer {
@@ -174,13 +177,6 @@ static inline RefPointer GetSmartPointer(const Handle &handle) {
   return result;
 }
 
-class ParentSpaceNode;
-class TeleportLink;
-class TeleportPath {
-public:
-  BSTArray<ParentSpaceNode, BSTArrayHeapAllocator> Spaces;
-  BSTArray<TeleportLink, BSTArrayHeapAllocator> Doors;
-};
 class TESQuestTarget {
 public:
   struct REF_DATA {

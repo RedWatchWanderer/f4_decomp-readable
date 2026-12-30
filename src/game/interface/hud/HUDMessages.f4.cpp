@@ -13,6 +13,9 @@
 #include "shared/CanDisplayNextHUDMessage.h"
 #include "BSTEventSource.h"
 #include "shared/BSTValueRequestEvent.h"
+#include "types/HUDModeInitParams.h"
+#include "types/HUDQuestVaultBoySwfName.h"
+#include "types/ShowingFeaturedItemVaultBoyEvent.h"
 
 // @f4 0x140a3dae0
 #pragma push_macro("SF_INLINE")
@@ -234,7 +237,6 @@ public:
 };
 
 // The HUD modes a part shows in.  src: PC_PDB_2019 (struct name)
-struct HUDModeInitParams;
 
 // The base of the HUD's parts.  src: PC_PDB_2019 (class name and layout)
 class HUDComponentBase : public BSGFxShaderFXTarget {
@@ -319,8 +321,6 @@ public:
     BSTValueEventSink_HUDMessageDisplayDataEvent();
     uint8_t pad00[0x38];
 };
-class HUDQuestVaultBoySwfName;
-class ShowingFeaturedItemVaultBoyEvent;
 
 // The HUD's messages.  src: PC_PDB_2019 (class name, bases and field names)
 class HUDMessages : public HUDComponentBase, public BSTEventSink<ClearHUDMessagesEvent> {
@@ -2310,7 +2310,6 @@ public:
 };
 
 
-class HUDQuestVaultBoySwfName : public BSTValueEvent<BSFixedString> {};
 
 
 template <class T>

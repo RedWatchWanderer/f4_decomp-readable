@@ -9,6 +9,13 @@
 #include "shared/BGSObjectInstance.h"
 #include "BSFixedString.h"
 #include "shared/BGSEquipIndex.h"
+#include "types/BGSBehaviorRootData.h"
+#include "types/BGSAnimationSequencer.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BGSDecalGroup.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSFootstepSet.h"
+#include "types/ActorCause.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -32,7 +39,6 @@ template <int V0> class BSStaticStringT;
 namespace MagicSystem { enum CastingSource; }
 // src: PDB 1.10.155 (class BGSInventoryItem and its nested class Stack, declared only)
 class BGSInventoryItem { public: class Stack; };
-struct BGSBehaviorRootData;
 class BGSLoadGameBuffer;
 class BipedAnim;
 class BSTempEffect;
@@ -66,13 +72,8 @@ struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 class BGSObjectInstanceExtra;
 class BGSOutfit;
-class BGSAnimationSequencer;
-class BGSDialogueBranch;
-class BGSDecalGroup;
 class BGSKeyword;
 class BGSListForm;
-class BGSEquipSlot;
-class BGSFootstepSet;
 struct BSModelDB;
 class BSEventNotifyControl;
 class BSFaceGenNiNode;
@@ -85,7 +86,6 @@ class BSSegmentedTriShape;
 class BSSubIndexTriShape;
 class BSDynamicTriShape;
 class BSTriShape;
-class ActorCause;
 class BGSLocation;
 class BGSScene;
 class CombatController;

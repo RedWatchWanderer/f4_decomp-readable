@@ -14,6 +14,9 @@
 #include "MemoryManager.h"
 #include "NiObject.h"
 #include "shared/RefCounted.h"
+#include "shared/NiColorA.h"
+#include "types/NiParticleInfo.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c79bc0
 namespace ns_NiPSysSphericalCollider_CopyMembers {
@@ -262,8 +265,6 @@ namespace ns_NiPSysSphericalCollider_Update {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class NiAVObject;
-class NiColorA;
 
 // src: PC_PDB_2019 (class NiParticleInfo, 32 bytes); only what is used here is declared
 // Stands for the engine's member-wise NiPoint3::operator= (kept copy 0x1400079e0), which the shared NiPoint3.h does not
@@ -275,12 +276,6 @@ inline void AssignMemberwise(NiPoint3& arDst, const NiPoint3& arSrc)
     arDst.z = arSrc.z;
 }
 
-class NiParticleInfo
-{
-public:
-    NiPoint3 m_kVelocity;   // 00
-    char cPad0C[0x20 - 0x0C];
-};
 
 // src: PC_PDB_2019 (class NiPSysData, 176 bytes); only what is used here is declared
 class NiPSysData
@@ -480,7 +475,6 @@ public:
 
 class NiPSysSpawnModifier;
 class NiPSysData;
-class NiColorA;
 class NiPSysCollider : public NiRefObject {
 public:
     float m_fBounce;
@@ -750,7 +744,6 @@ NiPSysSphericalCollider* NiPSysSphericalCollider::NiPSysSphericalCollider_scalar
 
 // @f4 0x141c7acf0
 namespace ns_NiPSysSphericalCollider_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysSphericalCollider_ms_RTTI;
 
 class NiPSysSphericalCollider {

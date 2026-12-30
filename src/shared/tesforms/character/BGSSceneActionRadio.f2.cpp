@@ -4,12 +4,15 @@
 #include <intrin.h>
 #include "Actor.h"
 #include "BSPointerHandle.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSSoundOutput.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/ExtraSayToTopicInfo.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x1402c77e0
 namespace ns_BGSSceneActionRadio_UpdateAction {
-class BGSKeyword;
 class BGSScene;
-class BGSSoundOutput;
 class ExtraDataList;
 class MenuTopicManager;
 class TESObjectREFR;
@@ -68,8 +71,6 @@ public:
   char topic[0x60];
   unsigned uiNumTopicInfos;
 };
-class BGSSoundDescriptorForm;
-class ExtraSayToTopicInfo;
 class MenuTopicManager {
 public:
   char dialogueState[0xa48];
@@ -101,7 +102,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> H;

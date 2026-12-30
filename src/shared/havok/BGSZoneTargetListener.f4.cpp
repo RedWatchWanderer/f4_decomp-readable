@@ -5,6 +5,7 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
 
 // @f4 0x14062fc60
 namespace ns_BGSZoneTargetListener_AddZoneTargetPair {
@@ -46,7 +47,6 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRef
 
 extern const BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;  // BSUntypedPointerHandle<21, 5>::hNull, the empty handle
 
-struct hknpBodyIdBaseDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant> hknpBodyIdBase;
 
 // src: PDB 1.10.155 (class and members)

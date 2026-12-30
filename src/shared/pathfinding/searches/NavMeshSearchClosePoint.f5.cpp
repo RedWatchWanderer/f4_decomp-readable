@@ -18,6 +18,11 @@
 #include "shared/AStarNode.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
 #include "shared/AStarSearchBase.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSNavmeshTriangle.h"
+#include "types/BSNavmeshVertex.h"
+#include "types/PathingRequestClosePoint.h"
 
 // @f4 0x140780c10
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -204,8 +209,6 @@ struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
 
 inline uint32_t MakeNodeKey(const BSFastNavmeshTriHandle& handle) { const uint16_t triangle = handle.usTriangle; return (handle.pNavMesh->GetID() << 16) | triangle; }
 
-struct BSFastNavmeshEdgeHandle;
-class BSNavmeshInfo;
 
 namespace BSRandom {
 float Float(float min, float max);
@@ -359,15 +362,6 @@ namespace ns_NavMeshSearchClosePoint_GetNodeConnections {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 
-struct BSNavmeshTriangle {
-  unsigned short Vertices[3], Triangles[3];
-  float fHeight;
-  unsigned TriangleFlags;
-  unsigned char ucTraversalFlags;
-};
-struct BSNavmeshVertex {
-  NiPoint3 Location;
-};
 struct BSFastNavmeshEdgeHandle;
 struct BSFastNavmeshTriHandle;
 class BSNavmesh : public BSIntrusiveRefCounted {
@@ -549,7 +543,6 @@ protected:
     return GetOrCreateAStarNode(aiKey, afCost, constructNodeHelper, arpRetNode);
   }
 };
-class PathingRequestClosePoint;
 class NavMeshSearchClosePoint
     : public AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3> {
 public:

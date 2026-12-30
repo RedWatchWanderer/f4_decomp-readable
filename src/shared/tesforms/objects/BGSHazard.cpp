@@ -11,6 +11,10 @@
 #include "TESForm.h"
 #include "shared/IFormFactory.h"
 #include "fields/BGSHazard.h"
+#include "types/BGSImpactDataSet.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/TESFullName.h"
+#include "types/BGSHazardData.h"
 
 // @f4 0x1402ee370
 namespace ns_BGSHazard_lambda_3763db3e_ctor {
@@ -344,8 +348,6 @@ namespace ns_BGSHazard_InitializeData {
 // Private stand-ins until include/ has the types; BGSHazardData after CommonLibF4 TESBoundObjects.h.
 class MagicItem;
 class TESObjectLIGH;
-class BGSImpactDataSet;
-class BGSSoundDescriptorForm;
 
 extern float fHazardDefaultTargetInterval_uValue_str;              // the default target interval
 
@@ -408,11 +410,6 @@ struct TESFile
     uint32_t m_actualChunkSize; // +0x2b8
 };
 
-// src: PDB 1.10.155
-struct TESFullName
-{
-    char reserved00[0x10];
-};
 
 // src: PDB 1.10.155
 struct TESModel
@@ -420,11 +417,6 @@ struct TESModel
     char reserved00[0x40];
 };
 
-// src: PDB 1.10.155
-struct BGSHazardData
-{
-    char reserved00[0x10];
-};
 
 // src: PDB 1.10.155
 struct BGSModTemplateItems
@@ -639,8 +631,7 @@ char BGSHazard_Load(BGSHazard* self, TESFile* apFile)
 // @f4 0x1402eed40
 namespace ns_BGSHazard_InitItemImpl {
 class TESForm{public:virtual ~TESForm();unsigned f8,fc,flags,f14;bool IsDeleted()const{return (flags>>3)&1;}void* GetFile(int);void TESForm_SetInitialized(bool);};
-class TESObjectLIGH:public TESForm{};class MagicItem:public TESForm{};class BGSImpactDataSet:public TESForm{};
-void TESForm_AddCompileIndex(unsigned&,void*);TESForm* TESForm_GetFormByNumericID(unsigned);void* BGSAudio_GetSoundDescriptor_uint(unsigned);
+class TESObjectLIGH:public TESForm{};class MagicItem:public TESForm{};void TESForm_AddCompileIndex(unsigned&,void*);TESForm* TESForm_GetFormByNumericID(unsigned);void* BGSAudio_GetSoundDescriptor_uint(unsigned);
 class Object:public TESForm{public:
 void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;MagicItem* d8;TESObjectLIGH* e0;BGSImpactDataSet* e8;void* f0;void BGSHazard_InitItemImpl();};
 void Object::BGSHazard_InitItemImpl(){if(IsDeleted())return;unsigned id;id=(unsigned)(size_t)e0;if(id){TESForm_AddCompileIndex(id,GetFile(-1));e0=dynamic_cast<TESObjectLIGH*>(TESForm_GetFormByNumericID(id));}id=(unsigned)(size_t)f0;if(id){TESForm_AddCompileIndex(id,GetFile(-1));f0=BGSAudio_GetSoundDescriptor_uint(id);}id=(unsigned)(size_t)d8;if(id){TESForm_AddCompileIndex(id,GetFile(-1));d8=dynamic_cast<MagicItem*>(TESForm_GetFormByNumericID(id));}id=(unsigned)(size_t)e8;if(id){TESForm_AddCompileIndex(id,GetFile(-1));e8=dynamic_cast<BGSImpactDataSet*>(TESForm_GetFormByNumericID(id));}TESForm_SetInitialized(true);}

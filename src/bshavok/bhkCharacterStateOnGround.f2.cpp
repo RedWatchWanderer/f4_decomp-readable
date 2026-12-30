@@ -7,6 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "hkcdRay.h"
 #include "shared/hknpQueryFilterData.h"
+#include "types/bhkICharOrientationController.h"
 
 // @f4 0x141e15890
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -313,7 +314,6 @@ public:
     CFilter GetCollisionFilterInfo() const;
 };
 
-class bhkICharOrientationController;
 class bhkCharacterController : public bhkNPCollisionObject
 {
 public:

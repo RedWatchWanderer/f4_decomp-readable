@@ -54,6 +54,27 @@
 #include "shared/BSStaticStringT.h"
 #include "shared/NiBinaryStream.h"
 #include "fields/NiBinaryExtraData.h"
+#include "types/NiRTTI.h"
+#include "types/NiGeometry.h"
+#include "types/ScrapHeap.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSTriShape.h"
+#include "types/BSFadeNode.h"
+#include "types/BSLines.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/NiAlphaProperty.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiControllerManager.h"
+#include "types/NiCullingProcess.h"
+#include "types/NiBinaryExtraData.h"
+#include "types/BSGeometrySegmentData.h"
+#include "types/BSMeshLODTriShape.h"
+#include "types/NiCollisionObject.h"
+#include "types/BSGeometry.h"
+#include "types/BSLeafAnimNode.h"
+#include "types/NiNode.h"
 
 // @f4 0x141d23a20
 namespace ns_BSGraphics_Utility_CalculateBoneMatrices {
@@ -340,11 +361,6 @@ uint64_t PackVertexData(unsigned int auiNumVertices, NiPoint3* apPositions, NiPo
 
 // @f4 0x141d26960
 namespace ns_BSGraphics_Utility_CreateTriShape {
-class ScrapHeap {
-public:
-  void* Allocate(unsigned long long size, unsigned long long align);
-  void Deallocate(void* p);
-};
 extern char MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 class MemoryManager {
@@ -435,11 +451,6 @@ BSTriShape* CreateTriShape(unsigned int auiNumTriangles, unsigned short* apIndic
 
 // @f4 0x141d26d40
 namespace ns_BSGraphics_Utility_CreateDynamicTriShape {
-class ScrapHeap {
-public:
-  void* Allocate(unsigned long long size, unsigned long long align);
-  void Deallocate(void* p);
-};
 extern char MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 class MemoryManager {
@@ -513,11 +524,6 @@ BSDynamicTriShape* CreateDynamicTriShape(unsigned int auiDynamicFlags, unsigned 
 
 // @f4 0x141d27060
 namespace ns_BSGraphics_Utility_CreateSubIndexTriShape {
-class ScrapHeap {
-public:
-  void* Allocate(unsigned long long size, unsigned long long align);
-  void Deallocate(void* p);
-};
 extern char MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 class MemoryManager {
@@ -583,11 +589,6 @@ BSSubIndexTriShape* CreateSubIndexTriShape(unsigned int auiNumTriangles, unsigne
 
 // @f4 0x141d27340
 namespace ns_BSGraphics_Utility_CreateLineShape {
-class ScrapHeap {
-public:
-  void* Allocate(unsigned long long size, unsigned long long align);
-  void Deallocate(void* p);
-};
 extern char MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 class MemoryManager {
@@ -656,14 +657,6 @@ namespace ns_BSGraphics_Utility_CreateDynamicLineShape {
 // Builds a dynamic line shape: packs the vertex streams into a scrap buffer, creates the
 // BSDynamicLines geometry, fills its dynamic data and renderer shape, and computes its bound.
 
-// src: PC_PDB_2019
-class ScrapHeap {
-public:
-    // src: PC_PDB_2019 0x141b13f70
-    void* Allocate(size_t size, size_t alignment);
-    // src: PC_PDB_2019 0x141b14580
-    void Deallocate(void* block);
-};
 
 // The engine heap.  src: PC_PDB_2019
 class MemoryManager {
@@ -698,17 +691,6 @@ inline MemoryManager& MemoryManager::Instance()
 // src: PC_PDB_2019
 // src: PC_PDB_2019
 
-// src: PC_PDB_2019
-class NiBound {
-public:
-    // src: PC_PDB_2019 0x141bb1a90
-    void ComputeFromData(int count, const NiPoint3* points);
-
-    float centerX;
-    float centerY;
-    float centerZ;
-    float radius;
-};
 
 // Objects of the Ni hierarchy live on the aligned engine heap.  src: PC_PDB_2019
 class NiMemObject {
@@ -1016,18 +998,9 @@ void BSGraphics_Utility_CopyNiColorToFloat(Value* destination, const Value* sour
 namespace ns_BSGraphics_Utility_ConvertBSTriShapeToBSDynamicTriShape {
 template <class T> class NiPointer;
 class BSDynamicTriShape;
-class BSFadeNode;
 class BSGeometry;
-class BSLines;
-class BSMultiBoundNode;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
 class BSTriShape;
 class NiAVObject;
-class NiAlphaProperty;
-class NiCloningProcess;
-class NiControllerManager;
-class NiCullingProcess;
 class NiGeometry;
 class NiLight;
 class NiNode;
@@ -1150,11 +1123,6 @@ public:
   unsigned m_lodAndType;
   void CopyTransforms(const NiAVObject *);
 };
-class NiBinaryExtraData : public NiExtraData {
-public:
-  char *m_pcBinaryData;
-  unsigned m_uiSize;
-};
 class BSShaderProperty : public NiObjectNET {
 public:
   float fAlpha;
@@ -1170,7 +1138,6 @@ public:
   virtual NiAVObject *GetAVObject(const BSFixedString &);
   virtual void SetAVObject(const BSFixedString &, NiAVObject *);
 };
-class BSGeometrySegmentData;
 namespace BSSkin {
 class Instance;
 }
@@ -1319,18 +1286,11 @@ namespace ns_BSGraphics_Utility_ConvertBSDynamicTriShapeToBSTriShape_NiNode {
 class NiNode;
 struct NiRTTI;
 class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
 class BSGeometry;
 class BSTriShape;
-class BSDynamicTriShape;
-class BSMeshLODTriShape;
-class BSSubIndexTriShape;
 class NiStream;
-class NiCloningProcess;
 class NiTimeController;
 class NiExtraDataContainer;
-class NiCollisionObject;
 class NiCullingProcess;
 class NiUpdateData;
 
@@ -1463,7 +1423,6 @@ private:
 
 class BSGeometry : public NiAVObject {};
 class BSTriShape : public BSGeometry {};
-class BSDynamicTriShape : public BSTriShape {};
 extern const BSFixedString BSEyeCenterExtraData_Key;
 
 namespace BSGraphics {
@@ -1685,13 +1644,7 @@ struct BSGeometrySegmentSharedData {
 };
 class BSGeometrySegmentData;
 
-class BSDynamicTriShape;
-class BSFadeNode;
 class BSGeometry;
-class BSLines;
-class BSMultiBoundNode;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
 class BSTriShape;
 class NiAVObject;
 class NiAlphaProperty;
@@ -3254,12 +3207,6 @@ template <class T, class Allocator, int PageSize> class BSTObjectArena : private
 };
 
 template <class T> class NiPointer;
-class BSDynamicTriShape;
-class BSFadeNode;
-class BSGeometry;
-class BSLines;
-class BSMultiBoundNode;
-class BSSegmentedTriShape;
 class BSSubIndexTriShape;
 class BSTriShape;
 class NiAVObject;
@@ -3372,12 +3319,6 @@ class NiNode : public NiAVObject {
     virtual void UpdateUpwardPass(NiUpdateData &);
 };
 class BSTreeNode;
-class BSLeafAnimNode;
-class BSFadeNode : public NiNode {
-  public:
-    virtual BSTreeNode *IsTreeNode();
-    virtual BSLeafAnimNode *IsLeafAnimNode();
-};
 class BSTriShape : public NiAVObject {
   public:
     char geometryState[0x160 - 0xb0];
@@ -3591,9 +3532,7 @@ namespace ns_BSGraphics_Utility_CombineIntoCombinedTriShapes {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class BSTriShape;
 class NiAVObject;
-class NiNode;
 class BSFadeNode;
 
 
@@ -3736,10 +3675,6 @@ public:
     BSFixedString m_kName; // +0x10
 };
 
-class NiNode : public NiAVObject {
-public:
-    unsigned char pad18[0x128];
-};
 
 class BSCombinedNode : public NiNode {
 public:
@@ -4109,17 +4044,9 @@ void LocalParticleVertex::BSGraphics_Utility_PackDynamicParticleData_ParticleVer
 
 // @f4 0x141d2d3b0
 namespace ns_BSGraphics_Utility_FindSpecialGeometry {
-// src: Gamebryo (NiRTTI: class name and parent class)
-class NiRTTI
-{
-public:
-    const char* m_pcName;          // 00
-    const NiRTTI* m_pkBaseRTTI;    // 08
-};
 
 class NiNode;
 class NiParticleSystem;
-class NiGeometry;
 class NiPSysModifier;
 class NiPSysMeshEmitter;
 
@@ -4478,8 +4405,6 @@ inline XMMATRIX XMMatrixTranslationFromVector(XMVECTOR position) {
 }
 
 
-class ScrapHeap;
-class BSDynamicTriShape;
 class BSTriShape;
 class BSGeometry;
 extern char MemoryManager_Instance_cbuffer[];
@@ -5960,8 +5885,6 @@ Object* NiBinaryExtraData_ctor_uint(Object* apThis, unsigned int auiArg1, unsign
 
 // @f4 0x141d2f2a0
 namespace ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_dtor {
-class BSTriShape;
-class ScrapHeap;
 
 struct BSTObjectArenaScrapAllocBase {
     ~BSTObjectArenaScrapAllocBase();

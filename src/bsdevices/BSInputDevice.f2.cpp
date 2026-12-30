@@ -1,14 +1,11 @@
 // Functions of bsdevices/BSInputDevice in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/BSInputEventQueue.h"
 
 // @f4 0x141b30200
 namespace ns_BSInputDevice_CreateButtonEvent {
 enum INPUT_DEVICE : int;
 
-class BSInputEventQueue {
-public:
-    void AddButtonEvent(INPUT_DEVICE device, int deviceIndex, int button, float value, float heldDownSecs);
-};
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int previousCRC);

@@ -55,6 +55,19 @@
 #include "BSTEventSource.h"
 #include "shared/BGSObjectInstanceT.h"
 #include "Actor.h"
+#include "types/BSInputEnableManager.h"
+#include "types/PlayerCamera.h"
+#include "types/VatsEffectControl.h"
+#include "types/Projectile.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSPerk.h"
+#include "shared/BGSLocalizedString.h"
+#include "types/BSUtilities.h"
+#include "types/BGSDefaultObject.h"
+#include "types/HUDDataBase.h"
+#include "types/BGSBodyPart.h"
+#include "types/bhkCollisionQueryResultHandle.h"
+#include "types/bhkCollisionQueryResult.h"
 
 // @f4 0x140bd38f0
 namespace ns_VATSMenu_lambda_3917b636_operator_call {
@@ -1155,12 +1168,6 @@ public:
     bool IsOnMount() const;
 };
 
-class BSInputEnableManager
-{
-public:
-    bool UserEventEnabled(unsigned int auiMask) const;
-    bool OtherEventEnabled(unsigned int auiMask) const;
-};
 
 
 extern NiPointer<Actor> pPlayer_2;
@@ -1899,22 +1906,11 @@ extern "C" void VATSMenuPrivate_ASFunctionHandler_Call(Cls* self, Arg* arg)
 }   // namespace ns_VATSMenuPrivate_ASFunctionHandler_Call
 
 // @f4 0x140bd6ce0
-namespace ns_VATSMenuPrivate_VatsMenuObj_Update {
 namespace VATSMenuPrivate { class VatsMenuObj; }
 
-class PlayerCamera {
-    friend class VATSMenuPrivate::VatsMenuObj;
-    bool QCameraEquals(unsigned int uiCamera) const;
-public:
-    void UpdateCameraHeading();
-};
 
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
-class VatsEffectControl {
-public:
-    static void Update();
-};
 
 namespace VATSCamera {
 struct StateOutput {
@@ -1973,7 +1969,6 @@ void VATSMenuPrivate::VatsMenuObj::Update(float afTimeDelta)
     }
     BSTSingletonSDMBase_pinstanceS_PlayerCamera->UpdateCameraHeading();
 }
-}   // namespace ns_VATSMenuPrivate_VatsMenuObj_Update
 
 // @f4 0x140bd6e00
 namespace ns_VATSMenuPrivate_VatsMenuObj_HandleMessage {
@@ -2523,7 +2518,6 @@ public:
     T* m_pObject;
 };
 
-class Projectile;
 
 // Sent when a weapon fires.  src: PC_PDB_2019 (WeaponFiredEvent)
 class WeaponFiredEvent {
@@ -2569,7 +2563,6 @@ enum BSEventNotifyControl {
 
 
 class ActorValueInfo;
-class BGSKeyword;
 class TBO_InstanceData;
 
 // A form: the form ID lies at 0x14.  src: PC_PDB_2019 (TESForm)
@@ -3874,7 +3867,6 @@ uint32_t VATSMenu_lambda_d8db24ab_helper_func_cdecl(char* arpart)
 
 // @f4 0x140bdf3c0
 namespace ns_VATSMenu_lambda_dee02a39_operator_call {
-class BGSPerk;
 class ActorValueInfo;
 
 template <class T, class Allocator>
@@ -6258,14 +6250,6 @@ int32_t ObjectSmallArray::Find_lambda_72e0ffac(void* const& object, uint32_t sta
 
 // @f4 0x140be1500
 namespace ns_Find_BGSLocalizedString {
-// src: PC_PDB_2019 0x140be1500
-class BGSLocalizedString
-{
-public:
-    bool GetEquals(const BGSLocalizedString& arOther) const;
-
-    void* StringData;       // BSFixedStringCS
-};
 
 struct PartEntry
 {
@@ -7484,10 +7468,6 @@ typedef BSTArray<PartInfo, BSTSmallArrayHeapAllocator<896> > PartInfoArray;
 extern unsigned BSTArray_Add_BGSBodyPart(PartInfoArray* self, const BGSBodyPart* aP0, NiAVObject* aP1) throw();
 extern unsigned Find_BGSLocalizedString(PartInfoArray* self, const void* aKey, unsigned aStart, unsigned char* apOut) throw();
 
-class BSUtilities {
-public:
-    static NiAVObject* GetObjectByName(NiAVObject* apScene, const BSFixedString& aName, bool bTestScenegraph, bool abDefer) throw();
-};
 
 struct BodyPartData {
     char pad0[0x170];
@@ -7537,10 +7517,6 @@ enum LIMB_ENUM {
 };
 }
 
-class TESObjectREFR {
-public:
-    bool GetDismembered(BGSBodyPartDefs::LIMB_ENUM aeLimb) throw();
-};
 class Actor : public TESObjectREFR {
 public:
     BGSEquipIndex GetWeaponEquipIndex(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon) const throw();
@@ -7632,11 +7608,6 @@ struct Actor {
 };
 
 // src: PDB 1.10.155 - BGSDefaultObject::pForm
-class TESForm;
-struct BGSDefaultObject {
-    uint64_t pad[4];
-    TESForm* pForm;                 // +0x20
-};
 
 // src: PDB 1.10.155 - resistance accumulator slot
 struct ResistanceEntry {
@@ -10549,14 +10520,6 @@ public:
             new (&static_cast<T*>(this->GetData())[uiIndex]) T(aItem);
     }
 };
-class HUDDataBase {
-public:
-    virtual ~HUDDataBase();
-    uint64_t Menu_pData;
-    uint64_t unk10;
-    uint64_t MessageType_pData;
-    uint64_t unk20;
-};
 class HUDActionPointData : public HUDDataBase {
 public:
     void AddSegment(float afWidth);
@@ -11989,10 +11952,6 @@ public:
     NiTransform world;
 };
 
-class PlayerCamera {
-public:
-    bool GetCameraPosition(NiPoint3& arPosition, bool abAddPlayerPos) throw();
-};
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 struct bhkCollisionQueryResultHandle {
@@ -12068,7 +12027,6 @@ public:
 };
 extern Actor* pPlayer_2;
 
-class BGSBodyPart;
 class VatsEffectTarget;
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class RefMan>
@@ -12652,18 +12610,8 @@ void VATSMenuPrivate_ThumbstickInputHandler_Process(Vector* object, float x, flo
 namespace ns_VATSMenuPrivate_PartInfo_ProcessOcclusionQueries {
 struct bhkCollisionQueryRequest;
 
-struct bhkCollisionQueryResultHandle
-{
-    uint64_t ullData;
-};
 
 class hknpCollisionResult;
-struct bhkCollisionQueryResult
-{
-    const hknpCollisionResult* pCollisionResultA;
-    uint32_t uiResultSize;
-    int32_t eQueryType;
-};
 
 struct EffectTarget
 {

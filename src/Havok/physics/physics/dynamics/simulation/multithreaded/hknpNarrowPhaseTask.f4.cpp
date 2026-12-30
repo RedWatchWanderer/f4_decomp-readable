@@ -6,6 +6,9 @@
 #include "hknpSolverInfo.h"
 #include <intrin.h>
 #include "hknpCollisionTypes.h"
+#include "types/hkTaskGraph.h"
+#include "types/hkTask.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
 
 // @f4 0x1418f9e00
 namespace ns_hknpNarrowPhaseTask_init {
@@ -385,7 +388,6 @@ public:
     hkThreadLocalBlockStreamAllocator* m_heapAllocator;
 };
 
-class hkTaskGraph;
 class hknpSimulationContext
 {
 public:
@@ -423,11 +425,6 @@ struct hknpNarrowPhaseData
     void* m_userData;
 };
 
-class hkTask : public hkReferencedObject
-{
-public:
-    virtual void process() = 0;
-};
 
 class hknpNarrowPhaseTask : public hkTask
 {
@@ -891,7 +888,6 @@ public:
     char* m_capacityMinus16;
 };
 
-class hkThreadLocalBlockStreamAllocator;
 class hknpSolverData;
 class hknpCollideTimers;
 class hknpCollisionCacheStream;
@@ -1283,7 +1279,6 @@ public:
     uint8_t pad4[0x3e0 - 0x3d0];
 };
 
-class hkTaskGraph;
 class hknpSimulationContext {
 public:
     hkTaskGraph* m_taskGraph;

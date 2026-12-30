@@ -9,6 +9,9 @@
 #include <math.h>
 #include "BSTArray_inst.h"
 #include "shared/Point3.h"
+#include "types/BSNavmeshTriangle.h"
+#include "types/BSNavmeshVertex.h"
+#include "types/BSNavmesh.h"
 
 // @f4 0x14073e4e0
 namespace ns_NavMesh_HavokPick {
@@ -150,29 +153,8 @@ extern const float real_3f800000;
 extern const float real_358637bd;
 extern float BSNavmeshTriangle_fMinHeightS;
 
-struct BSNavmeshTriangle
-{
-    unsigned short Vertices[3];
-    unsigned short Triangles[3];
-    float fHeight;
-    unsigned int TriangleFlags;
-    unsigned char ucTraversalFlags;
-};
 
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
-};
 
-class BSNavmesh
-{
-public:
-    unsigned short AddTriangle(const BSNavmeshTriangle& tri);
-    virtual void Unk_00();
-
-    unsigned int uiRefCount;
-    BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator> Vertices;
-};
 
 class NavMesh
 {

@@ -13,6 +13,18 @@
 #include "shared/NiColor.h"
 #include "shared/NiFrustum.h"
 #include "NiPointer.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSGeometry.h"
+#include "types/BSLines.h"
+#include "types/BSMultiBound.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/BSTriShape.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiControllerManager.h"
+#include "types/NiGeometry.h"
+#include "types/NiFrustumPlanes.h"
 
 // @f4 0x1428dadd0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -27,18 +39,7 @@ namespace ns_BSShadowParabolicLight_UpdateCamerasI {
 
 // Private stand-ins until include/ has these types: names and layouts from the PDB (src: PDB 1.10.155).
 
-class BSDynamicTriShape;
 class BSFadeNode;
-class BSGeometry;
-class BSLines;
-class BSMultiBound;
-class BSMultiBoundNode;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class BSTriShape;
-class NiCloningProcess;
-class NiControllerManager;
-class NiGeometry;
 class NiLight;
 class NiNode;
 class NiObjectGroup;
@@ -234,12 +235,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (size)
-class NiFrustumPlanes
-{
-public:
-    uint8_t unknown000[0x70];
-};
 
 // src: PDB 1.10.155 (members, the constructor and its parameters)
 template <class T>

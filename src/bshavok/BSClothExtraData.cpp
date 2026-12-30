@@ -30,6 +30,8 @@
 #include "shared/SharedObject.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "fields/BSClothExtraData.h"
+#include "types/hclClothInstance.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141da6040
 namespace ns_BSClothExtraData_LinkObject {
@@ -195,10 +197,8 @@ bool Object::BSClothExtraData_HasWorld()
 }   // namespace ns_BSClothExtraData_HasWorld
 
 // @f4 0x141da6e20
-namespace ns_BSClothExtraData_Teleport {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-class hclClothInstance;
 class hkBitField;
 
 namespace BSClothUtils
@@ -226,7 +226,6 @@ void BSClothExtraData::Teleport(const hkQsTransformf& transform)
     for (; current != end; ++current)
         BSClothUtils::Teleport(*current, hkQsTransformf_identityStorage_2, transform, 0, 0);
 }
-}   // namespace ns_BSClothExtraData_Teleport
 
 // @f4 0x141da6eb0
 namespace ns_BSClothExtraData_TeleportToMatchBoneTransform {
@@ -3016,7 +3015,6 @@ Entry* BSTScatterTableKernel_GetOccupied_hkRefPtr(Entry* a_begin, Entry* a_end)
 
 // @f4 0x141daa350
 namespace ns_BSClothExtraData_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSClothExtraData_ms_RTTI;
 
 class BSClothExtraData {

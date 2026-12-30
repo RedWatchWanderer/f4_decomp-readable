@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "fields/hknpBodyExitedBroadPhaseEvent.h"
 #include "fields/hknpUnaryBodyDebugEvent.h"
+#include "types/hknpEvent.h"
 
 // @f4 0x1418eed50
 namespace ns_hknpBodyActivationEvent_printCommand {
@@ -51,11 +52,6 @@ void hknpBodyExitedBroadPhaseEvent_printCommand(int64_t self,uint64_t world,uint
 namespace ns_hknpBodyBreachedExpandedAabbEvent_printCommand {
 class hknpWorld;
 
-struct hknpEvent {
-    uint16_t m_type;
-    uint16_t m_sizeInBytes;
-    uint32_t m_flags;
-};
 struct hknpUnaryBodyEvent : public hknpEvent {
     uint32_t m_bodyId;   // 08
 };

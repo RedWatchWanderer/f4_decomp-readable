@@ -10,6 +10,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/FixedString.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x140646eb0
 namespace ns_Moon_UpdatePhase {
@@ -724,8 +725,6 @@ void* NiBillboardNode_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_NiBillboardNode_scalar_deleting_dtor
 
 // @f4 0x140648a30
-namespace ns_NiBillboardNode_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiBillboardNode_ms_RTTI;
 
 class NiBillboardNode {
@@ -738,7 +737,6 @@ const NiRTTI* NiBillboardNode::GetRTTI() const
 {
     return &NiBillboardNode_ms_RTTI;
 }
-}   // namespace ns_NiBillboardNode_GetRTTI
 
 // @f4 0x140648a40
 namespace ns_Sky_GetStars {

@@ -19,6 +19,9 @@
 #include "NiExtraData.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "types/BSXFlags.h"
+#include "types/BaseExtraList.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 extern SettingT<INISettingCollection> bRenamePropertiesOnMaterialSwap;
 extern __declspec(thread) void* BSMeshCombinerUtility_pBuilder;
@@ -38,8 +41,6 @@ class NiNode;
 class NiAVObject;
 class NiObjectNET;
 class NiCollisionObject;
-class BSXFlags;
-class BaseExtraList;
 class ExtraCombinedRefs;
 class bhkPhysicsSystem;
 class bhkNPCollisionObject;
@@ -55,8 +56,6 @@ extern void BSTObjectArenaScrapAlloc_Deallocate(const void* self, void* apBlock)
 extern void BSTObjectArenaScrapAllocBase_dtor(void* self);
 
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
-};
 
 template <unsigned int Align>
 struct BSTObjectArenaScrapAlignAlloc : BSTObjectArenaScrapAllocBase {

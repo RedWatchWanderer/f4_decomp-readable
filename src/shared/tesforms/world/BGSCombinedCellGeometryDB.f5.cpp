@@ -9,10 +9,10 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "types/BSDynamicTriShape.h"
 
 // @f4 0x14036cc50
 namespace ns_BGSCombinedCellGeometryDB_LoadTask_ProcessTriShape {
-class BSDynamicTriShape;
 class BSFadeNode;
 
 class bhkNiCollisionObject;

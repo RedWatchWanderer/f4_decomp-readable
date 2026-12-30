@@ -25,6 +25,11 @@
 #include "shared/BSPathingLockData.h"
 #include "shared/BSPathingActorAttributes.h"
 #include "shared/BSPathingRequest.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/BSVirtualPathingNode.h"
+#include "types/BSPathingNode.h"
+#include "types/BSNavmeshTriangle.h"
 
 // @f4 0x14248c870
 namespace ns_BSPathing_BuildPath {
@@ -662,8 +667,6 @@ struct MemoryContext {
   ~MemoryContext() { etMemContextS = previous; }
 };
 
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingLocation {
 public:
   BSPathingLocation(const BSPathingLocation &other);
@@ -676,8 +679,6 @@ public:
   unsigned char uiClientData;
 };
 
-class BSVirtualPathingNode;
-class BSPathingNode;
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -2021,7 +2022,6 @@ struct FindTriangleForLocationTraversableFilter {
 };
 bool BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(BSPathingLocation *,
                    FindTriangleForLocationTraversableFilter &);
-struct BSNavmeshTriangle;
 namespace BSPathing {
 struct EdgeFoundVisitor;
 }

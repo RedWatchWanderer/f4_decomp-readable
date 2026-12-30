@@ -13,6 +13,35 @@
 #include "BSSpinLock.h"
 #include <stddef.h>
 #include "shared/IProcedureTreeExecState.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
+#include "AIProcess.h"
+#include "types/TESObjectCELL.h"
+#include "types/BSPathingStart.h"
+#include "types/BSPathingRestrictions.h"
+#include "shared/BSPathingSearchParameters.h"
+#include "shared/BSPathingActorAttributes.h"
+#include "types/MovementActorAvoidanceParameters.h"
+#include "types/MeanderSettingsData.h"
+#include "types/IMovementParameters.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "TESFileContainer.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/ExtraDataList.h"
+#include "OBJ_REFR.h"
+#include "IPostAnimationChannelUpdateFunctor.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSTransformDeltaEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
+#include "types/bhkCharacterMoveFinishEvent.h"
+#include "types/bhkCharacterStateChangeEvent.h"
+#include "types/MovementMessageUpdateRequestImmediate.h"
+#include "types/BGSLocation.h"
+#include "types/IPackageDataAIWorldLocationHandle.h"
 
 // @f4 0x140703940
 namespace ns_BGSProcedureTravelExecState_ProcessNonHighFlight {
@@ -30,7 +59,6 @@ public:
   unsigned iBits;
   BSUntypedPointerHandle(const BSUntypedPointerHandle &other) : iBits(other.iBits) {}
 };
-template <class T, class Storage> class BSPointerHandle : public Storage {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectHandle;
 class TESObjectCELL;
 class TESWorldSpace;
@@ -73,7 +101,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
@@ -294,17 +321,6 @@ class BSPathingAvoidNodeArray;
 class TESPackage;
 class TESObjectREFR;
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void DecRefCount() {
-        unsigned count = _InterlockedDecrement(reinterpret_cast<long *>(&refCount));
-        if ((count & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned refCount;
-};
 
 template <unsigned A, unsigned B>
 class BSUntypedPointerHandle {
@@ -407,11 +423,6 @@ extern bool Actor_DidPathingFail(const class Actor *self);
 extern bool Actor_IsPathValid(const class Actor *self);
 unsigned *AIProcess_GetCurrentFurnitureHandle(void *, unsigned *);
 
-class AIProcess {
-public:
-    const NiPoint3 *GetLastSeenLocation() const;
-    void SetLastSeenLocation(const NiPoint3 &loc);
-};
 
 class IAIWorldLocation {
 public:
@@ -624,10 +635,8 @@ void BGSProcedureTravelExecState::ProcessMiddleHigh(BGSProcessContext &arContext
 
 // @f4 0x140704470
 namespace ns_BGSProcedureTravelExecState_ProcessLow {
-class TESObjectCELL;
 class TESWorldSpace;
 class BSPathingAvoidNodeArray;
-class AIProcess;
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -709,16 +718,6 @@ public:
     long uiRefCount;
 };
 
-struct BSPathingStart
-{
-    uint64_t uiUnknown00;   // meaning unknown
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-    uint64_t uiUnknown20;   // meaning unknown
-    uint64_t uiUnknown28;   // meaning unknown
-    uint64_t uiUnknown30;   // meaning unknown
-};
 
 struct BSPathingGoal
 {
@@ -738,43 +737,11 @@ struct BSPathingGoal
     uint64_t uiUnknown48;   // meaning unknown
 };
 
-struct BSPathingRestrictions
-{
-    uint64_t uiUnknown00;   // meaning unknown
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-};
 
-struct BSPathingSearchParameters
-{
-    uint64_t uiUnknown00;   // meaning unknown
-    uint64_t uiUnknown08;   // meaning unknown
-};
 
-struct BSPathingActorAttributes
-{
-    uint64_t uiUnknown00;   // meaning unknown
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-};
 
-struct MovementActorAvoidanceParameters
-{
-    uint64_t uiUnknown00;   // meaning unknown
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-};
 
-struct MeanderSettingsData
-{
-    uint64_t uiUnknown00;   // meaning unknown
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-};
 
-class IMovementParameters;
 struct BSPathingStartArray;
 
 class BSPathingRequest : public BSIntrusiveRefCounted
@@ -823,70 +790,20 @@ public:
     virtual bool GetPathingShouldOrientAtEnd() const;
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    long uiRefCount;
-};
 
 class TESFileArray;
-struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
-class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
 
-struct OBJ_REFR
-{
-    uint64_t uiUnknown00;   // meaning unknown
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-    uint64_t uiUnknown20;   // meaning unknown
-    uint64_t uiUnknown28;   // meaning unknown
-};
 
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
@@ -918,23 +835,10 @@ public:
     uint32_t uiUnknown0C;   // meaning unknown
 };
 
-class IPostAnimationChannelUpdateFunctor
-{
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();
-};
 
-class BSMovementDataChangedEvent;
-class BSTransformDeltaEvent;
-class BSSubGraphActivationUpdate;
-class bhkCharacterMoveFinishEvent;
 class bhkNonSupportContactEvent;
-class bhkCharacterStateChangeEvent;
-class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;
-class TESForm;
-class BGSLocation;
 
 class Actor : public TESObjectREFR,
               public MagicTarget,
@@ -1002,7 +906,6 @@ public:
     static bool MountOrDismountHorse(BGSProcessContext& arContext, bool abRideHorse);
 };
 
-class IPackageDataAIWorldLocationHandle;
 
 class BGSProcedureTravelExecState : public IProcedureTreeExecState
 {

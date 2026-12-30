@@ -1,16 +1,12 @@
 #include "f4_common.h"
+#include "types/NiFloatInterpolator.h"
+#include "types/NiInterpolator.h"
 typedef uint64_t vfunc_t(...);
 
 class NiFloatInterpController;
-class NiFloatInterpolator;
-class NiInterpolator;
 class NiFloatInterpController {
 public:
     virtual void SynchronizePoseInterpolator(::NiInterpolator * pkInterp, unsigned short usIndex);
-};
-class NiFloatInterpolator {
-public:
-    void SetPoseValue(float);
 };
 
 extern uint8_t NiFloatInterpolator_ms_RTTI;

@@ -10,6 +10,9 @@
 #include "NiPoint3.h"
 #include <memory>
 #include "shared/NiColorA.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSConstructibleObject.h"
+#include "types/BGSBodyPart.h"
 
 // @f4 0x140bd69b0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -258,12 +261,9 @@ struct TESContainerChangedEvent;
 class HUDPerkVaultBoySwfDisplayEvent;
 class ShowingVATSCritAnim;
 class QuickContainerStateEvent;
-class BGSSoundDescriptorForm;
 class TESObjectREFR;
 class TESBoundObject;
-class BGSConstructibleObject;
 class QueuedFile;
-class BGSBodyPart;
 class NiAVObject;
 class NiNode;
 class VatsEffectTarget;

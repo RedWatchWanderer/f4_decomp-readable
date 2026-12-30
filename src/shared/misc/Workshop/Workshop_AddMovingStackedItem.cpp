@@ -7,6 +7,8 @@
 #include <new>
 #include <xmmintrin.h>
 #include "TESObjectREFR.h"
+#include "types/BGSKeyword.h"
+#include "types/NavMeshObstacleManager.h"
 extern __declspec(align(16)) const float DirectX_g_XMIdentityR3[4];
 extern const __m128 DirectX_g_XMOne;
 extern const __m128 DirectX_g_XMMask3;
@@ -171,9 +173,7 @@ static inline const ObjectHandle &ReadHandle(TESObjectREFR &child, ObjectHandle 
 static inline ReferenceMethods &Methods(TESObjectREFR &ref) {
     return **reinterpret_cast<ReferenceMethods **>(&ref);
 }
-class BGSKeyword : public TESForm {};
 class TESBoundObject : public TESForm {};
-class NavMeshObstacleManager;
 extern NavMeshObstacleManager *BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
 extern TESForm *WorkshopAcousticSpaceKeyword_DO_pForm;
 extern class TESObjectREFR *ExtraDataList_GetLinkedRefChild(ExtraDataList *self, class BGSKeyword *apKeyword,

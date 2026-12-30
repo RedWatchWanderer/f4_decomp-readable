@@ -4,14 +4,14 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkpConstraintQueryOut.h"
+#include "shared/hkpSolverResults.h"
 
 // @f4 0x1418de760
 namespace ns_hknpBreakableConstraintData_deepClone {
 class hkBool;
 class hkpConstraintQueryIn;
-class hkpConstraintQueryOut;
 struct hkpConstraintRuntime;
-class hkpSolverResults;
 
 class hkpConstraintData : public hkReferencedObject
 {

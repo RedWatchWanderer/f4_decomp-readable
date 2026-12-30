@@ -2,11 +2,13 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "shared/BSShader.h"
+#include "types/ImageSpaceTexture.h"
+#include "shared/NiTMallocInterface.h"
+#include "types/ImageSpaceEffectParam.h"
 
 // src: PC_PDB_2019 0x142897840 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts)
 
-class ImageSpaceTexture;
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -18,11 +20,6 @@ inline void* operator new(unsigned __int64 aSize)
     return MemoryManager::Instance().Allocate(aSize, 0, false);
 }
 
-// src: PDB 1.10.155 (the allocator policy of the arrays below)
-template <class T>
-class NiTMallocInterface
-{
-};
 
 // src: PDB 1.10.155 (members, the virtual destructor, SetSize, GetAt, SetAt and their parameters); SetAt keeps the count of
 // used slots and of non-empty ones as it stores
@@ -68,12 +65,6 @@ class NiTPrimitiveArray : public NiTArray<T, NiTMallocInterface<T> >
 {
 };
 
-// src: PDB 1.10.155 (the virtual destructor)
-class ImageSpaceEffectParam
-{
-public:
-    virtual ~ImageSpaceEffectParam();
-};
 
 // src: PDB 1.10.155 (the constructor, ResizeConstantGroup and its parameters, SetBlurClearMode; the size, 0x90)
 class ImageSpaceShaderParam : public ImageSpaceEffectParam

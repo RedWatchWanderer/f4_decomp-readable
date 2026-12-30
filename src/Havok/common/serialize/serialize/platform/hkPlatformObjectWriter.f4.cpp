@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkObjectWriter.h"
+#include "types/hkClass.h"
 
 // @f4 0x141934e50
 namespace ns_hkPlatformObjectWriter_Cache_dtor {
@@ -135,11 +137,6 @@ private:
 // The default platform layout the writer compares a requested host layout against.
 extern hkStructureLayout const hkStructureLayout_HostLayoutRules;
 
-class hkObjectWriter : public hkReferencedObject
-{
-public:
-    virtual ~hkObjectWriter() {}
-};
 
 class hkObjectCopier : public hkReferencedObject
 {
@@ -208,7 +205,6 @@ hkPlatformObjectWriter::hkPlatformObjectWriter(hkStructureLayout const& layout, 
 
 // @f4 0x1419351f0
 namespace ns_hkPlatformObjectWriter_writeObject {
-class hkClass { public: const char* getName() const; };
 namespace hkString { int strCmp(const char*,const char*); }
 extern hkClass hkClassClass;
 class hkStructureLayout;

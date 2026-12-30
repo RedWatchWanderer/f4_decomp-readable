@@ -12,6 +12,7 @@
 #include "NiPoint3A.h"
 #include "OBJ_REFR.h"
 #include "shared/HandleManager.h"
+#include "types/BGSIdleCollection.h"
 
 // @f4 0x140f53f10
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -158,7 +159,6 @@ class PackageLocation;
 class PackageTarget;
 enum PTYPE { kFlee = 22 };
 class TESPackageData;
-class BGSIdleCollection;
 class TESPackage : public TESForm {
 public:
 protected:

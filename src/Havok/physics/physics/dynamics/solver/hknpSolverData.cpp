@@ -15,6 +15,8 @@
 #include "hknpCollisionTypes.h"
 #include "shared/hkCachedHashMap.h"
 #include "fields/hknpSolverData.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
+#include "types/hkTaskGraph.h"
 
 // @f4 0x1418f42f0
 extern void hkBlockStreamBase_Stream_clear(uint64_t, uint64_t);
@@ -47,11 +49,6 @@ void hknpSolverData_clear(int64_t self,uint64_t jacobianAllocator,uint64_t tempA
 namespace ns_hknpSolverData_addImmediateContactConstraint {
 extern const hkUint8 hknpSpaceSplitter_s_cellPairToLinkIdlookup[][17];   // grid cell pair to link index
 
-class hkThreadLocalBlockStreamAllocator
-{
-public:
-    void clear();
-};
 
 class hkBlockStreamBase
 {
@@ -448,7 +445,6 @@ public:
     hkUint8 m_threadData3[0x3e0 - 0x3a8];
 };
 
-class hkTaskGraph;
 class hknpSimulationContext
 {
 public:
@@ -998,7 +994,6 @@ public:
     hkUint8 m_threadData3[0x3e0 - 0x3a8];
 };
 
-class hkTaskGraph;
 class hknpSimulationContext
 {
 public:
@@ -2088,7 +2083,6 @@ HashSlot* hkArrayBase_hknpSolverData_ThreadData_reserve(HashTable* table, HashSl
 
 // @f4 0x1418f63e0
 namespace ns_hkArrayBase_hknpCsAtomJacRange_reserve {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}

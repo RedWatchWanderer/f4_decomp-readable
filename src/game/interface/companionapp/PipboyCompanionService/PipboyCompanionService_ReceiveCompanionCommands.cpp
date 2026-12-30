@@ -1,6 +1,8 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <string>
+#include "types/PipboyCommand.h"
+#include "types/PipboyDataManager.h"
 
 inline void operator delete(void* memory) {
     MemoryManager::Instance().Deallocate(memory, false);
@@ -39,12 +41,6 @@ public:
     unsigned uiCommandId;
     bool bSuccess, bRefresh;
 };
-class PipboyCommand {
-public:
-    virtual ~PipboyCommand();
-    const PipboyCommandResult* Validate();
-    const PipboyCommandResult* Execute();
-};
 class BSCompanionConnection {
 public:
     enum MESSAGE_TYPE : unsigned char { commandResult = 6 };
@@ -53,7 +49,6 @@ public:
     void QueueMessage(const unsigned char*, size_t, MESSAGE_TYPE);
     void ClearReceptionQueue();
 };
-class PipboyDataManager;
 extern bool PipboyDataManager_IsDataAvailable(const PipboyDataManager*);
 extern PipboyDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 

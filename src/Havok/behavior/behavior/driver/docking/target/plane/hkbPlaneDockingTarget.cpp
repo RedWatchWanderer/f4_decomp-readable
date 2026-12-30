@@ -8,6 +8,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "types/hkbDockingTarget.h"
 
 // @f4 0x141a7f470
 namespace ns_hkbPlaneDockingTarget_ctor {
@@ -49,10 +50,6 @@ hkbPlaneDockingTarget::hkbPlaneDockingTarget(hkVector4f const& plane)
 }   // namespace ns_hkbPlaneDockingTarget_ctor
 
 // @f4 0x141a7f4a0
-namespace ns_hkbPlaneDockingTarget_getDockedTransform {
-class hkbDockingTarget : public hkReferencedObject
-{
-};
 
 class hkbPlaneDockingTarget : public hkbDockingTarget
 {
@@ -85,7 +82,6 @@ void hkbPlaneDockingTarget::getDockedTransform(const hkQsTransformf& undockedTra
         translation(3) = 1.0f;
     }
 }
-}   // namespace ns_hkbPlaneDockingTarget_getDockedTransform
 
 // @f4 0x141a7f530
 namespace ns_hkbPlaneDockingTarget_dtor {

@@ -15,12 +15,12 @@
 #include "Setting.h"
 #include "shared/HandleManager.h"
 #include "shared/BGSEquipIndex.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSKeyword.h"
 
 class Actor;
 class ActorValueInfo;
 class AlchemyItem;
-class BGSEquipSlot;
-class BGSKeyword;
 class ExtraDataList;
 class PlayerCharacter;
 class TESAmmo;

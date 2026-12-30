@@ -11,6 +11,7 @@
 #include "NiPoint3A.h"
 #include "NiTransform.h"
 #include "BSFixedString.h"
+#include "types/D3D11_MAPPED_SUBRESOURCE.h"
 
 // @f4 0x1428855a0
 #pragma push_macro("WITH_STATE")
@@ -667,7 +668,6 @@ namespace ns_BSEffectShader_SetupGeometry {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 enum D3D11_MAP { D3D11_MAP_WRITE_DISCARD = 4 };
-struct D3D11_MAPPED_SUBRESOURCE { void* pData; unsigned int RowPitch; unsigned int DepthPitch; };
 struct ID3D11Resource {};
 struct ID3D11Buffer : ID3D11Resource {};
 struct ID3D11VertexShader;

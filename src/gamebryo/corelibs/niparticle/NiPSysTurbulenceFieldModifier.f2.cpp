@@ -5,6 +5,8 @@
 #include <DirectXMath.h>
 #include <math.h>
 #include <cmath>
+#include "types/NiParticleInfo.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x141c7ae20
 namespace ns_NiPSysTurbulenceFieldModifier_CopyMembers {
@@ -57,16 +59,6 @@ bool NiPSysTurbulenceFieldModifier_IsEqual(NiPSysTurbulenceFieldModifier* self, 
 namespace ns_NiPSysTurbulenceFieldModifier_Update {
 using namespace DirectX;
 
-class NiParticleInfo {
-public:
-    NiPoint3 m_kVelocity;
-    float m_fAge;
-    float m_fLifeSpan;
-    float m_fLastUpdate;
-    unsigned short m_usGeneration;
-    unsigned short m_usCode;
-    unsigned int unknown1C;
-};
 
 class NiPSysData {
 public:
@@ -76,7 +68,6 @@ public:
     NiParticleInfo* m_pkParticleInfo;  // 0x90
 };
 
-class NiColorA;
 
 // src: PC_PDB_2019 0x141b12e50
 namespace BSRandom {

@@ -11,6 +11,9 @@
 #include "MemoryManager.h"
 #include "NiAVObject.h"
 #include "NiPointer.h"
+#include "types/NiTransformData.h"
+#include "types/NiCamera.h"
+#include "types/NiNode.h"
 
 // @f4 0x1404a3100
 namespace ns_BGSCameraShot_InitCamera {
@@ -38,10 +41,6 @@ struct NiRTTI {
   const NiRTTI *parent;
 };
 extern NiRTTI NiCamera_ms_RTTI, NiSingleInterpController_ms_RTTI, NiTransformInterpolator_ms_RTTI, NiPathInterpolator_ms_RTTI;
-struct NiTransformData {
-  char objectState[16];
-  unsigned short m_usNumRotKeys;
-};
 class NiObject {
 public:
   virtual ~NiObject();
@@ -115,7 +114,6 @@ struct CameraNodePtr {
     }
   }
 };
-class NiAVObject;
 struct BGSCameraShotContext {
   char locationState[0x60];
   struct SpringState {
@@ -133,7 +131,6 @@ struct BGSCameraShotContext {
   bool bResetSprings, bReferenceRelative, bSynchronizedAnimActive;
 };
 extern BGSCameraShotContext *BGSCameraShot_rContext;
-class NiCamera;
 struct NiUpdateData {
   float time;
   NiCamera* camera;
@@ -630,7 +627,6 @@ template void ConcreteFormFactory<BGSCameraShot, 99>::ConcreteObjectFormFactory_
 
 // @f4 0x1404a5ef0
 namespace ns_BGSCameraShotContext_dtor {
-class NiNode : public NiAVObject {};
 
 
 namespace BSModelDB { struct DBTraits {}; }

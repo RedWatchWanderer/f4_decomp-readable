@@ -13,6 +13,12 @@
 #include "NiTransform.h"
 #include "shared/NiColorA.h"
 #include "fields/BSShaderAccumulator.h"
+#include "types/BSEffectShaderData.h"
+#include "types/NiRTTI.h"
+#include "NiObject.h"
+#include "types/BSGeometry.h"
+#include "types/BSShaderProperty.h"
+#include "types/NiCamera.h"
 
 // @f4 0x14282cdd0
 namespace ns_BSShaderAccumulator_dtor {
@@ -348,7 +354,6 @@ public:
     BSShaderPropertyLightData kLightData;
 };
 
-class BSEffectShaderData;
 class BSShaderProperty : public NiRefObject {
 public:
     class RenderPassArray {
@@ -905,15 +910,7 @@ bool BSShaderAccumulator_RegisterObject_LocalMap(Context* context, Target* targe
 
 // @f4 0x14282d800
 namespace ns_BSShaderAccumulator_RegisterObject_ShadowMapOrMask {
-class NiRTTI;
 
-// Scene-graph object; only the RTTI getter is used here.
-class NiObject {
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 extern NiRTTI NVFlex_DebrisInstanceGroup_ms_RTTI;
 extern NiRTTI BSInstanceGroup_ms_RTTI;
@@ -1036,7 +1033,6 @@ namespace ns_BSShaderAccumulator_RegisterObject_LODOnly {
 // BSShaderAccumulator::RegisterObject_LODOnly
 // src: PC_PDB_2019 0x14282d900
 
-class BSGeometry;
 class BSShaderProperty;
 
 class BSRenderPass
@@ -1162,8 +1158,6 @@ bool BSShaderAccumulator::RegisterObject_LODOnly(BSShaderAccumulator* apAccumula
 // @f4 0x14282d980
 namespace ns_BSShaderAccumulator_RegisterObject_VatsMask {
 // src: PC_PDB_2019 0x14282d980
-class BSGeometry;
-class BSShaderProperty;
 class BSRenderPass { public: char pad0[0x48]; int field48; };
 class BSShaderAccumulator
 {
@@ -1483,7 +1477,6 @@ struct BSBatchRenderer
 };
 
 // src: PDB 1.10.155
-class NiCamera;
 struct BSShaderAccumulator
 {
     uint8_t          pad000[0x10];

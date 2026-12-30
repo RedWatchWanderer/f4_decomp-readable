@@ -13,6 +13,9 @@
 #include "shared/BGSSaveGameBuffer.h"
 #include "Actor.h"
 #include "BSPointerHandle.h"
+#include "types/CombatAttackData.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x141164d70
 namespace ns_CombatBehaviorContextMelee_dtor {
@@ -48,10 +51,6 @@ public:
     TBO_InstanceData* pInstanceData;
 };
 
-struct CombatAttackData
-{
-    uint32_t unk00[4];
-};
 
 template <class T>
 class CombatAttackDataArray : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -232,8 +231,6 @@ public:
     virtual ~CombatObjectBase();
 };
 
-class CombatObjectSaveLoadManager;
-class BGSLoadGameBuffer;
 template<class T, class Manager, class Save, class Load>
 class CombatObjectT : public CombatObjectBase {};
 class CombatObject : public CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> {};

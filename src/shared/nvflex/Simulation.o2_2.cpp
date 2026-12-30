@@ -7,6 +7,7 @@
 #include <new>
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/FlexParams.h"
 
 // @f4 0x14026c720
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -90,11 +91,6 @@ class bhkNPCollisionObject {
 public:
     static bhkNPCollisionObject* Getbhk(const hknpBody&);
     bool IsTrigger() const;
-};
-struct FlexParams {
-    int mNumIterations;
-    float mGravity[3];
-    float mRadius;
 };
 struct FlexSolver;
 extern const char str_NVFlex_Simulation_updateCollisionGeometr[], str_Collect_Havok_Ids[];

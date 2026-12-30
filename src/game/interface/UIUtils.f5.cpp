@@ -12,6 +12,7 @@
 #include "NiRefObject.h"
 #include <float.h>
 #include <xmmintrin.h>
+#include "types/NiCamera.h"
 
 // @f4 0x1412c1830
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -71,10 +72,6 @@ class BSSceneGraph {
 public:
   char sceneInfo[0x15c];
   float fov;
-};
-class NiCamera {
-public:
-  bool WindowPointToRay(long, long, NiPoint3 &, NiPoint3 &, float, float) const;
 };
 class BSShaderUtil {
 public:

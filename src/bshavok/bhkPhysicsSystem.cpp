@@ -22,12 +22,13 @@
 #include "NiObject.h"
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "fields/bhkPhysicsSystem.h"
+#include "types/NiStream.h"
+#include "types/hknpPhysicsSystem.h"
+#include "types/hkClass.h"
 
 // @f4 0x141d83730
 namespace ns_bhkPhysicsSystem_LoadBinary {
-struct NiStream;
 struct hknpPhysicsSystemData;
-struct hknpPhysicsSystem;
 struct hkReferencedObject;
 
 struct NiObject
@@ -199,9 +200,6 @@ class hknpPhysicsSystemData : public hkReferencedObject
 {
 };
 
-class hknpPhysicsSystem : public hkReferencedObject
-{
-};
 
 class bhkWorld;
 
@@ -748,12 +746,9 @@ void bhkPhysicsSystem_CreateInstanceImpl(Obj* self, unsigned __int64 a) { bhkWor
 }   // namespace ns_bhkPhysicsSystem_CreateInstanceImpl
 
 // @f4 0x141d84f20
-namespace ns_bhkRagdollSystem_LoadBinary {
 // src: PC_PDB_2019 0x141d84f20
 // bhkRagdollSystem::LoadBinary -- virtual slot 27
 
-class NiStream {};
-class hkClass {};
 
 extern "C" hkClass const& hknpRagdollData_staticClass();
 
@@ -779,7 +774,6 @@ void bhkRagdollSystem::LoadBinary(NiStream& arStream)
         old->removeReference();
     m_pkSystemData = fresh;
 }
-}   // namespace ns_bhkRagdollSystem_LoadBinary
 
 // @f4 0x141d84fb0
 void NiObject_LinkObject();
@@ -887,21 +881,6 @@ bhkRagdollSystem* bhkRagdollSystem_CreateObject()
 // @f4 0x141d85ca0
 namespace ns_bhkRagdollSystem_ctor_hknpRagdollData {
 
-// src: Havok (hkRefPtr<T>)
-template <class T>
-class hkRefPtr
-{
-public:
-    hkRefPtr() : m_pntr(0) {}
-    hkRefPtr(T* e)
-    {
-        if (e)
-            e->addReference();
-        m_pntr = e;
-    }
-
-    T* m_pntr;
-};
 
 // src: Havok (hknpPhysicsSystemData / hknpRagdollData, layout only)
 class hknpPhysicsSystemData : public hkReferencedObject
@@ -912,7 +891,6 @@ class hknpRagdollData : public hknpPhysicsSystemData
 {
 };
 
-class hknpPhysicsSystem;
 
 // src: PC_PDB_2019 (NiObject, reduced)
 class NiObject

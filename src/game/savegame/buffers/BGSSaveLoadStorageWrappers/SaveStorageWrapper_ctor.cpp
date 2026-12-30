@@ -1,9 +1,9 @@
 #include "f4_common.h"
 #include <memory>
+#include "types/BGSSaveLoadFile.h"
 
 // src: PC_PDB_2019 0x140d0a370
 
-class BGSSaveLoadFile;
 
 namespace BSStorageDefs { class StreamBuffer; }
 
@@ -54,11 +54,6 @@ inline void operator delete(void* apMemory)
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apMemory, false);
 }
 
-class BGSSaveLoadFile
-{
-public:
-    unsigned int GetFilePosition();
-};
 
 class BSStorageFlags
 {

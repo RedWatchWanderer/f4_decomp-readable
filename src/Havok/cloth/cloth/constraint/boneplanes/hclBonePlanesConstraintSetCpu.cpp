@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "types/hclTransformSetUsageTracker.h"
 
 // @f4 0x141f7e920
 namespace ns_hclBonePlanesConstraintSet_ctor_hclBonePlanesConstraintSetCpu {
@@ -140,10 +141,6 @@ struct hclTransformSetUsage {
     };
 };
 
-class hclTransformSetUsageTracker {
-public:
-    void flagTransformRead(unsigned int setIdx, unsigned int transformIdx, hclTransformSetUsage::Component comp);
-};
 
 struct Entry32_f7e9f0 {
     char pad[0x12];

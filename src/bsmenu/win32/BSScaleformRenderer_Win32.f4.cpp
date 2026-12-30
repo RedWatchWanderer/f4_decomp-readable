@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include <memory>
 #include <utility>
+#include "types/SFRendererInitializedEvent.h"
 
 // @f4 0x14204d440
 namespace ns_BSScaleformRenderer_ctor {
@@ -536,10 +537,6 @@ namespace
     };
 }
 
-// src: PDB 1.10.155 (struct)
-struct SFRendererInitializedEvent
-{
-};
 
 // src: PDB 1.10.155 (class template BSTEventSource: the lock, the three sink arrays named by offset, and the notifying flag)
 template <class Event>

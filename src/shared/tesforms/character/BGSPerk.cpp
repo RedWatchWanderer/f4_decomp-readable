@@ -29,6 +29,8 @@
 #include "BSPointerHandle.h"
 #include "shared/TESCondition.h"
 #include "fields/BGSPerk.h"
+#include "types/TESObjectCELL.h"
+#include "types/TESConditionItem.h"
 
 // @f4 0x14056f1c0
 namespace ns_BGSPerk_lambda_3763db3e_ctor {
@@ -674,7 +676,6 @@ struct Unknown_FileMap {
 
 // The plugin file being read.  src: PC_PDB_2019 TESFile, f4decomp_symbols.json (TESFile methods)
 class BSFile;
-class TESObjectCELL;
 class TESFile {
 public:
     CHUNK_ID GetTESChunk();
@@ -1485,7 +1486,6 @@ void BGSPerk::ValidatePerkChains()
 }   // namespace ns_BGSPerk_ValidatePerkChains
 
 // @f4 0x1405706b0
-namespace ns_BGSPerk_InitializeData {
 // Sets a perk form's data to its defaults: one rank, playable, no next perk and no sound.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -1525,7 +1525,6 @@ void BGSPerk::InitializeData()
     nextPerk = 0;
     sound = 0;
 }
-}   // namespace ns_BGSPerk_InitializeData
 
 // @f4 0x1405706e0
 namespace ns_BGSPerk_ClearData {
@@ -2274,11 +2273,6 @@ int BGSPerk_PerkEntryPrioritySortFunction(const Entry* left, const Entry* right)
 
 // @f4 0x140571090
 namespace ns_BGSPerk_ApplyPerk {
-class Actor
-{
-public:
-    void ResetCachedValuesForPerk();
-};
 
 class BGSPerk;
 
@@ -2339,7 +2333,6 @@ public:
     iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(Allocator::data) + size); }
 };
 
-class TESConditionItem;
 class BGSPerk : public TESForm
 {
 public:
@@ -5293,7 +5286,6 @@ unsigned int BGSPerkEntry_GetRank(UnkObject* self) {
 }   // namespace ns_BGSPerkEntry_GetRank
 
 // @f4 0x140573800
-namespace ns_BGSAbilityPerkEntry_GetType {
 // src: RTTI .?AVBGSAbilityPerkEntry@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSAbilityPerkEntry {
@@ -5306,7 +5298,6 @@ uint32_t BGSAbilityPerkEntry::GetType()
 {
     return 1;
 }
-}   // namespace ns_BGSAbilityPerkEntry_GetType
 
 // @f4 0x140573810
 namespace ns_BGSEntryPointPerkEntry_GetType {

@@ -1,20 +1,13 @@
 // Functions of Havok/common/base/thread/jobqueue/hkJobQueue in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/hkSemaphore.h"
 
 // @f4 0x1418ef9b0
 namespace ns_hkJobQueue_setMasterThreadFinishingFlags {
 // Windows critical section (the kit has no windows.h)
-class _RTL_CRITICAL_SECTION_DEBUG;
-struct _RTL_CRITICAL_SECTION
-{
-	_RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-	long LockCount;
-	long RecursionCount;
-	void* OwningThread;
-	void* LockSemaphore;
-	unsigned __int64 SpinCount;
-};
 
 // Windows kernel32 (winbase.h)
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* lpCriticalSection);
@@ -43,7 +36,6 @@ inline void hkCriticalSection::leave()
 }
 
 // Havok 2014.1 hkSemaphore.h, hkSemaphoreBusyWait.h
-class hkSemaphore;
 typedef hkSemaphore hkSemaphoreBusyWait;
 void hkSemaphore_release_hkWin32Semaphore_2(hkSemaphoreBusyWait* semaphore, int count);   // hkSemaphore::release
 
@@ -196,16 +188,6 @@ void hkJobQueue::unlockQueue(DynamicData* dynamicDataStorage)
 // @f4 0x1418efa40
 namespace ns_hkJobQueue_setQueueCapacityForJobType {
 // Windows critical section (the kit has no windows.h)
-class _RTL_CRITICAL_SECTION_DEBUG;
-struct _RTL_CRITICAL_SECTION
-{
-	_RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-	long LockCount;
-	long RecursionCount;
-	void* OwningThread;
-	void* LockSemaphore;
-	unsigned __int64 SpinCount;
-};
 
 // Windows kernel32 (winbase.h)
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* lpCriticalSection);
@@ -234,7 +216,6 @@ inline void hkCriticalSection::leave()
 }
 
 // Havok 2014.1 hkSemaphore.h, hkSemaphoreBusyWait.h
-class hkSemaphore;
 typedef hkSemaphore hkSemaphoreBusyWait;
 
 // hkString::memCpy (8-byte jump to memcpy; the shared map names this address memSet)

@@ -1,6 +1,7 @@
 // Functions of Havok/common/serialize/util/xml/hkFloatParseUtil in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkFloatParseUtil.h"
 
 // @f4 0x1419432b0
 int hkFloatParseUtil_getFloatType(float value)
@@ -183,7 +184,6 @@ void hkFloatParseUtil::calcFloatTextWithPoint(double a, hkStringBuf& buf)
 }   // namespace ns_hkFloatParseUtil_calcFloatTextWithPoint_double
 
 // @f4 0x141943680
-namespace ns_hkFloatParseUtil_parseFloat {
 // src: PC_PDB_2019 0x141943680
 // Havok/Common/Serialize/Util/Xml/hkFloatParseUtil.cpp
 
@@ -197,11 +197,6 @@ struct hkSubString
 extern const char* const s_textLut[];
 extern const int hkFloatParseUtil_s_valuesLut[];
 
-class hkFloatParseUtil
-{
-public:
-    static hkResult parseFloat(const hkSubString& str, float& valueOut);
-};
 
 hkResult hkFloatParseUtil::parseFloat(const hkSubString& str, float& valueOut)
 {
@@ -237,4 +232,3 @@ special:
     } while ((intptr_t)text < (intptr_t)"-1.#INF00");
     return HK_FAILURE;
 }
-}   // namespace ns_hkFloatParseUtil_parseFloat

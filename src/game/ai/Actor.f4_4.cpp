@@ -28,6 +28,13 @@
 #include "hknpCollisionTypes.h"
 #include "hkAabb16.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSAnimationGraphManager.h"
+#include "types/BSAnimationGraphChannel.h"
+#include "types/ActiveEffect.h"
 
 // @f4 0x140d77690
 namespace ns_Actor_SetPosition {
@@ -188,20 +195,16 @@ namespace ns_Actor_AttachWeapon {
 // types; untouched ranges are gaps named by their offset)
 
 class Actor;
-class BGSEquipSlot;
 class EquippedItemData;
 class EquippedWeaponData;
 class TESObjectWEAP;
-struct BSMovementDataChangedEvent;
 struct BSTransformDeltaEvent;
-struct BSSubGraphActivationUpdate;
 struct bhkCharacterMoveFinishEvent;
 struct bhkNonSupportContactEvent;
 struct bhkCharacterStateChangeEvent;
 struct MovementMessageUpdateRequestImmediate;
 struct ActorCPMEvent;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 
 namespace BGSInventoryListEvent
 {
@@ -387,8 +390,6 @@ public:
 
 
 
-class BSAnimationGraphManager;
-class BSAnimationGraphChannel;
 class BShkbAnimationGraph;
 template <class TElement> class BSScrapArray;
 template <class T, template <class> class TRef> class BSTSmartPointer;
@@ -630,7 +631,6 @@ namespace ns_Actor_ChangeProcessLevel_bool {
 // src: PDB 1.10.155 (field layouts, virtual slots and enumerators)
 class Actor;
 class ActorMover;
-class ActiveEffect;
 class TESObjectREFR;
 class TESObjectCELL;
 class TESPackage;

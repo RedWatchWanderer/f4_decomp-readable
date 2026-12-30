@@ -1,13 +1,9 @@
 #include "f4_common.h"
 #include "fields/Sky.h"
+#include "types/Sky.h"
 
-class Sky;
 class TESForm;
 void Sky_SetCurrentClimate(uint8_t *self,uint8_t *a1,bool a2);
-class Sky {
-public:
-    void ResetWeather();
-};
 class TESForm {
 public:
     static ::TESForm * GetFormByNumericID(unsigned int);

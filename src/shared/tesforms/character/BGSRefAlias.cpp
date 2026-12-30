@@ -35,6 +35,11 @@
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
 #include "shared/ScatterEntry.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSLocationRefType.h"
+#include "types/BGSMessage.h"
+#include "types/TESFaction.h"
+#include "types/QueuedPromoteQuestTask.h"
 
 // @f4 0x140579de0
 namespace ns_BGSRefAlias_lambda_3917b636_operator_call {
@@ -399,7 +404,6 @@ void BGSRefAlias_KillSDM()
 
 // @f4 0x14057b8d0
 namespace ns_BGSRefAlias_GetLinkedRef {
-class BGSKeyword;
 class TESQuest;
 class BGSRefAlias;
 
@@ -520,7 +524,6 @@ public:
     uint32_t uiFlags;
 };
 
-class TESCondition;
 class BGSRefAlias : public BGSBaseAlias
 {
 public:
@@ -579,7 +582,6 @@ class TESForm {
     }
 };
 class TESQuest : public TESForm {};
-class BGSLocationRefType : public TESForm {};
 class TESBoundObject : public TESForm {};
 class TESNPC : public TESForm {
   public:
@@ -593,10 +595,7 @@ class TESPackage : public TESForm {
     TESQuest *ownerQuest;
     unsigned resolvedOwnerID();
 };
-class BGSMessage : public TESForm {};
-class BGSKeyword : public TESForm {};
 class SpellItem : public TESForm {};
-class TESFaction : public TESForm {};
 class TESLevItem : public TESForm {};
 class BGSVoiceType : public TESForm {};
 
@@ -1120,7 +1119,6 @@ public:
     static bool GetSmartPointer(RefHandle& h, NiPointer<T>& out) throw();
 };
 
-class QueuedPromoteQuestTask;
 class TESQuest {
 public:
     char pad00[0xf4];

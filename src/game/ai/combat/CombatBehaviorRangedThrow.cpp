@@ -29,6 +29,12 @@
 #include "BSTSingletonImplicit.h"
 #include "shared/HandleTarget.h"
 #include "fields/CombatBehaviorThread.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "TESForm.h"
+#include "types/TBO_InstanceData.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatBehaviorTreeCreateContextNodeBase.h"
+#include "types/CombatBehaviorThread.h"
 
 // @f4 0x1408996f0
 namespace ns_CombatBehaviorRangedThrow_lambda_3763db3e_ctor {
@@ -291,7 +297,6 @@ class CombatObject : public NiRefObject
 {
 };
 
-class CombatObjectSaveLoadManager;
 
 template <class Base, class Manager, class SaveBuffer, class LoadBuffer>
 class CombatObjectT
@@ -304,8 +309,6 @@ class CombatProjectileAimController : public CombatObject
 {
 };
 
-class TESForm;
-class TBO_InstanceData;
 class BGSObjectInstance
 {
 public:
@@ -1974,7 +1977,6 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextThrow>::EnterConte
 // @f4 0x14089bba0
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextThrow_Exit {
 class CombatBehaviorThread;
-class CombatBehaviorTreeNode;
 
 template <unsigned int N>
 class BSTSmallArrayHeapAllocator
@@ -2031,14 +2033,6 @@ public:
 
 typedef CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextThrow, CombatBehaviorContextBase> > ThrowBlackboardMembers;
 
-class CombatBehaviorTreeCreateContextNodeBase
-{
-public:
-    virtual ~CombatBehaviorTreeCreateContextNodeBase();
-    virtual void Enter(CombatBehaviorThread* apThread) const;
-    virtual void Execute(CombatBehaviorThread* apThread) const;
-    virtual void Exit(CombatBehaviorThread* apThread) const;
-};
 
 template <class T>
 class CombatBehaviorTreeCreateContextNode : public CombatBehaviorTreeCreateContextNodeBase
@@ -2113,11 +2107,6 @@ struct CombatProjectileAimController;
 extern void __fastcall CombatProjectileAimController_StopFiring(CombatProjectileAimController* controller);
 
 
-// src: PDB 1.10.155
-struct CombatBehaviorThread
-{
-    CombatBehaviorStack Stack;
-};
 
 // src: PDB 1.10.155 (CombatBehaviorTreeNodeObjectBase<CombatBehaviorThrow>::Exit)
 void __fastcall CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_Exit(void* self, CombatBehaviorThread* apThread)

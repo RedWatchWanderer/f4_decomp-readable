@@ -9,6 +9,7 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include "BaseFormComponent.h"
+#include "types/BGSListForm.h"
 
 // @f4 0x140145a20
 namespace ns_BGSOverridePackCollection_ctor {
@@ -97,14 +98,12 @@ void BGSOverridePackCollection_ClearDataComponent()
 }
 
 // @f4 0x140145ab0
-namespace ns_BGSOverridePackCollection_CopyComponent {
 // Copies the six override package lists of another override package collection.
 // Written from the game's code with CommonLibF4's names.
 
 
 // Private stand-ins until include/ has the types.
 
-class BGSListForm;
 
 
 // src: RTTI (BGSOverridePackCollection), members after CommonLibF4 FormComponents.h
@@ -136,7 +135,6 @@ void BGSOverridePackCollection::CopyComponent(BaseFormComponent* copy)
         elevatorOverRidePackList = other->elevatorOverRidePackList;
     }
 }
-}   // namespace ns_BGSOverridePackCollection_CopyComponent
 
 // @f4 0x140145cb0
 namespace ns_BGSOverridePackCollection_InitComponent {

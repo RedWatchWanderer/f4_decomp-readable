@@ -44,6 +44,22 @@
 #include "shared/SmartPtr.h"
 #include "shared/OwnedObject.h"
 #include "shared/Handler.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatPathingGoalPolicyDistract.h"
+#include "shared/CombatTargetLocationSearch.h"
+#include "types/TESObjectCELL.h"
+#include "shared/TESObjectWEAP.h"
+#include "types/ActionInput.h"
+#include "types/CombatBehavior.h"
+#include "types/BGSWorldLocation.h"
+#include "types/CombatPathingGoalPolicyFlank.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/CombatObjectSharedSaveLoadManager.h"
+#include "shared/CombatBehaviorStack.h"
+#include "types/CombatPathManager.h"
 
 // @f4 0x141117180
 namespace ns_CombatBehaviorContextFlankingMovement_CheckShouldStalk {
@@ -53,7 +69,6 @@ namespace ns_CombatBehaviorContextFlankingMovement_CheckShouldStalk {
 class Actor;
 class CombatInventory;
 class CombatTargetLocation;
-class TESObjectCELL;
 
 // The stalk range setting (src: PC_PDB_2019, the global fCombatFlankingStalkRange in the shared map)
 extern SettingT<GameSettingCollection> fCombatFlankingStalkRange;
@@ -298,7 +313,6 @@ bool CombatBehaviorContextFlankingMovement::CheckShouldStalk() const
 
 // @f4 0x141117370
 namespace ns_CombatBehaviorContextFlankingMovement_CheckShouldStop {
-class TESObjectWEAP;
 
 class BSHandleRefObject : public NiRefObject
 {
@@ -463,15 +477,6 @@ public:
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
 
-class ActionInput
-{
-public:
-	struct Data
-	{
-		BGSEquipIndex kEquipIndex;
-		Data(BGSEquipIndex akEquipIndex) { kEquipIndex = akEquipIndex; }
-	};
-};
 
 extern const float real_3f800000;
 
@@ -814,11 +819,6 @@ public:
 	NiPointer<CombatTargetLocation> spTargetLocation;
 };
 
-class CombatBehavior
-{
-protected:
-	bool CheckTargetChanged();
-};
 
 class CombatTargetLocationSearch : public RefCounted
 {
@@ -1423,10 +1423,6 @@ extern CombatPath *CombatPathUtilities_CreatePath(Actor *, Actor *, float,
 extern void *NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(NiPointer<CombatPath> *, CombatPath *);
 extern SettingT<GameSettingCollection> fCombatFlankingStalkTimeMax,
     fCombatFlankingStalkRange;
-class CombatBehavior {
-protected:
-  bool CheckTargetChanged();
-};
 class CombatBehaviorStalk : public CombatBehavior {
 public:
   NiPointer<CombatPath> spPath;
@@ -1533,11 +1529,6 @@ struct ActorRef {
 };
 
 
-class BGSWorldLocation {
-public:
-  NiPoint3 Point;
-  TESForm *pSpace;
-};
 // The member returns its location in the caller's buffer passed after this.
 extern BGSWorldLocation *TESObjectREFR_GetWorldLocation(const TESObjectREFR *, BGSWorldLocation *);
 
@@ -2260,8 +2251,6 @@ public:
     char pad[0x110];
 };
 // src: RTTI
-class CombatPathingGoalPolicyDistract {};
-// src: RTTI
 template<class B, class G, class S> class CombatPathBuilderT : public B {
 public:
     CombatPathBuilderT(const NiPointer<NiRefObject>& actor, void* data) : B(actor, data) {}
@@ -2298,8 +2287,6 @@ public:
     static void operator delete(void* p);
     char pad[0x1c8];
 };
-// src: RTTI
-class CombatPathingGoalPolicyFlank {};
 // src: RTTI
 template<class B, class G, class S> class CombatPathBuilderT : public B {
 public:
@@ -3112,7 +3099,6 @@ public:
 };
 
 // One running behavior tree.  src: RTTI
-class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -3352,8 +3338,6 @@ public:
 };
 
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
-};
 
 template<class T, class Alloc, uint32_t PageSize>
 class BSTObjectArena : public Alloc {
@@ -3814,9 +3798,6 @@ public:
 };
 
 
-struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase
-{
-};
 
 template <class T, class TAllocator, unsigned int PageCapacity>
 class BSTObjectArena : protected TAllocator
@@ -4189,15 +4170,6 @@ bool CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyFlank>::GetNodeCon
 
 // @f4 0x1411349d0
 namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextFlankingMovement {
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual uint8_t GetVersion();
-    void LoadDataEndian(void* apDst, uint32_t auiSize, uint32_t auiElemSize);
-    bool LoadFormID(uint32_t& aruiFormID);
-};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
-class CombatBehaviorTreeNode;
 
 
 
@@ -4208,8 +4180,6 @@ public:
     void LoadGame(BGSLoadGameBuffer* apBuffer);
 };
 
-class CombatObjectSaveLoadManager;
-class CombatObjectSharedSaveLoadManager;
 
 class CombatRefBase {
 public:
@@ -4261,14 +4231,6 @@ public:
     }
 };
 
-class CombatBehaviorStack {
-public:
-    uint8_t* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
-
-    void CheckBuffer(uint32_t auiNewSize);
-};
 
 class CombatBehaviorThread {
 public:
@@ -4565,7 +4527,6 @@ void CombatPathRequest_LoadGame_CombatPathingGoalPolicyFlankDistant(RefPtr* dest
 
 // @f4 0x141135080
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract {
-class BGSLoadGameBuffer;
 class CombatPathManager;
 class MemoryManager;
 
@@ -4782,7 +4743,6 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* apInstanceBuffer, unsigned int* apuiInitFence);
 extern void MemoryManager_Deallocate(MemoryManager* self, void* apMem, bool abAlignmentRequired);
 
-class BGSLoadGameBuffer;
 
 class CombatObject : public NiRefObject {};
 
@@ -4841,7 +4801,6 @@ public:
 };
 
 class CombatPath;
-class CombatPathManager;
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 extern bool CombatPathManager_SetPath(CombatPathManager* self, const CombatPath* apPath, const BSTSmartPointerRequest& arspRequest, const BSTSmartPointerSolution& arspPath);
 extern bool CombatPathManager_QueueRequest(CombatPathManager* self, const CombatPath* apPath, const BSTSmartPointerRequest& arspRequest);
@@ -4899,7 +4858,6 @@ void CombatPathT::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 namespace ns_CombatPathT_LoadGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
-class BGSLoadGameBuffer;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -5038,7 +4996,6 @@ public:
   void CombatPathingSearchPolicyFlank_LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) throw();
   char cLayout2[0x18];
 };
-class CombatPathingGoalPolicyDistract;
 
 template <class G, class S> class CombatPathingRequestGeneric;
 template <class T> class CombatPathRequest {
@@ -5087,7 +5044,6 @@ void CombatPathT<CombatCoveredPath,
 
 // @f4 0x141135f40
 namespace ns_CombatPathT_LoadGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract {
-class BGSLoadGameBuffer;
 class CombatPathManager;
 class CombatPath;
 class MemoryManager;
@@ -5350,7 +5306,6 @@ public:
     }
 };
 
-class CombatTargetLocationSearch;
 class CombatPathingSearchPolicyFlank {
 public:
     uint8_t base[0x18];

@@ -1,20 +1,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkStreamReader.h"
 
-// Havok stream reader (private stand-in until the shared headers have it). Virtual slots in Havok order:
-// hkBaseObject, hkReferencedObject, then the reader's own isOk, read, skip and peek.
-class hkStreamReader
-{
-public:
-    virtual ~hkStreamReader() {}
-    virtual void __first_virtual_table_function__() {}
-    virtual const void* getClassType() const { return nullptr; }
-    virtual void calcContentStatistics(void* collector, const void* cls) const {}
-    virtual bool isOk() const = 0;
-    virtual int read(void* buf, int nbytes) = 0;
-    virtual int skip(int nbytes) = 0;                 // slot 6
-    virtual int peek(void* buf, int nbytes) = 0;      // slot 7
-};
 
 // the array insertion of this translation unit is defined in the library, not expanded here
 template<> void hkArrayBase<char>::_insertAt(hkMemoryAllocator& alloc, int i, const char* a, int numElems);

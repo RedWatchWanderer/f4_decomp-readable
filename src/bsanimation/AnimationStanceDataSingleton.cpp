@@ -33,6 +33,7 @@
 #include "shared/BSAutoLockWriteLockPolicy.h"
 #include "BSTSingletonSDM.h"
 #include "BSTSingletonImplicit.h"
+#include "types/IAnimationStanceData.h"
 
 // @f4 0x1416ab540
 namespace ns_AnimationStanceDataSingleton_InitSDM {
@@ -2249,7 +2250,6 @@ namespace ns_BSTSingletonImplicit_QInstance_IAnimationStanceData {
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-class IAnimationStanceData;
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_IAnimationStanceData_4;

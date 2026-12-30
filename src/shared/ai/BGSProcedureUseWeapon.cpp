@@ -42,6 +42,22 @@
 #include "AITimeStamp.h"
 #include "shared/Form.h"
 #include "fields/BGSProcedureUseWeaponExecState.h"
+#include "types/BGSAttackData.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSListForm.h"
+#include "types/BGSProcedureCleanUpContext.h"
+#include "types/BGSVisitProceduresInitActorLocation.h"
+#include "types/BGSTopicSubtypeUnion.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/WeaponFiredEvent.h"
+#include "shared/IAIWorldLocation.h"
+#include "types/BGSProcedureTravelExecState.h"
+#include "TESObjectREFR.h"
+#include "types/IPackageDataAIWorldLocationHandle.h"
+#include "types/TBO_InstanceData.h"
+#include "types/EquippedItemData.h"
 
 // @f4 0x14070ecc0
 namespace ns_BGSProcedureUseWeapon_lambda_3763db3e_ctor {
@@ -312,18 +328,12 @@ namespace ns_BGSProcedureUseWeapon_ProcessLow {
 // and template arguments of the stand-in types; template parameter names (T0, TSecond, ...) and the typedef names are
 // ours; bytes no member names are gaps named by their offset)
 
-class BGSListForm;
 class BGSProcessContext;
 class TESObjectCELL;
 class TESWorldSpace;
 class BGSPackageFlagOverrides;
-class BGSProcedureCleanUpContext;
 class BGSProcedureTravelExecState;
 class BGSProcedureUseWeaponExecState;
-class BGSVisitProceduresInitActorLocation;
-class BGSTopicSubtypeUnion;
-class BGSSaveFormBuffer;
-class BGSLoadFormBuffer;
 class CustomActorPackageData;
 class IAIWorldLocation;
 class IPackageDataTypeCheck;
@@ -874,8 +884,6 @@ void BGSProcedureUseWeapon::ProcessLow(BGSProcessContext& arContext) const
 }   // namespace ns_BGSProcedureUseWeapon_ProcessLow
 
 // @f4 0x1407115c0
-namespace ns_BGSProcedureUseWeaponExecState_ctor {
-class WeaponFiredEvent;
 
 
 
@@ -883,8 +891,6 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 void TESObjectWEAP_RegisterWeaponFiredEvent(void* sink) throw();
 
-class IAIWorldLocation;
-class BGSProcedureTravelExecState;
 class TESBoundObject;
 class BGSProcedureUseWeaponExecState : public BGSTypedItem<BGSProcedureUseWeaponExecState, IProcedureTreeExecState>, public BSTEventSink<WeaponFiredEvent>
 {
@@ -908,7 +914,6 @@ BGSProcedureUseWeaponExecState::BGSProcedureUseWeaponExecState() throw() : ptr10
     pair44[0] = pair44[1] = 0.0f;
     TESObjectWEAP_RegisterWeaponFiredEvent(static_cast<BSTEventSink<WeaponFiredEvent>*>(this));
 }
-}   // namespace ns_BGSProcedureUseWeaponExecState_ctor
 
 // @f4 0x140711630
 namespace ns_BGSProcedureUseWeaponExecState_dtor {
@@ -1263,7 +1268,6 @@ public:
     Handle m_handle;
 };
 
-class TESObjectREFR;
 
 
 // src: symbol map (BGSLoadGameBuffer)
@@ -1294,10 +1298,6 @@ public:
     virtual ~IPackageDataAIWorldLocationHandleBase();
 };
 
-// src: RTTI (IPackageDataAIWorldLocationHandle)
-class IPackageDataAIWorldLocationHandle : public IPackageDataAIWorldLocationHandleBase, public IPackageData
-{
-};
 
 
 // src: PC_PDB_2019 (CustomActorPackageData)
@@ -2689,7 +2689,6 @@ BSScrapArray16* BSScrapArray_BSTTuple_NiPointer_BGSAttackData_float_ctor(BSScrap
 // @f4 0x1407132b0
 namespace ns_BSTArray_ctor_BGSAttackData {
 // The scrap-heap array allocator (src: RTTI, ??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@).
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -2790,8 +2789,6 @@ BGSProcedureUseWeapon::BGSProcedureUseWeapon()
 namespace ns_EquippedItem_ctor_BGSProcedureUseWeapon {
 // EquippedWeapon layout: two counted-pointer words at +0/+8, a qword at +0x10,
 // an int at +0x18 and a qword at +0x20.
-class TESForm;
-class TBO_InstanceData;
 struct EquippedWeapon {
     TESForm* ptr00;
     TBO_InstanceData* ptr08;
@@ -2955,67 +2952,7 @@ OwnedRef** NiPointer_EquippedItemData_operator_assign_BGSProcedureUseWeapon(Owne
 // @f4 0x1407135c0
 namespace ns_EquippedItem_operator_assign {
 
-// The engine's counted pointer: a private stand-in. It releases its object through its own Release member.
-// src: PDB 1.10.155 (class name, member names, Acquire, Release and their parameter name)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(NULL) {}
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        if (m_pObject)
-        {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer() { Release(m_pObject); }
 
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-        {
-            apObject->IncRefCount();
-        }
-        return apObject;
-    }
-    void Release(T* apObject)
-    {
-        if (apObject)
-        {
-            apObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(const NiPointer& rhs)
-    {
-        if (m_pObject != rhs.m_pObject)
-        {
-            T* pOld = m_pObject;
-            m_pObject = Acquire(rhs.m_pObject);
-            Release(pOld);
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOld);
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-class EquippedItemData;
 
 class BGSObjectInstance
 {
@@ -3039,10 +2976,6 @@ public:
     NiPointer<EquippedItemData> spData;
 };
 
-class EquippedItemData : public NiRefObject
-{
-public:
-};
 
 // src: PC_PDB_2019 0x1407135c0 (function name)
 // src: PDB 1.10.155 (class names, member names, member types)
@@ -3060,7 +2993,6 @@ EquippedItem& EquippedItem::operator=(const EquippedItem& rhs)
 namespace ns_EquippedWeapon_operator_assign {
 
 
-class EquippedItemData;
 
 class BGSObjectInstance
 {
@@ -3084,10 +3016,6 @@ public:
     NiPointer<EquippedItemData> spData;
 };
 
-class EquippedItemData : public NiRefObject
-{
-public:
-};
 
 // src: PC_PDB_2019 0x140713620 (function name)
 // src: PDB 1.10.155 (class names, member names, member types)
@@ -3414,10 +3342,6 @@ uint32_t BSTTupleNiPointerBGSAttackDataFloatArrayScrap::AddUninitialized()
 namespace ns_BSTArray_Clear_BGSAttackData {
 
 
-// src: PC_PDB_2019 (class name)
-class BGSAttackData : public NiRefObject
-{
-};
 
 // A pair of values.  src: PC_PDB_2019 (class name)
 template <class T1, class T2>
@@ -3479,13 +3403,11 @@ extern "C" long _InterlockedDecrement(long volatile* value);
 
 
 
-class BGSAttackData : public NiRefObject {};
 template <class First, class Second> struct BSTTuple {
     First first;
     Second second;
 };
 
-class ScrapHeap;
 template <class T, class Allocator> class BSTArray;
 template <> class BSTArray<BSTTuple<NiPointer<BGSAttackData>, float>, BSScrapArrayAllocator>
     : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -3553,7 +3475,6 @@ public:
     TBO_InstanceData* spInstanceData;   // 08
 };
 
-class BGSEquipSlot;
 
 // src: PC_PDB_2019 (BGSEquipIndex)
 class BGSEquipIndex
@@ -3821,13 +3742,11 @@ extern "C" long _InterlockedDecrement(long volatile* value);
 
 
 
-class BGSAttackData : public NiRefObject {};
 template <class First, class Second> struct BSTTuple {
     First first;
     Second second;
 };
 
-class ScrapHeap;
 template <class T, class Allocator> class BSTArray;
 template <> class BSTArray<BSTTuple<NiPointer<BGSAttackData>, float>, BSScrapArrayAllocator>
     : public BSScrapArrayAllocator, public BSTArrayBase {

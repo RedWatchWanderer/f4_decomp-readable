@@ -2,6 +2,7 @@
 #include "hkPlanarPrelude.h"
 #include "hkbGeneratorOutput.h"
 #include "shared/hkbVariableBindingSet.h"
+#include "types/hkLocalFrame.h"
 
 
 static __forceinline void blendAddMulExtracted(hkQsTransformf& dst, const hkQsTransformf& other, hkSimdFloat32Parameter weight)
@@ -17,7 +18,6 @@ static __forceinline void blendAddMulExtracted(hkQsTransformf& dst, const hkQsTr
     dst.m_rotation.m_vec.addMul(weight, polarityRotation);
 }
 
-class hkLocalFrame;
 class hkbNodeInfo;
 class hkbGeneratorSyncInfo;
 class hkbGenerator;

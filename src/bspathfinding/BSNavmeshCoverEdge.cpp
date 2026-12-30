@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSIntrusiveRefCounted.h"
+#include "types/BSNavmeshCoverEdge.h"
 
 // @f4 0x1424f9d70
 namespace ns_BSNavmeshCoverEdge_ctor {
@@ -57,11 +58,6 @@ struct BSPathingStreamWrite
     BSPathingStreamWriteVTable* vtable;
 };
 
-struct BSNavmeshCoverEdge
-{
-    unsigned short usVertexArray[2];
-    unsigned int uiData;
-};
 
 void BSNavmeshCoverEdge_Write(BSNavmeshCoverEdge* edge, BSPathingStreamWrite* stream)
 {
@@ -367,12 +363,6 @@ unsigned short FindConnectedCoverEdge(const BSNavmesh* apNavmesh, unsigned short
 
 // @f4 0x1424fa250
 namespace ns_BSNavmeshCoverUtilities_FindConnectedEdges {
-class BSNavmeshCoverEdge
-{
-public:
-    unsigned short Vertices[2];
-    unsigned int uiData;
-};
 
 class BSNavmesh
 {

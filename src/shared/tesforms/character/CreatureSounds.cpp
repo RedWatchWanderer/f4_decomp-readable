@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x1405a1880
 namespace ns_CreatureSounds_LoadCreatureSoundV2 {
@@ -276,21 +277,9 @@ void* CreatureSounds_lambda_4031924e_ctor(void** self, void* value) { *self = va
 }   // namespace ns_CreatureSounds_lambda_4031924e_ctor
 
 // @f4 0x1405a1b60
-namespace ns_CreatureSounds_lambda_4031924e_operator_call {
 class TESFile;
 
-// src: RTTI
-class TESForm {
-public:
-    virtual ~TESForm();
 
-    TESFile* GetFile(int32_t index);
-    static void AddCompileIndex(uint32_t& formID, TESFile* file);
-};
-
-// src: RTTI
-class BGSKeyword : public TESForm {
-};
 
 struct ActorValueInfo;
 ActorValueInfo* BGSAudio_GetSoundDescriptor_uint(uint32_t formID);
@@ -328,7 +317,6 @@ uint32_t KeywordResolver::CreatureSounds_lambda_4031924e_operator_call(KeywordVa
     }
     return 1;
 }
-}   // namespace ns_CreatureSounds_lambda_4031924e_operator_call
 
 // @f4 0x1405a1c90
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;

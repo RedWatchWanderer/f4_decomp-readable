@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "hknpSolverInfo.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
 
 // @f4 0x1416b3aa0
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
@@ -18,7 +19,6 @@ namespace ns_hknpStreamContactSolver_buildJacobianInplace {
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #define hkPackedUnitVector_m_offset hkPackedUnitVector_m_offset_2
 
-struct hknpBodyIdBaseDiscriminant;
 struct hknpSolverIdDiscriminant;
 typedef hkHandle<hkUint32, 2147483647, hknpSolverIdDiscriminant> hknpSolverId;
 
@@ -100,8 +100,6 @@ struct hknpStreamContactJacobian
 
 class hknpSimulationThreadContext;
 struct hknpModifierSharedData;
-// src: PC_PDB_2019 collision cache destruction reason
-struct hknpCollisionCacheDestructReason { enum Enum {}; };
 // src: PC_PDB_2019 collision flags
 struct hknpCollisionFlags : hkFlags<void, int>
 {

@@ -21,6 +21,7 @@
 #include "shared/VolInt.h"
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "types/BGSTerrainVisibilityData.h"
 
 // @f4 0x1407cbca0
 namespace ns_BGSTerrainVisibilityDataDB_DBTraits_Destroy {
@@ -3433,7 +3434,6 @@ public:
     const char* pData;   // 00
 };
 
-class BGSTerrainVisibilityData;
 
 namespace BSResource {
 

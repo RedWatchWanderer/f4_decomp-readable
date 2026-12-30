@@ -5,6 +5,8 @@
 #include "NiTransform.h"
 #include "TESObjectREFR.h"
 #include "BSTArray.h"
+#include "types/TESObjectCELL.h"
+#include "types/NiCamera.h"
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 class hknpBSWorld;
 class bhkWorld {
@@ -49,8 +51,6 @@ class BGSProjectile {
         float speed;
     } Data;
 };
-class TESObjectCELL;
-class NiCamera;
 class NiUpdateData {
   public:
     float fTime;

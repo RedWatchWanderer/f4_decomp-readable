@@ -28,6 +28,65 @@
 #include "hknpSolverInfo.h"
 #include "shared/hknpStepInput.h"
 #include "fields/hknpProjectileGun.h"
+#include "types/hknpEventHandlerInput.h"
+#include "types/_LIST_ENTRY.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hkBlockStreamCommandWriter.h"
+#include "types/hkCommand.h"
+#include "types/hkCriticalSection.h"
+#include "types/hkLocalFrame.h"
+#include "types/hkPrimaryCommandDispatcher.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hkSecondaryCommandDispatcher.h"
+#include "types/hkSignal0.h"
+#include "types/hkTask.h"
+#include "types/hkTaskGraph.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
+#include "types/hknpAction.h"
+#include "types/hknpActionManager.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpBodyIdPair.h"
+#include "types/hknpBodyQualityIdBaseDiscriminant.h"
+#include "types/hknpBroadPhaseConfig.h"
+#include "types/hknpClosestPointsQuery.h"
+#include "types/hknpCollisionCacheManager.h"
+#include "types/hknpCollisionDetector.h"
+#include "types/hknpCollisionDispatcher.h"
+#include "types/hknpCollisionQueryDispatcherBase.h"
+#include "types/hknpConstraint.h"
+#include "types/hknpConstraintAtomSolver.h"
+#include "types/hknpConstraintCinfo.h"
+#include "types/hknpConstraintSolver.h"
+#include "types/hknpContactConstraintSolver.h"
+#include "types/hknpDeactivationManager.h"
+#include "types/hknpDeactivationStepInfo.h"
+#include "types/hknpEventDispatcher.h"
+#include "types/hknpFirstPersonGunBulletListener.h"
+#include "types/hknpIdxRange.h"
+#include "types/hknpImmediateConstraintIdDiscriminant.h"
+#include "types/hknpInternalCommandProcessor.h"
+#include "types/hknpIslandIdDiscriminant.h"
+#include "types/hknpMaterialIdBaseDiscriminant.h"
+#include "types/hknpMaterialLibrary.h"
+#include "types/hknpMotionIdBaseDiscriminant.h"
+#include "types/hknpMotionPropertiesIdBaseDiscriminant.h"
+#include "types/hknpMotionPropertiesLibrary.h"
+#include "types/hknpNullShapeTagCodec.h"
+#include "types/hknpPostCollideTask.h"
+#include "types/hknpPostSolveTask.h"
+#include "types/hknpShapeCastQuery.h"
+#include "types/hknpShapeSignals.h"
+#include "types/hknpShapeTagCodec.h"
+#include "types/hknpSimulationContext.h"
+#include "types/hknpSolverIdDiscriminant.h"
+#include "types/hknpSpaceSplitter.h"
+#include "types/hknpSpaceSplitterData.h"
+#include "types/hknpSurfaceVelocity.h"
+#include "types/hknpWorldSignals.h"
+#include "types/hkpConstraintAtom.h"
+#include "types/hkpConstraintData.h"
 
 // @f4 0x141f8c690
 namespace ns_hknpGunProjectile_dtor {
@@ -498,7 +557,6 @@ void hknpProjectileGun::onUpdate(float timeStep, hknpWorld*, hknpBodyId,
 
 // @f4 0x141f8ccd0
 namespace ns_hknpProjectileGun_onContactImpulseEvent {
-struct hknpEventHandlerInput;
 struct hknpBodyId { unsigned int m_serialAndIndex; };
 
 struct hknpEvent
@@ -661,11 +719,7 @@ template<class T0> struct hkFreeListArrayElement;
 template<class T0> struct hkSignal1;
 template<class T0, class T1, class T2> struct hkSignal3;
 template<class T0> class hknpGrid;
-struct _LIST_ENTRY;
-struct _RTL_CRITICAL_SECTION;
-struct _RTL_CRITICAL_SECTION_DEBUG;
 class hkBitField;
-class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
 	struct Block;
 }
@@ -681,43 +735,16 @@ namespace hkBlockStreamBase {
 namespace hkBlockStreamBase {
 	class Writer;
 }
-class hkBlockStreamCommandWriter;
-class hkCommand;
-class hkCriticalSection;
 class hkIntSpaceUtil;
-class hkLocalFrame;
-class hkPrimaryCommandDispatcher;
-class hkRefCountedProperties;
-class hkSecondaryCommandDispatcher;
-struct hkSignal0;
-class hkTask;
-struct hkTaskGraph;
-class hkThreadLocalBlockStreamAllocator;
-class hknpAction;
-class hknpActionManager;
 struct hknpBodyCinfo;
-struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyIdPair;
 class hknpBodyManager;
-struct hknpBodyQualityIdBaseDiscriminant;
 class hknpBodyQualityLibrary;
-class hknpBroadPhaseConfig;
-struct hknpClosestPointsQuery;
-class hknpCollisionCacheManager;
 class hknpCollisionCacheRange;
 class hknpCollisionCacheStream;
-class hknpCollisionDetector;
-class hknpCollisionDispatcher;
 class hknpCollisionFilter;
 class hknpCollisionQueryCollector;
-class hknpCollisionQueryDispatcherBase;
 class hknpCommandGrid;
-class hknpConstraint;
-class hknpConstraintAtomSolver;
-class hknpConstraintCinfo;
 class hknpConstraintManager;
-class hknpConstraintSolver;
-class hknpContactConstraintSolver;
 struct hknpContactImpulseEvent;
 class hknpCsAtomJacGrid;
 class hknpCsAtomJacRange;
@@ -728,46 +755,19 @@ class hknpCsContactJacWriter;
 class hknpCsJacAndTempsRange;
 class hknpCsJacRange;
 class hknpDeactivatedIsland;
-class hknpDeactivationManager;
-class hknpDeactivationStepInfo;
 struct hknpDeactivationThreadData;
-class hknpEventDispatcher;
 class hknpFirstPersonGun;
-class hknpFirstPersonGunBulletListener;
 class hknpGunProjectile;
-struct hknpIdxRange;
-struct hknpImmediateConstraintIdDiscriminant;
-class hknpInternalCommandProcessor;
-struct hknpIslandIdDiscriminant;
-struct hknpMaterialIdBaseDiscriminant;
-class hknpMaterialLibrary;
 struct hknpMotionCinfo;
-struct hknpMotionIdBaseDiscriminant;
 class hknpMotionManager;
-struct hknpMotionPropertiesIdBaseDiscriminant;
-class hknpMotionPropertiesLibrary;
-class hknpNullShapeTagCodec;
-class hknpPostCollideTask;
-class hknpPostSolveTask;
 class hknpProjectileGun;
-struct hknpShapeCastQuery;
 class hknpShapeManager;
-class hknpShapeSignals;
-class hknpShapeTagCodec;
-class hknpSimulationContext;
 class hknpSolverData;
-struct hknpSolverIdDiscriminant;
 class hknpSolverStepInfo;
 class hknpSolverSumVelocity;
 class hknpSolverVelocity;
-class hknpSpaceSplitter;
-struct hknpSpaceSplitterData;
-class hknpSurfaceVelocity;
 class hknpWorld;
 struct hknpWorldCinfo;
-struct hknpWorldSignals;
-struct hkpConstraintAtom;
-class hkpConstraintData;
 struct hkpConstraintRuntime;
 class hknpFirstPersonGun : public hkReferencedObject
 {
@@ -800,9 +800,6 @@ public:
 	hknpBodyId m_bodyId;
 	float m_existenceTime;
 	hknpProjectileGun* m_gun;
-};
-struct hknpBodyIdBaseDiscriminant
-{
 };
 // src: PC_PDB_2019 0x141f8ce80
 void hknpProjectileGun::removeDestroyedProjectiles()

@@ -31,6 +31,13 @@
 #include "NiAVObject.h"
 #include "shared/NiTObjectArray.h"
 #include "fields/NiControllerManager.h"
+#include "types/NiControllerSequence.h"
+#include "types/NiBlendInterpolator.h"
+#include "types/NiRTTI.h"
+#include "types/NiCamera.h"
+#include "types/NiUpdateData.h"
+#include "types/BSAnimNoteListener.h"
+#include "types/NiTimeController.h"
 
 // @f4 0x141c0c090
 namespace ns_NiControllerManager_CreateClone {
@@ -460,18 +467,7 @@ void* AllocWithTag()
 namespace ns_NiControllerManager_Update {
 // src: PC_PDB_2019 0x141c0cc40 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
-class NiCamera;
 
-// src: PDB 1.10.155 (members)
-class NiUpdateData
-{
-public:
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 // src: PDB 1.10.155 (member, GetBit)
 template <class T, class Owner>
@@ -829,7 +825,6 @@ public:
 
 class NiControllerSequence;
 class NiControllerManager;
-class BSAnimNoteListener;
 
 typedef BSTScatterTableTraits<BSFixedString, NiControllerSequence*, BSTScatterTableDefaultKVStorage,
                               BSTScatterTableDefaultHashPolicy<BSFixedString>,
@@ -1003,22 +998,7 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& aruiCRC, unsigned __int64 auiData, uint32_t auiSeed);
 }
 
-class NiControllerSequence;
 
-class NiTimeController : public NiObject {
-public:
-    unsigned short m_uFlags;
-    float m_fFrequency;
-    float m_fPhase;
-    float m_fLoKeyTime;
-    float m_fHiKeyTime;
-    float m_fStartTime;
-    float m_fLastTime;
-    float m_fWeightedLastTime;
-    float m_fScaledTime;
-    NiObjectNET* m_pkTarget;
-    NiTimeController* m_spNext;
-};
 
 // Q14: layout stand-in for NiTObjectArray<NiPointer<NiControllerSequence> > (not used by this function)
 struct NiControllerSequenceArray {
@@ -1365,7 +1345,6 @@ class BSTHashMap
 {
 };
 
-class NiControllerSequence;
 
 // src: PDB 1.10.155 (member, both BlendFromSequence overloads and their parameters)
 class NiControllerManager
@@ -2250,7 +2229,6 @@ public:
     unsigned int m_uiUsed;
 };
 
-class BSAnimNoteListener;
 class NiAVObjectPalette;
 
 class NiControllerManager : public NiTimeController {
@@ -2597,7 +2575,6 @@ class BSTHashMap
 {
 };
 
-class NiControllerSequence;
 
 // src: PDB 1.10.155 (member, both BlendFromPose overloads named here and their parameters)
 class NiControllerManager
@@ -4229,7 +4206,6 @@ namespace ns_NiTObjectArray_NiPointer_NiControllerSequence_ctor {
 // NiTObjectArray<NiPointer<NiControllerSequence>>::NiTObjectArray(maxSize, growBy)
 // src: RTTI (vtables of NiTArray / NiTObjectArray for NiPointer<NiControllerSequence>)
 
-class NiControllerSequence;
 
 
 template <class T> class NiTNewInterface
@@ -4964,12 +4940,6 @@ public:
     float scale;
 };
 
-class NiBlendInterpolator {
-protected:
-    unsigned char interpolatorState[0x1a];
-    unsigned char m_ucInterpCount;
-    unsigned char interpolatorData[0x2d];
-};
 
 class NiBlendAccumTransformInterpolator : public NiBlendInterpolator {
 public:
@@ -5167,7 +5137,6 @@ BSFixedStringNiControllerSequenceEntry* BSFixedStringNiControllerSequenceEntryKe
 
 // @f4 0x141c11180
 namespace ns_NiControllerManager_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiControllerManager_ms_RTTI;
 
 class NiControllerManager {

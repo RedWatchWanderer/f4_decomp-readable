@@ -8,6 +8,7 @@
 #include "BSTArray_inst.h"
 #include <math.h>
 #include <emmintrin.h>
+#include "types/MovementErrorFrame.h"
 
 // @f4 0x14256a860
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -85,14 +86,6 @@ void MovementErrorTracker::AddFrame(NiPoint3 const& arPredictedLocation, NiPoint
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x14256acb0
-namespace ns_MovementErrorTracker_AddNewFrameInternal {
-struct MovementErrorFrame {
-    NiPoint3 PredictedLocation;
-    NiPoint3 ActualLocation;
-    NiPoint3 PredictedDisplacement;
-    NiPoint3 ActualDisplacement;
-    float fFrameDelta;
-};
 
 class MovementErrorTracker {
 public:
@@ -161,7 +154,6 @@ void MovementErrorTracker::AddNewFrameInternal(MovementErrorFrame& aNewFrame)
         BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_Add_2(this, aNewFrame);
     }
 }
-}   // namespace ns_MovementErrorTracker_AddNewFrameInternal
 
 // @f4 0x14256b930
 namespace ns_MovementErrorFrame_GetErrorAmount {

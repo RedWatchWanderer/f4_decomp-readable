@@ -37,6 +37,11 @@
 #include "shared/IBSTCreator.h"
 #include "AITimeStamp.h"
 #include "NiAVObject.h"
+#include "types/IPackageDataAIWorldLocationHandle.h"
+#include "types/CustomActorPackageData.h"
+#include "types/TESObjectCELL.h"
+#include "shared/IAIWorldLocation.h"
+#include "types/BGSProcedureTravelExecState.h"
 
 // @f4 0x1406d3c10
 namespace ns_BGSProcedureFlee_lambda_3763db3e_ctor {
@@ -328,7 +333,6 @@ void RegisterProcedureFleeFactory() // src: RTTI
 
 // @f4 0x1406d3f00
 namespace ns_BGSProcedureFlee_UpdateExecState {
-class IPackageDataAIWorldLocationHandle;
 class pdateExecState;
 class TESPackage;
 class ObjectListIterInterface;
@@ -1570,7 +1574,6 @@ public:
     uint8_t pad18[0x30 - 0x18];
 };
 
-class CustomActorPackageData;
 
 
 // src: RTTI (PathingRequest)
@@ -1839,10 +1842,6 @@ public:
     virtual ~IPackageDataAIWorldLocationHandleBase();
 };
 
-// src: RTTI (IPackageDataAIWorldLocationHandle)
-class IPackageDataAIWorldLocationHandle : public IPackageDataAIWorldLocationHandleBase, public IPackageData
-{
-};
 
 
 // src: PC_PDB_2019 (CustomActorPackageData)
@@ -2194,7 +2193,6 @@ public:
     long uiRefCount;   // 08
 };
 
-class TESObjectCELL;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -2406,8 +2404,6 @@ public:
 
 };
 
-class IAIWorldLocation;
-class BGSProcedureTravelExecState;
 class BSPathingRequest;
 class BGSProcedureFleeExecState {
 public:
@@ -2500,7 +2496,6 @@ extern "C" void BGSProcedureFleeExecState_SetTeleportDoor(Cls* self, void* obj)
 
 // @f4 0x1406d6460
 namespace ns_BGSProcedureFleeExecState_EvaluateReferenceforTeleportDoor {
-struct TESObjectCELL;  // src: RTTI
 struct ReferenceQuery; // src: reasoned name, supplies both operands for the spatial check.
 struct TargetFilter;   // src: reasoned name, supplies the restrictions on the target.
 

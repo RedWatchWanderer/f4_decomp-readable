@@ -39,6 +39,10 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "shared/BSTArrayIterator.h"
 #include "fields/AddCellGrassTask.h"
+#include "types/BGSKeyword.h"
+#include "types/REF_ACTIVATE_DATA.h"
+#include "types/NiNode.h"
+#include "types/ExtraAliasInstanceArray.h"
 
 // @f4 0x140080160
 namespace ns_BaseExtraList_RemoveAll {
@@ -3336,7 +3340,6 @@ void ExtraDataList::AddKeywordOverride(const BGSKeyword& arKeyword, bool aKeywor
 
 // @f4 0x140089b00
 namespace ns_ExtraDataList_RemoveKeywordOverride {
-class BGSKeyword; // src: PC_PDB_2019 0x140089b00
 
 
 
@@ -4794,7 +4797,6 @@ void ExtraDataList::ExtraDataList_RemovePowerLink(TESObjectREFR& arChild)
 
 // @f4 0x14008ec40
 namespace ns_ExtraDataList_RemoveActivateParent {
-struct REF_ACTIVATE_DATA;
 
 // The thread's memory context (declared the same way in Setting.h): allocations are filed under its current value.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -6323,10 +6325,6 @@ void ExtraDataList::ExtraDataList_SetCell3D(NiRefObject* object)
 namespace ns_ExtraDataList_GetCell3D {
 
 
-// src: PDB 1.10.155 (base)
-class NiNode : public NiAVObject
-{
-};
 
 
 
@@ -8025,10 +8023,6 @@ struct ExtraReferenceHandle : BSExtraData
 	BSPointerHandle<TESObjectREFR> hRef;
 };
 
-struct ExtraAliasInstanceArray : BSExtraData
-{
-	bool HasQuestObject() const;
-};
 
 class ExtraDataList
 {

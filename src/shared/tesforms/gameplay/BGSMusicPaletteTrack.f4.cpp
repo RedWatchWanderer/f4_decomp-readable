@@ -4,6 +4,7 @@
 #include <new>
 #include "MemoryManager.h"
 #include "shared/TESCondition.h"
+#include "types/BSIMusicTrack.h"
 
 // @f4 0x1404b69c0
 namespace ns_BGSMusicPaletteTrack_Load {
@@ -124,7 +125,6 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-class BSIMusicTrack;
 
 // A BSTArray<BSIMusicTrack*>.
 struct Unknown_Array {
@@ -143,13 +143,6 @@ struct Unknown_Array {
 };
 
 
-// src: PC_PDB_2019 BSIMusicTrack
-class BSIMusicTrack {
-public:
-    virtual ~BSIMusicTrack();
-
-    uint32_t eTrackStatus;
-};
 
 // src: PC_PDB_2019 BGSMusicTrack
 class BGSMusicTrack : public BSIMusicTrack {

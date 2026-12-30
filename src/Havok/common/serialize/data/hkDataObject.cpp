@@ -4,6 +4,8 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hkDataClass.h"
 #include "shared/hkDataObject.h"
+#include "types/hkDataObjectImpl.h"
+#include "types/hkDataWorld.h"
 
 // @f4 0x1419384f0
 namespace ns_hkDataObject_Value_getType {
@@ -342,23 +344,15 @@ void hkDataWorld::findObjectsByBaseClass(const char* baseClassName, hkArray<hkDa
 }   // namespace ns_hkDataWorld_renameClassMember
 
 // @f4 0x141938770
-namespace ns_hkDataWorld_removeClassMember {
-class hkDataObjectImpl;
 
 
 
-// src: PC_PDB_2019 (hkDataWorld), 16 bytes
-class hkDataWorld {
-public:
-    virtual void removeClassMember(hkDataClass& klass, const char* name);
-};
 
 // The base world does not implement this operation.
 // src: PC_PDB_2019 0x141938770
 void hkDataWorld::removeClassMember(hkDataClass& klass, const char* name)
 {
 }
-}   // namespace ns_hkDataWorld_removeClassMember
 
 // @f4 0x141938780
 namespace ns_hkDataWorld_findObjectsByBaseClass {

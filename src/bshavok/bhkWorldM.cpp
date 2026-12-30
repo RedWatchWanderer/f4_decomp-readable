@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include <new>
+#include "types/NiRTTI.h"
 
 // @f4 0x141db5050
 // Returns the vector with the sign bit of every 32-bit lane cleared.
@@ -94,7 +95,6 @@ void* bhkWorldM_scalar_deleting_dtor(Object* apArg1, int apArg2)
 
 // @f4 0x141db5320
 namespace ns_bhkWorldM_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI bhkWorldM_ms_RTTI;
 
 class bhkWorldM {

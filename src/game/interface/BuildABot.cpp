@@ -69,6 +69,24 @@
 #include "BSTEventSource.h"
 #include "BSTSingletonSDM.h"
 #include "TESFileContainer.h"
+#include "types/ScrapHeap.h"
+#include "types/InputEvent.h"
+#include "types/MouseMoveEvent.h"
+#include "types/BGSKeyword.h"
+#include "types/BSGeometry.h"
+#include "NiObjectNET.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/TBO_InstanceData.h"
+#include "types/INSTANCE_FILTER.h"
+#include "types/EquippedItemData.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BSShaderUtil.h"
+#include "types/BSFixedStringCS.h"
+#include "types/TESFullName.h"
+#include "types/TESDescription.h"
+#include "types/TESModel.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/BGSModelMaterialSwap.h"
 
 // @f4 0x1409e6d70
 namespace ns_BuildABot_lambda_3917b636_operator_call {
@@ -309,12 +327,6 @@ namespace BuildABot {
 namespace ns_BuildABot_InputHandler_HandleEvent_MouseMoveEvent {
 // src: PC_PDB_2019 0x1409e8210
 
-class MouseMoveEvent {
-public:
-    uint8_t pad0[0x38];
-    int iMouseInputX;
-    int iMouseInputY;
-};
 
 struct BSHandleRefObject {
     void** m_vtable;
@@ -663,12 +675,6 @@ extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;  // TESDat
 
 namespace BGSMod { namespace Attachment { class Mod; } }
 
-// src: PC_PDB_2019 (class BGSKeyword)
-class BGSKeyword
-{
-public:
-    const char* GetDisplayName() const;
-};
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apAllocator) throw();  // BSTArrayHeapAllocator()
 void BSTArrayBase_ctor(BSTArrayBase* apBase) throw();                // BSTArrayBase()
@@ -857,7 +863,6 @@ uint32_t BuildABot_lambda_2b190df0_operator_call(VisitedItem* const& item)
 // @f4 0x1409e8a80
 namespace ns_BuildABot_VATSHighlightUtils_ClearHighlightedMod {
 
-class BSGeometry : public NiAVObject {};
 
 
 class VatsEffectControl
@@ -1058,7 +1063,6 @@ struct ScatterEntry
 };
 
 // BSScrapArrayAllocator  // src: PDB 1.10.155
-class ScrapHeap;
 struct __declspec(align(8)) BSScrapArrayAllocator
 {
     ScrapHeap* pScrapHeap;
@@ -1632,15 +1636,7 @@ public:
     void* pData;   // +0x20
 };
 
-class NiObjectNET
-{
-public:
-    NiExtraData* GetExtraData(const BSFixedString& kKey) const;
-};
 
-class NiAVObject : public NiObjectNET
-{
-};
 
 enum BSVisitControl
 {
@@ -1650,11 +1646,6 @@ enum BSVisitControl
 
 class BuildABotExtraDataCollector;
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc
-{
-    ScrapHeap* pAllocator;
-};
 
 template <class T, class Allocator, unsigned int N>
 class BSTObjectArena : public Allocator
@@ -2242,7 +2233,6 @@ public:
 
 class TESRace;
 class TESBoundObject;
-class TBO_InstanceData;
 
 // src: PC_PDB_2019 (ExtraDataList, reduced)
 class ExtraDataList
@@ -2289,12 +2279,6 @@ public:
     AIProcess* pCurrentProcess;         // 300
 };
 
-// src: PC_PDB_2019 (ScrapHeap, reduced)
-class ScrapHeap
-{
-public:
-    void Deallocate(void* p);
-};
 
 // BSTHashMap<unsigned int, unsigned int> entry
 struct RaceMapEntry
@@ -3834,7 +3818,6 @@ struct BSGeometry {
   virtual void DeleteThis() = 0;
   volatile long references;
 };
-struct BSFixedString;
 struct ModExtra {
   char extraData[0x28];
   unsigned modID;
@@ -4126,8 +4109,6 @@ namespace ns_BuildABot_lambda_1ef4ff48_operator_call {
 
 class TESBoundObject;
 class TESObjectMISC;
-class BGSKeyword;
-struct INSTANCE_FILTER;
 
 // src: PC_PDB_2019 (BGSTypedKeywordValueArray<4>::HasKeyword)
 template <int N>
@@ -4766,7 +4747,6 @@ public:
     static bool ContainerCanHoldForm(const TESForm* apForm);
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pAllocator;
@@ -6042,8 +6022,6 @@ uint32_t BSTArray_TESBoundObject_BSTArrayHeapAllocator_ForEach_lambda_00226b03(W
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_0180d530 {
 class TESFile;
 class TBO_InstanceData;
-class EquippedItemData;
-class BGSKeyword;
 class KeywordSet;
 
 
@@ -6296,8 +6274,6 @@ void BSTSetBase_ForEach_BGSMod(void* self, void* value)
 // @f4 0x1409ef290
 namespace ns_BSTArray_TESBoundObject_BSScrapArrayAllocator_ForEach_lambda_5340594c {
 struct TESBoundObject;
-class TBO_InstanceData;
-class BGSEquipSlot;
 
 struct RefObj
 {
@@ -6805,9 +6781,6 @@ uint32_t BSTArray_TESBoundObject_BSTArrayHeapAllocator_ForEach_lambda_d4369bdd(c
 
 // @f4 0x1409ef8a0
 namespace ns_BSTSetBase_ForEach_BSGeometry {
-class BSGeometry : public NiAVObject
-{
-};
 
 namespace BSCRC32
 {
@@ -7022,11 +6995,6 @@ public:
     }
 };
 
-class BSShaderUtil
-{
-public:
-    static void SetMaterialAlpha(NiAVObject* apObject, float afAlpha, bool abRecurse);
-};
 
 // The lambda passed to ForEach: restore full alpha on every geometry.
 struct ResetAlphaFunctor
@@ -7557,26 +7525,7 @@ public:
     static BGSConstructibleObject* FindRecipe(const TESForm* form);
 };
 
-class BSFixedStringCS { BSStringPool::Entry* pData; };
-class TESFullName : public BaseFormComponent { BGSLocalizedString strFullName; };
-class TESDescription : public BaseFormComponent {
-    unsigned uiFileOffset;
-    unsigned uiChunkOffset;
-    BGSLocalizedStringDL DescriptionText;
-};
 namespace BSResource { class ID; }
-class TESModel : public BaseFormComponent {
-    BSFixedString cModel;
-    BSResource::ID* pTexturesA;
-    BSResource::ID* pMaterialsA;
-    unsigned* pAddonsA;
-    unsigned char uiNumTextures, uiNumTexturesSRGB, uiNumAddons, NumMaterials, cFlags;
-};
-class BGSMaterialSwap;
-class BGSModelMaterialSwap : public TESModel {
-    BGSMaterialSwap* pSwapForm;
-    float fColorRemappingIndex;
-};
 template<int Type> struct BGSTypedKeywordValue { unsigned short KeywordIndex; };
 template<int Type> class BGSTypedKeywordValueArray {
     BGSTypedKeywordValue<Type>* pArray;
@@ -7787,9 +7736,7 @@ struct ArrayElementDeleter {
 
 
 // A keyword.  src: RTTI
-class BGSKeyword;
 // The data of one instance of an object.  src: RTTI
-class TBO_InstanceData;
 
 // The keywords of a form.  src: RTTI; virtual functions src: modding community (CommonLibF4, names)
 class IKeywordFormBase {
@@ -8103,9 +8050,6 @@ struct ArrayElementDeleter {
 
 
 
-// A piece of geometry.  src: RTTI
-class BSGeometry : public NiAVObject {
-};
 
 namespace BSShaderUtil {
 // BSShaderUtil::SetMaterialAlpha  // src: modding community (Buffout 4 PDB)
@@ -13441,7 +13385,6 @@ void BSTArray_InitialReserve_BuildABot(HeapArrayParts* array, uint32_t count)
 // @f4 0x1409f55c0
 namespace ns_BSTArray_TESBoundObject_BSScrapArrayAllocator_Insert {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* scrapHeap;      // 0x00
@@ -13779,18 +13722,6 @@ namespace ns_BSInputEventSingleUser_PerformInputProcessing {
 
 extern uint8_t lambda_1472f570_operator_call_helper;
 
-class InputEvent
-{
-public:
-    virtual ~InputEvent();
-
-    uint8_t unk08[8];                        // eDevice, _DeviceID
-    int eEventType;                          // 0x10
-    uint8_t unk14[4];                        // 0x14
-    InputEvent* pNext;                       // 0x18
-    uint32_t uiTimeCode;                     // 0x20
-    int eHandled;                            // 0x24
-};
 
 class BSInputEventReceiver
 {

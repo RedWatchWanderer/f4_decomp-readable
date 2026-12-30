@@ -20,6 +20,9 @@
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableCounts.h"
 #include "shared/TableEntry.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
+#include "TESForm.h"
 
 // @f4 0x140286940
 namespace ns_NavMeshObstacleCoverManager_dtor {
@@ -49,8 +52,6 @@ namespace ns_NavMeshObstacleCoverManager_IsObstacle {
 // An object is an obstacle if its form says so (virtual slot 34), or if it carries the "cut navmesh when landed"
 // keyword or the power armor keyword.
 
-class BGSKeyword;
-class TBO_InstanceData;
 
 // src: RTTI (IKeywordFormBase)
 class IKeywordFormBase
@@ -60,7 +61,6 @@ public:
     virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
 };
 
-class TESForm;
 
 // src: RTTI (BGSKeywordForm: BaseFormComponent, IKeywordFormBase at +8)
 class BGSKeywordForm
@@ -72,46 +72,6 @@ public:
     IKeywordFormBase KeywordFormBase;  // 08
 };
 
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual void Unk00();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual bool GetObstacle() const;   // 34: name unknown; the shared TESForm implementation
-};
 
 class TESBoundObject : public TESForm
 {

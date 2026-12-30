@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiEulerRotKey in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "shared/NiBinaryStream.h"
+#include "types/MemoryManager.h"
 
 // @f4 0x141c4d610
 namespace ns_NiEulerRotKey_CreateFromStream {
@@ -92,21 +93,11 @@ NiAnimationKey* NiEulerRotKey::CreateFromStream(NiStream& stream, unsigned int u
 }   // namespace ns_NiEulerRotKey_CreateFromStream
 
 // @f4 0x141c4db10
-namespace ns_NiEulerRotKey_CreateArray {
 // src: PC_PDB_2019 0x141c4db10
 // NiEulerRotKey::CreateArray -- allocate and construct an array of Euler rotation keys.
 
 struct NiEulerRotKey;
 
-class MemoryManager {
-public:
-    void* Allocate(uint64_t size, unsigned int flags, bool clear);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* fence);
-
-    friend struct NiEulerRotKey;
-};
 
 extern "C" {
 extern char MemoryManager_Instance_cbuffer[];
@@ -171,4 +162,3 @@ NiAnimationKey* NiEulerRotKey::CreateArray(unsigned int uiNumKeys)
 {
     return new NiEulerRotKey[uiNumKeys];
 }
-}   // namespace ns_NiEulerRotKey_CreateArray

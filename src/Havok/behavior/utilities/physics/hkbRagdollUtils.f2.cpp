@@ -3,6 +3,9 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkbPhysicsInterface.h"
+#include "types/hkbRagdollInterface.h"
+#include "types/hkbRagdollUtils.h"
 
 // @f4 0x1418a7250
 namespace ns_hkbRagdollUtils_scaleCharacter {
@@ -154,7 +157,6 @@ void hkbRagdollUtils::scaleCharacter( hkbCharacterSetup& setup, hkbRagdollInterf
 // @f4 0x1418a8510
 namespace ns_hkbRagdollUtils_computeRagdollCenterOfMassFromModelPose {
 class hkaBone;
-class hkbPhysicsInterface;
 
 // src: RTTI and the skeleton's bone array (m_bones.m_size read at +0x30)
 class hkaSkeleton : public hkReferencedObject
@@ -229,21 +231,14 @@ float hkbRagdollUtils::computeRagdollCenterOfMassFromModelPose(
 }   // namespace ns_hkbRagdollUtils_computeRagdollCenterOfMassFromModelPose
 
 // @f4 0x1418a88f0
-namespace ns_hkbRagdollUtils_computeRagdollBalancedCom {
 // src: PC_PDB_2019 0x1418a88f0
 
 
 
-class hkbPhysicsInterface;
-class hkbRagdollInterface;
 
 extern "C" void hkbRagdollUtils_computeRagdollBoneCenterOfMassFromModelPose(int boneIdx, hkbPhysicsInterface* physics, const hkbRagdollInterface* ragdoll, const hkQsTransformf* pose, const hkQsTransformf& worldFromModel, hkVector4f* comOut);
 extern "C" void hkVector4f_setTransformedPos_hkQsTransformf(hkVector4f* out, const hkQsTransformf* a, const hkVector4f* b);
 
-class hkbRagdollUtils {
-public:
-    static void computeRagdollBalancedCom(hkbPhysicsInterface* physics, const hkbRagdollInterface* ragdoll, const hkQsTransformf* poseModelSpace, const hkQsTransformf& worldFromModel, int leftFootBoneIdx, int rightFootBoneIdx, float poseWeight, hkVector4f& balancedComOut);
-};
 
 void hkbRagdollUtils::computeRagdollBalancedCom(hkbPhysicsInterface* physics, const hkbRagdollInterface* ragdoll, const hkQsTransformf* poseModelSpace, const hkQsTransformf& worldFromModel, int leftFootBoneIdx, int rightFootBoneIdx, float poseWeight, hkVector4f& balancedComOut) {
     balancedComOut.m_quad = _mm_setzero_ps();
@@ -269,4 +264,3 @@ void hkbRagdollUtils::computeRagdollBalancedCom(hkbPhysicsInterface* physics, co
         balancedComOut.m_quad = _mm_add_ps(_mm_mul_ps(avg, w), balancedComOut.m_quad);
     }
 }
-}   // namespace ns_hkbRagdollUtils_computeRagdollBalancedCom

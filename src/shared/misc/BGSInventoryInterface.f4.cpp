@@ -8,6 +8,8 @@
 #include "TESObjectREFR.h"
 #include "BSSpinLock.h"
 #include "BSHandleRefObject.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/BGSInventoryItem.h"
 
 // @f4 0x1401a33e0
 namespace ns_InventoryInterface_Handle_ctor_TESBoundObject {
@@ -178,7 +180,6 @@ InventoryInterface::Handle::Handle(BSPointerHandle<TESObjectREFR, BSUntypedPoint
 // @f4 0x1401a3560
 namespace ns_InventoryInterface_Handle_ConstructHandle {
 // Win32 critical section (kernel32 imports).
-struct _RTL_CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION* lpCriticalSection);
 
@@ -295,8 +296,6 @@ void InventoryInterface::Handle::ConstructHandle(BSPointerHandle<TESObjectREFR> 
 
 // @f4 0x1401a3650
 namespace ns_BGSInventoryInterface_RequestInventoryItem {
-class BGSInventoryItem;
-struct _RTL_CRITICAL_SECTION;
 
 // src: Windows API (kernel32 imports)
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* lpCriticalSection);
@@ -322,12 +321,6 @@ public:
 };
 
 
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    const BGSInventoryItem* GetInventoryItemAt(unsigned int auiIndex) const;   // src: PC_PDB_2019 0x1403fdf40
-};
 
 // src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 // Holds the pointer only: the reference it stands for is dropped by BSScopedHandleRef below.

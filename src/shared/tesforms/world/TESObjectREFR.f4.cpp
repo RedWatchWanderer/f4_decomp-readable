@@ -67,10 +67,41 @@
 #include "NiObjectNET.h"
 #include "BSTSingletonImplicit.h"
 #include "hknpCollisionTypes.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/ContainerItemExtra.h"
+#include "types/BaseExtraList.h"
+#include "types/TBO_InstanceData.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSKeyword.h"
+#include "types/TESRace.h"
+#include "types/BipedAnim.h"
+#include "types/BGSOutfit.h"
+#include "types/BGSInventoryItem.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/TESContainer.h"
+#include "types/BGSKeywordForm.h"
+#include "types/TESObjectCELL.h"
+#include "types/BSLight.h"
+#include "types/NiCollisionObject.h"
+#include "types/MagicCaster.h"
+#include "types/BGSPrimitive.h"
+#include "types/NiCamera.h"
+#include "types/ExtraLock.h"
+#include "types/TeleportPath.h"
+#include "types/BGSLocation.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/TESObject.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/ScrapHeap.h"
+#include "types/NiControllerManager.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/BGSBaseAlias.h"
+#include "types/INSTANCE_FILTER.h"
+#include "types/BGSObjectInstanceExtra.h"
+#include "types/BGSEquipSlot.h"
 
 // @f4 0x1403eb950
 namespace ns_TESObjectREFR_Predestroy {
-class TESObjectCELL;
 class TESActorBase;
 class TESBoundObject : public TESForm {};
 class TESActorBase : public TESBoundObject {};
@@ -131,10 +162,6 @@ public:
   char handlerState[0x100d];
   bool bClearingData;
   bool IsFormIDCreated(unsigned);
-};
-class TESObjectCELL {
-public:
-  void ClearPortalGraph();
 };
 class TES {
 public:
@@ -448,9 +475,7 @@ namespace ns_TESObjectREFR_UpdateCachedAttractFormFlag {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class TBO_InstanceData;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
     struct Event;
 }
@@ -483,21 +508,7 @@ public:
     BSScrapArray(uint32_t auiReserve) : BSTArray<T, BSScrapArrayAllocator>(auiReserve) {}
 };
 
-// shared/formcomponents/tesform.h:263 (flag-only copy of TESForm.h, fields up to the last one used)
-class TESForm : public BaseFormComponent {
-public:
-    void SetInGameFormFlags(unsigned short ausFlags, bool abSet);   // src: PC_PDB_2019 (map 0x1401547a0)
 
-    TESFileContainer SourceFiles;   // 0x8
-    unsigned int iFormFlags;   // 0x10
-    unsigned int iFormID;   // 0x14
-    unsigned short sInGameFormFlags;   // 0x18
-    unsigned char cFormType;   // 0x1a
-};
-
-// src: PC_PDB_2019 BGSKeyword (TESForm base)
-class BGSKeyword : public TESForm {
-};
 
 // shared/formcomponents/ikeywordformbase.h:20 (flag-only copy of IKeywordFormBase.h)
 class IKeywordFormBase {
@@ -954,7 +965,6 @@ struct NiRTTI
     const NiRTTI* m_pkBaseRTTI;
 };
 class NiNode;
-class NiControllerManager;
 class NiLight;
 
 template <class T>
@@ -987,7 +997,6 @@ public:
 };
 
 class NiTimeController;
-class NiExtraDataContainer;
 class NiObjectNET : public NiObject
 {
 public:
@@ -1709,8 +1718,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 {
 };
 
-class BGSKeyword;
-class BGSBaseAlias;
 class TESBoundObject;
 
 template <class T>
@@ -1785,13 +1792,6 @@ public:
 };
 
 
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char aucType) const;
-
-    char cPad00[0x18];
-};
 
 // The aliases that hold a reference.  type 0x88
 class ExtraAliasInstanceArray
@@ -1881,8 +1881,6 @@ namespace ns_TESObjectREFR_CheckKeywordAttraction {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class BGSKeyword;
-class TBO_InstanceData;
 
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T, class Allocator>
@@ -2350,9 +2348,6 @@ public:
     }
     ObjectRefHandle DropItemIntoWorld(TESBoundObject*, int, TESObjectREFR*, const NiPoint3*, const NiPoint3*, ExtraDataList*);
 };
-class BGSPrimitive;
-class INSTANCE_FILTER;
-class BGSObjectInstanceExtra;
 struct NEW_REFR_DATA {
     virtual void HandlePre3D(TESObjectREFR*) {}
     NiPoint3 location, direction;
@@ -2478,8 +2473,6 @@ public:
 
 class TESBoundObject;
 
-class TESContainer;
-class TESObject;
 class TESBoundObject;
 
 // src: PC_PDB_2019 (BGSInventoryItem, 16 bytes)
@@ -2506,12 +2499,6 @@ public:
     BSReadWriteLock rwLock;
 };
 
-// src: PC_PDB_2019 (TESContainer::IsGold)
-class TESContainer
-{
-public:
-    static bool IsGold(const TESObject* apObject);
-};
 
 enum
 {
@@ -2708,7 +2695,6 @@ public:
     Handle kHandle;
 };
 
-class ExtraDataList;
 
 // src: PC_PDB_2019 (TESBoundObject, a TESForm)
 class TESBoundObject : public TESForm
@@ -2881,7 +2867,6 @@ namespace BSContainer {
 enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
-class TESContainer;
 class TESForm {
 public:
   virtual ~TESForm();
@@ -3230,9 +3215,7 @@ namespace ns_TESObjectREFR_AddInventoryItem {
 
 class Actor;
 class ActorEquipManager;
-class BGSEquipSlot;
 class BGSInventoryList;
-class BGSKeyword;
 class ExtraDataList;
 class TESAmmo;
 class TESContainer;
@@ -3269,14 +3252,6 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRef
 extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull; // the null handle
 extern ObjectRefHandle hPlayer_2; // the player's handle
 
-class BSExtraData;
-class BaseExtraList {
-public:
-    bool RemoveExtra(unsigned char acType);
-    BSExtraData* pHead;
-    void* pTail;
-    void* pFlags;
-};
 
 class TBO_InstanceData {
 public:
@@ -3970,7 +3945,6 @@ struct OBJ_REFR {
 };
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 // src: PC_PDB_2019 BGSInventoryListEvent
 struct BGSInventoryListEvent {
     struct Event;
@@ -4312,15 +4286,6 @@ public:
     BSTSmartPointer<TBO_InstanceData> spInstanceData;
 };
 
-// src: PC_PDB_2019 (BGSInventoryItem, 16 bytes)
-class BGSInventoryItem
-{
-public:
-    bool IsEquipped(unsigned int auiStackID) const;   // BGSInventoryItem::IsEquipped
-
-    TESBoundObject* pObject;
-    void* pStackData;
-};
 
 // src: PC_PDB_2019 (BGSInventoryList: data at 0x58, rwLock at 0x78)
 class BGSInventoryList
@@ -4478,15 +4443,6 @@ public:
     BSTSmartPointer<TBO_InstanceData> spInstanceData;
 };
 
-// src: PC_PDB_2019 (BGSInventoryItem, 16 bytes)
-class BGSInventoryItem
-{
-public:
-    bool IsEquipped(unsigned int auiStackID) const;   // BGSInventoryItem::IsEquipped
-
-    TESBoundObject* pObject;
-    void* pStackData;
-};
 
 // src: PC_PDB_2019 (BGSInventoryList: data at 0x58, rwLock at 0x78)
 class BGSInventoryList
@@ -5163,7 +5119,6 @@ struct lambda_9301049b60fa8d0bb68536eea856e04e
 // TESContainer::ForEachContainerObject<lambda_9301049b60fa8d0bb68536eea856e04e> (named in the map; called by its address name)
 void TESContainer_ForEachContainerObject_lambda_7c1f6f0a(TESContainer* apContainer, const lambda_9301049b60fa8d0bb68536eea856e04e& arClosure);
 
-class LOADED_REF_DATA;
 class TESObjectREFR
 {
 public:
@@ -5445,7 +5400,6 @@ struct __declspec(align(16)) OBJ_REFR {
   NiPoint3A Angle, Location;
   TESForm *pObjectReference;
 };
-class LOADED_REF_DATA;
 class TESObjectREFR : public TESForm {
 public:
   char refData[0xc0 - sizeof(TESForm)];
@@ -5753,7 +5707,6 @@ struct lambda_fe945bdb76f616b9bd259706bc389797
 // TESContainer::ForEachContainerObject<lambda_fe945bdb76f616b9bd259706bc389797> (named in the map; called by its address name)
 void TESContainer_ForEachContainerObject_lambda_fe945bdb(TESContainer* apContainer, const lambda_fe945bdb76f616b9bd259706bc389797& arClosure);
 
-class LOADED_REF_DATA;
 class TESObjectREFR
 {
 public:
@@ -5867,20 +5820,12 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 template <class T, class Allocator>
 unsigned int AddUnique(BSTArray<T, Allocator>& arArray, const T& arItem);
 
-class BGSKeyword;
-class TESContainer;
 
 
 class TESBoundObject : public TESForm
 {
 };
 
-// src: PC_PDB_2019 (BGSKeywordForm::GetFormAsKeywordForm)
-class BGSKeywordForm
-{
-public:
-    static BGSKeywordForm* GetFormAsKeywordForm(TESForm* apForm);
-};
 
 // src: PC_PDB_2019 (BGSInventoryItem, 16 bytes)
 class BGSInventoryItem
@@ -6254,7 +6199,6 @@ struct ValueExtra {
     uint8_t table[8];
 };
 
-struct BaseExtraList;
 ValueExtra* BaseExtraList_GetExtraData(BaseExtraList* list, uint8_t type);
 
 struct ExtraDataList {
@@ -6434,16 +6378,12 @@ bool TESObjectREFR::UsesStaticVisibility(bool* apbOutHasAnims) const
 // @f4 0x140401640
 namespace ns_TESObjectREFR_RegisterWithPrecomputedVisibility {
 
-class TESObjectCELL;
 
 // src: PC_PDB_2019 (NiLight, BSLight: reference counted)
 class NiLight : public NiRefObject
 {
 };
 
-class BSLight : public NiRefObject
-{
-};
 
 // src: PC_PDB_2019 (REFR_LIGHT: the light of a reference and its renderer light)
 struct REFR_LIGHT
@@ -6904,16 +6844,6 @@ struct REFR_LIGHT
 };
 
 
-// src: PC_PDB_2019 (BaseExtraList, reduced)
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char aeType) const;
-
-    BSExtraData* pHead;               // 00
-    BSExtraData** ppTail;             // 08
-    unsigned char* pFlags;            // 10
-};
 
 
 // src: PC_PDB_2019 (BSAutoReadLock)
@@ -7223,7 +7153,6 @@ class BSFadeNode;
 class NiAVObject;
 class TESObjectREFR;
 class NiNode;
-class NiCollisionObject;
 template <class T> struct NiTFlags {
   T bits;
   bool IsSet(unsigned bit) const { return ((bits >> bit) & 1) != 0; }
@@ -7400,18 +7329,6 @@ public:
     mutable BSReadWriteLock kExtraRWLock;      // 20
 };
 
-class MagicCaster {
-public:
-    virtual ~MagicCaster();
-    uint64_t hSounds_pBuffer;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t pCurrentSpell;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-};
 
 class ExtraMagicCaster : public BSExtraData, public MagicCaster {
 public:
@@ -7648,9 +7565,7 @@ void TESObjectREFR::FilteredAddObject(bhkNPCollisionObject* object, bhkWorldNS::
 #pragma push_macro("VIRTUAL_SLOT")
 namespace ns_TESObjectREFR_InitHavok {
 class TESObjectREFR;
-class NiAVObject : public NiObjectNET {};
 class NiNode;
-class BGSPrimitive;
 class hclBSWorld;
 
 enum FormType : uint32_t {
@@ -8603,7 +8518,6 @@ public:
     bhkWorld* GetHavokWorld();
 };
 
-class NiCamera;
 struct NiUpdateData
 {
     float time;
@@ -8931,10 +8845,6 @@ struct LoadedData
     uint8_t  flags;              // +0x20
 };
 
-struct ExtraLock
-{
-    uint32_t unk00[2];
-};
 
 struct ExtraList
 {
@@ -9892,11 +9802,6 @@ public:
     TESObjectCELL* GetPersistentCell() const;
 };
 
-class TeleportPath
-{
-public:
-    void Clear();
-};
 
 class TESObjectREFR : public TESForm
 {
@@ -10013,7 +9918,6 @@ bool TESObjectREFR::BuildPathToTarget(TESObjectREFR* apTarget, TeleportPath* apP
 #pragma push_macro("FORM_SLOTS")
 namespace ns_TESObjectREFR_ActivateRef {
 class Actor;
-class BGSKeyword;
 class ExtraDataList;
 class TESBoundObject;
 class TESObjectREFR;
@@ -10658,13 +10562,6 @@ typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREF
 typedef BSSimpleList<ObjectRefHandle> ObjectRefHandleList;
 extern void BSSimpleList_RemoveAll(ObjectRefHandleList *self, void *apDeallocateFn, void *apArg); // BSSimpleList::RemoveAll
 
-class BaseExtraList {
-  public:
-    bool HasExtra(unsigned char acType) const;
-    BSExtraData *pHead;
-    BSExtraData **ppTail;
-    unsigned char *pFlags;
-};
 class ExtraDataList {
   public:
     bool HasType(unsigned char acType) {
@@ -10688,7 +10585,6 @@ class BGSLocation {
     static void SetRefMetaDataFlag(unsigned int auiRefID, SpecialRefMetaData::FLAG aeFlag, bool abVal);
 };
 
-class BGSOutfit;
 class NiAVObject;
 enum ENUM_FORM_ID { kFormCONT = 0x1f, kFormNPC = 0x2d, kFormACHR = 0x41 };
 inline bool TestFlagBit(unsigned int auiFlags, unsigned int auiBit) { return ((auiFlags >> auiBit) & 1) != 0; }
@@ -11089,15 +10985,6 @@ private:
     BSReadWriteLock* pLock;
 };
 
-class BSExtraData;
-class BaseExtraList {
-public:
-    bool RemoveExtra(unsigned char aeType);
-
-    BSExtraData* pHead;
-    void* pTail;
-    void* pFlags;
-};
 
 class TESObjectREFR;
 
@@ -11283,7 +11170,6 @@ public:
 
 class TESObjectCELL;
 class TESBoundObject;
-class LOADED_REF_DATA;
 class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -11480,7 +11366,6 @@ struct OBJ_REFR {
     NiPoint3A location;
 };
 
-class BGSLocation;
 
 class BGSEncounterZone {
 public:
@@ -11512,13 +11397,6 @@ public:
     NiPoint3 position;
 };
 
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(unsigned char type) const;
-
-private:
-    char extraListFields[0x18];
-};
 
 
 
@@ -11667,7 +11545,6 @@ inline bool IsBSValueNode_(const NiAVObject* apObject)
     return false;
 }
 
-class BGSSoundDescriptorForm;
 
 class BGSAddonNode
 {
@@ -11831,9 +11708,6 @@ public:
 class TESFile;
 
 
-class __declspec(align(16)) NiPoint3A : public NiPoint3
-{
-};
 
 
 
@@ -11841,17 +11715,9 @@ class __declspec(align(16)) NiPoint3A : public NiPoint3
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
-class TESObjectCELL;
 class TESBoundObject;
-struct OBJ_REFR
-{
-    NiPoint3A Angle;                    // +00 guess
-    NiPoint3A Location;                 // +10 guess
-    TESBoundObject* pObjectReference;   // +20 name guess
-};
 
 struct ENCOUNTER_ZONE_DATA {
     uint64_t uiUnknown00; // meaning unknown
@@ -11884,11 +11750,6 @@ struct LOADED_REF_DATA {
 };
 
 class BGSInventoryList;
-class TBO_InstanceData;
-class ExtraDataList {
-public:
-    TBO_InstanceData* CreateInstanceData(TESBoundObject*, bool);
-};
 
 class BSTSmartPointerIntrusiveRefCount;
 template<class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -12298,7 +12159,6 @@ BSContainer::ForEachResult Unknown_Lambda::TESObjectREFR_lambda_d477fbaf_helper_
 namespace ns_TESObjectREFR_lambda_f5aeb87c_operator_call {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
-class TESObject : public TESForm {};
 class TESBoundObject : public TESObject {};
 class ExtraDataList {
 public:
@@ -12372,7 +12232,6 @@ public:
   } conditional;
   float healthMult;
 };
-class BGSKeyword;
 struct KeywordChance {
   BGSKeyword *keyword;
   unsigned chance;
@@ -12402,10 +12261,6 @@ class TESLevItem : public TESBoundObject {
 public:
   char objectData[0x68 - sizeof(TESBoundObject)];
   TESLeveledList leveledList;
-};
-class TESContainer {
-public:
-  int GetObjectCount(const TESObject *) const throw();
 };
 class BGSInventoryList {
 public:
@@ -12951,8 +12806,6 @@ namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_8c8c
 // and its call operator), because the checker binds only placeholders.
 
 class BGSComponent;
-class BGSSaveFormBuffer;
-class ScrapHeap;
 class TESBoundObject;
 class TESForm;
 class TESObject;
@@ -13538,7 +13391,6 @@ public:
     T* pPtr;
 };
 
-struct BSAnimationGraphEvent;
 
 // src: PC_PDB_2019 (BShkbAnimationGraph: its BSTEventSource<BSAnimationGraphEvent> base is at +0x68)
 class BShkbAnimationGraphHead
@@ -13847,7 +13699,6 @@ public:
 };
 
 // One entry of a container.  src: PC_PDB_2019 (ContainerObject layout)
-class ContainerItemExtra;
 class ContainerObject {
 public:
     int i_count;
@@ -13918,7 +13769,6 @@ struct ReadGuard {
     explicit ReadGuard(BSReadWriteLock& l) : lock(&l) { l.LockForRead(); }
     ~ReadGuard() { if (lock) lock->UnlockRead(); }
 };
-class BaseExtraList { public: char listState[24]; BSExtraData* GetExtraData(unsigned char) const; };
 class LinkedRefs : public BSExtraData { public: char refs; };
 struct Callback;
 struct Visitor { const Callback& callback; LinkedRefs* record; bool& continued; };
@@ -14104,15 +13954,8 @@ private:
     T* pPtr;
 };
 
-class TBO_InstanceData;
 class TESBoundObject;
 
-// src: PDB 1.10.155 (GetInstanceData); a private stand-in until include/ has it
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 // src: PDB 1.10.155 (members, the nested stack with its virtual destructor, members, QExtra and QNext, ForEachStack
 // and its parameter); a private stand-in until include/ has it
@@ -14191,18 +14034,7 @@ enum ForEachResult
 };
 }
 
-class TBO_InstanceData;
-class BGSKeyword;
-class ExtraDataList;
 
-// src: PDB 1.10.155 (GetInstanceData, HasQuestObjectAlias, CompareListForUI); a private stand-in until include/ has it
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-    bool HasQuestObjectAlias() const;
-    bool CompareListForUI(const ExtraDataList& arOther) const;
-};
 
 // src: PDB 1.10.155 (member, GetPtr and the dereference); a private stand-in until include/ has it
 template <class T>
@@ -14435,8 +14267,6 @@ namespace BSContainer {
 enum ForEachResult { Stop, Continue };
 }
 
-class TESRace;
-class BipedAnim;
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
@@ -14846,16 +14676,6 @@ public:
 };
 
 // src: PC_PDB_2019 (BaseExtraList, 24 bytes)
-class BSExtraData;
-class BaseExtraList
-{
-public:
-    bool HasExtra(unsigned char aucType) const;
-
-    BSExtraData* pHead;
-    void* pTail;
-    unsigned char* pFlags;
-};
 
 // src: PC_PDB_2019 (ExtraOutfitItem: the outfit's form id at 0x18)
 class ExtraOutfitItem
@@ -14884,13 +14704,6 @@ public:
     mutable BSReadWriteLock ExtraRWLock;
 };
 
-// src: PC_PDB_2019 (BGSOutfit: form id at 0x14)
-class BGSOutfit
-{
-public:
-    char cData[0x14];
-    unsigned int iFormID;
-};
 
 // Whether the list's outfit item names the outfit.
 inline bool IsItemOfOutfit(const ExtraDataList& arList, const BGSOutfit& arOutfit)

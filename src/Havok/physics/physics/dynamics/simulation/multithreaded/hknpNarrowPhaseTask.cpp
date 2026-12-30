@@ -8,6 +8,7 @@
 #include <emmintrin.h>
 #include "shared/Less.h"
 #include "hknpCollisionTypes.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
 
 // @f4 0x1418f9c70
 namespace ns_hknpNarrowPhaseTask_ThreadOutput_init {
@@ -15,7 +16,6 @@ namespace ns_hknpNarrowPhaseTask_ThreadOutput_init {
 // hknpNarrowPhaseTask::ThreadOutput::init: marks the output initialized and opens its block streams on the
 // thread's heap allocator; the cross-grid streams only for cross-grid input.
 
-class hkThreadLocalBlockStreamAllocator;
 
 namespace hkBlockStreamBase
 {
@@ -39,14 +39,6 @@ class hknpCollisionCacheStream : public hkBlockStream<hknpCollisionCache>
 {
 };
 
-// src: Havok (hknpSimulationThreadContext, reduced)
-class hknpSimulationThreadContext
-{
-public:
-    char m_unk000[0x278];
-    hkThreadLocalBlockStreamAllocator* m_heapAllocator;       // 278
-    hkThreadLocalBlockStreamAllocator* m_jacobianAllocator;   // 280
-};
 
 struct hknpNarrowPhaseTask
 {
@@ -849,7 +841,6 @@ void hknpNarrowPhaseWriters_init(Object2* apArg1, Object* apArg2, Object3* apArg
 
 // @f4 0x1418fbdb0
 namespace ns_hknpNarrowPhaseTask_processExistingPairsSubTask {
-class hkThreadLocalBlockStreamAllocator;
 class hknpSolverData;
 class hknpCollideTimers;
 class hknpCollisionCacheStream;
@@ -1275,7 +1266,6 @@ void hknpNarrowPhaseTask::processExistingPairsSubTask(
 
 // @f4 0x1418fc420
 namespace ns_hknpNarrowPhaseTask_processNewPairSubTask {
-class hkThreadLocalBlockStreamAllocator;
 class hknpSolverData;
 class hknpCollideTimers;
 class hknpCollisionCacheStream;

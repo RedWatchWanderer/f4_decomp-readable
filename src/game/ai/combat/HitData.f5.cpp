@@ -28,6 +28,9 @@
 #include "shared/BGSObjectInstanceT.h"
 #include "BSTArray_inst.h"
 #include "BSTArray.h"
+#include "types/Projectile.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSAttackData.h"
 
 // @f4 0x140fbe300
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -38,7 +41,6 @@ namespace ns_HitData_InitializeHitData_BGSObjectInstanceT {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
-class Projectile;
 class SpellItem;
 class TESAmmo;
 class TESObjectARMO;
@@ -86,12 +88,6 @@ struct __declspec(align(16)) DamageImpactData
 };
 
 
-// src: PDB 1.10.155
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 // src: PDB 1.10.155
 template <class T>
@@ -1299,7 +1295,6 @@ extern float fBS2HkScaleSC_HitData;
 
 typedef BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> DamageTypesArray;
 
-class BGSAttackData;
 class SpellItem;
 class TESAmmo;
 class HitData

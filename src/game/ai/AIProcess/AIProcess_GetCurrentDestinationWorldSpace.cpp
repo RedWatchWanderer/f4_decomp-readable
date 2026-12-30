@@ -1,8 +1,10 @@
 #include "f4_common.h"
 #include "AIProcess.h"
 #include "Actor.h"
+#include "types/BGSIdleCollection.h"
+#include "types/PACKAGE_DATA.h"
+#include "types/PackageEventAction.h"
 
-class BGSIdleCollection;
 class PackageLocation;
 class PackageTarget;
 class TESCombatStyle;
@@ -13,16 +15,6 @@ class TESTopic;
 class TESWorldSpace;
 struct ConditionItem;
 
-// src: PDB 1.10.155
-struct PACKAGE_DATA
-{
-    unsigned int iPackFlags;
-    char cPackType;
-    char cInterruptOverrideType;
-    unsigned char ucMaxSpeed;
-    unsigned short iFOBehaviorFlags;
-    unsigned short iPackageSpecificFlags;
-};
 
 // src: reasoned names from package scheduling and event action types.
 struct PackageSchedule
@@ -34,12 +26,6 @@ struct PackageSchedule
     int duration;
 };
 
-struct PackageEventAction
-{
-    unsigned int actionType;
-    TESIdleForm* idle;
-    TESTopic* topic;
-};
 
 // src: PDB 1.10.155 for the destination fields.
 class TESPackage : public TESForm

@@ -78,7 +78,6 @@ AutoRegisterCreator<BGShkMatFadeController, BSTCreateFactoryManager<BSFixedStrin
 // @f4 0x140f9a6e0
 namespace ns_AutoRegisterFactory_ctor_BGShkMatFadeController {
 class BGShkMatFadeController;
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class BShkNonTransformController;

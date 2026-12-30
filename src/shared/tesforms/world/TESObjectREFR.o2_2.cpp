@@ -50,6 +50,17 @@
 #include "fields/GetBestArmorFunctor.h"
 #include "fields/GetBestWeaponFunctor.h"
 #include "fields/NiControllerManager.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSPreviewTransform.h"
+#include "types/BGSSoundTagComponent.h"
+#include "types/TBO_InstanceData.h"
+#include "types/ExtraDataList.h"
+#include "types/FindFormIDFunctor.h"
+#include "types/HasQuestObjectFunctor.h"
+#include "types/BGSZoneTargetListener.h"
+#include "types/TESTopic.h"
+#include "types/BSPortal.h"
 
 // @f4 0x140426410
 namespace ns_BSTArray_dtor_ActorValueEvents {
@@ -1458,7 +1469,6 @@ unsigned int AddAliasContainerListFunctor_operator_call(Object* apThis, Arg1* ap
 // @f4 0x140427d40
 namespace ns_CalcContainerWeight_operator_call_Stack {
 class TESBoundObject : public TESForm {};
-class TBO_InstanceData;
 
 template <class T>
 class BSTSmartPointerIntrusiveRefCount {};
@@ -1471,11 +1481,6 @@ public:
     T* pObject;
 };
 
-class ExtraDataList {
-public:
-    bool HasQuestObjectAlias() const;
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 class TESWeightForm {
 public:
@@ -2046,7 +2051,6 @@ extern "C" bool FindFormIDFunctor_operator_call_BGSInventoryItem(FindFormIDFunct
 // @f4 0x1404282e0
 namespace ns_FindFormIDFunctor_operator_call_ExtraDataList {
 // FindFormIDFunctor::operator()  // src: PDB 1.10.155
-struct ExtraDataList;
 
 struct NiRefObject
 {
@@ -2078,12 +2082,6 @@ extern "C" BSPointerHandle_TESObjectREFR* ExtraDataList_GetOriginalReferenceHand
 // BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer  // src: PDB 1.10.155
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(BSPointerHandle_TESObjectREFR* handle, BSPointerHandleSmartPointer_TESObjectREFR* spref);
 
-struct FindFormIDFunctor
-{
-    unsigned int uiSearchForID;  // +0x00
-    bool bSkipRefHandleCheck;    // +0x04
-    bool bFound;                 // +0x05
-};
 
 unsigned int FindFormIDFunctor_operator_call_ExtraDataList(FindFormIDFunctor* functor, const ExtraDataList* arExtra)
 {
@@ -2455,7 +2453,6 @@ extern "C" int HasAliasedObjectFunctor_operator_call(uint8_t* self, void* arg)
 namespace ns_HasQuestObjectFunctor_operator_call_BGSInventoryItem {
 struct Object;
 struct Object2;
-struct HasQuestObjectFunctor;
 
 struct Object
 {
@@ -2470,10 +2467,6 @@ struct Object2
     void* m18;
 };
 
-struct HasQuestObjectFunctor
-{
-    unsigned char bFound;
-};
 
 unsigned char ExtraDataList_HasQuestObjectAlias(void*);
 
@@ -3738,7 +3731,6 @@ uint32_t BSTEventSinkActivation_EventPtrArray::BSTArray_BSTEventSink_Activation_
 // @f4 0x1404294d0
 namespace ns_BSTArray_NiAVObject_BSScrapArrayAllocator_Add_TESObjectREFR {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -3953,7 +3945,6 @@ uint32_t EntryStorage::BSTArray_ColObjSaveLoad_BSScrapArrayAllocator_Add(const E
 
 // @f4 0x140429760
 namespace ns_BSTArray_Add_BipedAnim {
-class ScrapHeap; // src: PDB 1.10.155
 
 // The object held by an intrusive smart pointer; its first word is the ref count.  // src: PDB 1.10.155
 struct BipedAnim
@@ -4100,7 +4091,6 @@ namespace ns_AddAliasContainerListFunctor_AddAliasContainerObject {
 class TESQuest;
 class TESGlobal;
 class TESObjectCELL;
-class BGSKeyword;
 class BGSPreviewTransformData;
 class ScrapHeap;
 struct BSActiveGraphIfInactiveEvent;
@@ -4141,14 +4131,7 @@ class Items : public BaseFormComponent {
 }
 }
 
-// src: RTTI
-class BGSPreviewTransform : public BaseFormComponent {
-    BGSPreviewTransformData* transform;
-};
 
-// The tag set is indexed separately from the form component.
-// src: PC_PDB_2019 0x140055080
-class BGSSoundTagComponent : public BaseFormComponent {};
 
 // src: PC_PDB_2019 0x1404298a0
 class TESBoundObject : public TESObject {
@@ -7982,16 +7965,10 @@ void* DialogueResponse_GetVoiceSound(UnkObject* self) {
 
 // @f4 0x14042b730
 namespace ns_BGSZoneTargetListener_GetZoneEntry {
-struct BGSZoneTargetListener;
 struct Object2;
 struct Object3;
 
 class ZoneEntry;
-struct BGSZoneTargetListener
-{
-    uint8_t pad0[0x8];
-    ZoneEntry* pZones;
-};
 
 struct Object2
 {
@@ -9469,10 +9446,8 @@ void* ActorValue_QDAMAGE_RESISTANCE()
 }   // namespace ns_ActorValue_QDAMAGE_RESISTANCE
 
 // @f4 0x14042d1b0
-namespace ns_TESTopicInfo_QHasCustomOutputModel {
 // src: PC_PDB_2019 0x14042d1b0
 
-class TESTopic;
 class TESTopicInfo;
 
 struct TOPIC_INFO_DATA
@@ -9524,7 +9499,6 @@ bool TESTopicInfo::QHasCustomOutputModel() const
 
     return true;
 }
-}   // namespace ns_TESTopicInfo_QHasCustomOutputModel
 
 // @f4 0x14042d1e0
 namespace ns_TESObjectREFR_QHasExtra {
@@ -10497,7 +10471,6 @@ void* BSTScatterTableBase_RemoveImpl_RefrAudioUtils(UnkMap* map, const uint32_t*
 
 // @f4 0x14042e3f0
 namespace ns_NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSPortal_RemovePos {
-class BSPortal;
 
 typedef void* NiTListIterator;
 

@@ -3,6 +3,10 @@
 #include <intrin.h>
 #include <new>
 #include "hkPlanarPrelude.h"
+#include "types/hkClass.h"
+#include "havok_base.h"
+#include "types/hkMeshShape.h"
+#include "types/hkMeshVertexBuffer.h"
 
 // @f4 0x141ac1c30
 namespace ns_hkMemoryMeshBody_ctor_hkMeshSystem {
@@ -54,7 +58,6 @@ public:
     __forceinline virtual ~hkBaseObject() {}
     virtual void __first_virtual_table_function__();
 };
-class hkClass;
 
 class __declspec(novtable) hkReferencedObject : public hkBaseObject
 {
@@ -370,14 +373,6 @@ namespace ns_hkMemoryMeshBody_dtor {
 
 extern "C" void* hkContainerHeapAllocator_s_alloc[];
 
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-    virtual void* bufAlloc(int& reqNumBytesInOut) = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 class hkBaseObject {
 public:
@@ -407,10 +402,6 @@ public:
     }
 };
 
-class hkMeshShape : public hkReferencedObject {
-public:
-    int m_dummy;
-};
 
 
 
@@ -450,7 +441,6 @@ hkMemoryMeshBody::~hkMemoryMeshBody() {
 }   // namespace ns_hkMemoryMeshBody_dtor
 
 // @f4 0x141ac25c0
-namespace ns_hkMemoryMeshBody_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141ac25c0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -480,7 +470,6 @@ hkMemoryMeshBody::hkMemoryMeshBody(hkFinishLoadedObjectFlag flag)
     : m_name(flag)
 {
 }
-}   // namespace ns_hkMemoryMeshBody_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141ac2770
 namespace ns_hkLocalArray_hkMeshVertexBuffer_ctor {
@@ -502,10 +491,6 @@ public:
 // The container heap allocator's shared instance.
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
 // Last-in first-out allocator for short-lived per-thread buffers.
 class hkLifoAllocator
@@ -571,31 +556,6 @@ inline void hkDeallocateStack(T* p, int n)
     hkMemoryRouter::getInstance().stack().fastBlockFree(p, (sizeof(T) * n + 127) & ~127);
 }
 
-template <class T, class Allocator>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3fffffff,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
-
-    ~hkArray()
-    {
-        m_size = 0;
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class T>
 class hkLocalArray : public hkArray<T, hkContainerHeapAllocator>
@@ -608,7 +568,6 @@ public:
     int m_initialCapacity;
 };
 
-class hkMeshVertexBuffer;
 
 // src: PC_PDB_2019 0x141ac2770
 template <>

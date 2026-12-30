@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "shared/hkbEventProperty.h"
 #include "havok_base.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141f71d50
 namespace ns_BSRagdollContactListenerModifier_ctor {
@@ -230,7 +231,6 @@ void BSRagdollContactListenerModifier_deactivate(void* apArg1, void* apArg2)
 
 // @f4 0x141f72310
 namespace ns_BSRagdollContactListenerModifier_update {
-class hkbEventPayload;
 class hkbNode;
 class hkbEvent
 {

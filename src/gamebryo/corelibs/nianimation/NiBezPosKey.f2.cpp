@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include "shared/NiAnimationKey.h"
+#include "types/NiPosKey.h"
 
 // @f4 0x141c4bf10
 namespace ns_NiBezPosKey_ComputeMaxCurvature {
@@ -76,10 +77,6 @@ struct NiPoint3
 };
 
 
-struct NiPosKey : NiAnimationKey
-{
-    NiPoint3 m_Pos;
-};
 
 struct NiBezPosKey : NiPosKey
 {

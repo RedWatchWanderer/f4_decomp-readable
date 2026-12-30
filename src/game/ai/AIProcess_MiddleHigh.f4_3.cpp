@@ -7,6 +7,10 @@
 #include "BSHandleRefObject.h"
 #include "shared/HandleManager.h"
 #include "BSTSingletonImplicit.h"
+#include "types/TESRace.h"
+#include "types/BGSAction.h"
+#include "types/BSFurnitureMarker.h"
+#include "types/MiddleLowProcessData.h"
 
 // @f4 0x140e73480
 #pragma push_macro("DUMMY_VFUNC")
@@ -16,10 +20,7 @@ namespace ns_AIProcess_ProcessGetUp {
 #define DUMMY_VFUNC(n) virtual void Unk_##n();
 
 class TESObjectREFR;
-class TESRace;
 class TESIdleForm;
-class BGSAction;
-class BSFurnitureMarker;
 class Actor;
 
 
@@ -329,7 +330,6 @@ extern AITimeStamp BSUntypedPointerHandle_21_5_hNull;
 TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess*);
 void Actor_RequestStopHover(Actor*);
 
-class MiddleLowProcessData;
 class AIProcess
 {
 public:

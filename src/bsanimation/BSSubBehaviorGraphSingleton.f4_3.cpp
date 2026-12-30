@@ -7,10 +7,11 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/hkbAnimationBindingWithTriggers.h"
+#include "types/LoadedBehavior.h"
 
 // @f4 0x141713d30
 namespace ns_SharedBehaviorGraphData_dtor {
-class hkbAnimationBindingWithTriggers;
 class hkbStateMachine;
 class hkbBehaviorGraph;
 class BShkbGlobalTransitionData : public hkReferencedObject {};
@@ -50,7 +51,6 @@ public:
     union { void* heap; unsigned char local[Bytes]; } storage;
 };
 void BSTArrayBase_dtor(BSTArrayBase*);
-struct LoadedBehavior;
 template<class T,class Allocator> class BSTArray : public Allocator {
 public:
     void Clear(bool freeMemory);

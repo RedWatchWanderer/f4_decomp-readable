@@ -32,6 +32,8 @@
 #include "shared/HandleManager.h"
 #include "TESObjectREFR.h"
 #include "shared/BSPointerHandleManagerInterface.h"
+#include "types/NiNode.h"
+#include "types/ProjectileLaunchData.h"
 
 // @f4 0x140c650e0
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -60,7 +62,6 @@ namespace ns_MagicCaster_DoExplosion {
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; bytes with no member names are gaps named by their offset)
 
-class NiNode;
 class TESObjectCELL;
 class TESWorldSpace;
 class BGSExplosion;
@@ -130,11 +131,6 @@ public:
     }
 };
 
-class NiNode : public NiAVObject
-{
-public:
-    uint8_t unknown120[0x20];
-};
 
 // src: PDB 1.10.155 (bases, the destructor, virtual slots named where the PDB names them, the members at their
 // offsets, the size, 0x110; a private copy of the flag-only kit header, counted debt)
@@ -969,7 +965,6 @@ namespace ns_Projectile_Manager_Find_Projectile_FindMatchingProjectileFunctor {
 extern "C" long _InterlockedIncrement(long volatile*);
 extern "C" long _InterlockedDecrement(long volatile*);
 
-class ProjectileLaunchData {};
 
 class NiRefObject {
 public:

@@ -10,6 +10,9 @@
 #include "NiPointer.h"
 #include "shared/NiTObjectArray.h"
 #include "shared/NiTNewInterface.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiParticleSystem.h"
+#include "types/NiPSysModifier.h"
 
 // @f4 0x141c604b0
 namespace ns_BSPSysHavokUpdateModifier_CreateClone {
@@ -56,7 +59,6 @@ public:
     }
 };
 
-class NiCloningProcess;
 extern const BSFixedString BSPSysHavokUpdateModifier_HavokUpdateModTagS;
 
 class NiPSysModifier : public NiObject
@@ -230,7 +232,6 @@ public:
     }
 };
 
-class NiCloningProcess;
 extern const BSFixedString BSPSysHavokUpdateModifier_HavokUpdateModTagS;
 
 class NiPSysModifier : public NiObject
@@ -444,13 +445,6 @@ static inline void SetAtGrow(MeshArray &array, unsigned uiIndex,
 }
 template <class T>
 class NiTObjectArray : public NiTArray<T, NiTNewInterface<T>> {};
-class NiParticleSystem;
-class NiPSysModifier : public NiObject {
-  BSFixedString m_kName;
-  unsigned m_uiOrder;
-  NiParticleSystem *m_pkTarget;
-  bool m_bActive;
-};
 class NiPSysMeshUpdateModifier : public NiPSysModifier {
   NiTObjectArray<NiPointer<NiAVObject>> m_kMeshes;
 

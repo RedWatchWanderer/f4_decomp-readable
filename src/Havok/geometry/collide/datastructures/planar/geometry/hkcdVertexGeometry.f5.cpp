@@ -2,6 +2,8 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkcdPlanarEntityDebugger.h"
+#include "types/hkKeyPair.h"
 
 // @f4 0x141fde410
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -17,14 +19,7 @@ namespace ns_hkcdVertexGeometry_weldVertices {
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 
-class hkcdPlanarEntityDebugger;
 
-// src: Havok 2014.1.0 hk1AxisSweep.h:15
-struct hkKeyPair
-{
-    hkUint32 m_keyA;
-    hkUint32 m_keyB;
-};
 
 // src: Havok 2014.1.0 hkLocalBuffer.h
 template <typename T>

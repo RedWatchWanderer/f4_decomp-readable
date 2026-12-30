@@ -1,8 +1,9 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkDataWorld.h"
+#include "types/hkStreamReader.h"
 
 class hkDataClassImpl;
-class hkDataWorld;
 class hkDataRefCounted {
   public:
     virtual ~hkDataRefCounted();
@@ -45,7 +46,6 @@ class hkDataObject {
     }
 };
 
-class hkStreamReader;
 class hkIArchive : public hkReferencedObject {
     hkStreamReader *m_streamReader;
     hkBool m_byteSwap;

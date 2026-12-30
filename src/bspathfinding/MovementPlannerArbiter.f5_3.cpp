@@ -13,6 +13,8 @@
 #include <math.h>
 #include <new>
 #include "BSPathingLocation.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x14253c3a0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -74,10 +76,6 @@ public:
 };
 }  // namespace VelocityObstacle
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc {
-    ScrapHeap* pAllocator;
-};
 
 // src: PC_PDB_2019 (BSTObjectArena: pages of N objects each ending with the next page; the members and the const
 // iterator as in the verified 0x1400cd930)

@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/hkStringMapOperations.h"
+#include "types/hkbSymbolIdMap.h"
 
 // @f4 0x1418b15d0
 #pragma push_macro("g_vectorfConstants")
@@ -121,7 +122,6 @@ public:
 };
 
 
-class hkbSymbolIdMap;
 
 // src: PC_PDB_2019 (hkbSymbolLinker)
 class hkbSymbolLinker

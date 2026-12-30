@@ -18,6 +18,15 @@
 #include "shared/hknpShapeKeyPath.h"
 #include "shared/hknpCollisionQueryContext.h"
 #include "hkcdRay.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hknpCollisionQuery.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpBodyQualityIdBaseDiscriminant.h"
+#include "types/hknpBodyIdPair.h"
+#include "types/hknpMaterialIdBaseDiscriminant.h"
+#include "types/hknpMotionIdBaseDiscriminant.h"
 
 // @f4 0x14178b7c0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -35,10 +44,7 @@ template<class T0, class T1, int V2> class hkPtrAndInt;
 template<class T0, class T1, class T2> struct hkSignal3;
 template<class T0, class T1, class T2> class hknpHybridAabbTree;
 template<class T0> class hknpGrid;
-struct _RTL_CRITICAL_SECTION;
-struct _RTL_CRITICAL_SECTION_DEBUG;
 class hkBitField;
-class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
 	struct Block;
 }
@@ -383,15 +389,6 @@ struct hknpSolverInfo
 	float m_tauDivDamp;
 	float m_dampDivFrictionTau;
 	float m_frictionTauDivDamp;
-};
-struct _RTL_CRITICAL_SECTION
-{
-	_RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-	long LockCount;
-	long RecursionCount;
-	void* OwningThread;
-	void* LockSemaphore;
-	unsigned __int64 SpinCount;
 };
 class hkCriticalSection
 {
@@ -855,7 +852,6 @@ template<class T0> class hknpGrid;
 template<class T0, class T1, class T2> class hknpHybridAabbTree;
 struct hkAabb16;
 class hkBitField;
-class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
     struct Block;
 }
@@ -1802,12 +1798,6 @@ class hknpCollisionQueryCollector;
 
 
 
-struct hknpCollisionQuery
-{
-    const class hknpCollisionFilter* filter; // inferred
-    hknpQueryFilterData filterData; // inferred
-    hkUint8 uiUnknown18; // meaning unknown
-};
 
 struct hknpShapeCastQuery : hknpCollisionQuery
 {
@@ -1929,16 +1919,11 @@ namespace ns_hknpHybridBroadPhaseUtils_queryAabbWithNmp {
 
 template<class T0, class T1, class T2> class hknpHybridAabbTree;
 struct hkAabb16;
-struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyQualityIdBaseDiscriminant;
 class hknpBroadPhase;
 class hknpCollisionFilter;
-struct hknpBodyIdPair;
 class hknpWorld;
 struct hknpCollisionQueryType { enum Enum { X }; };
 class hknpHybridBroadPhaseUtils;
-struct hknpMaterialIdBaseDiscriminant;
-struct hknpMotionIdBaseDiscriminant;
 struct hkAabb16
 {
     unsigned short m_min[3];   // 0x0
@@ -1985,9 +1970,6 @@ public:
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum queryType, hknpQueryFilterData const & filterData, hknpBody const & body) const = 0;
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum queryType, hknpBodyId idA, hknpBodyId idB) const = 0;
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum queryType, bool swapped, const void* a, const void* b) const = 0;
-};
-struct hknpMaterialIdBaseDiscriminant
-{
 };
 template<> class hknpHybridAabbTree<unsigned int,unsigned int,hkAabb16>
 {

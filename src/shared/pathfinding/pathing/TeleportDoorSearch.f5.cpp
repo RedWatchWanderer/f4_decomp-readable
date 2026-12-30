@@ -10,6 +10,7 @@
 #include "shared/BSPathingLockData.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/AStarSearchBase.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x14077cb60
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -82,7 +83,6 @@ public:
 
 typedef BSTSmallArray<Node *, 1> Connections;
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Allocator, unsigned PageSize>
 class BSTObjectArena : public Allocator {

@@ -26,6 +26,8 @@
 #include "Setting.h"
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
+#include "types/ScrapHeap.h"
+#include "types/HUDMarkerData.h"
 
 // @f4 0x140a1b6c0
 namespace ns_HUDCompass_lambda_3917b636_operator_call {
@@ -2451,7 +2453,6 @@ uint32_t BSTArray_BSTEventSink_ShowingLongSubtitleEvent_BSTArrayHeapAllocator_Ad
 // @f4 0x140a1f5c0
 namespace ns_BSTArray_HUDCompassMarker_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -2977,7 +2978,6 @@ void BSTObjectArena::Clear(bool freePages) {
 // @f4 0x140a1fc20
 namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_ClearFront {
 // The page allocator of an object arena: pages from the scrap heap.  src: modding community (Buffout 4 PDB)
-class ScrapHeap;
 class BSTObjectArenaScrapAlloc {
 public:
     // BSTObjectArenaScrapAlloc::Deallocate  // src: modding community (Buffout 4 PDB)
@@ -2986,11 +2986,6 @@ public:
     ScrapHeap* heap;  // src: reasoned (8 bytes before the arena's fields)
 };
 
-// class key unknown (no RTTI)
-class HUDMarkerData {
-public:
-    uint8_t bytes[0x38];  // src: reasoned (the page holds 48 items)
-};
 
 // An arena of objects in pages of N items, used as a queue: items are added at the back and removed from the front.
 // src: modding community (Buffout 4 PDB)

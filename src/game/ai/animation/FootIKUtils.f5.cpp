@@ -9,6 +9,12 @@
 #include "NiPointer.h"
 #include "Actor.h"
 #include "BSPointerHandle.h"
+#include "types/BSAnimationGraphManager.h"
+#include "types/hknpCharacterState.h"
+#include "types/hknpCharacterContext.h"
+#include "types/bhkCharacterController.h"
+#include "types/VATS.h"
+#include "types/BGSFootIkRaycastInterfaceDB.h"
 
 // @f4 0x140fa1100
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -68,11 +74,6 @@ public:
   NiQuaternion &operator*=(const NiQuaternion &);
   void ToRotation(NiMatrix3 &) const;
 };
-class BSAnimationGraphManager : public BSTEventSink<BSAnimationGraphEvent>,
-                                public BSIntrusiveRefCounted {
-public:
-  virtual ~BSAnimationGraphManager();
-};
 template <> class BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> {
 public:
   BSAnimationGraphManager *pPtr;
@@ -94,37 +95,6 @@ static __forceinline bool GetAnimationGraphManager(IAnimationGraphManagerHolder 
   const GraphHolderMethods *methods = *reinterpret_cast<const GraphHolderMethods **>(&holder);
   return methods->GetAnimationGraphManagerImpl(&holder, manager);
 }
-struct hknpCharacterState {
-  enum hknpCharacterStateType : int;
-};
-class hknpCharacterContext {
-public:
-  char state[0x60];
-  hknpCharacterState::hknpCharacterStateType getState() const;
-};
-class bhkCharacterController {
-public:
-  char collisionAndMotion[0x2a0];
-  hknpCharacterContext Context;
-  unsigned iFlags;
-  char movement[0x334 - 0x304];
-  float fPitchAngle, fRollAngle;
-  char supportAndRotation[0x43f - 0x33c];
-  bool bCalculatePitch;
-  void GetPredictedPosition(NiPoint3 &) const;
-};
-class VATS {
-public:
-  char eventData[0x40];
-  int eMode;
-  char playback[0x90 - 0x44];
-  NiPointer<TESObjectREFR> spVATSTarget;
-  float GetUpdateMult(const TESObjectREFR *) const;
-};
-class BGSFootIkRaycastInterfaceDB {
-public:
-  bool GetCastResults(TESObjectREFR &, bool &) const;
-};
 extern bhkCharacterController *Actor_GetCharController(const Actor *);
 // The handle result goes through a hidden buffer after the object pointer.
 extern ObjectRefHandle *TESObjectREFR_GetHandle(TESObjectREFR *, ObjectRefHandle *);

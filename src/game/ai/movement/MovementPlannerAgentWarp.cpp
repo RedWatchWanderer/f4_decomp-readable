@@ -19,6 +19,9 @@
 #include "BSFixedString.h"
 #include "shared/MovementAgent.h"
 #include "shared/BSTDerivedCreator.h"
+#include "types/BSPathingRequest.h"
+#include "types/BSPathingAvoidNode.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140f3c9d0
 namespace ns_MovementPlannerAgentWarp_lambda_3763db3e_ctor {
@@ -353,12 +356,6 @@ extern void BSSpinLock_Lock(BSSpinLock* apLock, const char* apId);
 // PathingRequestStopMoving::GetClassType  // src: PDB 1.10.155
 extern unsigned int PathingRequestStopMoving_GetClassType(void);
 
-// BSPathingRequest  // src: PDB 1.10.155
-struct BSPathingRequest
-{
-    virtual void slot0() = 0;
-    virtual unsigned int GetType() const = 0;
-};
 
 // BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>  // src: PDB 1.10.155
 struct PathingRequestPtr
@@ -663,7 +660,6 @@ public:
     T* pPtr;
 };
 
-class BSPathingAvoidNode;
 
 template <class T, class Allocator>
 class BSTArrayRefCounted
@@ -1105,7 +1101,6 @@ AutoRegisterCreator<MovementPlannerAgentWarp, BSTCreateFactoryManager<BSFixedStr
 
 // @f4 0x140f3e930
 namespace ns_AutoRegisterFactory_ctor_MovementPlannerAgentWarp {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class MovementAgent;
@@ -1540,11 +1535,6 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 class MovementPlannerAgentWarp;
 
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 
 // src: RTTI (slot 2 of BSTDerivedCreator<MovementPlannerAgentWarp, MovementAgent>'s vtable, shared by the factory classes built on it). Destroys an object

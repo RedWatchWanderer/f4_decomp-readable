@@ -28,6 +28,12 @@
 #include "shared/CombatBehaviorContextBase.h"
 #include "shared/CombatBehaviorStaticBlackboardBase.h"
 #include "BSTSingletonImplicit.h"
+#include "types/BGSEquipSlot.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatBehaviorTreeCreateContextNodeBase.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "AITimeStamp.h"
+#include "AITimer.h"
 
 // @f4 0x141188350
 namespace ns_CombatBehaviorRangedBow_lambda_3763db3e_ctor {
@@ -136,7 +142,6 @@ Object* CombatBehaviorContextBow_ctor_CombatBehaviorRangedBow(Object* apThis)
 // @f4 0x141188490
 namespace ns_CombatBehaviorContextBow_ctor_CombatInventoryItem {
 class NiAVObject;
-class BGSEquipSlot;
 class BGSEquipIndex {
 public:
   unsigned index;
@@ -2067,7 +2072,6 @@ extern "C" void CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorC
 
 // @f4 0x14118a6f0
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBow_Exit {
-class CombatBehaviorTreeNode;
 
 class CombatBehaviorContextBow
 {
@@ -2149,14 +2153,6 @@ public:
     ObjectPtr ContextPtr;                       // 0x128
 };
 
-class CombatBehaviorTreeCreateContextNodeBase
-{
-public:
-    virtual void v0();
-    virtual void GetName();
-    virtual void Enter();
-    char pad08[0x28 - 0x8];
-};
 
 template <class Context>
 class CombatBehaviorTreeCreateContextNode : public CombatBehaviorTreeCreateContextNodeBase
@@ -2594,25 +2590,8 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 };
 
 // src: RTTI (class key)
-class BGSLoadGameBuffer;
 
-// class key unknown (no RTTI)
-class AITimeStamp {
-public:
-    // AITimeStamp::SaveGame  // src: modding community (Buffout 4 PDB)
-    void SaveGame(BGSSaveGameBuffer* buffer);
 
-    uint8_t data[0x8];  // src: reasoned (the gap to the next field)
-};
-
-// class key unknown (no RTTI)
-class AITimer {
-public:
-    // AITimer::SaveGame  // src: modding community (Buffout 4 PDB)
-    void SaveGame(BGSSaveGameBuffer* buffer);
-
-    uint8_t data[0x8];  // src: reasoned (the gap to the next field)
-};
 
 // A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {

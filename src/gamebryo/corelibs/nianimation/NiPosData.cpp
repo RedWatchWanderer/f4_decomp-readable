@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "shared/OwnedRef.h"
 #include "NiObject.h"
+#include "types/NiPosKey.h"
 
 // @f4 0x141c2fba0
 namespace ns_NiPosData_LoadBinary {
@@ -328,12 +329,10 @@ void NiPosData::ReplaceAnim(NiPosKey* pkKeys, unsigned int uiNumKeys, NiAnimatio
 #pragma pop_macro("ms_keysizes")
 
 // @f4 0x141c2ff80
-namespace ns_NiPosData_SetAnim {
 // src: RTTI (NiPosData vtable in the neighbouring destructor); Gamebryo NiPosData::SetAnim
 // Key size in bytes for each NiAnimationKey::KeyType.
 extern const unsigned char NiAnimationKey_ms_keysizes_6[];
 
-class NiPosKey;
 class NiPosData : public NiRefObject
 {
 public:
@@ -361,7 +360,6 @@ void NiPosData::SetAnim(void* pkKeys, unsigned int uiNumKeys, int eType)
     m_pkKeys = pkKeys;
     m_eType = eType;
 }
-}   // namespace ns_NiPosData_SetAnim
 
 // @f4 0x141c2ffc0
 uint64_t NiAnimationKey_GuaranteeKeyAtStartAndEnd(uint32_t, uint32_t, uint64_t, uint64_t, float, float);

@@ -14,6 +14,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "shared/BGSPackageDataList.h"
 #include "shared/BSTArrayIteratorBase.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x1406ce7c0
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -26,7 +27,6 @@ namespace ns_BGSProcedureEscort_ProcessLow {
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 
 class TESWorldSpace;
-class TESObjectCELL;
 class BSPathingAvoidNodeArray;
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;

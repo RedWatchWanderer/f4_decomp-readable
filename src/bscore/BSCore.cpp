@@ -9,6 +9,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/BSTGlobalEvent.h"
 
 // @f4 0x141b1afc0
 extern unsigned char bCoreInitialized;
@@ -425,11 +426,6 @@ void BSTSingletonSDMBase_InitSDM_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer()
 
 // @f4 0x141b1b550
 namespace ns_BSTSingletonSDM_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer_KillSDM {
-// BSTGlobalEvent: the singleton object (destroyed through its virtual destructor).
-class BSTGlobalEvent {
-public:
-    virtual ~BSTGlobalEvent();
-};
 
 extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer_global;  // the singleton, constructed in a static buffer
 
@@ -451,11 +447,6 @@ void BSTGlobalEventSDM::KillSDM()
 
 // @f4 0x141b1b580
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer {
-// BSTGlobalEvent: the singleton object (destroyed through its virtual destructor).
-class BSTGlobalEvent {
-public:
-    virtual ~BSTGlobalEvent();
-};
 
 extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer_global;  // the singleton, constructed in a static buffer
 

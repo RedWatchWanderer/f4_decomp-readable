@@ -24,6 +24,10 @@
 #include "shared/ScatterTableEntry.h"
 #include "NiPointer.h"
 #include "shared/BSTScatterTableEntry.h"
+#include "types/BGSShaderParticleGeometryData.h"
+#include "types/BSTempEffect.h"
+#include "types/NiRTTI.h"
+#include "types/BSTempEffectSPG.h"
 
 // @f4 0x140737170
 namespace ns_BSTempEffectSPG_lambda_3917b636_operator_call {
@@ -486,11 +490,6 @@ extern "C" void BSTempEffectSPG_SaveGame(Src* self, Dst* dst)
 
 // @f4 0x140737790
 namespace ns_BSTempEffectSPG_LoadGame {
-class BGSShaderParticleGeometryData : public TESForm
-{
-public:
-    virtual ~BGSShaderParticleGeometryData();
-};
 
 struct Reader;
 
@@ -873,14 +872,8 @@ class BSGeometry : public NiAVObject
 {
 };
 
-class BGSShaderParticleGeometryData;
 
 
-class BSTempEffect
-{
-public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28;
-};
 
 class BSTempEffectSPG : public BSTempEffect
 {
@@ -1701,21 +1694,14 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BGSShaderParticleGeometryData(
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSShaderParticleGeometryData
 
 // @f4 0x140738840
-namespace ns_BSTempEffectSPG_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSTempEffectSPG_ms_RTTI;
 
-class BSTempEffectSPG {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* BSTempEffectSPG::GetRTTI() const
 {
     return &BSTempEffectSPG_ms_RTTI;
 }
-}   // namespace ns_BSTempEffectSPG_GetRTTI
 
 // @f4 0x140738850
 namespace ns_BSTempEffectSPG_GetType {

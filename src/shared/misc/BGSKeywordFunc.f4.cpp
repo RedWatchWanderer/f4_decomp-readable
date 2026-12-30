@@ -9,6 +9,8 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "NiAVObject.h"
+#include "types/ScrapHeap.h"
+#include "types/NiNode.h"
 
 // @f4 0x1401b1290
 namespace ns_BGSKeywordFunc_InterpretKeyword {
@@ -18,7 +20,6 @@ extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // The scrap-heap block of a BSScrapArray.  src: f4decomp_symbols.json (BSScrapArrayAllocator::Deallocate)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void Deallocate();
@@ -303,9 +304,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
 }
 
 
-class NiNode : public NiObject
-{
-};
 
 namespace BSConnectPoint
 {

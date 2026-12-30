@@ -1,21 +1,12 @@
 // Functions of Havok/common/base/system/io/socket/hkSocket in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkSeekableStreamReader.h"
+#include "types/hkStreamReader.h"
 
 // @f4 0x141997700
 namespace ns_hkSocket_ctor {
-class hkSeekableStreamReader;
 
-// Havok 2014.1 hkStreamReader.h
-class hkStreamReader : public hkReferencedObject
-{
-	public:
-		virtual hkBool isOk() const = 0;
-		virtual int read(void* buf, int nbytes) = 0;
-		virtual int skip(int nbytes);
-		virtual int peek(void* buf, int n);
-		virtual hkSeekableStreamReader* isSeekTellSupported() { return 0; }
-};
 
 // hkSocket::s_platformNetInitialized (not in the shared map)
 extern hkBool hkSocket_s_platformNetInitialized;

@@ -1,6 +1,7 @@
 // Functions of Havok/behavior/behavior/generator/clip/hkbClipGeneratorUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkaAnimation.h"
 
 // @f4 0x1419ad250
 namespace ns_hkbClipGeneratorUtils_generateInternal {
@@ -40,7 +41,6 @@ public:
     }
 };
 
-class hkaAnimation;
 class hkaDefaultAnimationControlMapperData;
 class hkaSkeleton;
 class hkaSkeletonMapper;
@@ -71,14 +71,6 @@ public:
     uint64_t unk50;
 };
 
-class hkaAnimation
-{
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    int m_type;
-    float m_duration;
-};
 
 class hkaDefaultAnimationControl
 {

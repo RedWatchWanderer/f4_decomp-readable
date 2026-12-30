@@ -8,11 +8,11 @@
 #include "BSHandleRefObject.h"
 #include "shared/ReferenceHandle.h"
 #include "BSTSingletonImplicit.h"
+#include "types/BGSMessage.h"
 
 // src: PC_PDB_2019 0x14057b9d0, Shared/TESForms/Character/BGSRefAlias.cpp (names, layouts, local names).
 
 class BGSKeyword;
-class BGSMessage;
 class BGSRefAlias;
 class BGSVoiceType;
 class SpellItem;

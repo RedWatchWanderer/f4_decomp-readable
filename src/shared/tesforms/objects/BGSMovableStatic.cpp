@@ -16,6 +16,10 @@
 #include "shared/BGSMovableStatic.h"
 #include "shared/IFormFactory.h"
 #include "fields/BGSMovableStatic.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/BGSForcedLocRefType.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSKeywordForm.h"
 
 // @f4 0x1402f0c20
 namespace ns_BGSMovableStatic_ctor {
@@ -188,11 +192,6 @@ public:
     uint64_t SoundTagComponent;
 };
 
-class BGSModelMaterialSwap : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-};
 
 class BGSPropertySheet : public BaseFormComponent
 {
@@ -200,11 +199,6 @@ public:
     uint64_t pProperties;
 };
 
-class BGSForcedLocRefType : public BaseFormComponent
-{
-public:
-    uint64_t pForcedType;
-};
 
 class BGSNavmeshableObject
 {
@@ -213,17 +207,7 @@ public:
     uint64_t unk08, unk10, unk18;
 };
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    uint64_t pData;
-};
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    uint64_t unk10, unk18;
-};
 
 // The first part of the class: up to the components this function returns.
 class BGSMovableStatic :

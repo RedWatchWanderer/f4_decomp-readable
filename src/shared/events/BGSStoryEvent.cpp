@@ -14,6 +14,9 @@
 #include "Actor.h"
 #include "BSTSingletonImplicit.h"
 #include "shared/HandleManager.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSLocation.h"
 
 // @f4 0x1407ec4e0
 namespace ns_BGSStoryEvent_ctor {
@@ -385,12 +388,6 @@ void BGSStoryEvent::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 
 // @f4 0x1407ec940
 namespace ns_BGSStoryEvent_LoadGame {
-class BGSLoadGameBuffer
-{
-public:
-	void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-	bool LoadFormID(uint32_t& formID);
-};
 
 class TESFileArray;
 class TESForm
@@ -406,13 +403,7 @@ public:
 	uint8_t formType;
 };
 
-class BGSKeyword : public TESForm
-{
-};
 
-class BGSLocation : public TESForm
-{
-};
 
 class NiRefObject
 {

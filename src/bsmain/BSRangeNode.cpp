@@ -7,6 +7,9 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include <new>
+#include "types/NiCamera.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141cbfcc0
 namespace ns_BSRangeNode_CreateClone {
@@ -323,7 +326,6 @@ public:
     T m_uFlags;
 };
 
-class NiCamera;
 
 class NiUpdateData {
 public:
@@ -338,7 +340,6 @@ public:
 
 class NiTimeController;
 class NiExtraDataContainer;
-class NiCollisionObject;
 class NiAVObject {
 public:
     enum { APP_CULLED_MASK = 1 };
@@ -532,7 +533,6 @@ void* BSRangeNode_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141cc0300
 namespace ns_BSRangeNode_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSRangeNode_ms_RTTI;
 
 class BSRangeNode {

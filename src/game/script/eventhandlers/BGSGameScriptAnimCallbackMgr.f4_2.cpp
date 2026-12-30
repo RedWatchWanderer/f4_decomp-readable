@@ -9,12 +9,12 @@
 #include "BSTEventSink.h"
 #include <new>
 #include "BSTEventSource.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // @f4 0x1412c9fa0
 namespace ns_GameScript_Internal_AnimationCallbacks_dtor {
 class TESForm;
 class BSAnimationGraphManager;
-struct BSAnimationGraphEvent;
 
 namespace GameScript { namespace Internal { class CallbackList; } }
 

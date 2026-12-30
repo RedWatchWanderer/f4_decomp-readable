@@ -48,6 +48,29 @@
 #include "shared/ScriptParameter.h"
 #include "shared/EffectSetting.h"
 #include "fields/TESObjectREFR.h"
+#include "types/Script.h"
+#include "types/TESActorBaseData.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiNode.h"
+#include "types/NiCamera.h"
+#include "types/TaskQueueInterface.h"
+#include "types/ActiveEffect.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSHeadPart.h"
+#include "types/TESFullName.h"
+#include "types/ExtraDataList.h"
+#include "types/TESFaction.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSEquipSlot.h"
+#include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/MapMarkerData.h"
+#include "types/BGSSoundCategory.h"
+#include "types/BGSSoundOutput.h"
+#include "types/REFR_LOCK.h"
+#include "types/TESCombatStyle.h"
+#include "types/BGSMessage.h"
 
 // @f4 0x1404ee9c0
 namespace ns_TESScriptFunctions_lambda_3917b636_operator_call {
@@ -302,7 +325,6 @@ struct ScriptParameter {
   const char *name;
   unsigned type, optional;
 };
-struct Script;
 struct Reference;
 extern bool Script_ParseParameters(const ScriptParameter *, const char *, unsigned *,
                           Reference *, Reference *, Script *, ScriptLocals *,
@@ -734,14 +756,7 @@ bool Script_DropItemFunction(void* context, void* apCompiledParams, Target* targ
 
 // @f4 0x1404f0410
 namespace ns_Script_RemoveAllItemsFunction {
-class Script;
-class TESObjectREFR;
 
-// stand-in: TESObjectREFR
-class TESObjectREFR {
-public:
-    void RemoveAllItems(TESObjectREFR* container, int32_t retainOwnership);  // moves or removes all items
-};
 
 // stand-in: PlayerCharacter
 class PlayerCharacter {
@@ -776,13 +791,7 @@ bool Cmd_RemoveAllItems_Execute(const SCRIPT_PARAMETER* paramInfo, const char* s
 
 // @f4 0x1404f04d0
 namespace ns_Script_OnActivateFunction {
-struct Script;
 
-struct TESObjectREFR
-{
-    bool GetAction(uint32_t flag);
-    void ClearAction(uint32_t flag);
-};
 
 // Reads the command's arguments from the compiled script data.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const void* scriptData, uint32_t* opcodeOffsetPtr,
@@ -879,11 +888,6 @@ bool Script_OnGrabFunction(const ConditionParameters*, const uint8_t*, ObjectRef
 // @f4 0x1404f0670
 namespace ns_Script_OnDestructionStageChangeFunction {
 
-// src: PC_PDB_2019 ScriptLocals, f4decomp_symbols.json
-class ScriptLocals {
-public:
-    bool CheckActionFlag(TESForm* apForm, uint32_t auiFlag);
-};
 
 // A script.  src: PC_PDB_2019 Script, f4decomp_symbols.json
 class Script {
@@ -995,7 +999,6 @@ bool Cmd_Activate_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptD
 
 // @f4 0x1404f0910
 namespace ns_Script_IsActionRefFunction {
-class Script;
 
 // stand-in: TESObjectREFR (only the action reference is used here)
 class TESObjectREFR {
@@ -1853,7 +1856,6 @@ bool Script_SetGameSettingFunction(void* paramInfo, void* scriptData, TESObjectR
 
 // @f4 0x1404f1d10
 namespace ns_Script_GetINISettingFunction {
-struct Script;
 struct SettingCollection;
 
 struct Setting {
@@ -1933,7 +1935,6 @@ bool GetINISetting(const ScriptParameter* params, const void* data, TESObjectREF
 
 // @f4 0x1404f2400
 namespace ns_Script_KillActorFunction {
-class Script;
 class TESObjectREFR;
 
 bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, uint32_t& opcodeOffset,
@@ -2337,7 +2338,6 @@ bool Cmd_KillActor_Execute(const SCRIPT_PARAMETER* paramInfo, const char* script
 
 // @f4 0x1404f2830
 namespace ns_Script_ResurrectActorFunction {
-class Script;
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -3035,16 +3035,7 @@ void Script_GetInventoryValueFunction(void* owner, void* parent, void* source, v
 
 // @f4 0x1404f2ec0
 namespace ns_Script_SetEssentialFunction {
-struct SCRIPT_PARAMETER;
-class Script;
-class ScriptLocals;
-class TESObjectREFR;
 
-// stand-in: TESActorBaseData (the ACBS flags of an actor base)
-class TESActorBaseData {
-public:
-    void SetFlagBit(uint32_t flag, bool set, bool markChanged);  // sets or clears a base flag
-};
 
 // stand-in: TESNPC (only the actor base data is used here)
 class TESNPC {
@@ -3237,7 +3228,6 @@ bool Cmd_SetPos_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptDat
 // @f4 0x1404f3290
 namespace ns_Script_ModPosFunction {
 struct ScriptParameters;
-struct Script;
 struct ReferenceCommandQueue;
 
 struct Position
@@ -3537,7 +3527,6 @@ bool Script_ModAngleFunction(const void* a_paramInfo, const void* a_scriptData, 
 #pragma push_macro("FOUR_SLOTS")
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
 #pragma push_macro("SIXTEEN_SLOTS")
-namespace ns_Script_SetAtStartFunction {
 #define NIPOINT4_SPECIAL_MEMBERS
 namespace DirectX {
 void XMScalarSinCos(float *, float *, float);
@@ -3608,9 +3597,6 @@ static inline NiMatrix3 multiply(const NiMatrix3 &lhs, const NiMatrix3 &rhs) {
   return result;
 }
 
-class NiTimeController;
-class NiExtraDataContainer;
-class NiNode;
 // These four calls share the primary reference vtable. The point getters return
 // their results in caller storage, and the scene getter returns a pointer.
 class ReferenceScene {
@@ -3629,11 +3615,6 @@ public:
 #undef FOUR_SLOTS
 };
 extern const NiMatrix3 NiMatrix3_IDENTITY;
-class Script {
-public:
-  static bool SetAtStartFunction(const SCRIPT_PARAMETER *, const char *, TESObjectREFR *,
-                                 TESObjectREFR *, Script *, ScriptLocals *, float &, unsigned &);
-};
 
 // src: PC_PDB_2019 0x1404f3760
 bool Script::SetAtStartFunction(const SCRIPT_PARAMETER *apParameters,
@@ -3658,7 +3639,6 @@ bool Script::SetAtStartFunction(const SCRIPT_PARAMETER *apParameters,
   }
   return true;
 }
-}   // namespace ns_Script_SetAtStartFunction
 #pragma pop_macro("FOUR_SLOTS")
 #pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")
 #pragma pop_macro("SIXTEEN_SLOTS")
@@ -4007,7 +3987,6 @@ namespace ns_Script_SetAngleBase {
 
 
 // Parameters of a scene graph update.
-class NiCamera;
 struct NiUpdateData {
     NiUpdateData() : fTime(0.0f), pCamera(0), pCuller(0), uiFlags(0) {}
 
@@ -4694,7 +4673,6 @@ bool Cmd_StartCombat_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scri
 
 // @f4 0x1404f44c0
 namespace ns_Script_StopCombatFunction {
-class Script;
 class Actor;
 
 // stand-in: TESObjectREFR
@@ -5013,7 +4991,6 @@ bool Cmd_StopCombat_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scrip
 
 // @f4 0x1404f4540
 namespace ns_Script_StopCombatAlarmOnActorFunction {
-class Script;
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -5329,16 +5306,7 @@ void Script_GetScaleFunction(void* owner, void* parent, void* source, void* cont
 
 // @f4 0x1404f4600
 namespace ns_Script_SetScaleFunction {
-struct SCRIPT_PARAMETER;
-class Script;
-class ScriptLocals;
-class TESObjectREFR;
 
-// stand-in: the task queue the main thread runs
-class TaskQueueInterface {
-public:
-    void QueueScriptFunctionCall(uint32_t type, ...);     // queues a task
-};
 
 extern TaskQueueInterface* TaskQueueInterface_pInstance;   // the task queue singleton
 
@@ -5416,11 +5384,6 @@ enum SCRIPT_PARAM_TYPE
 };
 
 
-class TESObjectREFR : public TESForm
-{
-public:
-    char const* GetBaseFullName() const;
-};
 
 class Actor : public TESObjectREFR
 {
@@ -5826,9 +5789,7 @@ bool Script_CastImmediateOnSelfFunction(const ScriptParameters* parameters, cons
 
 // @f4 0x1404f4e00
 namespace ns_Script_DispelFunction {
-class Script;
 class MagicItem;
-class ActiveEffect;
 
 // stand-in: MagicTarget (the part of an actor that magic effects are applied to)
 class MagicTarget {
@@ -6095,10 +6056,7 @@ bool Script_GetEquippedItemTypeFunction(void* context, void* apCompiledParams, v
 
 // @f4 0x1404f5320
 namespace ns_Script_PlaySoundFunction {
-class Script;
 
-// stand-in: BGSSoundDescriptorForm
-class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor {};
 
 // stand-in: BSSoundHandle
 struct BSSoundHandle {
@@ -6144,7 +6102,6 @@ bool Cmd_PlaySound_Execute(const SCRIPT_PARAMETER* paramInfo, const char* script
 
 // @f4 0x1404f53f0
 namespace ns_Script_PlaySound3DFunction {
-class Script;
 
 // stand-in: TESForm
 class TESForm {
@@ -6156,8 +6113,6 @@ public:
     uint8_t pad1b[0x20 - 0x1b];
 };
 
-// stand-in: BGSSoundDescriptorForm
-class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor {};
 
 // stand-in: TESObjectREFR (virtuals up to the 3D getter)
 class TESObjectREFR : public TESForm {
@@ -6488,7 +6443,6 @@ void Script_GetIsLockBrokenFunction(void* owner, void* parent, void* source, voi
 
 // @f4 0x1404f68b0
 namespace ns_Script_DisableAllActors {
-class Script;
 
 // stand-in: the engine's dynamic array (only indexing is used here)
 template <class T>
@@ -6578,7 +6532,6 @@ bool Cmd_DisableAllActors_Execute(const SCRIPT_PARAMETER* paramInfo, const char*
 
 // @f4 0x1404f69e0
 namespace ns_Script_GetIsFormTypeFunction {
-class Script;
 
 // stand-in: TESForm (only the form type is used here)
 class TESForm {
@@ -6825,7 +6778,6 @@ bool Script_CopySaveGames(void* apParameters, void* apCompiledParams, void* apRe
 namespace ns_Script_SexChange {
 class Script;
 class TESObjectREFR;
-class BGSHeadPart;
 class Actor;
 
 bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, uint32_t& opcodeOffset,
@@ -6887,11 +6839,6 @@ public:
     virtual void vf020();               // 20
 };
 
-// stand-in: AIProcess
-class AIProcess {
-public:
-    void Set3DUpdateFlag(uint32_t flags);     // requests an update
-};
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -7922,8 +7869,6 @@ void Script_GetNoBleedoutRecoveryFunction(void* owner, void* parent, void* sourc
 
 // @f4 0x1404f8490
 namespace ns_Script_SetNoBleedoutRecoveryFunction {
-class Script;
-class Actor;
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -7934,11 +7879,6 @@ public:
     uint8_t m_formType;                 // 1a
 };
 
-// stand-in: Actor
-class Actor : public TESObjectREFR {
-public:
-    void SetNoBleedoutRecovery(bool noRecovery);    // sets whether the actor recovers from bleedout
-};
 
 bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, uint32_t& opcodeOffset,
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, ...);
@@ -9418,14 +9358,7 @@ bool Script_GetFactionRank(void* owner, void* key, void* source, void* apContain
 
 // @f4 0x1404f9bc0
 namespace ns_Script_SetFactionRank {
-class Script;
-class TESFaction;
 
-// stand-in: Actor
-class Actor : public TESObjectREFR {
-public:
-    void SetFactionRank(TESFaction* faction, int8_t rank);              // sets the rank, joining if needed
-};
 
 extern Actor* pPlayer_2;                        // the player
 
@@ -9451,14 +9384,7 @@ bool Cmd_SetFactionRank_Execute(const SCRIPT_PARAMETER* paramInfo, const char* s
 
 // @f4 0x1404f9c80
 namespace ns_Script_ModFactionRank {
-class Script;
-class TESFaction;
 
-// stand-in: Actor
-class Actor : public TESObjectREFR {
-public:
-    void ModFactionRank(TESFaction* faction, int8_t change, bool isPlayer);  // changes the rank by an amount
-};
 
 extern Actor* pPlayer_2;                        // the player
 
@@ -9484,28 +9410,9 @@ bool Cmd_ModFactionRank_Execute(const SCRIPT_PARAMETER* paramInfo, const char* s
 
 // @f4 0x1404f9d50
 namespace ns_Script_GetFactionReaction {
-class Script;
 
 
-// stand-in: TESFullName (only the name getter is used here)
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void vf28();
-    virtual void vf30();
-    virtual void GetFullNameLength();
-    virtual const char* GetFullName();  // 40
-};
 
-// stand-in: TESFaction (its TESFullName follows TESForm)
-class TESFaction : public TESForm, public TESFullName {
-public:
-    int32_t GetFactionReaction(TESFaction* other);   // the reaction of this faction to another
-};
 
 // stand-in: the console log
 class ConsoleLog {
@@ -9745,17 +9652,7 @@ bool Script_GetDeadCount(void* owner, void* key, void* source, void* apContainer
 
 // @f4 0x1404fa1d0
 namespace ns_Script_AddMarkerToMap {
-class Script;
 
-// stand-in: MapMarkerData (the map marker extra data of a reference)
-class MapMarkerData {
-public:
-    bool GetVisible();               // whether the marker is shown on the map
-    void SetVisible(bool visible);   // shows or hides the marker on the map
-    bool GetTravelLoc();               // whether the player can fast travel to the marker
-    void SetTravelLoc(bool canTravel); // allows or forbids fast travel to the marker
-    const char* GetLocationName();        // the marker's name
-};
 
 // stand-in: ObjectRefHandle (returned through memory, so it is not a plain struct)
 struct ObjectRefHandle {
@@ -10584,8 +10481,6 @@ namespace ns_Script_SayFunction {
 class AIProcess;
 class Actor;
 class BGSDefaultObjectManager;
-class BGSSoundCategory;
-class BGSSoundOutput;
 class BSSoundHandle;
 class DialogueItem;
 class PlayerCharacter;
@@ -11183,7 +11078,6 @@ uint8_t Script_ResetAIFunction(uint64_t apParameters, uint64_t apCompiledParams,
 // @f4 0x1404faf70
 namespace ns_Script_SendAssaultAlarmFunction {
 struct ScriptParam;
-struct Script;
 struct TESForm;
 struct TESObjectREFR;
 struct Actor;
@@ -11372,13 +11266,7 @@ bool Script_GetPairedAnimationFunction(void* owner, void* parent, void* source, 
 
 // @f4 0x1404fb320
 namespace ns_Script_SetAlertFunction {
-class Script;
 
-// stand-in: Actor
-class Actor : public TESObjectREFR {
-public:
-    void SetAlert(bool alert);     // sets whether the actor is alerted
-};
 
 bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, uint32_t& opcodeOffset,
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, ...);
@@ -11714,11 +11602,6 @@ char CheckRuntimeFlagAsFloat(void* p1, void* p2, __int64 p3, __int64 p4,
 // @f4 0x1404fb9d0
 namespace ns_Script_OnHitWithFunction {
 
-// src: PC_PDB_2019 ScriptLocals, f4decomp_symbols.json
-class ScriptLocals {
-public:
-    bool CheckActionFlag(TESForm* apForm, uint32_t auiFlag);
-};
 
 namespace {
 // Sets the return value when a form of the list carries the action flag.  src: PC_PDB_2019 `anonymous-namespace'::CheckFlagFunctor
@@ -12245,10 +12128,6 @@ uint8_t Script_OnSayToDoneFunction(uint64_t apParameters, uint64_t apCompiledPar
 
 // @f4 0x1404fc550
 namespace ns_Script_EnablePlayerControlsFunction {
-struct SCRIPT_PARAMETER;
-class Script;
-class ScriptLocals;
-class TESObjectREFR;
 
 // stand-in: an input enable layer
 struct BSInputEnableLayer {
@@ -12948,7 +12827,6 @@ bool Script_CompleteQuestFunction(ScriptVM* vm, StackFrame* frame, ScriptObject*
 
 // @f4 0x1404fd320
 namespace ns_Script_LockFunction {
-class Script;
 
 // stand-in: REFR_LOCK (the lock data of a door or container)
 struct REFR_LOCK {
@@ -13033,12 +12911,7 @@ bool Cmd_Lock_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptData,
 
 // @f4 0x1404fd480
 namespace ns_Script_UnlockFunction {
-class Script;
 
-// stand-in: REFR_LOCK (the lock data of a door or container)
-struct REFR_LOCK {
-    void SetLocked(bool locked);    // locks or unlocks
-};
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -13550,16 +13423,7 @@ bool Script_GetOpenStateFunction(void* vm, unsigned int stackID, void* object, v
 
 // @f4 0x1404fdc70
 namespace ns_Script_MoveToFunction {
-struct SCRIPT_PARAMETER;
-class Script;
-class ScriptLocals;
-class TESObjectREFR;
 
-// stand-in: the queue of script commands that run later on the main thread
-class TaskQueueInterface {
-public:
-    void QueueScriptFunctionCall(uint32_t opcode, TESObjectREFR* ref, ...);   // queues a script command for the reference
-};
 
 extern TaskQueueInterface* TaskQueueInterface_pInstance;   // the task queue singleton
 
@@ -13735,8 +13599,6 @@ void Script_IsPCAMurdererFunction(void* apParameters, void* apCompiledParams, vo
 
 // @f4 0x1404fe420
 namespace ns_Script_SetCombatStyleFunction {
-class Script;
-class TESCombatStyle;
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -13779,7 +13641,6 @@ bool Cmd_SetCombatStyle_Execute(const SCRIPT_PARAMETER* paramInfo, const char* s
 
 // @f4 0x1404fe4e0
 namespace ns_Script_SelectPlayerSpellFunction {
-class Script;
 
 
 // stand-in: a SpellItem up to its TESFullName component
@@ -13788,19 +13649,6 @@ public:
     uint8_t pad20[0x68 - 0x20];
 };
 
-// stand-in: TESFullName (only the name getter is used here)
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void vf28();
-    virtual void vf30();
-    virtual void GetFullNameLength();
-    virtual const char* GetFullName();  // 40
-};
 
 // stand-in: SpellItem
 class SpellItem : public SpellItemBase, public TESFullName {};
@@ -13846,20 +13694,6 @@ namespace ns_Script_EquipSpellFunction {
 
 
 
-// src: PC_PDB_2019 (TESFullName: GetFullName in slot 8)
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void unresolved_vfunc_1();
-    virtual void unresolved_vfunc_2();
-    virtual void unresolved_vfunc_3();
-    virtual void unresolved_vfunc_4();
-    virtual void unresolved_vfunc_5();
-    virtual void unresolved_vfunc_6();
-    virtual void unresolved_vfunc_7();
-    virtual const char* GetFullName() const;   // slot 8 (+0x40)
-};
 
 // The form part of a spell up to its name (MagicItem and its bases).
 class MagicItemBase : public TESForm
@@ -14018,7 +13852,6 @@ bool Script_GetEquippedFunction(void* owner, void* key, void* source, void* apCo
 
 // @f4 0x1404fe980
 namespace ns_Script_WaitFunction {
-class ExtraDataList;
 class TESObjectREFR
 {
 public:
@@ -14029,7 +13862,6 @@ public:
     uint8_t unk108[0x8];
 };
 
-class AIProcess;
 class Actor : public TESObjectREFR
 {
 public:
@@ -14245,16 +14077,7 @@ unsigned char Script_GetPCExpelledFunction(unsigned __int64 auiArg0, unsigned __
 
 // @f4 0x1404fee80
 namespace ns_Script_SetPCExpelledFunction {
-struct SCRIPT_PARAMETER;
-class Script;
-class ScriptLocals;
-class TESObjectREFR;
 
-// stand-in: TESFaction
-class TESFaction {
-public:
-    void SetFlag(uint32_t flag, bool set);    // sets or clears a faction flag (4: the player is expelled)
-};
 
 // stand-in: the object TESObjectCELL_GetOwner runs on
 class FactionStateHolder {
@@ -14335,16 +14158,7 @@ unsigned char Script_GetPCFactionMurderFunction(unsigned __int64 auiArg0, unsign
 
 // @f4 0x1404fefd0
 namespace ns_Script_SetPCFactionMurderFunction {
-struct SCRIPT_PARAMETER;
-class TESObjectREFR;
-class Script;
-class ScriptLocals;
 
-// stand-in: TESFaction
-class TESFaction {
-public:
-    void SetFlag(uint32_t flag, bool set);    // sets or clears a faction flag
-};
 
 bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, uint32_t& opcodeOffset,
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, ...);
@@ -14561,7 +14375,6 @@ bool Script_SetDestroyedFunction(void* a_first, void* a_second, CheckTarget* a_t
 
 // @f4 0x1404ff390
 namespace ns_Script_GetActionRefFunction {
-class Script;
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -14678,7 +14491,6 @@ bool Cmd_GetContainer_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scr
 
 // @f4 0x1404ff550
 namespace ns_Script_GetCombatTargetFunction {
-class Script;
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject {
@@ -14906,8 +14718,6 @@ bool Cmd_HasLinkedRef_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scr
 
 // @f4 0x1404ff8c0
 namespace ns_Script_GetLinkedRefFunction {
-class Script;
-class BGSKeyword;
 
 // stand-in: TESObjectREFR (only the form ID and the linked reference are used here)
 class TESObjectREFR {
@@ -14951,7 +14761,6 @@ bool Cmd_GetLinkedRef_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scr
 
 // @f4 0x1404ff9b0
 namespace ns_Script_GetForceRun {
-class Script;
 
 // stand-in: TESObjectREFR (polymorphic, RTTI name used by dynamic_cast)
 class TESObjectREFR {
@@ -14988,7 +14797,6 @@ bool Cmd_GetForceRun_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scri
 
 // @f4 0x1404ffa50
 namespace ns_Script_SetForceRun {
-class Script;
 
 // stand-in: TESObjectREFR (polymorphic, RTTI name used by dynamic_cast)
 class TESObjectREFR {
@@ -15038,7 +14846,6 @@ bool Cmd_SetForceRun_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scri
 
 // @f4 0x1404ffb70
 namespace ns_Script_GetForceSneak {
-class Script;
 
 // stand-in: TESObjectREFR (polymorphic, RTTI name used by dynamic_cast)
 class TESObjectREFR {
@@ -15075,7 +14882,6 @@ bool Cmd_GetForceSneak_Execute(const SCRIPT_PARAMETER* paramInfo, const char* sc
 
 // @f4 0x1404ffc10
 namespace ns_Script_SetForceSneak {
-class Script;
 
 // stand-in: TESObjectREFR (polymorphic, RTTI name used by dynamic_cast)
 class TESObjectREFR {
@@ -15849,7 +15655,6 @@ extern "C" bool Script_UnequipAllFunction(void* self, void* apCompiledParams, vo
 
 // @f4 0x140500c40
 namespace ns_Script_UnEquipItemFunction {
-class Script;
 
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
@@ -15861,7 +15666,6 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
                    ...);
 
 class PlayerCharacter;
-class BGSEquipSlot;
 class ActorEquipManager;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -16203,14 +16007,7 @@ bool Script_SetClassFunction(void* apParameters, const void* apCompiledParams, T
 
 // @f4 0x140501010
 namespace ns_Script_SetUnconsciousFunction {
-class Script;
 
-// stand-in: AIProcess
-class AIProcess {
-public:
-    void SetCurrentProcessIdle(void* target);   // sets the process's combat target handler
-    void SetIdleTimer(float delay);    // schedules the process's next knockdown update
-};
 
 // stand-in: TESObjectREFR (polymorphic, RTTI name used by dynamic_cast; virtuals up to 0x800)
 class TESObjectREFR {
@@ -16400,11 +16197,8 @@ uintptr_t Script_GetRestrainedFunction(void*, void*, const void* input, void*, v
 namespace ns_Script_ForceFleeFunction {
 // Reference: saved confirmed F03 script command FUN_0052a970; target has pointer arguments and an Actor operation with target-specific defaults.
 class TESFileArray;
-class TESObjectCELL;
 class TESBoundObject;
-class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
 class TESObjectREFR {public:
 virtual void slot0();
 virtual void GetFormComponentType();
@@ -17410,10 +17204,6 @@ bool Cmd_UpdateLevel_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scri
 
 // @f4 0x140501830
 namespace ns_Script_SetCanPCFastTravelFunction {
-class TESObjectREFR;
-class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
 // One layer of input enabling; its first field is the layer's id.
 struct BSInputEnableLayer {
@@ -17968,31 +17758,10 @@ bool Script_IsHorseStolenFunction(void* owner, void* parent, void* source, void*
 
 // @f4 0x140501fe0
 namespace ns_Script_SetCellFullNameFunction {
-class Script;
 
 bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, uint32_t& opcodeOffset,
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, ...);  // parses the command's parameters
 
-// stand-in: TESForm
-class TESForm {
-public:
-    virtual ~TESForm();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void vf028();
-    virtual void vf030();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange(uint32_t changeFlags);   // 68: marks the form changed
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: TESFullName (a form's display name)
 class TESFullName {
@@ -18012,9 +17781,6 @@ public:
     uint8_t pad08[0x10 - 0x08];
 };
 
-// stand-in: TESObjectCELL
-class TESObjectCELL : public TESForm, public TESFullName {
-};
 
 // stand-in: a form with a name (the second parameter)
 class TESNamedForm : public TESForm, public TESFullName {
@@ -18038,7 +17804,6 @@ bool Cmd_SetCellFullName_Execute(const SCRIPT_PARAMETER* paramInfo, const char* 
 
 // @f4 0x140502090
 namespace ns_Script_SetActorFullNameFunction {
-class Script;
 class Actor;
 
 // stand-in: TESForm (virtuals up to AddChange)
@@ -18063,24 +17828,7 @@ public:
     uint8_t m_formType;                 // 1a
 };
 
-// stand-in: TESFullName
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void vf28();
-    virtual void vf30();
-    virtual void GetFullNameLength();
-    virtual const char* GetFullName();  // 40
 
-    void SetFullName(const char* name);   // sets the name
-};
-
-// stand-in: BGSMessage (its TESFullName follows TESForm)
-class BGSMessage : public TESForm, public TESFullName {};
 
 // stand-in: a TESNPC up to its TESFullName component
 class TESNPCBase : public TESForm {
@@ -18300,13 +18048,7 @@ unsigned char Script_IsInCombatFunction(unsigned __int64 auiArg0, unsigned __int
 
 // @f4 0x1405023c0
 namespace ns_Script_SetPackageDurationFunction {
-class Script;
 
-// stand-in: AIProcess (only the package duration setter is used here)
-class AIProcess {
-public:
-    void SetPackageEndTimerValue(float duration);  // sets how long the current package runs
-};
 
 // stand-in: TESObjectREFR (polymorphic, RTTI name used by dynamic_cast)
 class TESObjectREFR {
@@ -19000,15 +18742,7 @@ bool Script_SetActorAlpha(void* vm, void* stackId, Actor* ref, void* apContainer
 
 // @f4 0x140502b80
 namespace ns_Script_ResetCellFunction {
-class TESObjectREFR;
-class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-class TESObjectCELL {
-public:
-    void SetDetachTime(int32_t unk1, bool unk2);  // resets the interior cell
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,

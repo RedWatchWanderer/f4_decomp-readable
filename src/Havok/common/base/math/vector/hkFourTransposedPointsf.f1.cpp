@@ -45,7 +45,6 @@ void hkFourTransposedPointsf::setRotatedDir(const hkMatrix3f& m, const hkFourTra
 }   // namespace ns_hkFourTransposedPointsf_setRotatedDir
 
 // @f4 0x1418029a0
-namespace ns_hkFourTransposedPointsf_setRotatedDir_2 {
 class hkFourTransposedPointsf
 {
 public:
@@ -76,4 +75,3 @@ void hkFourTransposedPointsf::_setRotatedDir(hkMatrix3f const& m, hkFourTranspos
     m_vertices[1] = r1;
     m_vertices[2] = r2;
 }
-}   // namespace ns_hkFourTransposedPointsf_setRotatedDir_2

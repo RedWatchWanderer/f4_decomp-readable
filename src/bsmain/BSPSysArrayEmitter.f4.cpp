@@ -11,7 +11,6 @@
 #include "shared/NiTMallocInterface.h"
 
 // @f4 0x141cc1920
-namespace ns_BSPSysArrayEmitter_ctor_char {
 
 
 
@@ -90,7 +89,6 @@ BSPSysArrayEmitter::BSPSysArrayEmitter(const char* name, NiAVObject* emitterObje
       eType(type), aObjects(0, 1) {
     SetupArray();
 }
-}   // namespace ns_BSPSysArrayEmitter_ctor_char
 
 // @f4 0x141cc1a50
 namespace ns_BSPSysArrayEmitter_ProcessClone {

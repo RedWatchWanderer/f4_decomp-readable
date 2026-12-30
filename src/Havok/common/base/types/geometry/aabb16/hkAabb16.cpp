@@ -5,6 +5,7 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "hkAabb16.h"
 
 // @f4 0x141915f10
 namespace ns_hkAabb16_setExtents {
@@ -31,19 +32,8 @@ void hkAabb16_setExtents(Bounds16* result, const Bounds16* bounds, int count)
 }   // namespace ns_hkAabb16_setExtents
 
 // @f4 0x141915f50
-namespace ns_hkAabb16_setExtentsOfCenters {
 typedef uint16_t hkUint16;
 
-class hkAabb16
-{
-public:
-    void setExtentsOfCenters(const hkAabb16* aabbsIn, int numAabbsIn);
-
-    hkUint16 m_min[3];
-    hkUint16 m_key;
-    hkUint16 m_max[3];
-    hkUint16 m_key1;
-};
 
 // The center of a 16-bit AABB: (min + max) / 2 per coordinate, in the low four words.
 static inline __m128i centerOf(const hkAabb16& aabb)
@@ -67,7 +57,6 @@ void hkAabb16::setExtentsOfCenters(const hkAabb16* aabbsIn, int numAabbsIn)
     _mm_store_sd(reinterpret_cast<double*>(m_min), _mm_castsi128_pd(mi));
     _mm_store_sd(reinterpret_cast<double*>(m_max), _mm_castsi128_pd(ma));
 }
-}   // namespace ns_hkAabb16_setExtentsOfCenters
 
 // @f4 0x141915fb0
 void hkIntVector_setPermutation_9011(__m128i* dest, const __m128i* src)

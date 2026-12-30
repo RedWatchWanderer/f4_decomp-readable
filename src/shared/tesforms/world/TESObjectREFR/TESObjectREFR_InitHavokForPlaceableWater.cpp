@@ -6,10 +6,11 @@
 #include "havok_base.h"
 #include <math.h>
 #include "NiAVObject.h"
+#include "types/NiNode.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSKeyword.h"
+#include "types/TESObjectLAND.h"
 
-class NiNode;
-class ExtraDataList;
-class BGSKeyword;
 class hknpBSWorld;
 class bhkWorld {
 public:
@@ -21,10 +22,6 @@ public:
   char form[0x48];
   BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;
   ExtraDataList *GetExtraList() const { return spExtraList.pPtr; }
-};
-class TESObjectLAND {
-public:
-  NiPoint2 GetMinMaxLandHeight();
 };
 extern const float HALF_CELL_WIDTH_FLOAT;
 extern float fBS2HkScaleSC_TESObjectREFR;

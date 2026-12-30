@@ -12,11 +12,11 @@
 #include "shared/HandleManager.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "BSTArray_inst.h"
+#include "types/TESFaction.h"
+#include "types/TESContainer.h"
 
-class TESFaction;
 class TESActorBase;
 class BGSInventoryItem;
-class TESContainer;
 class TESObjectREFR;
 
 namespace BSContainer

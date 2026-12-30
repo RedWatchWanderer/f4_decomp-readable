@@ -8,6 +8,7 @@
 #include <math.h>
 #include <new>
 #include <cmath>
+#include "types/ExtraDataList.h"
 
 // @f4 0x140c0ac70
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -383,7 +384,6 @@ void FillDamageTypeInfo(const BGSInventoryItem &arItem,
 namespace ns_PipboyInventoryUtils_FillResistTypeInfo {
 class TESForm;
 class ActorValueInfo;
-class ExtraDataList;
 template <class K, class V> struct BSTTuple {
   K key;
   V value;

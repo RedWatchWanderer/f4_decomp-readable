@@ -10,6 +10,8 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "types/TESObjectCELL.h"
+#include "types/BSFixedStringCS.h"
 
 // @f4 0x1401b3400
 namespace ns_BGSLocalizedStringDL_GetText {
@@ -256,7 +258,6 @@ public:
 };
 
 class BSFile;
-class TESObjectCELL;
 class TESBitArrayFile;
 
 class BSFixedStringCS
@@ -910,10 +911,6 @@ extern const char* pEmptyString;
 extern bool bReconstructIDTags_uValue_str;
 extern "C" __declspec(thread) int etMemContextS;
 
-struct BSFixedStringCS {
-    const char* QString() const;
-    unsigned QLength() const;
-};
 extern BSFixedStringCS ErrorStringC;
 int BSsprintf(char*, size_t, const char*, ...);
 

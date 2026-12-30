@@ -7,6 +7,7 @@
 #include <float.h>
 #include <stdlib.h>
 #include "shared/CombatBlackboardKey.h"
+#include "types/CombatBehaviorTreeNode.h"
 
 // src: PC_PDB_2019 0x140768570
 class Pathing
@@ -176,13 +177,6 @@ struct BehaviorSmallArrayStorage
     };
 };
 
-// src: PC_PDB_2019 class name, name accessor inferred from the interned string comparison
-class CombatBehaviorTreeNode
-{
-public:
-    virtual ~CombatBehaviorTreeNode();
-    virtual const BSFixedString& GetName() const;
-};
 
 // src: reasoned, behavior stack entry containing the active tree nodes
 struct CombatBehaviorStackEntry

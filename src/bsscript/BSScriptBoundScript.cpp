@@ -21,6 +21,8 @@
 #include "BSTArray_inst.h"
 #include "shared/NameString.h"
 #include "TESForm.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x1426fd2f0
 namespace ns_BSScript_BoundScript_SimpleValue_ctor_TypeInfo {
@@ -382,11 +384,6 @@ public:
     const char* pData;
 };
 
-class ScrapHeap
-{
-public:
-    void Deallocate(void* apMem);
-};
 
 template <class K> struct BSTScatterTableDefaultHashPolicy;
 
@@ -2090,7 +2087,6 @@ public:
     };
 };
 
-class ScrapHeap;
 struct BSTObjectArenaScrapAllocBase {
     ~BSTObjectArenaScrapAllocBase() throw();
 
@@ -2667,7 +2663,6 @@ void BSTArray_Clear_PropertySetting_Array::BSTArray_Clear_PropertySetting(bool f
 
 // @f4 0x142701420
 namespace ns_BSTBTreePolicy_ClearImpl_BSFixedString_BSTScrapSet {
-class BSFixedString;
 
 // A scrap-set entry container.  src: PC_PDB_2019
 template <class T>
@@ -2680,13 +2675,6 @@ public:
     };
 };
 
-// A scrap-arena allocator base.  src: PC_PDB_2019
-struct BSTObjectArenaScrapAlloc
-{
-public:
-    void Deallocate(void* apMemory) const;
-    char m_pad000[8];
-};
 
 // The B-tree policy of a scrap set.  src: PC_PDB_2019
 template <class Key, class Value, class Entry, class Alloc, int N, int M>

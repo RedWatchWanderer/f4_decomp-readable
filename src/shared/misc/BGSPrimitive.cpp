@@ -16,6 +16,9 @@
 #include "shared/SavedContext.h"
 #include "NiRefObject.h"
 #include "shared/RefCounted.h"
+#include "types/BGSPrimitiveSphere.h"
+#include "types/NiRTTI.h"
+#include "types/BSMultiBoundSphere.h"
 
 // @f4 0x1401bbb90
 namespace ns_BGSPrimitive_Copy {
@@ -429,21 +432,14 @@ Object* BGSPrimitiveSphere_ctor(Object* apThis)
 }   // namespace ns_BGSPrimitiveSphere_ctor
 
 // @f4 0x1401bcb40
-namespace ns_BGSPrimitiveSphere_SetColor {
 
 extern NiColorA BGSPrimitive_Color;
 
-class BGSPrimitiveSphere
-{
-public:
-    void SetColor(const NiColorA& color);
-};
 
 void BGSPrimitiveSphere::SetColor(const NiColorA& color)
 {
     BGSPrimitive_Color = color;
 }
-}   // namespace ns_BGSPrimitiveSphere_SetColor
 
 // @f4 0x1401bcb90
 namespace ns_BGSPrimitiveSphere_IsInside {
@@ -1078,21 +1074,14 @@ void* BSPortal::BSPortal_scalar_deleting_dtor(uint32_t flags)
 }   // namespace ns_BSPortal_scalar_deleting_dtor
 
 // @f4 0x1401bd420
-namespace ns_BSMultiBoundSphere_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSMultiBoundSphere_ms_RTTI;
 
-class BSMultiBoundSphere {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* BSMultiBoundSphere::GetRTTI() const
 {
     return &BSMultiBoundSphere_ms_RTTI;
 }
-}   // namespace ns_BSMultiBoundSphere_GetRTTI
 
 // @f4 0x1401bd430
 namespace ns_BSPortal_GetRTTI {

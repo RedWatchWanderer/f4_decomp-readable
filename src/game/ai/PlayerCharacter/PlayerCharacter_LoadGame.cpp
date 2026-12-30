@@ -28,6 +28,12 @@
 #include "Modifiers.h"
 #include "AIProcess.h"
 #include "shared/IMovementPlayerControlsFilter.h"
+#include "types/ActorMagicCaster.h"
+#include "types/ActorMover.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSActorCellEvent.h"
+#include "types/BGSInstancedQuestObjective.h"
 
 // Private copies of NiPoint3A, OBJ_REFR, TESObjectREFR and Actor (include/NiPoint3A.h has no 16-byte alignment; the
 // PDB layouts align it: OBJ_REFR is 16-aligned and PlayerCharacter pads before each NiPoint3A member).
@@ -80,10 +86,6 @@ public:
 };
 
 struct ActorCPMEvent;
-class ActorMagicCaster;
-class ActorMover;
-class BGSDialogueBranch;
-class BGSKeyword;
 class BGSLocation;
 struct BSMovementDataChangedEvent;
 struct BSSubGraphActivationUpdate;
@@ -217,7 +219,6 @@ class DialoguePackage;
 class NiAVObject;
 class PlayerAutoAimActorEvent;
 class PlayerCommandTypeEvent;
-class BGSActorCellEvent;
 class BGSActorDeathEvent;
 class PositionPlayerEvent;
 class PickRefUpdateEvent;
@@ -278,13 +279,6 @@ public:
     unsigned char pad_0000[0x60];
 };
 
-class BGSInstancedQuestObjective
-{
-public:
-    void LoadGame(BGSLoadFormBuffer* apBuffer);
-    bool IsValid() const;
-    unsigned char pad_0000[0x10];
-};
 
 class EquippedItem
 {

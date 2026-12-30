@@ -1,6 +1,7 @@
 // Functions of Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hclTransformSetUsageTracker.h"
 
 // @f4 0x141fb2930
 namespace ns_hclObjectSpaceDeformer_flagVerticesWritten {
@@ -87,10 +88,6 @@ namespace hclTransformSetUsage {
     };
 }
 
-class hclTransformSetUsageTracker {
-public:
-    void flagTransformRead(unsigned int transformSetIndex, unsigned int transformIndex, hclTransformSetUsage::Component component);
-};
 
 struct Entry4 {
     unsigned short m_vertexIndices[16];
@@ -255,7 +252,6 @@ void __cdecl hclObjectSpaceDeformer::_buildCompositeMatricesCpu(
 }   // namespace ns_hclObjectSpaceDeformer_buildCompositeMatricesCpu
 
 // @f4 0x141fb4ca0
-namespace ns_hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu {
 // src: PC_PDB_2019 0x141fb4ca0
 
 class hclObjectSpaceDeformer {
@@ -340,4 +336,3 @@ void __cdecl hclObjectSpaceDeformer::_buildCompositeMatricesSubsetCpu(
         (compositeOut++)->setMulAffine(meshFromWorld, temp);
     }
 }
-}   // namespace ns_hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu

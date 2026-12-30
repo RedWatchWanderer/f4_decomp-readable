@@ -10,6 +10,7 @@
 #include <xmmintrin.h>
 #include "shared/HkReferencedObject.h"
 #include "fields/hkbModifierWrapper.h"
+#include "types/hkbNodeInfo.h"
 
 // @f4 0x141ef0f80
 namespace ns_hkbModifierWrapper_ctor_hkbNodeType {
@@ -62,7 +63,6 @@ public:
     bool m_hasEnableChanged;      // +0x29
 };
 
-class hkbNodeInfo;
 class hkbNode : public hkbBindable {
 public:
     uint64_t m_userData; // +0x30
@@ -169,7 +169,6 @@ int BGSActionData::hkbModifierWrapper_cloneNode() {
 }   // namespace ns_hkbModifierWrapper_cloneNode
 
 // @f4 0x141ef1100
-namespace ns_hkbModifierWrapper_setModifier {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
@@ -201,4 +200,3 @@ void hkbModifierWrapper::setModifier(hkbModifier* modifier)
 {
     m_modifier = modifier;
 }
-}   // namespace ns_hkbModifierWrapper_setModifier

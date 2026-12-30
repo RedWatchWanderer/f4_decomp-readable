@@ -5,6 +5,12 @@
 #include "Actor.h"
 #include "shared/CombatBehaviorFunc.h"
 #include "shared/CombatBehaviorIdle.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatBehaviorFallback.h"
+#include "types/CombatBehaviorSequence.h"
+#include "types/CombatBehaviorContextCloseMovement.h"
+#include "types/CombatBehaviorContextChargingMovement.h"
+#include "types/CombatAIFormulas.h"
 
 // src: PC_PDB_2019 0x14084ff80
 // CombatBehaviorTreeChargingCloseMovement::Initialize
@@ -29,7 +35,6 @@ extern "C" const char str_Fallback[];
 
 int FormatTextBuffer(char* apBuffer, size_t auiSize, const char* apFormat, ...);
 
-class CombatBehaviorThread;
 
 // game/ai/combat/combatbehaviortree.h
 class CombatBehaviorTreeNode
@@ -198,13 +203,11 @@ public:
 // game/ai/combat/combatbehaviormisc.h â€” the behaviours the nodes run
 class CombatBehaviorBackoff;
 class CombatBehaviorCircle;
-class CombatBehaviorFallback;
 class CombatBehaviorSurround;
 class CombatBehaviorReposition;
 class CombatBehaviorAdvance;
 class CombatBehaviorChargePast;
 class CombatBehaviorForceFail;
-class CombatBehaviorSequence;
 class NextChildSelector;
 class RandomChanceChildSelector;
 class ConditionalChildSelector;
@@ -212,15 +215,6 @@ template <class TSelector> class CombatBehaviorChildSelector;
 template <class TSelector> class CombatBehaviorFallbackSelector;
 template <class TSelector> class CombatBehaviorDynamicSelector;
 
-// game/ai/combat/combatbehaviorclosemovement.h
-class CombatBehaviorContextCloseMovement
-{
-public:
-    bool CheckOutOfPosition() const;
-    bool CheckOutOfRange() const;
-
-    unsigned int uiCloseState;
-};
 
 class CombatBehaviorContextMovementBase
 {
@@ -228,22 +222,7 @@ public:
     unsigned int uiState;
 };
 
-class CombatBehaviorContextChargingMovement :
-    public CombatBehaviorContextCloseMovement,
-    public CombatBehaviorContextMovementBase
-{
-public:
-    void ResetDisengageTimer();
-    bool CheckDisengage() const;
-    bool CheckShouldFlipThrow(bool abAllowThrow);
-};
 
-class CombatAIFormulas
-{
-public:
-    static float CalcCircleChance(Actor* apActor);
-    static float CalcFallbackChance(Actor* apActor);
-};
 
 bool RandomBoolChance(float afChance);
 extern "C" float CombatAIFormulas_CalcBackoffChance();

@@ -6,6 +6,15 @@
 #include "hkAabb16.h"
 #include <new>
 #include "hknpCollisionTypes.h"
+#include "types/hkpConstraintData.h"
+#include "types/hkLocalFrame.h"
+#include "types/hknpConstraint.h"
+#include "types/hknpConstraintCinfo.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hknpMaterialLibrary.h"
+#include "types/hknpMotionPropertiesLibrary.h"
+#include "types/hknpBroadPhaseConfig.h"
+#include "types/hknpShapeTagCodec.h"
 
 // @f4 0x141dd7e10
 namespace ns_hknpWorldSnapshot_ctor_hkFinishLoadedObjectFlag {
@@ -115,7 +124,6 @@ struct hkObjectArray {
     }
 };
 
-class hkpConstraintData : public hkReferencedObject {};
 
 struct hknpWorldCinfo {
     uint8_t m_prefix[0x30];
@@ -191,10 +199,6 @@ typedef hkHandle<unsigned int, 2147483647, struct hknpConstraintIdDiscriminant> 
 
 
 
-// src: PDB 1.10.155 (the base)
-class hkLocalFrame : public hkReferencedObject
-{
-};
 
 // src: PDB 1.10.155 (the members and the size, 0x90)
 class hknpBody
@@ -229,61 +233,23 @@ public:
 };
 
 
-// src: PDB 1.10.155 (the base)
-class hkpConstraintData : public hkReferencedObject
-{
-};
 
-// src: PDB 1.10.155 (the class)
-class hknpConstraint
-{
-};
 
-// src: PDB 1.10.155 (the members and the size)
-class hknpConstraintCinfo
-{
-public:
-    hkRefPtr<hkpConstraintData> m_constraintData;
-    hknpBodyId m_bodyA;
-    hknpBodyId m_bodyB;
-    unsigned char m_flags;
-    unsigned char m_gap11[7];
-};
 
-// src: PDB 1.10.155 (the base)
-class hkBlockStreamAllocator : public hkReferencedObject
-{
-};
 
-// src: PDB 1.10.155 (the base)
-class hknpMaterialLibrary : public hkReferencedObject
-{
-};
 
-// src: PDB 1.10.155 (the base)
-class hknpMotionPropertiesLibrary : public hkReferencedObject
-{
-};
 
 // src: PDB 1.10.155 (the base)
 class hknpBodyQualityLibrary : public hkReferencedObject
 {
 };
 
-// src: PDB 1.10.155 (the base)
-class hknpBroadPhaseConfig : public hkReferencedObject
-{
-};
 
 // src: PDB 1.10.155 (the base)
 class hknpCollisionFilter : public hkReferencedObject
 {
 };
 
-// src: PDB 1.10.155 (the base)
-class hknpShapeTagCodec : public hkReferencedObject
-{
-};
 
 
 // src: PDB 1.10.155 (the members and the simulation type)

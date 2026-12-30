@@ -9,6 +9,8 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
 #include "fields/BSTempEffectDebris.h"
+#include "types/NiRTTI.h"
+#include "types/BSTempEffectDebris.h"
 
 // @f4 0x14072f150
 namespace ns_BSTempEffectDebris_lambda_3917b636_operator_call {
@@ -908,21 +910,14 @@ extern "C" void BSPointerListBase_BSTempEffectDebris_DeleteItem(void* self, NiTM
 }   // namespace ns_BSPointerListBase_BSTempEffectDebris_DeleteItem
 
 // @f4 0x1407302c0
-namespace ns_BSTempEffectDebris_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSTempEffectDebris_ms_RTTI;
 
-class BSTempEffectDebris {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* BSTempEffectDebris::GetRTTI() const
 {
     return &BSTempEffectDebris_ms_RTTI;
 }
-}   // namespace ns_BSTempEffectDebris_GetRTTI
 
 // @f4 0x1407302d0
 namespace ns_BSListBase_BSTempEffectDebris_GetSize {

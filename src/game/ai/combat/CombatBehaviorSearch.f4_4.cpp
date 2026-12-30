@@ -5,6 +5,7 @@
 #include "Actor.h"
 #include <new>
 #include "shared/CombatPathController.h"
+#include "types/CombatGroup.h"
 
 // @f4 0x141199a10
 #pragma push_macro("NIREFOBJECTDECREF_SPECIAL_MEMBERS")
@@ -86,7 +87,6 @@ struct ActorRef {
   }
 };
 
-class CombatGroup;
 class CombatController {
 public:
   char state[0x40];

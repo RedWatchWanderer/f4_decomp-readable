@@ -2,6 +2,10 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkMeshVertexBuffer.h"
+#include "types/hkMeshMaterial.h"
+#include "types/hkMeshBoneIndexMapping.h"
+#include "types/hkMeshPrimitiveUtil.h"
 
 // @f4 0x141f5c0f0
 namespace ns_hkMemoryMeshShape_dtor {
@@ -52,21 +56,10 @@ hkMemoryMeshShape::~hkMemoryMeshShape() {
 }   // namespace ns_hkMemoryMeshShape_dtor
 
 // @f4 0x141f5c220
-namespace ns_hkMemoryMeshShape_lockSection {
 // src: PC_PDB_2019 0x141f5c220
 // Havok/Common/GeometryUtilities/Mesh/Memory/hkMemoryMeshShape.cpp
 
-class hkMeshVertexBuffer : public hkReferencedObject
-{
-};
 
-class hkMeshMaterial : public hkReferencedObject
-{
-};
-struct hkMeshBoneIndexMapping
-{
-    hkArray<hkInt16> m_mapping;
-};
 
 struct hkMeshSection
 {
@@ -99,11 +92,6 @@ struct hkMeshSection
     int m_sectionIndex;
 };
 
-class hkMeshPrimitiveUtil
-{
-public:
-    static int calculateNumIndices(hkMeshSection::PrimitiveType type, int numPrimitives);
-};
 
 class hkMeshShape : public hkReferencedObject
 {
@@ -168,4 +156,3 @@ void hkMemoryMeshShape::lockSection(int sectionIndex, hkUint8 accessFlags, hkMes
 
     sectionOut.m_sectionIndex = sectionIndex;
 }
-}   // namespace ns_hkMemoryMeshShape_lockSection

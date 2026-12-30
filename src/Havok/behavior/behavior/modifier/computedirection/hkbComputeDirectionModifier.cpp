@@ -228,7 +228,6 @@ void hkbComputeDirectionModifier_modify(void* firstArg, Outer** holder, void* th
 }   // namespace ns_hkbComputeDirectionModifier_modify
 
 // @f4 0x141ece2f0
-namespace ns_hkbComputeDirectionModifier_ctor_hkFinishLoadedObjectFlag {
 class hkbNode {
 public:
   virtual ~hkbNode();
@@ -253,7 +252,6 @@ hkbComputeDirectionModifier::hkbComputeDirectionModifier(hkFinishLoadedObjectFla
 {
   if (f.m_finishing) m_flagByte = 0x44;
 }
-}   // namespace ns_hkbComputeDirectionModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141ece330
 namespace ns_hkbComputeDirectionModifier_operator_new {

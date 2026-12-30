@@ -14,6 +14,10 @@
 #include "shared/hkObj.h"
 #include "hknpCollisionTypes.h"
 #include "shared/hknpSparseCompactMap.h"
+#include "types/hkClass.h"
+#include "types/hknpCompositeShape.h"
+#include "types/hknpExternMeshShapeGeometry.h"
+#include "types/hknpExternMeshShapeData.h"
 
 // @f4 0x141dd8240
 extern void hkOstream_ctor_char(uint64_t, uint64_t);
@@ -35,7 +39,6 @@ namespace ns_hknpWorldSnapshot_save_hkStreamWriter {
 // src: PC_PDB_2019 0x141dd8290 (hknpWorldSnapshot::save)
 
 class hkStreamWriter;
-class hkClass;
 class hkVtableClassRegistry;
 
 // src: Havok (hkBuiltinTypeRegistry; getVtableClassRegistry is virtual slot 6)
@@ -946,13 +949,6 @@ namespace ns_ObjectConverter_addObjectCallback {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 
-// src: PC_PDB_2019
-class hkClass
-{
-public:
-    const char* getName() const;
-    hkBool isSuperClass(const hkClass& klass) const;
-};
 
 extern const hkClass hknpExternMeshShapeClass;
 extern const hkClass hknpDefaultExternMeshShapeGeometryClass;
@@ -981,17 +977,7 @@ class hknpShapeProperties;
 
 
 
-class hknpCompositeShape : public hknpShape
-{
-protected:
-    hknpSparseCompactMap<hkUint16> m_edgeWeldingMap;
-    hkUint32 m_shapeTagCodecInfo;
-};
 
-// src: PC_PDB_2019
-class hknpExternMeshShapeGeometry : public hkReferencedObject
-{
-};
 
 class hknpDefaultExternMeshShapeGeometry : public hknpExternMeshShapeGeometry
 {
@@ -1003,7 +989,6 @@ private:
     hkArray<Triangle> m_triangles; // src: reasoned from the triangle query interface
 };
 
-struct hknpExternMeshShapeData;
 
 // src: reasoned names for the geometry and bounding volume constructor arguments
 class hknpExternMeshShape : public hknpCompositeShape

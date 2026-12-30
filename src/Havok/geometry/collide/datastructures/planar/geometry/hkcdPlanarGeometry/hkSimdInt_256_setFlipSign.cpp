@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <emmintrin.h>
+#include "types/hkVector4fComparison.h"
 
 extern __m128 xmm_ffffffffffffffffffffffffffffffff;
 
@@ -13,9 +14,6 @@ struct hkSimdInt256 {
     hkSimdInt128 m_lo;
 };
 
-struct hkVector4fComparison {
-    __m128 m_mask;
-};
 
 extern "C" void hkSimdInt_256_increment(hkSimdInt256* obj);
 

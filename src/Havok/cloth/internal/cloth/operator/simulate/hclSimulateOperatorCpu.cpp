@@ -6,6 +6,8 @@
 #include "havok_base.h"
 #include <intrin.h>
 #include <emmintrin.h>
+#include "types/hclStandardLinkConstraintSet.h"
+#include "types/hclStandardLinkConstraintSetMx.h"
 
 // @f4 0x141ebcdc0
 namespace ns_hclSimulateOperator_ctor_hclSimulateOperatorCpu {
@@ -835,8 +837,6 @@ public:
     const hclSimClothData* m_simClothData;
 };
 
-struct hclStandardLinkConstraintSet;
-struct hclStandardLinkConstraintSetMx;
 
 extern void hclLandscapeUtil_releaseStuckParticles_hclStandardLinkConstraintSet(const hclSimClothInstance* simClothInstance, const hclStandardLinkConstraintSet* constraintSet, const hkSimdFloat32& stretchFactorSquared, hkVector4f* contactPlanes);
 extern void hclLandscapeUtil_releaseStuckParticles_hclStandardLinkConstraintSetMx(const hclSimClothInstance* simClothInstance, const hclStandardLinkConstraintSetMx* constraintSet, const hkSimdFloat32& stretchFactorSquared, hkVector4f* contactPlanes);

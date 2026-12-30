@@ -27,6 +27,7 @@
 #include "NiPointer.h"
 #include <DirectXMath.h>
 #include "shared/BGSEquipIndex.h"
+#include "types/ActorCause.h"
 
 extern const __m128 DirectX_g_XMInfinity;   // infinity in every lane
 
@@ -60,7 +61,6 @@ inline void operator delete(void* apPtr)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method, virtual function and parameter names, the layouts of
 // the stand-in types; untouched ranges are gaps named by their offset)
 
-class ActorCause;
 class ActorValueInfo;
 class BGSAnimationSequencer;
 class BGSDialogueBranch;

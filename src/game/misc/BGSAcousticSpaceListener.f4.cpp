@@ -12,6 +12,8 @@
 #include "BSFixedString.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "types/BGSSaveGameBuffer.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140d12410
 namespace ns_BGSAcousticSpaceListener_SaveGame {
@@ -149,16 +151,6 @@ public:
     static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject);
 };
 
-class BGSSaveGameBuffer {
-public:
-    void SaveVariableSizedValue(uint32_t auiValue);
-    void SaveFormID(const TESForm* apForm, uint32_t auiFlags);
-
-    void* vtable;
-    void* Buffer;
-    uint32_t iBufferSize;
-    uint32_t iBufferPosition;
-};
 
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 
@@ -273,7 +265,6 @@ extern "C" BSSpinLock SpaceDataLock;
 struct SpaceStackEntry { BSPointerHandleSmartPointer<TESObjectREFR, int> sp; };
 struct AcousticSpaceStack;
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* m_pHeap;

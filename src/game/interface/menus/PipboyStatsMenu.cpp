@@ -9,6 +9,7 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "shared/BSISoundDescriptor.h"
+#include "types/BGSEquipSlot.h"
 
 // @f4 0x140b9e550
 namespace ns_PipboyStatsMenu_lambda_3917b636_operator_call {
@@ -434,9 +435,6 @@ public:
     volatile long m_uiRefCount;
 };
 
-class BGSEquipSlot
-{
-};
 
 class BGSObjectInstance
 {

@@ -32,11 +32,16 @@
 #include "shared/HandleManager.h"
 #include "AIProcess.h"
 #include "shared/BSPathingActorAttributes.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingDoor.h"
+#include "types/BGSAction.h"
+#include "types/ScrapHeap.h"
+#include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/ExtraDataList.h"
+#include "TESObjectREFR.h"
 using namespace DirectX;
 
-class BSNavmeshInfo;
-class BSPathingDoor;
-class BGSAction;
 class NiNode;
 class TESIdleForm;
 
@@ -68,13 +73,6 @@ public:
     T0* pPtr;
 };
 
-// src: PC_PDB_2019 ScrapHeap (the members this function calls)
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-    void Deallocate(void* apMemory);
-};
 
 // src: PC_PDB_2019 BSPathingSpace (vftable order)
 class BSPathingSpace : public BSIntrusiveRefCounted
@@ -147,37 +145,7 @@ struct IMovementState
 enum PROCESS_TYPE;
 
 // src: PC_PDB_2019 TESObjectREFR (size 0x110; the bases this file does not use are left out)
-class TESObjectCELL;
-class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
-    TESObjectCELL* pParentCell;   // 0xb8
-    OBJ_REFR data;   // 0xc0
-    LOADED_REF_DATA* pLoadedData;   // 0xf0
-    BGSInventoryList* pInventoryList;   // 0xf8
-    ExtraDataList* spExtraList;   // 0x100
-    uint64_t unk108;
-};
 
 namespace BGSBodyPartDefs
 {

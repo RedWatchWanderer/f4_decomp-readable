@@ -11,6 +11,11 @@
 #include "shared/BGSEquipIndex.h"
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSTransformDeltaEvent.h"
+#include "types/AnimationFileManagerSingleton.h"
 
 // @f4 0x140ea1400
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -153,7 +158,6 @@ public:
     BSTSmartPointer<TBO_InstanceData> spInstanceData;
 };
 
-class BGSEquipSlot;
 
 
 class EquippedItem
@@ -666,9 +670,6 @@ public:
     __forceinline T& operator[](uint32_t auiIdx) { return static_cast<T*>(data)[auiIdx]; }
 };
 
-struct BSAnimationGraphEvent;
-struct BSMovementDataChangedEvent;
-class BSTransformDeltaEvent;
 
 
 
@@ -761,7 +762,6 @@ public:
     BSTEventSink<BSTransformDeltaEvent> kDeltaSink;      // +0x140
 };
 
-class AnimationFileManagerSingleton;
 void AnimationFileManagerSingleton_CancelAllLoadingIdlesForGraphManager(AnimationFileManagerSingleton* apThis, const BSTSmartPointer<BSAnimationGraphManager>& arMgr);
 
 class BGSSynchronizedAnimationManager {

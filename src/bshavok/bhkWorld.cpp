@@ -47,6 +47,19 @@
 #include "shared/hkSignal.h"
 #include "shared/hknpConstraintIdDiscriminant.h"
 #include "fields/bhkNPCollisionObject.h"
+#include "types/hkCommand.h"
+#include "types/hkTask.h"
+#include "types/hknpMotionIdBaseDiscriminant.h"
+#include "types/NiNode.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiIntegerExtraData.h"
+#include "types/NiRTTI.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/hknpPhysicsSystem.h"
+#include "types/hkbnpPhysicsInterface.h"
+#include "shared/hknpBodyIdDiscriminant.h"
+#include "shared/hknpMaterialIdDiscriminant.h"
+#include "types/bhkTrapListener.h"
 
 // @f4 0x141d6c650
 namespace ns_hclBSWorld_RemoveClothInstances {
@@ -744,7 +757,6 @@ struct WriteAccessGuard
     hknpThreadSafetyCheck& m_check;
 };
 
-struct hknpMotionIdBaseDiscriminant;
 
 
 
@@ -1796,18 +1808,11 @@ extern "C" void bhkWorld_GarbageCollectHavokMemory()
 
 // @f4 0x141d70a50
 namespace ns_bhkWorld_AddObjects {
-class NiNode;
-class NiCollisionObject;
 class NiTimeController;
 class bhkNPCollisionObject;
 class bhkWorld;
 struct bhkIAddToWorld;
 
-class NiIntegerExtraData : public NiExtraData // src: reasoned from BSXFlags base
-{
-public:
-    int m_iValue;
-};
 
 class BSXFlags : public NiIntegerExtraData // src: PC_PDB_2019 0x141cadef0
 {
@@ -2083,7 +2088,6 @@ bool bhkWorld_SetMotion(Object* object,int value,bool recurse,bool force,bool op
 
 // @f4 0x141d70f30
 namespace ns_bhkWorld_UpdatePosition {
-struct NiRTTI;
 class NiIntegerExtraData : public NiExtraData {
 public:
     int value;
@@ -2100,7 +2104,6 @@ public:
 };
 
 class bhkWorld;
-class bhkNPCollisionObject;
 struct bhkIAddToWorld;
 namespace bhkWorldNS {
     struct ObjectRecData {
@@ -2234,12 +2237,6 @@ unsigned char bhkWorld_SetDismemberedLimb(unsigned __int64 auiArg0, unsigned cha
 
 // @f4 0x141d710a0
 namespace ns_bhkWorld_KillHavok {
-struct NiRTTI;
-class NiCollisionObject;
-class NiAVObject : public NiObjectNET {
-public:
-    void SetCollisionObject(NiCollisionObject* collision);
-};
 
 class NiIntegerExtraData : public NiExtraData {
 public:
@@ -2725,7 +2722,6 @@ void bhkWorld::Init(const hknpWorldCinfo &arhknpWInfo) throw() {
 
 // @f4 0x141d71b20
 namespace ns_bhkWorld_DoObjects {
-struct NiRTTI;
 
 class NiIntegerExtraData : public NiExtraData {
 public:
@@ -2742,7 +2738,6 @@ public:
     }
 };
 
-class bhkNPCollisionObject;
 namespace bhkWorldNS {
     struct ObjectRecData;
     typedef void (*ObjectCallback)(bhkNPCollisionObject*, ObjectRecData&);
@@ -3409,15 +3404,7 @@ bool bhkWorld::IsCharacterRegisteredForNextUpdate(bhkCharacterController& arCon)
 namespace ns_bhkWorld_RemovePhysicsSystem {
 // bhkWorld_RemovePhysicsSystem - bhkWorld::RemovePhysicsSystem (context only)
 
-struct BSReadWriteLock {
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-};
 
-struct hknpPhysicsSystem {
-    void removeFromWorld();
-};
 
 struct hknpWorld {
     unsigned char reserved[0x6d8];
@@ -3634,7 +3621,6 @@ public:
 };
 
 class hkTaskQueue;
-class hkbnpPhysicsInterface;
 class bhkIWorldStepListener;
 
 
@@ -4040,8 +4026,6 @@ void* bhkPickData_GetAllCollectorRayHitSize(const Object* object)
 
 // @f4 0x141d72e60
 namespace ns_bhkPickData_GetAllCollectorRayHitAt {
-struct hknpBodyIdDiscriminant;
-struct hknpMaterialIdDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 
@@ -6579,7 +6563,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkMemoryRouter_alignedFree(void* heap, void* p);
 
-class hkMemoryAllocator;
 struct hkMemoryRouter {
     uint64_t unk00[11];
     hkMemoryAllocator* m_heap;
@@ -7906,10 +7889,6 @@ struct HavokSlot
 	SlotObject m_object;          // 10
 };
 
-// The subscriber's class, for the method pointer (single inheritance: one pointer wide).
-class bhkTrapListener
-{
-};
 
 // MemberSlot<bhkTrapListener, method, signal>: the slot with the subscriber's method.
 struct LocalMemberSlot : HavokSlot
@@ -8407,7 +8386,6 @@ struct BSTAtomicValue {
     T Value;
 };
 
-struct hkTask;
 
 // src: PDB 1.10.155
 struct hkTaskGraph {
@@ -9272,13 +9250,6 @@ void bhkBlockStreamAllocator_2048_dtor(StreamAllocator* self)
 
 // @f4 0x141d784d0
 namespace ns_hkArray_dtor_hknpCharacterProxy {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
 struct hkArray48 {
@@ -11816,13 +11787,6 @@ uint32_t MyArray::Add(Cmd&& amValue)
 
 // @f4 0x141d7a440
 namespace ns_BSTArray_Add_hknpSetBodyTransformCommand {
-class hkCommand {
-public:
-    unsigned short m_sizePaddedTo16;
-    unsigned char m_filterBits;
-    hkEnum<enum PrimaryType,unsigned char> m_primaryType;
-    unsigned short m_secondaryType;
-};
 class hknpApiCommand : public hkCommand { public: hknpBodyId m_bodyId; };
 
 
@@ -14578,32 +14542,8 @@ namespace ns_hkSignal2_MemberSlot_call_hkHandle_hknpBSWorld {
 // those classes until include/ has them. The signal, slot, subscriber and argument types are named by the RTTI of
 // this slot's vtable.
 
-// src: Havok 2014.1.0 SDK, Common/Base/Types/hkPtrAndInt.h
-template <class PTYPE, class ITYPE = unsigned, ITYPE MASK = 0x3>
-class hkPtrAndInt
-{
-public:
-    uintptr_t m_ptrAndInt;
-};
 
-// src: Havok 2014.1.0 SDK, Common/Base/Types/hkSignalSlots.h
-struct hkSlot
-{
-    typedef hkPtrAndInt<hkSlot> SlotList;
 
-    virtual ~hkSlot() {}
-    virtual uint32_t matchMethod(const void* methodData, int methodLength) const = 0;
-
-    mutable SlotList m_next;
-    void* m_object;
-};
-
-struct hkSignal
-{
-    typedef hkPtrAndInt<hkSlot> SlotList;
-
-    mutable SlotList m_slots;
-};
 
 // src: Havok 2014.1.0 SDK, Common/Base/Types/hkSignalSlots.hxx (the two-argument signal)
 template <typename P0, typename P1>
@@ -14627,14 +14567,7 @@ struct hkSignal2 : hkSignal
 // src: RTTI (type names, from the slot vtable of this signal)
 class hknpWorld;  // src: RTTI
 
-// src: Havok 2014.1.0 SDK, Common/Base/Types/hkHandle.h
-template <typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
-struct hkHandle
-{
-    TYPE m_value;
-};
 
-struct hknpConstraintIdDiscriminant;  // src: RTTI
 typedef hkHandle<unsigned int, 0x7FFFFFFF, hknpConstraintIdDiscriminant> hknpConstraintId;
 
 class __single_inheritance hknpBSWorld;  // src: RTTI
@@ -14688,13 +14621,9 @@ template void hkSignal2<hknpWorld*, hknpBodyId>::MemberSlot<hknpBSWorld, void (h
 
 // @f4 0x141d7d270
 namespace ns_hkTaskGraph_clear {
-class hkTask;
 
 
 
-class hkTask : public hkReferencedObject
-{
-};
 
 
 // src: Havok (hkArrayUtil)

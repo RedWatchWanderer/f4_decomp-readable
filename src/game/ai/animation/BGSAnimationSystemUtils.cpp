@@ -40,6 +40,22 @@
 #include "shared/SubgraphIdentifier.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
 #include "shared/RefCounted.h"
+#include "types/BSPassByTargetTriggerModifierInterface.h"
+#include "types/BSIDirectAtModifierSingleton.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BGSKeyword.h"
+#include "types/BSAlignBoneModifierInterface.h"
+#include "types/BSDirectAtModifierInterface.h"
+#include "types/BSLookAtModifierInterface.h"
+#include "types/EquippedItem.h"
+#include "types/EquippedWeapon.h"
+#include "types/ExtraDataList.h"
+#include "types/BSAnimationGraphManager.h"
+#include "types/ScrapHeap.h"
+#include "types/TESRace.h"
+#include "shared/NiQuaternion.h"
+#include "types/AnimationFileManagerSingleton.h"
+#include "NiRefObject.h"
 
 // @f4 0x140f90250
 namespace ns_BGSAnimationSystemUtils_lambda_3917b636_operator_call {
@@ -99,12 +115,7 @@ int BGSAnimationSystemUtils_lambda_60fd6728_operator_call(Target** slot)
 // @f4 0x140f90330
 namespace ns_BGSAnimationSystemUtils_lambda_ed62f482_operator_call {
 
-struct EquippedItem
-{
-	BGSObjectInstance Item;
-};
 
-struct EquippedWeapon : EquippedItem {};
 
 void __fastcall BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* a1, const EquippedWeapon* a2);
 
@@ -142,9 +153,6 @@ public:
   BSFixedString(const BSFixedString &) throw();
   ~BSFixedString() throw();
   bool operator==(const BSFixedString &rhs) const { return pData == rhs.pData; }
-};
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
-  void *Allocate(unsigned) const throw();
 };
 template <class T, class Allocator, int PageSize>
 class BSTObjectArena : private Allocator {
@@ -303,8 +311,6 @@ public:
     ~BSFixedString() throw();
 };
 
-class ExtraDataList;
-class BSAnimationGraphManager;
 
 
 class Actor {
@@ -488,7 +494,6 @@ struct AnimationGraphManagerHolder {
     void* vtable;  // +0
 };
 
-class ExtraDataList;
 struct Actor {
     unsigned char pad0[0x48];
     AnimationGraphManagerHolder IAnimationGraphManagerHolder;  // +0x48
@@ -571,7 +576,6 @@ void ReleaseUnrecoverableSubgraphsForLoadedActor(Actor& arActor)  // src: PC_PDB
 
 // @f4 0x140f916b0
 namespace ns_BGSAnimationSystemUtils_RequestAnimationSubGraph_BGSAnimationSubGraphDataSingleton_Role {
-class ScrapHeap;                       // src: PDB 1.10.155
 
 
 struct BSTSmallArray_SubgraphHandle_2; // src: PDB 1.10.155
@@ -657,9 +661,7 @@ bool BGSAnimationSystemUtils_RequestAnimationSubGraph_BGSAnimationSubGraphDataSi
 // @f4 0x140f91b80
 namespace ns_BGSAnimationSystemUtils_RequestAnimationSubGraph_BSScrapArray_SubgraphIdentifier {
 // src: reasoned 0x140f91b80
-class TESRace;
 enum IO_TASK_PRIORITY { IO_DUMMY };
-class BSAnimationGraphManager;
 template <class T> class BSScrapArray;
 template <int N, class T> class BSTSmallArrayX;
 template <class T, int N> class BSTSmallArray;
@@ -1118,11 +1120,6 @@ extern const XMVECTORI32 g_XMMask3;
 } // namespace DirectX
 
 
-class NiQuaternion {
-public:
-  float w, x, y, z;
-  void FromRotation(const NiMatrix3 &rot);
-};
 
 class NiTransform {
 public:
@@ -1270,16 +1267,6 @@ public:
     float scale;
 };
 
-class NiQuaternion
-{
-public:
-    void FromRotation(const NiMatrix3& rotation);
-
-    float w;
-    float x;
-    float y;
-    float z;
-};
 
 class TESObjectREFR
 {
@@ -1452,16 +1439,6 @@ public:
     float scale;
 };
 
-class NiQuaternion
-{
-public:
-    void FromRotation(const NiMatrix3& rotation);
-
-    float w;
-    float x;
-    float y;
-    float z;
-};
 
 class TESObjectREFR
 {
@@ -1633,8 +1610,6 @@ int TaskCallback::BGSAnimationSystemUtils_lambda_27d4e7fb_operator_call(TaskCont
 
 // @f4 0x140f93680
 namespace ns_BGSAnimationSystemUtils_lambda_c2acaa92_operator_call {
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc { ScrapHeap *pScrapHeap; };
 
 template<class T, class Allocator, unsigned PageSize>
 class BSTObjectArena : private Allocator {
@@ -1674,7 +1649,6 @@ public:
 };
 
 class BShkbAnimationGraph;
-class AnimationFileManagerSingleton;
 extern BSFixedString const &BShkbAnimationGraph_GetProjectNameImpl(BShkbAnimationGraph const *self);
 extern bool AnimationFileManagerSingleton_LoadSavedIdle(AnimationFileManagerSingleton const *self, BSFixedString const &arAnimationFilename,
                    unsigned __int64 auiAnimationGraph);
@@ -1924,8 +1898,6 @@ void StripPrefix(BSStaticString260& arFilePathString, const BSFixedString& arPre
 
 // @f4 0x140f94a80
 namespace ns_RunActionOnActorHelper {
-class BSAnimationGraphManager;
-class NiRefObject;
 
 class BSStringPoolEntry;
 
@@ -2715,11 +2687,6 @@ public:
     void* pData;   // 00
 };
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc
-{
-    ScrapHeap* pScrapHeap;   // 00
-};
 
 // src: PC_PDB_2019 (BSTObjectArena<T,Allocator,PAGE_SIZE>): a list of pages of PAGE_SIZE objects; emptied pages go
 // to the pAvail list for reuse.
@@ -4135,7 +4102,6 @@ void BSTScatterTableEntry_dtor_BSResponse(void** apThis)
 
 // @f4 0x140f974b0
 namespace ns_SubgraphDataLoadingFunctor_operator_call {
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 template <class T, class Allocator, int PageSize>
 class BSTObjectArena : private Allocator {
 public:
@@ -4215,7 +4181,6 @@ struct SubgraphIdentifier {
   SubgraphIdentifier() throw() { SubgraphIdentifier_ctor_BSSubGraphDataTypes(); }
   void SubgraphIdentifier_ctor_BSSubGraphDataTypes() throw();
 };
-class BGSKeyword;
 template <class T>
 struct SubGraphArray : BSTArray<T, BSTSmallArrayHeapAllocator<8>> {};
 struct SubGraphData {
@@ -6293,11 +6258,6 @@ void BSTSingletonSDM_AnimationGraph_BSTSingletonSDMOpStaticBuffer_KillSDM()
 
 // @f4 0x140f996b0
 namespace ns_BSTSingletonSDM_KillSDM_BSAlignBoneModifierInterface {
-// BSAlignBoneModifierInterface: the singleton object (destroyed through its virtual destructor).
-class BSAlignBoneModifierInterface {
-public:
-    virtual ~BSAlignBoneModifierInterface();
-};
 
 extern BSAlignBoneModifierInterface* BSTSingletonSDMBase_pinstanceS_BSAlignBoneModifierInterface_global;  // the singleton, constructed in a static buffer
 
@@ -6319,11 +6279,6 @@ void BSAlignBoneModifierInterfaceSDM::KillSDM()
 
 // @f4 0x140f996e0
 namespace ns_BSTSingletonSDM_KillSDM_BSDirectAtModifierInterface {
-// BSDirectAtModifierInterface: the singleton object (destroyed through its virtual destructor).
-class BSDirectAtModifierInterface {
-public:
-    virtual ~BSDirectAtModifierInterface();
-};
 
 extern BSDirectAtModifierInterface* BSTSingletonSDMBase_pinstanceS_BSDirectAtModifierInterface_global;  // the singleton, constructed in a static buffer
 
@@ -6345,11 +6300,6 @@ void BSDirectAtModifierInterfaceSDM::KillSDM()
 
 // @f4 0x140f99710
 namespace ns_BSTSingletonSDM_KillSDM_BSLookAtModifierInterface {
-// BSLookAtModifierInterface: the singleton object (destroyed through its virtual destructor).
-class BSLookAtModifierInterface {
-public:
-    virtual ~BSLookAtModifierInterface();
-};
 
 extern BSLookAtModifierInterface* BSTSingletonSDMBase_pinstanceS_BSLookAtModifierInterface_global;  // the singleton, constructed in a static buffer
 
@@ -6371,11 +6321,6 @@ void BSLookAtModifierInterfaceSDM::KillSDM()
 
 // @f4 0x140f99740
 namespace ns_BSTSingletonSDM_KillSDM_BSPassByTargetTriggerModifierInterface {
-// BSPassByTargetTriggerModifierInterface: the singleton object (destroyed through its virtual destructor).
-class BSPassByTargetTriggerModifierInterface {
-public:
-    virtual ~BSPassByTargetTriggerModifierInterface();
-};
 
 extern BSPassByTargetTriggerModifierInterface* BSTSingletonSDMBase_pinstanceS_BSPassByTargetTriggerModifierInterface_global;  // the singleton, constructed in a static buffer
 
@@ -6490,11 +6435,6 @@ void BSTSingletonSDMBase_KillSDM_AnimationGraph()
 
 // @f4 0x140f99830
 namespace ns_BSTSingletonSDMBase_KillSDM_BSAlignBoneModifierInterface {
-// BSAlignBoneModifierInterface: the singleton object (destroyed through its virtual destructor).
-class BSAlignBoneModifierInterface {
-public:
-    virtual ~BSAlignBoneModifierInterface();
-};
 
 extern BSAlignBoneModifierInterface* BSTSingletonSDMBase_pinstanceS_BSAlignBoneModifierInterface_global;  // the singleton, constructed in a static buffer
 
@@ -6516,11 +6456,6 @@ void BSAlignBoneModifierInterfaceSDMBase::KillSDM()
 
 // @f4 0x140f99860
 namespace ns_BSTSingletonSDMBase_KillSDM_BSDirectAtModifierInterface {
-// BSDirectAtModifierInterface: the singleton object (destroyed through its virtual destructor).
-class BSDirectAtModifierInterface {
-public:
-    virtual ~BSDirectAtModifierInterface();
-};
 
 extern BSDirectAtModifierInterface* BSTSingletonSDMBase_pinstanceS_BSDirectAtModifierInterface_global;  // the singleton, constructed in a static buffer
 
@@ -6542,11 +6477,6 @@ void BSDirectAtModifierInterfaceSDMBase::KillSDM()
 
 // @f4 0x140f99890
 namespace ns_BSTSingletonSDMBase_KillSDM_BSLookAtModifierInterface {
-// BSLookAtModifierInterface: the singleton object (destroyed through its virtual destructor).
-class BSLookAtModifierInterface {
-public:
-    virtual ~BSLookAtModifierInterface();
-};
 
 extern BSLookAtModifierInterface* BSTSingletonSDMBase_pinstanceS_BSLookAtModifierInterface_global;  // the singleton, constructed in a static buffer
 
@@ -6568,11 +6498,6 @@ void BSLookAtModifierInterfaceSDMBase::KillSDM()
 
 // @f4 0x140f998c0
 namespace ns_BSTSingletonSDMBase_KillSDM_BSPassByTargetTriggerModifierInterface {
-// BSPassByTargetTriggerModifierInterface: the singleton object (destroyed through its virtual destructor).
-class BSPassByTargetTriggerModifierInterface {
-public:
-    virtual ~BSPassByTargetTriggerModifierInterface();
-};
 
 extern BSPassByTargetTriggerModifierInterface* BSTSingletonSDMBase_pinstanceS_BSPassByTargetTriggerModifierInterface_global;  // the singleton, constructed in a static buffer
 
@@ -6642,11 +6567,6 @@ namespace ns_BSDirectAtModifierInterface_KillSDM {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSDirectAtModifierInterface; // static buffer instance pointer
 extern unsigned __int64 BSIDirectAtModifierSingleton_pInstanceS; // singleton instance pointer
 
-// src: PDB 1.10.155 — BSIDirectAtModifierSingleton
-struct BSIDirectAtModifierSingleton
-{
-    virtual ~BSIDirectAtModifierSingleton() {}
-};
 
 void BSDirectAtModifierInterface_KillSDM()
 {

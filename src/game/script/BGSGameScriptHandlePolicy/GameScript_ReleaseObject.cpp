@@ -3,6 +3,7 @@
 #include "TESObjectREFR.h"
 #include "BSTArray_inst.h"
 #include <intrin.h>
+#include "types/BSInputEnableLayer.h"
 
 template<class T0> struct BSTSmartPointerIntrusiveRefCount;
 template<class T0, template<class> class T1> class BSTSmartPointer;
@@ -121,12 +122,6 @@ public:
 
 extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;   // the GameVM singleton
 
-// A layer of input disabling made by a script (only its ID is modelled).
-class BSInputEnableLayer
-{
-public:
-    unsigned int uiLayerID;   // 0x0
-};
 
 template<> class BSTSmartPointer<BSInputEnableLayer, ::BSTSmartPointerIntrusiveRefCount>
 {

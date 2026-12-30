@@ -7,9 +7,9 @@
 #include "BSSimpleList.h"
 #include "BSTArray.h"
 #include "BSFaceGenAnimationData.h"
+#include "types/BGSSoundOutput.h"
+#include "types/BGSListForm.h"
 
-class BGSSoundOutput;
-class BGSListForm;
 class CachedValues;
 class TESBoundObject;
 class TESQuest;

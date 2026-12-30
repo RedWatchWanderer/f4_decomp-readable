@@ -7,6 +7,9 @@
 #include "Setting.h"
 #include "shared/BSTListHeapAllocator.h"
 #include "BSTSingletonSDM.h"
+#include "types/BSShaderData.h"
+#include "types/BSThread.h"
+#include "types/BSDirectoryMonitor.h"
 
 // @f4 0x14289a9f0
 namespace ns_BSResourceReloadManager_RegisterTextureForReload {
@@ -123,8 +126,6 @@ public:
     BSTListNode<T>* pList;   // 00
 };
 
-class BSShaderData;
-class BSThread;
 
 namespace BSResource
 {
@@ -169,15 +170,6 @@ namespace BSResource
     };
 }
 
-// src: PDB 1.10.155 (class and its member)
-class BSDirectoryMonitor
-{
-public:
-    BSDirectoryMonitor();
-    ~BSDirectoryMonitor();
-
-    BSThread* pThread;   // 00
-};
 
 // src: PDB 1.10.155 (the nested class BSTextureDB::NameContext, its base, the constructor and its parameter; the
 // rest of BSTextureDB is not needed here)

@@ -7,6 +7,9 @@
 #include "MemoryManager.h"
 #include "BSTArray_inst.h"
 #include "shared/IBSTCreator.h"
+#include "types/IMovementParameters.h"
+#include "types/BSPathingStart.h"
+#include "types/BSPathingGoal.h"
 
 // @f4 0x140798ff0
 namespace ns_BSTDerivedCreator_PathingRequestStopMoving_BSPathingRequest_Create {
@@ -15,19 +18,9 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, unsigned*);
 extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 
-class IMovementParameters;
 class BSPathingAvoidNodeArray;
-class BSPathingStart;
 
 
-struct BSPathingGoal {
-    NiPoint3 TargetPoint;
-    float fTargetAngleTolerance;
-    BSPathingLocation Location;
-    float fZDelta;
-    float fGoalRadius;
-    float fNormalizedSpeedAtGoal;
-};
 
 struct BSPathingRequest {
     const void* vtable;

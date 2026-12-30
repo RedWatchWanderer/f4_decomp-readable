@@ -7,6 +7,12 @@
 #include "NiPointer.h"
 #include "NiAVObject.h"
 #include "BSTArray_inst.h"
+#include "types/NiParticles.h"
+#include "types/NiCamera.h"
+#include "types/NiUpdateData.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
 
 // @f4 0x141cf9fe0
 namespace ns_BSMasterParticleSystem_CreateObject {
@@ -66,7 +72,6 @@ NiObject* BSMasterParticleSystem::CreateObject()
 
 // @f4 0x141cfa070
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BSMasterParticleSystem_ctor {
 // The shared header's own switch: it declares the array base's and the heap allocator's constructors, which the
 // game's code calls.
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -74,7 +79,6 @@ namespace ns_BSMasterParticleSystem_ctor {
 // src: PC_PDB_2019 0x141cfa070 (function name)
 // src: PDB 1.10.155 (class, member and parameter names, the class constants, layouts)
 
-class NiParticles;
 
 
 // src: PDB 1.10.155 (the constructor and its parameter, the virtual destructor); a private stand-in until include/
@@ -123,13 +127,10 @@ BSMasterParticleSystem::BSMasterParticleSystem()
       bDestroyWhenNotInUse(false)
 {
 }
-}   // namespace ns_BSMasterParticleSystem_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x141cfa180
 namespace ns_BSMasterParticleSystem_UpdateDownwardPass {
-class NiCamera;
-class NiParticles;
 
 
 template <class T, class Allocator>
@@ -138,18 +139,7 @@ public:
     uint32_t GetSize() const { return size; }
 };
 
-class NiUpdateData {
-public:
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
-class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
 class NiNode {
 public:
     virtual ~NiNode();

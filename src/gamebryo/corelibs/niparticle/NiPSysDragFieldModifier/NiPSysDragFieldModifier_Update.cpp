@@ -9,49 +9,22 @@
 #include "NiRefObject.h"
 #include "NiTransform.h"
 #include <DirectXMath.h>
+#include "types/NiNode.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "shared/NiQuaternion.h"
+#include "shared/NiColorA.h"
+#include "types/BSGeometry.h"
+#include "types/NiParticles.h"
+#include "types/NiParticleSystem.h"
+#include "types/NiPSysModifier.h"
+#include "types/NiPSysFieldModifier.h"
+#include "types/NiParticleInfo.h"
 
 // src: PC_PDB_2019. Only the portion of each class used here is declared.
-class NiNode;
-class NiTimeController;
-class NiExtraDataContainer;
-class NiQuaternion;
-class NiColorA;
-class BSGeometry : public NiAVObject {};
-class NiParticles : public BSGeometry {};
-class NiParticleSystem : public NiParticles {};
 
-class NiPSysModifier : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    unsigned int m_uiOrder;
-    NiParticleSystem* m_pkTarget;
-    bool m_bActive;
-};
 
-class NiPSysFieldModifier : public NiPSysModifier
-{
-public:
-    NiAVObject* m_pkFieldObj;
-    float m_fMagnitude;
-    float m_fAttenuation;
-    bool m_bUseMaxDistance;
-    float m_fMaxDistance;
-    float m_fMaxDistanceSqr;
-};
 
-class NiParticleInfo
-{
-public:
-    NiPoint3 m_kVelocity;
-    float m_fAge;
-    float m_fLifeSpan;
-    float m_fLastUpdate;
-    unsigned short m_usGeneration;
-    unsigned short m_usCode;
-    short sSubTexFrame;
-    unsigned short sSubTexFrameCount;
-};
 
 class NiParticlesData : public NiObject
 {

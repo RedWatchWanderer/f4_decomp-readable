@@ -58,6 +58,8 @@
 #include "shared/ArrayCount.h"
 #include "shared/ScatterEntry.h"
 #include "fields/SubgraphAndOffsetDBData.h"
+#include "types/ScrapHeap.h"
+#include "types/ClipGeneratorData.h"
 
 // @f4 0x14160e020
 namespace ns_AnimationClipDataSingletonUtils_GetAnimationOffsetDataRelativePath {
@@ -4595,11 +4597,6 @@ namespace ns_BSTScatterTableBase_ctor_BSTTuple_float {
 // src: PC_PDB_2019 0x141615900
 // Constructs a scrap-allocated BSTScatterTableBase with power-of-two capacity >= auiSize.
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t auiSize, size_t auiAlignment);
-};
 
 extern char MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -8088,7 +8085,6 @@ struct BSFixedString {
 };
 
 // src: PDB 1.10.155
-struct ClipGeneratorData;
 
 // src: PDB 1.10.155
 struct ScatterEntry {

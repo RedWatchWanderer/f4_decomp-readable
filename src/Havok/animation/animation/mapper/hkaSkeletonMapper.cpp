@@ -12,6 +12,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "types/hkLocalFrame.h"
 
 // @f4 0x141873340
 namespace ns_hkaSkeletonMapper_ctor_hkaSkeletonMapperData {
@@ -407,7 +408,6 @@ bool hkaSkeletonMapper::checkTransform(hkaSkeletonMapperData::MappingType, const
 
 // @f4 0x141876e40
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkaSkeletonMapper_setMulWithScaling {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // Layout header for hkaSkeletonMapper::setMulWithScaling (0x141876e40, 158 bytes). Inline this text into the source; keep the shared include.
 //
@@ -443,7 +443,6 @@ namespace ns_hkaSkeletonMapper_setMulWithScaling {
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 
-class hkLocalFrame;
 class hkaBone;
 class hkaSkeleton;
 class hkaSkeletonMapper;
@@ -601,7 +600,6 @@ void hkaSkeletonMapper::setMulWithScaling(hkaSkeletonMapperData::MappingType typ
 	dst.m_scale = src.m_scale;
 }
 
-}   // namespace ns_hkaSkeletonMapper_setMulWithScaling
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141876ef0

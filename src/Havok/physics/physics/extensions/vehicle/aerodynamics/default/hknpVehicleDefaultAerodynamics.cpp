@@ -7,12 +7,13 @@
 #include <emmintrin.h>
 #include "shared/hknpThreadSafetyCheck.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpMotionIdBaseDiscriminant.h"
+#include "types/hknpVehicleAerodynamics.h"
 
 // @f4 0x141f957f0
 namespace ns_hknpVehicleDefaultAerodynamics_calcAerodynamics {
 
-struct hknpBodyIdBaseDiscriminant;
-struct hknpMotionIdBaseDiscriminant;
 
 
 // One physics body (0x90 bytes); only the members used here.
@@ -165,15 +166,8 @@ void hknpVehicleDefaultAerodynamics::calcAerodynamics(const hkReal deltaTime, co
 }   // namespace ns_hknpVehicleDefaultAerodynamics_calcAerodynamics
 
 // @f4 0x141f959f0
-namespace ns_hknpVehicleDefaultAerodynamics_calcAerodynamicDrag {
 class hknpVehicleInstance;
 
-class hknpVehicleAerodynamics : public hkReferencedObject
-{
-public:
-    struct AerodynamicsDragOutput;
-    virtual void calcAerodynamics(float deltaTime, const hknpVehicleInstance* vehicle, AerodynamicsDragOutput& output) = 0;
-};
 
 class hknpVehicleDefaultAerodynamics : public hknpVehicleAerodynamics
 {
@@ -192,7 +186,6 @@ float hknpVehicleDefaultAerodynamics::calcAerodynamicDrag(float forwardSpeed) co
 {
     return (-0.5f * m_airDensity * m_dragCoefficient * m_frontalArea) * hkMath::fabs(forwardSpeed) * forwardSpeed;
 }
-}   // namespace ns_hknpVehicleDefaultAerodynamics_calcAerodynamicDrag
 
 // @f4 0x141f95a30
 namespace ns_hknpVehicleDefaultAerodynamics_calcAerodynamicLift {

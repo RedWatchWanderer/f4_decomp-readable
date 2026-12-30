@@ -9,13 +9,15 @@
 #include <intrin.h>
 #include "shared/BSTObjectArenaHeapAlloc.h"
 #include "shared/AStarSearchBase.h"
+#include "types/BSFastNavmeshTriLocation.h"
+#include "types/BSNavmesh.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x140785810
 namespace ns_NavMeshSearchFitSphere_ctor {
 struct BSTArrayHeapAllocator_ctor_ : BSTArrayHeapAllocator { BSTArrayHeapAllocator_ctor_() throw(); };
 struct BSTArrayBase_ctor_ : BSTArrayBase { BSTArrayBase_ctor_() throw(); };
 
-struct BSFastNavmeshTriLocation;
 class BSPathingAvoidNodeArray;
 
 struct NiPoint3
@@ -330,7 +332,6 @@ public:
     NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
 };
 
-class BSNavmesh;
 struct BSFastNavmeshTriHandle {
     const BSNavmesh* pNavMesh;
     unsigned short usTriangle;
@@ -1014,14 +1015,7 @@ void* AStarQueue_BSFastNavmeshTriLocation_void_ctor(void* self) {
 // @f4 0x140787200
 namespace ns_AStarSearch_BSFastNavmeshTriLocation_void_3_ctor {
 struct BSTArrayBase_ctor_ : BSTArrayBase { BSTArrayBase_ctor_() throw(); };
-struct BSFastNavmeshTriLocation;
-struct BSFastNavmeshEdgeHandle;
 
-class BSTObjectArenaHeapAlloc
-{
-public:
-    void* Allocate(uint32_t size) const;
-};
 
 // AStarNodeHeap<..., 512>
 struct NodeHeapType
@@ -1860,7 +1854,6 @@ void TimedBuckets::AStarQueue_BSFastNavmeshTriLocation_void_AddNode(TimedNode* a
 
 // @f4 0x140787d50
 namespace ns_AStarSearch_BSFastNavmeshTriLocation_void_3_AddNode {
-class BSNavmesh;
 struct BSFastNavmeshTriHandle
 {
     BSNavmesh* pNavMesh;
@@ -2630,12 +2623,6 @@ void ClearPagedQueue80(PagedQueue80* queue, bool releasePages) {
 
 // @f4 0x1407886b0
 namespace ns_BSTObjectArena_ClearFront_AStarNode_BSFastNavmeshTriLocation {
-// The page allocator of an object arena: pages from the game heap.  src: modding community (Buffout 4 PDB)
-class BSTObjectArenaHeapAlloc {
-public:
-    // BSTObjectArenaHeapAlloc::Deallocate  // src: modding community (Buffout 4 PDB)
-    void BSTObjectArenaHeapAlloc_Deallocate(void* block);
-};
 
 // A stand-in for AStarNode<BSFastNavmeshTriLocation,void*> (80 bytes, the front pointer's step).  src: reasoned
 struct AStarNodeBSFastNavmeshTriLocationVoidItem {

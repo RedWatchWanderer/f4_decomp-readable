@@ -7,10 +7,11 @@
 #include "shared/FormFactoryBase.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "types/BGSMenuIcon.h"
+#include "types/TESFullName.h"
 
 // @f4 0x1404b59f0
 namespace ns_BGSMessage_GetConvertedDescription {
-class BGSMenuIcon;
 class BSFixedStringCS;
 class TESQuest;
 struct MESSAGEBOX_BUTTON;
@@ -93,11 +94,6 @@ public:
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
 
-// src: modding community layout
-class TESFullName {
-    void* vtable;
-    BSStringPool::Entry* fullName;
-};
 
 // src: PC_PDB_2019 0x14014faf0
 class TESDescription {

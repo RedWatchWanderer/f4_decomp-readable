@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <new>
 #include "MemoryManager.h"
+#include "types/BGSImpactDataSet.h"
 
 // @f4 0x14006c280
 namespace ns_ConcreteFormFactory_BGSDualCastData_133_Create {
@@ -31,7 +32,6 @@ class BGSProjectile;
 class BGSExplosion;
 class TESEffectShader;
 class BGSArtObject;
-class BGSImpactDataSet;
 
 struct BGSDualCastDataDEF {
     BGSProjectile* projectile;

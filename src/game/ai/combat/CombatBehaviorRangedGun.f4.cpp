@@ -37,6 +37,22 @@
 #include "shared/CombatStaticBlackboard.h"
 #include "BSPointerHandle.h"
 #include "BSTSingletonImplicit.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSEquipType.h"
+#include "types/BGSBlockBashData.h"
+#include "types/BGSInstanceNamingRulesForm.h"
+#include "types/CombatGroup.h"
+#include "types/CombatInventory.h"
+#include "types/CombatBlackboard.h"
+#include "types/TESCombatStyle.h"
+#include "shared/CombatViewController.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatAIFormulas.h"
+#include "types/TBO_InstanceData.h"
+#include "shared/CombatBehaviorStack.h"
 
 // @f4 0x14088f6e0
 namespace ns_CombatBehaviorContextGun_CheckAmmo {
@@ -58,11 +74,6 @@ public:
 };
 
 
-class Actor : public TESForm, public BSHandleRefObject
-{
-public:
-    unsigned int GetCurrentAmmoCount(BGSEquipIndex);
-};
 
 template <class T>
 class NiPointer
@@ -333,9 +344,7 @@ class TESObject : public TESForm
 };
 
 class BGSTransform;
-class BGSMaterialSwap;
 class DestructibleObjectData;
-class BGSKeyword;
 
 namespace BGSMod
 {
@@ -405,18 +414,7 @@ public:
     float fColorRemappingIndex;       // +38 guess
 };
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    DestructibleObjectData* pData;  // +08 guess
-};
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    BGSKeyword** pKeywords;      // +10 guess
-    unsigned int uiNumKeywords;  // +18 guess
-};
 
 // Component names follow the weapon's vtables. Member names below are inferred.
 class TESIcon : public BaseFormComponent { BSFixedString textureName; };
@@ -425,17 +423,11 @@ class TESEnchantableForm : public BaseFormComponent
     class EnchantmentItem* enchantment;
     unsigned short castingType, amount;
 };
-class BGSEquipType : public BaseFormComponent { class BGSEquipSlot* equipSlot; };
 class BGSMessageIcon : public BaseFormComponent { TESIcon icon; };
 class BGSPickupPutdownSounds : public BaseFormComponent
 {
     class BGSSoundDescriptorForm* pickup;
     class BGSSoundDescriptorForm* putdown;
-};
-class BGSBlockBashData : public BaseFormComponent
-{
-    class BGSImpactDataSet* impactDataSet;
-    class BGSMaterialType* material;
 };
 class TESDescription : public BaseFormComponent
 {
@@ -443,7 +435,6 @@ class TESDescription : public BaseFormComponent
     uint32_t uiUnknown0C; // meaning unknown
     BGSLocalizedStringDL description;
 };
-class BGSInstanceNamingRulesForm : public BaseFormComponent { class BGSInstanceNamingRules* rules; };
 class TBO_InstanceData
 {
 public:
@@ -597,12 +588,7 @@ public:
 };
 
 
-class CombatGroup;
-class CombatInventory;
-class CombatBlackboard;
-class TESCombatStyle;
 class CombatAimController;
-class CombatViewController;
 class CombatArea;
 class CombatTargetSelector;
 class CombatController {
@@ -687,7 +673,6 @@ public:
     CombatController* pCombatController;      // +0x68
 };
 
-class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     void Ascend();
@@ -958,7 +943,6 @@ public:
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-class TESObjectWEAP;
 class CombatProjectileAimController;
 
 class CombatAIFormulas
@@ -1546,11 +1530,6 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 
 class CombatProjectileAimController;
 
-class CombatAIFormulas
-{
-public:
-	static float CalcRangedGunCooldownTime(Actor* apAttacker, const BGSObjectInstanceT<TESObjectWEAP>& arWeapon);
-};
 
 
 class CombatBehaviorContextGun : public CombatBehaviorContext<CombatBehaviorContextGun>
@@ -2135,7 +2114,6 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorFunc1(const char* 
 
 // @f4 0x140894160
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextGun {
-class TBO_InstanceData;
 
 // A form plus the instance data that modifies it.
 class BGSObjectInstance {
@@ -2601,9 +2579,7 @@ template class CombatHandlePtrProxy<Actor>;
 
 // @f4 0x1408970e0
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextGun_Enter {
-class TBO_InstanceData;
 class CombatAimController;
-class CombatBehaviorTreeNode;
 class CombatBehaviorContextBase;
 class CombatBehaviorContextGun;
 
@@ -2689,15 +2665,6 @@ inline CombatBehaviorContextGun::CombatBehaviorContextGun()
 {
 }
 
-class CombatBehaviorStack
-{
-public:
-    void CheckBuffer(unsigned int auiSize);
-
-    unsigned char* pBuffer;
-    unsigned int uiCapacity;
-    unsigned int uiSize;
-};
 
 template <class First, class Second>
 struct BSTTuple

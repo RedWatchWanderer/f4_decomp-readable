@@ -1,8 +1,8 @@
 // Functions of shared/formcomponents/TESWeightForm in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/TESWeightForm.h"
 
 // @f4 0x14016a290
-namespace ns_TESWeightForm_GetFormWeight {
 extern "C" {
 extern const float real_bf800000;
 extern unsigned __int64 pPlayer_2;
@@ -33,12 +33,6 @@ struct FloatField
     float value;
 };
 
-class TESWeightForm
-{
-public:
-    // src: PC_PDB_2019 0x14016a290
-    static float GetFormWeight(const TESForm* apForm, const TBO_InstanceData* apData);
-};
 
 float TESWeightForm::GetFormWeight(const TESForm* apForm, const TBO_InstanceData* apData) // src: PC_PDB_2019 0x14016a290
 {
@@ -111,4 +105,3 @@ float TESWeightForm::GetFormWeight(const TESForm* apForm, const TBO_InstanceData
 done:
     return weight;
 }
-}   // namespace ns_TESWeightForm_GetFormWeight

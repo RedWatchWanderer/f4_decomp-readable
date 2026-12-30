@@ -22,6 +22,33 @@
 #include "Actor.h"
 #include "BSTArray_inst.h"
 #include "shared/BSPointerHandleManagerInterface.h"
+#include "types/ActorCause.h"
+#include "types/BGSAnimationSequencer.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSLocation.h"
+#include "types/BGSOutfit.h"
+#include "types/BGSDecalGroup.h"
+#include "types/BSAnimationUpdateData.h"
+#include "types/BSFaceGenNiNode.h"
+#include "types/BipedAnim.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/DialogueResponse.h"
+#include "MagicTarget.h"
+#include "NiAVObject.h"
+#include "types/NiNode.h"
+#include "NiTransform.h"
+#include "types/Projectile.h"
+#include "types/BGSBehaviorRootData.h"
+#include "types/BGSScene.h"
+#include "types/MagicCaster.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/ExtraLock.h"
+#include "types/ExtraDataList.h"
+#include "IKeywordFormBase.h"
+#include "types/InventoryItemDisplayData.h"
+#include "NiPointer.h"
+#include "types/BSInputEnableManager.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x140a946c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -34,23 +61,7 @@ namespace ns_HUDQuickContainerDataModel_lambda_5a8bd09f_operator_call {
 // src: PDB 1.10.155 (class, struct, member, method, enumerator and layout of the stand-in types; untouched ranges are
 // gaps named by their offset)
 
-class ActorCause;
-class BGSAnimationSequencer;
-class BGSEquipSlot;
-class BGSLocation;
-class BGSOutfit;
-class BGSDecalGroup;
-class BSAnimationUpdateData;
-class BSFaceGenNiNode;
-class BipedAnim;
-class BGSDialogueBranch;
-class DialogueResponse;
 class Explosion;
-class MagicTarget;
-class NiAVObject;
-class NiNode;
-class NiTransform;
-class Projectile;
 class TESActorBase;
 class TESContainer;
 class TESTopicInfo;
@@ -61,8 +72,6 @@ class TrapEntry;
 class TESModel;
 class TESRace;
 class hkVector4f;
-struct BGSBehaviorRootData;
-struct BGSScene;
 struct TESObjectCELL;
 class hknpBodyId;
 template <class T> class BSScrapArray;
@@ -71,10 +80,8 @@ enum IO_TASK_PRIORITY {};
 enum RESET_3D_FLAGS {};
 enum ITEM_REMOVE_REASON {};
 namespace MagicSystem { enum CastingSource {}; }
-class MagicCaster;
 namespace BGSInventoryListEvent { struct Event; }
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 
 
@@ -96,13 +103,6 @@ struct REFR_LOCK
     uint8_t unknown011[0x7];
 };
 
-// src: PDB 1.10.155 (class, the lock member at 0x18)
-class ExtraLock
-{
-public:
-    uint8_t unknown000[0x18];
-    REFR_LOCK* pLock;               // 18
-};
 
 // src: PDB 1.10.155 (base; the size, 0x68)
 class TESBoundObject : public TESForm
@@ -113,12 +113,6 @@ public:
 
 class TBO_InstanceData;
 
-// src: PDB 1.10.155 (class, GetInstanceData)
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 // src: PDB 1.10.155 (member, the dereference): a private stand-in because the shared header for this type is not used here
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
@@ -133,15 +127,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (interface, HasKeyword at slot 1; CollectAllKeywords at slot 2): a private stand-in because the
-// shared header leaves these slots unresolved
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const class BGSKeyword*, const TBO_InstanceData*) const = 0;
-    virtual void CollectAllKeywords(BSScrapArray<class BGSKeyword const*>&, const TBO_InstanceData*) const = 0;
-};
 
 // src: PDB 1.10.155 (bases, members, virtual slots 74 to 197 and the methods the code calls): a private stand-in
 // because the shared header emits no virtual list for this class
@@ -357,12 +342,6 @@ public:
     BSTSmallArray() {}
 };
 
-// src: PDB 1.10.155 (struct, the size)
-class InventoryItemDisplayData
-{
-public:
-    uint8_t unknown000[0x18];
-};
 
 // src: PDB 1.10.155 (struct, the item array member)
 struct QuickContainerStateData
@@ -378,27 +357,10 @@ public:
     uint8_t unknown490[0x8];
 };
 
-// src: PDB 1.10.155 (member, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-
-    T* m_pObject;
-};
 
 // a .data global with no name in the shared map: the player (src: PDB 1.10.155)
 extern NiPointer<PlayerCharacter> pPlayer_2;
 
-// src: PDB 1.10.155 (class, UserEventEnabled)
-class BSInputEnableManager
-{
-public:
-    bool UserEventEnabled(unsigned int auiUserEventFlags) const;
-};
 
 // the singleton's instance pointer, read at its use through its placeholder because the checker binds only
 // placeholders: the zero-initialised static pinstanceS of the singleton base (src: PDB 1.10.155), which the game
@@ -443,7 +405,6 @@ public:
     bool hasValue;
 };
 
-class HandleManager;
 
 // src: PDB 1.10.155 (class template, the dereference)
 template <class T>

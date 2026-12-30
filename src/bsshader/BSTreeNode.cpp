@@ -14,6 +14,9 @@
 #include "NiObject.h"
 #include "NiPointer.h"
 #include "Setting.h"
+#include "types/BSGeometry.h"
+#include "types/NiRTTI.h"
+#include "types/BSTreeNode.h"
 
 // @f4 0x1427d3cc0
 namespace ns_BSTreeNode_CreateClone {
@@ -599,7 +602,6 @@ void* BSTreeNode_GetMultiBoundNode_Owner::BSTreeNode_GetMultiBoundNode()
 namespace ns_BSTreeNode_ProcessClone {
 class NiCloningProcess;
 class NiNode;
-class BSGeometry;
 
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiData, unsigned int auiSeed);
@@ -1077,21 +1079,14 @@ void* BSTreeNode_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 
 // @f4 0x1427d4ce0
-namespace ns_BSTreeNode_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSTreeNode_ms_RTTI;
 
-class BSTreeNode {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* BSTreeNode::GetRTTI() const
 {
     return &BSTreeNode_ms_RTTI;
 }
-}   // namespace ns_BSTreeNode_GetRTTI
 
 // @f4 0x1427d4cf0
 namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_InitialReserve {

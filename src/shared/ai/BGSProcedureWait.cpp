@@ -22,6 +22,8 @@
 #include "ActorPackage.h"
 #include "shared/Form.h"
 #include "BSFixedString.h"
+#include "AIProcess.h"
+#include "types/IVisitProcedures.h"
 
 // @f4 0x140713f50
 namespace ns_BGSProcedureWait_lambda_3917b636_operator_call {
@@ -76,10 +78,6 @@ uint32_t BGSProcedureWait::GetNumParamsExpected()
 
 // @f4 0x140714000
 namespace ns_BGSProcedureWait_Process {
-class AIProcess {
-public:
-    float GetTimeDelta() const;
-};
 
 class Actor;
 extern "C" int Actor_GetProcessLevel(const Actor* actor);
@@ -97,7 +95,6 @@ private:
 };
 
 class TESQuest;
-class IVisitProcedures;
 
 class BGSProcessParams {
 public:
@@ -728,7 +725,6 @@ AutoRegisterCreator<BGSProcedureWait, BSTCreateFactoryManager<BSFixedString, IPr
 // @f4 0x1407147a0
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureWait {
 class BGSProcedureWait;
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class IProcedure;

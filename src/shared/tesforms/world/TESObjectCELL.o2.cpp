@@ -69,6 +69,12 @@
 #include "NiPoint4.h"
 #include "BSPointerHandle.h"
 #include "BSHandleRefObject.h"
+#include "types/NiNode.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BGSLightingTemplate.h"
+#include "types/TESObjectCELL.h"
+#include "types/ScrapHeap.h"
+#include "types/bhkNPCollisionObjectBase.h"
 
 // @f4 0x1403cefd0
 namespace ns_NiNode_ForEachChild_lambda_756b4062 {
@@ -225,7 +231,6 @@ int BSTScatterTableBase_ForEachImpl_BSMultiBoundNode(VisitList* self, void* cont
 
 // @f4 0x1403cf810
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_dd194855 {
-struct NiNode;
 class CollectedObjectData;
 
 namespace BSContainer
@@ -238,7 +243,6 @@ enum ForEachResult : int
 }
 
 // The set of form IDs already handed on (BSTScrapSet<unsigned int>, a B-tree policy).
-struct BSTObjectArenaScrapAlloc;
 
 template <class T>
 class BSTScrapSet
@@ -1637,7 +1641,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_BGSLightingTemplate_DEFINED
 #define F4_FORM_REFERENCE_BGSLightingTemplate_DEFINED
-class BGSLightingTemplate : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);
@@ -1930,15 +1933,8 @@ enum ForEachResult
 };
 }
 
-class NiNode;
 
-class TESObjectCELL
-{
-public:
-    NiNode* CombinedObjectNode() const;
-};
 
-class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
     ScrapHeap* pScrapHeap;
@@ -2067,7 +2063,6 @@ BSContainer::ForEachResult CollectedObjectMapPolicy::BSTBTreePolicy_IterateNode_
 
 // @f4 0x1403d0ee0
 namespace ns_BSTBTreePolicy_IterateNode_lambda_e4265967 {
-class NiNode;
 
 // src: reasoned names for the traversal outcome and callback state.
 namespace BSContainer {
@@ -4584,12 +4579,6 @@ void* BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_64_ctor(vo
 
 // @f4 0x1403d30b0
 namespace ns_BSTScatterTableBase_ctor_NiNode_TESObjectREFR {
-// The per-thread scrap heap.  src: RTTI (class key from GetThreadScrapHeap's mangled name)
-class ScrapHeap
-{
-public:
-	void* Allocate(size_t a_size, uint32_t a_alignment);  // allocates a block
-};
 
 // The engine's memory manager.  src: modding community (GetThreadScrapHeap is bound in the shared symbol map)
 class MemoryManager
@@ -4973,10 +4962,6 @@ void AllocatorArray::BSTArray_Actor_BSScrapArrayAllocator_dtor()
 namespace ns_BSTArray_dtor_bhkNPCollisionObjectBase {
 
 
-// src: PC_PDB_2019 (class name)
-class bhkNPCollisionObjectBase : public NiRefObject
-{
-};
 
 // A pair of values.  src: PC_PDB_2019 (class name)
 template <class T1, class T2>
@@ -5221,7 +5206,6 @@ void BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_dtor(ReferenceArray*
 // @f4 0x1403d42f0
 namespace ns_BSTBTreePolicy_dtor_CollectedObjectData {
 // src: PC_PDB_2019 0x1403d42f0
-class ScrapHeap;
 struct BSTObjectArenaScrapAllocBase {
     ScrapHeap* m_heap;
     ~BSTObjectArenaScrapAllocBase() throw();
@@ -7169,9 +7153,6 @@ Object* bhkAutoWorldMark_operator_assign(Object* apThis, Arg1* apArg1)
 
 // @f4 0x1403d67f0
 namespace ns_TESForm_DefaultFormIDResolver_BGSLightingTemplate_operator_call {
-// src: RTTI
-class BGSLightingTemplate : public TESForm {
-};
 
 struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
@@ -8511,9 +8492,6 @@ uint32_t ScrapU32Array::BSTArray_Add_BSPointerHandle_TESObjectREFR_BSUntypedPoin
 // @f4 0x1403d7b80
 namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_Add {
 
-// src: RTTI (class key)
-class NiNode : public NiRefObject {
-};
 
 
 // BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator>
@@ -8585,7 +8563,6 @@ struct NiPoint3 {
     uint32_t value1;
     uint32_t value2;
 };
-class ScrapHeap;
 
 // BSTArray<NiPoint3, BSScrapArrayAllocator>
 struct NiPoint3ArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
@@ -9775,12 +9752,6 @@ void BSTObjectArena::Clear(bool freePages) {
 
 // @f4 0x1403d8f20
 namespace ns_BSTObjectArena_hknpBodyCinfo_BSTObjectArenaScrapAlignAlloc_16_32_Clear {
-// The scrap heap: a fast per-thread heap for short-lived blocks.  src: RTTI
-class ScrapHeap {
-public:
-    // ScrapHeap::Deallocate  // src: PC_PDB_2019 0x141b14580
-    void Deallocate(void* block);
-};
 
 // The page allocator of an object arena: aligned pages from the scrap heap.  src: PC_PDB_2019 (class name)
 template <uint32_t ALIGN>
@@ -10768,7 +10739,6 @@ extern "C" bool BSTList_NiPointer_TESObjectREFR_BSTListScrapAllocator_CreateList
 
 // @f4 0x1403d9d10
 namespace ns_BSTList_NiPointer_TESObjectREFR_BSTListScrapAllocator_CreateNode {
-struct ScrapHeap;
 struct ScrapListAllocator;
 
 struct SharedObject

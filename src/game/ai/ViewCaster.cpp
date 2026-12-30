@@ -48,6 +48,8 @@
 #include "shared/hknpMaterialIdDiscriminant.h"
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpShapeKeyPath.h"
+#include "BSReadWriteLock.h"
+#include "shared/BSTValueRequestEvent.h"
 
 // @f4 0x1409ddae0
 namespace ns_ViewCaster_lambda_3917b636_operator_call {
@@ -444,11 +446,6 @@ struct ScopedSpinLock
     BSSpinLock* lock;
 };
 
-struct BSReadWriteLock {
-    unsigned int owner; unsigned int count;
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-};
 struct WriteGuard {
     explicit WriteGuard(BSReadWriteLock* l) throw() : lock(l) { lock->LockForWrite(); }
     ~WriteGuard() throw() { if (lock) lock->UnlockWrite(); }
@@ -1183,18 +1180,6 @@ struct hknpShapeKeyPath {
     int m_size;
 };
 
-// stand-in: hkPadSpu<T> (a plain wrapper on PC)
-template <class T>
-class hkPadSpu {
-public:
-    hkPadSpu() {}
-    hkPadSpu(T v) : m_storage(v) {}
-    operator T() const { return m_storage; }
-    T operator->() const { return m_storage; }
-
-private:
-    T m_storage;
-};
 
 // stand-in: hknpShapeQueryInfo
 struct hknpShapeQueryInfo {
@@ -1226,11 +1211,6 @@ struct hknpShapeQueryInfo {
     hkVector4 m_shapeScaleOffset;       // 50
 };
 
-// stand-in: the target of the query and its filter data
-struct hknpQueryFilterData {
-    uint64_t q0;
-    uint64_t q1;
-};
 
 struct QueryTarget {
     uint64_t q00;                       // 00
@@ -3142,12 +3122,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* object, bool aligned);
 void BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_UnregisterSink(void* sinkList, void* sink) throw();
 
-template <class T>
-class BSTValueRequestEvent
-{
-public:
-    T* value;
-};
 
 template <class T>
 class BSTEventSink

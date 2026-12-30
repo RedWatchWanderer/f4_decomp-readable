@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <math.h>
+#include "types/TESObjectCELL.h"
 
 // @f4 0x14079aa80
 namespace ns_PathBuilderFlee_BuildFleePathNoNavMesh {
@@ -65,7 +66,6 @@ public:
     float fleeDistance;
 };
 class TESWorldSpace;
-class TESObjectCELL;
 class PathingCell : public BSPathingCell {
 public:
     TESObjectCELL *GetCell() const throw();

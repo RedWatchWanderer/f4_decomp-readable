@@ -57,6 +57,9 @@
 #include "BSTSingletonSDM.h"
 #include "NiPoint4.h"
 #include "NiMatrix3.h"
+#include "types/SynchronizedAnimationSingleton.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTransformDeltaEvent.h"
 
 // @f4 0x14080bea0
 namespace ns_BGSSynchronizedAnimationManager_lambda_3917b636_operator_call {
@@ -749,7 +752,6 @@ struct CharacterData
 };
 
 
-class BSTransformDeltaEvent;
 
 // src: PDB 1.10.155 (class, bases, members, size 0xc0, SwitchPlayerPerspective)
 class BGSSynchronizedAnimationInstance : public BSIntrusiveRefCounted, public BSTEventSink<BSTransformDeltaEvent>
@@ -4987,7 +4989,6 @@ public:
     const char* m_data;
 };
 
-class BSTransformDeltaEvent;
 
 template <class T, class Allocator>
 class BSTArray {
@@ -8328,11 +8329,6 @@ void SynchronizedAnimationSingletonSingleton::KillSDM()
 
 // @f4 0x14081a4f0
 namespace ns_BSTSingletonSDMBase_KillSDM_SynchronizedAnimationSingleton {
-// SynchronizedAnimationSingleton: the singleton object (destroyed through its virtual destructor).
-class SynchronizedAnimationSingleton {
-public:
-    virtual ~SynchronizedAnimationSingleton();
-};
 
 extern SynchronizedAnimationSingleton* BSTSingletonSDMBase_pinstanceS_SynchronizedAnimationSingleton;  // the singleton, constructed in a static buffer
 
@@ -9337,12 +9333,6 @@ void SceneEventArena::BSTObjectArena_RemoveHeadPage_BSTObjectArenaHeapAlignAlloc
 
 // @f4 0x14081b230
 namespace ns_BSTObjectArena_RemoveHeadPage_BSTTuple_BSFixedString_BGSSynchronizedAnimationManager {
-// The scrap heap: a fast per-thread heap for short-lived blocks.  src: RTTI
-class ScrapHeap {
-public:
-    // ScrapHeap::Deallocate  // src: modding community (Buffout 4 PDB)
-    void Deallocate(void* block);
-};
 
 // The page allocator of an object arena: aligned pages from the scrap heap.  src: modding community (Buffout 4 PDB)
 template <uint32_t ALIGN>

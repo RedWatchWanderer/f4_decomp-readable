@@ -42,6 +42,14 @@
 #include "shared/BSTAtomicValue.h"
 #include "shared/NiTObjectArray.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "types/ScrapHeap.h"
+#include "types/NiNode.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiSearchPath.h"
+#include "types/BSFlattenedBoneRef.h"
+#include "types/NiRTTI.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiExtraDataContainer.h"
 
 // @f4 0x141d66700
 namespace ns_BSConnectPoint_Children_CreateClone {
@@ -64,8 +72,6 @@ void BSConnectPoint_Children_CopyMembers()
 namespace ns_BSConnectPoint_Children_LoadBinary {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-class NiObjectGroup;
-class NiSearchPath;
 
 
 
@@ -1613,11 +1619,6 @@ void GenerateCRC(uint32_t& crc, uint64_t value, uint32_t seed) throw();
 
 
 
-// src: PC_PDB_2019 0x141b98a10
-class NiNode : public NiAVObject {
-public:
-    virtual void AttachChild(NiAVObject* child, bool firstAvailable);
-};
 
 // src: modding community, intrusive smart pointer used for the bone map keys
 template <class T>
@@ -1645,11 +1646,6 @@ private:
 
 class BSFlattenedBoneTree;
 
-// src: modding community, a bone index and its owning tree
-struct BSFlattenedBoneRef {
-    BSFlattenedBoneTree* tree;
-    uint32_t index;
-};
 
 // src: PC_PDB_2019 0x141d6bb60
 struct BoneMapEntry {
@@ -1693,7 +1689,6 @@ struct BoneMap {
     BoneMapTable table;
 };
 
-class ScrapHeap;
 
 // src: modding community, array of children retained for processing
 class AttachedChildren : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -2228,10 +2223,7 @@ done:
 // @f4 0x141d691e0
 namespace ns_BSConnectPoint_ConnectToParent {
 class NiNode;
-class NiRTTI;
 class NiTimeController;
-class NiCollisionObject;
-class NiExtraDataContainer;
 
 class NiObject : public NiRefObject {
 public:
@@ -5684,16 +5676,6 @@ void* BSConnectPoint_Parents_scalar_deleting_dtor(Object* apArg1, int apArg2)
 namespace ns_BSTArray_BSGeometry_BSScrapArrayAllocator_AddUninitialized {
 // The allocator a scratch array takes its blocks from: block, count and capacity, then two more words.
 // src: RTTI (the symbol map names the vtable of BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
-class ScrapHeap;
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* data;         // 0x00
-    uint32_t count;     // 0x08
-    uint32_t unk0C;     // 0x0C
-    uint32_t capacity;  // 0x10
-    uint32_t unk14;     // 0x14
-};
 
 // An array of 8-byte items grown on demand; the element count lives in its base.
 class ItemArray : public BSScrapArrayAllocator
@@ -7383,7 +7365,6 @@ public:
   bool AddExtraData(NiExtraData *pkExtra) throw();
 };
 
-class NiNode : public NiObjectNET {};
 
 extern BSFixedString BSConnectPoint_ChildOrigin_TagS;
 

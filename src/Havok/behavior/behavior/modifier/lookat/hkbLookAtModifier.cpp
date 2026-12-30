@@ -188,7 +188,6 @@ void* hkbLookAtModifier_ctor(Object2* apArg1, Object* apArg2)
 }   // namespace ns_hkbLookAtModifier_ctor_2
 
 // @f4 0x141eec880
-namespace ns_hkbLookAtModifier_activate {
 // Havok behavior types. The shared headers do not declare them.
 // src: PC_PDB_2019 0x141eec880
 
@@ -237,7 +236,6 @@ void hkbLookAtModifier::activate(const hkbContext& context)
     m_lookAtLastTargetWS.m_quad = _mm_setzero_ps();
     m_isTargetInsideLimitCone = false;
 }
-}   // namespace ns_hkbLookAtModifier_activate
 
 // @f4 0x141eec8b0
 namespace ns_hkbLookAtModifier_isValid {

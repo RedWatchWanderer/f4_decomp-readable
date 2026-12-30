@@ -11,6 +11,8 @@
 #include "ENUM_FORM_ID.h"
 #include <string.h>
 #include "BSTArray_inst.h"
+#include "types/BGSSaveLoadReferencesMap.h"
+#include "types/BGSSaveLoadHistory.h"
 
 template <class T0, class T1, template <class, class> class T2>
 class BSTHashMap;
@@ -573,41 +575,7 @@ struct GatherChangedFormsFunctor {
 
 // ---- the save game
 
-class BGSSaveLoadReferencesMap {
-public:
-    bool RemoveMovedReference(unsigned int aiFormID);
-    void RemoveReference(unsigned int aiCellID, unsigned int aiFormID, const NiPoint3& arLocation);
-    void RemoveReference(unsigned int aiCellID, unsigned int aiFormID);
 
-    uint64_t unk000;
-    uint64_t unk008;
-    uint64_t unk010;
-    uint64_t MovedReferencesMap_pTerminator;
-    uint64_t unk020;
-    uint64_t MovedReferencesMap_pTable;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t InteriorReferencesMap_pTerminator;
-    uint64_t unk050;
-    uint64_t InteriorReferencesMap_pTable;
-    uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t WorldspaceReferencesMap_pTerminator;
-    uint64_t unk080;
-    uint64_t WorldspaceReferencesMap_pTable;
-    uint64_t unk090;
-};
-
-class BGSSaveLoadHistory {
-public:
-    void AddNote(const char* apFormat, ...);
-
-    uint64_t Notes_pBuffer;
-    uint64_t unk008;
-    uint64_t unk010;
-};
 
 class BGSSaveLoadGame {
 public:

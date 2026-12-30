@@ -22,6 +22,14 @@
 #include "BSSimpleList.h"
 #include "shared/Hazard.h"
 #include "NiPointer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/NiNode.h"
+#include "types/EffectItem.h"
+#include "types/ReferenceEffect.h"
+#include "types/TESQuestTarget.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/ClosestQuestTarget.h"
+#include "types/ActiveEffect.h"
 
 // @f4 0x140c5daf0
 namespace ns_FindNearestObjective {
@@ -276,7 +284,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     }
     return spSmartPointerOut.m_pObject != nullptr;
 }
-class BGSLoadFormBuffer;
 
 class ActiveEffect;
 
@@ -289,10 +296,7 @@ public:
 };
 
 
-class NiNode;
 class MagicItem;
-class EffectItem;
-class ReferenceEffect;
 
 // src: PC_PDB_2019 MagicSystem
 namespace MagicSystem {
@@ -331,7 +335,6 @@ public:
 };
 
 class TESQuest;
-class TESQuestTarget;
 
 // The quest target closest to the player.  src: PC_PDB_2019 ClosestQuestTarget
 class ClosestQuestTarget {
@@ -487,7 +490,6 @@ ActiveEffect* GuideEffect::Instantiate(Actor* apCaster, MagicItem* apSpell, Effe
 
 // @f4 0x140c5f3f0
 namespace ns_GuideEffect_SaveGame {
-class EffectItem;
 class MagicItem;
 class MagicTarget;
 class TESBoundObject;
@@ -568,10 +570,6 @@ public:
     void SaveFormID(const TESForm* apForm, unsigned int auiFlags);
 };
 
-// src: PC_PDB_2019 (BGSSaveFormBuffer: its BGSSaveGameBuffer base is at 0; its own members are not used here)
-class BGSSaveFormBuffer : public BGSSaveGameBuffer
-{
-};
 
 // src: RTTI (ActiveEffect; the count of its BSIntrusiveRefCounted base sits behind the virtual table pointer)
 // src: modding-community layout (the members)
@@ -611,13 +609,6 @@ public:
 // src: reasoned layout (the target and where it was found; not used here)
 class TESQuest;
 class TESQuestTarget;
-class ClosestQuestTarget
-{
-public:
-    TESQuest* pTarget;              // 00
-    TESQuestTarget* pLocation;            // 08
-    float fDistance;            // 10
-};
 
 // src: PC_PDB_2019 (BSTArray<T,BSTArrayHeapAllocator>: the heap block at 00, then the count at 10)
 template <class T>
@@ -719,7 +710,6 @@ public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer) throw();
 };
 
-class TESQuestTarget;
 
 // src: reasoned from the code (the quest target nearest the player, and its reference)
 class TESQuest;
@@ -751,16 +741,6 @@ inline float GetSquaredDistance(const NiPoint3A& arA, const NiPoint3A& arB)
     return kDelta.x * kDelta.x + kDelta.y * kDelta.y + kDelta.z * kDelta.z;
 }
 
-// src: PC_PDB_2019 (ActiveEffect)
-class ActiveEffect
-{
-public:
-    virtual ~ActiveEffect();
-
-    void Dispel(bool abForce) throw();
-
-    char cData08[0x98 - 8];
-};
 
 // src: PC_PDB_2019 (GuideEffect, 200 bytes: the closest quest target at 0x98)
 class GuideEffect : public ActiveEffect

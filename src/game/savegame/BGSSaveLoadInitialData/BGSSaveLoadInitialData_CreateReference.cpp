@@ -4,6 +4,7 @@
 #include "NiPoint3A.h"
 #include "OBJ_REFR.h"
 #include "shared/HandleManager.h"
+#include "types/BGSSaveLoadGame.h"
 
 class TESBoundObject : public TESForm {};
 class TESActorBase : public TESBoundObject {};
@@ -104,10 +105,6 @@ extern TESForm* TESForm_GetFormByNumericID(unsigned);
 extern const char str_Bound_object_08X_no_longer_exists_Refere[]; // Missing bound object warning.
 extern const char str_Invalid_created_reference_type_u_for_for[]; // Invalid reference type warning.
 extern void SaveGameWarning(const char*, ...);
-class BGSSaveLoadGame {
-public:
-    void ClearForm(TESForm*);
-};
 extern BGSSaveLoadGame* pSaveLoadGame;
 extern void TESForm_SetInGameFormFlags(TESForm*, unsigned short, bool);
 struct ReferenceInitialData {

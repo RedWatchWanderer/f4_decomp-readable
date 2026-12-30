@@ -8,9 +8,9 @@
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include <intrin.h>
 #include "shared/HandleManager.h"
+#include "types/ActorPackageData.h"
 
 class Actor;
-class ActorPackageData;
 class DetectionState;
 class ExtraDataList;
 class GuardActorPackageData;
@@ -191,12 +191,6 @@ public:
     void AddGuard(Actor* apActor, unsigned __int64 auiGuardData, bool abAdd);
 };
 
-// src: PDB 1.10.155 (class, virtual slots)
-class ActorPackageData
-{
-public:
-    virtual ~ActorPackageData();
-};
 
 // src: PDB 1.10.155 (class, nested enumeration and members)
 class GuardActorPackageData : public ActorPackageData

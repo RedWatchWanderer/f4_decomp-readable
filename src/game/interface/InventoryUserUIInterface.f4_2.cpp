@@ -6,6 +6,8 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
+#include "types/ExtraDataList.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140aecc40
 namespace ns_InventoryUserUIInterfaceEntry_DropItem {
@@ -376,11 +378,6 @@ extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-// The extra data of an inventory stack.  src: f4decomp_symbols.json (ExtraDataList::CompareListForUI)
-class ExtraDataList {
-public:
-    bool CompareListForUI(const ExtraDataList& other) const;
-};
 
 // A BSTSmartPointer<ExtraDataList>.
 class Unknown_ExtraPtr {
@@ -436,7 +433,6 @@ struct Unknown_SmallFunctor {
 };
 
 // The scrap-heap block of a BSScrapArray.  src: f4decomp_symbols.json (BSScrapArrayAllocator)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pHeap;

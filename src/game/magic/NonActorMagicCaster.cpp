@@ -42,14 +42,12 @@ bool NonActorMagicCaster_lambda_4b841932_operator_call(void* context, ManagedObj
 }   // namespace ns_NonActorMagicCaster_lambda_4b841932_operator_call
 
 // @f4 0x140c77350
-namespace ns_NonActorMagicCaster_dtor {
 extern "C" void NonActorMagicCaster_Manager_Remove(void* a1, void* a2);
 extern "C" void ExtraMagicCaster_dtor(void* a1);
 
 extern char NonActorMagicCaster_vftable;
 extern void* BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster;
 
-class TESObjectREFR;
 struct NonActorMagicCaster {
     virtual void update() {}
 
@@ -67,7 +65,6 @@ NonActorMagicCaster::~NonActorMagicCaster() {
     NonActorMagicCaster_Manager_Remove(BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster, pCasterObject);
     ExtraMagicCaster_dtor(this);
 }
-}   // namespace ns_NonActorMagicCaster_dtor
 
 // @f4 0x140c773a0
 namespace ns_NonActorMagicCaster_CastSpellImmediate {

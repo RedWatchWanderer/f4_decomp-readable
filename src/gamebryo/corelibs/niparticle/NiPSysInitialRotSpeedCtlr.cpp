@@ -2,6 +2,9 @@
 #include "f4_common.h"
 #include "shared/DispatchObject.h"
 #include "fields/NiPSysRotationModifier.h"
+#include "NiObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c746a0
 namespace ns_NiPSysInitialRotSpeedCtlr_CreateClone {
@@ -19,8 +22,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern void* NiPSysInitialRotSpeedCtlr_vftable;  // NiPSysInitialRotSpeedCtlr vtable
 
-struct NiObject;
-struct NiCloningProcess;
 
 struct ContextSave_NiPSysInitialRotSpeedCtlr_CreateClone
 {
@@ -91,9 +92,7 @@ void NiPSysInitialRotSpeedCtlr_SaveBinary(void)
 }
 
 // @f4 0x141c747c0
-namespace ns_NiPSysInitialRotSpeedCtlr_IsEqual {
 // src: PC_PDB_2019 0x141c747c0
-class NiObject;
 
 class NiPSysInitialRotSpeedCtlr
 {
@@ -109,7 +108,6 @@ bool NiPSysInitialRotSpeedCtlr::IsEqual(NiObject* pkObject)
 {
     return NiPSysModifierFloatCtlr_IsEqual(this, pkObject);
 }
-}   // namespace ns_NiPSysInitialRotSpeedCtlr_IsEqual
 
 // @f4 0x141c747d0
 namespace ns_NiPSysInitialRotSpeedCtlr_CreateObject {
@@ -363,7 +361,6 @@ void* NiPSysInitialRotSpeedCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c74a30
 namespace ns_NiPSysInitialRotSpeedCtlr_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysInitialRotSpeedCtlr_ms_RTTI;
 
 class NiPSysInitialRotSpeedCtlr {

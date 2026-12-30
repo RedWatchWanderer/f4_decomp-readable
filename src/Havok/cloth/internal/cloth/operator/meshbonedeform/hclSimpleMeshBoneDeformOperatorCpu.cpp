@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hclTransformSetUsageTracker.h"
 
 // @f4 0x141ebc6b0
 namespace ns_hclSimpleMeshBoneDeformOperator_ctor_hclSimpleMeshBoneDeformOperatorCpu {
@@ -144,11 +145,6 @@ struct hclTransformSetUsage
     };
 };
 
-class hclTransformSetUsageTracker
-{
-public:
-    void flagTransformWritten(unsigned int, unsigned int, hclTransformSetUsage::Component);
-};
 
 struct BoneEntry
 {

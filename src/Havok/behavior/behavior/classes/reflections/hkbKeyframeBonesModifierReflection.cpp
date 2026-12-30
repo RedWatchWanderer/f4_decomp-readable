@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <stdint.h>
 #include "shared/hkTypeInfo.h"
+#include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141de4c20
 // Empty stub: returns immediately without touching any state.
@@ -46,11 +47,6 @@ void cleanupLoadedObjecthkbKeyframeBonesModifier(Object* apArg1)
 namespace ns_getVtablehkbKeyframeBonesModifier {
 // src: PC_PDB_2019 0x141de4c70
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_i;
-};
 
 class hkbKeyframeBonesModifier
 {

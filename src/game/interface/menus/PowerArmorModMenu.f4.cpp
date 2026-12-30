@@ -3,13 +3,13 @@
 #include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "types/ScrapHeap.h"
 
 // @f4 0x140ba35b0
 namespace ns_PowerArmorModMenu_HighlightWeaponPart {
 void BSTArrayBase_ctor(BSTArrayBase* apArray);     // BSTArrayBase::BSTArrayBase
 void BSTArrayBase_dtor(BSTArrayBase* apArray);     // BSTArrayBase::~BSTArrayBase
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void Deallocate();

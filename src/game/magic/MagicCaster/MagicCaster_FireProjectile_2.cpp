@@ -1,4 +1,6 @@
 #include "shared/HandleManager.h"
+#include "types/BGSDecalGroup.h"
+#include "types/BGSImpactData.h"
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_MagicCaster
@@ -15,7 +17,6 @@ extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_Mag
 #include <intrin.h>
 class CombatController;
 class MagicItem;
-class BGSDecalGroup;
 class TESObjectCELL;
 #include <xmmintrin.h>
 #include "NiPoint3.h"
@@ -193,7 +194,6 @@ public:
 extern VATS *BSTSingletonSDMBase_pinstanceS_VATS;
 extern Actor *TESObjectREFR_pPlayerRefr;
 extern float fHk2BSScaleSC_MagicCaster;
-class BGSImpactData;
 class NiNode;
 extern ProjectileHandle Projectile_Launch(const ProjectileLaunchData &) throw();
 extern bool VATS_GetCurrentAction(VATS const *self, void *aspCommand) throw();

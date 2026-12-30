@@ -23,6 +23,9 @@
 #include "shared/IProcedureTreeExecState.h"
 #include "shared/BGSPackageDataList.h"
 #include "ActorPackage.h"
+#include "types/BGSProcedureUseIdleMarkerExecState.h"
+#include "types/BGSProcedureSitSleepExecState.h"
+#include "types/BGSProcessParams.h"
 
 // @f4 0x1406ec010
 namespace ns_BGSProcedurePatrol_InitExecState {
@@ -703,8 +706,6 @@ public:
         return &BSPathManager_QInstance_instance;
     }
 };
-class BGSProcedureUseIdleMarkerExecState;
-class BGSProcedureSitSleepExecState;
 class BGSProcedurePatrolExecState {
 public:
     void *methods;
@@ -721,7 +722,6 @@ protected:
     friend class BGSProcedurePatrol;
     float GetPatrolPointRadius() const;
 };
-class BGSProcessParams;
 class BGSProcessContext {
 public:
     BGSProcessParams &rParams;

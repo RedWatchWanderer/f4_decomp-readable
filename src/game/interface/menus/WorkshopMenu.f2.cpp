@@ -9,10 +9,13 @@
 #include <wchar.h>
 #include "BSFixedString.h"
 #include "IAnimationGraphManagerHolder.h"
+#include "Actor.h"
+#include "types/MouseMoveEvent.h"
+#include "types/WorkshopMenuGeometry.h"
+#include "types/EaseOutInterpolator.h"
 
 // @f4 0x140bf18c0
 namespace ns_WorkshopMenu_HandleEvent_MouseMoveEvent {
-class Actor;
 class PlayerCharacter;
 extern PlayerCharacter* pPlayer_2;   // PlayerCharacter::pinstanceS
 
@@ -25,18 +28,6 @@ void UpdateItemPanDistance(const ContextData& arContext, bool abNegative, float 
 void UpdateItemHoldDistance(const ContextData& arContext, bool abNegative, float afAmount);
 }
 
-class MouseMoveEvent {
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t pNext;
-    uint64_t unk20;
-    uint64_t strUserEvent_pData;
-    uint64_t unk30;
-    int iMouseInputX;   // 38
-    int iMouseInputY;   // 3c
-};
 
 // WorkshopMenu as seen through its BSInputEventUser base (this = WorkshopMenu + 0x10).
 class WorkshopMenuInputUser {
@@ -226,11 +217,7 @@ struct GFxValue
 };
 
 
-class WorkshopMenuGeometry;
 
-struct EaseOutInterpolator
-{
-};
 
 struct GetCurrentPositionFunctor
 {
@@ -292,9 +279,6 @@ namespace UIUtils
     void PlayMenuSound(const char* apSound);
 }
 
-class WorkshopMenuGeometry : public IAnimationGraphManagerHolder
-{
-};
 
 // The up/down glass animation starts at the beginning of its duration.
 static const float kAnimStartPercent = 0.0f;

@@ -1,12 +1,9 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
-class hkClass {
-public:
-  bool equals(const hkClass *) const;
-};
+#include "types/hkClass.h"
+#include "types/hkMeshShape.h"
+#include "types/hkSkinnedMeshShape.h"
 extern const hkClass hkSkinnedRefMeshShapeClass;
-class hkMeshShape : public hkReferencedObject {};
-class hkSkinnedMeshShape;
 class hkSkinnedRefMeshShape : public hkMeshShape {
   hkSkinnedMeshShape *m_skinnedMeshShape;
   hkArray<short> m_bones;

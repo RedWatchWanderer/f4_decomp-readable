@@ -2,6 +2,10 @@
 #define g_vectorfConstants g_vectorfConstants_2
 #include "hknpCollisionTypes.h"
 #include "havok_base.h"
+#include "types/hknpShapeTagCodec.h"
+#include "types/hknpIdxRange.h"
+#include "types/hknpConstraintSolver.h"
+#include "types/hknpContactConstraintSolver.h"
 
 // src: PC_PDB_2019. Local declarations cover the types missing from the shared headers.
 struct hknpQueryFilterData {
@@ -15,13 +19,6 @@ struct hknpQueryFilterData {
 };
 struct hknpCollisionQueryType {
     enum Enum : int;
-};
-class hknpShapeTagCodec : public hkReferencedObject {
-  public:
-    virtual void overrideInitialFilterData(hknpCollisionQueryType::Enum, const hknpBody *, const hknpShape *,
-                                           hknpQueryFilterData *) const;
-    virtual void decode(unsigned short, hknpCollisionQueryType::Enum, const hknpBody *, const hknpShape *,
-                        const hknpShape *, unsigned, const hknpShape *, hknpQueryFilterData *) const;
 };
 // Our names for the child cache helpers are copyTo and init. ChildCache is our short name.
 struct hknpSignedDistanceFieldChildCollisionCache : hknpManifoldCollisionCache {
@@ -205,29 +202,6 @@ class hknpCsUint8Writer;
 class hknpCsContactJacWriter;
 class hknpSolverVelocity;
 struct hknpSolverStep;
-struct hknpIdxRange;
-class hknpConstraintSolver : public hkReferencedObject {
-  public:
-    virtual hknpCsJacRange *allocateTemps(hknpCsJacRange *, hknpCsUint8Writer **);
-    virtual const hknpCsJacRange *solveJacobians(const hknpSimulationThreadContext &, const hknpSolverStepInfo &,
-                                                 const hknpSolverStep &, const hknpCsJacRange *,
-                                                 hknpSolverVelocity *__restrict, hknpSolverVelocity *__restrict,
-                                                 const hknpIdxRange &, const hknpIdxRange &);
-};
-class hknpContactConstraintSolver : public hknpConstraintSolver {
-  public:
-    virtual int getContactSolverType();
-    virtual void createInjectors(int, hknpCsContactJacInjector **);
-    virtual void destroyInjectors(hknpCsContactJacInjector **, int);
-    virtual void bindInjectors(hknpCsContactJacInjector **, hknpCsContactJacWriter **, int);
-    virtual void flushInjectors(hknpCsContactJacInjector **, int);
-    virtual void initInjector(hknpCsContactJacInjector *, const hknpMotion *, const hknpBody *,
-                              const hknpMotion *, const hknpBody *);
-    virtual void setMergeFriction(hknpCsContactJacInjector *, unsigned);
-    virtual void injectJacobian(hknpCsContactJacInjector *, unsigned, const hknpSimulationThreadContext *,
-                                const hknpSolverInfo &, const hknpManifoldCollisionCache *, const hknpManifold *,
-                                const hknpCdBodyBase &, const hknpCdBodyBase &);
-};
 
 // decodeTag is our name for the shared tag and material update.
 static __forceinline void decodeTag(const hknpSimulationThreadContext &tl, hknpCdBody *body, hkUint16 tag,

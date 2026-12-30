@@ -12,6 +12,10 @@
 #include <cfloat>
 #include <cmath>
 #include "NiPoint3.h"
+#include "types/NiParticleSystem.h"
+#include "types/NiPSysModifier.h"
+#include "types/NiParticleInfo.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x141c685b0
 namespace ns_NiPSysAirFieldModifier_IsEqual {
@@ -172,15 +176,7 @@ struct PackedTransform {
     }
 };
 
-class NiParticleSystem : public NiAVObject {};
 
-class NiPSysModifier {
-public:
-    virtual ~NiPSysModifier();
-    unsigned char modifierState[0x18];
-    NiParticleSystem *m_pkTarget;
-    unsigned char modifierFlags[8];
-};
 
 class NiPSysFieldModifier : public NiPSysModifier {
 public:
@@ -192,14 +188,6 @@ public:
     float m_fMaxDistanceSqr;
 };
 
-class NiParticleInfo {
-public:
-    NiPoint3 m_kVelocity;
-    float m_fAge;
-    float m_fLifeSpan;
-    float m_fLastUpdate;
-    unsigned char particleState[8];
-};
 
 class NiPSysData {
 public:
@@ -216,7 +204,6 @@ extern const float NI_TWO_PI_NiPSysAirFieldModifier;
 // The index wraps after one turn.
 extern const float s_fCosTableA[512];
 
-class NiColorA;
 
 class NiPSysAirFieldModifier : public NiPSysFieldModifier {
 public:
@@ -805,7 +792,6 @@ struct PackedTransform {
     }
 };
 
-class NiParticleSystem : public NiAVObject {};
 
 class NiPSysModifier {
   public:
@@ -824,14 +810,6 @@ class NiPSysFieldModifier : public NiPSysModifier {
     float m_fMaxDistanceSqr;
 };
 
-class NiParticleInfo {
-  public:
-    NiPoint3 m_kVelocity;
-    float m_fAge;
-    float m_fLifeSpan;
-    float m_fLastUpdate;
-    unsigned char particleState[8];
-};
 
 class NiPSysData {
   public:

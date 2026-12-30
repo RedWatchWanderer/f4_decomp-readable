@@ -30,6 +30,14 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/BSXFlags.h"
+#include "types/NiNode.h"
+#include "types/ShadowSceneNode.h"
+#include "TESObjectREFR.h"
+#include "types/BSPSysArrayEmitter.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
 
 // @f4 0x140171220
 namespace ns_BGSAttachTechniques_lambda_3917b636_operator_call {
@@ -306,9 +314,6 @@ bool BGSAttachTechniques_DetachItem(Holder* holder)
 namespace ns_BGSAttachTechniques_AddLightsAndAddonNodes {
 extern unsigned __int64 BSShaderManager_St;
 
-struct BSXFlags;
-struct NiNode;
-struct ShadowSceneNode;
 
 extern "C" BSXFlags* BSXFlags_Find(void* apObject);
 extern "C" bool TESObjectREFR_ShouldAttachLightsFor3D(void* apObject);
@@ -325,10 +330,6 @@ struct NiAVObject {
     virtual NiNode* IsNode_2() { return nullptr; }
 };
 
-struct BSXFlags {
-    char pad0[0x18];
-    int m_iValue;
-};
 
 struct AttachLightsVisitor {
     ShadowSceneNode** ppssn;
@@ -716,7 +717,6 @@ public:
 };
 } // namespace BSAttachTechniques
 
-class TESObjectREFR;
 struct RefAttachTechniqueInput : public BSAttachTechniques::AttachTechniqueInput {
   virtual ~RefAttachTechniqueInput();
   virtual void Clear();
@@ -1896,7 +1896,6 @@ public:
     uint64_t name;
 };
 
-class BSPSysArrayEmitter;
 void* BSPSysArrayEmitter_Add(BSPSysArrayEmitter* emitter, NiAVObject* obj);
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -3469,9 +3468,6 @@ public:
     int value;   // +0x18
 };
 
-class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
 class NiNode : public NiAVObject {
 public:
     void* unk008;

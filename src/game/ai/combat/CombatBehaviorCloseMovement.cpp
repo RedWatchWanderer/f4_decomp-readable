@@ -97,6 +97,25 @@
 #include "BSPointerHandle.h"
 #include "fields/CombatBehaviorThread.h"
 #include "fields/CombatBehaviorTreeNode.h"
+#include "types/CombatBehaviorContextCloseMovement.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BSNavmesh.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/CombatBehavior.h"
+#include "types/CombatDelegateBase.h"
+#include "types/CombatEventSource.h"
+#include "types/CombatInventory.h"
+#include "types/CombatPathingGoalPolicyReturnToCombatArea.h"
+#include "types/CombatPathingGoalPolicyInvestigateLocation.h"
+#include "types/CombatPathingGoalPolicyDistract.h"
+#include "types/CombatPathingGoalPolicyFindTargetLocation.h"
+#include "types/CombatPathingGoalPolicyFlank.h"
+#include "types/ScrapHeap.h"
+#include "types/BSFastNavmeshTriLocation.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatBehaviorTreeCreateContextNodeBase.h"
 
 // @f4 0x1410f71a0
 namespace ns_CombatBehaviorCloseMovement_lambda_3763db3e_ctor {
@@ -381,13 +400,7 @@ void CombatBehaviorContextCloseMovement_SaveGame(Object* apThis, unsigned __int6
 
 // @f4 0x1410f7b50
 namespace ns_CombatBehaviorContextCloseMovement_LoadGame {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-};
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 
 
@@ -401,7 +414,6 @@ class CombatPath : public CombatObject {
 };
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -574,10 +586,6 @@ class CombatTargetLocationSearchResult {
 public:
     bool GetResult(NiPointer<CombatTargetLocation>&);
 };
-class CombatBehavior {
-protected:
-    bool CheckTargetChanged();
-};
 class CombatBehaviorAdvance : public CombatBehavior {
 public:
     NiPointer<CombatPath> spPath;
@@ -700,13 +708,7 @@ void CombatBehaviorAdvance_SaveGame(ValueQuad* self, void* collector)
 
 // @f4 0x1410f8490
 namespace ns_CombatBehaviorAdvance_LoadGame {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-};
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 
 
@@ -720,7 +722,6 @@ class CombatPath : public CombatObject {
 };
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -742,7 +743,6 @@ class CombatTargetLocationSearchResult : public CombatObject {
 };
 
 // src: PC_PDB_2019 (CombatBehaviorContextCloseMovement)
-class CombatBehaviorContextCloseMovement;
 
 // The action base of a behavior with a close-movement context.  src: PC_PDB_2019 CombatBehaviorContextAction
 template <class Context>
@@ -950,13 +950,6 @@ public:
     T* m_pObject;
 };
 
-class Actor : public TESObjectREFR
-{
-public:
-    bool IsPointInAimCone(const NiPoint3& arPoint, float afAngle) const throw();
-    bool IsMovementAnimationDriven() const throw();
-    float GetRadius() const throw();
-};
 
 struct HandleEntry
 {
@@ -1108,14 +1101,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 };
 }
 
-class CombatDelegateBase;
-class CombatEventSource
-{
-    Private::BSTHashMap<unsigned, Private::BSTSmallArray<CombatDelegateBase, 2>*> Map;  // +00
-    BSSpinLock Lock;                                                   // +30
-    unsigned int uiRegisteredEvents;                                   // +38
-    unsigned int uiModifiedCount;                                      // +3C
-};
 
 enum COMBAT_STANCE : int;
 
@@ -1131,14 +1116,6 @@ public:
     bool bUnknown22;       // meaning unknown; a fallback is only tried while it is set
 };
 
-// Only the ranges are named; the rest is padding to their offsets.
-class CombatInventory
-{
-public:
-    char cUnknown000[0x1b0];  // members not needed here
-    float fMaxRange;          // +1B0
-    float fOptimalMinRange;   // +1B4
-};
 
 class CombatController : public CombatEventSource
 {
@@ -2213,7 +2190,6 @@ void* CombatBehaviorTree_AddValueNode_CombatBehaviorContextCloseMovement_bool(vo
 namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextCloseMovement_bool {
 struct BehaviorNode;
 
-struct CombatBehaviorContextCloseMovement {};
 typedef bool (CombatBehaviorContextCloseMovement::*MovementPredicate)() const;
 
 struct BehaviorVariable
@@ -4349,7 +4325,6 @@ struct CombatPathingSearchPolicyTunnel
     bool bTunneled;             // +0x1c
 };
 
-class CombatPathBuilder;
 struct CombatNavmeshSearch
 {
     const void* vftable;              // +0x000
@@ -5008,11 +4983,6 @@ public:
 };
 
 // src: RTTI (goal policies whose request copy is not inlined)
-class CombatPathingGoalPolicyReturnToCombatArea;
-class CombatPathingGoalPolicyInvestigateLocation;
-class CombatPathingGoalPolicyDistract;
-class CombatPathingGoalPolicyFindTargetLocation;
-class CombatPathingGoalPolicyFlank;
 
 
 // src: RTTI (CombatPathRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea, ...>: its copy constructor is a call)
@@ -6836,7 +6806,6 @@ Counted* NiPointer_CombatTrackTargetAimController_Acquire(void* context, Counted
 
 // @f4 0x141100f80
 namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyTunnel {
-struct ScrapHeap;
 
 // The scrap allocator block of a BSScrapArray: the scrap heap that owns the buffer, the current buffer and its
 // allocated byte count.  src: PDB 1.10.155
@@ -6869,13 +6838,8 @@ struct BSScrapArray : BSScrapArrayAllocator, BSTArrayBase {
     }
 };
 
-struct BSNavmesh;
 
 
-// src: PDB 1.10.155
-struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
-    NiPoint3 Location;
-};
 
 // The virtual-table prefix of the navmesh search up to AddStartNode.  src: PDB 1.10.155
 class CombatNavmeshSearch {
@@ -7732,7 +7696,6 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextCloseMovement>::En
 
 // @f4 0x1411020f0
 namespace ns_CombatBehaviorTreeCreateContextNode_Exit_CombatBehaviorContextCloseMovement {
-class CombatBehaviorTreeNode;
 
 class CombatBehaviorContextCloseMovement
 {
@@ -7814,14 +7777,6 @@ public:
     ObjectPtr ContextPtr;                       // 0x128
 };
 
-class CombatBehaviorTreeCreateContextNodeBase
-{
-public:
-    virtual void v0();
-    virtual void GetName();
-    virtual void Enter();
-    char pad08[0x28 - 0x8];
-};
 
 template <class Context>
 class CombatBehaviorTreeCreateContextNode : public CombatBehaviorTreeCreateContextNodeBase
@@ -9228,7 +9183,6 @@ public:
 };
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 inline CombatBehaviorThread* CombatBehaviorThread::Current(){return CombatBehaviorController_pCurrentThread;}
-class CombatBehaviorContextCloseMovement {};
 template<class Context, class FunctionType> class CombatBehaviorMemberFunc {
 public:
     FunctionType Function;
@@ -9532,15 +9486,6 @@ public:
 
 
 
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    template <class T, class Handle>
-    bool LoadFormID(BSPointerHandle<T, Handle>& handle);
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
@@ -9703,23 +9648,7 @@ public:
     uint8_t padShared44[0x58 - 0x44];
 };
 
-// src: symbol map (CombatPathingGoalPolicyRetreat)
-class CombatPathingGoalPolicyRetreat
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 
-    uint8_t pad00[0x18];
-};
-
-// src: symbol map (CombatPathingSearchPolicyStandard)
-class CombatPathingSearchPolicyStandard
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    uint8_t pad00[0x18];
-};
 
 // src: symbol map (CombatPathingRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
@@ -9800,15 +9729,6 @@ public:
 
 
 
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    template <class T, class Handle>
-    bool LoadFormID(BSPointerHandle<T, Handle>& handle);
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
@@ -9958,23 +9878,7 @@ public:
     uint8_t padShared44[0x58 - 0x44];
 };
 
-// src: symbol map (CombatPathingGoalPolicyRetreat)
-class CombatPathingGoalPolicyRetreat
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 
-    uint8_t pad00[0x18];
-};
-
-// src: symbol map (CombatPathingSearchPolicyStandard)
-class CombatPathingSearchPolicyStandard
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    uint8_t pad00[0x18];
-};
 
 // src: symbol map (CombatPathingRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
@@ -10055,15 +9959,6 @@ public:
 
 
 
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    template <class T, class Handle>
-    bool LoadFormID(BSPointerHandle<T, Handle>& handle);
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
@@ -10211,23 +10106,7 @@ public:
     uint8_t pad44[0x78 - 0x44];
 };
 
-// src: symbol map (CombatPathingGoalPolicyRetreat)
-class CombatPathingGoalPolicyRetreat
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 
-    uint8_t pad00[0x18];
-};
-
-// src: symbol map (CombatPathingSearchPolicyStandard)
-class CombatPathingSearchPolicyStandard
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    uint8_t pad00[0x18];
-};
 
 // src: symbol map (CombatPathingRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
@@ -10297,12 +10176,6 @@ template class CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPat
 
 // @f4 0x141104860
 namespace ns_CombatPathT_LoadGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat {
-// src: symbol map (BGSLoadGameBuffer)
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
@@ -10434,23 +10307,7 @@ public:
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;    // the combat path manager
 
-// src: symbol map (CombatPathingGoalPolicyRetreat)
-class CombatPathingGoalPolicyRetreat
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 
-    uint8_t pad00[0x18];
-};
-
-// src: symbol map (CombatPathingSearchPolicyStandard)
-class CombatPathingSearchPolicyStandard
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    uint8_t pad00[0x18];
-};
 
 // src: symbol map (CombatPathingRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
@@ -10788,16 +10645,7 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 };
 
 // src: RTTI (class key)
-class BGSLoadGameBuffer;
 
-// class key unknown (no RTTI)
-class AITimer {
-public:
-    // AITimer::SaveGame  // src: modding community (Buffout 4 PDB)
-    void SaveGame(BGSSaveGameBuffer* buffer);
-
-    uint8_t data[0x8];  // src: reasoned (the gap to the next field)
-};
 
 // src: RTTI (class key)
 class CombatObject;
@@ -11251,23 +11099,7 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextCloseMovement(Owner* o
 namespace ns_CombatNavmeshSearchT_Search_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyTunnel {
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
 
-    NiPoint3() {}
-    NiPoint3& operator=(const NiPoint3& r)
-    {
-        x = r.x;
-        y = r.y;
-        z = r.z;
-        return *this;
-    }
-};
-
-class BSNavmesh;
 struct BSFastNavmeshTriLocation {
     BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -11283,9 +11115,6 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk1c;
 };
 
-struct BSFastNavmeshEdgeHandle {
-    uint64_t pNavMesh;
-};
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
 public:
@@ -11433,11 +11262,6 @@ public:
     uint8_t unk00[0x20];
 };
 
-template <class BasePolicy>
-class CombatPathingSearchPolicyTunnel {
-public:
-    uint8_t unk00[0x20];
-};
 
 template <class GoalPolicy, class SearchPolicy>
 class CombatNavmeshSearchT : public CombatNavmeshSearch, public GoalPolicy, public SearchPolicy {
@@ -11505,23 +11329,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyRetreat, CombatPathingSearchPolicyTu
 namespace ns_CombatNavmeshSearchT_Search_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyStandard {
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
 
-    NiPoint3() {}
-    NiPoint3& operator=(const NiPoint3& r)
-    {
-        x = r.x;
-        y = r.y;
-        z = r.z;
-        return *this;
-    }
-};
-
-class BSNavmesh;
 struct BSFastNavmeshTriLocation {
     BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -11537,9 +11345,6 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk1c;
 };
 
-struct BSFastNavmeshEdgeHandle {
-    uint64_t pNavMesh;
-};
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
 public:

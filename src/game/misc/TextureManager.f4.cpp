@@ -2,9 +2,9 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <windows.h>
+#include "types/TextureUpdateStage.h"
 
 // @f4 0x140d6a2a0
-namespace ns_TextureUpdateStage_Update {
 struct TextureUpdateTask {
     virtual bool Process();
 };
@@ -29,9 +29,6 @@ struct ScopedThreadTag {
     ~ScopedThreadTag() { etMemContextS = previous; }
 };
 
-struct TextureUpdateStage {
-    static void Update(float afTime);
-};
 
 // src: PC_PDB_2019 0x140d6a2a0
 void TextureUpdateStage::Update(float afTime)
@@ -60,4 +57,3 @@ void TextureUpdateStage::Update(float afTime)
     }
     lock.Unlock();
 }
-}   // namespace ns_TextureUpdateStage_Update

@@ -25,6 +25,8 @@
 #include "MemoryManager.h"
 #include "shared/IBSTCreator.h"
 #include "BSTArray_inst.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSSoundCategory.h"
 
 // @f4 0x1402cdff0
 namespace ns_BGSCompoundSoundDef_ctor {
@@ -548,7 +550,6 @@ template <class T>
 class BSScrapArray;
 
 // src: RTTI
-class BGSSoundDescriptorForm;
 
 // src: reasoned from the compound descriptor's hash set layout
 struct BSTScatterTableDefaultHashPolicy;
@@ -615,7 +616,6 @@ private:
 };
 
 // src: PC_PDB_2019 0x1402ce5c0
-class BGSSoundCategory;
 class BGSSoundDescriptor {
 protected:
     virtual bool DoMultiResolve(BSScrapArray<BSISoundDescriptor::Resolution>& arResolutionA,
@@ -2525,13 +2525,6 @@ namespace BSContainer {
 
 class BGSSoundDescriptor;
 
-class BGSSoundDescriptorForm {
-public:
-    uint8_t pad00[40];
-    BGSSoundDescriptor* pImpl;
-
-    bool HasChildForm(BGSSoundDescriptorForm* apForm, uint32_t auiMaxDepth);
-};
 
 extern "C" bool BGSSoundDescriptorForm_HasChildForm(BGSSoundDescriptorForm* self, BGSSoundDescriptorForm* apForm, uint32_t auiMaxDepth);
 

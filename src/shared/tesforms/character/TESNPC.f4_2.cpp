@@ -8,6 +8,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "SEX.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1405aef10
 namespace ns_TESNPC_ClearData {
@@ -478,7 +479,6 @@ namespace ns_TESNPC_AddHeadPart {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
 class BSScrapArrayAllocator {
@@ -755,7 +755,6 @@ namespace ns_TESNPC_RemoveHeadPart {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
 class BSScrapArrayAllocator {
@@ -1002,7 +1001,6 @@ namespace ns_TESNPC_AddUniqueHeadType {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
 class BSScrapArrayAllocator {

@@ -10,6 +10,7 @@
 #include "NiPoint3.h"
 #include "shared/HandleOwner.h"
 #include "shared/ManagedObject.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // @f4 0x140e20ea0
 namespace ns_ActorMediator_lambda_3917b636_operator_call {
@@ -416,7 +417,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
-struct BSAnimationGraphEvent;
 
 // src: RTTI (vtable ??_7?$BSTEventSink@UBSAnimationGraphEvent@@@@6B@)
 template <class Event>

@@ -7,6 +7,7 @@
 #include "shared/hkTypeIsPod.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141ef6000
 #pragma push_macro("HK_FORCE_INLINE")
@@ -28,10 +29,6 @@ public:
 };
 // hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator hkArray grows through)
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 // The thread-local slot of the thread's memory router.  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 // The allocators of one thread.  src: modding community (Buffout 4 PDB)
@@ -147,8 +144,6 @@ template <> struct hkIsPodType<hkQsTransformf> { typedef hkTypeIsPod type; };
 template <> struct hkIsPodType<hkVector4f> { typedef hkTypeIsPod type; };
 
 
-class hkbEventPayload : public hkReferencedObject {
-};
 // An event with its payload.  src: modding community (Buffout 4 PDB)
 class hkbEventBase {
 public:
@@ -184,7 +179,6 @@ hkbTimerModifier::hkbTimerModifier(const hkbTimerModifier& mod) :
 // @f4 0x141ef6260
 namespace ns_hkbTimerModifier_dtor {
 
-class hkbEventPayload : public hkReferencedObject {};
 
 class hkbEventBase {
 public:

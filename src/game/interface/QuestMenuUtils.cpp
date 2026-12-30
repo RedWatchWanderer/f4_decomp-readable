@@ -1,6 +1,7 @@
 // Functions of game/interface/QuestMenuUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <string.h>
+#include "types/QuestMenuUtils.h"
 
 // @f4 0x140c4b790
 namespace ns_QuestMenuUtils_lambda_e73b3edf_operator_call {
@@ -73,7 +74,6 @@ bool StateCheck::QuestMenuUtils_IsValidForJournal() {
 }   // namespace ns_QuestMenuUtils_IsValidForJournal
 
 // @f4 0x140c4b840
-namespace ns_QuestMenuUtils_ToggleQuestActiveStatus {
 typedef int QUEST_TYPE;
 
 struct TESQuest {
@@ -89,10 +89,6 @@ bool TESQuest_GetActive(TESQuest* quest);                  // TESQuest::GetActiv
 void TESQuest_SetActive(TESQuest* quest, bool active);     // TESQuest::SetActive
 TESQuest* PipboyQuestData_GetQuestFromInfo(unsigned int questId);        // PipboyQuestData::GetQuestFromInfo
 
-class QuestMenuUtils {
-public:
-    static void ToggleQuestActiveStatus(unsigned int auiQuestId, unsigned int auiInstanceId, QUEST_TYPE aeQuestType);
-};
 
 // src: PC_PDB_2019 0x140c4b840
 void QuestMenuUtils::ToggleQuestActiveStatus(unsigned int auiQuestId, unsigned int auiInstanceId, QUEST_TYPE aeQuestType)
@@ -102,4 +98,3 @@ void QuestMenuUtils::ToggleQuestActiveStatus(unsigned int auiQuestId, unsigned i
         TESQuest_SetActive(quest, !TESQuest_GetActive(quest));
     }
 }
-}   // namespace ns_QuestMenuUtils_ToggleQuestActiveStatus

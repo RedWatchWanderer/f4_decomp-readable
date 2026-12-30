@@ -3,22 +3,14 @@
 #include "NiObject.h"
 #include <cmath>
 #include <math.h>
+#include "NiPoint3.h"
+#include "shared/NiColorA.h"
+#include "types/NiParticleSystem.h"
+#include "types/NiParticleInfo.h"
 
 // @f4 0x141c6a2d0
 namespace ns_NiPSysAgeDeathModifier_Update {
-class NiPoint3;
-class NiColorA;
-class NiParticleSystem;
 
-// src: PC_PDB_2019 (class and member names)
-class NiParticleInfo {
-public:
-    uint8_t unk00[0x0c];
-    float m_fAge;
-    float m_fLifeSpan;
-    float m_fLastUpdate;
-    uint8_t unk18[0x20 - 0x18];
-};
 
 // src: PC_PDB_2019 (class and member names).  Reasoned: RemoveParticle is virtual slot 42.
 class NiPSysData {

@@ -32,6 +32,18 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/TESClimate.h"
+#include "types/BGSLightingTemplate.h"
+#include "types/TESWaterForm.h"
+#include "types/BGSEncounterZone.h"
+#include "types/BGSLocation.h"
+#include "types/BGSMusicType.h"
+#include "types/TESFullName.h"
+#include "types/TESTexture.h"
+#include "types/BSPortalGraph.h"
+#include "types/BSMultiBound.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // @f4 0x140490b10
 namespace ns_TESWorldSpace_CreateDuplicateForm {
@@ -263,9 +275,6 @@ TESForm* TESWorldSpace::CreateDuplicateForm(bool abCreateEditorID, BSTHashMap<TE
 namespace ns_TESWorldSpace_InitItemImpl {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase
-{
-};
 
 template <class T, class Alloc, unsigned N> class BSTObjectArena : private Alloc
 {
@@ -323,24 +332,6 @@ class BGSTerrainManager
   public:
     BGSTerrainManager(TESWorldSpace*);
     char terrainState[0x100];
-};
-class TESClimate : public TESForm
-{
-};
-class BGSLightingTemplate : public TESForm
-{
-};
-class TESWaterForm : public TESForm
-{
-};
-class BGSEncounterZone : public TESForm
-{
-};
-class BGSLocation : public TESForm
-{
-};
-class BGSMusicType : public TESForm
-{
 };
 class TESFile;
 extern TESFile* TESForm_GetFile(const TESForm*, int);
@@ -423,16 +414,6 @@ struct CellMapData
         return i;
     }
     Entry* end() const { return entries ? entries + capacity : 0; }
-};
-class TESFullName : public BaseFormComponent
-{
-  public:
-    BSFixedString strFullName;
-};
-class TESTexture : public BaseFormComponent
-{
-  public:
-    BSFixedString TextureName;
 };
 class TESWorldSpace : public TESForm, public TESFullName, public TESTexture
 {
@@ -749,7 +730,6 @@ struct WORLD_MAP_DATA
 class TESClimate;
 class TESWaterForm;
 
-class BGSMusicType;
 class TESWorldSpace : public TESForm, public TESFullName, public TESTexture
 {
 public:
@@ -1127,9 +1107,7 @@ void TESWorldSpace::ClearCellMap()
 
 // @f4 0x140494d50
 namespace ns_TESWorldSpace_ClearPortalGraph {
-class BSPortalGraph : public NiRefObject {};
 class NiNode : public NiRefObject {};
-class BSMultiBound : public NiRefObject {};
 
 class BSMultiBoundNode : public NiNode
 {
@@ -1139,16 +1117,6 @@ public:
 };
 
 
-class TESObjectREFR
-{
-public:
-    void FreeMultiBound();
-
-    void DecRefCount() { handleRefObject.DecRefCount(); }
-
-    char pad00[0x20];
-    BSHandleRefObject handleRefObject;
-};
 
 template <class T>
 class NiPointer
@@ -1592,7 +1560,6 @@ class BSMultiBoundNode : public NiNode
 {
 };
 
-class BSPortalGraph;
 
 typedef BSTHashMap<unsigned int, NiPointer<BSMultiBoundNode> > MultiboundMap;
 
@@ -3280,7 +3247,6 @@ class BSTArray : public Allocator, public BSTArrayBase {};
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;

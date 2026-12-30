@@ -9,11 +9,16 @@
 #include "shared/InputEvent.h"
 #include "BSTEventSink.h"
 #include "shared/BSInputEventUser.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSConstructibleObject.h"
+#include "Actor.h"
+#include "types/BSGFxShaderFXTarget.h"
+#include "types/ButtonHintBar.h"
+#include "types/BGSKeyword.h"
+#include "types/ShowingFeaturedItemVaultBoyEvent.h"
 
 // @f4 0x140b1a6f0
 namespace ns_ExamineMenu_RewardExperienceForBuildingConstructibleObject {
-class TBO_InstanceData;
-class BGSConstructibleObject;
 
 class TESValueForm
 {
@@ -21,11 +26,6 @@ public:
     static int GetFormValue(const TESForm* apForm, const TBO_InstanceData* apInstanceData) throw();
 };
 
-class Actor
-{
-public:
-    void RewardExperience(float afXP, bool abIsKill, TESObjectREFR* apTarget, TESObjectWEAP* apWeapon) throw();
-};
 
 extern Actor* pPlayer_2;
 
@@ -180,8 +180,6 @@ public:
 };
 
 // A menu of a workbench; it shows the selected item in a 3D view of its own.
-class BSGFxShaderFXTarget;
-class ButtonHintBar;
 class NiNode;
 class WorkbenchMenuBase : public IMenu
 {
@@ -261,7 +259,6 @@ public:
 // The menu of a workbench that shows one item up close; the triggers move the 3D view closer or farther.
 // Member names and offsets: src: PC_PDB_2019 0x140b1ac00
 class TESObjectMISC;
-class BGSKeyword;
 class ExamineMenu : public WorkbenchMenuBase
 {
 public:
@@ -673,7 +670,6 @@ public:
   char ShaderFX[0xb0 - 0x48];
 };
 
-class ShowingFeaturedItemVaultBoyEvent;
 template <class T> class BSTValueEventSource {
 public:
   bool SetValueIfDifferent(const bool &arValue) throw();

@@ -10,6 +10,9 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "shared/NiColorA.h"
+#include "types/ScrapHeap.h"
+#include "types/NiUpdateData.h"
+#include "types/NiCollisionObject.h"
 
 class TESObjectCELL : public TESForm {
 public:
@@ -17,7 +20,6 @@ public:
 };
 struct TES { char worldState[0x58]; void *interiorCell; };
 extern TES *tes_2;
-class ScrapHeap;
 class BSShaderMaterial {
 public:
     char materialData[0x48];
@@ -85,9 +87,7 @@ public:
     char namedObjectState[0x28 - 0x10];
     void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 };
-class NiUpdateData;
 class PerformOpFunc;
-class NiCollisionObject;
 
 class NiProperty : public NiObjectNET {
 public:

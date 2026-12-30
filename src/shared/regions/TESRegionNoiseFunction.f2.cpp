@@ -1,18 +1,9 @@
 // Functions of shared/regions/TESRegionNoiseFunction in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <math.h>
+#include "types/TESRegionNoiseFunction.h"
 
 // @f4 0x140293340
-namespace ns_TESRegionNoiseFunction_CosineInterpolate {
-class TESRegionNoiseFunction {
-public:
-    virtual ~TESRegionNoiseFunction();
-    unsigned short sPersistence;
-    unsigned short sOctaves;
-
-private:
-    static float CosineInterpolate(float afVal1, float afVal2, float afFrac);
-};
 
 // src: PC_PDB_2019 0x140293340
 float TESRegionNoiseFunction::CosineInterpolate(float afVal1, float afVal2, float afFrac)
@@ -24,7 +15,6 @@ float TESRegionNoiseFunction::CosineInterpolate(float afVal1, float afVal2, floa
     float fFactor = (1.0f - cosf(afFrac * 3.1415927f)) * 0.5f;
     return afVal1 * (1.0f - fFactor) + afVal2 * fFactor;
 }
-}   // namespace ns_TESRegionNoiseFunction_CosineInterpolate
 
 // @f4 0x1402937a0
 namespace ns_TESRegionNoiseFunction_GetValue_NiPoint3 {

@@ -5,6 +5,9 @@
 #include "BSTArray.h"
 #include "AIProcess.h"
 #include "shared/BGSPackageDataList.h"
+#include "types/ExtraDataList.h"
+#include "types/TESTopic.h"
+#include "types/TESTopicInfo.h"
 
 // @f4 0x1406fdd00
 namespace ns_BGSProcedureSay_Process {
@@ -12,12 +15,9 @@ class Actor;
 class BGSPackageDataTopic;
 class BGSProcessContext;
 class DialogueItem;
-class ExtraDataList;
 class IPackageData;
 class PlayerCharacter;
 class TESObjectREFR;
-class TESTopic;
-class TESTopicInfo;
 extern class TESTopic *ExtraDataList_GetExtraSayToTopic(ExtraDataList *self);
 extern class DialogueItem *ExtraDataList_GetExtraSayToTopicDialogueItem(ExtraDataList *self);
 extern class IPackageData *
@@ -133,11 +133,6 @@ public:
 };
 class TargetData : public IAITarget, public IPackageData {};
 class BGSPackageDataTopic : public IPackageData {};
-class TESTopicInfo {
-public:
-  char formData[0x20];
-  TESTopic *pParentTopic;
-};
 class TESQuest;
 class DialogueItem {
 public:

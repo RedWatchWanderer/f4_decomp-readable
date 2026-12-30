@@ -1543,7 +1543,6 @@ void releaseStuckLinkParticlesBatch(
 #pragma pop_macro("NDEBUG")
 
 // @f4 0x141fbde30
-namespace ns_hclAabb16Sorter_setAabb16 {
 
 class hclAabb16Sorter {
 public:
@@ -1585,7 +1584,6 @@ void hclAabb16Sorter::setAabb16(const hkAabb& aabb_item, unsigned short key, hkA
 	}
 	aabb16.m_key = key;
 }
-}   // namespace ns_hclAabb16Sorter_setAabb16
 
 // @f4 0x141fbdfe0
 namespace ns_setupCacheInternal {

@@ -8,6 +8,7 @@
 #include "shared/HandleOwner.h"
 #include "shared/Texture.h"
 #include "shared/Shader.h"
+#include "types/ImageSpaceEffectModMenu.h"
 
 // @f4 0x142890090
 namespace ns_ImageSpaceEffectModMenu_ctor {
@@ -355,17 +356,11 @@ bool ImageSpaceEffectModMenu_UpdateParams(ImageSpaceEffectModMenu *effect) {
 }   // namespace ns_ImageSpaceEffectModMenu_UpdateParams
 
 // @f4 0x142890a80
-namespace ns_ImageSpaceEffectModMenu_ReturnTextures {
-class ImageSpaceEffectModMenu {
-public:
-    virtual void ReturnTextures();
-};
 
 // src: RTTI identifies the owner. The modding community documents this ImageSpaceEffect slot.
 void ImageSpaceEffectModMenu::ReturnTextures()
 {
 }
-}   // namespace ns_ImageSpaceEffectModMenu_ReturnTextures
 
 // @f4 0x142890a90
 namespace ns_ImageSpaceEffectModMenu_lambda_4b4ee6bf_ctor {

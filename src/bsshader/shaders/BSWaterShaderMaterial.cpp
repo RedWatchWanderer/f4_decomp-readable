@@ -7,6 +7,8 @@
 #include <xmmintrin.h>
 #include "shared/NiColorA.h"
 #include "NiPointer.h"
+#include "types/NiPlane.h"
+#include "types/BSShaderMaterial.h"
 
 // @f4 0x142889dc0
 namespace ns_BSWaterShaderMaterial_ctor {
@@ -26,13 +28,6 @@ struct VftableWriter
 };
 
 
-struct NiPlane
-{
-    float nx;
-    float ny;
-    float nz;
-    float constant;
-};
 
 struct NiPointer
 {
@@ -146,9 +141,6 @@ struct WaterColor {
         a = other.a;
         return *this;
     }
-};
-struct BSShaderMaterial {
-    unsigned char baseState[0x38];
 };
 extern void BSShaderMaterial_CopyMembers(BSShaderMaterial*, const BSShaderMaterial*);
 struct BSWaterShaderMaterial : BSShaderMaterial {

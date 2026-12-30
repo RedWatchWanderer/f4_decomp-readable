@@ -16,6 +16,7 @@
 #include "shared/BSAutoLockWriteLockPolicy.h"
 #include "shared/BSTArrayConstIterator.h"
 #include "NiPointer.h"
+#include "types/BGSInventoryItem.h"
 
 // src: PDB 1.10.155 for every type, member and local name below unless tagged otherwise
 
@@ -249,12 +250,6 @@ public:
     TESObjectARMO* pFormSkin;   // 0x60 (BGSSkinForm)
 };
 
-class BGSInventoryItem
-{
-public:
-    TESBoundObject* pObject;
-    void* spStackData;
-};
 
 class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event>
 {

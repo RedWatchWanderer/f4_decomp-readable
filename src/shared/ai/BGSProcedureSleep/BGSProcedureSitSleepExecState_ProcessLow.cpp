@@ -9,10 +9,10 @@
 #include "NiPointer.h"
 #include "shared/BSPathingSearchParameters.h"
 #include "shared/IProcedureTreeExecState.h"
+#include "types/BGSKeyword.h"
 
 // src: PDB 1.10.155 for every type, member and local name below unless tagged otherwise
 
-class BGSKeyword;
 class TESObjectCELL;
 class TESQuest;
 class TESWorldSpace;

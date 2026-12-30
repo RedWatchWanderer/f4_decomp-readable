@@ -42,6 +42,26 @@
 #include "TESFileContainer.h"
 #include "shared/CombatTarget.h"
 #include "shared/hknpQueryFilterData.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSPerk.h"
+#include "types/BGSSoundCategorySnapshot.h"
+#include "types/BSTimer.h"
+#include "types/HUDModeType.h"
+#include "types/PlayerCamera.h"
+#include "types/PlayerControls.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/CombatManager.h"
+#include "types/Projectile.h"
+#include "types/BGSProjectileData.h"
+#include "types/BGSCameraPath.h"
+#include "types/VATSCameraContext.h"
+#include "types/BGSAttackData.h"
+#include "types/NiNode.h"
+#include "types/BGSSynchronizedAnimationManager.h"
+#include "types/VATS.h"
+#include "types/hknpCollisionQuery.h"
+#include "types/IValidateGoalFunctor.h"
 
 // @f4 0x140fdffa0
 namespace ns_VATS_PredictCommandDamage {
@@ -391,11 +411,6 @@ public:
   char orientation[16];
   NiPoint3 Location;
 };
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long uiRefCount;
-};
 class Actor : public TESObjectREFR {
 public:
   BGSObjectInstanceT<TESObjectWEAP> GetCurrentWeapon(BGSEquipIndex) const;
@@ -467,13 +482,6 @@ public:
       bWantsStranger;
   BSSpinLock kSpinLock;
 };
-class BGSKeyword;
-class BGSPerk;
-class BGSSoundCategorySnapshot;
-class BSTimer;
-class HUDModeType;
-class PlayerCamera;
-class PlayerControls;
 class TESWorldSpace;
 extern void VATSCameraContext_StartPlayback(VATSCameraContext *self);
 extern void BGSCameraShot_ResetContext();
@@ -652,10 +660,6 @@ void VATS::SetMode(VATS_MODE_ENUM aeMode) {
 namespace ns_VATS_GetQueuedTargetCountUnique {
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
-{
-    void* Allocate(unsigned int auiSize) const;
-};
 
 template <class T, class Allocator, int N>
 class BSTObjectArena : public Allocator
@@ -1060,7 +1064,6 @@ public:
 };
 extern ViewCasterBase* BSTSingletonSDMBase_pinstanceS_ViewCaster;
 
-class CombatManager;
 extern CombatManager* BSTSingletonSDMBase_pinstanceS_CombatManager;
 extern unsigned CombatManager_CountCombatants(const CombatManager*, Actor*) throw();
 class VATSCommand;
@@ -1108,7 +1111,6 @@ inline T Clamp(T value, T low, T high) throw()
     return value > high ? high : (value >= low ? value : low);
 }
 
-class Projectile;
 class VATS {
 public:
     void ProcessAttack(bool abForceVATS, TESObjectREFR* apTarget);
@@ -1131,7 +1133,6 @@ public:
     signed char type;
 };
 class TESAmmo;
-class PlayerControls;
 extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull;
 extern TESAmmo* Actor_GetCurrentAmmo(const Actor*, BGSEquipIndex) throw();
@@ -1374,10 +1375,6 @@ inline NiPointer<Actor> GetNullActor()
     return result;
 }
 
-struct BGSProjectileData {
-    char pad[0xc];
-    float fRange;
-};
 class BGSProjectile {
 public:
     char pad[0xc0];
@@ -1640,7 +1637,6 @@ void VATS::ProcessSpell(ActorMagicCaster& arCaster)
 
 // @f4 0x140fe1d30
 namespace ns_VATS_DoVATSPlayback {
-class BGSCameraPath;
 class WeaponFiredEvent;
 class ProjectileBeginUpdateEvent;
 class TESHitEvent;
@@ -1855,10 +1851,6 @@ public:
 };
 typedef BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>
     CommandPtr;
-struct VATSCameraContext {
-  void *pForceCameraPath, *pCameraPath, *pCameraList;
-  BGSCameraShot *pCamera;
-};
 class VATS {
 public:
   char eventSinks[0x28];
@@ -1883,7 +1875,6 @@ public:
   bool HasState(unsigned bit) const { return ((actorState >> bit) & 1) != 0; }
 };
 extern PlayerCharacter *pPlayer_2;
-class BSTimer;
 extern BSTimer appTimer;
 extern bool VATS_GetCurrentAction(const VATS *, void *);
 extern void VATS_ClearCommandList(VATS *);
@@ -1891,7 +1882,6 @@ extern void BSTimer_SetGlobalTimeMultiplier(BSTimer *, float, bool);
 extern void BSTArray_Remove_VATSCommand(void *, unsigned, unsigned);
 
 extern unsigned hPlayer_2;
-class PlayerCamera { public: void StartPlayerDeathCamera(); };
 extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern void VATS_SetMode(VATS *, int);
 
@@ -1965,10 +1955,6 @@ public:
 };
 typedef BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>
     CommandPtr;
-struct VATSCameraContext {
-  void *pForceCameraPath, *pCameraPath, *pCameraList;
-  BGSCameraShot *pCamera;
-};
 class VATS {
 public:
   char eventSinks[0x28];
@@ -2009,7 +1995,6 @@ public:
   bool HasState(unsigned bit) const { return ((actorState >> bit) & 1) != 0; }
 };
 extern PlayerCharacter *pPlayer_2;
-class BSTimer;
 extern BSTimer appTimer;
 extern bool VATS_GetCurrentAction(const VATS *, void *);
 extern void VATS_ClearCommandList(VATS *);
@@ -2673,7 +2658,6 @@ struct __declspec(align(16)) ImpactVector   // name is a guess
 };
 
 class bhkNPCollisionObject;
-class BGSAttackData;
 
 struct DamageImpactData
 {
@@ -4474,10 +4458,6 @@ public:
 
 
 
-// src: RTTI (Actor, a TESObjectREFR; form type 0x41)
-class Actor : public TESObjectREFR
-{
-};
 
 // src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 // Holds the pointer only: the reference it stands for is dropped by BSScopedHandleRef below.
@@ -5798,7 +5778,6 @@ namespace ns_VATSCameraContext_InitializeCamera {
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 typedef BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> BipedPtr;
-class NiNode : public NiAVObject {};
 class BGSBodyPart {
   public:
     BSFixedString NodeName;
@@ -5813,11 +5792,6 @@ template <class T> class NiPointer {
 
 class BGSBodyPartData;
 class BGSCameraShot;
-class BGSCameraPath {
-  public:
-    bool GetZoomDefault();
-};
-class BGSSynchronizedAnimationManager;
 
 // The camera path query returns a Boolean that guards the zoom timer update.
 extern bool BGSCameraPath_GetZoomShotList(BGSCameraPath* self);
@@ -5840,18 +5814,9 @@ extern RefHandle* BGSSynchronizedAnimationManager_GetLeadForSceneContaining(cons
 extern BGSEquipIndex* Actor_GetWeaponEquipIndex(const Actor* self, BGSEquipIndex* out,
                                     const BGSObjectInstanceT<TESObjectWEAP>& arWeapon);
 extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
-class VATS {
-  public:
-    unsigned char pad_0000[0xc0];
-    float fVATSPlaybackTimer;
-};
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 extern float fVATSCameraDollyTime_uValue_str;
 
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-  public:
-    virtual ~TBO_InstanceData();
-};
 class BGSObjectInstance {
   public:
     TESForm* pObject;
@@ -6176,12 +6141,6 @@ public:
 struct hknpRayCastQueryResult : public hknpCollisionResult {};
 class hknpBSWorld : public hkReferencedObject {};
 class hknpCollisionFilter;
-struct hknpCollisionQuery {
-  hkPadSpu<hknpCollisionFilter *> m_filter;
-  hknpQueryFilterData m_filterData;
-  hkUint8 m_levelOfDetail;
-  hknpCollisionQuery() { m_filter = 0; m_levelOfDetail = 0; }
-};
 struct hknpRayCastQuery : hknpCollisionQuery {
   hkcdRay m_ray;
   unsigned m_flags;
@@ -6319,13 +6278,6 @@ extern bool AIProcess_GetActorEyeLocation(const AIProcess *, const Actor *, NiPo
 extern NiAVObject *AIProcess_GetHeadNode(AIProcess *);
 extern NiAVObject *AIProcess_GetTorsoNode(AIProcess *);
 extern float Actor_GetCurrentHeight(const Actor *);
-class IValidateGoalFunctor {
-  char functorState[8];
-
-public:
-  virtual bool ValidateGoalCandidate(const BSPathingLocation &,
-                                     const BSPathingLocation &) const = 0;
-};
 
 namespace VATSUtils {
 class ValidateStrangerLineOfSightGoalToOriginFunctor : public IValidateGoalFunctor {

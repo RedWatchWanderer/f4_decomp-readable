@@ -7,6 +7,9 @@
 #include "BSTArray.h"
 #include "shared/MovementMessage.h"
 #include "shared/BSPathingActorAttributes.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/MovementPathManagerUpdateData.h"
+#include "types/MovementPathManagerAgentReturnData.h"
 
 // @f4 0x14253f360
 namespace ns_MovementPathManagerAgentLoadedAreaMonitor_PathManagerUpdate {
@@ -48,7 +51,6 @@ public:
   virtual bool QLoaded() const; virtual void Slot10();
   virtual bool IsInSameSpace(const BSTSmartPointer<BSPathingCell> &) const;
 };
-class BSNavmeshInfo;
 class BSPathingLocation {
 public:
   BSPathingLocation();
@@ -132,8 +134,6 @@ struct IMovementState {
   virtual void DoGetFlightAngleGain();
   virtual int GetCharacterState() const;
 };
-struct MovementPathManagerUpdateData;
-struct MovementPathManagerAgentReturnData { int eResult; };
 class IMovementPathManagerAgent {
 public:
   virtual void PathManagerUpdate(const MovementPathManagerUpdateData &, MovementPathManagerAgentReturnData &) = 0;

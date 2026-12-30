@@ -3,6 +3,7 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkaLookAtIkSolver
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkaLookAtIkSolver.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkaLookAtIkSolver[64]; }
 
 // @f4 0x142036d00
@@ -22,7 +23,6 @@ extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToC
 #pragma push_macro("hkSse_sinCoeff0")
 #pragma push_macro("hkSse_sinCoeff1")
 #pragma push_macro("hkSse_sinCoeff2")
-namespace ns_hkaLookAtIkSolver_cartesianFromSpherical {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkaLookAtIkSolver
 
@@ -40,10 +40,6 @@ namespace ns_hkaLookAtIkSolver_cartesianFromSpherical {
 #define hkSse_floatOne hkMath_hkSse_floatOne
 #define hkSse_intOne hkMath_hkSse_intOne
 #define hkSse_cosCoeff1 hkMath_hkSse_cosCoeff1
-class hkaLookAtIkSolver : public hkReferencedObject {
-public:
-    static void cartesianFromSpherical(hkVector4f& sphericalInCartesianOut);
-};
 // src: PC_PDB_2019 0x142036d00
 void hkaLookAtIkSolver::cartesianFromSpherical(hkVector4f& sphericalInCartesianOut) {
     hkVector4f angles; angles.setPermutation<hkVectorPermutation::YYZZ>(sphericalInCartesianOut);
@@ -56,7 +52,6 @@ void hkaLookAtIkSolver::cartesianFromSpherical(hkVector4f& sphericalInCartesianO
 }
 
 
-}   // namespace ns_hkaLookAtIkSolver_cartesianFromSpherical
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("hkSse_DP1")

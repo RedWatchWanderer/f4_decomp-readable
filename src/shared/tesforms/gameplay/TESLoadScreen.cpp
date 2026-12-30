@@ -14,6 +14,9 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "types/TESConditionItem.h"
+#include "types/BGSTransform.h"
+#include "types/TESModel.h"
 
 // @f4 0x1404df740
 namespace ns_TESLoadScreen_lambda_3917b636_operator_call {
@@ -67,7 +70,6 @@ extern "C" void BGSLocalizedString_ctor(void* self);
 extern "C" void TESForm_SetInitialized(void* self, bool flag);
 extern "C" void* TESLoadScreen_vftable;
 
-class TESConditionItem;
 struct TESLoadScreen {
     void* vtable;
     uint8_t unk08[0x12];
@@ -459,12 +461,8 @@ class TESBoundObject : public TESForm
 {
 };
 
-class BGSTransform : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (TESCondition, reduced)
-class TESConditionItem;
 class TESCondition
 {
 public:
@@ -473,18 +471,6 @@ public:
     TESConditionItem* pHead;   // 00
 };
 
-// src: PC_PDB_2019 (TESModel, reduced)
-class TESModel
-{
-public:
-    virtual ~TESModel();
-
-    void* pModel;          // 08
-    void* pTextures;       // 10
-    void* pAddons;         // 18
-    void* pFaceGenFlags;   // 20
-    void* pModelFlags;     // 28
-};
 
 // src: PC_PDB_2019 (TESLoadScreen)
 class TESLoadScreen : public TESForm

@@ -4,6 +4,9 @@
 #include <cstddef>
 #include <emmintrin.h>
 #include "shared/hkObj.h"
+#include "types/hkClass.h"
+#include "types/hkClassEnum.h"
+#include "types/hkCustomAttributes.h"
 
 // @f4 0x1414ff350
 namespace ns_hkClass_ctor {
@@ -54,16 +57,9 @@ __int64 hkClass_getName(const __int64* value)
 }   // namespace ns_hkClass_getName
 
 // @f4 0x1414ff3c0
-namespace ns_hkClass_equals {
-class hkClass;
 const char* hkClass_getName(const hkClass* descriptor);
 int hkString_strCmp(const char* left, const char* right);
 
-class hkClass
-{
-public:
-    bool equals(const hkClass* other) const;
-};
 
 bool hkClass::equals(const hkClass* other) const
 {
@@ -72,7 +68,6 @@ bool hkClass::equals(const hkClass* other) const
     return (this == other ||
         hkString_strCmp(hkClass_getName(this), hkClass_getName(other)) == 0) ? 1 : 0;
 }
-}   // namespace ns_hkClass_equals
 
 // @f4 0x1414ff420
 namespace ns_hkClass_getParent {
@@ -190,42 +185,14 @@ int hkClass_getNumDeclaredInterfaces(const UnknownRecord* record)
 }   // namespace ns_hkClass_getNumDeclaredInterfaces
 
 // @f4 0x1414ff550
-namespace ns_hkClass_getEnum {
 // hkClass::getEnum - look up an enum by its index in the class hierarchy.
 // Enum indices run from the most derived class down the parent chain, so the index is
 // reduced by each class' declared-enum count until it lands inside one class' table.
 // src: PC_PDB_2019 0x1414ff550
 
-class hkClassEnum {
-public:
-    const char* m_name;
-    const void* m_items;
-    int m_numItems;
-    hkCustomAttributes* m_attributes;
-    unsigned int m_flags;
-};
 
 class hkClassMember;
-class hkCustomAttributes;
 
-class hkClass {
-public:
-    const char* m_name;
-    const hkClass* m_parent;
-    int m_objectSize;
-    int m_numImplementedInterfaces;
-    const hkClassEnum* m_declaredEnums;
-    int m_numDeclaredEnums;
-    const hkClassMember* m_declaredMembers;
-    int m_numDeclaredMembers;
-    const void* m_defaults;
-    const hkCustomAttributes* m_attributes;
-    unsigned int m_flags;
-    int m_describedVersion;
-
-    int getNumEnums() const;
-    const hkClassEnum& getEnum(int enumIndex) const;
-};
 
 const hkClassEnum& hkClass::getEnum(int enumIndex) const {
     const hkClass* pClass = this;
@@ -239,7 +206,6 @@ const hkClassEnum& hkClass::getEnum(int enumIndex) const {
     }
     return m_declaredEnums[0];
 }
-}   // namespace ns_hkClass_getEnum
 
 // @f4 0x1414ff5c0
 extern "C" int hkClass_getNumEnums(void* self);
@@ -1164,37 +1130,14 @@ void* hkClass_getFlags_2(UnkObject* self) {
 
 // @f4 0x1415002c0
 #pragma push_macro("HK_CLASS_ZERO_DEFAULT")
-namespace ns_hkClass_retrieveMember {
 
 
 #define HK_CLASS_ZERO_DEFAULT -2
 
 extern const char s_defaultClassBuffer[];   // hkClass zero-default storage
 
-class hkClassEnum;
-class hkCustomAttributes;
 
 
-// src: PC_PDB_2019 (hkClass, 80 bytes)
-class hkClass
-{
-public:
-    int getNumMembers() const;
-    hkResult retrieveMember(int memberIndex, const void*& defaultOut, const hkClassMember*& memberOut) const;
-
-    const char* m_name;                       // 00
-    const hkClass* m_parent;                  // 08
-    int m_objectSize;                         // 10
-    int m_numImplementedInterfaces;           // 14
-    const hkClassEnum* m_declaredEnums;       // 18
-    int m_numDeclaredEnums;                   // 20
-    const hkClassMember* m_declaredMembers;   // 28
-    int m_numDeclaredMembers;                 // 30
-    const void* m_defaults;                   // 38
-    const hkCustomAttributes* m_attributes;   // 40
-    unsigned int m_flags;                     // 48
-    int m_describedVersion;                   // 4c
-};
 
 static inline const void* getDefaultPtr(const void* defaults, int offset)
 {
@@ -1229,7 +1172,6 @@ hkResult hkClass::retrieveMember(int memberIndex, const void*& defaultOut, const
     }
     return HK_FAILURE;
 }
-}   // namespace ns_hkClass_retrieveMember
 #pragma pop_macro("HK_CLASS_ZERO_DEFAULT")
 
 // @f4 0x1415003e0

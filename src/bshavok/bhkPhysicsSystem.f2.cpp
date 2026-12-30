@@ -3,24 +3,15 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "NiPoint3.h"
+#include "types/hknpPhysicsSystem.h"
+#include "types/NiCloningProcess.h"
 
 // @f4 0x141d839e0
-namespace ns_bhkPhysicsSystem_CopyMembers {
 class hknpPhysicsSystemData : public hkReferencedObject
 {
 };
 
-class hknpPhysicsSystem;
 
-struct NiCloningProcess
-{
-    unsigned char m_kCloneMap[48];
-    unsigned char m_kProcessMap[48];
-    int m_eCopyType;
-    char m_cAppendChar;
-    char padding[3];
-    NiPoint3 Scale;
-};
 
 class bhkPhysicsSystem
 {
@@ -63,4 +54,3 @@ void bhkPhysicsSystem::CopyMembers(bhkPhysicsSystem* apDest, NiCloningProcess& a
         apDest->spSystemData.setAndDontIncrementRefCount(newData);
     }
 }
-}   // namespace ns_bhkPhysicsSystem_CopyMembers

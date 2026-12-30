@@ -69,6 +69,24 @@
 #include "shared/HandleRefObject.h"
 #include "BSTArray_inst.h"
 #include "shared/OwnedObject.h"
+#include "types/BSShaderMaterial.h"
+#include "types/ScrapHeap.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/HavokBodySaveLoad.h"
+#include "types/NiRTTI.h"
+#include "types/NiTimeController.h"
+#include "types/BSFadeNode.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSGeometry.h"
+#include "types/BSLines.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/BGSBodyPart.h"
+#include "types/BGSBodyPartData.h"
+#include "types/bhkNPCollisionObject.h"
 
 // @f4 0x1402acc00
 namespace ns_BSDismember_lambda_3917b636_operator_call {
@@ -1546,12 +1564,6 @@ public:
 };
 
 template <class T> class NiPointer;
-class BSDynamicTriShape;
-class BSFadeNode;
-class BSGeometry;
-class BSLines;
-class BSMultiBoundNode;
-class BSSegmentedTriShape;
 class BSSubIndexTriShape;
 class BSTriShape;
 class NiAVObject;
@@ -1813,13 +1825,6 @@ public:
 };
 
 template <class T> class NiPointer;
-class BSDynamicTriShape;
-class BSFadeNode;
-class BSGeometry;
-class BSLines;
-class BSMultiBoundNode;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
 class BSTriShape;
 class NiAVObject;
 class NiAlphaProperty;
@@ -2009,8 +2014,6 @@ struct ActorSceneMethods {
   void *precedingMethods[139];
   NiNode *(*Get3D)(Actor *, bool);
 };
-class BGSBodyPart;
-class BGSBodyPartData;
 struct BodyPartVisitor {
   const DISMEMBERMENT_CREATION_DATA &input;
   Actor *&actor;
@@ -2123,7 +2126,6 @@ int BSDismember_lambda_8c41bdda_operator_call(Target** slot)
 
 // @f4 0x1402b1c20
 namespace ns_BSDismember_AttachSkinPart_BSGeometry {
-class NiRTTI;
 class NiCloningProcess;
 
 extern void BSTScatterTableBase_dtor_NiObject_bool_256(void *self) throw();
@@ -2172,7 +2174,6 @@ public:
   }
 };
 
-class NiAVObject;
 class NiNode;
 class BSGeometry;
 namespace BSSkin {
@@ -3114,13 +3115,6 @@ enum BSVisitControl
 // fBS2HkScaleSC: the game-to-Havok length scale (the shared map names it only by address)
 extern const float fBS2HkScaleSC_BSDismember;
 
-// src: PC_PDB_2019 (bhkNPCollisionObject; the two setters used here)
-class bhkNPCollisionObject
-{
-public:
-    bool SetTransform(const hkTransformf& arTransform);
-    bool SetVelocity(const hkVector4f& arLinVel, const hkVector4f& arAngVel);
-};
 
 // src: reasoned layout (one dismembered piece's saved state, 0x38 bytes: position, rotation as w x y z, velocities)
 struct DismemberPieceState
@@ -6053,14 +6047,7 @@ void BSTArray_ConstructItems_BSSubIndexTriShape(C* self, uint32_t idx, uint32_t 
 namespace ns_BSTObjectArena_CopyTo_HavokBodySaveLoad {
 // src: PC_PDB_2019 0x1402b8310
 
-struct HavokBodySaveLoad {
-    uint64_t data[7];
-};
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc {
-    ScrapHeap* pScrapHeap;
-};
 
 template <class T, class AllocT, uint32_t PageCount>
 class BSTObjectArena : public AllocT {
@@ -6464,10 +6451,6 @@ uint32_t BSTObjectArena_ForEach_lambda_ba99fd58(Container* container)
 
 // @f4 0x1402b8820
 namespace ns_BSTObjectArena_ForEach_lambda_e8687ea8 {
-struct BSFixedString
-{
-    void* m_data;
-};
 
 struct Secondary
 {
@@ -6910,7 +6893,6 @@ BSContainer::ForEachResult BSTArray_ForEach_SeveredLimbData(SeveredLimbArray* li
 
 // @f4 0x1402b8e00
 namespace ns_NiNode_ForEachChild_lambda_1047db3c {
-class NiRTTI;
 class BSDismemberSkinInstance;
 
 extern const NiRTTI BSFlattenedBoneTree_ms_RTTI;   // the RTTI the visit skips (no map name)
@@ -7069,7 +7051,6 @@ struct ArrayElementDeleter {
 
 
 // The collision object of a scene-graph object.  src: RTTI
-class NiCollisionObject;
 
 // A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
 template <class T>
@@ -7230,7 +7211,6 @@ namespace ns_NiNode_ForEachChild_lambda_cca81bb2 {
 class NiNode;
 
 // The scrap-heap block of a BSScrapArray.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pScrapHeap;
@@ -7325,9 +7305,6 @@ namespace BSDismember {
     };
 }
 
-class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
 class NiNode : public NiAVObject {
 public:
     // ForEachChild<lambda>, instantiated for the clone lambda (the lambda's name cannot be written).
@@ -8845,7 +8822,6 @@ int BSVisit_TraverseScenegraphGeometries_lambda_a2c6cc6d(Object* object, void* v
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_e74b430e {
 class NiNode;
 class NiSwitchNode;
-class BSFadeNode;
 class BSMultiBoundNode;
 class BSGeometry;
 class NiRTTI;
@@ -10009,7 +9985,6 @@ struct NiExtraData {
     BSFixedString name;
 };
 
-class BSShaderMaterial;
 struct BSShaderMaterialExtraData : NiExtraData {
     void* material;
 };
@@ -10366,11 +10341,6 @@ void Tree::Clear()
 
 // @f4 0x1402bc7a0
 namespace ns_BSTObjectArena_dtor_NiAVObject {
-// The page allocator of an object arena: pages from the game heap.  src: PC_PDB_2019 (class name)
-struct BSTObjectArenaHeapAlloc {
-    // BSTObjectArenaHeapAlloc::Deallocate  // src: PC_PDB_2019 0x141b137e0
-    void Deallocate(void* block) const;
-};
 
 
 
@@ -10811,7 +10781,6 @@ namespace ns_BSShaderMaterialExtraData_dtor {
 extern "C" void* BSShaderMaterialExtraData_vftable;
 extern "C" void NiExtraData_dtor(void* self);
 
-class BSShaderMaterial;
 struct BSShaderMaterialExtraData {
     void* vtable;
     uint64_t unk08;
@@ -11828,7 +11797,6 @@ uint32_t BSTArray_BSDismember_DismemberCSData_BSTArrayHeapAllocator_Add(FormArra
 // @f4 0x1402bdb60
 namespace ns_BSTArray_NiNode_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -13136,8 +13104,6 @@ namespace ns_BSDismember_FindRootFunctor_DoFind {
 class NiNode;
 class NiRTTI;
 class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
 class ScrapHeap;
 
 template<class T> class NiPointer
@@ -13198,10 +13164,6 @@ public:
     NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;
 };
 
-struct BSTObjectArenaScrapAlloc
-{
-    ScrapHeap* pHeap;  // inferred allocator state
-};
 
 template<class K, class V, class Entry, class Alloc, unsigned int MaxSize, unsigned int Flags>
 class BSTBTreePolicy : public Alloc

@@ -8,6 +8,10 @@
 #include <new>
 #include "shared/NiBinaryStream.h"
 #include "NiObject.h"
+#include "types/NiKeyBasedInterpolator.h"
+#include "types/NiQuatTransform.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiFloatData.h"
 
 // @f4 0x141c49aa0
 namespace ns_BSTreadTransfInterpolator_LoadBinary {
@@ -17,9 +21,7 @@ public:
     NiBinaryStream* m_pkIstr;
     template<class T> void Read(T& value) { m_pkIstr->Read(&value, sizeof(T)); }
 };
-class NiKeyBasedInterpolator;
 class NiObject;
-class NiQuatTransform;
 class NiStream;
 extern void NiKeyBasedInterpolator_LoadBinary(NiKeyBasedInterpolator *self, class NiStream & kStream);
 extern void MemoryManager_UpdateInitState(char * apInstanceBuffer, unsigned int * apuiInitFence);
@@ -41,12 +43,6 @@ public:
     }
 };
 class NiFloatData : public NiObject {};
-class NiKeyBasedInterpolator {
-    char interpolationState[24];
-};
-class NiQuatTransform {
-    float translate[3], rotation[4], scale;
-};
 class BSTreadTransfInterpolator : public NiKeyBasedInterpolator {
     struct LinkInfo {
         LinkInfo();
@@ -172,8 +168,6 @@ struct MemoryContextScope {
     uint32_t saved;
 };
 
-class NiCloningProcess;
-class NiFloatData;
 
 class NiRefObject {
 public:

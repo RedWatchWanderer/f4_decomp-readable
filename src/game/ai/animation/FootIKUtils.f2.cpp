@@ -5,10 +5,10 @@
 #include "havok_base.h"
 #include "BSFixedString.h"
 #include "NiPoint3A.h"
+#include "types/PlayerCamera.h"
 
 // @f4 0x140fa1b80
 namespace ns_FootIKUtils_FootIKUtilFunctor_operator_call {
-class PlayerCamera;
 class hkbFootIkDriver {
 public:
   hkBool getHitSomething() const;

@@ -19,6 +19,12 @@
 #include "shared/VtableObject.h"
 #include "BSFixedString.h"
 #include "shared/FixedString.h"
+#include "types/TESImageSpace.h"
+#include "types/BGSGodRays.h"
+#include "types/BGSReferenceEffect.h"
+#include "types/BGSLensFlare.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSMaterialSwap.h"
 
 // @f4 0x14048bd70
 namespace ns_WeatherUtils_AverageColors {
@@ -438,11 +444,6 @@ public:
     (*reinterpret_cast<const Methods *const *>(this))->editorIDLength(this);
   }
 };
-class TESImageSpace : public TESForm {};
-class BGSGodRays : public TESForm {};
-class BGSReferenceEffect : public TESForm {};
-class BGSLensFlare : public TESForm {};
-class BGSSoundDescriptorForm : public TESForm {};
 class MagicItem : public TESForm {};
 class BGSShaderParticleGeometryData : public TESForm {};
 extern TESForm *TESForm_GetFormByNumericID(unsigned);
@@ -1254,7 +1255,6 @@ namespace ns_RemoveAllEqual_TESObjectSTAT {
 // addr: 0x1402d7870
 // src: public symbol RemoveAllEqual for an array of BGSMaterialSwap pointers, PC_PDB_2019 0x1402d7870
 
-class BGSMaterialSwap;
 
 // BSTArray<BGSMaterialSwap*, BSTArrayHeapAllocator>
 struct MaterialSwapArray : BSTArrayHeapAllocator, BSTArrayBase

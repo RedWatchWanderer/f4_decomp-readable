@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/hkpConstraintAtom.h"
 
 // @f4 0x1417896a0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -288,11 +289,6 @@ void hknpWorldShiftUtil::shiftBroadPhase(hknpWorld *world, const hkVector4f &req
 // @f4 0x141789ce0
 namespace ns_shiftConstraint {
 
-// src: Havok SDK hkpConstraintAtom.h (the atoms the shift touches)
-struct hkpConstraintAtom
-{
-	hkUint16 m_type;
-};
 
 struct __declspec(align(16)) hkpSetLocalTranslationsConstraintAtom : public hkpConstraintAtom
 {

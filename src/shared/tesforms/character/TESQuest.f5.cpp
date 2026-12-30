@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1405e3a70
 namespace ns_TESQuest_lambda_f1dca098_operator_call {
@@ -25,14 +26,6 @@ public:
 };
 
 
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    // src: PC_PDB_2019 0x14040f6f0
-    float GetDistanceSqFromReference(const TESObjectREFR* apRef, bool abIgnoreBounds, bool abIgnorePortals,
-        bool abUseCenter) const;
-};
 
 // src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>

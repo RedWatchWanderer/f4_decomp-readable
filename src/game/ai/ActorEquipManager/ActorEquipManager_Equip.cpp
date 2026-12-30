@@ -13,6 +13,8 @@
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/BGSEquipIndex.h"
+#include "types/TBO_InstanceData.h"
+#include "types/EquippedItemData.h"
 
 class TESBoundObject;
 
@@ -58,12 +60,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 };
 
-// src: PDB 1.10.155 (class, the virtual destructor and the reference count)
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 // src: PDB 1.10.155 (class, the members, the copy constructor and the destructor)
 class BGSObjectInstance
@@ -93,10 +89,6 @@ class BGSObjectInstanceT : public BGSObjectInstance
 {
 };
 
-// src: PDB 1.10.155 (class and the base)
-class EquippedItemData : public NiRefObject
-{
-};
 
 // src: PDB 1.10.155 (class, the base and the members)
 class BGSEquipSlot : public TESForm

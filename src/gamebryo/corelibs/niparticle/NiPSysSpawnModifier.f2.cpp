@@ -4,25 +4,13 @@
 #include <xmmintrin.h>
 #include <cmath>
 #include <math.h>
+#include "types/NiPSysSpawnModifier.h"
 
 // @f4 0x141c790b0
 namespace ns_NiPSysSpawnModifier_IsEqual {
 // NiPSysSpawnModifier::IsEqual (vtable slot 31): equal when the base class data matches and
 // the spawn counts, ratios, speed and direction chaos values are the same.
 
-struct NiPSysSpawnModifier
-{
-	char pad00[0x30];
-	uint16_t m_usNumSpawnGenerations;  // +0x30
-	char pad32[0x2];
-	float m_fPercentageSpawned;  // +0x34
-	uint16_t m_usMinNumToSpawn;  // +0x38
-	uint16_t m_usMaxNumToSpawn;  // +0x3A
-	float m_fSpawnSpeedChaos;  // +0x3C
-	float m_fSpawnDirChaos;  // +0x40
-	float m_fLifeSpan;  // +0x44
-	float m_fLifeSpanVar;  // +0x48
-};
 
 bool NiPSysModifier_IsEqual(NiPSysSpawnModifier* self, NiPSysSpawnModifier* other);
 

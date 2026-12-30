@@ -3,6 +3,7 @@
 #include "hkAabb16.h"
 #include "TESObjectREFR.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/BGSProjectileData.h"
 
 class CFilter {
   public:
@@ -96,10 +97,6 @@ class bhkWorld {
     hkRefPtr<hknpBSWorld> spWorldNP;
 };
 class TESBoundObject : public TESForm {};
-struct BGSProjectileData {
-    char trajectoryAndEffects[0x40];
-    float fForce;
-};
 class BGSProjectile : public TESBoundObject {
   public:
     char components[0xc0 - sizeof(TESBoundObject)];

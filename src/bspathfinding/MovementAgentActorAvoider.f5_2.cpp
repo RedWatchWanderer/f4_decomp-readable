@@ -16,6 +16,7 @@
 #include "shared/IMovementPlannerAgent.h"
 #include "shared/IMovementQueryActorAvoidance.h"
 #include "shared/IMovementPathManagerAgent.h"
+#include "types/IMovementParameters.h"
 
 // @f4 0x142544cd0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -36,21 +37,6 @@ namespace ns_MovementAgentActorAvoider_UpdateAvoidActors {
 struct BSTSmartPointerIntrusiveRefCount;
 
 class BSPathingRequest;
-class IMovementParameters
-{
-public:
-    virtual ~IMovementParameters();
-    virtual float GetMaxSpeed() const;
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&uiRefCount) == 0)
-            delete this;
-    }
-
-private:
-    long uiRefCount;
-};
 
 // src: PDB 1.10.155 (the member at offset 0 and its intrusive copy form)
 template <class T, class RefCountPolicy>

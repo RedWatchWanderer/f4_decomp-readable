@@ -17,6 +17,9 @@
 #include "NiPoint3A.h"
 #include "shared/HandleManager.h"
 #include "shared/BGSEquipIndex.h"
+#include "types/BGSAttackData.h"
+#include "types/BGSLocation.h"
+#include "AIProcess.h"
 
 // Q14: the game moves these point locals and temporaries with aligned 16-byte moves; the kit NiPoint3A declares no alignment
 struct __declspec(align(16)) AlignedPoint3A : public NiPoint3A
@@ -955,7 +958,6 @@ struct DamageImpactData
 };
 
 // src: PC_PDB_2019 (HitData: members at their offsets; the out-of-line constructor, destructor and set-up)
-class BGSAttackData;
 class SpellItem;
 class VATSCommand;
 class TESAmmo;
@@ -1000,14 +1002,7 @@ public:
     uint64_t unk0d8;
 };
 
-class BGSLocation;
 
-// src: PC_PDB_2019 (AIProcess: the last weapon position)
-class AIProcess
-{
-public:
-    const NiPoint3& GetWeaponLastPos(BGSEquipIndex aEquipIndex) const;
-};
 
 // src: PDB 1.10.155 (Actor: the virtual slots after the reference's; the members this function calls)
 class Actor : public TESObjectREFR

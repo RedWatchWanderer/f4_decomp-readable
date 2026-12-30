@@ -12,6 +12,8 @@
 #include "shared/QueuedObject.h"
 #include "fields/BGSQueuedTerrainDowngrade.h"
 #include "fields/BGSTerrainNode.h"
+#include "types/BGSDistantObjectBlock.h"
+#include "types/BGSQueuedTerrainUpdate.h"
 
 // @f4 0x1407c8530
 namespace ns_BGSQueuedTerrainUpgrade_ctor {
@@ -831,8 +833,6 @@ void BGSQueuedObjectUpgrade::Perform()
 }   // namespace ns_BGSQueuedObjectUpgrade_Perform
 
 // @f4 0x1407c8de0
-namespace ns_BGSQueuedObjectUpgrade_Cancel {
-class BGSDistantObjectBlock;
 
 namespace BGSBtoDB {
     struct DBTraits {};
@@ -904,14 +904,6 @@ namespace BSResource {
     };
 }
 
-class BGSQueuedTerrainUpdate {
-public:
-    virtual ~BGSQueuedTerrainUpdate();
-    virtual void Cancel();
-    uint64_t pNode;
-    uint32_t eContentType;
-    bool bCancelled;
-};
 
 class BGSQueuedObjectUpgrade : public BGSQueuedTerrainUpdate {
 public:
@@ -927,7 +919,6 @@ void BGSQueuedObjectUpgrade::Cancel() {
         NewBlocks[i].Release();
     bCancelled = true;
 }
-}   // namespace ns_BGSQueuedObjectUpgrade_Cancel
 
 // @f4 0x1407c8f40
 namespace ns_BGSQueuedObjectDowngrade_QReady {
@@ -2858,7 +2849,6 @@ uint32_t BGSQueuedObjectUpgrade::QUpdateType()
 }   // namespace ns_BGSQueuedObjectUpgrade_QUpdateType
 
 // @f4 0x1407ca900
-namespace ns_BGSQueuedTerrainDowngrade_QUpdateType {
 // src: RTTI .?AVBGSQueuedTerrainDowngrade@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSQueuedTerrainDowngrade {
@@ -2871,7 +2861,6 @@ uint32_t BGSQueuedTerrainDowngrade::QUpdateType()
 {
     return 1;
 }
-}   // namespace ns_BGSQueuedTerrainDowngrade_QUpdateType
 
 // @f4 0x1407ca910
 namespace ns_BGSQueuedTerrainInitialLoad_QUpdateType {

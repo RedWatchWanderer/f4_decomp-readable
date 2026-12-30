@@ -11,6 +11,16 @@
 #include "shared/FormFactoryBase.h"
 #include "shared/SaveSource.h"
 #include "shared/TESMagicTargetForm.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSPropertySheet.h"
+#include "types/BGSLocationRefType.h"
+#include "types/BGSForcedLocRefType.h"
+#include "types/BGSNativeTerminalForm.h"
+#include "types/BGSMaterialType.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BSWaterShaderMaterial.h"
 
 // @f4 0x140489ba0
 namespace ns_TESWaterForm_ctor {
@@ -48,56 +58,11 @@ public:
     virtual ~TESFullName();
     BGSLocalizedString fullName;   // +08
 };
-// A form's model with material swaps.  src: PC_PDB_2019 (class name)
-class BGSModelMaterialSwap : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSModelMaterialSwap();
-    virtual ~BGSModelMaterialSwap();
-    uint8_t pad08[0x38];
-};
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
 class DestructibleObjectData;
-class BGSDestructibleObjectForm : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSDestructibleObjectForm();
-    virtual ~BGSDestructibleObjectForm();
-    DestructibleObjectData* data;
-};
-// A form with keywords.  src: PC_PDB_2019 (class name)
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSKeywordForm();
-    virtual ~BGSKeywordForm();
-    uint8_t pad10[0x10];
-};
-// A form's property sheet.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class BGSPropertySheet : public BaseFormComponent {
-public:
-    BGSPropertySheet() : properties(0) {}
-    virtual ~BGSPropertySheet();
-    void* properties;   // +08
-};
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
-class BGSLocationRefType;
-class BGSForcedLocRefType : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSForcedLocRefType();
-    virtual ~BGSForcedLocRefType();
-    BGSLocationRefType* forcedType;
-};
 // A form's terminal.  src: PC_PDB_2019 (class name)
 class BGSTerminal;
-class BGSNativeTerminalForm : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSNativeTerminalForm();
-    virtual ~BGSNativeTerminalForm();
-    BGSTerminal* terminal;
-};
 
 // A form's texture.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
 class TESTexture : public BaseFormComponent {
@@ -130,12 +95,9 @@ struct WaterShaderData {
     uint8_t pad00[0xD0];
 };
 
-class BGSMaterialType;
-class BGSSoundDescriptorForm;
 class SpellItem;
 class NiTexture;
 class TESObjectACTI;
-class BSWaterShaderMaterial;
 class TESImageSpace;
 // A kind of water.  src: PC_PDB_2019 (class name, bases and layout)
 class TESWaterForm : public TESForm, public TESFullName {

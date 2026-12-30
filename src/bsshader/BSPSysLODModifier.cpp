@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <d3d11.h>
 #include <type_traits>
+#include "types/NiRTTI.h"
 
 // @f4 0x1428c7c10
 namespace ns_BSPSysLODModifier_CopyMembers {
@@ -288,7 +289,6 @@ NiPSysModifier* BSPSysLODModifier_scalar_deleting_dtor(NiPSysModifier* modifier,
 
 // @f4 0x1428c8110
 namespace ns_BSPSysLODModifier_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSPSysLODModifier_ms_RTTI;
 
 class BSPSysLODModifier {

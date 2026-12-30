@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nimain/NiBackToFrontAccumulator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "types/BSGeometry.h"
 
 // @f4 0x141bda990
 namespace ns_NiBackToFrontAccumulator_dtor {
@@ -65,7 +66,6 @@ public:
     Item* m_pkTail;                   // 08
     BSPointerAllocator m_kAllocator;  // 10
 };
-class BSGeometry;
 class NiBackToFrontAccumulator : public NiAccumulator {
 public:
     virtual ~NiBackToFrontAccumulator();

@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include <new>
 #include "NiObject.h"
+#include "hknpCollisionTypes.h"
+#include "types/hknpBackfaceCollisionModifier.h"
 
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -116,15 +118,7 @@ public:
     uint8_t cType;
 };
 
-class hknpModifier {
-public:
-    virtual ~hknpModifier();
-};
 
-class hknpBackfaceCollisionModifier : public hknpModifier {
-public:
-    virtual void getEnabledFunctions();
-};
 
 template <int N>
 class bhkBlockStreamAllocator : public hkReferencedObject {

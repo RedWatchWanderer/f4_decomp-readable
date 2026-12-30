@@ -2,12 +2,14 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 #include "hkPlanarPrelude.h"
+#include "types/hkCriticalSection.h"
+#include "types/hkcdPlanarEntity.h"
+#include "types/hkcdPlanarEntityDebugger.h"
 
 namespace hkcdPlanarGeometryPrimitives {
     template<int V0> class Collection;
 }
 template<class T0, class T1, class T2> class hkcdConvexCellsTree;
-class hkCriticalSection;
 struct hkcdBspBooleanImpl;
 class hkcdConvexCellsCollection;
 class hkcdConvexCellsTree2D;
@@ -16,8 +18,6 @@ class hkcdPlanarCsgOperand;
 namespace hkcdPlanarGeometryPrimitives {
     template<class T> class CollectionManager { public: void getUnusedCollection(hkRefPtr<T>& out); };
 }
-class hkcdPlanarEntity;
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometry;
 class hkcdPlanarGeometryBooleanUtil;
 class hkcdPlanarGeometryPlanesCollection;
@@ -39,12 +39,6 @@ public:
     struct BooleanState
     {
     };
-};
-// Havok/geometry/collide/datastructures/planar/hkcdplanarentity.h:45  (size 0x18)
-class hkcdPlanarEntity : public hkReferencedObject
-{
-public:
-    hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;   // 0x10
 };
 // Havok/geometry/collide/datastructures/planar/solid/hkcdplanarsolid.h:21  (size 0x30)
 class hkcdPlanarSolid : public hkcdPlanarEntity
@@ -298,11 +292,6 @@ public:
     void splitCell(hkcdPlanarSolid* solid, CellId cellId, hkHandle<unsigned int,268435455,hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant> splitPlaneId, CellId& insideCellIdOut, CellId& outsideCellIdOut);
     hkHandle<unsigned int,0,hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> m_boundingPolys[6];   // 0x28
     bool m_buildCellConnectivity;   // 0x40
-};
-// Havok/geometry/collide/datastructures/planar/hkcdplanarentity.h:22  (size 0x10)
-class hkcdPlanarEntityDebugger : public hkReferencedObject
-{
-public:
 };
 // Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdconvexcellstree.h:24  (size 0x28)
 template<> class hkcdConvexCellsTree<hkcdPlanarGeometryPolygonCollection::Polygon,hkHandle<unsigned int,0,hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>,hkcdPlanarGeometry> : public hkcdPlanarEntity

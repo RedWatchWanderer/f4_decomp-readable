@@ -32,6 +32,20 @@
 #include "hknpCollisionTypes.h"
 #include "NiPointer.h"
 #include "shared/KeyObject.h"
+#include "types/BSIRagdollContactListenerModifierSingleton.h"
+#include "types/bhkPhysicsSystem.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BSFadeNode.h"
+#include "TESObjectREFR.h"
+#include "types/ExtraDataList.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIterator.h"
+#include "types/hknpEvent.h"
+#include "types/hknpEventHandlerInput.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hkClass.h"
+#include "types/hknpPhysicsSystem.h"
+#include "types/BSRagdollContactListenerModifierInterface.h"
 
 // @f4 0x140f9bc80
 namespace ns_BSRagdollContactListenerModifierInterface_ctor {
@@ -141,12 +155,6 @@ struct ContactListenerData
 
 extern BSTSmallArray<ContactListenerData, 20> ContactListenerDataA_2;   // ContactListenerDataA
 
-// src: PC_PDB_2019 (BSIRagdollContactListenerModifierSingleton)
-class BSIRagdollContactListenerModifierSingleton
-{
-public:
-    virtual ~BSIRagdollContactListenerModifierSingleton();
-};
 
 extern BSIRagdollContactListenerModifierSingleton* BSIRagdollContactListenerModifierSingleton_pInstanceS;   // the registered modifier
 
@@ -185,14 +193,8 @@ void BSRagdollContactListenerModifierInterface_ProcessQueue()
 namespace ns_BSRagdollContactListenerModifierInterface_ReleaseRagdoll {
 // Types the shared headers do not carry yet.  src: PC_PDB_2019 (class names and layouts).
 
-class bhkPhysicsSystem;
 
 
-class BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
-public:
-    void* Allocate(unsigned int auiSize) const;
-    void Deallocate(void* apBlock) const;
-};
 
 // One node of the set's tree: six subtree links, the six entries they bound (the seventh holds the upper key)
 // and the entry count.  src: PC_PDB_2019 (BSTScrapSet<bhkPhysicsSystem*>::Entry, node stride 0x80)
@@ -313,11 +315,7 @@ bool BSRagdollContactListenerModifierInterface_ShouldBodiesCollideImpl_Owner::BS
 
 // @f4 0x140f9c390
 namespace ns_ShouldBodiesCollide {
-struct hknpBody;
 struct bhkNPCollisionObject { char pad[0x10]; void* node; };
-struct BSFadeNode;
-struct TESObjectREFR;
-struct ExtraDataList;
 struct BSPointerHandle_TESObjectREFR { uint32_t m0; };
 
 extern "C" {
@@ -734,37 +732,7 @@ public:
     } ExtendedBuffer;
 };
 
-// src: PDB 1.10.155 (member, the constructors and the destructor with their parameters); the copy constructor
-// member-wise and the destructor empty
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-    BSTArrayConstIterator(const BSTArrayConstIterator& aIt) : pCurrent(aIt.pCurrent) {}
 
-    bool operator!=(const BSTArrayConstIterator& aCIt) const { return pCurrent != aCIt.pCurrent; }
-
-protected:
-    const T* pCurrent;
-};
-
-// src: PDB 1.10.155 (base, the constructors, the destructor and dereference with their parameters); the copy
-// constructor member-wise and the destructor empty
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-    BSTArrayIterator(const BSTArrayIterator& aIt) : BSTArrayConstIterator<T>(aIt) {}
-
-    T& operator*() const { return const_cast<T&>(*this->pCurrent); }
-    BSTArrayIterator& operator++()
-    {
-        ++this->pCurrent;
-        return *this;
-    }
-};
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QEmpty, begin, end with their bodies as the
 // template defines them); an empty array gives a null iterator
@@ -870,12 +838,9 @@ namespace ns_SubscribeToBodyContact {
 // the hknp classes are in source files the Havok 2014.1.0 SDK does not ship
 
 class hknpBody;
-struct hknpEvent;
-struct hknpEventHandlerInput;
 struct hknpMotionManager;
 class hknpWorld;
 
-struct hknpBodyIdBaseDiscriminant;
 
 
 // src: PDB 1.10.155 (struct and its enumeration with the enumerators); the hknp source is not shipped with the Havok 2014.1.0 SDK
@@ -1233,7 +1198,6 @@ public:
 // src: PC_PDB_2019 (NiAVObject)
 
 // src: PC_PDB_2019 (hkClass)
-class hkClass;
 
 // src: PC_PDB_2019 (hknpBodyId: the body's serial and index)
 struct hknpBodyId
@@ -1733,7 +1697,6 @@ struct Table {
     }
 };
 
-class hknpPhysicsSystem;
 
 struct Owner {
     uint64_t pad00;
@@ -2040,11 +2003,6 @@ void BSTSetBase_ForEach_bhkPhysicsSystem(void* self, void* value)
 // @f4 0x140f9d880
 namespace ns_BSTScatterTableBase_ForEachImpl_bhkPhysicsSystem {
 
-class bhkPhysicsSystem
-{
-public:
-    bool ContainsBodyId(hknpBodyId bodyId) const;
-};
 
 struct PhysicsSystemEntry
 {
@@ -2139,7 +2097,6 @@ void BSTScatterTableBase_ForEachImpl_bhkPhysicsSystem(const PhysicsSystemTable* 
 // @f4 0x140f9d940
 namespace ns_BSTScatterTableKernel_GetAt_bhkPhysicsSystem_BSTSetKeyValuePolicy {
 
-class bhkPhysicsSystem : public NiObject {};
 
 
 template <class K, class V> struct BSTSetKeyValuePolicy {
@@ -4164,11 +4121,6 @@ void BSTSingletonSDM_KillSDM_BSRagdollContactListenerModifierInterface() {
 
 // @f4 0x140f9fd80
 namespace ns_BSTSingletonSDMBase_KillSDM_BSRagdollContactListenerModifierInterface {
-// BSRagdollContactListenerModifierInterface: the singleton object (destroyed through its virtual destructor).
-class BSRagdollContactListenerModifierInterface {
-public:
-    virtual ~BSRagdollContactListenerModifierInterface();
-};
 
 extern BSRagdollContactListenerModifierInterface* BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface_global;  // the singleton, constructed in a static buffer
 

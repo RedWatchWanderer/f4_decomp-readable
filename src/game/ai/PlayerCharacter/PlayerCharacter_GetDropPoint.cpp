@@ -20,6 +20,7 @@
 #include "NiPointer.h"
 #include "Setting.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/hkRefCountedProperties.h"
 
 extern "C" float asinf(float);
 
@@ -245,7 +246,6 @@ public:
     bool pickFailed;
 };
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:

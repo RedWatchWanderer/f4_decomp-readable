@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "IMovementInterface.h"
 #include "NiPoint3A.h"
+#include "types/CurrentMovementData.h"
 
 // @f4 0x1424f3eb0
 namespace ns_MovementSelectIdleUtils_PickAndPlayLargeDeltaWithPathIdle {
@@ -120,11 +121,6 @@ public:
     virtual bool IsMoving() const;   // name is a guess
 };
 
-struct CurrentMovementData
-{
-    __declspec(align(16)) NiPoint3A kUnknown00;
-    __declspec(align(16)) NiPoint3A kUnknown10;
-};
 
 struct DesiredMovementData
 {

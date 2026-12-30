@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 extern "C" const unsigned char std_Func_impl_vftable_lambda_9656ec23[];
 
@@ -19,10 +20,6 @@ namespace BSContainer
 }
 
 
-struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase
-{
-    void* Allocate(unsigned int size) const;
-};
 
 template <class T, class TAllocator, unsigned int PageCapacity>
 class BSTObjectArena : protected TAllocator

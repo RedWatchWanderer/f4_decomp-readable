@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "types/NiCloningProcess.h"
 
 // @f4 0x141c6d0d0
 namespace ns_NiPSysColliderManager_CreateClone {
@@ -22,7 +23,6 @@ struct ScopedMemoryContext
 
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-class NiCloningProcess;
 
 class NiRefObject
 {

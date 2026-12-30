@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <intrin.h>
+#include "types/hkThread.h"
 
 // @f4 0x14174e1a0
 namespace ns_hkThread_ctor {
@@ -100,21 +101,13 @@ uint32_t hkThread_getStatus(ThreadState* state)
 }   // namespace ns_hkThread_getStatus
 
 // @f4 0x14174e2e0
-namespace ns_hkThread_getMyThreadId {
 // src: PC_PDB_2019 0x14174e2e0
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-// Thread utilities of the engine.
-class hkThread
-{
-public:
-    static size_t getMyThreadId();
-};
 
 // src: PC_PDB_2019 0x14174e2e0
 size_t hkThread::getMyThreadId()
 {
     return static_cast<size_t>(GetCurrentThreadId());
 }
-}   // namespace ns_hkThread_getMyThreadId

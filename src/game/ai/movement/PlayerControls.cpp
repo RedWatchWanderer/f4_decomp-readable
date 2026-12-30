@@ -36,6 +36,14 @@
 #include "AIProcess.h"
 #include "fields/PlayerControls.h"
 #include "fields/PlayerCharacter.h"
+#include "Actor.h"
+#include "types/BGSAction.h"
+#include "types/ControlMap.h"
+#include "types/EquippedWeapon.h"
+#include "TESForm.h"
+#include "types/BGSEquipSlot.h"
+#include "types/EquippedItemData.h"
+#include "types/EquippedItem.h"
 
 // @f4 0x140f421e0
 namespace ns_PlayerControls_lambda_3917b636_operator_call {
@@ -647,7 +655,6 @@ float PlayerControls_GetLerpGraphValue(const SampleTable& table, int channel, fl
 // @f4 0x140f42ef0
 namespace ns_PlayerControls_CanPerformAction {
 // Private types until the shared headers define them.
-class BGSAction;
 enum DEFAULT_OBJECT { DEFAULT_OBJECT_NONE = 0 };
 
 class BSFixedString {
@@ -1389,7 +1396,6 @@ extern PlayerCharacter* pPlayer_2;
 bool PlayerCharacter_GetAIControlledFromPosition(PlayerCharacter* player);
 bool PlayerCharacter_GetAIControlledToPosition(PlayerCharacter* player);
 
-struct ControlMap;
 extern ControlMap* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 bool PlayerCamera_QCameraEquals(ControlMap* map, uint32_t context);
 bool Actor_GetKillQueued();
@@ -1984,13 +1990,11 @@ int PlayerControls_lambda_bc01fd13_operator_call(TypeMatcher* matcher, Form** sl
 
 // @f4 0x140f46a00
 namespace ns_PlayerControls_lambda_47f80438_operator_call {
-struct EquippedWeapon;
 
 // BSTArray<EquippedWeapon,BSScrapArrayAllocator>::Add
 extern "C" void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* aArray, const EquippedWeapon* aItem);
 
 // An equipped item holds its weapon object at offset 0.
-class TESForm;
 struct EquippedItem {
     TESForm* pObject;
 };
@@ -2016,14 +2020,6 @@ struct TESObjectWEAP {
     char type;
 };
 
-class BGSEquipSlot;
-class EquippedItemData;
-struct EquippedItem {
-    BGSObjectInstance Item;
-    const BGSEquipSlot* pEquipSlot;
-    BGSEquipIndex EquipIndex;
-    EquippedItemData* spData;
-};
 
 // <lambda_e75f3b231a2440cb42b1ad1732580a28>::operator()  // src: PDB 1.10.155
 int PlayerControls_lambda_e75f3b23_operator_call(const void* pLambda, const EquippedItem* arEquippedItem)
@@ -4441,9 +4437,7 @@ struct ActorMagicCaster : MagicCaster
     uint8_t pad48[0x208];
 };
 
-struct TESObjectREFR;
 struct MagicItem;
-struct Actor;
 struct PlayerCharacter;
 struct BSTEventSource_SpellAttackEvent;
 

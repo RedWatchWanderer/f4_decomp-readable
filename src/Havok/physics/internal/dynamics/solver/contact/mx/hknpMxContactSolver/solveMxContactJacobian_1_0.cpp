@@ -4,6 +4,7 @@
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #include "hknpCollisionTypes.h"
+#include "types/hkBlockStreamCommandWriter.h"
 
 // src: PC_PDB_2019 hknpContactFrictionJacobian, hknpSolverStep and contact data layouts.
 // Both m_padding fields are part of the recorded layouts.
@@ -460,15 +461,6 @@ struct hknpContactSolverEvent : hknpBinaryBodyEvent {
     }
 };
 
-// slot1 to slot3 and slot5 to slot6 are our names for uncalled virtual entries.
-class hkBlockStreamCommandWriter {
-public:
-    virtual ~hkBlockStreamCommandWriter();
-    virtual void slot1();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject();
-    virtual void exec(const hkCommand &command);
-};
 
 // Our extension names the solver slots after the five methods in the shared header.
 class ContactSolverModifier : public hknpModifier {

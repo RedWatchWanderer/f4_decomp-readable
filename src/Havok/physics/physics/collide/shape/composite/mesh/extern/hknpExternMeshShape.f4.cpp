@@ -1,16 +1,12 @@
 // Functions of Havok/physics/physics/collide/shape/composite/mesh/extern/hknpExternMeshShape in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hknpExternMeshShapeGeometry.h"
+#include "types/hknpExternMeshShapeData.h"
 
 // @f4 0x141e253e0
 namespace ns_hknpExternMeshShape_ctor_bool {
-class hknpExternMeshShapeGeometry : public hkReferencedObject
-{
-};
 
-struct hknpExternMeshShapeData : public hkReferencedObject
-{
-};
 
 class hknpCompositeShape : public hkReferencedObject
 {

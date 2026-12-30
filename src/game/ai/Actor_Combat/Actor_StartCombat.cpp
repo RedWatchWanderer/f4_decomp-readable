@@ -1,6 +1,7 @@
 #include "Actor.h"
 #include "AIProcess.h"
 #include "BSSpinLock.h"
+#include "types/BGSAction.h"
 
 class TESFaction;
 class CombatGroup;
@@ -11,7 +12,6 @@ class CombatManager;
 class BGSScene;
 class MenuTopicManager;
 class BGSDefaultObjectManager;
-class BGSAction;
 class CombatController;
 
 enum ACTOR_ASSISTANCE : int;

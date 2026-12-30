@@ -32,6 +32,11 @@
 #include "shared/CombatPathingSearchPolicyStandard.h"
 #include "shared/CombatPathingGoalPolicy.h"
 #include "BSScrapArray.h"
+#include "IMovementState.h"
+#include "ActorState.h"
+#include "types/TESCombatStyle.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/BSNavmesh.h"
 
 // @f4 0x1410e0360
 namespace ns_CombatBehaviorContextAvoidThreat_CheckShouldDodge {
@@ -96,27 +101,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 };
 
 
-class IMovementState : public IMovementInterface
-{
-public:
-    bool CanStrafe() const;
-};
 
-// src: PC_PDB_2019 ActorState  (game/ai/actorstate.h)
-class ActorState : public IMovementState
-{
-public:
-    unsigned int nMoveMode : 14;
-    unsigned int nFlyState : 3;
-    unsigned int nLifeState : 4;
-    unsigned int nKnockState : 4;
-    unsigned int nMeleeAttackState : 3;
-    unsigned int bTalkingToPlayer : 1;
-    unsigned int bForceRun : 1;
-    unsigned int bForceSneak : 1;
-    unsigned int bHeadTracking : 1;
-    unsigned int uiStateFlags;
-};
 
 // The flight states an actor can be in: only an actor on the ground, or one perched on something,
 // is in a position to dodge.
@@ -261,7 +246,6 @@ public:
 float CombatAIFormulas_CalcDodgeChance(const Actor* apActor);
 
 class CombatBehaviorController;
-class TESCombatStyle;
 
 // src: PC_PDB_2019 CombatController  (game/ai/combat/combatcontroller.h)
 class CombatController
@@ -334,7 +318,6 @@ public:
     unsigned int uiSize;
 };
 
-class CombatBehaviorTreeNode;
 
 // src: PC_PDB_2019 CombatFlagsT<T>  (game/ai/combat/combatdefs.h)
 template <class T>
@@ -829,7 +812,6 @@ public:
     unsigned int uiSize;
 };
 
-class CombatBehaviorTreeNode;
 
 // src: PC_PDB_2019 CombatFlagsT<T>  (game/ai/combat/combatdefs.h)
 template <class T>
@@ -1551,7 +1533,6 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyAvoidThreat, CombatPathingSearchPoli
 namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyStandard {
 // src: PC_PDB_2019 0x1410eb200
 
-class BSNavmesh;
 class CombatNavmeshSearchNode {
 public:
     BSNavmesh* pTri;

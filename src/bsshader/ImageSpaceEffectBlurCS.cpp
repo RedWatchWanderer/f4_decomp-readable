@@ -1,5 +1,7 @@
 // Functions of bsshader/ImageSpaceEffectBlurCS in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/ImageSpaceTexture.h"
+#include "types/ImageSpaceEffectParam.h"
 
 // @f4 0x1428d3130
 namespace ns_ImageSpaceEffectBlurCS_ctor {
@@ -123,11 +125,6 @@ void ImageSpaceEffectBlurCS_dtor(Object* apThis)
 
 // @f4 0x1428d3520
 namespace ns_ImageSpaceEffectBlurCS_UpdateParams {
-// src: PC_PDB_2019 (class name)
-class ImageSpaceTexture {
-public:
-    void GetDimensions(int& aiWidth, int& aiHeight) const;
-};
 
 // src: PC_PDB_2019 (class name)
 class ImageSpaceShaderParam {
@@ -141,7 +138,6 @@ public:
 };
 
 // src: PC_PDB_2019 (class name)
-class ImageSpaceEffectParam;
 
 extern float ImageSpaceEffectBlurCS_fBrightPassThresh;   // blur setting
 extern float ImageSpaceEffectBlurCS_fBrightPassOffset;   // blur setting

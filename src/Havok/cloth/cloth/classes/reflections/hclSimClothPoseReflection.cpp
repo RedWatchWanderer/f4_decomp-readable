@@ -78,15 +78,6 @@ extern const unsigned char hkBaseObject_vftable[];
 extern unsigned __int64 hkContainerHeapAllocator_s_alloc;
 extern "C" void hkStringPtr_dtor(void* name);
 
-// Havok memory allocator: bufFree is the fifth virtual, at offset 0x20.  // src: PDB 1.10.155
-struct hkMemoryAllocator
-{
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 // hclSimClothPose  // src: PDB 1.10.155
 class hkVector4f;

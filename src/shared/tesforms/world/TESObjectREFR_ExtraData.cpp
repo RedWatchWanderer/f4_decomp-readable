@@ -51,6 +51,16 @@
 #include "shared/Visitor.h"
 #include "shared/TESLeveledList.h"
 #include "shared/ReadWriteLock.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSKeyword.h"
+#include "types/ContainerItemExtra.h"
+#include "types/BGSSoundKeywordMapping.h"
+#include "types/TESObjectCELL.h"
+#include "types/DoorTeleportData.h"
+#include "Actor.h"
+#include "types/ActorCause.h"
+#include "types/BSMultiBoundRoom.h"
+#include "types/BGSLocationRefType.h"
 
 // @f4 0x14047ba30
 namespace ns_TESObjectREFR_ExtraData_lambda_3917b636_operator_call {
@@ -1224,11 +1234,9 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class BGSSoundKeywordMapping;
 
 
 // src: PC_PDB_2019 (BaseExtraList)
-class BSExtraData;
 class BaseExtraList
 {
 public:
@@ -1985,7 +1993,6 @@ struct HandleRefObject
     volatile long count;              // 0x08
 };
 
-struct ExtraDataList;
 
 struct Form
 {
@@ -2001,7 +2008,6 @@ struct ExtraHandle
     uint32_t handle;                  // 0x08
 };
 
-class TESObjectCELL;
 struct TESObjectREFR
 {
     char pad00[0x1a];
@@ -2171,9 +2177,7 @@ public:
 
 
 
-class DoorTeleportData;
 class TESObjectREFR;
-class TESObjectCELL;
 
 // src: PC_PDB_2019 (ExtraDataList)
 class ExtraDataList
@@ -2206,12 +2210,6 @@ public:
 
 extern BGSEncounterZone* BGSEncounterZone_pNoZone;   // the default encounter zone
 
-// src: PC_PDB_2019 (TESObjectCELL::GetOwnershipRank)
-class TESObjectCELL
-{
-public:
-    int GetOwnershipRank() throw();
-};
 
 // src: PC_PDB_2019 (TESObjectREFR, 272 bytes: its BSHandleRefObject at 0x20, spExtraList at 0x100)
 class TESObjectREFR
@@ -2620,7 +2618,6 @@ void TESObjectREFR_SetEncounterZone(Object* apThis)
 namespace ns_TESObjectREFR_GetCalcLevel_bool {
 class BGSEncounterZone;
 class TESWorldSpace;
-class Actor;
 
 extern BGSEncounterZone* BGSEncounterZone_pNoZone;
 extern Actor* pPlayer_2;
@@ -2628,11 +2625,6 @@ extern unsigned short ileveladjust;
 extern int iCalcLevelAdjustUp_uValue_str;
 extern unsigned short iCalcLevelAdjustDown_uValue_str;
 
-class Actor
-{
-public:
-    unsigned short GetLevel() const;
-};
 
 class BGSEncounterZone
 {
@@ -2834,13 +2826,7 @@ namespace ns_TESObjectREFR_SetActorCause {
 
 
 // Private stand-ins until include/ has the types.
-class ActorCause;
 
-class ExtraDataList
-{
-public:
-    void SetActorCauseExtra(ActorCause* cause);
-};
 
 // Bethesda's intrusive smart pointer (after CommonLibF4 BSTSmartPointer.h).
 template <class T>
@@ -2872,9 +2858,6 @@ void TESObjectREFR::SetActorCause(ActorCause* cause)
 
 // @f4 0x14047f740
 namespace ns_TESObjectREFR_GetActorCause {
-class BSExtraData;
-class ExtraDataList;
-class ActorCause;
 
 BSExtraData* GetActorCauseExtraData(const ExtraDataList* list);
 
@@ -3012,7 +2995,6 @@ unsigned __int64 TESObjectREFR_AddTeleport(Object* apThis)
 
 // @f4 0x14047fbc0
 namespace ns_TESObjectREFR_RemoveTeleport {
-class ExtraDataList;
 class Owner;
 
 class BSExtraData {
@@ -4015,7 +3997,6 @@ class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 class TESBoundObject;
-class BSMultiBoundRoom;
 
 // src: Gamebryo NiPointer<T> (for references released through the handle ref count)
 template <class T>
@@ -4272,16 +4253,11 @@ uint64_t TESObjectREFR_GetBaseLocationRefType(uint64_t self)
 
 // @f4 0x140480d10
 namespace ns_TESObjectREFR_HasLocationRefType {
-class BGSLocationRefType;
 class BGSForcedLocRefType : public BaseFormComponent {
 public:
     BGSLocationRefType* forcedType;
 };
 extern "C" BaseFormComponent* TESForm_GetFormComponent_2(TESForm*, uint32_t);
-class ExtraDataList {
-public:
-    bool HasLocationRefType(const BGSLocationRefType*) const;
-};
 class TESBoundObject : public TESForm {};
 class TESObjectREFR : public TESForm {
 public:
@@ -4308,7 +4284,6 @@ bool TESObjectREFR::HasLocationRefType(BGSLocationRefType* type) const
 // @f4 0x140480d80
 namespace ns_TESObjectREFR_GetLocRefTypeArray {
 
-class BSExtraData;
 struct ExtraDataList
 {
     void* records;
@@ -4432,7 +4407,6 @@ add:
 namespace ns_TESObjectREFR_CheckUsesExternalEmittance {
 // Private type for TESObjectREFR (not in shared headers yet, flagged Q5)
 class TESBoundObject;
-class ExtraDataList;
 struct TESObjectREFR { // src: PDB 1.10.155
     void* vtable;              // +0x00
     char pad8[0xD8];           // +0x08 to +0xE0
@@ -4655,8 +4629,6 @@ extern "C" bool TESObjectREFR_AreRefLinksCircular(Cls* self)
 
 // @f4 0x140481000
 namespace ns_TESObjectREFR_GetLinkedRef {
-class BGSKeyword;
-class ExtraDataList;
 
 class TESObjectREFR;
 
@@ -7299,7 +7271,6 @@ namespace BSContainer {
 int GetProjectileSourceCategory(const TESForm* apForm);
 
 // src: PC_PDB_2019 (LEVELED_OBJECT)
-class ContainerItemExtra;
 struct LEVELED_OBJECT
 {
     TESForm* pForm;             // 00

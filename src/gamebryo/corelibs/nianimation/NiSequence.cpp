@@ -11,6 +11,9 @@
 #include "shared/OwnedRef.h"
 #include "shared/NiTMallocInterface.h"
 #include "shared/NiTNewInterface.h"
+#include "types/NiTextKeyExtraData.h"
+#include "types/NiTransformController.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c44c90
 namespace ns_NiSequence_LoadBinary {
@@ -46,7 +49,6 @@ struct NiStream
     NiBinaryStream* m_pkIstr; // 0x398
 };
 
-class NiTextKeyExtraData;
 struct NiSequence
 {
     char _padNiObject[0x10];                // NiObject base
@@ -379,7 +381,6 @@ protected:
     char pad0[8];
 };
 
-class NiTransformController;
 
 class RefCounted {
 public:
@@ -1023,7 +1024,6 @@ void NiTNewInterface_NiPointer_NiTransformController_Deallocate(RefCounted** ite
 
 // @f4 0x141c45cb0
 namespace ns_NiSequence_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiSequence_ms_RTTI;
 
 class NiSequence {

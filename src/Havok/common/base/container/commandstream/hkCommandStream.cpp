@@ -11,21 +11,13 @@
 #include "shared/Pointer.h"
 #include "shared/hkObj.h"
 #include "havok_base.h"
+#include "types/hkSecondaryCommandDispatcher.h"
 
 // @f4 0x1417696d0
 namespace ns_hkBlockStreamCommandWriter_ctor {
 // src: PC_PDB_2019 0x1417696d0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class hkSecondaryCommandDispatcher
-{
-public:
-    hkSecondaryCommandDispatcher() : m_memSizeAndRefCount((uint32_t)0xffff0001) {}
-    virtual ~hkSecondaryCommandDispatcher();
-
-    uint32_t m_memSizeAndRefCount;   // 08
-    uint8_t pad0C[0x4];
-};
 
 struct hkBlockStream_hkCommand_Writer
 {

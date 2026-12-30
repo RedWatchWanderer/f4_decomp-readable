@@ -21,7 +21,6 @@ void cleanupLoadedObjecthclUpdateAllVertexFramesOperator(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthclUpdateAllVertexFramesOperator
 
 // @f4 0x141e04160
-namespace ns_hclUpdateAllVertexFramesOperator_ctor_hkFinishLoadedObjectFlag {
 // The default constructor of hclUpdateAllVertexFramesOperator: the hclOperator part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (12).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -57,7 +56,6 @@ hclUpdateAllVertexFramesOperator::hclUpdateAllVertexFramesOperator()
 {
     type = 12;
 }
-}   // namespace ns_hclUpdateAllVertexFramesOperator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141e04340
 namespace ns_hclUpdateAllVertexFramesOperator_operator_delete {

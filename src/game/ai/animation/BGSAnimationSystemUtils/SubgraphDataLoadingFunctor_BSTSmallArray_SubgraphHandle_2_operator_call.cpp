@@ -8,6 +8,10 @@
 #include <new>
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/BSIRagdollDriver.h"
+#include "types/BGSKeyword.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSBoneLODSetting.h"
+#include "AIProcess.h"
 
 namespace BSContainer
 {
@@ -130,7 +134,6 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 {
 };
 
-class BGSKeyword;
 
 namespace BGSAnimationSubGraphDataSingleton
 {
@@ -219,13 +222,11 @@ public:
 };
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 struct BSMovementDataChangedEvent;
 struct BSSubGraphActivationUpdate;
 class BSTransformDeltaEvent;
 struct BSFlattenedBoneRef;
 class BShkNonTransformController;
-struct BSBoneLODSetting;
 class hkbEventPayload;
 class NiAVObject;
 class BShkbAnimationGraphSwapData;
@@ -307,11 +308,6 @@ namespace BSBehaviorGraphSwapUtils
     bool ConvertFromSubGraphHandleToID(const SubgraphHandle& arHandle, SubgraphIdentifier& arIdentifier);
 }
 
-class AIProcess
-{
-public:
-    bool AddSubGraphIdleManagerRoot(const BSFixedString& arGraphName, bool abFirst, const SubgraphIdentifier& arIdentifier);
-};
 
 namespace
 {

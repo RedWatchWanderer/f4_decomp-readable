@@ -27,6 +27,21 @@
 #include "shared/BSTArrayIterator.h"
 #include "NiAVObject.h"
 #include "shared/NiFrustum.h"
+#include "types/BSMultiBound.h"
+#include "types/BSPortalGraph.h"
+#include "types/BSLight.h"
+#include "types/BSCullingProcess.h"
+#include "types/NiNode.h"
+#include "types/BSPortalGraphEntry.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSFadeNode.h"
+#include "types/BSGeometry.h"
+#include "types/BSLines.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/BSTriShape.h"
+#include "types/NiCloningProcess.h"
 
 // @f4 0x14280ddc0
 namespace ns_BSDeferredDecal_BSDFDecal_ctor_float {
@@ -470,11 +485,6 @@ public:
     BSResource::EntryBase* pEntry;   // 0x0
 };
 
-class BSMultiBound
-{
-public:
-    virtual ~BSMultiBound();
-};
 
 namespace BSDeferredDecal
 {
@@ -661,7 +671,6 @@ public:
 };
 
 class NiTexture : public NiRefObject {};
-class BSPortalGraph;
 namespace BSDeferredDecal { class BSDFDecal : public NiRefObject {}; }
 
 class ShadowSceneNode : public NiNode {
@@ -1089,15 +1098,7 @@ public:
     }
 };
 
-class BSLight : public NiRefObject {
-};
-class BSCullingProcess;
 
-class NiNode {
-public:
-    virtual ~NiNode();
-    char pad08[0x138];
-};
 
 class ShadowSceneNode : public NiNode {
 public:
@@ -1190,7 +1191,6 @@ public:
 
 class BSLight;
 class BSPortalGraph;
-class BSPortalGraphEntry;
 class ShadowSceneNode;
 
 extern ShadowSceneNode* BSShaderManager_St;
@@ -1499,15 +1499,6 @@ namespace ns_ShadowSceneNode_UpdateOcclusionPlaneVisibility {
 // src: PC_PDB_2019 0x1428128e0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and enumerator names, slots, layouts)
 
-class BSDynamicTriShape;
-class BSFadeNode;
-class BSGeometry;
-class BSLines;
-class BSMultiBoundNode;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class BSTriShape;
-class NiCloningProcess;
 class NiControllerManager;
 class NiGeometry;
 class NiLight;
@@ -1724,25 +1715,6 @@ struct ScopedMemoryContext {
 
 extern const float real_3f000000;
 
-template <class T>
-class NiPointer {
-public:
-  NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-
-  T *m_pObject;
-};
 
 struct FogColor {
   float r, g, b;
@@ -1804,7 +1776,6 @@ void ShadowSceneNode::SetFogProperty(BSFogProperty *apFog) {
 
 // @f4 0x1428145c0
 namespace ns_BSTArray_ConditionalRemove_lambda_024759aa {
-class BSLight;
 
 namespace BSContainer
 {
@@ -1908,10 +1879,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (BSLight, a NiRefObject); only the reference count is used here
-class BSLight : public NiRefObject
-{
-};
 
 // The functor the light list update hands to ConditionalRemove.  src: PC_PDB_2019 (<lambda_024759aa3974c863099415bbd0383369>)
 struct lambda_024759aa3974c863099415bbd0383369

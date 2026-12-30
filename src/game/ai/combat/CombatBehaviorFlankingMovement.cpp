@@ -92,6 +92,13 @@
 #include "shared/CombatPathingGoalPolicySearch.h"
 #include "shared/CombatPathingSearchPolicyCharge.h"
 #include "shared/CombatPathingSearchPolicyWithdraw.h"
+#include "types/BSNavmesh.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/CombatPathingGoalPolicyReturnToCombatArea.h"
+#include "types/CombatPathingGoalPolicyInvestigateLocation.h"
+#include "types/CombatPathingGoalPolicyDistract.h"
+#include "types/CombatPathingGoalPolicyFindTargetLocation.h"
+#include "types/CombatPathingGoalPolicyFlank.h"
 
 // @f4 0x141117070
 namespace ns_CombatBehaviorFlankingMovement_lambda_3763db3e_ctor {
@@ -1443,11 +1450,7 @@ uint32_t CombatPathingSearchPolicyFlank_GetNodeKey(Context* context, const Posit
 
 // @f4 0x14111c190
 namespace ns_CombatPathingSearchPolicyFlank_CalculateCost {
-class BSNavmesh;
 
-struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
-    int edge;
-};
 
 struct BSFastNavmeshTriLocation {
     BSFastNavmeshTriHandle handle;
@@ -10202,23 +10205,10 @@ public:
 };
 
 // src: RTTI (goal policies whose request copy is not inlined)
-class CombatPathingGoalPolicyReturnToCombatArea;
-class CombatPathingGoalPolicyInvestigateLocation;
 class CombatPathingSearchPolicyCharge;
-class CombatPathingGoalPolicyDistract;
 class CombatPathingSearchPolicyDistract;
-class CombatPathingGoalPolicyFindTargetLocation;
-class CombatPathingGoalPolicyFlank;
 class CombatPathingSearchPolicyFlank;
 
-// src: RTTI (CombatPathRequestGeneric<Goal, Search>)
-template <class Goal, class Search>
-class CombatPathRequestGeneric {
-public:
-    CombatPathSmartPointer request;
-    Goal goal;
-    Search search;
-};
 
 // src: RTTI (CombatPathRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea, ...>: its copy constructor is a call)
 template <>

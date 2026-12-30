@@ -84,6 +84,66 @@
 #include "NiPoint4.h"
 #include "fields/TESObjectREFR.h"
 #include "fields/NiNode.h"
+#include "types/BGSLocation.h"
+#include "types/DoorTeleportData.h"
+#include "types/TESObjectCELL.h"
+#include "types/ExtraDataList.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/BaseExtraList.h"
+#include "types/BGSRefAlias.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/NiRTTI.h"
+#include "types/NiTimeController.h"
+#include "types/BSLight.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
+#include "shared/NiColorA.h"
+#include "types/BGSPrimitive.h"
+#include "types/NiControllerSequence.h"
+#include "types/NiControllerManager.h"
+#include "types/ExtraSayToTopicInfo.h"
+#include "BSSoundHandle.h"
+#include "types/FORM_ENUM_STRING.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BGSSoundOutput.h"
+#include "types/BGSInventoryItem.h"
+#include "types/BGSLocationRefType.h"
+#include "types/AnimationObjects.h"
+#include "types/BGSDecalGroup.h"
+#include "types/BSMultiBoundRoom.h"
+#include "types/BSOcclusionShape.h"
+#include "types/BSPortal.h"
+#include "types/BSPortalGraph.h"
+#include "types/NiNode.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/TESWaterForm.h"
+#include "types/TESWaterSystem.h"
+#include "types/BGSScene.h"
+#include "types/TESTopic.h"
+#include "types/NiCamera.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BSAudioManager.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hknpCollisionQuery.h"
+#include "shared/hknpCollisionQueryContext.h"
+#include "types/ExtraTeleport.h"
+#include "types/ExtraEnableStateParent.h"
+#include "types/ExtraLinkedRef.h"
+#include "types/ExtraActivateRef.h"
+#include "types/ExtraMultiBoundRef.h"
+#include "types/REFR_LOCK.h"
+#include "types/TESTopicInfo.h"
+#include "types/BSFixedStringCS.h"
+#include "types/SubtitleManager.h"
+#include "types/BSInputEnableManager.h"
+#include "types/DialogueItem.h"
+#include "types/ExtraLight.h"
+#include "types/BSFadeNode.h"
+#include "shared/Container.h"
+#include "types/CALCED_OBJECT.h"
+#include "types/TESObject.h"
+#include "types/TESContainer.h"
+#include "types/BGSEquipSlot.h"
 
 // @f4 0x1403eb0c0
 namespace ns_TESObjectREFR_lambda_3917b636_operator_call {
@@ -447,7 +507,6 @@ namespace ns_TESObjectREFR_InitializeData {
 extern void* pSaveLoadGame;
 extern __declspec(thread) uint32_t BGSSaveLoadGame_iThreadSpecificFlags;
 
-class TESWaterForm;
 struct LOADED_REF_DATA {
     uint64_t unk00;
     uint64_t unk08;
@@ -498,7 +557,6 @@ void TESObjectREFR::InitializeData() {
 
 // @f4 0x1403ebdb0
 namespace ns_TESObjectREFR_ClearData {
-class TESObjectCELL;
 class TESActorBase;
 class TESBoundObject : public TESForm {};
 class TESActorBase : public TESBoundObject {};
@@ -548,10 +606,6 @@ public:
 class TESDataHandler {
 public:
   bool IsFormIDCreated(unsigned);
-};
-class TESObjectCELL {
-public:
-  void ClearPortalGraph();
 };
 class TES {
 public:
@@ -641,12 +695,7 @@ void BSReadWriteLock_LockForWrite(void* lock);
 
 
 
-class ExtraTeleport : public BSExtraData {};
-class ExtraEnableStateParent : public BSExtraData {};
 class ExtraRandomTeleportMarker : public BSExtraData {};
-class ExtraLinkedRef : public BSExtraData {};
-class ExtraActivateRef : public BSExtraData {};
-class ExtraMultiBoundRef : public BSExtraData {};
 
 struct BaseExtraList
 {
@@ -1380,7 +1429,6 @@ public:
 
 extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;  // the invalid (null) reference handle
 
-struct REFR_LOCK;
 
 class DoorTeleportData
 {
@@ -1785,7 +1833,6 @@ public:
   unsigned char eState;
   BSSoundHandle() : iSoundID(~0u), bAssumeSuccess(false), eState(0) {}
 };
-class ExtraDataList;
 class TESWaterSystem;
 class TESObjectREFR;
 extern bool bhkWorld_UpdatePosition(NiAVObject *apObject, bool abRecurse, bool abForce);
@@ -2179,11 +2226,7 @@ void TESObjectREFR_AdvanceDialogueMenu()
 // @f4 0x1403eef10
 namespace ns_TESObjectREFR_SayForceGoodbyeGreetingToPlayer {
 class TESObjectREFR;
-class TESTopic;
-struct TESTopicInfo;
 struct DialogueItem;
-struct BSFixedStringCS;
-struct SubtitleManager;
 struct Subobject;
 struct LocalArg;
 
@@ -2838,7 +2881,6 @@ class NiControllerSequence;
 class NiObjectNET;
 class NiUpdateData;
 class TES;
-class TESObjectCELL;
 class TESObjectREFR;
 extern bool IAnimationGraphManagerHolder_HasAnimationGraphManager(IAnimationGraphManagerHolder const *self) throw();
 extern bool BSUtilities_HasMorpherController(class NiObjectNET *apObj) throw();
@@ -2859,7 +2901,6 @@ extern void NiAVObject_Update(NiAVObject *self, class NiUpdateData &arData) thro
 extern class NiControllerSequence *
 NiControllerManager_GetSequenceByName(NiControllerManager *self,
               class BSFixedString const &kName) throw();
-class NiCamera;
 class NiUpdateData {
 public:
   float time;
@@ -3579,7 +3620,6 @@ struct TESForm {
     uint8_t formType;
 };
 
-struct ExtraDataList;
 bool ExtraDataList_GetLight(ExtraDataList* list, ObjectPair* pair) throw();
 void BSShaderManager_ClearAllShaderPassStages() throw();
 
@@ -5645,9 +5685,6 @@ void TESObjectREFR_SetRefPersists(TESObjectREFR* reference, bool disabled)
 
 // @f4 0x1403f4ee0
 namespace ns_TESObjectREFR_MustRefPersist {
-class BGSLocation;
-class DoorTeleportData;
-struct TESObjectCELL;
 class TESFileArray;
 struct TESForm {
   virtual ~TESForm();
@@ -5749,10 +5786,6 @@ struct BGSDefaultObjectManager {
   TESForm* defaultA;
   TESForm* defaultB;
 };
-struct ExtraDataList {
-  BGSLocation* GetLocation() const;
-};
-class LOADED_REF_DATA;
 class BGSInventoryList;
 struct TESObjectREFR : TESForm {
   bool MustRefPersist(bool abCheckUserList);
@@ -6073,11 +6106,6 @@ void TESObjectREFR_RemoveParentsFromPersistentChildren(TESObjectREFR* apThis)
 
 // @f4 0x1403f51d0
 namespace ns_TESObjectREFR_IsPromoted {
-struct BaseExtraList {
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
-};
 struct PromotedOwners : BSTArrayHeapAllocator, BSTArrayBase {
 };
 struct ExtraPromotedRef : BSExtraData {
@@ -6513,7 +6541,6 @@ bool TESObjectREFR_CanBeActivateParent(Form* form, Other* other)
 
 // @f4 0x1403f54c0
 namespace ns_TESObjectREFR_CanBeEnableParent {
-struct BGSRefAlias;
 
 struct TESForm {
     virtual ~TESForm();
@@ -6850,7 +6877,6 @@ class NiExtraDataContainer;
 class NiCollisionObject;
 class NiTriStrips;
 class BSTriShape;
-class BSDynamicTriShape;
 class BSSegmentedTriShape;
 class BSSubIndexTriShape;
 class NiGeometry;
@@ -8322,7 +8348,6 @@ namespace ns_TESObjectREFR_RandomizeAddons {
 // has them, with offset names for the ranges this function does not touch.
 
 class NiNode;
-class NiRTTI;
 
 
 // src: PDB 1.10.155 (NiTObjectArray over NiTArray: member names and accessors)
@@ -8351,15 +8376,6 @@ public:
     virtual const NiNode* IsNode() const;
 };
 
-// src: RTTI; members from PDB 1.10.155
-class NiTimeController : public NiObject
-{
-public:
-    uint8_t                     unknown010[0x8];
-    float                       m_fPhase;   // 18
-    uint8_t                     unknown01C[0x24];
-    NiPointer<NiTimeController> m_spNext;   // 40
-};
 
 // src: RTTI; members from PDB 1.10.155
 class NiObjectNET : public NiObject
@@ -8470,7 +8486,6 @@ public:
 };
 
 class NiLight : public NiAVObject {};
-class BSLight;
 
 class TESObjectREFR;
 class TESObjectLIGH {
@@ -8831,8 +8846,6 @@ void TESObjectREFR_HasEffectKeyword(Object* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x1403f7040
 namespace ns_TESObjectREFR_AddKeyword {
-class BGSKeyword;
-class TBO_InstanceData;
 
 class ExtraDataList {
 public:
@@ -8991,7 +9004,6 @@ public:
 };
 
 
-class BSExtraData;
 class BaseExtraList
 {
 public:
@@ -9203,8 +9215,6 @@ namespace ns_TESObjectREFR_DisableInputForPlayer {
 // src: PC_PDB_2019 0x1403f7520
 
 class BSInputEnableLayer { public: unsigned int m_uiUserEvent; };
-class ExtraDataList {};
-class BSInputEnableManager {};
 
 struct DisableLambda { char const** reason; void* self; };
 struct DisableFunctor { void* vptr; DisableLambda* lambda; };
@@ -9819,9 +9829,6 @@ void TESObjectREFR_SetSceneDialogueActionsComplete(Object* apThis)
 
 // @f4 0x1403f81c0
 namespace ns_TESObjectREFR_GetExclusiveBranch {
-class BSExtraData;
-class ExtraDataList;
-class TESTopicInfo;
 
 BSExtraData* GetSayToTopicInfoExtraData(const ExtraDataList* list);
 
@@ -9873,13 +9880,6 @@ struct TopicInfo;
 
 enum TOPIC_INFO_RESULT_SCRIPT { TIR_NONE = 0, TIR_YES = 1 };
 
-class BSSoundHandle
-{
-    uint8_t pad0[0x30];
-public:
-    bool IsPlaying() const;
-    bool Release(bool force);
-};
 class ExtraSayToTopicInfo
 {
     uint8_t pad0[0x20];
@@ -9898,8 +9898,6 @@ struct TopicInfo
     uint8_t padF5[0x1db];
     void* field2D0;
 };
-class TESTopicInfo;
-class TESTopic;
 class DialogueItem
 {
     uint8_t pad0[0x18];
@@ -10023,10 +10021,6 @@ struct SoundHandle {
     bool BSSoundHandle_IsValid() const;
     bool BSSoundHandle_IsPlaying() const;
     bool BSSoundHandle_FadeOutAndRelease(unsigned short milliseconds);
-};
-struct DialogueItem {
-    bool QOnLastResponse() const;
-    void SetCurrentResponse(void* response);
 };
 struct TopicExtra {
     char extraHeader[0x20];
@@ -10482,8 +10476,6 @@ bool TESObjectREFR::CanBeMoved()
 
 // @f4 0x1403f8a40
 namespace ns_TESObjectREFR_IsDynamic {
-class BGSPrimitive;
-class DoorTeleportData;
 class hknpBody;
 
 // src: PC_PDB_2019 (struct name)
@@ -10519,12 +10511,6 @@ namespace bhkUtilFunctions {
     bhkNPCollisionObject* FindFirstCollisionObject(NiAVObject* object);
 }
 
-// src: PC_PDB_2019 (class name)
-class ExtraDataList {
-public:
-    // src: PC_PDB_2019 0x140093a10
-    BGSPrimitive* GetPrimitive() const;
-};
 
 // src: PC_PDB_2019 (class name)
 class TESForm {
@@ -10843,8 +10829,6 @@ static inline void releaseRef(void* p) throw()
 }
 
 class NiLight;
-class BSLight;
-struct ExtraLight;
 
 template <class T> class NiPointer {
 public:
@@ -10897,7 +10881,6 @@ void TESObjectREFR::SetLight(NiLight* pLight, BSLight* pBSLight) throw()
 // @f4 0x1403f8c40
 namespace ns_TESObjectREFR_SetLightState {
 struct NiAVObject;
-struct BSFadeNode;
 
 // Scene-graph object; vtable slot 6 is IsFadeNode, slot 45 is SetAppCulled.
 struct NiAVObject
@@ -10956,9 +10939,6 @@ struct NiAVObject
     } m_uFlags;                                             // src: PDB 1.10.155
 };
 
-struct BSFadeNode : NiAVObject
-{
-};
 
 struct TESObjectREFR
 {
@@ -11386,7 +11366,6 @@ struct NiLight;
 struct NiPointer_BSLight;
 struct TESObjectLIGH;
 struct TESObjectREFR;
-struct ExtraDataList;
 
 typedef NiAVObject* (__fastcall* GetNodeFn)(TESObjectREFR*);
 struct RefrVTable { uint8_t pad00[0x460]; GetNodeFn getNode; };
@@ -11833,7 +11812,6 @@ inline void FreeMemory(void* memory)
 }
 
 // Reference-counted extra data attached to a reference or an inventory stack.
-class BSExtraData;
 class ExtraDataList
 {
 public:
@@ -12415,7 +12393,6 @@ struct MemoryManager;
 struct BoundObject;
 struct InventoryList;
 struct ContainerComponent;
-struct Container;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -13991,10 +13968,6 @@ extern "C" void TESObjectREFR_CopyInventoryList(void* self, Cls* obj, uint8_t a,
 
 // @f4 0x1403fcbb0
 namespace ns_TESObjectREFR_AddCalcedObjectsToInventory {
-struct CALCED_OBJECT
-{
-    uint8_t unknown000[0x58];
-};
 
 namespace BSContainer
 {
@@ -14003,7 +13976,6 @@ namespace BSContainer
     };
 }
 
-class TESForm;
 struct AddCalcedObjectToInventoryFunctor
 {
     BSContainer::ForEachResult operator()(const CALCED_OBJECT& object);
@@ -14509,14 +14481,7 @@ extern "C" int TESObjectREFR_GetInventoryItemStack(Cls_1403fdfc0* self, void** a
 namespace ns_TESObjectREFR_HasInventoryItem {
 // src: RTTI
 // src: RTTI
-class TESObject;
 
-// src: PC_PDB_2019 0x14014eff0
-class TESContainer
-{
-public:
-    bool HasObject(TESObject* object) const;  // src: PC_PDB_2019 0x14014eff0
-};
 
 TESContainer* TESForm_GetFormComponent_2(TESForm*, unsigned int);
 
@@ -15023,10 +14988,6 @@ void* Object::TESObjectREFR_GetEquipSlot(Index index)
 
 // @f4 0x1403fe540
 namespace ns_TESObjectREFR_GetEquipIndex {
-class BGSEquipSlot {
-public:
-    const BGSEquipSlot* GetBaseSlot(uint32_t idx) const;
-};
 
 struct EquipSlotEntry {
     const BGSEquipSlot* slot;
@@ -15873,7 +15834,6 @@ public:
 };
 
 class TESBoundObject;
-class BGSInventoryItem;
 
 namespace BSContainer {
     enum ForEachResult { kStop = 0, kContinue = 1 };
@@ -16254,7 +16214,6 @@ void WorldReference::TESObjectREFR_RemoveNonAliasInventoryItems()
 
 // @f4 0x140401320
 namespace ns_TESObjectREFR_CanCollectObject {
-class BGSLocationRefType;
 
 enum ENUM_FORM_ID
 {
@@ -16269,12 +16228,6 @@ public:
     bool HasExtra(uint8_t aucType) const;
 };
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-    bool HasAnimationGraphManager() const;
-};
 
 class TESForm
 {
@@ -16610,7 +16563,6 @@ public:
 class TESObjectCELL;
 
 // src: PC_PDB_2019 (BaseExtraList)
-class BSExtraData;
 class BaseExtraList
 {
 public:
@@ -17627,12 +17579,6 @@ void TESObjectREFR_DetachEmbeddedWeapon(TESObjectREFR* apThis, TESObjectWEAP* ap
 
 // @f4 0x140404710
 namespace ns_TESObjectREFR_Release3DRelatedData {
-class AnimationObjects;
-class BGSDecalGroup;
-class BSMultiBoundRoom;
-class BSOcclusionShape;
-class BSPortal;
-class BSPortalGraph;
 class BaseExtraList;
 class TES;
 class TESForm;
@@ -18295,15 +18241,7 @@ namespace ns_TESObjectREFR_Get3D {
 // its loaded data, or none when it is not loaded.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-// Private stand-ins until include/ has the types; loadedData after CommonLibF4 TESObjectREFRs.h, rootNode after
-// F4SE GameReferences.h.
-class NiAVObject
-{
-};
 
-class NiNode : public NiAVObject
-{
-};
 
 struct LOADED_REF_DATA
 {
@@ -19091,7 +19029,6 @@ private:
     uint8_t flags;
 };
 
-class BGSMaterialSwap;
 class BGSModelMaterialSwap : public TESModel {
     BGSMaterialSwap* materialSwap;
     float colorRemappingIndex;
@@ -20797,14 +20734,6 @@ struct PackedTransform {
     return (AlignedPoint(rotation.apply(p)) * scale) + AlignedPoint(translate);
   }
 };
-class NiColorA;
-class BGSPrimitive {
-public:
-  virtual ~BGSPrimitive();
-  virtual void SetColor(const NiColorA &) = 0;
-  virtual void SetRadii(const NiPoint3 &) = 0;
-  virtual bool IsInside(const NiPoint3 &) const = 0;
-};
 
 extern BGSPrimitive *ExtraDataList_GetPrimitive(const ExtraDataList *self);
 extern NiMatrix3 &TESObjectREFR_GetOrientation(const TESObjectREFR *self, NiMatrix3 &arRot);
@@ -20852,9 +20781,6 @@ extern "C" __declspec(thread) NiObjectNET* TESObjectREFR_pBackgroundLoading3D;
 
 extern "C" const float real_3f800000;
 
-struct NiControllerSequence;
-struct NiControllerManager;
-struct ExtraDataList;
 
 
 // src: PDB 1.10.155
@@ -20863,11 +20789,6 @@ struct LOADED_REF_DATA {
     NiObjectNET* m_pObject;
 };
 
-// src: PDB 1.10.155
-struct ExtraSayToTopicInfo {
-    char pad[0x58];
-    NiControllerSequence* pTalkingSequence;
-};
 
 // src: PDB 1.10.155
 struct TESObjectREFR {
@@ -20942,33 +20863,8 @@ namespace ns_TESObjectREFR_TalkingSequenceUpdate {
 // otherwise by sweeping the sequence back and forth.
 
 
-class ExtraDataList;
 
-// src: PC_PDB_2019 (BSSoundHandle, reduced)
-class BSSoundHandle
-{
-public:
-    unsigned int GetPlaybackPosition() const;
 
-    unsigned int uiSoundID;     // 00
-    bool bAssumeSuccess;        // 04
-    int eState;                 // 08
-};
-
-// src: PC_PDB_2019 (NiControllerSequence, reduced)
-class NiControllerSequence
-{
-public:
-    void Update(float fTime, bool bUpdateInterpolators);
-
-    char m_unk00[0x44];
-    float m_fFrequency;         // 44
-    float m_fBeginKeyTime;      // 48
-    float m_fEndKeyTime;        // 4c
-    float m_fLastTime;          // 50
-    char m_unk54[0x14];
-    int m_eState;               // 68
-};
 
 // src: PC_PDB_2019 (LipSynchAnim, reduced)
 class LipSynchAnim
@@ -21420,7 +21316,6 @@ public:
 
 class TESObjectREFR;
 
-class TBO_InstanceData;
 class BGSObjectInstance
 {
 public:
@@ -21522,7 +21417,6 @@ extern "C" bool TESObjectREFR_GetDismembered(void* self, uint32_t index)
 // @f4 0x140409a20
 namespace ns_TESObjectREFR_SetDismembermentAppliedTo3D {
 
-class ExtraDataList;
 
 BSExtraData* GetDismemberedLimbsExtraData(const ExtraDataList* list);
 
@@ -21589,7 +21483,6 @@ uint32_t TESObjectREFR_GetCauseofDeath(uint64_t self)
 
 // @f4 0x140409ae0
 namespace ns_TESObjectREFR_GetDeathObject {
-class ExtraDataList;
 class DismemberedLimbData;
 
 BSExtraData* GetDismemberedLimbsExtraData(const ExtraDataList* list);
@@ -21928,7 +21821,6 @@ struct Object7;
 struct Object8;
 struct NiMatrix3;
 
-class ExtraDataList;
 struct TESObjectREFR
 {
     uint8_t pad0[0xc0];
@@ -22641,13 +22533,6 @@ namespace ns_TESObjectREFR_GetFormDetailedString {
 // src: PC_PDB_2019 0x14040b5b0
 // TESObjectREFR::GetFormDetailedString: "<type> Form '<editor id>' (<form id>) to <base> in Cell <cell>".
 
-// src: modding community (form type table: one entry per ENUM_FORM_ID, the type name at +8)
-struct FORM_ENUM_STRING
-{
-    unsigned int uiFormType;    // 00
-    const char* pFormString;    // 08
-    unsigned int uiChunkID;     // 10
-};
 extern FORM_ENUM_STRING formEnumString[];
 extern const char str_empty[];   // ""
 
@@ -23561,10 +23446,6 @@ public:
 
 };
 
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-};
 
 
 
@@ -23574,10 +23455,8 @@ class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
-class TESObjectCELL;
 struct OBJ_REFR
 {
     NiPoint3A Angle;                    // +00 guess
@@ -23937,8 +23816,6 @@ namespace ns_TESObjectREFR_GetCurrentLocation {
 
 // Private stand-ins until include/ has the types; layouts after CommonLibF4 (TESObjectREFRs.h, TESForms.h,
 // PlayerCharacter.h); virtual slots CommonLibF4 does not name here are named by their offsets.
-class BGSLocation;     // src: RTTI
-class ExtraDataList;   // src: RTTI
 class TESWorldSpace;   // src: RTTI
 
 // src: CommonLibF4 NiPoint3.h (a NiPoint3 aligned to 16 bytes)
@@ -24824,10 +24701,7 @@ void TESObjectREFR_FinishDeferredTransChangeCallback()
 // @f4 0x140410430
 namespace ns_TESObjectREFR_AttachSound {
 class TESFileArray;
-class NiRTTI;
-class TESObjectCELL;
 class BGSInventoryList;
-class BGSSoundOutput;
 
 
 
@@ -24839,7 +24713,6 @@ class BGSSoundOutput;
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 
@@ -24873,11 +24746,6 @@ public:
 class TESObjectREFR;
 class Actor;
 
-class ExtraDataList
-{
-public:
-    void EndCreatureAwakeSound();
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -25530,16 +25398,8 @@ void TESObjectREFR_CullChildMarkers(Object* object, uint8_t value)
 namespace ns_TESObjectREFR_AddWaterRefToWaterSystem {
 // Hands a water reference's 3D to the water system once it is loaded.
 
-class TESWaterForm;
 class BSMultiBoundAABB;
 
-class TESWaterSystem
-{
-public:
-    void AddWaterRecurse(NiAVObject* apObject, TESWaterForm* apWater, float afHeight,
-                         const BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>* apBounds,
-                         bool abFlag0, bool abFlag1);
-};
 
 extern TESWaterSystem* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 extern float real_7f7fffff;
@@ -25825,12 +25685,6 @@ namespace ns_TESObjectREFR_RemoveWaterRefFromWaterSystem {
 // removes it from there, clears the registered flag and refreshes the pre-culled 3D map entry of the reference.
 
 
-// src: PC_PDB_2019 (TESWaterSystem)
-class TESWaterSystem
-{
-public:
-    void RemoveWaterRecurse(NiAVObject* apObject);
-};
 
 // TESWaterSystem::pinstanceS
 extern TESWaterSystem* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
@@ -26689,11 +26543,7 @@ void TESObjectREFR_FreeLoadedData(uint8_t* self)
 
 // @f4 0x1404122e0
 namespace ns_TESObjectREFR_SpeakSoundHelper {
-class BGSScene;
-class TESTopic;
 
-class BGSSoundOutput : public TESForm, public BSISoundOutputModel {
-};
 
 namespace BSResource {
     // A resource path split into directory, file and extension.
@@ -26706,17 +26556,6 @@ namespace BSResource {
     const char* PrepareName(char* apBuffer, unsigned int auiBufferSize, const char* apName, const char* apPrefix);
 }
 
-class BSSoundHandle {
-public:
-    bool Play();
-    void SetPriority(unsigned char aucPriority);
-    void SetOutputModel(const BSISoundOutputModel* apModel);
-    void SetObjectToFollow(NiAVObject* apObject);
-
-    uint32_t uiID;
-    bool bAssumeSuccess;
-    int8_t cState;
-};
 
 class BSAudioManager {
 public:
@@ -26909,7 +26748,6 @@ class NiNode;
 class NiTimeController;
 
 // src: reasoned from the initialized update data
-class NiCamera;
 struct NiUpdateData
 {
     float time;
@@ -27066,18 +26904,7 @@ extern "C" void RefrAudioUtils_ControlParentedMarkers(void* self, uint8_t flag, 
 namespace ns_RefrAudioUtils_InitRefrLoopingSound {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 
-// src: PDB 1.10.155 (Shared/TESForms/World/TESObjectREFR.cpp)
-class BGSSoundDescriptorForm
-{
-public:
-    float GetMaxAudibleDistance() const;    // 0x1404bf060
-};
 
-class BSAudioManager
-{
-public:
-    float GetListenerDistanceSq(const NiPoint3& position) const;    // 0x141accf70
-};
 
 namespace RefrAudioUtils
 {
@@ -27470,7 +27297,6 @@ struct hkRelArrayVertices {
     }
 };
 
-class hkRefCountedProperties;
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
 public:
     uint16_t m_flags;
@@ -27513,11 +27339,6 @@ public:
     hknpBodyId m_id;
 };
 
-struct hknpCollisionQuery {
-    hkPadSpu<void*> m_filter;
-    hknpQueryFilterData m_filterData;
-    uint8_t m_levelOfDetail;
-};
 
 struct hknpClosestPointsQuery : public hknpCollisionQuery {
     hkPadSpu<const hknpShape*> m_shape;
@@ -27678,7 +27499,6 @@ static __forceinline void Dot3_3vs3(const hkVector4f& a0, const hkVector4f& b0, 
     dotsOut.setAdd(s, c2);
 }
 
-struct hknpCollisionQueryContext;
 
 namespace anon {
 namespace hknpClosestPointFuncs {

@@ -7,6 +7,8 @@
 #include <windows.h>
 #include <new>
 #include <intrin.h>
+#include "types/hkTask.h"
+#include "types/hkSemaphore.h"
 
 // @f4 0x141761e10
 namespace ns_hkTaskQueue_ctor {
@@ -156,9 +158,6 @@ public:
     HANDLE m_semaphore;
 };
 
-class hkTask : public hkReferencedObject
-{
-};
 
 
 
@@ -356,8 +355,6 @@ struct _LIST_ENTRY;
 struct _RTL_CRITICAL_SECTION;
 struct _RTL_CRITICAL_SECTION_DEBUG;
 class hkCriticalSection;
-class hkSemaphore;
-class hkTask;
 struct hkTaskGraph;
 class hkTaskQueue;
 class hkTaskQueueEx;
@@ -401,18 +398,6 @@ public:
     T0& getEntry(int i) { return m_contents[i]; }   // src: Havok 2014 SDK hkMinHeap.h:58
     hkArray<T0,hkContainerHeapAllocator>& getContents() { return m_contents; }   // hkMinHeap.h:80
     hkArray<T0,hkContainerHeapAllocator> m_contents;   // 0x0
-};
-// havok/source/common/base/thread/semaphore/hksemaphore.h:40  (size 0x8)
-class hkSemaphore
-{
-public:
-    void release(int count = 1);   // callee 0x1418e72f0
-    void* m_semaphore;   // 0x0
-};
-// havok/source/common/base/thread/task/hktask.h:25  (size 0x10)
-class hkTask : public hkReferencedObject
-{
-public:
 };
 // havok/source/common/base/thread/task/hktaskgraph.h:20  (size 0x20)
 struct hkTaskGraph

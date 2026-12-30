@@ -18,6 +18,20 @@
 #include "shared/OpGreaterThan.h"
 #include "Actor.h"
 #include "shared/CombatState.h"
+#include "types/BGSLocation.h"
+#include "AIProcess.h"
+#include "types/ActorMover.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BipedAnim.h"
+#include "types/CombatBehaviorMovementIdle.h"
+#include "types/CombatBehaviorAcquireResource.h"
+#include "types/CombatBehaviorSequence.h"
+#include "types/CombatBehaviorParallel.h"
+#include "types/CombatBehaviorRepeat.h"
+#include "types/ConditionalChildSelector.h"
+#include "types/OpOr.h"
+#include "types/OpNotEquals.h"
 
 // @f4 0x1411846b0
 namespace ns_CheckShouldSearch {
@@ -164,18 +178,12 @@ struct ActorEventSource
 
 // src: PC_PDB_2019 (Actor: TESObjectREFR at 0, MagicTarget at 110, ActorState at 128, pCombatController at 328)
 
-class BGSLocation;
-class AIProcess;
-class ActorMover;
-class BGSKeyword;
 class MovementControllerNPC;
 class TESPackage;
 class TESFaction;
-class BGSDialogueBranch;
 class CastPowerItem;
 class TESRace;
 class Perks;
-class BipedAnim;
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
 {
 public:
@@ -566,18 +574,10 @@ public:
     class CombatBehaviorTarget {};
 };
 
-class CombatBehaviorMovementIdle;
 class CombatBehaviorTrackTarget;
-class CombatBehaviorAcquireResource;
-class CombatBehaviorSequence;
-class CombatBehaviorParallel;
-class CombatBehaviorRepeat;
 class CombatBehaviorWaitForCondition;
-class ConditionalChildSelector;
 template <class S> class CombatBehaviorDynamicSelector;
 template <class A, class B> class CombatBehaviorComposite;
-struct OpOr;
-struct OpNotEquals;
 
 template <class C, class F, class A>
 class CombatBehaviorMemberFunc1 {

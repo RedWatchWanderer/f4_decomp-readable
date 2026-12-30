@@ -13,6 +13,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "shared/Part.h"
+#include "types/NiNode.h"
 
 // @f4 0x14083dc80
 namespace ns_VATSCamera_BaseCamera_InitCameraRoot {
@@ -49,9 +50,6 @@ public:
 };
 
 
-class NiNode : public NiRefObject
-{
-};
 
 class VATSCamera
 {
@@ -161,17 +159,7 @@ struct __declspec(align(16)) CameraRotation
 extern const CameraRotation NiMatrix3_IDENTITY;
 extern const NiPoint3 NiPoint3_ZERO;
 
-class NiNode;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : object(nullptr) {}
-
-private:
-    T* object; // src: reasoned name for the stored pointer
-};
 
 namespace VATSCamera
 {

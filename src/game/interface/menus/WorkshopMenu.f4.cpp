@@ -38,6 +38,24 @@
 #include "shared/Visitor.h"
 #include "NiAVObject.h"
 #include "TESObjectREFR.h"
+#include "types/BSInputEnableLayer.h"
+#include "types/BSAnimationGraphManager.h"
+#include "types/BGSInventoryItem.h"
+#include "types/BGSLocation.h"
+#include "types/BGSKeyword.h"
+#include "types/EaseOutInterpolator.h"
+#include "types/BGSConstructibleObject.h"
+#include "shared/SWFToCodeFunctionHandler.h"
+#include "types/InputEvent.h"
+#include "types/UserEventEnabledEvent.h"
+#include "types/BGSPerk.h"
+#include "types/BaseExtraList.h"
+#include "types/BSFixedStringCS.h"
+#include "types/TESFullName.h"
+#include "types/TESDescription.h"
+#include "types/TESIcon.h"
+#include "types/TESConditionItem.h"
+#include "types/BGSSoundDescriptorForm.h"
 
 // @f4 0x140bede90
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -46,10 +64,8 @@ namespace ns_WorkshopMenu_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 
-class Actor;
 class UIMessage;
 class HUDModeType;
-class BSInputEnableLayer;
 struct BSTSmartPointerIntrusiveRefCount;
 enum UI_MESSAGE_TYPE { UMT_HIDE = 3 };
 enum HUDColorTypes { HCT_BUTTON_BAR = 2 };
@@ -356,7 +372,6 @@ struct GlassInterpolator
     bool bFinished;      // 0x14
 };
 
-class BSAnimationGraphManager;
 class SimpleAnimationGraphManagerLoadingTask;
 class WorkshopMenuGeometry
 {
@@ -435,10 +450,6 @@ public:
     unsigned int uiBits;
 };
 
-template <class T, class THandle>
-class BSPointerHandle : public THandle
-{
-};
 
 class HandleManager;
 
@@ -489,11 +500,6 @@ public:
     uint64_t uiState;
 };
 
-class Actor
-{
-public:
-    void SetCommandState(bool abCommanding, bool abSilent);
-};
 
 class PlayerCharacter
 {
@@ -821,10 +827,6 @@ struct LoadedInventoryModel {
 };
 class ExtraDataList;
 class TESForm;
-struct BGSInventoryItem {
-    TESForm *pObject;
-    void *pStackList;
-};
 struct BSTSetOfNames {
     void *buckets[6];
 };
@@ -935,10 +937,6 @@ class ExamineConfirmMenu {
 public:
     class ICallback;
     static void SetConfirmCallback(ICallback *apCallback);
-};
-class Actor {
-public:
-    void SetCommandState(bool abFlag, bool abWorkShopCommandMode);
 };
 class BGSSaveLoadManager {
 public:
@@ -1345,8 +1343,6 @@ public:
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 };
 
-class BGSLocation;
-class BGSKeyword;
 
 
 // The handle bits of a reference.  src: PC_PDB_2019 (class name)
@@ -2293,7 +2289,6 @@ namespace UIUtils {
 void PlayMenuSound(const char* soundName);
 }
 
-struct EaseOutInterpolator {};
 struct GetCurrentPositionFunctor {};
 
 template <class T, class Interp, class Functor>
@@ -2537,7 +2532,6 @@ public:
     unsigned int QSize() const { return size; }
 };
 
-class BGSConstructibleObject;
 class TESFullName {
 public:
     static const char *GetFullName(const TESForm *apObj);
@@ -2571,12 +2565,6 @@ extern SettingT<GameSettingCollection> sWireDisplayName;
 extern SettingT<GameSettingCollection> sTo;
 extern SettingT<GameSettingCollection> sMisc;
 
-class SWFToCodeFunctionHandler {
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    unsigned int refCount;
-};
-class InputEvent;
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 public:
     Value MenuObj;
@@ -2713,13 +2701,6 @@ enum SENDER_ID {
 };
 }
 
-// Sent when the enabled user events change.  src: PC_PDB_2019 (UserEventEnabledEvent)
-class UserEventEnabledEvent {
-public:
-    int iNewUserEventFlag;
-    int iOldUserEventFlag;
-    UserEvents::SENDER_ID eSenderID;
-};
 
 // The workshop menu.  src: PC_PDB_2019 (WorkshopMenu); only the sink this function belongs to is modelled
 class WorkshopMenu : public BSTEventSink<UserEventEnabledEvent> {
@@ -3211,7 +3192,6 @@ public:
     T* m_pObject;
 };
 
-class HandleManager;
 
 // One slot of the handle table: the age and in-use bits of its handle, and the object.
 struct HandleEntry
@@ -3344,7 +3324,6 @@ public:
 
 using Scaleform::GFx::Value;
 
-class BGSPerk;
 class TESDescription;
 class Component;
 
@@ -3647,13 +3626,6 @@ public:
     BSTArray<PowerConnection, BSTArrayHeapAllocator> LinksA;    // 0x18
 };
 
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char aucType) const;
-
-    uint64_t uiState[3];
-};
 
 extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;    // the null handle
 
@@ -4841,13 +4813,6 @@ bool Workshop::CanNavigate()
 namespace ns_WorkshopMenu_lambda_2aeb1de8_operator_call {
 namespace BSStringPool { class Entry; }
 
-class BSFixedStringCS
-{
-public:
-    const char* QString() const;
-private:
-    BSStringPool::Entry* pData;
-};
 
 namespace BSContainer
 {
@@ -4942,27 +4907,8 @@ class BSTArray : public Allocator, public BSTArrayBase
 };
 }
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    virtual unsigned int GetFullNameLength() const;   // slot 7
-    virtual const char* GetFullName() const;          // slot 8
-    BSFixedString strFullName;
-};
 
-class TESDescription : public BaseFormComponent
-{
-public:
-    unsigned int uiFileOffset;
-    unsigned int uiChunkOffset;
-    unsigned int uiDescriptionText;   // meaning unknown
-};
 
-class TESIcon : public BaseFormComponent
-{
-public:
-    BSFixedString strTextureName;
-};
 
 class BGSPerk;
 
@@ -4975,8 +4921,6 @@ public:
 class PlayerCharacter : public Actor {};
 extern PlayerCharacter* pPlayer_2;
 
-class TESConditionItem;
-class BGSSoundDescriptorForm;
 class BGSPerk : public TESForm, public TESFullName, public TESDescription, public TESIcon
 {
 public:

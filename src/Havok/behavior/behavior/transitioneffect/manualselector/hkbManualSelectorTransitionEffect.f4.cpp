@@ -3,6 +3,8 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include "types/hkbCustomIdSelector.h"
 
 // @f4 0x141eee490
 namespace ns_hkbManualSelectorTransitionEffect_dtor {
@@ -10,14 +12,6 @@ namespace ns_hkbManualSelectorTransitionEffect_dtor {
 
 extern "C" void* hkContainerHeapAllocator_s_alloc[];
 
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-    virtual void* bufAlloc(int& reqNumBytesInOut) = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 class hkBaseObject {
 public:
@@ -217,8 +211,6 @@ public:
 
 class hkbStateMachine;
 class hkbBehaviorGraph;
-class hkbCustomIdSelector : public hkReferencedObject {
-};
 // A node that blends between two generators during a transition.  src: modding community (Buffout 4 PDB)
 class hkbTransitionEffect : public hkReferencedObject {
 protected:
@@ -509,7 +501,6 @@ public:
 class hkbStateMachine;
 class hkbBehaviorGraph;
 
-class hkbCustomIdSelector;
 class hkbManualSelectorTransitionEffect : public hkbTransitionEffect
 {
 public:

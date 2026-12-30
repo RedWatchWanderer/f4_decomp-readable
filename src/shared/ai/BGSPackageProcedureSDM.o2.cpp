@@ -21,6 +21,8 @@
 #include "shared/FactoryManager.h"
 #include "shared/FixedString.h"
 #include "fields/BGSProcedureTreeOneChildExecState.h"
+#include "types/BGSProcedureDoneExecState.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x1406be6b0
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
@@ -2717,20 +2719,11 @@ void* BSTScatterTableEntry_QValue_IProcedureTreeItem(UnkObject* self) {
 }   // namespace ns_BSTScatterTableEntry_QValue_IProcedureTreeItem
 
 // @f4 0x1406bf780
-namespace ns_BGSProcedureDoneExecState_RecycleChildren {
-// src: RTTI .?AVBGSProcedureDoneExecState@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSProcedureDoneExecState {
-public:
-    virtual void BGSProcedureDoneExecState_CleanUp();  // vtable slot 1
-    virtual void RecycleChildren();  // vtable slot 2
-};
 
 // Does nothing in this class.
 void BGSProcedureDoneExecState::RecycleChildren()
 {
 }
-}   // namespace ns_BGSProcedureDoneExecState_RecycleChildren
 
 // @f4 0x1406bf790
 namespace ns_BGSProcedureTreeOneChildExecState_RecycleChildren {
@@ -3200,13 +3193,6 @@ bool ScatterBaseNode::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixe
 
 // @f4 0x1406c0040
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_5 {
-// Hash table with 256 entries of inline storage; each entry is key, value, next.
-struct ScatterEntry
-{
-    void* key;
-    void* value;
-    ScatterEntry* next;
-};
 
 struct FixedScatterTable
 {

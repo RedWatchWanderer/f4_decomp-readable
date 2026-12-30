@@ -12,6 +12,7 @@
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
 #include "shared/BSAudio.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
 
 // @f4 0x141af1160
 namespace ns_BSXAudio2Audio_GetGameSound {
@@ -435,7 +436,6 @@ void BSXAudio2Audio::Shutdown() {
 }   // namespace ns_BSXAudio2Audio_Shutdown
 
 // @f4 0x141af1c20
-namespace ns_BSXAudio2Audio_ReleaseMonitor {
 namespace {
 class XAudio2Monitor {
 public:
@@ -480,7 +480,6 @@ void BSXAudio2Audio::ReleaseMonitor(uint32_t auiMonitorID)
         }
     }
 }
-}   // namespace ns_BSXAudio2Audio_ReleaseMonitor
 
 // @f4 0x141af1e60
 namespace ns_BSXAudio2Audio_InitSDM {
@@ -509,7 +508,6 @@ namespace BSCRC32
 void GenerateCRC(unsigned int& crc, unsigned __int64 value, unsigned int seed);
 }
 
-struct BSTScatterTableDefaultKVStorage;
 template <class Key> struct BSTScatterTableDefaultHashPolicy;
 
 template <>

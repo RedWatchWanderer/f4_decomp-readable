@@ -67,6 +67,41 @@
 #include "shared/BSTArrayIterator.h"
 #include "BSTArray_inst.h"
 #include "shared/SubgraphHandle.h"
+#include "types/ActorKnowledge.h"
+#include "types/TESObjectCELL.h"
+#include "types/MiddleLowProcessData.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/MiddleHighProcessData.h"
+#include "types/TESTopic.h"
+#include "types/TESTopicInfo.h"
+#include "types/BSShaderProperty.h"
+#include "shared/IAIWorldLocation.h"
+#include "types/HighProcessData.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/TESAIForm.h"
+#include "types/TESFaction.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BGSListForm.h"
+#include "types/NiRTTI.h"
+#include "types/NiSwitchNode.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSGeometry.h"
+#include "types/NiTriStrips.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/NiGeometry.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiParticles.h"
+#include "types/NiParticleSystem.h"
+#include "types/BSLines.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiStream.h"
 
 // @f4 0x140e5ca00
 namespace ns_AIProcess_ProcessGuardInit {
@@ -165,7 +200,6 @@ struct WeaponStateBits
 };
 
 // Actor  // src: PDB 1.10.155
-class TESObjectCELL;
 struct Actor
 {
     void** __vftable;  // 0x00
@@ -180,7 +214,6 @@ struct Actor
 };
 
 // AIProcess  // src: PDB 1.10.155
-class MiddleLowProcessData;
 class AIProcess
 {
 public:
@@ -584,7 +617,6 @@ public:
       : BGSActionData(priority, source, action, target, data) {}
 };
 
-class BGSDialogueBranch;
 extern class TESPackage *AIProcess_GetPackageThatIsRunning_2(AIProcess *self) throw();
 extern bool AIProcess_SetTargetForPackage(AIProcess *self, class Actor *apActor) throw();
 extern bool Actor_IsKnockedOut(Actor const *self) throw();
@@ -1011,20 +1043,12 @@ void PendingHeadTrackQueue_KillSDM()
 
 // @f4 0x140e61420
 namespace ns_PendingHeadTrackQueue_Update {
-struct MiddleHighProcessData
-{
-    char pad000[0x408];
-    NiPoint3 LookAtLocation;
-    char pad414[0x96];
-    bool bLookAt;
-};
 
 struct ActorFlags
 {
     unsigned int Flags;
 };
 
-class AIProcess;
 struct Actor
 {
     char pad00[0x10];
@@ -1131,12 +1155,6 @@ void PendingHeadTrackQueue_DoLookAt(uint64_t apData, uint64_t apActor, uint64_t 
 
 // @f4 0x140e61600
 namespace ns_PendingHeadTrackQueue_AddPending {
-struct MiddleHighProcessData {
-	char unk000[0x408];
-	NiPoint3 LookAtLocation;
-	char unk414[0x96];
-	bool bLookAt;
-};
 
 struct PendingTrackStaticData {
 	Actor* pActor;
@@ -1411,19 +1429,7 @@ uint64_t LoadGame_ReanimateData(uint64_t arData, uint64_t apLoadGameBuffer)
 
 // @f4 0x140e62550
 namespace ns_LoadGame_QueuedDialogType {
-// src: RTTI
-class TESTopic : public TESForm
-{
-public:
-    virtual ~TESTopic();
-};
 
-// src: RTTI
-class TESTopicInfo : public TESForm
-{
-public:
-    virtual ~TESTopicInfo();
-};
 
 struct Reader;
 
@@ -2010,11 +2016,6 @@ class NiNode;
 
 
 
-class BSShaderProperty
-{
-public:
-    void SetTexCoordOffset(const NiPoint2& arOffset) throw();
-};
 
 class NiAVObject : public NiRefObject
 {
@@ -2077,100 +2078,7 @@ class BSFaceGenAnimationData : public NiRefObject
 };
 
 class TESShout;
-class IAIWorldLocation;
 class TESObjectREFR;
-struct HighProcessData
-{
-    uint64_t uiUnknown000;   // not used here
-    uint64_t uiUnknown008;   // not used here
-    uint64_t uiUnknown010;   // not used here
-    uint64_t uiUnknown018;   // not used here
-    uint64_t uiUnknown020;   // not used here
-    uint64_t uiUnknown028;   // not used here
-    uint64_t uiUnknown030;   // not used here
-    uint64_t uiUnknown038;   // not used here
-    uint64_t uiUnknown040;   // not used here
-    TESShout* pCurrentShout;   // +0x48 (TESShout*)
-    uint32_t uiUnknown050;   // not used here
-    float fVoiceTimeElapsed;   // +0x54
-    float fVoiceRecoveryTime;   // +0x58
-    float fHealthRegenDelay;   // +0x5C
-    float fConditionRegenDelay;   // +0x60
-    float fStaminaRegenDelay;   // +0x64
-    float fAPRegenDelay;   // +0x68
-    float fRadsRegenDelay;   // +0x6C
-    IAIWorldLocation* pSandBoxLocation;   // +0x70 (const IAIWorldLocation*)
-    uint64_t uiUnknown078;   // not used here
-    uint64_t uiUnknown080;   // not used here
-    uint64_t uiUnknown088;   // not used here
-    uint64_t uiUnknown090;   // not used here
-    uint64_t uiUnknown098;   // not used here
-    uint64_t uiUnknown0A0;   // not used here
-    uint64_t uiUnknown0A8;   // not used here
-    uint64_t uiUnknown0B0;   // not used here
-    uint64_t uiUnknown0B8;   // not used here
-    uint64_t uiUnknown0C0;   // not used here
-    uint64_t uiUnknown0C8;   // not used here
-    uint64_t uiUnknown0D0;   // not used here
-    uint64_t uiUnknown0D8;   // not used here
-    uint64_t uiUnknown0E0;   // not used here
-    uint64_t uiUnknown0E8;   // not used here
-    uint64_t uiUnknown0F0;   // not used here
-    uint64_t uiUnknown0F8;   // not used here
-    uint64_t uiUnknown100;   // not used here
-    uint64_t uiUnknown108;   // not used here
-    uint64_t uiUnknown110;   // not used here
-    uint64_t uiUnknown118;   // not used here
-    uint64_t uiUnknown120;   // not used here
-    uint64_t uiUnknown128;   // not used here
-    uint64_t uiUnknown130;   // not used here
-    uint64_t uiUnknown138;   // not used here
-    uint64_t uiUnknown140;   // not used here
-    uint64_t uiUnknown148;   // not used here
-    uint64_t uiUnknown150;   // not used here
-    uint64_t uiUnknown158;   // not used here
-    uint64_t uiUnknown160;   // not used here
-    uint64_t uiUnknown168;   // not used here
-    float fMotionFeedbackTimer;   // +0x170
-    float fLastBumpDirection;   // +0x174
-    uint32_t uiUnknown178;   // not used here
-    float fActivationHeight;   // +0x17C
-    uint64_t uiUnknown180;   // not used here
-    uint64_t uiUnknown188;   // not used here
-    uint64_t uiUnknown190;   // not used here
-    uint64_t uiUnknown198;   // not used here
-    uint64_t uiUnknown1A0;   // not used here
-    uint64_t uiUnknown1A8;   // not used here
-    uint64_t uiUnknown1B0;   // not used here
-    uint64_t uiUnknown1B8;   // not used here
-    uint64_t uiUnknown1C0;   // not used here
-    uint64_t uiUnknown1C8;   // not used here
-    uint64_t uiUnknown1D0;   // not used here
-    uint64_t uiUnknown1D8;   // not used here
-    uint64_t uiUnknown1E0;   // not used here
-    uint64_t uiUnknown1E8;   // not used here
-    uint64_t uiUnknown1F0;   // not used here
-    uint64_t uiUnknown1F8;   // not used here
-    uint64_t uiUnknown200;   // not used here
-    uint64_t uiUnknown208;   // not used here
-    uint64_t uiUnknown210;   // not used here
-    uint64_t uiUnknown218;   // not used here
-    uint32_t uiUnknown220;   // not used here
-    float fFadeAlpha;   // +0x224
-    TESObjectREFR* pTeleportFadeRef;   // +0x228 (TESObjectREFR*)
-    float fElevatorFadeTimer;   // +0x230
-    uint32_t uiUnknown234;   // not used here
-    uint64_t uiUnknown238;   // not used here
-    uint64_t uiUnknown240;   // not used here
-    uint64_t uiUnknown248;   // not used here
-    uint32_t uiUnknown250;   // not used here
-    float fHeadTrackTargetTimer;   // +0x254
-    uint64_t uiUnknown258;   // not used here
-    uint32_t uiUnknown260;   // not used here
-    float fHeadTrackHoldOffsetHoldTimer;   // +0x264
-    float fHeadTrackTargetOffsetTimer;   // +0x268
-    uint32_t uiEyeTrackHandle;   // +0x26C
-};
 
 class BSUtilities
 {
@@ -2487,7 +2395,6 @@ namespace ns_PlaySoundFile {
 class LipSynchAnim;
 class TESTopic;
 class TESIdleForm;
-class BGSSoundDescriptorForm;
 class DialogueItem {
 public:
   char responseState[32];
@@ -3346,13 +3253,6 @@ bool IsWeaponAnimationChangeNecessary(const Actor &arActor, const BSTSmallArray<
 
 // @f4 0x140e64090
 namespace ns_AIProcess_High_lambda_c5a9f73b_operator_call {
-class BSSoundHandle
-{
-public:
-    bool Play() throw();
-    void SetObjectToFollow(NiAVObject* apObject) throw();
-    char data[8];
-};
 class BSISoundDescriptor
 {
 public:
@@ -3792,11 +3692,6 @@ namespace ns_CheckAggroRadius {
 
 class TESPackage;
 
-class TESAIForm
-{
-public:
-    bool HasAnAggroRadius() const;
-};
 
 class TESActorBase
 {
@@ -4126,10 +4021,6 @@ public:
     T m_uFlags;
 };
 
-class TESFaction {
-public:
-    bool GetPCAnEnemy();
-};
 
 // Only the members this function uses are named. Virtual slots 0x00-0xBF, 0xC1-0xD8, 0xDA-0xFD and 0xFF-0x133 are
 // unnamed placeholders: they only put the named virtuals at their real vtable offsets (checked against the
@@ -5561,7 +5452,6 @@ bool BSTArray_AppendTo_AnimationStateAdjustment(Self const* self, Arena* ar)
 
 // @f4 0x140e65d80
 namespace ns_ArrayPartitionRecursive_ActorKnowledge {
-class ActorKnowledge;
 
 
 template <class K, class V>
@@ -5843,11 +5733,6 @@ namespace AnimationSpeedInformationTypes
 }
 
 // src: PC_PDB_2019 (BSTObjectArenaScrapAlloc)
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc
-{
-    ScrapHeap* pScrapHeap;   // 00
-};
 
 // src: PC_PDB_2019 (BSTObjectArena<T, Allocator, N>: a queue of T kept in pages of N items)
 template <class T, class Allocator, unsigned int N>
@@ -6219,7 +6104,6 @@ template unsigned int FindFirstGreaterEqualSorted_ActorKnowledge<
 
 // @f4 0x140e66a80
 namespace ns_FindFirstGreaterEqualSorted_BSTTuple_uint_NiPointer_ActorKnowledge_TupleUtils_FirstObjectSortingFunctor_bool {
-class ActorKnowledge;
 
 
 template <class T1, class T2>
@@ -6307,7 +6191,6 @@ unsigned int FindFirstGreaterEqualSorted<KnowledgeTuple, KnowledgeFunctor, BSTAr
 // @f4 0x140e66b20
 namespace ns_FindFirstGreaterEqualSorted_FindSortedActorKnowledgeFunctor {
 // src: PC_PDB_2019 0x140e66b20
-class ActorKnowledge;
 
 
 // src: PC_PDB_2019 0x140e66b20
@@ -7382,9 +7265,6 @@ void BSTScatterTableBase_KillTable_BGSKeyword_AITimeStamp(PoolOwner* owner, void
 
 // @f4 0x140e68340
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSListForm {
-// src: RTTI
-class BGSListForm : public TESForm {
-};
 
 struct Reader;
 bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
@@ -7729,31 +7609,12 @@ namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_f0f7eb1d {
 // and the last answer is returned. Slot names and member offsets after CommonLibF4 (NiObject.h, NiAVObject.h,
 // NiNode.h, NiTArray.h, NiCollisionObject.h); private stand-ins until include/ has them.
 
-class NiRTTI;
 class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
-class NiStream;
 
 // Gamebryo's base object: its virtual slots 00-1F after CommonLibF4 NiObject.h and NiRefObject.h.
 class NiObject
@@ -8455,10 +8316,6 @@ void QueuedDialogueTypePtrArray::BSTArray_QueuedDialogueType_BSTArrayHeapAllocat
 namespace ns_BSTArray_dtor_ActorKnowledge {
 
 
-// src: PC_PDB_2019 (class name)
-class ActorKnowledge : public NiRefObject
-{
-};
 
 // A pair of values.  src: PC_PDB_2019 (class name)
 template <class T1, class T2>
@@ -10466,7 +10323,6 @@ extern "C" long _InterlockedDecrement(long volatile* value);
 
 
 
-class ActorKnowledge : public NiRefObject {};
 template <class First, class Second> struct BSTTuple {
     First first;
     Second second;
@@ -11428,7 +11284,6 @@ extern "C" long _InterlockedDecrement(long volatile* value);
 
 
 
-class ActorKnowledge : public NiRefObject {};
 template <class K, class V>
 struct BSTTuple {
     K first;
@@ -11551,7 +11406,6 @@ extern "C" long _InterlockedDecrement(long volatile* value);
 
 
 
-class ActorKnowledge : public NiRefObject {};
 template<class First, class Second>
 struct BSTTuple {
     First first;

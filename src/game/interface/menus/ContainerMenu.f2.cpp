@@ -6,6 +6,8 @@
 #include <float.h>
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "types/ScrapHeap.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x141266fb0
 namespace ns_ContainerMenu_lambda_22f1914c_operator_call {
@@ -23,7 +25,6 @@ namespace BSContainer {
     };
 }
 
-class ScrapHeap;
 
 // A BSTArray in scrap memory.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -160,7 +161,6 @@ public:
     uint8_t pad79[7];
 };
 
-class TBO_InstanceData;
 // An item in an inventory.  src: PC_PDB_2019 (class name)
 class BGSInventoryItem {
 public:

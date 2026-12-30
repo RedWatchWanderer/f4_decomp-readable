@@ -3,6 +3,7 @@
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include "NiAVObject.h"
+#include "types/NiCloningProcess.h"
 
 // @f4 0x141c6a660
 namespace ns_NiPSysBombModifier_CreateClone {
@@ -48,7 +49,6 @@ public:
     }
 };
 
-class NiCloningProcess;
 
 class NiPSysModifier : public NiObject
 {

@@ -1,9 +1,9 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkRefCountedProperties.h"
 
 class hkcdVertex : public hkVector4f {};
 class hknpShapeSignals;
-class hkRefCountedProperties;
 struct hknpShapeType { enum Enum : int; };
 struct hknpCollisionDispatchType { enum Enum : unsigned char; };
 

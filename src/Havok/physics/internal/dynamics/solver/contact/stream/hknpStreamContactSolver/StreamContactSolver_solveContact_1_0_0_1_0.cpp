@@ -9,6 +9,7 @@
 #endif
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
 
 // Q14: Inline the stream, size and solver helpers into the contact specialization.
 // Our names include byteOffset, the mode labels, applied and vector intermediates.
@@ -81,8 +82,6 @@ struct hknpSolverStep
 	__forceinline unsigned int isLastIteration() const { return (unsigned int)(m_flags & 2); }
 };
 
-// src: PC_PDB_2019
-struct hknpBodyIdBaseDiscriminant {};
 
 
 // src: PC_PDB_2019

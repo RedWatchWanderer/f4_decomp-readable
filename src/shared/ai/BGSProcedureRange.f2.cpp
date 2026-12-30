@@ -14,6 +14,13 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/CFilter.h"
 #include "shared/ActorHandle.h"
+#include "types/BSNavmeshWaypoint.h"
+#include "types/BSPathingCell.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/NiNode.h"
+#include "types/NiCamera.h"
 
 // @f4 0x1400178d0
 namespace ns_BGSProcedureRange_UpdateSpeed {
@@ -228,12 +235,6 @@ bool BGSProcedureRangeExecState_IsWaypointInvalid(Container* self, Query* q)
 namespace ns_BGSProcedureRangeExecState_EnumerateWaypointsWithinCylinderForActor {
 
 
-// A point on a navmesh.  src: PC_PDB_2019 BSNavmeshWaypoint
-struct BSNavmeshWaypoint {
-    NiPoint3 Position;
-    uint16_t usTriangleIndex;
-    uint32_t uiFlags;
-};
 
 // A BSTArray<BSNavmeshWaypoint, BSTArrayHeapAllocator>.
 class Unknown_WaypointArray {
@@ -264,8 +265,6 @@ public:
 };
 
 // A navmesh; only its waypoints are used here.  src: PC_PDB_2019 BSNavmesh (WaypointsA at 0x1f0)
-class BSPathingCell;
-class BSNavmeshInfo;
 class BSNavmesh {
 public:
     const void* const* vtable;
@@ -289,12 +288,8 @@ public:
     T* pObject;
 };
 
-class ScrapHeap;
 
 
-// src: PC_PDB_2019 BSTObjectArenaScrapAlloc
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
-};
 
 // Objects kept in pages of PageSize.  src: PC_PDB_2019 BSTObjectArena
 template <class T, class Allocator, uint32_t PageSize>
@@ -388,7 +383,6 @@ struct Unknown_Functor {
 
 
 // The running state of a range procedure.  src: PC_PDB_2019 BGSProcedureRangeExecState
-class NiNode;
 class BGSProcedureRangeExecState {
 public:
     // A waypoint with its score.  src: PC_PDB_2019 BGSProcedureRangeExecState::WaypointRecord
@@ -509,7 +503,6 @@ struct BSNavmeshWaypoint {
   unsigned short usTriangleIndex;
   unsigned uiFlags;
 };
-class NiCamera;
 class BSSceneGraph {
 public:
   char sceneData[0x140];

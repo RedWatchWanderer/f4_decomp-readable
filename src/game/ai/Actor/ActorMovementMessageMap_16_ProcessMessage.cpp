@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <type_traits>
+#include "types/MovementMessage.h"
 
 // src: PC_PDB_2019, container traversal result
 namespace BSContainer
@@ -19,13 +20,6 @@ namespace BSCRC32
 
 class __multiple_inheritance Actor;
 
-// src: PC_PDB_2019, movement message interface
-class MovementMessage
-{
-public:
-    virtual ~MovementMessage();
-    virtual uint32_t GetMessageType() const;
-};
 
 // src: PC_PDB_2019, fixed-capacity scatter table and its entry links
 template <class Key, class Value, uint32_t N>

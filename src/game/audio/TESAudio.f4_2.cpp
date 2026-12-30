@@ -3,10 +3,10 @@
 #include "BSSpinLock.h"
 #include <cstdint>
 #include "BSTArray.h"
+#include "types/TESLoadGameEvent.h"
 
 // @f4 0x140c8eed0
 namespace ns_TESAudio_ScriptedMusicState_dtor {
-struct TESLoadGameEvent {};
 
 template <class T>
 class BSTEventSink {

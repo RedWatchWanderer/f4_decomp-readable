@@ -11,6 +11,13 @@
 #include "NiObject.h"
 #include "NiObjectNET.h"
 #include "shared/NiTFlags.h"
+#include "types/NiCamera.h"
+#include "types/NiNode.h"
+#include "types/NiRTTI.h"
+#include "types/NiStream.h"
+#include "types/NiTimeController.h"
+#include "types/OBJ_LIGH.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x14031fec0
 namespace ns_TESObjectLIGH_Load {
@@ -271,12 +278,7 @@ namespace ns_TESObjectLIGH_Update_NiPointer {
 // src: PC_PDB_2019 0x1403216b0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, struct, member, method and parameter names and layouts of the stand-in types; gaps named by their offset)
 
-class NiCamera;
 class NiLight;
-class NiNode;
-class NiRTTI;
-class NiStream;
-class NiTimeController;
 class bhkNiCollisionObject;
 
 // src: PDB 1.10.155 (namespace, member with its parameters)
@@ -370,26 +372,7 @@ public:
     T* m_pObject;
 };
 
-// src: PDB 1.10.155 (struct, members, the size, 0x38)
-struct OBJ_LIGH
-{
-    int time;
-    unsigned int radius;
-    unsigned int color;
-    unsigned int flags;
-    float fFallOffExponent;
-    float fFOV;
-    float fNearDistance;
-    float fFlickerPeriodRecip;
-    float fFlickerIntensityAmplitude;
-    float fFlickerMovementAmplitude;
-    float fAttenConstant;
-    float fAttenScalar;
-    float fAttenExponent;
-    float GodrayNearClipDistance;
-};
 
-class TESObjectREFR;
 
 // src: PDB 1.10.155 (class, the members at their offsets, the size, 0x1c0; untouched ranges are gaps named by their offset)
 class TESObjectLIGH
@@ -403,13 +386,6 @@ public:
     uint8_t unknown184[0x3c];
 };
 
-class TESObjectREFR
-{
-public:
-    float GetFade(float afFade) const;
-
-    uint8_t unknown000[0x110];
-};
 
 extern const float TWOPI_TESLight;  // NI_TWO_PI (src: PDB 1.10.155)
 extern const float NI_TWO_PI_TESLight;  // NI_TWO_PI (src: PDB 1.10.155)

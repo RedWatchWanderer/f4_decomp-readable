@@ -10,6 +10,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include "shared/CombatRange.h"
+#include "types/CombatGroup.h"
 
 // @f4 0x1411994d0
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -121,7 +122,6 @@ struct ActorRef {
     }
 };
 
-class CombatGroup;
 class CombatController {
 public:
     CombatGroup *GetGroup() const { return pCombatGroup; }

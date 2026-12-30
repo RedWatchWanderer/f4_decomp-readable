@@ -19,6 +19,9 @@
 #include "shared/TableEntry.h"
 #include "MemoryManager.h"
 #include "fields/BGSLocation.h"
+#include "types/BGSLocation.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSLocationRefType.h"
 
 // @f4 0x1413aa5f0
 namespace ns_GameScript_mem_Location_AddLinkedLocation {
@@ -36,8 +39,6 @@ struct FixedString {
     uint64_t field_8;
 };
 
-struct BGSLocation;
-struct BGSKeyword;
 
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 
@@ -70,7 +71,6 @@ void GameScript_mem_Location_AddLinkedLocation(ScriptVirtualMachine* machine, ui
 
 // @f4 0x1413aa840
 namespace ns_GameScript_mem_Location_GetRefTypeAliveCount {
-class BGSLocationRefType;
 
 namespace SpecialRefMetaData {
 enum FLAG {
@@ -78,12 +78,6 @@ enum FLAG {
 };
 }
 
-class BGSLocation {
-public:
-    // src: PC_PDB_2019 0x14037ff60
-    unsigned int GetRefTypeFlagValueCount(BGSLocationRefType* refType, SpecialRefMetaData::FLAG flag,
-                                          bool value, unsigned int* total, bool includeUnloaded);
-};
 
 extern const char str_Cannot_get_a_count_from_a_None_location[];
 
@@ -641,12 +635,6 @@ namespace BSScript {
 class IVirtualMachine;
 }
 
-class BGSLocationRefType;
-class BGSLocation
-{
-public:
-    bool HasRefType(BGSLocationRefType* apRefType, unsigned int* apCount);   // looks for references of this type
-};
 
 namespace GameScript {
 
@@ -723,11 +711,6 @@ namespace BSScript {
 class IVirtualMachine;
 }
 
-class BGSLocation
-{
-public:
-    void SetLocationCleared(bool abCleared);
-};
 
 namespace GameScript {
 

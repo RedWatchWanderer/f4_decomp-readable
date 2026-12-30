@@ -2,6 +2,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hclVectorBuffer.h"
 
 // @f4 0x141e86c00
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockP_PackedBlockData_FloatComponent {
@@ -50,13 +51,6 @@ public:
 	hkBool m_isBufferAllocatedOnTheHeap;
 };
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	hkUint32 m_numElements;
-	hkUint8 m_stride;
-	hkUint32 m_flags;
-};
 
 struct hclTriangleBuffer
 {
@@ -589,13 +583,6 @@ public:
 	hkBool m_isBufferAllocatedOnTheHeap;
 };
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	hkUint32 m_numElements;
-	hkUint8 m_stride;
-	hkUint32 m_flags;
-};
 
 struct hclTriangleBuffer
 {
@@ -1128,13 +1115,6 @@ public:
 	hkBool m_isBufferAllocatedOnTheHeap;
 };
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	hkUint32 m_numElements;
-	hkUint8 m_stride;
-	hkUint32 m_flags;
-};
 
 struct hclTriangleBuffer
 {
@@ -1697,13 +1677,6 @@ public:
 	hkBool m_isBufferAllocatedOnTheHeap;
 };
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	hkUint32 m_numElements;
-	hkUint8 m_stride;
-	hkUint32 m_flags;
-};
 
 struct hclTriangleBuffer
 {

@@ -5,6 +5,9 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "TESObjectREFR.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSMusicType.h"
+#include "types/BGSEncounterZone.h"
 
 // @f4 0x14037d8e0
 namespace ns_BGSLocation_dtor {
@@ -89,12 +92,6 @@ public:
 };
 
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    virtual ~BGSKeywordForm();
-    char pad10[0x10];
-};
 
 
 template <class T>
@@ -144,8 +141,6 @@ public:
 };
 
 class TESFaction;
-class BGSMusicType;
-class BGSEncounterZone;
 class BGSLocation : public TESForm, public TESFullName, public BGSKeywordForm
 {
 public:

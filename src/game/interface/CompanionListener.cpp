@@ -18,6 +18,10 @@
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
 #include "fields/CompanionListener.h"
+#include "Actor.h"
+#include "types/ExtraDataList.h"
+#include "types/TBO_InstanceData.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1409ff850
 namespace ns_CompanionListener_lambda_3917b636_operator_call {
@@ -68,18 +72,10 @@ bool CompanionListener_lambda_4b841932_operator_call(void* context, Entry** item
 
 // @f4 0x1409ff8f0
 namespace ns_CompanionListener_UpdatePickRef {
-class Actor;
 enum COMMAND_TYPE {};
-class ExtraDataList;
 class PlayerCharacter;
-class TBO_InstanceData;
-class TESObjectREFR;
 namespace UIUtils { char const * GetHUDTextForCommandOnTarget(COMMAND_TYPE, TESObjectREFR *); }
 void CompanionListener_UpdatePickRef(uint8_t *self,uint8_t *a1);
-class ExtraDataList {
-public:
-    TBO_InstanceData * GetInstanceData() const;
-};
 class PlayerCharacter {
 public:
     Actor * GetActorDoingPlayerCommand();

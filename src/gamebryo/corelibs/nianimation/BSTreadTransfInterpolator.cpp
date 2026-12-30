@@ -8,6 +8,7 @@
 #include "NiObject.h"
 #include "shared/Pointer.h"
 #include "fields/BSTreadTransfInterpolator.h"
+#include "types/NiFloatData.h"
 
 // @f4 0x141c49c10
 void NiKeyBasedInterpolator_LinkObject();
@@ -190,7 +191,6 @@ void NiStream_SaveFixedString(Stream* stream, uint64_t* value);
 void NiQuatTransform_SaveBinary(Part* part, Stream* stream);
 
 // src: RTTI
-class NiFloatData;
 class BSTreadTransfInterpolator {
 public:
     uint64_t unk00, unk08, unk10;

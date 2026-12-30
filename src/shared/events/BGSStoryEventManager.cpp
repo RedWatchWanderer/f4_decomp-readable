@@ -20,6 +20,8 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "BSTArray_inst.h"
 #include "BSTSingletonImplicit.h"
+#include "types/BGSStoryEvent.h"
+#include "types/BGSStoryTeller.h"
 
 // @f4 0x1407ecf10
 namespace ns_BGSRegisteredStoryEvent_ctor_char {
@@ -158,7 +160,6 @@ public:
 };
 
 class BGSStoryEventMember;
-class BGSStoryEvent;
 
 
 // src: PC_PDB_2019, registered event type and copy constructor.
@@ -476,7 +477,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 
 
 struct BGSRegisteredStoryEvent;
-class BGSStoryEvent;
 
 class BGSStoryEventManager : public BSTSingletonImplicit<BGSStoryEventManager>
 {
@@ -587,15 +587,7 @@ void BGSStoryEventManager_BuildDisplayStringForEvent(void* self, char* buffer, u
 namespace ns_BGSStoryEventManager_ProcessEvents {
 // src: PC_PDB_2019 0x1407ed610
 
-class BGSStoryEvent {
-public:
-    uint8_t pad[0x38];
-};
 
-class BGSStoryTeller {
-public:
-    void AddStoryEvent(const BGSStoryEvent& aEvent);
-};
 
 extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 

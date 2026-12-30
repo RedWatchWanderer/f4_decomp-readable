@@ -15588,6 +15588,7 @@
 "?Scaleform_HashNode_ctor_GFx_AS3_Object_AS3_All@ns_Scaleform_HashsetCachedNodeEntry_ctor_HashNode_GFx_AS3_Object_DynAttrsKey_Value_HashFunctor_int64@@YAXPEAX@Z":"0x14205af00",
 "?Scaleform_HashNode_ctor_GFx_AS3_Object_DynAttrsKey_Value_HashFunctor_NodeRef@ns_Scaleform_HashsetCachedNodeEntry_ctor_HashNode_GFx_AS3_Object_DynAttrsKey_Value_HashFunctor_NodeRef@@YAXPEAX@Z":"0x14205af90",
 "?Scaleform_HashNode_ctor_GFx_ASString_AS3_AS3_All@ns_Scaleform_HashsetNodeEntry_ctor_GFx_ASString_AS3_All@@YAXPEAURefPtr@1@PEBU21@@Z":"0x14205b220",
+"?Scaleform_HashNode_ctor_GFx_ASString_AS3_AS3_All@ns_Scaleform_HashsetNodeEntry_ctor_GFx_ASString_AS3_All@@YAXPEAURefPtr@@PEBU2@@Z":"0x14205b220",
 "?Scaleform_HashNode_ctor_GFx_ASString_AS3_AS3_All@ns_Scaleform_HashsetNodeEntry_ctor_GFx_ASString_AS3_Value_ASStringHashFunctor_int64@@YAXPEAX@Z":"0x14205b220",
 "?Scaleform_HashNode_ctor_GFx_ASString_AS3_Value_ASStringHashFunctor_NodeRef@ns_Scaleform_HashsetNodeEntry_ctor_ASString_Value_ASStringHashFunctor_NodeRef@@YAXPEAX@Z":"0x14205b2b0",
 "?Scaleform_HashNode_operator_assign_GFx_AS3_AbcMultinameHash_AS3_All_2@ns_Scaleform_HashSetBase_add_HashNode_GFx_AS3_AS3_All_9@@YAXPEAUHashNode@1@PEBX@Z":"0x14206ffe0",
@@ -29325,7 +29326,7 @@
 },
 {
 "address":"0x1420ac640",
-"symbol":"?GetSlotNameNode@Slots@ns_Scaleform_GFx_AS3_Slots_GetSlotNameNode@@QEBAPEAUASStringNode@2@UAbsoluteIndex@@@Z",
+"symbol":"?GetSlotNameNode@Slots@ns_Scaleform_GFx_AS3_Slots_GetSlotNameNode@@QEBAPEAUASStringNode@@UAbsoluteIndex@@@Z",
 "size":54
 },
 {

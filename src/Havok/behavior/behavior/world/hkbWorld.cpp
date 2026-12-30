@@ -20,6 +20,10 @@
 #include "hkbGeneratorOutput.h"
 #include "shared/hkbEvent.h"
 #include "shared/hkStringMapOperations.h"
+#include "types/hkbWorldListener.h"
+#include "types/hkbSceneModifier.h"
+#include "types/hkbSymbolLinker.h"
+#include "types/hkThreadPool.h"
 
 // @f4 0x1418c1e10
 namespace ns_hkbWorld_getUp {
@@ -40,28 +44,13 @@ void* hkbWorld_getUp(Object* apArg1)
 
 // @f4 0x1418c1e20
 namespace ns_hkbWorld_setUp {
-class hkbSceneModifier;
 class hkbCharacter;
-class hkbWorldListener;
 
 
 
 
 // Symbol names and their ids, as the behaviour linker keeps them.
 class hkStringPtr;
-class hkbSymbolLinker
-{
-public:
-    ~hkbSymbolLinker();
-
-    hkStringPtr* m_symbols;         // 0x00
-    int m_symbolCount;       // 0x08
-    int m_symbolCapacity;    // 0x0c
-    void* m_mapData;         // 0x10
-    int m_mapSize;           // 0x18
-    int m_mapCapacity;       // 0x1c
-    void* m_cache;           // 0x20
-};
 
 // Four-float vector of the SSE build the behaviour world keeps its directions in.
 typedef __m128 hkVector4f;
@@ -305,7 +294,6 @@ void* Obj::hkbWorld_getListeners()
 }   // namespace ns_hkbWorld_getListeners
 
 // @f4 0x1418c21d0
-namespace ns_hkbWorld_step {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
 extern const char str_Et[];  // "Et"
@@ -313,7 +301,6 @@ extern const char str_TthkbWorld_step[];  // "TthkbWorld::step"
 extern unsigned hkMonitorStream_m_instance;
 
 struct hkJobQueue;
-struct hkThreadPool;
 
 class hkbWorld  // src: PC_PDB_2019 0x1418c21d0
 {
@@ -355,7 +342,6 @@ void hkbWorld::step(float deltaTime, hkJobQueue* jobQueue, hkThreadPool* threadP
         pValue[1] = (unsigned __int64)next;
     }
 }
-}   // namespace ns_hkbWorld_step
 
 // @f4 0x1418c22b0
 namespace ns_hkbWorld_stepSingleThreaded {
@@ -2191,9 +2177,6 @@ __forceinline void hkArray<T, Allocator>::clearAndDeallocate()
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
 }
 
-class hkbSceneModifier : public hkReferencedObject
-{
-};
 
 // src: PC_PDB_2019 0x1418c4e70
 template <>
@@ -3571,11 +3554,6 @@ template void hkArrayBase<hkbSceneCharacters::SceneCharacterInfo*>::_pushBack(hk
 
 // @f4 0x1418c6100
 namespace ns_hkArrayBase_hkbWorldListener_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -3592,7 +3570,6 @@ public:
     }
 };
 
-class hkbWorldListener;
 
 template<typename T>
 class hkArrayBase
@@ -3625,9 +3602,6 @@ template void hkArrayBase<hkbWorldListener*>::_pushBack(hkMemoryAllocator& alloc
 namespace ns_hkArrayBase_hkRefPtr_hkbSceneModifier_pushBack {
 
 
-class hkbSceneModifier : public hkReferencedObject
-{
-};
 
 template <typename T>
 class hkRefPtr
@@ -4098,9 +4072,6 @@ class hkContainerHeapAllocator : public hkMemoryAllocator
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkbSceneModifier : public hkReferencedObject
-{
-};
 
 template <typename T>
 class hkRefPtr

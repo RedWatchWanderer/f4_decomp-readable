@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
+#include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141e06d50
 // Same code as 0x1414d8440 (matched). Original name unknown.
@@ -37,10 +38,6 @@ namespace ns_getVtablehknpMotionPropertiesLibrary {
 // addr: 0x141de9030
 // src: reasoned from disassembly of hkMemoryResourceContainer construction
 
-struct hkFinishLoadedObjectFlag
-{
-    int m_finishing;
-};
 
 struct LocalHkMemoryResourceContainer
 {

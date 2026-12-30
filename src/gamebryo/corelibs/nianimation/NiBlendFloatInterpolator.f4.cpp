@@ -85,7 +85,6 @@ NiObject* NiBlendFloatInterpolator::CreateClone(NiCloningProcess& kCloning)
 }   // namespace ns_NiBlendFloatInterpolator_CreateClone
 
 // @f4 0x141c252f0
-namespace ns_NiBlendFloatInterpolator_CreateObject {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) int32_t etMemContextS;
@@ -142,4 +141,3 @@ NiObject* NiBlendFloatInterpolator::CreateObject()
     scope.Leave();
     return result;
 }
-}   // namespace ns_NiBlendFloatInterpolator_CreateObject

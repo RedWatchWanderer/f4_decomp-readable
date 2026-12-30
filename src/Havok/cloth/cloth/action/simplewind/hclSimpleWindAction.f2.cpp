@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hclAction.h"
 
 // @f4 0x141e24d60
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -26,7 +27,6 @@ public:
     const hclSimClothData *m_simClothData;
     hkArray<hkVector4f> m_particlePositions, m_particlePositionsPrevious, m_particleNormals;
 };
-class hclAction : public hkReferencedObject {};
 class hclSimpleWindAction : public hclAction {
 public:
     hkVector4f m_windDirection;

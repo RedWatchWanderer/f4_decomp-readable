@@ -16,11 +16,16 @@
 #include "TESObjectREFR.h"
 #include "BaseFormComponent.h"
 #include "BSScrapArray.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BaseExtraList.h"
+#include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSEquipSlot.h"
 
 // @f4 0x1401a5bb0
 namespace ns_BGSInventoryItem_Stack_InitLoadGame {
-class BGSLoadFormBuffer;
-class TBO_InstanceData;
 class TESBoundObject;
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -75,17 +80,6 @@ public:
     TBO_InstanceData* spInstanceData;   // 20
 };
 
-// src: PC_PDB_2019 (BaseExtraList)
-// src: modding-community layout (head of the list, tail link, presence flags)
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(uint8_t aeType) const;    // src: PC_PDB_2019 0x140080680
-
-    BSExtraData* pHead;         // 00
-    BSExtraData** ppTail;       // 08
-    uint8_t* pFlags;            // 10
-};
 
 // src: PC_PDB_2019 (ExtraDataList)
 // src: modding-community layout (reference count at 00, the list at 08, its lock at 20)
@@ -126,8 +120,6 @@ public:
 
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
-class TESObjectCELL;
-class LOADED_REF_DATA;
 class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -442,16 +434,6 @@ public:
 };
 
 // src: modding community (BaseExtraList)
-class BSExtraData;
-class BaseExtraList
-{
-public:
-    bool HasExtra(uint8_t type) const;   // HasType
-
-    BSExtraData* head;      // 00
-    void* tail;      // 08
-    void* flags;     // 10
-};
 
 // src: modding community (ExtraDataList)
 class ExtraDataList
@@ -770,12 +752,6 @@ public:
     BSPointerHandle(const BSPointerHandle& arRHS) : Handle(arRHS) {}
 };
 
-// src: PC_PDB_2019 (ExtraDataList; only the member this code calls)
-class ExtraDataList
-{
-public:
-    bool IsFavorite() const;   // 0x14008a6d0
-};
 
 // src: PC_PDB_2019 (TaskQueueInterface; only the member this code calls)
 class TaskQueueInterface
@@ -1062,7 +1038,6 @@ public:
 };
 
 class TESBoundObject;
-class TBO_InstanceData;
 class BGSAttachParentArray;
 
 namespace BGSMod {
@@ -1336,7 +1311,6 @@ public:
     BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spInstanceData;
 };
 
-class BGSEquipSlot;
 
 // src: PDB 1.10.155 (GetEquipSlot with an object and a slot index); a private stand-in until include/ has it
 class BGSEquipType
@@ -1646,7 +1620,6 @@ class TESBoundObject : public TESForm
 {
 };
 
-class BGSEquipSlot;
 class TBO_InstanceData;
 class ExtraDataList;
 

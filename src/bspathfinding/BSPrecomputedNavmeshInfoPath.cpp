@@ -17,6 +17,7 @@
 #include "shared/ScatterTable.h"
 #include "shared/TableEntry.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "types/BSNavmeshInfo.h"
 
 // @f4 0x142515090
 namespace ns_BSPrecomputedNavmeshInfoPathMap_ctor {
@@ -127,7 +128,6 @@ public:
     }
 };
 
-class BSNavmeshInfo;
 
 // src: PC_PDB_2019 (BSTScatterTableDefaultHashPolicy<Key>)
 template <class Key>
@@ -1613,7 +1613,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSPrecomputedNavmeshInfoPath_
 
 // @f4 0x1425176c0
 namespace ns_BSTScatterTableBase_GetAtImpl_BSNavmeshInfo_uint {
-struct BSNavmeshInfo;  // src: PDB 1.10.155
 
 struct BSTScatterTableEntry  // src: PDB 1.10.155
 {
@@ -2457,10 +2456,6 @@ bool Writer::BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_
 
 // @f4 0x142518420
 namespace ns_BSPathingStream_Trait_Write_BSNavmeshInfo_uint {
-struct BSNavmeshInfo
-{
-    unsigned int NavMeshID; // +0
-};
 
 struct BSTDefaultScatterTable
 {

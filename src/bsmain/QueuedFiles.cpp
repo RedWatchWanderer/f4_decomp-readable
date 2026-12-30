@@ -22,7 +22,6 @@ int QueuedFile_GetChildCount(Obj* self) { return self->m_value ? *(int*)(self->m
 }   // namespace ns_QueuedFile_GetChildCount
 
 // @f4 0x141ca7d20
-namespace ns_QueuedFile_GetAllChildrenFinished {
 struct QueuedChildren
 {
     volatile unsigned int completed;
@@ -49,7 +48,6 @@ bool QueuedFile::GetAllChildrenFinished() const
     }
     return true;
 }
-}   // namespace ns_QueuedFile_GetAllChildrenFinished
 
 // @f4 0x141ca7d40
 namespace ns_QueuedFile_QQueueing {

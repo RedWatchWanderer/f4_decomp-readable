@@ -11,6 +11,8 @@
 #include "hkPlanarPrelude.h"
 #include "NiMatrix3.h"
 #include "NiPointer.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/PlayerCamera.h"
 
 // @f4 0x14083e560
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -29,7 +31,6 @@ namespace ns_VATSCamera_ModFuncLookAtRefr_Execute {
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_VATSCameraStates
 
-class bhkNPCollisionObject;
 extern bhkNPCollisionObject *AIProcess_GetPoseBound(const AIProcess *self);
 extern bool bhkNPCollisionObject_GetAabb(const bhkNPCollisionObject *self, hkAabb &arAabbOut);
 extern const __m128 xmm_3f0000003f0000003f0000003f000000;
@@ -87,10 +88,6 @@ bool GetBoundValues(const TESObjectREFR &arRefr, NiPoint3 &arCenter, float &arMa
 
 // Actor::IsOnMovingObject reads the actor and a minimum speed flag.
 extern bool Actor_IsOnMovingObject(Actor const *self, bool aCheckMinimumSpeed);
-class PlayerCamera {
-public:
-  void Get1stPersonCameraPosition(NiPoint3 &);
-};
 extern Actor *pPlayer_2;
 extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern unsigned BSGraphics_gState_uiBackBufferWidth, BSGraphics_gState_uiBackBufferHeight;

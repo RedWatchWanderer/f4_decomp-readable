@@ -3,11 +3,11 @@
 #include "BSPointerHandle.h"
 #include "BSSimpleList.h"
 #include "TESObjectREFR.h"
+#include "NiAVObject.h"
+#include "shared/HandleManager.h"
+#include "NiPointer.h"
+#include "shared/BSPointerHandleManagerInterface.h"
 
-class NiAVObject;
-class HandleManager;
-template <class T> class NiPointer;
-template <class T, class TManager> class BSPointerHandleManagerInterface;
 
 namespace BSVisit {
     enum BSVisitControl { Continue = 0, Stop = 1, SkipChildren = 2 };

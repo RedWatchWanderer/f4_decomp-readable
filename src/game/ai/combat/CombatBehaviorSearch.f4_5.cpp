@@ -10,6 +10,8 @@
 #include "BSTArray_inst.h"
 #include "shared/CombatPathDestination.h"
 #include "shared/CombatPathDestinationNone.h"
+#include "types/BSPathingLOSGridMap.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x1411a3180
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -21,10 +23,8 @@ namespace ns_CombatPathT_ctor_CombatBehaviorSearch_22 {
 class CombatPathController;
 class CombatPathingRequest;
 class CombatNavmeshSearch;
-class BSPathingLOSGridMap;
 class BSPathingLOSMap;
 class CombatObjectSaveLoadManager;
-class BGSLoadGameBuffer;
 
 // src: PC_PDB_2019 NiRefObject (flag-only copy of NiRefObject.h, with the game's inlined constructor)
 class NiRefObject

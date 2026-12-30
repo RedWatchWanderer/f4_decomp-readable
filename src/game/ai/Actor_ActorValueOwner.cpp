@@ -38,6 +38,27 @@
 #include "ActorState.h"
 #include "BSTEventSource.h"
 #include "IPostAnimationChannelUpdateFunctor.h"
+#include "Modifiers.h"
+#include "types/TESFullName.h"
+#include "types/TESDescription.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/ExtraDataList.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSTransformDeltaEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
+#include "types/MovementMessageUpdateRequestImmediate.h"
+#include "types/BGSLocation.h"
+#include "types/ActorMover.h"
+#include "types/BGSKeyword.h"
+#include "types/CombatController.h"
+#include "types/TESFaction.h"
+#include "types/ActionOutput.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/TESObjectCELL.h"
+#include "Actor.h"
+#include "ActorValueOwner.h"
+#include "types/MiddleHighProcessData.h"
+#include "types/CachedValues.h"
 
 // @f4 0x140df6010
 namespace ns_Actor_ActorValueOwner_lambda_3917b636_operator_call {
@@ -563,126 +584,12 @@ void EffectOwner::Actor_HandleRestoreActorValue(Target* target, float scale) {
 }   // namespace ns_Actor_HandleRestoreActorValue
 
 // @f4 0x140df6b20
-namespace ns_Actor_UpdateRegenDelay {
 class ActorValueInfo;
 
-class AIProcess {
-public:
-    float GetRegenDelay(const ActorValueInfo& arInfo) const;
-    void UpdateRegenDelay(const ActorValueInfo& arInfo, float afDelay);
-};
 
 class TESFileArray;
-class TESObjectCELL;
 class TESBoundObject;
-class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
-class TESForm;
-class BGSLocation;
-class Actor {
-public:
-    virtual ~Actor();
-
-    bool UpdateRegenDelay(const ActorValueInfo& arInfo, float afSecondsElapsed);
-
-    TESFileArray* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-    void* pUnknown20;
-    void* pUnknown28;
-    void* pUnknown30;
-    void* pUnknown38;
-    void* pUnknown40;
-    void* pUnknown48;
-    void* pUnknown50;
-    void* pUnknown58;
-    void* pUnknown60;
-    void* pUnknown68;
-    void* pUnknown70;
-    void* pUnknown78;
-    void* pUnknown80;
-    void* pUnknown88;
-    void* pUnknown90;
-    void* pUnknown98;
-    void* pUnknownA0;
-    void* pUnknownA8;
-    void* pUnknownB0;
-    TESObjectCELL* pUnknownB8;
-    void* pUnknownC0;
-    void* pUnknownC8;
-    void* pUnknownD0;
-    void* pUnknownD8;
-    TESBoundObject* pUnknownE0;
-    void* pUnknownE8;
-    LOADED_REF_DATA* pUnknownF0;
-    BGSInventoryList* pUnknownF8;
-    ExtraDataList* pUnknown100;
-    void* pUnknown108;
-    void* pUnknown110;
-    void* pUnknown118;
-    void* pUnknown120;
-    void* pUnknown128;
-    void* pUnknown130;
-    void* pUnknown138;
-    void* pUnknown140;
-    void* pUnknown148;
-    void* pUnknown150;
-    void* pUnknown158;
-    void* pUnknown160;
-    void* pUnknown168;
-    void* pUnknown170;
-    void* pUnknown178;
-    void* pUnknown180;
-    void* pUnknown188;
-    void* pUnknown190;
-    void* pUnknown198;
-    void* pUnknown1A0;
-    void* pUnknown1A8;
-    void* pUnknown1B0;
-    void* pUnknown1B8;
-    void* pUnknown1C0;
-    void* pUnknown1C8;
-    void* pUnknown1D0;
-    void* pUnknown1D8;
-    void* pUnknown1E0;
-    void* pUnknown1E8;
-    void* pUnknown1F0;
-    void* pUnknown1F8;
-    void* pUnknown200;
-    void* pUnknown208;
-    void* pUnknown210;
-    void* pUnknown218;
-    void* pUnknown220;
-    void* pUnknown228;
-    void* pUnknown230;
-    void* pUnknown238;
-    void* pUnknown240;
-    void* pUnknown248;
-    void* pUnknown250;
-    void* pUnknown258;
-    void* pUnknown260;
-    void* pUnknown268;
-    void* pUnknown270;
-    void* pUnknown278;
-    void* pUnknown280;
-    void* pUnknown288;
-    void* pUnknown290;
-    void* pUnknown298;
-    void* pUnknown2A0;
-    void* pUnknown2A8;
-    void* pUnknown2B0;
-    void* pUnknown2B8;
-    void* pUnknown2C0;
-    void* pUnknown2C8;
-    void* pUnknown2D0;
-    void* pUnknown2D8;
-    void* pUnknown2E0;
-    void* pUnknown2E8;
-    TESForm* pUnknown2F0;
-    BGSLocation* pUnknown2F8;
-    AIProcess* pCurrentProcess;
-};
 
 // src: PC_PDB_2019 0x140df6b20
 bool Actor::UpdateRegenDelay(const ActorValueInfo& arInfo, float afSecondsElapsed) {
@@ -701,7 +608,6 @@ bool Actor::UpdateRegenDelay(const ActorValueInfo& arInfo, float afSecondsElapse
     }
     return false;
 }
-}   // namespace ns_Actor_UpdateRegenDelay
 
 // @f4 0x140df6bc0
 namespace ns_Actor_InventoryWeightModified {
@@ -1083,41 +989,17 @@ void Actor_ClearCachedActorValues(char* self, uint8_t abResetBaseValues)
 }   // namespace ns_Actor_ClearCachedActorValues
 
 // @f4 0x140df7560
-namespace ns_Actor_PreDeleteCachedActorValues {
-class BGSKeyword;
 class ActorValueInfo;
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const ActorValueInfo& value) const;
-};
 
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 
 
 
-class TESObjectREFR :
-    public TESForm,
-    public BSHandleRefObject,
-    public BSTEventSink<BSActiveGraphIfInactiveEvent>,
-    public BSTEventSink<BSAnimationGraphEvent>,
-    public BSTEventSink<BGSInventoryListEvent::Event>,
-    public IAnimationGraphManagerHolder,
-    public IKeywordFormBase,
-    public ActorValueOwner {
-public:
-    void RemoveKeyword(const BGSKeyword* keyword);
-};
 
-class Actor : public TESObjectREFR {
-public:
-    void PreDeleteCachedActorValues();
-};
 
 class ActorValue {
 public:
@@ -1166,7 +1048,6 @@ void Actor::PreDeleteCachedActorValues()
     if (!(GetActorValue(leftMobility) > 0.0f))
         RemoveKeyword(MobilityInjuredLeft_pForm);
 }
-}   // namespace ns_Actor_PreDeleteCachedActorValues
 
 // @f4 0x140df76a0
 namespace ns_Actor_HandleUpdatePlayerLevel {
@@ -1766,7 +1647,6 @@ public:
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent
 {
 struct Event;
@@ -1977,7 +1857,6 @@ public:
     void RemoveBaseActorValue(const ActorValueInfo& value);
 };
 
-class MiddleHighProcessData;
 void CachedValues_SetActorValueDirty(MiddleHighProcessData* process, const ActorValueInfo& value);
 void CachedValues_SetPermanentActorValueDirty(MiddleHighProcessData* process, const ActorValueInfo& value);
 
@@ -2103,11 +1982,6 @@ struct TESDataHandler {
 
 class Actor;
 struct ClearBaseSkill { Actor* actor; };
-class CachedValues;
-struct AIProcess {
-    char processState[0x58];
-    CachedValues* pCachedValues;
-};
 class ActorValueOwner {
 public:
     virtual ~ActorValueOwner();
@@ -2203,15 +2077,6 @@ namespace ns_Actor_GetActorValueUncached {
 class ActorValueInfo;
 class Actor;
 
-// src: PC_PDB_2019 (Modifiers: the temporary, permanent and damage modifiers of an actor value)
-struct Modifiers
-{
-    float GetSum() const;
-
-    float fTemporary;  // 00
-    float fPermanent;  // 04
-    float fDamage;     // 08
-};
 
 // src: PC_PDB_2019 (ActorValueStorage, Actor::AVStorage at 0x338)
 class ActorValueStorage
@@ -2289,8 +2154,6 @@ namespace ns_Actor_GetUncachedPermanentActorValue {
 // src: PC_PDB_2019 0x140df9070
 
 // Types this unit uses that the shared headers do not declare yet (standards Q5 debt).
-struct TESFullName;
-struct TESDescription;
 
 // The form-state bits of TESForm::flags, read one at a time.
 struct TESFormFlagBits {
@@ -2383,9 +2246,7 @@ public:
 
 class TESObjectCELL;
 class TESBoundObject;
-class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSPointerHandleOwner, public TESReferenceOwner, public ActorValueOwner {
 public:
     void* hReference_a;
@@ -2417,16 +2278,6 @@ public:
 
 
 
-// The events Actor subscribes to and fires.
-struct BSMovementDataChangedEvent {
-    void* unk00;
-};
-struct BSTransformDeltaEvent {
-    void* unk00;
-};
-struct BSSubGraphActivationUpdate {
-    void* IdentifierC_ulIdentifier;
-};
 struct bhkCharacterMoveFinishEvent {
     void* unk00;
 };
@@ -2434,9 +2285,6 @@ struct bhkNonSupportContactEvent {
     void* unk00;
 };
 struct bhkCharacterStateChangeEvent {
-    void* unk00;
-};
-struct MovementMessageUpdateRequestImmediate {
     void* unk00;
 };
 struct ActorCPMEvent {
@@ -2470,14 +2318,8 @@ public:
 };
 
 // Actor: a living form that fights, talks and casts.  src: PC_PDB_2019 0x140df9070
-class BGSLocation;
-class AIProcess;
-class ActorMover;
-class BGSKeyword;
 class MovementControllerNPC;
 class TESPackage;
-class CombatController;
-class TESFaction;
 class Actor : public TESObjectREFR,
               public MagicTarget,
               public ActorState,
@@ -3190,14 +3032,6 @@ struct ActionInput { // src: PDB 1.10.155
 };
 
 class TESIdleForm;
-struct ActionOutput { // src: PDB 1.10.155
-    BSFixedString AnimEvent;
-    BSFixedString TargetAnimEvent;
-    int iResult;
-    TESIdleForm* pSequence;
-    TESIdleForm* pAnimObjIdle;
-    unsigned int uiSequenceIndex;
-};
 
 struct BGSActionData : ActionInput, ActionOutput { // src: PDB 1.10.155
     unsigned int uiFlags;
@@ -4661,17 +4495,7 @@ public:
     FormArray<ActorValueInfo*> conditionValues;
 };
 
-// src: RTTI (base classes) and reasoned member layout
-class TESFullName : public BaseFormComponent
-{
-    BSFixedString fullName;
-};
 
-class TESDescription : public BaseFormComponent
-{
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
 class ActorValueInfo : public TESForm, public TESFullName, public TESDescription
 {
@@ -4738,7 +4562,6 @@ public:
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 
 

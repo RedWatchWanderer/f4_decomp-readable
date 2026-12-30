@@ -5,6 +5,7 @@
 #include "BSTArray_inst.h"
 #include "shared/HandleManager.h"
 #include "shared/BSPointerHandleManagerInterface.h"
+#include "types/BGSKeyword.h"
 template<class T, class U> struct BSTTuple;
 
 template<unsigned IndexBits, unsigned AgeBits>
@@ -19,7 +20,6 @@ class BSPointerHandle : public Storage {};
 template<class Interface> class BSPointerHandleSmartPointer;
 class ActorValueInfo;
 class Projectile;
-class BGSKeyword;
 class TESBoundObject : public TESForm {};
 class BSHandleRefObject : public NiRefObject {
 public:

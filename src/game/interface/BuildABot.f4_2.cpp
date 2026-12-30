@@ -5,12 +5,12 @@
 #include "BSTArray.h"
 #include "BSExtraData.h"
 #include "BSPointerHandle.h"
+#include "types/BGSObjectInstanceExtra.h"
 
 // @f4 0x1409e8be0
 namespace ns_BuildABot_VATSHighlightUtils_UpdateGeometry {
 class NiAVObject;
 class TESObjectREFR;
-class BGSObjectInstanceExtra;
 namespace BGSMod {
 namespace Attachment {
 class Mod;
@@ -92,7 +92,6 @@ public:
   }
   BSReadWriteLock *pLock;
 };
-class BSExtraData;
 class BaseExtraList {
 public:
   BSExtraData *GetExtraData(unsigned char acType) const throw();

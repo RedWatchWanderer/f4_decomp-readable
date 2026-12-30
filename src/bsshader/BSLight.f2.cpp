@@ -26,6 +26,16 @@
 #include "shared/NiTFlags.h"
 #include "NiAVObject.h"
 #include "MemoryManager.h"
+#include "types/NiRTTI.h"
+#include "types/NiNode.h"
+#include "types/NiTimeController.h"
+#include "types/NiCollisionObject.h"
+#include "types/BSFadeNode.h"
+#include "types/BSGeometry.h"
+#include "types/BSMultiBoundRoom.h"
+#include "types/NiSwitchNode.h"
+#include "types/NiCamera.h"
+#include "types/BSCompoundFrustum.h"
 
 // @f4 0x14285acb0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -204,10 +214,6 @@ unsigned BSLight::TestFrustumCull(NiCullingProcess &arCuller) {
 namespace ns_BSLight_BoundWithinLightRadius {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class NiRTTI;
-class NiNode;
-class NiTimeController;
-class NiCollisionObject;
 
 extern NiRTTI NiDirectionalLight_ms_RTTI;
 
@@ -222,34 +228,8 @@ extern BSGraphicsState* BSShaderManager_St;
 
 
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiTimeController* m_spControllers;
-    NiExtraData** m_ppkExtraData;
-};
 
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiTransform m_kPreviousWorld;
-    NiBound m_kWorldBound;
-    unsigned int m_uiFlags;
-    TESObjectREFR* m_pkUserData;
-    NiCollisionObject* m_spCollisionObject;
-    float m_fFadeAmount;
-    unsigned int m_uiLastUpdatedFrame;
-};
 
 class NiLight : public NiAVObject
 {
@@ -539,14 +519,8 @@ namespace ns_BSLight_SetFrustumFOV {
 // slots of the stand-in types; untouched ranges are gaps named by their offset; the stand-ins' virtual lists are
 // partial: only the slots this function and its helpers reach are declared)
 
-class BSFadeNode;
-class BSGeometry;
-class BSMultiBoundRoom;
 class NiCamera;
 class NiLight;
-class NiNode;
-class NiRTTI;
-class NiSwitchNode;
 
 
 
@@ -566,13 +540,6 @@ public:
     uint8_t unknown160[0x10];
 };
 
-// src: PDB 1.10.155 (base, member at its offset, the size, 0x160)
-class BSGeometry : public NiAVObject
-{
-public:
-    NiBound kModelBound;
-    uint8_t unknown130[0x30];
-};
 
 // src: PDB 1.10.155 (members, the constructors, the size, 0x1c)
 class NiFrustum
@@ -890,16 +857,11 @@ namespace ns_BSLight_ParseObjectAddRadiusRec {
 // slots of the stand-in types; untouched ranges are gaps named by their offset; the stand-ins' virtual lists are
 // partial: only the slots this function and its helpers reach are declared)
 
-class BSFadeNode;
-class BSGeometry;
-class BSMultiBoundRoom;
-class NiCamera;
 class NiLight;
 class NiNode;
 class NiSwitchNode;
 class BSCullingProcess;
 class BSPortalGraphEntry;
-class BSCompoundFrustum;
 class BSLight;
 
 
@@ -971,13 +933,6 @@ public:
     uint8_t unknown160[0x10];
 };
 
-// src: PDB 1.10.155 (base, member at its offset, the size, 0x160)
-class BSGeometry : public NiAVObject
-{
-public:
-    NiBound kModelBound;
-    uint8_t unknown130[0x30];
-};
 
 // src: PDB 1.10.155 (the array interface template: its layout)
 template <class TOwner>

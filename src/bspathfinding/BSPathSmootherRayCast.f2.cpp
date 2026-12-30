@@ -11,6 +11,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/BSFastNavmeshEdgeLocation.h"
 
 // @f4 0x14252b0d0
 namespace ns_BSNavmeshRaycast_Cast_FlaggedPreferredTrianglesArePreferredFunctor {
@@ -941,9 +942,6 @@ struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle {
     int iEdgeIndex;                       // 0x10
 };
 
-struct BSFastNavmeshEdgeLocation : public BSFastNavmeshEdgeHandle {
-    NiPoint3 Location;                    // 0x18
-};
 
 enum EDGE_EXTRA_INFO_TYPE { EDGE_EXTRA_INFO_NONE = -1 };
 
@@ -1029,9 +1027,6 @@ struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle {
     int iEdgeIndex;                       // 0x10
 };
 
-struct BSFastNavmeshEdgeLocation : public BSFastNavmeshEdgeHandle {
-    NiPoint3 Location;                    // 0x18
-};
 
 enum EDGE_EXTRA_INFO_TYPE { EDGE_EXTRA_INFO_NONE = -1 };
 

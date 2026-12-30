@@ -14,6 +14,9 @@
 #include <stddef.h>
 #include "NiBound.h"
 #include "NiObject.h"
+#include "types/NiStream.h"
+#include "types/NiPlane.h"
+#include "types/BSMultiBoundShape.h"
 
 // @f4 0x141cab970
 namespace ns_BSMultiBoundAABB_CreateClone {
@@ -107,18 +110,7 @@ namespace ns_BSMultiBoundAABB_LoadBinary {
 
 
 // Private stand-ins until include/ has the types.
-class NiStream;
 
-// Layout after CommonLibF4 NiPoint3.h.
-class NiPoint3
-{
-public:
-    void LoadBinary(NiStream& stream);   // reads the point
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: RTTI (BSMultiBoundShape)
 class BSMultiBoundShape
@@ -396,12 +388,6 @@ BSMultiBoundShape::BSMBIntersectResult BSMultiBoundAABB::CheckBound(const NiBoun
 namespace ns_BSMultiBoundAABB_WithinFrustum {
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 
-class NiPlane
-{
-public:
-    NiPoint3 m_kNormal;
-    float m_fConstant;
-};
 
 class NiFrustumPlanes
 {
@@ -412,11 +398,6 @@ public:
 
 
 
-class BSMultiBoundShape : public NiObject
-{
-public:
-    uint32_t kCullResult;    // BSMultiBoundShape::BSMBCullResult
-};
 
 class BSMultiBoundAABB : public BSMultiBoundShape
 {
@@ -499,11 +480,6 @@ struct __declspec(align(16)) XMFLOAT4A {
 }
 
 
-class BSMultiBoundShape : public NiObject {
-public:
-  enum BSMBCullResult {};
-  BSMBCullResult kCullResult;
-};
 
 extern const __m128 xmm_000000004f800000000000004f800000;
 extern const __m128 xmm_bf8000003f800000bf8000003f800000;

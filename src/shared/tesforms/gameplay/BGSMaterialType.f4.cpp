@@ -6,6 +6,8 @@
 #include "shared/FormFactoryBase.h"
 #include "TESForm.h"
 #include "shared/NiColor.h"
+#include "types/TESModel.h"
+#include "types/BGSImpactDataSet.h"
 
 // @f4 0x1404b2eb0
 namespace ns_BGSMaterialType_dtor {
@@ -31,23 +33,9 @@ public:
 };
 
 
-// src: PC_PDB_2019 (TESModel)
-class TESModel : public BaseFormComponent
-{
-public:
-    virtual ~TESModel();
-
-    BSFixedString cModel;          // 08
-    unsigned int* pTextures;       // 10
-    unsigned int* pMaterials;      // 18
-    unsigned int* pAddons;         // 20
-    char cNumTextures;             // 28
-    char cNumAddons;               // 29
-};
 
 
 
-class BGSImpactDataSet;
 
 // src: PC_PDB_2019
 class BGSMaterialType : public TESForm

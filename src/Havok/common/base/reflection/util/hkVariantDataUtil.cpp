@@ -7,6 +7,7 @@
 #include <cstdint>
 #include "havok_base.h"
 #include <xmmintrin.h>
+#include "types/hkClass.h"
 
 // @f4 0x141932690
 float hkVariantDataUtil_getReal(int type, const void* data)
@@ -491,12 +492,6 @@ void hkVariantDataUtil_finishObjectWithoutTracker(int64_t *infoReg,uint64_t cls,
 
 // @f4 0x141932b10
 namespace ns_hkVariantDataUtil_newArray {
-class hkClass
-{
-public:
-    const char* getName() const;
-    int getObjectSize() const;
-};
 
 class hkTypeInfo
 {

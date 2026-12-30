@@ -1004,7 +1004,6 @@ void TESEffectShader_StopEffectShader(TESEffectShader* apEffectShader, NiAVObjec
 }   // namespace ns_TESEffectShader_StopEffectShader
 
 // @f4 0x140312270
-namespace ns_TESEffectShader_AnimateFillEffectAlpha {
 // src: PC_PDB_2019 0x140312270
 // Forwards fill-alpha envelope fields into AnimateValue with the min fade rate literal.
 
@@ -1057,7 +1056,6 @@ float TESEffectShader::AnimateFillEffectAlpha(
 		fFillEffectPersistentAlpha,
 		0.05f);
 }
-}   // namespace ns_TESEffectShader_AnimateFillEffectAlpha
 
 // @f4 0x1403122e0
 namespace ns_TESEffectShader_AnimateEdgeEffectAlpha {

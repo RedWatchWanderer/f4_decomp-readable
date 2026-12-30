@@ -33,6 +33,12 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "fields/LoadedAreaBound.h"
+#include "types/TESObjectCELL.h"
+#include "types/hknpEventHandlerInput.h"
+#include "types/hknpEvent.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hkCommand.h"
+#include "types/bhkNPCollisionObject.h"
 
 // @f4 0x1406364b0
 namespace ns_LoadedAreaBound_lambda_3917b636_operator_call {
@@ -102,7 +108,6 @@ public:
     uint32_t refCount;
 };
 
-class TESObjectCELL;
 class hknpBSWorld;
 class LoadedAreaBound : public NiRefObject
 {
@@ -487,8 +492,6 @@ void LoadedAreaBound_WarpActor(void* self, Target* target, void* value)
 // @f4 0x140639000
 namespace ns_LoadedAreaBound_ClearBound {
 
-struct hknpEventHandlerInput;
-struct hknpEvent;
 
 
 struct hkSignal
@@ -570,7 +573,6 @@ public:
     hknpBodyId GetBodyId() const;
 };
 
-class TESObjectCELL;
 class hknpBSWorld : public hknpWorld {};
 
 extern bhkNPCollisionObject* LoadedAreaBound_pBoundCollisionsAS[6];
@@ -626,7 +628,6 @@ public:
 };
 
 
-struct hknpBodyIdBaseDiscriminant;
 
 
 class hknpBody
@@ -728,7 +729,6 @@ public:
 };
 
 struct hknpSolverData;
-struct hkCommand;
 
 struct hknpEventHandlerInput
 {
@@ -739,12 +739,6 @@ struct hknpEventHandlerInput
     unsigned int m_bodiesAreReversed;
 };
 
-struct hknpEvent
-{
-    hkUint16 uiUnknown00;                   // hkCommand header, meaning unknown
-    hkUint16 uiUnknown02;
-    hkUint16 uiUnknown04;
-};
 
 // The contact event the handler receives (type and field names guessed).
 struct hknpBodyPairEvent : public hknpEvent
@@ -790,12 +784,7 @@ void LoadedAreaBound::ContactEvent(hknpEventHandlerInput const& arInput, hknpEve
 
 // @f4 0x140639230
 namespace ns_LoadedAreaBound_BroadphaseExit {
-struct hknpEventHandlerInput;
 
-struct hknpEvent
-{
-    uint64_t unk00;
-};
 
 struct hknpUnaryBodyEvent : public hknpEvent
 {
@@ -838,17 +827,11 @@ void LoadedAreaBound::BroadphaseExit(const hknpEventHandlerInput& input, const h
 }   // namespace ns_LoadedAreaBound_BroadphaseExit
 
 // @f4 0x140639250
-namespace ns_LoadedAreaBound_ComputeSpeedReflector {
 // src: PC_PDB_2019 0x140639250
 // LoadedAreaBound::ComputeSpeedReflector: speed scale to apply to a body hitting one of the bound walls.
 
 
 
-class bhkNPCollisionObject
-{
-public:
-	hknpBody* AccessBody();
-};
 
 class LoadedAreaBound
 {
@@ -887,7 +870,6 @@ hkVector4f LoadedAreaBound::ComputeSpeedReflector(const hknpBodyId& arBoundId) c
 	}
 	return reflector;
 }
-}   // namespace ns_LoadedAreaBound_ComputeSpeedReflector
 
 // @f4 0x140639350
 namespace ns_LoadedAreaBound_lambda_74d2640f_operator_call {

@@ -42,6 +42,42 @@
 #include "shared/NiRect.h"
 #include "BSTArray_inst.h"
 #include "shared/BGSSaveGameBuffer.h"
+#include "types/UIMessage.h"
+#include "types/MenuOpenCloseEvent.h"
+#include "types/BSGFxShaderFXTarget.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSListForm.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSAnimationSequencer.h"
+#include "types/BGSLocation.h"
+#include "types/BGSOutfit.h"
+#include "types/BGSScene.h"
+#include "types/BGSEquipSlot.h"
+#include "types/TESPackage.h"
+#include "types/TESTopicInfo.h"
+#include "types/ActorCause.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/DialogueResponse.h"
+#include "NiAVObject.h"
+#include "types/TESWaterForm.h"
+#include "MagicTarget.h"
+#include "types/MagicCaster.h"
+#include "types/BSFaceGenNiNode.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/TESFaction.h"
+#include "types/BGSEncounterZone.h"
+#include "types/ExtraDataList.h"
+#include "types/ContainerItemExtra.h"
+#include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
+#include "BSTSingletonImplicit.h"
+#include "types/ButtonEvent.h"
+#include "types/BGSInventoryItem.h"
+#include "types/InventoryUserUIInterfaceEntry.h"
+#include "types/InventoryUserUIInterface.h"
+#include "types/IUIMessageData.h"
 
 // @f4 0x141263750
 namespace ns_ContainerMenu_ctor {
@@ -107,7 +143,6 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-class UIMessage;
 
 // A menu.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
@@ -128,7 +163,6 @@ public:
     uint8_t pad90[0x50];
 };
 
-class MenuOpenCloseEvent;
 
 // The base of the container and barter menus.  src: PC_PDB_2019 (class name and bases)
 class ContainerMenuBase : public GameMenuBase, public BSTEventSink<InvInterfaceStateChangeEvent>,
@@ -319,7 +353,6 @@ struct ItemSet {
     void* unk[3];
 };
 
-class BSGFxShaderFXTarget;
 struct ContainerMenu {
     void* vtable;
     uint8_t unk08[0x18];
@@ -598,9 +631,6 @@ class BGSInventoryItem;
 class InventoryUserUIInterfaceEntry;
 class PlayerCharacter;
 class BGSInventoryInterface;
-class BGSKeyword;
-class BGSListForm;
-class BGSSoundDescriptorForm;
 class TBO_InstanceData;
 class TESObjectREFR;
 class TESQuest;
@@ -1007,7 +1037,6 @@ public:
   ObjectRefHandle hContainerRef;
   unsigned int pad42c;
 };
-class BSGFxShaderFXTarget;
 class ContainerMenu : public ContainerMenuBase {
 public:
   enum TRANSFER_RESULT { TRANSFER_0, TRANSFER_1, TRANSFER_2, TRANSFER_3, TRANSFER_4 };
@@ -1394,7 +1423,6 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 };
 
-class TBO_InstanceData;
 
 
 
@@ -1573,35 +1601,16 @@ namespace ns_ContainerMenu_UpdateItemPickpocketInfo {
 // argument names and the layouts of the stand-in types; untouched ranges are gaps named by their offset)
 
 class Actor;
-class BGSAnimationSequencer;
-class BGSLocation;
-class BGSOutfit;
-class BGSScene;
-class BGSEquipSlot;
-class TESPackage;
-class TESTopicInfo;
-class ActorCause;
-class BGSDialogueBranch;
-class DialogueResponse;
-class NiAVObject;
 class TESActorBase;
 class BGSVoiceType;
-class TBO_InstanceData;
-class TESWaterForm;
-class BGSSoundDescriptorForm;
 class TrapEntry;
 class TargetEntry;
-class MagicTarget;
-class MagicCaster;
 class TrapData;
-class BSFaceGenNiNode;
-class DynamicMemoryManagementPol;
 namespace MagicSystem
 {
     enum CastingSource {};
 }
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent
 {
     struct Event;
@@ -1612,16 +1621,12 @@ enum IO_TASK_PRIORITY {};
 enum MENU_RENDER_CONTEXT {};
 enum COMMAND_REFUSAL_TYPE {};
 class ActorValueInfo;
-class TESFaction;
 class TESGlobal;
-class BGSEncounterZone;
-class BGSKeyword;
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, template <class> class RefCountPolicy>
 class BSTSmartPointer;
-struct ExtraDataList;
 
 // src: PDB 1.10.155 (enumeration, the enumerators)
 enum ITEM_REMOVE_REASON
@@ -2048,7 +2053,6 @@ public:
 };
 
 class BGSInventoryItem;
-class ContainerItemExtra;
 
 class BGSInventoryList;
 
@@ -2104,8 +2108,6 @@ public:
     uint8_t unknown008[0x8];
 };
 
-class TESObjectCELL;
-struct LOADED_REF_DATA;
 class TESObjectREFR;
 
 // src: PDB 1.10.155 (the destructor, GetActorValue, GetPermanentActorValue and GetBaseActorValue)
@@ -2281,13 +2283,6 @@ inline unsigned int BSMAX(unsigned int iA, unsigned int iB)
     return iA > iB ? iA : iB;
 }
 
-// src: PDB 1.10.155 (class template, QInstance)
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // src: PC_PDB_2019 0x14006b1f0 (QInstance); src: PDB 1.10.155 (class, base, QAGILITY, QPERCEPTION and the two members used)
 class ActorValue : public BSTSingletonImplicit<ActorValue>
@@ -2302,13 +2297,7 @@ public:
     ActorValueInfo* pPERCEPTION;   // 170
 };
 
-class UIMessage;
-class ButtonEvent;
-template <class T>
-class NiRect;
 class UIShaderFXInfo;
-struct InvInterfaceStateChangeEvent;
-struct MenuOpenCloseEvent;
 
 // src: PDB 1.10.155 (enumeration, enumerators)
 enum UI_MESSAGE_RESULTS
@@ -2636,12 +2625,7 @@ namespace ns_ContainerMenu_UpdateList {
 // the layouts of the stand-in types; untouched ranges are gaps named by their offset)
 
 class Actor;
-class BGSInventoryItem;
-class ButtonEvent;
-class InventoryUserUIInterfaceEntry;
-class MenuOpenCloseEvent;
 class TESBoundObject;
-class UIMessage;
 struct UIShaderFXInfo;
 
 
@@ -2934,15 +2918,6 @@ public:
 extern NiPointer<PlayerCharacter> pPlayer_2;
 
 
-// src: PDB 1.10.155 (class, members; the base is one gap)
-class InventoryUserUIInterface
-{
-protected:
-    unsigned char unknown000[0x60];
-    BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator> StackedEntriesA;   // 60
-    bool bEntriesInvalid;                                                             // 78
-    unsigned char unknown079[0x7];
-};
 
 // src: PDB 1.10.155 (struct template, the nested class Allocator): a private declaration, because the shared header
 // BSTAlignedHeapArrayAllocator_16.h names the nested class differently
@@ -3350,7 +3325,6 @@ namespace InventoryInterface {
 }
 
 // An item in an inventory.  src: PC_PDB_2019 (class name)
-class BGSInventoryItem;
 
 // An inventory entry as the menus show it (0x20 bytes).  src: PC_PDB_2019 (class name); layout src: reasoned (the
 // handle +0, the stack indexes as a small array +8)
@@ -4279,12 +4253,6 @@ struct InventoryUserUIInterface
     char pad_0019[0x67];
 };
 
-// What an inventory update message carries back to the interface.  src: PDB 1.10.155
-struct IUIMessageData
-{
-    virtual ~IUIMessageData(); // 0x00
-    char pad_0008[0x10];
-};
 
 struct InventoryUpdateData : IUIMessageData // src: PDB 1.10.155
 {
@@ -4776,7 +4744,6 @@ private:
 };
 
 class TESBoundObject;
-class ContainerItemExtra;
 
 template <class T>
 class BSTSmartPointerIntrusiveRefCount;

@@ -11,12 +11,12 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSISoundOutputModel.h"
 #include "shared/BSISoundCategory.h"
+#include "types/BGSSoundDescriptorForm.h"
 
 // @f4 0x1402ce060
 namespace ns_BGSCompoundSoundDef_InitItem {
 // Resolves the form IDs a compound sound definition was loaded with into the sound descriptor forms they name.
 
-class BGSSoundDescriptorForm;
 
 // src: PC_PDB_2019
 

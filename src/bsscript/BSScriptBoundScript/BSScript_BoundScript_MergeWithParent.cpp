@@ -5,6 +5,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableBase.h"
+#include "types/ScrapHeap.h"
 
 // Files the thread's allocations under a memory context for its scope.
 class ScopedMemoryContext
@@ -17,7 +18,6 @@ private:
     uint32_t uiPreviousContext;
 };
 
-class ScrapHeap;
 struct BSTSmartPointerIntrusiveRefCount;
 
 // src: PC_PDB_2019 (BSTSmartPointer)

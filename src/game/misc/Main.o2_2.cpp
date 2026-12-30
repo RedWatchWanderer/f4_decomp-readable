@@ -37,6 +37,21 @@
 #include "shared/ActorHandle.h"
 #include "BSScaleformExternalTexture.h"
 #include "shared/CriticalSection.h"
+#include "types/LooksMenuEvent.h"
+#include "types/BSPackedTask.h"
+#include "types/PositionPlayerEvent.h"
+#include "types/TESSleepStartEvent.h"
+#include "BSTEventSink.h"
+#include "NiAVObject.h"
+#include "types/BGSLocation.h"
+#include "types/TESObjectCELL.h"
+#include "types/NiCamera.h"
+#include "types/AttractionObjectLOSManager.h"
+#include "types/BSAwardsSystemUtility.h"
+#include "types/BSScaleformRenderer.h"
+#include "types/ScrapHeap.h"
+#include "types/RangeFollowerInfo.h"
+#include "types/RangeLeaderInfo.h"
 
 // @f4 0x140d35930
 namespace ns_WinMain {
@@ -1004,7 +1019,6 @@ void Main_OnIdle_UpdateAnimationsAndEffects(void)
 namespace ns_Main_OnIdle_UpdateImageSpace {
 
 // An image space modifier instance that is alive in the modifier list.
-class NiAVObject;
 class ImageSpaceModifierInstance : public NiRefObject {
 public:
     virtual void GetRTTI();
@@ -1367,14 +1381,12 @@ void NotificationForwarder::Main_HandlePlayerWaitSleep(double value) {
 
 // @f4 0x140d3bf50
 namespace ns_Main_StartOfFrameUpdate {
-class BGSLocation;
 class BSSystemUtility;
 class IMessageBoxCallback;
 class Main;
 class MessageMenuManager;
 class TES;
 class TESDataHandler;
-class TESObjectCELL;
 class TESWorldSpace;
 enum WARNING_TYPES {};
 namespace BSResource { void Update(); }
@@ -1399,11 +1411,6 @@ public:
 class TESDataHandler {
 public:
     TESObjectCELL * GetCellFromWorldCoord(float, float, TESWorldSpace *, bool);
-};
-class TESObjectCELL {
-public:
-    bool IsPointInCellExterior(NiPoint3 const &);
-    void AddReference(TESObjectREFR *, bool);
 };
 
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -2081,7 +2088,6 @@ extern StaticAvoidNodeManager* BSTSingletonSDMBase_pinstanceS_StaticAvoidNodeMan
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;   // ProcessLists singleton
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // TESDataHandler singleton
 
-class NiCamera;
 struct BSFaceGenManager
 {
     char pad_0000[0x34a8];
@@ -2089,10 +2095,6 @@ struct BSFaceGenManager
 };
 extern BSFaceGenManager* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 
-struct AttractionObjectLOSManager
-{
-    char pad_0000[4];
-};
 extern AttractionObjectLOSManager* BSTSingletonSDMBase_pinstanceS_AttractionObjectLOSManager;
 extern unsigned char BSTSingletonSDMOpStaticBuffer_AttractionObjectLOSManager_QBuffer_cBuffer[];   // static buffer the manager is built in
 
@@ -2408,15 +2410,6 @@ public:
     void* eventHandle;   // +0x50
 };
 
-class BSAwardsSystemUtility {
-public:
-    virtual ~BSAwardsSystemUtility();
-    virtual void DoInitialize();
-    virtual void DoClearAward(int a_id);
-    virtual void DoDestroy();
-    virtual void DoRegister();
-    virtual void DoUnlockAward(int a_id);
-};
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Pathing;   // Pathing* pinstanceS
 extern unsigned char BSPathManager_QInstance_instance[];    // BSPathManager instance
@@ -2775,11 +2768,6 @@ int NoWin32FaultHandler(void* self) { return 1; }
 
 // @f4 0x140d40c10
 namespace ns_ResetScaleformRenderTargets {
-class BSScaleformRenderer
-{
-public:
-    void ClearRenderTargets();
-};
 struct ScaleformManagerInstance
 {
     uint64_t unk00, unk08, unk10;
@@ -4104,7 +4092,6 @@ public:
     bool operator==(const BSTPoint2& arOther) const { return this->x == arOther.x && this->y == arOther.y; }
 };
 
-class ScrapHeap;
 
 class BSScrapArrayAllocator
 {
@@ -5896,8 +5883,6 @@ public:
     volatile unsigned int uiLock;  // 04
 };
 
-struct RangeFollowerInfo;
-struct RangeLeaderInfo;
 
 
 extern const unsigned int BSTScatterTableKernel_deadbeef_RangeFollowerInfo;   // 0xdeadbeef: end-of-chain sentinel of the follower map type
@@ -6398,7 +6383,6 @@ struct EventLock : BSSpinLock {
     }
 };
 
-class LooksMenuEvent {};
 
 template <class Event>
 class BSTEventSource {
@@ -7427,11 +7411,6 @@ void BSInputEnableManager_EnableLayerArray::BSTArray_BSInputEnableManager_Enable
 
 // @f4 0x140d467d0
 namespace ns_BSTCommonScrapHeapMessageQueue_BSPackedTask_dtor {
-// One packed task (the queue element).
-struct BSPackedTask
-{
-    uint8_t bytes[0x80];
-};
 
 // The message queue.
 struct Self
@@ -11583,13 +11562,10 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-struct PositionPlayerEvent;
-struct TESSleepStartEvent;
 struct TESSleepStopEvent;
 struct TESWaitStartEvent;
 struct TESWaitStopEvent;
 
-template <class TEvent> class BSTEventSink;
 
 // src: RTTI (.?AV?$BSTEventSink@UPositionPlayerEvent@@@@)
 template <>

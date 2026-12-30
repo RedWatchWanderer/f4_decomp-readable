@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <new>
+#include "types/hkgpConvexHull.h"
 
 // @f4 0x14194ba40
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
@@ -3188,14 +3189,6 @@ namespace ns_hkgpMeshInternals_ConcaveEdgeJob_run {
 
 class hkAabb;
 class hkgpConvexHullImpl;
-class hkgpConvexHull : public hkReferencedObject
-{
-public:
-    hkBool isPointInside(const hkVector4f& p, hkBool b, float t) const;
-    hkgpConvexHullImpl* m_data;
-    void* m_userData;
-    void* m_userObject;
-};
 struct hkgpMeshBase
 {
     struct Triangle;

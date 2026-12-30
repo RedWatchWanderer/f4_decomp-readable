@@ -13,6 +13,10 @@
 #include <xmmintrin.h>
 #include "NiPointer.h"
 #include "BSSoundHandle.h"
+#include "types/BGSDecalGroup.h"
+#include "types/DECAL_DATA_DATA.h"
+#include "types/DecalData.h"
+#include "types/BGSSoundDescriptorForm.h"
 
 // Gamebryo math
 extern const __m128 DirectX_g_XMInfinity;   // infinity in every lane
@@ -322,7 +326,6 @@ bool IsRaycastResultBackfaceHit(const hknpRayCastQueryResult& arResult, const bh
 
 // ---- game types ----
 class BGSTextureSet;
-class BGSDecalGroup;
 class NiNode;
 class TESObjectCELL {
 public:
@@ -431,25 +434,8 @@ class BGSMaterialType {
 public:
     static BGSMaterialType* GetMaterialFromID(unsigned int auiID);
 };
-struct DECAL_DATA_DATA {
-    float fDecalMinWidth;
-    float fDecalMaxWidth;
-    float fDecalMinHeight;
-    float fDecalMaxHeight;
-    float fDepth;
-    float fShininess;
-    float fParallaxScale;
-    unsigned char cParallaxPasses;
-    unsigned char cFlags;
-    unsigned int iColor;
-};
 // The listing reads the color one byte at a time; the member is one 32-bit iColor, so the bytes are read through it.
 inline unsigned char ColorByte(const unsigned int& arColor, int aiChannel) { return reinterpret_cast<const unsigned char*>(&arColor)[aiChannel]; }
-class DecalData {
-public:
-    DECAL_DATA_DATA Data;
-};
-class BGSSoundDescriptorForm;
 class BGSExplosion;
 class BGSHazard;
 class BGSImpactData : public TESForm, public TESModel {

@@ -4,10 +4,9 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "shared/PolymorphicObject.h"
+#include "types/PathingRequestLOS.h"
 
 // @f4 0x1407a5650
-namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestLOS {
-class PathingRequestLOS;
 class PathBuilderLOS
 {
 public:
@@ -48,7 +47,6 @@ AutoRegisterPathBuilderFactory<Request, Builder>::AutoRegisterPathBuilderFactory
 }
 
 template AutoRegisterPathBuilderFactory<PathingRequestLOS, PathBuilderLOS::PathBuilderLOSPath>::AutoRegisterPathBuilderFactory(unsigned int);
-}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestLOS
 
 // @f4 0x1407a5710
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_PathBuilderLOS {

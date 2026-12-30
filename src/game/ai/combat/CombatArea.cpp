@@ -42,6 +42,12 @@
 #include "shared/BSTDerivedCreator.h"
 #include "BSPathingLocation.h"
 #include "BSPointerHandle.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSWorldLocation.h"
+#include "types/PathingCell.h"
+#include "types/CombatController.h"
+#include "shared/CombatPtr.h"
+#include "types/CombatSuppressiveFireRequest.h"
 
 // @f4 0x140ffb2d0
 namespace ns_CombatArea_lambda_3917b636_operator_call {
@@ -336,11 +342,6 @@ bool CombatAreaShape::CheckLocation(const NiPoint3& arLocation, float afBufferRa
 namespace ns_CombatAreaShape_CheckLocation_BGSWorldLocation {
 // CombatAreaShape::CheckLocation  // src: PDB 1.10.155
 // Minimal declaration of the argument's layout; only the space pointer is read.
-class TESForm;
-struct BGSWorldLocation {
-    char m_pad0[0x10];
-    TESForm* pSpace;  // +0x10
-};
 
 // CombatAreaShape  // src: RTTI
 struct CombatAreaShape {
@@ -361,11 +362,6 @@ bool CombatAreaShape_CheckLocation(CombatAreaShape* pShape, const BGSWorldLocati
 
 // @f4 0x140ffb630
 namespace ns_CombatAreaShape_CheckLocation_BSPathingLocation {
-class PathingCell
-{
-public:
-    TESForm* GetParentSpace() const;
-};
 
 class BSPathingCell : public PathingCell
 {
@@ -529,13 +525,7 @@ bool CombatAreaShape::CheckStraightLine(const NiPoint3& arStart, NiPoint3& arEnd
 
 // @f4 0x140ffb7f0
 namespace ns_CombatAreaShape_GetWorldLocation {
-class TESForm;
 
-struct BGSWorldLocation
-{
-    NiPoint3 Point;
-    TESForm *pSpace;
-};
 
 namespace CombatMathUtilities
 {
@@ -856,17 +846,9 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType
 extern float fCombatAreaStandardMinimumRadius_uValue_str;
 
 // src: PC_PDB_2019 CombatController
-class CombatController;
 // src: RTTI
 
 
-// src: PC_PDB_2019 BGSWorldLocation
-class BGSWorldLocation
-{
-public:
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 struct SphereData
 {
@@ -1974,15 +1956,6 @@ namespace CombatDelegateUtilities
     class CombatDelegateFactory1;
 }
 
-class CombatPtr
-{
-protected:
-    void* GetObjectA() const;
-    template <class T, class R, class A> friend class CombatDelegateUtilities::CombatDelegateFactory1;
-private:
-    const void* pPointer;
-    unsigned int uiOffset;
-};
 
 struct HoldAreaEntry
 {
@@ -2957,7 +2930,6 @@ void CombatEventSource_NotifyInternal_CombatHoldPositionAreaInvalidatedEvent(voi
 }
 
 struct Actor;
-struct CombatSuppressiveFireRequest;    // src: PDB 1.10.155
 
 struct MemberArray {            // src: PDB 1.10.155 (BSTArray shape)
     CombatMember* pBuffer;
@@ -2971,7 +2943,6 @@ struct HandleRefObject {        // src: PDB 1.10.155
     volatile long m_uiRefCount;
 };
 
-class CombatController;
 struct Actor {                  // src: PDB 1.10.155
     char pad0[0x20];
     HandleRefObject refObject;
@@ -3547,7 +3518,6 @@ namespace ns_AutoRegisterFactory_ctor_CombatAreaHoldPosition {
 // Combat-object types from the hold-position factory registration's RTTI. src: RTTI
 class CombatAreaHoldPosition {};
 class CombatObjectBase {};
-template <class T, class Base> struct BSTDerivedCreator {};
 template <class Key, class T, unsigned int Capacity> class BSTCreateFactoryManager {};
 
 void* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -5584,7 +5554,6 @@ public:
 };
 
 class CombatObjectSaveLoadManager;
-class BGSLoadGameBuffer;
 template<class T, class Manager, class Save, class Load>
 class CombatObjectT : public CombatObjectBase {};
 class CombatObject : public CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> {};

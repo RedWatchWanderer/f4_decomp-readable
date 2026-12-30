@@ -95,6 +95,10 @@
 #include "fields/CombatBehaviorReturnToCombatArea.h"
 #include "fields/CombatPathingGoalPolicyReturnToCombatArea.h"
 #include "fields/CombatBehaviorThread.h"
+#include "types/CombatPathingGoalPolicyInvestigateLocation.h"
+#include "types/CombatPathingGoalPolicyDistract.h"
+#include "types/CombatPathingGoalPolicyFindTargetLocation.h"
+#include "types/CombatPathingGoalPolicyFlank.h"
 
 // @f4 0x14116cc70
 namespace ns_CombatBehaviorMisc_lambda_3763db3e_ctor {
@@ -5739,15 +5743,7 @@ AutoRegisterCreator<CombatPathT<CombatSharedPathT<CombatPath >, CombatPathReques
 namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class CombatCoveredPath;
 class CombatObjectBase;
-class CombatPathDestinationNone;
-template <class T0, class T1>
-class CombatPathRequestGeneric;
-template <class T0, class T1, class T2>
-class CombatPathT;
-class CombatPathingGoalPolicyFindValidLocation;
-class CombatPathingSearchPolicyStandard;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
 template <class T>
@@ -6871,9 +6867,6 @@ AutoRegisterFactory<BSTDerivedCreator<CombatDisableActionController, CombatObjec
 }   // namespace ns_AutoRegisterFactory_ctor_CombatDisableActionController
 
 // @f4 0x1411737d0
-namespace ns_AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyFindValidLocation {
-class CombatPathingGoalPolicyFindValidLocation;
-class CombatPathingSearchPolicyStandard;
 template <class T0, class T1>
 class CombatPathingRequestGeneric;
 class CombatPathingRequestBuilder;
@@ -6912,7 +6905,6 @@ AutoRegisterPathBuilderFactory<Request, Builder>::AutoRegisterPathBuilderFactory
 }
 
 template AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindValidLocation, CombatPathingSearchPolicyStandard>, CombatPathingRequestBuilder>::AutoRegisterPathBuilderFactory(unsigned int);
-}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyFindValidLocation
 
 // @f4 0x141173890
 namespace ns_AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyReturnToCombatArea {
@@ -9164,23 +9156,11 @@ public:
 
 // src: RTTI (goal policies whose request copy is not inlined)
 class CombatPathingGoalPolicyReturnToCombatArea;
-class CombatPathingGoalPolicyInvestigateLocation;
 class CombatPathingGoalPolicyCharge;
 class CombatPathingSearchPolicyCharge;
-class CombatPathingGoalPolicyDistract;
 class CombatPathingSearchPolicyDistract;
-class CombatPathingGoalPolicyFindTargetLocation;
-class CombatPathingGoalPolicyFlank;
 class CombatPathingSearchPolicyFlank;
 
-// src: RTTI (CombatPathRequestGeneric<Goal, Search>)
-template <class Goal, class Search>
-class CombatPathRequestGeneric {
-public:
-    CombatPathSmartPointer request;
-    Goal goal;
-    Search search;
-};
 
 // src: RTTI (CombatPathRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea, ...>: its copy constructor is a call)
 template <>
@@ -15457,8 +15437,6 @@ public:
     }
 };
 
-template <class NODE, class LINK>
-class AStarNode;
 
 class CombatPathingSearchArea
 {

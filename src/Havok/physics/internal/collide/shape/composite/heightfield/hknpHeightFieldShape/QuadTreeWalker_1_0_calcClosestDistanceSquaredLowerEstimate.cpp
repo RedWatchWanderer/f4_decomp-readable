@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 
 #include "havok_base.h"
+#include "types/hkRefCountedProperties.h"
 
 struct hknpShapeCollector;
 namespace hknpShapeType {
@@ -18,7 +19,6 @@ template <class T> class hkBlockStream {
 public:
   class Writer;
 };
-class hkRefCountedProperties;
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
 public:
   unsigned short m_flags;

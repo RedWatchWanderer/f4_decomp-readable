@@ -23,6 +23,9 @@
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
 #include "shared/TESCondition.h"
+#include "types/TOPIC_INFO_DATA.h"
+#include "types/TESTopic.h"
+#include "types/BGSScene.h"
 
 // @f4 0x14061fa30
 namespace ns_TESTopicInfo_Load {
@@ -777,10 +780,6 @@ public:
 // guards the said child infos
 extern BSReadWriteLock InfoMapLock;
 
-struct TOPIC_INFO_DATA
-{
-    unsigned short usFlags;     // 00
-};
 
 class TESTopicInfo
 {
@@ -1342,7 +1341,6 @@ uint32_t TESTopicInfo::GetGreetDistance() const
 // @f4 0x140623250
 namespace ns_TESTopicInfo_RunResult {
 class BGSScene;
-class TESTopic;
 class TESGlobal;
 
 enum TOPIC_INFO_RESULT_SCRIPT
@@ -1503,11 +1501,6 @@ public:
 
 extern TopicInfoStageTable AllQuestStageMap_at_8;
 
-struct TOPIC_INFO_DATA
-{
-    uint16_t usFlags;
-    uint16_t usTimeUntilReset;
-};
 
 class TESTopicInfo : public TESForm
 {
@@ -1732,7 +1725,6 @@ class TESTopic;
 class TESGlobal;
 class TESConditionItem;
 class TESResponse;
-class BGSScene;
 
 
 // src: PC_PDB_2019 TOPIC_INFO_DATA

@@ -1,6 +1,7 @@
 // Functions of shared/tesforms/gameplay/BGSCameraShot in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <math.h>
+#include "types/PlayerCamera.h"
 
 // @f4 0x1404a51e0
 namespace ns_BGSCameraShot_GetTargetPos {
@@ -74,9 +75,6 @@ struct ShotState {
   View *view;
   char viewSettings[0x128 - 0x100];
   unsigned char mode;
-};
-struct PlayerCamera {
-  void SetSpecialCameraRotation(float, float, float);
 };
 extern ShotState *BGSCameraShot_rContext;
 extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;

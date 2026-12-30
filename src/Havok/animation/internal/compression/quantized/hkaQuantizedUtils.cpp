@@ -3,20 +3,15 @@
 #include <Windows.h>
 #include <windows.h>
 #include "hkPlanarPrelude.h"
+#include "types/hkaCompression.h"
 
 // @f4 0x14201a730
-namespace ns_hkaCompression_sampleDynamicScalarsInternal {
 // Animation feature-enabled flag, set by hkaProcessFlyingColors (unnamed in the symbol map)
 extern hkBool HK_flyingcolors_animation_hkaQuantizedUtils;
 
 extern "C" void hkaCheckKeycode();
 extern "C" void hkaProcessFlyingColors(hkBool* pEnabled);
 
-class hkaCompression
-{
-public:
-	static void sampleDynamicScalarsInternal(float* poseOut, int numPoseOut, unsigned short const* elements, float const* minimums, float const* spans, unsigned short const* values, int n);
-};
 
 // src: PC_PDB_2019 0x14201a730
 void hkaCompression::sampleDynamicScalarsInternal(float* poseOut, int numPoseOut, unsigned short const* elements, float const* minimums, float const* spans, unsigned short const* values, int n)
@@ -73,4 +68,3 @@ void hkaCompression::sampleDynamicScalarsInternal(float* poseOut, int numPoseOut
 		value.store<1>(poseOut + elements[i]);
 	}
 }
-}   // namespace ns_hkaCompression_sampleDynamicScalarsInternal

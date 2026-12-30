@@ -167,7 +167,6 @@ hkxAttributeHolder::~hkxAttributeHolder()
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x141a87ad0
-namespace ns_hkxAttributeHolder_findAttributeVariantByName {
 struct hkxAttribute;
 
 // Havok 2014.1 hkxAttributeGroup.h
@@ -208,7 +207,6 @@ hkRefVariant hkxAttributeHolder::findAttributeVariantByName(const char* name) co
 	v.m_class = nullptr;
 	return hkRefVariant(v);
 }
-}   // namespace ns_hkxAttributeHolder_findAttributeVariantByName
 
 // @f4 0x141a87bd0
 namespace ns_hkArrayUtil_constructWithArray_hkxAttributeGroup {
@@ -252,14 +250,6 @@ template void hkArrayUtil::constructWithArray<hkxAttributeGroup>(hkxAttributeGro
 
 // @f4 0x141a87ef0
 namespace ns_hkArrayBase_hkxAttributeGroup_copyFromArray {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int32_t numBytes) = 0;
-    virtual void blockFree(void* p, int32_t numBytes) = 0;
-    virtual void* bufAlloc(int32_t& reqNumBytesInOut) = 0;
-    virtual void bufFree(void* p, int32_t numBytes) = 0;
-};
 
 struct hkResult {
     int32_t m_enum;

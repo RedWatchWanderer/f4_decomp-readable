@@ -22,6 +22,11 @@
 #include <intrin.h>
 #include <DirectXMath.h>
 #include "shared/MovementMessage.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/BSVirtualPathingNode.h"
+#include "types/BSNavmesh.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140838330
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -54,9 +59,6 @@ struct __declspec(align(16)) AlignedPoint3A : public NiPoint3A
     AlignedPoint3A(const __m128& kV) : NiPoint3A(kV) {}
 };
 
-class BSNavmeshInfo;
-class BSPathingCell;
-class BSVirtualPathingNode;
 
 // src: PC_PDB_2019 BSTSmartPointerIntrusiveRefCount
 template <class T> struct BSTSmartPointerIntrusiveRefCount
@@ -84,13 +86,6 @@ public:
     T* pPtr;
 };
 
-// src: PC_PDB_2019 BSNavmesh
-class BSNavmesh : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~BSNavmesh();
-    bool IsWaterTriangle(unsigned short ausTriangle) const;
-};
 
 // In the shared header BSPathingLocation contains data only. These are the project's
 // official PC symbols for the two copied-location constructors, destructor and native lookup.
@@ -207,11 +202,6 @@ public:
     virtual IMovementInterface* GetInterface(const BSFixedString& name);
 };
 
-class TESObjectREFR
-{
-public:
-    bool GetInterior() const;
-};
 
 class Actor : public TESObjectREFR
 {

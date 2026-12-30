@@ -34,6 +34,14 @@
 #include "BSTArray_inst.h"
 #include "shared/IBSTCreator.h"
 #include "AITimeStamp.h"
+#include "Actor.h"
+#include "types/IAITarget.h"
+#include "types/CustomActorPackageData.h"
+#include "shared/BGSPackageDataList.h"
+#include "types/BGSProcedureTravelExecState.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
+#include "types/TESRace.h"
 
 // @f4 0x1406c38a0
 namespace ns_BGSProcedureActivate_lambda_3763db3e_ctor {
@@ -627,13 +635,7 @@ void BGSProcedureActivateExecState_dtor(Object* apThis)
 
 // @f4 0x1406c3f40
 namespace ns_BGSProcedureActivateExecState_Process {
-class Actor
-{
-public:
-    int GetProcessLevel() const;   // Actor::GetProcessLevel
-};
 
-class IAITarget;
 class TESBoundObject;
 
 class IAIWorldLocation
@@ -834,7 +836,6 @@ public:
     uint8_t pad18[0x30 - 0x18];
 };
 
-class CustomActorPackageData;
 
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
@@ -921,28 +922,8 @@ public:
     virtual ~IAITargetBase();
 };
 
-// src: RTTI (IAITarget)
-class IAITarget : public IAITargetBase, public IPackageData
-{
-};
 
-// src: PC_PDB_2019 (BGSPackageDataList)
-class BGSPackageDataList
-{
-public:
-    uint8_t GetUIDForData(const IPackageData* data) const;
 
-    uint8_t pad00[0x18];
-};
-
-// src: PC_PDB_2019 (CustomActorPackageData)
-class CustomActorPackageData
-{
-public:
-    void* m_vtable;                     // 00 (ActorPackageData)
-    BGSPackageDataList PackageData;     // 08
-    void* pProcedureExecState;          // 20
-};
 
 class TESBoundObject : public TESForm
 {
@@ -1095,28 +1076,8 @@ public:
     virtual ~IAITargetBase();
 };
 
-// src: RTTI (IAITarget)
-class IAITarget : public IAITargetBase, public IPackageData
-{
-};
 
-// src: PC_PDB_2019 (BGSPackageDataList)
-class BGSPackageDataList
-{
-public:
-    IPackageData* GetByUID(uint8_t uid) const;
 
-    uint8_t pad00[0x18];
-};
-
-// src: PC_PDB_2019 (CustomActorPackageData)
-class CustomActorPackageData
-{
-public:
-    void* m_vtable;                     // 00 (ActorPackageData)
-    BGSPackageDataList PackageData;     // 08
-    void* pProcedureExecState;          // 20
-};
 
 // src: RTTI (IAIWorldLocation)
 class IAIWorldLocation
@@ -1274,10 +1235,6 @@ typedef BSTFactoryManager<BSFixedString, IBSTCreator<IProcedureTreeExecState>, 2
 
 extern const BSFixedString BGSTypedItem_TypeName_BGSProcedureTravelExecState;      // type name of the travel exec state
 
-// src: RTTI (BGSProcedureTravelExecState)
-class BGSProcedureTravelExecState : public IProcedureTreeExecState
-{
-};
 
 // src: RTTI (TESForm)
 class TESForm
@@ -1615,8 +1572,6 @@ extern "C" int GetAmountToTake(void* self, void* ptr, int count)
 
 // @f4 0x1406c6ed0
 namespace ns_IsDogmeatFetching {
-class BGSKeyword;
-class TBO_InstanceData;
 class TESObjectREFR;
 
 enum ENUM_FORM_ID : int
@@ -1938,7 +1893,6 @@ namespace ns_NeedToExitPowerArmorToUseTarget {
 extern "C" long _InterlockedExchangeAdd(volatile long* Addend, long Value);
 
 struct LocalActor;
-struct TESRace;
 struct RefInterface;
 
 struct Keyword {
@@ -1990,9 +1944,6 @@ struct LocalActor {
     TESRace* raceCache;
 };
 
-struct TESRace {
-    unsigned char unk00;
-};
 
 struct ScrapAllocator {
     void* unk00;

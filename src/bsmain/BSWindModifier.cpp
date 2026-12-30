@@ -6,6 +6,8 @@
 #include "MemoryManager.h"
 #include <math.h>
 #include "NiPoint3.h"
+#include "types/NiParticleSystem.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141cbb870
 namespace ns_BSWindModifier_CreateClone {
@@ -330,7 +332,6 @@ extern float BSWindModifier_WindDir_y;  // y
 extern float BSWindModifier_WindDir_z;  // z
 
 // src: RTTI (.?AVBSWindModifier@@); fields from this function
-class NiParticleSystem;
 class BSWindModifier {
 public:
     virtual ~BSWindModifier();
@@ -408,7 +409,6 @@ void* BSWindModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141cbbcb0
 namespace ns_BSWindModifier_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSWindModifier_ms_RTTI;
 
 class BSWindModifier {

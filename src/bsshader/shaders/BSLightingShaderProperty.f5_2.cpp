@@ -12,6 +12,11 @@
 #include <new>
 #include "shared/BSShader.h"
 #include "NiExtraData.h"
+#include "types/BSLight.h"
+#include "types/BSLightingShaderMaterialBase.h"
+#include "types/NiCamera.h"
+#include "shared/NiColor.h"
+#include "types/ShadowSceneNode.h"
 
 // @f4 0x1427cd790
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -25,7 +30,6 @@ namespace ns_BSLightingShaderProperty_GetRenderPasses {
 extern void operator_delete_array(void* apPtr); // operator delete[]
 
 class BSGeometry;
-class BSLight;
 class BSRenderPass;
 class BSShaderProperty;
 
@@ -107,11 +111,6 @@ public:
     float fPreviousShaderLODLevel;
 };
 
-class BSLightingShaderMaterialBase {
-public:
-    unsigned char materialData[0x80];
-    float fMaterialAlpha;
-};
 
 class NiTexture;
 class BSEffectShaderData {
@@ -215,8 +214,6 @@ public:
     unsigned int GetNumPrimitivesAtLodMode(unsigned int auiLODMode) const;
 };
 
-class NiCamera : public NiAVObject {
-};
 
 class BSRenderPass {
 public:
@@ -395,7 +392,6 @@ extern unsigned int S19_BSLightingShaderProperty;
 extern BSFixedString strBoneTintingED_BSLightingShaderProperty;
 extern void atexit_BSLightingShaderProperty_GetRenderPasses_strBoneTintingED();
 
-class NiColor;
 class BSLightingShaderProperty : public BSShaderProperty {
 public:
     virtual RenderPassArray* GetRenderPasses(BSGeometry* apGeom, unsigned int auiRenderMode, BSShaderAccumulator* apAccumulator);
@@ -703,10 +699,8 @@ namespace ns_BSLightingShaderProperty_GetRenderPasses_Forward {
 extern void operator_delete_array(void* apPtr); // operator delete[]
 
 class BSGeometry;
-class BSLight;
 class BSRenderPass;
 class BSShaderProperty;
-class ShadowSceneNode;
 
 // The per-thread memory context of the allocator.
 extern __declspec(thread) unsigned int etMemContextS;
@@ -785,11 +779,6 @@ public:
     float fPreviousShaderLODLevel;
 };
 
-class BSLightingShaderMaterialBase {
-public:
-    unsigned char materialData[0x80];
-    float fMaterialAlpha;
-};
 
 class NiTexture;
 class BSEffectShaderData {
@@ -815,8 +804,6 @@ public:
     NiAlphaProperty* spProperties[2];
 };
 
-class NiCamera : public NiAVObject {
-};
 
 class BSRenderPass {
 public:
@@ -1002,7 +989,6 @@ extern float BSLightingShaderProperty_fSpecularLODFadeEnd;
 extern float BSLightingShaderProperty_fDecalLODFadeStart;
 extern float BSLightingShaderProperty_fDecalLODFadeEnd;
 
-class NiColor;
 class BSLightingShaderProperty : public BSShaderProperty {
 public:
     void GetRenderPasses_Forward(BSGeometry* apGeom, unsigned int auiRenderMode, BSShaderAccumulator* apAccumulator);

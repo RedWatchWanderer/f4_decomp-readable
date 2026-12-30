@@ -9,6 +9,7 @@
 #include <math.h>
 #include "shared/HandleManager.h"
 #include "shared/PipboyDataGroup.h"
+#include "types/MapMarkerData.h"
 
 // @f4 0x140c24a60
 namespace ns_PipboyMapData_ProcessEvent_ActorValueEvents {
@@ -39,7 +40,6 @@ public:
         BSTEventSource<ActorValueEvents::ActorValueChangedEvent>* apSource) = 0;
 };
 
-struct MapMarkerData;
 
 template<class T>
 class NiPointer

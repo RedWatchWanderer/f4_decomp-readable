@@ -12,6 +12,8 @@
 #include "shared/IMovementPlayIdleResult.h"
 #include "MemoryManager.h"
 #include "NiPoint3A.h"
+#include "types/MovementCorrection.h"
+#include "types/IdleResultMovementData.h"
 
 // @f4 0x1424f3b40
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
@@ -89,8 +91,6 @@ struct IMovementState {
   virtual void DoGetLocation(NiPoint3 &arLocation) const;
   virtual void DoGetRotation(NiPoint3 &arRotation) const;
 };
-class MovementCorrection;
-struct IdleResultMovementData;
 struct __declspec(align(16)) IdleSelectionMovementData {
   char data[0xf0];
   IdleSelectionMovementData();
@@ -742,7 +742,6 @@ struct IdleMovementData {
 struct IdleResultMovementData {
   IdleMovementData MovementData;
 };
-class MovementCorrection;
 
 extern void DirectX_XMScalarSinCos(float *pSin, float *pCos, float Value);
 extern float MovementUtils_ComputeHeadingFromVector(const NiPoint3 &aVector);

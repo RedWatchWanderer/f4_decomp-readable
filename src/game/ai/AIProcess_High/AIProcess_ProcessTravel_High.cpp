@@ -30,6 +30,21 @@
 #include <new>
 #include <xmmintrin.h>
 #include <DirectXMath.h>
+#include "types/BGSLoadGameBuffer.h"
+#include "types/ActiveEffectList.h"
+#include "types/ActorCause.h"
+#include "types/ActorMagicCaster.h"
+#include "types/ActorMover.h"
+#include "types/BGSAnimationSequencer.h"
+#include "types/BGSBehaviorRootData.h"
+#include "types/BGSDecalGroup.h"
+#include "types/BGSDialogueBranch.h"
+#include "shared/BGSEquipIndex.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSLocation.h"
+#include "shared/ActorStance.h"
+#include "types/BGSListForm.h"
 
 void* AllocateDefaultAlignedBytes(uint64_t auiSize);
 
@@ -211,7 +226,6 @@ class BGSInventoryList;
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (T0, T1, T2, T3) are ours; bytes no
 // member names are gaps named by their offset)
-class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
 class BSNavmeshInfo;
 class BSPathingLocation;
@@ -231,23 +245,11 @@ template <class T0> class CombatFlagsT;
 enum ACTOR_LIFE_STATE;
 enum ACTOR_LOS_LOCATION;
 class AIProcess;
-class ActiveEffectList;
 struct ActorCPMEvent;
-class ActorCause;
-class ActorMagicCaster;
 struct ActorMotionFeedbackData;
 struct ActorMotionFeedbackOutput;
-class ActorMover;
 class ActorValueInfo;
 class AlchemyItem;
-class BGSAnimationSequencer;
-struct BGSBehaviorRootData;
-class BGSDecalGroup;
-class BGSDialogueBranch;
-class BGSEquipIndex;
-class BGSEquipSlot;
-class BGSKeyword;
-class BGSLocation;
 class BGSObjectInstance;
 class BGSOutfit;
 class BGSScene;
@@ -571,23 +573,7 @@ enum ACTOR_STANCE
     STANCE_COUNT = 6
 };
 
-// src: PDB 1.10.155 (the equip slot index, a class with a constructor, so it is returned through an address)
-class BGSEquipIndex
-{
-public:
-    BGSEquipIndex() : uiIndex(0) {}
-    unsigned int uiIndex;
-};
 
-// src: PDB 1.10.155 (stance, modifier and mirror flag)
-class ActorStance
-{
-public:
-    ActorStance() : ucStance(0), ucStanceModifier(0), bMirrored(false) {}
-    unsigned char ucStance;
-    unsigned char ucStanceModifier;
-    bool bMirrored;
-};
 
 // src: PDB 1.10.155 (the collision filter info word)
 class CFilter
@@ -920,7 +906,6 @@ public:
     bool bTrespassing;
 };
 
-class BGSListForm;
 class CachedValues;
 struct MiddleLowProcessData;
 struct MiddleHighProcessData;

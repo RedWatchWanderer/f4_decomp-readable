@@ -2,12 +2,12 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkStridedVertices.h"
 
 // @f4 0x14169e780
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkGeometryUtility_calcObb {
 #define g_vectorfConstants g_vectorfConstants_2
-struct hkStridedVertices;
 struct hkGeometry : hkReferencedObject {
     struct Triangle {
         int m_a, m_b, m_c, m_material;

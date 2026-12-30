@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include "shared/BGSEquipIndex.h"
 #include "shared/ManagedObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x1401e6a80
 namespace ns_TESActorUtils_lambda_3917b636_operator_call {
@@ -100,7 +101,6 @@ public:
     uint32_t EquipSlotArraySize;
 };
 
-class BSFixedString;
 
 namespace ActorUtils
 {

@@ -19,12 +19,12 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/QUEST_DATA.h"
+#include "types/BGSKeyword.h"
 
 // The engine routes every heap allocation through its memory manager.
 inline void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
 inline void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
 
-class BGSKeyword;
 class TESQuest;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;

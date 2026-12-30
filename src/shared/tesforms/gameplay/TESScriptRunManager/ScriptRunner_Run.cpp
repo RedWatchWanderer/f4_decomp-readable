@@ -2,9 +2,12 @@
 #include "MemoryManager.h"
 #include "ScriptLocals.h"
 #include "TESObjectREFR.h"
+#include "types/TESObject.h"
+#include "types/SCRIPT_HEADER.h"
+#include "types/SCRIPT_EFFECT_DATA.h"
+#include "types/SCRIPT_FUNCTION.h"
 
 class CExpression;
-class TESObject;
 class TESGlobal;
 
 extern "C" {
@@ -34,25 +37,7 @@ enum SCRIPT_OUTPUT
 enum SCRIPT_ERROR : int;
 enum EXPRESSION_ERROR : int;
 
-// src: modding community (legacy compiled script header)
-struct SCRIPT_HEADER
-{
-    unsigned int variableCount;
-    unsigned int refObjectCount;
-    unsigned int dataSize;
-    unsigned int m_uiLastID;
-    bool bIsQuestScript;
-    bool bIsMagicEffectScript;
-    bool bIsCompiled;
-};
 
-// src: reasoned names for the effect script arguments
-struct SCRIPT_EFFECT_DATA
-{
-    bool m_bScriptEffectStart;
-    bool m_bScriptEffectFinish;
-    float m_fSecondsElapsed;
-};
 
 // src: modding community (legacy script reference list)
 struct SCRIPT_REFERENCED_OBJECT
@@ -67,11 +52,6 @@ struct SCRIPT_REFERENCED_OBJECT
     unsigned int uiVariableID;
 };
 
-// src: reasoned name for the command definition
-struct SCRIPT_FUNCTION
-{
-    const char* pFunctionName;
-};
 
 // src: PC_PDB_2019 0x1404e2350 (compiled script fields named for their use)
 class Script : public TESForm

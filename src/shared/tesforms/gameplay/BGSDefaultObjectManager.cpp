@@ -10,6 +10,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/DispatchObject.h"
 #include "BSTSingletonImplicit.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1404a8e20
 namespace ns_DefaultObjectsReadyEvent_RegisterSink {
@@ -84,12 +85,6 @@ enum ChunkID
     CHUNK_DNAM = 0x4D414E44,
 };
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t size, size_t alignment);          // Allocate
-    void Deallocate(void* memory);                             // Deallocate
-};
 
 class MemoryManager
 {

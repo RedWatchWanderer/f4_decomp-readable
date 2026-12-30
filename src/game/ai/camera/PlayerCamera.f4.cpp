@@ -25,6 +25,15 @@
 #include "NiAVObject.h"
 #include "NiPointer.h"
 #include "hknpCollisionTypes.h"
+#include "types/HUDModeType.h"
+#include "types/NiNode.h"
+#include "types/TESObjectCELL.h"
+#include "types/ControlMap.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpBodyQualityIdBaseDiscriminant.h"
+#include "types/hknpMaterialIdBaseDiscriminant.h"
+#include "types/hknpMotionPropertiesIdBaseDiscriminant.h"
+#include "types/hkLocalFrame.h"
 
 // @f4 0x141248a50
 namespace ns_PlayerCamera_ctor {
@@ -381,7 +390,6 @@ public:
   unsigned timer;
 };
 
-class NiAVObject;
 class IronSightsState : public TESCameraState {
 public:
   virtual ~IronSightsState();
@@ -1341,7 +1349,6 @@ namespace ns_PlayerCamera_StartFurnitureMode {
 class Actor;
 class TESObjectREFR;
 class TESFurniture;
-class HUDModeType;
 
 template <unsigned A, unsigned B> class BSUntypedPointerHandle {
 public:
@@ -1353,11 +1360,6 @@ public:
   virtual ~BSHandleRefObject();
   virtual void DeleteThis();
   long refCount;
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formFields[0x18];
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -1448,7 +1450,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const H &h, Ni
   return out.ptr != 0;
 }
 
-class TESCameraState;
 template <class T> struct BSTSmartPointer {
   T *ptr;
 };
@@ -1531,7 +1532,6 @@ namespace ns_PlayerCamera_StopFurnitureMode {
 class Actor;
 class TESObjectREFR;
 class TESFurniture;
-class HUDModeType;
 
 template <unsigned A, unsigned B> class BSUntypedPointerHandle {
 public:
@@ -1628,7 +1628,6 @@ public:
                                                                        *this);
   }
 };
-class TESCameraState;
 template <class T> struct BSTSmartPointer {
   T *ptr;
 };
@@ -2012,7 +2011,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 }
 
 
-class NiNode;
 
 // src: PC_PDB_2019 (BSFixedString)
 class BSFixedString
@@ -2236,7 +2234,6 @@ extern Setting bDisableAutoVanityMode_G;
 // The handle manager's invalid handle.
 extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;
 
-class NiNode;
 class TESCamera;
 
 // Gamebryo's intrusive pointer (NiTPointer<T>, exported as NiPointer<T>): it holds one reference of its object.
@@ -2553,7 +2550,6 @@ public:
 };
 
 class hknpSphereShape : public hknpShape {};
-class TESObjectCELL;
 class PlayerCamera;
 extern bhkWorld *TESObjectCELL_GetbhkWorld(TESObjectCELL *) throw();
 extern void hknpWorld_destroyBodies(hknpWorld *, const hknpBodyId *, int, int) throw();
@@ -2584,14 +2580,6 @@ public:
     if (!(count & 0x3ff))
       DeleteThis();
   }
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-
-  char formFields[0x12];
-  unsigned char formType;
-  char remainingForm[5];
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -3178,11 +3166,6 @@ public:
 };
 
 namespace UserEvents { enum INPUT_CONTEXT_ID { ICI_10 = 10 }; }
-class ControlMap
-{
-public:
-    bool PopInputContext(UserEvents::INPUT_CONTEXT_ID aeContext);
-};
 extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
 void SetCameraShakeData(float afStrength, float afDuration);
@@ -3525,16 +3508,11 @@ bool HandleOwner::ShouldAdjust1stPersonFOVOnly()
 
 // @f4 0x141250390
 namespace ns_hknpWorld_createDynamicBody {
-struct hknpBodyIdBaseDiscriminant;
 struct hknpMotionIdDiscriminant;
-struct hknpBodyQualityIdBaseDiscriminant;
-struct hknpMaterialIdBaseDiscriminant;
-struct hknpMotionPropertiesIdBaseDiscriminant;
 typedef hkHandle<hkUint8, 0xff, hknpBodyQualityIdBaseDiscriminant> hknpBodyQualityId;
 typedef hkHandle<hkUint16, 0xffff, hknpMotionPropertiesIdBaseDiscriminant> hknpMotionPropertiesId;
 
 
-class hkLocalFrame : public hkReferencedObject {};
 
 
 struct hknpBodyCinfo {

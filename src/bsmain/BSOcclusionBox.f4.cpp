@@ -8,6 +8,10 @@
 #include "NiPoint3.h"
 #include "NiMatrix3.h"
 #include "NiPoint3A.h"
+#include "types/BSMultiBoundShape.h"
+#include "types/NiRTTI.h"
+#include "types/BSOcclusionShape.h"
+#include "types/BSOcclusionBox.h"
 
 // @f4 0x141cc7bd0
 namespace ns_BSOcclusionBox_ctor {
@@ -55,7 +59,6 @@ public:
     bool bUnknown54; // meaning unknown
 };
 
-class BSMultiBoundShape;
 
 class BSOcclusionBox : public BSOcclusionShape
 {
@@ -83,7 +86,6 @@ BSOcclusionBox::BSOcclusionBox()
 // @f4 0x141cc7ca0
 namespace ns_BSOcclusionBox_ctor_NiPoint3 {
 class NiPlane { public: NiPlane(); float v[4]; };
-class BSMultiBoundShape;
 
 class NiFrustumPlanes
 {
@@ -132,7 +134,6 @@ BSOcclusionBox::BSOcclusionBox(const NiPoint3& arCenter, const NiPoint3& arHalfE
 
 // @f4 0x141cc7d70
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
-namespace ns_BSOcclusionBox_UpdateVertices {
 #define NIPOINT3A_SPECIAL_MEMBERS
 
 static inline bool operator==(const NiPoint4& lhs, const NiPoint4& rhs) {
@@ -173,66 +174,10 @@ extern const __m128 DirectX_g_XMIdentityR0;
 extern const __m128 DirectX_g_XMIdentityR1;
 extern const __m128 DirectX_g_XMIdentityR2;
 
-class NiRTTI;
-class NiObject : public NiRefObject {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 extern NiRTTI BSMultiBoundAABB_ms_RTTI;
 extern NiRTTI BSMultiBoundOBB_ms_RTTI;
 
-class BSMultiBoundShape : public NiObject {
-public:
-    // Unused virtual slots precede the bounds update.
-    virtual void vf03();
-    virtual void vf04();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void QType();
-    virtual void QMultiBoundRadius();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void WithinFrustum();
-    virtual void CompletelyWithinFrustum();
-    virtual void GetNiBound();
-    virtual bool MoveToWorld(const class NiTransform& akWorld);
-    virtual void SetCenter(const NiPoint3& akCenter);
-    int kCullResult;
-};
 
 class BSMultiBoundAABB : public BSMultiBoundShape {
 public:
@@ -247,22 +192,7 @@ public:
     NiMatrix3 Axis;
 };
 
-class BSOcclusionShape : public NiObject {
-public:
-    NiPoint3A kCenter;
-    NiMatrix3 kRotation;
-    int kCullResult;
-    bool bDirtyVertices;
-};
 
-class BSOcclusionBox : public BSOcclusionShape {
-public:
-    void UpdateVertices();
-    NiPoint3A kHalfExtents;
-    unsigned char kCachedPlanes[224];
-    NiPoint3A kCachedVertices[8];
-    BSMultiBoundShape* pMBShape;
-};
 
 static __forceinline __m128 Rotate(const NiMatrix3& m, const __m128& v) {
     return _mm_add_ps(
@@ -324,5 +254,4 @@ void BSOcclusionBox::UpdateVertices() {
     }
     bDirtyVertices = false;
 }
-}   // namespace ns_BSOcclusionBox_UpdateVertices
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")

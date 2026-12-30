@@ -22,61 +22,14 @@
 #include "shared/ActorHandle.h"
 #include "NiAVObject.h"
 #include "BSPointerHandle.h"
+#include "types/NiCamera.h"
+#include "types/Script.h"
+#include "types/PlayerCamera.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x14051d240
 namespace ns_Script_SetClipDistFunction {
 
-class NiCamera {
-public:
-    void SetViewFrustum(const NiFrustum& kFrustum);
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t m_kName_pData;
-    uint64_t m_spControllers_m_pObject;
-    uint64_t pExtra;
-    uint64_t m_pkParent;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
-    uint64_t unkb8;
-    uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
-    uint64_t unkd8;
-    uint64_t unke0;
-    uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t m_spCollisionObject_m_pObject;
-    uint64_t m_uFlags_Flags;
-    uint64_t uiUserData;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
-    NiFrustum m_kViewFrustum;     // 160
-    float m_fMinNearPlaneDist;    // 17c
-    float m_fMaxFarNearRatio;     // 180
-};
 struct CameraOwner {
     uint64_t unk00;
     uint64_t unk08;
@@ -205,7 +158,6 @@ bool Script::SetClipDistFunction(const SCRIPT_PARAMETER* apParameters, const cha
 
 // @f4 0x140523090
 namespace ns_Script_SetCameraFOV {
-class Script;
 
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
@@ -216,7 +168,6 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
                    TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
                    ...);
 
-class PlayerCamera;
 class SetCameraFOVRenderer;
 
 // One INI setting: its value and its "name:section" key.
@@ -668,8 +619,6 @@ public:
 extern const float DEG_1_TESScriptFunctions_Console;
 extern const float real_7f7fffff;  // FLT_MAX
 
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
 class TESObjectREFR;
 
 // src: PDB 1.10.155 (ParseParameters, TestAimFunction and their parameters)
@@ -1676,7 +1625,6 @@ bool Script::UpdateHBAOSettings(const SCRIPT_PARAMETER *apParameters, const char
 
 // @f4 0x14053c950
 namespace ns_ArrayPartitionRecursive_BSPointerHandle_TESObjectREFR {
-class ScrapHeap;
 template <unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle {
     unsigned handle;

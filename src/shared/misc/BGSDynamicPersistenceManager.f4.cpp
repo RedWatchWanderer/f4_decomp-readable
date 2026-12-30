@@ -10,6 +10,8 @@
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "BSTArray_inst.h"
+#include "Actor.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x14018beb0
 namespace ns_BGSDynamicPersistenceManager_DemoteReferences {
@@ -718,10 +720,6 @@ public:
 
 
 
-// src: RTTI (Actor: its TESObjectREFR base is at 0; its own members are not used here)
-class Actor : public TESObjectREFR
-{
-};
 
 // src: PC_PDB_2019 (NiPointer<Actor>)
 template <class T>
@@ -895,7 +893,6 @@ struct TaskPtr {
 };
 struct HeapTasks : BSTArrayHeapAllocator, BSTArrayBase {};
 extern unsigned BSTArray_NiPointer_QueuedPromoteReferencesTask_BSTArrayHeapAllocator_Add(HeapTasks *, const TaskPtr &);
-class ScrapHeap;
 struct BSScrapArrayAllocator {
   ScrapHeap* heap;
   TaskPtr *data;

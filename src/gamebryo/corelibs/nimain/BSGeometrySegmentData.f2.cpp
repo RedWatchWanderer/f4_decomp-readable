@@ -8,6 +8,7 @@
 #include <float.h>
 #include <cmath>
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x141b9dd10
 namespace ns_BSGeometrySegmentData_FindFirstEmptyCutOffsetEntry {
@@ -59,7 +60,6 @@ unsigned int BSGeometrySegmentData::FindFirstEmptyCutOffsetEntry(unsigned int au
 namespace ns_BSTObjectArena_ForEach_lambda_b81da4bb {
 namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 
-class ScrapHeap;
 template<unsigned Alignment>
 struct BSTObjectArenaScrapAlignAlloc : BSTObjectArenaScrapAllocBase {};
 

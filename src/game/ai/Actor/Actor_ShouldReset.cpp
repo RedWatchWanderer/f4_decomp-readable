@@ -37,6 +37,19 @@
 #include "shared/BGSLocalizedString.h"
 #include "NiPointer.h"
 #include "shared/NiTFlags.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/ActorMagicCaster.h"
+#include "types/ActorMover.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BGSKeyword.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
+#include "types/ActorPackageData.h"
+#include "types/BGSListForm.h"
+#include "types/BGSMusicType.h"
+#include "types/BGSLocationRefType.h"
+#include "types/BSFixedStringCS.h"
+#include "types/BGSKeywordForm.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -46,7 +59,6 @@ namespace BSStringPool {
 }
 class BGSInventoryList;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 class ExtraDataList;
 struct LOADED_REF_DATA;
 class TESObjectCELL;
@@ -63,13 +75,7 @@ namespace PerkValueEvents {
     struct PerkValueChangedEvent;
 }
 struct ActorCPMEvent;
-class ActorMagicCaster;
-class ActorMover;
-class BGSDialogueBranch;
-class BGSKeyword;
 class BGSLocation;
-struct BSMovementDataChangedEvent;
-struct BSSubGraphActivationUpdate;
 class BSTransformDeltaEvent;
 class BipedAnim;
 struct CastPowerItem;
@@ -84,15 +90,11 @@ class BGSEncounterZone;
 class MiddleLowProcessData;
 class MiddleHighProcessData;
 class HighProcessData;
-class ActorPackageData;
 class CachedValues;
 class ObjectstoAcquire;
 class TESBoundObject;
-class BGSListForm;
-class BGSMusicType;
 class OverrideData;
 class QueuedPromoteLocationReferencesTask;
-class BGSLocationRefType;
 struct SpecialRefData;
 struct UniqueNPCData;
 template<class T0, class T1> struct BSTTuple;
@@ -100,11 +102,6 @@ template<class T0, class T1> struct BSTTuple;
 
 
 
-// src: PC_PDB_2019 BSFixedStringCS (0x8)
-class BSFixedStringCS {
-public:
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 
 // src: PC_PDB_2019 TESFullName (0x10)
@@ -113,12 +110,6 @@ public:
     BGSLocalizedString strFullName;   // 0x8
 };
 
-// src: PC_PDB_2019 BGSKeywordForm (0x20)
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-public:
-    BGSKeyword** pKeywordsA;   // 0x10
-    unsigned int uiNumKeywords;   // 0x18
-};
 
 
 // src: PC_PDB_2019 BGSLocation (fields up to the last one used)

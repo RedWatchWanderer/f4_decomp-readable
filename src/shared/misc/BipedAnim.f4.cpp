@@ -50,6 +50,28 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BGSObjectInstance.h"
 #include "NiObjectNET.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BaseExtraList.h"
+#include "types/NiRTTI.h"
+#include "types/NiTimeController.h"
+#include "types/NiNode.h"
+#include "types/NiProperty.h"
+#include "types/BSGeometry.h"
+#include "types/BSTempEffect.h"
+#include "types/BGSObjectInstanceExtra.h"
+#include "types/ModelReferenceEffect.h"
+#include "types/BGSLocation.h"
+#include "types/TESObjectCELL.h"
+#include "types/BGSInventoryItem.h"
+#include "types/WeaponAnimationGraphManagerHolder.h"
+#include "types/BSFadeNode.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSKeyword.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSLines.h"
+#include "types/bhkNPCollisionObject.h"
 
 // @f4 0x1401bd700
 namespace ns_BIPOBJECT_dtor {
@@ -58,39 +80,7 @@ class BGSTextureSet;
 
 
 
-// Short-lived visual effect.  src: PC_PDB_2019 (class name)
-class BSTempEffect : public NiRefObject
-{
-};
 
-// A counted reference to an NiRefObject.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(T* other)
-    {
-        if (object != other) {
-            T* old = object;
-            object = other;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    operator T*() const { return object; }
-
-    T* object;
-};
 
 // Instance data attached to an object instance; counted, deleted through its virtual destructor.
 // src: PC_PDB_2019 (class name)
@@ -137,12 +127,6 @@ public:
     BSTSmartPointer<TBO_InstanceData> instanceData;
 };
 
-// Mod attachment data of an object instance.  src: PC_PDB_2019 (class name)
-class BGSObjectInstanceExtra
-{
-public:
-    virtual ~BGSObjectInstanceExtra();
-};
 
 namespace BSModelDB
 {
@@ -229,14 +213,8 @@ public:
     TBO_InstanceData* pInstanceData;
 };
 
-class BGSObjectInstanceExtra
-{
-public:
-    virtual ~BGSObjectInstanceExtra();
-};
 
 
-class ModelReferenceEffect : public NiRefObject {};
 
 
 class WeaponAnimationGraphManagerHolder
@@ -294,10 +272,7 @@ void BIPOBJECT::Clear()
 
 // @f4 0x1401bde30
 namespace ns_BipedAnim_RunBiped3DDetach {
-class BGSLocation;
 class AIProcess;
-class TESObjectCELL;
-class NiNode;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -444,41 +419,7 @@ public:
 // src: PC_PDB_2019 (NiAVObject)
 // src: modding-community layout (the parent at 28; 3c virtual functions before the node's DetachChild, none of them
 // used here)
-class NiTimeController;
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();                  // 00
-    virtual void Virtual01(); virtual void Virtual02(); virtual void Virtual03(); virtual void Virtual04();
-    virtual void Virtual05(); virtual void Virtual06(); virtual void Virtual07(); virtual void Virtual08();
-    virtual void Virtual09(); virtual void Virtual0a(); virtual void Virtual0b(); virtual void Virtual0c();
-    virtual void Virtual0d(); virtual void Virtual0e(); virtual void Virtual0f(); virtual void Virtual10();
-    virtual void Virtual11(); virtual void Virtual12(); virtual void Virtual13(); virtual void Virtual14();
-    virtual void Virtual15(); virtual void Virtual16(); virtual void Virtual17(); virtual void Virtual18();
-    virtual void Virtual19(); virtual void Virtual1a(); virtual void Virtual1b(); virtual void Virtual1c();
-    virtual void Virtual1d(); virtual void Virtual1e(); virtual void Virtual1f(); virtual void Virtual20();
-    virtual void Virtual21(); virtual void Virtual22(); virtual void Virtual23(); virtual void Virtual24();
-    virtual void Virtual25(); virtual void Virtual26(); virtual void Virtual27(); virtual void Virtual28();
-    virtual void Virtual29(); virtual void Virtual2a(); virtual void Virtual2b(); virtual void Virtual2c();
-    virtual void Virtual2d(); virtual void Virtual2e(); virtual void Virtual2f(); virtual void Virtual30();
-    virtual void Virtual31(); virtual void Virtual32(); virtual void Virtual33(); virtual void Virtual34();
-    virtual void Virtual35(); virtual void Virtual36(); virtual void Virtual37(); virtual void Virtual38();
-    virtual void Virtual39(); virtual void Virtual3a(); virtual void Virtual3b(); virtual void Virtual3c();
 
-    void* pName;                // 08
-    void* spControllers;        // 10
-    NiTimeController* ppExtra;              // 18
-    uint64_t extraCounts;       // 20
-    NiNode* m_pkParent;         // 28
-};
-
-// src: PC_PDB_2019 (NiNode)
-// src: modding-community layout (DetachChild in virtual slot 3d)
-class NiNode : public NiAVObject
-{
-public:
-    virtual void DetachChild(NiAVObject* apChild);   // 3d
-};
 
 // src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
@@ -885,7 +826,6 @@ struct BIPOBJECT
 	uint8_t SourceFiles_pArray[0x50];
 };
 
-class NiNode;
 
 class BipedAnim
 {
@@ -991,7 +931,6 @@ class TESRace;
 class TESObjectARMA;
 class BGSArtObject;
 class BGSModelMaterialSwap;
-class BGSObjectInstanceExtra;
 class BSTempEffect;
 class ModelReferenceEffect;
 class TBO_InstanceData;
@@ -2969,9 +2908,7 @@ public:
 
 class Actor;
 class BGSInventoryInterface;
-class BGSInventoryItem;
 class BGSObjectInstance;
-class BGSObjectInstanceExtra;
 class FindEquippedExtraDataFunctor;
 class QueuedFile;
 class TESBipedModelForm;
@@ -3119,7 +3056,6 @@ struct BIPOBJECT {
   TESModel *part;
   char objectState[0x30];
 };
-class NiNode;
 class BipedAnim {
 public:
   long refCount;
@@ -3189,7 +3125,6 @@ void BipedAnim::QueueBipedParts(IO_TASK_PRIORITY aePriority,
 // @f4 0x1401bfdb0
 namespace ns_BipedAnim_LoadBipedAnimationGraphs {
 
-class NiNode;
 
 
 class BSHandleRefObject
@@ -3312,7 +3247,6 @@ enum BIPED_OBJECT
     kBipedObjectCount = 44
 };
 
-class WeaponAnimationGraphManagerHolder;
 struct BIPOBJECT
 {
     uint64_t Parent_pObject;
@@ -3640,7 +3574,6 @@ class BGSObjectInstanceT : public BGSObjectInstance
 
 // src: PC_PDB_2019 (BIPOBJECT; 0x58 bytes)
 // src: modding-community layout (the part's model at 20, the attached 3D at 30)
-class BGSObjectInstanceExtra;
 class TESObjectARMA;
 class BGSTextureSet;
 struct BIPOBJECT
@@ -3666,7 +3599,6 @@ enum BIPED_OBJECT
 };
 
 // src: PC_PDB_2019 (BipedAnim)
-class NiNode;
 class BipedAnim
 {
 public:
@@ -3858,7 +3790,6 @@ struct hknpMotionPropertiesId
 class NiRTTI;
 class NiNode;
 class NiSwitchNode;
-class BSFadeNode;
 class BSMultiBoundNode;
 class BSGeometry;
 class bhkNPCollisionObject;
@@ -3977,7 +3908,6 @@ public:
 };
 
 class TBO_InstanceData;
-class BGSObjectInstanceExtra;
 struct BIPOBJECT
 {
     BGSObjectInstance item;
@@ -4067,16 +3997,6 @@ public:
 
 class TESObjectREFR;
 
-// src: PC_PDB_2019 (TBO_InstanceData: reference counted at 0x08)
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    long DecRef() { return _InterlockedDecrement(&iRefCount); }
-
-    long iRefCount;   // 0x08
-};
 
 // src: PC_PDB_2019 (BSTSmartPointerIntrusiveRefCount: the count kept in the object)
 struct BSTSmartPointerIntrusiveRefCount
@@ -4126,12 +4046,6 @@ struct BIPOBJECT
     char cData28[0x58 - 0x28];
 };
 
-// src: PC_PDB_2019 (ExtraDataList::GetInstanceData)
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const throw();
-};
 
 // src: PC_PDB_2019 (TESObjectREFR: its BSHandleRefObject at 0x20, the extra data at 0x100)
 class TESObjectREFR
@@ -4153,7 +4067,6 @@ public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer) throw();
 };
 
-class BGSKeyword;
 
 // src: PC_PDB_2019 (TESModel, BGSModelMaterialSwap: 64 bytes)
 class TESModel
@@ -4198,7 +4111,6 @@ enum BIPED_OBJECT
     BIPED_OBJECT_AMMO = 40
 };
 
-class NiNode;
 
 // src: PC_PDB_2019 (BipedAnim, 7768 bytes)
 class BipedAnim
@@ -4358,7 +4270,6 @@ class BGSEquipIndex {
 public:
   unsigned index;
 };
-class BGSObjectInstanceExtra;
 class TESObjectARMA;
 class BGSTextureSet;
 struct BIPOBJECT {
@@ -4369,7 +4280,6 @@ struct BIPOBJECT {
   BGSTextureSet* skinTexture;
   char partData[0x28];
 };
-class NiNode;
 class BipedAnim {
 public:
   long refCount;
@@ -4553,7 +4463,6 @@ public:
 };
 
 class TBO_InstanceData;
-class BGSObjectInstanceExtra;
 struct BIPOBJECT
 {
     BGSObjectInstance item;
@@ -5204,10 +5113,8 @@ class NiNode;
 class NiSwitchNode;
 class BSFadeNode;
 class BSMultiBoundNode;
-class BSGeometry;
 class NiTriStrips;
 class BSTriShape;
-class BSDynamicTriShape;
 class BSSegmentedTriShape;
 class BSSubIndexTriShape;
 class NiGeometry;
@@ -5215,7 +5122,6 @@ class NiTriBasedGeom;
 class NiTriShape;
 class NiParticles;
 class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
@@ -5495,7 +5401,6 @@ enum BIPED_OBJECT
 
 class TESModel;
 class BGSTextureSet;
-class BGSObjectInstanceExtra;
 class TESObjectARMA;
 class ModelReferenceEffect;
 class WeaponAnimationGraphManagerHolder;
@@ -5706,7 +5611,6 @@ namespace ns_BipedAnim_InitHavok {
 
 // src: PC_PDB_2019 0x1401c3240
 
-class bhkNPCollisionObject;
 
 namespace bhkUtilFunctions
 {
@@ -6146,7 +6050,6 @@ public:
     virtual void unknown1c8();
 };
 
-class NiExtraDataContainer;
 class NiObjectNET : public NiObject
 {
 public:
@@ -6977,7 +6880,6 @@ enum ENUM_FORM_ID { kNONE = 0 };
 class NiNode;
 class bhkWorld;
 class BGSInventoryInterface;
-class BGSInventoryItem;
 class TESObjectREFR;
 struct BSModelDB {
   struct DBTraits {
@@ -7073,7 +6975,6 @@ public:
   }
 };
 
-class BGSObjectInstanceExtra;
 class FindEquippedExtraDataFunctor {
 public:
   const BGSObjectInstanceExtra *found;
@@ -7172,7 +7073,6 @@ class NiObject : public NiRefObject {
 };
 
 class NiTimeController;
-class NiExtraDataContainer;
 class NiObjectNET : public NiObject {
 public:
     BSFixedString m_name;
@@ -7181,7 +7081,6 @@ public:
 };
 
 
-class NiCollisionObject;
 class NiAVObject : public NiObjectNET {
 public:
     virtual void GetRTTI();
@@ -7754,7 +7653,6 @@ struct ArrayElementDeleter {
 class TESBoundObject;
 
 // The instance data of a base object (its mods).  src: RTTI
-class TBO_InstanceData;
 
 // One piece of extra data.  src: RTTI
 
@@ -7772,14 +7670,6 @@ struct BSAutoReadLock {
     BSReadWriteLock* lock;
 };
 
-// The extra data entries of a list.  src: RTTI; layout src: reasoned (0x18 bytes)
-class BaseExtraList {
-public:
-    // BaseExtraList::GetExtraData  // src: modding community (Buffout 4 PDB)
-    BSExtraData* GetExtraData(uint8_t type);
-
-    uint8_t pad00[0x18];
-};
 
 // src: RTTI
 class ExtraDataList {
@@ -7946,16 +7836,10 @@ template ModelReferenceEffect* ReferenceEffect::InstantiateBipedAnimHitEffect<BG
 
 // @f4 0x1401c7c10
 namespace ns_DoAdjustSkinComplexion_operator_call {
-class NiRTTI;
-class NiTimeController;
-class NiCollisionObject;
-class NiNode;
-class NiProperty;
 class BSTextureSet;
 class BSShaderData;
 class TESNPC;
 class NiTexture;
-class BSGeometry;
 class BSLightingShaderMaterialBase;
 class BSLightingShaderProperty;
 
@@ -7986,41 +7870,7 @@ class NiTexture : public NiRefObject
 {
 };
 
-class NiAVObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;          // +0x10 (slot 2)
-    virtual const NiNode* IsNodeConst() const;      // +0x18 (slot 3)
-    virtual NiNode* IsNode();                       // +0x20 (slot 4)
-    virtual void* IsSwitchNode();                   // +0x28 (slot 5)
-    virtual void* IsFadeNode();                     // +0x30 (slot 6)
-    virtual void* IsMultiBoundNode();               // +0x38 (slot 7)
-    virtual BSGeometry* IsGeometry();               // +0x40 (slot 8)
 
-    BSFixedString m_kName;                          // +0x10
-    NiTimeController* m_spControllers;              // +0x18
-    NiExtraData* m_ppkExtra;                        // +0x20
-    NiNode* m_pkParent;                             // +0x28
-    NiTransform m_kLocal;                           // +0x30
-    NiTransform m_kWorld;                           // +0x70
-    NiPoint4 m_kWorldBound;                         // +0xb0
-    NiTransform m_kPreviousWorld;                   // +0xc0
-    NiCollisionObject* m_spCollisionObject;         // +0x100
-    uint64_t m_uFlags;                              // +0x108
-    uint64_t uiUserData;                            // +0x110
-    float fFadeAmount;                              // +0x118
-    uint8_t eMultType;                              // +0x11c
-    uint8_t cMeshLODFadingLevel;                    // +0x11d
-    uint8_t ucCurrentMeshLODLevel;                  // +0x11e
-    uint8_t ucPreviousMeshLODLevel;                 // +0x11f
-};
-
-class BSGeometry : public NiAVObject
-{
-public:
-    NiPoint4 kModelBound;                           // +0x120
-    NiProperty* spProperties[2];                    // +0x130
-};
 
 class BSLightingShaderMaterialBase
 {

@@ -11,6 +11,7 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141708f70
 namespace ns_BSTArray_Add_BSBoneLODSetting {
@@ -42,26 +43,6 @@ uint32_t WeightArray::BSTArray_Add_BSBoneLODSetting(float weight, uint16_t index
 namespace ns_BSTArray_Add_hkRefPtr_hkbBehaviorGraph {
 typedef volatile long hkAtomicCount;
 
-struct hkReferencedObject {
-    __forceinline void addReference() {
-        if (memSize != 0) {
-            long old, next;
-            do {
-                old = memSizeAndRefCount;
-                next = ((old + 1) ^ old) & 0xffff ^ old;
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, next, old) != old);
-        }
-    }
-
-    uint64_t vtable;
-    union {
-        hkAtomicCount memSizeAndRefCount;
-        struct {
-            uint16_t refCount;
-            uint16_t memSize;
-        };
-    };
-};
 
 
 struct RefPtrScrapArray {

@@ -855,7 +855,6 @@ CombatValueNode* CombatValueNode::BGSProcedureTyped_scalar_deleting_dtor_kProced
 }   // namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureSayParamTypes
 
 // @f4 0x1406fe9c0
-namespace ns_BSTDerivedCreator_BGSProcedureSay_IProcedure_scalar_deleting_dtor {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -885,7 +884,6 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureSay_ScalarDeletingDestruc
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedureSay_IProcedure_scalar_deleting_dtor
 
 // @f4 0x1406fea10
 namespace ns_BGSProcedureSay_scalar_deleting_dtor {

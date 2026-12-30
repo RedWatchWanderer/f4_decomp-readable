@@ -16,6 +16,8 @@
 #include "shared/DFALL.h"
 #include "shared/HandleManager.h"
 #include "BSTSingletonSDM.h"
+#include "types/EffectItem.h"
+#include "types/MagicCaster.h"
 
 // src: PC_PDB_2019 0x140114ad0 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -188,8 +190,6 @@ public:
 
 // src: PDB 1.10.155 (struct, members, the constructor, the size, 0x90)
 class MagicItem;
-class EffectItem;
-class MagicCaster;
 struct SpawnExplosionData
 {
     // Q14: the constructor clears the six optional pointers and sets the scale; the caller fills the rest

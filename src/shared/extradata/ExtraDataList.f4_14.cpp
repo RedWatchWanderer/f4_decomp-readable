@@ -9,6 +9,7 @@
 #include "shared/BSAutoLockWriteLockPolicy.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "types/CellGrassData.h"
 
 // @f4 0x1400992c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -175,7 +176,6 @@ class AddCellGrassTask : public QueuedFile
 };
 
 
-class CellGrassData;
 
 
 // src: PDB 1.10.155 (members; the size, 0x38)

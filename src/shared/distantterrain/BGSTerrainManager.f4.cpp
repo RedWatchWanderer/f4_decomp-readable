@@ -17,6 +17,8 @@
 #include "NiPointer.h"
 #include "NiAVObject.h"
 #include "shared/NiTNewInterface.h"
+#include "types/NiCamera.h"
+#include "types/BGSTerrainManager.h"
 
 // @f4 0x1407c0ec0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -771,7 +773,6 @@ static inline void CopyRow(NiPoint4& dst, const NiPoint4& src)
 extern const NiMatrix3 NiMatrix3_IDENTITY;
 extern const __m128 DirectX_g_XMNegateX, DirectX_g_XMIdentityR2, DirectX_g_XMNegateZ, DirectX_g_XMIdentityR1;
 extern float DEG_TO_RAD_BGSTerrainManager;
-class NiCamera;
 struct NiUpdateData
 {
     float fTime;
@@ -1036,7 +1037,6 @@ public:
 };
 
 // src: PC_PDB_2019 (BGSTerrainNode); only the fade update and the flags it reads are used here
-class BGSTerrainManager;
 class BGSTerrainNode
 {
 public:

@@ -33,6 +33,10 @@
 #include "BaseFormComponent.h"
 #include "BSIntrusiveRefCounted.h"
 #include "shared/BGSTypedKeywordValue.h"
+#include "types/BGSMusicType.h"
+#include "types/ControlMap.h"
+#include "shared/TESCondition.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x1412be2b0
 namespace ns_UIUtils_PlayPipboySound {
@@ -105,11 +109,6 @@ class BGSSoundDescriptorForm : public TESForm, public BGSSoundDescriptor
 {
 };
 
-class BGSMusicType
-{
-public:
-    virtual ~BGSMusicType();
-};
 
 class BGSMusicTypeForm : public TESForm, public BGSMusicType
 {
@@ -386,7 +385,6 @@ struct ControllerIconMap {
 
 struct IconKeyPolicy {};
 struct InputDeviceManager;
-struct ControlMap;
 struct LabelOutput;
 
 extern ControllerIconMap UIUtils_ButtonCodeToCharMap_at_8;
@@ -1245,11 +1243,6 @@ namespace ns_UIUtils_GetPlayerHPGain {
 class MagicItem;
 
 
-class TESCondition
-{
-public:
-    bool IsTrue(TESObjectREFR* apSubject, TESObjectREFR* apTarget) const;
-};
 
 class EffectSetting
 {
@@ -2063,7 +2056,6 @@ unsigned int UIUtils_lambda_bf8b45bd_operator_call(Object3* apArg1, Object* apAr
 namespace ns_UIUtils_lambda_e897b703_operator_call {
 inline bool QFormFlag7(const TESForm* apForm) { return ((apForm->iFormFlags >> 7) & 1) != 0; }
 
-class ExtraDataList;
 class TESObjectMISC;
 
 class BGSKeyword

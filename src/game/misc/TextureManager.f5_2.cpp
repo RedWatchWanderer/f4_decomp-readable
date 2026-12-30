@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "types/BSTempEffect.h"
 
 // @f4 0x140d6c9a0
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -22,7 +23,6 @@ namespace BSVisit { enum BSVisitControl { kContinue, kStop }; }
 
 
 class NiTexture : public NiRefObject {};
-class BSTempEffect;
 
 // src: reasoned name (BSTArray<BSTempEffect*> as the game walks it: begin/end null for an empty array)
 template <class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {

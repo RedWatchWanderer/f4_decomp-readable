@@ -6,12 +6,14 @@
 #include <xmmintrin.h>
 #include "shared/IMovementSetState.h"
 #include "shared/IMovementControllerRegisterInterface.h"
+#include "IMovementState.h"
+#include "types/BSPathingFaceTarget.h"
+#include "types/MovementParameters.h"
 
 // @f4 0x142502ca0
 namespace ns_MovementAgentActorState_CanIgnoreFaceTarget {
 extern float real_40490fdb,real_c0490fdb,real_40c90fdb,fBackPedalAngle_uValue_str,DEG_TO_RAD_MovementAgentActorState;
 extern unsigned char IMovementQueryPathFollowing_TypeString;
-struct IMovementState { bool CanStrafe() const; bool CanMoveBackwards() const; };
 class BSPathingFaceTarget { public: char target[28]; void ComputeTargetAngle(const IMovementState&,NiPoint3&) const; bool HasFaceTarget() const; };
 class MovementPlannerAgent { public: virtual ~MovementPlannerAgent(); void* controller; IMovementState* state; void* path; };
 class IMovementQueryState { public: virtual ~IMovementQueryState(); virtual const BSPathingFaceTarget& GetFaceTarget() const=0; virtual bool CanIgnoreFaceTarget() const=0; };
@@ -48,22 +50,7 @@ bool MovementAgentActorState::CanIgnoreFaceTarget() const {
 
 // @f4 0x142502e90
 namespace ns_MovementAgentActorState_LoadGame {
-struct BSPathingFaceTarget // src: PDB 1.10.155
-{
-    unsigned int eType;
-    NiPoint3 Point;
-    float fAngle;
-    float fAngleToleranceCCW;
-    float fAngleToleranceCW;
-};
 
-struct MovementParameters // src: PDB 1.10.155
-{
-    char pad_0000[16];
-    NiPoint3 MaxRotationSpeedMult;
-    char pad_001C[12];
-    float fAngleAcceleration;
-};
 
 
 
@@ -168,19 +155,9 @@ struct IMovementState
     virtual void DoGetEulerAngles(NiPoint3& arAngles) const;
 };
 
-// src: PC_PDB_2019 BSPathingFaceTarget
-struct BSPathingFaceTarget
-{
-    int eType;
-    NiPoint3 Point;
-    float fAngle;
-    float fAngleToleranceCCW;
-    float fAngleToleranceCW;
-};
 
 // src: PC_PDB_2019 MovementAgentActorState (bases MovementPlannerAgent +0x0, IMovementSetState +0x20,
 // IMovementQueryState +0x28; MovementAgent::pMovementState at +0x10)
-class IMovementControllerRegisterInterface;
 class MovementAgentActorState
 {
 public:

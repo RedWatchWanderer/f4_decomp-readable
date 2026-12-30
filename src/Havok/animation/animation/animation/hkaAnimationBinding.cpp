@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkaAnimation.h"
 
 // @f4 0x1419ab660
 // src: PC_PDB_2019 0x1419ab660 (hkaAnimationBinding::findTrackIndexFromBoneIndex)
@@ -27,13 +28,11 @@ short hkaAnimationBinding_findTrackIndexFromBoneIndex(short boneIndex, int numTr
 }
 
 // @f4 0x1419ab6c0
-namespace ns_hkaAnimationBinding_isMonotonic {
 typedef uint32_t hkUint32;
 
 
 
 
-class hkaAnimation;
 
 
 
@@ -70,7 +69,6 @@ bool hkaAnimationBinding::isMonotonic() const
     }
     return true;
 }
-}   // namespace ns_hkaAnimationBinding_isMonotonic
 
 // @f4 0x1419ab740
 namespace ns_hkaAnimationBinding_setIdentity {

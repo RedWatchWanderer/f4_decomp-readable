@@ -28,6 +28,11 @@
 #include "NiTransform.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/NiNode.h"
+#include "Actor.h"
+#include "types/TaskQueueInterface.h"
+#include "types/NiTimeController.h"
+#include "NiPointer.h"
 
 // @f4 0x140631ee0
 namespace ns_FOIslandActivationListener_lambda_3917b636_operator_call {
@@ -306,13 +311,10 @@ void FOIslandActivationListener::ReferenceActivated(TESObjectREFR &arRefr, bool 
 
 // @f4 0x1406326f0
 namespace ns_FOIslandActivationListener_ReferenceDeactivated {
-class NiNode;
 class NiObjectNET;
 class NiAVObject;
-class Actor;
 class TESObjectCELL;
 class TESObjectREFR;
-class TaskQueueInterface;
 class bhkNPCollisionObject;
 class bhkWorld;
 
@@ -364,9 +366,6 @@ public:
     uint64_t m_uFlags;         // +0x108
 };
 
-class NiNode : public NiAVObject
-{
-};
 
 class BSXFlags
 {
@@ -411,11 +410,6 @@ public:
         bool abAllowActivate);
 };
 
-class TaskQueueInterface
-{
-public:
-    void QueueCellTransformChildTask(NiNode* apNode);
-};
 
 struct LOADED_REF_DATA
 {
@@ -597,12 +591,6 @@ public:
     LOADED_REF_DATA* pLoadedData;  // +0xf0
 };
 
-class Actor : public TESObjectREFR
-{
-public:
-    uint8_t aActorData[0x208];  // +0xf8..+0x2ff
-    AIProcess* pCurrentProcess; // +0x300
-};
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
@@ -893,7 +881,6 @@ public:
     virtual bhkNPCollisionObject* IsNPCollisionObject();
 };
 
-class NiTimeController;
 
 // src: Reasoned layout of the named scene graph object.
 class NiObjectNET : public NiObject {
@@ -908,14 +895,6 @@ public:
 // src: PC_PDB_2019 (scene graph pointer types).
 class NiCollisionObject : public NiObject {};
 
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019
 class NiAVObject : public NiObjectNET {
@@ -1118,20 +1097,6 @@ extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hk
 
 
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void* hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyId_operator_new()
@@ -1160,20 +1125,6 @@ extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hk
 
 
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyId_operator_delete(void* p)
@@ -1205,20 +1156,6 @@ extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hk
 
 
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hkSignal2_Slot_operator_delete_hknpBodyId(void* p)

@@ -12,6 +12,16 @@
 #include "shared/FormFactoryBase.h"
 #include "shared/TESMagicTargetForm.h"
 #include "MemoryManager.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/DestructibleObjectData.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSPropertySheet.h"
+#include "types/BGSLocationRefType.h"
+#include "types/BGSForcedLocRefType.h"
+#include "types/BGSNativeTerminalForm.h"
+#include "types/TESWeather.h"
+#include "types/TESModel.h"
 
 // @f4 0x140398880
 namespace ns_TESClimate_ctor {
@@ -49,56 +59,10 @@ public:
     virtual ~TESFullName();
     BGSLocalizedString fullName;   // +08
 };
-// A form's model with material swaps.  src: PC_PDB_2019 (class name)
-class BGSModelMaterialSwap : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSModelMaterialSwap();
-    virtual ~BGSModelMaterialSwap();
-    uint8_t pad08[0x38];
-};
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
-class DestructibleObjectData;
-class BGSDestructibleObjectForm : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSDestructibleObjectForm();
-    virtual ~BGSDestructibleObjectForm();
-    DestructibleObjectData* data;
-};
-// A form with keywords.  src: PC_PDB_2019 (class name)
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSKeywordForm();
-    virtual ~BGSKeywordForm();
-    uint8_t pad10[0x10];
-};
-// A form's property sheet.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class BGSPropertySheet : public BaseFormComponent {
-public:
-    BGSPropertySheet() : properties(0) {}
-    virtual ~BGSPropertySheet();
-    void* properties;   // +08
-};
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
-class BGSLocationRefType;
-class BGSForcedLocRefType : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSForcedLocRefType();
-    virtual ~BGSForcedLocRefType();
-    BGSLocationRefType* forcedType;
-};
 // A form's terminal.  src: PC_PDB_2019 (class name)
 class BGSTerminal;
-class BGSNativeTerminalForm : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSNativeTerminalForm();
-    virtual ~BGSNativeTerminalForm();
-    BGSTerminal* terminal;
-};
 
 // A texture file name.  src: PC_PDB_2019 (class name)
 class TESTexture : public BaseFormComponent {
@@ -177,7 +141,6 @@ class TESForm : public BaseFormComponent {
     unsigned short sInGameFormFlags;
     unsigned char cFormType;
 };
-class TESWeather : public TESForm {};
 struct TextureContext {
     unsigned previous;
     TextureContext() : previous(etMemContextS) { etMemContextS = 98; }
@@ -193,14 +156,6 @@ struct TESTexture : BaseFormComponent {
 namespace BSResource {
 struct ID;
 }
-struct TESModel : BaseFormComponent {
-    virtual const char *GetModel() const;
-    virtual void SetModel(const char *);
-    BSFixedString cModel;
-    BSResource::ID *pTexturesA, *pMaterialsA;
-    unsigned *pAddonsA;
-    unsigned char uiNumTextures, uiNumTexturesSRGB, uiNumAddons, NumMaterials, cFlags;
-};
 class TESGlobal;
 struct WeatherEntry {
     TESWeather *weather;

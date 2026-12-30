@@ -6,6 +6,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkbNodeInfo.h"
 
 // @f4 0x141f49290
 namespace ns_hkbComputeWorldFromModelModifier_ctor {
@@ -75,13 +76,11 @@ hkbNode* hkbComputeWorldFromModelModifier::cloneNode(hkbBehaviorGraph& rootBehav
 }   // namespace ns_hkbComputeWorldFromModelModifier_cloneNode
 
 // @f4 0x141f49820
-namespace ns_hkbComputeWorldFromModelModifier_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141f49820
 
 
 // A behavior graph node. Only the layout and the constructor are needed here.
 class hkbVariableBindingSet;
-class hkbNodeInfo;
 class hkbNode
 {
 public:
@@ -135,7 +134,6 @@ hkbComputeWorldFromModelModifier::hkbComputeWorldFromModelModifier(hkFinishLoade
     if (flag.m_finishing)
         m_nodeType = 0x67;
 }
-}   // namespace ns_hkbComputeWorldFromModelModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f49860
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

@@ -28,6 +28,13 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSStaticStringT.h"
 #include "hkbContext.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/hkClass.h"
+#include "types/hkStreamReader.h"
+#include "types/hkRootLevelContainer.h"
+#include "types/hkLoader.h"
+#include "types/hkbAssetLoader.h"
 
 // @f4 0x141703050
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -1605,10 +1612,6 @@ class hkbNode {
     NodeMethods *methods;
 };
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc {
-    ScrapHeap* allocator;
-};
 template <class T, class Alloc, unsigned N> struct BSTObjectArena : private Alloc {
     struct Page {
         char cBuffer[sizeof(T) * N];
@@ -1790,9 +1793,6 @@ public:
 	bool Insert(const Key& aKey, const Value& aValue) { return kTable.Insert(aKey, aValue); }
 };
 
-struct BSTObjectArenaScrapAlloc
-{
-};
 
 template <class T, class Allocator, unsigned int N>
 class BSTObjectArena
@@ -1859,27 +1859,9 @@ namespace ns_BSResourceAssetLoader_loadAsset {
 
 extern const char str_empty[];  // the empty string
 
-// src: PDB 1.10.155 (class hkClass: member m_name, getName; the size, 0x50)
-class hkClass
-{
-public:
-	const char* getName() const;
 
-	const char* m_name;  // 00
-	uint8_t unknown008[0x48];
-};
-
-struct hkStreamReader;
 struct hkTypeInfoRegistry;
 
-// src: PDB 1.10.155 (class hkRootLevelContainer: member and findObjectByType; the size, 0x10)
-class hkRootLevelContainer
-{
-public:
-	void* findObjectByType(const char* apTypeName, const void* apContext) const;
-
-	uint8_t unknown000[0x10];
-};
 
 // src: PDB 1.10.155 (class template FixedLengthMemoryManagementPol: member)
 template <class T, unsigned int N>
@@ -2084,25 +2066,6 @@ namespace BShkbHkxDBUtils
 }
 
 
-// src: PDB 1.10.155 (class hkLoader: virtual functions; the size, 0x20)
-class hkLoader
-{
-public:
-	virtual ~hkLoader();
-	virtual void __first_virtual_table_function__();
-	virtual const hkClass* getClassType() const;
-	virtual void deleteThisReferencedObject() const;
-	virtual void* load(hkStreamReader* apReader, const hkClass& arClass, hkTypeInfoRegistry* apRegistry);
-	virtual void* load(const char* apPath, const hkClass& arClass, hkTypeInfoRegistry* apRegistry);
-	virtual void* load(hkStreamReader* apReader, const hkClass& arClass);
-	virtual void* load(const char* apPath, const hkClass& arClass);
-	virtual hkRootLevelContainer* load(hkStreamReader* apReader, hkTypeInfoRegistry* apRegistry);
-	virtual hkRootLevelContainer* load(const char* apPath, hkTypeInfoRegistry* apRegistry);
-	virtual hkRootLevelContainer* load(hkStreamReader* apReader);
-	virtual hkRootLevelContainer* load(const char* apPath);
-
-	uint8_t unknown008[0x18];
-};
 
 namespace BShkbHkxDB
 {
@@ -2143,21 +2106,6 @@ public:
 
 
 
-class hkbAssetLoader
-{
-public:
-	virtual ~hkbAssetLoader();
-	virtual void __first_virtual_table_function__();
-	virtual const hkClass* getClassType() const;
-	virtual void deleteThisReferencedObject() const;
-	virtual void* loadAsset(const char* apRootPath, const char* apFilename, const hkClass& refClass) = 0;
-	virtual void unloadAsset(const char* apRootPath, const char* apFilename) = 0;
-	virtual void* loadAssetFromStream(const char* apRootPath, const char* apFilename, hkStreamReader* apStream, const hkClass& refClass) = 0;
-	virtual void* loadUniqueAsset(const char* apRootPath, const char* apFilename, const hkClass& refClass);
-	virtual void unloadUniqueAsset(const char* apRootPath, const char* apFilename, void* apAsset);
-
-	uint8_t unknown008[0x8];
-};
 
 namespace
 {
@@ -3318,12 +3266,6 @@ namespace ns_BSTScatterTableBase_dtor_BSFixedString_BSTScatterTableDefaultKVStor
 // returns the entry block to the scrap heap and empties the table.
 
 
-// src: PC_PDB_2019 (class name)
-class ScrapHeap {
-public:
-    // src: PC_PDB_2019 (symbol name)
-    void Deallocate(void* block);
-};
 
 // src: PC_PDB_2019 (class name)
 template <class Key>
@@ -3557,7 +3499,6 @@ struct BSTTuple {
     Second second;
 };
 
-struct BSTObjectArenaScrapAlloc;
 
 template <class T, class Alloc, unsigned int BlockSize>
 class BSTObjectArena {

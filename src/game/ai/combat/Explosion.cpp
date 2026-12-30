@@ -60,6 +60,8 @@
 #include "BSTEventSink.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "shared/BSISoundDescriptor.h"
+#include "Actor.h"
+#include "shared/TreeNode.h"
 
 // @f4 0x140fa9b50
 namespace ns_Explosion_lambda_3917b636_operator_call {
@@ -1317,10 +1319,6 @@ public:
     uint8_t pad30[0x110 - 0x30];
 };
 
-// src: PC_PDB_2019
-class Actor : public TESObjectREFR
-{
-};
 
 class HandleManager;
 
@@ -4171,7 +4169,6 @@ uint32_t Explosion_lambda_4249ffbd_operator_call(Functor* self, Form** form)
 
 // @f4 0x140fb3ba0
 namespace ns_BSTBTreePolicy_ClearEachImpl_hknpBodyId {
-struct TreeNode;
 
 struct ListNode
 {

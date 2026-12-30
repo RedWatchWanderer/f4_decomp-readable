@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hkbGeneratorOutput.h"
+#include "types/hkbCharacterControllerModifierControlData.h"
 
 // hkbGeneratorOutput::Tracks (struct, 0x20): the master header, then one header per track
 struct hkbGeneratorOutput::Tracks
@@ -34,14 +35,6 @@ enum
     TRACK_FLAG_INVALID = 0x10
 };
 
-// src: PC_PDB_2019 (hkbCharacterControllerModifierControlData, 0x10)
-struct hkbCharacterControllerModifierControlData
-{
-    hkReal m_verticalGain;              // 0x00
-    hkReal m_horizontalCatchUpGain;     // 0x04
-    hkReal m_maxVerticalSeparation;     // 0x08
-    hkReal m_maxHorizontalSeparation;   // 0x0c
-};
 
 // The character controller track's data (0x40): every field is a real, as the generator output stores them
 struct hkbCharacterControllerControlData

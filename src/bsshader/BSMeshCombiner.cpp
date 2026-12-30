@@ -19,6 +19,13 @@
 #include "shared/TraversalChildren.h"
 #include "shared/TraversalNode.h"
 #include "shared/TreeBlock.h"
+#include "types/BSShaderMaterial.h"
+#include "types/BSShaderProperty.h"
+#include "types/BSLeafAnimNode.h"
+#include "types/BSMeshLODTriShape.h"
+#include "types/BSFadeNode.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x14283b5a0
 namespace ns_BSMeshCombiner_AddLODTriShape {
@@ -111,20 +118,7 @@ extern "C" bool BSMeshCombiner_CanCombine(Cls* self, Cls* other)
 
 // @f4 0x14283e650
 namespace ns_BSMeshCombiner_MaterialsCompatible {
-class BSShaderMaterial {
-public:
-    virtual ~BSShaderMaterial();
-    virtual void Create();
-    virtual void CopyMembers();
-    // vtable slot 3 (+0x18): listing calls with (edx = 0, r8b = 1) and compares the 32-bit eax return values
-    virtual unsigned int ComputeCRC32(unsigned int aiSrcHash, bool abTextures);
-};
 
-class BSShaderProperty : public NiRefObject {
-public:
-    char pad10[0x58 - sizeof(NiRefObject)];
-    BSShaderMaterial* pMaterial;
-};
 
 class NiAlphaProperty : public NiRefObject {
 public:
@@ -195,9 +189,6 @@ bool BSMeshCombiner::MaterialsCompatible(const BSTriShape* apShape0, const BSTri
 
 // @f4 0x14283e780
 namespace ns_BSMeshCombiner_lambda_54fc6ccb_operator_call {
-class BSLeafAnimNode;
-class BSMeshLODTriShape;
-class BSFadeNode;
 class BSTriShape;
 
 namespace BSVisit
@@ -252,25 +243,6 @@ public:
     uint32_t uiNumTriangles;
 };
 
-class BSFadeNode : public NiAVObject
-{
-public:
-    virtual void IsDynamicTriShape(); virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
-    virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject(); virtual void CreateClone(); virtual void LoadBinary();
-    virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary(); virtual void IsEqual();
-    virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager();
-    virtual void UpdateControllers(); virtual void PerformOp(); virtual void AttachProperty(); virtual void SetMaterialNeedsUpdate();
-    virtual void SetDefaultMaterialNeedsUpdateFlag(); virtual void SetAppCulled(); virtual void GetObjectByName(); virtual void SetSelectiveUpdateFlags();
-    virtual void UpdateDownwardPass(); virtual void UpdateSelectedDownwardPass(); virtual void UpdateRigidDownwardPass(); virtual void UpdateWorldBound();
-    virtual void UpdateWorldData(); virtual void UpdateTransformAndBounds(); virtual void UpdateTransforms(); virtual void PreAttachUpdate();
-    virtual void PostAttachUpdate(); virtual void OnVisible(); virtual void AttachChild(); virtual void InsertChildAt();
-    virtual void v3c(); virtual void v3d(); virtual void v3e(); virtual void v3f();
-    virtual void v40(); virtual void v41(); virtual void UpdateUpwardPass(); virtual void IsTreeNode();
-    virtual BSLeafAnimNode* IsLeafAnimNode();
-};
 
 class BSMeshCombiner
 {
@@ -592,10 +564,6 @@ void Tree::BSTBTreePolicy_ClearNode_MeshOffsetsEntry(Node*& nodeRef, void* scrat
 
 // @f4 0x14283ede0
 namespace ns_BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_BSTObjectArenaScrapAlloc {
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc {
-    ScrapHeap* arena;
-};
 struct MeshOffsetsEntry {
     const void *key;
     unsigned short value;

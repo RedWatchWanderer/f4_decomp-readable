@@ -8,6 +8,11 @@
 #include "shared/HandleManager.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "types/CombatBlackboard.h"
+#include "types/CombatTarget.h"
+#include "types/CombatSearchLocation.h"
+#include "types/CombatSearchDoor.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 template<class T>
 __forceinline T* arr_begin(BSTArray<T, BSTArrayHeapAllocator>& ar) {
@@ -23,16 +28,8 @@ __forceinline T* arr_end(BSTArray<T, BSTArrayHeapAllocator>& ar) {
 
 
 class CombatGroup;
-class CombatBlackboard;
-class CombatTarget
-{
-public:
-    unsigned char pad_0000[0xd0];
-};
 struct TIter { CombatTarget* p; TIter(CombatTarget* x) : p(x) {} };
 class CombatCluster;
-class CombatSearchLocation;
-class CombatSearchDoor;
 
 class BSPathingLOSGridMap
 {
@@ -84,7 +81,6 @@ public:
     unsigned char pad_0004[0x14];
 };
 
-struct BSTObjectArenaScrapAlloc { };
 
 template<class T0, class T1>
 struct BSTTuple

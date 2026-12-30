@@ -26,6 +26,7 @@
 #include "shared/PointerList.h"
 #include "shared/ReadWriteLock.h"
 #include "shared/Scratch.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140e10680
 namespace ns_Actor_Magic_lambda_3917b636_operator_call {
@@ -6472,7 +6473,6 @@ extern "C" int Actor_Magic_lambda_c33335fe_operator_call(Cls* self, void* arg)
 
 // @f4 0x140e16430
 namespace ns_Actor_Magic_lambda_ffd50bfc_operator_call {
-class ScrapHeap;
 
 // src: reasoned names for the spell casting and delivery checks.
 namespace MagicSystem {

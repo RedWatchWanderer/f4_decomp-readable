@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include <math.h>
 #include <string.h>
+#include "types/CombatGroup.h"
 
 // @f4 0x140ffc1a0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -66,10 +67,6 @@ struct ActorRef {
             actor = source.direct;
         }
     }
-};
-class CombatGroup {
-public:
-    float GetTargetLastAttackTime(Actor *apTarget) const;
 };
 class CombatController {
 public:

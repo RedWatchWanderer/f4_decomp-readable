@@ -8,7 +8,6 @@
 // @f4 0x141768910
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_InternalInertiaTensorComputer_compVolumeIntegrals {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkInertiaTensorComputer
 #define HKMASKALIGN_SPECIAL_MEMBERS
 
@@ -151,6 +150,5 @@ void InternalInertiaTensorComputer::compVolumeIntegrals(const hkGeometry* geom, 
     m_T2.mul(hkSimdFloat32::getConstant<HK_QUADREAL_INV_3>());
     m_TP.mul(hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>());
 }
-}   // namespace ns_InternalInertiaTensorComputer_compVolumeIntegrals
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_MASKTOCMP_F")

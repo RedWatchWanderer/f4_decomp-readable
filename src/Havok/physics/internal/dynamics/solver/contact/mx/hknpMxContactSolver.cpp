@@ -19,6 +19,35 @@
 #include "shared/hknpBroadPhase.h"
 #include "shared/hknpConstraintIdDiscriminant.h"
 #include "shared/hknpDeactivationState.h"
+#include "types/hknpMxContactSolverSetup.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hkBlockStreamCommandWriter.h"
+#include "types/hkCommand.h"
+#include "types/hkCriticalSection.h"
+#include "types/hkPrimaryCommandDispatcher.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hkSecondaryCommandDispatcher.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
+#include "types/hkUnionFind.h"
+#include "types/hknpActionManager.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpBroadPhaseConfig.h"
+#include "types/hknpCollisionCacheManager.h"
+#include "types/hknpCollisionDetector.h"
+#include "types/hknpCollisionDispatcher.h"
+#include "types/hknpCollisionQueryDispatcherBase.h"
+#include "types/hknpConstraint.h"
+#include "types/hknpConstraintAtomSolver.h"
+#include "types/hknpConstraintCinfo.h"
+#include "types/hknpConstraintSolver.h"
+#include "types/hknpContactConstraintSolver.h"
+#include "types/hknpCsAbstractJacGrid.h"
+#include "types/hknpDeactivationManager.h"
+#include "types/hknpContactSolverTemp.h"
+#include "types/hknpMotionPropertiesIdBaseDiscriminant.h"
+#include "types/hknpSolverIdDiscriminant.h"
 
 // @f4 0x1417a9120
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
@@ -409,22 +438,15 @@ void hknpMxContactSolver_setMergeFriction(void* apArg1, Object* apArg2, int apAr
 }   // namespace ns_hknpMxContactSolver_setMergeFriction
 
 // @f4 0x1417ac6d0
-namespace ns_hknpMxContactSolver_initConstants {
 // src: PC_PDB_2019 0x1417ac6d0
 // hknpMxContactSolver, virtual function slot 14 (RTTI): forwards the two
 // solver constants to the shared setup helper.
 
-class hknpMxContactSolverSetup
-{
-public:
-    static void initConstants(float a, float b);
-};
 
 extern "C" void hknpMxContactSolver_initConstants(void* self, float a, float b)
 {
     hknpMxContactSolverSetup::initConstants(a, b);
 }
-}   // namespace ns_hknpMxContactSolver_initConstants
 
 // @f4 0x1417ac6f0
 namespace ns_hknpMxContactSolver_hintUsingSameBodies {
@@ -606,10 +628,7 @@ template<class T0> class hkBlockStream;
 template<class T0> class hknpGrid;
 template<class T0> struct hkSignal1;
 template<class T0, class T1, class T2> struct hkSignal3;
-struct _RTL_CRITICAL_SECTION;
-struct _RTL_CRITICAL_SECTION_DEBUG;
 class hkBitField;
-class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
 	struct Block;
 }
@@ -628,41 +647,19 @@ namespace hkBlockStreamBase {
 namespace hkBlockStreamBase {
 	class Writer;
 }
-class hkBlockStreamCommandWriter;
-class hkCommand;
-class hkCriticalSection;
 class hkIntSpaceUtil;
-class hkPrimaryCommandDispatcher;
-class hkRefCountedProperties;
-class hkSecondaryCommandDispatcher;
-class hkThreadLocalBlockStreamAllocator;
-class hkUnionFind;
-class hknpActionManager;
 struct hknpBodyCinfo;
-struct hknpBodyIdBaseDiscriminant;
 class hknpBodyManager;
 class hknpBodyQualityLibrary;
-class hknpBroadPhaseConfig;
-class hknpCollisionCacheManager;
-class hknpCollisionDetector;
-class hknpCollisionDispatcher;
 class hknpCollisionFilter;
-class hknpCollisionQueryDispatcherBase;
 class hknpCommandGrid;
-class hknpConstraint;
-class hknpConstraintAtomSolver;
-class hknpConstraintCinfo;
 class hknpConstraintManager;
-class hknpConstraintSolver;
-class hknpContactConstraintSolver;
-class hknpCsAbstractJacGrid;
 class hknpCsContactJacGrid;
 struct hknpCsContactJacInjector;
 class hknpCsContactJacRange;
 class hknpCsContactJacWriter;
 class hknpCsJacAndTempsRange;
 class hknpCsJacRange;
-class hknpDeactivationManager;
 class hknpDeactivationStepInfo;
 struct hknpDeactivationThreadData;
 class hknpEventDispatcher;
@@ -707,14 +704,6 @@ namespace hkBlockStreamBase {
 		unsigned char m_data[4064];
 	};
 }
-class hknpConstraintSolver : public hkReferencedObject
-{
-public:
-};
-class hknpContactConstraintSolver : public hknpConstraintSolver
-{
-public:
-};
 class hknpMxContactSolver : public hknpContactConstraintSolver
 {
 public:
@@ -761,15 +750,6 @@ namespace hkBlockStreamBase {
 		LinkedRange() : hkBlockStreamBase::Range(), m_next(0) {}
 	};
 }
-class hkCommand
-{
-public:
-	enum PrimaryType {};
-	unsigned short m_sizePaddedTo16;
-	unsigned char m_filterBits;
-	hkEnum<hkCommand::PrimaryType,unsigned char> m_primaryType;
-	unsigned short m_secondaryType;
-};
 class hknpSimulationThreadContext
 {
 public:
@@ -1318,7 +1298,6 @@ struct hknpSolverStep
     uint32_t m_flags;                   // 0x20
 };
 
-struct hknpContactSolverTemp;
 template <int NumContactPoints> struct hknpMxContactJacobianBase;
 
 struct hknpContactFrictionJacobian
@@ -1444,11 +1423,6 @@ namespace hknpContactSolverFunctions
 
 // @f4 0x1417b0ed0
 namespace ns_hknpContactSolverFunctions_applyFrictionImpulse3_hknpMxContactSolver {
-// src: PDB 1.10.155 (member, the size, 0x10)
-struct hknpContactSolverTemp
-{
-	float m_impulseApplied[4][1];
-};
 
 // src: PDB 1.10.155 (members, the size, 0x30)
 struct hknpSolverStep
@@ -1853,13 +1827,7 @@ namespace ns_hknpMxContactSolverSetup_BuildConfig_init {
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 
-struct hknpBodyId;
-struct hknpBodyIdBaseDiscriminant;
-class hknpMotion;
-struct hknpMotionPropertiesId;
-struct hknpMotionPropertiesIdBaseDiscriminant;
 class hknpMxContactSolverSetup;
-struct hknpSolverIdDiscriminant;
 // Havok/physics/internal/dynamics/solver/contact/mx/hknpmxcontactsolversetup.h:20  (size 0x1)
 class hknpMxContactSolverSetup
 {
@@ -1878,35 +1846,6 @@ public:
         hkVector4f m_contactAvgNormal;   // 0x80
         hkVector4f m_M2;   // 0x90
     };
-};
-// havok/source/physics/physics/dynamics/body/hknpbodyid.h:18  (size 0x4)
-struct hknpBodyId : public hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>
-{
-};
-// havok/source/physics/physics/dynamics/motion/hknpmotionpropertiesid.h:18  (size 0x2)
-struct hknpMotionPropertiesId : public hkHandle<unsigned short,65535,hknpMotionPropertiesIdBaseDiscriminant>
-{
-};
-// havok/source/physics/physics/dynamics/motion/hknpmotion.h:39  (size 0x80)
-class hknpMotion
-{
-public:
-    hkVector4f m_centerOfMassAndMassFactor;   // 0x0
-    hkQuaternionf m_orientation;   // 0x10
-    hkHalf m_inverseInertia[4];   // 0x20
-    hknpBodyId m_firstAttachedBodyId;   // 0x28
-    hkHandle<unsigned int,2147483647,hknpSolverIdDiscriminant> m_solverId;   // 0x2c
-    hkHalf m_linearVelocityCage[3];   // 0x30
-    hkHalf m_integrationFactor;   // 0x36
-    hknpMotionPropertiesId m_motionPropertiesId;   // 0x38
-    hkHalf m_maxLinearAccelerationDistancePerStep;   // 0x3a
-    hkHalf m_maxRotationToPreventTunneling;   // 0x3c
-    unsigned char m_cellIndex;   // 0x3e
-    unsigned char m_spaceSplitterWeight;   // 0x3f
-    hkVector4f m_linearVelocity;   // 0x40
-    hkVector4f m_angularVelocity;   // 0x50
-    hkVector4f m_previousStepLinearVelocity;   // 0x60
-    hkVector4f m_previousStepAngularVelocity;   // 0x70
 };
 
 

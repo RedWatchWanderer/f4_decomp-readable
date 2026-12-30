@@ -10,6 +10,9 @@
 #include "NiAVObject.h"
 #include "shared/BSISoundOutputModel.h"
 #include "shared/BSISoundCategory.h"
+#include "types/BGSSoundOutput.h"
+#include "types/TESFullName.h"
+#include "types/BGSSoundCategory.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -104,11 +107,6 @@ public:
 
 
 
-class BGSSoundOutput : public TESForm, public BSISoundOutputModel {};
-class TESFullName : public BaseFormComponent {
-    BSFixedString fullName;
-};
-class BGSSoundCategory : public TESForm, public TESFullName, public BSISoundCategory {};
 
 class BSSoundHandle {
 public:

@@ -5,7 +5,6 @@
 // @f4 0x141edc4b0
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hkbFootIkModifier_computePlaneForward {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 #undef hkSse_floatThree
@@ -66,6 +65,5 @@ bool hkbFootIkModifier::computePlaneForward(const hkVector4f points[], int numPo
     }
     return true;
 }
-}   // namespace ns_hkbFootIkModifier_computePlaneForward
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")

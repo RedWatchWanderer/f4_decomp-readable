@@ -4,6 +4,9 @@
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include "shared/BSPathingRequest.h"
+#include "types/ISmoothingRayValidator.h"
+#include "types/IPathingNodeGenerator.h"
+#include "types/GenerateNodeForArcParameters.h"
 
 // src: PC_PDB_2019 (ScrapHeap::Deallocate)
 class ScrapHeap
@@ -37,25 +40,8 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 };
 
 
-// src: PC_PDB_2019 (ISmoothingRayValidator, IPathingNodeGenerator: made on the scrap heap, destroyed through their
-// virtual destructors)
-class ISmoothingRayValidator
-{
-public:
-    virtual ~ISmoothingRayValidator();
-};
 
-class IPathingNodeGenerator
-{
-public:
-    virtual ~IPathingNodeGenerator();
-};
 
-// src: PC_PDB_2019 (GenerateNodeForArcParameters, 20 bytes)
-struct GenerateNodeForArcParameters
-{
-    float fValue[5];
-};
 
 // src: PC_PDB_2019 (ITrianglePathSplitter)
 class ITrianglePathSplitter

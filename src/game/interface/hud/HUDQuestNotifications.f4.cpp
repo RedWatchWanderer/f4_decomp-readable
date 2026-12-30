@@ -23,6 +23,8 @@
 #include "shared/HUDModes.h"
 #include "shared/BSTValueEvent.h"
 #include "BSTSingletonSDM.h"
+#include "types/BSGFxShaderFXTarget.h"
+#include "types/HUDModeInitParams.h"
 
 // @f4 0x140a83bc0
 namespace ns_HUDQuestVaultBoy_dtor {
@@ -47,7 +49,6 @@ template<class T> class BSTValueEventSink : public BSTEventSink<T>
 public:
     virtual ~BSTValueEventSink() {if(BSTSingletonSDMBase_pinstanceS_EventSource_HUDQuestVaultBoySwfName) BSTSingletonSDMBase_pinstanceS_EventSource_HUDQuestVaultBoySwfName->source.UnregisterSink(this);}
 };
-class BSGFxShaderFXTarget : public BSGFxDisplayObject,public BSTEventSink<ApplyColorUpdateEvent> {unsigned char shaderLayout[88];};
 class HUDComponentBase : public BSGFxShaderFXTarget {unsigned char componentLayout[72];public: virtual ~HUDComponentBase();};
 class HUDQuestVaultBoy : public HUDComponentBase
 {
@@ -220,7 +221,6 @@ namespace Scaleform {
 }
 
 struct ApplyColorUpdateEvent {};
-struct HUDModeInitParams {};
 
 extern const HUDModeInitParams& nsHUDModes_QQuestUpdateModesA();
 extern float fQuestFadePerSecond_uValue_str;
@@ -886,7 +886,6 @@ public:
 };
 
 // The HUD modes a HUD part shows in.  src: PC_PDB_2019 (struct name)
-struct HUDModeInitParams;
 
 // One part of the HUD.  src: PC_PDB_2019 (class name); size src: reasoned (the first member of each part at +0xF8)
 class HUDComponentBase : public BSGFxShaderFXTarget {
@@ -967,7 +966,6 @@ public:
  virtual ~BSTValueEventSink() {if(BSTSingletonSDMBase_pinstanceS_EventSource_HUDNotificationDisplayEvent)BSTSingletonSDMBase_pinstanceS_EventSource_HUDNotificationDisplayEvent->source.UnregisterSink(this);}
 };
 struct ApplyColorUpdateEvent;
-class BSGFxShaderFXTarget:public BSGFxDisplayObject,public BSTEventSink<ApplyColorUpdateEvent> {unsigned char storage[88];public:virtual ~BSGFxShaderFXTarget();};
 class HUDComponentBase:public BSGFxShaderFXTarget {unsigned char storage[72];public:virtual ~HUDComponentBase();};
 class HUDQuestUpdates:public HUDComponentBase {
  BSTValueEventSink<HUDNotificationDisplayEvent> QuestUpdateDisplayData;

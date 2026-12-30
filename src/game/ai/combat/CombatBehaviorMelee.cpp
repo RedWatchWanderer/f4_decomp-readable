@@ -42,6 +42,16 @@
 #include "TESForm.h"
 #include "ActorState.h"
 #include "fields/CombatBehaviorThread.h"
+#include "shared/CombatPtr.h"
+#include "types/CombatAttackData.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSAttackData.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "Actor.h"
+#include "types/CombatGroup.h"
+#include "types/CombatController.h"
+#include "types/CombatDialogueManager.h"
 
 // @f4 0x1411646d0
 namespace ns_CombatBehaviorMelee_lambda_3763db3e_ctor {
@@ -158,7 +168,6 @@ public:
 };
 class BGSEquipIndex {public:unsigned int uiIndex;BGSEquipIndex():uiIndex(~0u) {}};
 template<class T> class NiPointer {T* ptr;public:NiPointer():ptr(0) {}};
-class CombatAttackData;
 class CombatMeleeAimController;
 class CombatBehaviorContextMelee:public CombatBehaviorContext<CombatBehaviorContextMelee> {
 public:
@@ -235,7 +244,6 @@ const CombatAttackData* CombatBehaviorContextMelee::GetAttackData(const BSFixedS
 namespace ns_CombatBehaviorContextMelee_SaveGame {
 class BGSSaveGameBuffer;
 class BGSSaveFormBuffer;
-class BGSLoadGameBuffer;
 
 class BGSSaveGameBuffer {
 public:
@@ -400,15 +408,7 @@ void CombatBehaviorContextMelee::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) c
 
 // @f4 0x1411662e0
 namespace ns_CombatBehaviorContextMelee_LoadGame {
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiEndianSize);
-};
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
 
 void LoadFourByteField(unsigned int& arField, BGSLoadGameBuffer* apBuffer);
 
@@ -448,7 +448,6 @@ public:
     float fEnd;
 };
 
-class BGSAttackData;
 
 class CombatAttackData
 {
@@ -747,8 +746,6 @@ public:
     uint32_t uiRefCount;        // 08
 };
 
-class CombatObjectSaveLoadManager;
-class BGSLoadGameBuffer;
 
 // src: symbol map (CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>)
 template <class T, class Manager, class SaveBuffer, class LoadBuffer>
@@ -896,7 +893,6 @@ inline T* AllocateNode() {
 }
 
 struct ActorReference { virtual ~ActorReference(); };
-struct Actor : ActorReference, ActorState { bool CanMeleeAttack() const; };
 struct ActorCondition { bool (Actor::*test)() const; };
 struct IdleNode : TreeNode { float duration; };
 struct ConditionalNode : TreeNode { ActorCondition condition; bool enabled; };
@@ -1389,22 +1385,6 @@ void* CombatBehaviorMelee_lambda_6c9e92a3_ctor(void* rcx, void* rdx, void* r8, v
 namespace ns_CombatBehaviorMelee_lambda_6c9e92a3_operator_call {
 // src: PC_PDB_2019 0x141168bf0
 
-class Actor {
-public:
-    bool CanMeleeAttack() const;
-};
-class CombatGroup {
-public:
-    bool GetTargetKnown(Actor* apTarget) const;
-};
-class CombatController {
-public:
-    void SetTarget(Actor* apTarget);
-};
-class CombatDialogueManager {
-public:
-    bool StartDialogue(CombatController* controller, int a3, int a4, bool a5, float a6) const;
-};
 class AttackFlags {
 public:
     uint8_t pad28[0x28];
@@ -2245,23 +2225,8 @@ int Find_BGSAttackData(Object* object, uint64_t* key, uint32_t startIndex)
 
 // @f4 0x141169b70
 namespace ns_Find_lambda_5f3b6869 {
-// src: PDB 1.10.155 (NiRefObject base: vtable pointer, refcount; Event at 0x10)
-struct BGSAttackData {
-    void* __vftable;
-    uint32_t m_uiRefCount;
-    BSFixedString Event;
-};
 
 
-// src: PDB 1.10.155
-struct CombatAttackData {
-    BGSAttackData* pAttackData;
-    NiPoint3 AttackVector;
-    NiPoint3 AttackTranslation;
-    float fAttackDistance;
-    float fAttackTime;
-    AITimer RecoveryTimer;
-};
 
 // src: PDB 1.10.155
 struct CombatAttackDataArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -3319,7 +3284,6 @@ CombatMeleeDebugData::CombatMeleeDebugData()
 }   // namespace ns_CombatMeleeDebugData_ctor
 
 // @f4 0x14116a800
-namespace ns_CombatStaticBlackboardMemberBase_ctor {
 // The constructor of CombatStaticBlackboardMemberBase: builds the base part, sets its own vtable and clears the 32-bit value at +0x10.
 // src: RTTI (the vtable it stores)
 
@@ -3347,7 +3311,6 @@ public:
 CombatStaticBlackboardMemberBase::CombatStaticBlackboardMemberBase() : value(0)
 {
 }
-}   // namespace ns_CombatStaticBlackboardMemberBase_ctor
 
 // @f4 0x14116a860
 namespace ns_BSScrapArray_BSTTuple_CombatAttackData_float_dtor {
@@ -4360,12 +4323,6 @@ protected:
 class CombatBehaviorThread;
 struct AttackListener;
 
-class CombatPtr
-{
-public:
-    void* thread;
-    void* behavior;
-};
 
 class CombatEventSource
 {
@@ -4467,12 +4424,6 @@ protected:
 class CombatBehaviorThread;
 struct RetargetAttackListener;
 
-class CombatPtr
-{
-public:
-    void* thread;
-    void* behavior;
-};
 
 class CombatEventSource
 {

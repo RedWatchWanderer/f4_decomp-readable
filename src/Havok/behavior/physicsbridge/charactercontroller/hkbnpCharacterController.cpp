@@ -7,6 +7,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "types/hkbCharacterController.h"
 
 // @f4 0x141a6b740
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
@@ -51,7 +52,6 @@ bool hkMath_isFinite(float value)
 
 // @f4 0x141a6b7d0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkbnpCharacterController_ctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 // src: PC_PDB_2019 0x141a6b7d0 (symbol map: hkbnpCharacterController::hkbnpCharacterController(hkbnpPhysicsInterface const&);
@@ -84,11 +84,6 @@ struct hknpCharacterSurfaceInfo
     hkVector4 m_surfaceVelocity;                        // 20
 };
 
-class hkbCharacterController : public hkReferencedObject
-{
-public:
-    virtual ~hkbCharacterController() {}
-};
 
 class hkbnpCharacterController : public hkbCharacterController
 {
@@ -106,7 +101,6 @@ hkbnpCharacterController::hkbnpCharacterController(const hkbnpPhysicsInterface& 
 {
     m_surfaceInfo.m_surfaceNormal.setAll(5.0f);
 }
-}   // namespace ns_hkbnpCharacterController_ctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141a6b810

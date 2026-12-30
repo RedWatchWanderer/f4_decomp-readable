@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkLocalFrame.h"
+#include "types/hkbPhysicsInterface.h"
+#include "types/hkbAttachmentSetup.h"
 
 // @f4 0x1418c7260
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
@@ -11,9 +14,7 @@ namespace ns_hkbAttachmentManager_updateSetWorldFromModel {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 
-class hkLocalFrame;
 class hkbCharacter;
-class hkbPhysicsInterface;
 class hkbGeneratorOutput;
 
 class hkbHandle : public hkReferencedObject {
@@ -29,19 +30,6 @@ class hkbHandle : public hkReferencedObject {
                                         float timestep) const;
 };
 
-class hkbAttachmentSetup : public hkReferencedObject {
-  public:
-    enum AttachmentType {
-        ATTACHMENT_TYPE_KEYFRAME_RIGID_BODY,
-        ATTACHMENT_TYPE_BALL_SOCKET_CONSTRAINT,
-        ATTACHMENT_TYPE_RAGDOLL_CONSTRAINT,
-        ATTACHMENT_TYPE_SET_WORLD_FROM_MODEL,
-        ATTACHMENT_TYPE_NONE
-    };
-    hkReal m_blendInTime, m_moveAttacherFraction, m_gain, m_extrapolationTimeStep, m_fixUpGain,
-        m_maxLinearDistance, m_maxAngularDistance;
-    hkEnum<AttachmentType, hkInt8> m_attachmentType;
-};
 
 struct hkbAttachmentTargets {
     hkbHandle m_attacherHandle;

@@ -14,6 +14,7 @@
 #include <nmmintrin.h>
 #include <cstddef>
 #include "shared/NiQuaternion.h"
+#include "types/NiCollisionObject.h"
 
 extern NiPoint3 NiPoint3_ZERO;
 extern float fCameraRecoveryMult_G_uValue_str;
@@ -23,7 +24,6 @@ extern float real_41f00000;
 
 class bhkWorld;
 class NiNode;
-class NiCollisionObject;
 class NiObjectNET;
 
 

@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include "Setting.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141bcfea0
 namespace ns_NiBinaryExtraData_CopyMembers {
@@ -293,7 +294,6 @@ extern "C" NiBinaryExtraData_141bd01c0* NiBinaryExtraData_scalar_deleting_dtor(N
 
 // @f4 0x141bd0240
 namespace ns_NiBinaryExtraData_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiBinaryExtraData_ms_RTTI;
 
 class NiBinaryExtraData {

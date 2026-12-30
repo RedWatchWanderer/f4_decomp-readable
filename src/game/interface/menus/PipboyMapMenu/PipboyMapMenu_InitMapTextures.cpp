@@ -7,6 +7,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "types/Main.h"
 
 class NiTexture : public NiRefObject {
 public:
@@ -140,10 +141,6 @@ public:
 struct PipboyData {
   char pad[0x7f0];
   PipboyMapData mapData;
-};
-class Main {
-public:
-  void RequestDeferredLocalMapRender(unsigned auiNbFrameDelay);
 };
 
 extern PipboyData *BSTSingletonSDMBase_pinstanceS_PipboyDataManager;

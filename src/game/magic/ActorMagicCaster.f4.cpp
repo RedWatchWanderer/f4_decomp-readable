@@ -11,13 +11,14 @@
 #include "MagicTarget.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "types/EffectItem.h"
+#include "types/WeaponEnchantmentController.h"
 
 // @f4 0x140c52c60
 namespace ns_ActorMagicCaster_Update {
 class Actor;
 class ActorMagicCaster;
 class ActorValueInfo;
-class EffectItem;
 class MagicItemTraversalFunctor;
 class TESObjectCELL;
 
@@ -390,9 +391,6 @@ public:
 
 extern const NiRTTI ReferenceEffect_ms_RTTI;   // ReferenceEffect::ms_RTTI (no map name; ReferenceEffect::GetRTTI 0x140c7cdc0 returns it)
 
-class WeaponEnchantmentController : public ReferenceEffectController
-{
-};
 
 // src: PC_PDB_2019 (class BSTempEffect, 48 bytes); only what is used here is declared
 class BSTempEffect : public NiObject

@@ -28,6 +28,10 @@
 #include "shared/TableEntry.h"
 #include "havok_base.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/ScrapHeap.h"
+#include "types/LoadedBehavior.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
 
 // @f4 0x141717820
 namespace ns_UniqueBehaviorServer_InitSDM {
@@ -195,7 +199,6 @@ void* BSScrapArray_LoadedBehavior_ctor(void* apThis)
 
 // @f4 0x141717b60
 namespace ns_BSTArray_LoadedBehavior_BSScrapArrayAllocator_ctor {
-class ScrapHeap; // src: PDB 1.10.155
 
 // BSTSmallArrayHeapAllocatorCore::<unnamed_type_Buffer>  // src: PDB 1.10.155
 union SmallArrayBuffer
@@ -221,10 +224,6 @@ struct SmallLoadedBehaviorArray
 
 // LoadedBehavior  // src: PDB 1.10.155
 class hkbBehaviorGraph;
-struct LoadedBehavior
-{
-    hkbBehaviorGraph* spLoadedBehavior; // BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount>
-};
 
 // BSScrapArrayAllocator  // src: PDB 1.10.155
 struct BSScrapArrayAllocator
@@ -1195,17 +1194,8 @@ public:
     }
 };
 
-class ScrapHeap {
-public:
-    void* Allocate(size_t size, size_t align);
-    void Deallocate(void* p);
-};
 
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
-    void* Allocate(uint32_t auiSize) const;
-    void Deallocate(void* apMemory) const;
-};
 
 template <uint32_t Align>
 struct BSTObjectArenaScrapAlignAlloc : public BSTObjectArenaScrapAllocBase {
@@ -1214,10 +1204,6 @@ struct BSTObjectArenaScrapAlignAlloc : public BSTObjectArenaScrapAllocBase {
     }
 };
 
-struct BSTObjectArenaHeapAlloc {
-    void* Allocate(uint32_t auiSize) const;
-    void Deallocate(void* apMemory) const;
-};
 
 template <class T, class AllocT, uint32_t PageCount>
 class BSTObjectArena : public AllocT {
@@ -2831,17 +2817,8 @@ public:
     }
 };
 
-class ScrapHeap {
-public:
-    void* Allocate(size_t size, size_t align);
-    void Deallocate(void* p);
-};
 
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
-    void* Allocate(uint32_t auiSize) const;
-    void Deallocate(void* apMemory) const;
-};
 
 template <uint32_t Align>
 struct BSTObjectArenaScrapAlignAlloc : public BSTObjectArenaScrapAllocBase {
@@ -2850,10 +2827,6 @@ struct BSTObjectArenaScrapAlignAlloc : public BSTObjectArenaScrapAllocBase {
     }
 };
 
-struct BSTObjectArenaHeapAlloc {
-    void* Allocate(uint32_t auiSize) const;
-    void Deallocate(void* apMemory) const;
-};
 
 template <class T, class AllocT, uint32_t PageCount>
 class BSTObjectArena : public AllocT {
@@ -3808,10 +3781,6 @@ public:
 
 typedef BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount> GraphPtr;
 
-class BSTObjectArenaHeapAlloc {
-public:
-    void Deallocate(void *apBlock) const throw();
-};
 
 template <class T, class Alloc, unsigned N>
 class BSTObjectArena : public Alloc {

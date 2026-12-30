@@ -19,6 +19,7 @@
 #include "shared/PoolBlock.h"
 #include "shared/QueueNode.h"
 #include "shared/ForEachReferenceFunc.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x140754f70
 namespace ns_PrecomputedNavmeshInfoPathMap_ctor {
@@ -427,7 +428,6 @@ namespace BSContainer {
 enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
-class TESObjectCELL;
 
 struct FindRoadMarkersFunctor;
 
@@ -775,7 +775,6 @@ namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 
 namespace { struct CheckRefAgainstConditionsFunc { void* p; }; }
 
-class TESObjectCELL;
 BSContainer::ForEachResult TESObjectCELL_ForEachReference_FindRoadMarkersFunctor(TESObjectCELL* apCell, CheckRefAgainstConditionsFunc& arFunc); // TESObjectCELL::ForEachReference<...>
 
 template <class F> struct ForEachReferenceFunc

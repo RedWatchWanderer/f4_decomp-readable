@@ -4,7 +4,6 @@
 #include "shared/hclConstraintSet.h"
 
 // @f4 0x141f78390
-namespace ns_hclAntiPinchConstraintInstanceData_ctor {
 class hclSimClothInstance;
 
 
@@ -41,7 +40,6 @@ hclAntiPinchConstraintInstanceData::hclAntiPinchConstraintInstanceData(const hcl
     m_particleTimes.setSize(numParticles, 0.0f);
     m_particleStates.setSize(numParticles, STATE_SIMULATED);
 }
-}   // namespace ns_hclAntiPinchConstraintInstanceData_ctor
 
 // @f4 0x141f785f0
 namespace ns_hclAntiPinchConstraintSet_dtor {

@@ -9,6 +9,9 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "types/hkpConeLimitConstraintAtom.h"
+#include "types/hkpConstraintAtom.h"
+#include "types/hkpConstraintData.h"
 
 // @f4 0x14192c4a0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -22,35 +25,9 @@ namespace ns_hkpRagdollLimitsData_setInWorldSpace {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
-struct hkpConeLimitConstraintAtom;
-struct hkpConstraintAtom;
-class hkpConstraintData;
 class hkpRagdollLimitsData;
 struct hkpSetLocalRotationsConstraintAtom;
 struct hkpTwistLimitConstraintAtom;
-struct hkpConstraintAtom
-{
-    enum AtomType {};   // enumerators are not in the PDB facts
-    hkEnum<hkpConstraintAtom::AtomType,unsigned short> m_type;   // 0x0
-};
-struct hkpConeLimitConstraintAtom : public hkpConstraintAtom
-{
-    enum MeasurementMode {};   // enumerators are not in the PDB facts
-    unsigned char m_isEnabled;   // 0x2
-    unsigned char m_twistAxisInA;   // 0x3
-    unsigned char m_refAxisInB;   // 0x4
-    hkEnum<hkpConeLimitConstraintAtom::MeasurementMode,unsigned char> m_angleMeasurementMode;   // 0x5
-    unsigned char m_memOffsetToAngleOffset;   // 0x6
-    float m_minAngle;   // 0x8
-    float m_maxAngle;   // 0xc
-    float m_angularLimitsTauFactor;   // 0x10
-    unsigned char m_padding[12];   // 0x14
-};
-class hkpConstraintData : public hkReferencedObject
-{
-public:
-    unsigned __int64 m_userData;   // 0x10
-};
 struct hkpSetLocalRotationsConstraintAtom : public hkpConstraintAtom
 {
     hkRotationf m_rotationA;   // 0x10
@@ -147,35 +124,9 @@ namespace ns_hkpRagdollLimitsData_setInBodySpace {
 #endif
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
-struct hkpConeLimitConstraintAtom;
-struct hkpConstraintAtom;
-class hkpConstraintData;
 class hkpRagdollLimitsData;
 struct hkpSetLocalRotationsConstraintAtom;
 struct hkpTwistLimitConstraintAtom;
-struct hkpConstraintAtom
-{
-	enum AtomType {};
-	hkEnum<hkpConstraintAtom::AtomType,unsigned short> m_type;
-};
-struct hkpConeLimitConstraintAtom : public hkpConstraintAtom
-{
-	enum MeasurementMode {};
-	unsigned char m_isEnabled;
-	unsigned char m_twistAxisInA;
-	unsigned char m_refAxisInB;
-	hkEnum<hkpConeLimitConstraintAtom::MeasurementMode,unsigned char> m_angleMeasurementMode;
-	unsigned char m_memOffsetToAngleOffset;
-	float m_minAngle;
-	float m_maxAngle;
-	float m_angularLimitsTauFactor;
-	unsigned char m_padding[12];
-};
-class hkpConstraintData : public hkReferencedObject
-{
-public:
-	unsigned __int64 m_userData;
-};
 struct hkpSetLocalRotationsConstraintAtom : public hkpConstraintAtom
 {
 	hkRotationf m_rotationA;

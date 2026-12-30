@@ -6,6 +6,7 @@
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #include "hkPlanarPrelude.h"
+#include "types/hkRefCountedProperties.h"
 
 template <typename T>
 class hkRelArray
@@ -20,7 +21,6 @@ public:
 	__forceinline const T& operator[](int i) const { return begin()[i]; }
 };
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:

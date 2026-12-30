@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141777730
-namespace ns_hknpGridSpaceSplitter_ctor {
 class hknpSpaceSplitter : public hkBaseObject {
 public:
     enum SpaceSplitterType { TYPE_GRID=2 };
@@ -45,4 +44,3 @@ hknpGridSpaceSplitter::hknpGridSpaceSplitter(float cellSize,int numCells):hknpSp
     hknpGridSpaceSplitter::onShiftWorld(hkVector4f::getConstant<HK_QUADREAL_0>());
 }
 
-}   // namespace ns_hknpGridSpaceSplitter_ctor

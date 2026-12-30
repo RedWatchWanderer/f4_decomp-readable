@@ -14,11 +14,12 @@
 #include "shared/BSGFxShaderFXTarget.h"
 #include "shared/SWFToCodeFunctionHandler.h"
 #include "shared/BSInputEventUser.h"
+#include "types/ImageSpaceModifierInstance.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // @f4 0x140bb6df0
 namespace ns_ScopeMenu_ctor {
 class UIMessage;
-class ImageSpaceModifierInstance;
 namespace ScopeMenuUtil {
 class FadeCallback;
 }
@@ -251,7 +252,6 @@ namespace ns_ScopeMenu_AdvanceMovie {
 class ButtonEvent;
 class UIMessage;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 enum MENU_RENDER_CONTEXT
 {
 };

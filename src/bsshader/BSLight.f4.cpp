@@ -12,6 +12,13 @@
 #include "NiPoint3A.h"
 #include "NiObjectNET.h"
 #include "shared/NiTObjectArray.h"
+#include "types/NiRTTI.h"
+#include "types/BSPointerAllocator.h"
+#include "types/NiSwitchNode.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
+#include "types/BSFadeNode.h"
 
 // @f4 0x14285b6b0
 namespace ns_BSLight_AddFadeNode {
@@ -270,7 +277,6 @@ void BSLight::ClearRenderPasses()
 
 // @f4 0x14285d8f0
 namespace ns_BSLight_ParseObjectRemove {
-class NiRTTI;
 class BSFadeNode;
 
 template <class T> class NiPointer {
@@ -303,11 +309,6 @@ template <class T> struct NiTListItem {
     T m_element;
 };
 
-class BSPointerAllocator {
-public:
-    void Deallocate(void* p);
-    unsigned int m_uiCount;
-};
 
 template <class T> class NiTPointerAllocator {};
 
@@ -422,11 +423,6 @@ void BSLight::ParseObjectRemove(NiNode* apNode)
 namespace ns_BSLight_UpdateGeometryForShadowLight_Recurse {
 class NiNode;
 class BSFadeNode;
-class NiSwitchNode;
-class NiRTTI;
-class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
 class NiLight;
 
 
@@ -499,11 +495,6 @@ public:
 
 class BSFadeNode : public NiNode {};
 
-class BSPointerAllocator
-{
-public:
-    void* Allocate();
-};
 
 template<class T>
 class NiTPointerAllocator : public BSPointerAllocator
@@ -591,15 +582,7 @@ void BSLight::UpdateGeometryForShadowLight_Recurse(NiAVObject* apObject)
 // @f4 0x14285f3a0
 namespace ns_NiTPointerListBase_Remove_NiPointer {
 
-class BSFadeNode : public NiRefObject
-{
-};
 
-class BSPointerAllocator
-{
-public:
-    void Deallocate(void* pvMem);
-};
 
 template <class T> class NiTPointerAllocator : public BSPointerAllocator
 {
@@ -857,10 +840,6 @@ template NiPointer<BSFadeNode> NiTPointerListBase<NiTPointerAllocator<unsigned _
 
 // @f4 0x14285f7b0
 namespace ns_FadeNodeListT_NiPointer_BSFadeNode_RemoveItem {
-// src: PC_PDB_2019 (BSFadeNode derives from NiRefObject)
-class BSFadeNode : public NiRefObject
-{
-};
 
 
 // src: PC_PDB_2019 (NiTListItem<T>)

@@ -8,24 +8,12 @@
 #include "BSPathingLocation.h"
 #include "BSTArray_inst.h"
 #include "shared/MovementMessage.h"
+#include "types/BSPathingGoal.h"
+#include "types/BSPathingStart.h"
+#include "types/BSPathingNode.h"
 
 // @f4 0x1411e4540
 namespace ns_CombatPathBuilder_FinishPath {
-struct BSPathingGoal {
-    NiPoint3 TargetPoint;
-    float fTargetAngleTolerance;
-    BSPathingLocation Location;
-    float fZDelta, fGoalRadius, fNormalizedSpeedAtGoal;
-};
-struct BSPathingStart {
-    BSPathingLocation Location;
-    float Tangent;
-    char pad34[4];
-};
-struct BSPathingNode {
-    BSPathingLocation Location;
-    char pad2C[72 - sizeof(BSPathingLocation)];
-};
 template <class T>
 struct BSTArrayData : BSTArrayHeapAllocator, BSTArrayBase {
     T* data() const { return (T*)BSTArrayHeapAllocator::data; }

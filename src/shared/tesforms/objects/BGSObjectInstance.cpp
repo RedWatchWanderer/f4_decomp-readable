@@ -10,6 +10,8 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSInventoryItem.h"
 
 // @f4 0x1402f7b50
 namespace ns_BGSObjectInstance_ctor_TESForm {
@@ -248,13 +250,7 @@ namespace ns_BGSObjectInstance_SaveGame_bool {
 
 // src: PDB symbol ?GetInventoryItem@TESObjectREFR@@QEBAPEBVBGSInventoryItem@@PEBVTESBoundObject@@@Z
 class TESBoundObject : public TESForm {};
-class TBO_InstanceData;
 
-// src: PDB symbol ?GetInstanceDataStack@BGSInventoryItem@@QEBAIPEBVTBO_InstanceData@@@Z
-class BGSInventoryItem {
-public:
-    unsigned int GetInstanceDataStack(const TBO_InstanceData* apData) const;
-};
 
 // src: PDB symbol ?GetInventoryItem@TESObjectREFR@@QEBAPEBVBGSInventoryItem@@PEBVTESBoundObject@@@Z
 class TESObjectREFR : public TESForm {

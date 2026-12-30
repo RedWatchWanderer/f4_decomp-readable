@@ -14,6 +14,8 @@
 #include "TESForm.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "fields/TESIdleForm.h"
+#include "shared/TESCondition.h"
+#include "types/IDLE_DATA.h"
 
 // @f4 0x1405a83a0
 namespace ns_TESIdleForm_ctor {
@@ -1264,21 +1266,7 @@ namespace ns_TESIdleForm_CheckConditions {
 
 class NiFormArray;
 
-class TESCondition
-{
-public:
-    bool IsTrue(TESObjectREFR* apActionRef, TESObjectREFR* apTargetRef) const;
 
-private:
-    uint32_t m_unk00;
-    uint32_t m_unk04;
-};
-
-struct IDLE_DATA
-{
-    uint32_t m_unk00;
-    uint32_t m_unk04;
-};
 
 
 class TESIdleForm : public TESForm

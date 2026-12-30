@@ -10,6 +10,8 @@
 #include "hkAabb16.h"
 #include "shared/HashSlot.h"
 #include "shared/HashTable.h"
+#include "types/KeyCenter2.h"
+#include "types/TreeSortData.h"
 
 // @f4 0x141798010
 namespace ns_hkArray_hknpBodyId_hkContainerTempAllocator_ctor {
@@ -206,10 +208,6 @@ struct hkLifoAllocator
 
 void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* allocator, int size);
 
-struct KeyCenter2
-{
-    char data[16];
-};
 
 struct hkLocalBuffer
 {
@@ -248,10 +246,6 @@ TYPE* hkAllocateStack(int n, const char* what)
     return static_cast<TYPE*>(a.stack().fastBlockAlloc((n * static_cast<int>(sizeof(TYPE)) + 127) & ~127));
 }
 
-struct TreeSortData {
-    uint32_t m_key;
-    int m_index;
-};
 
 
 template <typename T>
@@ -790,22 +784,6 @@ struct Elem {
     uint64_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerTempAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hknpHybridAabbTree_Node_hkContainerTempAllocator

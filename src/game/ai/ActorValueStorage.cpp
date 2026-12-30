@@ -11,6 +11,8 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "Modifiers.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
 
 // @f4 0x140e257e0
 namespace ns_Modifiers_ctor_ActorValueStorage {
@@ -140,15 +142,7 @@ void LocalModifiers::Modifiers_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 
 // @f4 0x140e25980
 namespace ns_Modifiers_LoadGame {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-public:
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiEndianSize);
-};
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 // The three actor value modifiers.  src: PC_PDB_2019 Modifiers
 class Modifiers {

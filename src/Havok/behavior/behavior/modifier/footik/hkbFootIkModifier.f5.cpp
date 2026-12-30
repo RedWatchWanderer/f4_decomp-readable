@@ -14,7 +14,6 @@
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("NDEBUG")
-namespace ns_hkbFootIkModifier_computePlaneNormal {
 #define NDEBUG
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkInertiaTensorComputer
 #define HKMASKALIGN_SPECIAL_MEMBERS
@@ -108,7 +107,6 @@ bool hkbFootIkModifier::computePlaneNormal(const hkVector4f points[], int numPoi
         normal.m_quad = _mm_mul_ps(_mm_set1_ps(-1.0f), normal.m_quad);
     return true;
 }
-}   // namespace ns_hkbFootIkModifier_computePlaneNormal
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")

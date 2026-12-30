@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include <string.h>
+#include "types/PathingCell.h"
 
 // @f4 0x14074e090
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -19,10 +20,6 @@ class TESForm {
 public:
   virtual ~TESForm();
   void SetInitialized(bool);
-};
-class PathingCell {
-public:
-  TESForm *GetParentSpace() const;
 };
 class BSNavmeshInfo {
 public:

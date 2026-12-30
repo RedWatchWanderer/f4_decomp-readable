@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkbGeneratorOutputUtils.h"
 
 // @f4 0x14188ab20
 namespace ns_hkbGeneratorOutputUtils_scaleTracks {
@@ -248,7 +249,6 @@ void hkbGeneratorOutputUtils::fillInMissingBones(int numPoseLocal, hkQsTransform
 #pragma pop_macro("g_vectorfConstants")
 
 // @f4 0x14188bad0
-namespace ns_hkbGeneratorOutputUtils_forceDensePose {
 class hkbGeneratorOutput
 {
 public:
@@ -281,12 +281,6 @@ public:
     bool m_deleteTracks;
 };
 
-class hkbGeneratorOutputUtils
-{
-public:
-    static void fillInMissingBones(int numPoseLocal, hkQsTransformf* poseLocal, const float* boneWeights, const hkQsTransformf* referencePose);
-    static void forceDensePose(hkbGeneratorOutput& inOut, const hkQsTransformf* referencePose);
-};
 
 // src: PC_PDB_2019 0x14188bad0
 void hkbGeneratorOutputUtils::forceDensePose(hkbGeneratorOutput& inOut, const hkQsTransformf* referencePose)
@@ -309,7 +303,6 @@ void hkbGeneratorOutputUtils::forceDensePose(hkbGeneratorOutput& inOut, const hk
         }
     }
 }
-}   // namespace ns_hkbGeneratorOutputUtils_forceDensePose
 
 // @f4 0x14188bb80
 #pragma push_macro("g_vectorfConstants")

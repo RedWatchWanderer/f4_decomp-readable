@@ -16,6 +16,14 @@
 #include "shared/SavedContext.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiInterpolator.h"
+#include "types/NiBlendInterpolator.h"
+#include "types/NiControllerManager.h"
+#include "types/NiTextKeyExtraData.h"
+#include "types/NiStringPalette.h"
+#include "types/BSAnimNote.h"
+#include "types/NiInterpController.h"
 
 // @f4 0x141c11d00
 namespace ns_NiControllerSequence_CreateClone {
@@ -28,7 +36,6 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 // The thread's memory context.
 extern __declspec(thread) uint32_t etMemContextS;
 
-class NiCloningProcess;
 
 class NiObject {
 public:
@@ -190,7 +197,6 @@ private:
     const char* m_data;
 };
 
-class NiInterpolator;
 
 class NiControllerSequence
 {
@@ -383,15 +389,6 @@ float NiControllerSequence::GetTimeAt(const BSFixedString& kTextKey, float fCurr
 
 // @f4 0x141c15ba0
 namespace ns_NiControllerSequence_PopulatePoseSequence {
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arOther);
-
-    void* pData;
-};
 
 // the empty string literal "" the static below is built from (the terminator of another literal in the image)
 extern const char str_empty[];
@@ -415,14 +412,7 @@ inline const BSFixedString& EmptyString()
 class NiObject : public NiRefObject {
 };
 
-class NiInterpolator : public NiObject {
-};
 
-class NiBlendInterpolator;
-class NiControllerManager;
-class NiTextKeyExtraData;
-class NiStringPalette;
-class BSAnimNote;
 class NiInterpController;
 
 namespace NiTimeController {
@@ -686,8 +676,6 @@ public:
   }
 };
 class NiInterpolator : public NiObject {};
-class NiInterpController : public NiObject {};
-class NiCloningProcess;
 extern const unsigned char NiBlendInterpolator_INVALID_INDEX;
 class NiControllerSequence : public NiObject {
 public:
@@ -962,7 +950,6 @@ void NiControllerSequence::SetPriority(unsigned int aiIndex, NiAVObject* apRoot)
 namespace ns_NiControllerSequence_SortByBlendInterpolator {
 // src: PC_PDB_2019 0x141c17040 (function name, local names)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
-class NiCloningProcess;
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -1065,12 +1052,7 @@ class NiTextKeyExtraData : public NiObject
 {
 };
 
-// src: PDB 1.10.155 (base)
-class BSAnimNote : public NiObject
-{
-};
 
-class NiBlendInterpolator;
 class NiControllerManager;
 
 extern const unsigned char NiBlendInterpolator_INVALID_INDEX;   // NiBlendInterpolator::INVALID_INDEX (src: PDB 1.10.155)
@@ -1238,8 +1220,6 @@ public:
 extern void NiControllerSequence_IDTag_default_ctor_closure(void *self);
 extern const unsigned char NiBlendInterpolator_INVALID_INDEX;
 class NiInterpolator : public NiRefObject {};
-class NiInterpController : public NiRefObject {};
-class NiBlendInterpolator;
 class NiControllerSequence {
 public:
   class InterpArrayItem : public NiMemObject {

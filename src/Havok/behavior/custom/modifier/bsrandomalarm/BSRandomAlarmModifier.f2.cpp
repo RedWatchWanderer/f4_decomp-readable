@@ -1,5 +1,6 @@
 // Functions of Havok/behavior/custom/modifier/bsrandomalarm/BSRandomAlarmModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkbContext.h"
 
 // @f4 0x141f72790
 namespace ns_BSRandomAlarmModifier_isValid {
@@ -48,9 +49,7 @@ unsigned char BSRandomAlarmModifier_isValid(Object* apThis, void*, unsigned __in
 }   // namespace ns_BSRandomAlarmModifier_isValid
 
 // @f4 0x141f72820
-namespace ns_BSRandomAlarmModifier_update {
 class BSRandomAlarmModifier;
-class hkbContext;
 class BSRandomAlarmModifier {
 public:
     virtual void update(hkbContext const & context, float timestep);
@@ -101,4 +100,3 @@ void BSRandomAlarmModifier::update(hkbContext const & context, float timestep)
     *(float *)(self + 0x74) = v4;
     return;
 }
-}   // namespace ns_BSRandomAlarmModifier_update

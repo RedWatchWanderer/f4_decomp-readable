@@ -6,6 +6,8 @@
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hclInstantiationInput.h"
+#include "types/hclInstantiationUtil.h"
 
 // @f4 0x141e18c10
 namespace ns_hclInstantiationUtil_instantiateBuffers {
@@ -765,7 +767,6 @@ void hclInstantiationUtil::addCurrentPositionsBuffer(unsigned int bufferIndex, h
 }   // namespace ns_hclInstantiationUtil_addCurrentPositionsBuffer
 
 // @f4 0x141e19830
-namespace ns_hclInstantiationUtil_addPreviousPositionsBuffer {
 // hclInstantiationUtil::addPreviousPositionsBuffer
 // src: PC_PDB_2019 0x141e19830 (Havok/Cloth/Cloth/Utilities/Instantiation/hclInstantiationUtil.cpp)
 
@@ -792,23 +793,9 @@ public:
     void setBuffer(unsigned int bufferIndex, hclBuffer* buffer);
 };
 
-// src: reasoned (the cloth instance being built is the input's first member)
-class hclInstantiationInput
-{
-public:
-    hclClothInstance* m_clothInstance;   // 00
-};
 
 class hclInstantiationOutput;
 
-class hclInstantiationUtil : public hkReferencedObject
-{
-public:
-    void addPreviousPositionsBuffer(unsigned int bufferIndex, hclBuffer* positionsBuffer);
-
-    hclInstantiationInput* m_input;     // 10
-    hclInstantiationOutput* m_output;   // 18
-};
 
 void hclInstantiationUtil::addPreviousPositionsBuffer(unsigned int bufferIndex, hclBuffer* positionsBuffer)
 {
@@ -818,7 +805,6 @@ void hclInstantiationUtil::addPreviousPositionsBuffer(unsigned int bufferIndex, 
     clothInstance->setBuffer(bufferIndex, positionsBuffer);
     positionsBuffer->removeReference();
 }
-}   // namespace ns_hclInstantiationUtil_addPreviousPositionsBuffer
 
 // @f4 0x141e19910
 namespace ns_hclInstantiationUtil_addShadowBuffer {

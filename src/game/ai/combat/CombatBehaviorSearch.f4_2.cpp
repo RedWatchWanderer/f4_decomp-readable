@@ -7,6 +7,10 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "types/BSNavmesh.h"
+#include "shared/HandleManager.h"
+#include "TESForm.h"
+#include "NiPointer.h"
 
 // @f4 0x141196db0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -15,7 +19,6 @@ namespace ns_CombatBehaviorSearchWander_Enter {
 
 class HandleManager;
 class TESWorldSpace;
-class BSNavmesh;
 
 
 class TESForm
@@ -401,7 +404,6 @@ void CombatBehaviorSearchWander::Enter()
 namespace ns_CombatPathingGoalPolicySearch_Setup {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class HandleManager;
 struct BSTSmartPointerIntrusiveRefCount;
 class CombatController;
 class CombatGroup;
@@ -449,17 +451,6 @@ public:
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)
 class TESFileArray;
-class TESForm
-{
-public:
-    virtual ~TESForm();                 // 00
-
-    TESFileArray* sourceFiles;                  // 08  container of the files that define or change the form
-    uint32_t formFlags;                 // 10
-    uint32_t formID;                    // 14
-    uint16_t inGameFormFlags;           // 18
-    uint8_t formType;                   // 1a
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; 0x110 bytes)
 // src: reasoned layout (the members from 30 are not used here)
@@ -478,36 +469,6 @@ public:
     CombatController* pCombatController;    // 328
 };
 
-// src: PC_PDB_2019 (NiPointer<Actor>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BSPointerHandleManagerEntry
 {

@@ -45,6 +45,14 @@
 #include "shared/CombatPathDestinationActor.h"
 #include "shared/OwnedObject.h"
 #include "shared/Handler.h"
+#include "types/ActionInput.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "Actor.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/CombatObjectSharedSaveLoadManager.h"
+#include "shared/CombatBehaviorStack.h"
 
 // @f4 0x141107740
 namespace ns_CombatBehaviorContextFindAttackLocation_Enter {
@@ -865,12 +873,6 @@ public:
 	uint32_t QHandleEntryIndex() const { return m_uiRefCount >> 11; }
 };
 
-class TESForm
-{
-public:
-	virtual ~TESForm();
-	uint8_t pad08[0x18];
-};
 
 class TESObjectREFR : public TESForm
 {
@@ -885,30 +887,6 @@ public:
 	struct { NiPoint3 location; } data;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-	~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-	NiPointer& operator=(T* apObject)
-	{
-		if (m_pObject != apObject)
-		{
-			if (apObject)
-				apObject->IncRefCount();
-			T* pOld = m_pObject;
-			m_pObject = apObject;
-			if (pOld)
-				pOld->DecRefCount();
-		}
-		return *this;
-	}
-	operator T*() const { return m_pObject; }
-	T* operator->() const { return m_pObject; }
-
-	T* m_pObject;
-};
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle
@@ -1062,15 +1040,6 @@ public:
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
 
-class ActionInput
-{
-public:
-	struct Data
-	{
-		BGSEquipIndex kEquipIndex;
-		Data(BGSEquipIndex akEquipIndex) { kEquipIndex = akEquipIndex; }
-	};
-};
 
 
 extern float AITimer_fTimer;
@@ -1202,7 +1171,6 @@ public:
 };
 
 // One running behavior tree.  src: RTTI
-class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -1544,7 +1512,6 @@ struct CombatPathingTargetData
     BSTSmartPointer<CombatPathingRequest> spUnk38;
 };
 
-class Actor;
 class CombatPathingGoalPolicyFindAttackLocation
 {
 public:
@@ -1878,7 +1845,6 @@ public:
 };
 
 // One running behavior tree.  src: RTTI
-class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -2090,15 +2056,6 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindLateralAttackLocation>::
 
 // @f4 0x141114830
 namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextFindAttackLocation {
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual uint8_t GetVersion();
-    void LoadDataEndian(void* apDst, uint32_t auiSize, uint32_t auiElemSize);
-    bool LoadFormID(uint32_t& aruiFormID);
-};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
-class CombatBehaviorTreeNode;
 
 
 template <class T>
@@ -2108,8 +2065,6 @@ public:
     void LoadGame(BGSLoadGameBuffer* apBuffer);
 };
 
-class CombatObjectSaveLoadManager;
-class CombatObjectSharedSaveLoadManager;
 
 class CombatRefBase {
 public:
@@ -2163,14 +2118,6 @@ public:
     }
 };
 
-class CombatBehaviorStack {
-public:
-    uint8_t* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
-
-    void CheckBuffer(uint32_t auiNewSize);
-};
 
 class CombatBehaviorThread {
 public:
@@ -2224,9 +2171,6 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextFindAttackLocation
 
 // @f4 0x1411148f0
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFindAllyAttackLocation {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-};
 
 // A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {
@@ -2244,7 +2188,6 @@ class CombatPath : public CombatObject {
 };
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -2365,9 +2308,6 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAllyAttackLocation>::Loa
 
 // @f4 0x141114a00
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFindHoldPositionAttackLocation {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-};
 
 // A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {
@@ -2385,7 +2325,6 @@ class CombatPath : public CombatObject {
 };
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>

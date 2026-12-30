@@ -4,6 +4,7 @@
 #include "Actor.h"
 
 #include "BSTSingletonImplicit.h"
+#include "types/BGSKeyword.h"
 class NiAVObject : public NiRefObject
 {
 };
@@ -117,7 +118,6 @@ class NiQuaternion
     void FromRotation(const NiMatrix3& arRot);
 };
 
-class BGSKeyword;
 class BGSDefaultObjectManager
 {
   public:

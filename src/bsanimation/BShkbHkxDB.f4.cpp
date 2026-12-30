@@ -17,6 +17,10 @@
 #include "BSTSingletonImplicit.h"
 #include "shared/QueuedFile.h"
 #include "shared/BSTAtomicValue.h"
+#include "types/hkBool.h"
+#include "types/hkRootLevelContainer.h"
+#include "types/hkLoader.h"
+#include "types/QueuedChildren.h"
 
 // @f4 0x1414a5e80
 namespace ns_BShkbHkxDB_hkxDBData_LoadImpl {
@@ -114,7 +118,6 @@ private:
 
 typedef BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> StreamPtr;
 
-class hkBool;
 class hkSeekableStreamReader;
 
 class hkStreamReader : public hkReferencedObject
@@ -135,7 +138,6 @@ private:
     unsigned char bufferState[48];
 };
 
-class hkRootLevelContainer;
 class hkTypeInfoRegistry;
 
 class hkLoader : public hkReferencedObject
@@ -490,11 +492,6 @@ struct GlobalPtr {
     if (ptr)
       ptr->removeReference();
   }
-};
-class hkLoader {
-public:
-  virtual ~hkLoader();
-  char resources[24];
 };
 class BSAnimationDBData {
 public:
@@ -1311,7 +1308,6 @@ __forceinline ErrorCode EntryDBBase::requestID(const char *name, const RequestAr
 enum BS_TASK_STATE : int;
 enum MEM_CONTEXT : int;
 enum IO_TASK_PRIORITY : int;
-class QueuedChildren;
 class IOTask {
 public:
   virtual ~IOTask();

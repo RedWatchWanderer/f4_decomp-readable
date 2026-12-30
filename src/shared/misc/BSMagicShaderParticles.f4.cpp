@@ -7,16 +7,14 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiExtraData.h"
+#include "types/NiNode.h"
 
 // @f4 0x1401cc5b0
-namespace ns_BSMagicShaderParticles_dtor {
 
 namespace BSModelDB { struct DBTraits {}; }
 
-class NiNode;
 
 
-class NiNode : public NiRefObject {};
 
 
 namespace BSResource {
@@ -93,7 +91,6 @@ BSMagicShaderParticles::~BSMagicShaderParticles() {
         Remove();
     spParticlesRoot = 0;
 }
-}   // namespace ns_BSMagicShaderParticles_dtor
 
 // @f4 0x1401cd540
 namespace ns_NiExtraDataContainer_GetOrCreate_lambda_13df97d2 {

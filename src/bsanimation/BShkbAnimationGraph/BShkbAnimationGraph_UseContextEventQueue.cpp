@@ -8,8 +8,8 @@
 #include "BSSpinLock.h"
 #include <new>
 #include <stdlib.h>
+#include "types/hkbEventPayload.h"
 
-class hkbEventPayload : public hkReferencedObject {};
 class hkbStringEventPayload : public hkbEventPayload {
 public:
   hkStringPtr m_data;

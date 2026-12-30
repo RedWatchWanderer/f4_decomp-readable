@@ -10,6 +10,7 @@
 #include "NiPoint3.h"
 #include "shared/BSTSetKeyValuePolicy.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/BSCullingProcess.h"
 template<class T0, class T1> class BSPointerHandle : public T1 {
 public:
     BSPointerHandle() {}
@@ -22,7 +23,6 @@ public:
 #include <intrin.h>
 inline void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
-class BSCullingProcess;
 class NiNode;
 class TESObjectREFR;
 class TESObjectCELL;

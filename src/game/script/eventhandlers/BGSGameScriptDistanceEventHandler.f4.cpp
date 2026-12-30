@@ -24,6 +24,8 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "NiPoint3A.h"
 #include "TESObjectREFR.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x14147a4c0
 namespace ns_GameScript_DistanceEventHandler_Update {
@@ -1295,7 +1297,6 @@ class TESObjectCELL;
 class LOADED_REF_DATA;
 class BGSInventoryList;
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 
 namespace ActorValueEvents {
     class ActorValueChangedEvent;
@@ -1464,11 +1465,6 @@ namespace ns_BGSGameScriptDistanceEventHandler_lambda_80a2a17f_operator_call {
 // that sends a script its OnDistanceLessThan / OnDistanceGreaterThan event, with a functor that fills in the two
 // references and the distance as the event's arguments.
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t size, size_t alignment);
-};
 
 // src: PC_PDB_2019 (MemoryManager, only what the scrap allocator uses)
 class MemoryManager

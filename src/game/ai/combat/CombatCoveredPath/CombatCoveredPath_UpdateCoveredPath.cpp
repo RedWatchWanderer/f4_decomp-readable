@@ -5,10 +5,11 @@
 #include "AITimer.h"
 #include "shared/CombatPtr.h"
 #include "shared/CombatRange.h"
+#include "types/CombatSuppressiveFireRequest.h"
+#include "types/CombatController.h"
+#include "shared/CombatPathController.h"
 
-class CombatSuppressiveFireRequest;
 class CombatCoverSearchResult;
-class CombatController;
 
 class CombatCoverLocation {
 public:
@@ -69,7 +70,6 @@ public:
     }
 };
 
-class CombatPathController;
 class CombatPath : public NiRefObject {
 public:
     virtual unsigned GetObjectType() const;

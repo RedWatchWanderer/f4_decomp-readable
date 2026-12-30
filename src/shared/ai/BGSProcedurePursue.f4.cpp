@@ -13,10 +13,12 @@
 #include "shared/HandleManager.h"
 #include "AIProcess.h"
 #include "shared/IAIWorldLocation.h"
+#include "types/TESPackage.h"
+#include "types/IPackageDataAIWorldLocationHandle.h"
+#include "types/BGSProcessParams.h"
 
 // @f4 0x1406f22e0
 namespace ns_BGSProcedurePursue_InitExecState {
-class TESPackage;
 
 template <class T> class NiPointer {
 public:
@@ -156,7 +158,6 @@ public:
   BGSPackageDataList &Data() const { return *package->data; }
   void SetNodeFailed();
 };
-class IPackageDataAIWorldLocationHandle;
 class BGSProcedureBase {
 public:
   struct ParameterArray {
@@ -216,7 +217,6 @@ void BGSProcedurePursue::InitExecState(BGSProcessContext &arContext) const {
 
 // @f4 0x1406f2500
 namespace ns_BGSProcedurePursue_Process {
-class BGSProcessParams;
 class TESFile;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)

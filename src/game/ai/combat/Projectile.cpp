@@ -62,6 +62,7 @@
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpShapeKeyPath.h"
 #include "fields/Projectile.h"
+#include "shared/Output.h"
 
 // @f4 0x140fc80e0
 namespace ns_Projectile_lambda_3917b636_operator_call {
@@ -9983,7 +9984,6 @@ struct Node {
 };
 
 struct Owner {};
-struct Output {};
 
 Node* ExtraDataList_GetInstanceData(Owner* owner);
 void* ExtraDataList_GetEnchantment(Owner* owner);

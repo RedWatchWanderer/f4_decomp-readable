@@ -12,6 +12,14 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSSkinForm.h"
+#include "types/BGSBipedObjectForm.h"
+#include "types/BGSKeywordForm.h"
+#include "types/TESRace.h"
+#include "types/AttackData.h"
+#include "types/BGSAttackData.h"
 
 // @f4 0x1406a4140
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -347,13 +355,7 @@ class SpellItem : public TESForm
 {
 };
 
-class BGSKeyword : public TESForm
-{
-};
 
-class BGSEquipSlot : public TESForm
-{
-};
 
 struct AttackData
 {
@@ -406,25 +408,8 @@ public:
     uint64_t uiUnknown08;
 };
 
-class BGSSkinForm : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;
-};
 
-class BGSBipedObjectForm : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;
-};
 
-class BGSKeywordForm : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;
-    uint64_t uiUnknown10;
-    uint64_t uiUnknown18;
-};
 
 class BGSAttackDataForm : public BaseFormComponent
 {
@@ -757,12 +742,7 @@ public:
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
 
-class BGSEquipSlot;
-class TESRace;
 
-struct AttackData {
-    uint32_t unk00[14];
-};
 
 class BGSAttackData : public NiRefObject {
 public:
@@ -1208,13 +1188,7 @@ public:
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
 
-class BGSEquipSlot;
-class TESRace;
 
-struct AttackData {
-    float fDamageMult;
-    uint32_t unk04[13];
-};
 
 class BGSAttackData : public NiRefObject {
 public:
@@ -1280,9 +1254,6 @@ inline MemoryManager& MemoryManager::Instance()
 
 
 
-// src: PC_PDB_2019
-class BGSAttackData : public NiRefObject {
-};
 
 // src: PC_PDB_2019
 template <class Key>
@@ -1383,8 +1354,6 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 
 
 
-class BGSAttackData : public NiRefObject {
-};
 
 
 template <class Key>

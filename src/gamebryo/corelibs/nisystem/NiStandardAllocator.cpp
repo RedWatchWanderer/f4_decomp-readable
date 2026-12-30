@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include <string.h>
 #include <intrin.h>
+#include "types/NiAllocator.h"
 
 // @f4 0x141b40950
 namespace ns_NiStandardAllocator_Allocate {
@@ -24,11 +25,6 @@ enum NiMemEventType
     NI_ALIGNEDFREE = 10
 };
 
-class NiAllocator
-{
-public:
-    virtual ~NiAllocator();
-};
 
 class NiStandardAllocator : public NiAllocator
 {

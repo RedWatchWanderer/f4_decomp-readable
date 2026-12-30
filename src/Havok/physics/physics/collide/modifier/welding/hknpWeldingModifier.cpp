@@ -23,6 +23,10 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "havok_base.h"
 #include "hkbGeneratorOutput.h"
+#include "types/hknpShapeSignals.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hkcdWeldingUtil.h"
+#include "types/hknpConvexShapeUtil.h"
 
 // @f4 0x14177ff80
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -804,8 +808,6 @@ public:
 
 
 
-class hknpShapeSignals;
-class hkRefCountedProperties;
 namespace hknpShapeType { enum Enum : int; }
 
 
@@ -1472,7 +1474,6 @@ hkLocalBuffer<hknpWeldingUtil::ManifoldData>::~hkLocalBuffer()
 
 // @f4 0x141782130
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkcdWeldingUtil_applyModifiedNormal_hknpWeldingModifier {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // src: PC_PDB_2019 0x141782130
 // src: Havok 2013.2 (Source/Geometry/Internal/Algorithms/Welding/hkcdWeldingUtil.inl, modified loop version)
@@ -1481,12 +1482,6 @@ namespace ns_hkcdWeldingUtil_applyModifiedNormal_hknpWeldingModifier {
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 
-struct hkcdWeldingUtil;
-// Havok/geometry/internal/algorithms/welding/hkcdweldingutil.h:21  (size 0x1)
-struct hkcdWeldingUtil
-{
-    static void _applyModifiedNormal(hkVector4f const & newNormal, hkSimdFloat32 const & radiusA, hkcdManifold4 * __restrict manifoldBInOut);   // the target
-};
 
 // Layout checks (PDB size and field offsets): a wrong layout fails to compile; no code is generated.
 typedef hkcdWeldingUtil hkl_t0;
@@ -1534,27 +1529,16 @@ void hkcdWeldingUtil::_applyModifiedNormal(hkVector4f const & newNormal, hkSimdF
     minDist.horizontalMin<4>().store<1>(&manifoldBInOut->m_minimumDistance);
     manifoldBInOut->m_normal = newNormal;
 }
-}   // namespace ns_hkcdWeldingUtil_applyModifiedNormal_hknpWeldingModifier
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141782280
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
-namespace ns_hknpConvexShapeUtil_getSupportingVertices2 {
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #define HK_DISABLE_OLD_VECTOR4_INTERFACE
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-// The class and parameters come from the PDB. The local names are ours.
-class hknpConvexShapeUtil
-{
-public:
-    static void getSupportingVertices2(
-        const hkVector4f* fvA, int numA, const hkVector4f* fvB, int numB,
-        const hkVector4f& directionA, const hkVector4f& directionB,
-        hkVector4f* bestAOut, hkVector4f* bestBOut);
-};
 
 // src: PC_PDB_2019 0x141782280
 void hknpConvexShapeUtil::getSupportingVertices2(
@@ -1684,7 +1668,6 @@ void hknpConvexShapeUtil::getSupportingVertices2(
     *bestAOut = bestSelectA;
     *bestBOut = bestSelectB;
 }
-}   // namespace ns_hknpConvexShapeUtil_getSupportingVertices2
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")

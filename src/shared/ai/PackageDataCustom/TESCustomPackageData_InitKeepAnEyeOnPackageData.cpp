@@ -3,17 +3,19 @@
 #include "BSFixedString.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "shared/BSIntToType.h"
+#include "types/AIWorldLocationContext.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/AITargetContext.h"
+#include "types/BGSPackageDataNameMap.h"
 
 // src: PC_PDB_2019 0x1407207b0 (function name and the parameters)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types)
 
-class AIWorldLocationContext;
 class Actor;
 class BGSPackageDataList;
 class BGSPackageDataValidationContext;
-class BGSLoadFormBuffer;
-class BGSSaveFormBuffer;
 class IAIWorldLocation;
 class PACK_TARG_FILE;
 class PACK_TARG_FILE_ALT;
@@ -293,8 +295,6 @@ public:
     }
 };
 
-class BGSLoadFormBuffer;
-class BGSSaveFormBuffer;
 
 // src: PDB 1.10.155 (the destructor, the constructor, virtual slots 0 to 3, the size, 0x8)
 class IAIWorldLocationHandle
@@ -327,7 +327,6 @@ public:
     virtual bool QIsCurrLoc() const;
 };
 
-class AIWorldLocationContext;
 class IAIWorldLocation;
 class PackageLocation;
 
@@ -336,7 +335,6 @@ class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public 
 {
 };
 
-class AITargetContext;
 class ObjectListIterInterface;
 class TESBoundObject;
 
@@ -492,7 +490,6 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer*);
 };
 
-class BGSPackageDataNameMap;
 class IPackageDataTypeCheck;
 class IProcedureTreeItem;
 

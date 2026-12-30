@@ -2,10 +2,10 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "types/BSNavmeshMath.h"
 
 // @f4 0x1424c5390
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
-namespace ns_BSNavmeshMath_ProjectPointOntoSegment {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
 inline float Dot(const NiPoint3& a, const NiPoint3& b)
@@ -18,11 +18,6 @@ inline float SqrLength(const NiPoint3& v)
     return v.x * v.x + v.y * v.y + v.z * v.z;
 }
 
-class BSNavmeshMath
-{
-public:
-    static float ProjectPointOntoSegment(const NiPoint3& arPoint, const NiPoint3& arSegmentStart, const NiPoint3& arSegmentEnd);
-};
 
 // src: PC_PDB_2019 0x1424c5390
 float BSNavmeshMath::ProjectPointOntoSegment(const NiPoint3& arPoint, const NiPoint3& arSegmentStart, const NiPoint3& arSegmentEnd)
@@ -41,5 +36,4 @@ float BSNavmeshMath::ProjectPointOntoSegment(const NiPoint3& arPoint, const NiPo
     }
     return fT;
 }
-}   // namespace ns_BSNavmeshMath_ProjectPointOntoSegment
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

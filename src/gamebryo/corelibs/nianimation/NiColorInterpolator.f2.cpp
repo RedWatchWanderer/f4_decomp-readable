@@ -6,45 +6,12 @@
 #include "NiRefObject.h"
 #include "NiObjectNET.h"
 #include "NiPointer.h"
+#include "types/NiColorData.h"
+#include "types/NiInterpolator.h"
+#include "types/NiKeyBasedInterpolator.h"
 
 // @f4 0x141c1eea0
 namespace ns_NiColorInterpolator_IsEqual {
-// src: modding community (Gamebryo NiObject: IsEqual is vtable slot 31)
-class NiColorData {
-public:
-    virtual ~NiColorData();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual bool IsEqual(NiColorData* other);
-};
 
 // src: RTTI (.?AVNiColorInterpolator@@); fields from this function, names from the modding community (Gamebryo)
 class NiColorInterpolator {
@@ -309,70 +276,7 @@ private:
     unsigned char m_ucKeySize;
 };
 
-// src: PDB 1.10.155 (base, virtual slot 52 Collapse); the slots before it are named by their vtable offsets
-class NiInterpolator : public NiObject
-{
-public:
-    virtual void unknownVirtual010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void IsBoolValueSupported();
-    virtual void IsFloatValueSupported();
-    virtual void IsQuaternionValueSupported();
-    virtual void IsPoint3ValueSupported();
-    virtual void IsColorAValueSupported();
-    virtual void IsTransformValueSupported();
-    virtual void unknown070();
-    virtual void GuaranteeTimeRange();
-    virtual void GetSequenceInterpolator();
-    virtual void ResolveDependencies();
-    virtual void SetUpDependencies();
-    virtual void AlwaysUpdate();
-    virtual void IsNiBoolInterpolator();
-    virtual void GetActiveTimeRangeImpl();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
-    virtual void unknown190();
-    virtual void unknown198();
-    virtual void Collapse();
 
-protected:
-    uint8_t unknown010[0x8];
-};
-
-// src: PDB 1.10.155 (base)
-class NiKeyBasedInterpolator : public NiInterpolator
-{
-};
 
 // src: PDB 1.10.155 (base, members, Collapse)
 class NiColorInterpolator : public NiKeyBasedInterpolator

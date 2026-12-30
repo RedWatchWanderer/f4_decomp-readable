@@ -8,6 +8,11 @@
 #include "Setting.h"
 #include "MemoryManager.h"
 #include "NiObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiBSplineData.h"
+#include "types/NiBSplineBasisData.h"
+#include "types/NiInterpolator.h"
+#include "types/NiBSplineInterpolator.h"
 
 // @f4 0x141c370d0
 namespace ns_NiBSplineCompFloatInterpolator_CreateClone {
@@ -32,9 +37,6 @@ struct AllocContext
 };
 
 
-class NiCloningProcess;
-class NiBSplineData;
-class NiBSplineBasisData;
 
 
 class NiBSplineFloatInterpolator : public NiObject
@@ -109,15 +111,6 @@ public:
     ScopedMemoryContext(unsigned int value) : saved(etMemContextS) { etMemContextS=value; }
     ~ScopedMemoryContext() { etMemContextS=saved; }
     unsigned int saved;
-};
-class NiInterpolator : public NiObject { public: float lastTime; };
-class NiBSplineData;
-class NiBSplineBasisData;
-class NiBSplineInterpolator : public NiInterpolator {
-public:
-    float startTime,endTime;
-    NiBSplineData* splineData;
-    NiBSplineBasisData* basisData;
 };
 class NiBSplineFloatInterpolator : public NiBSplineInterpolator {
 public:

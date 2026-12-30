@@ -13,10 +13,11 @@
 #include "AIProcess.h"
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/BGSInventoryItem.h"
+#include "types/BSInputDeviceManager.h"
+#include "types/BGSMessage.h"
 
-class BGSInventoryItem;
 class BGSNote;
-class BSInputDeviceManager;
 class HolotapeMenuItemHandler;
 class NiCamera;
 class PipboyManager;
@@ -128,7 +129,6 @@ public:
     void AddMessage(const BSFixedString& arMenu, UI_MESSAGE_TYPE aeType);
 };
 
-class BGSMessage;
 class TutorialEvent {
 public:
     BSFixedString name;

@@ -23,6 +23,11 @@
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
 #include "shared/CFilter.h"
+#include "types/MagicCaster.h"
+#include "types/ProjectileLaunchData.h"
+#include "types/DECAL_CREATION_DATA.h"
+#include "types/ActorCause.h"
+#include "types/BGSDecalGroup.h"
 
 // @f4 0x140fb8880
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -39,18 +44,7 @@ namespace ns_GrenadeProjectile_ctor_ProjectileLaunchData {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
 class BGSProjectile;
-class MagicCaster;
 
-// The data handed to a projectile at launch: where it starts and the normal
-// it was launched against.
-// src: PDB 1.10.155 (class, the origin and contact normal members; flat, the rest as one gap)
-class ProjectileLaunchData
-{
-public:
-    NiPoint3 Origin;          // 0x00
-    NiPoint3 ContactNormal;   // 0x0c
-    unsigned char unknown018[0x88];   // 0x18
-};
 
 // The projectile form's data block, at 0xc0 in BGSProjectile.
 // src: PDB 1.10.155 (struct, the layout up to the explosion proximity)
@@ -105,12 +99,6 @@ public:
     BGSProjectileData Data;        // 0xc0
 };
 
-// src: PDB 1.10.155 (class, the default projectile origin member)
-class MagicCaster
-{
-public:
-    void GetDefaultProjectileOrigin(NiPoint3& arOrigin, TESObjectREFR* apRef);
-};
 
 // src: PDB 1.10.155 (class, the base, the constructor, the destructor and the caster and projectile-base accessors; flat otherwise)
 class Projectile : public TESObjectREFR
@@ -130,7 +118,6 @@ void TESObjectREFR_SetAngleOnReference(TESObjectREFR* apSelf, const NiPoint3& ar
 extern float SQRT_2_OVER_2;   // SQRT_2_OVER_2
 extern unsigned int S2_GrenadeProjectile;   // guard for SQRT_2_OVER_2
 
-class DECAL_CREATION_DATA;
 
 // The decal group a grenade projectile owns: two flags and two arrays.
 // src: PDB 1.10.155 (class, members with their element types, the two-flag constructor)
@@ -220,7 +207,6 @@ class TESObjectCELL;
 class NiNode;
 class bhkNPCollisionObject;
 class NiLight;
-class ActorCause;
 
 class NiRefObject
 {
@@ -461,7 +447,6 @@ public:
 extern const NiPoint3 NiPoint3_ZERO;   // NiPoint3::ZERO
 
 class hknpBSWorld;
-class BGSDecalGroup;
 
 class bhkWorld
 {

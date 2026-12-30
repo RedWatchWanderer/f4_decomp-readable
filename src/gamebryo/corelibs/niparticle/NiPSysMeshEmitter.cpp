@@ -25,6 +25,11 @@
 #include "NiObject.h"
 #include "shared/NiTNewInterface.h"
 #include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "types/BSTriShape.h"
+#include "types/NiBinaryExtraData.h"
+#include "types/NiPSysEmitter.h"
 
 // @f4 0x141c588d0
 namespace ns_NiPSysMeshEmitter_CreateClone {
@@ -520,33 +525,10 @@ extern const __m128 DirectX_g_XMInfinity;
 // WeightedRandom_BinarySearch lives in an anonymous namespace, so it is declared by address.
 extern unsigned int WeightedRandom_BinarySearch(float const *apCDF, unsigned int auiCount);
 
-class NiObjectNET : public NiRefObject {
-public:
-  NiExtraData *GetExtraData(const BSFixedString &kKey) const;
-};
 
-class NiAVObject : public NiObjectNET {
-public:
-  char objectState[0x120 - sizeof(NiObjectNET)];
-};
 
-class BSTriShape : public NiAVObject {
-public:
-  char geometryState[0x40];
-  unsigned int TriangleCount;
-  unsigned short VertexCount;
-};
 
-class NiBinaryExtraData : public NiExtraData {
-public:
-  char *m_pcBinaryData;
-};
 
-class NiPSysEmitter {
-public:
-  virtual ~NiPSysEmitter();
-  char emitterState[0x70 - 8];
-};
 
 class NiPSysMeshEmitter : public NiPSysEmitter {
 public:

@@ -13,6 +13,7 @@
 #include "TESObjectREFR.h"
 #include "MagicTarget.h"
 #include "BSPointerHandle.h"
+#include "types/EffectItem.h"
 
 // @f4 0x140c7ec80
 namespace ns_ScriptEffect_Instantiate {
@@ -20,8 +21,7 @@ extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
 
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
-extern void* ScriptEffect_vftable[];struct EffectItem{void* GetScript();};
-struct Base_ActiveEffect_ctor{void** vtable;char fields[0x90];Base_ActiveEffect_ctor(void*,void*,EffectItem*);};
+extern void* ScriptEffect_vftable[];struct Base_ActiveEffect_ctor{void** vtable;char fields[0x90];Base_ActiveEffect_ctor(void*,void*,EffectItem*);};
 struct Object:Base_ActiveEffect_ctor{void* item;void* extra;Object(void* a,void*b,EffectItem*c):Base_ActiveEffect_ctor(a,b,c){vtable=ScriptEffect_vftable;item=c->GetScript();extra=0;}static void* operator new(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}};
 Object* ScriptEffect_Instantiate(void*a,void*b,EffectItem*c){Context context(0x5c);return new Object(a,b,c);}
 }   // namespace ns_ScriptEffect_Instantiate

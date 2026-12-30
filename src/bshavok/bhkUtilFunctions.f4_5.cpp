@@ -15,6 +15,7 @@
 #include <new>
 #include "NiAVObject.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
 
 // @f4 0x141d8e5e0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -78,7 +79,6 @@ struct hknpThreadSafetyCheck::Accessor<0>
     hknpThreadSafetyCheck& m_owner;
 };
 
-struct hknpBodyIdBaseDiscriminant;
 
 
 struct hknpMaterialIdBaseDiscriminant;

@@ -14,6 +14,15 @@
 #include "shared/NiBinaryStream.h"
 #include "shared/RefCounted.h"
 #include "shared/NiTNewInterface.h"
+#include "types/NiRTTI.h"
+#include "types/NiSwitchNode.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/NiAlphaProperty.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiShadeProperty.h"
 
 // @f4 0x1427bb720
 namespace ns_BSShaderProperty_CreateClone {
@@ -1050,16 +1059,8 @@ void BSShaderProperty::SetMotionBlurRecurse(NiAVObject* apObject, bool abMotionB
 
 // @f4 0x1427bc790
 namespace ns_BSShaderProperty_SetFlagRecurse {
-struct NiRTTI;
 class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
 class BSGeometry;
-class NiAlphaProperty;
-class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
 class NiAVObject;
 
 class NiObject : public NiRefObject {
@@ -1129,7 +1130,6 @@ private:
     NiTObjectArray<NiPointer<NiAVObject>> m_kChildren;
 };
 
-class NiShadeProperty : public NiObjectNET {};
 
 class BSShaderProperty : public NiShadeProperty {
 public:

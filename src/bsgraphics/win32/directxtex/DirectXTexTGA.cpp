@@ -5,6 +5,7 @@
 #include <dxgiformat.h>
 #include <wincodec.h>
 #include "shared/TexMetadata.h"
+#include "types/TGA_HEADER.h"
 
 // @f4 0x141d3b340
 namespace ns_DirectX_GetMetadataFromTGAFile {
@@ -915,17 +916,6 @@ struct Image
     DXGI_FORMAT format;
 };
 
-struct TGA_HEADER
-{
-    uint8_t bIDLength;
-    uint8_t bColorMapType;
-    uint8_t bImageType;
-    uint8_t colorMapAndOrigin[9];
-    uint16_t wWidth;
-    uint16_t wHeight;
-    uint8_t bBitsPerPixel;
-    uint8_t bDescriptor;
-};
 
 enum
 {

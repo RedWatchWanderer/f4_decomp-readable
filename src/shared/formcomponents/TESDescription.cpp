@@ -14,9 +14,9 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "shared/BGSLocalizedStringDL.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x14014fa00
-namespace ns_TESDescription_ctor {
 extern void BGSLocalizedStringDL_ctor(BGSLocalizedStringDL *string);
 class TESDescription {
 public:
@@ -33,7 +33,6 @@ TESDescription::TESDescription() {
   fileOffset = 0;
   chunkOffset = 0;
 }
-}   // namespace ns_TESDescription_ctor
 
 // @f4 0x14014fa40
 namespace ns_TESDescription_InitializeDataComponent {
@@ -210,11 +209,6 @@ bool TESDescription_lambda_3e6a09c2_helper_func_cdecl(void* const& item)
 
 // @f4 0x14014ff40
 namespace ns_ReplaceTagsWithText_DescriptionReplaceTagsFunc {
-class ScrapHeap {
-public:
-  void *Allocate(uint64_t aSize, uint64_t aAlignment);
-  void Deallocate(void *apMem);
-};
 class MemoryManager {
 public:
   static void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);

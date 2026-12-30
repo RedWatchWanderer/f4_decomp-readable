@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "hknpCollisionTypes.h"
+#include "types/bhkPhysicsSystem.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_utility[16 * 4]; }
 
 // @f4 0x14027a760
@@ -341,7 +342,6 @@ public:
     NiPoint3A LastKnownGoodPosition;
 };
 
-class bhkPhysicsSystem;
 class bhkNPCollisionObject {
 public:
     static bhkNPCollisionObject* Getbhk(const hknpBody& arBody);

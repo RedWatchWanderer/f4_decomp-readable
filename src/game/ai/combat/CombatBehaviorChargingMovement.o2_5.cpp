@@ -9,6 +9,7 @@
 #include "shared/BGSSaveGameBuffer.h"
 #include "NiPointer.h"
 #include "shared/CombatBehaviorEventSink.h"
+#include "types/CombatBehaviorContextChargingMovement.h"
 
 // @f4 0x14084e230
 namespace ns_CombatBehaviorFlipDynamicObject_LoadGame {
@@ -78,7 +79,6 @@ class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 };
 
 // src: PC_PDB_2019 (CombatBehaviorContextChargingMovement)
-class CombatBehaviorContextChargingMovement;
 
 // The action base of a behavior with a charging-movement context.  src: PC_PDB_2019 CombatBehaviorContextAction
 template <class Context>

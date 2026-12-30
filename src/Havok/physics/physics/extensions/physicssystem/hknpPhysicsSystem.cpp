@@ -34,6 +34,20 @@
 #include "shared/hkSignal.h"
 #include "hkcdRay.h"
 #include "fields/hknpPhysicsSystemData.h"
+#include "types/hkbEventPayload.h"
+#include "types/hkpConstraintData.h"
+#include "types/hkLocalFrame.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpBodyQualityIdBaseDiscriminant.h"
+#include "types/hknpConstraint.h"
+#include "types/hknpConstraintCinfo.h"
+#include "types/hknpImmediateConstraintIdDiscriminant.h"
+#include "types/hknpMaterialIdBaseDiscriminant.h"
+#include "types/hknpMotionIdBaseDiscriminant.h"
+#include "types/hknpMotionPropertiesIdBaseDiscriminant.h"
+#include "types/hknpSurfaceVelocity.h"
+#include "types/hkpConstraintAtom.h"
 
 // @f4 0x1414dc4b0
 namespace ns_hknpPhysicsSystemData_findBodyByName {
@@ -109,22 +123,9 @@ namespace ns_hknpPhysicsSystemData_removeMotion {
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
-class hkLocalFrame;
-class hkRefCountedProperties;
 struct hknpBodyCinfo;
-struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyQualityIdBaseDiscriminant;
-class hknpConstraint;
-class hknpConstraintCinfo;
-struct hknpImmediateConstraintIdDiscriminant;
-struct hknpMaterialIdBaseDiscriminant;
 struct hknpMotionCinfo;
-struct hknpMotionIdBaseDiscriminant;
-struct hknpMotionPropertiesIdBaseDiscriminant;
 class hknpPhysicsSystemData;
-class hknpSurfaceVelocity;
-struct hkpConstraintAtom;
-class hkpConstraintData;
 struct hkpConstraintRuntime;
 class hknpPhysicsSystemData : public hkReferencedObject
 {
@@ -153,9 +154,6 @@ struct hknpMotionCinfo
 	hkVector4f m_linearVelocity;
 	hkVector4f m_angularVelocity;
 };
-struct hknpMotionPropertiesIdBaseDiscriminant
-{
-};
 struct hknpBodyCinfo
 {
 	const hknpShape* m_shape;
@@ -172,18 +170,6 @@ struct hknpBodyCinfo
 	hkQuaternionf m_orientation;
 	hkFlags<hknpBody::SpuFlagsEnum,unsigned char> m_spuFlags;
 	hkRefPtr<hkLocalFrame> m_localFrame;
-};
-struct hknpBodyIdBaseDiscriminant
-{
-};
-struct hknpMotionIdBaseDiscriminant
-{
-};
-struct hknpBodyQualityIdBaseDiscriminant
-{
-};
-struct hknpMaterialIdBaseDiscriminant
-{
 };
 void hknpPhysicsSystemData::removeMotion(hknpMotionId motionId)
 {
@@ -228,22 +214,9 @@ namespace ns_hknpPhysicsSystemData_removeMotionProperty {
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
-class hkLocalFrame;
-class hkRefCountedProperties;
 struct hknpBodyCinfo;
-struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyQualityIdBaseDiscriminant;
-class hknpConstraint;
-class hknpConstraintCinfo;
-struct hknpImmediateConstraintIdDiscriminant;
-struct hknpMaterialIdBaseDiscriminant;
 struct hknpMotionCinfo;
-struct hknpMotionIdBaseDiscriminant;
-struct hknpMotionPropertiesIdBaseDiscriminant;
 class hknpPhysicsSystemData;
-class hknpSurfaceVelocity;
-struct hkpConstraintAtom;
-class hkpConstraintData;
 struct hkpConstraintRuntime;
 class hknpPhysicsSystemData : public hkReferencedObject
 {
@@ -270,9 +243,6 @@ struct hknpMotionCinfo
 	hkQuaternionf m_orientation;
 	hkVector4f m_linearVelocity;
 	hkVector4f m_angularVelocity;
-};
-struct hknpMotionPropertiesIdBaseDiscriminant
-{
 };
 void hknpPhysicsSystemData::removeMotionProperty(hknpMotionPropertiesId propertyId)
 {
@@ -308,22 +278,9 @@ namespace ns_hknpPhysicsSystemData_removeMaterial {
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
-class hkLocalFrame;
-class hkRefCountedProperties;
 struct hknpBodyCinfo;
-struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyQualityIdBaseDiscriminant;
-class hknpConstraint;
-class hknpConstraintCinfo;
-struct hknpImmediateConstraintIdDiscriminant;
-struct hknpMaterialIdBaseDiscriminant;
 struct hknpMotionCinfo;
-struct hknpMotionIdBaseDiscriminant;
-struct hknpMotionPropertiesIdBaseDiscriminant;
 class hknpPhysicsSystemData;
-class hknpSurfaceVelocity;
-struct hkpConstraintAtom;
-class hkpConstraintData;
 struct hkpConstraintRuntime;
 class hknpPhysicsSystemData : public hkReferencedObject
 {
@@ -353,18 +310,6 @@ struct hknpBodyCinfo
 	hkQuaternionf m_orientation;
 	hkFlags<hknpBody::SpuFlagsEnum,unsigned char> m_spuFlags;
 	hkRefPtr<hkLocalFrame> m_localFrame;
-};
-struct hknpBodyIdBaseDiscriminant
-{
-};
-struct hknpMotionIdBaseDiscriminant
-{
-};
-struct hknpBodyQualityIdBaseDiscriminant
-{
-};
-struct hknpMaterialIdBaseDiscriminant
-{
 };
 void hknpPhysicsSystemData::removeMaterial(hknpMaterialId materialId)
 {
@@ -2257,13 +2202,6 @@ namespace hkTrait { template <int B> struct TraitBool {}; }
 
 struct hknpMotionPropertiesId { enum Preset { PRESET_DEFAULT = 0, PRESET_CUSTOM = 1 }; };
 
-class hknpMotionProperties
-{
-public:
-    unsigned int m_isExclusive;
-    unsigned char m_reserved[60];
-    void setPreset(hknpMotionPropertiesId::Preset preset, float gravity, float timeFactor);
-};
 
 struct hkArrayUtil
 {
@@ -2986,9 +2924,6 @@ namespace ns_hkRefPtr_hkpConstraintData_operator_assign_hknpPhysicsSystem_2 {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
 
-class hkpConstraintData : public hkReferencedObject
-{
-};
 
 template <class T>
 class hkRefPtr
@@ -3452,12 +3387,7 @@ namespace ns_hkArrayBase_hknpMotionId_pushBack {
 // Common/Base/Container/Array/hkArrayUtil.h and hkArrayUtil.inl
 // src: PC_PDB_2019 0x1414e11e0 (the real name: void hkArrayBase<struct hknpMotionId>::_pushBack(class hkMemoryAllocator &,struct hknpMotionId const &)); 0x1414d7200 (hkArrayUtil::_reserveMore)
 
-struct hknpMotionId
-{
-    uint8_t unknown000[0x4];
-};
 
-class hkMemoryAllocator;
 
 namespace hkTrait
 {
@@ -3515,12 +3445,7 @@ namespace ns_hkArrayBase_hknpMotionPropertiesId_pushBack {
 // Common/Base/Container/Array/hkArrayUtil.h and hkArrayUtil.inl
 // src: PC_PDB_2019 0x1414e1240 (the real name: void hkArrayBase<struct hknpMotionPropertiesId>::_pushBack(class hkMemoryAllocator &,struct hknpMotionPropertiesId const &)); 0x1414d7200 (hkArrayUtil::_reserveMore)
 
-struct hknpMotionPropertiesId
-{
-    uint8_t unknown000[0x2];
-};
 
-class hkMemoryAllocator;
 
 namespace hkTrait
 {
@@ -3843,7 +3768,6 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x1414e14f0
 namespace ns_hkArrayBase_hknpBodyId_setSize {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -3883,17 +3807,8 @@ namespace ns_hkArrayBase_hknpMaterialId_setSize {
 // Common/Base/Types/hkBaseTypes.h
 // src: PC_PDB_2019 0x1414e1550 (void hkArrayBase<struct hknpMaterialId>::_setSize(class hkMemoryAllocator &,int)); 0x1414d7140 (hkArrayUtil::_reserve)
 
-struct hknpMaterialId
-{
-    uint8_t unknown000[0x2];
-};
 
-class hkMemoryAllocator;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-};
 
 struct hkResult
 {
@@ -4935,15 +4850,9 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 
 
-class hkpConstraintData : public hkReferencedObject
-{
-};
 
 
 class hknpConstraintCinfo
@@ -4963,78 +4872,10 @@ namespace ns_hkArrayBase_hknpMaterial_removeAt {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual void __first_virtual_table_function__();
-    virtual const void* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
 
-    hkUint16 getMemorySizeAndFlags() const { return static_cast<hkUint16>(m_memSizeAndRefCount >> 16); }
 
-    // The low 16 bits are the reference count; objects without a memory size are not counted.
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void removeReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-            if ((newValue & 0xffff) == 0)
-            {
-                deleteThisReferencedObject();
-            }
-        }
-    }
 
-    mutable hkUint32 m_memSizeAndRefCount;
-};
-
-template<typename T>
-class hkRefPtr
-{
-public:
-    hkRefPtr() : m_pntr(0) {}
-
-    __forceinline ~hkRefPtr()
-    {
-        if (m_pntr)
-        {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-
-    T* m_pntr;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
-
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
 struct hkResult
 {
@@ -5159,20 +5000,8 @@ struct hkBool
     char m_bool;
 };
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
-class hkbEventBase
-{
-public:
-    int                       m_id;
-    hkRefPtr<hkbEventPayload> m_payload;
-};
 
-class hkbEventProperty : public hkbEventBase
-{
-};
 
 class hkStringPtr
 {
@@ -5182,21 +5011,6 @@ public:
     const char* m_stringAndFlag;
 };
 
-// A physics material (80 bytes); only its name needs destruction.
-class hknpMaterial
-{
-public:
-    hkStringPtr m_name;
-    uint64_t    unk08;
-    uint64_t    unk10;
-    uint64_t    unk18;
-    uint64_t    unk20;
-    uint64_t    unk28;
-    uint64_t    m_surfaceVelocity;
-    uint64_t    unk38;
-    uint64_t    m_userData;
-    uint64_t    unk48;
-};
 
 template void hkArrayBase<hknpMaterial>::removeAt(int index);
 }   // namespace ns_hkArrayBase_hknpMaterial_removeAt

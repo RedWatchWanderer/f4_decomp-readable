@@ -11,6 +11,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "shared/hkpSolverResults.h"
+#include "types/hkpBridgeAtoms.h"
 
 // @f4 0x1419310e0
 namespace ns_hkpPointToPathConstraintData_setInWorldSpace {
@@ -89,10 +90,6 @@ public:
     __m128 m_translation;
 };
 
-class hkpBridgeAtoms {
-public:
-    char m_storage[32];
-};
 
 // The reference count is the low half of the word at +8; the high half holds
 // the object's memory size and flags.

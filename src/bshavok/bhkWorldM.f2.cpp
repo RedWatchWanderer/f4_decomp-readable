@@ -6,7 +6,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141db5110
-namespace ns_bhkWorldM_CheckForMove_hkVector4f {
 
 extern const __m128 xmm_3f0000003f0000003f0000003f000000;
 
@@ -61,7 +60,6 @@ bool bhkWorldM::CheckForMove(const hkVector4f& arPos)
     }
     return bMove;
 }
-}   // namespace ns_bhkWorldM_CheckForMove_hkVector4f
 
 // @f4 0x141db51e0
 namespace ns_bhkWorldM_CalcNewCenter {

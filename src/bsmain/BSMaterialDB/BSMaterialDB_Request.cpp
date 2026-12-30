@@ -3,6 +3,7 @@
 #include "BSNonReentrantSpinLock.h"
 #include <string.h>
 #include "BSFixedString.h"
+#include "types/BSShaderData.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);   // Windows API
 extern char BSResource_REntryCache_deadbeef_BSShaderData[];   // the cache's empty-slot marker object
@@ -336,7 +337,6 @@ namespace BSResource {
     struct EntryDBBase;
 }
 
-class BSShaderData;
 
 namespace BSMaterialDB {
     struct DBTraits {

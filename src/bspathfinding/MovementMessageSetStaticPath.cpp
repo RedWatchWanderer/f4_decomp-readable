@@ -414,7 +414,6 @@ MovementMessageCreator* MovementMessageCreator::AutoRegisterPathing_scalar_delet
 }   // namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessageSetStaticPath
 
 // @f4 0x1425388c0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessageSetStaticPath {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -444,7 +443,6 @@ IBSTCreator<MovementMessage>* BSTDerivedCreator_MovementMessageSetStaticPath_Sca
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessageSetStaticPath
 
 // @f4 0x142538910
 namespace ns_MovementMessageSetStaticPath_scalar_deleting_dtor {

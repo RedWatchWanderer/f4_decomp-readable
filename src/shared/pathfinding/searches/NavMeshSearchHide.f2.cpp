@@ -6,6 +6,7 @@
 #include <new>
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x14078a3d0
 namespace ns_NavMeshSearchHide_IsGoalNode {
@@ -43,7 +44,6 @@ struct BSFastNavmeshTriHandle {
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
   NiPoint3 location;
 };
-struct BSFastNavmeshEdgeHandle;
 template <class Location, class Edge> class AStarNode {
 public:
   void *searchState;

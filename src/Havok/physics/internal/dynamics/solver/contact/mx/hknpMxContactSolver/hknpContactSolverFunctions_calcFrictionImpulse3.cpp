@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hknpContactSolverTemp.h"
 
 struct hknpSolverStep
 {
@@ -8,7 +9,6 @@ struct hknpSolverStep
     uint32_t m_flags;                   // 0x20
 };
 
-struct hknpContactSolverTemp;
 template <int NumContactPoints> struct hknpMxContactJacobianBase;
 
 struct hknpContactFrictionJacobian

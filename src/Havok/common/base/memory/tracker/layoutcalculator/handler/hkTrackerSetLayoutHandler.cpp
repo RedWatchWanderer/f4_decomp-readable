@@ -2,19 +2,14 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "shared/hkSubString.h"
+#include "types/hkTrackerLayoutHandler.h"
+#include "types/hkTrackerTypeTreeNode.h"
+#include "types/hkTrackerLayoutBlock.h"
+#include "types/hkTrackerLayoutCalculator.h"
+#include "types/hkTrackerTypeTreeCache.h"
 
 // @f4 0x141ac61a0
-namespace ns_hkTrackerSetLayoutHandler_getReferences {
-class hkTrackerLayoutHandler
-{
-public:
-    virtual ~hkTrackerLayoutHandler();
-};
 
-class hkTrackerTypeTreeNode;
-class hkTrackerLayoutBlock;
-class hkTrackerLayoutCalculator;
-class hkTrackerTypeTreeCache;
 
 
 
@@ -61,7 +56,6 @@ void hkTrackerSetLayoutHandler::getReferences(hkTrackerLayoutBlock* curBlock, co
     hkSubString_operator_assign(&node->m_name, hkTrackerTypeTreeCache_newText(cache, str_hkArray));
     hkTrackerLayoutCalculator_getReferencesRecursive(layoutCalc, curBlock, curData, (const hkTrackerTypeTreeNode*)node, newBlocks);
 }
-}   // namespace ns_hkTrackerSetLayoutHandler_getReferences
 
 // @f4 0x141ac6240
 // Returns the fixed layout size reported for this handler.

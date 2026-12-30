@@ -19,6 +19,8 @@
 #include "shared/ArrayCount.h"
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
 
 // @f4 0x140171470
 namespace ns_BGSAttachTechniques_AttachItem {
@@ -189,7 +191,6 @@ public:
     char **m_ppcValue;
 };
 class NiTimeController;
-class NiExtraDataContainer;
 class NiObjectNET : public NiObject {
 public:
     NiExtraData *GetExtraData(const BSFixedString &kKey) const;
@@ -197,7 +198,6 @@ public:
     NiTimeController* m_spControllers;
     NiExtraDataContainer* pExtra;
 };
-class NiCollisionObject;
 class NiAVObject : public NiObjectNET {
 public:
     NiNode *m_pkParent;
@@ -564,7 +564,6 @@ class NiObject : public NiRefObject {
 };
 
 class NiTimeController;
-class NiExtraDataContainer;
 class NiObjectNET : public NiObject {
 public:
     BSFixedString m_name;
@@ -573,7 +572,6 @@ public:
 };
 
 
-class NiCollisionObject;
 class NiAVObject : public NiObjectNET {
 public:
     virtual void GetRTTI();

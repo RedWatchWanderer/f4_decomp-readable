@@ -33,16 +33,29 @@
 #include "shared/HandleManager.h"
 #include "shared/BSPathingSearchParameters.h"
 #include "shared/BSPathingActorAttributes.h"
+#include "types/CombatEventSource.h"
+#include "types/CombatController.h"
+#include "types/CombatObjectBase.h"
+#include "types/ActorMover.h"
+#include "types/BGSKeyword.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSTransformDeltaEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
+#include "types/BGSLocation.h"
+#include "types/CombatGroup.h"
+#include "types/CombatInventory.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BSPathingGoal.h"
+#include "types/BSPathingRestrictions.h"
 
 // @f4 0x1409b97a0
 namespace ns_CombatTunnelPathController_dtor {
 class CombatTargetSelector : public NiRefObject {};
 class CombatPath;
-class CombatEventSource;
 
 
 
-class CombatController;
 
 class Actor {
 public:
@@ -74,10 +87,6 @@ public:
 };
 
 
-class CombatObjectBase : public NiRefObject {
-public:
-    virtual ~CombatObjectBase();
-};
 
 class CombatPathController : public CombatObjectBase {
 public:
@@ -215,11 +224,7 @@ public:
 
 class TESFile;
 class CombatController;
-template<class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 class TESBoundObject;
-class ActorMover;
-class BGSKeyword;
 class MovementControllerNPC;
 class TESPackage;
 struct __declspec(align(16)) NiPoint3A : public NiPoint3
@@ -232,23 +237,7 @@ public:
     T* pPtr;  // guess
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSTArray<BSTEventSink<Event>*> Sinks;               // +00 guess
-    BSTArray<BSTEventSink<Event>*> PendingRegisters;    // +18 guess
-    BSTArray<BSTEventSink<Event>*> PendingUnregisters;  // +30 guess
-    BSSpinLock Lock;                                    // +48 guess
-    bool bNotifying;                                    // +50 guess
-};
 class IAnimationGraphManagerHolder
 {
 public:
@@ -258,7 +247,6 @@ public:
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
@@ -302,16 +290,12 @@ public:
     virtual ~IPostAnimationChannelUpdateFunctor();
 };
 
-class BSMovementDataChangedEvent;
-class BSTransformDeltaEvent;
-class BSSubGraphActivationUpdate;
 class bhkCharacterMoveFinishEvent;
 class bhkNonSupportContactEvent;
 class bhkCharacterStateChangeEvent;
 class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;
-class BGSLocation;
 
 class Actor : public TESObjectREFR,
               public MagicTarget,
@@ -398,22 +382,8 @@ private:
     T* pObject;
 };
 
-// Event source base of CombatController; its first 0x40 bytes are not needed here.
-class CombatEventSource {
-public:
-    uint64_t uiUnknown00;  // meaning unknown
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-    uint64_t uiUnknown18;  // meaning unknown
-    uint64_t uiUnknown20;  // meaning unknown
-    uint64_t uiUnknown28;  // meaning unknown
-    uint64_t uiUnknown30;  // meaning unknown
-    uint64_t uiUnknown38;  // meaning unknown
-};
 
-class CombatGroup;
 class CombatState;
-class CombatInventory;
 
 extern float AITimer_fTimer;  // current time (guess)
 
@@ -498,8 +468,6 @@ public:
     uint32_t uiFlags;       // +0x144 (name is a guess)
 };
 
-class BGSLoadGameBuffer;
-class BSPathingLocation;
 
 class CombatPath : public CombatObject {
 public:
@@ -630,8 +598,6 @@ public:
 class TESFile;
 class CombatController;
 class TESBoundObject;
-class ActorMover;
-class BGSKeyword;
 class MovementControllerNPC;
 class TESPackage;
 struct __declspec(align(16)) NiPoint3A : public NiPoint3
@@ -654,7 +620,6 @@ public:
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
@@ -698,16 +663,13 @@ public:
     virtual ~IPostAnimationChannelUpdateFunctor();
 };
 
-class BSMovementDataChangedEvent;
 class BSTransformDeltaEvent;
-class BSSubGraphActivationUpdate;
 class bhkCharacterMoveFinishEvent;
 class bhkNonSupportContactEvent;
 class bhkCharacterStateChangeEvent;
 class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;
-class BGSLocation;
 
 class Actor : public TESObjectREFR,
               public MagicTarget,
@@ -1444,23 +1406,8 @@ struct BSPathingStart
     float fUnknown30;  // meaning unknown
 };
 
-struct BSPathingGoal
-{
-    NiPoint3 Unknown00;  // meaning unknown
-    float fUnknown0C;  // meaning unknown
-    BSPathingLocation Unknown10;  // meaning unknown
-    float fUnknown40;  // meaning unknown
-    float fUnknown44;  // meaning unknown
-    float fUnknown48;  // meaning unknown
-};
 
 class BSPathingAvoidNodeArray;
-struct BSPathingRestrictions
-{
-    BSPathingAvoidNodeArray* pUnknown00;  // meaning unknown
-    NiPoint3 Unknown08;  // meaning unknown
-    float fUnknown14;  // meaning unknown
-};
 
 
 

@@ -11,14 +11,12 @@
 #include "Setting.h"
 
 // @f4 0x140027200
-namespace ns_hknpClosestHitCollector_getHits {
 class hknpCollisionResult;
 class hknpClosestHitCollector { public: unsigned __int64 prefix[3]; unsigned char hitStorage[1]; virtual const hknpCollisionResult* getHits() const; };
 // src: PC_PDB_2019 0x140027200
 const hknpCollisionResult* hknpClosestHitCollector::getHits() const {
  return reinterpret_cast<const hknpCollisionResult*>(hitStorage);
 }
-}   // namespace ns_hknpClosestHitCollector_getHits
 
 // @f4 0x140027210
 namespace ns_hkMemoryRouter_getInstance {
@@ -271,19 +269,9 @@ int hknpClosestHitCollector_reset(Object* apArg1)
 // @f4 0x140027460
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_hkcdRay_setEndPoints {
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #define g_vectorfConstants g_vectorfConstants_2
 
-// src: reasoned name (hkcdRay from the SDK's hkcdRay.h/.inl, members under their real names)
-struct hkcdRay
-{
-    void setEndPoints(hkVector4fParameter start, hkVector4fParameter end, hkSimdFloat32Parameter fraction);
-    void setOriginDirection(hkVector4fParameter origin, hkVector4fParameter direction, hkSimdFloat32Parameter fraction);
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
-};
 
 static __forceinline void hkcdRay_setDirection(hkVector4fParameter direction, hkSimdFloat32Parameter fraction, hkcdRay* ray)
 {
@@ -303,7 +291,6 @@ void hkcdRay::setEndPoints(hkVector4fParameter start, hkVector4fParameter end, h
     hkcdRay_setDirection(direction, fraction, this);
     m_origin = start;
 }
-}   // namespace ns_hkcdRay_setEndPoints
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")
 

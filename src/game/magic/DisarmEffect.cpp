@@ -9,6 +9,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "Actor.h"
 
 // @f4 0x140c5aa80
 namespace ns_DisarmEffect_lambda_3763db3e_ctor {
@@ -385,12 +386,6 @@ namespace ns_DisarmEffect_Start {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// src: RTTI (Actor)
-class Actor
-{
-public:
-    bool CanBeDisarmed();   // whether the actor can be disarmed
-};
 
 // src: RTTI (MagicTarget; a base of Actor at +0x110)
 class MagicTarget

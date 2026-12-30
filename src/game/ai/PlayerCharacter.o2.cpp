@@ -31,6 +31,9 @@
 #include "shared/HandleManager.h"
 #include "shared/CombatTarget.h"
 #include "BSHandleRefObject.h"
+#include "types/TESObjectCELL.h"
+#include "types/TESFaction.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140ed2b00
 namespace ns_IsInArray_BSTEventSink_PlayerCharacterQuestEvent_Event {
@@ -1135,9 +1138,6 @@ void BSTScatterTableBase_KillTable_TESQuest_QuestTargetArray_BSContainer(Table* 
 
 // @f4 0x140ed3bc0
 namespace ns_BGSLoadGameBuffer_LoadFormID_TESFaction_PlayerCharacter {
-// src: RTTI
-class TESFaction : public TESForm {
-};
 
 struct Reader;
 bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
@@ -3273,7 +3273,6 @@ Obj* BSTArray_BSTEventSink_PositionPlayerEvent_BSTArrayHeapAllocator_ctor(Obj* s
 // @f4 0x140ed5e60
 namespace ns_BSTArray_ctor_BSTEventSource {
 // A scratch-memory allocator: a block pointer, a second pointer and a capacity.
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pScrapHeap;
@@ -3375,7 +3374,6 @@ Obj* BSTArray_TESImageSpaceModifier_BSTArrayHeapAllocator_ctor(Obj* self)
 // @f4 0x140ed5fb0
 namespace ns_BSTArray_TESQuestTarget_BSScrapArrayAllocator_ctor {
 // A scratch-memory allocator: a block pointer, a second pointer and a capacity.
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pScrapHeap;
@@ -5345,7 +5343,6 @@ void* BSTHashMapBase_ctor_VatsEffectTarget(void* apArg1)
 
 // @f4 0x140ed7de0
 namespace ns_BSTScatterTableBase_ctor_VatsEffectTarget {
-class ScrapHeap;
 struct MemoryManager {
     ScrapHeap* GetThreadScrapHeap();
 };
@@ -10492,7 +10489,6 @@ int32_t Visitor::CheckGetMatchesPCLevelVisitor_operator_call(const uint32_t* han
 
 // @f4 0x140ede090
 namespace ns_CombatingAGuardFunctor_operator_call {
-class TESObjectCELL;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>

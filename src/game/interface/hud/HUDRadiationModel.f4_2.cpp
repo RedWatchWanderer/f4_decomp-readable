@@ -7,6 +7,11 @@
 #include "shared/BSStaticStringT.h"
 #include "BSTEventSink.h"
 #include "shared/BSTValueRequestEvent.h"
+#include "types/PlayerRadiationDamageData.h"
+#include "types/CurrentRadsDisplayMagnitude.h"
+#include "types/CurrentRadsPercentOfLethal.h"
+#include "types/CurrentRadiationSourceCount.h"
+#include "types/CountdownTimer.h"
 
 // @f4 0x140aaa290
 namespace ns_HUDRadiationModel_dtor {
@@ -63,12 +68,6 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 {
 };
 
-// src: PC_PDB_2019 (8-byte damage record)
-struct PlayerRadiationDamageData
-{
-    float fAmount;     // 00
-    float fTime;       // 04
-};
 
 template <>
 BSTArray<PlayerRadiationDamageData, BSTSmallArrayHeapAllocator<128> >::~BSTArray();
@@ -132,18 +131,8 @@ public:
     char unk08[0x18 - 0x08];
 };
 
-struct CurrentRadsDisplayMagnitude;
-struct CurrentRadsPercentOfLethal;
-struct CurrentRadiationSourceCount;
 
 
-// src: PC_PDB_2019 (CountdownTimer)
-struct CountdownTimer
-{
-    float fStart;       // 00
-    float fRemaining;   // 04
-    char unk08[0x18 - 0x08];
-};
 
 
 // src: PC_PDB_2019

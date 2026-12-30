@@ -8,26 +8,22 @@
 #include "OBJ_REFR.h"
 #include "TESForm.h"
 #include <new>
+#include "types/BGSKeyword.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/TBO_InstanceData.h"
+#include "types/TESObjectCELL.h"
+#include "types/ExtraDataList.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
 }
 class BGSInventoryList;
-class BGSKeyword;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
-struct LOADED_REF_DATA;
-class TBO_InstanceData;
-class TESObjectCELL;
 namespace BGSInventoryListEvent {
     struct Event;
 }
 
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 // Stand-in for IKeywordFormBase: IKeywordFormBase.h leaves slot 1 as unresolved_vfunc_1.
 class RolloverKeywordFormBase

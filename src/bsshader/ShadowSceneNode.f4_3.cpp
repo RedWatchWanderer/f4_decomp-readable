@@ -5,26 +5,12 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSMultiBoundRoom.h"
 
 // @f4 0x1428143b0
 namespace ns_BSTArray_Add_BSMultiBoundNode {
-// The scene-graph nodes are only used through pointers here; the reference counting is NiRefObject's inline
-// IncRefCount / DecRefCount (the shared header does not declare them yet, so the node class carries them).
-class BSMultiBoundNode : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        unsigned int uiCount = _InterlockedDecrement((long*)&m_uiRefCount);
-        if (uiCount == 0)
-            DeleteThis();
-    }
-};
 
-class BSMultiBoundRoom : public BSMultiBoundNode
-{
-};
 
 
 template <class T, class Allocator>

@@ -3,7 +3,6 @@
 #include <functional>
 
 // @f4 0x141b0a650
-namespace ns_BSByteBuffer_Write_function {
 class BSByteBuffer
 {
 public:
@@ -42,4 +41,3 @@ bool BSByteBuffer::Write(std::function<void (unsigned char*, unsigned __int64, u
     }
     return written >= aSize;
 }
-}   // namespace ns_BSByteBuffer_Write_function

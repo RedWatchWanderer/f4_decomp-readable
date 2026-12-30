@@ -4,6 +4,10 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hknpShapeTagCodec.h"
+#include "hknpCollisionTypes.h"
+#include "types/hknpSpaceSplitterData.h"
 
 // @f4 0x14176b1e0
 namespace ns_hknpSimulationThreadContext_init {
@@ -29,7 +33,6 @@ struct hkMemoryRouter {
     hkMemoryAllocator* m_heap;
 };
 
-struct hkBlockStreamAllocator;
 
 class hkThreadLocalBlockStreamAllocator {
 public:
@@ -108,7 +111,6 @@ struct hknpWriteScope {
     hknpThreadSafetyCheck* m_c;
 };
 
-class hknpShapeTagCodec;
 struct hknpWorld {
     hknpModifierManager* accessModifierManager()
     {
@@ -163,11 +165,8 @@ struct hknpWorld {
 
 class hknpCommandGrid;
 
-class hknpBodyQuality;
 class hknpMaterial;
-class hknpMotionProperties;
 class hknpDeactivationThreadData;
-class hknpSpaceSplitterData;
 class hknpSimulationThreadContext {
 public:
     void init(hknpWorld* world, hknpCommandGrid* commandGrid, hkBlockStreamAllocator* tempAllocator, int threadIdx,

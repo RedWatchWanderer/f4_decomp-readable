@@ -10,6 +10,9 @@
 #include <intrin.h>
 #include "shared/BSPathingSolution.h"
 #include "shared/IPathBuilder.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/ExpiredNavmeshesReadLock.h"
+#include "types/CombatNavmeshSearchNode.h"
 
 // @f4 0x1411e6530
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -54,7 +57,6 @@ public:
 
 class CombatNavmeshSearch;
 class CombatPathingRequest;
-struct BSFastNavmeshEdgeHandle;
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -109,12 +111,6 @@ public:
     virtual ~CombatPathingRequest();
 };
 
-struct ExpiredNavmeshesReadLock
-{
-    bool bLocked;
-    void Lock();
-    void Unlock();
-};
 
 
 class CombatPathBuilder : public IPathBuilder
@@ -154,12 +150,6 @@ public:
     uint8_t unk7C[4];
 };
 
-struct CombatNavmeshSearchNode
-{
-    uint8_t unk00[0x10];
-    NiPoint3 Location;
-    uint8_t unk1C[0x0C];
-};
 
 class CombatNavmeshSearch
 {

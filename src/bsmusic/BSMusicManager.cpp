@@ -10,6 +10,7 @@
 #include <xlocale>
 #include "shared/BSTArrayIterator.h"
 #include "shared/PointerEntry.h"
+#include "types/BSIMusicType.h"
 
 // @f4 0x142486d40
 namespace ns_BSMusicEvent_ProcessEvent {
@@ -1130,14 +1131,6 @@ void Array::BSTArray_BSIMusicType_BSTArrayHeapAllocator_InitialReserve(uint32_t 
 
 // @f4 0x142488230
 namespace ns_BSTBinaryHeap_MoveDown_BSIMusicType {
-// BSIMusicType: PC_PDB_2019 class layout (fields up to the priority)
-class BSIMusicType {
-public:
-    virtual ~BSIMusicType();
-
-    uint32_t uiFlags;     // 0x08
-    uint8_t ucPriority;   // 0x0c
-};
 
 namespace {
 // Orders music types so the lowest priority value sits on top; an empty slot always rises.
@@ -1210,15 +1203,6 @@ void BSTEventSinkBSMusicEventPtrArray::MoveItems(uint32_t destIndex, uint32_t sr
 namespace ns_BSTBinaryHeap_MoveUp_BSIMusicType {
 // src: PC_PDB_2019 0x142488380
 
-// BSIMusicType: one of the music types the manager can play. The heap only reads the priority, the byte at 0x0C.
-// src: PDB 1.10.155 (the names)
-class BSIMusicType
-{
-public:
-    void* pVTable;       // 0x00
-    uint32_t uiFlags;    // 0x08
-    uint8_t ucPriority;  // 0x0C
-};
 
 // TrackPriorityCompareFunctor: whether apLeft comes before apRight in the heap: the higher priority first, and a
 // missing track ahead of any other. src: PC_PDB_2019 0x142488380 (its own copy in the image is 0x1424871f0)

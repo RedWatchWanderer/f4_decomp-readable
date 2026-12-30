@@ -27,6 +27,10 @@
 #include "NiPoint3A.h"
 #include "BaseFormComponent.h"
 #include "BSTSingletonImplicit.h"
+#include "types/DoorTeleportData.h"
+#include "types/TESContainer.h"
+#include "types/LoadedReferenceMap.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140379940
 namespace ns_BGSLoadedReferenceCollection_lambda_3763db3e_ctor {
@@ -700,7 +704,6 @@ enum ENUM_FORM_ID : int
 };
 
 class TESObjectREFR;
-class DoorTeleportData;
 struct TESForm;
 
 // The slots the collection reaches through the base object's vtable.
@@ -737,23 +740,8 @@ public:
 
 };
 
-class DoorTeleportData
-{
-public:
-    char opaque;
-};
 
-class TESContainer
-{
-public:
-    char opaque;
-};
 
-class LoadedReferenceMap
-{
-public:
-    char entries[56];
-};
 
 class BGSLoadedReferenceCollection
 {
@@ -2492,7 +2480,6 @@ extern "C" Cls* FindObjectIterator_ObjectData_scalar_deleting_dtor(Cls* self, ui
 // @f4 0x14037c920
 namespace ns_BSTArray_LoadedReferenceMap_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

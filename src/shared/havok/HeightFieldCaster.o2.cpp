@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include <cstdint>
 #include "hknpCollisionTypes.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
 
 // @f4 0x140067af0
 namespace ns_hknpFlippedGetClosestPointsQueryCollector_addHit {
@@ -12,7 +13,6 @@ namespace ns_hknpFlippedGetClosestPointsQueryCollector_addHit {
 // target: ?addHit@hknpFlippedGetClosestPointsQueryCollector@@UEAAXAEBUhknpCollisionResult@@@Z
 // unit:   -Zi -Wall -WX -O2 -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -YuAppPCH.h -Gd -TP
 // source: Shared/Havok/HeightFieldCaster.cpp (submit form: comments, line map and layout checks left out; full header: hklayout.h)
-struct hknpBodyIdBaseDiscriminant;
 class hknpCollisionQueryCollector;
 struct hknpCollisionQueryType;
 struct hknpCollisionResult;
@@ -54,9 +54,6 @@ struct hknpCollisionResult
 	hknpCollisionResult::BodyInfo m_hitBodyInfo;
 	hknpCollisionQueryType::Enum m_queryType;
 	hkPadSpu<unsigned int> m_hitResult;
-};
-struct hknpBodyIdBaseDiscriminant
-{
 };
 struct hknpMaterialIdBaseDiscriminant
 {

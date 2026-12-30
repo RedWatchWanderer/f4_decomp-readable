@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
 
 // @f4 0x14197de40
 namespace ns_hkgpCgo_optimize {
@@ -128,7 +129,6 @@ void hkgpCgo::optimize(const hkgpCgo::Config &config, hkGeometry &geometry,
 
 // @f4 0x14197e8c0
 namespace ns_hkgpCgoInternal_dtor {
-struct _RTL_CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(_RTL_CRITICAL_SECTION *);
 class hkCriticalSection {
   char m_section[40];

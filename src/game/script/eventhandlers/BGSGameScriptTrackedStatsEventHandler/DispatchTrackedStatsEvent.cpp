@@ -6,13 +6,8 @@
 #include <intrin.h>
 #include <new>
 #include "shared/ObjectPtr.h"
+#include "types/ScrapHeap.h"
 
-// src: PC_PDB_2019 (class ScrapHeap; Allocate 0x141b13f70)
-class ScrapHeap
-{
-public:
-	void* Allocate(unsigned __int64 auiSize, unsigned __int64 auiAlignment);
-};
 
 template <class T>
 class BSScrapArray;

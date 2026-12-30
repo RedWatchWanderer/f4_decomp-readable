@@ -24,6 +24,12 @@
 #include "shared/Task.h"
 #include "BSTArray_inst.h"
 #include "TESObjectREFR.h"
+#include "types/IUIMessageData.h"
+#include "types/ControlMap.h"
+#include "types/HUDModeType.h"
+#include "types/BGSPerk.h"
+#include "types/IPromptMenuRequest.h"
+#include "types/BSInputEnableManager.h"
 
 // @f4 0x140b37fc0
 namespace ns_LevelUpMenu_lambda_3917b636_operator_call {
@@ -201,7 +207,6 @@ void LevelUpMenu_dtor(LevelUpMenu* apThis)
 namespace ns_LevelUpMenu_ProcessMessage {
 enum UI_MESSAGE_TYPE { kUpdate, kShow, kReshow, kHide };
 enum UI_MESSAGE_RESULTS { kHandled, kIgnore, kPassOn };
-class IUIMessageData;
 class UIMessage {
 public:
   virtual ~UIMessage();
@@ -210,7 +215,6 @@ public:
   BSFixedString menu;
   UI_MESSAGE_TYPE type;
 };
-class IUIMessageData : public UIMessage {};
 class BSUIMessageData : public IUIMessageData {
 public:
   void *string;
@@ -235,12 +239,6 @@ const BSFixedString &QRefreshMenu();
 namespace UserEvents {
 enum INPUT_CONTEXT_ID { kBasicMenuNav = 1, kThumbNav = 2, kLevelupMenu = 22, kLevelupMenuPrevNext = 23 };
 }
-class ControlMap {
-public:
-  bool PopInputContext(UserEvents::INPUT_CONTEXT_ID);
-  void PushInputContext(UserEvents::INPUT_CONTEXT_ID);
-};
-class HUDModeType;
 namespace HUDMode {
 const HUDModeType &QSpecialMode();
 }
@@ -1011,27 +1009,6 @@ struct Unknown_Functor {
 // BSTArrayBase::InsertUninitialized.  src: f4decomp_symbols.json
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase& base, const Unknown_Functor& functor, void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
 
-// A perk; perks of one chain link through pNextPerk.  src: PC_PDB_2019 (class BGSPerk)
-class BGSPerk {
-public:
-    uint64_t unk00;
-    uint64_t SourceFiles_pArray;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t strFullName_StringData_pData;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t TextureName_pData;
-    uint64_t Data;
-    uint64_t PerkConditions;
-    uint64_t PerkEntries;
-    uint64_t unk70;
-    uint64_t unk78;
-    BGSPerk* pNextPerk;
-};
 
 // A sorted BSTArray<const BGSPerk*> on the heap allocator.
 class Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1177,8 +1154,6 @@ extern "C" void nsLevelUpMenu_ShowMenu(uint8_t flag)
 
 // @f4 0x140b3a6c0
 namespace ns_nsLevelUpMenu_OnLevelUpMessageDisplayed {
-class BSFixedString;
-class IPromptMenuRequest;
 
 namespace InterfaceStrings
 {
@@ -1197,17 +1172,7 @@ public:
     uint32_t modalCount;        // 0x1e0
 };
 
-class BSInputEnableManager
-{
-public:
-    bool UserEventEnabled(uint32_t flag) const throw();
-};
 
-class IPromptMenuRequest
-{
-public:
-    virtual void Slot0();
-};
 
 namespace nsLevelUpMenu
 {
@@ -1582,7 +1547,6 @@ bool LevelUpMenu_lambda_318ec58a_helper_func_cdecl(EventSink* sink)
 // @f4 0x140b3ad10
 namespace ns_FindFirstGreaterEqualSorted_BGSPerk {
 // src: modding community (Buffout 4 PDB)
-class BGSPerk;
 
 
 // BSTArray<BGSPerk*, BSTArrayHeapAllocator>

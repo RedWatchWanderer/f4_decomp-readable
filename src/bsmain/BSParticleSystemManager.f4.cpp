@@ -11,6 +11,8 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "NiAVObject.h"
+#include "types/NiNode.h"
+#include "types/BSValueNode.h"
 
 // @f4 0x141cd5970
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -201,8 +203,6 @@ BSMasterParticleSystem* BSParticleSystemManager::MakeMasterParticleSystem(NiNode
 // @f4 0x141cd7060
 namespace ns_BSParticleSystemManager_QueuedMPS_dtor {
 
-class NiNode : public NiAVObject {};
-class BSValueNode : public NiNode {};
 
 
 template <class T, class A> class BSTArray : public A, public BSTArrayBase {

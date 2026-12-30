@@ -16,6 +16,8 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "BSTArray_inst.h"
 #include "BSTEventSource.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x140107b20
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -42,14 +44,12 @@ static inline float SqrXYLength(const NiPoint3& point) {
     return point.y * point.y + point.x * point.x;
 }
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 struct OBJ_REFR {
     NiPoint3A Angle, Location;
     TESBoundObject* pObjectReference;
 };
-class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject,
     public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>,
     public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder,

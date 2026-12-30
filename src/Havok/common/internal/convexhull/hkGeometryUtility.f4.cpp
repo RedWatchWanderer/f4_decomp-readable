@@ -119,7 +119,6 @@ void getMeanAndCovariance(const float* vertexArray, int numVertices, int stridin
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
-namespace ns_getIsBoxGeometry {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_OLD_VECTOR4_INTERFACE
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
@@ -226,7 +225,6 @@ bool getIsBoxGeometry(const hkArray<hkVector4f>& vertices, hkVector4f& halfExten
     }
     return true;
 }
-}   // namespace ns_getIsBoxGeometry
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")

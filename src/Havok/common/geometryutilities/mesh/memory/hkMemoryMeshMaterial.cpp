@@ -15,6 +15,9 @@
 #include "havok_base.h"
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEventProperty.h"
+#include "types/hkMeshTexture.h"
+#include "types/hkMeshMaterial.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141f59970
 namespace ns_hkMemoryMeshMaterial_ctor_char {
@@ -82,13 +85,7 @@ struct ContainerHeap
     hkMemoryAllocator& get(const void*) { return hkContainerHeapAllocator_s_alloc; }
 };
 
-class hkMeshTexture : public hkReferencedObject
-{
-};
 
-class hkMeshMaterial : public hkReferencedObject
-{
-};
 
 class hkMemoryMeshMaterial : public hkMeshMaterial
 {
@@ -1056,15 +1053,9 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 
 
-class hkMeshTexture : public hkReferencedObject
-{
-};
 
 template void hkArrayBase<hkRefPtr<hkMeshTexture> >::_setSize(hkMemoryAllocator& alloc, int n, const hkRefPtr<hkMeshTexture>& fill);
 }   // namespace ns_hkArrayBase_hkRefPtr_hkMeshTexture_setSize_hkMemoryMeshMaterial_2
@@ -1381,11 +1372,9 @@ void hkArray_hkRefPtr_hkMeshTexture_hkContainerHeapAllocator_insertAt(void* apAr
 }
 
 // @f4 0x141f5b0c0
-namespace ns_hkMemoryMeshMaterial_setDisplacementAmount {
 class hkMemoryMeshMaterial { public: unsigned int prefix[29]; float displacementAmount; virtual void setDisplacementAmount(float f); };
 // src: PC_PDB_2019 0x141f5b0c0
 void hkMemoryMeshMaterial::setDisplacementAmount(float f) { displacementAmount = f; }
-}   // namespace ns_hkMemoryMeshMaterial_setDisplacementAmount
 
 // @f4 0x141f5b0d0
 // Empty stub: returns immediately without touching any state.

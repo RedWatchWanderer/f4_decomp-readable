@@ -9,6 +9,8 @@
 #include "shared/hkObj.h"
 #include "hkPlanarPrelude.h"
 #include "fields/hkbEventDrivenModifier.h"
+#include "hkbContext.h"
+#include "hkbGeneratorOutput.h"
 
 // @f4 0x141ed36e0
 namespace ns_hkbEventDrivenModifier_ctor {
@@ -247,9 +249,7 @@ void hkbEventDrivenModifier_getActiveEvents(Object* apArg1, void* apArg2)
 namespace ns_hkbEventDrivenModifier_modify {
 // src: PC_PDB_2019 0x141ed39b0
 
-class hkbContext;
 class hkbModifier;
-class hkbGeneratorOutput;
 
 struct hkbModifierUtils
 {

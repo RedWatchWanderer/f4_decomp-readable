@@ -8,6 +8,24 @@
 #include "TESForm.h"
 #include <float.h>
 #include "shared/InputEvent.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSFadeNode.h"
+#include "types/BSGeometry.h"
+#include "types/BSLines.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/BSTriShape.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiControllerManager.h"
+#include "types/NiGeometry.h"
+#include "types/NiNode.h"
+#include "types/NiObjectGroup.h"
+#include "NiObject.h"
+#include "types/NiAlphaProperty.h"
+#include "NiAVObject.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/BGSModelMaterialSwap.h"
 
 // @f4 0x14128b8b0
 namespace ns_Inventory3DManager_HandleEvent_ThumbstickEvent {
@@ -243,20 +261,7 @@ void Inventory3DManager::HandleEvent(const ButtonEvent* apEvent)
 
 // @f4 0x14128d6b0
 namespace ns_Inventory3DManager_FinishItemLoadTask {
-class BSDynamicTriShape;
-class BSFadeNode;
-class BSGeometry;
-class BSLines;
-class BSMultiBoundNode;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class BSTriShape;
-class NiCloningProcess;
-class NiControllerManager;
-class NiGeometry;
 class NiLight;
-class NiNode;
-class NiObjectGroup;
 class NiParticleSystem;
 class NiParticles;
 class NiRTTI;
@@ -271,61 +276,8 @@ class bhkNPCollisionObject;
 struct bhkNiCollisionObject;
 struct bhkRigidBody;
 
-class NiObject : public NiRefObject
-{
-public:
-    NiObject *Clone();
-    virtual NiRTTI const * GetRTTI() const;
-    virtual NiNode const * IsNode() const;
-    virtual NiNode * IsNode();
-    virtual NiSwitchNode * IsSwitchNode();
-    virtual BSFadeNode * IsFadeNode();
-    virtual BSMultiBoundNode * IsMultiBoundNode();
-    virtual BSGeometry * IsGeometry();
-    virtual NiTriStrips * IsTriStrips();
-    virtual BSTriShape * IsTriShape();
-    virtual BSDynamicTriShape * IsDynamicTriShape();
-    virtual BSSegmentedTriShape * IsSegmentedTriShape();
-    virtual BSSubIndexTriShape * IsSubIndexTriShape();
-    virtual NiGeometry * IsNiGeometry();
-    virtual NiTriBasedGeom * IsNiTriBasedGeom();
-    virtual NiTriShape * IsNiTriShape();
-    virtual NiParticles * IsParticlesGeom();
-    virtual NiParticleSystem * IsParticleSystem();
-    virtual BSLines * IsLinesGeom();
-    virtual NiLight * IsLight();
-    virtual bhkNiCollisionObject * IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject * IsBhkBlendCollisionObject();
-    virtual bhkRigidBody * IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint * IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject * IsbhkNPCollisionObject();
-    virtual NiObject * CreateClone(NiCloningProcess & __formal);
-    virtual void LinkObject(NiStream & __formal);
-    virtual void unresolved_vfunc_28();
-    virtual bool RegisterStreamables(NiStream & stream);
-    virtual void SaveBinary(NiStream & __formal);
-    virtual bool IsEqual(NiObject * pObject);
-    virtual void ProcessClone(NiCloningProcess & kCloning);
-    virtual unsigned int GetBlockAllocationSize() const;
-    virtual void PostLinkObject(NiStream & __formal);
-    virtual NiRTTI const * GetStreamableRTTI() const;
-    virtual void SetGroup(NiObjectGroup * __formal);
-    virtual NiObjectGroup * GetGroup() const;
-    virtual NiControllerManager * IsNiControllerManager();
-    virtual void unresolved_vfunc_39();
-};
 class NiUpdateData;
 class PerformOpFunc;
-class NiAlphaProperty;
-class NiAVObject : public NiObject {
-public:
-    virtual void UpdateControllers(NiUpdateData&);
-    virtual void PerformOp(PerformOpFunc&);
-    virtual void AttachProperty(NiAlphaProperty*);
-    virtual void SetDefaultMaterialNeedsUpdateFlag(bool);
-    virtual void unresolved_vfunc_44();
-    virtual void SetAppCulled(bool);
-};
 template<class T> class NiPointer {
 public:
     T* m_pObject;
@@ -356,13 +308,6 @@ class TESObjectLIGH : public TESBoundObject {
 public:
     char formComponents[0x140];
     struct { int time; unsigned radius, color, flags; } data;
-};
-class BGSMaterialSwap;
-class BGSModelMaterialSwap {
-public:
-    char modelData[0x30];
-    BGSMaterialSwap *pSwapForm;
-    float fColorRemappingIndex;
 };
 class TESModel {
 public:

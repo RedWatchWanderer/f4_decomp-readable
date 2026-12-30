@@ -6,16 +6,12 @@
 // src: Havok 2013.2 Common/Base/Reflection/hkClass.h
 
 #include "hkPlanarPrelude.h"
+#include "types/hkClassNameRegistry.h"
+#include "types/hkDataObjectImpl.h"
+#include "types/hkClass.h"
 
-class hkClassNameRegistry;
 class hkTypeInfoRegistry;
-class hkDataObjectImpl;
 
-class hkClass
-{
-public:
-	const char* getName() const;
-};
 
 class hkDataObject
 {

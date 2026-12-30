@@ -13,6 +13,7 @@
 #include "BSHandleRefObject.h"
 #include "BSTEventSink.h"
 #include "IAnimationGraphManagerHolder.h"
+#include "types/BSUtilities.h"
 
 // @f4 0x140ca67a0
 namespace ns_ActorUtils_ApplyActorRotation {
@@ -28,10 +29,6 @@ public:
     static NiMatrix3& GetActorOrientation(NiPoint3 const& arRotation, NiMatrix3& arMatrix);
 };
 
-class BSUtilities {
-public:
-    static void RotateVector(NiPoint3& arVector, float afAngle, unsigned int uiAxis);
-};
 
 namespace ActorUtils {
 

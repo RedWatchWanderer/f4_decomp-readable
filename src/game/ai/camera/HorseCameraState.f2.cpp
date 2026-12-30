@@ -5,6 +5,7 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 #include "fields/HorseCameraState.h"
+#include "types/ButtonEvent.h"
 
 // @f4 0x141247800
 namespace ns_HorseCameraState_HandleEvent {
@@ -25,14 +26,6 @@ struct IDEvent
     virtual uint64_t* GetName() = 0;
 };
 
-struct ButtonEvent : IDEvent
-{
-    uint8_t pad18[0x20];
-    uint32_t type;
-    uint8_t pad28[0x10];
-    float value;
-    float heldDownSecs;
-};
 
 struct ThirdPersonState
 {

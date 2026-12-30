@@ -105,10 +105,6 @@ public:
     }
 };
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
 
 class hkProcess {
@@ -140,13 +136,6 @@ struct hkPodArray {
 };
 
 
-template <class KEY, class VAL, class OPS>
-class hkMapBase {
-public:
-    ~hkMapBase();
-    void clearAndDeallocate(hkMemoryAllocator& alloc);
-    uint8_t unk00[0x10];
-};
 
 template <class KEY, class VAL, class OPS, class ALLOC>
 class hkMap : public hkMapBase<KEY, VAL, OPS> {

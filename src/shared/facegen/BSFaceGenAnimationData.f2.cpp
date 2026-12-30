@@ -5,13 +5,10 @@
 #include <math.h>
 #include <string.h>
 #include "SEX.h"
+#include "types/LipSynchAnim.h"
 
 // @f4 0x140667e50
 namespace ns_BSFaceGenAnimationData_UpdateMorphsFromLip {
-class LipSynchAnim {
-public:
-  bool IsOldVersion() const throw();
-};
 struct LipResourceEntry {
   unsigned fileID[3];
   volatile unsigned Ctrl;

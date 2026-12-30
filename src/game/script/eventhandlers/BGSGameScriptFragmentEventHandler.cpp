@@ -23,6 +23,8 @@
 #include "shared/RefCounted.h"
 #include "MemoryManager.h"
 #include "BSTEventSink.h"
+#include "types/TESScenePhaseEvent.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x141307560
 namespace ns_BGSGameScriptFragmentEventHandler_lambda_3917b636_operator_call {
@@ -122,7 +124,6 @@ struct TESPerkEntryRunEvent;
 struct TESQuestStageEvent;
 struct TESSceneActionEvent;
 struct TESSceneEvent;
-struct TESScenePhaseEvent;
 struct TESTopicInfoEvent;
 
 template <class Event>
@@ -480,7 +481,6 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-class ScrapHeap;
 
 namespace BSScript
 {
@@ -628,7 +628,6 @@ private:
 }   // namespace BSScript
 
 // src: PC_PDB_2019 (BSScrapArrayAllocator)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -2444,7 +2443,6 @@ void* std_Callable_base_GameScript_SingleActorArgument_0_ctor_BGSGameScriptFragm
 
 // @f4 0x14130c230
 namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_SingleActorArgument {
-class ScrapHeap;
 
 class MemoryManager {
 public:
@@ -4374,10 +4372,6 @@ void std_Func_class_Reset_alloc_SingleActorArgument(FuncStorage* function, GameS
 
 // @f4 0x14130e480
 namespace ns_std_Func_class_Reset_alloc_SingleObjectRefrHandleArgument {
-class ScrapHeap {
-public:
-    void* Allocate(size_t, size_t) throw();
-};
 
 class MemoryManager {
 public:
@@ -5994,7 +5988,6 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_53c4cd4f_Copy(const ScriptArrayCal
 // @f4 0x141310550
 namespace ns_std_Func_impl_Copy_lambda_5b7ab3e5 {
 class HeapManager;
-class ScrapHeap;
 
 extern HeapManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -6366,7 +6359,6 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_eaa26a7c_Copy(const ScriptArrayCal
 
 // @f4 0x1413108d0
 namespace ns_std_Func_impl_Copy_SingleSimpleArgument_uint {
-class ScrapHeap;
 class MemoryManager { public: ScrapHeap* GetThreadScrapHeap(); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

@@ -16,11 +16,14 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "types/TESClass.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BGSInventoryItem.h"
+#include "types/BGSEquipSlot.h"
 
 // @f4 0x140ca6040
 namespace ns_ActorUtils_CalculateDamageTypeResistances {
 class TESActorBase;
-class TESClass;
 extern TESClass* Actor_GetClass(Actor* self);
 extern TESActorBase* Actor_GetActorBase(const Actor* self);
 extern void Actor_ResetArmorRating(Actor* self);
@@ -48,7 +51,6 @@ public:
 };
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 template<class A, class B> struct BSTTuple {
     A first;
     B second;
@@ -226,15 +228,6 @@ namespace BSContainer
 class TESBoundObject;
 class Actor;
 
-// src: PC_PDB_2019 (BGSInventoryItem, 16 bytes)
-class BGSInventoryItem
-{
-public:
-    bool IsEquipped(unsigned int auiStackID) const;   // BGSInventoryItem::IsEquipped
-
-    TESBoundObject* pObject;
-    void* pStackData;
-};
 
 // src: PC_PDB_2019 (BGSInventoryList: data at 0x58, rwLock at 0x78)
 class BGSInventoryList
@@ -295,7 +288,6 @@ namespace ns_ActorUtils_UnequipItems {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
 class ActorValueInfo;
-class BGSEquipSlot;
 class ActorEquipManager;
 
 class ActorEquipManager;

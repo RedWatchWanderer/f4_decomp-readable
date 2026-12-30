@@ -1,6 +1,7 @@
 // Functions of Havok/common/serialize/packfile/binary/hkPackfileHeader in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkStreamReader.h"
 
 // @f4 0x1417f4bf0
 // src: PC_PDB_2019 0x1417f4bf0 (declaration types; members are read and written at byte offsets)
@@ -43,12 +44,6 @@ void hkPackfileHeader_getSectionHeader_2(void)
 
 // @f4 0x1417f4c60
 namespace ns_hkPackfileHeader_readPredicates {
-class hkStreamReader : public hkReferencedObject
-{
-public:
-    virtual hkBool isOk() const = 0;
-    virtual int read(void* buf, int nbytes) = 0;
-};
 
 class hkPackfileHeader
 {
@@ -99,12 +94,6 @@ hkResult hkPackfileHeader::readPredicates(hkStreamReader* stream, hkArray<unsign
 namespace ns_hkPackfileHeader_readHeader {
 void hkString_memSet(void* dst, int value, int numBytes);  // fills numBytes bytes of dst with value
 
-class hkStreamReader : public hkReferencedObject
-{
-public:
-    virtual hkBool isOk() const = 0;
-    virtual int read(void* buf, int nbytes) = 0;
-};
 
 class hkPackfileHeader
 {

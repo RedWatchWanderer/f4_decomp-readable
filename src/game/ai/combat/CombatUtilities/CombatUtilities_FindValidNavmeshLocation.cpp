@@ -15,12 +15,13 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "shared/FindTriangleForLocationFilter.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/BSNavmeshTriangle.h"
 
 // src: PC_PDB_2019 0x1410b32f0 (function name, parameter and local names, BSPathingLocation layout)
 // Private stand-ins for the navmesh and combat maths types include/ lacks; layouts from the offsets this function reads.
 
-class BSNavmeshInfo;
-class BSPathingCell;
 
 template <class TFirst, class TSecond>
 struct BSTTuple
@@ -145,16 +146,6 @@ unsigned int AddUnique(BSTArray<T, TAllocator>& arArray, const T& arItem, const 
     return uiIndex;
 }
 
-struct BSNavmeshTriangle
-{
-    unsigned short Vertices[3];         // 0x00
-    unsigned short Triangles[3];        // 0x06
-    unsigned int uiExtraInfo;           // 0x0c
-    unsigned int uiFlags;               // 0x10
-    unsigned char ucTraversalFlags;     // 0x14
-    unsigned char ucCover;              // 0x15
-    unsigned short usCoverData;         // 0x16
-};
 
 struct BSNavmeshEdgeVertices
 {

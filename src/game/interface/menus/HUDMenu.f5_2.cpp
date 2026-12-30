@@ -9,6 +9,7 @@
 #include <type_traits>
 #include <math.h>
 #include "NiPointer.h"
+#include "types/NiCamera.h"
 
 // @f4 0x14127a3e0
 namespace ns_PowerArmorGeometry_UpdatePowerArmorHUD {
@@ -849,7 +850,6 @@ public:
     float blue;
 };
 
-class NiCamera;
 
 // Per-frame update request block passed to the 3D processing helper.
 class NiUpdateData

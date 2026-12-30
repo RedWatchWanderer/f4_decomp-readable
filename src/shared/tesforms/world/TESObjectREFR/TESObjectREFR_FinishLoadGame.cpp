@@ -8,6 +8,10 @@
 #include "BSPointerHandle.h"
 #include "BSSimpleList.h"
 #include <float.h>
+#include "types/TESObjectCELL.h"
+#include "types/NiCamera.h"
+#include "types/NavMeshObstacleManager.h"
+#include "types/BaseExtraList.h"
 
 class BGSLoadFormBuffer
 {
@@ -15,12 +19,6 @@ class BGSLoadFormBuffer
     char loadState[0x40];
     unsigned iChangeFlags;
     bool HasChange(unsigned bit) const { return ((iChangeFlags >> bit) & 1) != 0; }
-};
-class TESObjectCELL : public TESForm
-{
-  public:
-    char cellData[0x44 - sizeof(TESForm)];
-    unsigned char cCellState;
 };
 class TESBoundObject : public TESForm
 {
@@ -37,7 +35,6 @@ class DoorTeleportData
   public:
     TESObjectCELL* pTeleportData;
 };
-class NiCamera;
 class NiUpdateData
 {
   public:
@@ -53,12 +50,6 @@ class NiControllerManager
 {
   public:
     static NiControllerManager* GetNiControllerManager(const NiObjectNET*);
-};
-class NavMeshObstacleManager
-{
-  public:
-    void OnDoorOpen(TESObjectREFR*);
-    void OnDoorClose(TESObjectREFR*);
 };
 class BGSInventoryList
 {
@@ -103,15 +94,6 @@ struct ReadGuard
         if (lock)
             lock->UnlockRead();
     }
-};
-class BaseExtraList
-{
-  public:
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
-    bool HasExtra(unsigned char) const;
-    BSExtraData* GetExtraData(unsigned char) const;
 };
 struct CulledBone
 {

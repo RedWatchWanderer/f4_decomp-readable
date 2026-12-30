@@ -12,6 +12,8 @@
 #include "NiAVObject.h"
 #include "BSTEventSink.h"
 #include "shared/NiQuaternion.h"
+#include "types/ScrapHeap.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // @f4 0x14081ce00
 namespace ns_IAnimationGraphManagerHolder_GetAnimationGraphProjectName {
@@ -156,7 +158,6 @@ public:
 };
 
 // The scrap-heap block of a BSScrapArray.  src: f4decomp_symbols.json (BSScrapArrayAllocator::Deallocate)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : pAllocator(nullptr), data(nullptr), capacity(0) {}
@@ -471,7 +472,6 @@ bool Owner::IAnimationGraphManagerHolder_SetAndReinitializeGraphManager(Target* 
 
 // @f4 0x14081dfc0
 namespace ns_IAnimationGraphManagerHolder_NotifyAnimationGraphImpl {
-struct BSAnimationGraphEvent;
 
 
 struct BSIntrusiveRefCounted
@@ -545,7 +545,6 @@ extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // The scrap-heap block of a BSScrapArray.  src: f4decomp_symbols.json (BSScrapArrayAllocator::Deallocate)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : pAllocator(nullptr), data(nullptr), capacity(0) {}
@@ -784,7 +783,6 @@ extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // The scrap-heap block of a BSScrapArray.  src: f4decomp_symbols.json (BSScrapArrayAllocator::Deallocate)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : pAllocator(nullptr), data(nullptr), capacity(0) {}

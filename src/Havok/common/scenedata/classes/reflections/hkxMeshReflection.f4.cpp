@@ -7,6 +7,7 @@
 #include "havok_base.h"
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEventProperty.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141a68f50
 namespace ns_hkArrayUtil_destruct_hkxAttribute {
@@ -180,7 +181,6 @@ hkxAttribute::~hkxAttribute()
 }   // namespace ns_hkxAttribute_dtor
 
 // @f4 0x141a692b0
-namespace ns_hkxAttributeGroup_dtor {
 // Havok 2014.1 hkxAttribute.h
 struct hkxAttribute
 {
@@ -201,7 +201,6 @@ struct hkxAttributeGroup
 hkxAttributeGroup::~hkxAttributeGroup()
 {
 }
-}   // namespace ns_hkxAttributeGroup_dtor
 
 // @f4 0x141a69690
 namespace ns_hkArrayBase_hkxAttribute_clearAndDeallocate {
@@ -342,9 +341,6 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 
 

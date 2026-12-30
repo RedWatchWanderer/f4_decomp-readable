@@ -33,7 +33,6 @@ bool hkFloatParseUtil::equals(float a, float b)
 }   // namespace ns_hkFloatParseUtil_equals_float
 
 // @f4 0x141943410
-namespace ns_hkFloatParseUtil_equals_double {
 class hkFloatParseUtil
 {
 public:
@@ -63,4 +62,3 @@ bool hkFloatParseUtil::equals(double a, double b)
     }
     return typeA != TYPE_FINITE || a == b;
 }
-}   // namespace ns_hkFloatParseUtil_equals_double

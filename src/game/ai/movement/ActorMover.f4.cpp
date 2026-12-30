@@ -10,10 +10,11 @@
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include "BSIntrusiveRefCounted.h"
+#include "types/TESObjectCELL.h"
+#include "types/BSPathingRequest.h"
 
 // @f4 0x140f1ee00
 namespace ns_ActorMover_SetGoal_NiPoint3 {
-class TESObjectCELL;
 class TESWorldSpace;
 class BSPathingAvoidNodeArray;
 
@@ -300,14 +301,6 @@ public:
     T* pPtr;
 };
 
-// src: PC_PDB_2019 (BSPathingRequest::SetActorAvoidanceParametersNoActor)
-class BSPathingRequest : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~BSPathingRequest();
-
-    void SetActorAvoidanceParametersNoActor();
-};
 
 
 // src: PC_PDB_2019 (BSPathing::MakeSimpleRequestFromPath)

@@ -3,11 +3,15 @@
 #include "Actor.h"
 #include "BSFixedString.h"
 #include "Setting.h"
+#include "SEX.h"
+#include "types/Crime.h"
+#include "types/TESAIForm.h"
+#include "types/PACKAGE_DATA.h"
+#include "types/TESPackage.h"
+#include "types/HighProcessData.h"
 
 enum ACTOR_ASSISTANCE : int;
 enum FIGHT_REACTION : int;
-enum SEX : int;
-class Crime;
 class TESActorBase;
 // The primary virtual call at slot 254 tests combat state.
 struct ActorVTable
@@ -28,34 +32,11 @@ class PlayerCharacter : public Actor
     unsigned char : 7;
     unsigned char bEscaping : 1;
 };
-class TESAIForm
-{
-  public:
-    bool HasAnAggroRadius() const;
-};
 class TESActorBase
 {
   public:
     char baseComponents[0xf8];
     TESAIForm ai;
-};
-struct PACKAGE_DATA
-{
-    unsigned iPackFlags;
-    char cPackType;
-};
-class TESPackage
-{
-  public:
-    char formState[0x20];
-    PACKAGE_DATA PackData;
-};
-struct HighProcessData
-{
-    char processState[0x47c];
-    float fReEquipArmorTimer;
-    char equipmentState[0x57a - 0x480];
-    bool bUnequippedArmorToSwim;
 };
 // Actor and process calls pass the receiver first. Both shared classes omit these methods.
 extern class TESPackage* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(AIProcess* self);                // AIProcess::GetRunOncePackage

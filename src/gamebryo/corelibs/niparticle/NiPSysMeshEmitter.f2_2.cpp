@@ -9,6 +9,12 @@
 #include "NiPoint3A.h"
 #include "NiRefObject.h"
 #include <string.h>
+#include "NiExtraData.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "types/BSTriShape.h"
+#include "types/NiBinaryExtraData.h"
+#include "types/NiPSysEmitter.h"
 
 // @f4 0x141c59e00
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -22,7 +28,6 @@ namespace ns_NiPSysMeshEmitter_EmitFromSkinnedFace {
 #define NIPOINT3A_SPECIAL_MEMBERS
 
 
-class NiExtraData;
 namespace BSRandom {
 float Float0To1();
 }
@@ -32,38 +37,11 @@ extern unsigned int WeightedRandom_BinarySearch(float const *apCDF, unsigned int
 extern void GetSkinnedVertex(class BSTriShape *apGeom, unsigned int auiIndex, class NiPoint3A &aVertex,
                           class NiPoint3A &aNormal);
 extern void NiPoint3_UnitizeVector(class NiPoint3 &v);
-class NiObjectNET : public NiRefObject {
-public:
-  NiExtraData *GetExtraData(const BSFixedString &kKey) const;
-};
 
-class NiAVObject : public NiObjectNET {
-public:
-  char objectState[0x120 - sizeof(NiObjectNET)];
-};
 
-class BSTriShape : public NiAVObject {
-public:
-  char geometryState[0x40];
-  unsigned int TriangleCount;
-  unsigned short VertexCount;
-};
 
-class NiExtraData : public NiRefObject {
-public:
-  BSFixedString m_kName;
-};
 
-class NiBinaryExtraData : public NiExtraData {
-public:
-  char *m_pcBinaryData;
-};
 
-class NiPSysEmitter {
-public:
-  virtual ~NiPSysEmitter();
-  char emitterState[0x70 - 8];
-};
 
 class NiPSysMeshEmitter : public NiPSysEmitter {
 public:

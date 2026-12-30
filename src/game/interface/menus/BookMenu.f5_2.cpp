@@ -18,6 +18,16 @@
 #include "NiPointer.h"
 #include "shared/BSInputEventUser.h"
 #include "BSScaleformExternalTexture.h"
+#include "types/NiRTTI.h"
+#include "types/NiTimeController.h"
+#include "NiObject.h"
+#include "types/IUIMessageData.h"
+#include "shared/SWFToCodeFunctionHandler.h"
+#include "types/BSGFxShaderFXTarget.h"
+#include "types/ButtonHintBar.h"
+#include "types/BSAnimationGraphManager.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSGeometry.h"
 
 // @f4 0x141257b90
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -64,10 +74,8 @@ public:
 
 
 
-class NiRTTI;
 class NiCamera;
 class NiNode;
-class NiTimeController;
 
 class NiUpdateData {
 public:
@@ -83,10 +91,6 @@ public:
     unsigned int uiFadeNodeDepth;   // 0x18
 };
 
-class NiObject : public NiRefObject {
-public:
-    virtual const NiRTTI* GetRTTI() const;   // slot 2
-};
 
 class NiAVObject : public NiObject {
 public:
@@ -286,7 +290,6 @@ enum UI_MESSAGE_RESULTS {
     kPassOn = 2
 };
 
-class IUIMessageData;
 
 class UIMessage {
 public:
@@ -298,22 +301,12 @@ public:
     UI_MESSAGE_TYPE eType;   // 0x10
 };
 
-class IUIMessageData : public UIMessage {
-};
 
 class BSUIScaleformData : public IUIMessageData {
 public:
     Scaleform::GFx::Event* pScaleformEvent;   // 0x18
 };
 
-class SWFToCodeFunctionHandler {
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    virtual void UnmappedSlot01();
-    virtual void MapCodeObjectFunctions();
-
-    int RefCount;            // 0x8 (Scaleform RefCountBase)
-};
 
 
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
@@ -335,8 +328,6 @@ public:
 };
 
 // src: RTTI; only the size (0xe0) is used here
-class BSGFxShaderFXTarget;
-class ButtonHintBar;
 class GameMenuBase : public IMenu {
 public:
     BSTArrayHeapAllocator ShaderFXObjectsAllocator;   // 0x70
@@ -354,7 +345,6 @@ public:
     unsigned long long uiUnkD8;                       // 0xd8
 };
 
-class BSAnimationGraphManager;
 class SimpleAnimationGraphManagerLoadingTask;
 class SimpleAnimationGraphManagerHolder {
 public:
@@ -366,8 +356,6 @@ public:
     SimpleAnimationGraphManagerLoadingTask* spAnimationLoadingTask;
 };
 
-struct BSAnimationGraphEvent;
-class BSGeometry;
 
 namespace JobListManager {
 enum RUNNING_STATE {

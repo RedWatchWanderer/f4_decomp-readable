@@ -12,6 +12,9 @@
 #include <intrin.h>
 #include "BSPointerHandle.h"
 #include "shared/AlwaysMatchFunctor.h"
+#include "shared/HandleManager.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpMaterialIdBaseDiscriminant.h"
 
 // @f4 0x140835460
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -432,7 +435,6 @@ public:
         NiPointer<BSHandleRefObject> spPointer;
     };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
@@ -620,10 +622,7 @@ void AttractionObjectLOSManager::ProcessAttractionObjectLOSQueue() {
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140836480
-namespace ns_SpecificItemCollector_ctor_CFilter {
-struct hknpBodyIdBaseDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffffu, hknpBodyIdBaseDiscriminant> hknpBodyId;
-struct hknpMaterialIdBaseDiscriminant;
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdBaseDiscriminant> hknpMaterialId;
 
 extern const hkSingleFloat32 g_vectorfConstants_34_m128_f32_0;
@@ -728,4 +727,3 @@ SpecificItemCollector::SpecificItemCollector(CFilter& arFilter)
 {
     Init(arFilter);
 }
-}   // namespace ns_SpecificItemCollector_ctor_CFilter

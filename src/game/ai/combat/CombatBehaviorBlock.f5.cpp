@@ -14,6 +14,9 @@
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
+#include "NiPointer.h"
+#include "types/BGSAttackData.h"
 
 // @f4 0x1410f2020
 namespace ns_CombatBehaviorBlockAttack_Exit {
@@ -52,16 +55,6 @@ public:
 };
 
 class TESFileArray;
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -70,32 +63,6 @@ class Actor : public TESObjectREFR
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class BSPointerHandleManagerEntry
 {
@@ -261,16 +228,6 @@ public:
 };
 
 class TESFileArray;
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -279,32 +236,6 @@ class Actor : public TESObjectREFR
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class BSPointerHandleManagerEntry
 {
@@ -885,7 +816,6 @@ public:
     static bool Execute(Actor*, ANIM, ActionInput::Data);
 };
 
-class BGSAttackData;
 
 class CombatUtilities
 {

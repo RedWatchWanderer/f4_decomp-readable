@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
 
 // @f4 0x141e1b0e0
 #pragma push_macro("BSTALIGNEDHEAPARRAYALLOCATOR_SPECIAL_MEMBERS")
@@ -31,7 +32,6 @@ public:
   ~MemoryContextScope() { etMemContextS = previous; }
 };
 
-struct hknpBodyIdBaseDiscriminant;
 
 typedef hkHandle<unsigned short, 0xffff, struct hknpMaterialIdDiscriminant> hknpMaterialId;
 struct hknpCollisionResult {

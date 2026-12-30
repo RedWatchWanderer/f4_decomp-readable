@@ -6,6 +6,7 @@
 #include <new>
 #include "BSTEventSink.h"
 #include "NiPointer.h"
+#include "types/NiNode.h"
 
 // @f4 0x140a02df0
 namespace ns_HUDScreenModel_ctor {
@@ -69,7 +70,6 @@ public:
     static T* BSTSingletonSDMBase_pinstanceS_HUDScreenModel;
 };
 
-class NiNode;
 // The engine's resource loaders.  src: PC_PDB_2019 (namespace and class names)
 namespace BSResource {
     enum ErrorCode {

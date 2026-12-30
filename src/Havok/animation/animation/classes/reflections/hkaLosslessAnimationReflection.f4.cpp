@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "havok_base.h"
+#include "types/hkaAnimation.h"
 
 // @f4 0x141e133e0
 namespace ns_hkaLosslessCompressedAnimation_dtor {
@@ -37,11 +38,6 @@ struct hkVec16 {
     uint8_t unk00[0x10];
 };
 
-class hkaAnimation {
-public:
-    virtual ~hkaAnimation();
-    uint8_t unk08[0x30];
-};
 
 class hkaLosslessCompressedAnimation : public hkaAnimation {
 public:

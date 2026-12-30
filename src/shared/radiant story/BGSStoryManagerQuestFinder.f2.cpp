@@ -2,11 +2,14 @@
 #include "f4_common.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
+#include "types/BGSStoryManagerBranchNode.h"
+#include "types/BGSStoryEvent.h"
+#include "Actor.h"
+#include "shared/BGSPackageDataList.h"
 
 // @f4 0x1407f2680
 namespace ns_BGSStoryManagerQuestFinder_VisitQuestNode {
 class BGSStoryManagerQuestFinder;
-class BGSStoryManagerBranchNode;
 class BGSStoryManagerQuestNode;
 // The story manager tree visitor.  src: PC_PDB_2019
 class BGSStoryManagerTreeVisitor {
@@ -72,9 +75,6 @@ public:
 class BGSStoryManagerQuestNode : public BGSStoryManagerTreeForm {
 };
 // The parameters of a condition test.  src: PC_PDB_2019 (the constructor)
-class BGSStoryEvent;
-class Actor;
-class BGSPackageDataList;
 struct ConditionCheckParams {
     ConditionCheckParams() {}
     TESObjectREFR* pSubject;

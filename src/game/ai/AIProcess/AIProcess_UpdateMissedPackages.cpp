@@ -11,15 +11,24 @@
 #include "NiPointer.h"
 #include "Setting.h"
 #include "shared/TESPackageData.h"
+#include "types/TESCombatStyle.h"
+#include "types/BGSIdleCollection.h"
+#include "types/TESConditionItem.h"
+#include "types/Calendar.h"
+#include "types/PackageLocation.h"
+#include "types/ExtraDataList.h"
+#include "types/IVisitProcedures.h"
+#include "types/BGSListForm.h"
+#include "types/CachedValues.h"
+#include "types/HighProcessData.h"
+#include "types/MiddleHighProcessData.h"
+#include "types/MiddleLowProcessData.h"
+#include "types/ObjectstoAcquire.h"
 
 // src: PC_PDB_2019 0x140e282a0 (function name, parameters and locals)
 // The package layout below is inferred from its use during the update; the visitor layout is the PDB's.
 class TESWorldSpace;
 class TESQuest;
-class TESCombatStyle;
-class BGSIdleCollection;
-class TESConditionItem;
-class Calendar;
 class PlayerCharacter : public Actor {};
 extern NiPointer<PlayerCharacter> pPlayer;
 
@@ -190,12 +199,6 @@ public:
     TESConditionItem* pHead;
 };
 
-class PackageLocation
-{
-public:
-    TESObjectCELL* GetAsInteriorCell(Actor&) const;
-    TESObjectREFR* GetLocReference() const;
-};
 
 enum PACKAGE_OBJECT_TYPE {};
 class PackageTarget
@@ -242,11 +245,6 @@ public:
     TESQuest* pOwningQuest;
 };
 
-class ExtraDataList
-{
-public:
-    void AddBadPositionExtra();
-};
 
 // src: PC_PDB_2019 0x140716e10
 class IAIWorldLocation
@@ -281,11 +279,6 @@ class IPackageDataAIWorldLocationHandle
 public:
     virtual ~IPackageDataAIWorldLocationHandle();
     virtual const IAIWorldLocation* AllocateLocation(AIWorldLocationContext&) const;
-};
-class IVisitProcedures
-{
-public:
-    virtual ~IVisitProcedures() {}
 };
 // src: PC_PDB_2019 BGSVisitProceduresInitActorLocation (members at their offsets; the size, 0x28)
 class BGSVisitProceduresInitActorLocation : public IVisitProcedures
@@ -361,12 +354,6 @@ public:
     MEM_CONTEXT iOldMemContext;
 };
 
-class BGSListForm;
-class CachedValues;
-struct HighProcessData;
-struct MiddleHighProcessData;
-struct MiddleLowProcessData;
-struct ObjectstoAcquire;
 
 // src: PC_PDB_2019 AIProcess (members at their offsets; the size, 0xe8; the methods and their parameters)
 class AIProcess

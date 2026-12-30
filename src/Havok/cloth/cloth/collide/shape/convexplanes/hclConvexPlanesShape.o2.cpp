@@ -2,6 +2,7 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclConvexPlanesShape
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hclShape.h"
 
 // @f4 0x141f84f80
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -10,7 +11,6 @@
 #pragma push_macro("hkSse_floatThree")
 #pragma push_macro("hkSse_floatTwo")
 #pragma push_macro("hkVector4Comparison_maskToLastIndex")
-namespace ns_hclConvexPlanesShape_getClosestPoint {
 #define hkVector4Comparison_maskToLastIndex hkVector4Comparison_maskToLastIndex_2
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclConvexPlanesShape
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
@@ -18,9 +18,6 @@ namespace ns_hclConvexPlanesShape_getClosestPoint {
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #define g_vectorfConstants g_vectorfConstants_2
 
-class hclShape : public hkReferencedObject {
-  int m_type;
-};
 class hclConvexPlanesShape : public hclShape {
   hkArray<hkVector4f> m_planeEquations;
   hkTransformf m_localFromWorld, m_worldFromLocal;
@@ -92,7 +89,6 @@ void hclConvexPlanesShape::getClosestPoint(
   const hkVector4f pointOnSurfaceInput = pointOnSurface;
   pointOnSurface._setTransformedPos(transform, pointOnSurfaceInput);
 }
-}   // namespace ns_hclConvexPlanesShape_getClosestPoint
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")

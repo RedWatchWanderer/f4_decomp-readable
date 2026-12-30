@@ -12,6 +12,9 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "shared/hkRefObj.h"
+#include "types/hkLocalFrame.h"
+#include "types/hkLocalFrameCollector.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141ef3700
 namespace ns_hkbSenseHandleModifier_activate {
@@ -176,7 +179,6 @@ struct hkRefPtr {
     }
 };
 
-class hkLocalFrame;
 class hkbCharacter;
 struct hkbSenseHandleModifier {
     uint8_t unk00[0x68];
@@ -402,20 +404,7 @@ namespace ns_hkbSenseHandleModifier_senseInSkeleton {
 
 class hkbCharacter;
 
-class hkLocalFrameCollector
-{
-public:
-    virtual void v0();
-};
 
-class hkLocalFrame : public hkReferencedObject
-{
-public:
-    virtual void getLocalTransform();
-    virtual void setLocalTransform();
-    virtual void getLocalPosition();
-    virtual void getNearbyFrames(const hkVector4f& target, float maxDistance, hkLocalFrameCollector& collector) const;
-};
 
 class hkbClosestLocalFrameCollector : public hkLocalFrameCollector
 {
@@ -658,7 +647,6 @@ Object2* hkbSenseHandleModifier_Range_ctor(Object2* apArg1, Object* apArg2)
 
 // @f4 0x141ef5360
 namespace ns_hkArray_hkbSenseHandleModifier_Range_hkContainerHeapAllocator_dtor {
-class hkBaseObject { public: virtual ~hkBaseObject() {} };
 
 class hkMemoryAllocator {
 public:
@@ -996,9 +984,6 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 class hkbEventBase
 {
@@ -1088,11 +1073,6 @@ void hkArray::hkArray_clearAndDeallocate_hkbSenseHandleModifier()
 
 // @f4 0x141ef5a10
 namespace ns_hkArrayBase_hkbSenseHandleModifier_Range_copy {
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() throw() {}
-};
 
 
 class hkbEventPayload : public hkReferencedObject

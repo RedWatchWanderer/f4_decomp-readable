@@ -11,6 +11,9 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "havok_base.h"
+#include "hkbContext.h"
+#include "hkbGeneratorOutput.h"
+#include "types/hkBinaryReal.h"
 
 // @f4 0x1419bf8c0
 namespace ns_hkbnpCharacterProxyController_ctor {
@@ -137,14 +140,8 @@ namespace ns_hkbnpCharacterProxyController_applyVelocityModifiers {
 // hkbnpCharacterProxyController::applyVelocityModifiers: uses the character controller's velocity modifiers.
 // src: symbol map (?applyVelocityModifiers@hkbnpCharacterProxyController@@UEAAX...)
 
-class hkbContext;
-class hkbGeneratorOutput;
 class hkVector4f;
 
-struct hkBinaryReal
-{
-    float m_value;
-};
 
 class hkbnpCharacterController
 {

@@ -53,6 +53,16 @@
 #include "NiRefObject.h"
 #include "shared/BSTScatterTableTraits.h"
 #include "shared/BSTScatterTableScrapAllocator.h"
+#include "types/NiNode.h"
+#include "types/hkbEventPayload.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/hkbSymbolIdMap.h"
+#include "types/hkLoader.h"
+#include "types/hkbAssetLoader.h"
+#include "types/hkbAnimationBindingSet.h"
+#include "types/LoadedBehavior.h"
+#include "types/BSBoneLODSetting.h"
 
 // @f4 0x141702da0
 namespace ns_BShkbUtils_LoadBehaviorProject {
@@ -552,7 +562,6 @@ void BShkbUtils_LinkSubBehavior(State* state, void* source, bool value)
 // @f4 0x141703b00
 namespace ns_BShkbUtils_ClearLoadedBehaviorInfo {
 struct hkbNode;
-struct hkbSymbolIdMap;
 struct hkbStateMachine;
 struct hkbBehaviorReferenceGenerator;
 
@@ -1313,22 +1322,6 @@ public:
     MEM_CONTEXT eOldContext;
 };
 
-class hkLoader : public hkReferencedObject {
-public:
-    virtual ~hkLoader();
-    virtual void* load(void*, void*);
-    virtual void* load(void*, void*, void*);
-    virtual void* load(void*, void*, void*, void*);
-    virtual void* load(const char*);
-    virtual void* load(const char*, void*);
-    virtual void* load(const char*, void*, void*);
-    virtual void* load(const char*, void*, void*, void*);
-    virtual void* load(int, int);
-
-    void* m_loadedDataPtr;
-    int32_t m_loadedDataSize;
-    int32_t m_loadedDataCapacity;
-};
 
 namespace BSResource {
 
@@ -1486,10 +1479,6 @@ public:
     virtual ~hkbAssetLoader() {}
 };
 
-class BSTObjectArenaScrapAlloc {
-public:
-    ScrapHeap* pScrapHeap;
-};
 
 extern "C" void BSTObjectArena_dtor_BSResourceAssetLoader(void* apArena) throw();
 
@@ -1879,7 +1868,6 @@ struct GlobalTransitionData_stub
     hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64> > m_map;    // 0x50
 };
 
-struct BSTObjectArenaScrapAlloc {};
 
 template <class T>
 struct BSTScrapSet
@@ -2329,8 +2317,6 @@ struct hkbProjectStringData : hkReferencedObject
 
 struct hkbCharacterStringData : hkReferencedObject { };
 struct hkbBehaviorGraph : hkReferencedObject { };
-struct hkbAssetLoader : hkReferencedObject { };
-struct hkbAnimationBindingSet : hkReferencedObject { };
 struct hkaSkeleton : hkReferencedObject { };
 
 struct hkbProjectData : hkReferencedObject
@@ -2853,14 +2839,7 @@ namespace ns_AddUnique_LoadedBehavior_BSTObjectArenaScrapAlloc_32 {
 // One arena element: an intrusive smart pointer to a behaviour graph.
 // src: PC_PDB_2019 type (LoadedBehavior)
 class hkbBehaviorGraph;
-struct LoadedBehavior {
-    hkbBehaviorGraph* m_pObject;   // +0x00 (BSTSmartPointer)
-};
 
-// The scrap-allocator base.  src: PC_PDB_2019 type
-struct BSTObjectArenaScrapAlloc {
-    uint8_t m_pad000[8];
-};
 
 // src: PC_PDB_2019 (BSTObjectArena<LoadedBehavior,BSTObjectArenaScrapAlloc,32>)
 template <class T, class Alloc, unsigned int N>
@@ -2912,11 +2891,6 @@ template unsigned int AddUnique<LoadedBehavior, BSTObjectArenaScrapAlloc, 32>(
 namespace ns_ArrayPartitionRecursive_BSBoneLODSetting {
 // src: PC_PDB_2019 0x1417091c0
 
-struct BSBoneLODSetting {
-	float fDistanceSquared;
-	unsigned short usBoneCount;
-	bool bFootIKEnabled;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -4244,7 +4218,6 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_BSTScatterTableScrapAllocator_B
 
 // @f4 0x14170acb0
 namespace ns_hkArrayUtil_constructWithCopy_hkbAnimationBindingWithTriggers_Trigger {
-class hkbEventPayload : public hkReferencedObject {};
 class hkbEventProperty {
 public:
   int m_id;
@@ -4523,7 +4496,6 @@ void* BSTObjectArena_ctor_BSResourceAssetLoader(void* apArg1)
 
 // @f4 0x14170b1a0
 namespace ns_BSTScatterTableBase_ctor_BSFixedString_BSTScatterTableScrapAllocator_uint {
-class ScrapHeap;
 struct MemoryManager {
     ScrapHeap* GetThreadScrapHeap();
 };
@@ -6839,12 +6811,6 @@ struct EntryQueueSet {
     }
 };
 
-class ScrapHeap;
-class BSTObjectArenaScrapAlloc {
-public:
-    void Deallocate(void* p) const;
-    ScrapHeap* pAllocatorState;
-};
 
 struct AssetLoaderEntry {
     void* pOwner;
@@ -6987,7 +6953,6 @@ void BSTObjectArena_ClearFront_int(RefCursor* self, bool releasePage)
 
 // @f4 0x14170da80
 namespace ns_BSTObjectArena_ClearFront_BSResourceAssetLoader {
-class BSAnimationDBData;
 namespace BShkbHkxDB {struct DBTraits;}
 namespace BSResource {
 struct EntryBase {};
@@ -7036,8 +7001,6 @@ public:
     };
 };
 }
-class ScrapHeap;
-class BSTObjectArenaScrapAlloc {public:ScrapHeap* heap;};
 void BSTObjectArena_RemoveHeadPage_BSResourceAssetLoader(void*,bool);
 template<class T,class Allocator,unsigned int Count>class BSTObjectArena:public Allocator {
 public:
@@ -9227,8 +9190,6 @@ public:
 
 
 
-class NiNode : public NiRefObject {
-};
 
 // src: PC_PDB_2019 (class name).  Reasoned fields: the bone node and its index (unset = -1).
 class BSFlattenedBoneRef {

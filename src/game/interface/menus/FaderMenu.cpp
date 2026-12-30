@@ -16,6 +16,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/BSGFxShaderFXTarget.h"
+#include "types/IUIMessageData.h"
 
 // @f4 0x14126d4e0
 namespace ns_FaderMenu_dtor {
@@ -146,7 +147,6 @@ enum UI_MESSAGE_RESULTS {
     kMessageResult_PassOn = 2,
 };
 
-class IUIMessageData;
 
 // A message to a menu.  src: PC_PDB_2019 (class name and layout)
 class UIMessage {
@@ -160,9 +160,6 @@ public:
     UI_MESSAGE_TYPE eType;        // +10
 };
 
-// The data of a UI message.  src: PC_PDB_2019 (class name)
-class IUIMessageData : public UIMessage {
-};
 
 class BSString;
 

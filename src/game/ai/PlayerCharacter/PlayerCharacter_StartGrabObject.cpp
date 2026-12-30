@@ -19,11 +19,11 @@
 #include "BSExtraData.h"
 #include "BSHandleRefObject.h"
 #include "shared/BSAutoLockWriteLockPolicy.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // src: PDB 1.10.155 (class, struct, member, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent
 {
     struct Event;

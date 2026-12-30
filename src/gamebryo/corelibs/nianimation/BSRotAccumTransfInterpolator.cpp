@@ -7,6 +7,9 @@
 #include "NiRefObject.h"
 #include "shared/NiQuaternion.h"
 #include "fields/BSRotAccumTransfInterpolator.h"
+#include "types/NiStream.h"
+#include "types/NiTransformInterpolator.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c49290
 void NiTransformInterpolator_LoadBinary();
@@ -50,13 +53,7 @@ void BSRotAccumTransfInterpolator_RegisterStreamables(void)
 
 // @f4 0x141c49300
 namespace ns_BSRotAccumTransfInterpolator_SaveBinary {
-class NiStream;
 
-class NiTransformInterpolator
-{
-public:
-    virtual void SaveBinary(NiStream& arStream);
-};
 
 class BSRotAccumTransfInterpolator : public NiTransformInterpolator
 {
@@ -425,7 +422,6 @@ BSRotAccumTransfInterpolator* BSRotAccumTransfInterpolator::BSRotAccumTransfInte
 
 // @f4 0x141c49a40
 namespace ns_BSRotAccumTransfInterpolator_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSRotAccumTransfInterpolator_ms_RTTI;
 
 class BSRotAccumTransfInterpolator {

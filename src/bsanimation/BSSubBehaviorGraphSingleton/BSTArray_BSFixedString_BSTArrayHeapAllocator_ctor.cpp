@@ -6,22 +6,15 @@
 #include "BSFixedString.h"
 #include <new>
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // src: PC_PDB_2019 0x141711830 (function name, parameter)
 // src: PDB 1.10.155 (class, struct, member, method and layout names of the stand-in types; template parameter names are ours)
 
 // src: PDB 1.10.155 (class ScrapHeap, only as declared here)
-class ScrapHeap;
 
 
-// src: PDB 1.10.155 (struct BSTObjectArenaScrapAlloc: base, the constructors, the assignment, the size 0x8)
-struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAlloc(const BSTObjectArenaScrapAlloc&);
-    BSTObjectArenaScrapAlloc();
-    ~BSTObjectArenaScrapAlloc();
-    const BSTObjectArenaScrapAlloc& operator=(const BSTObjectArenaScrapAlloc&);
-};
 
 // src: PDB 1.10.155 (class template BSTObjectArena: base, the nested Page and Iterator, members at their offsets, the size 0x40)
 template <class T, class TAllocator, unsigned int PageItems>

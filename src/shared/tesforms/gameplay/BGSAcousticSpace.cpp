@@ -9,6 +9,8 @@
 #include "shared/IFormFactory.h"
 #include "shared/ScrapBuffer.h"
 #include "shared/TESModel.h"
+#include "types/BGSReverbParameters.h"
+#include "types/TESRegion.h"
 
 // @f4 0x14049e970
 namespace ns_BGSAcousticSpace_ctor {
@@ -564,7 +566,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_BGSReverbParameters_DEFINED
 #define F4_FORM_REFERENCE_BGSReverbParameters_DEFINED
-class BGSReverbParameters : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);
@@ -603,7 +604,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_TESRegion_DEFINED
 #define F4_FORM_REFERENCE_TESRegion_DEFINED
-class TESRegion : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);
@@ -679,9 +679,6 @@ ConcreteFormFactory<BGSAcousticSpace, 19>::~ConcreteFormFactory()
 
 // @f4 0x14049f060
 namespace ns_TESForm_DefaultFormIDResolver_BGSReverbParameters_operator_call {
-// src: RTTI
-class BGSReverbParameters : public TESForm {
-};
 
 struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
@@ -695,9 +692,6 @@ BGSReverbParameters* TESForm_DefaultFormIDResolver_BGSReverbParameters_operator_
 
 // @f4 0x14049f090
 namespace ns_TESForm_DefaultFormIDResolver_TESRegion_operator_call {
-// src: RTTI
-class TESRegion : public TESForm {
-};
 
 struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);

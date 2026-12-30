@@ -2,6 +2,9 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hknpStaticCompoundShapeInternals.h"
+#include "types/hknpShapeKeyMask.h"
+#include "types/hknpCompoundShapeKeyMask.h"
 
 // @f4 0x1415487e0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -19,10 +22,7 @@ namespace ns_hkcdTreeQueries_IfProcessChildren_Default_call_hknpStaticCompoundSh
 
 class hknpCompoundShape;
 class hknpStaticCompoundShape;
-class hknpStaticCompoundShapeInternals;
 
-struct hknpShapeKeyMask : public hkBaseObject { };
-struct hknpCompoundShapeKeyMask : public hknpShapeKeyMask { };
 struct hknpCompoundShapeInternalsKeyMask : public hknpCompoundShapeKeyMask
 {
     const hknpCompoundShape* m_shape;
@@ -173,10 +173,7 @@ namespace ns_hkcdTreeQueries_IfProcessChildren_Default_call_hknpStaticCompoundSh
 
 class hknpCompoundShape;
 class hknpStaticCompoundShape;
-class hknpStaticCompoundShapeInternals;
 
-struct hknpShapeKeyMask : public hkBaseObject { };
-struct hknpCompoundShapeKeyMask : public hknpShapeKeyMask { };
 struct hknpCompoundShapeInternalsKeyMask : public hknpCompoundShapeKeyMask
 {
     const hknpCompoundShape* m_shape;

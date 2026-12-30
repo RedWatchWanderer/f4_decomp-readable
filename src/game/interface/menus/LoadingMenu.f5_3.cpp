@@ -7,14 +7,13 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include <math.h>
+#include "types/NiNode.h"
 
 // @f4 0x141298ed0
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
 namespace ns_LoadingMenu_AdjustPan {
 #define NIPOINT2_SPECIAL_MEMBERS
 
-class NiNode;
-class NiNode : public NiAVObject {};
 
 struct LoadingModelEntry {
   char NameID[12];

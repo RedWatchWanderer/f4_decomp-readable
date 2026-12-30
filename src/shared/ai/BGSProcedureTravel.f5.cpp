@@ -15,6 +15,10 @@
 #include <intrin.h>
 #include "Actor.h"
 #include "shared/BGSEquipIndex.h"
+#include "types/BGSAIOperationsMeter.h"
+#include "types/PackageLocation.h"
+#include "types/EquippedItemData.h"
+#include "types/BGSEquipSlot.h"
 
 // @f4 0x140702c70
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -27,10 +31,8 @@ namespace ns_BGSProcedureTravelExecState_ProcessHigh {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
 class ActorEquipManager;
-class BGSAIOperationsMeter;
 class BGSProcedureTravelExecState;
 class BSPathingAvoidNodeArray;
-class PackageLocation;
 class TESObjectCELL;
 class TESWorldSpace;
 
@@ -277,8 +279,6 @@ public:
   virtual ~TBO_InstanceData();
   volatile long uiRefCount;
 };
-class EquippedItemData : public NiRefObject {};
-class BGSEquipSlot;
 struct BGSObjectInstance {
   TESForm *pObject;
   BSTSmartPointer<TBO_InstanceData> spInstanceData;

@@ -33,6 +33,19 @@
 #include "NiAVObject.h"
 #include "shared/BSGFxDisplayObject.h"
 #include "fields/HUDLocationText.h"
+#include "types/HUDDirectionalHitIndicatorDataArray.h"
+#include "types/HUDData.h"
+#include "types/BSInputEnableManager.h"
+#include "types/NiCamera.h"
+#include "types/BSAnimationGraphChannel.h"
+#include "types/BSAnimationGraphManager.h"
+#include "types/BShkbAnimationGraph.h"
+#include "types/HUDModeInitParams.h"
+#include "types/HUDDirectionalHitIndicatorData.h"
+#include "shared/UsesBSGFXFunctionHandler.h"
+#include "types/UserEventEnabledEvent.h"
+#include "types/HUDDataBase.h"
+#include "types/BSFixedStringCS.h"
 
 // @f4 0x141278970
 namespace ns_HUDMenu_ctor {
@@ -496,17 +509,6 @@ public:
     uint64_t unk20;
 };
 
-// A message to the HUD.  src: PC_PDB_2019 HUDData (layout)
-class HUDData : public Unknown_DataBase {
-public:
-    const char* String;
-    BSFixedString FixedStringData;
-    uint32_t hPickRefFar;
-    bool bFlag;
-    uint32_t uiValue;
-    uint32_t uiValue2;
-    float fValue;
-};
 
 // GameMenuBase, the base of the game's menus (224 bytes).  src: PC_PDB_2019 GameMenuBase (size)
 class Unknown_MenuBase {
@@ -987,11 +989,6 @@ __forceinline UI* GetUI()
     return BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 }
 
-class BSInputEnableManager
-{
-public:
-    bool UserEventEnabled(unsigned int auiEvent) const;
-};
 extern "C" BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 class Actor;
@@ -1462,7 +1459,6 @@ private:
 
 
 
-class NiCamera;
 
 // src: PDB 1.10.155 (members, the constructor and its parameters)
 class NiUpdateData
@@ -2059,9 +2055,6 @@ private:
     BSSpinLock DataLock;
 };
 
-class BSAnimationGraphChannel;
-class BSAnimationGraphManager;
-class BShkbAnimationGraph;
 template <class TArrElem> class BSScrapArray;
 template <class TSmartVal, template <class> class TSmartRef> class BSTSmartPointer;
 template <class TRefObj> struct BSTSmartPointerIntrusiveRefCount;
@@ -2672,7 +2665,6 @@ public:
 };
 
 // The HUD modes a HUD part shows in.  src: PC_PDB_2019 (struct name)
-struct HUDModeInitParams;
 
 // One part of the HUD.  src: PC_PDB_2019 (class name); size src: reasoned (the first member of each part at +0xF8)
 class HUDComponentBase : public BSGFxShaderFXTarget {
@@ -2904,7 +2896,6 @@ public:
 };
 
 // One directional hit indicator's data.
-struct HUDDirectionalHitIndicatorData;
 
 // The hit indicators the component currently holds.  src: PC_PDB_2019 (declaration of ProcessActiveDirectionalHits)
 class HUDDirectionalHitIndicatorDataArray
@@ -3170,9 +3161,6 @@ class Value {
 }
 }
 
-class UsesBSGFXFunctionHandler {
-    uintptr_t functionHandlerState[3];
-};
 
 class BSGFxObject : public Scaleform::GFx::Value, public UsesBSGFXFunctionHandler {};
 
@@ -3187,9 +3175,7 @@ private:
 };
 
 struct ApplyColorUpdateEvent;
-class UserEventEnabledEvent;
 struct RequestHUDModesEvent;
-class HUDDataBase;
 enum BSEventNotifyControl { kContinue, kStop };
 
 
@@ -3273,13 +3259,6 @@ public:
     }
 };
 
-class SWFToCodeFunctionHandler {
-public:
-    virtual ~SWFToCodeFunctionHandler();
-
-private:
-    unsigned char handlerState[8];
-};
 
 
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
@@ -3535,23 +3514,6 @@ class DirectionalHitIndicatorResultEvent;
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
 struct BSTValueEventValue;
-// A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
-    ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
-
-    // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
-
-    // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
-    // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_dtor();
-
-    void* data;
-};
 
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -3648,23 +3610,6 @@ class ExplosiveIndicatorResultEvent;
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
 struct BSTValueEventValue;
-// A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
-    ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
-
-    // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
-
-    // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
-    // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_dtor();
-
-    void* data;
-};
 
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -4035,15 +3980,6 @@ struct BSTOptional {
 // src: modding community (Buffout 4 PDB)
 class DirectionalHitIndicatorResultEvent;
 
-// The directional hit indicators to show.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (24
-// bytes: a BSTArray)
-struct HUDDirectionalHitIndicatorDataArray {
-    void* data;
-    uint32_t capacity;
-    uint32_t pad0C;
-    uint32_t size;
-    uint32_t pad14;
-};
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>

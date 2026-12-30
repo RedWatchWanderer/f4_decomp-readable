@@ -26,6 +26,9 @@
 #include "shared/DetectionLevels.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ActorHandle.h"
+#include "types/CombatDialogueManager.h"
+#include "types/BGSWorldLocation.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x141024ba0
 namespace ns_CombatSearchLocation_GetModifiedScore {
@@ -74,7 +77,6 @@ namespace ns_CombatGroup_UpdateDetection {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
 class CombatTarget;
-class CombatDialogueManager;
 class Pathing;
 class PlayerCharacter;
 
@@ -882,12 +884,6 @@ bool PositionMemory::CombatGroup_GetTargetLastSeenLocation(TESObjectREFR* a_ref,
 namespace ns_CombatGroup_GetTargetLastSuspectedLocation {
 
 
-class BGSWorldLocation
-{
-public:
-	NiPoint3 Point;
-	TESForm* pSpace;
-};
 
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -966,10 +962,6 @@ bool CombatGroup::GetTargetLastSuspectedLocation(Actor* apTarget, BGSWorldLocati
 
 // @f4 0x141029010
 namespace ns_CombatGroup_GetMaxTargetDetectionLevel {
-struct BGSWorldLocation {
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 struct DetectionLevels {
     short sVisualLevel;
     short sSoundLevel;
@@ -1149,12 +1141,6 @@ public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arOut) throw();
 };
 
-class BGSWorldLocation {
-public:
-    NiPoint3 Point;
-    TESForm* pSpace;
-    float GetDistanceSquared(BGSWorldLocation const& arOther) const throw();
-};
 
 struct BSHandleRefObject {
     void** m_vtable;
@@ -1816,10 +1802,6 @@ void CombatGroup::CalculateDetectionLevel(CombatTarget* apCombatTarget) const
 namespace ns_CombatGroup_UpdateTargets {
 // src: PDB 1.10.155
 class TESForm;
-struct BGSWorldLocation {
-    NiPoint3 Point;     // 0x00
-    TESForm* pSpace;       // 0x10
-};
 
 
 // src: PDB 1.10.155
@@ -1948,12 +1930,6 @@ void CombatGroup::UpdateTargets()
 
 // @f4 0x141031060
 namespace ns_CombatGroup_UpdateStealthPoints {
-class TESForm;
-class BGSWorldLocation {
-public:
-  float pos[3];
-  TESForm* world;
-};
 
 class BSHandleRefObject {
 public:
@@ -2170,13 +2146,7 @@ void CombatGroup::UpdateStealthPoints() {
 
 // @f4 0x1410334c0
 namespace ns_ArrayPartitionRecursive_BGSWorldLocation {
-class ScrapHeap;
 
-class BGSWorldLocation {
-public:
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 template <class K, class V>
 struct BSTTuple {

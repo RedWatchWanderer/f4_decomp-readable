@@ -7,6 +7,9 @@
 #include "shared/TESPackageData.h"
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
+#include "types/BGSKeyword.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/BGSIdleCollection.h"
 
 // @f4 0x14071c510
 namespace ns_TESPackage_IsTargetAtSecondLocation {
@@ -232,7 +235,6 @@ bool TESPackage::IsTargetAtSecondLocation(Actor* apActor, float afRadius)
 
 // @f4 0x14071dca0
 namespace ns_TESPackage_QualifyAsCurrentPackage {
-class BGSKeyword;
 class TESObjectCELL;
 class TESPackage;
 
@@ -261,7 +263,6 @@ public:
 };
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
-class LOADED_REF_DATA;
 class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -521,7 +522,6 @@ public:
 };
 
 // src: PC_PDB_2019 (TESPackage: its TESForm base is at 0)
-class BGSIdleCollection;
 class TESPackage : public TESForm
 {
 public:

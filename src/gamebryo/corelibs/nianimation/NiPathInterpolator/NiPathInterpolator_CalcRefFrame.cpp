@@ -12,6 +12,8 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include <DirectXMath.h>
+#include "types/NiFloatData.h"
+#include "types/NiKeyBasedInterpolator.h"
 
 extern const NiMatrix3 NiMatrix3_IDENTITY;
 extern const float real_3fa2f983; // 4 / NI_PI
@@ -140,12 +142,7 @@ class NiPosData : public NiRefObject {
     }
 };
 
-class NiFloatData;
 
-class NiKeyBasedInterpolator : public NiRefObject {
-  protected:
-    uint64_t unk10;
-};
 
 class NiPathInterpolator : public NiKeyBasedInterpolator {
   public:

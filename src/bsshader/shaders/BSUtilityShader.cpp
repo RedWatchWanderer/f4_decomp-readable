@@ -9,6 +9,8 @@
 #include <intrin.h>
 #include <DirectXMath.h>
 #include "shared/BSShader.h"
+#include "types/BSShaderMaterial.h"
+#include "types/NiSkinInstance.h"
 
 // @f4 0x1428ba060
 namespace ns_BSUtilityShader_ctor {
@@ -118,7 +120,6 @@ void BSUtilityShader::RestoreTechnique(uint32_t technique)
 
 // @f4 0x1428ba230
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_BSUtilityShader_SetupTechnique {
 #define NIPOINT3_SPECIAL_MEMBERS
 
 struct ShaderVector {
@@ -192,11 +193,6 @@ namespace BSUtilityShaderMacros {
 unsigned GetVertexShaderID(unsigned);
 unsigned GetPixelShaderID(unsigned);
 } // namespace BSUtilityShaderMacros
-class BSShader : public NiRefObject {
-protected:
-  char shaderTables[0x108];
-  bool BeginTechnique(unsigned, unsigned, unsigned, unsigned);
-};
 class BSUtilityShader : public BSShader {
 public:
   unsigned uiCurrentTechniqueID, uiCurrentDecl;
@@ -326,7 +322,6 @@ bool BSUtilityShader::SetupTechnique(unsigned auiCurrentPass) {
   }
   return success;
 }
-}   // namespace ns_BSUtilityShader_SetupTechnique
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1428ba800
@@ -552,7 +547,6 @@ void BSUtilityShader::SetupMaterial(UtilityMaterial* material)
 
 // @f4 0x1428bab40
 namespace ns_BSUtilityShader_RestoreMaterial {
-class BSShaderMaterial;
 
 class BSUtilityShader {
 public:
@@ -642,7 +636,6 @@ extern float BSShadowLight_fSecondSplitBiasScale;
 extern float BSShadowLight_fDepthBiasScale;
 extern float BSGraphics_Renderer_GetShaderConstantPointer_tmp_2[];
 
-class NiSkinInstance;
 
 // src: reasoned
 class BSGeometry

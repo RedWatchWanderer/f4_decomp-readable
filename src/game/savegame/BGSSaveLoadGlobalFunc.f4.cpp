@@ -13,6 +13,7 @@
 #include "OBJ_REFR.h"
 #include "BSHandleRefObject.h"
 #include "IAnimationGraphManagerHolder.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // @f4 0x140ce84e0
 namespace ns_BSLoadGameAVObject {
@@ -82,7 +83,6 @@ public:
 };
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 

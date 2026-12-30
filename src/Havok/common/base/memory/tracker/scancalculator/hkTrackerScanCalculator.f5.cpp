@@ -2,17 +2,15 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "shared/hkStringMapOperations.h"
+#include "types/hkTrackerTypeTreeNode.h"
+#include "types/hkTrackerTypeTreeCache.h"
+#include "types/hkStackTracer.h"
+#include "types/hkMemorySnapshot.h"
+#include "types/hkFreeList.h"
 
 // @f4 0x141ac0ee0
 namespace ns_hkTrackerScanCalculator_createSnapshot_2 {
-class hkTrackerTypeTreeNode;
 
-// Havok 2014.1 hkTrackerTypeTreeCache.h
-class hkTrackerTypeTreeCache : public hkReferencedObject
-{
-	public:
-		const char* newText(const char* text);
-};
 
 // Havok 2014.1 hkTrackerTypeTreeParser.h
 class hkTrackerTypeTreeParser
@@ -77,69 +75,8 @@ class hkDefaultMemoryTracker
 		};
 };
 
-// Havok 2014.1 hkStackTracer.h
-class hkStackTracer
-{
-	public:
-		class CallTree
-		{
-			public:
-				struct Node
-				{
-					hkUlong m_value;
-					int m_parent;
-					int m_firstChild;
-					int m_next;
-					int m_usageCount;
-				};
 
-			protected:
-				hkArrayBase<Node> m_nodes;
-				hkMemoryAllocator* m_allocator;
-				int m_rootNode;
-				int m_firstFreeNode;
-		};
-};
 
-// Havok 2014.1 hkMemorySnapshot.h
-class hkMemorySnapshot
-{
-	public:
-		typedef int ProviderId;
-		struct Allocation;
-		struct Provider;
-
-	protected:
-		hkMemoryAllocator* m_mem;
-		hkArrayBase<Allocation> m_allocations;
-		hkArrayBase<Provider> m_providers;
-		ProviderId m_routerWiring[5];
-		hkStackTracer::CallTree m_callTree;
-};
-
-// Havok 2014.1 hkFreeList.h
-class hkFreeList
-{
-	public:
-		struct Element;
-		struct Block;
-
-	protected:
-		Element* m_free;
-		hk_size_t m_elementSize;
-		Block* m_lastIncrementalBlock;
-		Block* m_activeBlocks;
-		Block* m_freeBlocks;
-		hk_size_t m_blockSize;
-		hk_size_t m_align;
-		hk_size_t m_numBlockElements;
-		hkUint8* m_top;
-		hkUint8* m_blockEnd;
-		hkMemoryAllocator* m_elementAllocator;
-		hkMemoryAllocator* m_blockAllocator;
-		hk_size_t m_totalNumElements;
-		hk_size_t m_numFreeElements;
-};
 
 // Havok 2014.1 hkTrackerSnapshot.h
 class hkTrackerSnapshot

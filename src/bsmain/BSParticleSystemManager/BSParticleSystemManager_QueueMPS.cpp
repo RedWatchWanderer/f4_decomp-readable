@@ -7,6 +7,8 @@
 #include <new>
 #include "NiAVObject.h"
 #include "NiPointer.h"
+#include "types/BSValueNode.h"
+#include "types/NiNode.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t aSize)
@@ -107,15 +109,8 @@ public:
 // the add queue's lock (AddQueueLock, src: PDB 1.10.155), a file-static the shared map does not name
 extern BSNonReentrantSpinLock AddQueueLock;
 
-class BSValueNode;
 
 
-// src: PDB 1.10.155 (base; the size, 0x140; the members are untouched here and stay one gap)
-class NiNode
-{
-public:
-    uint8_t unknown000[0x140];
-};
 
 namespace BSModelDB
 {

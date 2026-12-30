@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include "NiAVObject.h"
 #include "NiPointer.h"
+#include "types/TESWaterForm.h"
+#include "types/TESObject.h"
 
 // @f4 0x140b0b070
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -18,22 +20,6 @@ class TBO_InstanceData {
 public:
   virtual ~TBO_InstanceData();
   long refCount;
-};
-class TESWaterForm;
-class TESObject : public TESForm {
-public:
-  virtual bool IsBoundAnimObject();
-  virtual TESWaterForm *GetWaterType() const;
-  virtual bool IsAutoCalc() const;
-  virtual void SetAutoCalc(bool);
-  virtual void Clone3D(TESObjectREFR *, NiPointer<NiAVObject> &, bool);
-  virtual void UnClone3D(TESObjectREFR *);
-  virtual bool IsMarker();
-  virtual bool IsOcclusionMarker();
-  virtual bool ReplaceModel();
-  virtual unsigned int IncRef();
-  virtual unsigned int DecRef();
-  virtual NiAVObject *LoadGraphics(TESObjectREFR *);
 };
 class TESBoundObject : public TESObject {
 public:

@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEventProperty.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x14182fb50
 namespace ns_hkGeometryUtils_createSphere {
@@ -1526,9 +1527,6 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 
 

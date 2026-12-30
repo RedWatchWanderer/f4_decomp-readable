@@ -2,6 +2,7 @@
 #include "hkPlanarPrelude.h"
 #include "BSTArray_inst.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 class hkbStateMachine;
 class hkbBehaviorGraph;
@@ -49,9 +50,6 @@ public:
 };
 
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase
-{
-};
 
 template<class T, class Alloc, unsigned int N>
 class BSTObjectArena : public Alloc

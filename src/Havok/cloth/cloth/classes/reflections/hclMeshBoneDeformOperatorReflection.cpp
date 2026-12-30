@@ -30,7 +30,6 @@ void cleanupLoadedObjecthclMeshBoneDeformOperator(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthclMeshBoneDeformOperator
 
 // @f4 0x141dfc3d0
-namespace ns_hclMeshBoneDeformOperator_ctor_hkFinishLoadedObjectFlag {
 // The default constructor of hclMeshBoneDeformOperator: the hclOperator part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (16).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -66,7 +65,6 @@ hclMeshBoneDeformOperator::hclMeshBoneDeformOperator()
 {
     type = 16;
 }
-}   // namespace ns_hclMeshBoneDeformOperator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141dfc410
 namespace ns_hkArray_dtor_hclMeshBoneDeformOperator {
@@ -177,16 +175,6 @@ void* DeletehclMeshBoneDeformOperator(void* object, uint32_t flags) {
 
 // @f4 0x141dfc5f0
 namespace ns_hkArrayBase_clearAndDeallocate_hclMeshBoneDeformOperator {
-// Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
-class hkMemoryAllocator {
-public:
-    // Slot order: src: reasoned (bufFree is slot 4)
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* block, int numBytes);
-    virtual void* bufAlloc(int& numBytes);
-    virtual void bufFree(void* buffer, int numBytes);
-};
 
 // src: RTTI (class key)
 class hclMeshBoneDeformOperator {

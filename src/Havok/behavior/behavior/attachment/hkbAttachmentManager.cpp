@@ -24,6 +24,8 @@
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "shared/hkbProjectData.h"
 #include "shared/hkbVariableBindingSet.h"
+#include "types/hkbAttachmentInstance.h"
+#include "types/hkbPhysicsInterface.h"
 
 // @f4 0x1418c6890
 namespace ns_hkbAttachmentManager_ctor {
@@ -195,9 +197,6 @@ struct hkbRefCounted {
   }
 };
 class hkbAttachmentSetup;
-struct hkbAttachmentInstance {
-  hkbAttachmentSetup *m_setup;
-};
 extern void *hkbAttachmentInstance_scalar_deleting_dtor(hkbAttachmentInstance *self, unsigned int flags);
 class hkbPhysicsInterface;
 class hkCriticalSection;
@@ -308,15 +307,11 @@ void hkbAttachmentManager::update(float timestep, hkbSceneCharacters& sceneChara
 }   // namespace ns_hkbAttachmentManager_update
 
 // @f4 0x1418c6f50
-namespace ns_hkbAttachmentManager_setPhysicsInterface {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
 
 
-class hkbPhysicsInterface : public hkReferencedObject
-{
-};
 
 class hkbAttachmentManager : public hkReferencedObject
 {
@@ -332,7 +327,6 @@ void hkbAttachmentManager::setPhysicsInterface(hkbPhysicsInterface* physicsInter
 {
     m_physicsInterface = physicsInterface;
 }
-}   // namespace ns_hkbAttachmentManager_setPhysicsInterface
 
 // @f4 0x1418c7090
 namespace ns_hkbAttachmentManager_updateKeyframeRigidBody {

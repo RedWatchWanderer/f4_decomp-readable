@@ -3476,7 +3476,6 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds
 extern volatile int BSGraphics_PresentBarrier;
 extern char BSGraphics_gRenderer[];
 
-class BSNonReentrantSpinLock;
 
 // Minimal stand-in for the D3D11 device-child vtable: Release is the third entry.
 struct D3D11DeviceChild {

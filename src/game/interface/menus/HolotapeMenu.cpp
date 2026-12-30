@@ -21,6 +21,11 @@
 #include "TESObjectREFR.h"
 #include "shared/HandleManager.h"
 #include "NiPointer.h"
+#include "types/MenuCursor.h"
+#include "types/BSGFxShaderFXTarget.h"
+#include "types/ButtonHintBar.h"
+#include "types/MenuOpenCloseEvent.h"
+#include "BSSoundHandle.h"
 
 // @f4 0x140b81d00
 namespace ns_HolotapeMenu_lambda_3917b636_operator_call {
@@ -324,10 +329,6 @@ struct UIStandIn {
     MenuEventSource menuOpenCloseEventSource;   // 0x18
 };
 
-class MenuCursor {
-public:
-    void UnregisterCursor();
-};
 
 extern UIStandIn* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern MenuCursor* BSTSingletonSDMBase_pinstanceS_MenuCursor;
@@ -354,8 +355,6 @@ struct SoundHandleArray {
 class HolotapeMenu;
 void GameMenuBase_dtor(HolotapeMenu* menu);
 
-class BSGFxShaderFXTarget;
-class ButtonHintBar;
 class HolotapeMenu {
 public:
     const void* const* vtable;            // 0x00
@@ -738,17 +737,7 @@ namespace ns_HolotapeMenu_ClearSounds {
 // HolotapeMenu::ClearSounds
 // Releases every registered sound handle and frees the menu's sound list.
 
-class MenuOpenCloseEvent;
 
-// One entry of the menu's sound list.
-class BSSoundHandle
-{
-public:
-	bool Release(bool a_fadeOut);
-
-	uint32_t m_handle;   // 0x0
-	bool m_playing;      // 0x4
-};
 
 
 

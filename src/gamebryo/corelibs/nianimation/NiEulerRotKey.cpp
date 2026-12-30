@@ -9,6 +9,10 @@
 #include "shared/NiBinaryStream.h"
 #include "shared/NiQuaternion.h"
 #include "shared/NiAnimationKey.h"
+#include "types/NiStream.h"
+#include "types/NiFloatKey.h"
+#include "types/NiRotKey.h"
+#include "types/NiEulerRotKey.h"
 
 // @f4 0x141c4d4d0
 namespace ns_NiEulerRotKey_RegisterLoader {
@@ -155,19 +159,11 @@ void NiEulerRotKey_LoadBinary(Value* self, Stream* stream)
 
 // @f4 0x141c4d840
 namespace ns_NiEulerRotKey_SaveToStream {
-class NiStream;
 class NiAnimationKey;
 typedef void (*SaveFunction)(NiStream&, NiAnimationKey*, unsigned int);
 extern "C" SaveFunction NiAnimationKey_ms_saves[];
 
 
-class NiStream {
-public:
-    virtual ~NiStream();
-    char pad08[0x390];
-    NiBinaryStream* m_pkIstr;
-    NiBinaryStream* m_pkOstr;
-};
 
 template <class T>
 inline void NiStreamSaveBinary(NiStream& stream, const T& value)
@@ -246,14 +242,9 @@ public:
 };
 
 
-class NiFloatKey;
 typedef void (*SaveFunc)(NiStream&, NiFloatKey*, unsigned int);
 extern SaveFunc NiAnimationKey_ms_saves[];
 
-class NiRotKey : public NiAnimationKey {
-public:
-    float quat[4];
-};
 
 class NiEulerRotKey : public NiRotKey {
 public:
@@ -283,11 +274,7 @@ void NiEulerRotKey::SaveBinary(NiStream& stream, NiAnimationKey* pkKey)
 // @f4 0x141c4da20
 namespace ns_NiEulerRotKey_Copy {
 
-struct NiFloatKey;
 
-struct NiRotKey : NiAnimationKey {
-    uint8_t pad04[16];
-};
 
 struct NiEulerRotKey : NiRotKey {
     unsigned int m_uiNumKeys[3];
@@ -379,7 +366,6 @@ void NiEulerRotKey::DeleteArray(NiAnimationKey* pkKeyArray)
 
 // @f4 0x141c4dc80
 namespace ns_NiEulerRotKey_Insert {
-struct NiFloatKey; // src: PDB 1.10.155
 
 
 struct NiRotKey // src: PDB 1.10.155
@@ -781,25 +767,8 @@ void NiEulerRotKey_CleanUp(SlotTable* table)
 }   // namespace ns_NiEulerRotKey_CleanUp
 
 // @f4 0x141c4e200
-namespace ns_NiEulerRotKey_ReplaceKeys {
-struct NiFloatKey; // src: PDB 1.10.155
-struct NiAnimationKey; // src: PDB 1.10.155
 
-struct NiRotKey // src: PDB 1.10.155
-{
-    char pad0[0x14];
-};
 
-struct NiEulerRotKey : NiRotKey // src: PDB 1.10.155
-{
-    unsigned int m_uiNumKeys[3];     // +0x14
-    int m_eType[3];                  // +0x20
-    unsigned char m_ucSizes[3];      // +0x2C
-    char pad2F;                      // +0x2F
-    NiFloatKey* m_apkKeys[3];        // +0x30
-    unsigned int m_uiLastIdx[3];     // +0x48
-    void __fastcall ReplaceKeys(unsigned char ucIndex, unsigned int uiNumKeys, NiFloatKey* pkKeys);
-};
 
 extern void (*NiAnimationKey_ms_deletes[])(void*); // src: PDB 1.10.155
 
@@ -814,7 +783,6 @@ void __fastcall NiEulerRotKey::ReplaceKeys(
     this->m_uiNumKeys[ucIndex] = uiNumKeys;
     this->m_uiLastIdx[ucIndex] = 0;
 }
-}   // namespace ns_NiEulerRotKey_ReplaceKeys
 
 // @f4 0x141c4e270
 namespace ns_NiEulerRotKey_GetActiveTimeRange {

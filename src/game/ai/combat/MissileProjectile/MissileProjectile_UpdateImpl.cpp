@@ -11,6 +11,11 @@
 #include <intrin.h>
 #include <math.h>
 #include <xmmintrin.h>
+#include "types/NiUpdateData.h"
+#include "types/NiCollisionObject.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSProjectileData.h"
 
 // Unnamed virtual slots: only the slot number matters for the calls below.
 #define VPAD(n) virtual void VirtualPad##n();
@@ -167,14 +172,6 @@ public:
     float m_fY;
     float m_fZ;
 };
-class NiUpdateData;
-class NiCollisionObject {
-public:
-    virtual ~NiCollisionObject();
-    unsigned char pad_0008[0x8];
-    NiAVObject* m_pkSceneObject;
-};
-class bhkNPCollisionObject : public NiCollisionObject {};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 struct HandleEntry {
@@ -232,15 +229,6 @@ inline ObjectRefHandle GetNullObjectRefHandle()
     return BSUntypedPointerHandle_21_5_hNull;
 }
 
-class ExtraDataList {
-public:
-    float GetObjectHealth();
-};
-struct BGSProjectileData {
-    unsigned int iFlags;
-    float fGravity;
-    float fSpeed;
-};
 class BGSProjectile {
 public:
     bool GetFlag(unsigned int auiBit) const { return ((Data.iFlags >> auiBit) & 1) != 0; }

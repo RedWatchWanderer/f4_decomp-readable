@@ -4,21 +4,12 @@
 #include "havok_base.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "types/hknpVehicleVelocityDamper.h"
 
 // @f4 0x141f96f20
-namespace ns_hknpVehicleDefaultVelocityDamper_ctor {
 // src: PC_PDB_2019 0x141f96f20 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class hknpVehicleVelocityDamper
-{
-public:
-    hknpVehicleVelocityDamper() : m_memSizeAndRefCount((uint32_t)0xffff0001) {}
-    virtual ~hknpVehicleVelocityDamper();
-
-    uint32_t m_memSizeAndRefCount;   // 08
-    uint8_t pad0C[0x4];
-};
 
 class hknpVehicleDefaultVelocityDamper : public hknpVehicleVelocityDamper
 {
@@ -34,7 +25,6 @@ hknpVehicleDefaultVelocityDamper::hknpVehicleDefaultVelocityDamper()
     : m_normalSpinDamping(0.0f), m_collisionSpinDamping(0.0f), m_collisionThreshold(1.0f)
 {
 }
-}   // namespace ns_hknpVehicleDefaultVelocityDamper_ctor
 
 // @f4 0x141f96f50
 // Empty stub: returns immediately without touching any state.

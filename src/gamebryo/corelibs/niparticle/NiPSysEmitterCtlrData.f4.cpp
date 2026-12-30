@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
+#include "types/NiFloatKey.h"
+#include "types/NiBoolKey.h"
 
 // @f4 0x141c6fe70
 namespace ns_NiPSysEmitterCtlrData_CreateObject {
@@ -48,8 +50,6 @@ protected:
 };
 
 // src: RTTI
-class NiFloatKey;
-class NiBoolKey;
 class NiPSysEmitterCtlrData : public NiObject {
 public:
     NiPSysEmitterCtlrData() : m_uiNumBirthRateKeys(0), m_pkBirthRateKeys(0), m_eBirthRateKeyType(0), m_ucBirthRateSize(0), m_uiNumEmitterActiveKeys(0), m_pkEmitterActiveKeys(0), m_eEmitterActiveKeyType(0), m_ucEmitterActiveSize(0) {}
@@ -100,8 +100,6 @@ class NiObject : public NiRefObject {
 public:
   virtual ~NiObject() {}
 };
-class NiFloatKey;
-class NiBoolKey;
 class NiPSysEmitterCtlrData : public NiObject {
 public:
   virtual ~NiPSysEmitterCtlrData();

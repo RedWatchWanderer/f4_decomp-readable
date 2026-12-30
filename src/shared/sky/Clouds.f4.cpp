@@ -19,14 +19,15 @@
 #include "NiObjectNET.h"
 #include "BSNonReentrantSpinLock.h"
 #include "NiAVObject.h"
+#include "types/BSGeometry.h"
+#include "types/NiNode.h"
+#include "types/SkyObject.h"
+#include "types/BSEffectShaderData.h"
 
 // @f4 0x1406459c0
 namespace ns_Clouds_ctor {
 
 
-class BSGeometry : public NiRefObject
-{
-};
 
 class NiTexture : public NiRefObject
 {
@@ -54,7 +55,6 @@ namespace BSResource
     };
 }
 
-class NiNode;
 
 class SkyObject
 {
@@ -138,7 +138,6 @@ template<> inline TextureHandle::~RHandleType() {
     }
 }
 
-class BSGeometry : public NiRefObject {};
 class NiTexture : public NiRefObject {};
 template<class T> class NiPointer {
 public:
@@ -151,12 +150,6 @@ public:
             old->DecRefCount();
         }
     }
-};
-class NiNode;
-class SkyObject {
-public:
-    virtual ~SkyObject();
-    NiNode* spRoot;
 };
 class Clouds : public SkyObject {
     NiPointer<BSGeometry> spClouds[32];
@@ -200,11 +193,6 @@ class BSGeometry {
 public:
     BSSkyShaderProperty* SkyProperty() const { return *reinterpret_cast<BSSkyShaderProperty* const*>(reinterpret_cast<const char*>(this) + 0x138); }
 };
-class SkyObject {
-protected:
-    virtual ~SkyObject();
-    class NiNode* root;
-};
 class Clouds : public SkyObject {
     NiPointer<BSGeometry> spClouds[32];
     class TextureEntry* hTransTexture[32];
@@ -246,7 +234,6 @@ class NiTexture : public NiRefObject {};
 class NiNode;
 class NiCollisionObject;
 class BSFadeNode;
-class BSEffectShaderData;
 class BSShaderMaterial;
 class BSGeometry;
 

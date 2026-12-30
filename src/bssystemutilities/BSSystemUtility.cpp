@@ -5,6 +5,11 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "types/BSSysInfoSystemUtility.h"
+#include "types/BSGameDataSystemUtility.h"
+#include "types/BSDiscBootSystemUtility.h"
+#include "types/BSSaveDataSystemUtility.h"
+#include "types/BSSystemUtilitiesStrings.h"
 
 // @f4 0x14292c470
 namespace ns_BSSystemUtility_dtor {
@@ -54,24 +59,10 @@ BSSystemUtility::~BSSystemUtility()
 
 // @f4 0x14292c4d0
 namespace ns_BSSystemUtility_Initialize {
-struct BSSysInfoSystemUtility;
-struct BSGameDataSystemUtility;
 struct BSCacheDriveSystemUtility;
 
-struct BSDiscBootSystemUtility {
-    virtual ~BSDiscBootSystemUtility();
-    virtual void Initialize(const char* defaultTitleID, unsigned int defaultParentalLevel, bool allowDiscEjectChange);
-};
 
-struct BSSaveDataSystemUtility {
-    virtual ~BSSaveDataSystemUtility();
-    virtual void Initialize();
-};
 
-struct BSSystemUtilitiesStrings {
-    virtual ~BSSystemUtilitiesStrings();
-    virtual void Initialize();
-};
 
 BSSysInfoSystemUtility& BSSysInfoSystemUtility_QInstance();
 BSGameDataSystemUtility& BSGameDataSystemUtility_QInstance();

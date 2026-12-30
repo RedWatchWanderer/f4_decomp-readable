@@ -5,6 +5,9 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "shared/DispatchObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiPSysModifier.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c723a0
 namespace ns_NiPSysFieldMaxDistanceCtlr_CreateClone {
@@ -22,7 +25,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern void* NiPSysFieldMaxDistanceCtlr_vftable;  // NiPSysFieldMaxDistanceCtlr vtable
 
-struct NiCloningProcess;
 
 struct ContextSave_NiPSysFieldMaxDistanceCtlr_CreateClone
 {
@@ -208,14 +210,6 @@ namespace ns_NiPSysFieldMaxDistanceCtlr_SetTargetFloatValue {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-// src: RTTI (NiPSysModifier); the field as the NIF format names it (src: nif.xml (NifTools), Active).
-class NiPSysModifier : public NiObject
-{
-public:
-    unsigned char unknown010[0x18];
-    bool active;   // 028
-};
 
 // src: RTTI (NiPSysFieldModifier); the field as the NIF format names it (src: nif.xml (NifTools), Max Distance), with
 // its square after it (our own words).
@@ -292,7 +286,6 @@ void* NiPSysFieldMaxDistanceCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c72740
 namespace ns_NiPSysFieldMaxDistanceCtlr_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysFieldMaxDistanceCtlr_ms_RTTI;
 
 class NiPSysFieldMaxDistanceCtlr {

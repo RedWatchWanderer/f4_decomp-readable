@@ -1,23 +1,10 @@
 #include "f4_common.h"
+#include "types/TGA_HEADER.h"
 // src: PC_PDB_2019 0x141d3bc20 DirectX::SaveToTGAMemory (BSGraphics/Win32/DirectXTex/DirectXTexTGA.cpp)
 
 enum DXGI_FORMAT { DXGI_FORMAT_UNKNOWN = 0 };
 
 #pragma pack(push, 1)
-struct TGA_HEADER {
-  uint8_t bIDLength;
-  uint8_t bColorMapType;
-  uint8_t bImageType;
-  uint16_t wColorMapFirst;
-  uint16_t wColorMapLength;
-  uint8_t bColorMapSize;
-  uint16_t wXOrigin;
-  uint16_t wYOrigin;
-  uint16_t wWidth;
-  uint16_t wHeight;
-  uint8_t bBitsPerPixel;
-  uint8_t bDescriptor;
-};
 #pragma pack(pop)
 
 struct Image;  // the header encoder's symbol names a global Image // src: reasoned

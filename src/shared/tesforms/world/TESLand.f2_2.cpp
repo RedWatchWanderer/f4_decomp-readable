@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "MemoryManager.h"
+#include "types/BGSMaterialType.h"
 
 // @f4 0x1403a63a0
 namespace ns_TESObjectLAND_InitDistantTextureBlending {
@@ -205,7 +206,6 @@ public:
   BGSTextureSet() throw();
   static void *operator new(size_t size) throw() { return Allocate(size); }
 };
-class BGSMaterialType;
 class TESLandTexture {
 public:
   char form[0x20];

@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "shared/PolymorphicObject.h"
+#include "types/PathingRequestFlee.h"
 
 // @f4 0x14079af50
 namespace ns_BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo {
@@ -84,8 +85,6 @@ void SmallElementArray::BSTArray_ConstructItems_BSVirtualPathingNode_112_NiPoint
 }   // namespace ns_BSTArray_ConstructItems_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo
 
 // @f4 0x14079b090
-namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestFlee {
-class PathingRequestFlee;
 class PathBuilderFlee
 {
 public:
@@ -126,7 +125,6 @@ AutoRegisterPathBuilderFactory<Request, Builder>::AutoRegisterPathBuilderFactory
 }
 
 template AutoRegisterPathBuilderFactory<PathingRequestFlee, PathBuilderFlee::PathBuilderFleePath>::AutoRegisterPathBuilderFactory(unsigned int);
-}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestFlee
 
 // @f4 0x14079b1e0
 namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlee {

@@ -74,6 +74,17 @@
 #include "shared/CombatPathBuilder.h"
 #include "BSPointerHandle.h"
 #include "shared/CombatPathRequestStandard.h"
+#include "types/ScrapHeap.h"
+#include "types/CombatTargetArc.h"
+#include "types/CombatRayCastPath.h"
+#include "types/CombatPathingGoalPolicyFindTargetLocation.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/BSNavmesh.h"
+#include "types/BSFastNavmeshTriLocation.h"
+#include "types/CombatPathingGoalPolicyLocation.h"
+#include "types/CombatPathingGoalPolicyStandard.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x141091de0
 namespace ns_CombatTargetMap_lambda_3917b636_operator_call {
@@ -2261,7 +2272,6 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
 
 // @f4 0x141097490
 namespace ns_BSTArray_ConstructItems_CombatTargetMap {
-class ScrapHeap;
 class BSScrapArrayAllocator {
 protected:
     ScrapHeap* pScrapHeap;
@@ -2414,12 +2424,6 @@ bool BSTArray<CombatTargetArc, BSTArrayHeapAllocator>::CopyTo<CombatTargetArc, B
 
 // @f4 0x1410978e0
 namespace ns_BSTArray_CopyTo_CombatTargetArc_BSScrapArrayAllocator_CombatTargetMap_2 {
-class CombatTargetArc
-{
-public:
-    void* pTarget;
-    float fData[4];
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -4066,15 +4070,7 @@ template AutoRegisterCreator<
 namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatCoveredPath_CombatTargetMap {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class CombatCoveredPath;
 class CombatObjectBase;
-class CombatPathDestinationActor;
-template <class T0, class T1>
-class CombatPathRequestGeneric;
-template <class T0, class T1, class T2>
-class CombatPathT;
-class CombatPathingGoalPolicyFindTargetLocation;
-class CombatPathingSearchPolicyStandard;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
 template <class T>
@@ -5688,9 +5684,6 @@ namespace ns_CombatPathingRequestGeneric_ctor_CombatTargetMap_2 {
 // Base-class constructor of CombatPathingRequest (src: RTTI on ??_7CombatPathingRequest@@6B@).
 void CombatPathingRequest_ctor();
 
-// Policy types of the instantiated request template (src: RTTI on the vftable name
-// ??_7?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFindTargetLocation@@VCombatPathingSearchPolicyStandard@@6B@).
-class CombatPathingGoalPolicyFindTargetLocation {};
 
 // Storage of CombatPathingRequest; its constructor is CombatPathingRequest_ctor.
 struct CombatPathingRequestBase {
@@ -9079,10 +9072,6 @@ extern void CombatPathBuilder_dtor(void* builder);                              
 extern void MemoryManager_UpdateInitState(unsigned char* buffer, unsigned* fence);          // MemoryManager::UpdateInitState
 extern void MemoryManager_Deallocate(unsigned char* buffer, void* block, bool release); // MemoryManager::Deallocate
 
-// CombatRayCastPath is 0x88 bytes.  // src: PDB 1.10.155
-struct CombatRayCastPath {
-    unsigned char data[0x88];
-};
 
 // CombatPathBuilderT layout: base at 0x00, GoalLocation at 0x80, two ray paths at 0xc0.  // src: PDB 1.10.155
 struct CombatPathBuilderT {
@@ -9512,19 +9501,6 @@ uint32_t CombatTargetArcArrayScrap::Add(const CombatTargetArc& item)
 
 // @f4 0x14109c230
 namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Add_CombatTargetMap {
-// CombatTargetArc
-struct CombatTargetArc {
-    CombatTargetArc(const CombatTargetArc& other)
-    {
-        value0 = other.value0;
-        value1 = other.value1;
-        value2 = other.value2;
-    }
-
-    uint64_t value0;
-    uint64_t value1;
-    uint64_t value2;
-};
 
 // BSTArray<CombatTargetArc, BSTArrayHeapAllocator>
 struct CombatTargetArcArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -12417,7 +12393,6 @@ template bool CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation,
 // @f4 0x1410a0450
 namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFindTargetLocation {
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer;
 
 
 
@@ -12426,7 +12401,6 @@ class CombatObject : public NiRefObject {
 };
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -12439,26 +12413,13 @@ public:
 class CombatTargetLocationSearch : public CombatObject {
 };
 
-class BSNavmesh;
 
 
-// A point on a triangle of a navmesh.  src: PC_PDB_2019 BSFastNavmeshTriLocation
-struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
-    NiPoint3 Location;
-};
 
 class CombatPathingRequest;
 
 
-// Goal policy: a goal location.  src: PC_PDB_2019 CombatPathingGoalPolicyLocation
-class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy {
-public:
-    BSFastNavmeshTriLocation Goal;
-};
 
-// Goal policy: the standard goal.  src: PC_PDB_2019 CombatPathingGoalPolicyStandard
-class CombatPathingGoalPolicyStandard : public CombatPathingGoalPolicyLocation {
-};
 
 // Goal policy: find a target location.  src: PC_PDB_2019 CombatPathingGoalPolicyFindTargetLocation
 class CombatPathingGoalPolicyFindTargetLocation : public CombatPathingGoalPolicyStandard {
@@ -14132,10 +14093,6 @@ public:
   unsigned short edge;
   unsigned char depth, flags;
 };
-struct BSFastNavmeshEdgeHandle {
-  Triangle triangle;
-  unsigned edge;
-};
 template <class T> struct SearchArray : BSTArrayHeapAllocator, BSTArrayBase {
   T &operator[](unsigned i) const { return static_cast<T *>(data)[i]; }
   T &back() const { return (*this)[size - 1]; }
@@ -14239,9 +14196,6 @@ public:
           .position;
     return position;
   }
-};
-class CombatPathingSearchPolicyStandard {
-  char policy[24];
 };
 template <class T> class CombatPathingSearchPolicyTunnel : public T {
   char tunnel[8];

@@ -13,6 +13,7 @@
 #include "hkbContext.h"
 #include "shared/hkbEventBase.h"
 #include "fields/hkbSequence.h"
+#include "types/hkbIntVariableSequencedData.h"
 
 // @f4 0x1419cd0c0
 namespace ns_hkbSequence_ctor {
@@ -168,8 +169,6 @@ hkbSequence::hkbSequence()
 }   // namespace ns_hkbSequence_ctor
 
 // @f4 0x1419cda90
-namespace ns_hkbSequence_activate {
-class hkbContext;
 class hkbBindable : public hkReferencedObject {
     class hkbVariableBindingSet* m_variableBindingSet;
     hkArray<hkbBindable*> m_cachedBindables;
@@ -231,7 +230,6 @@ void hkbSequence::activate(const hkbContext& context)
         hkString::memSet4(m_nextSampleInts.begin(), 0, count);
     }
 }
-}   // namespace ns_hkbSequence_activate
 
 // @f4 0x1419cdcd0
 namespace ns_hkbSequence_handleEvent {
@@ -1066,11 +1064,6 @@ template void hkArrayBase<hkbEventSequencedData*>::_pushBack(hkMemoryAllocator& 
 
 // @f4 0x1419cea40
 namespace ns_hkArrayBase_hkbIntVariableSequencedData_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -1087,7 +1080,6 @@ public:
     }
 };
 
-class hkbIntVariableSequencedData;
 
 template<typename T>
 class hkArrayBase

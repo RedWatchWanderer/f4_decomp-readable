@@ -1,6 +1,7 @@
 // Functions of Havok/cloth/cloth/operator/objectspaceskin/hclObjectSpaceSkinPNTBOperatorCpu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hclVectorBuffer.h"
 
 // @f4 0x141ea99f0
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockPNTB_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPNT_4 {
@@ -49,13 +50,6 @@ public:
 	hkBool m_isBufferAllocatedOnTheHeap;
 };
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	hkUint32 m_numElements;
-	hkUint8 m_stride;
-	hkUint32 m_flags;
-};
 
 struct hclTriangleBuffer
 {

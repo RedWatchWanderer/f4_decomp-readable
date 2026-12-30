@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "shared/HandleManager.h"
+#include "types/BGSSoundDescriptorForm.h"
 extern bool BSSoundHandle_IsPaused(BSSoundHandle const *self);
 extern bool BSSoundHandle_Release(BSSoundHandle *self, bool abImmediate);
 extern class BSAudio &BSAudioManager_QInstance();
@@ -23,7 +24,6 @@ extern bool BSSoundHandle_Play(BSSoundHandle *self);
 extern float BSRandom_Float(float aMin, float aMax);
 extern bool BSSoundHandle_FadeOutAndRelease(BSSoundHandle *self, unsigned short ausMilliseconds);
 
-struct BGSSoundDescriptorForm : TESForm, BSISoundDescriptor {};
 namespace TESSoundDefs {
 struct RepeaterData {
   float MinDelay, MaxDelay;

@@ -340,7 +340,6 @@ InitObject* hkpDeformableFixedConstraintData_Atoms_ctor(InitObject* object)
 }   // namespace ns_hkpDeformableFixedConstraintData_Atoms_ctor
 
 // @f4 0x14192c0c0
-namespace ns_hkpDeformableAngConstraintAtom_ctor {
 // src: PC_PDB_2019 0x14192c0c0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -365,7 +364,6 @@ hkpDeformableAngConstraintAtom::hkpDeformableAngConstraintAtom()
     m_type_m_storage = (uint16_t)0x1a;
     m_offset.m_type_m_storage = g_vectorfConstants_32_m128_f32_0;
 }
-}   // namespace ns_hkpDeformableAngConstraintAtom_ctor
 
 // @f4 0x14192c0e0
 namespace ns_hkpDeformableLinConstraintAtom_ctor {

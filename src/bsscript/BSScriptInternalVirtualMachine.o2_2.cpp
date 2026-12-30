@@ -50,6 +50,8 @@
 #include "BSTArray_inst.h"
 #include "shared/ManagedObject.h"
 #include "shared/FixedStr.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x142730650
 namespace ns_BSScript_Internal_FunctionMessage_PreSave {
@@ -2535,10 +2537,6 @@ private:
 };
 
 
-// src: PC_PDB_2019 0x141b138a0
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
-    void* Allocate(unsigned int size) const;
-};
 
 // src: PC_PDB_2019 0x14024c670
 template <class Key, class Value, class Entry, class Allocator, unsigned int NodeSize, unsigned int Options>
@@ -8616,7 +8614,6 @@ void TraverseEntries(Table* table, void* ctx) {
 
 // @f4 0x142750840
 namespace ns_BSTArray_ForEach_FunctionMessage_DumpEmptyWaitingCallsFunctor {
-struct BSTObjectArenaScrapAlloc {};
 
 template <class T>
 struct BSTScrapSet {
@@ -19497,7 +19494,6 @@ Holder* BSTPointerAndFlags_ctor_BSScriptInternalVirtualMachine_2(Holder* holder,
 
 // @f4 0x142758910
 namespace ns_BSTScatterTableBase_ctor_Stack {
-class ScrapHeap;
 struct MemoryManager {
     ScrapHeap* GetThreadScrapHeap();
 };

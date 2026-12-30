@@ -6,13 +6,14 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #endif
 #include "hkPlanarPrelude.h"
+#include "types/hkClassNameRegistry.h"
+#include "shared/hkTypeInfo.h"
+#include "types/hkClass.h"
 
 class hkPackfileSectionHeader;
 struct PackfileObjectEntry;
 class hkTypeInfoRegistry;
-class hkClassNameRegistry;
 class hkVtableClassRegistry;
-class hkTypeInfo;
 
 // src: Havok 2014.1.0 Source/Common/Base/Container/LocalArray/hkLocalArray.h (hkLocalArray)
 template <typename T>
@@ -92,12 +93,6 @@ class hkPackfileHeader
         hkUint16 m_predicateArraySizePlusPadding;
 };
 
-// src: Havok 2013.2 Source/Common/Base/Reflection/hkClass.h (getAttribute)
-class hkClass
-{
-    public:
-        const hkVariant* getAttribute(const char* id) const;
-};
 
 // src: Havok 2013.2 Source/Common/Base/Reflection/Attributes/hkAttributes.h (hkPostFinishAttribute)
 struct hkPostFinishAttribute

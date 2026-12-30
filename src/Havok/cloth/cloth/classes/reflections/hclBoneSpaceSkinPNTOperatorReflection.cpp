@@ -22,7 +22,6 @@ void cleanupLoadedObjecthclBoneSpaceSkinPNTOperator(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthclBoneSpaceSkinPNTOperator
 
 // @f4 0x141df7cf0
-namespace ns_hclBoneSpaceSkinPNTOperator_ctor_hkFinishLoadedObjectFlag {
 // The default constructor of hclBoneSpaceSkinPNTOperator: the hclOperator part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (20).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -58,7 +57,6 @@ hclBoneSpaceSkinPNTOperator::hclBoneSpaceSkinPNTOperator()
 {
     type = 20;
 }
-}   // namespace ns_hclBoneSpaceSkinPNTOperator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141df7d40
 namespace ns_hclBoneSpaceSkinPNTOperator_operator_delete {

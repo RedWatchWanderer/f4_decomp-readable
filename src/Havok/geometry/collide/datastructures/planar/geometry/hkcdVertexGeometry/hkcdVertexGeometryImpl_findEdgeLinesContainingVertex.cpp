@@ -13,15 +13,10 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdVertexGeometry   // float mask table for this unit (as in matched sibling 0x141fdfe90)
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #include "hkPlanarPrelude.h"
+#include "types/hkcdPlanarEntityDebugger.h"
+#include "types/hkcdPlanarEntity.h"
 
-class hkcdPlanarEntityDebugger;
 
-// src: Havok 2013.2 hkcdPlanarEntity.h
-class hkcdPlanarEntity : public hkReferencedObject
-{
-public:
-	hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;	// 0x10
-};
 
 // src: Havok 2013.2 hkcdPlanarGeometryPlanesCollection.h / .inl getPlane
 class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject

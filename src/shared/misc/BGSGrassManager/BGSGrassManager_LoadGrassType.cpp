@@ -16,6 +16,7 @@
 #include "shared/NiTObjectArray.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "BSTArray_inst.h"
+#include "types/GrassParam.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -660,21 +661,6 @@ bool BSTScatterTableKernel_SetAt_uint64_GrassType_NoOpPreviousValueFunctor(Grass
 
 void BSTArray_Add_BSInstanceTriShape(BSTArray<NiPointer<BSInstanceTriShape>, BSTArrayHeapAllocator>* apArray, BSInstanceTriShape* apShape);
 
-class GrassParam
-{
-public:
-    const char* pcGeomFilename;   // 0x0
-    unsigned int iGrassID;     // 0x8
-    float fPositionRange;      // 0xc
-    float fHeightRange;        // 0x10
-    float fColorRange;         // 0x14
-    float fWaveOffsetRange;    // 0x18
-    float fWavePeriod;         // 0x1c
-    bool bVertexLighting;      // 0x20
-    bool bUniformScaing;       // 0x21
-    bool bFitToSlope;          // 0x22
-    bool bWind;                // 0x23
-};
 
 union GrassTypeKey
 {

@@ -14,6 +14,8 @@
 #include "shared/hknpMaterialIdDiscriminant.h"
 #include "shared/hknpCollisionQueryContext.h"
 #include "shared/hkFixedInplaceArray.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
 
 // @f4 0x1415807a0
 #pragma push_macro("g_vectorfConstants")
@@ -41,7 +43,6 @@ struct hknpClosestPointsQuery {
   char m_collisionQuery[32];
   const hknpShape *m_shape;
 };
-class hknpBody;
 struct hknpShapeQueryInfo {
   const hknpBody* m_body;
   const hknpShape *m_rootShape, *m_parentShape;
@@ -1848,9 +1849,6 @@ namespace ns_hkcdStaticTree_Tree_processLeaf_DynamicStorage4_AabbCastWrapperExte
 // decoded into the context's target triangle (triangles and quads) or into a convex shape built on the stack
 // (custom primitives), then cast against with the collision query dispatcher.
 
-class hkcdVertex : public hkVector4f
-{
-};
 
 template <typename T>
 class hkRelArray
@@ -2234,7 +2232,6 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 	hkVector4f m_direction;
 };
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 	public:
@@ -2936,9 +2933,6 @@ namespace ns_hkcdTreeQueries_AabbCastWrapperExternal_processLeaf_hknpCompressedM
 // decoded into the context's target triangle (triangles and quads) or into a convex shape built on the stack
 // (custom primitives), then cast against with the collision query dispatcher.
 
-class hkcdVertex : public hkVector4f
-{
-};
 
 template <typename T>
 class hkRelArray
@@ -3325,7 +3319,6 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 	hkVector4f m_direction;
 };
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 	public:
@@ -4023,9 +4016,6 @@ namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQuery
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #define HKVOLATILE_SPECIAL_MEMBERS
 
-class hkcdVertex : public hkVector4f
-{
-};
 
 template <typename T>
 class hkRelArray
@@ -4462,7 +4452,6 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery
 	const hknpBody* m_body;
 };
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 	public:
@@ -5096,9 +5085,6 @@ namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_hkcdStaticMeshTreeBase_
 // decoded into the context's target triangle (triangles and quads) or into a convex shape built on the stack
 // (custom primitives), then cast against with the collision query dispatcher.
 
-class hkcdVertex : public hkVector4f
-{
-};
 
 template <typename T>
 class hkRelArray
@@ -5485,7 +5471,6 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 	hkVector4f m_direction;
 };
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 	public:
@@ -6190,9 +6175,6 @@ namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_hkcdStaticMeshTreeBase_
 // decoded into the context's target triangle (triangles and quads) or into a convex shape built on the stack
 // (custom primitives), then cast against with the collision query dispatcher.
 
-class hkcdVertex : public hkVector4f
-{
-};
 
 template <typename T>
 class hkRelArray
@@ -6581,7 +6563,6 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 	hkVector4f m_direction;
 };
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 	public:
@@ -7299,9 +7280,6 @@ namespace ns_hkcdStaticTree_Tree_processLeaf_DynamicStorage4_ShapeCastQueryScale
 // decoded into the context's target triangle (triangles and quads) or into a convex shape built on the stack
 // (custom primitives), then cast against with the collision query dispatcher.
 
-class hkcdVertex : public hkVector4f
-{
-};
 
 template <typename T>
 class hkRelArray
@@ -7684,7 +7662,6 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 	hkVector4f m_direction;
 };
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 	public:
@@ -8840,7 +8817,6 @@ struct hknpShapeType
 
 extern const hknpShapeType::Enum hknpCompressedMeshShapeInternals_s_customPrimitiveToShapeType[];
 
-struct hknpBodyIdBaseDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant> hknpBodyIdBase;
 struct hknpBodyId : public hknpBodyIdBase
 {
@@ -8872,7 +8848,6 @@ public:
 	hknpBodyId m_id;
 };
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -10252,9 +10227,6 @@ namespace ns_hknpCompressedMeshShapeInternals_ShapeCastQueryBase_processLeaf_int
 // decoded into the context's target triangle (triangles and quads) or into a convex shape built on the stack
 // (custom primitives), then cast against with the collision query dispatcher.
 
-class hkcdVertex : public hkVector4f
-{
-};
 
 template <typename T>
 class hkRelArray
@@ -10640,7 +10612,6 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 	hkVector4f m_direction;
 };
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 	public:
@@ -11290,9 +11261,6 @@ namespace ns_hknpCompressedMeshShapeInternals_ShapeCastQueryUnscaled_processLeaf
 // decoded into the context's target triangle (triangles and quads) or into a convex shape built on the stack
 // (custom primitives), then cast against with the collision query dispatcher.
 
-class hkcdVertex : public hkVector4f
-{
-};
 
 template <typename T>
 class hkRelArray
@@ -11679,7 +11647,6 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 	hkVector4f m_direction;
 };
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 	public:
@@ -12745,7 +12712,6 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 	hkVector4f m_direction;
 };
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 	public:

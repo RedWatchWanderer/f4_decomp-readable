@@ -9,7 +9,6 @@ extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hclVolumeConstraint_calculateFrameRotation {
 // Havok's float comparison mask table for this unit, and its SSE float constants.
 
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclVolumeConstraint
@@ -120,7 +119,6 @@ void hclVolumeConstraint::_calculateFrameRotation(hkTransformf& instanceTransfor
     hkMatrix3f& outRotation = instanceTransform.getRotation();
     outRotation = frameRotation;
 }
-}   // namespace ns_hclVolumeConstraint_calculateFrameRotation
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")

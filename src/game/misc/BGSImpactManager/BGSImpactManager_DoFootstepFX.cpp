@@ -9,6 +9,9 @@
 #include "Actor.h"
 #include "NiTransform.h"
 #include "shared/CFilter.h"
+#include "types/TESModel.h"
+#include "types/EffectItem.h"
+#include "types/MagicCaster.h"
 
 // The primary table calls Get3D at slot 140, beyond the declared form virtuals.
 struct ReferenceDispatch {
@@ -28,11 +31,6 @@ public:
   bool bBeingChased : 1;
   bool bIs3rdPersonModelShown : 1;
 };
-class TESModel : public BaseFormComponent {
-public:
-  virtual const char *GetModel() const;
-  char modelData[0x28];
-};
 class BGSExplosion;
 class BGSImpactData : public TESForm, public TESModel {
 public:
@@ -45,8 +43,6 @@ public:
   float GetMaxFootstepParticleDist() const;
 };
 class MagicItem;
-class EffectItem;
-class MagicCaster;
 struct SpawnExplosionData {
   BGSExplosion *pExplosionBase;
   TESObjectCELL *pCell;

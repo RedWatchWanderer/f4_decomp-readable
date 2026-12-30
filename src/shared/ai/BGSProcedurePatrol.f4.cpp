@@ -25,15 +25,28 @@
 #include "ActorPackage.h"
 #include "AIProcess.h"
 #include "shared/IAIWorldLocationHandle.h"
+#include "NiAVObject.h"
+#include "types/BGSProcedureUseIdleMarkerExecState.h"
+#include "types/BSPathingSolution.h"
+#include "types/BSActorPathingMessageQueue.h"
+#include "Actor.h"
+#include "types/ActorPackageData.h"
+#include "types/IAITarget.h"
+#include "types/PackageTarget.h"
+#include "types/BGSProcedureSitSleepExecState.h"
+#include "types/PathingRequest.h"
+#include "types/CustomActorPackageData.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/TESPackage.h"
+#include "types/BSActorPathingMessage.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x1406ec780
 namespace ns_BGSProcedurePatrol_ProcessHigh {
 class Actor;
 class AIProcess;
 class TESObjectREFR;
-class NiAVObject;
 class BGSProcessContext;
-class IProcedureTreeExecState;
 
 template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
 public:
@@ -283,9 +296,6 @@ class BGSProcedureTreeExecStateFactory {
 public:
   static void DestroySafe(IProcedureTreeExecState *apExecState);
 };
-class BGSProcedureUseIdleMarkerExecState;
-class BSPathingSolution;
-class BSActorPathingMessageQueue;
 class BGSProcedurePatrolExecState {
 public:
   char treeState[0x10];
@@ -717,90 +727,8 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-// The process data of an actor.  src: PC_PDB_2019 AIProcess
-class AIProcess {
-public:
-    // src: f4decomp_symbols.json (AIProcess::SetIdleTimer)
-    void SetIdleTimer(float afTime);
-};
 
-// A character; form type 0x41.  src: PC_PDB_2019 (Actor layout)
-class Actor : public TESObjectREFR {
-public:
-    // src: f4decomp_symbols.json (Actor::ClearLookAtTarget)
-    void ClearLookAtTarget();
 
-    // The bases and fields from 0x110 to 0x300 are not used here.
-    uint64_t unk110;
-    uint64_t pPostUpdateDispelList;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
-    uint64_t unk160;
-    uint64_t unk168;
-    uint64_t unk170;
-    uint64_t pSinksA_pBuffer;
-    uint64_t unk180;
-    uint64_t unk188;
-    uint64_t pPendingRegistersA_pBuffer;
-    uint64_t unk198;
-    uint64_t unk1A0;
-    uint64_t pPendingUnregistersA_pBuffer;
-    uint64_t unk1B0;
-    uint64_t unk1B8;
-    uint64_t unk1C0;
-    uint64_t unk1C8;
-    uint64_t unk1D0;
-    uint64_t unk1D8;
-    uint64_t unk1E0;
-    uint64_t unk1E8;
-    uint64_t unk1F0;
-    uint64_t unk1F8;
-    uint64_t unk200;
-    uint64_t unk208;
-    uint64_t unk210;
-    uint64_t unk218;
-    uint64_t unk220;
-    uint64_t unk228;
-    uint64_t unk230;
-    uint64_t unk238;
-    uint64_t unk240;
-    uint64_t unk248;
-    uint64_t unk250;
-    uint64_t unk258;
-    uint64_t unk260;
-    uint64_t unk268;
-    uint64_t unk270;
-    uint64_t unk278;
-    uint64_t unk280;
-    uint64_t unk288;
-    uint64_t unk290;
-    uint64_t unk298;
-    uint64_t unk2A0;
-    uint64_t unk2A8;
-    uint64_t unk2B0;
-    uint64_t unk2B8;
-    uint64_t unk2C0;
-    uint64_t unk2C8;
-    uint64_t unk2D0;
-    uint64_t unk2D8;
-    uint64_t unk2E0;
-    uint64_t unk2E8;
-    uint64_t pEditorLocForm;
-    uint64_t pEditorLocation;
-    AIProcess* pCurrentProcess;
-};
-
-// The per-actor data of a running package.  src: PC_PDB_2019 ActorPackageData
-class ActorPackageData {
-public:
-    virtual ~ActorPackageData();
-};
 
 // The per-actor data of a patrol package.  src: PC_PDB_2019 PatrolActorPackageData
 class PatrolActorPackageData : public ActorPackageData {
@@ -951,14 +879,9 @@ class BSUntypedPointerHandle {
     uint32_t handle;
 };
 
-template <class T, class UntypedHandle>
-class BSPointerHandle {
-    UntypedHandle handle;
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -1487,7 +1410,6 @@ public:
 };
 
 class BSPathingSolution;
-class BSActorPathingMessageQueue;
 class BGSProcedurePatrolExecState : public IProcedureTreeExecState
 {
     friend class BGSProcedurePatrol;
@@ -2075,8 +1997,6 @@ bool BGSProcedurePatrol::StartUsingQueuedBuiltPath(BGSProcessContext& arContext,
 // @f4 0x1406f0150
 namespace ns_BGSProcedurePatrolExecState_ctor {
 extern const BSFixedString kPackageDataRef2TypeName;
-class IAITarget;
-class PackageTarget;
 
 template <class A, class B, const BSFixedString& Name>
 class BGSPackageDataPointerTemplate : public IAIWorldLocationHandle, public IPackageData {
@@ -2103,11 +2023,6 @@ extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 extern "C" __declspec(thread) unsigned int etMemContextS;
 
-class BGSProcedureUseIdleMarkerExecState;
-class BGSProcedureSitSleepExecState;
-class PathingRequest;
-class BSPathingSolution;
-class BSActorPathingMessageQueue;
 class BGSProcedurePatrolExecState : public BGSTypedItem<BGSProcedurePatrolExecState, IProcedureTreeExecState> {
 public:
     BGSProcedurePatrolExecState();  // src: PC_PDB_2019 0x1406f0150
@@ -2163,7 +2078,6 @@ BGSProcedurePatrolExecState::BGSProcedurePatrolExecState()
 namespace ns_BGSProcedurePatrolExecState_LoadGame {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class CustomActorPackageData;
 
 // The memory context the thread allocates for (thread-local).  src: PC_PDB_2019 (enum key); the value's name is unknown
 enum MEM_CONTEXT { MEM_CONTEXT_UNRESOLVED_70 = 0x70 };
@@ -2227,18 +2141,12 @@ public:
     T* pObject;
 };
 
-// The save game's read buffer.  src: PC_PDB_2019 (class key, LoadDataEndian)
-class BGSLoadGameBuffer {
-public:
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiCount);
-};
 
 // A form's read buffer: the game buffer, then the form's load data.  src: PC_PDB_2019 (class key, bases), 0x50 bytes
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 };
 
 // The load buffer an actor package's data reads from.  src: PC_PDB_2019 (constructor), 0x10 bytes
-class TESPackage;
 class ActorPackageLoadFormBuffer {
 public:
     ActorPackageLoadFormBuffer(BGSLoadFormBuffer* apBuffer);
@@ -2315,7 +2223,6 @@ private:
     void DestructItems(uint32_t auiStart, uint32_t auiCount);
 };
 
-class BSActorPathingMessage;
 
 // Q14: BSSpinLock.h declares no constructor; the game's inline one zeroes both fields (the out-of-line queue
 // constructor 0x14000d3a0 shows it), so the queue's lock is constructed through this derived class.
@@ -2482,8 +2389,6 @@ struct BSTScatterTableDefaultHashPolicy {
     }
 };
 
-template <class T>
-class BSTSingletonImplicit;
 
 // The factories of a product type, by name: a scatter table with a fixed buffer of N entries.
 // src: PC_PDB_2019 (class key, QInstance); 0x1828 bytes for N = 256; field names are reasoned
@@ -2558,7 +2463,6 @@ class BGSProcedureSitSleepExecState : public IProcedureTreeExecState {
 };
 
 // A package data reference (32 bytes; members not modelled).  src: PC_PDB_2019 (field type)
-class PackageTarget;
 class BGSPackageDataRef {
 public:
     void* unresolved_00;

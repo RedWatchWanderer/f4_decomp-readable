@@ -5,6 +5,8 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <new>
+#include "types/hkbPhysicsInterface.h"
+#include "types/hkbNullPhysicsInterface.h"
 
 // @f4 0x141f518d0
 namespace ns_hkbNullPhysicsInterface_createRagdollInterface {
@@ -85,21 +87,9 @@ void hkbNullPhysicsInterface_step() {
 }
 
 // @f4 0x141f51970
-namespace ns_hkbNullPhysicsInterface_getRigidBodyCenterOfMassImpl {
 
 
-class hkbPhysicsInterface
-{
-public:
-    virtual ~hkbPhysicsInterface();
-    virtual void getRigidBodyCenterOfMassImpl(hkReferencedObject* rigidBody, hkVector4f& comOut) const = 0;
-};
 
-class hkbNullPhysicsInterface : public hkbPhysicsInterface
-{
-public:
-    virtual void getRigidBodyCenterOfMassImpl(hkReferencedObject* rigidBody, hkVector4f& comOut) const;
-};
 
 // The null physics interface has no bodies: every center of mass is the origin.
 // src: PC_PDB_2019 0x141f51970
@@ -107,7 +97,6 @@ void hkbNullPhysicsInterface::getRigidBodyCenterOfMassImpl(hkReferencedObject*, 
 {
     comOut.m_quad = _mm_setzero_ps();
 }
-}   // namespace ns_hkbNullPhysicsInterface_getRigidBodyCenterOfMassImpl
 
 // @f4 0x141f51980
 // Empty stub: returns immediately without touching any state.

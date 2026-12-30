@@ -12,6 +12,9 @@
 #include "MemoryManager.h"
 #include "NiObjectNET.h"
 #include "NiPointer.h"
+#include "types/BSFadeNode.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiCollisionObject.h"
 
 // @f4 0x141bb6900
 namespace ns_NiParticles_CreateClone {
@@ -48,8 +51,6 @@ class NiNode;
 class NiRTTI;
 class BSGeometry;
 class NiSwitchNode;
-class BSFadeNode;
-class NiCloningProcess;
 
 
 
@@ -62,7 +63,6 @@ public:
     T* m_pObject;
 };
 
-class NiCollisionObject;
 class NiProperty;
 class NiParticlesData;
 

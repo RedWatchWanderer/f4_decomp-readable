@@ -24,6 +24,8 @@
 #include "shared/HandleManager.h"
 #include "shared/BSPointerHandleManagerInterface.h"
 #include "NiPointer.h"
+#include "types/PlayerCamera.h"
+#include "types/bhkCollisionQueryResultHandle.h"
 
 // @f4 0x140843ce0
 namespace ns_AimModelPlayerComponent_lambda_3917b636_operator_call {
@@ -257,7 +259,6 @@ uint32_t AimModelPlayerComponent_lambda_a700f3b2_operator_call(VisitedItem* cons
 
 // @f4 0x140844f10
 namespace ns_GetPlayerAimPos {
-struct PlayerCamera;
 
 class CameraNode
 {
@@ -612,10 +613,6 @@ public:
 template <class T> class BSPointerHandleSmartPointer {
 public:
     uint32_t uiHandle;
-};
-class bhkCollisionQueryResultHandle {
-public:
-    uint64_t uiUnknown00; // meaning unknown
 };
 
 namespace AimModelPlayerComponent {

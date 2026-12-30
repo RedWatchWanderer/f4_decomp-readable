@@ -9,11 +9,13 @@
 #include <cstdint>
 #include "shared/ValueBuffer.h"
 #include "havok_base.h"
+#include "shared/HashSlot.h"
+#include "shared/HashTable.h"
+#include "types/hkThread.h"
+#include "types/hkSemaphore.h"
 
 // @f4 0x1419edfb0
 namespace ns_hkgpJobQueue_ctor {
-struct HashSlot;
-struct HashTable;
 
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 extern void* hkContainerHeapAllocator_s_alloc;
@@ -206,8 +208,6 @@ protected:
     _RTL_CRITICAL_SECTION m_section;
 };
 
-class hkThread;
-class hkSemaphore;
 extern "C" void hkSemaphore_acquire_hkWin32Semaphore(hkSemaphore* semaphore);
 
 // Havok 2014.1 hkgpJobQueue.h
@@ -269,12 +269,7 @@ extern "C" {
 __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 }
-class hkSemaphore {
-public:
-  void release(int);
-};
 extern void hkSemaphore_acquire_hkWin32Semaphore(hkSemaphore *);
-class hkThread;
 class hkgpJobQueue {
   struct IJob {
     virtual ~IJob();
@@ -494,20 +489,6 @@ extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
 
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 void* hkThread_operator_new()
 {
@@ -714,7 +695,6 @@ LocalHashSlot* hkArrayBase_hkThread_reserve(LocalHashTable* table, LocalHashSlot
 
 // @f4 0x1419eeed0
 namespace ns_hkArrayBase_hkThread_setSize {
-class hkThread;
 
 
 template <class T> struct hkArrayBase {
@@ -870,7 +850,6 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 // @f4 0x1419ef150
 namespace ns_hkArray_hkThread_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator;
-class hkThread;
 
 struct hkArrayUtil
 {

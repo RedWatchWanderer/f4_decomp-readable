@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkpSolverElemTemp.h"
 
 // @f4 0x1417a7770
 #pragma push_macro("g_vectorfConstants")
@@ -11,9 +12,6 @@ namespace ns_hknpAtomSolverFunctions_solveStableStiffSpring {
 
 struct hkpSolverInfo;
 struct hknpAtomSolverStep;
-struct hkpSolverElemTemp {
-  hkFloat32 m_impulseApplied;
-};
 class hknpVelocityAccumulator {
 public:
   hkVector4f m_linearVel, m_angularVel, m_invMasses;

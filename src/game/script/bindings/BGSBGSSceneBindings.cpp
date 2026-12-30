@@ -12,6 +12,7 @@
 #include "shared/PapyrusVariable.h"
 #include "shared/ScriptObjectRef.h"
 #include "MemoryManager.h"
+#include "types/QueuedPromoteQuestTask.h"
 
 // @f4 0x1413b5900
 namespace ns_BGSBGSSceneBindings_lambda_df608cef_operator_call {
@@ -66,7 +67,6 @@ public:
 };
 
 // src: PC_PDB_2019 (class name).  Reasoned layout: only the members this function reads.
-class QueuedPromoteQuestTask;
 class TESQuest : public TESForm {
 public:
     enum { QUEST_RUNNING = 0x01, QUEST_STOPPING = 0x80 };

@@ -39,6 +39,25 @@
 #include "BSHandleRefObject.h"
 #include "fields/ExtraMissingRefIDs.h"
 #include "fields/NonActorMagicCaster.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BGSKeyword.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSGodRays.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BGSEncounterZone.h"
+#include "types/TESPackage.h"
+#include "types/TESTopic.h"
+#include "types/TESTopicInfo.h"
+#include "types/BGSMessage.h"
+#include "types/NonActorMagicCaster.h"
+#include "types/ActorCause.h"
+#include "types/CollisionData.h"
+#include "types/BSInputEnableLayer.h"
+#include "types/SubGraphData.h"
+#include "types/BaseExtraList.h"
+#include "types/ExtraIgnoredAttractKeywords.h"
+#include "types/PortalLinkedRefData.h"
 
 // @f4 0x140099e90
 namespace ns_ExtraDataList_GetWater {
@@ -111,7 +130,6 @@ namespace ns_ExtraDataList_GetWaterCurrentActionArray {
 // src: PC_PDB_2019 0x14009a1a0
 // ExtraDataList::GetWaterCurrentActionArray
 
-struct BSExtraData;
 struct ExtraWaterData;
 struct MemoryManager;
 
@@ -540,8 +558,6 @@ void* ExtraDataList_GetMaterialSwap(void* a)
 // @f4 0x14009abb0
 namespace ns_ExtraDataList_SetInputEnableLayer {
 struct MemoryManager;
-struct BSExtraData;
-struct BSInputEnableLayer;
 struct BSTSmartPointerIntrusiveRefCount;
 
 template <class T, class RefCount>
@@ -809,11 +825,6 @@ namespace ns_ExtraDataList_SetSavedUnrecoverableSubgraphs {
 // src: PC_PDB_2019 0x14009b2e0
 // ExtraDataList::SetSavedUnrecoverableSubgraphs
 
-struct SubGraphData;
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc {
-    ScrapHeap* pScrap;                                   // 0x00
-};
 
 template <class T, class Alloc, unsigned int N>
 class BSTObjectArena : public Alloc {
@@ -841,11 +852,6 @@ struct BSExtraData {
     uint32_t uiUnk14;                               // 0x14
 };
 
-struct BaseExtraList {
-    BSExtraData* pExtraData;                        // 0x00
-    uint32_t uiUnk08;                               // 0x08
-    uint64_t uiUnk10;                               // 0x10
-};
 
 
 struct ExtraObjectSavedUnrecoverableSubgraphs : BSExtraData {
@@ -1104,9 +1110,6 @@ bool ExtraDataList::QAttractionKeywordIgnored(const BGSKeyword* apKeyword) const
 // @f4 0x14009b5d0
 namespace ns_ExtraDataList_AddIgnoredAttractionKeyword {
 struct BGSKeyword {};
-struct ExtraIgnoredAttractKeywords {
-    void* IgnoredKeywordsA; // offset 0x18 (BSTArray-like)
-};
 
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -2634,7 +2637,6 @@ bool CheckOKtoStoreHandle(const uint32_t& handle)
 }   // namespace ns_CheckOKtoStoreHandle
 
 // @f4 0x1400a2800
-namespace ns_GetOrCreatePortalLinkedRefData {
 // The game's shared memory heap and its mode word. The heap object is only ever passed by
 // address here; the mode word decides whether the heap needs a refresh before allocating.
 struct MemHeap {
@@ -2661,7 +2663,6 @@ struct ExtraRefDataBase {
 };
 
 // The portal-ref entry itself: its target-slot pointer and its own dispatch table.
-class PortalLinkedRefData;
 struct ExtraPortalRefData : ExtraRefDataBase {
     virtual void V1();
     void* pData;          // +0x18
@@ -2707,7 +2708,6 @@ void* GetOrCreatePortalLinkedRefData(Owner* arExtra) {
     }
     return target;
 }
-}   // namespace ns_GetOrCreatePortalLinkedRefData
 
 // @f4 0x1400a2ac0
 namespace ns_ExtraDataList_lambda_003bac73_operator_call {
@@ -3713,7 +3713,6 @@ uint32_t Table::AddUnique_ExtraLinkedRefChildren(Key* key)
 
 // @f4 0x1400a3f80
 namespace ns_BSTArray_AppendTo_BSFixedString_32 {
-class ScrapHeap; // src: reasoned name for the arena's backing heap
 
 // src: PC_PDB_2019 0x141b41d70
 class BSFixedString {
@@ -3724,12 +3723,6 @@ private:
     const char* text; // src: reasoned name for the interned string pointer
 };
 
-// src: PC_PDB_2019 0x141b138a0
-struct BSTObjectArenaScrapAlloc {
-    void* Allocate(unsigned int size) const;
-
-    ScrapHeap* heap; // src: reasoned name for the arena's backing heap
-};
 
 // src: PC_PDB_2019 0x1400a3f80
 template <class T, class Allocator, unsigned int PageSize>
@@ -4419,11 +4412,6 @@ public:
 };
 
 // src: PC_PDB_2019 (BSTObjectArenaScrapAlloc)
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc
-{
-    ScrapHeap* pScrapHeap;   // 00
-};
 
 // src: PC_PDB_2019 (BSTObjectArena<T, Allocator, N>: a queue of T kept in pages of N items)
 template <class T, class Allocator, unsigned int N>
@@ -4507,7 +4495,6 @@ template bool BSTArray<BSFixedString, BSTArrayHeapAllocator>::CopyTo<BSFixedStri
 
 // @f4 0x1400a4fd0
 namespace ns_BSTObjectArena_CopyTo_NiAVObject {
-class ScrapHeap;
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -4557,9 +4544,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 BSTObjectArenaScrapAlloc
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
-};
 
 // BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>: objects kept in pages of 32.
 // src: PC_PDB_2019 0x1400a4fd0
@@ -5506,9 +5490,7 @@ enum ForEachResult {
 };
 }
 
-struct BGSKeyword;     // src: PDB 1.10.155
 struct TESObjectREFR;  // src: PDB 1.10.155
-struct ExtraDataList;  // src: PDB 1.10.155
 
 // One linked-reference entry.  src: PDB 1.10.155 ExtraLinkedRef::LinkedRef
 struct LinkedRef {
@@ -5712,15 +5694,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 0x1400a5ef0
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* next;
-    unsigned int type;
-};
 
 class BGSObjectInstanceExtra : public BSExtraData
 {
@@ -5957,7 +5930,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_BGSGodRays_DEFINED
 #define F4_FORM_REFERENCE_BGSGodRays_DEFINED
-class BGSGodRays : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);
@@ -6181,10 +6153,6 @@ private:
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc {
-    ScrapHeap* arena;
-};
 template <class Key> class BSTScrapSet {
 public:
     struct Entry { Key key; Entry() {} Entry(const Entry& rhs) : key(rhs.key) {} };
@@ -6762,11 +6730,6 @@ uint8_t BGSLoadGameBuffer_LoadFormID_AlchemyItem(void* self, void** out)
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSDialogueBranch {
 struct LoadBuffer;
 
-// Dialogue branch form.  src: RTTI
-class BGSDialogueBranch : public TESForm
-{
-public:
-};
 
 bool BGSLoadGameBuffer_LoadFormID(LoadBuffer* buffer, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
@@ -6783,9 +6746,6 @@ bool BGSLoadGameBuffer_LoadFormID_BGSDialogueBranch(LoadBuffer* buffer, BGSDialo
 
 // @f4 0x1400a70b0
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSEncounterZone {
-class BGSEncounterZone : public TESForm
-{
-};
 
 bool BGSLoadGameBuffer_LoadFormID(void* stream, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
@@ -7013,8 +6973,6 @@ int8_t __fastcall BGSLoadGameBuffer_LoadFormID_TESKey(void *thisPtr, TESKey **ar
 
 // @f4 0x1400a7510
 namespace ns_BGSLoadGameBuffer_LoadFormID_TESPackage {
-// src: RTTI (the cast target's type descriptor)
-class TESPackage : public TESForm {};
 
 struct FormReader;
 
@@ -7050,11 +7008,6 @@ bool BGSLoadGameBuffer_LoadFormID_TESQuest(void* self, void** out)
 
 // @f4 0x1400a75d0
 namespace ns_BGSLoadGameBuffer_LoadFormID_TESTopic {
-class TESTopic : public TESForm
-{
-public:
-    virtual ~TESTopic();
-};
 
 bool BGSLoadGameBuffer_LoadFormID(void* stream, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
@@ -7073,9 +7026,6 @@ bool BGSLoadGameBuffer_LoadFormID_TESTopic(void* stream, TESTopic*& topic)
 namespace ns_BGSLoadGameBuffer_LoadFormID_TESTopicInfo_ExtraDataList {
 struct FormReader;
 
-class TESTopicInfo : public TESForm
-{
-};
 
 bool BGSLoadGameBuffer_LoadFormID(FormReader* reader, uint32_t* formId);
 TESForm* TESForm_GetFormByNumericID(uint32_t formId);
@@ -8434,8 +8384,6 @@ Object* ExtraTextDisplayData_ctor_BGSMessage(Object* apThis, unsigned __int64 au
 namespace ns_ExtraTextDisplayData_ctor_ExtraDataList {
 // ExtraTextDisplayData (src: RTTI — ??_7ExtraTextDisplayData@@6B@ and
 // ??_R0?AVExtraTextDisplayData@@@8 in the executable's symbol map).
-class BSExtraData;
-class BGSMessage;
 class TESQuest;
 struct ExtraTextDisplayData {
     ExtraTextDisplayData();
@@ -8768,8 +8716,6 @@ FourFloats* NiColorA_ctor(FourFloats* self, float a, float b, float c, float d)
 
 // @f4 0x1400aa510
 namespace ns_NonActorMagicCaster_ctor_ExtraDataList {
-// src: RTTI vtable ??_7NonActorMagicCaster@@6B@
-class NonActorMagicCaster { public: virtual void f() {} };
 extern void ExtraMagicCaster_ctor(void*);
 extern char NonActorMagicCaster_vftable[];
 void* NonActorMagicCaster_ctor(uint8_t* self)
@@ -10038,7 +9984,6 @@ extern "C" void* ExtraActorCause_vftable;
 extern "C" void* BSExtraData_vftable;
 extern "C" void ActorCause_DecRefCount(void* ptr);
 
-class ActorCause;
 struct ExtraActorCause {
     void* vtable;
     uint64_t pNext;
@@ -10162,7 +10107,6 @@ extern "C" void* BSExtraData_vftable;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-class CollisionData;
 struct ExtraCollisionData {
     void* vtable;
     uint64_t pNext;

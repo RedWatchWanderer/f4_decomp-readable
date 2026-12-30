@@ -213,7 +213,6 @@ Object* hkDisplayWireframe_scalar_deleting_dtor(Object* apArg1, int apArg2)
 }   // namespace ns_hkDisplayWireframe_scalar_deleting_dtor
 
 // @f4 0x14192a680
-namespace ns_hkDisplayWireframe_buildGeometry {
 // src: PC_PDB_2019 (hkDisplayWireframe), 128 bytes
 class hkDisplayWireframe {
 public:
@@ -225,4 +224,3 @@ public:
 void hkDisplayWireframe::buildGeometry()
 {
 }
-}   // namespace ns_hkDisplayWireframe_buildGeometry

@@ -1,5 +1,6 @@
 // Functions of shared/formcomponents/TESBipedModelForm in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/BGSMessageIcon.h"
 
 // @f4 0x14014d570
 namespace ns_TESBipedModelForm_dtor {
@@ -26,12 +27,6 @@ public:
     char data[0x10 - 8];
 };
 
-class BGSMessageIcon : public BaseFormComponent
-{
-public:
-    virtual ~BGSMessageIcon();
-    char data[0x18 - 8];
-};
 
 class TESModel : public BaseFormComponent
 {

@@ -7,6 +7,10 @@
 #include <float.h>
 #include <string.h>
 #include "shared/BSStreamHeader.h"
+#include "types/NiRTTI.h"
+#include "NiObject.h"
+#include "NiObjectNET.h"
+#include "types/BSGeometrySegmentFlagData.h"
 
 // @f4 0x141b9b0a0
 namespace ns_BSGeometrySegmentSharedData_SaveBinary {
@@ -30,27 +34,11 @@ public:
     unsigned __int64 m_uiAbsoluteCurrentPos;   // +0x08
 };
 
-class NiRTTI
-{
-public:
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 
 // BSFixedString::QString (the shared header does not declare it)
 const char* BSFixedString_QString(const BSFixedString* pString);
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;   // +0x10
-};
 
 // NiObjectNET::ms_RTTI (no map name)
 extern "C" const NiRTTI NiAVObject_ms_RTTI;
@@ -112,11 +100,6 @@ const char* BSstristr(const char* pString, const char* pSubString);
 int BSsprintf(char* pBuffer, unsigned __int64 uiBufferSize, const char* pFormat, ...);
 
 
-class BSGeometrySegmentFlagData
-{
-public:
-    unsigned char ucData[56];
-};
 
 class BSGeometrySegmentSharedData : public BSIntrusiveRefCounted
 {

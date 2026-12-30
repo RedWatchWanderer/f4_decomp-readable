@@ -28,6 +28,17 @@
 #include "shared/Visitor.h"
 #include "shared/ScatterEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/DestructibleObjectData.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSPropertySheet.h"
+#include "types/BGSLocationRefType.h"
+#include "types/BGSForcedLocRefType.h"
+#include "types/BGSNativeTerminalForm.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x1402dad70
 namespace ns_BGSSoundKeywordMapping_ctor {
@@ -65,56 +76,10 @@ public:
     virtual ~TESFullName();
     BGSLocalizedString fullName;   // +08
 };
-// A form's model with material swaps.  src: PC_PDB_2019 (class name)
-class BGSModelMaterialSwap : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSModelMaterialSwap();
-    virtual ~BGSModelMaterialSwap();
-    uint8_t pad08[0x38];
-};
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
-class DestructibleObjectData;
-class BGSDestructibleObjectForm : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSDestructibleObjectForm();
-    virtual ~BGSDestructibleObjectForm();
-    DestructibleObjectData* data;
-};
-// A form with keywords.  src: PC_PDB_2019 (class name)
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSKeywordForm();
-    virtual ~BGSKeywordForm();
-    uint8_t pad10[0x10];
-};
-// A form's property sheet.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class BGSPropertySheet : public BaseFormComponent {
-public:
-    BGSPropertySheet() : properties(0) {}
-    virtual ~BGSPropertySheet();
-    void* properties;   // +08
-};
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
-class BGSLocationRefType;
-class BGSForcedLocRefType : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSForcedLocRefType();
-    virtual ~BGSForcedLocRefType();
-    BGSLocationRefType* forcedType;
-};
 // A form's terminal.  src: PC_PDB_2019 (class name)
 class BGSTerminal;
-class BGSNativeTerminalForm : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSNativeTerminalForm();
-    virtual ~BGSNativeTerminalForm();
-    BGSTerminal* terminal;
-};
 
 // A hash map with open chains in one block. Each map type has its own end mark.  src: modding community (Buffout 4
 // PDB, name); layout src: reasoned
@@ -136,7 +101,6 @@ extern uint32_t BSTScatterTableKernel_deadbeef_uint_BGSSoundDescriptorForm;
 // src: PC_PDB_2019 (data name)
 extern SettingT<INISettingCollection> fDefaultVATSDescriptorThreshold;
 
-class BGSSoundDescriptorForm;
 // Which sound descriptor plays for a keyword.  src: PC_PDB_2019 (class name, field names)
 class BGSSoundKeywordMapping : public TESForm {
 public:
@@ -760,7 +724,6 @@ int BGSSoundKeywordMapping_lambda_40111c93_operator_call(Owner* owner, TESForm* 
 // @f4 0x1402dbd20
 namespace ns_BGSSoundKeywordMapping_lambda_5c8ec54b_operator_call {
 class TESFile;
-class BGSSoundDescriptorForm;
 class TESForm
 {
 public:
@@ -922,7 +885,6 @@ unsigned int BGSSoundKeywordMapping_lambda_e2569c66_operator_call(Object* apThis
 // @f4 0x1402dbed0
 namespace ns_BGSSoundKeywordMapping_lambda_40f4a315_operator_call {
 // The scrap-heap array allocator (src: RTTI, ??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@).
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -1335,7 +1297,6 @@ extern "C" const unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];
 // src: PDB 1.10.155
 extern "C" const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
-class BGSKeyword;
 
 namespace BGSAudio {
     unsigned int GetSoundKeywordPriority(const BGSKeyword& a_keyword);

@@ -18,10 +18,15 @@
 #include "shared/ReferenceEffectController.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "types/TESObjectCELL.h"
+#include "types/BSFadeNode.h"
+#include "types/NiRTTI.h"
+#include "types/NiNode.h"
+#include "types/NiSwitchNode.h"
+#include "types/BSTempEffect.h"
 
 // @f4 0x140c7ba50
 namespace ns_ReferenceEffect_ctor_ReferenceEffectController {
-class TESObjectCELL;
 class TESObjectREFR {
 public:
     bool IsHandleValid() const { return (uiRefCount & 0x3ff) != 0; }
@@ -265,10 +270,6 @@ namespace ns_ReferenceEffect_Detach {
 // src: PC_PDB_2019 0x140c7c020 (function name, local name)
 // src: PDB 1.10.155 (class, member, method and parameter names, slots, bases, layouts)
 
-class BSFadeNode;
-class NiRTTI;
-class NiNode;
-class NiSwitchNode;
 class TESObjectREFR;
 
 // src: PDB 1.10.155 (IncRefCount, DecRefCount, QHandleEntryIndex): the low ten bits of the count word are the
@@ -431,12 +432,6 @@ private:
     uint8_t StreamCanSkip[0x10];
 };
 
-// src: PDB 1.10.155 (AtomicUpdateGeomArray and its parameter)
-class BSFadeNode : public NiAVObject
-{
-public:
-    bool AtomicUpdateGeomArray(bool abBreak);
-};
 
 
 // src: PDB 1.10.155 (bases, the slots it adds to its primary vtable to 140, Get3D)
@@ -531,72 +526,6 @@ public:
     virtual void RemoveHitEffect(ReferenceEffect*);  // slot 10
 };
 
-// src: PDB 1.10.155 (the primary vtable to slot 57, Detach in slot 42; the size, 0x30)
-class BSTempEffect
-{
-public:
-    virtual ~BSTempEffect();
-    virtual void unknownVirtual008();
-    virtual void GetRTTI();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void Initialize();
-    virtual void Attach();
-    virtual void Detach();  // slot 42
-    virtual void Update();
-    virtual void Get3D();
-    virtual void GetManagerHandlesSaveLoad();
-    virtual void GetClearWhenCellIsUnloaded();
-    virtual void GetType();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void FinishLoadGame();
-    virtual void IsInterfaceEffect();
-    virtual void SetInterfaceEffect();
-    virtual void GetStackable();
-    virtual void GetStackableMatch();
-    virtual void Push();
-    virtual void Pop();
-    virtual void HandleDeferredDeleteImpl();
-
-private:
-    uint8_t HandleEvent[0x28];
-};
 
 // src: PDB 1.10.155 (base, members, Detach, the slots it adds to 67, DetachImpl)
 class ReferenceEffect : public BSTempEffect
@@ -703,10 +632,6 @@ public:
     static bool GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& result);
 };
 
-class BSTempEffect {
-protected:
-    char effectState[0x30];
-};
 
 class ReferenceEffect : public BSTempEffect {
 public:

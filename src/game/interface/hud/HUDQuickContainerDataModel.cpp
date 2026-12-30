@@ -44,6 +44,10 @@
 #include "shared/RefCounted.h"
 #include "shared/BSTValueEventSink.h"
 #include "shared/RefBase.h"
+#include "types/ScrapHeap.h"
+#include "types/BSFixedStringCS.h"
+#include "types/ExtraDataList.h"
+#include "types/QuickContainerStateData.h"
 
 // @f4 0x140a8f830
 namespace ns_HUDQuickContainerDataModel_lambda_3917b636_operator_call {
@@ -5275,9 +5279,6 @@ template void BSTArray<StackEntry, BSScrapArrayAllocator>::ConstructItems<const 
 
 // @f4 0x140a973a0
 namespace ns_BSTArray_ConstructItems_InventoryItemDisplayData {
-class BSFixedStringCS {
-    const char* data;
-};
 
 class InventoryItemDisplayData;
 extern InventoryItemDisplayData* InventoryItemDisplayData_ctor_InventoryUserUIInterface_2(InventoryItemDisplayData*, const InventoryItemDisplayData&) throw();
@@ -6426,7 +6427,6 @@ namespace BSContainer {enum ForEachResult{kStop,kContinue};}
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;};
 class TESBoundObject;
-class ExtraDataList;
 class BGSInventoryItem {
 public:
  class Stack:public BSIntrusiveRefCounted {public:virtual ~Stack();BSTSmartPointer<Stack> spNextStack;BSTSmartPointer<ExtraDataList> spExtra;unsigned int uiCount;unsigned short usFlags;};
@@ -11123,28 +11123,7 @@ extern const unsigned char BSTEventSink_BSTValueRequestEvent_QuickContainerState
 extern const unsigned char BSTValueEventSource_QuickContainerStateEvent_vftable[]; // vtable of BSTValueEventSource<QuickContainerStateEvent>
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent; // pinstanceS of the global request-event source
 
-struct BSFixedStringCS { // src: PDB 1.10.155
-    const char *data;
-};
 
-struct QuickContainerStateData { // src: PDB 1.10.155
-    unsigned char ItemDataA[0x88]; // BSTSmallArray<InventoryItemDisplayData, 5>
-    unsigned int hContainerRef;
-    unsigned int hInventoryRef;
-    BSFixedStringCS AButtonText;    // 0x98
-    BSFixedString ContainerName;    // 0xA0
-    BSFixedStringCS PerkButtonText; // 0xA8
-    int SelectedClipIndex;          // 0xB0
-    int eMode;                      // 0xB4
-    bool PerkButtonEnabled;
-    bool IsNewContainer;
-    bool AddedDroppedItems;
-    bool IsLocked;
-    bool ButtonAEnabled;
-    bool ButtonXEnabled;
-    bool RefreshContainerSize;
-    bool ContainerActivated;
-};
 
 struct BSTOptional { // src: PDB 1.10.155
     union {
@@ -15543,7 +15522,6 @@ extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // The scrap-heap block of a BSScrapArray.  src: f4decomp_symbols.json (BSScrapArrayAllocator::Deallocate)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pHeap;

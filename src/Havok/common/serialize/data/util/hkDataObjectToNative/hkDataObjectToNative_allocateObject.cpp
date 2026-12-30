@@ -4,53 +4,20 @@
 #endif
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkDataObjectImpl.h"
+#include "types/hkDataClassImpl.h"
+#include "types/hkClass.h"
+#include "types/hkClassNameRegistry.h"
+#include "types/hkDataRefCounted.h"
 
-class hkDataObjectImpl;
-class hkDataClassImpl;
 class hkDataObjectToNative;
 
 void hkString_memSet(void* dst, int c, int nbytes);   // hkString::memSet (0x1416550c0)
 
-class hkClass
-{
-public:
-    int getDescribedVersion() const;
-    int getObjectSize() const;
-};
 
-class hkClassNameRegistry
-{
-public:
-    virtual ~hkClassNameRegistry();
-    virtual void v1();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject();
-    virtual void getName();
-    virtual const hkClass* getClassByName(const char* name) const = 0;   // slot 5 (+0x28)
-};
 
-class hkDataRefCounted
-{
-public:
-    virtual ~hkDataRefCounted();
-    mutable unsigned int m_memSizeAndExternalCount;   // 0x8
-    mutable int m_count;                              // 0xc
-};
 
-class hkDataClassImpl : public hkDataRefCounted
-{
-public:
-    virtual const void* getWorld() const = 0;      // slot 1
-    virtual const char* getName() const = 0;       // slot 2 (+0x10)
-    virtual int getVersion() const = 0;            // slot 3 (+0x18)
-};
 
-class hkDataObjectImpl : public hkDataRefCounted
-{
-public:
-    virtual void getHandle() const = 0;                       // slot 1
-    virtual const hkDataClassImpl* getClass() const = 0;      // slot 2 (+0x10)
-};
 
 class hkDataClass
 {

@@ -18,6 +18,11 @@
 #include "shared/NiColor.h"
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
+#include "types/BSNiTriShapeConstructor.h"
+#include "types/NiNode.h"
+#include "types/BSNiLinesConstructor.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
 
 // @f4 0x141ce2760
 namespace ns_BSGeometryConstructor_AddWireCapsule {
@@ -97,16 +102,11 @@ public:
     NiColorA(float ar, float ag, float ab, float aa) : r(ar), g(ag), b(ab), a(aa) {}
     NiColorA(const NiColor& c, float aa) : r(c.r), g(c.g), b(c.b), a(aa) {}
 };
-class BSNiTriShapeConstructor {
-public:
-    char data[40];
-};
 class BSNiLinesConstructor {
 public:
     char data[40];
     void AddLine(const NiPoint3& arStart, const NiPoint3& arEnd, const NiColorA& arStartColor, const NiColorA& arEndColor);
 };
-class NiNode;
 class BSGeometryConstructor {
 public:
     BSNiTriShapeConstructor TriShapeConstructor;
@@ -256,26 +256,7 @@ public:
 
 class NiNode;
 
-// src: PDB 1.10.155
-struct BSNiTriShapeConstructor
-{
-    NiNode *spParentNode;
-    NiPoint3 *pVertexArray;
-    NiColorA *pColorArray;
-    unsigned __int16 *pIndicesArray;
-    unsigned int uiVertexCount;
-    unsigned int uiIndicesCount;
-};
 
-// src: PDB 1.10.155
-struct BSNiLinesConstructor
-{
-    unsigned int uiVertexCount;
-    NiPoint3 *pVertexArray;
-    NiColorA *pColorArray;
-    unsigned __int8 *pBoolArray;
-    NiNode *spParentNode;
-};
 
 // src: PDB 1.10.155
 class NiAVObject
@@ -377,32 +358,11 @@ public:
     T* m_pObject;
 };
 
-class NiTimeController;
-class NiExtraDataContainer;
-class NiNode;
 
 
 
-class NiNode : public NiAVObject {};
 
-class BSNiTriShapeConstructor
-{
-    NiPointer<NiNode> pUnknown00;  // meaning unknown
-    NiPoint3* pUnknown08;  // meaning unknown
-    NiColorA* pUnknown10;  // meaning unknown
-    uint16_t* pUnknown18;  // meaning unknown
-    uint32_t uiUnknown20;  // meaning unknown
-    uint32_t uiUnknown24;  // meaning unknown
-};
 
-class BSNiLinesConstructor
-{
-    uint32_t uiUnknown00;  // meaning unknown
-    NiPoint3* pUnknown08;  // meaning unknown
-    NiColorA* pUnknown10;  // meaning unknown
-    uint8_t* pUnknown18;  // meaning unknown
-    NiPointer<NiNode> pUnknown20;  // meaning unknown
-};
 
 class BSGeometryConstructor
 {

@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/BSTArrayIterator.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x14108dda0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -62,7 +63,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(

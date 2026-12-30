@@ -5,6 +5,7 @@
 #include "BSSimpleList.h"
 #include <intrin.h>
 #include "BSExtraData.h"
+#include "types/BGSScene.h"
 
 // @f4 0x14008ba70
 namespace ns_ExtraDataList_RemoveRunOnceDayPackage {
@@ -538,7 +539,6 @@ public:
     uint8_t ucType;
 };
 
-class BGSScene;
 
 // src: PC_PDB_2019 (class name).  Reasoned layout.
 class ExtraSceneData : public BSExtraData {

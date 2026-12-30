@@ -7,6 +7,7 @@
 #include "shared/BGSSaveGameBuffer.h"
 #include "BSPathingLocation.h"
 #include "shared/HandleManager.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // src: PC_PDB_2019 0x1411f9c80 (function name, parameter names, local names)
 // src: PC_PDB_2019 (class, base, member, method and parameter names, layouts and slots)
@@ -160,7 +161,6 @@ public:
     float fTargetTime;
 };
 
-class BGSLoadGameBuffer;
 
 // src: PC_PDB_2019 (members, the virtual destructor and its slots); a private stand-in until include/ has it
 class CombatObject

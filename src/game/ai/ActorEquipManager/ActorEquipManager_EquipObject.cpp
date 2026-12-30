@@ -7,6 +7,9 @@
 #include "TESForm.h"
 #include "Actor.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSInventoryItem.h"
+#include "types/ObjectEquipParams.h"
 
 // src: PDB 1.10.155  TBO_InstanceData, a form instance's data (an intrusive refcount at 0x8)
 class TBO_InstanceData;
@@ -38,7 +41,6 @@ public:
 };
 
 // src: PDB 1.10.155  BGSEquipSlot
-class BGSEquipSlot;
 
 // src: PDB 1.10.155  BGSObjectInstance
 class BGSObjectInstance
@@ -59,10 +61,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155  BGSInventoryItem
-class BGSInventoryItem
-{
-};
 
 namespace BGSInventoryListEvent
 {
@@ -98,21 +96,6 @@ namespace ActorEquipManagerEvent
     };
 }
 
-// src: PDB 1.10.155  ObjectEquipParams
-struct ObjectEquipParams
-{
-    unsigned int uiStackID;                  // 0x00
-    unsigned int uiNumber;                   // 0x04
-    const BGSEquipSlot *pEquipSlot;          // 0x08
-    const BGSEquipSlot *pSlotBeingReplaced;  // 0x10
-    bool bQueueEquip;                        // 0x18
-    bool bForceEquip;                        // 0x19
-    bool bPlayEquipSounds;                   // 0x1a
-    bool bApplyNow;                          // 0x1b
-    bool bLocked;                            // 0x1c
-    bool bExtraWasDeleted;                   // 0x1d
-
-};
 
 // src: PDB 1.10.155  the singleton base holds eight bytes of static buffer
 struct BSTSingletonSDMOpStaticBuffer

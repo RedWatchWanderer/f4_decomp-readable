@@ -6,6 +6,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "shared/Member40_Object.h"
+#include "types/hclBuffer.h"
 
 // @f4 0x141eb6980
 namespace ns_hclBoneSpaceMeshMeshDeformPNTBOperator_ctor_hclBoneSpaceMeshMeshDeformPNTBOperatorCp {
@@ -216,7 +217,6 @@ namespace hclNSBoneSpaceDeformer
     struct SIMDComponent;
 }
 
-class hclBuffer;
 
 class hclBoneSpaceMeshMeshDeformOperator
 {
@@ -235,10 +235,6 @@ struct BlockArray
     int m_capacity;
 };
 
-class hclBuffer
-{
-    char m_data[272];
-};
 
 class hclBoneSpaceMeshMeshDeformPNTBOperator : public hclBoneSpaceMeshMeshDeformOperator
 {

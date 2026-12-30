@@ -3,6 +3,8 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "stddef.h"
+#include "types/hknpCharacterRigidBodyListener.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141dcb240
 #pragma push_macro("VSLOT")
@@ -236,11 +238,6 @@ public:
     char pad1[0x450 - 0x304];
 };
 
-class hknpCharacterRigidBodyListener {
-public:
-    virtual ~hknpCharacterRigidBodyListener();
-    char pad[0x10 - 8];
-};
 
 class bhkCharRigidBodyController : public bhkCharacterController, public hknpCharacterRigidBodyListener {
 private:
@@ -287,13 +284,6 @@ void bhkCharRigidBodyController::RotateImpl(const hkTransformf& arTransf, bool a
 namespace ns_bhkCharRigidBodyController_dtor {
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 
-struct hknpBodyId
-{
-    uint32_t m_serialAndIndex;
-
-    hknpBodyId() : m_serialAndIndex(0xffffffff) {}
-    hknpBodyId(uint32_t id) : m_serialAndIndex(id) {}
-};
 
 class hknpCharacterRigidBodyListener : public hkReferencedObject
 {

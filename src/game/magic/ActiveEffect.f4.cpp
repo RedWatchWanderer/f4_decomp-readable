@@ -17,12 +17,17 @@
 #include "shared/HandleManager.h"
 #include "shared/ReferenceEffectController.h"
 #include "ActorState.h"
+#include "types/NiNode.h"
+#include "types/ReferenceEffect.h"
+#include "types/EffectItem.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/ExtraDataList.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140c4ec30
 namespace ns_ActiveEffect_Restart {
 class MagicItem;
 class TESBoundObject;
-class NiNode;
 
 
 class BSHandleRefObject
@@ -258,7 +263,6 @@ void ActiveEffect::Restart()
 
 // @f4 0x140c4f1b0
 namespace ns_ActiveEffect_InstantiateHitEffects {
-class ReferenceEffect;
 
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {
@@ -273,10 +277,6 @@ struct MemoryContextScope {
 void* BSSimpleList_ReferenceEffect_scalar_deleting_dtor(BSSimpleList<ReferenceEffect*>* apNode, unsigned int auiFlags);
 
 
-class ReferenceEffect {
-public:
-    static void InstantiateHitEffects(ReferenceEffectController& arController, BSSimpleList<ReferenceEffect*>* apList);
-};
 
 class ActiveEffect {
 public:
@@ -561,7 +561,6 @@ void ActiveEffect_GetDescription(ActiveEffect* apThis, void* arBuffer, char* apB
 
 // @f4 0x140c50a00
 namespace ns_ActiveEffect_DoStandardCustomSkillUsage {
-class EffectItem;
 class MagicItem;
 class TESObjectCELL;
 
@@ -598,9 +597,7 @@ public:
 };
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
-class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -1100,8 +1097,6 @@ public:
 
 // src: PC_PDB_2019 (ActiveEffect: the members; the count of its BSIntrusiveRefCounted base sits at 08)
 // src: RTTI (numbered stand-ins for the virtual functions in front of CheckCustomSkillUseConditions)
-class NiNode;
-class MagicTarget;
 class TESBoundObject;
 class ActiveEffect
 {
@@ -1448,8 +1443,6 @@ public:
 
 // src: PC_PDB_2019 (ActiveEffect: the members; the count of its BSIntrusiveRefCounted base sits at 08)
 // src: RTTI (numbered stand-ins for the virtual functions in front of CheckCustomSkillUseConditions)
-class NiNode;
-class MagicTarget;
 class TESBoundObject;
 class ActiveEffect
 {
@@ -1538,7 +1531,6 @@ bool ActiveEffect::CheckSkillUseConditions() const
 
 // @f4 0x140c50c40
 namespace ns_ActiveEffect_FindNextUniqueID {
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void Deallocate();

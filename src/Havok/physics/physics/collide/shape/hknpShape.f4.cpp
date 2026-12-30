@@ -6,24 +6,13 @@
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
 #include "havok_base.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hknpShapeKeyMask.h"
 
 // @f4 0x1414d88a0
-namespace ns_hknpShape_convertVertexIdsToVertices {
-class hkRefCountedProperties;
 
 
 
-class hknpShape : public hkReferencedObject {
-public:
-    virtual void convertVertexIdsToVertices(unsigned char const* ids, int numIds, hkcdVertex* verticesOut) const;
-
-    uint16_t m_flags;
-    uint8_t m_numShapeKeyBits;
-    uint8_t m_dispatchType;
-    float m_convexRadius;
-    uint64_t m_userData;
-    hkRefCountedProperties* m_properties;
-};
 
 
 
@@ -37,7 +26,6 @@ void hknpShape::convertVertexIdsToVertices(unsigned char const* ids, int numIds,
         __debugbreak();
     }
 }
-}   // namespace ns_hknpShape_convertVertexIdsToVertices
 
 // @f4 0x1414d8a60
 namespace ns_hknpShape_getSupportingFace {
@@ -98,21 +86,10 @@ namespace ns_hknpShape_getSignedDistanceContacts {
 typedef hkUint32 hknpShapeKey;
 typedef hkUint16 hknpShapeTag;
 
-class hknpMotion;
-class hknpMaterial;
-class hknpShapeKeyMask;
-class hkRefCountedProperties;
 class hknpShape;
 struct hknpShapeCollector;
 
-class hkcdVertex : public hkVector4
-{
-};
 
-struct hknpCollisionDispatchType
-{
-	enum Enum { NONE = 0, CONVEX = 1, COMPOSITE = 2, DISTANCE_FIELD = 3, USER = 4 };
-};
 
 class hknpShapeKeyPath
 {
@@ -665,21 +642,10 @@ namespace ns_hknpShapeUtil_getSignedDistanceContactsImpl {
 typedef hkUint32 hknpShapeKey;
 typedef hkUint16 hknpShapeTag;
 
-class hknpMotion;
-class hknpMaterial;
-class hknpShapeKeyMask;
-class hkRefCountedProperties;
 class hknpShape;
 struct hknpShapeCollector;
 
-class hkcdVertex : public hkVector4
-{
-};
 
-struct hknpCollisionDispatchType
-{
-	enum Enum { NONE = 0, CONVEX = 1, COMPOSITE = 2, DISTANCE_FIELD = 3, USER = 4 };
-};
 
 class hknpShapeKeyPath
 {
@@ -1161,21 +1127,10 @@ namespace ns_hknpShapeUtil_getSignedDistanceContactsImpl_2 {
 typedef hkUint32 hknpShapeKey;
 typedef hkUint16 hknpShapeTag;
 
-class hknpMotion;
-class hknpMaterial;
-class hknpShapeKeyMask;
-class hkRefCountedProperties;
 class hknpShape;
 struct hknpShapeCollector;
 
-class hkcdVertex : public hkVector4
-{
-};
 
-struct hknpCollisionDispatchType
-{
-	enum Enum { NONE = 0, CONVEX = 1, COMPOSITE = 2, DISTANCE_FIELD = 3, USER = 4 };
-};
 
 class hknpShapeKeyPath
 {

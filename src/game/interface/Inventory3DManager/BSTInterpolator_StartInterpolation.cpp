@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "shared/NiQuaternion.h"
+#include "types/EaseInEaseOutInterpolator.h"
+#include "types/RotationPositionInfo.h"
 
 // src: PC_PDB_2019 0x141296290 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member, method and parameter names, bases and layouts of the stand-in types)
@@ -9,12 +11,6 @@
 // appTimer.uiLastTime (src: PDB 1.10.155: the member uiLastTime, at +0x18, of the global BSTimer appTimer); the shared map names neither
 extern unsigned __int64 appTimer_uiLastTime;
 
-// src: PDB 1.10.155 (class, the constructor, the size, 0x1)
-class EaseInEaseOutInterpolator
-{
-public:
-    EaseInEaseOutInterpolator();
-};
 
 // src: PDB 1.10.155 (class template, the constructor, the size, 0x1)
 template <class T>
@@ -25,12 +21,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (struct, members, the size, 0x1c)
-struct RotationPositionInfo
-{
-    NiPoint3 Position;
-    NiQuaternion Rotation;
-};
 
 // src: PDB 1.10.155 (class template and its instantiation, members, the size, 0x48)
 template <class TValue, class TInterpolator, template <class> class TFunctor>

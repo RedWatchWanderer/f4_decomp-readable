@@ -18,6 +18,10 @@
 #include "Actor.h"
 #include "TESForm.h"
 #include "shared/DynamicMemoryManagementPol.h"
+#include "types/BSFixedStringCS.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSInventoryItem.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x140b8d5c0
 namespace ns_PipboyInventoryMenu_UpdateData {
@@ -351,14 +355,6 @@ namespace ns_PipboyInventoryMenu_UpdateSelectionData {
 // src: PC_PDB_2019 0x140b8e200 (function name, parameters)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
-// src: PC_PDB_2019 0x141b42900 (class BSFixedStringCS and QString); src: PDB 1.10.155 (its member)
-class BSFixedStringCS
-{
-public:
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 
 // src: PDB 1.10.155 (class BSTArray over the kit's allocator and base)
@@ -855,14 +851,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    // BSFixedStringCS::QString  // src: modding community (Buffout 4 PDB)
-    const char* QString() const;
-
-    void* data;
-};
 
 // The name of the filter member.  src: reasoned
 extern BSFixedStringCS PipboyInventoryMenu_ScaleformInvFilterNameSC;
@@ -961,14 +949,6 @@ namespace Scaleform {
     }
 }
 
-// A case-sensitive pooled string.  src: PC_PDB_2019
-class BSFixedStringCS {
-public:
-    // src: PC_PDB_2019 0x141b42900
-    const char* QString() const;
-
-    const char* data;
-};
 
 // The name of the stored-selection array member.
 extern BSFixedStringCS PipboyInventoryMenu_ScaleformInvSelectedItemSC;
@@ -1006,12 +986,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiData, unsigned int auiSeed);
 }
 
-class BSFixedStringCS
-{
-public:
-    const char* QString() const;
-    void* pData;
-};
 
 namespace Scaleform
 {
@@ -1245,12 +1219,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiData, unsigned int auiSeed);
 }
 
-class BSFixedStringCS
-{
-public:
-    const char* QString() const;
-    void* pData;
-};
 
 namespace Scaleform
 {
@@ -1472,7 +1440,6 @@ class BGSListForm : public TESForm {
 public:
     int GetItemIndex(const TESForm*) const;
 };
-class BGSEquipSlot;
 
 class PlayerCharacter {
 public:
@@ -1658,8 +1625,6 @@ namespace ns_PipboyInventoryMenu_ReadItem {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BGSInventoryItem;
-class ExtraDataList;
 class TESObjectREFR;
 class TESObjectBOOK;
 
@@ -1922,14 +1887,7 @@ bool PipboyInventoryMenu::ReadItem(TESBoundObject* apObj, unsigned int aHandleID
 // @f4 0x140b92800
 namespace ns_PipboySubMenu_UpdateSimpleDataEntry_long_int {
 // src: modding community (Buffout 4 PDB)
-class BSFixedString;
 
-// A case-sensitive fixed string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    // BSFixedStringCS::QString  // src: modding community (Buffout 4 PDB)
-    const char* QString() const;
-};
 
 // An object in the Pipboy data model.  src: modding community (Buffout 4 PDB)
 class PipboyObject {
@@ -2022,14 +1980,7 @@ void PipboySubMenu::UpdateSimpleDataEntry<long, int32_t>(PipboyObject* object, c
 // @f4 0x140b92890
 namespace ns_PipboySubMenu_UpdateSimpleDataEntry_unsigned_long_unsigned_int {
 // src: modding community (Buffout 4 PDB)
-class BSFixedString;
 
-// A case-sensitive fixed string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    // BSFixedStringCS::QString  // src: modding community (Buffout 4 PDB)
-    const char* QString() const;
-};
 
 // An object in the Pipboy data model.  src: modding community (Buffout 4 PDB)
 class PipboyObject {
@@ -2122,14 +2073,7 @@ void PipboySubMenu::UpdateSimpleDataEntry<unsigned long, uint32_t>(PipboyObject*
 // @f4 0x140b92920
 namespace ns_PipboySubMenu_UpdateSimpleDataEntry_float_float {
 // src: modding community (Buffout 4 PDB)
-class BSFixedString;
 
-// A case-sensitive fixed string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    // BSFixedStringCS::QString  // src: modding community (Buffout 4 PDB)
-    const char* QString() const;
-};
 
 // An object in the Pipboy data model.  src: modding community (Buffout 4 PDB)
 class PipboyObject {
@@ -2222,14 +2166,7 @@ void PipboySubMenu::UpdateSimpleDataEntry<double, float>(PipboyObject* object, c
 // @f4 0x140b929b0
 namespace ns_PipboySubMenu_UpdateSimpleDataEntry_bool_bool {
 // src: modding community (Buffout 4 PDB)
-class BSFixedString;
 
-// A case-sensitive fixed string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    // BSFixedStringCS::QString  // src: modding community (Buffout 4 PDB)
-    const char* QString() const;
-};
 
 // An object in the Pipboy data model.  src: modding community (Buffout 4 PDB)
 class PipboyObject {
@@ -2322,14 +2259,7 @@ void PipboySubMenu::UpdateSimpleDataEntry<bool, bool>(PipboyObject* object, cons
 // @f4 0x140b92a40
 namespace ns_PipboySubMenu_UpdateSimpleDataEntryIfPresent_unsigned_long_unsigned_int {
 // src: modding community (Buffout 4 PDB)
-class BSFixedString;
 
-// A case-sensitive fixed string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    // BSFixedStringCS::QString  // src: modding community (Buffout 4 PDB)
-    const char* QString() const;
-};
 
 // An object in the Pipboy data model.  src: modding community (Buffout 4 PDB)
 class PipboyObject {
@@ -2424,14 +2354,7 @@ void PipboySubMenu::UpdateSimpleDataEntryIfPresent<unsigned long, uint32_t>(Pipb
 // @f4 0x140b92ad0
 namespace ns_PipboySubMenu_UpdateSimpleDataEntryIfPresent_float_float {
 // src: modding community (Buffout 4 PDB)
-class BSFixedString;
 
-// A case-sensitive fixed string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    // BSFixedStringCS::QString  // src: modding community (Buffout 4 PDB)
-    const char* QString() const;
-};
 
 // An object in the Pipboy data model.  src: modding community (Buffout 4 PDB)
 class PipboyObject {
@@ -2526,14 +2449,7 @@ void PipboySubMenu::UpdateSimpleDataEntryIfPresent<double, float>(PipboyObject* 
 // @f4 0x140b92b70
 namespace ns_PipboySubMenu_UpdateSimpleDataEntryIfPresent_bool_bool {
 // src: modding community (Buffout 4 PDB)
-class BSFixedString;
 
-// A case-sensitive fixed string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    // BSFixedStringCS::QString  // src: modding community (Buffout 4 PDB)
-    const char* QString() const;
-};
 
 // An object in the Pipboy data model.  src: modding community (Buffout 4 PDB)
 class PipboyObject {

@@ -39,6 +39,23 @@
 #include "NiMatrix3.h"
 #include "shared/NiTFlags.h"
 #include "Setting.h"
+#include "types/TESEffectShader.h"
+#include "types/NiNode.h"
+#include "types/BGSObjectInstanceExtra.h"
+#include "types/BIPOBJECT.h"
+#include "types/BipedAnim.h"
+#include "types/BSFadeNode.h"
+#include "types/NiCollisionObject.h"
+#include "types/TESModel.h"
+#include "types/TESObjectARMA.h"
+#include "types/NiRTTI.h"
+#include "types/NiTimeController.h"
+#include "types/NiProperty.h"
+#include "types/BSGeometrySegmentData.h"
+#include "types/TBO_InstanceData.h"
+#include "shared/NiTObjectArray.h"
+#include "types/BShkbAnimationGraph.h"
+#include "types/BSAnimationGraphManager.h"
 
 // @f4 0x1401bd4e0
 namespace ns_BipedAnim_lambda_3763db3e_ctor {
@@ -399,7 +416,6 @@ public:
   TBO_InstanceData *instanceData;
   BGSObjectInstance(TESForm *apObject, TBO_InstanceData *apInstanceData) throw();
 };
-class BGSObjectInstanceExtra;
 class TESObjectARMA;
 class TESModel;
 class BGSTextureSet;
@@ -617,19 +633,7 @@ void BipedAnim::InitRoot(const Actor* apRefr, NiAVObject* apRoot)
 namespace ns_BipedAnim_RemoveClothingAndArmor {
 // BipedAnim::RemoveClothingAndArmor: strip every clothing/armor part from the object slots. // src: PDB 1.10.155
 
-struct BIPOBJECT  // src: PDB 1.10.155
-{
-    unsigned char data[0x58];
-};
 
-class NiNode;
-struct BipedAnim  // src: PDB 1.10.155
-{
-    unsigned int refCount;
-    unsigned int pad;
-    NiNode* pRoot;
-    BIPOBJECT object[44];
-};
 
 extern unsigned char bSkipRemovePart;  // bSkipRemovePart // src: PDB 1.10.155
 
@@ -834,46 +838,11 @@ void BipedAnim::Revert()
 }   // namespace ns_BipedAnim_Revert
 
 // @f4 0x1401bfe50
-namespace ns_BipedAnim_FadeNodeOrParentCulled {
-class BSFadeNode;
-class NiNode;
 
 
 
-class NiCollisionObject;
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void VFunc03();
-    virtual void VFunc04();
-    virtual void IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
 
-    uint64_t m_unk08;
-    uint64_t m_unk10;
-    uint64_t m_unk18;
-    uint64_t m_unk20;
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiCollisionObject* m_spCollisionObject;
-    uint64_t m_uFlags;
-};
 
-class NiNode : public NiAVObject
-{
-};
-
-class BipedAnim
-{
-public:
-    static bool FadeNodeOrParentCulled(NiAVObject* apObj);
-};
 
 // src: PC_PDB_2019 0x1401bfe50
 bool BipedAnim::FadeNodeOrParentCulled(NiAVObject* apObj)
@@ -903,7 +872,6 @@ bool BipedAnim::FadeNodeOrParentCulled(NiAVObject* apObj)
     }
     return bCulled;
 }
-}   // namespace ns_BipedAnim_FadeNodeOrParentCulled
 
 // @f4 0x1401c08e0
 namespace ns_BipedAnim_GetGearedUpWeaponCount {
@@ -1099,7 +1067,6 @@ BIPOBJECT* BipedAnim_GetBodyObject(LocalBipedAnim* self) {
 
 // @f4 0x1401c1720
 namespace ns_BipedAnim_LoadFaceBonesModel {
-class NiNode : public NiRefObject {};
 template<class T> class NiPointer {
 public:
     T* m_pObject;
@@ -1113,17 +1080,6 @@ public:
             if (old) old->DecRefCount();
         }
     }
-};
-class TESModel {
-public:
-  virtual void v0();
-  virtual void GetFormComponentType();
-  virtual void InitializeDataComponent();
-  virtual void ClearDataComponent();
-  virtual void InitComponent();
-  virtual void v5();
-  virtual void v6();
-  virtual const char *GetModel() throw();
 };
 
 struct ModelEntry {
@@ -1182,7 +1138,6 @@ extern int BSModelDB_Demand_BSResource(const char *, void *, void *) throw();
 
 extern BSSpinLock sPartsCriticalSection;
 extern const char str_empty[];
-class TESObjectARMA;
 struct ModelHandleList { ModelHandle* head; };
 class BGSTextureSet;
 struct BIPOBJECT {
@@ -1595,10 +1550,6 @@ enum ForEachResult {
 
 class NiNode;
 class BSGeometry;
-class NiRTTI;
-class NiTimeController;
-class NiCollisionObject;
-class NiProperty;
 class NiAVObject;
 
 // Stand-in for NiAVObject (inherits NiRefObject -> NiObject -> NiObjectNET; PC_PDB_2019 size 0x120).
@@ -2066,7 +2017,6 @@ int64_t * BipedAnim_GetLightingProperty(int64_t *apObj)
 
 // @f4 0x1401c2570
 namespace ns_BipedAnim_GetSkinBipedObject {
-class NiRTTI;
 extern NiRTTI BSLightingShaderProperty_ms_RTTI;
 
 class NiObject
@@ -2871,12 +2821,6 @@ namespace BSVisit
     };
 }
 
-class BSGeometrySegmentData
-{
-public:
-    void DisableSegment(unsigned int segmentIndex, unsigned int subSegmentIndex, bool disable);
-    unsigned int GetSubSegmentIndex(unsigned int segmentIndex, unsigned int userIndex) const;
-};
 
 extern "C" unsigned int BSGeometrySegmentData_GetNumSegments(BSGeometrySegmentData* segmentData);
 
@@ -3740,7 +3684,6 @@ void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_48165cac(void* obje
 
 // @f4 0x1401c62d0
 namespace ns_BipedAnim_ForEachBipedObject_BuildObjectArrayFunctor {
-class TBO_InstanceData;
 
 
 class BGSObjectInstance
@@ -3852,7 +3795,6 @@ struct ArrayElementDeleter {
 
 
 // The collision object of a scene-graph object.  src: RTTI
-class NiCollisionObject;
 
 // A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
 template <class T>
@@ -3985,36 +3927,10 @@ int NiNode_ForEachChild_lambda_8a2b0c07(Owner* owner, Closure* closure)
 // @f4 0x1401c64b0
 namespace ns_NiNode_ForEachChild_lambda_ef41a04c {
 // src: PC_PDB_2019 class and member names, with scene object layouts from the modding community.
-class NiTimeController;
-class NiCollisionObject;
 class NiNode;
-class TESObjectREFR;
 
-class NiObjectNET : public NiObject
-{
-public:
-    NiExtraData* GetExtraData(const BSFixedString& name) const;
 
-    const char* m_kName;
-    NiTimeController* m_spControllers;
-    NiExtraData** m_ppkExtra;
-    uint16_t m_usExtraDataSize;
-    uint16_t m_usMaxSize;
-};
 
-class NiMatrix3
-{
-public:
-    float m_aafEntry[3][4];
-};
-
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 
 class NiAVObject : public NiObjectNET
@@ -4037,18 +3953,6 @@ public:
     T* m_pObject;
 };
 
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-
-    T* m_pBase;
-    uint16_t m_usMaxSize;
-    uint16_t m_usSize;
-    uint16_t m_usESize;
-    uint16_t m_usGrowBy;
-};
 
 namespace BSContainer
 {
@@ -4095,12 +3999,6 @@ public:
     void QueueBiped3DDetach(ObjectRefHandle owner, NiAVObject* __restrict child, bool deferRemoval);
 };
 
-class TESForm;
-class TESObjectARMA;
-class TESModel;
-class BGSObjectInstanceExtra;
-class BShkbAnimationGraph;
-class BSAnimationGraphManager;
 class BGSTextureSet;
 
 // src: Modding community biped inventory layout. The attachment key names are reasoned.
@@ -5109,7 +5007,6 @@ ArrayStorage<BSScrapArrayAllocator>* BSTArray_NiPointer_NiAVObject_BSScrapArrayA
 // @f4 0x1401c7580
 namespace ns_OwnedController_ctor_BGSArtObject {
 class BGSArtObject;
-class TESEffectShader;
 class OwnedController;
 
 struct RefCountedNiObject {
@@ -6543,7 +6440,6 @@ public:
 };
 
 
-class NiNode;
 class NiAVObject : public NiObjectNET
 {
 public:

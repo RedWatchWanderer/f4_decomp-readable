@@ -7,6 +7,7 @@
 #include "Actor.h"
 #include "shared/HandleManager.h"
 #include "TESForm.h"
+#include "types/BGSScene.h"
 
 // @f4 0x140f52930
 namespace ns_DialoguePackage_ctor_BSPointerHandle {
@@ -347,7 +348,6 @@ public:
 };
 
 
-class BGSScene;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 };
 

@@ -3,14 +3,10 @@
 #include "Setting.h"
 #include <float.h>
 #include "shared/CombatBehaviorAction.h"
+#include "types/CombatBehaviorContextBlock.h"
 
 // @f4 0x1410f22e0
 namespace ns_CombatBehaviorBlockThreat_Update {
-class CombatBehaviorContextBlock
-{
-public:
-    bool CheckStopBlocking() const;
-};
 
 // One entry of the thread's context stack (names are guesses).
 struct CombatBehaviorContextEntry

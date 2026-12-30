@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "BSScrapArray.h"
 #include "BSTSingletonSDM.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140f24f60
 namespace ns_MovementAvoidanceManager_GetNClosestActorsWithinRangeOfPoint {
@@ -85,7 +86,6 @@ struct BSTTuple {
     SecondType Second;
 };
 
-class ScrapHeap;
 
 
 template <class T, class Allocator>

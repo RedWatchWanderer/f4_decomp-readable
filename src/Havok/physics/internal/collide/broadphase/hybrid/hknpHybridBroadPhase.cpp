@@ -13,6 +13,8 @@
 #include "shared/hknpCollisionQueryContext.h"
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpShapeQueryInfo.h"
+#include "types/BuildWorkStruct.h"
+#include "types/hknpCollisionQuery.h"
 
 // @f4 0x1417939a0
 namespace ns_hknpHybridBroadPhaseUtils_buildLeaf {
@@ -1216,10 +1218,6 @@ struct hkcdRay
 	}
 };
 
-struct hknpCollisionQuery
-{
-	char m_pad[32];
-};
 
 struct hknpRayCastQuery : public hknpCollisionQuery
 {
@@ -1333,7 +1331,6 @@ struct hknpCollisionQueryContext
 {
     const hknpCollisionQueryDispatcherBase *m_dispatcher;
 };
-class hknpBody;
 struct hknpShapeQueryInfo
 {
     hkPadSpu<const hknpBody *> m_body;
@@ -1834,10 +1831,6 @@ namespace ns_hkArray_BuildWorkStruct_hkContainerTempAllocator_expandOne {
 // Common/Base/Container/hkContainerAllocators.h
 // src: PC_PDB_2019 0x14179c4b0 (struct BuildWorkStruct & hkArray<struct BuildWorkStruct,struct hkContainerTempAllocator>::expandOne(void)); 0x1414d7200 (hkArrayUtil::_reserveMore)
 
-struct BuildWorkStruct
-{
-    uint8_t unknown000[0x18];
-};
 
 class hkMemoryAllocator;
 
@@ -2572,12 +2565,6 @@ void hkArray_UpdateWorkStruct_hkContainerTempAllocator_pushBack(EntryArray* arra
 
 // @f4 0x14179dd80
 namespace ns_hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_queryAabb {
-struct hkAabb16 {
-    unsigned short m_min[3];
-    unsigned short m_key;
-    unsigned short m_max[3];
-    unsigned short m_key1;
-};
 
 struct Node16 {
     hkAabb16 m_aabb;

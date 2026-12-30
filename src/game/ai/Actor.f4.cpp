@@ -43,6 +43,11 @@
 #include "shared/IAIWorldLocationHandle.h"
 #include "shared/NiTFlags.h"
 #include "fields/Actor.h"
+#include "types/ActorPackageData.h"
+#include "ActorState.h"
+#include "types/EquippedItemData.h"
+#include "types/ScrapHeap.h"
+#include "SEX.h"
 
 // @f4 0x140d6ddb0
 namespace ns_WeaponHandlerHelper_WeaponSheatheHandler {
@@ -6835,11 +6840,6 @@ public:
     unsigned int uiRefCount;                  // +C4
 };
 
-class ActorPackageData
-{
-public:
-    virtual ~ActorPackageData();
-};
 
 class GuardActorPackageData : public ActorPackageData
 {
@@ -6881,12 +6881,6 @@ public:
 };
 
 
-class ActorState
-{
-public:
-    virtual ~ActorState();
-    uint64_t uiUnknown08;   // meaning unknown
-};
 
 class IPostAnimationChannelUpdateFunctor
 {
@@ -32065,7 +32059,6 @@ void Actor::ChangeFaceArchetypeExpression(BGSKeyword* archetype)
 
 // @f4 0x140db94f0
 namespace ns_Actor_SetFaceToArchetypeExpression {
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
   ScrapHeap *pScrapHeap;
@@ -32126,7 +32119,6 @@ class AIProcess {
 public:
   bool TransitionToExpression(Actor &, const BSFixedString &);
 };
-enum SEX { Male, Female };
 class TESNPC {
 public:
   SEX GetSex();
@@ -38657,15 +38649,10 @@ public:
     uint8_t ucFormType;  // +0x1A
 };
 
-class Actor;
 
 class TESObjectWEAP : public TESForm {
 };
 
-class BGSEquipIndex {
-public:
-    uint32_t uiIndex;
-};
 
 class TaskQueueInterface {
 public:
@@ -38674,7 +38661,6 @@ public:
 
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
-class EquippedItemData;
 class EquippedItem {
 public:
     TESForm* pObject;

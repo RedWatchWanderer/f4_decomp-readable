@@ -98,7 +98,6 @@ bool RegSettingCollection_WriteSetting(RegistryKey* keyObj, RegistryValue* value
 }   // namespace ns_RegSettingCollection_WriteSetting
 
 // @f4 0x141cf7950
-namespace ns_RegSettingCollection_Open {
 struct RegSettingCollection {
     void* vtable;
     char keyName[264];
@@ -115,7 +114,6 @@ bool RegSettingCollection::Open(bool create)
         result = RegOpenKeyExA(HKEY_LOCAL_MACHINE, keyName, 0, KEY_ALL_ACCESS, &handle) == 0;
     return result;
 }
-}   // namespace ns_RegSettingCollection_Open
 
 // @f4 0x141cf79d0
 namespace ns_RegSettingCollection_Close {

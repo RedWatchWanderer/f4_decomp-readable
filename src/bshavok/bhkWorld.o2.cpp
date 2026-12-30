@@ -9,6 +9,7 @@
 #include <windows.h>
 #include "BSTArray.h"
 #include <xmmintrin.h>
+#include "types/hkClass.h"
 
 // @f4 0x141d7dda0
 namespace ns_hkArray_hclFullClothJob_hkContainerHeapAllocator_reserve {
@@ -59,8 +60,6 @@ hkResult* hkMultiMap_resizeTable_uint(hkMultiMapU32* self, hkResult* ret, int ne
 }   // namespace ns_hkMultiMap_resizeTable_uint
 
 // @f4 0x141d7df20
-namespace ns_hkRefPtr_hclBSClothParameterizedWindAction_setAndDontIncrementRefCount {
-class hkClass;
 
 // src: Havok 2014.1.0 SDK
 namespace hkAtomic {
@@ -94,7 +93,6 @@ void hkRefPtr<TYPE>::setAndDontIncrementRefCount(TYPE* e) {
 }
 
 template void hkRefPtr<hkReferencedObject>::setAndDontIncrementRefCount(hkReferencedObject* e);
-}   // namespace ns_hkRefPtr_hclBSClothParameterizedWindAction_setAndDontIncrementRefCount
 
 // @f4 0x141d7df90
 namespace ns_hkRefPtr_hclBSWorld_setAndDontIncrementRefCount {

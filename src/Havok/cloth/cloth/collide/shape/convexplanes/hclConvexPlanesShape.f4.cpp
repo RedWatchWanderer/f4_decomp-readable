@@ -2,6 +2,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hclShape.h"
 
 // @f4 0x141f849c0
 #pragma push_macro("g_vectorfConstants")
@@ -82,12 +83,6 @@ public:
                                     hkGeometry& geometry);
 };
 
-// src: RTTI for the class, with the shape type inferred from the base size.
-class hclShape : public hkReferencedObject
-{
-protected:
-    int m_type;
-};
 
 // src: PC_PDB_2019 0x141f84cd0
 class hclConvexPlanesShape : public hclShape

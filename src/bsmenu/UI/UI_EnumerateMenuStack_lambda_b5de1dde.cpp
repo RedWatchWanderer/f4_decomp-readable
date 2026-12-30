@@ -3,6 +3,10 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSTEventSource.h"
+#include "types/BSInputEventReceiver.h"
+#include "types/MenuOpenCloseEvent.h"
+#include "types/MenuModeCounterChangedEvent.h"
+#include "types/TutorialEvent.h"
 
 namespace Scaleform {
 class RefCountVImpl {
@@ -46,21 +50,13 @@ public:
     T* end() { T* p = 0; if (size) p = Data() + size; return p; }
 };
 
-class BSInputEventReceiver {
-public:
-    virtual ~BSInputEventReceiver();
-    unsigned int uiCurrInputTimeCount;
-};
 
 class UISingletonSDM {
 public:
     bool bInitialized;
 };
 
-struct MenuOpenCloseEvent;
 struct MenuModeChangeEvent;
-struct MenuModeCounterChangedEvent;
-struct TutorialEvent;
 
 extern BSReadWriteLock MenuStackRWLock;
 void BSReadWriteLock_LockForRead(BSReadWriteLock*);

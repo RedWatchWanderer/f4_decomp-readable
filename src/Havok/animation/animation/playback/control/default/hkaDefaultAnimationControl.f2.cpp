@@ -5,14 +5,10 @@
 #include "havok_base.h"
 #include "shared/hkbVariableBindingSet.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
+#include "types/hkaAnimation.h"
 
 // @f4 0x1418dfa00
 namespace ns_hkaDefaultAnimationControl_update {
-class hkaAnimation : public hkReferencedObject {
-public:
-    int m_type;
-    float m_duration;
-};
 class hkaAnimationBinding : public hkReferencedObject {
 public:
     const char *m_originalSkeletonName;
@@ -185,14 +181,6 @@ namespace hkMath
     __forceinline int hkFloatToInt(const float& r) { return _mm_cvtt_ss2si(_mm_load_ss(&r)); }
 }
 
-class hkaAnimation : public hkReferencedObject
-{
-public:
-    enum AnimationType {};
-
-    hkEnum<AnimationType, int> m_type;
-    float m_duration;
-};
 
 class hkaAnimationBinding : public hkReferencedObject
 {

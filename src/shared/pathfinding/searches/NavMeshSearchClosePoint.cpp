@@ -16,6 +16,12 @@
 #include "shared/ArrayEqualFunctor.h"
 #include "BSIntrusiveRefCounted.h"
 #include "shared/AStarSearchBase.h"
+#include "types/BSNavmesh.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/ScrapHeap.h"
+#include "types/BSFastNavmeshTriLocation.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSNavmeshTriangle.h"
 
 // @f4 0x140780b80
 namespace ns_NavMeshSearchClosePoint_ctor {
@@ -62,7 +68,6 @@ uint64_t NavMeshSearchClosePoint_dtor(uint64_t self)
 // @f4 0x140781a10
 namespace ns_BSTObjectArena_Allocate_NavMeshSearchClosePoint {
 // BSFastNavmeshTriHandle  // src: PDB 1.10.155
-class BSNavmesh;
 struct BSFastNavmeshTriHandle
 {
     const BSNavmesh* pNavMesh;
@@ -77,13 +82,6 @@ struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle
     NiPoint3 Location;
 };
 
-// BSFastNavmeshEdgeHandle  // src: PDB 1.10.155
-struct BSFastNavmeshEdgeHandle
-{
-    const BSNavmesh* pHandle;
-    unsigned __int64 uiData1;
-    unsigned __int64 uiData2;
-};
 
 // AStarNode  // src: PDB 1.10.155
 struct AStarNode
@@ -333,7 +331,6 @@ public:
     NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
 };
 
-class BSNavmesh;
 struct BSFastNavmeshTriHandle {
     const BSNavmesh* pNavMesh;
     unsigned short usTriangle;
@@ -490,7 +487,6 @@ extern const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftabl
 // `vftable' of BSTArrayBase::IAllocatorFunctor  // src: PDB 1.10.155
 extern const unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];
 
-struct ScrapHeap;  // src: PDB 1.10.155
 
 // BSTArray<BSFastNavmeshTriLocation,BSScrapArrayAllocator> : BSScrapArrayAllocator, BSTArrayBase  // src: PDB 1.10.155
 struct TriLocationArray : BSScrapArrayAllocator, BSTArrayBase
@@ -502,7 +498,6 @@ struct EdgeHandleArray : BSScrapArrayAllocator, BSTArrayBase
 {
 };
 
-struct BSNavmesh;  // src: PDB 1.10.155
 
 // BSFastNavmeshTriHandle  // src: PDB 1.10.155
 struct BSFastNavmeshTriHandle
@@ -1123,14 +1118,7 @@ void* AStarQueue_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_ctor(void* sel
 // @f4 0x140782b70
 namespace ns_AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_ctor {
 struct BSTArrayBase_ctor_ : BSTArrayBase { BSTArrayBase_ctor_() throw(); };
-struct BSFastNavmeshTriLocation;
-struct BSFastNavmeshEdgeHandle;
 
-class BSTObjectArenaHeapAlloc
-{
-public:
-    void* Allocate(uint32_t size) const;
-};
 
 // AStarNodeHeap<..., 512>
 struct NodeHeapType
@@ -1428,7 +1416,6 @@ Owner* BSNavmeshFlagFilters_ctor(Owner* self)
 // @f4 0x140782fb0
 namespace ns_NavmeshSearchClosePointFilters_ctor {
 // src: PC_PDB_2019 0x140782fb0
-class BSNavmeshInfo;
 template <class T> class BSScrapArray { public: char data[0x20]; };
 
 class BSNavmeshArrayLock
@@ -2480,16 +2467,7 @@ void Owner::BSNavmeshFlagFilters_AddFlag_bool(uint32_t id, bool setA, bool setB,
 
 // @f4 0x140783e20
 namespace ns_AStarQueue_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_AddNode {
-// src: PC_PDB_2019 (layouts of AStarNode / AStarQueue; the location and edge types are 32 and 24 bytes)
-struct BSFastNavmeshTriLocation
-{
-    unsigned __int64 uiStorage[4];
-};
 
-struct BSFastNavmeshEdgeHandle
-{
-    unsigned __int64 uiStorage[3];
-};
 
 template <class T_LOCATION, class T_EDGE>
 class AStarNode
@@ -2561,9 +2539,6 @@ struct BSFastNavmeshTriHandle {
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
     NiPoint3 Location;
     BSFastNavmeshTriLocation(const BSFastNavmeshTriLocation& other) : BSFastNavmeshTriHandle(other), Location(other.Location) {}
-};
-struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
-    int iEdgeIndex;
 };
 
 template<class T, class E>
@@ -2964,7 +2939,6 @@ TriEdgeNode* TriEdgeNodeHeap::BSTObjectArena_Allocate_NavMeshSearchClosePoint_2(
 // @f4 0x140784280
 namespace ns_AStarNodeHeap_AllocateNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_NavMeshSearchClosePoint {
 // BSFastNavmeshTriHandle  // src: PDB 1.10.155
-class BSNavmesh;
 struct BSFastNavmeshTriHandle
 {
     const BSNavmesh* pNavMesh;
@@ -2979,13 +2953,6 @@ struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle
     NiPoint3 Location;
 };
 
-// BSFastNavmeshEdgeHandle  // src: PDB 1.10.155
-struct BSFastNavmeshEdgeHandle
-{
-    const BSNavmesh* pHandle;
-    unsigned __int64 uiData1;
-    unsigned __int64 uiData2;
-};
 
 // AStarNode  // src: PDB 1.10.155
 struct AStarNode
@@ -3143,7 +3110,6 @@ void AStarSearch_BuildPathStart_BSFastNavmeshTriLocation(LocalAStarSearch* self)
 // @f4 0x1407845d0
 namespace ns_NavmeshSearchClosePointFilters_CanCrossEdge {
 class BSNavmesh;
-class BSNavmeshInfo;
 
 // src: PC_PDB_2019 (BSFastNavmeshEdgeHandle, 24 bytes: the navmesh first)
 struct BSFastNavmeshEdgeHandle
@@ -3159,12 +3125,6 @@ struct BSFastNavmeshTriHandle
     char cTriData[0x08];
 };
 
-// src: reasoned (a navmesh triangle: its traversal flag index at 0x14)
-struct BSNavmeshTriangle
-{
-    char cTriangleData[0x14];
-    uint8_t ucTraversalFlags;   // 0x14
-};
 
 // src: PC_PDB_2019 (NavmeshSearchTraversalData, 88 bytes)
 struct NavmeshSearchTraversalData
@@ -3346,9 +3306,6 @@ bool NavmeshSearchDoorFilter_CanCrossEdge(Context* context, Record* record, void
 
 // @f4 0x140784700
 namespace ns_NavmeshSearchHighLevelSolutionFilter_CanCrossEdge {
-class BSNavmesh;
-class BSNavmeshInfo;
-class ScrapHeap;
 struct BSFastNavmeshTriHandle {
     BSNavmesh* mesh;
     unsigned short triangle;

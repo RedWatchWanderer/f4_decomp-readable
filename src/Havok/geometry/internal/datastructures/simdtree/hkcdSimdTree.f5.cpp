@@ -2,6 +2,9 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/hkCriticalSection.h"
 
 // @f4 0x14183a8f0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -33,28 +36,8 @@ struct hkcdFourAabb
     hkVector4f m_hz;
 };
 
-struct _RTL_CRITICAL_SECTION_DEBUG;
 
-// src: PDB 1.10.155 (_RTL_CRITICAL_SECTION: the members at their offsets, the size, 0x28)
-struct _RTL_CRITICAL_SECTION
-{
-    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-    long LockCount;
-    long RecursionCount;
-    void* OwningThread;
-    void* LockSemaphore;
-    unsigned __int64 SpinCount;
-};
 
-// src: PDB 1.10.155 (hkCriticalSection: the size, 0x28, and its member)
-class hkCriticalSection
-{
-public:
-    hkCriticalSection(int spinCount);
-    ~hkCriticalSection();
-
-    _RTL_CRITICAL_SECTION m_section;
-};
 
 // src: PDB 1.10.155 (hkcdSimdTree: the base, the size, 0x18, its member and virtual slot 2, and
 //      hkcdSimdTree::Node: the base, the size, 0x70, and its member)

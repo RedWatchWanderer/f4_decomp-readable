@@ -5,6 +5,7 @@
 #include <math.h>
 #include "NiTransform.h"
 #include "NiAVObject.h"
+#include "types/NiNode.h"
 
 // @f4 0x142841650
 namespace ns_BSMultiIndexTriShapeUtils_ProcessMultiIndexGeometry {
@@ -38,8 +39,6 @@ public:
 
 
 
-class NiNode : public NiAVObject {
-};
 
 class BSMaterialObject {
 public:

@@ -10,6 +10,10 @@
 #include "BSFixedString.h"
 #include "NiPoint4.h"
 #include "shared/NiTFlags.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiStream.h"
+#include "types/NiBillboardNode.h"
+#include "types/NiCamera.h"
 
 // @f4 0x141bb78a0
 namespace ns_NiBillboardNode_CreateClone {
@@ -33,7 +37,6 @@ struct ScopedMemoryContext_141bb78a0
     uint32_t saved;
 };
 
-class NiCloningProcess;
 
 // base class NiNode (ctor at 0x141b98920, CopyMembers at 0x141b984c0)
 class __declspec(align(16)) NiNode_ctor_
@@ -247,28 +250,6 @@ namespace ns_NiBillboardNode_IsEqual {
 
 
 
-// Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
-// declared in reverse, the order Visual C++ gives their slots).
-class NiStream
-{
-public:
-    virtual ~NiStream();
-    virtual bool Load(const char* fileName);
-    virtual bool Load(char* buffer, uint64_t bufferSize);
-    virtual bool Load(NiBinaryStream* input);
-    virtual bool Save(const char* fileName);
-    virtual bool Save(char*& buffer, uint64_t& bufferSize);
-    virtual bool Save(NiBinaryStream* output);
-    virtual bool RegisterFixedString(const BSFixedString& string);
-    virtual bool RegisterSaveObject(NiObject* object);
-    virtual void ChangeObject(NiObject* newObject);
-    virtual uint32_t GetLinkIDFromObject(const NiObject* object) const;
-    virtual void SaveLinkID(const NiObject* object);
-
-    unsigned char unknown008[0x390];
-    NiBinaryStream* istr;        // src: CommonLibF4 NiStream.h
-    NiBinaryStream* ostr;        // src: CommonLibF4 NiStream.h
-};
 
 // src: RTTI (NiNode)
 class NiNode : public NiObject
@@ -303,9 +284,6 @@ bool NiBillboardNode::NiBillboardNode_IsEqual(NiObject* object)
 
 // @f4 0x141bb7ae0
 namespace ns_NiBillboardNode_CreateObject {
-struct NiBillboardNode {
-    void* vtable;
-};
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -411,7 +389,6 @@ public:
     float m_fScale;
 };
 
-class NiCamera;
 class NiNode;
 
 // src: PDB 1.10.155 (members)
@@ -516,16 +493,8 @@ void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiBillboardNode(Stream* apThis, 
 
 // @f4 0x141bb8e90
 namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiBillboardNode {
-// Reads and writes Gamebryo object files.  src: RTTI
-class NiStream {
-public:
-    uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
-};
 
 // src: RTTI (class key)
-class NiBillboardNode;
 
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)

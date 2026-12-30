@@ -29,6 +29,21 @@
 #include "TESObjectREFR.h"
 #include "shared/BGSSaveLoadBuffer.h"
 #include "fields/Sky.h"
+#include "types/Stars.h"
+#include "types/BGSLightingTemplate.h"
+#include "types/TESClimate.h"
+#include "types/TESWeather.h"
+#include "types/TESRegion.h"
+#include "types/Atmosphere.h"
+#include "types/Sun.h"
+#include "types/Clouds.h"
+#include "types/TESImageSpace.h"
+#include "types/TESObjectCELL.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/NiNode.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/ReferenceEffect.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x14064c340
 namespace ns_Sky_ctor {
@@ -420,7 +435,6 @@ class Atmosphere : public SkyObject {};
 class Sun : public SkyObject {};
 
 // src: PC_PDB_2019 (class Sky, 1152 bytes; only the members used here are named)
-class Stars;
 class Sky
 {
 public:
@@ -1485,31 +1499,9 @@ void Sky::GetLightingColors(BGSLightingTemplate* lighting, NiColor& directional,
 
 // @f4 0x140653a20
 namespace ns_Sky_GetFogValuesFromTemplate {
-class BGSLightingTemplate;
-class TESClimate;
-class TESWeather;
-class TESRegion;
-class Atmosphere;
-class Stars;
-class Sun;
-class Clouds;
 class Moon;
 class Precipitation;
-class TESImageSpace;
 
-class TESObjectCELL
-{
-public:
-    float GetDataFogNearPlane();
-    float GetDataFogFarPlane();
-    float GetDataFogHeightMid();
-    float GetDataFogHeightRange();
-    float GetDataFogFarHeightMid();
-    float GetDataFogFarHeightRange();
-    float GetDataFogPower();
-    float GetDataFogClamp();
-    float GetDataFogHighDensityScale();
-};
 
 class TES
 {
@@ -1542,8 +1534,6 @@ extern "C" float BGSLightingTemplate_GetDataFogPower(BGSLightingTemplate*);
 extern "C" float BGSLightingTemplate_GetDataFogClamp(BGSLightingTemplate*);
 extern "C" float BGSLightingTemplate_GetDataFogHighDensityScale(BGSLightingTemplate*);
 
-class BSMultiBoundNode;
-class NiNode;
 class Sky
 {
 public:
@@ -2267,19 +2257,9 @@ void Sky::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 
 // @f4 0x140654d70
 namespace ns_Sky_LoadGame {
-class TESClimate : public TESForm
-{
-};
 
-class TESWeather : public TESForm
-{
-};
 
-class TESRegion : public TESForm
-{
-};
 
-struct BGSLoadGameBuffer;
 
 struct BGSSaveLoadGame
 {
@@ -2289,70 +2269,6 @@ struct BGSSaveLoadGame
     bool GetPlayerLocationInvalid() const { return (flags >> 6) & 1; }
 };
 
-struct ReferenceEffect
-{
-    virtual ~ReferenceEffect();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void vfunc_18();
-    virtual void vfunc_20();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void Initialize();
-    virtual void Attach();
-    virtual void Detach();
-    virtual void Update();
-    virtual void Get3D();
-    virtual void GetManagerHandlesSaveLoad();
-    virtual void GetClearWhenCellIsUnloaded();
-    virtual void GetType();
-    virtual void SaveGame();
-    virtual void LoadGame(BGSLoadGameBuffer* buffer);
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&refCount)); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&refCount)) == 0)
-        {
-            DeleteThis();
-        }
-    }
-
-    uint32_t refCount;
-};
 
 struct EffectTarget
 {
@@ -4342,9 +4258,6 @@ bool BSTScatterTableKernel_GetAt_Sky(Table* t, Entry* entries, uint32_t hash, ui
 
 // @f4 0x140656aa0
 namespace ns_BGSLoadGameBuffer_LoadFormID_TESClimate {
-// src: RTTI
-class TESClimate : public TESForm {
-};
 
 struct Reader;
 bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
@@ -5005,7 +4918,6 @@ void BGSSaveLoadBuffer_AllocateBuffer(void** block, uint32_t size)
 
 // @f4 0x140657660
 namespace ns_BGSSaveLoadScrapBuffer_AllocateBuffer {
-class ScrapHeap;
 
 class MemoryManager
 {

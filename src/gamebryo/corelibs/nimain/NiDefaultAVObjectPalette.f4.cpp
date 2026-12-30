@@ -10,6 +10,10 @@
 #include "NiObject.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "types/NiStream.h"
+#include "NiObjectNET.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSFadeNode.h"
 
 // @f4 0x141bbfb10
 namespace ns_NiDefaultAVObjectPalette_CreateClone {
@@ -262,7 +266,6 @@ void NiDefaultAVObjectPalette::LoadBinary(NiStream& arStream)
 
 // @f4 0x141bbfda0
 namespace ns_NiDefaultAVObjectPalette_LinkObject {
-class NiStream;
 
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiData, unsigned int auiSeed);
@@ -819,7 +822,6 @@ void NiDefaultAVObjectPalette::SaveBinary(NiStream& stream)
 
 // @f4 0x141bc0400
 namespace ns_NiDefaultAVObjectPalette_IsEqual {
-class NiStream;
 
 namespace BSStringPool {
     class Entry;
@@ -917,13 +919,6 @@ public:
     Table<Key, Value> kTable;
 };
 
-class NiObjectNET
-{
-public:
-    void* vtable;
-    unsigned __int64 uiRefCount;
-    BSFixedString m_kName;
-};
 
 
 class NiObject
@@ -1027,8 +1022,6 @@ class bhkLimitedHingeConstraint;
 class bhkNiCollisionObject;
 class bhkNPCollisionObject;
 class bhkRigidBody;
-class BSDynamicTriShape;
-class BSFadeNode;
 class BSGeometry;
 class BSLines;
 class BSMultiBoundNode;

@@ -18,11 +18,12 @@
 #include "shared/MovementAgent.h"
 #include "BSPathingLocation.h"
 #include "MemoryManager.h"
+#include "shared/IMovementControllerRegisterInterface.h"
+#include "types/IMovementQueryTweener.h"
 
 // @f4 0x14254d690
 namespace ns_MovementStateTweener_ctor {
 // MovementStateTweener: primary vtable at +0, MovementStateTransformOverride interface vtable at +0x18.  src: RTTI
-class IMovementControllerRegisterInterface;
 struct MovementStateTweener {
     const void* const* vtable;
     uint8_t unk08[0x10];
@@ -435,11 +436,6 @@ namespace ns_MovementStateTweener_DoGetEulerAngles {
 // The interface name the movement query tweener registers under (set up by InitializeIMovementQueryTweenerFixedString).
 extern BSFixedString IMovementQueryTweener_TypeString;
 
-// The tween interface a movement controller publishes; GetTransform is the slot after IMovementInterface's destructor.
-class IMovementQueryTweener : public IMovementInterface {
-public:
-    virtual void GetTransform(NiTransform& arTransform) const = 0;
-};
 
 // The controller's registration interface: destructor, RegisterInterface, GetInterface, GetMutableInterface.
 class IMovementControllerRegisterInterface {

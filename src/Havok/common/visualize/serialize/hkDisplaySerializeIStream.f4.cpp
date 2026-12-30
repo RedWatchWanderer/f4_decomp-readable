@@ -1,6 +1,8 @@
 // Functions of Havok/common/visualize/serialize/hkDisplaySerializeIStream in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkMeshBody.h"
+#include "types/hkStreamReader.h"
 
 // @f4 0x141a95130
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -17,8 +19,6 @@ struct hkGeometry : public hkReferencedObject {
     hkArray<Triangle> m_triangles;
 };
 
-// src: RTTI
-class hkMeshBody : public hkReferencedObject {};
 // src: RTTI
 class hkMemoryMeshBody : public hkMeshBody {};
 
@@ -166,7 +166,6 @@ public:
 };
 
 // src: PC_PDB_2019 0x1419413e0
-class hkStreamReader;
 class hkIArchive : public hkReferencedObject {
 public:
     void readArrayGeneric(void* buffer, int elementSize, int numElements);  // src: PC_PDB_2019 0x1419413e0

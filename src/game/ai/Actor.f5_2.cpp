@@ -41,19 +41,39 @@
 #include "BSTSingletonImplicit.h"
 #include "shared/HandleManager.h"
 #include "shared/NiTObjectArray.h"
+#include "types/BaseExtraList.h"
+#include "ActorState.h"
+#include "types/BSInputEnableManager.h"
+#include "types/hknpCharacterContext.h"
+#include "types/TESFaction.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSSoundOutput.h"
+#include "types/BSAudioManager.h"
+#include "types/BGSLocation.h"
+#include "types/DialogueResponse.h"
+#include "types/LipSynchAnim.h"
+#include "types/TESTopic.h"
+#include "types/BSFixedStringCS.h"
+#include "TESObjectREFR.h"
+#include "types/ActorMover.h"
+#include "types/BGSLocationRefType.h"
+#include "types/RagDollData.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "types/MovementMessage.h"
+#include "types/TESObjectCELL.h"
+#include "types/BSPathEventManager.h"
+#include "types/BSFaceGenNiNode.h"
+#include "types/ExtraDataList.h"
+#include "types/NiNode.h"
+#include "types/BSFadeNode.h"
 
 // @f4 0x140d72380
 namespace ns_Actor_CanRun {
 class ActorValueInfo;
 class ActorValue { public: ActorValueInfo* unk00; ActorValueInfo* unk08; };
-class BSExtraData;
-class BaseExtraList {
-public:
-    bool HasExtra(uint8_t type) const;
-    BSExtraData* pHead;
-    void* pTail;
-    void* pPresenceBitfield;
-};
 class BSAutoReadLock {
 public:
     explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
@@ -88,21 +108,11 @@ public:
     ExtraDataList* extraList;
     uint64_t unk108, unk110, unk118, unk120;
 };
-class ActorState {
-public:
-    virtual ~ActorState();
-protected:
-    bool DoGetMoveModeBits(uint16_t bits) const;
-};
 class Actor;
 class BGSEntryPoint {
 public:
     enum ENTRY_POINT { ENTRY_POINT_ALLOW_RUNNING_WHILE_OVER_ENCUMBERED = 0x83 };
     static bool HandleEntryPoint(ENTRY_POINT entryPoint, Actor* perkOwner, ...);
-};
-class BSInputEnableManager {
-public:
-    bool OtherEventEnabled(uint32_t flag) const;
 };
 class Actor : public TESObjectREFR, public ActorState {
 public:
@@ -262,9 +272,6 @@ public:
     if (ptr)
       ptr->Release();
   }
-};
-class hknpCharacterContext {
-  char contextData[0x60];
 };
 extern int hknpCharacterContext_getState(const hknpCharacterContext *) throw();
 class bhkCharacterController {
@@ -508,12 +515,6 @@ static inline NiPointer<Actor> GetCommandingActor(const Actor* actor)
     return result;
 }
 
-class TESFaction;
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-  public:
-    virtual ~TBO_InstanceData();
-};
 class BGSObjectInstance
 {
   public:
@@ -683,20 +684,11 @@ namespace ns_Actor_UpdateInDialogue {
 
 class Actor;
 class AIProcess;
-class BGSDialogueBranch;
 class BGSScene;
-class BGSSoundDescriptorForm;
-class BGSKeyword;
-class BGSSoundOutput;
-class BSAudioManager;
-class BGSLocation;
 class DialogueItem;
-class DialogueResponse;
-class LipSynchAnim;
 class MenuTopicManager;
 class PlayerActor;
 class PlayerCamera;
-class TESTopic;
 class TESTopicInfo;
 class TESIdleForm;
 class ViewCasterBase;
@@ -721,12 +713,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedStringCS
-{
-public:
-    BSStringPool::Entry* pData;   // 0x0
-    unsigned int QLength() const;
-};
 
 class BSSoundHandle
 {
@@ -778,7 +764,6 @@ bool BSPointerHandleManagerInterface<TReferencedType, TManagerType>::GetSmartPoi
     return spTarget != 0;
 }
 
-class TESObjectREFR;
 
 // The smart pointer that looks its object up from a handle on construction.
 template<class HandleManagerInterface> class BSPointerHandleSmartPointer : public NiPointer<typename HandleManagerInterface::ObjectType>
@@ -788,29 +773,7 @@ public:
     BSPointerHandleSmartPointer(const H& ahHandle) { HandleManagerInterface::GetSmartPointer(ahHandle, *this); }
 };
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    float GetDistanceSqFromPoint(const NiPoint3& point) const;
-    char unknown030[0x110 - 0x30];
-};
 
-class DialogueResponse
-{
-public:
-    BSFixedStringCS cText;                          // 0x0
-    BGSKeyword* pAnimFaceArchType;                  // 0x8
-    unsigned short uiPercent;                       // 0x10
-    char unknown012[0x18 - 0x12];
-    BSFixedString strVoice;                         // 0x18
-    TESIdleForm* pSpeakerIdle;                      // 0x20
-    TESIdleForm* pListenIdle;                       // 0x28
-    BGSSoundDescriptorForm* pVoiceSound;            // 0x30
-    bool bUseEmotion;                               // 0x38
-    bool bSoundLip;                                 // 0x39
-    bool bEndonSceneEnd;                            // 0x3a
-    char unknown03b[0x40 - 0x3b];
-};
 
 class TESTopicInfo
 {
@@ -915,12 +878,6 @@ private:
     friend class Actor;
 };
 
-class BSAudioManager
-{
-public:
-    char unknown000[0x20c];
-    unsigned int uiStateFlags;                        // 0x20c
-};
 
 class AIProcess
 {
@@ -1558,7 +1515,6 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
 // @f4 0x140d92c60
 #pragma push_macro("F4_SLOTS10")
 namespace ns_Actor_UpdateSoundCallBack {
-class BGSDialogueBranch;
 class BGSNote;
 class BGSSoundCategory;
 class BGSSoundOutput;
@@ -1663,7 +1619,6 @@ public:
     float fValue;
 };
 
-class BGSKeyword;
 class DialogueResponse {
 public:
     BSFixedStringCS cText;
@@ -2286,11 +2241,7 @@ namespace ns_Actor_MovetoHigh {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 class AIProcess;
 class Actor;
-class ActorMover;
 class ActorValueInfo;
-class BGSLocationRefType;
-class NiAVObject;
-class RagDollData;
 class TESObjectREFR;
 
 extern __declspec(thread) unsigned etMemContextS;
@@ -2326,7 +2277,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef T ObjectType;
@@ -2443,15 +2393,7 @@ public:
   const BGSLoadGameSubBuffer &GetSavedHavokData() const;
 };
 
-class BGSLocation {
-public:
-  static void SetRefMetaDataSeenTime(unsigned auiRefID, unsigned auiVal);
-};
 
-class ActorMover {
-public:
-  bool IsPathing() const;
-};
 
 class TESPackage {
 public:
@@ -2657,11 +2599,6 @@ struct BSTEventSinkAnimationGraph {
 };
 struct BSTEventSinkInventoryList {
   virtual ~BSTEventSinkInventoryList();
-};
-class IAnimationGraphManagerHolder {
-public:
-  virtual ~IAnimationGraphManagerHolder();
-  bool HasAnimationGraphManager() const;
 };
 class ActorValueOwner {
 public:
@@ -3712,19 +3649,6 @@ enum PTYPE
     PTYPE_BUMP_REACTION = 0x20
 };
 
-// src: PDB 1.10.155 (members, the constructor and the copy constructor it declares, GetZAngleFromVector)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
-
-    float GetZAngleFromVector() const;
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PDB 1.10.155 (base, constructor, the conversion to __m128, operator-); a point held in one SSE register,
 // 16-byte aligned, as its size and the game's aligned loads show
@@ -3791,15 +3715,6 @@ public:
     BSPointerHandleSmartPointer(BSPointerHandle<Actor>& ahHandle) { Interface::GetSmartPointer(ahHandle, *this); }
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x10)
-class MovementMessage
-{
-public:
-    virtual ~MovementMessage();
-
-private:
-    uint8_t DoGetNumericID[0x8];
-};
 
 // src: PDB 1.10.155 (base, member, QOtherActor)
 class MovementMessageActorCollision : public MovementMessage
@@ -4317,10 +4232,8 @@ BSContainer::ForEachResult Actor::OnActorCollision(const MovementMessageActorCol
 
 // @f4 0x140db2480
 namespace ns_Actor_SetPathfindingGoalWithEvent {
-class TESObjectCELL;
 class TESWorldSpace;
 class BSPathingAvoidNodeArray;
-class BSPathEventManager;
 
 class BSIntrusiveRefCounted
 {
@@ -4464,15 +4377,11 @@ unsigned int Actor::SetPathfindingGoalWithEvent(TESObjectREFR& arReference, floa
 namespace ns_Actor_DoApplyCriticalStage {
 class Actor;
 class ActorValueInfo;
-class BSFaceGenNiNode;
-class ExtraDataList;
-class NiNode;
 class TaskQueueInterface;
 class TESObjectCELL;
 class bhkWorld;
 class hknpBSWorld;
 
-class NiNode : public NiAVObject {};
 
 // Actor values are kept in a singleton table of ActorValueInfo pointers.
 class ActorValue {
@@ -4743,7 +4652,6 @@ namespace ns_Actor_lambda_7773402c_operator_call {
 #define NIPOINT3A_SPECIAL_MEMBERS
 
 class NiNode;
-class BSFadeNode;
 class NiSwitchNode;
 class NiRTTI;
 class NiTimeController;

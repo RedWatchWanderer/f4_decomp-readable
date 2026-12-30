@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "shared/BSFastNavmeshTriHandle.h"
 #include "shared/FindMatchingEdgeFunctorUseHandles.h"
+#include "types/BSNavmesh.h"
 
 // @f4 0x14252a7b0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -22,7 +23,6 @@ namespace ns_PathSmootherActorWidthCast_TripleCheckSegmentAgainstNavMesh {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 extern float fPseudoSweptSegmentMinObstacleWidth_uValue_str;
 
-class BSNavmesh;
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
     int iEdge;
     BSFastNavmeshEdgeHandle() {}

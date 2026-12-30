@@ -4,6 +4,8 @@
 #include "TESObjectREFR.h"
 #include "BSReadWriteLock.h"
 #include "BSExtraData.h"
+#include "types/BGSKeyword.h"
+#include "types/BaseExtraList.h"
 
 template<class T, class U> struct BSTTuple {
     T first;
@@ -44,7 +46,6 @@ public:
     char componentData[0x98 - sizeof(TESForm)];
     TESBoundObject* scrapItem;
 };
-class BGSKeyword;
 template<int Type> class BGSTypedKeywordValueArray {
 public:
     bool HasKeyword(BGSKeyword*) const;
@@ -56,11 +57,6 @@ public:
     char conditions[0x20];
     BGSTypedKeywordValueArray<9> keywords;
     static BGSConstructibleObject* FindRecipe(const TESForm*);
-};
-class BaseExtraList {
-public:
-    char listData[0x18];
-    BSExtraData* GetExtraData(unsigned char) const;
 };
 struct ReadGuard {
     BSReadWriteLock* lock;

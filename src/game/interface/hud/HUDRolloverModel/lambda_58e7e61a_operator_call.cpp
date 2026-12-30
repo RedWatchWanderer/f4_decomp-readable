@@ -1,16 +1,12 @@
 #include "f4_common.h"
 #include "Setting.h"
+#include "TESObjectREFR.h"
 
 // src: PC_PDB_2019 0x140abbd60
 // Game/Interface/HUD/HUDRolloverModel.cpp: lambda that picks the rollover's display name.
 
 extern SettingT<GameSettingCollection> sHUDDrink;
 
-class TESObjectREFR
-{
-public:
-    const char* GetDisplayFullName();
-};
 
 class BSFixedString
 {

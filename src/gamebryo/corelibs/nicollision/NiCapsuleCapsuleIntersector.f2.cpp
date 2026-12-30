@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nicollision/NiCapsuleCapsuleIntersector in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
+#include "types/Segment.h"
 
 // @f4 0x141bfe640
 namespace ns_NiCapsuleCapsuleIntersector_ComputeContactInformation {
@@ -42,9 +43,6 @@ struct NiPoint3 {
   }
 };
 
-struct Segment {
-  NiPoint3 origin, direction;
-};
 struct CapsuleVolume {
   virtual ~CapsuleVolume();
   NiPoint3 center, axis;

@@ -1,6 +1,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "shared/hkDataObject_Handle.h"
+#include "types/hkClassNameRegistry.h"
+#include "types/hkPackfileData.h"
 
 
 template <>
@@ -11,11 +13,7 @@ struct hkMapOperations<hkDataObject_Handle> {
     static hkBool32 equal(hkDataObject_Handle a, hkDataObject_Handle b);
 };
 
-class hkClassNameRegistry : public hkReferencedObject {
-};
 
-class hkPackfileData : public hkReferencedObject {
-};
 
 template <class K, class V, class M>
 struct hkSerializeMultiMap {

@@ -23,6 +23,8 @@
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
 #include "shared/TableEntry.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatBehaviorTree.h"
 
 // @f4 0x1410c9ee0
 namespace ns_CombatBehaviorTreeManager_lambda_3917b636_operator_call {
@@ -185,22 +187,7 @@ void* ScatterTableFindValue(Owner* table, const uint64_t& key)
 
 // @f4 0x1410ca110
 namespace ns_CombatBehaviorTreeManager_FindRoot {
-class CombatBehaviorTreeNode
-{
-public:
-    virtual ~CombatBehaviorTreeNode();
 
-    BSFixedString Name;   // 0x08
-};
-
-class CombatBehaviorTree
-{
-public:
-    virtual ~CombatBehaviorTree();
-
-    BSFixedString Name;               // 0x08
-    CombatBehaviorTreeNode* pRoot;    // 0x10
-};
 
 struct CombatBehaviorTreeEntry
 {
@@ -754,13 +741,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 {
 };
 
-class CombatBehaviorTree
-{
-public:
-    // src: reasoned name (the first virtual)
-    virtual void InitializeTree();
-    bool ValidateTree() const;
-};
 
 
 class CombatBehaviorTreeManager : public BSTSingletonImplicit<CombatBehaviorTreeManager>

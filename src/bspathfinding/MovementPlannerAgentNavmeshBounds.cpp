@@ -22,6 +22,8 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "Setting.h"
+#include "types/BSNavmeshMath.h"
+#include "types/BSPathingSolution.h"
 
 // @f4 0x142548fc0
 namespace ns_MovementPlannerAgentNavmeshBounds_ctor {
@@ -1235,7 +1237,6 @@ AutoRegisterCreator<MovementPlannerAgentNavmeshBounds, BSTCreateFactoryManager<B
 
 // @f4 0x14254a270
 namespace ns_AutoRegisterFactory_ctor_MovementPlannerAgentNavmeshBounds {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class MovementAgent;
@@ -1609,7 +1610,6 @@ Entry168** BSTArrayConstIterator_VelocityObstacle_ObstaclePolygon_operator_inc(E
 }   // namespace ns_BSTArrayConstIterator_VelocityObstacle_ObstaclePolygon_operator_inc
 
 // @f4 0x14254a8b0
-namespace ns_CheckPathAgainstPolygonFunctor_operator_call {
 namespace BSContainer
 {
     enum ForEachResult
@@ -1630,14 +1630,7 @@ public:
     float y;
 };
 
-// src: PC_PDB_2019 (BSNavmeshMath)
-class BSNavmeshMath
-{
-public:
-    static bool Find2DIntersection(const NiPoint2& arA0, const NiPoint2& arA1, const NiPoint2& arB0, const NiPoint2& arB1);
-};
 
-class BSPathingSolution;
 
 namespace
 {
@@ -1669,7 +1662,6 @@ BSContainer::ForEachResult CheckPathAgainstPolygonFunctor::operator()(const NiPo
     return eResult;
 }
 }
-}   // namespace ns_CheckPathAgainstPolygonFunctor_operator_call
 
 // @f4 0x14254a9d0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementPlannerAgentNavmeshBounds {

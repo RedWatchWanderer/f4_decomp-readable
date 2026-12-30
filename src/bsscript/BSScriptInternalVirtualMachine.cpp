@@ -21,6 +21,7 @@
 #include "shared/TableEntry.h"
 #include "shared/FixedString.h"
 #include "shared/RefObject.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x14275a040
 namespace ns_BSScript_Internal_AttachedScript_ctor_BSTSmartPointer {
@@ -7656,7 +7657,6 @@ uint32_t BSTArray_BSTEventSink_BSScript_StatsEvent_BSTArrayHeapAllocator_Add(Ent
 // @f4 0x1427617f0
 namespace ns_BSTArray_BSScript_Internal_CodeTasklet_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

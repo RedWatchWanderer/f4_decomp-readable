@@ -32,6 +32,18 @@
 #include "shared/NiFrustum.h"
 #include "NiPoint3A.h"
 #include "NiExtraData.h"
+#include "types/NiCollisionObject.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/NiAlphaProperty.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiRTTI.h"
+#include "types/NiCloningProcess.h"
+#include "types/BSTriShape.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/NiNode.h"
+#include "types/BSShaderUtil.h"
 
 // @f4 0x14281a880
 namespace ns_BSShaderUtil_SetMaterialAlpha {
@@ -167,7 +179,6 @@ void BSShaderUtil_GetMultiBoundVisibleAgainstActiveOccluders_BSMultiBound(void* 
 namespace ns_BSShaderUtil_GetMultiBoundVisibleAgainstActiveOccluders_BSMultiBoundShape {
 class NiNode;
 class NiRTTI;
-class NiCloningProcess;
 class NiStream;
 class NiTimeController;
 class NiExtraDataContainer;
@@ -3418,7 +3429,6 @@ namespace ns_BSTObjectArena_ForEach_lambda_bebcec85 {
 // them to the functor until the functor asks to stop. BSShaderUtil::CombineObjects uses it to group the triangles of a
 // node into buckets that share a key.
 
-class BSTriShape;
 
 namespace BSContainer
 {
@@ -3430,12 +3440,6 @@ enum ForEachResult
 }
 
 // Allocator base of the arena (the arena's own fields start at offset 8).
-class ScrapHeap;
-class BSTObjectArenaScrapAlloc
-{
-public:
-    ScrapHeap* pAllocator;
-};
 
 struct BSTObjectArenaBucket
 {
@@ -3519,16 +3523,7 @@ template BSContainer::ForEachResult BSTObjectArena::ForEach<BucketMatchFunctor>(
 }   // namespace ns_BSTObjectArena_ForEach_lambda_bebcec85
 
 // @f4 0x1428232b0
-namespace ns_BSTObjectArena_ForEach_lambda_e5d2ff3f {
-class NiNode;
-class BSTriShape;
 
-class BSShaderUtil
-{
-public:
-    // src: PC_PDB_2019 0x142820e60
-    static void CombineSortedObjects(NiNode* a_root, BSTriShape** a_shapes, uint32_t a_count, bool a_flag);
-};
 
 struct UnkShapeBucket
 {
@@ -3583,7 +3578,6 @@ uint32_t BSTObjectArena_ForEach_BSShaderUtil(UnkShapeBucketList* a_list, UnkComb
     }
     return 1;
 }
-}   // namespace ns_BSTObjectArena_ForEach_lambda_e5d2ff3f
 
 // @f4 0x142823360
 namespace ns_BSFadeNode_ForEachGeometry_lambda_0e61fceb {
@@ -3954,12 +3948,8 @@ namespace ns_BSVisit_TraverseScenegraphAVObjects_FindBloodDecalGeometryVisitor {
 struct NiRTTI;
 class NiNode;
 class BSGeometry;
-class NiCollisionObject;
 class NiTimeController;
 class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class NiAlphaProperty;
 class NiSkinInstance;
 class BSGraphicsGeometryData;
 
@@ -4233,8 +4223,6 @@ namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_d171ebc8 {
 class NiNode;
 class BSGeometry;
 class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
 
 
 
@@ -5313,12 +5301,6 @@ int DoSetProjectedUVData_operator_call(DoSetProjectedUVData* apThis, NiUpdateDat
 // @f4 0x142824640
 namespace ns_DoSetProjectedUVParams_operator_call {
 
-// src: modding community (NiRTTI)
-struct NiRTTI
-{
-    const char*   name;
-    const NiRTTI* parent;
-};
 
 extern const NiRTTI BSLightingShaderProperty_ms_RTTI; // the RTTI of the first matching property class
 extern const NiRTTI BSGrassShaderProperty_ms_RTTI; // the RTTI of the second matching property class

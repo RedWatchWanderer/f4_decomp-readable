@@ -7,6 +7,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hclClothInstance.h"
 
 // @f4 0x141f7b190
 namespace ns_hclBendStiffnessConstraintSet_ctor {
@@ -90,7 +91,6 @@ public:
 };
 
 // src: RTTI
-class hclClothInstance;
 
 struct ProfilerContext
 {

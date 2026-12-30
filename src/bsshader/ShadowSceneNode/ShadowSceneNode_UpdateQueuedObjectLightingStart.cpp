@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <stdlib.h>
+#include "types/BSCompoundFrustum.h"
 
 class NiRTTI;
 class NiLight;
@@ -12,7 +13,6 @@ template <class T> class NiPointer
   public:
     T *m_pObject;
 };
-class BSCompoundFrustum;
 class BSPortalGraphEntry;
 class BSCullingProcess
 {

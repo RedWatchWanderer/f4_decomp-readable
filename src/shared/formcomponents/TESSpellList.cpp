@@ -13,6 +13,10 @@
 #include "shared/Resource.h"
 #include "shared/ResourceSlot.h"
 #include "BaseFormComponent.h"
+#include "types/MemoryManager.h"
+#include "types/TESShout.h"
+#include "types/BGSSaveGameBuffer.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140166730
 namespace ns_TESSpellList_lambda_3917b636_operator_call {
@@ -72,7 +76,6 @@ struct TESSpellList
     SpellListData* data;
 };
 
-struct MemoryManager;
 
 extern const char BaseFormComponent_vftable;
 extern const char TESSpellList_vftable;
@@ -173,9 +176,6 @@ class TESLevSpell : public TESForm
 {
 };
 
-class TESShout : public TESForm
-{
-};
 
 class TESSpellList : public BaseFormComponent
 {
@@ -220,7 +220,6 @@ bool TESSpellList::AddSpell(TESForm* apSpellIn)
 namespace ns_TESSpellList_RemoveSpell_SpellItem {
 class SpellItem;
 class TESLevSpell;
-class TESShout;
 
 
 class TESSpellList : public BaseFormComponent
@@ -433,52 +432,7 @@ class TESLevSpell : public TESForm
 {
 };
 
-class TESShout : public TESForm
-{
-};
 
-// src: PC_PDB_2019 (BGSSaveGameBuffer)
-class BGSSaveGameBuffer
-{
-public:
-    virtual ~BGSSaveGameBuffer();
-
-    void SaveFormID(const TESForm* form, uint32_t flags);
-    void SaveVariableSizedValue(uint32_t value);
-    void SaveDataEndian(const void* data, uint32_t size, uint32_t elementSize, uint32_t flags);
-
-    // writes count copies of value; values wider than 16 bytes go through SaveDataEndian
-    template <class T>
-    __forceinline void Write(const T& value, uint32_t count = 1)
-    {
-        for (uint32_t i = 0; i < count; ++i) {
-            if (sizeof(T) > 16) {
-                SaveDataEndian(&value, sizeof(T), sizeof(T), 0);
-            } else {
-                WriteValue(value);
-            }
-        }
-    }
-
-    // copies one value into the buffer
-    template <class T>
-    void WriteValue(T value)
-    {
-        const uint32_t size = m_size + sizeof(T);
-        if (size > m_capacity)
-            ExpandBuffer(size);
-        *(T*)(m_buffer + m_size) = value;
-        m_size = size;
-    }
-
-protected:
-    void ExpandBuffer(uint32_t size);
-
-public:
-    char* m_buffer;         // 08
-    uint32_t m_capacity;    // 10
-    uint32_t m_size;        // 14
-};
 
 
 #pragma pack(push, 1)
@@ -1267,7 +1221,6 @@ uint32_t Array::BSTArray_SpellItem_BSScrapArrayAllocator_Add(void* const& item)
 // @f4 0x140168d20
 namespace ns_BSTArray_TESLevSpell_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

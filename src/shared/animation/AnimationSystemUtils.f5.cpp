@@ -12,6 +12,7 @@
 #include "NiPoint4.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "IAnimationGraphManagerHolder.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x140800740
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -44,7 +45,6 @@ struct AnimationGraphData {
     };
 };
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {};
 
 template <class T, class A, int N> class BSTObjectArena : public A {
 public:

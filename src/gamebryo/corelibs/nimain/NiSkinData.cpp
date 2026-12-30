@@ -678,14 +678,6 @@ namespace ns_NiSkinData_ComputeBoneBounds {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class NiBound {
-public:
-    void ComputeFromData(int iQuantity, const NiPoint3* pkData) throw();
-    void Update(const NiBound& kBound, const NiTransform& kXform) throw();
-
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

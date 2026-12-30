@@ -9,10 +9,10 @@
 #include "shared/BGSEquipIndex.h"
 #include "shared/HandleManager.h"
 #include "shared/TESObjectWEAP.h"
+#include "types/BGSAction.h"
 
 // @f4 0x140efb9d0
 namespace ns_PlayerCharacter_DrawWeaponMagicHands {
-class BGSAction;
 
 struct BSFixedString_ctor_ : public BSFixedString
 {

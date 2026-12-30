@@ -4,6 +4,9 @@
 #include "TESObjectREFR.h"
 #include "NiTransform.h"
 #include <DirectXMath.h>
+#include "types/TESObject.h"
+#include "types/TESObjectCELL.h"
+#include "types/ExtraDataList.h"
 using namespace DirectX;
 
 class DoorTeleportData;
@@ -13,11 +16,6 @@ static_assert(offsetof(TESObjectREFR, data) + offsetof(OBJ_REFR, Location) == 0x
 static_assert(offsetof(TESObjectREFR, spExtraList) == 0x100, "extra data");
 static_assert(offsetof(NiTransform, m_fScale) == 0x3c, "scale");
 
-class TESObject;
-class TESObjectCELL {
-public:
-    TESObjectREFR* GetFirstRefr(TESObject*, bool);
-};
 
 // The smart pointer that holds the transition cell (which one the engine uses here is a guess; only the conversion is needed).
 template <class T>
@@ -40,10 +38,6 @@ public:
     unsigned int primitiveType;  // meaning unknown
 };
 
-class ExtraDataList {
-public:
-    BGSPrimitive* GetPrimitive() const;
-};
 
 extern "C" TESObject* TransitionCellBoundObject_pForm;
 extern "C" TESObjectREFR* FindTransitionCellDeltaTransform(NiTransform&, const TESObjectREFR&);   // FindTransitionCellDeltaTransform

@@ -12,6 +12,7 @@
 #include "shared/RefCounted.h"
 #include "havok_base.h"
 #include "shared/Alloc.h"
+#include "types/BSPathingRequest.h"
 
 // @f4 0x142555620
 namespace ns_BSPathingSearchRayCast_ctor {
@@ -38,7 +39,6 @@ public:
     long long iLimit;
 };
 
-class BSPathingRequest;
 class bhkWorld;
 class bhkPickData;
 class BSPathingSearchRayCast

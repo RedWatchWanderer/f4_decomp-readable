@@ -7,6 +7,11 @@
 #include <new>
 #include "shared/BSPathingSolution.h"
 #include "NiPoint3.h"
+#include "types/ScrapHeap.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingNode.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BSFastNavmeshTriLocation.h"
 
 // @f4 0x14248c440
 namespace ns_BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle {
@@ -48,7 +53,6 @@ public:
     virtual bool CanTraverse(const PathingDoorPtr& door, float& cost, bool& requiresUnlock) const;
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void Deallocate();
@@ -164,7 +168,6 @@ public:
     long refCount;  // 08
 };
 
-class BSNavmeshInfo;
 
 template <class T>
 struct NavmeshPointer {
@@ -313,10 +316,7 @@ bool BSPathingSystem::BSPathing_CheckLineOfSight_NiPoint3(BSPathingLocation& aSt
 
 // @f4 0x1424929c0
 namespace ns_BSPathing_PiecewiseSmoothPath_IPathSmootherRayCast_BSPathfind_2 {
-class BSPathingNode;
 class ScrapHeap;
-struct BSFastNavmeshEdgeHandle;
-struct BSFastNavmeshTriLocation;
 struct IPathingNodeGenerator;
 struct IPathSmootherRayCast;
 struct ISmoothingRayValidator;

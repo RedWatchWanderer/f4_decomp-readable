@@ -13,6 +13,10 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "BSFixedString.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSKeyword.h"
+#include "types/BSFixedStringCS.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x140ca1b00
 namespace ns_DialogueResponse_lambda_3917b636_operator_call {
@@ -94,15 +98,7 @@ class TESIdleForm : public TESForm
 {
 };
 
-// src: PC_PDB_2019
-class BGSSoundDescriptorForm : public TESForm
-{
-};
 
-// src: PC_PDB_2019
-class BGSKeyword : public TESForm
-{
-};
 
 // src: PC_PDB_2019
 class BGSSaveGameBuffer
@@ -148,14 +144,6 @@ public:
 };
 
 
-// src: PC_PDB_2019
-class BSFixedStringCS
-{
-public:
-    const char* QString() const;
-
-    void* pString;
-};
 
 // src: PC_PDB_2019
 class DialogueResponse
@@ -206,24 +194,8 @@ class TESIdleForm : public TESForm
 {
 };
 
-// src: PC_PDB_2019
-class BGSSoundDescriptorForm : public TESForm
-{
-};
 
-// src: PC_PDB_2019
-class BGSKeyword : public TESForm
-{
-};
 
-// src: PC_PDB_2019
-class BGSLoadGameBuffer
-{
-public:
-    char* LoadStringA(char* apString);
-    bool LoadFormID(uint32_t& arFormID);
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
 
 // src: symbol map (AssignStringHandle)
 void** AssignStringHandle(void** apHandle, const char* apString);

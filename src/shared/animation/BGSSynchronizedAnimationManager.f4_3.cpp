@@ -13,6 +13,8 @@
 #include "BaseFormComponent.h"
 #include "BSTEventSource.h"
 #include "shared/SubgraphIdentifier.h"
+#include "types/BSTransformDeltaEvent.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140812a50
 namespace ns_CharacterData_ctor_BGSSynchronizedAnimationManager {
@@ -89,7 +91,6 @@ inline const BSFixedString& EmptyString()
     return BSFixedString_QEmptyString_empty;
 }
 
-class BSTransformDeltaEvent;
 
 // A heap-allocated array: the allocator's block followed by the element count.
 template <class T>
@@ -243,7 +244,6 @@ struct GraphInfo {
   SubgraphIdentifier id;
   unsigned __int64 flags;
 };
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
   ScrapHeap* heap;
@@ -347,7 +347,6 @@ struct BGSBehaviorRootData {
 };
 
 // The scrap-heap block of a BSScrapArray.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : heap(0), data(0), capacity(0) {}

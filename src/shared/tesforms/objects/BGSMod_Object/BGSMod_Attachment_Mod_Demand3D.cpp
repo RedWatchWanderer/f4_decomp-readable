@@ -8,35 +8,16 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include <new>
+#include "types/NiNode.h"
+#include "types/TESFullName.h"
+#include "types/TESDescription.h"
+#include "types/TESModel.h"
+#include "types/BGSModelMaterialSwap.h"
 
-class NiNode : public NiObject
-{
-};
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    BSFixedString strFullName;
-};
 
-class TESDescription : public BaseFormComponent
-{
-public:
-    unsigned int uiFileOffset;
-    unsigned int uiChunkOffset;
-    BSFixedString strDescription;
-};
 
-class TESModel : public BaseFormComponent
-{
-public:
-    virtual const char* GetModel();
-    BSFixedString cModel;
-};
 
-class BGSModelMaterialSwap : public TESModel
-{
-};
 
 namespace BSResource
 {

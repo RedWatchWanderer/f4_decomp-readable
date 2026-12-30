@@ -7,6 +7,9 @@
 #include "TESForm.h"
 #include "shared/BGSLocalizedString.h"
 #include "shared/BGSPreloadable.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSImpactDataSet.h"
+#include "types/TESModel.h"
 
 // @f4 0x1402ed140
 namespace ns_BGSExplosion_ctor {
@@ -65,8 +68,6 @@ public:
 };
 
 class TESObjectLIGH;
-class BGSSoundDescriptorForm;
-class BGSImpactDataSet;
 class BGSProjectile;
 
 struct BGSExplosionData {
@@ -283,18 +284,6 @@ inline bool HasWaterFlag(const TESObjectREFR* ref)
     return ((unsigned char)(flags >> 5) & 1) != 0;
 }
 
-class TESModel
-{
-public:
-    virtual ~TESModel();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void m5();
-    virtual void m6();
-    virtual const char* GetModel();
-};
 
 struct WaterExplosionHolder
 {

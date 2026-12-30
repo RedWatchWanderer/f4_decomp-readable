@@ -20,6 +20,9 @@
 #include "shared/ScatterTableEntry.h"
 #include "shared/HashEntry.h"
 #include "MemoryManager.h"
+#include "types/bhkIWorldStepListener.h"
+#include "types/hkTaskGraph.h"
+#include "types/bhkNPCollisionObject.h"
 
 // @f4 0x141dd4190
 namespace ns_bhkCharRigidBodyManager_RegisterCharRigidBodyController {
@@ -274,11 +277,6 @@ public:
   }
 };
 
-class bhkIWorldStepListener {
-public:
-  virtual ~bhkIWorldStepListener();
-  void *listenerData;
-};
 
 class bhkCharProxyManager : public bhkIWorldStepListener {
 public:
@@ -343,10 +341,6 @@ struct Table {
     }
 };
 
-class bhkIWorldStepListener {
-public:
-    uint8_t pad0[16];
-};
 
 class bhkCharRigidBodyManager : public bhkIWorldStepListener {
 public:
@@ -454,7 +448,6 @@ struct hkMonitorStream
     }
 };
 
-class hkTaskGraph;
 class bhkCharRigidBodyController
 {
 public:
@@ -733,8 +726,6 @@ extern unsigned long hkMonitorStream_m_instance;
 extern const char str_TtbhkCharRigidBodyManager_AfterWholePhys[];
 extern const char str_Et[];
 
-struct hkTaskGraph;
-class bhkNPCollisionObject;
 
 
 template<class T, class Allocator>
@@ -1817,7 +1808,6 @@ class hknpSolverData
     uint64_t storage[9];
 };
 
-class bhkNPCollisionObject;
 
 struct hknpSimulationContext
 {

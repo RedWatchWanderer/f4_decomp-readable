@@ -1,17 +1,9 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "types/ScrapHeap.h"
+#include "types/BSLog.h"
 
-class ScrapHeap
-{
-public:
-    void* Allocate(unsigned __int64 auiSize, unsigned __int64 auiAlignment);   // src: PC_PDB_2019 0x141b13f70
-};
 
-class BSLog
-{
-public:
-    bool WriteEntry(const char* apText, bool abFlush);   // src: PC_PDB_2019 0x141cf3d20
-};
 
 int FormatTextBuffer(char* apBuffer, unsigned __int64 auiSize, const char* apFormat, ...);   // src: PC_PDB_2019 0x1400431d0
 

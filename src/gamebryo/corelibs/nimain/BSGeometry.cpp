@@ -12,6 +12,33 @@
 #include "NiObjectNET.h"
 #include "NiPointer.h"
 #include "fields/BSGeometry.h"
+#include "types/NiCamera.h"
+#include "types/NiRTTI.h"
+#include "types/NiNode.h"
+#include "types/NiSwitchNode.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/NiTriStrips.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/NiGeometry.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiParticles.h"
+#include "types/NiParticleSystem.h"
+#include "types/BSLines.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiStream.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiControllerManager.h"
+#include "types/NiAlphaProperty.h"
+#include "types/NiCullingProcess.h"
+#include "types/NiUpdateData.h"
+#include "types/NiProperty.h"
+#include "types/NiShadeProperty.h"
 
 // @f4 0x141bb0890
 // src: PC_PDB_2019 0x141bb0890 (declaration types; members are read and written at byte offsets)
@@ -785,46 +812,14 @@ void BSGeometry::UpdateSelectedDownwardPass(NiUpdateData& UpdateData, unsigned i
 namespace ns_BSGeometry_UpdateRigidDownwardPass {
 // src: PC_PDB_2019 0x141bb0e60
 // Partial layouts; virtual declarations preserve the inherited slot order.
-class NiCamera;
-class NiRTTI;
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
 class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
-class NiStream;
-class NiObjectGroup;
-class NiControllerManager;
 class PerformOpFunc;
-class NiAlphaProperty;
-class NiCullingProcess;
 
-class NiUpdateData {
-public:
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 template <class T, class Owner>
 class NiTFlags {
@@ -867,8 +862,6 @@ public:
     uint64_t field110,field118;
 };
 
-class NiProperty : public NiObjectNET {};
-class NiShadeProperty : public NiProperty {};
 class BSShaderProperty : public NiShadeProperty {
 public:
     enum EShaderPropertyFlag { BSSP_FLAG_EFFECT_LIGHTING = 62 };
@@ -1588,13 +1581,6 @@ uint64_t BSGeometry_ctor_uint64(uint64_t self, uint64_t apRendererData, uint64_t
 
 // @f4 0x141bb1730
 namespace ns_NiBinaryStreamLoad_unsigned_int64 {
-// Reads and writes Gamebryo object files.  src: RTTI
-class NiStream {
-public:
-    uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
-};
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>

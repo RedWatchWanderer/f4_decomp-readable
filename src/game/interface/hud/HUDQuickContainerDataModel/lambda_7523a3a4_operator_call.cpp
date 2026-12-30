@@ -2,18 +2,15 @@
 #include "TESObjectREFR.h"
 #include "Actor.h"
 #include <new>
+#include "types/TBO_InstanceData.h"
+#include "types/BGSKeyword.h"
+#include "types/ExtraDataList.h"
+#include "BSExtraData.h"
 
-class TBO_InstanceData;
-class BGSKeyword;
 class TESBoundObject : public TESForm
 {
 };
 
-class ExtraDataList
-{
-public:
-	TBO_InstanceData* GetInstanceData() const;
-};
 
 struct REFR_LOCK
 {
@@ -24,7 +21,6 @@ struct REFR_LOCK
 	bool IsLocked() const { return (cFlags & 1) != 0; }
 };
 
-class BSExtraData;
 class ExtraLock
 {
 public:

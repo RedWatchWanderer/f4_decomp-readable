@@ -4,7 +4,6 @@
 #include <new>
 
 // @f4 0x1428c5d40
-namespace ns_BSEffectShaderPropertyFloatController_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
 public:
@@ -66,4 +65,3 @@ NiObject* BSEffectShaderPropertyFloatController::CreateObject()
     }
     return 0;
 }
-}   // namespace ns_BSEffectShaderPropertyFloatController_CreateObject

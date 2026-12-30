@@ -7,6 +7,9 @@
 #include "hkPlanarPrelude.h"
 #include "shared/ByteBuffer.h"
 #include "hknpCollisionTypes.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
+#include "types/hknpCsJacGridSchedulerInfo.h"
+#include "types/hknpSolverUtil.h"
 
 // @f4 0x141894b90
 namespace ns_hknpSolverUtil_initSolverJacGrids {
@@ -76,7 +79,6 @@ void hknpSolverUtil_initSolverJacGrids(hknpSolverData* solverData, hknpCsAbstrac
 
 // @f4 0x1418951a0
 namespace ns_hknpSolverUtil_allocateSolverTemps {
-class hkThreadLocalBlockStreamAllocator;
 class hknpSolverStepInfo;
 
 class hkBlockStreamBase
@@ -198,12 +200,6 @@ public:
     hkPadSpu<hkThreadLocalBlockStreamAllocator*> m_tempAllocator;
 };
 
-class hknpCsJacGridSchedulerInfo
-{
-public:
-    int m_flags;
-    unsigned char m_priority;
-};
 
 class hknpCsAbstractJacGrid
 {
@@ -265,14 +261,8 @@ void hknpSolverUtil::allocateSolverTemps(const hknpSimulationThreadContext& tl, 
 }   // namespace ns_hknpSolverUtil_allocateSolverTemps
 
 // @f4 0x141895300
-namespace ns_hknpSolverUtil_calculateProjectedPointVelocitiesUsingIntegratedVelocities {
 
 
-class hknpSolverUtil {
-public:
-    static void calculateProjectedPointVelocitiesUsingIntegratedVelocities(
-        const hkcdManifold4&, const hknpMotion*, const hknpMotion*, hkVector4f* __restrict);
-};
 
 // src: PC_PDB_2019 0x141895300
 void hknpSolverUtil::calculateProjectedPointVelocitiesUsingIntegratedVelocities(
@@ -308,19 +298,10 @@ void hknpSolverUtil::calculateProjectedPointVelocitiesUsingIntegratedVelocities(
 
     projectedPointVelocitiesOut->setAdd(rotational, speed);
 }
-}   // namespace ns_hknpSolverUtil_calculateProjectedPointVelocitiesUsingIntegratedVelocities
 
 // @f4 0x141895660
-namespace ns_hknpSolverUtil_calculateProjectedPointVelocities {
 
 
-class hknpSolverUtil
-{
-public:
-    static void calculateProjectedPointVelocities(const hkcdManifold4& manifold,
-        const hknpMotion* motionA, const hknpMotion* motionB,
-        hkVector4f* __restrict projectedPointVelocitiesOut);
-};
 
 // src: PC_PDB_2019 0x141895660
 void hknpSolverUtil::calculateProjectedPointVelocities(const hkcdManifold4& manifold,
@@ -356,7 +337,6 @@ void hknpSolverUtil::calculateProjectedPointVelocities(const hkcdManifold4& mani
 
     projectedPointVelocitiesOut->setAdd(rotational, speed);
 }
-}   // namespace ns_hknpSolverUtil_calculateProjectedPointVelocities
 
 // @f4 0x141895a80
 namespace ns_hkAlgorithm_quickSort_unsigned_char_JacGridPrioritySorter_hknpSolverUtil {

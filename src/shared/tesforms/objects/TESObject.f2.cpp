@@ -9,6 +9,11 @@
 #include <math.h>
 #include "NiAVObject.h"
 #include "NiMatrix3.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
 
 // @f4 0x140324630
 namespace ns_TESBoundObject_SetBoundMinMax {
@@ -159,12 +164,7 @@ static __forceinline NiMatrix3 Multiply(const NiMatrix3 &arRot, const NiMatrix3 
   _mm_store_ps(rot.m_pEntry[2].m_pt, row2);
   return rot;
 }
-class BSDynamicTriShape;
-class BSFadeNode;
 class BSGeometry;
-class BSMultiBoundNode;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
 class BSTriShape;
 class NiGeometry;
 class NiNode;

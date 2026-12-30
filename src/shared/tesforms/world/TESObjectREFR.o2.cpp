@@ -84,6 +84,39 @@
 #include "shared/HandleManager.h"
 #include "fields/NiNode.h"
 #include "fields/NiAVObject.h"
+#include "types/BGSKeyword.h"
+#include "types/BaseExtraList.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSGeometry.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/TESObject.h"
+#include "types/TBO_InstanceData.h"
+#include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "NiPoint3A.h"
+#include "types/BGSKeywordForm.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSInventoryItem.h"
+#include "types/BGSOutfit.h"
+#include "types/ExtraOutfitItem.h"
+#include "types/TESContainer.h"
+#include "types/NiRTTI.h"
+#include "types/BGSEquipSlot.h"
+#include "types/MagicCaster.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpShapeKeyMask.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiControllerSequence.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BSClothExtraData.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiTimeController.h"
+#include "types/ModelReferenceEffect.h"
+#include "types/BGSObjectInstanceExtra.h"
+#include "types/TaskQueueInterface.h"
 
 // @f4 0x140414390
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -159,7 +192,6 @@ struct hknpShapeCastQuery : public hknpCollisionQuery {
     hkFloat32 m_accuracy;                     // 0x68
 };
 
-class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
     const hknpBody* m_body;                   // 0x00
     const class hknpShape* m_rootShape;       // 0x08
@@ -819,7 +851,6 @@ public:
     long refCount;  // 08
 };
 
-struct NiExtraDataContainer;
 
 // Shared header of the scene graph objects.
 class NiObjectNET : public NiRefObject
@@ -1390,23 +1421,6 @@ protected:
     unsigned int iBufferPosition;
 };
 
-// src: PDB 1.10.155 (members, the enumeration's name; the size of the part used here)
-class NiControllerSequence
-{
-public:
-    enum AnimState
-    {
-    };
-
-    uint8_t unknown000[0x50];
-    float m_fLastTime;
-    float m_fWeightedLastTime;
-    uint8_t unknown058[0x10];
-    AnimState m_eState;
-    float m_fOffset;
-    uint8_t unknown070[0x8];
-    float m_fDestFrame;
-};
 
 void SequenceSaveGame(const NiControllerSequence& arSequence, BGSSaveGameBuffer* apSaveGameBuffer, float afTime);
 
@@ -1432,11 +1446,6 @@ void SequenceSaveGame(const NiControllerSequence& arSequence, BGSSaveGameBuffer*
 
 // @f4 0x140415770
 namespace ns_SequenceLoadGame {
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* dest, unsigned int size, unsigned int elementSize);
-};
 
 class NiControllerSequence
 {
@@ -2330,8 +2339,6 @@ uint32_t TESObjectREFR_lambda_a0a352cc_operator_call(uint64_t self, uint64_t apC
 
 // @f4 0x1404162f0
 namespace ns_TESObjectREFR_lambda_e7c79164_operator_call {
-struct NiAVObject;
-struct BSClothExtraData;
 
 // bhkNPCollisionObject; flag word at +0x18  // src: PDB 1.10.155
 struct bhkNPCollisionObject
@@ -2501,7 +2508,6 @@ namespace ns_TESObjectREFR_lambda_4bdac7d4_operator_call {
 // src: PC_PDB_2019 0x140416590
 
 class bhkWorld;
-class NiCollisionObject;
 class NiAVObject {
 public:
     char pad00[0x28];
@@ -3179,7 +3185,6 @@ class TESObject : public TESForm
 class TESBoundObject : public TESObject
 {
 };
-struct LOADED_REF_DATA;
 
 
 // src: PC_PDB_2019 (NiPoint3A: a 16-byte aligned NiPoint3)
@@ -3257,7 +3262,6 @@ public:
 };
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 
@@ -5291,7 +5295,6 @@ struct BSAutoReadLock
     }
 };
 
-class BGSKeyword;
 
 struct LinkedRefEntry
 {
@@ -5335,16 +5338,6 @@ public:
     LinkedRefArray kLinkedRefs;
 };
 
-class BaseExtraList
-{
-public:
-    bool HasExtra(uint8_t acType) const;
-    BSExtraData* GetExtraData(uint8_t acType) const;
-
-    void* pHead;
-    void* pPresenceBitfield;
-    uint64_t unk10;
-};
 
 class ExtraDataList
 {
@@ -5450,9 +5443,6 @@ public:
 
 class NiTimeController;
 class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
 class NiTriStrips;
 class BSTriShape;
 class NiParticles;
@@ -7332,7 +7322,6 @@ uint32_t KeyArray::AddUnique_TBO_InstanceData_BSTSmallArrayHeapAllocator_512(con
 // @f4 0x14041a1f0
 namespace ns_AddUnique_TESForm_BSScrapArrayAllocator {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* scrapHeap;      // 0x00
@@ -7416,7 +7405,6 @@ int Array::AddUnique_BipedAnim(void** item)
 namespace ns_AddUnique_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32 {
 
 
-struct BSTObjectArenaScrapAlloc {};
 
 extern "C" uint32_t Find_NiAVObject_BSTObjectArenaScrapAlloc(void* self, const NiPointer<NiAVObject>* item, uint32_t* out);
 
@@ -8728,7 +8716,6 @@ uint32_t BSTArray_TESBoundObject_BSTArrayHeapAllocator_ForEach_lambda_6ec201c2(I
 
 // @f4 0x14041bb20
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_81a942c8 {
-class TESObject;
 
 namespace BSContainer
 {
@@ -8848,13 +8835,9 @@ namespace BSContainer {
 enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
-class TBO_InstanceData;
 class TESBoundObject;
-class TESObjectCELL;
 class BGSInventoryList;
-struct LOADED_REF_DATA;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 
@@ -8919,12 +8902,6 @@ public:
 };
 
 
-struct __declspec(align(16)) NiPoint3A {
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject,
@@ -9123,11 +9100,6 @@ enum ForEachResult { kStop, kContinue };
 }
 
 class TESBoundObject : public TESForm {};
-class BGSKeyword;
-class BGSKeywordForm {
-public:
-    static BGSKeywordForm* GetFormAsKeywordForm(TESForm*);
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
@@ -9255,10 +9227,6 @@ namespace BSContainer {
 enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
-class ExtraDataList {
-public:
-    bool CompareListForUI(const ExtraDataList& arOther) const;
-};
 
 template <class T>
 class BSTSmartPointer {
@@ -9280,7 +9248,6 @@ public:
     const Stack* GetStackAt(uint32_t auiIndex) const;
 };
 
-class ScrapHeap;
 
 class BSScrapArrayAllocator {
 public:
@@ -9368,15 +9335,6 @@ public:
     BSContainer::ForEachResult ForEach(const F& functor) const;
 };
 
-// src: PC_PDB_2019 (BGSInventoryItem, 16 bytes)
-class BGSInventoryItem
-{
-public:
-    int GetInventoryValue(bool abUseInstance) const;
-
-    TESBoundObject* pObject;
-    void* pStackData;
-};
 
 // The lambda in TESObjectREFR.cpp that adds up the value of the inventory.
 class lambda_c68653e89c518e8054d2831584be46f5
@@ -9971,7 +9929,6 @@ namespace BSContainer
 }
 
 class TESBoundObject;
-class TBO_InstanceData;
 
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -10000,12 +9957,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor) const;
 };
 
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 // src: PC_PDB_2019 (TESForm: form type at 0x1a)
 class TESFormLayout
@@ -10267,23 +10218,6 @@ namespace BSContainer {
     };
 }
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (class and member names)
 template <class T, class Allocator>
@@ -10297,7 +10231,6 @@ public:
 };
 
 class TESBoundObject;
-class ExtraDataList;
 
 // src: PC_PDB_2019 (class and member names).  Reasoned layout of a stack.
 class BGSInventoryItem {
@@ -10323,11 +10256,6 @@ public:
     Stack* pStackData;
 };
 
-// src: PC_PDB_2019 (class and member names)
-class ExtraDataList {
-public:
-    unsigned int GetExtraLevelItemFormID() const;
-};
 
 class TESObjectREFR {
 public:
@@ -10623,12 +10551,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-// A form.  src: RTTI
-class TESForm {
-public:
-    uint8_t pad00[0x14];
-    uint32_t formID;  // src: modding community (TESForm, +0x14)
-};
 
 // A reference.  src: RTTI
 class TESObjectREFR {
@@ -10824,11 +10746,6 @@ struct InventoryEventSource
     uint8_t notifying;
 };
 
-struct ReadWriteLock
-{
-    uint32_t ownerThread;
-    uint32_t state;
-};
 
 struct InventoryList
 {
@@ -11077,12 +10994,6 @@ public:
 
 struct TESBoundObject;  // src: PDB 1.10.155
 
-// One entry of a BGSInventoryList's item array.  src: PDB 1.10.155
-struct BGSInventoryItem
-{
-    TESBoundObject* pObject;
-    void* spStackData;  // BSTSmartPointer<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount>
-};
 
 // src: PDB 1.10.155
 struct GetBestLightFunctor
@@ -11473,10 +11384,6 @@ enum ForEachResult { Stop, Continue };
 }
 
 class TESBoundObject;
-class ExtraDataList {
-public:
-    bool HasQuestObjectAlias() const;
-};
 
 class BGSInventoryItem {
 public:
@@ -11951,8 +11858,6 @@ private:
     TObject* m_pObject;
 };
 
-class NiTimeController;
-class NiExtraDataContainer;
 
 class NiObjectNET : public NiObject
 {
@@ -11978,10 +11883,7 @@ class NiNode : public NiAVObject
 {
 };
 
-class TBO_InstanceData;
 class WeaponAnimationGraphManagerHolder;
-class ModelReferenceEffect;
-class BGSObjectInstanceExtra;
 class TESObjectARMA;
 class BGSTextureSet;
 
@@ -12167,7 +12069,6 @@ class NiAVObject;
 class NiNode;
 class BGSBodyPartData;
 class Actor;
-class TaskQueueInterface;
 
 extern void* FixedStrings_strLimbNodeName;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
@@ -12200,7 +12101,6 @@ public:
     AIProcess* m_process;
 };
 
-class TaskQueueInterface {};
 
 void TaskQueueInterface_QueueNodeDetach(TaskQueueInterface* queue, NiAVObject* node);
 BGSBodyPartData* Actor_GetBodyPartData(Actor* actor);
@@ -14427,7 +14327,6 @@ namespace BSContainer
 }
 
 
-class TESObject;
 
 struct InventoryStack
 {
@@ -15146,10 +15045,6 @@ template void TESObjectREFR::ForEachEquippedItem<TESObjectREFR::IsObjectStackEqu
 
 // @f4 0x14041fa30
 namespace ns_BGSInventoryItem_ForEachExtraList_CollectUsedUniqueIDsVisitor {
-class ExtraDataList {
-public:
-    void GetUniqueID(unsigned short& arID, unsigned int& arBaseID) const;
-};
 
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& arCRC, unsigned int aData, unsigned int aSeed);
@@ -15369,9 +15264,7 @@ int Owner::BGSInventoryItem_ForEachExtraList_FindFormIDFunctor(Query* query)
 namespace ns_BGSInventoryItem_ForEachExtraList_FindOutfitFunctor {
 namespace BSContainer { enum ForEachResult { kContinue = 0, kStop = 1 }; }
 class BSExtraData { public: char unk00[0x18]; unsigned int iID; };
-class BaseExtraList { public: char unk00[0x18]; bool HasExtra(unsigned char aeType) const throw(); };
 class ExtraDataList { public: char unk00[8]; BaseExtraList extraData; BSReadWriteLock extraRWLock; };
-struct BGSOutfit { char unk00[0x14]; unsigned int iFormID; };
 struct FindOutfitFunctor { const BGSOutfit* rOutfit; void* pTargetObj; unsigned char bFound; };
 struct Stack { char unk00[0x10]; Stack* spNext; ExtraDataList* spExtra; };
 BSExtraData* GetOutfitItemExtraData(const ExtraDataList* apList) throw();
@@ -15576,7 +15469,6 @@ template<> BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList(FindTex
 namespace ns_BGSInventoryItem_ForEachExtraList_TESObjectREFR_HandleOutfitItemsFunctor {
 class TESBoundObject;
 class TESObjectREFR;
-class ExtraDataList;
 
 // What a visitor tells the iteration.  src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer {
@@ -15597,11 +15489,6 @@ struct Unknown_Functor {
 };
 
 
-// The outfit an item was equipped by.  src: PC_PDB_2019 ExtraOutfitItem
-class ExtraOutfitItem : public BSExtraData {
-public:
-    uint32_t iID;
-};
 
 // src: f4decomp_symbols.json (GetOutfitItemExtraData)
 BSExtraData* GetOutfitItemExtraData(const ExtraDataList* apList);
@@ -15742,8 +15629,6 @@ enum ENUM_FORM_ID
     kCMPO = 8,
 };
 
-class TESObject;
-class BGSKeyword;
 class BGSComponent;
 class TESBoundObject;
 
@@ -15773,11 +15658,6 @@ public:
 
 BaseFormComponent* TESForm_GetFormComponent_2(TESForm* apForm, unsigned int auiComponentType);   // TESForm::GetFormComponent
 
-class TESContainer
-{
-public:
-    int GetObjectCount(const TESObject* apObject) const;
-};
 
 class BGSInventoryList
 {
@@ -17655,12 +17535,7 @@ struct ArrayElementDeleter {
 class TESBoundObject;
 
 // The instance data of a base object (its mods).  src: RTTI
-class TBO_InstanceData;
 
-// src: RTTI
-class ExtraDataList {
-public:
-};
 
 // The state of one inventory stack.  src: modding community (Buffout 4 PDB, name)
 struct InventoryStackState {
@@ -17766,7 +17641,6 @@ struct ArrayElementDeleter {
 class TESBoundObject;
 
 // The instance data of a base object (its mods).  src: RTTI
-class TBO_InstanceData;
 
 // src: RTTI
 
@@ -17908,14 +17782,7 @@ struct ArrayElementDeleter {
 class TESBoundObject;
 
 // The instance data of a base object (its mods).  src: RTTI
-class TBO_InstanceData;
 
-// src: RTTI
-class ExtraDataList {
-public:
-    // ExtraDataList::GetInstanceData  // src: modding community (Buffout 4 PDB)
-    TBO_InstanceData* GetInstanceData();
-};
 
 // An item in an inventory.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (16 bytes)
 struct BGSInventoryItem {
@@ -19467,7 +19334,6 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_6ff0289a(Node* node, void* arg)
 // @f4 0x140423580
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_6f3742e5 {
 class NiNode;
-class NiRTTI;
 class bhkNPCollisionObject;
 
 class NiObject : public NiRefObject
@@ -20766,8 +20632,6 @@ int BSVisit_TraverseScenegraphNodes_CullAddonsFunctor(SceneObject* object, NodeV
 // @f4 0x140424370
 namespace ns_BGSInventoryItem_Unequip_CompletelyRemoveWornFunctor {
 struct TESBoundObject;
-struct BGSEquipSlot;
-struct ExtraDataList;
 struct InventoryStack;
 
 class TBO_InstanceData
@@ -21335,7 +21199,6 @@ Obj* BSTArray_BSTEventSink_Activation_Event_BSTArrayHeapAllocator_ctor(Obj* self
 // @f4 0x140424b00
 namespace ns_BSTArray_BSTEventSource_BSAnimationGraphEvent_BSScrapArrayAllocator_ctor_uint {
 // A scratch-memory allocator: a block pointer, a second pointer and a capacity.
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* field_00;
@@ -22198,7 +22061,6 @@ namespace ns_GetBestArmorFunctor_ctor {
 // src: PC_PDB_2019 0x140425b40 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class TBO_InstanceData;
 
 class BGSObjectInstance
 {
@@ -22419,12 +22281,6 @@ public:
     uint8_t type;
 };
 
-class __declspec(novtable) MagicCaster {
-public:
-    virtual ~MagicCaster();
-
-    uint8_t unk08[0x48 - 0x8];
-};
 
 struct CasterState {
     CasterState() : value(0) {}
@@ -22447,7 +22303,6 @@ NonActorMagicCaster::NonActorMagicCaster(TESObjectREFR* ref) : ref(ref)
 }   // namespace ns_NonActorMagicCaster_ctor_TESObjectREFR
 
 // @f4 0x140425ef0
-namespace ns_OwnedController_ctor_TESEffectShader {
 
 
 class TESEffectShader;
@@ -22486,7 +22341,6 @@ OwnedController::OwnedController(TESObjectREFR* apTarget, TESEffectShader* apSha
     SetTargetReference(apTarget);
     UpdateAttachRootOverride();
 }
-}   // namespace ns_OwnedController_ctor_TESEffectShader
 
 // @f4 0x140426010
 extern char RemoveOutfitItemsFunctor_vftable;
@@ -22614,7 +22468,6 @@ struct hknpCollisionQueryType
 };
 
 // src: PC_PDB_2019 0x14062f7a0
-struct hknpBodyIdBaseDiscriminant;
 
 
 // src: PC_PDB_2019 0x1402515c0 (result fields)

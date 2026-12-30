@@ -4,7 +4,6 @@
 #include <sstream>
 
 // @f4 0x14292e470
-namespace ns_FutBinaryFileC_openForOverwrite {
 // src: PC_PDB_2019 0x14292e470
 // FutBinaryFileC::openForOverwrite -- reopen the file, discarding its previous contents.
 
@@ -65,4 +64,3 @@ bool FutBinaryFileC::openForOverwrite(const std::string& a_fname)
         m_fname.assign(a_fname);
     return true;
 }
-}   // namespace ns_FutBinaryFileC_openForOverwrite

@@ -18,6 +18,8 @@
 #include "shared/CombatTargetPtrProxy.h"
 #include "shared/BGSSaveGameBuffer.h"
 #include "TESObjectREFR.h"
+#include "types/TESObjectCELL.h"
+#include "types/CombatController.h"
 
 // @f4 0x140fef740
 namespace ns_CombatAimController_HasTargetLOS_float {
@@ -31,7 +33,6 @@ public:
       DeleteThis();
   }
 };
-class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceState[0xb8 - 0x30];
@@ -208,7 +209,6 @@ public:
       DeleteThis();
   }
 };
-class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceState[0xb8 - 0x30];
@@ -733,7 +733,6 @@ public:
 extern float AITimer_fTimer;  // current AI time (guess)
 extern float CombatUtilities_fWorldGravity;  // gravity scale setting value (guess)
 
-class CombatController;
 
 class CombatAimControllerBase
 {
@@ -934,10 +933,6 @@ extern const NiPoint2 NiPoint2_ZERO;   // NiPoint2::ZERO
 extern const float real_7f7fffff;
 
 
-class Actor {
-public:
-    float GetStanceLookingHeight(const ActorStance& arStance) const;
-};
 
 class CombatUtilities {
 public:

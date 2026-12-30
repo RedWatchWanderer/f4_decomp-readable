@@ -29,6 +29,12 @@
 #include "shared/RemovedEntry.h"
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatController.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSSaveLoadFormHeader.h"
+#include "TESForm.h"
+#include "types/CombatBehaviorTreeNode.h"
 
 // @f4 0x1410bf510
 namespace ns_CombatBehaviorController_lambda_3917b636_operator_call {
@@ -93,8 +99,6 @@ inline bool ArrayBase_BSTArrayBase_ctor::InitialReserve(IAllocatorFunctor& alloc
     return BSTArrayBase_InitialReserve(this, allocator, capacity, itemSize);
 }
 
-class CombatBehaviorThread;
-class CombatController;
 
 
 template <>
@@ -442,18 +446,11 @@ void CombatBehaviorController_UpdateThread(void* apArg1, Object* apArg2)
 // @f4 0x1410bfa50
 namespace ns_CombatBehaviorController_Abort {
 class CombatBehaviorController;
-class CombatBehaviorThread;
 class MemoryManager;
 class CombatBehaviorController {
 public:
     void Abort();
     void RemoveThread(CombatBehaviorThread *);
-};
-class CombatBehaviorThread {
-public:
-    bool StartUpdate();
-    bool Update();
-    void Abort();
 };
 class MemoryManager {
     friend class CombatBehaviorController;
@@ -515,7 +512,6 @@ void CombatBehaviorController::Abort()
 
 // @f4 0x1410bfbb0
 namespace ns_CombatBehaviorController_AbortThreads {
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void Deallocate() throw();
@@ -725,53 +721,6 @@ void CombatBehaviorController_RemoveThread(Holder* obj, uint64_t val) {
 
 // @f4 0x1410c0090
 namespace ns_CombatBehaviorController_GetThread {
-class CombatBehaviorThread {
-public:
-    unsigned __int64 Stack_pBuffer;
-    unsigned __int64 unk8;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned __int64 unk48;
-    unsigned __int64 unk50;
-    unsigned __int64 unk58;
-    unsigned __int64 unk60;
-    unsigned __int64 unk68;
-    unsigned __int64 unk70;
-    unsigned __int64 unk78;
-    unsigned __int64 unk80;
-    unsigned __int64 unk88;
-    unsigned __int64 unk90;
-    unsigned __int64 unk98;
-    unsigned __int64 unka0;
-    unsigned __int64 unka8;
-    unsigned __int64 unkb0;
-    unsigned __int64 unkb8;
-    unsigned __int64 unkc0;
-    unsigned __int64 unkc8;
-    unsigned __int64 unkd0;
-    unsigned __int64 unkd8;
-    unsigned __int64 unke0;
-    unsigned __int64 unke8;
-    unsigned __int64 unkf0;
-    unsigned __int64 unkf8;
-    unsigned __int64 unk100;
-    unsigned __int64 unk108;
-    unsigned __int64 unk110;
-    unsigned __int64 unk118;
-    unsigned __int64 unk120;
-    unsigned __int64 ContextPtr_pThread;
-    unsigned __int64 unk130;
-    unsigned __int64 pCurrentNode;
-    unsigned __int64 pPreviousNode;
-    unsigned __int64 unk148;
-    unsigned int Flags;
-    unsigned int uiThreadID;
-};
 
 template<class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -971,8 +920,6 @@ public:
     T& GetLast() const { return (*this)[this->size - 1]; }
 };
 
-class CombatBehaviorThread;
-class CombatController;
 class CombatBehaviorController;
 
 class CombatBehaviorResource : public NiRefObject
@@ -1135,16 +1082,9 @@ public:
 
 // src: PDB 1.10.155
 #pragma pack(push, 1)
-struct BGSSaveLoadFormHeader
-{
-    uint8_t cFormID[3];      // 00
-    uint32_t uiChangeFlags;  // 03
-    uint8_t pad07[9];        // 07
-};
 #pragma pack(pop)
 
 // src: PC_PDB_2019 0x1410c03c0
-class TESForm;
 class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 public:
@@ -1238,7 +1178,6 @@ static ScatterCursor tableEnd(const ResourceScatterMap* table)
 }
 
 // src: PC_PDB_2019 0x1410c03c0
-class CombatController;
 class CombatBehaviorController
 {
 public:
@@ -1297,7 +1236,6 @@ void CombatBehaviorController::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) con
 namespace ns_CombatBehaviorController_FindThreads {
 // src: PC_PDB_2019 0x1410c0a50
 
-class CombatBehaviorTreeNode;
 
 // The storage of a small array: the elements live in the inline buffer until they outgrow it.
 class BSTSmallArrayHeapAllocatorCore
@@ -1347,7 +1285,6 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 };
 
 // The allocator of a scratch array: the block comes from the thread's scratch heap.
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -3173,7 +3110,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CombatBehaviorResource(void* apA
 // @f4 0x1410c2310
 namespace ns_BSTArray_CombatBehaviorThread_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

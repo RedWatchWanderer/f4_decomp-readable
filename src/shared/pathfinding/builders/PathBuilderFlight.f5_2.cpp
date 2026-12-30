@@ -10,6 +10,9 @@
 #include "NiPointer.h"
 #include "SEX.h"
 #include "IKeywordFormBase.h"
+#include "types/TESRace.h"
+#include "types/EVENT_COLLECT_FILTER.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x14079fe60
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -79,14 +82,7 @@ struct Vec3 {
     float z;
 };
 
-class TESRace;
-struct EVENT_COLLECT_FILTER;
 
-class TESObjectREFR : public TESForm {
-public:
-    float GetScale() const;
-    char pad20[0x110 - 0x20];
-};
 
 class Actor : public TESObjectREFR {
 public:

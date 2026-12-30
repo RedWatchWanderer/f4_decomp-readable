@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "shared/HashSlot.h"
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x1417487e0
 namespace ns_hkLoader_load_char {
@@ -288,7 +289,6 @@ HashSlot* hkArrayBase_hkResource_reserve(HashTable* table, HashSlot* slot, void*
 
 // @f4 0x141748b70
 namespace ns_hkArrayBase_hkResource_setSize {
-class hkMemoryAllocator {};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };

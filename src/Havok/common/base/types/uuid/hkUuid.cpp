@@ -12,6 +12,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/Quad.h"
+#include "types/hkMT19937RandomGenerator.h"
 
 // @f4 0x141ef6e90
 namespace ns_hkUuid_ctor_uint {
@@ -159,16 +160,6 @@ bool hkUuid_isValidUuidString(Object* apArg1)
 
 // @f4 0x141ef6fd0
 namespace ns_hkUuid_setRandom {
-// Havok 2014.1 hkMT19937RandomGenerator.h
-class hkMT19937RandomGenerator
-{
-public:
-	hkUint32 getRand();
-
-protected:
-	hkUint16 m_index;
-	hkUint32* m_state;
-};
 
 class hkUuidPseudoRandomGenerator : public hkReferencedObject, public hkSingleton<hkUuidPseudoRandomGenerator>
 {
@@ -354,7 +345,6 @@ void hkUuid::setCombination(const hkUuid& uuid1, const hkUuid& uuid2)
 }   // namespace ns_hkUuid_setCombination
 
 // @f4 0x141ef7390
-namespace ns_hkUuid_setCombination_char {
 // src: PC_PDB_2019 0x141ef7390
 struct hkUuid {
   unsigned long long m_lo;
@@ -373,7 +363,6 @@ void hkUuid::setCombination(const hkUuid& srcUuid, const char* combineString)
   }
   *this = tmp;
 }
-}   // namespace ns_hkUuid_setCombination_char
 
 // @f4 0x141ef7400
 namespace ns_hkUuid_toString {

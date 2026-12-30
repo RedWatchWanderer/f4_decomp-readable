@@ -6,12 +6,14 @@
 #include "NiTransform.h"
 #include <math.h>
 #include "NiPoint3.h"
+#include "types/NiOBBRoot.h"
+#include "types/NiOBBox.h"
+#include "types/NiOBBLeaf.h"
 
 // @f4 0x141c05eb0
 namespace ns_NiOBBLeaf_FindIntersections {
 // src: PC_PDB_2019 0x141c05eb0 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts, virtual slots)
-class NiOBBRoot;
 
 // src: PDB 1.10.155 (members, constructors, assignment, the difference, operator-=, Cross, Unitize)
 class NiPoint3
@@ -132,21 +134,6 @@ namespace NiCollisionUtils
                            const NiPoint3& kV3, bool bCull, NiPoint3& kIntersect, float& r, float& s, float& t);
 }
 
-// src: PDB 1.10.155 (members, Transform and its parameter)
-class NiOBBox
-{
-public:
-    void Transform(const NiTransform& xform);
-
-private:
-    NiPoint3 m_center;
-    NiPoint3 m_basis[3];
-    float m_extent[3];
-    NiPoint3 m_wCenter;
-    NiPoint3 m_wBasis[3];
-    float m_wExtent[3];
-    NiOBBRoot* m_pRoot;
-};
 
 // src: PDB 1.10.155 (members, virtual slots 0 to 4 and their names)
 class NiOBBNode
@@ -424,24 +411,10 @@ int NiOBBLeaf_TentativeCollision(float duration, const SweepPoint &normal, float
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_NiOBBLeaf_TestEdgeTri {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-// src: Gamebryo 2.6 source (NiOBBLeaf.h)
-class NiOBBLeaf
-{
-protected:
-    static void ComputeBarycenter(const NiPoint3& v0, const NiPoint3& v1,
-        const NiPoint3& v2, const NiPoint3& p, float pCenter[3]);
-    static int TentativeCollision(float fDT, const NiPoint3& N, float fC,
-        const NiPoint3& V, const NiPoint3& q0, const NiPoint3& q1,
-        float& fT0, NiPoint3& p0, float& fT1, NiPoint3& p1);
-    static int TestEdgeTri(const NiPoint3& edge0, const NiPoint3& edge1,
-        const NiPoint3* pVer[3], const NiPoint3& N, float fC,
-        const NiPoint3& V, float fDT, float& fTMin, NiPoint3& pmin);
-};
 
 // src: PC_PDB_2019 0x141c06c50
 // src: Gamebryo 2.6 source (NiOBBLeaf.cpp, NiOBBLeaf::TestEdgeTri)
@@ -555,7 +528,6 @@ int NiOBBLeaf::TestEdgeTri(const NiPoint3& edge0, const NiPoint3& edge1,
 
     return 0;
 }
-}   // namespace ns_NiOBBLeaf_TestEdgeTri
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

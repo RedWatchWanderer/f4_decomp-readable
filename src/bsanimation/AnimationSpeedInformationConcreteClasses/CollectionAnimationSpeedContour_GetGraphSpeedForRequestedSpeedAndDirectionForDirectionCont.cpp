@@ -5,6 +5,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include <math.h>
 #include <float.h>
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // const float TWOPI  // src: PC_PDB_2019
 extern const float TWOPI_AnimationSpeedInformationConcreteClasses;
@@ -45,11 +46,6 @@ enum GraphSpeedInputResponse
 struct AnimationStateAdjustment;
 }
 
-// src: PC_PDB_2019
-struct BSTObjectArenaScrapAlloc
-{
-    uint64_t pScrapHeap;
-};
 
 // src: PC_PDB_2019
 template <class T0, class T1, int I0>

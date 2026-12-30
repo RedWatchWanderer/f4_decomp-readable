@@ -14,6 +14,7 @@
 #include "shared/ImageSpaceEffectParam.h"
 #include "shared/BSTArrayIterator.h"
 #include "NiPointer.h"
+#include "types/BSTriShape.h"
 
 // @f4 0x1428185f0
 namespace ns_BSImagespaceShaderLensFlare_ctor {
@@ -276,12 +277,8 @@ void BSImagespaceShaderLensFlare::RenderLensFlare(const NiCamera& arCamera)
 }   // namespace ns_BSImagespaceShaderLensFlare_RenderLensFlare
 
 // @f4 0x1428192e0
-namespace ns_BSImagespaceShaderLensFlare_InitLensFlare {
 
 
-// src: RTTI (BSTriShape)
-class BSTriShape : public NiRefObject {
-};
 
 
 namespace BSGraphics {
@@ -334,7 +331,6 @@ void BSImagespaceShaderLensFlare::InitLensFlare()
     spLensFlareSprite = BSGraphics::Utility::CreateTriShape(2, pindices, 4, pos, texcoord0, nullptr, nullptr, nullptr,
         nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, false);
 }
-}   // namespace ns_BSImagespaceShaderLensFlare_InitLensFlare
 
 // @f4 0x142819b10
 namespace ns_BSImagespaceShaderLensFlare_SetupLensFlareSprite {

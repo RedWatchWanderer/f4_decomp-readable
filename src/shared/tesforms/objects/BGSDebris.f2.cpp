@@ -7,12 +7,12 @@
 #include "TESObjectREFR.h"
 #include "NiAVObject.h"
 #include "MemoryManager.h"
+#include "types/TESObjectCELL.h"
+#include "types/BSTempEffectParticle.h"
+#include "types/BSTempEffectDebris.h"
 
 // @f4 0x1402eadf0
 namespace ns_BGSDebris_SpawnDebris {
-class TESObjectCELL;
-class BSTempEffectParticle;
-class BSTempEffectDebris;
 class NiPoint3 {
 public:
     float x, y, z;

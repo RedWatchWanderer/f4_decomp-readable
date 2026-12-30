@@ -6,6 +6,8 @@
 #include "NiRefObject.h"
 #include "BSIntrusiveRefCounted.h"
 #include "NiAVObject.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
 
 // @f4 0x1427bd9e0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -15,8 +17,6 @@ namespace ns_BSShaderData_AddShaderProperty {
 class NiRTTI;
 class NiNode;
 class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
 class NiTimeController;
 class NiExtraDataContainer;
 class BSGeometry;

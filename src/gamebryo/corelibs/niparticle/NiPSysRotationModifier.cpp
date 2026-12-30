@@ -2,6 +2,14 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "shared/NiQuaternion.h"
+#include "shared/NiColorA.h"
+#include "types/NiParticleInfo.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiNode.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c780d0
 namespace ns_NiPSysRotationModifier_CopyMembers {
@@ -258,10 +266,6 @@ void NiPSysRotationModifier_SaveBinary(Object* self, Stream* stream)
 // @f4 0x141c78b60
 namespace ns_NiPSysRotationModifier_PostLinkObject {
 // src: modding community (Gamebryo NiPSysData: the active particle count and the per-particle rotation speeds)
-class NiQuaternion;
-class NiPoint3;
-class NiColorA;
-class NiParticleInfo;
 struct NiPSysData {
     void* unk00;
     void* unk08;
@@ -288,10 +292,6 @@ struct NiPSysData {
 };
 
 // src: modding community (NiParticleSystem: its particle data at +0x160)
-class NiTimeController;
-class NiExtraDataContainer;
-class NiNode;
-class NiCollisionObject;
 struct NiParticleSystem {
     void* unk00;
     void* unk08;
@@ -526,7 +526,6 @@ void *ObjStub::DestroyAndRelease(unsigned int mode)
 
 // @f4 0x141c78cc0
 namespace ns_NiPSysRotationModifier_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysRotationModifier_ms_RTTI;
 
 class NiPSysRotationModifier {

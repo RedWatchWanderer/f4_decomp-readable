@@ -2,6 +2,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <functional>
+#include "types/ScrapHeap.h"
 
 namespace BSStringPool { class Entry; }
 namespace BSScript { class Variable; class IVirtualMachine; class BoundScript; class IStackCallbackFunctor; }
@@ -18,11 +19,6 @@ public:
 
 template<class T> class BSScrapArray;
 
-class ScrapHeap
-{
-public:
-    void* Allocate(unsigned __int64 size, unsigned __int64 alignment);
-};
 
 template<class T> class BSTThreadScrapSTLAllocator
 {

@@ -9,6 +9,7 @@
 #include <new>
 #include <windows.h>
 #include "TESObjectREFR.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x1401ad640
 namespace ns_BGSInventoryList_AddItem_PostLock {
@@ -17,7 +18,6 @@ extern uint32_t hPlayer_2;
 extern float BGSInventoryList_fPreviousPlayerInventoryWeight;
 
 class TESBoundObject;
-class ExtraDataList;
 
 template <unsigned int T_BITS, unsigned int T_AGE_BITS>
 class BSUntypedPointerHandle {
@@ -65,12 +65,6 @@ public:
     T* pObj;
 };
 
-class ExtraDataList {
-public:
-    bool CompareListForUI(const ExtraDataList& arOther) const;
-    void SetFavorite(char acIndex);
-    char GetQuickkeyIndex() const;
-};
 
 class BSIntrusiveRefCounted {
 public:

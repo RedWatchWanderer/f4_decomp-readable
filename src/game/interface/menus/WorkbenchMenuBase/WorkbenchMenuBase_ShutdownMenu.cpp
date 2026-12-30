@@ -49,7 +49,6 @@ struct InitHelper {
     }
 };
 
-class TESObjectREFR;
 struct WorkbenchMenuBase {
     char m_pad0[0x110];
     Inventory3DManager m_3DManager;

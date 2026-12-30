@@ -22,6 +22,8 @@
 #include "shared/ScatterTableEntry.h"
 #include "shared/TableEntry.h"
 #include "shared/StringHandle.h"
+#include "types/BSLog.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1413422f0
 namespace ns_GameScript_Profiler_dtor {
@@ -497,10 +499,6 @@ void TrackedObjectMap::GameScript_Profiler_UnregisterObjectForProfile(const void
 
 // @f4 0x141343a10
 namespace ns_GameScript_Profiler_VMPaused {
-struct BSLog;
-struct ScrapHeap {
-  void Deallocate(void *);
-};
 struct MemoryManager {
   void MemoryManager_UpdateInitState(int *);
   ScrapHeap *GetThreadScrapHeap();

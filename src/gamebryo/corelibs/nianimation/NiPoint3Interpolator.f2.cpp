@@ -9,45 +9,11 @@
 #include <intrin.h>
 #include "NiObjectNET.h"
 #include "NiPointer.h"
+#include "types/NiPosData.h"
+#include "types/NiInterpolator.h"
 
 // @f4 0x141c42b80
 namespace ns_NiPoint3Interpolator_IsEqual {
-// src: modding community (Gamebryo NiObject: IsEqual is vtable slot 31)
-class NiPosData {
-public:
-    virtual ~NiPosData();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual bool IsEqual(NiPosData* other);
-};
 
 // src: RTTI (.?AVNiPoint3Interpolator@@); fields from this function, names from the modding community (Gamebryo)
 class NiPoint3Interpolator {
@@ -185,7 +151,6 @@ bool NiPoint3Interpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiPo
 }   // namespace ns_NiPoint3Interpolator_Update_NiPoint3
 
 // @f4 0x141c42fd0
-namespace ns_NiPoint3Interpolator_GetChannelPosed {
 // Posed (any channel) when there is no key data and the value differs from the invalid point in any
 // component.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -193,10 +158,6 @@ namespace ns_NiPoint3Interpolator_GetChannelPosed {
 
 extern NiPoint3 NiInterpolator_INVALID_POINT3;   // the point that marks an interpolator's value as invalid
 
-// src: RTTI (NiPosData)
-class NiPosData : public NiObject
-{
-};
 
 // src: RTTI (NiPoint3Interpolator)
 class NiPoint3Interpolator : public NiObject
@@ -218,7 +179,6 @@ bool NiPoint3Interpolator::GetChannelPosed(uint16_t channel) const
         return true;
     return false;
 }
-}   // namespace ns_NiPoint3Interpolator_GetChannelPosed
 
 // @f4 0x141c43010
 namespace ns_NiPoint3Interpolator_Collapse {
@@ -287,11 +247,6 @@ public:
 // NiPoint3Interpolator's invalid value (unnamed data, three floats)
 extern const NiPoint3 NiInterpolator_INVALID_POINT3;
 
-// src: PC_PDB_2019 (class name)
-class NiInterpolator : public NiRefObject {
-public:
-    float m_fLastTime;
-};
 
 // src: PC_PDB_2019 (class and member names)
 class NiPoint3Interpolator : public NiInterpolator {

@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "types/hclClothInstance.h"
 
 // @f4 0x141f79c30
 namespace ns_hclBendLinkConstraintSetMx_ctor_hclBendLinkConstraintSetMxCpu {
@@ -106,7 +107,6 @@ struct hkMonitorStream {
 template <class T>
 struct hclMxBatchReaderCpu {};
 
-class hclClothInstance;
 
 class hclSimClothInstance {
 public:

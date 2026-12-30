@@ -4,6 +4,8 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "types/ScrapHeap.h"
+#include "types/TESDescription.h"
 
 // @f4 0x1404a70c0
 namespace ns_BGSCollisionLayer_InitItemImpl {
@@ -17,7 +19,6 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-class ScrapHeap;
 class TESFile;
 class BGSCollisionLayer;
 
@@ -106,15 +107,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSeed);
 }
 
-// The description component.  src: PC_PDB_2019 TESDescription
-class TESDescription {
-public:
-    virtual ~TESDescription();
-
-    uint32_t uiFileOffset;
-    uint32_t uiChunkOffset;
-    uint32_t uiDescriptionText;
-};
 
 
 struct Unknown_Entry;

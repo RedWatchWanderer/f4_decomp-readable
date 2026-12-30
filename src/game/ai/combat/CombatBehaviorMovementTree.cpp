@@ -33,6 +33,11 @@
 #include "BSTArray_inst.h"
 #include "shared/CombatState.h"
 #include "fields/CombatBehaviorThread.h"
+#include "types/CombatBehaviorMovementIdle.h"
+#include "AITimeStamp.h"
+#include "types/OpNotEquals.h"
+#include "types/OpOr.h"
+#include "types/CombatBehaviorTreeNode.h"
 
 // @f4 0x141184510
 namespace ns_CombatBehaviorMovementTree_lambda_3763db3e_ctor {
@@ -1343,7 +1348,6 @@ template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorWait
 // @f4 0x141186f40
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorComposite {
 
-class CombatBehaviorMovementIdle : public CombatBehaviorIdle {};
 class CombatTrackTargetAimController;
 
 class CombatBehaviorTrackTarget {
@@ -1573,7 +1577,6 @@ class CombatBlackboardKey : public CombatBlackboardMemberBase
 {
 };
 
-class AITimeStamp;
 
 typedef BSTScatterTableTraits<const CombatBlackboardMemberBase*, uint32_t, BSTScatterTableDefaultKVStorage,
                               BSTScatterTableDefaultHashPolicy<const CombatBlackboardMemberBase*>,
@@ -2763,8 +2766,6 @@ protected:
 
 // src: PC_PDB_2019 0x141188010
 enum FLY_STATE : int;
-struct OpNotEquals {};
-struct OpOr {};
 
 template <class Object, class Member>
 class CombatBehaviorMemberFunc;
@@ -2918,13 +2919,6 @@ private:
     Right right;
 };
 
-class CombatBehaviorTreeNode {
-public:
-    virtual ~CombatBehaviorTreeNode();
-
-private:
-    char nodeData[0x20];
-};
 
 class CombatBehaviorTreeWrapperNode : public CombatBehaviorTreeNode {
     CombatBehaviorTreeNode* child;

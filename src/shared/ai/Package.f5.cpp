@@ -7,13 +7,17 @@
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
 #include "BSTEventSource.h"
+#include "types/PackageLocation.h"
+#include "types/DoorTeleportData.h"
+#include "types/BGSLocation.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x14071bb70
 namespace ns_TESPackage_IsActorAtSecondLocation {
 class AIProcess;
 class Actor;
 class NiPoint3;
-class PackageLocation;
 class TESObjectCELL;
 class TESObjectREFR;
 class TESPackage;
@@ -183,8 +187,6 @@ bool TESPackage::IsActorAtSecondLocation(Actor *apMobileObject, Actor *apPackage
 // @f4 0x14071bff0
 namespace ns_TESPackage_IsActorAtRefTarget {
 class TESWorldSpace;
-class DoorTeleportData;
-class BGSLocation;
 class Actor;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -255,9 +257,7 @@ public:
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 // src: modding-community layout (virtual slots 4A to C5 are its own)
-class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:

@@ -5,9 +5,10 @@
 #include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
+#include "types/hkaAnimatedReferenceFrame.h"
+#include "types/hkaAnimation.h"
 
 // @f4 0x141a61130
-namespace ns_hkaAnimation_samplePartialTracks {
 // Havok hkLocalBuffer (Common/Base/Container/LocalArray/hkLocalBuffer.h): a stack (LIFO) allocated scratch buffer.
 template <typename T>
 class hkLocalBuffer
@@ -30,22 +31,8 @@ protected:
     int m_capacity;
 };
 
-class hkaAnimatedReferenceFrame;
 class hkaAnnotationTrack;
 
-class hkaAnimation : public hkReferencedObject
-{
-public:
-    virtual void sampleTracks(hkReal time, hkQsTransformf* transformTracksOut, hkReal* floatTracksOut) const = 0;
-    virtual void samplePartialTracks(hkReal time, hkUint32 maxNumTransformTracks, hkQsTransformf* transformTracksOut, hkUint32 maxNumFloatTracks, hkReal* floatTracksOut) const;
-
-    int m_type;                                     // 0x10
-    hkReal m_duration;                              // 0x14
-    int m_numberOfTransformTracks;                  // 0x18
-    int m_numberOfFloatTracks;                      // 0x1c
-    hkRefPtr<const hkaAnimatedReferenceFrame> m_extractedMotion;    // 0x20
-    hkArray<hkaAnnotationTrack> m_annotationTracks; // 0x28
-};
 
 // src: PC_PDB_2019 0x141a61130
 void hkaAnimation::samplePartialTracks(hkReal time, hkUint32 maxNumTransformTracks, hkQsTransformf* transformTracksOut, hkUint32 maxNumFloatTracks, hkReal* floatTracksOut) const
@@ -58,7 +45,6 @@ void hkaAnimation::samplePartialTracks(hkReal time, hkUint32 maxNumTransformTrac
     hkString::memCpy16(transformTracksOut, allTransforms.begin(), maxNumTransformTracks * (sizeof(hkQsTransformf) / 16));
     hkString::memCpy4(floatTracksOut, allFloats.begin(), maxNumFloatTracks);
 }
-}   // namespace ns_hkaAnimation_samplePartialTracks
 
 // @f4 0x141a61680
 #pragma push_macro("HK_FORCE_INLINE")
@@ -120,8 +106,6 @@ public:
     // src: PC_PDB_2019 (bound name)
     hkaAnnotationTrack& operator=(const hkaAnnotationTrack& other);
     uint8_t pad00[0x18];
-};
-class hkaAnimatedReferenceFrame : public hkReferencedObject {
 };
 
 // The base of Havok animations.  src: PC_PDB_2019 (class name, field names and types of 0x141a61680)
@@ -718,14 +702,6 @@ template void hkArrayBase<hkaAnnotationTrack>::copy(hkaAnnotationTrack* dst, con
 
 // @f4 0x141a62080
 namespace ns_hkArrayBase_hkaAnnotationTrack_Annotation_copyFromArray {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int32_t numBytes) = 0;
-    virtual void blockFree(void* p, int32_t numBytes) = 0;
-    virtual void* bufAlloc(int32_t& reqNumBytesInOut) = 0;
-    virtual void bufFree(void* p, int32_t numBytes) = 0;
-};
 
 struct hkResult {
     int32_t m_enum;
@@ -820,14 +796,6 @@ hkArrayBase<hkaAnnotationTrack::Annotation>::copyFromArray(
 
 // @f4 0x141a621c0
 namespace ns_hkArrayBase_hkaAnnotationTrack_copyFromArray {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int32_t numBytes) = 0;
-    virtual void blockFree(void* p, int32_t numBytes) = 0;
-    virtual void* bufAlloc(int32_t& reqNumBytesInOut) = 0;
-    virtual void bufFree(void* p, int32_t numBytes) = 0;
-};
 
 struct hkResult {
     int32_t m_enum;

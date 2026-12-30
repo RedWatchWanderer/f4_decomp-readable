@@ -18,6 +18,12 @@
 #include "havok_base.h"
 #include "TESForm.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/hknpAction.h"
+#include "types/BaseExtraList.h"
+#include "types/InitActionI.h"
+#include "types/ExtraInitActions.h"
+#include "types/hknpUnaryAction.h"
+#include "types/hknpActionManager.h"
 
 // @f4 0x1400599c0
 namespace ns_BGSMotorAction_Add {
@@ -215,15 +221,6 @@ int32_t BGSMotorAction_Remove(Owner* owner)
 namespace ns_BGSMotorAction_HasMotorAction {
 
 
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(uint8_t aeType) const;
-
-    uint64_t pHead;
-    uint64_t ppTail;
-    uint64_t pFlags;
-};
 
 class ExtraDataList
 {
@@ -233,13 +230,7 @@ public:
     BSReadWriteLock lock;
 };
 
-class InitActionI;
 
-class ExtraInitActions : public BSExtraData
-{
-public:
-    InitActionI* Find(unsigned int aeType) const;
-};
 
 class TESObjectREFR
 {
@@ -981,13 +972,11 @@ IBSTCreator<InitActionI>* AutoRegisterCreator_scalar_deleting_dtor_BGSMotorActio
 
 // @f4 0x14005a750
 #pragma push_macro("IBST_CREATOR_DECLARED")
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSMotorAction {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
-class InitActionI;
 #ifndef IBST_CREATOR_DECLARED
 #define IBST_CREATOR_DECLARED
 template<class Product>
@@ -1008,7 +997,6 @@ IBSTCreator<InitActionI>* AutoRegisterFactory_scalar_deleting_dtor_BGSMotorActio
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSMotorAction
 #pragma pop_macro("IBST_CREATOR_DECLARED")
 
 // @f4 0x14005a7a0
@@ -1344,28 +1332,11 @@ namespace ns_BGSMotorAction_Action_Detach {
 // Shared/Havok/BGSMotorAction.cpp
 
 class hknpBSWorld;
-class hknpAction;
 
 
 
-class hknpAction
-{
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t m_userData;
-    uint64_t unk18;
-};
 
-class hknpUnaryAction : public hknpAction
-{
-};
 
-class hknpActionManager
-{
-public:
-    hkResult removeAction(hknpAction* apAction); // 0x1414d5440
-};
 
 hknpActionManager* hknpBSWorld_getActionManager(hknpBSWorld* apWorld); // 0x141d6d880: the world's action manager
 void hknpBSWorld_markForWrite(hknpBSWorld* apWorld);               // 0x141d6d890: lock the world for write
@@ -1607,26 +1578,8 @@ void BGSMotorAction::FanMotor::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) con
 }   // namespace ns_BGSMotorAction_FanMotor_SaveGame
 
 // @f4 0x14005b4f0
-namespace ns_hknpUnaryAction_getBodies {
 
-class hknpAction
-{
-public:
-    virtual ~hknpAction();
 
-    int m_unk08;
-    int m_unk0C;
-    int m_unk10;
-    int m_unk14;
-};
-
-class hknpUnaryAction : public hknpAction
-{
-public:
-    hknpBodyId m_bodyId;
-
-    virtual void getBodies(hknpBodyId const*& bodiesOut, int& numBodiesOut) const;
-};
 
 // src: PC_PDB_2019 0x14005b4f0
 void hknpUnaryAction::getBodies(hknpBodyId const*& bodiesOut, int& numBodiesOut) const
@@ -1634,7 +1587,6 @@ void hknpUnaryAction::getBodies(hknpBodyId const*& bodiesOut, int& numBodiesOut)
     bodiesOut = &m_bodyId;
     numBodiesOut = 1;
 }
-}   // namespace ns_hknpUnaryAction_getBodies
 
 // @f4 0x14005b500
 namespace ns_hknpWorld_getBodyUnchecked {
@@ -2055,17 +2007,10 @@ void hknpAction::onActionAdded(hknpActionManager* manager)
 }   // namespace ns_hknpAction_onActionAdded
 
 // @f4 0x14005b670
-namespace ns_hknpAction_onActionRemoved {
-class hknpActionManager;
 
-class hknpAction {
-public:
-    virtual void __stdcall onActionRemoved(hknpActionManager* manager);
-};
 
 // src: PC_PDB_2019 0x14005b670
 void __stdcall hknpAction::onActionRemoved(hknpActionManager* manager) {}
-}   // namespace ns_hknpAction_onActionRemoved
 
 // @f4 0x14005b680
 namespace ns_hknpAction_onWorldShifted {
@@ -2084,19 +2029,12 @@ void hknpAction::onWorldShifted(hkVector4f const& offset)
 }   // namespace ns_hknpAction_onWorldShifted
 
 // @f4 0x14005b690
-namespace ns_hknpAction_removeBody {
 
-class hknpAction
-{
-public:
-    virtual void removeBody(hknpBodyId bodyId);
-};
 
 // src: PC_PDB_2019 0x14005b690
 void hknpAction::removeBody(hknpBodyId bodyId)
 {
 }
-}   // namespace ns_hknpAction_removeBody
 
 // @f4 0x14005b6a0
 namespace ns_hknpUnaryAction_removeBody {

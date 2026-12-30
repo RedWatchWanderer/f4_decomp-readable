@@ -16,6 +16,10 @@
 #include "shared/BSTValueRequestEvent.h"
 #include "BSTEventSink.h"
 #include "hknpCollisionTypes.h"
+#include "types/ViewCasterData.h"
+#include "types/hknpCollisionQuery.h"
+#include "types/hknpCollisionQueryDispatcherBase.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x1409ddfa0
 namespace ns_ViewCasterBase_GetViewCasterData {
@@ -152,13 +156,6 @@ public:
      else { new (AlignedBuffer) T(value); hasValue = true; }
      return *this;
  }
-};
-class NiAVObject;
-struct ViewCasterData {
- unsigned int hActivatePickRef,hMagnetismRef,hTelekinesisPickRef,hDialoguePickRef;
- NiAVObject* pAVObject;
- NiAVObject* pShapeCastAVObject;
- unsigned int uiCollisionGroup;
 };
 enum ACTOR_LIFE_STATE { LIFE_STATE_ALIVE = 0 };
 struct ViewCasterUpdateData {
@@ -603,10 +600,6 @@ struct hkcdRay
     hkVector4f m_direction;     // 10: the fraction is kept in w
 };
 
-struct hknpCollisionQuery
-{
-    char m_filterAndLevel[0x20];
-};
 
 // src: PC_PDB_2019 (hknpRayCastQuery, 0x60 bytes)
 struct hknpRayCastQuery : public hknpCollisionQuery
@@ -624,7 +617,6 @@ public:
 
 
 // src: Havok (hknpCollisionQueryContext)
-class hknpCollisionQueryDispatcherBase;
 class hknpShapeTagCodec;
 struct hknpCollisionQueryContext
 {
@@ -694,7 +686,6 @@ struct hknpShapeQueryInfo
 };
 
 // src: PC_PDB_2019 (hknpShape, 0x30 bytes; virtual slots from its vtable)
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:

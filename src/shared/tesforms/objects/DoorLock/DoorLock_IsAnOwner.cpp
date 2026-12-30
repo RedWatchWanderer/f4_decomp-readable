@@ -2,9 +2,11 @@
 #include "Actor.h"
 #include "NiPointer.h"
 #include "Setting.h"
+#include "types/TESFaction.h"
+#include "types/TESActorBaseData.h"
+#include "types/REFR_LOCK.h"
 
 class TESNPC;
-class TESFaction;
 class TESKey;
 
 // src: PC_PDB_2019 for the component; reasoned names for the bounds of a bound object.
@@ -25,11 +27,6 @@ public:
     BGSSoundTagComponent* pSoundTagComponent;
 };
 
-// src: PC_PDB_2019 for the component and GetFactionRank.
-class TESActorBaseData : public BaseFormComponent {
-public:
-    char GetFactionRank(const TESFaction* apFaction, bool abIsPlayer) const;
-};
 
 // src: reasoned layout for the actor base's form and faction data.
 class TESActorBase : public TESBoundObject, public TESActorBaseData {};
@@ -47,15 +44,6 @@ public:
     float fValue;
 };
 
-// src: reasoned names for lock level, key, and state.
-struct REFR_LOCK {
-    enum { kLocked = 1 };
-
-    unsigned char cBaseLevel;
-    TESKey* pKey;
-    unsigned char cFlags;
-    unsigned int uiNumTries;
-};
 
 // src: PC_PDB_2019 for the door lock layout.
 class DoorLock {

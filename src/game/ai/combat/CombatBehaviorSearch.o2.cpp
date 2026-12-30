@@ -50,6 +50,24 @@
 #include "shared/BSPathingSolution.h"
 #include "shared/BSFastNavmeshTriHandle.h"
 #include "fields/CombatBehaviorThread.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "shared/CombatPathingGoalPolicyFindCover.h"
+#include "types/BSPathingLOSGridMap.h"
+#include "types/BSPathingLOSMap.h"
+#include "types/IMovementParameters.h"
+#include "types/BSPathingStart.h"
+#include "types/BSPathingGoal.h"
+#include "types/BSPathingSearchAreaRestrictions.h"
+#include "types/BSPathingRestrictions.h"
+#include "types/MeanderSettingsData.h"
+#include "types/BSNavmesh.h"
+#include "types/BSFastNavmeshTriLocation.h"
+#include "types/CombatPathingGoalPolicyLocation.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatBehaviorContextSearch.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatController.h"
 
 // @f4 0x1411a6ed0
 namespace ns_CombatBehaviorTreeCreateContextNode_scalar_deleting_dtor_CombatBehaviorContextSearch {
@@ -3556,7 +3574,6 @@ public:
 };
 
 class CombatObjectSaveLoadManager;
-class BGSLoadGameBuffer;
 template<class T, class Manager, class Save, class Load>
 class CombatObjectT : public CombatObjectBase {};
 class CombatObject : public CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> {};
@@ -4771,7 +4788,6 @@ void BSTDerivedCreator_CombatSearchLockData_BSPathingLockData_Destroy(void*, BSP
 
 // @f4 0x1411adbf0
 namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextSearch {
-struct CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -4791,7 +4807,6 @@ public:
 };
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 inline CombatBehaviorThread* CombatBehaviorThread::Current(){return CombatBehaviorController_pCurrentThread;}
-class CombatBehaviorContextSearch {};
 template<class Context, class F> class CombatBehaviorMemberFunc {
 public:
     F Function;
@@ -4809,10 +4824,6 @@ template<class Context> inline Context* CurrentBehaviorContext() {
     CombatBehaviorThread::ObjectPtr c = CombatBehaviorThread::Current()->ContextPtr;
     return reinterpret_cast<Context*>(c.pThread->Stack.pBuffer + c.pThread->StackFrameArray.data()[c.uiStackIndex].offset);
 }
-struct CombatBehaviorTreeNode {
-    virtual ~CombatBehaviorTreeNode();
-    char pad08[0x20];
-};
 template<class E> class CombatBehaviorTreeConditionalNode : public CombatBehaviorTreeNode {
 public:
     E Condition;
@@ -5069,14 +5080,6 @@ void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorSearchInvestigateFromCove
 // @f4 0x1411adfb0
 namespace ns_CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorSearchLocation {
 
-// A behavior thread: its behavior stack is the first member, and the position
-// of the top stack entry follows the stack header.
-// src: PDB 1.10.155
-struct CombatBehaviorThread {
-    CombatBehaviorStack Stack;    // 0x00
-    char pad10[0x110];
-    unsigned int uiStackPosition; // 0x120
-};
 
 // One search-location entry pushed on the behavior stack (144 bytes).
 // src: PDB 1.10.155
@@ -5374,16 +5377,6 @@ public:
 
 
 
-// Runs an actor's combat.  src: RTTI
-class CombatController {
-public:
-    // CombatController::ForceUpdateCombatArea(void)  // src: modding community (Buffout 4 PDB)
-    void CombatController_ForceUpdateCombatArea();
-
-    uint8_t pad000[0x48];
-    CombatState* state;
-    CombatInventory* inventory;
-};
 
 // What a behavior thread belongs to.  src: reasoned (the combat controller at +0x68)
 struct CombatBehaviorOwner {
@@ -5392,7 +5385,6 @@ struct CombatBehaviorOwner {
 };
 
 // One running behavior tree.  src: RTTI
-class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -5715,7 +5707,6 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchInvestigateDoor>::Exit
 
 // @f4 0x1411ae380
 namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorSearchInvestigateFromCover {
-class CombatController;
 struct CombatBehaviorContext {
     unsigned char behaviorData[0x68];
     CombatController* controller;
@@ -5733,15 +5724,6 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 extern void CombatController_ClearStance(CombatController*);
 
 
-class CombatBehaviorTreeNode {
-    const char* Name;
-    CombatBehaviorTreeNode* pParent;
-    CombatBehaviorTreeNode** pChildArray;
-    unsigned int uiChildCount;
-
-public:
-    virtual void Exit(CombatBehaviorThread* apThread) const = 0;
-};
 
 struct CombatBehaviorSearchInvestigateFromCover {
     CombatBehaviorTreeNode* node;
@@ -5801,7 +5783,6 @@ void NodeBase_1411ae3e0::CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchLo
 
 // @f4 0x1411ae410
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchTakeCover_Exit {
-class CombatController;
 struct CombatBehaviorContext {
     unsigned char behaviorData[0x68];
     CombatController* controller;
@@ -5820,15 +5801,6 @@ struct CombatBehaviorThread {
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 extern void CombatController_ClearStance(CombatController*);
 
-class CombatBehaviorTreeNode {
-    const char* Name;
-    CombatBehaviorTreeNode* pParent;
-    CombatBehaviorTreeNode** pChildArray;
-    unsigned int uiChildCount;
-
-public:
-    virtual void Exit(CombatBehaviorThread* apThread) const = 0;
-};
 
 class CombatCoverLocation;
 struct CombatBehaviorSearchTakeCover {
@@ -10028,7 +10000,6 @@ public:
 };
 
 // src: RTTI (class key)
-class BGSLoadFormBuffer;
 
 // class key unknown (no RTTI)
 class CombatBehaviorSearchTakeCover {
@@ -10234,15 +10205,6 @@ public:
 
 
 
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    template <class T, class Handle>
-    bool LoadFormID(BSPointerHandle<T, Handle>& handle);
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
@@ -10405,14 +10367,6 @@ public:
     uint8_t padShared44[0x58 - 0x44];
 };
 
-// src: symbol map (CombatPathingGoalPolicyFindCover)
-class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    uint8_t pad08[0x8];
-};
 
 // src: symbol map (CombatPathingGoalPolicyInvestigateLocation)
 class CombatPathingGoalPolicyInvestigateLocation : public CombatPathingGoalPolicyFindCover
@@ -10429,23 +10383,7 @@ public:
     uint8_t pad3c[0x4];
 };
 
-// src: symbol map (CombatPathingSearchPolicyStandard)
-class CombatPathingSearchPolicyStandard
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 
-    uint8_t pad00[0x18];
-};
-
-// src: PC_PDB_2019 (CombatPathDestinationLocation)
-class CombatPathDestinationLocation
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    uint8_t pad00[0x20];
-};
 // src: symbol map (CombatPathingRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
 class CombatPathingRequestGeneric
@@ -10526,15 +10464,6 @@ public:
 
 
 
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    template <class T, class Handle>
-    bool LoadFormID(BSPointerHandle<T, Handle>& handle);
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
@@ -10706,14 +10635,6 @@ public:
     uint8_t pad00[0x50];
 };
 
-// src: symbol map (CombatPathingSearchPolicyStandard)
-class CombatPathingSearchPolicyStandard
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    uint8_t pad00[0x18];
-};
 
 // src: symbol map (CombatPathingRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
@@ -10944,8 +10865,6 @@ public:
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;    // the combat path manager
 
-class BSPathingLOSGridMap;
-class BSPathingLOSMap;
 
 // src: PC_PDB_2019 (CombatCoveredPath)
 class CombatCoveredPath : public CombatPath
@@ -11087,15 +11006,6 @@ public:
 
 
 
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    template <class T, class Handle>
-    bool LoadFormID(BSPointerHandle<T, Handle>& handle);
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
@@ -11245,14 +11155,6 @@ public:
     uint8_t padShared44[0x58 - 0x44];
 };
 
-// src: symbol map (CombatPathingGoalPolicyFindCover)
-class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    uint8_t pad08[0x8];
-};
 
 // src: symbol map (CombatPathingGoalPolicyInvestigateLocation)
 class CombatPathingGoalPolicyInvestigateLocation : public CombatPathingGoalPolicyFindCover
@@ -11269,23 +11171,7 @@ public:
     uint8_t pad3c[0x4];
 };
 
-// src: symbol map (CombatPathingSearchPolicyStandard)
-class CombatPathingSearchPolicyStandard
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 
-    uint8_t pad00[0x18];
-};
-
-// src: PC_PDB_2019 (CombatPathDestinationLocation)
-class CombatPathDestinationLocation
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    uint8_t pad00[0x20];
-};
 // src: symbol map (CombatPathingRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
 class CombatPathingRequestGeneric
@@ -11366,15 +11252,6 @@ public:
 
 
 
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    template <class T, class Handle>
-    bool LoadFormID(BSPointerHandle<T, Handle>& handle);
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
@@ -11533,14 +11410,6 @@ public:
     uint8_t pad00[0x50];
 };
 
-// src: symbol map (CombatPathingSearchPolicyStandard)
-class CombatPathingSearchPolicyStandard
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    uint8_t pad00[0x18];
-};
 
 // src: symbol map (CombatPathingRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
@@ -11771,8 +11640,6 @@ public:
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;    // the combat path manager
 
-class BSPathingLOSGridMap;
-class BSPathingLOSMap;
 
 // src: PC_PDB_2019 (CombatSharedPathT<T>)
 template <class T>
@@ -11901,15 +11768,6 @@ public:
 
 
 
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    template <class T, class Handle>
-    bool LoadFormID(BSPointerHandle<T, Handle>& handle);
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
@@ -12057,14 +11915,6 @@ public:
     uint8_t pad44[0x78 - 0x44];
 };
 
-// src: symbol map (CombatPathingGoalPolicyFindCover)
-class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    uint8_t pad08[0x8];
-};
 
 // src: symbol map (CombatPathingGoalPolicyInvestigateLocation)
 class CombatPathingGoalPolicyInvestigateLocation : public CombatPathingGoalPolicyFindCover
@@ -12081,23 +11931,7 @@ public:
     uint8_t pad3c[0x4];
 };
 
-// src: symbol map (CombatPathingSearchPolicyStandard)
-class CombatPathingSearchPolicyStandard
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 
-    uint8_t pad00[0x18];
-};
-
-// src: PC_PDB_2019 (CombatPathDestinationLocation)
-class CombatPathDestinationLocation
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    uint8_t pad00[0x20];
-};
 // src: symbol map (CombatPathingRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
 class CombatPathingRequestGeneric
@@ -12178,15 +12012,6 @@ public:
 
 
 
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    template <class T, class Handle>
-    bool LoadFormID(BSPointerHandle<T, Handle>& handle);
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
@@ -12343,14 +12168,6 @@ public:
     uint8_t pad00[0x50];
 };
 
-// src: symbol map (CombatPathingSearchPolicyStandard)
-class CombatPathingSearchPolicyStandard
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    uint8_t pad00[0x18];
-};
 
 // src: symbol map (CombatPathingRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
@@ -12581,8 +12398,6 @@ public:
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;    // the combat path manager
 
-class BSPathingLOSGridMap;
-class BSPathingLOSMap;
 
 // src: PC_PDB_2019 (CombatCoveredPath)
 class CombatCoveredPath : public CombatPath
@@ -12709,15 +12524,6 @@ public:
 
 
 
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    template <class T, class Handle>
-    bool LoadFormID(BSPointerHandle<T, Handle>& handle);
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
@@ -12852,14 +12658,6 @@ public:
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;    // the combat path manager
 
-// src: symbol map (CombatPathingGoalPolicyFindCover)
-class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    uint8_t pad08[0x8];
-};
 
 // src: symbol map (CombatPathingGoalPolicyInvestigateLocation)
 class CombatPathingGoalPolicyInvestigateLocation : public CombatPathingGoalPolicyFindCover
@@ -12876,23 +12674,7 @@ public:
     uint8_t pad3c[0x4];
 };
 
-// src: symbol map (CombatPathingSearchPolicyStandard)
-class CombatPathingSearchPolicyStandard
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 
-    uint8_t pad00[0x18];
-};
-
-// src: PC_PDB_2019 (CombatPathDestinationLocation)
-class CombatPathDestinationLocation
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    uint8_t pad00[0x20];
-};
 // src: symbol map (CombatPathingRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
 class CombatPathingRequestGeneric
@@ -12973,15 +12755,6 @@ public:
 
 
 
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    template <class T, class Handle>
-    bool LoadFormID(BSPointerHandle<T, Handle>& handle);
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
@@ -13122,14 +12895,6 @@ public:
     uint8_t pad00[0x50];
 };
 
-// src: symbol map (CombatPathingSearchPolicyStandard)
-class CombatPathingSearchPolicyStandard
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    uint8_t pad00[0x18];
-};
 
 // src: symbol map (CombatPathingRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
@@ -13360,8 +13125,6 @@ public:
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;    // the combat path manager
 
-class BSPathingLOSGridMap;
-class BSPathingLOSMap;
 
 
 // src: PC_PDB_2019 (CombatPathingGoalPolicySearchWander)
@@ -13481,7 +13244,6 @@ public:
 
 
 class BSPathingAvoidNodeArray;
-class IMovementParameters;
 
 // A BSTArray on the heap allocator.  src: PC_PDB_2019 BSTArray layout
 template <class T>
@@ -13490,41 +13252,9 @@ class Unknown_HeapArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // A place on the navmesh.  src: PC_PDB_2019 BSPathingLocation
 
-// Where a path starts.  src: PC_PDB_2019 BSPathingStart
-struct BSPathingStart {
-    BSPathingLocation Location;
-    float Tangent;
-};
 
-// Where a path ends.  src: PC_PDB_2019 BSPathingGoal
-struct BSPathingGoal {
-    // Moves the goal; the client data of the old location stays.
-    void SetLocation(const BSPathingLocation& arLocation)
-    {
-        uint8_t uiClientData = Location.uiClientData;
-        Location = arLocation;
-        Location.uiClientData = uiClientData;
-    }
 
-    NiPoint3 TargetPoint;
-    float fTargetAngleTolerance;
-    BSPathingLocation Location;
-    float fZDelta;
-    float fGoalRadius;
-    float fNormalizedSpeedAtGoal;
-};
 
-// The area a search stays in.  src: PC_PDB_2019 BSPathingSearchAreaRestrictions
-struct BSPathingSearchAreaRestrictions {
-    NiPoint3 Center;
-    float fRadius;
-};
-
-// The restrictions of a search.  src: PC_PDB_2019 BSPathingRestrictions
-struct BSPathingRestrictions {
-    BSPathingAvoidNodeArray* spAvoidNodeArray;
-    BSPathingSearchAreaRestrictions AreaRestrictions;
-};
 
 
 // A BSTSmallArray<unsigned int, 1>.  src: PC_PDB_2019 BSTSmallArray layout
@@ -13543,12 +13273,6 @@ struct MovementActorAvoidanceParameters {
     uint32_t uiFlags;
 };
 
-// How a path meanders.  src: PC_PDB_2019 MeanderSettingsData
-struct MeanderSettingsData {
-    int32_t eType;
-    NiPoint2 AmplitudeRange;
-    NiPoint2 WavelengthRange;
-};
 
 // A request for a path.  src: PC_PDB_2019 BSPathingRequest, f4decomp_symbols.json (CopyTo)
 class BSPathingRequest : public BSIntrusiveRefCounted {
@@ -13570,11 +13294,6 @@ public:
     bool bDisablePathEndIdle;
 };
 
-// A save game being read.  src: f4decomp_symbols.json (BGSLoadGameBuffer::LoadDataEndian)
-class BGSLoadGameBuffer {
-public:
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiEndianSize);
-};
 class CombatPathingSearchArea;
 
 // A handle to an actor.  src: PC_PDB_2019 BSPointerHandle
@@ -13616,19 +13335,9 @@ public:
 };
 
 
-class BSNavmesh;
 
 
-// A point on a triangle of a navmesh.  src: PC_PDB_2019 BSFastNavmeshTriLocation
-struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
-    NiPoint3 Location;
-};
 
-// Goal policy: a goal location.  src: PC_PDB_2019 CombatPathingGoalPolicyLocation
-class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy {
-public:
-    BSFastNavmeshTriLocation Goal;
-};
 
 // Goal policy: find cover.  src: PC_PDB_2019 CombatPathingGoalPolicyFindCover
 class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy {

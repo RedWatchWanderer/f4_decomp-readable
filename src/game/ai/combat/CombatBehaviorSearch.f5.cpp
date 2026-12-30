@@ -25,6 +25,7 @@
 #include "shared/BSPathingRequest.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x1411971c0
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -467,7 +468,6 @@ class CombatController;
 class CombatCoverSearch;
 class CombatCoverLocation;
 class HandleManager;
-class BGSLoadGameBuffer;
 
 // Q14: the squared length of a point, written as the engine's inline point product
 inline float SqrLength(const NiPoint3& arPoint)
@@ -489,11 +489,6 @@ template <class T> inline T Max(T aA, T aB)
 
 enum ACTOR_LOS_LOCATION { ACTOR_LOS_LOCATION_EYE = 2 };
 
-class Actor : public TESObjectREFR
-{
-public:
-    unsigned char GetTraversalFlags() const;
-};
 
 template <class HandleType> class BSPointerHandleManager;
 template <> class BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >

@@ -9,6 +9,7 @@
 #include "havok_base.h"
 #include "shared/Member10_Object.h"
 #include "shared/hclOperator.h"
+#include "types/hclVectorBuffer.h"
 
 // @f4 0x141e25d50
 namespace ns_hclGatherAllVerticesOperator_ctor_hclGatherAllVerticesOperatorCpu {
@@ -471,12 +472,6 @@ void hclGatherAllVerticesOperator::_execute_float_P(const hclBuffer& meshIn, con
 
 // @f4 0x141e264f0
 namespace ns_hclGatherAllVerticesOperator_execute_float_PN {
-struct hclVectorBuffer {
-  void *m_bufferStart;
-  unsigned m_numElements;
-  hkUint8 m_stride;
-  unsigned m_flags;
-};
 struct hclTriangleBuffer {
   const void *m_bufferStart;
   unsigned m_numElements;

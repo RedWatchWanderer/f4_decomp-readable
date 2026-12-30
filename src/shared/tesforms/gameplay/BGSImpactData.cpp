@@ -14,6 +14,9 @@
 #include "shared/IFormFactory.h"
 #include "shared/TESModel.h"
 #include "fields/BGSImpactData.h"
+#include "types/DecalData.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSTransform.h"
 
 // @f4 0x1404ab820
 namespace ns_BGSImpactData_lambda_b4f61d57_operator_call {
@@ -461,25 +464,9 @@ namespace ns_BGSImpactData_InitItemImpl {
 class TESFile;
 class TESForm;
 class BGSTextureSet;
-struct DecalData;
 
 void DecalData_Copy(DecalData* target, const DecalData* source);
 
-// Decal placement parameters shared by texture sets and impacts.
-struct DecalData
-{
-    float minWidth;         // 0x00
-    float maxWidth;         // 0x04
-    float minHeight;        // 0x08
-    float maxHeight;        // 0x0C
-    float depth;            // 0x10
-    float shininess;        // 0x14
-    float parallaxScale;    // 0x18
-    uint8_t parallaxPasses; // 0x1C
-    uint8_t flags;          // 0x1D
-    uint16_t unk1E;         // 0x1E
-    uint32_t color;         // 0x20
-};
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 void TESForm_AddCompileIndex(uint32_t* formID, TESFile* file);
@@ -505,13 +492,11 @@ public:
     uint8_t formType;       // 0x1B
 };
 
-class BGSSoundDescriptorForm;
 class BGSExplosion : public TESForm {};
 class BGSHazard : public TESForm {};
 
 BGSSoundDescriptorForm* BGSAudio_GetSoundDescriptor_uint(uint32_t formID);
 
-class BGSTransform;
 class BGSTextureSet : public TESForm
 {
 public:

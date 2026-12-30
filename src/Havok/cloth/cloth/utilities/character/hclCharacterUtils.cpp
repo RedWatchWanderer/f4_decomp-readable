@@ -10,6 +10,7 @@
 #include <stddef.h>
 #include "shared/hclCollidable.h"
 #include "havok_base.h"
+#include "types/hclCharacterUtils.h"
 
 // @f4 0x141dddfa0
 namespace ns_hclCharacterUtils_constructInstanceToDataCollidableMap {
@@ -480,7 +481,6 @@ void hclCharacterUtils::teleport(hclClothInstance* clothInstance,
 }   // namespace ns_hclCharacterUtils_teleport_hclClothInstance
 
 // @f4 0x141dde5e0
-namespace ns_hclCharacterUtils_teleport_hclSimClothInstance {
 
 
 
@@ -491,17 +491,6 @@ public:
     unsigned char m_pad_0000[480];
 };
 
-class hclCharacterUtils
-{
-public:
-    static void teleport(hclSimClothInstance* simClothInstance, hkQsTransformf const& previousWorldFromModel,
-                         hkQsTransformf const& newWorldFromModel, hkBool repositionCollidables);
-
-private:
-    static void _calculateWorldDelta(hkQsTransformf const& previousWorldFromModel, hkQsTransformf const& newWorldFromModel,
-                                     hkQsTransformf& worldDelta);
-    static void _teleport(hclSimClothInstance* simClothInstance, hkQsTransformf& worldDelta, hkBool repositionCollidables);
-};
 
 // src: PC_PDB_2019 0x141dde5e0
 void hclCharacterUtils::teleport(hclSimClothInstance* simClothInstance, hkQsTransformf const& previousWorldFromModel,
@@ -512,7 +501,6 @@ void hclCharacterUtils::teleport(hclSimClothInstance* simClothInstance, hkQsTran
     _calculateWorldDelta(previousWorldFromModel, newWorldFromModel, worldDelta);
     _teleport(simClothInstance, worldDelta, repositionCollidables);
 }
-}   // namespace ns_hclCharacterUtils_teleport_hclSimClothInstance
 
 // @f4 0x141dde630
 namespace ns_hclCharacterUtils_getTransformSetTransformUsage_hclClothInstance {
@@ -555,15 +543,9 @@ hkBool hclCharacterUtils_getTransformSetTransformUsage_hclClothInstance(Cursor* 
 // @f4 0x141dde820
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hclCharacterUtils_calculateWorldDelta_float {
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-class hclCharacterUtils {
-    static void _calculateWorldDelta(hkQsTransformf& worldFromOldModelTransform,
-        hkQsTransformf& worldFromNewModelTransform, float blendAmountTranslation,
-        float blendAmountRotation, hkQsTransformf& worldDeltaOut);
-};
 
 // src: PC_PDB_2019 0x141dde820
 void hclCharacterUtils::_calculateWorldDelta(hkQsTransformf& worldFromOldModelTransform,
@@ -591,7 +573,6 @@ void hclCharacterUtils::_calculateWorldDelta(hkQsTransformf& worldFromOldModelTr
     worldFromBlendedModel.setMul(worldFromOldModelTransform, blendDelta);
     worldDeltaOut.setMul(worldFromBlendedModel, oldModelFromWorld);
 }
-}   // namespace ns_hclCharacterUtils_calculateWorldDelta_float
 #pragma pop_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
@@ -636,17 +617,11 @@ void hclCharacterUtils_transferMotion_hclSimClothInstance(ElementPair* self, voi
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hclCharacterUtils_calculateWorldDelta {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 #define g_vectorfConstants g_vectorfConstants_2
 
-class hclCharacterUtils {
-public:
-    static void _calculateWorldDelta(const hkQsTransformf& worldFromOldModelTransform,
-                                     const hkQsTransformf& worldFromNewModelTransform, hkQsTransformf& worldDeltaOut);
-};
 
 // src: PC_PDB_2019 0x141dded60
 void hclCharacterUtils::_calculateWorldDelta(const hkQsTransformf& worldFromOldModelTransform,
@@ -656,7 +631,6 @@ void hclCharacterUtils::_calculateWorldDelta(const hkQsTransformf& worldFromOldM
     oldModelFromWorld.setInverse(worldFromOldModelTransform);
     worldDeltaOut.setMul(worldFromNewModelTransform, oldModelFromWorld);
 }
-}   // namespace ns_hclCharacterUtils_calculateWorldDelta
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")

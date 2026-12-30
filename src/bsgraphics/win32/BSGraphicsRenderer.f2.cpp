@@ -6,6 +6,16 @@
 #include "NiPoint4.h"
 #include "Setting.h"
 #include <cmath>
+#include "types/D3D11_MAPPED_SUBRESOURCE.h"
+#include "types/ID3D11Resource.h"
+#include "types/ID3D11Buffer.h"
+#include "types/ShadowSceneNode.h"
+#include "types/DXGI_RATIONAL.h"
+#include "types/DXGI_SAMPLE_DESC.h"
+#include "types/ID3D11Device.h"
+#include "types/ID3D11DeviceContext.h"
+#include "types/ScrapHeap.h"
+#include "types/MemoryManager.h"
 
 // @f4 0x141d11160
 namespace ns_BSGraphics_Renderer_SetPerFrameConstants {
@@ -44,13 +54,6 @@ inline XMMATRIX XMMatrixTranspose(const XMMATRIX &M) {
 }
 using namespace DirectX;
 
-struct D3D11_MAPPED_SUBRESOURCE {
-    void *pData;
-    unsigned RowPitch;
-    unsigned DepthPitch;
-};
-struct ID3D11Resource {};
-struct ID3D11Buffer : ID3D11Resource {};
 enum D3D11_MAP { D3D11_MAP_WRITE_DISCARD = 4 };
 struct ID3D11DeviceContext {
     virtual void QueryInterface();
@@ -152,11 +155,6 @@ struct Renderer {
 };
 }
 
-struct ShadowSceneNode {
-    char sceneData[0x2f8];
-    float fWorldWetnessLevel;
-    float fWorldRainLevel;
-};
 
 extern __declspec(thread) ID3D11DeviceContext *BSGraphics_pContext;
 extern __declspec(thread) BSGraphics::Context *BSGraphics_pCurContext;
@@ -286,10 +284,6 @@ extern "C" __declspec(dllimport) HDC_ __stdcall GetDC(HWND_ hWnd);
 extern "C" __declspec(dllimport) int __stdcall GetDeviceCaps(HDC_ hdc, int index);
 extern "C" int NvAPI_Initialize();
 
-struct DXGI_RATIONAL {
-  unsigned Numerator;
-  unsigned Denominator;
-};
 struct DXGI_MODE_DESC {
   unsigned Width;
   unsigned Height;
@@ -297,10 +291,6 @@ struct DXGI_MODE_DESC {
   int Format;
   int ScanlineOrdering;
   int Scaling;
-};
-struct DXGI_SAMPLE_DESC {
-  unsigned Count;
-  unsigned Quality;
 };
 struct DXGI_SWAP_CHAIN_DESC {
   DXGI_MODE_DESC BufferDesc;
@@ -353,10 +343,6 @@ struct IDXGIFactory : IDXGIObject {
   virtual HRESULT_ __stdcall MakeWindowAssociation(HWND_ WindowHandle, unsigned Flags) = 0;
 };
 struct IDXGISwapChain;
-struct ID3D11Device : IUnknown_ {};
-struct ID3D11DeviceContext : IUnknown_ {
-  virtual void __stdcall GetDevice(ID3D11Device **ppDevice) = 0;
-};
 
 extern "C" HRESULT_ __stdcall D3D11CreateDeviceAndSwapChain(IDXGIAdapter *pAdapter, int DriverType, void *Software,
                                                            unsigned Flags, const int *pFeatureLevels,
@@ -427,16 +413,6 @@ extern Setting NVHBAO_bBackgroundAOEnable;
 extern Setting NVHBAO_fBackgroundAOViewDepth;
 extern void SettingHandlerMap_SettingUpdated(const Setting &arSetting);
 
-class ScrapHeap {
-public:
-  void *Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment);
-  void Deallocate(void *apMem);
-};
-class MemoryManager {
-public:
-  ScrapHeap *GetThreadScrapHeap();
-  void *Allocate(unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
-};
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);

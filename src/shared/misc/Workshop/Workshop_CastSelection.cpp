@@ -16,6 +16,7 @@
 #include "NiAVObject.h"
 #include "shared/hknpMaterialIdDiscriminant.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 class hknpBSWorld;
 struct hknpBodyId;
@@ -788,10 +789,6 @@ static_assert(offsetof(ForwardRayCollectorState, world) == 0x90, "collector worl
 
 
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase
-{
-    void* Allocate(unsigned int size) const;
-};
 
 // Chunked arena container used for clamped references and body IDs.
 template <class T, class Allocator, unsigned int PageSize>

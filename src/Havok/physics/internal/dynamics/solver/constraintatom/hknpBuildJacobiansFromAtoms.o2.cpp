@@ -4,6 +4,9 @@
 #include "f4_common.h"
 #include <float.h>
 #include "hkPlanarPrelude.h"
+#include "types/hkpConstraintAtom.h"
+#include "types/hkpTwistLimitConstraintAtom.h"
+#include "types/hkpConstraintQueryOut.h"
 
 // @f4 0x1419d83b0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -41,9 +44,6 @@ struct hkpConstraintQueryOut {
   hkPadSpu<hkpJacobianSchema *> m_jacobianSchemas;
 };
 
-struct hkpConstraintAtom {
-  hkUint16 m_type;
-};
 
 struct hkpBallSocketConstraintAtom : hkpConstraintAtom {
   hkUint8 m_solvingMethod, m_bodiesToNotify;
@@ -212,12 +212,6 @@ struct AngularLimitInfo {
   hkVector4f axis;
   float minAngle, maxAngle, angle, tau;
 };
-struct hkpTwistLimitConstraintAtom {
-  unsigned short m_type;
-  unsigned char m_isEnabled, m_twistAxis, m_refAxis;
-  float m_minAngle, m_maxAngle, m_angularLimitsTauFactor;
-};
-struct hkpConstraintQueryOut;
 static __forceinline void hkInternalConstraintUtils_inlineCalcRelativeAngle(
     const hkVector4f &twistA, const hkVector4f &twistB, const hkVector4f &refA,
     const hkVector4f &refB, hkVector4f &axisOut, float &angleOut,
@@ -320,7 +314,6 @@ struct hkpConeLimitConstraintAtom {
       m_angleMeasurementMode, m_memOffsetToAngleOffset;
   float m_minAngle, m_maxAngle, m_angularLimitsTauFactor;
 };
-struct hkpConstraintQueryOut;
 namespace NpJacobianBuilder {
 // src: PC_PDB_2019 0x1419d9530
 hkResult buildJacobianFromConeLimitAtom(const hkpConeLimitConstraintAtom &atom,

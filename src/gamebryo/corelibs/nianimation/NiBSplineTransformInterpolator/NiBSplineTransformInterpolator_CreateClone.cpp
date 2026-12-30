@@ -3,6 +3,9 @@
 #include "Setting.h"
 #include "MemoryManager.h"
 #include "NiObject.h"
+#include "types/NiBSplineData.h"
+#include "types/NiBSplineBasisData.h"
+#include "types/NiBSplineInterpolator.h"
 
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT
@@ -41,8 +44,6 @@ class BSFadeNode;
 class NiCloningProcess;
 
 
-class NiBSplineData;
-class NiBSplineBasisData;
 
 class NiPoint3
 {
@@ -65,16 +66,6 @@ public:
     float fUnknown1C; // meaning unknown
 };
 
-class NiBSplineInterpolator : public NiObject
-{
-public:
-    void CopyMembers(NiBSplineInterpolator* pkDest, NiCloningProcess& kCloning);
-
-    unsigned long long uiUnknown10; // meaning unknown
-    unsigned long long uiUnknown18; // meaning unknown
-    unsigned long long uiUnknown20; // meaning unknown
-    unsigned long long uiUnknown28; // meaning unknown
-};
 
 class NiBSplineTransformInterpolator : public NiBSplineInterpolator
 {

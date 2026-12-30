@@ -32,6 +32,8 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "BSExtraData.h"
+#include "types/ActiveEffect.h"
+#include "types/ActorMagicCaster.h"
 template <class T>
 class BSTArrayConstIterator
 {
@@ -103,7 +105,6 @@ public:
 #include "BSTSmartPointer_MovementControllerNPC_BSTSmartPointerIntrusiv_ceab66.h"
 #include "IPostAnimationChannelUpdateFunctor.h"
 #include "BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount.h"
-class ActiveEffect;
 class Actor;
 class EffectItem;
 class MagicItem;
@@ -368,7 +369,6 @@ public:
 
 class AIProcess;
 struct ActorCPMEvent;
-class ActorMagicCaster;
 class ActorMover;
 class BGSDialogueBranch;
 class BGSKeyword;

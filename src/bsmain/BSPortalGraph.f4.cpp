@@ -11,6 +11,15 @@
 #include "BSSpinLock.h"
 #include "BSNonReentrantSpinLock.h"
 #include "NiAVObject.h"
+#include "types/NiPlane.h"
+#include "types/NiFrustumPlanes.h"
+#include "types/NiCamera.h"
+#include "types/BSPortalGraph.h"
+#include "types/BSMultiBoundRoom.h"
+#include "types/BSPortalGraphEntry.h"
+#include "types/NiNode.h"
+#include "types/BSOcclusionShape.h"
+#include "types/BSPortal.h"
 
 // @f4 0x141cbbce0
 namespace ns_BSPortalGraphEntry_ctor {
@@ -29,7 +38,6 @@ public:
     BSTArrayBase base;
     PortalArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
 };
-template<class T> struct NiPointer { T* pObject; NiPointer() : pObject(0) {} };
 struct PortalMapTraits {};
 struct PortalHashPolicy {};
 class PortalMapKernel : public PortalMapTraits, public PortalHashPolicy {
@@ -49,9 +57,6 @@ class PortalVisibilityMap : public PortalHashMapTraits, public PortalScatterTabl
 public:
     PortalVisibilityMap(void* terminator) : PortalScatterTable(terminator) {}
 };
-class NiPlane { public: NiPoint3 m_kNormal; float m_fConstant; };
-class NiFrustumPlanes { public: NiPlane m_akCullingPlanes[6]; unsigned int m_uiActivePlanes, m_uiBasePlaneStates, m_Pad[2]; };
-class NiCamera;
 namespace BSCoreUtils { class BSCPUFeatures; }
 class BSCompoundFrustum {
 public:
@@ -66,8 +71,6 @@ public:
     bool bSkipViewFrustum, bPrethreaded;
     BSCompoundFrustum();
 };
-class BSPortalGraph;
-class BSMultiBoundRoom;
 extern unsigned int BSTScatterTableKernel_deadbeef_BSCompoundFrustum;
 class BSPortalGraphEntry : public NiRefObject {
 public:
@@ -93,15 +96,9 @@ BSPortalGraphEntry::BSPortalGraphEntry() : kVisibilityMap(&BSTScatterTableKernel
 }   // namespace ns_BSPortalGraphEntry_ctor
 
 // @f4 0x141cbc0b0
-namespace ns_BSPortalGraphEntry_GetHasSharedVisibleRoom {
 
 
-class BSPortalGraph; // src: RTTI
 
-// src: RTTI. Only the NiRefObject base is needed for reference counting here.
-class BSMultiBoundRoom : public NiRefObject
-{
-};
 
 // src: Reasoned names for the visible room pointer and array.
 typedef NiPointer<BSMultiBoundRoom> VisibleRoomPtr;
@@ -132,26 +129,6 @@ static unsigned int FindVisibleRoomIndex(const VisibleRoomArray& rooms, const BS
     return foundIndex;
 }
 
-// src: PC_PDB_2019 0x141cbc0b0
-class BSPortalGraphEntry : public NiRefObject
-{
-public:
-    bool GetHasSharedVisibleRoom(BSPortalGraphEntry* apEntry) const;
-
-private:
-    enum PGE_ROOTVIS : int;
-
-    BSPortalGraph* pPortalGraph;
-    VisibleRoomArray lMultiBoundRoomAccumList;
-    NiPointer<BSMultiBoundRoom> spMultiBoundRoomRoot;
-    // Only the sizes and alignment of these two members are needed here.
-    std::aligned_storage<48, 8>::type kVisibilityMap;
-    std::aligned_storage<208, 8>::type kCompoundFrustum;
-    bool bVisibleUnboundSpace;
-    bool bEnableAccumulation;
-    PGE_ROOTVIS kRootVisibilityType;
-    unsigned int uiWorldID;
-};
 
 // src: PC_PDB_2019 0x141cbc0b0
 bool BSPortalGraphEntry::GetHasSharedVisibleRoom(BSPortalGraphEntry* apEntry) const
@@ -173,7 +150,6 @@ bool BSPortalGraphEntry::GetHasSharedVisibleRoom(BSPortalGraphEntry* apEntry) co
     }
     return result;
 }
-}   // namespace ns_BSPortalGraphEntry_GetHasSharedVisibleRoom
 
 // @f4 0x141cbc450
 namespace ns_BSPortalGraph_ctor {
@@ -210,13 +186,7 @@ public:
 };
 
 
-class NiNode : public NiAVObject
-{
-};
 
-class BSMultiBoundRoom;
-class BSOcclusionShape;
-class BSPortal;
 
 
 template <class T>

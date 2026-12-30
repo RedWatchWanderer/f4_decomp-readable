@@ -29,22 +29,7 @@ inline void* hkMalloc(int numBytes)
     return threadMemory->m_allocator->allocate(numBytes);
 }
 
-struct hkContainerHeapAllocator;
 
-template <typename T, typename ALLOCATOR>
-struct hkArray
-{
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    hkArray()
-        : m_data(nullptr)
-        , m_size(0)
-        , m_capacityAndFlags(0x80000000)
-    {
-    }
-};
 
 struct hkVector4f
 {
@@ -102,14 +87,6 @@ namespace ns_hkbJigglerModifier_getInternalState {
 
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
 
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 
 template <typename T>
@@ -174,14 +151,6 @@ namespace ns_hkbJigglerModifier_setInternalState {
 
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
 
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 struct hkVector4f {
     __m128 m_quad;
@@ -215,12 +184,6 @@ public:
     }
 };
 
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    unsigned short m_memSizeAndRefCount;
-    short m_referenceCount;
-};
 
 class hkbJigglerModifierInternalState : public hkReferencedObject {
 public:

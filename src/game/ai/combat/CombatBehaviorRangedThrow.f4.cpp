@@ -18,6 +18,10 @@
 #include "shared/CombatBehaviorContextBase.h"
 #include "shared/CombatBehaviorStaticBlackboardBase.h"
 #include "BSTSingletonImplicit.h"
+#include "types/TBO_InstanceData.h"
+#include "types/ActionInput.h"
+#include "types/CombatBehaviorContextThrow.h"
+#include "types/BGSLoadFormBuffer.h"
 
 // @f4 0x140899ba0
 namespace ns_CombatBehaviorContextThrow_StartThrow {
@@ -206,7 +210,6 @@ public:
 	void DecRefCount();
 };
 
-class TBO_InstanceData;
 
 
 class CombatBehaviorContextThrow
@@ -381,15 +384,6 @@ public:
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
 
-class ActionInput
-{
-public:
-	struct Data
-	{
-		BGSEquipIndex kEquipIndex;
-		Data(BGSEquipIndex akEquipIndex) { kEquipIndex = akEquipIndex; }
-	};
-};
 
 extern float AITimer_fTimer;
 extern const float real_ff7fffff;
@@ -417,7 +411,6 @@ public:
 	void DecRefCount();
 };
 
-class TBO_InstanceData;
 
 
 class CombatBehaviorContextThrow
@@ -921,10 +914,6 @@ int FormatTextBuffer(char* a_buffer, size_t a_size, const char* a_format, ...);
 // CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorContextThrow, the vtable installed here).
 extern const void* const CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorContextThrow;
 
-// The throw context of the combat behaviour (its members are not used here).
-class CombatBehaviorContextThrow
-{
-};
 
 // The chance: an expression that calls a const float member function of the throw context.
 struct ChanceExpression
@@ -1104,8 +1093,6 @@ CombatBehaviorContextThrow::~CombatBehaviorContextThrow()
 
 // @f4 0x14089c030
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextThrow_LoadGame {
-class TBO_InstanceData;
-class BGSLoadFormBuffer;
 
 class CombatBehaviorStack
 {

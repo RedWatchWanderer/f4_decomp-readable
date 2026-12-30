@@ -7,6 +7,8 @@
 #include "shared/BSTFactoryManager.h"
 #include "shared/BSTScatterTable.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "types/BSPathingAvoidNode.h"
+#include "types/MovementAgent.h"
 
 // @f4 0x14252ea00
 namespace ns_MovementPathManagerAgentStaticAvoider_AddRestrictionsForRepath {
@@ -34,12 +36,6 @@ void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a_allocator);
 void BSTArrayBase_ctor(BSTArrayBase* a_array);
 bool BSTArrayBase_SetAllocSize(BSTArrayBase* a_array, const BSTArrayBase::IAllocatorFunctor& a_allocator, unsigned int a_capacity, unsigned int a_count, unsigned int a_itemSize);
 
-class BSPathingAvoidNode {
-public:
-    float center[3];
-    float shapeData[5];
-    unsigned int type;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray {
@@ -195,7 +191,6 @@ void MovementPathManagerAgentStaticAvoider::AddRestrictionsForRepath(const BSTSm
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_AddRestrictionsForRepath
 
 // @f4 0x142b3bcb0
-namespace ns_init_autoRegisterMovementPathManagerAgentStaticAvoider {
 class BSFixedString {
 public:
     const char* data;
@@ -206,10 +201,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
 }
 
-class MovementAgent {
-public:
-    static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
-};
 
 
 extern "C" {
@@ -258,4 +249,3 @@ int InitMovementPathManagerAgentStaticAvoiderCreator() {
     }
     return atexit(atexit_autoRegisterMovementPathManagerAgentStaticAvoider);
 }
-}   // namespace ns_init_autoRegisterMovementPathManagerAgentStaticAvoider

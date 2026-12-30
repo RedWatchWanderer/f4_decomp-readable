@@ -16,6 +16,11 @@
 #include "BSTEventSink.h"
 #include "shared/BGSSaveLoadManager.h"
 #include "fields/PauseMenu.h"
+#include "types/UIMessage.h"
+#include "types/HUDModeType.h"
+#include "types/ControlMap.h"
+#include "types/BackgroundScreenModel.h"
+#include "types/IUIMessageData.h"
 
 // @f4 0x140b7e6d0
 #pragma push_macro("SF_INLINE")
@@ -256,9 +261,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-class UIMessage;
 class IMenu;
-class HUDModeType;
 
 // Loads the menus' movies.  src: PC_PDB_2019 (class name)
 class BSScaleformManager {
@@ -349,12 +352,6 @@ namespace UserEvents {
         kContext_PauseMenu = 21,
     };
 }
-// The map of the game's controls.  src: PC_PDB_2019 (class name)
-class ControlMap {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void PushInputContext(UserEvents::INPUT_CONTEXT_ID context);
-};
 // The control map.  src: PC_PDB_2019 (ControlMap* pinstanceS)
 extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
@@ -364,12 +361,6 @@ namespace UIUtils {
     void PlayMenuSound(const char* soundName);
 }
 
-// The 3D background behind the start and pause menus.  src: PC_PDB_2019 (class name)
-class BackgroundScreenModel {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void Show(bool show, bool immediate);
-};
 // The background screen model singleton.  src: PC_PDB_2019 (BackgroundScreenModel* pinstanceS)
 extern BackgroundScreenModel* BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel;
 
@@ -917,10 +908,6 @@ private:
     UI_MESSAGE_TYPE type;
 };
 
-class IUIMessageData : public UIMessage {
-public:
-    static void operator delete(void* storage);
-};
 
 class BSUIMessageData : public IUIMessageData {
 public:

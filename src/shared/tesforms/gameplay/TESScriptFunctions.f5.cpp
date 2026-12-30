@@ -31,6 +31,11 @@
 #include "BSTSingletonImplicit.h"
 #include "shared/HandleManager.h"
 #include "BSPointerHandle.h"
+#include "types/BGSAction.h"
+#include "types/BSNavmeshInfo.h"
+#include "Actor.h"
+#include "types/BSPathingCell.h"
+#include "types/INSTANCE_FILTER.h"
 
 // @f4 0x1404f1270
 namespace ns_Script_DamageActorValueFunction {
@@ -38,7 +43,6 @@ extern __declspec(thread) bool Script_m_bSystemOutput;
 
 class Actor;
 class ActorValueInfo;
-class BGSAction;
 class BGSBodyPart;
 class BGSBodyPartData;
 class HitData;
@@ -837,10 +841,8 @@ struct REFR_LOCK;
 class BSPathingLocation;
 class PathingLockData;
 struct BSScrapNavmeshInfoPath;
-class BSNavmeshInfo;
 class TeleportPath;
 class BSPathingDoor;
-class Actor;
 
 struct FindTriangleForLocationFilter;
 
@@ -891,12 +893,6 @@ class TESObjectCELL : public TESForm
 {
 };
 
-class Actor : public TESObjectREFR
-{
-public:
-    unsigned char GetTraversalFlags() const;
-    float GetMoveModeSpeed() const;
-};
 
 class DoorTeleportData
 {
@@ -1114,7 +1110,6 @@ public:
     void PrintLine(const char* pcFormat, ...);
 };
 
-class BSPathingCell;
 class BSPathingLocation
 {
 public:
@@ -1564,7 +1559,6 @@ class TESObjectREFR;
 class TESObject;
 class TESWorldSpace;
 class TBO_InstanceData;
-struct INSTANCE_FILTER;
 class bhkPickData;
 class ExtraDataList;
 class ContainerItemExtra;

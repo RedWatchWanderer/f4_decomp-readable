@@ -19,6 +19,9 @@
 #include "SEX.h"
 #include "shared/SubgraphIdentifier.h"
 #include "NiAVObject.h"
+#include "types/BGSKeyword.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSFurnitureMarker.h"
 
 namespace DirectX
 {
@@ -140,14 +143,12 @@ inline XMMATRIX XMMatrixRotationZ(float Angle)
 #include "ActorValueOwner.h"
 #include "OBJ_REFR.h"
 
-class BGSKeyword;
 class TESRace;
 class TESIdleForm;
 class TESBoundObject;
 class TESObjectCELL;
 class TBO_InstanceData;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent
 {
 struct Event;
@@ -410,14 +411,6 @@ template <class TElement> class BSScrapArray : public BSTArray<TElement, BSScrap
     }
 };
 
-class BSFurnitureMarker
-{
-  public:
-    NiPoint3 Position;
-    BGSKeyword* pActorMustHaveKeyword;
-    float Heading;
-    unsigned int AllowedAnimations;
-};
 
 class TESFurniture
 {

@@ -3,6 +3,8 @@
 #include "MemoryManager.h"
 #include "TESObjectREFR.h"
 #include "BSExtraData.h"
+#include "types/TESObject.h"
+#include "types/BaseExtraList.h"
 
 // Chunk identifiers this function switches on (stored as four-character codes).
 enum {
@@ -145,16 +147,8 @@ public:
   unsigned int m_actualChunkSize;
 };
 
-class TESObject : public TESForm {};
 class TESBoundObject : public TESObject {};
 
-class BaseExtraList {
-public:
-  void RemoveAll(bool abDelete);
-  BSExtraData *pHead;
-  BSExtraData **ppTail;
-  unsigned char *pFlags;
-};
 
 class BSAutoWriteLock {
 public:

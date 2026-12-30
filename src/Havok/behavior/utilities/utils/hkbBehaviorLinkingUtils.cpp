@@ -20,6 +20,9 @@
 #include "shared/hkbVariableValue.h"
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEventProperty.h"
+#include "types/hkbSymbolLinker.h"
+#include "types/hkbSymbolIdMap.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x1418b1cc0
 namespace ns_hkbBehaviorLinkingUtils_linkCharacterAndBehaviors_hkbBehaviorGraph {
@@ -280,8 +283,6 @@ void hkbBehaviorLinkingUtils::linkSequenceVariables(hkbSequence&sequence,hkbSymb
 // @f4 0x1418b27c0
 namespace ns_hkbBehaviorLinkingUtils_linkCharacterProperties {
 class hkStringPtr;
-class hkbSymbolLinker;
-class hkbSymbolIdMap : public hkReferencedObject {};
 class hkbCharacterStringData { public: char pad[0x50]; const hkStringPtr* names; int numNames; int getSize() const { return numNames; } const hkStringPtr* begin() const { return names; } };
 class hkbCharacterData { public: char pad[0xb0]; hkbCharacterStringData* stringData; };
 
@@ -2084,12 +2085,7 @@ namespace ns_hkArrayBase_hkbEventInfo_pushBack {
 // Common/Base/Container/Array/hkArrayUtil.h and hkArrayUtil.inl
 // src: PC_PDB_2019 0x1414e11e0 (the real name: void hkArrayBase<struct hknpMotionId>::_pushBack(class hkMemoryAllocator &,struct hknpMotionId const &)); 0x1414d7200 (hkArrayUtil::_reserveMore)
 
-struct hknpMotionId
-{
-    uint8_t unknown000[0x4];
-};
 
-class hkMemoryAllocator;
 
 namespace hkTrait
 {
@@ -2257,11 +2253,6 @@ __forceinline void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& 
     m_size++;
 }
 
-class hkbVariableValue
-{
-public:
-    int m_value;
-};
 
 // src: PC_PDB_2019 0x1418b6760
 template <>
@@ -2306,7 +2297,6 @@ HashSlot* hkArrayBase_hkbAnimationBindingWithTriggers_reserve(HashTable* table, 
 
 // @f4 0x1418b6800
 namespace ns_hkArrayBase_hkbUtils_NodeBehaviorPair_reserve {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -2471,9 +2461,6 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 
 
@@ -2564,22 +2551,6 @@ struct Elem {
     uint64_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbBehaviorGraph_hkContainerHeapAllocator_clearAndDeallocate
@@ -3334,7 +3305,6 @@ hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
 
 // @f4 0x1418b7120
 namespace ns_hkArray_hkRefPtr_hkbAssetBundle_hkContainerHeapAllocator_setSize {
-class hkBaseObject { public: virtual ~hkBaseObject() {} };
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
 struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };

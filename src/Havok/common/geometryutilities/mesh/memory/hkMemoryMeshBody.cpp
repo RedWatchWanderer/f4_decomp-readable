@@ -11,6 +11,8 @@
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include "types/hkMeshVertexBuffer.h"
 
 // @f4 0x141ac2640
 namespace ns_hkAllocateStack_hkMeshVertexBuffer {
@@ -90,13 +92,6 @@ template void hkDeallocateStack<hkMeshVertexBuffer*>(hkMeshVertexBuffer** ptr, i
 namespace ns_hkArray_hkMeshVertexBuffer_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141ac2880)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -204,12 +199,6 @@ hkRefPtr::~hkRefPtr() {
 namespace ns_hkIndexedTransformSet_operator_new {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 class hkMemoryRouter {
 public:
     static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
@@ -228,13 +217,6 @@ public:
     hkMemoryAllocator* m_heap;   // 58
 };
 
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    uint16_t m_referenceCount;    // 08
-    uint16_t m_memSizeAndFlags;   // 0a
-    uint32_t m_pad;
-};
 class hkIndexedTransformSet : public hkReferencedObject {
 public:
     static void* operator new(size_t nbytes);
@@ -502,11 +484,6 @@ void hkArrayBase_hkMeshVertexBuffer_clearAndDeallocate(ValueBuffer* buffer, Allo
 
 // @f4 0x141ac2dd0
 namespace ns_hkArrayBase_hkMeshVertexBuffer_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -523,7 +500,6 @@ public:
     }
 };
 
-class hkMeshVertexBuffer;
 
 template<typename T>
 class hkArrayBase
@@ -628,13 +604,6 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 namespace ns_hkArray_hkMeshVertexBuffer_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141ac2f00)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1020,24 +989,7 @@ private:
     T* m_p;
 };
 
-template <class T, class A>
-class hkArray
-{
-public:
-    T& operator[](int index)
-    {
-        return m_data[index];
-    }
 
-private:
-    T* m_data;                  // 0x00
-    int m_size;                 // 0x08
-    int m_capacityAndFlags;     // 0x0C
-};
-
-struct hkContainerHeapAllocator
-{
-};
 
 class hkMeshBody
 {
@@ -1254,13 +1206,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[8];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {

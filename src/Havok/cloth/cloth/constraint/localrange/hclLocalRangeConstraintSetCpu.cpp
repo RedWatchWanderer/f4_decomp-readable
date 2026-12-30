@@ -9,6 +9,9 @@
 #include "shared/NoOffsetCalc.h"
 #include "shared/hclFloatVectorAccessor.h"
 #include "shared/hclConstraintSet.h"
+#include "types/hclVectorBuffer.h"
+#include "types/hclSimdVectorAccessor.h"
+#include "types/hclBufferUsageTracker.h"
 
 // @f4 0x141f85330
 namespace ns_hclLocalRangeConstraintSet_ctor_hclLocalRangeConstraintSetCpu {
@@ -133,7 +136,6 @@ unsigned char* hclLocalRangeConstraintSet_spuSupported(const void* context, unsi
 // @f4 0x141f85400
 namespace ns_hclLocalRangeConstraintSet_getBufferUsage {
 struct hclBufferUsage {enum Component {Position=0,Normal=1};};
-class hclBufferUsageTracker {public:void flagVertexRead(unsigned int,unsigned int,hclBufferUsage::Component);};
 enum hclConstraintSetType {UnknownConstraintSet=0};
 class hclLocalRangeConstraintSet:public hclConstraintSet {
 public:
@@ -184,12 +186,6 @@ struct hkMonitorStream {
     char* m_capacityMinus16;
 };
 
-struct hclVectorBuffer {
-    void* m_bufferStart;
-    unsigned int m_numElements;
-    unsigned char m_stride;
-    unsigned int m_flags;
-};
 
 struct hclTriangleBuffer {
     const void* m_bufferStart;
@@ -365,7 +361,6 @@ namespace hclConstraintSet
 }
 
 // The accessor names how the reference vertices are read (one aligned hkVector4f per vertex).
-struct hclSimdVectorAccessor;
 
 struct hclVectorBuffer
 {
@@ -672,7 +667,6 @@ namespace hclConstraintSet
 }
 
 // The accessor names how the reference vertices are read (one aligned hkVector4f per vertex).
-struct hclSimdVectorAccessor;
 
 struct hclVectorBuffer
 {
@@ -787,13 +781,6 @@ void _executeLocalRangePN<hclSimdVectorAccessor, hclSimdVectorAccessor, NoOffset
 namespace ns_executeLocalRangePNCylinder_hclSimdVectorAccessor_EmptyFunctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-// src: PC_PDB_2019 0x141f85ca0
-struct hclVectorBuffer {
-    void* m_bufferStart;
-    unsigned int m_numElements;
-    unsigned char m_stride;
-    unsigned int m_flags;
-};
 
 struct hclTriangleBuffer {
     const void* m_bufferStart;
@@ -918,7 +905,6 @@ namespace hclConstraintSet
 }
 
 struct hclSimdVectorAccessor;
-struct hclFloatVectorAccessor;
 
 struct hclVectorBuffer
 {
@@ -1068,7 +1054,6 @@ namespace hclConstraintSet
 // The accessors name how the reference vertices are read: the position as one aligned hkVector4f per
 // vertex, the normal as four floats at a byte offset.
 struct hclSimdVectorAccessor;
-struct hclFloatVectorAccessor;
 
 struct hclVectorBuffer
 {
@@ -1520,7 +1505,6 @@ namespace hclConstraintSet
     class EmptyFunctor;
 }
 
-struct hclFloatVectorAccessor;
 struct hclSimdVectorAccessor;
 
 // src: Related local range constraint specialization and buffer field usage.
@@ -1764,13 +1748,6 @@ void _executeLocalRangePNCylinder<hclFloatVectorAccessor, hclSimdVectorAccessor,
 namespace ns_executeLocalRangePN_hclFloatVectorAccessor_PreserveVelocityFunctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkUint32 m_flags;
-};
 
 struct hclTriangleBuffer
 {
@@ -2033,7 +2010,6 @@ namespace hclConstraintSet
     class EmptyFunctor;
 }
 
-struct hclFloatVectorAccessor;
 
 struct hclVectorBuffer
 {
@@ -2553,13 +2529,6 @@ namespace ns_hclLocalRangeConstraintSet_applyCpu_P_hclFloatVectorAccessor_Preser
 #endif
 
 
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    unsigned int m_numElements;
-    unsigned char m_stride;
-    unsigned int m_flags;
-};
 
 struct hclTriangleBuffer
 {
@@ -2795,13 +2764,6 @@ namespace ns_hclLocalRangeConstraintSet_applyCpu_P_hclSimdVectorAccessor_Preserv
 #endif
 
 
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    unsigned int m_numElements;
-    unsigned char m_stride;
-    unsigned int m_flags;
-};
 
 struct hclTriangleBuffer
 {
@@ -2824,9 +2786,6 @@ public:
 };
 
 
-class hclSimdVectorAccessor
-{
-};
 
 class hclConstraintSet : public hkReferencedObject
 {

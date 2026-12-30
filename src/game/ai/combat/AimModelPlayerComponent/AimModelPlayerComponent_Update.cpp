@@ -1,3 +1,4 @@
+#include "types/TESCamera.h"
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define NIPOINT2_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
@@ -101,10 +102,6 @@ extern float Actor_GetLooking(Actor const *self);
 extern CFilter *Actor_GetCollisionFilter(Actor const *self, CFilter *result);
 extern Actor *pPlayer_2; // the player
 
-class TESCamera {
-public:
-  bool GetCameraRoot(NiPointer<NiNode> &aspRoot);
-};
 extern TESCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera; // the player camera
 
 class CombatUtilities {

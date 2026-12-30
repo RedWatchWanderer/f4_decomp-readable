@@ -4,6 +4,7 @@
 #include "havok_base.h"
 #include "shared/hkbVariableBindingSet.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
+#include "types/hkaAnimation.h"
 
 // @f4 0x1418abfc0
 namespace ns_hkbClipGenerator_startEcho {
@@ -15,16 +16,6 @@ class hkaAnimatedReferenceFrame;
 class hkaAnimationControlListener;
 class hkaDefaultAnimationControlListener;
 
-// src: PC_PDB_2019 0x1418abfc0 (layout of the class)
-class hkaAnimation : public hkReferencedObject
-{
-public:
-    int m_type;
-    float m_duration;
-    int m_numberOfTransformTracks;
-    int m_numberOfFloatTracks;
-    hkRefPtr<const hkaAnimatedReferenceFrame> m_extractedMotion;
-};
 
 // src: PC_PDB_2019 0x1418abfc0 (layout of the class)
 class hkaAnimationBinding : public hkReferencedObject
@@ -248,14 +239,8 @@ void hkbClipGenerator::startEcho(float echoDuration)
 
 // @f4 0x1418adea0
 #pragma push_macro("g_vectorfConstants")
-namespace ns_hkbClipGenerator_activateInternal {
 #define g_vectorfConstants g_vectorfConstants_2
 
-class hkaAnimation : public hkReferencedObject {
-public:
-  char m_pad[4];
-  float m_duration;
-};
 class hkaAnimationBinding : public hkReferencedObject {
 public:
   hkStringPtr m_originalSkeletonName;
@@ -346,5 +331,4 @@ void hkbClipGenerator::activateInternal() {
   m_previousUserControlledTimeFraction = m_userControlledTimeFraction;
   sortTriggers();
 }
-}   // namespace ns_hkbClipGenerator_activateInternal
 #pragma pop_macro("g_vectorfConstants")

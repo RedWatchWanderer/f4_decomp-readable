@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiBoolData.h"
 
 // @f4 0x141c33d60
 namespace ns_NiBoolInterpolator_CreateClone {
@@ -18,7 +20,6 @@ public:
     uint32_t uiPrevious;
 };
 
-class NiCloningProcess;
 
 
 class NiObject : public NiRefObject
@@ -28,9 +29,6 @@ public:
     virtual NiObject* CreateClone(NiCloningProcess& arCloning);
 };
 
-class NiBoolData : public NiObject
-{
-};
 
 class NiInterpolator : public NiObject
 {

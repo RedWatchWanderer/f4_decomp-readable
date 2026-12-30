@@ -2110,7 +2110,6 @@ public:
 struct BGSHotloadCompletedEvent;
 
 
-template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
 class TESObjectList;
 template <class Char, int N, class Policy>

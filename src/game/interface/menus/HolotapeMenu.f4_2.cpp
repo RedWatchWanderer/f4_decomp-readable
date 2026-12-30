@@ -11,6 +11,10 @@
 #include "shared/NiColor.h"
 #include "shared/BSGFxShaderFXTarget.h"
 #include "BSTEventSink.h"
+#include "types/UIMessage.h"
+#include "types/HUDModeType.h"
+#include "types/MenuOpenCloseEvent.h"
+#include "types/MenuCursor.h"
 
 // @f4 0x140b822a0
 #pragma push_macro("SF_INLINE")
@@ -243,9 +247,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-class UIMessage;
 class IMenu;
-class HUDModeType;
 
 // Loads the menus' movies.  src: PC_PDB_2019 (class name)
 class BSScaleformManager {
@@ -341,7 +343,6 @@ public:
     // src: PC_PDB_2019 (bound name)
     void RegisterSink(BSTEventSink<Event>* sink);
 };
-class MenuOpenCloseEvent;
 // The menu system.  src: PC_PDB_2019 (class name); layout src: reasoned (the menu open/close source at +18)
 class UI {
 public:
@@ -350,12 +351,6 @@ public:
 };
 // The menu system singleton.  src: PC_PDB_2019 (UI* pinstanceS)
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-// The mouse cursor of the menus.  src: PC_PDB_2019 (class name)
-class MenuCursor {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void RegisterCursor();
-};
 // The menu cursor singleton.  src: PC_PDB_2019 (MenuCursor* pinstanceS)
 extern MenuCursor* BSTSingletonSDMBase_pinstanceS_MenuCursor;
 // The holotape menu's name.  src: reasoned

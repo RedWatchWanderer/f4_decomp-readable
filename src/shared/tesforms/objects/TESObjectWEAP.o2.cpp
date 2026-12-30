@@ -20,6 +20,7 @@
 #include "shared/SetEntry.h"
 #include "shared/SetTable.h"
 #include "NiPoint2.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x1403592e0
 namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_Clear {
@@ -791,7 +792,6 @@ int BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyCount()
 // @f4 0x140359a10
 namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyDisplayName {
 class TESBoundObject;
-class TBO_InstanceData;
 class TESObjectWEAP {
 public:
     struct InstanceData;

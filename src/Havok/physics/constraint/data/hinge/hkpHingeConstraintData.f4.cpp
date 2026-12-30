@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include "types/hkp2dAngConstraintAtom.h"
 
 // @f4 0x14192e760
 #pragma push_macro("HK_FORCE_INLINE")
@@ -11,14 +13,6 @@ namespace ns_hkpHingeConstraintData_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
-// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    // A new object holds one reference and has no size of its own until the heap gives one.  src: reasoned
-    HK_FORCE_INLINE hkReferencedObject() : m_memSizeAndRefCount(0xffff0001) {}
-    long m_memSizeAndRefCount;
-};
 
 // Entries of Havok's vector constant table: the unit vectors along x, y and z.  src: reasoned (values read from the
 // game's data; the symbol map has no names for them)
@@ -78,11 +72,6 @@ struct hkpSetupStabilizationAtom : public hkpConstraintAtom {
     float m_maxLinImpulse;           // +04
     float m_maxAngImpulse;           // +08
     float m_maxAngle;                // +0C
-};
-struct hkp2dAngConstraintAtom : public hkpConstraintAtom {
-    HK_FORCE_INLINE hkp2dAngConstraintAtom() : hkpConstraintAtom(TYPE_2D_ANG) {}
-    unsigned char m_freeRotationAxis;        // +02
-    unsigned char m_padding[13];
 };
 struct hkpBallSocketConstraintAtom : public hkpConstraintAtom {
     HK_FORCE_INLINE hkpBallSocketConstraintAtom() : hkpConstraintAtom(TYPE_BALL_SOCKET)

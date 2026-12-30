@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NiRefObject.h"
 
 // @f4 0x141cc2bb0
 void NiObject_LoadBinary();
@@ -323,14 +324,8 @@ bool BSMultiBoundShape::VisibleAgainstActiveOccluders(const NiPoint3& akViewPoin
 }   // namespace ns_BSMultiBoundShape_VisibleAgainstActiveOccluders
 
 // @f4 0x141cc2df0
-namespace ns_BSMultiBoundShape_scalar_deleting_dtor {
 extern volatile long NiRefObject_ms_uiObjects;
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    volatile long referenceCount;
-};
 
 inline NiRefObject::~NiRefObject() {
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
@@ -351,7 +346,6 @@ NiRefObject* BSMultiBoundShape_scalar_deleting_dtor(NiRefObject* object,
     }
     return object;
 }
-}   // namespace ns_BSMultiBoundShape_scalar_deleting_dtor
 
 // @f4 0x141cc2e70
 namespace ns_BSMultiBoundShape_GetRTTI {

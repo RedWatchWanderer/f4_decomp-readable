@@ -3,10 +3,8 @@
 #include "Setting.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "BSTSingletonImplicit.h"
+#include "types/BGSKeyword.h"
 
-class BGSKeyword : public TESForm
-{
-};
 class Actor;
 class PlayerCharacter;
 

@@ -8,7 +8,6 @@
 #include "shared/ChildInfo.h"
 
 // @f4 0x1418a4790
-namespace ns_IBehaviorGraphSwapSingleton_dtor {
 // The destructor of IBehaviorGraphSwapSingleton: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
 // src: RTTI
@@ -20,7 +19,6 @@ public:
 IBehaviorGraphSwapSingleton::~IBehaviorGraphSwapSingleton()
 {
 }
-}   // namespace ns_IBehaviorGraphSwapSingleton_dtor
 
 // @f4 0x1418a47b0
 namespace ns_BSBehaviorGraphSwapGenerator_ctor {

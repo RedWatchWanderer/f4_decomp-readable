@@ -19,6 +19,12 @@
 #include "fields/hknpHybridBroadPhaseTaskContext.h"
 #include "fields/hknpHBPUpdateTreeTask.h"
 #include "fields/hknpHBPTreeVsTreeTask.h"
+#include "types/hkTask.h"
+#include "types/hknpBodyIdPair.h"
+#include "types/hknpSimulationContext.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
+#include "types/hkTaskGraph.h"
+#include "types/hknpBroadPhaseConfig.h"
 
 // @f4 0x14191aa90
 #pragma push_macro("HK_FORCE_INLINE")
@@ -90,22 +96,7 @@ typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpCon
 
 
 
-// A piece of work a thread can run.  src: modding community (Buffout 4 PDB)
-class hkTask : public hkReferencedObject {
-public:
-    // Objects of this class come from the thread's heap.  src: modding community (Havok headers)
-    HK_FORCE_INLINE void* operator new(size_t numBytes) { return hkMemoryRouter::getInstance().heap().blockAlloc((int)numBytes); }
-    // src: PC_PDB_2019 (bound name)
-    virtual void process() = 0;
-    // src: PC_PDB_2019 (bound name)
-    virtual void getName(hkStringBuf& nameOut, hkStringBuf* detailOut) const;
-};
 class hknpHybridBroadPhaseTaskContext;
-// A pair of body ids.  src: PC_PDB_2019 (type name); fields src: reasoned
-struct hknpBodyIdPair {
-    unsigned int m_bodyA;
-    unsigned int m_bodyB;
-};
 // Updates the broad phase for the bodies that moved.  src: PC_PDB_2019 (class name); fields src: reasoned
 class hknpHBPUpdateDirtyBodiesTask : public hkTask {
 public:
@@ -147,7 +138,6 @@ public:
     hknpHybridBroadPhaseTaskContext* m_context;    // +10
     unsigned char pad18[0x8];
 };
-class hknpSimulationContext;
 class hknpHybridBroadPhase;
 class hknpBodyManager;
 template <class T> class hkBlockStream;
@@ -469,14 +459,8 @@ struct hkMonitorStream  // src: PDB 1.10.155
 extern hkThreadLocalData<int> hkThreadNumber;                  // hkThreadNumber            // src: PDB 1.10.155
 extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream_m_instance;     // hkMonitorStream instance  // src: PDB 1.10.155
 
-class hkThreadLocalBlockStreamAllocator;  // src: PDB 1.10.155
 class hknpCollisionFilter;                // src: PDB 1.10.155
 
-struct hknpBodyIdPair  // src: PDB 1.10.155
-{
-    unsigned int m_bodyA;  // 0x00
-    unsigned int m_bodyB;  // 0x04
-};
 
 struct hkBlockStreamBase  // src: PDB 1.10.155
 {
@@ -536,7 +520,6 @@ public:
     std::aligned_storage<0x168, 8>::type m_threadState;
 };
 
-class hkTaskGraph;
 struct hknpSimulationContext  // src: PDB 1.10.155
 {
     hkTaskGraph* m_taskGraph;                                 // 0x000
@@ -545,7 +528,6 @@ struct hknpSimulationContext  // src: PDB 1.10.155
     hknpSimulationThreadContext m_threadContexts[12];  // 0x010
 };
 
-class hknpBody;
 struct hknpHybridBroadPhaseTaskContext  // src: PDB 1.10.155
 {
     hknpSimulationContext* m_simulationContext;  // 0x00
@@ -574,7 +556,6 @@ public:
 
 typedef hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16> hknpHybridAabbTreeUI;
 
-class hknpBroadPhaseConfig;  // src: RTTI
 
 struct hknpHybridBroadPhase  // src: PDB 1.10.155
 {
@@ -588,11 +569,6 @@ struct hknpHybridBroadPhase  // src: PDB 1.10.155
     hkArray<int, hkContainerHeapAllocator> m_collideTreePairs;  // 0x68
 };
 
-class hkTask : public hkReferencedObject  // src: RTTI
-{
-public:
-    virtual void process() = 0;
-};
 
 class hknpHBPTreeVsTreeTask : public hkTask  // src: RTTI
 {

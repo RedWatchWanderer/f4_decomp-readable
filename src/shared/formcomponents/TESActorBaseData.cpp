@@ -29,6 +29,8 @@
 #include "MemoryManager.h"
 #include "shared/NiTMapItem.h"
 #include "Setting.h"
+#include "types/TESFaction.h"
+#include "types/ACTOR_BASE_DATA.h"
 
 // @f4 0x140147d40
 namespace ns_TESActorBaseData_lambda_3917b636_operator_call {
@@ -1822,7 +1824,6 @@ void TESActorBaseData_RemoveChangeFlags(Rec* self, uint32_t mask)
 
 // @f4 0x140149cf0
 namespace ns_TESActorBaseData_SaveGame {
-class TESFaction;
 
 class BGSSaveGameBuffer {
 public:
@@ -1860,16 +1861,6 @@ public:
 };
 #pragma pack(pop)
 
-struct ACTOR_BASE_DATA {
-    unsigned int flags;
-    unsigned short experienceOffset;
-    unsigned short level;
-    unsigned short calcMinLevel;
-    unsigned short calcMaxLevel;
-    unsigned short baseDisposition;
-    unsigned short templateUseFlags;
-    unsigned char padding[4];
-};
 
 struct FACTION_RANK {
     TESForm* faction;

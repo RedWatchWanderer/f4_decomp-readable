@@ -5,6 +5,8 @@
 #include <string.h>
 #include "shared/AllocatorStub.h"
 #include "fields/BSGFxFunctionBase.h"
+#include "types/BSFixedStringCS.h"
+#include "types/BSGFxFunctionBase.h"
 
 // @f4 0x1420f0190
 namespace ns_BSGFxFunctionHandler_ctor {
@@ -29,10 +31,6 @@ struct Value
     uint64_t volatile m18;
 };
 
-struct BSFixedStringCS
-{
-    void* pData;
-};
 
 struct BSGFxFunctionHandler : FunctionHandler
 {
@@ -68,7 +66,6 @@ public:
     void* pData;
 };
 
-class BSGFxFunctionBase;
 
 namespace Scaleform {
 
@@ -213,15 +210,7 @@ public:
 
 }} // namespace Scaleform::GFx
 
-class BSFixedStringCS
-{
-public:
-    const char* QString() const;
-private:
-    void* pData;
-};
 
-class BSGFxFunctionBase;
 
 class BSGFxFunctionHandler : public Scaleform::GFx::FunctionHandler
 {

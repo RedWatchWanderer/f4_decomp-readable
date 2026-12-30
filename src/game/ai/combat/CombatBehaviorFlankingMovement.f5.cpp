@@ -19,6 +19,7 @@
 #include "shared/BSFastNavmeshTriHandle.h"
 #include "shared/BSPrecisionTimer.h"
 #include "shared/AStarSearchBase.h"
+#include "types/BSFastNavmeshTriLocation.h"
 
 // @f4 0x14111c2e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -80,9 +81,6 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 }
 
 extern const float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
-struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
-    NiPoint3 Location;
-};
 // The location header omits the method. Its object precedes the output reference.
 extern bool BSPathingLocation_GetFastNavMeshTriLocation(BSPathingLocation const *self, BSFastNavmeshTriLocation &arRetLocation);
 struct CombatPathBuilder {

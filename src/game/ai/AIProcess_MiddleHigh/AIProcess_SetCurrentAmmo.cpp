@@ -11,6 +11,9 @@
 #include "NiPoint3.h"
 #include "shared/BGSEquipIndex.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSKeywordForm.h"
 
 
 class BGSProjectile;
@@ -124,7 +127,6 @@ public:
 
 typedef BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> QueuedModels;
 
-class BGSKeyword;
 class BGSSoundDescriptorForm;
 class BGSSoundTagSet;
 class BGSTransform;
@@ -219,11 +221,6 @@ public:
     unsigned int value;
 };
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    DestructibleObjectData* destructibleData;
-};
 
 class BGSPickupPutdownSounds : public BaseFormComponent
 {
@@ -240,12 +237,6 @@ public:
     BSFixedString description;
 };
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    BGSKeyword** keywords;
-    unsigned int keywordCount;
-};
 
 class TESWeightForm : public BaseFormComponent
 {

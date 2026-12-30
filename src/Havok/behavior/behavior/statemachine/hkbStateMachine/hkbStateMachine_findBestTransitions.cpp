@@ -2,6 +2,8 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hkbContext.h"
+#include "shared/hkPseudoRandomGenerator.h"
+#include "types/hkbBehaviorGraphData.h"
 
 class hkbCustomIdSelector;
 class hkbEventPayload;
@@ -79,8 +81,6 @@ public:
 };
 
 // Stand-in: the two members used here are named, the rest are kept by offset.
-class hkPseudoRandomGenerator;
-class hkbBehaviorGraphData;
 class hkbSymbolIdMap;
 class hkbVariableValueSet;
 class hkbNodePartitionInfo;
@@ -136,7 +136,6 @@ class hkbCharacterControllerDriver;
 class hkbFootIkDriver;
 class hkbHandIkDriver;
 class hkbDockingDriver;
-class hkReferencedObject;
 class hkbCharacterSetup;
 class hkbCharacter : public hkReferencedObject
 {

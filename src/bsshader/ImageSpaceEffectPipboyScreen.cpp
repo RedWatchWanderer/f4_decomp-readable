@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "Setting.h"
+#include "types/ImageSpaceEffectPipboyScreen.h"
 
 // @f4 0x142895e70
 namespace ns_ImageSpaceEffectPipboyScreen_ctor {
@@ -230,17 +231,11 @@ bool ImageSpaceEffectPipboyScreen::UpdateParams(ImageSpaceEffectParam* apParam)
 }   // namespace ns_ImageSpaceEffectPipboyScreen_UpdateParams
 
 // @f4 0x1428964b0
-namespace ns_ImageSpaceEffectPipboyScreen_ReturnTextures {
-class ImageSpaceEffectPipboyScreen {
-public:
-    virtual void ReturnTextures();
-};
 
 // src: RTTI identifies the owner. The modding community documents this ImageSpaceEffect slot.
 void ImageSpaceEffectPipboyScreen::ReturnTextures()
 {
 }
-}   // namespace ns_ImageSpaceEffectPipboyScreen_ReturnTextures
 
 // @f4 0x1428964c0
 namespace ns_ImageSpaceEffectPipboyScreen_lambda_ed3ccf7f_ctor {

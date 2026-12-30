@@ -11,6 +11,9 @@
 #include <new>
 #include "MemoryManager.h"
 #include <xmmintrin.h>
+#include "types/BSGeometrySegmentData.h"
+#include "NiPointer.h"
+#include "NiBound.h"
 
 // @f4 0x141bc2e90
 namespace ns_BSDynamicTriShape_CreateClone {
@@ -279,7 +282,6 @@ namespace ns_BSDynamicTriShape_ctor_uint64 {
 
 void* NiMalloc(unsigned __int64 auiSize) throw();
 
-class BSGeometrySegmentData;
 class BSGeometry;
 
 // BSGeometry::SetVertexDesc (not bound in the symbol map yet).
@@ -318,15 +320,6 @@ namespace BSGraphics
 // The renderer singleton.  src: PC_PDB_2019 (BSGraphics::Renderer)
 extern BSGraphics::Renderer BSGraphics_gRenderer;
 
-// src: PC_PDB_2019 (NiPointer<T>, construction only)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSGeometry), the fields this constructor sets
 class BSGeometry
@@ -412,7 +405,6 @@ struct DynamicDataAccessLock : BSSpinLock
     DynamicDataAccessLock() throw() { owningThread = 0; lockCount = 0; }
 };
 
-struct BSGeometrySegmentData;
 
 struct DynamicTriShapeData
 {
@@ -616,11 +608,6 @@ extern "C" void BSDynamicTriShape_SetDynamicDataSize(Cls* self, uint32_t size)
 
 // @f4 0x141bc3540
 namespace ns_BSDynamicTriShape_UpdateDynamicPositions {
-struct NiBound
-{
-    void ComputeFromData(int aiQuantity, const NiPoint3* apData);
-    char data[0x10];
-};
 
 namespace DirectX
 {
@@ -642,7 +629,6 @@ public:
     char pad166[0x170 - 0x166];
 };
 
-struct BSGeometrySegmentData;
 
 // src: RTTI (class name)
 class BSDynamicTriShape : public BSTriShape
@@ -680,11 +666,6 @@ uint16_t* __cdecl XMConvertFloatToHalfStream(uint16_t* pOutputStream, size_t Out
 }
 }
 
-class NiBound {
-public:
-    void ComputeFromData(int count, const NiPoint3* data);
-    uint64_t m00, m08;
-};
 
 struct Pad64 { uint64_t q0, q1, q2, q3, q4, q5, q6, q7; };
 struct Pad256 { Pad64 b0, b1, b2, b3; };

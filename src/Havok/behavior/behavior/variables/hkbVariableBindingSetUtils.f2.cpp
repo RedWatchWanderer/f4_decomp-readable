@@ -1,12 +1,12 @@
 // Functions of Havok/behavior/behavior/variables/hkbVariableBindingSetUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkbVariableValueSet.h"
 
 // @f4 0x1418d2060
 namespace ns_hkbVariableBindingSetUtils_copyVariableToMemberInternal_float {
 // src: PC_PDB_2019 0x1418d2060
 
-class hkbVariableValueSet;
 struct hkbVariableInfo;
 
 class hkbVariableValue {

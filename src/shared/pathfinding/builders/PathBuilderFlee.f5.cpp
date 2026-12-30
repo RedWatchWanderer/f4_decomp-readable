@@ -16,6 +16,15 @@
 #include <stdint.h>
 #include "shared/AStarNode.h"
 #include "shared/BSPathingActorAttributes.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BSFastNavmeshEdgeLocation.h"
+#include "types/BSNavmeshTriHandle.h"
+#include "types/BSNavmeshEdgeHandle.h"
+#include "types/BSNavmeshEdgeLocation.h"
+#include "types/BSNavmeshTriangle.h"
+#include "types/BSNavmeshVertex.h"
 
 // @f4 0x14079a350
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -51,14 +60,11 @@ inline void operator delete(void* apPtr)
 // types; untouched ranges are gaps named by their offset)
 
 class BSNavmesh;
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingDoor;
 class BSPathingLockData;
 class MovementMessage;
 class BSPathingRequest;
 struct BSFastNavmeshTriLocation;
-struct BSFastNavmeshEdgeHandle;
 
 // src: PDB 1.10.155 (struct, member, IncRef and DecRef)
 struct BSIntrusiveRefCounted
@@ -225,54 +231,12 @@ struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
     NiPoint3 Location;  // 10
 };
 
-// src: PDB 1.10.155 (struct over its base, member)
-struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle
-{
-    int iEdgeIndex;  // 10
-};
 
-// src: PDB 1.10.155 (struct over its base, member)
-struct BSFastNavmeshEdgeLocation : public BSFastNavmeshEdgeHandle
-{
-    NiPoint3 Location;  // 18
-};
 
-// src: PDB 1.10.155 (struct, members)
-struct BSNavmeshTriHandle
-{
-    BSNavmeshInfo* pNavMeshInfo;  // 00
-    unsigned short usTriangle;    // 08
-    uint8_t unknown00a[6];
-};
 
-// src: PDB 1.10.155 (struct over its base, member)
-struct BSNavmeshEdgeHandle : public BSNavmeshTriHandle
-{
-    int iEdgeIndex;  // 10
-};
 
-// src: PDB 1.10.155 (struct over its base, member)
-struct BSNavmeshEdgeLocation : public BSNavmeshEdgeHandle
-{
-    NiPoint3 Location;  // 18
-};
 
-// src: PDB 1.10.155 (struct, members)
-struct BSNavmeshTriangle
-{
-    unsigned short Vertices[3];    // 00
-    unsigned short Triangles[3];   // 06
-    float fHeight;                 // 0c
-    unsigned int TriangleFlags;    // 10
-    unsigned char ucTraversalFlags;  // 14
-    uint8_t unknown015[3];
-};
 
-// src: PDB 1.10.155 (struct, member)
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;  // 00
-};
 
 // BSNavmesh::QNavmeshInfo (no map name): read in a plain comment only
 // src: PDB 1.10.155 (class over its base; the size, 0x208)

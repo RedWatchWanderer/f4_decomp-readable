@@ -5,6 +5,10 @@
 #include "BSSpinLock.h"
 #include "shared/HandleManager.h"
 #include "BSTEventSink.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/TESTopic.h"
+#include "types/TESPackage.h"
+#include "types/IMultiActivateUser.h"
 
 // @f4 0x1409ffbe0
 namespace ns_CompanionListener_OnButtonRelease {
@@ -175,9 +179,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
 };
 
 class Actor;
-class BGSDialogueBranch;
-class TESTopic;
-class TESPackage;
 enum DIALOGUE_TYPE {};
 enum DIALOGUE_SUBTYPE {};
 enum ContainerMenuMode {};
@@ -212,12 +213,6 @@ public:
     enum BUTTON_INDEX {};
 };
 
-class IMultiActivateUser {
-public:
-    virtual ~IMultiActivateUser();
-    virtual void OnButtonRelease(MultiActivateManager::BUTTON_INDEX aIndex) = 0;
-    void* pad08;
-};
 
 class CompanionListener : public IMultiActivateUser {
 public:

@@ -7,6 +7,8 @@
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "shared/InvInterfaceStateChangeEvent.h"
+#include "types/ScrapHeap.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x140b0e270
 namespace ns_ContainerMenuBase_lambda_626af7a8_operator_call {
@@ -16,7 +18,6 @@ extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
 
 // The core of BSTSmallArrayHeapAllocator: the capacity and a "local storage" flag.
 // src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)
@@ -103,13 +104,7 @@ public:
 };
 
 
-class ExtraDataList;
 
-// The extra data of a stack of items.  src: f4decomp_symbols.json (ExtraDataList::CompareListForUI)
-class ExtraDataList {
-public:
-    bool CompareListForUI(const ExtraDataList& arOther) const;
-};
 
 // A BSTSmartPointer<ExtraDataList>.  src: PC_PDB_2019 (BGSInventoryItem::Stack::spExtra)
 class Unknown_ExtraPtr {

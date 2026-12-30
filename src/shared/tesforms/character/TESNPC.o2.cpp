@@ -25,6 +25,9 @@
 #include "NiAVObject.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "MemoryManager.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x1405cdfb0
 namespace ns_TESNPC_HeadRelatedData_scalar_deleting_dtor {
@@ -168,7 +171,6 @@ uint32_t BGSHeadPartPtrArrayScrap::Add(BGSHeadPart*&& item)
 // @f4 0x1405ce1e0
 namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_Add_TESNPC_2 {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -877,19 +879,8 @@ void ChunkQueue::Clear(bool freePages) {
 
 // @f4 0x1405cedf0
 namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_ClearFront {
-// The scrap heap: a fast per-thread heap for short-lived blocks.  src: RTTI
-class ScrapHeap {
-public:
-    // ScrapHeap::Deallocate  // src: PC_PDB_2019 0x141b14580
-    void Deallocate(void* block);
-};
 
 
-// The page allocator of an object arena: pages from the scrap heap.  src: PC_PDB_2019 (class name)
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
-    // BSTObjectArenaScrapAlloc::Deallocate  // src: PC_PDB_2019 0x141b138c0
-    void Deallocate(void* block) const;
-};
 
 // src: PC_PDB_2019 (class name)
 
@@ -3150,8 +3141,6 @@ void NiColorA_GetRGBA(LocalNiColorA* self, unsigned int* auiOut)
 }   // namespace ns_NiColorA_GetRGBA
 
 // @f4 0x1405d03e0
-namespace ns_BSTransformExtra_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSTransformExtra_ms_RTTI;
 
 class BSTransformExtra {
@@ -3164,7 +3153,6 @@ const NiRTTI* BSTransformExtra::GetRTTI() const
 {
     return &BSTransformExtra_ms_RTTI;
 }
-}   // namespace ns_BSTransformExtra_GetRTTI
 
 // @f4 0x1405d03f0
 namespace ns_BSFlattenedBoneRef_GetRotate {

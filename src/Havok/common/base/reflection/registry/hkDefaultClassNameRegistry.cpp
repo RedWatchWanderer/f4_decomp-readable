@@ -10,6 +10,7 @@
 #include <emmintrin.h>
 #include "shared/hkStringMapOperations.h"
 #include "shared/hkCachedHashMap.h"
+#include "types/hkClassNameRegistry.h"
 
 // @f4 0x1417fb7b0
 namespace ns_hkDefaultClassNameRegistrycreate {
@@ -22,11 +23,6 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_mem
 
 
 
-class hkClassNameRegistry : public hkReferencedObject
-{
-public:
-    virtual ~hkClassNameRegistry();
-};
 
 class hkDynamicClassNameRegistry : public hkClassNameRegistry
 {

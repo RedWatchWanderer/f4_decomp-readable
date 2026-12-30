@@ -11,6 +11,10 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/BSGameSound.h"
+#include "types/BSSoundInfo.h"
+#include "types/BSMultisound.h"
+#include "types/BSAudioManagerThread.h"
 
 // @f4 0x141acdbd0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -89,9 +93,6 @@ struct CachedSoundListType {
   CachedSoundNode *head;
 };
 
-class BSGameSound;
-class BSSoundInfo;
-class BSMultisound;
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
 template <class K, class V, class Storage, class Hash, class Allocator,
           unsigned Minimum>
@@ -112,7 +113,6 @@ template <class K, class V> struct AudioMap {
   struct Table : BSTScatterTableBase<Traits> {
   } table;
 };
-class BSAudioManagerThread;
 class BSAudioManager {
 protected:
   ~BSAudioManager() throw();

@@ -3,6 +3,8 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hkbVariableBindingSet.h"
 #include "havok_base.h"
+#include "types/hkbHandle.h"
+#include "types/hkbNodeInfo.h"
 
 // @f4 0x141edf0c0
 namespace ns_hkbHandIkControlsModifier_ctor {
@@ -78,13 +80,10 @@ hkbHandIkControlsModifier::hkbHandIkControlsModifier(const hkbHandIkControlsModi
 }   // namespace ns_hkbHandIkControlsModifier_ctor
 
 // @f4 0x141edf8f0
-namespace ns_hkbHandIkControlsModifier_isValid {
 class hkbCharacter;
-class hkbHandle;
 
 void hkString_memSet(void* dst, int c, int n);
 
-class hkbNodeInfo;
 
 
 class hkbBindable : public hkReferencedObject
@@ -186,7 +185,6 @@ bool hkbHandIkControlsModifier::isValid(const hkbCharacter* character, hkStringP
     }
     return true;
 }
-}   // namespace ns_hkbHandIkControlsModifier_isValid
 
 // @f4 0x141ee0960
 namespace ns_hkbHandIkControlsModifier_scalar_deleting_dtor {

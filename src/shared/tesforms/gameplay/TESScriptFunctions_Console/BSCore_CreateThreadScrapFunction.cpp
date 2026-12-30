@@ -3,12 +3,8 @@
 #include <utility>
 #include <new>
 #include <intrin.h>
+#include "types/ScrapHeap.h"
 
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-};
 
 namespace BSScript
 {

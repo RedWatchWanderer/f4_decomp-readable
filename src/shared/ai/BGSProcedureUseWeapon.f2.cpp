@@ -4,6 +4,7 @@
 #include "NiPoint3A.h"
 #include "OBJ_REFR.h"
 #include "AIProcess.h"
+#include "types/BGSProcedureUseWeaponExecState.h"
 
 // @f4 0x1407124b0
 namespace ns_BGSProcedureUseWeapon_lambda_36a9ba64_operator_call {
@@ -13,7 +14,6 @@ namespace ns_BGSProcedureUseWeapon_lambda_36a9ba64_operator_call {
 
 
 class TESObjectREFR;
-struct BGSProcedureUseWeaponExecState;
 
 // A reference held by a smart pointer handle (NiPointer<TESObjectREFR>).  // src: PDB 1.10.155
 struct NiPointer
@@ -51,11 +51,6 @@ public:
     OBJ_REFR data;                      // 0x0C0
 };
 
-struct BGSProcedureUseWeaponExecState
-{
-    unsigned char pad_000[0x3C];
-    unsigned int eUseWeaponStatus;      // 0x3C
-};
 
 // Captures of the predicate.  // src: PDB 1.10.155
 struct AimTargetFilter

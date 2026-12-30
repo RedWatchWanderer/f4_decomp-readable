@@ -20,6 +20,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/Sorter.h"
+#include "types/MovementAvoidancePriority.h"
 
 // @f4 0x140f24c70
 namespace ns_MovementAvoidanceManager_lambda_3917b636_operator_call {
@@ -1489,12 +1490,6 @@ namespace ns_CollectHighActorsAvoidanceData_operator_call {
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 
-// src: PDB 1.10.155
-struct MovementAvoidancePriority
-{
-    uint32_t iPriority;
-    uint32_t iTieBreaker;
-};
 
 // src: PDB 1.10.155
 struct AvoidanceData

@@ -2,6 +2,7 @@
 #include "Setting.h"
 #include <string>
 #include <stdio.h>
+#include "types/FutBinaryFileC.h"
 
 extern char MemoryManager_Instance_cbuffer[];          // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
@@ -50,17 +51,6 @@ template<class T, class Manager> class BSTSmartPointer;
 typedef BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> StreamPtr;
 class BSResourceNiBinaryStream;
 
-class FutBinaryFileC
-{
-public:
-    virtual ~FutBinaryFileC();
-    virtual void close();
-private:
-    // Member names inferred from construction and close.
-    std::string fileName;
-    std::string fileID;
-    FILE* file;
-};
 
 class BSResourceFaceGenBinaryFile : public FutBinaryFileC
 {

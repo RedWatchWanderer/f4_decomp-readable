@@ -1,27 +1,10 @@
 // Functions of bscore/BSTimer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/BSTimer.h"
 
 // @f4 0x141b138d0
-namespace ns_BSTimer_Update_uint {
 extern float BSTimer_fGlobalTimeMultiplier;     // global time multiplier
 
-class BSTimer
-{
-public:
-    void Update(unsigned int auiTime);
-
-    int64_t iHighPrecisionInitTime;     // 0x00
-    float fClamp;                       // 0x08
-    float fClampRemainder;              // 0x0c
-    float fDelta;                       // 0x10
-    float fRealTimeDelta;               // 0x14
-    uint64_t uiLastTime;                // 0x18
-    uint64_t uiFirstTime;               // 0x20
-    uint64_t uiDisabledLastTime;        // 0x28
-    uint64_t uiDisabledFirstTime;       // 0x30
-    unsigned int uiDisableCounter;      // 0x38
-    bool bUseGlobalTimeMultiplierTarget;// 0x3c
-};
 
 // src: PC_PDB_2019 0x141b138d0
 void BSTimer::Update(unsigned int auiTime)
@@ -56,7 +39,6 @@ void BSTimer::Update(unsigned int auiTime)
         fRealTimeDelta = 0.0f;
     }
 }
-}   // namespace ns_BSTimer_Update_uint
 
 // @f4 0x141b139a0
 namespace ns_BSTimer_SetGlobalTimeMultiplier {
@@ -101,15 +83,9 @@ void Timer::BSTimer_SetGlobalTimeMultiplier(float newRate, bool rescale)
 }   // namespace ns_BSTimer_SetGlobalTimeMultiplier
 
 // @f4 0x141b13a20
-namespace ns_BSTimer_UpdateGlobalTimeMultiplier {
 extern float BSTimer_fGlobalTimeMultiplier; // Current global time multiplier.
 extern float BSTimer_fGlobalTimeMultiplierTarget; // Target global time multiplier.
 
-class BSTimer
-{
-public:
-    static void UpdateGlobalTimeMultiplier();
-};
 
 // src: PC_PDB_2019 0x141b13a20
 void BSTimer::UpdateGlobalTimeMultiplier()
@@ -136,4 +112,3 @@ void BSTimer::UpdateGlobalTimeMultiplier()
         }
     }
 }
-}   // namespace ns_BSTimer_UpdateGlobalTimeMultiplier

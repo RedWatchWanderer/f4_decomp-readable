@@ -55,7 +55,6 @@ void hkMultiThreadCheck_reenableChecks(UnkObject* obj)
 }   // namespace ns_hkMultiThreadCheck_reenableChecks
 
 // @f4 0x14175b020
-namespace ns_hkMultiThreadCheck_accessCheck {
 // src: PC_PDB_2019 0x14175b020
 class hkMultiThreadCheck {
 public:
@@ -71,7 +70,6 @@ public:
 void hkMultiThreadCheck::accessCheckWithParent(hkMultiThreadCheck const* parentLock, AccessType parentType,
                                                hkMultiThreadCheck const& lock, AccessType type) {
 }
-}   // namespace ns_hkMultiThreadCheck_accessCheck
 
 // @f4 0x14175b030
 namespace ns_hkMultiThreadCheck_accessCheckWithParent {

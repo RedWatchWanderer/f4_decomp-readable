@@ -29,6 +29,15 @@
 #include "ActorValue.h"
 #include "shared/CombatInventory.h"
 #include "shared/CombatViewController.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSBlockBashData.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/CombatBlackboard.h"
+#include "types/CombatBehaviorController.h"
+#include "types/CombatGroup.h"
+#include "types/TESCombatStyle.h"
+#include "types/CombatEventSource.h"
 
 // @f4 0x14104da10
 namespace ns_CombatInventoryItem_ctor_BGSObjectInstance {
@@ -810,7 +819,6 @@ public:
     uint32_t uiRefCount;
 };
 
-class BGSEquipSlot;
 
 // A placed reference.  src: PC_PDB_2019 (TESObjectREFR bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -1331,8 +1339,6 @@ public:
 
 class EnchantmentItem;
 class BGSMaterialSwap;
-class BGSBlockBashData;
-class BGSKeywordForm;
 
 // An armor; the bases before the instance data are not modelled.  src: PC_PDB_2019 TESObjectARMO (layout)
 class TESObjectARMO : public TESForm {
@@ -1460,7 +1466,6 @@ float CombatInventoryItemShield::CalculateScore(CombatController* apCombatContro
 // @f4 0x14104f800
 namespace ns_CombatInventoryItemOneHandedBlock_CheckShouldEquip {
 class Actor;
-class BGSEquipSlot;
 class CombatAimController;
 class CombatArea;
 class CombatBehaviorController;
@@ -1686,7 +1691,6 @@ struct ActorRefBody
     uint64_t actorData29;
 };
 
-class BGSEquipSlot;
 
 
 extern const BGSEquipIndex BGSEquipIndex_DEFAULT;
@@ -1953,7 +1957,6 @@ class ActorValueInfo;
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 
 
@@ -2061,8 +2064,6 @@ public:
 extern const float real_3c23d70a;
 
 class CombatGroup;
-class CombatBlackboard;
-class CombatBehaviorController;
 class TESCombatStyle;
 
 class CombatController
@@ -2143,16 +2144,11 @@ float CombatInventoryItemTorch::CalculateScore(CombatController* apCombatControl
 namespace ns_CombatInventoryItemTorch_CheckShouldEquip {
 class Actor;
 class AIProcess;
-class BGSEquipSlot;
 class CombatAimController;
 class CombatArea;
-class CombatBehaviorController;
-class CombatBlackboard;
 class CombatController;
-class CombatGroup;
 class CombatObject;
 class CombatTargetSelector;
-class TESCombatStyle;
 
 template <int Bits1, int Bits2>
 class BSUntypedPointerHandle
@@ -2391,17 +2387,6 @@ struct CachedActorPtr
     operator Actor*() const { return pActor; }
 };
 
-struct CombatEventSource
-{
-    void* vftable;
-    uint64_t eventSinks0;
-    uint64_t eventSinks1;
-    uint64_t eventSinks2;
-    uint64_t eventLock0;
-    uint64_t eventLock1;
-    uint64_t eventState0;
-    uint64_t eventState1;
-};
 
 struct CombatBehaviorTreeMapStorage
 {
@@ -2611,7 +2596,6 @@ LocalCombatInventoryItemMagic::LocalCombatInventoryItemMagic(TESForm* apItem, fl
 namespace ns_CombatInventoryItemMagic_GetResource {
 class ActorValueInfo;
 class MagicItem;
-class BGSEquipSlot;
 
 namespace MagicSystem {
 enum CastingSource { kLeftHand, kRightHand, kOther, kInstant };

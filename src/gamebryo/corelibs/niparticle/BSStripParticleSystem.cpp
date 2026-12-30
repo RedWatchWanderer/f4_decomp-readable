@@ -3,6 +3,7 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include <new>
+#include "types/NiRTTI.h"
 
 // @f4 0x141c629b0
 void NiParticleSystem_LoadBinary();
@@ -225,7 +226,6 @@ void* BSStripParticleSystem_scalar_deleting_dtor(Object* apArg1, int apArg2)
 
 // @f4 0x141c62c80
 namespace ns_BSStripParticleSystem_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSStripParticleSystem_ms_RTTI;
 
 class BSStripParticleSystem {

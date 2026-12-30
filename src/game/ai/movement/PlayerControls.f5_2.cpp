@@ -9,6 +9,11 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
+#include "types/BSInputEnableLayer.h"
+#include "types/VATS.h"
+#include "types/MenuTopicManager.h"
+#include "types/BSInputEnableManager.h"
+#include "types/BGSSoundDescriptorForm.h"
 
 // @f4 0x140f49160
 namespace ns_AttackBlockHandler_HandleEvent {
@@ -514,7 +519,6 @@ public:
     bool IsHeld(float seconds) const { return IsDown() && fHeldDownSecs >= seconds; }
 };
 
-class BSInputEnableLayer;
 class PlayerCharacter;
 struct PlayerControlsData;
 
@@ -661,17 +665,7 @@ struct HandleSmartPointer : NiPointer<T>
     }
 };
 
-struct VATS
-{
-    unsigned char targetingState[0x40];
-    unsigned eMode;
-};
 
-struct MenuTopicManager
-{
-    unsigned char topicState[0x4c];
-    bool bMenuOpen;
-};
 
 class PlayerControls
 {
@@ -704,13 +698,7 @@ class ViewCaster : public ViewCasterBase
 {
 };
 
-class BSInputEnableManager
-{
-public:
-    bool OtherEventEnabled(unsigned) const;
-};
 
-class BGSSoundDescriptorForm;
 
 namespace PowerArmor
 {

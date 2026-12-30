@@ -769,7 +769,6 @@ template hkArrayOut<hclBufferUsageTracker::BufferTracker, hkContainerHeapAllocat
 }   // namespace ns_hkArray_dtor_hclBufferUsageTracker
 
 // @f4 0x141fb0ed0
-namespace ns_hclBufferUsageTracker_dtor {
 class hclClothData;
 
 // src: PC_PDB_2019 0x141fb0ed0
@@ -812,7 +811,6 @@ private:
 hclBufferUsageTracker::~hclBufferUsageTracker()
 {
 }
-}   // namespace ns_hclBufferUsageTracker_dtor
 
 // @f4 0x141fb0f60
 namespace ns_hclBufferUsageTracker_BufferTracker_operator_delete {

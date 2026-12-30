@@ -3,18 +3,13 @@
 #include <new>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "types/hkbCharacterControllerDriverUtils.h"
 
 // @f4 0x1419f7a60
-namespace ns_hkbCharacterControllerDriverUtils_calculateDesiredVelocity {
 // src: PDB facts (names, parameter order and layout of hkbCharacterControllerControlData)
 // target: ?calculateDesiredVelocity@hkbCharacterControllerDriverUtils@@SAXAEBUhkbCharacterControllerControlData@@AEBVhkVector4f@@11AEBVhkQsTransformf@@AEAV3@M@Z
 // source: Havok/Behavior/Behavior/Driver/CharacterController/hkbCharacterControllerDriverUtils.cpp
 struct hkbCharacterControllerControlData;
-class hkbCharacterControllerDriverUtils
-{
-public:
-	static void calculateDesiredVelocity(hkbCharacterControllerControlData const & controlData, hkVector4f const & worldUp, hkVector4f const & characterControllerVelocity, hkVector4f const & previousPosition, hkQsTransformf const & currentTransform, hkVector4f & desiredVelocity, float timestep);
-};
 struct hkbCharacterControllerControlData
 {
 	hkVector4f m_initialVelocity;
@@ -48,4 +43,3 @@ void hkbCharacterControllerDriverUtils::calculateDesiredVelocity(hkbCharacterCon
 	displacement.addMul(adjust, worldUp);
 	desiredVelocity.setInterpolate(displacement, velocity, controlData.m_motionMode);
 }
-}   // namespace ns_hkbCharacterControllerDriverUtils_calculateDesiredVelocity

@@ -195,7 +195,6 @@ void Quaternion::NiQuaternion_ToAngleAxis(float* angle,float* axis){float square
 }   // namespace ns_NiQuaternion_ToAngleAxis
 
 // @f4 0x141ba94c0
-namespace ns_NiQuaternion_FromRotation {
 class NiMatrix3
 {
 public:
@@ -245,7 +244,6 @@ void NiQuaternion::FromRotation(const NiMatrix3& rot)
     }
 }
 
-}   // namespace ns_NiQuaternion_FromRotation
 
 // @f4 0x142aeee90
 namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiQuaternion {

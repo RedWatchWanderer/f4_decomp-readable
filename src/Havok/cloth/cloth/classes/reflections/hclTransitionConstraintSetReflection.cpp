@@ -33,7 +33,6 @@ void cleanupLoadedObjecthclTransitionConstraintSet(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthclTransitionConstraintSet
 
 // @f4 0x141e03e10
-namespace ns_hclTransitionConstraintSet_ctor_hkFinishLoadedObjectFlag {
 // The default constructor of hclTransitionConstraintSet: the hclConstraintSet part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (8).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -69,7 +68,6 @@ hclTransitionConstraintSet::hclTransitionConstraintSet()
 {
     type = 8;
 }
-}   // namespace ns_hclTransitionConstraintSet_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141e03e50
 namespace ns_hkArray_dtor_hclTransitionConstraintSet {

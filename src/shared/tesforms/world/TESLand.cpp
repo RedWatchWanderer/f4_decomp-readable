@@ -44,6 +44,32 @@
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEventProperty.h"
 #include "fields/TESObjectLAND.h"
+#include "types/tagRECT.h"
+#include "types/BSGeometry.h"
+#include "types/NiSwitchNode.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/NiRTTI.h"
+#include "types/hknpBSMaterialProperties.h"
+#include "types/NiNode.h"
+#include "types/TESLandTexture.h"
+#include "types/BSTriShape.h"
+#include "types/CHAR_NORM.h"
+#include "types/TESObjectCELL.h"
+#include "types/ScrapHeap.h"
+#include "types/hkbEventPayload.h"
+#include "types/hknpBSMaterial.h"
+#include "types/OBJ_LAND.h"
+#include "types/TESWaterForm.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSPreviewTransform.h"
+#include "types/BGSSoundTagComponent.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/TBO_InstanceData.h"
+#include "types/FORM.h"
+#include "types/FORM_GROUP.h"
+#include "types/TESModel.h"
 
 // @f4 0x14039c3b0
 namespace ns_TESLand_lambda_3917b636_operator_call {
@@ -95,7 +121,6 @@ namespace ns_TESObjectLAND_ctor {
 // Shared/Forms/TESObjectLAND.cpp
 
 class TESFile;
-class TESObjectCELL;
 
 template <class T>
 class NiPointer_14039c450
@@ -120,11 +145,6 @@ public:
     unsigned char cFormType;
 };
 
-// The land record's flags (4 bytes, cleared here).
-struct OBJ_LAND
-{
-    unsigned int uiFlags;
-};
 
 extern bool TESObjectLAND_bStaticsDefined;          // the LoadedLandData pool is initialised
 extern unsigned int TESObjectLAND_iLANDsinuse;  // the number of TESObjectLAND objects built
@@ -318,7 +338,6 @@ public:
     uint8_t unk00[0x30];
 };
 
-class QueuedFile;
 class TESObjectLAND : public TESForm, public TESChildCell {
 public:
     virtual void SetFormID(uint32_t aiID, bool abUpdateFile);
@@ -371,16 +390,7 @@ namespace ns_TESObjectLAND_SetAltered {
 class TESFile;
 class TESForm;
 class TESBoundObject;
-class TESWaterForm;
-class BGSSaveFormBuffer;
-class BGSLoadFormBuffer;
-class BGSPreviewTransform;
-class BGSSoundTagComponent;
-class BGSSoundDescriptorForm;
 class BGSVoiceType;
-class TBO_InstanceData;
-struct FORM;
-struct FORM_GROUP;
 template <class Key, class Value> class BSTHashMap;
 
 namespace BGSMod
@@ -476,10 +486,6 @@ public:
     unsigned char unknown01B[0x5];
 };
 
-// src: RTTI (TESObjectCELL)
-class TESObjectCELL : public TESForm
-{
-};
 
 // src: RTTI (TESObjectLAND; TESChildCell at +0x20); parentCell after CommonLibF4 TESForms.h
 class TESObjectLAND : public TESForm, public TESChildCell
@@ -552,19 +558,7 @@ bool TESObjectLAND_BelongsInGroup(Holder* self, Value* value, bool flag)
 
 // @f4 0x14039d0a0
 namespace ns_TESObjectLAND_CreateGroupData {
-struct FORM {
-    unsigned form, length, flags, iFormID, iVersionControl;
-    unsigned short sFormVersion, sVCVersion;
-};
-struct FORM_GROUP {
-    FORM GroupData;
-    unsigned __int64 iGroupOffset;
-};
 
-class TESObjectCELL : public TESForm {
-public:
-    unsigned GetGroupSubBlockKey();
-};
 class TESObjectLAND : public TESForm, public TESChildCell {
 public:
     virtual void CreateGroupData(FORM* apOutGroupFORM, FORM_GROUP* apParentGroup);
@@ -1292,7 +1286,6 @@ void WeightOwner::TESObjectLAND_SetTexturePercent(uint8_t group, uint16_t index,
 
 // @f4 0x14039e3c0
 namespace ns_TESObjectLAND_AddTexturePercent {
-class TESLandTexture;
 
 class TESObjectLAND
 {
@@ -1975,17 +1968,12 @@ struct COORD_DATA {
     int vertexIndex;
 };
 
-class TESObjectCELL {
-public:
-    void GetDataXandY(int& x, int& y) const;
-};
 
 struct LAND_LOADED_DATA {
     char geometryData[0x6560];
     int cellX, cellY;
 };
 
-class QueuedFile;
 class TESObjectLAND {
     char formData[0x30];
     TESObjectCELL* parentCell;
@@ -2061,11 +2049,6 @@ bool TESObjectLAND::GetCoordData(COORD_DATA* coords, int quadrant, int vertex, i
 namespace ns_TESObjectLAND_GetVertexLocation {
 // src: PC_PDB_2019 0x1403a2ac0
 
-class TESObjectCELL {
-public:
-    int GetDataX() const;
-    int GetDataY() const;
-};
 
 struct LoadedLandData {
     uint64_t f00[0x6560 / 8];
@@ -2119,17 +2102,6 @@ extern SettingT<INISettingCollection> fTexturePctThreshold;
 extern SettingT<INISettingCollection> iMaxGrassTypesPerTexture;
 extern float TESGrass_fWaveOffsetRange_uValue_str;  // TESGrass::fWaveOffsetRange.uValue.f
 
-class TESModel {
-public:
-    virtual void Initialize();
-    virtual void Clear();
-    virtual void Copy();
-    virtual void InitializeComponent();
-    virtual void Reserved04();
-    virtual void Reserved05();
-    virtual void Reserved06();
-    virtual const char* GetModel() const;
-};
 
 class TESGrass {
 public:
@@ -2381,9 +2353,6 @@ int TESObjectLAND::GetGrassParameters(int quadrant, int vertex, TESGrassAreaPara
 
 // @f4 0x1403a37e0
 namespace ns_TESObjectLAND_GetLandHeight_COORD_DATA {
-class NiNode;
-class QueuedFile;
-class TESObjectCELL;
 
 struct COORD_DATA
 {
@@ -2757,7 +2726,6 @@ void TESObjectLAND_GetColorA(TerrainObj* self, int32_t y, int32_t x, Color4* out
 }   // namespace ns_TESObjectLAND_GetColorA
 
 // @f4 0x1403a4620
-namespace ns_TESObjectLAND_SetColorA {
 // src: PC_PDB_2019 (TESObjectLAND, reduced)
 class TESObjectLAND
 {
@@ -2789,7 +2757,6 @@ void TESObjectLAND::SetColorA(int aiBlock, int index, const NiColorA& arColor)
     pLoadedData->ucVertexColors[aiBlock][index][1] = (unsigned char)(arColor.g * 255.0f);
     pLoadedData->ucVertexColors[aiBlock][index][2] = (unsigned char)(arColor.b * 255.0f);
 }
-}   // namespace ns_TESObjectLAND_SetColorA
 
 // @f4 0x1403a46b0
 namespace ns_TESObjectLAND_GetGeometry_NiPoint3 {
@@ -2881,12 +2848,6 @@ namespace ns_TESObjectLAND_VertexInRect {
 // TESObjectLAND VertexInRect, tests a cell relative vertex against a world rectangle
 
 
-struct tagRECT {
-    long left;
-    long top;
-    long right;
-    long bottom;
-};
 
 class LocalNiPoint3 {
 public:
@@ -3064,7 +3025,6 @@ struct LoadedLandData
     void* blockGeometry[4];
 };
 
-class BSGeometry;
 
 typedef void (__cdecl *GeometryEnumFunc)(BSGeometry*, void*);
 
@@ -3252,29 +3212,13 @@ void MergeLandTextureLayers(const LandTexture *base, LandTexture **layers, LandW
 
 // @f4 0x1403a6a60
 namespace ns_TESObjectLAND_CreateCellHfCollision {
-class BSGeometry;
 class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class NiRTTI;
-class NiAVObject : public NiRefObject {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual const NiNode* IsNode() const;
-    virtual NiNode* IsNode();
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-};
 class NiNode {
 public:
     char sceneObject[0x128];
     NiAVObject** m_ppkData;
     unsigned short m_usMaxSize, m_usSize;
 };
-struct hknpBSMaterialProperties;
 class CellHfCollision {
 public:
     struct CreateData {
@@ -3308,7 +3252,6 @@ extern float fLandFriction_uValue_str;
 extern const float real_45000000, real_3f800000;
 extern NiPoint2 width_TESLand;
 extern unsigned S19_TESLand;
-class QueuedFile;
 class TESObjectLAND : public TESForm, public TESChildCell {
 public:
     struct LoadedLandData {
@@ -3705,16 +3648,10 @@ static inline MemoryManager *GetMemoryManager() throw() {
   return reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
 }
 
-class NiNode;
-class TESLandTexture;
-class BSTriShape : public NiRefObject {};
 struct NiPoint2 {
   float x, y;
   NiPoint2() {}
   NiPoint2(float a, float b) : x(a), y(b) {}
-};
-struct CHAR_NORM {
-  char x, y, z;
 };
 struct SaveLoadArray {
   void *data;
@@ -3912,17 +3849,7 @@ void TESObjectLAND_DebugOutputLandShaderData()
 
 // @f4 0x1403a9110
 namespace ns_TESObjectLAND_RemoveTextureFromArrays {
-class NiNode;
-class BSTriShape;
-class TESLandTexture;
-class TESObjectCELL;
 
-struct CHAR_NORM
-{
-	int8_t x;
-	int8_t y;
-	int8_t z;
-};
 
 
 struct LandShapeArray
@@ -4166,7 +4093,6 @@ bool TESLand_lambda_9c53c1ee_helper_func_cdecl(void* const& item)
 // @f4 0x1403a9740
 namespace ns_AddUnique_BGSTextureSet_BSScrapArrayAllocator {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* scrapHeap;      // 0x00
@@ -4952,7 +4878,6 @@ void* hknpBSMaterialProperties_scalar_deleting_dtor(hkReferencedObject* self, un
 
 // @f4 0x1403aa340
 namespace ns_BSTArray_BGSTextureSet_BSScrapArrayAllocator_Add_TESLand {
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pScrapHeap;
@@ -5618,44 +5543,7 @@ namespace ns_hkArrayBase_hknpBSMaterial_clear {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual void __first_virtual_table_function__();
-    virtual const void* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
-
-    hkUint16 getMemorySizeAndFlags() const { return static_cast<hkUint16>(m_memSizeAndRefCount >> 16); }
-
-    // The low 16 bits are the reference count; objects without a memory size are not counted.
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void removeReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-            if ((newValue & 0xffff) == 0)
-            {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    mutable hkUint32 m_memSizeAndRefCount;
-};
 
 
 
@@ -5712,20 +5600,9 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
 
 
 
-class hknpBSMaterial
-{
-public:
-    virtual ~hknpBSMaterial();
-
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
 template void hkArrayBase<hknpBSMaterial>::clear();
 }   // namespace ns_hkArrayBase_hknpBSMaterial_clear

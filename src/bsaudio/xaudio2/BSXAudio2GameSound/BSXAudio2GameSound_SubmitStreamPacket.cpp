@@ -1,6 +1,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <pshpack4.h>
+#include "types/IXAudio2Voice.h"
+#include "types/BSAudioManager.h"
 
 struct XAUDIO2_BUFFER
 {
@@ -28,29 +30,6 @@ struct XAUDIO2_VOICE_SENDS;
 struct XAUDIO2_EFFECT_CHAIN;
 struct XAUDIO2_FILTER_PARAMETERS;
 
-class IXAudio2Voice
-{
-public:
-    virtual long GetVoiceDetails(XAUDIO2_VOICE_DETAILS* pVoiceDetails) = 0;
-    virtual long SetOutputVoices(const XAUDIO2_VOICE_SENDS* pSendList) = 0;
-    virtual long SetEffectChain(const XAUDIO2_EFFECT_CHAIN* pEffectChain) = 0;
-    virtual long EnableEffect(unsigned int EffectIndex, unsigned int OperationSet) = 0;
-    virtual long DisableEffect(unsigned int EffectIndex, unsigned int OperationSet) = 0;
-    virtual void GetEffectState(unsigned int EffectIndex, int* pEnabled) = 0;
-    virtual long SetEffectParameters(unsigned int EffectIndex, const void* pParameters, unsigned int ParametersByteSize, unsigned int OperationSet) = 0;
-    virtual long GetEffectParameters(unsigned int EffectIndex, void* pParameters, unsigned int ParametersByteSize) = 0;
-    virtual long SetFilterParameters(const XAUDIO2_FILTER_PARAMETERS* pFilterParameters, unsigned int OperationSet) = 0;
-    virtual void GetFilterParameters(XAUDIO2_FILTER_PARAMETERS* pFilterParameters) = 0;
-    virtual long SetOutputFilterParameters(IXAudio2Voice* pDestinationVoice, const XAUDIO2_FILTER_PARAMETERS* pFilterParameters, unsigned int OperationSet) = 0;
-    virtual void GetOutputFilterParameters(IXAudio2Voice* pDestinationVoice, XAUDIO2_FILTER_PARAMETERS* pFilterParameters) = 0;
-    virtual long SetVolume(float Volume, unsigned int OperationSet) = 0;
-    virtual void GetVolume(float* pVolume) = 0;
-    virtual long SetChannelVolumes(unsigned int Channels, const float* pVolumes, unsigned int OperationSet) = 0;
-    virtual void GetChannelVolumes(unsigned int Channels, float* pVolumes) = 0;
-    virtual long SetOutputMatrix(IXAudio2Voice* pDestinationVoice, unsigned int SourceChannels, unsigned int DestinationChannels, const float* pLevelMatrix, unsigned int OperationSet) = 0;
-    virtual void GetOutputMatrix(IXAudio2Voice* pDestinationVoice, unsigned int SourceChannels, unsigned int DestinationChannels, float* pLevelMatrix) = 0;
-    virtual void DestroyVoice() = 0;
-};
 
 class IXAudio2SourceVoice : public IXAudio2Voice
 {
@@ -67,11 +46,6 @@ struct BSXAudio2StreamState
     unsigned char LoopState;
 };
 
-class BSAudioManager
-{
-public:
-    void SignalSeekComplete(unsigned int auiSoundID);
-};
 
 BSAudioManager& BSAudioManager_QInstance(); // BSAudioManager::QInstance (src: PC_PDB_2019 0x141ac9a70)
 

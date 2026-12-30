@@ -36,14 +36,12 @@ void hkbMoveCharacterModifier_getInternalState(const Source* source, Destination
 }   // namespace ns_hkbMoveCharacterModifier_getInternalState
 
 // @f4 0x141fd34d0
-namespace ns_hkbMoveCharacterModifier_setInternalState {
 class hkbMoveCharacterModifierInternalState : public hkReferencedObject { public: unsigned int movementState; };
 class hkbMoveCharacterModifier { public: unsigned __int64 prefix[13]; unsigned int movementState; virtual void setInternalState(const hkReferencedObject& internalStateIn); };
 // src: PC_PDB_2019 0x141fd34d0
 void hkbMoveCharacterModifier::setInternalState(const hkReferencedObject& internalStateIn) {
  movementState = static_cast<const hkbMoveCharacterModifierInternalState&>(internalStateIn).movementState;
 }
-}   // namespace ns_hkbMoveCharacterModifier_setInternalState
 
 // @f4 0x141fd34e0
 namespace ns_hkbMoveCharacterModifierInternalState_ctor {

@@ -12,6 +12,9 @@
 #include "NiPoint2.h"
 #include "BSIntrusiveRefCounted.h"
 #include "shared/BSEventFlag.h"
+#include "types/BSCullingProcess.h"
+#include "types/BSFadeNode.h"
+#include "types/BSEffectShaderData.h"
 
 // @f4 0x14288d100
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
@@ -113,11 +116,8 @@ class NiProperty;
 class NiCamera;
 class NiCollisionObject;
 class BSPortalGraph;
-class BSCullingProcess;
 class BSLensFlareRenderData;
 class ShadowSceneNode;
-class BSFadeNode;
-class BSEffectShaderData;
 class BSInstanceGroupPass;
 class BSRenderPass;
 class BSShader;

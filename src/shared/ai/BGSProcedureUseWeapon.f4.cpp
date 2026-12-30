@@ -14,6 +14,7 @@
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/BGSProcedureTravelExecState.h"
 
 // @f4 0x140711700
 namespace ns_BGSProcedureUseWeaponExecState_CleanUp {
@@ -145,7 +146,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
@@ -236,7 +236,6 @@ class BGSProcedureCleanUpContext {
 public:
   Actor &rActor;
 };
-class BGSProcedureTravelExecState;
 class BGSProcedureUseWeaponExecState {
 public:
   virtual void CleanUp(BGSProcedureCleanUpContext &);

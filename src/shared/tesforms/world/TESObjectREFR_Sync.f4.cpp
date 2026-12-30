@@ -10,6 +10,10 @@
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include "NiAVObject.h"
+#include "types/NiCloningProcess.h"
+#include "NiObjectNET.h"
+#include "types/NiUpdateData.h"
+#include "types/bhkNPCollisionObject.h"
 
 // @f4 0x140487670
 namespace ns_TESObjectREFRSync_REFRSyncController_CreateClone {
@@ -45,10 +49,8 @@ private:
     uint32_t uiPrevious;
 };
 
-class NiCloningProcess;
 class bhkNPCollisionObject;
 
-class NiObjectNET;
 class NiTimeController : public NiObject {
 public:
     NiTimeController();
@@ -215,11 +217,6 @@ class NiAVObject : public NiRefObject {
 public:
   char objectState[0x20];
   NiTransform local, world;
-};
-class NiUpdateData;
-class bhkNPCollisionObject : public NiRefObject {
-public:
-  bool GetTransform(hkTransformf &) const;
 };
 extern const __m128 DirectX_g_XMMask3, DirectX_g_XMMaskW, vHk2BSScaleSC_TESObjectREFR_Sync;
 

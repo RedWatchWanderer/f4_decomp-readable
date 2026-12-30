@@ -6,18 +6,14 @@
 #include <intrin.h>
 #include <cmath>
 #include <math.h>
+#include "types/NiPSysCylinderEmitter.h"
+#include "types/NiPSysVolumeEmitter.h"
 
 // @f4 0x141c623b0
 namespace ns_NiPSysCylinderEmitter_IsEqual {
 // NiPSysCylinderEmitter::IsEqual (vtable slot 31): equal when the base class data matches and
 // the NiPSysCylinderEmitter fields are the same.
 
-struct NiPSysCylinderEmitter
-{
-	char pad00[0x78];
-	float m_fEmitterRadius;  // +0x78
-	float m_fEmitterHeight;  // +0x7C
-};
 
 bool NiPSysVolumeEmitter_IsEqual(NiPSysCylinderEmitter* self, NiPSysCylinderEmitter* other);
 
@@ -100,14 +96,6 @@ public:
     float m_fScale;
 };
 
-// src: PDB 1.10.155 (base at its size; the range the code does not touch is a gap)
-class NiPSysVolumeEmitter
-{
-public:
-    virtual ~NiPSysVolumeEmitter();
-
-    uint8_t unknown008[0x70];
-};
 
 extern const float NI_TWO_PI_NiPSysCylinderEmitter;  // NI_TWO_PI (src: PDB 1.10.155)
 

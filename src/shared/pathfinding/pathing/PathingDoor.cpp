@@ -18,6 +18,8 @@
 #include "shared/HandleManager.h"
 #include "BSIntrusiveRefCounted.h"
 #include "fields/PathingDoor.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingDoor.h"
 
 // @f4 0x1407779a0
 namespace ns_PathingDoor_dtor {
@@ -338,7 +340,6 @@ extern TESWorldSpace *TESObjectREFR_GetWorldSpace(const TESObjectREFR *self) thr
 extern const NiPoint3 &TESObjectREFR_GetLinkedDoorTeleportPosition(TESObjectREFR *self) throw();
 
 
-class BSNavmeshInfo;
 class BSPathingCell;
 class BSPathingLocation {
 public:
@@ -539,11 +540,6 @@ __declspec(noalias) bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWo
 DoorTeleportData* TESObjectREFR_GetTeleport(TESObjectREFR* object);
 DoorTeleportData* TESObjectREFR_GetLinkedDoorTeleportRotation(TESObjectREFR* object);
 
-class BSPathingDoor
-{
-public:
-    unsigned char pad00[0x10];
-};
 
 class PathingDoor : public BSPathingDoor
 {
@@ -1349,7 +1345,6 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Pat
 
 // @f4 0x140778fc0
 namespace ns_AutoRegisterFactory_ctor_PathingDoor {
-class BSPathingDoor;
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
 class PathingDoor;
@@ -1541,7 +1536,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSPathingDoor(OwnedObject* objec
 
 // @f4 0x140779490
 namespace ns_IBSTCreator_BSPathingDoor_scalar_deleting_dtor {
-class BSPathingDoor;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1722,13 +1716,11 @@ void BSTScatterTableKernel_NoOpFunctor_BSPathingDoor()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPathingDoor
 
 // @f4 0x140779780
-namespace ns_BSTSingletonImplicit_QInstance_BSPathingDoor {
 // src: PC_PDB_2019 0x140779780
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSPathingDoor>,64,BSTSingletonImplicit> >::QInstance
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-class BSPathingDoor;
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_BSPathingDoor;
@@ -1808,7 +1800,6 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
     }
     return BSTSingletonImplicit_instance_BSPathingDoor;
 }
-}   // namespace ns_BSTSingletonImplicit_QInstance_BSPathingDoor
 
 // @f4 0x1407798b0
 namespace ns_BSTFactoryManager_RegisterFactory_BSPathingDoor {

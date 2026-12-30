@@ -47,6 +47,7 @@
 #include "shared/BGSPreloadable.h"
 #include "shared/ObjectData.h"
 #include "shared/BGSLocalizedString.h"
+#include "types/BGSImpactDataSet.h"
 
 // @f4 0x1405fd050
 namespace ns_TESRace_lambda_3917b636_operator_call {
@@ -2520,9 +2521,7 @@ uint8_t TESRace::GetDismemberGenericDebrisCount(BGSBodyPart* part)
 }   // namespace ns_TESRace_GetDismemberGenericDebrisCount
 
 // @f4 0x140603d20
-namespace ns_TESRace_GetDismemberImpactDataSet {
 // src: RTTI (class key)
-class BGSImpactDataSet;
 
 // One body part's data.  src: RTTI
 class BGSBodyPart {
@@ -2549,7 +2548,6 @@ BGSImpactDataSet* TESRace::GetDismemberImpactDataSet(BGSBodyPart* part)
     }
     return result;
 }
-}   // namespace ns_TESRace_GetDismemberImpactDataSet
 
 // @f4 0x140603d50
 namespace ns_TESRace_GetDismemberDecalCount {

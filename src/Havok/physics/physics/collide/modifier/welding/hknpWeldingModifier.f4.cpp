@@ -67,9 +67,6 @@ struct hknpCdBodyBase {
     const hknpMaterial *m_material;
     unsigned m_shapeKey;
 };
-struct hknpCdBody : hknpCdBodyBase {
-    const hknpShape *m_leafShape;
-};
 class hknpWorld;
 class hknpSimulationThreadContext {
   public:

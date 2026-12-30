@@ -5,10 +5,13 @@
 #include <xmmintrin.h>
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "types/NiStream.h"
+#include "types/NiProperty.h"
+#include "types/NiShadeProperty.h"
+#include "types/BSShaderProperty.h"
 
 // @f4 0x14287c1b0
 namespace ns_BSSkyShaderProperty_PostLinkObject {
-class NiStream;
 
 // The memory context this thread files its allocations under.  src: PC_PDB_2019 (enum name)
 enum MEM_CONTEXT
@@ -39,24 +42,8 @@ public:
     uint64_t pExtra;
 };
 
-class NiProperty : public NiObjectNET {
-};
 
-class NiShadeProperty : public NiProperty {
-};
 
-class BSShaderProperty : public NiShadeProperty {
-public:
-    uint64_t unk28;
-    uint64_t ulFlags;
-    uint64_t kRenderPassList_pPassList;
-    uint64_t kDebugRenderPassList_pPassList;
-    uint64_t pFadeNode;
-    uint64_t pEffectData;
-    uint64_t pMaterial;
-    uint64_t unk60;
-    uint64_t unk68;
-};
 
 class BSShaderManager {
 public:

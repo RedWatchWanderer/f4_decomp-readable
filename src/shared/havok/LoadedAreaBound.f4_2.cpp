@@ -10,6 +10,7 @@
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
+#include "types/GridCellArray.h"
 
 // @f4 0x1406366a0
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -182,7 +183,6 @@ void GatherAttachedAndConstrainedSystemBodies(const hknpBSWorld &arWorld, hknpBo
                                               hkArray<hknpBodyId, hkContainerHeapAllocator> &arAttachedAndConstrainedBodies);
 }
 
-class GridCellArray;
 class TESObjectCELL {
 public:
   bhkWorld *GetbhkWorld() const;

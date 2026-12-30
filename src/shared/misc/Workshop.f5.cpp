@@ -13,6 +13,8 @@
 #include "shared/HandleManager.h"
 #include "BSPointerHandle.h"
 #include "BSHandleRefObject.h"
+#include "types/BaseExtraList.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x140207eb0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -23,8 +25,6 @@ namespace ns_Workshop_FinishDestroyItem {
 
 class ActorValueInfo;
 class BGSKeyword;
-class BaseExtraList;
-class TESObjectCELL;
 class hknpBSWorld;
 class TESObjectREFR;
 template <int I, int J> class BSUntypedPointerHandle;
@@ -39,10 +39,6 @@ struct ReadGuard {
     if (lock)
       BSReadWriteLock_UnlockRead(lock);
   }
-};
-class BaseExtraList {
-public:
-  void *entries[3];
 };
 class ExtraDataList {
 public:

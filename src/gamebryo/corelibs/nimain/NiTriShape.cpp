@@ -6,6 +6,9 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 #include "shared/DispatchObject.h"
+#include "types/NiTriShape.h"
+#include "NiPoint3.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141bc9ca0
 namespace ns_NiTriShape_CreateClone {
@@ -124,9 +127,6 @@ void NiTriShape_IsEqual(void)
 
 // @f4 0x141bc9dd0
 namespace ns_NiTriShape_CreateObject {
-struct NiTriShape {
-    void* vtable;
-};
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -323,7 +323,6 @@ extern uint8_t MemoryManager_Instance_cbuffer[];
 extern "C" void MemoryManager_UpdateInitState(void* manager, int* state);
 extern "C" void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
-struct NiPoint3;
 
 class NiGeometryData {
 public:
@@ -463,7 +462,6 @@ void* DeleteNiTriShape(void* object, uint32_t flags) {
 
 // @f4 0x141bca540
 namespace ns_NiTriShape_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiTriShape_ms_RTTI;
 
 class NiTriShape {

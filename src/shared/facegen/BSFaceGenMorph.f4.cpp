@@ -5,6 +5,8 @@
 #include <emmintrin.h>
 #include "BSFixedString.h"
 #include "NiExtraData.h"
+#include "types/ScrapHeap.h"
+#include "types/FffTriMorphS.h"
 
 // @f4 0x140682290
 namespace ns_BSFaceGenMorph_ApplyMorphs {
@@ -45,12 +47,6 @@ public:
     void UpdateDynamicPositionsEyeData(NiPoint3* positions, float* eyeData, bool updateBounds);
 };
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t size, size_t alignment);
-    void Deallocate(void* buffer);
-};
 
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
@@ -292,12 +288,6 @@ public:
     T* QData() const { return size ? static_cast<T*>(data) : 0; }
 };
 
-// src: PC_PDB_2019 (base of FffTriDiffMorphS; fields as the BSFaceGenMorph unit's other functions use them)
-struct FffTriMorphS
-{
-    const char* label;
-    unsigned char cType;
-};
 
 // src: PC_PDB_2019 (56 bytes)
 struct FffTriDiffMorphS : FffTriMorphS

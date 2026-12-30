@@ -21,6 +21,7 @@
 #include "shared/RefCounted.h"
 #include "fields/BSLightingShaderMaterialFace.h"
 #include "fields/BSLightingShaderMaterialMultiLayerParallax.h"
+#include "types/NiStream.h"
 
 // @f4 0x142825a00
 namespace ns_BSLightingShaderMaterialBase_ctor {
@@ -9001,7 +9002,6 @@ int BSLightingShaderMaterialSnow_GetFeature(void* self) { return 14; }
 
 // @f4 0x14282aaa0
 namespace ns_BSLightingShaderMaterialSnow_SaveBinary {
-struct NiStream;
 
 struct SnowColor {
     float red;
@@ -10263,13 +10263,6 @@ void NiBinaryStreamLoad_BSGraphics_TextureAddressMode(Object* object, uint64_t v
 namespace ns_NiBinaryStreamSave_BSGraphics_TextureAddressMode {
 // The same machine code as NiBinaryStreamSave<uint>(NiBinaryStream&,uint*,uint) (0x140541140); the declarations below are named after that copy's types.
 
-// Reads and writes Gamebryo object files.  src: RTTI
-class NiStream {
-public:
-    uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
-};
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>

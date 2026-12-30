@@ -16,6 +16,9 @@
 #include "BSPathingLocation.h"
 #include "MemoryManager.h"
 #include "shared/IBSTCreator.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/BSPathingDoor.h"
 
 // @f4 0x140777940
 namespace ns_PathingDoor_ctor {
@@ -97,7 +100,6 @@ private:
     Handle handle;
 };
 
-class BSNavmeshInfo;
 class BSPathingCell;
 
 template <class T>
@@ -1108,8 +1110,6 @@ inline NiPointer<TESObjectREFR> LookupRefByHandle(const BSPointerHandle<TESObjec
 }
 
 // src: PC_PDB_2019 (BSPathingLocation, 0x30 bytes)
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingLocation
 {
 public:
@@ -1140,15 +1140,6 @@ public:
 // src: PC_PDB_2019 (Pathing::pinstanceS)
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 
-// src: PC_PDB_2019 (BSPathingDoor; 0x10 bytes)
-// src: reasoned layout (a virtual table, then a reference count)
-class BSPathingDoor
-{
-public:
-    virtual ~BSPathingDoor();
-
-    uint32_t uiRefCount;            // 08
-};
 
 // src: PC_PDB_2019 (PathingDoor, 0x78 bytes; GetThisSideDoorLoc is virtual function slot 10)
 class PathingDoor : public BSPathingDoor
@@ -1350,8 +1341,6 @@ public:
     void DecRefCount() { if (!_InterlockedDecrement(&m_refCount)) delete this; }
     long m_refCount; // name inferred
 };
-class BSNavmeshInfo;
-class BSPathingCell;
 
 class PathingDoor : public BSPathingDoor {
 public:
@@ -1521,11 +1510,6 @@ extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 
 int FormatTextBuffer(char* apBuffer, size_t aBufferSize, const char* apFormat, ...);
 
-class BSPathingDoor {
-public:
-    virtual ~BSPathingDoor();
-    uint32_t uiRefCount;
-};
 
 
 class PathingDoor : public BSPathingDoor {
@@ -1583,8 +1567,6 @@ extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigne
 class BSPathingLocation;
 extern void BSPathingLocation_ctor(BSPathingLocation*);
 
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingLocation {
     float Location[3];
     const BSNavmeshInfo* pNavMesh;

@@ -9,6 +9,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hkBitFieldStorage.h"
 #include "shared/hkBitFieldBase.h"
+#include "types/hkRefCountedProperties.h"
 
 // src: PDB 1.10.155 (struct and members); the shared header has no getDirection()
 struct hkcdRay
@@ -26,7 +27,6 @@ extern hkSimdFloat32 hkcdRayCastTriangle_g_tolerance;             // the toleran
 
 class hknpBody;
 class hknpWorld;
-class hkRefCountedProperties;
 class hknpCompressedMeshShapeData;
 class hknpCollisionQueryDispatcherBase;
 struct hknpBodyIdPair;

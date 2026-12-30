@@ -8,6 +8,8 @@
 #include "NiPointer.h"
 #include <new>
 #include "MemoryManager.h"
+#include "types/BSTriShape.h"
+#include "types/MoviePlayer.h"
 
 // @f4 0x142485a80
 namespace ns_Create_texture {
@@ -63,7 +65,6 @@ public:
 extern Renderer gRenderer;
 } // namespace BSGraphics
 
-class BSTriShape : public NiRefObject {};
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -96,20 +97,6 @@ struct BINKTEXTURESET {
   BSGraphics::Texture *texture;
 };
 
-class MoviePlayer {
-public:
-  virtual void Unk00();
-  virtual void MuteAudio();
-  virtual void UnmuteAudio();
-  virtual void PauseMusic();
-  virtual void UnPauseMusic();
-  virtual void SuspendAudioThread();
-  virtual void ResumeAudioThread();
-  virtual void LockRenderer();
-  virtual void UnlockRenderer();
-  virtual unsigned int GetScreenWidth();
-  virtual unsigned int GetScreenHeight();
-};
 extern MoviePlayer *pMoviePlayer;
 
 static inline unsigned int RoundUpToBucketSize(unsigned int value)

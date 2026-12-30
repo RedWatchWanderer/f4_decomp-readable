@@ -23,6 +23,10 @@
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
 #include "shared/BSStaticStringT.h"
+#include "types/SharedBehaviorGraphData.h"
+#include "types/hkLoader.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x141710dc0
 namespace ns_BSSubBehaviorGraphSingleton_RemoveSubGraph {
@@ -418,27 +422,6 @@ public:
 template <class T>
 struct ArrayLayout : BSTArrayHeapAllocator, BSTArrayBase {};
 
-// src: PC_PDB_2019 (SharedBehaviorGraphData)
-struct SharedBehaviorGraphData
-{
-    // Only the layout of the embedded containers is needed here.
-    struct MapStorage
-    {
-        unsigned __int64 allocator;
-        unsigned int reserved, capacity, freeCount, lastFree;
-        void* sentinel;
-        unsigned __int64 allocatorState;
-        void* entries;
-    };
-    MapStorage AnimationBindingMap;
-    MapStorage mNameToEventID;
-    MapStorage mNameToVariableID;
-    MapStorage mNameToCharacterPropertyID;
-    class hkbBehaviorGraph* pRootSubGraph;
-    unsigned char LoadedSubBehaviorA[0x18];
-    MapStorage StateMachineTemplateMap;
-    class BShkbGlobalTransitionData* spGlobalTransitionData;
-};
 
 // src: PC_PDB_2019 (BSSubBehaviorGraphSingletonData)
 class BSSubBehaviorGraphSingletonData : public IOTask
@@ -923,50 +906,6 @@ public:
     uint8_t unknown039[7];
 };
 
-// src: PDB 1.10.155 (class template NiPointer: the member, the constructors, the destructor, the assignments, the conversion and the dereference)
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(TObject* apObject) : m_pObject(apObject) { if (apObject) apObject->IncRefCount(); }
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(const NiPointer& arPtr)
-    {
-        if (m_pObject != arPtr.m_pObject)
-        {
-            TObject* pOldObject = m_pObject;
-            m_pObject = Acquire(arPtr.m_pObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(TObject* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            TObject* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator TObject*() const { return m_pObject; }
-    TObject* operator->() const { return m_pObject; }
-    TObject& operator*() const { return *m_pObject; }
-    TObject* getPtr() const { return m_pObject; }
-    bool operator!() const { return m_pObject == 0; }
-
-protected:
-    TObject* Acquire(TObject* apObject) { if (apObject) apObject->IncRefCount(); return apObject; }
-    void Release(TObject* apObject) { if (apObject) apObject->DecRefCount(); }
-
-    TObject* m_pObject;
-};
 
 namespace
 {
@@ -1451,9 +1390,6 @@ namespace ns_LoadAppropriateDataFunctor_operator_call {
 
 namespace BSContainer { enum ForEachResult : int { kStop, kContinue }; }
 class hkRootLevelContainer;
-class hkLoader : public hkReferencedObject {
-    hkArray<class hkResource*> m_loadedData;
-};
 class BSAnimationDBData {
 public:
     virtual ~BSAnimationDBData();
@@ -2375,10 +2311,6 @@ public:
 
 } // namespace BSTLocklessQueue
 
-class BSTObjectArenaHeapAlloc {
-public:
-    void Deallocate(void* apMem) const;
-};
 
 template <class T, uint32_t PAGE_SIZE = 256>
 class BSTObjectArena : public BSTObjectArenaHeapAlloc {
@@ -2689,10 +2621,6 @@ inline const BSTSmartPointer<T>& BSAutoQueuedResourceCollection<T>::operator->()
     return spQueue;
 }
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc {
-    ScrapHeap* pAllocator;
-};
 
 template <class T, class Allocator, uint32_t N>
 class BSTObjectArena : public Allocator {
@@ -2746,10 +2674,6 @@ namespace {
     };
 }
 
-class SharedBehaviorGraphData {
-public:
-    uint8_t aData[0x118];
-};
 
 
 

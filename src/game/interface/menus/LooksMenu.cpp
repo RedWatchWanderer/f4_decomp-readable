@@ -28,6 +28,9 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "BSTArray_inst.h"
+#include "AIProcess.h"
+#include "types/BSInputEnableLayer.h"
+#include "types/BSGFxShaderFXTarget.h"
 
 // @f4 0x140b3bab0
 namespace ns_LooksMenu_lambda_3763db3e_ctor {
@@ -882,10 +885,6 @@ public:
     enum HeadPartType : int;
 };
 
-class AIProcess {
-public:
-    bool QFaceGenLoadPending() const;
-};
 
 class Actor {
 public:
@@ -999,10 +998,6 @@ bool LooksMenu::ChangeHeadPart(const BGSHeadPart::HeadPartType type, const uint3
 
 // @f4 0x140b42200
 namespace ns_LooksMenu_ChangePresetIntensity {
-struct AIProcess
-{
-    bool QFaceGenLoadPending() const;
-};
 
 struct ChargenActor
 {
@@ -1028,8 +1023,6 @@ public:
     uint64_t unk00[28];
 };
 
-class BSInputEnableLayer;
-class BSGFxShaderFXTarget;
 class LooksMenu : public GameMenuBase
 {
 public:

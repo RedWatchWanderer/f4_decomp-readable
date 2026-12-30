@@ -172,7 +172,6 @@ extern "C" void* BSOcclusionShape_scalar_deleting_dtor(void* self, uint8_t flags
 }
 
 // @f4 0x141cbfb70
-namespace ns_NiFrustumPlanes_CopyToViewOffset {
 // src: PC_PDB_2019 0x141cbfb70
 
 struct NiPlane {
@@ -213,7 +212,6 @@ void NiFrustumPlanes::CopyToViewOffset(NiFrustumPlanes& dst, const NiPoint3& off
     dst.m_akPlanes[4].m_fConstant = 0.0f;
     dst.m_akPlanes[5].m_fConstant = 0.0f;
 }
-}   // namespace ns_NiFrustumPlanes_CopyToViewOffset
 
 // @f4 0x141cbfca0
 namespace ns_BSOcclusionShape_GetRTTI {

@@ -13,6 +13,7 @@
 #include "shared/TwoPointers.h"
 #include "shared/ValueChainNode.h"
 #include "shared/DynamicMemoryManagementPol.h"
+#include "types/TESPackage.h"
 
 // @f4 0x1407253a0
 TwoPointers* PackageList_ctor(TwoPointers* ptr)
@@ -68,7 +69,6 @@ __forceinline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-class TESPackage;
 typedef BSSimpleList<TESPackage*> PackageNode;
 
 void BSSimpleList_TESPackage_AddTail(PackageNode* apList, TESPackage* const& arItem, void* apfnCreate, void* apData);   // BSSimpleList::AddTail

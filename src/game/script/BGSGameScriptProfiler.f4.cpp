@@ -15,6 +15,8 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "BSTArray_inst.h"
+#include "types/BSLog.h"
+#include "types/BSTimer.h"
 
 // @f4 0x1413423b0
 namespace ns_GameScript_Profiler_DropAllRunningData {
@@ -483,7 +485,6 @@ public:
     }
 };
 
-class BSLog;
 
 // A hash map, not used here.
 struct Unknown_HashMap {
@@ -532,7 +533,6 @@ void Profiler::RegisterStackRootForProfile(const BSFixedString& aScriptName, uin
 namespace ns_GameScript_Profiler_UnregisterStackRootForProfile {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-class BSLog;
 class BSTDefaultScatterTable;
 
 namespace BSContainer {
@@ -617,16 +617,6 @@ struct BSTHashMap {
     uint64_t uiDisabledLastTime;
 };
 
-struct BSTimer {
-    uint64_t iHighPrecisionInitTime;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t uiLastTime;
-    uint64_t uiFirstTime;
-    uint64_t uiDisabledLastTime;
-    uint64_t uiDisabledFirstTime;
-    uint64_t unk38;
-};
 
 namespace BSScript {
     class IProfilePolicy {
@@ -1272,7 +1262,6 @@ void GameScript::Profiler::UnregisterScriptForProfile(const BSFixedString& asScr
 
 // @f4 0x141343830
 namespace ns_GameScript_Profiler_HandleObjectMove {
-class BSLog;
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned __int64 value, unsigned int seed);

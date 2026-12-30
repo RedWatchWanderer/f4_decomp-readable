@@ -16,6 +16,8 @@
 #include <xmmintrin.h>
 #include "BSTArray.h"
 #include "shared/Member18_Object.h"
+#include "types/BSSocketError.h"
+#include "types/BSUDPSocket.h"
 
 // @f4 0x141b09d40
 namespace ns_BSCompanionAutodiscover_ctor {
@@ -290,11 +292,6 @@ struct sockaddr_in
     char sin_zero[8];
 };
 
-// src: PDB 1.10.155
-struct BSSocketError
-{
-    int PlatformCode;
-};
 
 extern BSFixedString BSCompanionAutodiscover_IS_BUSY_KEY;   // IS_BUSY_KEY  // src: PDB 1.10.155
 extern BSFixedString BSCompanionAutodiscover_MACHINE_TYPE_KEY;   // MACHINE_TYPE_KEY  // src: PDB 1.10.155
@@ -327,11 +324,6 @@ struct ReplyString
     unsigned __int64 capacity;
 };
 
-// src: PDB 1.10.155
-struct BSUDPSocket
-{
-    void* vtable;
-};
 
 // src: PDB 1.10.155
 class BSCompanionAutodiscover
@@ -394,30 +386,12 @@ void BSCompanionAutodiscover::RespondToRequest(const sockaddr_in& clientAddr) co
 }   // namespace ns_BSCompanionAutodiscover_RespondToRequest
 
 // @f4 0x141b0a150
-namespace ns_BSCompanionAutodiscover_Run {
 extern unsigned BSSocketError_WOULDBLOCK;  // BSSocketError::WOULDBLOCK.PlatformCode
 extern unsigned BSSocketError_CONNRESET;  // BSSocketError::CONNRESET.PlatformCode
 extern unsigned BSSocketError_TIMEDOUT;  // BSSocketError::TIMEDOUT.PlatformCode
 extern unsigned BSSocketError_NONE;  // BSSocketError::NONE.PlatformCode
 
-// src: PDB 1.10.155
-class BSSocketError
-{
-public:
-    BSSocketError() {}
-    BSSocketError(const BSSocketError& other) : PlatformCode(other.PlatformCode) {}
 
-    int PlatformCode;
-};
-
-// src: PDB 1.10.155
-class BSUDPSocket
-{
-public:
-    BSSocketError Receive(char* buffer, int length, unsigned __int64& bytesReceived, sockaddr_in& clientAddr) const;
-
-    void* m_handle;  // 0x00
-};
 
 // src: PC_PDB_2019 0x141b0a150
 class BSCompanionAutodiscover
@@ -467,7 +441,6 @@ void BSCompanionAutodiscover::Run()
         RespondToRequest(clientAddr);
     }
 }
-}   // namespace ns_BSCompanionAutodiscover_Run
 
 // @f4 0x141b0a220
 namespace ns_BSCompanionAutodiscover_sRun {

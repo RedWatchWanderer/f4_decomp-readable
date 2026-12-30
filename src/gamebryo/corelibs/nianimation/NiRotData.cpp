@@ -5,6 +5,9 @@
 #include "NiRefObject.h"
 #include <DirectXMath.h>
 #include <stdint.h>
+#include "types/NiRotKey.h"
+#include "shared/NiAnimationKey.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c44600
 namespace ns_NiRotData_LoadBinary {
@@ -246,7 +249,6 @@ public:
 };
 
 // src: RTTI (vtable ??_7NiRotData@@6B@)
-class NiRotKey;
 class NiRotData : public NiRefObject
 {
 public:
@@ -303,9 +305,6 @@ void TypedValue::assign(void* a_data, int a_count, int a_type) {
 }   // namespace ns_NiRotData_ReplaceAnim
 
 // @f4 0x141c44a60
-namespace ns_NiRotData_GuaranteeKeysAtStartAndEnd {
-class NiAnimationKey;
-class NiRotKey;
 
 // src: reasoned names for the key category and interpolation type.
 enum class KeyContent : uint32_t {
@@ -336,7 +335,6 @@ void NiRotData::GuaranteeKeysAtStartAndEnd(float startTime, float endTime) {
         keys = reinterpret_cast<NiRotKey*>(adjustedKeys);
     }
 }
-}   // namespace ns_NiRotData_GuaranteeKeysAtStartAndEnd
 
 // @f4 0x141c44ab0
 namespace ns_NiRotData_GetSequenceData {
@@ -501,7 +499,6 @@ void* NiRotData_scalar_deleting_dtor(RotData* object, uint32_t flags)
 
 // @f4 0x141c44c80
 namespace ns_NiRotData_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiRotData_ms_RTTI;
 
 class NiRotData {

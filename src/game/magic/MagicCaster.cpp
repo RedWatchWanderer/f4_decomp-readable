@@ -30,6 +30,10 @@
 #include "NiAVObject.h"
 #include "MagicTarget.h"
 #include "fields/TESObjectREFR.h"
+#include "types/BGSStoryEventManager.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/ActiveEffect.h"
+#include "types/MagicCaster.h"
 
 // @f4 0x140c62cf0
 namespace ns_MagicCaster_lambda_3917b636_operator_call {
@@ -358,7 +362,6 @@ public:
                     BGSLocation *apLocation, TESForm *apSpell);
   char eventData[0x28];
 };
-class BGSStoryEventManager;
 extern unsigned int BGSCastMagicEvent_uiIndex;
 extern BGSStoryEventManager &BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 extern unsigned int BGSStoryEventManager_AddEvent(BGSStoryEventManager *self,
@@ -2302,7 +2305,6 @@ namespace ns_MagicCaster_FinishLoadGame {
 class MagicItem;
 
 // src: RTTI (BGSLoadGameBuffer)
-class BGSLoadGameBuffer;
 
 // src: RTTI (MagicCaster); virtual slots by their vtable offset
 class MagicCaster
@@ -2451,16 +2453,6 @@ public:
 	virtual void Reserved02();
 };
 
-// A running sound: the handle id plus its flags.
-class BSSoundHandle
-{
-public:
-	bool Release(bool abFadeOut);
-	void SetObjectToFollow(NiAVObject* apObject);
-
-	uint32_t uiHandle;   // +0
-	uint32_t uiFlags;    // +4
-};
 
 // The audio manager. Only the one query this function makes is declared.
 class BSAudioManager
@@ -2966,35 +2958,19 @@ bool MagicCaster::TestProjectilePlacement(const EffectItem& effect, const bhkPic
 }   // namespace ns_MagicCaster_TestProjectilePlacement
 
 // @f4 0x140c67cd0
-namespace ns_MagicCaster_AdjustActiveEffect {
 // Adjusts an active effect, when there is one, with a value and an option.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
 // Private stand-ins until include/ has the types.
 
-// src: RTTI (ActiveEffect)
-class ActiveEffect
-{
-public:
-    virtual ~ActiveEffect();
-    void Adjust(float value, bool option);   // adjusts the effect
-};
 
-// src: RTTI (MagicCaster)
-class MagicCaster
-{
-public:
-    virtual ~MagicCaster();
-    void AdjustActiveEffect(ActiveEffect* effect, float value, bool option);
-};
 
 void MagicCaster::AdjustActiveEffect(ActiveEffect* effect, float value, bool option)
 {
     if (effect)
         effect->Adjust(value, option);
 }
-}   // namespace ns_MagicCaster_AdjustActiveEffect
 
 // @f4 0x140c67cf0
 namespace ns_MagicCaster_PlayReleaseSound {

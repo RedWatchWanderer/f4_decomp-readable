@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "types/ScrapHeap.h"
 
 namespace BSStringPool {
     class Entry;
@@ -79,10 +80,6 @@ public:
 
 class BSLog;
 
-class ScrapHeap {
-public:
-    void* Allocate(size_t auiSize, size_t auiAlignment);
-};
 
 extern uint64_t BSTimer_uiFrequency;
 

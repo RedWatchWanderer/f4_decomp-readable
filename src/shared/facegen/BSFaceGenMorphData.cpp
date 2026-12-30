@@ -14,6 +14,10 @@
 #include "shared/Dispatcher.h"
 #include "shared/OwnerStandIn.h"
 #include "BSFixedString.h"
+#include "types/BSTriShape.h"
+#include "types/FffTriMorphS.h"
+#include "types/FffTriDiffMorphS.h"
+#include "types/FffTriStatMorphS.h"
 
 // @f4 0x1406832e0
 namespace ns_BSFaceGenMorphData_lambda_3917b636_operator_call {
@@ -199,7 +203,6 @@ bool BSFaceGenMorphDataHead_ApplyDynamicMorph(BSFaceGenMorphDataHead_ApplyDynami
 
 // @f4 0x140683c90
 namespace ns_BSFaceGenMorphDataHead_ApplyMorphs {
-class BSTriShape;
 struct WrinkleWeightData;
 
 namespace CompactingStore
@@ -219,20 +222,8 @@ namespace CompactingStore
     };
 }
 
-// src: PC_PDB_2019 morph symbols
-struct FffTriMorphS
-{
-    const char* label;
-    unsigned char cType;
-};
 
-struct FffTriDiffMorphS : FffTriMorphS
-{
-};
 
-struct FffTriStatMorphS : FffTriMorphS
-{
-};
 
 struct FffTriFileDataS
 {

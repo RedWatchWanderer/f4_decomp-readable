@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "hkbContext.h"
 #include "shared/hkbVariableBindingSet.h"
+#include "types/hkbNodeInfo.h"
 
 // @f4 0x141f76470
 class BSTweenerModifier;
@@ -54,7 +55,6 @@ private:
     char* m_capacityMinusCommandSize;
 };
 
-class hkbNodeInfo;
 
 class hkbBindable : public hkReferencedObject
 {

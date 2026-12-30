@@ -9,6 +9,7 @@
 #include "shared/hkObj.h"
 #include "havok_base.h"
 #include "hkMultiMap.h"
+#include "types/hkStreamReader.h"
 
 // @f4 0x141a91760
 namespace ns_hkCommandRouter_registerProcess {
@@ -330,11 +331,6 @@ namespace ns_hkReplayStreamReader_read {
 
 void hkString_memCpy(void* dst, const void* src, int nbytes);
 
-class hkStreamReader : public hkReferencedObject {
-public:
-    virtual hkBool isOk() const = 0;
-    virtual int read(void* buf, int nbytes) = 0;
-};
 
 class hkReplayStreamReader : public hkStreamReader {
 public:

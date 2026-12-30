@@ -18,6 +18,10 @@
 #include "shared/IAIWorldLocation.h"
 #include "NiMatrix3.h"
 #include "NiTransform.h"
+#include "types/BSFadeNode.h"
+#include "types/BGSPrimitive.h"
+#include "types/TESObjectCELL.h"
+#include "types/BGSLoadFormBuffer.h"
 
 // @f4 0x140008b10
 namespace ns_BGSAIWorldLocationPrimitive_Clone {
@@ -229,15 +233,6 @@ public:
 };
 
 // A shape used for AI locations.  src: PC_PDB_2019 BGSPrimitive
-class BSFadeNode;
-class BGSPrimitive {
-public:
-    virtual ~BGSPrimitive();
-
-    int eType;
-    NiPoint3 Radii;
-    BSFadeNode* spNode;
-};
 
 // A location the AI can be sent to.  src: PC_PDB_2019 IAIWorldLocation (vtable slots from BGSAIWorldLocationPrimitive's vtable)
 class IAIWorldLocation {
@@ -377,7 +372,6 @@ private:
 // src: PC_PDB_2019 (BGSAIWorldLocationPrimitive: the members hRef, pPrim and Point. Its base class
 // BGSTypedItem<BGSAIWorldLocationPrimitive,BGSAIWorldLocation>, which owns the virtual table pointer, is folded in)
 // src: RTTI (Clone in virtual slot 1, RecycleChildren in slot 2, GetRefDistanceSqFrom in slot 4)
-class BGSPrimitive;
 class BGSAIWorldLocationPrimitive
 {
 public:
@@ -567,13 +561,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-class BGSPrimitive {
-public:
-    virtual ~BGSPrimitive();
-    virtual void SetColor();
-    virtual void SetRadii();
-    virtual bool IsInside(const NiPoint3 &arPoint) const;
-};
 
 extern const NiPoint3 Elevation;
 
@@ -755,15 +742,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 
 
 // A shape used for AI locations.  src: PC_PDB_2019 BGSPrimitive
-class BSFadeNode;
-class BGSPrimitive {
-public:
-    virtual ~BGSPrimitive();
-
-    int eType;
-    NiPoint3 Radii;
-    BSFadeNode* spNode;
-};
 
 class TESWorldSpace;
 
@@ -988,15 +966,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 
 
 // A shape used for AI locations.  src: PC_PDB_2019 BGSPrimitive
-class BSFadeNode;
-class BGSPrimitive {
-public:
-    virtual ~BGSPrimitive();
-
-    int eType;
-    NiPoint3 Radii;
-    BSFadeNode* spNode;
-};
 
 class TESWorldSpace;
 
@@ -1070,7 +1039,6 @@ public:
     uint8_t formType;           // 1a
 };
 
-class TESObjectCELL;
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -1319,15 +1287,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 
 
 // A shape used for AI locations.  src: PC_PDB_2019 BGSPrimitive
-class BSFadeNode;
-class BGSPrimitive {
-public:
-    virtual ~BGSPrimitive();
-
-    int eType;
-    NiPoint3 Radii;
-    BSFadeNode* spNode;
-};
 
 class TESWorldSpace;
 
@@ -1561,7 +1520,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 };
 
-class BGSLoadFormBuffer;
 
 
 // src: PDB 1.10.155 (members, SaveGame; the size, 0x80)

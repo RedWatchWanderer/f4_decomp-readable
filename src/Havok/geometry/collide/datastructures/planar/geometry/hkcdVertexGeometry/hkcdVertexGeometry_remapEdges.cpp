@@ -1,5 +1,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkcdPlanarEntityDebugger.h"
+#include "types/hkcdPlanarEntity.h"
 
 // Havok 2014.1 hkcdPlanarGeometryPrimitivesCollection.h, hkcdPlanarGeometryPrimitivesCollection.inl, only what this function uses
 namespace hkcdPlanarGeometryPrimitives
@@ -81,16 +83,8 @@ namespace hkcdPlanarGeometryPrimitives
 	};
 }
 
-class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometryPlanesCollection;
 
-// Havok 2014.1 hkcdPlanarEntity.h
-class hkcdPlanarEntity : public hkReferencedObject
-{
-	protected:
-
-		hkcdPlanarEntityDebugger* m_debugger;
-};
 
 // Havok 2014.1 hkcdVertexGeometry.h, hkcdVertexGeometry.inl, only what this function uses
 class hkcdVertexGeometry : public hkcdPlanarEntity

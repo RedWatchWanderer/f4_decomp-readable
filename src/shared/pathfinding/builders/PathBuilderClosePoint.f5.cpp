@@ -8,6 +8,9 @@
 #include "BSPathingLocation.h"
 #include "BSTArray_inst.h"
 #include <intrin.h>
+#include "types/BSNavmeshTriangle.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BSPathingGoal.h"
 
 // @f4 0x1407994a0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -20,11 +23,6 @@ namespace ns_PathBuilderClosePointPath_BuildPath {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 
-struct BSNavmeshTriangle {
-    unsigned short Vertices[3], Triangles[3];
-    float fHeight;
-    unsigned TriangleFlags, traversal;
-};
 class BSNavmesh {
 public:
     virtual ~BSNavmesh();
@@ -42,7 +40,6 @@ struct BSFastNavmeshTriLocation {
     BSFastNavmeshTriLocation(const BSFastNavmeshTriLocation& other)
         : navmesh(other.navmesh), triangle(other.triangle), point(other.point) {}
 };
-struct BSFastNavmeshEdgeHandle { void* mesh; unsigned short edge; void* neighbor; };
 template<class T, template<class> class Policy> class BSTSmartPointer {
 public:
     T* pPtr;
@@ -74,7 +71,6 @@ public:
 struct FindTriangleForLocationFilter { void* vtable; float distance, height; };
 struct FindTriangleForLocationTraversableFilter : FindTriangleForLocationFilter { unsigned char ucTraversalFlags; };
 class NavMeshSearchClosePoint { public: NavMeshSearchClosePoint(); ~NavMeshSearchClosePoint(); private: void* searchData[58]; };
-struct BSPathingGoal { NiPoint3 TargetPoint; float fTargetAngleTolerance; BSPathingLocation Location; float parameters[3]; };
 class PathingRequestClosePoint {
 public:
     char requestBase[16];

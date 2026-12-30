@@ -18,6 +18,9 @@
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "BSPathingLocation.h"
 #include "stddef.h"
+#include "types/CurrentMovementData.h"
+#include "types/DesiredMovementData.h"
+#include "types/BSPathingFaceTarget.h"
 
 // @f4 0x1425512a0
 namespace ns_MovementHandlerAgentStandard_ctor {
@@ -590,19 +593,7 @@ namespace Movement
     };
 }
 
-struct CurrentMovementData // src: PDB 1.10.155
-{
-    NiPoint3A MovementSpeed;
-    NiPoint3A RotationSpeed;
-};
 
-struct DesiredMovementData // src: PDB 1.10.155
-{
-    NiPoint3A Position;
-    NiPoint3A Orientation;
-    NiPoint3A MovementSpeed;
-    NiPoint3A RotationSpeed;
-};
 
 class IMovementSelectIdle : public IMovementInterface // src: PDB 1.10.155
 {
@@ -694,7 +685,6 @@ public:
     static const BSFixedString& QClassType() { return IMovementQueryPathFollowing_TypeString; }
 };
 
-struct BSPathingFaceTarget;
 
 class IMovementQueryState : public IMovementInterface // src: PDB 1.10.155
 {

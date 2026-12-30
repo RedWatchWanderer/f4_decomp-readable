@@ -29,6 +29,8 @@
 #include "shared/hknpShapeQueryInfo.h"
 #include "shared/hknpSimulation.h"
 #include "hknpSolverInfo.h"
+#include "types/hkLocalFrame.h"
+#include "types/hkSurfaceConstraintInteraction.h"
 
 // @f4 0x141a6c0a0
 namespace ns_hkMath_quadCos_hknpCharacterProxy {
@@ -2059,9 +2061,6 @@ public:
     hkUint32 m_memSizeAndRefCount;
 };
 
-class hkLocalFrame : public hkReferencedObject
-{
-};
 
 class hknpCharacterProxy;
 
@@ -2453,10 +2452,6 @@ inline T* hkAllocateStack(int numElements)
     return static_cast<T*>(allocator.blockAlloc(numBytes));
 }
 
-// class key unknown (no RTTI)
-struct hkSurfaceConstraintInteraction {
-    uint8_t data[0x10];  // src: reasoned (the size the code uses)
-};
 
 // Havok's dynamic array.  src: modding community (Buffout 4 PDB)
 template <class T>

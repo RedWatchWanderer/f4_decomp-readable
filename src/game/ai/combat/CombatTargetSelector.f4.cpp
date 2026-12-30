@@ -17,6 +17,8 @@
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
 #include "BSTSingletonImplicit.h"
+#include "types/CombatTarget.h"
+#include "types/CombatState.h"
 
 // @f4 0x1410a2e50
 namespace ns_CombatTargetSelectorStandard_SelectTarget {
@@ -1239,12 +1241,6 @@ public:
     T* pPtr;
 };
 
-class CombatTarget
-{
-public:
-    unsigned char pad_0000[0xc8];
-    unsigned short usAttackerCount;   // 0xc8
-};
 
 class CombatGroup
 {
@@ -1252,11 +1248,6 @@ public:
     CombatTarget* GetCombatTargetForActor(BSPointerHandle<Actor> ahActor);
 };
 
-class CombatState
-{
-public:
-    bool CheckTargetEngaged() const;
-};
 
 class CombatInventory
 {

@@ -3,6 +3,7 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include "shared/Vector3.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140ff9960
 namespace ns_CombatAnimation_ExecuteTween_float {
@@ -405,7 +406,6 @@ public:
     float GetZAngleFromVector() const;
 };
 inline NiPoint3 operator*(const float& scale, const NiPoint3& v) { return NiPoint3(v.x * scale, v.y * scale, v.z * scale); }
-class TESObjectREFR {public: float GetScale() const;};
 template<class T> class BSScrapArray { void* data; size_t allocator[3]; };
 namespace AnimationSystemUtils {
 struct UtilsClipData;
@@ -444,10 +444,6 @@ struct UtilsClipData {};
 bool GetAnimationTranslation(const BSScrapArray<UtilsClipData>& clipData, NiPoint3& translation);
 }
 
-class TESObjectREFR {
-public:
-  float GetScale() const;
-};
 
 struct TESActionData {
   char pad0[8];

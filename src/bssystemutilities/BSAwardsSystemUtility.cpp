@@ -8,6 +8,7 @@
 #include <sstream>
 #include <stdlib.h>
 #include "shared/DispatchObject.h"
+#include "types/BSAwardsSystemUtility.h"
 
 // @f4 0x14292d1e0
 namespace ns_BSAwardsSystemUtility_dtor {
@@ -33,43 +34,25 @@ DispatchObject* BSAwardsSystemUtility_ctor(DispatchObject* self)
 }
 
 // @f4 0x14292d220
-namespace ns_BSAwardsSystemUtility_DoInitialize {
-class BSAwardsSystemUtility {
-public:
-    virtual void DoInitialize();
-};
 
 // src: RTTI identifies the owner. The modding community documents this BSAwardsSystemUtility slot.
 void BSAwardsSystemUtility::DoInitialize()
 {
 }
-}   // namespace ns_BSAwardsSystemUtility_DoInitialize
 
 // @f4 0x14292d230
-namespace ns_BSAwardsSystemUtility_DoClearAward {
-class BSAwardsSystemUtility {
-public:
-    virtual void DoClearAward(int id);
-};
 
 // src: RTTI identifies the owner. The modding community documents this BSAwardsSystemUtility slot.
 void BSAwardsSystemUtility::DoClearAward(int id)
 {
 }
-}   // namespace ns_BSAwardsSystemUtility_DoClearAward
 
 // @f4 0x14292d240
-namespace ns_BSAwardsSystemUtility_DoDestroy {
-class BSAwardsSystemUtility {
-public:
-    virtual void DoDestroy();
-};
 
 // src: RTTI identifies the owner. The modding community documents this BSAwardsSystemUtility slot.
 void BSAwardsSystemUtility::DoDestroy()
 {
 }
-}   // namespace ns_BSAwardsSystemUtility_DoDestroy
 
 // @f4 0x14292d250
 namespace ns_BSAwardsSystemUtility_DoRegister {
@@ -85,17 +68,11 @@ void BSSteamAwardsSystemUtility::DoRegister()
 }   // namespace ns_BSAwardsSystemUtility_DoRegister
 
 // @f4 0x14292d260
-namespace ns_BSAwardsSystemUtility_DoUnlockAward {
-class BSAwardsSystemUtility {
-public:
-    virtual void DoUnlockAward(int id);
-};
 
 // src: RTTI identifies the owner. The modding community documents this BSAwardsSystemUtility slot.
 void BSAwardsSystemUtility::DoUnlockAward(int id)
 {
 }
-}   // namespace ns_BSAwardsSystemUtility_DoUnlockAward
 
 // @f4 0x14292d270
 namespace ns_BSAwardsSystemUtility_DoGetUltimateAwardEarned {

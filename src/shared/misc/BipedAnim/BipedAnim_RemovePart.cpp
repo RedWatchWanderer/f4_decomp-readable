@@ -4,6 +4,9 @@
 #include "NiExtraData.h"
 #include "shared/TESModel.h"
 #include "shared/ProcessLists.h"
+#include "types/BGSRetargetOnDeleteExtraData.h"
+#include "types/BSAnimationGraphManager.h"
+#include "types/BGSObjectInstanceExtra.h"
 
 class TESObjectREFR;
 template <>
@@ -173,11 +176,6 @@ public:
     static BSFadeNode* FindParentFadeNode(NiAVObject* apObj);
 };
 
-class BGSRetargetOnDeleteExtraData
-{
-public:
-    void SkipRetarget();
-};
 
 class ExtraDataList
 {
@@ -185,12 +183,6 @@ public:
     void RemoveCulledBonesForParent(const BSFixedString& arParentName);
 };
 
-class BSAnimationGraphManager
-{
-public:
-    virtual ~BSAnimationGraphManager();
-    unsigned int uiRefCount;
-};
 
 class WeaponAnimationGraphManagerHolder
 {
@@ -243,11 +235,6 @@ public:
     BGSObjectInstance& operator=(const BGSObjectInstance& arRhs);
 };
 
-class BGSObjectInstanceExtra
-{
-public:
-    virtual ~BGSObjectInstanceExtra();
-};
 
 class TESObjectARMA;
 class BGSTextureSet;

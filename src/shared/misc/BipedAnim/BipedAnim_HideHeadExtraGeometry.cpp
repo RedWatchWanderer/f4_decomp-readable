@@ -8,6 +8,8 @@
 #include "BSIntrusiveRefCounted.h"
 #include "shared/BGSObjectInstance.h"
 #include "shared/BGSEquipIndex.h"
+#include "types/BGSAnimationSequencer.h"
+#include "types/ActorCause.h"
 
 // src: PC_PDB_2019 0x1401c3900 (function name, parameter name)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, enumerator values, bases, layouts
@@ -151,7 +153,6 @@ public:
 // instance of a class-template static the shared map does not name, read through its placeholder
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class BGSAnimationSequencer;
 class BGSDialogueBranch;
 class BGSEquipSlot;
 class BGSLocation;
@@ -167,7 +168,6 @@ class NiPoint3;
 class TESActorBase;
 class TESPackage;
 class TESTopicInfo;
-class ActorCause;
 struct TargetEntry;
 struct TrapData;
 struct TrapEntry;

@@ -10,6 +10,7 @@
 #include "shared/BSPathingStreamRead.h"
 #include "shared/DispatchObject.h"
 #include "shared/IPathFollowerState.h"
+#include "types/ICheckEndReachedFunctor.h"
 
 // @f4 0x142568fe0
 namespace ns_PathFollowerStateKeepLastDirection_ctor {
@@ -133,7 +134,6 @@ void PathFollowerStateKeepLastDirection_SaveGame(PathFollowerStateKeepLastDirect
 // @f4 0x142569290
 namespace ns_PathFollowerStateKeepLastDirection_LoadGame {
 // Checks whether a path follower reached the end of its path.  src: RTTI (ICheckEndReachedFunctor)
-struct ICheckEndReachedFunctor;
 
 // Turns end-reached functors into ids for save games and back.  src: RTTI (ICheckEndReachedFunctorMapper)
 struct ICheckEndReachedFunctorMapper {

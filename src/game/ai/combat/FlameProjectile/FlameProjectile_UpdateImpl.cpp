@@ -7,6 +7,7 @@
 #include <xmmintrin.h>
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
+#include "TESForm.h"
 
 class NiNode;
 class TESRace {
@@ -181,7 +182,6 @@ public:
     TBO_InstanceData* pPtr;
 };
 
-class TESForm;
 class BGSObjectInstance {
 public:
     BGSObjectInstance& operator=(const BGSObjectInstance& rhs);

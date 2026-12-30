@@ -4,11 +4,11 @@
 #include "havok_base.h"
 #include <intrin.h>
 #include <emmintrin.h>
+#include "types/hclShape.h"
 
 // @f4 0x141ec0250
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hclCollidable_stepForward {
 // hclCollidable_stepForward: 390 bytes.
 // Real name (PC_PDB_2019): hclCollidable::_stepForward
 // Declaration: void hclCollidable::_stepForward(float step)
@@ -24,7 +24,6 @@ namespace ns_hclCollidable_stepForward {
 
 // src: PC_PDB_2019 0x141ec0250
 
-class hclShape;
 
 class hclCollidable : public hkReferencedObject
 {
@@ -59,6 +58,5 @@ void hclCollidable::_stepForward(float step)
     rotation.m_vec.normalize<4, HK_ACC_23_BIT, HK_SQRT_IGNORE>();
     m_transform.getRotation().set(rotation);
 }
-}   // namespace ns_hclCollidable_stepForward
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")

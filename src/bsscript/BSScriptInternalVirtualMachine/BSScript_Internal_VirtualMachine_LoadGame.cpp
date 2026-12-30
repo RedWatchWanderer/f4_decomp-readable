@@ -14,6 +14,7 @@
 #include "BSScript_ICachedErrorMessage.h"
 #include "MemoryManager.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 inline void* operator new(size_t, void* apMemory) { return apMemory; }
 inline void operator delete(void*, void*) {}
@@ -206,10 +207,6 @@ public:
 };
 
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase
-{
-    void* Allocate(unsigned int auiSize) const;
-};
 
 template<class Key, class Value, class Entry, class Allocator, unsigned int PageSize, unsigned int Flags>
 class BSTBTreePolicy : public Allocator

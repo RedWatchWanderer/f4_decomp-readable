@@ -562,7 +562,6 @@ Obj* BSPCGamepadDevice_scalar_deleting_dtor(Obj* self, uint32_t flags) {
 }   // namespace ns_BSPCGamepadDevice_scalar_deleting_dtor
 
 // @f4 0x141b32140
-namespace ns_BSPCGamepadDeviceDelegate_scalar_deleting_dtor {
 // src: RTTI (??_7BSInputDevice@@6B@ vtable reference in the target).
 // The input device base object; only the fields the initializer touches are named.
 struct BSInputDevice {
@@ -602,7 +601,6 @@ BSInputDevice::BSInputDevice(int arg)
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
     }
 }
-}   // namespace ns_BSPCGamepadDeviceDelegate_scalar_deleting_dtor
 
 // @f4 0x141b321c0
 namespace ns_BSPCGamepadDeviceHandler_scalar_deleting_dtor {

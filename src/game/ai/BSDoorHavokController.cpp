@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include <stdint.h>
 #include "shared/ManagedObject.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x140e90a80
 namespace ns_BSDoorHavokController_CopyMembers {
@@ -587,7 +588,6 @@ void* BSDoorHavokController::BSDoorHavokController_scalar_deleting_dtor(unsigned
 
 // @f4 0x140e91220
 namespace ns_BSDoorHavokController_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSDoorHavokController_ms_RTTI;
 
 class BSDoorHavokController {

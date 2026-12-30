@@ -10,6 +10,8 @@
 #include "BSSpinLock.h"
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
+#include "types/TESObjectCELL.h"
+#include "Actor.h"
 
 // @f4 0x140494440
 namespace ns_TESWorldSpace_AddMultiBoundRef {
@@ -393,7 +395,6 @@ void TESWorldSpace::AddMultiBoundRef(TESObjectREFR* apRef)
 
 // @f4 0x14049d4a0
 namespace ns_FindClosestLandingZoneFunctor_IsLandingAreaClear {
-class TESObjectCELL;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -458,12 +459,6 @@ public:
     OBJ_REFR data;                      // c0
 };
 
-// src: RTTI (Actor: its TESObjectREFR base is at 0)
-class Actor : public TESObjectREFR
-{
-public:
-    float GetRadius() const;   // src: PC_PDB_2019 0x140d864d0
-};
 
 // src: PC_PDB_2019 (NiPointer<Actor>)
 template <class T>

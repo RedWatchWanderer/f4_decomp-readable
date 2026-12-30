@@ -245,7 +245,6 @@ void hknpThreadSafetyCheck::releaseWriteAccess()
 }   // namespace ns_hknpThreadSafetyCheck_releaseWriteAccess
 
 // @f4 0x1414b2a10
-namespace ns_hknpThreadSafetyCheck_setEnabled {
 // src: PC_PDB_2019 0x1414b2a10  hknpThreadSafetyCheck::setEnabled
 struct hknpThreadSafetyCheck
 {
@@ -258,7 +257,6 @@ void hknpThreadSafetyCheck::setEnabled(bool enabled)
 {
     this->enabled = enabled;
 }
-}   // namespace ns_hknpThreadSafetyCheck_setEnabled
 
 // @f4 0x1414b2a20
 extern void (*imp_DeleteCriticalSection)(void);

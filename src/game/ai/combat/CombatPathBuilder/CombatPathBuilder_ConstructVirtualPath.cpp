@@ -7,10 +7,11 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "shared/IPathBuilder.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSVirtualPathingNode.h"
+#include "types/CombatPathingRequest.h"
+#include "types/BSPathingDoor.h"
 
-class BSNavmeshInfo;
-class BSVirtualPathingNode;
-class CombatPathingRequest;
 
 template<class T, template<class> class RefCount>
 class BSTSmartPointer
@@ -43,22 +44,6 @@ struct PortalLocations
     BSPathingLocation Locations[2];
 };
 
-class BSPathingDoor : public BSIntrusiveRefCounted
-{
-public:
-    virtual void UnknownVirtual00();
-    virtual void UnknownVirtual01();
-    virtual void UnknownVirtual02();
-    virtual void UnknownVirtual03();
-    virtual void UnknownVirtual04();
-    virtual void UnknownVirtual05();
-    virtual void UnknownVirtual06();
-    virtual void UnknownVirtual07();
-    virtual void UnknownVirtual08();
-    virtual void UnknownVirtual09();
-    virtual bool GetThisSideDoorLoc(BSPathingLocation& arLocation) const;
-    virtual bool GetOtherSideDoorLoc(BSPathingLocation& arLocation) const;
-};
 
 template<>
 class BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>

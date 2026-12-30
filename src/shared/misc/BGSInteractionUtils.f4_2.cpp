@@ -6,6 +6,11 @@
 #include "shared/SubgraphIdentifier.h"
 #include "shared/BSTArrayIterator.h"
 #include "SEX.h"
+#include "types/ScrapHeap.h"
+#include "types/TESRace.h"
+#include "types/IAnimationEventDataForEachFunctor.h"
+#include "types/ClipGeneratorData.h"
+#include "types/BoundAnimationData.h"
 
 // @f4 0x140199410
 namespace ns_InteractionUtils_CollectActionIdlesAndInteractionData {
@@ -563,7 +568,6 @@ namespace InteractionUtils {
 
 // @f4 0x140199fd0
 namespace ns_InteractionUtils_CollectCombatData_SubgraphIdentifier {
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -640,7 +644,6 @@ public:
     const char* data;
 };
 
-class TESRace;
 
 
 struct Unknown_SubGraphArray;
@@ -663,10 +666,6 @@ public:
     ~AnimationEventDataFunctor_IAnimationEventDataForEachFunctor_dtor();
 };
 
-class IAnimationEventDataForEachFunctor : public AnimationEventDataFunctor_IAnimationEventDataForEachFunctor_dtor
-{
-
-};
 
 namespace AnimationEventLookupSingleton
 {
@@ -718,7 +717,6 @@ bool InteractionUtils::CollectCombatData(const TESRace& arRace, SEX aeSex, const
 
 // @f4 0x1401a1e60
 namespace ns_BSTArray_DestructItems_InteractionData {
-class ScrapHeap;
 extern void BSTArrayBase_dtor(BSTArrayBase*);
 
 template<class T, class Allocator>
@@ -735,8 +733,6 @@ public:
     }
 };
 
-class ClipGeneratorData;
-class BoundAnimationData;
 namespace AnimationSystemUtils {
     struct UtilsClipData;
 }

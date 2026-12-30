@@ -46,6 +46,10 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/Texture.h"
 #include "shared/NiColorA.h"
+#include "types/NiSearchPath.h"
+#include "types/NiStream.h"
+#include "types/ScrapHeap.h"
+#include "types/NiAlphaProperty.h"
 
 // @f4 0x141d097b0
 namespace ns_BSGraphics_WaitBufferUntilReady_bool {
@@ -784,11 +788,6 @@ inline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-// The page allocator of an object arena: pages from the game heap.  src: PC_PDB_2019 (class name)
-struct BSTObjectArenaHeapAlloc {
-    // BSTObjectArenaHeapAlloc::Deallocate  // src: PC_PDB_2019 0x141b137e0
-    void Deallocate(void* block) const;
-};
 
 namespace BSGraphics {
     class StructuredBuffer;
@@ -3182,30 +3181,7 @@ void BSGraphics::Renderer::ClearDepthStencil(ClearDepthStencilTarget aeClearFlag
 // @f4 0x141d0ba30
 namespace ns_BSGraphics_Renderer_CreateTriShape_NiStream {
 
-class NiSearchPath;
-class NiStream
-{
-public:
-    virtual ~NiStream();
-    struct {
-        unsigned int version;
-        char author[64], processScript[64], exportScript[64], maxFilePath[260];
-    } m_BSStreamHeader;
-    unsigned char m_kGroups[48];
-    unsigned int m_uiNifFileVersion, m_uiNifFileUserDefinedVersion;
-    char m_acFileName[260];
-    bool m_bSaveLittleEndian, m_bSourceIsLittleEndian;
-    NiSearchPath* m_pkSearchPath;
-    unsigned char m_kObjects[32], m_kObjectSizes[32], m_kTopObjects[32], m_kFixedStrings[32];
-    NiBinaryStream* m_pkIstr;
-};
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t, size_t);
-    void Deallocate(void*);
-};
 extern char MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
@@ -20359,11 +20335,6 @@ struct BSGeometrySegmentData {
     unsigned uiSegToZeroMap;
     bool bSegmentsChanged, bIgnoreSegments;
     void BSGeometrySegmentData_UpdateDrawData();
-};
-struct NiAlphaProperty {
-    char propertyState[0x28];
-    unsigned short m_uFlags;
-    unsigned char m_ucAlphaTestRef;
 };
 
 struct MatrixRows {

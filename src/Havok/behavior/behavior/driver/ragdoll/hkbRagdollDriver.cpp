@@ -13,6 +13,9 @@
 #include "shared/hkFixedArray.h"
 #include "shared/hkObj.h"
 #include "hkbContext.h"
+#include "types/hkbRagdollInterface.h"
+#include "types/hkbRagdollController.h"
+#include "types/hkaSkeletonUtils.h"
 
 // @f4 0x1416fd900
 namespace ns_hkbRagdollDriver_ctor {
@@ -527,8 +530,6 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
 class hkbCharacter;
-class hkbRagdollInterface;
-class hkbRagdollController;
 
 
 inline hkMemoryRouter& getMemoryRouter()
@@ -1011,7 +1012,6 @@ void hkbRagdollDriver::mapHighResPoseLocalToLowResPoseLocal(const hkQsTransformf
 }   // namespace ns_hkbRagdollDriver_mapHighResPoseLocalToLowResPoseLocal
 
 // @f4 0x1416ffa30
-namespace ns_hkbRagdollDriver_mapHighResPoseLocalToLowResPoseWorld {
 class hkaSkeleton : public hkReferencedObject {
 public:
   hkStringPtr m_name;
@@ -1029,18 +1029,6 @@ public:
   hkaSkeleton *m_skeletonB;
 };
 
-class hkaSkeletonUtils {
-public:
-  static void transformLocalPoseToModelPose(int numTransforms, const short *parentIndices,
-                                            const hkQsTransformf *__restrict poseLocal,
-                                            hkQsTransformf *__restrict poseModelOut);
-  static void transformModelPoseToWorldPose(int numTransforms, const hkQsTransformf &worldFromModel,
-                                            const hkQsTransformf *__restrict poseModel,
-                                            hkQsTransformf *__restrict poseWorldOut);
-  static void transformModelPoseToLocalPose(int numTransforms, const short *parentIndices,
-                                            const hkQsTransformf *__restrict poseModel,
-                                            hkQsTransformf *__restrict poseLocalOut);
-};
 
 class hkbCharacterSetup {
 public:
@@ -1091,7 +1079,6 @@ void hkbRagdollDriver::mapHighResPoseLocalToLowResPoseWorld(const hkQsTransformf
   hkDeallocateStack(lowResPoseModel, numLow);
   hkDeallocateStack(highResPoseModel, numHigh);
 }
-}   // namespace ns_hkbRagdollDriver_mapHighResPoseLocalToLowResPoseWorld
 
 // @f4 0x141700da0
 namespace ns_hkbRagdollDriver_discardRagdollPoseWS {

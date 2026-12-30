@@ -35,6 +35,9 @@
 #include <intrin.h>
 #include "shared/HandleManager.h"
 #include "shared/BGSEquipIndex.h"
+#include "types/TESObjectCELL.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BSInputDeviceManager.h"
 
 // @f4 0x140efb120
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -62,7 +65,6 @@ namespace ns_PlayerCharacter_UpdateMagnetism {
 // inferred from the calls and offsets in GetAutoAimActor (0x140efe5b0),
 // ActorTargetFinder (0x140f00900), its actor visitor (0x140f00bd0), and
 // CalculateMagnetism (0x140f014f0). The handle lookup follows 0x14000ab60.
-class TESObjectCELL;
 class NiNode;
 class AIProcess;
 class ActorKnowledge;
@@ -281,11 +283,6 @@ public:
     }
 };
 
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount
@@ -435,11 +432,6 @@ class ViewCaster : public ViewCasterBase
 {
 };
 
-class BSInputDeviceManager
-{
-public:
-    bool IsGamepadConnected();  // IsGamepadConnected
-};
 
 template <class HandleType> class BSPointerHandleManager;
 template <> class BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >

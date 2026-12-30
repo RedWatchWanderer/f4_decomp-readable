@@ -1,3 +1,4 @@
+#include "types/hkRefCountedProperties.h"
 #define HK_DISABLE_MATH_CONSTRUCTORS
 extern "C" {
 extern const unsigned int hknpShapeKeyPath_usedBitsMaskTable[33];
@@ -143,7 +144,6 @@ struct hknpCollisionQueryType {
 struct hknpCollisionDispatchType {
   enum Enum {};
 };
-class hkRefCountedProperties;
 class hknpShapeKeyMask;
 class hknpCollisionQueryDispatcherBase;
 class hknpTriangleShape;

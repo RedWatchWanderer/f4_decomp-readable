@@ -8,6 +8,8 @@
 #include "shared/PolymorphicObject.h"
 #include "shared/Filter.h"
 #include "BSScrapArray.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/PathingRequestSafeStraightLine.h"
 
 // @f4 0x1407a6630
 namespace ns_PathBuilderSafeStraightLine_BuildPathToSafeStraightLine {
@@ -25,7 +27,6 @@ struct Triangle {
     float height;
     unsigned int flags, cover;
 };
-struct BSNavmeshInfo;
 struct BSNavmesh {
     virtual ~BSNavmesh();
     long refCount;
@@ -185,8 +186,6 @@ bool PathBuilderSafeStraightLine_BuildPathToSafeStraightLine(Request* const& req
 }   // namespace ns_PathBuilderSafeStraightLine_BuildPathToSafeStraightLine
 
 // @f4 0x1407a6b10
-namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestSafeStraightLine {
-class PathingRequestSafeStraightLine;
 class PathBuilderSafeStraightLine
 {
 public:
@@ -227,7 +226,6 @@ AutoRegisterPathBuilderFactory<Request, Builder>::AutoRegisterPathBuilderFactory
 }
 
 template AutoRegisterPathBuilderFactory<PathingRequestSafeStraightLine, PathBuilderSafeStraightLine::PathBuilderSafeStraightLinePath>::AutoRegisterPathBuilderFactory(unsigned int);
-}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestSafeStraightLine
 
 // @f4 0x1407a6c00
 namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestSafeStraightLine {

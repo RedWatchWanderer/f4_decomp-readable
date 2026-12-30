@@ -7,6 +7,7 @@
 #include "shared/FormFactoryBase.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
+#include "types/SCRIPT_HEADER.h"
 
 // @f4 0x1404e29b0
 namespace ns_Script_CompileAndRun {
@@ -52,15 +53,6 @@ namespace ns_Script_CompilePartialScript {
 
 class TESFileArray;
 
-struct SCRIPT_HEADER {
-    uint32_t variableCount;
-    uint32_t refObjectCount;
-    uint32_t dataSize;
-    uint32_t lastID;
-    bool isQuestScript;
-    bool isMagicEffectScript;
-    bool isCompiled;
-};
 
 class Script;
 enum COMPILER_NAME : int;

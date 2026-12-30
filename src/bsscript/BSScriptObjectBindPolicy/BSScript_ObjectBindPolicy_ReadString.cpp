@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include <stdlib.h>
 #include <new>
+#include "types/ScrapHeap.h"
 
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -29,12 +30,6 @@ public:
     void* pData;
 };
 
-// src: PC_PDB_2019 (class name)
-class ScrapHeap {
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-    void Deallocate(void* apMemory);
-};
 
 // src: PC_PDB_2019 (class name)
 class BSStorage {

@@ -1,6 +1,7 @@
 // Functions of Havok/physics/internal/collide/shape/composite/mesh/extern/hknpExternMeshShape in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hknpExternMeshShapeGeometry.h"
 
 // @f4 0x14165d250
 namespace ns_hknpExternMeshShape_buildBoundingVolume {
@@ -148,13 +149,6 @@ struct hknpExternMeshShapeData : hkReferencedObject {
     void *m_simdTreeData;
     hknpExternMeshShapeBuildContext *m_buildContext;
     hknpExternMeshShapeData();
-};
-class hknpExternMeshShapeGeometry : public hkReferencedObject {
-  public:
-    virtual int getNumTriangles() const = 0;
-    virtual void getTriangleVertices(int, hkVector4f *) const = 0;
-    virtual hkUint16 getTriangleShapeTag(int) const = 0;
-    virtual bool isMutable() const = 0;
 };
 class hknpExternMeshShape {
   public:

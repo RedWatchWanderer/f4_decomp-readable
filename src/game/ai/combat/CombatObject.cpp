@@ -29,6 +29,7 @@
 #include "BSTSingletonImplicit.h"
 #include "shared/BGSSaveGameBuffer.h"
 #include "BSTSingletonSDM.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x14108a530
 namespace ns_CombatObjectBase_dtor {
@@ -935,10 +936,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int &uiCRC, unsigned int uiData, unsigned int uiSeed);
 }
 
-class BGSLoadGameBuffer {
-public:
-  void LoadDataEndian(void *apData, unsigned int auiSize, unsigned int auiAlign);
-};
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
@@ -1056,10 +1053,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int &uiCRC, unsigned int uiData, unsigned int uiSeed);
 }
 
-class BGSLoadGameBuffer {
-public:
-  void LoadDataEndian(void *apData, unsigned int auiSize, unsigned int auiAlign);
-};
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
@@ -1304,10 +1297,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 };
 
 
-class BGSLoadGameBuffer {
-public:
-  void LoadDataEndian(void *apData, unsigned int auiSize, unsigned int auiAlign);
-};
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
@@ -1458,10 +1447,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int &uiCRC, unsigned int uiData, unsigned int uiSeed);
 }
 
-class BGSLoadGameBuffer {
-public:
-  void LoadDataEndian(void *apData, unsigned int auiSize, unsigned int auiAlign);
-};
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
@@ -1566,10 +1551,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int &uiCRC, unsigned int uiData, unsigned int uiSeed);
 }
 
-class BGSLoadGameBuffer {
-public:
-  void LoadDataEndian(void *apData, unsigned int auiSize, unsigned int auiAlign);
-};
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
@@ -1801,10 +1782,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 };
 
 
-class BGSLoadGameBuffer {
-public:
-  void LoadDataEndian(void *apData, unsigned int auiSize, unsigned int auiAlign);
-};
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
@@ -2103,7 +2080,6 @@ protected:
     void ExpandBuffer(unsigned int auiSize);
 };
 
-class BGSLoadGameBuffer;
 class BGSLoadFormBuffer;
 
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {
@@ -2191,7 +2167,6 @@ protected:
     void ExpandBuffer(unsigned int auiSize);
 };
 
-class BGSLoadGameBuffer;
 class BGSLoadFormBuffer;
 
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {

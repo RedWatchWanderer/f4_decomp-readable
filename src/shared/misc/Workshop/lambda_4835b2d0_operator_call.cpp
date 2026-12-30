@@ -3,21 +3,16 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <new>
+#include "types/BGSKeyword.h"
+#include "types/TESFullName.h"
 
 class BGSConstructibleObject;
-class BGSKeyword;
 #include "TESForm.h"
 #include <string.h>
-class BGSKeyword : public TESForm {};
 class BGSListForm : public TESForm
 {
 public:
     int GetItemIndex(const TESForm*) const;
-};
-class TESFullName
-{
-public:
-    static const char* GetFullName(const TESForm*);
 };
 
 // Fields used by the recipe and source-list comparisons in 0x140221670.

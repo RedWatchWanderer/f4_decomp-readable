@@ -3,12 +3,12 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkCriticalSection.h"
 
 // @f4 0x141f23020
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
-namespace ns_hkcdPlanarGeometryPlanesCollection_applyTransform {
 // src: PC_PDB_2019 0x141f23020 (name, params, unit, layouts)
 // src: Havok 2013.2 hkcdPlanarGeometryPlanesCollection.cpp:229-357 (discretizeRot, computeRotationMatrix, applyTransform)
 // src: Havok 2014.1.0 hkcdPlanarGeometryPlanesCollection.h/.inl (class layout, Bounds, convertWorldPosition, convertWorldDirection)
@@ -22,7 +22,6 @@ namespace ns_hkcdPlanarGeometryPlanesCollection_applyTransform {
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #endif
 
-class hkCriticalSection;
 
 // src: Havok 2014.1.0 hkcdPlanarGeometryPlanesCollection.h:21, .inl:94-118
 class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject
@@ -146,7 +145,6 @@ void hkcdPlanarGeometryPlanesCollection::applyTransform(const hkQTransform& tran
         p.setExactEquation(iN, iO, simplifyEquations);
     }
 }
-}   // namespace ns_hkcdPlanarGeometryPlanesCollection_applyTransform
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")

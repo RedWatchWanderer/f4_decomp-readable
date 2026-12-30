@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "Actor.h"
+#include "types/EffectItem.h"
 
 // @f4 0x140c59080
 namespace ns_CureEffect_InstantiateCureDisease {
@@ -22,9 +23,7 @@ struct ScopedMemoryContext
 
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
-class Actor;
 class MagicItem;
-class EffectItem;
 
 class ActiveEffect
 {
@@ -100,7 +99,6 @@ inline MemoryManager& MemoryManager::Instance()
 }
 
 class MagicItem;
-class EffectItem;
 
 // src: PC_PDB_2019 (class name)
 class ActiveEffect {
@@ -195,7 +193,6 @@ inline MemoryManager& MemoryManager::Instance()
 }
 
 class MagicItem;
-class EffectItem;
 
 // src: PC_PDB_2019 (class name)
 class ActiveEffect {

@@ -6,6 +6,11 @@
 #include <math.h>
 #include <cmath>
 #include "MemoryManager.h"
+#include "types/NiStream.h"
+#include "types/NiFloatKey.h"
+#include "types/NiBoolKey.h"
+#include "types/NiFloatData.h"
+#include "types/NiBoolData.h"
 
 // @f4 0x141c5d050
 namespace ns_NiPSysEmitterCtlr_CopyMembers {
@@ -105,11 +110,6 @@ void Owner::NiPSysEmitterCtlr_CopyMembers(Dst* dst, void* arg)
 
 // @f4 0x141c5d120
 namespace ns_NiPSysEmitterCtlr_LinkObject {
-class NiStream {
-public:
-    char header[0x200];
-    unsigned m_uiNifFileVersion;
-};
 class NiObject {
 public:
     virtual ~NiObject();
@@ -121,10 +121,6 @@ public:
         if (!count) DeleteThis();
     }
 };
-class NiFloatKey;
-class NiBoolKey;
-class NiFloatData;
-class NiBoolData;
 class NiFloatInterpolator;
 class NiBoolInterpolator;
 class NiPSysModifierCtlr;

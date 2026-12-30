@@ -1,8 +1,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
-class hkMeshVertexBuffer:public hkReferencedObject {};
-class hkMeshMaterial:public hkReferencedObject {};
+#include "types/hkMeshVertexBuffer.h"
+#include "types/hkMeshMaterial.h"
 class hkMemoryMeshShape {public:struct Section {
  hkRefPtr<hkMeshVertexBuffer> m_vertexBuffer;
  hkRefPtr<hkMeshMaterial> m_material;

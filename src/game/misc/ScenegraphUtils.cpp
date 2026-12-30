@@ -12,6 +12,10 @@
 #include "NiTransform.h"
 #include "shared/NiTFlags.h"
 #include "shared/NiTObjectArray.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
+#include "types/BSGeometry.h"
+#include "types/BSFadeNode.h"
 
 // @f4 0x140d56250
 namespace ns_ScenegraphUtils_IsRigidBodyActive {
@@ -331,14 +335,10 @@ namespace ns_BSVisit_TraverseScenegraphAVObjects_FindCollisionObjectFunctor {
 class NiAVObject;
 class NiNode;
 class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
 
 
 class NiRTTI;
-class BSGeometry;
 class NiSwitchNode;
-class BSFadeNode;
 
 // Slot names follow which classes override them in the vtables
 // (NiNode: IsNode, NiSwitchNode: IsSwitchNode, BSFadeNode: IsFadeNode at 0x30).

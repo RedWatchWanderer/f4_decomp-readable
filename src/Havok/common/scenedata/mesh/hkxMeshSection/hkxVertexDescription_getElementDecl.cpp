@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "havok_base.h"
+#include "types/hkStringPtr.h"
 
 // src: Havok 2014.1.0 SDK, Common/SceneData/Mesh/hkxVertexDescription.h and hkxVertexDescription.inl,
 // Common/Base/Container/Array/hkArray.h and hkArray.inl, Common/Base/Container/String/hkStringPtr.h,
@@ -31,11 +32,6 @@ private:
     STORAGE m_storage;
 };
 
-class hkStringPtr
-{
-private:
-    const char* m_stringAndFlag;
-};
 
 
 template <typename T>

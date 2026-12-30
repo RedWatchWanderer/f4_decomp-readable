@@ -5,6 +5,7 @@
 #include "Setting.h"
 #include "shared/BGSSaveLoadBuffer.h"
 #include "BSPointerHandle.h"
+#include "types/BGSLoadFormBuffer.h"
 
 // @f4 0x1412478b0
 namespace ns_HorseCameraState_SaveGame {
@@ -225,7 +226,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 };
 
-class BGSLoadFormBuffer;
 
 // src: PDB 1.10.155 (the virtual destructor, SaveGame, LoadGame and Revert in slots 14 to 16; the size, 0x28)
 class TESCameraState

@@ -1,6 +1,9 @@
 // Functions of Havok/physics/constraint/data/hkpConstraintDataUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkpTwistLimitConstraintAtom.h"
+#include "types/hkpConeLimitConstraintAtom.h"
+#include "types/hkpAngLimitConstraintAtom.h"
 
 // @f4 0x1417bfe30
 namespace ns_hkpConstraintDataUtils_loosenConstraintLimits {
@@ -17,23 +20,6 @@ struct hkpSetLocalTransformsConstraintAtom {
     hkUint16 m_type;
     hkTransformf m_transformA;
     hkTransformf m_transformB;
-};
-struct hkpTwistLimitConstraintAtom {
-    hkUint16 m_type;
-    hkUint8 m_isEnabled, m_twistAxis, m_refAxis;
-    hkReal m_minAngle, m_maxAngle, m_angularLimitsTauFactor;
-    hkUint8 m_padding[12];
-};
-struct hkpConeLimitConstraintAtom {
-    hkUint16 m_type;
-    hkUint8 m_isEnabled, m_twistAxisInA, m_refAxisInB, m_angleMeasurementMode, m_memOffsetToAngleOffset;
-    hkReal m_minAngle, m_maxAngle, m_angularLimitsTauFactor;
-    hkUint8 m_padding[12];
-};
-struct hkpAngLimitConstraintAtom {
-    hkUint16 m_type;
-    hkUint8 m_isEnabled, m_limitAxis;
-    hkReal m_minAngle, m_maxAngle, m_angularLimitsTauFactor;
 };
 class hkpRagdollConstraintData : public hkpConstraintData {
 public:

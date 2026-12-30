@@ -19,6 +19,8 @@
 #include "BSTArray_inst.h"
 #include <intrin.h>
 #include "shared/BSPathingLockData.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSNavmeshInfo.h"
 
 
 // The engine's handle wrapper: its copy constructor is user-written, so a handle passed by value goes through a copy.
@@ -36,7 +38,6 @@ namespace ActorValueEvents {
 }
 class BGSInventoryList;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 class ExtraDataList;
 struct LOADED_REF_DATA;
 namespace BGSInventoryListEvent {
@@ -46,7 +47,6 @@ class TESObjectCELL;
 class TESWorldSpace;
 class TESObjectREFR;
 class Actor;
-class BSNavmeshInfo;
 class NiNode;
 class BSTArrayHeapAllocator;
 template<class T0, class T1> class BSTArray;

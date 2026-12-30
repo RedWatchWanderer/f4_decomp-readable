@@ -39,6 +39,14 @@
 #include "shared/HeldObject.h"
 #include "shared/OwnedObject.h"
 #include "fields/BGSGrassManager.h"
+#include "types/BGSGrassManager.h"
+#include "types/BSIOStreamTraits.h"
+#include "types/BSGrassShaderProperty.h"
+#include "types/NiNode.h"
+#include "types/BSInstanceTriShape.h"
+#include "types/BSGeometry.h"
+#include "types/NiProperty.h"
+#include "types/NiShadeProperty.h"
 
 // @f4 0x14018f7d0
 namespace ns_BGSGrassManager_lambda_3917b636_operator_call {
@@ -119,13 +127,8 @@ BGSQueuedGrassModelHandles* ConstructBGSQueuedGrassModelHandles(BGSQueuedGrassMo
 
 // @f4 0x14018fe50
 namespace ns_BGSGrassManager_dtor {
-class BGSGrassManager;
 class MemoryManager;
 void BGSGrassManager_dtor(uint8_t *self);
-class BGSGrassManager {
-public:
-    void Clear();
-};
 class MemoryManager {
     friend void BGSGrassManager_dtor(uint8_t *self);
 public:
@@ -291,13 +294,6 @@ extern void TESObjectCELL_GetDataXandY(const TESObjectCELL *, int &, int &);
 extern GrassArray<CellGrassData *> *ExtraDataList_GetGrassHandleArray(ExtraDataList *, bool);
 extern CellGrassData *TESObjectCELL_GetGrassData(TESObjectCELL *, BSInstanceTriShape *);
 extern int BSsprintf_char_uint64(char *, size_t, const char *, ...);
-class BSIOStreamTraits {
-public:
-  void *spStream;
-  bool bValid;
-  BSFixedString FileName;
-  unsigned Read(void *, unsigned) throw();
-};
 namespace BSResource {
 class Location;
 }
@@ -601,15 +597,7 @@ extern "C" void BGSGrassManager_SetEnabled(void* self, uint8_t flag)
 }   // namespace ns_BGSGrassManager_SetEnabled
 
 // @f4 0x140191d60
-namespace ns_BGSGrassManager_UpdateGrassRadius {
-class BSGrassShaderProperty { public: static void SetFadeParameters(float, float, float, float); };
 
-class BGSGrassManager {
-public:
-    char pad[0x58];
-    float fGrassRadius;
-    void UpdateGrassRadius();
-};
 
 extern float fGrassFadeRange_uValue_str;
 extern float fGrassStartFadeDistance_uValue_str;
@@ -624,7 +612,6 @@ void BGSGrassManager::UpdateGrassRadius() {
     if (nearFade > fGrassRadius) nearFade = fGrassRadius;
     BSGrassShaderProperty::SetFadeParameters(0.0f, 0.0f, nearFade, fGrassRadius);
 }
-}   // namespace ns_BGSGrassManager_UpdateGrassRadius
 
 // @f4 0x140191dc0
 namespace ns_BGSGrassManager_CreateCellGrassDirectory {
@@ -918,7 +905,6 @@ template <class Traits> struct REntryCache {
   template <class F> ResourceEntry *Acquire(const ID &, const F &);
 };
 } // namespace BSResource
-class NiNode;
 template <class T> struct NiPointer {
   T *ptr;
   NiPointer() : ptr(0) {}
@@ -1125,7 +1111,6 @@ public:
   template <class F> ResourceEntry *Acquire(const ID &, const F &);
 };
 } // namespace BSResource
-class NiNode;
 template <class T> class NiPointer {
 public:
   T *ptr;
@@ -2517,9 +2502,6 @@ Owner::~Owner()
 }   // namespace ns_BGSQueuedGrassModelHandles_dtor
 
 // @f4 0x1401955f0
-namespace ns_GrassType_dtor {
-class NiNode;
-template <class T> class NiPointer;
 
 namespace BSModelDB {
 struct DBTraits;
@@ -2563,7 +2545,6 @@ public:
 
 extern BSResource::EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-class BSInstanceTriShape;
 class GrassType {
 public:
     ~GrassType();
@@ -2585,7 +2566,6 @@ GrassType::~GrassType() {
         }
     }
 }
-}   // namespace ns_GrassType_dtor
 
 // @f4 0x140195670
 namespace ns_BSResource_LooseFileLocation_dtor {
@@ -3839,72 +3819,12 @@ void* Unsigned___int64GrassTypeEntryAllocator::BSTScatterTableHeapAllocator_Allo
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_GrassType
 
 // @f4 0x140196590
-namespace ns_BSGeometry_AttachProperty_NiShadeProperty {
 
 
 
-class BSGeometry;
 
-// src: PDB 1.10.155 (class names and base classes)
-class NiProperty : public NiRefObject
-{
-};
 
-class NiShadeProperty : public NiProperty
-{
-public:
-    virtual void GetRTTI();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void Type();
-    virtual void Update();
-    // src: PDB 1.10.155 (virtual function name, vtable slot 42)
-    virtual bool SetupGeometry(BSGeometry*);
-};
 
-class BSGeometry
-{
-public:
-    void AttachProperty(NiShadeProperty* apProp);
-
-    uint8_t unknown000[0x130];
-    NiPointer<NiProperty> spProperties[2];   // src: PDB 1.10.155 (member name and type)
-};
 
 // src: PC_PDB_2019 0x140196590 (function name)
 // src: PDB 1.10.155 (parameter name)
@@ -3916,7 +3836,6 @@ void BSGeometry::AttachProperty(NiShadeProperty* apProp)
     }
     spProperties[1] = apProp;
 }
-}   // namespace ns_BSGeometry_AttachProperty_NiShadeProperty
 
 // @f4 0x1401965f0
 namespace ns_BSTObjectArena_Begin_NiNode {

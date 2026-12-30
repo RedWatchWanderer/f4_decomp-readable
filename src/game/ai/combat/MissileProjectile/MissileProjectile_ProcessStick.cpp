@@ -8,6 +8,7 @@
 #include <emmintrin.h>
 #include "shared/HandleManager.h"
 #include "TESForm.h"
+#include "types/BGSKeyword.h"
 namespace TransformMath {
 static inline __m128 SplatX(__m128 v) { return _mm_shuffle_ps(v, v, _MM_SHUFFLE(0,0,0,0)); }
 static inline __m128 SplatY(__m128 v) { return _mm_shuffle_ps(v, v, _MM_SHUFFLE(1,1,1,1)); }
@@ -32,7 +33,6 @@ static inline __m128 Neg(__m128 v) { return _mm_sub_ps(_mm_setzero_ps(), v); }
 
 class NiNode;
 class BGSProjectile;
-class BGSKeyword;
 class TBO_InstanceData;
 class TESBoundObject;
 class hknpBSWorld;

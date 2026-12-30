@@ -2,19 +2,13 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
+#include "types/BGSSaveGameBuffer.h"
 
-class BGSSaveGameBuffer;
 class BSTempEffect;
 
 enum TEMP_EFFECT_TYPE;
 
 
-// Writes values into a save game
-class BGSSaveGameBuffer {
-public:
-    void SaveVariableSizedValue(unsigned int auiValue);
-    void SaveDataEndian(const void* apData, unsigned int auiSize, unsigned int auiAlignment, unsigned int auiFlags);
-};
 
 // A short-lived visual effect attached to a reference
 class BSTempEffect {

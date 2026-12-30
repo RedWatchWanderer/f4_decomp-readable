@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpMaterialLibrary.h"
 
 // @f4 0x141a8a490
 namespace ns_hknpCharacterProxy_refreshManifold {
@@ -11,7 +12,6 @@ namespace ns_hknpCharacterProxy_refreshManifold {
 
 extern "C" const hkVector4f g_vectorfConstants_2_m128_f32_0;  // the constant vector passed as the cast path
 
-class hknpMaterialLibrary;
 
 // src: PDB 1.10.155
 struct hknpMaterialId : public hkHandle<hkUint16, 0xffff, struct hknpMaterialIdBaseDiscriminant>
@@ -415,7 +415,6 @@ struct hknpWorld {
     }
 };
 
-class hknpShape;
 class hknpCharacterProxy : public hkReferencedObject {
   public:
     struct Contact {

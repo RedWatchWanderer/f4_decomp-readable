@@ -2,6 +2,9 @@
 #include <intrin.h>
 #include "fields/BGSProcedureRangeExecState.h"
 #include "shared/BSPathingStreamRead.h"
+#include "AITimeStamp.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "BSPathingLocation.h"
 typedef uint64_t vfunc_t(...);
 
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -17,23 +20,8 @@ uint8_t BSTArrayBase_ctor(uint8_t *);
 #include "BSSpinLock.h"
 #include <new>
 
-class AITimeStamp;
-class BGSLoadGameBuffer;
-class BSPathingLocation;
 class MemoryManager;
 void BGSProcedureRangeExecState_LoadGame(uint8_t *self,uint8_t *a1,uint8_t *a2);
-class AITimeStamp {
-public:
-    void LoadGame(::BGSLoadGameBuffer *);
-};
-class BGSLoadGameBuffer {
-public:
-    void LoadDataEndian(void *, unsigned int, unsigned int);
-};
-class BSPathingLocation {
-public:
-    void Read(::BSPathingStreamRead &);
-};
 class MemoryManager {
     friend void ::BGSProcedureRangeExecState_LoadGame(uint8_t *self,uint8_t *a1,uint8_t *a2);
 public:

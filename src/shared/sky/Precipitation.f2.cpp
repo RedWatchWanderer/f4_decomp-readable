@@ -9,10 +9,13 @@
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include <xmmintrin.h>
+#include "types/BSGeometry.h"
+#include "types/BGSSaveLoadGame.h"
+#include "types/ShadowSceneNode.h"
+#include "types/TESWaterSystem.h"
 
 // @f4 0x140649480
 namespace ns_Precipitation_Update {
-class BSGeometry : public NiRefObject {};
 
 template <class T> class NiPointer {
 public:
@@ -83,23 +86,6 @@ public:
   bool HasFlag(unsigned flag) const { return (uiFlags & flag) > 0u; }
   bool HidePrecipitation() const { return eMode != 3 || HasFlag(4); }
   static Sky *GetInstance();
-};
-class BGSSaveLoadGame {
-public:
-  char pad00[0x360];
-  unsigned iGlobalFlags;
-};
-class ShadowSceneNode {
-public:
-  char pad00[0x2f8];
-  float fWorldWetnessLevel;
-  float fWorldRainLevel;
-};
-class TESWaterSystem {
-public:
-  char pad00[0xbf];
-  bool bWaterRipplesEnabled;
-  void ToggleWaterRipples(bool, float);
 };
 extern BGSSaveLoadGame *pSaveLoadGame;
 extern ShadowSceneNode *BSShaderManager_St;

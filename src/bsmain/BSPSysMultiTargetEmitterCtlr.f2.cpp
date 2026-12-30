@@ -2,15 +2,16 @@
 #include "f4_common.h"
 #include <math.h>
 #include <float.h>
+#include "types/NiCamera.h"
+#include "types/NiPSysModifier.h"
+#include "types/NiTimeController.h"
+#include "types/NiInterpolator.h"
+#include "types/NiUpdateData.h"
 
 // @f4 0x141ce5610
 namespace ns_BSPSysMultiTargetEmitterCtlr_Update {
 // src: PC_PDB_2019 0x141ce5610
 
-class NiCamera;
-class NiPSysModifier;
-class NiTimeController;
-class NiInterpolator;
 
 class NiObjectNET {
 public:
@@ -170,15 +171,6 @@ public:
     virtual bool Update(float afTime, NiObjectNET* apInterpTarget, float& arValue);
 };
 
-class NiUpdateData {
-public:
-    float fTime;
-    uint32_t uiPad04;
-    NiCamera* pCamera;
-    uint32_t Flags;
-    uint32_t RenderObjects;
-    uint32_t FadeNodeDepth;
-};
 
 class NiPSysEmitterCtlr {
 public:

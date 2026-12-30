@@ -9,15 +9,18 @@
 #include "shared/NiQuaternion.h"
 #include "shared/OwnedRef.h"
 #include "NiPointer.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiRotData.h"
+#include "NiObjectNET.h"
+#include "types/NiInterpolator.h"
+#include "types/NiKeyBasedInterpolator.h"
 
 // @f4 0x141c434e0
 namespace ns_NiQuaternionInterpolator_CopyMembers {
-class NiCloningProcess;
 
 
 
 class NiQuaternionInterpolator;
-struct NiRotData;
 
 class NiKeyBasedInterpolator
 {
@@ -40,9 +43,6 @@ public:
     uint32_t m_uiLastIdx;
 };
 
-struct NiRotData : NiRefObject
-{
-};
 
 // src: PC_PDB_2019 0x141c434e0 (function name)
 // src: PDB 1.10.155 (parameter names, class names, member names, member types, base classes)
@@ -276,18 +276,7 @@ static_assert(sizeof(NiKeyBasedInterpolator) == 24, "layout");
 
 extern const NiQuaternion NiInterpolator_INVALID_QUATERNION;
 
-class NiRotData;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() {}
-    NiPointer(T* ptr) : m_ptr(ptr) {}
-
-private:
-    T* m_ptr;
-};
 
 class NiQuaternionInterpolator : public NiKeyBasedInterpolator
 {
@@ -768,20 +757,11 @@ void NiQuaternionInterpolator_Update_NiColorA(void)
 // @f4 0x141c44030
 namespace ns_NiQuaternionInterpolator_Update_NiPoint3 {
 // src: PC_PDB_2019 0x141c44030
-class NiObjectNET;
 
-class NiInterpolator
-{
-public:
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, bool& bValue);
-};
 
 // The base Update overloads share one implementation.
 extern bool NiInterpolator_Update_NiPoint3(NiInterpolator* interpolator, float fTime, NiObjectNET* pkInterpTarget, bool& bValue);
 
-class NiKeyBasedInterpolator : public NiInterpolator
-{
-};
 
 class NiQuaternionInterpolator : public NiKeyBasedInterpolator
 {

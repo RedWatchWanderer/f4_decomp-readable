@@ -26,6 +26,15 @@
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/BSTArrayIterator.h"
 #include "BSTEventSource.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/ExtraDataList.h"
+#include "TESObjectREFR.h"
+#include "types/BGSStoryTeller.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BGSKeyword.h"
+#include "types/TESTopic.h"
+#include "types/TESTopicInfo.h"
 
 // @f4 0x140f058c0
 #pragma push_macro("BSSIMPLELIST_SPECIAL_MEMBERS")
@@ -260,8 +269,6 @@ class TESFaction;
 class TESObjectCELL;
 class BGSInventoryList;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
-struct LOADED_REF_DATA;
 namespace BGSInventoryListEvent {
     struct Event;
 }
@@ -327,7 +334,6 @@ enum DETECTION_PRIORITY
     DETECTION_PRIORITY_NORMAL = 3
 };
 
-class ExtraDataList;
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
                       public BSTEventSink<BSActiveGraphIfInactiveEvent>,
@@ -574,19 +580,7 @@ public:
 };
 
 
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; its own members are not used here)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    // src: PC_PDB_2019 0x14040f6f0
-    float GetDistanceSqFromReference(const TESObjectREFR* apRef, bool abNoDisabled, bool abIgnoreWorld,
-        bool abIgnoreZ) const;
-};
 
-// src: RTTI (Actor: its TESObjectREFR base is at 0; its own members are not used here)
-class Actor : public TESObjectREFR
-{
-};
 
 // src: PC_PDB_2019 (NiPointer<Actor>)
 template <class T>
@@ -800,7 +794,6 @@ public:
 };
 extern PlayerCharacter *pPlayer_2;
 extern ViewCasterBase *BSTSingletonSDMBase_pinstanceS_ViewCaster;
-class BGSStoryTeller;
 extern BGSStoryTeller *BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 extern float fCommentOnPlayerKnockingThings_uValue_str, fTriggerAvoidPlayerDistance_uValue_str, fCommentOnPlayerActionsTimer_uValue_str;
 extern unsigned ActorRelativeToPlayer_uiFront, ActorRelativeToPlayer_uiCount[];
@@ -810,11 +803,7 @@ struct NearbyActor {
 };
 extern NearbyActor ActorRelativeToPlayer_ActorsA[][64];
 enum PLAYER_ACTION : int { kNoAction = 0 };
-class BGSDialogueBranch;
-class BGSKeyword;
 class TESIdleForm;
-class TESTopic;
-class TESTopicInfo;
 // Priorities, behaviors, idle IDs and dialogue codes pass as 32-bit integers.
 extern bool AIProcess_GetGreetingFlag(AIProcess const *self);
 extern int Actor_RequestDetectionLevel(Actor *self, Actor *apTarget, int aePriority);

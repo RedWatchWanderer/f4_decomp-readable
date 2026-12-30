@@ -1,8 +1,8 @@
 #include "f4_common.h"
 #include "hkbContext.h"
 #include "shared/hkbEventProperty.h"
+#include "types/hkbEventPayload.h"
 
-struct hkbEventPayload;
 class hkbNode;
 
 

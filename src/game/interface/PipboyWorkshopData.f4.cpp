@@ -17,6 +17,8 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x140c48880
 namespace ns_PipboyWorkshopData_DoClearSink {
@@ -69,7 +71,6 @@ struct OBJ_REFR {
 };
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 // src: PC_PDB_2019 BGSInventoryListEvent
 struct BGSInventoryListEvent {
     struct Event;
@@ -571,7 +572,6 @@ BSEventNotifyControl PipboyWorkshopData::ProcessEvent(const Workshop::WorkshopMo
 // @f4 0x140c492b0
 namespace ns_PipboyWorkshopData_PopulateEntry_BGSDefaultObject {
 // src: PC_PDB_2019 0x140c492b0
-class TESObjectREFR;
 class PipboyArray;
 
 class ActorValueInfo
@@ -647,7 +647,6 @@ namespace ns_PipboyWorkshopData_PopulateEntry_BSFixedStringCS {
 class BSFixedStringCS {
     const char* data;
 };
-class BGSKeyword;
 
 class BGSKeywordForm {
 public:

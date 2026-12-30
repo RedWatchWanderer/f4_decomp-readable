@@ -7,6 +7,9 @@
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
 #include "shared/IPathBuilderFactoryBase.h"
+#include "types/BSVirtualPathingNode.h"
+#include "types/BSPathingNode.h"
+#include "types/PathingRequestStopMoving.h"
 
 // @f4 0x140799fe0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -62,8 +65,6 @@ class PathingRequestRotate : public BSPathingRequest
 public:
 };
 
-class BSVirtualPathingNode;
-class BSPathingNode;
 template <int N> class BSTSmallArrayHeapAllocator;
 template <> class BSTSmallArrayHeapAllocator<1>
 {
@@ -150,11 +151,6 @@ public:
     volatile long iRefCount;                     // 0x8
 };
 
-class PathingRequestStopMoving : public BSPathingRequest
-{
-public:
-    static unsigned int GetClassType();          // 0x140798c50
-};
 
 // BSPathingSolution: no vtable, reference count at +0
 class BSPathingSolution

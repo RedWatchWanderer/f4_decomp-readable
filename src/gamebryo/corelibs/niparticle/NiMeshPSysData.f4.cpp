@@ -12,6 +12,8 @@
 #include "shared/NiTObjectArray.h"
 #include "shared/NiTMallocInterface.h"
 #include "shared/NiTPrimitiveArray.h"
+#include "types/NiNode.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x141c66800
 namespace ns_NiMeshPSysData_ctor_ushort {
@@ -145,7 +147,6 @@ NiMeshPSysData::NiMeshPSysData(unsigned short usMaxNumParticles,
 // @f4 0x141c66a60
 namespace ns_NiMeshPSysData_dtor {
 void NiFree(void*);
-class NiNode:public NiAVObject {};
 template<class T,class Alloc> class NiTArray {
 public:
  virtual ~NiTArray(){NiFree(m_pBase);}
@@ -375,7 +376,6 @@ struct NiParticleInfo
 
 class NiQuaternion;
 class NiPoint3;
-class NiColorA;
 class NiPSysData
 {
 public:
@@ -553,9 +553,6 @@ void NiMeshPSysData::SetActiveVertexCount(unsigned short usActive)
 // @f4 0x141c672f0
 namespace ns_NiMeshPSysData_AddToPool {
 
-class NiAVObject : public NiRefObject
-{
-};
 
 
 template <class T, class Allocator>

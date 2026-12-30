@@ -9,6 +9,8 @@
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "shared/CFilter.h"
 #include "OBJ_REFR.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSPrimitive.h"
 
 // src: PDB 1.10.155 (BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > constructors)
 template <class ObjectType, class HandleBaseType> class BSPointerHandle : public HandleBaseType
@@ -54,8 +56,6 @@ extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern const float fHk2BSScaleSC_Workshop;
 // src: PDB 1.10.155 (NiPoint3::ZERO)
 extern const NiPoint3 NiPoint3_ZERO;
-class BGSKeyword;
-class BGSPrimitive;
 class ExtraDataList;
 class TESBoundObject;
 struct hknpBodyId;

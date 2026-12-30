@@ -14,6 +14,9 @@
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
 #include "BSTArray_inst.h"
+#include "types/HUDMarkerData.h"
+#include "types/BSFixedStringCS.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140a36c20
 namespace ns_HUDFloatingQuestMarkers_lambda_3917b636_operator_call {
@@ -568,15 +571,7 @@ void HUDMarkerData_ctor(void* markerData);                                      
 void BSFixedStringCS_ctor(void* string);                                            // BSFixedStringCS::BSFixedStringCS
 void BSGFxShaderFXTarget_SetToHUDColor(void* object, bool useHUDColor);                          // BSGFxShaderFXTarget::SetToHUDColor
 
-// The marker data block embedded in a quest marker.  src: PDB 1.10.155
-struct HUDMarkerData {
-    unsigned char data[0x38];
-};
 
-// A Scaleform string handle.  src: PDB 1.10.155
-struct BSFixedStringCS {
-    void* data;
-};
 
 // HUDFloatingQuestMarkers::QuestMarker: a shader FX target with marker data, a frame label and a colour flag.
 // src: PDB 1.10.155
@@ -657,7 +652,6 @@ ScrapArray8* BSScrapArray_HUDMarkerData_ctor_HUDFloatingQuestMarkers(ScrapArray8
 // @f4 0x140a37a90
 namespace ns_BSScrapArray_HUDFloatingQuestMarkers_QuestMarker_ctor {
 // Scrap-heap block of a BSScrapArray.
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -1079,7 +1073,6 @@ void* HUDFloatingQuestMarkers_QuestMarker_scalar_deleting_dtor(HUDFloatingQuestM
 // @f4 0x140a380c0
 namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

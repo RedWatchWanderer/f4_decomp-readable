@@ -31,6 +31,11 @@
 #include "shared/Cursor.h"
 #include "BSNonReentrantSpinLock.h"
 #include "shared/PathPoint.h"
+#include "types/ScrapHeap.h"
+#include "shared/BSTSmallIndexScatterTableUtil.h"
+#include "shared/BSEventFlag.h"
+#include "types/z_stream_s.h"
+#include "types/internal_state.h"
 
 // @f4 0x141b6f3f0
 namespace ns_BSResource_UnregisterArchiveRegisteredEventSink {
@@ -5993,7 +5998,6 @@ struct IndexEntry {
     BSFixedStringData StringName;
 };
 
-struct ScrapHeap;
 struct ObjectArena {
     ScrapHeap* pScrapHeap;
     void* pHead;
@@ -6099,11 +6103,6 @@ struct BSTSmallIndexScatterTableTraits
     typedef T Type;
 };
 
-// Shared allocation helpers of the index scatter tables.  src: PC_PDB_2019
-struct BSTSmallIndexScatterTableUtil
-{
-    static unsigned int* NewTable(unsigned int aCount);
-};
 
 // An open-addressed table of indices, keyed by the name IDs of its owner.
 template <class Traits>
@@ -6454,21 +6453,7 @@ public:
     T* pPtr;
 };
 
-class BSEventFlag;
 
-struct z_stream_s {
-    uint64_t next_in;
-    uint64_t f08;
-    uint64_t next_out;
-    uint64_t f18;
-    uint64_t msg;
-    uint64_t state;
-    uint64_t zalloc;
-    uint64_t zfree;
-    uint64_t opaque;
-    uint64_t f48;
-    uint64_t f50;
-};
 
 namespace BSResource {
 
@@ -11386,28 +11371,8 @@ namespace ns_BSResource_Archive2_ReaderStream_StandardContext_UpdateInput {
 // Refills the inflate input of an archive reader: when zlib has used up its input, either starts the next tagged read
 // into the other buffer and hands zlib the buffer that finished (multiplexed), or reads the next block directly.
 
-class BSEventFlag;
-class BSFixedString;
 
-struct internal_state;
 
-// zlib's stream state.  src: zlib.h
-struct z_stream_s {
-    unsigned char* next_in;                                   // 00
-    unsigned int avail_in;                                    // 08
-    unsigned long total_in;                                   // 0c
-    unsigned char* next_out;                                  // 10
-    unsigned int avail_out;                                   // 18
-    unsigned long total_out;                                  // 1c
-    char* msg;                                                // 20
-    internal_state* state;                                    // 28
-    void* (*zalloc)(void* opaque, unsigned int items, unsigned int size);  // 30
-    void (*zfree)(void* opaque, void* address);               // 38
-    void* opaque;                                             // 40
-    int data_type;                                            // 48
-    unsigned long adler;                                      // 4c
-    unsigned long reserved;                                   // 50
-};
 
 namespace BSResource {
 

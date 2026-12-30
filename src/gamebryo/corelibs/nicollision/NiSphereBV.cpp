@@ -6,6 +6,9 @@
 #include "BSTArray_inst.h"
 #include "NiPoint4.h"
 #include "MemoryManager.h"
+#include "types/NiStream.h"
+#include "NiPoint3.h"
+#include "types/Sphere.h"
 
 // @f4 0x141bf0770
 namespace ns_NiSphereBV_CreateFromStream {
@@ -32,7 +35,6 @@ protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apFence);
 };
 
-class NiStream;
 
 // src: PC_PDB_2019 (Gamebryo NiPoint3)
 class NiPoint3 {
@@ -168,19 +170,13 @@ NiSphereBV::NiSphereBV(float radius, NiPoint3& center)
 // @f4 0x141bf0930
 namespace ns_NiSphereBV_ConvertLozengeToSphereBoundingVolume {
 class MemoryManager;
-class NiPoint3;
 class NiSphereBV;
-class NiStream;
 class MemoryManager {
     friend class NiSphereBV;
 public:
     void * Allocate(unsigned __int64, unsigned int, bool);
 protected:
     static void UpdateInitState(char *, unsigned int *);
-};
-class NiPoint3 {
-public:
-    void LoadBinary(NiStream &);
 };
 class NiSphereBV {
 public:
@@ -418,9 +414,6 @@ NiSphereBV* Clone(const NiSphereBV* volume)
 
 // @f4 0x141bf0c50
 namespace ns_NiSphereBV_operator_eq {
-struct Sphere {
-    float x, y, z, radius;
-};
 // NiBound::operator==
 bool NiSphere_operator_eq(const Sphere* a, const Sphere* b);
 

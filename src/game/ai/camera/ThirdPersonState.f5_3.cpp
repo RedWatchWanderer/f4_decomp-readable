@@ -7,6 +7,7 @@
 #include "BSHandleRefObject.h"
 #include "Setting.h"
 #include <xmmintrin.h>
+#include "Actor.h"
 
 // @f4 0x141254ff0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -126,10 +127,6 @@ public:
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
-class Actor : public TESObjectREFR {
-public:
-    float GetLooking() const;
-};
 
 template <class T>
 class NiPointer {

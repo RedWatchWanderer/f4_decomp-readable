@@ -29,6 +29,9 @@
 #include "shared/Sorter.h"
 #include "shared/TableEntry.h"
 #include "fields/AnimationSpeedInformation.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "shared/RefCountedObject.h"
 
 // @f4 0x1416eb4d0
 namespace ns_AnimationSpeedInformationTypes_RequestedSpeed_ctor {
@@ -228,12 +231,7 @@ namespace AnimationSpeedInformationTypes
 }
 
 // The policy a BSTObjectArena allocates its pages from: the scrap heap they come from
-struct ScrapHeap;
 
-struct BSTObjectArenaScrapAlloc
-{
-    ScrapHeap* pScrapHeap;   // 0x0
-};
 
 // BSTObjectArena<T, Allocator, PageSize>: a paged arena of T (one page holds PageSize items)
 template <class T, class Allocator = BSTObjectArenaHeapAlloc, unsigned int PageSize = 256>
@@ -1255,14 +1253,6 @@ inline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-// An intrusively reference-counted object with a virtual destructor.
-class RefCountedObject
-{
-public:
-    virtual ~RefCountedObject();
-
-    volatile long refCount;  // 08
-};
 
 // Smart pointer that releases its object when the last reference goes away.
 struct RefCountedPtr
@@ -2003,9 +1993,6 @@ struct SharedObject {
     volatile long references;
 };
 
-struct FixedString {
-    const char* text;
-};
 
 struct NamedResource {
     FixedString name;

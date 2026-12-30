@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include <xapo.h>
+#include "types/ScrapHeap.h"
 
 // @f4 0x141af2ea0
 namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_Add {
@@ -23,7 +24,6 @@ struct XAUDIO2_SEND_DESCRIPTOR
 };
 #pragma pack(pop)
 
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

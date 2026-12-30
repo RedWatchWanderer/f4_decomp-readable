@@ -10,6 +10,8 @@
 #include "AIProcess.h"
 #include "Setting.h"
 #include <float.h>
+#include "types/CombatGroup.h"
+#include "types/BGSObjectVisibilityManager.h"
 
 enum RACE_SIZE : int;
 enum ACTOR_LOS_LOCATION : int;
@@ -91,13 +93,6 @@ class AiFormulas
     static bool GetInDetectionExterior(Actor* apActor);
     static float GetDetectionDistance(RACE_SIZE aeTargetSize, bool abExterior, bool abFlying, bool abTargetObserved);
 };
-class CombatGroup
-{
-  public:
-    bool GetTargetObserved(Actor* apTarget) const;
-    bool IsTargetLocationSuspected(Actor& arTarget) const;
-    bool GetTargetSuspected(Actor* apTarget) const;
-};
 class CombatAIFormulas
 {
   public:
@@ -128,7 +123,6 @@ extern bool ActorState_DoGetMoveModeBits(ActorState const* self, unsigned short 
 extern float Actor_CalculateHeadingDelta(Actor const* self, class NiPoint3 const& arPoint);
 // The entry selector is passed as a 32-bit integer before the variable arguments.
 extern bool BGSEntryPoint_HandleEntryPoint(int entryPoint, class Actor* actor, ...);
-class BGSObjectVisibilityManager;
 extern unsigned int BGSObjectVisibilityManager_CalculateVisibilityCount(BGSObjectVisibilityManager* self, class NiPoint3 const& arStart,
                                   class NiPoint3 const& arEnd, unsigned int auiMaxCount);
 extern bool Actor_GetHostileToActor(Actor* self, class Actor* apActor);

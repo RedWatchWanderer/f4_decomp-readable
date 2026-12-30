@@ -20,6 +20,9 @@
 #include "shared/BGSObjectInstance.h"
 #include "shared/Subject.h"
 #include "Setting.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/ScrapHeap.h"
+#include "types/CombatTargetArc.h"
 
 // @f4 0x140d19080
 namespace ns_BGSImpactManager_lambda_3917b636_operator_call {
@@ -143,7 +146,6 @@ bool SlotPool::BGSImpactManager_SoundHandlePool_PlayInstance(Source* source, con
 
 // @f4 0x140d19f20
 namespace ns_BGSImpactManager_PlayImpactDataSounds {
-struct BGSSoundDescriptorForm; // src: PDB 1.10.155
 
 struct BSSoundHandle // src: PDB 1.10.155
 {
@@ -774,7 +776,6 @@ namespace ns_PlayCollisionSound {
 struct Owner;
 void* ScatterTableFindValue(Owner* apOwner, unsigned __int64 auiKey); // BGSImpactDataSet::GetImpactData (bound name)
 
-class BGSSoundDescriptorForm;
 class BGSImpactData
 {
 public:
@@ -1056,7 +1057,6 @@ bool BGSImpactManager_lambda_cc19bfc3_helper_func_cdecl(void* apArg)
 // @f4 0x140d1c0d0
 namespace ns_AddUnique_BGSFootstepSet_BSScrapArrayAllocator {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* scrapHeap;      // 0x00
@@ -1688,19 +1688,6 @@ uint32_t BSTArray_BGSFootstepSet_BSScrapArrayAllocator_Add(ScrapArray* array, vo
 namespace ns_BSTArray_Add_BGSImpactManager {
 // The same machine code as BSTArray<CombatTargetArc,BSTArrayHeapAllocator>::Add(CombatTargetArc&&) (0x14109c230); the declarations below are named after that copy's types.
 
-// CombatTargetArc
-struct CombatTargetArc {
-    CombatTargetArc(const CombatTargetArc& other)
-    {
-        value0 = other.value0;
-        value1 = other.value1;
-        value2 = other.value2;
-    }
-
-    uint64_t value0;
-    uint64_t value1;
-    uint64_t value2;
-};
 
 // BSTArray<CombatTargetArc, BSTArrayHeapAllocator>
 struct CombatTargetArcArray : BSTArrayHeapAllocator, BSTArrayBase {

@@ -18,6 +18,8 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "types/BGSSaveGameBuffer.h"
+#include "types/BGSLoadGameBuffer.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
@@ -457,8 +459,6 @@ public:
     T Flags;
 };
 
-class BGSSaveGameBuffer;
-class BGSLoadGameBuffer;
 
 // src: PC_PDB_2019 CombatObject  (game/ai/combat/combatobject.h)
 class CombatObject : public NiRefObject

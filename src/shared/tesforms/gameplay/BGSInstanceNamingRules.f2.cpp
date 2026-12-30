@@ -5,6 +5,11 @@
 #include "Setting.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/BSStringT.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSObjectInstanceExtra.h"
+#include "types/BSFixedStringCS.h"
+#include "shared/BGSLocalizedString.h"
 
 // @f4 0x1402d37f0
 namespace ns_BGSInstanceNamingRules_lambda_95f940ff_operator_call {
@@ -12,11 +17,8 @@ namespace ns_BGSInstanceNamingRules_lambda_95f940ff_operator_call {
 // src: PC_PDB_2019 0x1402d37f0 (function name and parameters)
 // src: PDB 1.10.155 (class, member and method names and layouts of the stand-in types below)
 
-class BGSKeyword;
 template <class T> class BSScrapArray;
 class TESBoundObject;
-class TBO_InstanceData;
-class BGSObjectInstanceExtra;
 
 namespace BSContainer
 {
@@ -27,20 +29,7 @@ namespace BSContainer
     };
 }
 
-// src: PDB 1.10.155 (class BGSLocalizedString: member and QString; size 0x8)
-class BSFixedStringCS
-{
-public:
-    void* pData;
-};
 
-class BGSLocalizedString
-{
-public:
-    const char* QString() const;
-
-    BSFixedStringCS StringData;    // 00
-};
 
 // src: PDB 1.10.155 (keyword-form interface: destructor, HasKeyword and CollectAllKeywords slots; size 0x8)
 class IKeywordFormBase

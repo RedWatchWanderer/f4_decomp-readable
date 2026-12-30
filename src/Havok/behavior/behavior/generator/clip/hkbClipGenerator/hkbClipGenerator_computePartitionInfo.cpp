@@ -1,8 +1,8 @@
 #include "f4_common.h"
 #include "hkbContext.h"
+#include "types/hkaAnimation.h"
 
 // Havok Behavior and Animation types the shared headers do not carry yet (layouts from the 2019 development symbols).
-class hkaAnimation;
 class hkaMirroredSkeleton;
 struct hkbNodeChildInfo;   // element type of the child array the caller passes
 

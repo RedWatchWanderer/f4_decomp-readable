@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
+#include "types/bhkNPCollisionObject.h"
 extern "C" __declspec(align(16)) const int HK_MASKTOCMP_F[64];
 
 // @f4 0x140057570
@@ -84,11 +85,6 @@ public:
   }
 };
 class hknpBSWorld : public hknpWorld {};
-class bhkNPCollisionObject {
-public:
-  const hknpBody *GetBody() const;
-  hknpBodyId GetBodyId() const;
-};
 extern hknpBSWorld *bhkNPCollisionObject_AccessWorld(const bhkNPCollisionObject *);
 namespace BGSConveyorBelt {
 class ConveyorBelt {

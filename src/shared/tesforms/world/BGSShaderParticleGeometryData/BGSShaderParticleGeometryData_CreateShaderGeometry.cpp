@@ -17,6 +17,9 @@
 #include "Setting.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "types/ScrapHeap.h"
+#include "shared/NiColor.h"
+#include "types/TESTexture.h"
 
 class NiColorA
 {
@@ -29,12 +32,6 @@ public:
     float a;
 };
 
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-    void Deallocate(void* apBlock);
-};
 
 namespace BSRandom
 {
@@ -646,7 +643,6 @@ public:
     BSParticleShaderRainEmitter() : BSParticleShaderCubeEmitter(kRain) {}
 };
 
-class NiColor;
 class BSEffectShaderProperty : public NiRefObject
 {
 public:
@@ -799,12 +795,6 @@ namespace BSMaterialDB
     BSResource::ErrorCode Demand(const char* apMaterialPath, BSShaderData& arShaderData, bool abParam);
 }
 
-class TESTexture
-{
-public:
-    uint64_t unk00;   // +0x0 (vtable of the form component)
-    uint64_t TextureName_pData;   // +0x8 (texture name)
-};
 
 // src: PC_PDB_2019 (class layout: Data +0x20, rParticleTexture +0x38, MaterialName +0x48, size 0x50)
 class BGSShaderParticleGeometryData : public TESForm

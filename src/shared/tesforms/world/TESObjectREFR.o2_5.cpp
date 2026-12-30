@@ -2,10 +2,11 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "types/BGSKeyword.h"
+#include "types/BGSKeywordForm.h"
 
 // @f4 0x1403fd7c0
 namespace ns_TESObjectREFR_InitInventoryIfRequired {
-class BGSKeyword;
 class TESNPC;
 class TBO_InstanceData;
 class BGSInventoryList;
@@ -19,13 +20,6 @@ enum ENUM_FORM_ID {
 
 template <class T> class BSScrapArray;
 
-// A component's keyword list: the count is all this function reads.
-struct BGSKeywordForm {
-    void* vtbl;           // +0x00
-    void* pad08;          // +0x08
-    BGSKeyword** pKeywords; // +0x10
-    uint32_t uiNumKeywords; // +0x18
-};
 
 class BaseFormComponent {
 public:

@@ -1,6 +1,7 @@
 // Functions of shared/tesforms/character/BGSSceneAction in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "types/TESPackage.h"
 
 // @f4 0x140597dd0
 namespace ns_BGSSceneActionPackage_ctor {
@@ -11,7 +12,6 @@ namespace ns_BGSSceneActionPackage_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-class TESPackage;
 
 // BSTArray<TESPackage*, BSTArrayHeapAllocator> (reduced: the allocator part, then the size part).
 struct PackageArray

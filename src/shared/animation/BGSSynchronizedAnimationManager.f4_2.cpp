@@ -11,6 +11,9 @@
 #include "BSPointerHandle.h"
 #include "BSTEventSink.h"
 #include "shared/SubgraphIdentifier.h"
+#include "types/BGSSynchronizedAnimationInstance.h"
+#include "types/SyncData.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x14080e450
 namespace ns_BGSSynchronizedAnimationInstance_GetAnimTransformForCharacter {
@@ -283,7 +286,6 @@ class ArrayCountInit:public BSTArrayBase {public:ArrayCountInit(){BSTArrayBase_c
 template<class T,class Allocator>class BSTArray:public ArrayAllocatorInit<Allocator>,public ArrayCountInit {};
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;};
-class BGSSynchronizedAnimationInstance;
 class BSReadWriteLock {public:unsigned int uiWriterThread;volatile unsigned int uiLock;BSReadWriteLock();};
 class InitializedSpinLock:public BSSpinLock {public:InitializedSpinLock(){owningThread=0;lockCount=0;}};
 class BGSSynchronizedAnimationManager:public BSTSingletonSDM<BGSSynchronizedAnimationManager,BSTSingletonSDMOpStaticBuffer>,public BSTEventSink<AnimationDataSetupEvent>,public BSTEventSink<AnimationDataCleanupEvent> {
@@ -386,7 +388,6 @@ struct Instances : BSTArrayHeapAllocator, BSTArrayBase {
   }
 };
 extern Instances DeferredSceneRemovalA;
-class SyncData;
 extern void BSTScatterTableKernel_NoOpFunctor_SubgraphIdentifier_SyncData(const SubgraphIdentifier &, SyncData *const &);
 struct SyncEntry {
   SubgraphIdentifier key;
@@ -500,7 +501,6 @@ struct BGSBehaviorRootData
     bool hasDependencies;
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

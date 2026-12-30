@@ -7,6 +7,14 @@
 #include "shared/BGSAimModel.h"
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "types/BGSBlockBashData.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSImpactDataSet.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSZoomData.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x140348370
 namespace ns_TESObjectWEAP_RangedData_operator_eq {
@@ -47,25 +55,14 @@ extern "C" bool TESObjectWEAP_RangedData_operator_eq(const Cls* self, const Cls*
 // @f4 0x140348cd0
 namespace ns_TESObjectWEAP_InstanceData_operator_eq {
 class ActorValueInfo;
-class BGSBlockBashData;
-class BGSEquipSlot;
-class BGSImpactDataSet;
-class BGSKeywordForm;
-class BGSSoundDescriptorForm;
-class BGSZoomData;
 class SpellItem;
 class TESAmmo;
 class TESLevItem;
 class EnchantmentItem;
-class BGSMaterialSwap;
 struct BGSTypedFormValuePair { union SharedVal; };
 template<class First, class Second> struct BSTTuple;
 template<class T, class Allocator = BSTArrayHeapAllocator> class BSTArray;
 
-struct TBO_InstanceData {
-    virtual ~TBO_InstanceData();
-    unsigned referenceCount;
-};
 class TESObjectWEAP {
 public:
     struct RangedData {

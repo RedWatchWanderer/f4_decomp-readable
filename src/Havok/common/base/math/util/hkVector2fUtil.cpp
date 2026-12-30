@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <cstdint>
+#include "types/hkArrayUtil.h"
 
 // @f4 0x141a85b90
 namespace ns_hkAlgorithm_quickSort_int_hkVector2Util_IndexedLess {
@@ -226,10 +227,8 @@ template class hkLocalBuffer<Elem>;
 }   // namespace ns_hkLocalBuffer_hkVector2f_dtor
 
 // @f4 0x141a85f30
-namespace ns_hkArrayBase_hkVector2f_reserveExactly {
 // src: placeholder name hkArrayBase_hkVector2f_reserveExactly (the real member is an hkArray method; shape and callee from local disassembly)
 struct hkResult { int res; hkResult(int r) : res(r) {} };
-struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
 struct hkArrayStub {
     void *data; int size; int capacityAndFlags;
     hkResult hkArrayBase_hkVector2f_reserveExactly(hkMemoryAllocator &allocator, int numElem);
@@ -240,7 +239,6 @@ hkResult hkArrayStub::hkArrayBase_hkVector2f_reserveExactly(hkMemoryAllocator &a
         return hkArrayUtil::_reserve(allocator, this, numElem, 8);
     return hkResult(0);
 }
-}   // namespace ns_hkArrayBase_hkVector2f_reserveExactly
 
 // @f4 0x141a86000
 namespace ns_hkVector2Util_Deque_int_get {

@@ -12,11 +12,22 @@
 #include "NiObjectNET.h"
 #include "NiTransform.h"
 #include "NiAVObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/BSPointerAllocator.h"
+#include "types/NiStream.h"
+#include "types/NiParticles.h"
+#include "types/NiPSysModifier.h"
+#include "types/NiNode.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiRTTI.h"
+#include "types/BSGeometry.h"
+#include "types/NiSwitchNode.h"
+#include "types/BSFadeNode.h"
 
 // @f4 0x141c56f90
 namespace ns_NiParticleSystem_CopyMembers {
-class NiCloningProcess;
-class BSPointerAllocator;
 
 class NiObject {
 public:
@@ -160,8 +171,6 @@ void NiParticleSystem::CopyMembers(NiParticleSystem *pkDest, NiCloningProcess &k
 
 // @f4 0x141c57220
 namespace ns_NiParticleSystem_LinkObject {
-class NiStream;
-class BSPointerAllocator;
 
 class NiParticleSystem;
 
@@ -198,11 +207,6 @@ struct ModifierItem {
     NiPSysModifierPtr m_element;
 };
 
-class NiParticles {
-public:
-    virtual void LinkObject(NiStream &kStream);
-    char objectState[0x168];
-};
 
 extern void NiParticles_LinkObject(NiParticles *self, NiStream &kStream) throw();
 extern unsigned NiStream_GetNumberOfLinkIDs(NiStream *self) throw();
@@ -377,7 +381,6 @@ public:
     virtual ~NiParticles();
 };
 
-class NiPSysModifier;
 
 class NiTPointerList {
     struct Link;
@@ -427,36 +430,12 @@ NiParticleSystem::NiParticleSystem(unsigned short usMaxNumParticles, bool bHasCo
 
 // @f4 0x141c579f0
 namespace ns_NiParticleSystem_AddModifier {
-class NiNode;
-class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
-
-class NiRTTI;
-class BSGeometry;
-class NiSwitchNode;
-class BSFadeNode;
 
 
 
 
-class BSGeometry : public NiAVObject
-{
-public:
-    NiBound modelBound;
-    NiPointer<class NiProperty> properties[2]; // Shader and alpha properties.
-    NiPointer<class NiSkinInstance> skinInstance;
-    void* rendererData; // Inferred renderer data pointer.
-    uint64_t vertexDesc;
-    uint16_t uiUnknown158; // meaning unknown
-};
 
-class NiParticles : public BSGeometry
-{
-public:
-    NiPointer<class NiParticlesData> m_spModelData;
-    unsigned short sFarFadeBegin, sFarFadeEnd, sNearFadeBegin, sNearFadeEnd;
-};
+
 class NiParticleSystem;
 class NiPSysModifier : public NiObject
 {
@@ -470,11 +449,6 @@ public:
     unsigned int m_uiOrder;
 };
 
-class BSPointerAllocator
-{
-public:
-    void* Allocate();
-};
 
 template<class T>
 class NiTListItem

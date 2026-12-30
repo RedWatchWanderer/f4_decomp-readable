@@ -3,6 +3,7 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkaParameterizeAnimationUtil
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkaParameterizeAnimationUtil.h"
 extern "C" __declspec(align(16)) const int HK_MASKTOCMP_F[16 * 4];
 
 // @f4 0x142013da0
@@ -11,7 +12,6 @@ extern "C" __declspec(align(16)) const int HK_MASKTOCMP_F[16 * 4];
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #pragma push_macro("hkVector4Comparison_maskToLastIndex")
-namespace ns_hkaParameterizeAnimationUtil_fitCircle {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkaParameterizeAnimationUtil
 #define hkVector4Comparison_maskToLastIndex hkVector4Comparison_maskToLastIndex_2
@@ -21,14 +21,6 @@ namespace ns_hkaParameterizeAnimationUtil_fitCircle {
 
 extern "C" const float real_3db851ec;
 
-// src: PC_PDB_2019 0x142013da0
-class hkaParameterizeAnimationUtil
-{
-protected:
-    static hkResult fitCircle(const hkVector4f* points, int numPoints,
-                              const hkVector4f& sideAxis, const hkVector4f& forwardAxis,
-                              hkVector4f& centerOut, float& radiusOut);
-};
 
 hkResult hkaParameterizeAnimationUtil::fitCircle(const hkVector4f* points, int numPoints,
                                                 const hkVector4f& sideAxis,
@@ -111,7 +103,6 @@ hkResult hkaParameterizeAnimationUtil::fitCircle(const hkVector4f* points, int n
     radiusOut = radiusSquared.sqrt().getReal();
     return result;
 }
-}   // namespace ns_hkaParameterizeAnimationUtil_fitCircle
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("hkSse_floatHalf")

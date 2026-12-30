@@ -6,6 +6,7 @@
 #include "shared/BSTValueEventSink.h"
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
+#include "types/HUDModeInitParams.h"
 
 // @f4 0x140a22a70
 namespace ns_HUDComponentBase_ctor {
@@ -206,7 +207,6 @@ public:
 };
 
 // The HUD modes a HUD part shows in.  src: PC_PDB_2019 (struct name)
-struct HUDModeInitParams;
 
 // The set of HUD modes a part shows in.  src: PC_PDB_2019 (class name); size src: reasoned (the next member at +0xE8)
 class HUDModes {

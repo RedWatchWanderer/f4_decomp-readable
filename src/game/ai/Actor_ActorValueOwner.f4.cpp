@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <cstdint>
 #include "shared/BGSEquipIndex.h"
+#include "Modifiers.h"
 
 // @f4 0x140df6c50
 namespace ns_Actor_GetActorValue {
@@ -14,10 +15,6 @@ struct MemoryContextScope {
     uint32_t uiPrevious;
 };
 
-struct Modifiers {
-    float GetSum() const;
-    float fModifiers[3];
-};
 
 class ActorValueInfo {
 public:

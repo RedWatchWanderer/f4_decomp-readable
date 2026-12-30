@@ -58,6 +58,19 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "SEX.h"
 #include "fields/TESObjectREFR.h"
+#include "types/Script.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSSoundCategorySnapshot.h"
+#include "types/ExtraDataList.h"
+#include "types/TESFullName.h"
+#include "types/PositionPlayerEvent.h"
+#include "types/GridCellArray.h"
+#include "types/NiNode.h"
+#include "types/NiFogProperty.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/QuestTargetArray.h"
+#include "types/NiCamera.h"
+#include "types/ShadowSceneNode.h"
 
 // @f4 0x1405179d0
 namespace ns_TESScriptFunctions_Console_lambda_3917b636_operator_call {
@@ -578,11 +591,6 @@ bool Script_ToggleSafeZoneFunction()
 // @f4 0x140518090
 namespace ns_Script_ToggleSkyFunction {
 
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    BGSLocalizedString cFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
@@ -596,12 +604,8 @@ public:
 };
 
 namespace BSResource { namespace Archive2 { struct StreamOpenedEvent; } }
-struct PositionPlayerEvent;
 class GridDistantArray;
-class GridCellArray;
-class NiNode;
 class NiDirectionalLight;
-class NiFogProperty;
 
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>,
             public BSTEventSink<PositionPlayerEvent> {
@@ -2248,7 +2252,6 @@ bool Script_ToggleHandsCulled()
 
 // @f4 0x14051b0d0
 namespace ns_Script_ToggleBokeh {
-class Script;
 
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
@@ -2328,7 +2331,6 @@ bool Script_ToggleLensFlare(const SCRIPT_PARAMETER* parameters, const char* comp
 
 // @f4 0x14051b190
 namespace ns_Script_SetSSRIntensity {
-class Script;
 
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
@@ -2430,7 +2432,6 @@ bool Cmd_SetSSRBlendingPower_Execute(const SCRIPT_PARAMETER* parameters, const c
 
 // @f4 0x14051b2d0
 namespace ns_Script_SetSSRAngleThreshold {
-class Script;
 
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
@@ -2532,7 +2533,6 @@ bool Cmd_SetSSREdgeFadeFactor_Execute(const SCRIPT_PARAMETER* parameters, const 
 
 // @f4 0x14051b410
 namespace ns_Script_SetSSRVerticalBlurPower {
-class Script;
 
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
@@ -2635,7 +2635,6 @@ bool Cmd_SetSSRVerticalAlignmentPower_Execute(const SCRIPT_PARAMETER* parameters
 
 // @f4 0x14051b550
 namespace ns_Script_SetSSRVerticalStretchingPower {
-class Script;
 
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
@@ -2738,7 +2737,6 @@ bool Cmd_SetSSRRayStepScale_Execute(const SCRIPT_PARAMETER* parameters, const ch
 
 // @f4 0x14051b690
 namespace ns_Script_ToggleZPrepass {
-class Script;
 
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
@@ -3876,76 +3874,6 @@ bool Script::PickClosestActorFunction(
 namespace ns_Script_GetSelectedRefFunction {
 // src: PC_PDB_2019 TESForm (the members this function uses)
 class TESFileArray;
-class TESForm {
-public:
-    virtual void Unk000();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Unk028();
-    virtual void Unk030();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual void IsMagicItem();
-    virtual void IsWater();
-    virtual void Unk190();
-    virtual void Unk198();
-    virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag();
-    virtual void Copy();
-    virtual void BelongsInGroup();
-    virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual const char* GetFormEditorID();
-
-    uint32_t GetFormID() const { return iFormID; }
-
-    TESFileArray* sourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 // src: PC_PDB_2019 TESObjectREFR
 class TESObjectREFR : public TESForm {
@@ -4280,10 +4208,6 @@ bool Cmd_SetWetnessLevel_Execute(const SCRIPT_PARAMETER* paramInfo, const char* 
 
 // @f4 0x14051d480
 namespace ns_Script_SetWorldRainLevel {
-struct SCRIPT_PARAMETER;
-class Script;
-class ScriptLocals;
-class TESObjectREFR;
 
 // stand-in: Sky (only the debug weather overrides are used here)
 struct Sky {
@@ -4838,7 +4762,6 @@ bool Cmd_ToggleAiSchedules_Execute(const SCRIPT_PARAMETER* paramInfo, const char
 namespace ns_Script_SpeakSoundFunction {
 class SCRIPT_PARAMETER;
 class TESObjectREFR;
-class ScriptLocals;
 
 
 // src: PDB 1.10.155
@@ -6711,19 +6634,10 @@ bool Script_SetFreeCameraSpeedMult(const ScriptParameter* parameters, const uint
 }   // namespace ns_Script_SetFreeCameraSpeedMult
 
 // @f4 0x140520880
-namespace ns_Script_ToggleTestLight {
 // src: PC_PDB_2019 0x140520880
 // Script::ToggleTestLight -- shared console command that toggles a test light.
 
-struct SCRIPT_PARAMETER;
-class TESObjectREFR;
-class ScriptLocals;
-class NiCamera;
 
-class ShadowSceneNode {
-public:
-    void EnableTestLight(unsigned int, NiCamera*, float, float);
-};
 
 extern "C" {
     extern char Main_spWorldRoot[];
@@ -6734,13 +6648,6 @@ namespace Script_ParseParameters {
     struct Params { int a; };
 }
 
-class Script {
-public:
-    static bool ParseParameters(SCRIPT_PARAMETER const*, char const*, unsigned int&,
-        TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, ...);
-    static bool ToggleTestLight(SCRIPT_PARAMETER const*, char const*,
-        TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, float&, unsigned int&);
-};
 
 bool Script::ToggleTestLight(SCRIPT_PARAMETER const* apParameters, char const* apCompiledParams,
     TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
@@ -6760,7 +6667,6 @@ bool Script::ToggleTestLight(SCRIPT_PARAMETER const* apParameters, char const* a
     node->EnableTestLight(uiindex, camera, fradius, fmagnitude);
     return true;
 }
-}   // namespace ns_Script_ToggleTestLight
 
 // @f4 0x140520930
 namespace ns_Script_ToggleMultibound {
@@ -6773,7 +6679,6 @@ bool Script_ToggleMultibound()
 
 // @f4 0x140520cb0
 namespace ns_Script_SetGlobalRadialBlur {
-class Script;
 
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
@@ -8884,11 +8789,9 @@ struct NiTransform {
     float m_fScale;
 };
 
-class NiNode;
 
 // src: PC_PDB_2019 NiAVObject (the members this function reads)
 class NiTimeController;
-class NiExtraDataContainer;
 class NiAVObject {
 public:
     virtual ~NiAVObject();
@@ -9319,7 +9222,6 @@ bool Cmd_SetHDRParam_Execute(const SCRIPT_PARAMETER* parameters, const char* com
 
 // @f4 0x140524bc0
 namespace ns_Script_PrintHDRParamFunction {
-class Script;
 
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
@@ -9678,7 +9580,6 @@ bool Cmd_ShowFullQuestLog_Execute(const SCRIPT_PARAMETER* parameters, const char
 // @f4 0x1405252f0
 namespace ns_Script_ShowQuestTargetsFunction {
 class TESQuest;
-class QuestTargetArray;
 
 // One slot of the quest-target scatter table: the quest key, its target array and the next slot in the chain.
 struct BSTScatterTableEntry
@@ -10974,9 +10875,7 @@ bool Script_SetDepthOfFieldRange(void* params,void* data,void* object,void* cont
 
 // @f4 0x140525e10
 namespace ns_Script_DebugCombatFunction {
-struct SCRIPT_PARAMETER;
 class TESObjectREFR;
-class ScriptLocals;
 
 class Script
 {
@@ -14769,76 +14668,6 @@ bool Script_DumpFormListFunction(void* apParameters, void* apCompiledParams, voi
 namespace ns_Script_TraceAnimationEventsFunction {
 // src: PC_PDB_2019 TESForm (the members this function reads)
 class TESFileArray;
-class TESForm {
-public:
-    virtual void Unk000();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Unk028();
-    virtual void Unk030();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual void IsMagicItem();
-    virtual void IsWater();
-    virtual void Unk190();
-    virtual void Unk198();
-    virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag();
-    virtual void Copy();
-    virtual void BelongsInGroup();
-    virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual const char* GetFormEditorID();
-
-    uint32_t GetFormID() const { return iFormID; }
-
-    TESFileArray* sourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 class Actor;
 
@@ -15849,13 +15678,7 @@ bool Cmd_ShowLinkedLocations_Execute(const SCRIPT_PARAMETER* parameters, const c
 
 // @f4 0x14052ad70
 namespace ns_Script_SetLinkedRef {
-class Script;
-class BGSKeyword;
 
-class TESObjectREFR {
-public:
-    void SetLinkedRef(TESObjectREFR* target, BGSKeyword* keyword);  // sets the linked reference for a keyword
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -16811,80 +16634,7 @@ extern "C" bool Script_PrintAudioDeviceInfo()
 namespace ns_Script_SetHarvestedFunction {
 // src: PC_PDB_2019 TESForm (the members this function uses)
 class TESFileArray;
-class TESForm {
-public:
-    virtual void Unk000();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Unk028();
-    virtual void Unk030();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual void IsMagicItem();
-    virtual void IsWater();
-    virtual void Unk190();
-    virtual void Unk198();
-    virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag();
-    virtual void Copy();
-    virtual void BelongsInGroup();
-    virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual const char* GetFormEditorID();
 
-    uint32_t GetFormID() const { return iFormID; }
-
-    TESFileArray* sourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
-
-// src: PC_PDB_2019 TESObjectREFR
-class TESObjectREFR : public TESForm {
-};
 
 // src: PC_PDB_2019 TESProduceForm, f4decomp_symbols.json
 class TESProduceForm {
@@ -17305,13 +17055,10 @@ bool Script_AuditionSoundDescriptor()
 
 // @f4 0x14052c970
 namespace ns_Script_PushSoundCategorySnapshot {
-class Script;
 
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
-class BGSSoundCategorySnapshot : public TESForm {
-};
 
 void TESAudio_PushCategorySnapshot(BGSSoundCategorySnapshot* snapshot, float seconds);  // pushes a sound category snapshot
 void TESAudio_RemoveCategorySnapshot(BGSSoundCategorySnapshot* snapshot);                 // removes a sound category snapshot
@@ -17892,8 +17639,6 @@ bool Script_ToggleMTAFunction(const SCRIPT_PARAMETER* parameters, const char* co
 
 // @f4 0x14052d1b0
 namespace ns_Script_SetVoiceTypeFunction {
-class Script;
-class ExtraDataList;
 
 class TESFileArray;
 class TESObjectREFR

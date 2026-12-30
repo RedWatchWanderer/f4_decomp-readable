@@ -16,10 +16,12 @@
 #include "NiAVObject.h"
 #include "shared/hknpQueryFilterData.h"
 #include "shared/HandleManager.h"
+#include "types/NiCamera.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/TESObject.h"
 
 // Stand-ins for types the shared headers do not carry yet (layouts from PC_PDB_2019, Havok 2014.1 and the code).
 
-class NiCamera;
 
 // Havok's collision filter as the game passes it around by value (4 bytes): two 16-bit halves that are also read
 // and written as one value.
@@ -66,7 +68,6 @@ class hknpBSWorld : public hkReferencedObject
 };
 
 class hknpCollisionQueryCollector;
-class hknpBodyIdBaseDiscriminant;
 class hknpMaterialIdBaseDiscriminant;
 
 typedef hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant> hknpBodyId;
@@ -123,9 +124,6 @@ public:
     NiAVObject* Pick(bhkPickData& apickData);
 };
 
-class TESObject : public TESForm
-{
-};
 
 class Script : public TESForm
 {
@@ -167,11 +165,6 @@ extern NiPointer<PlayerCharacter> pPlayer;
 extern const float fHk2BSScaleSC_TESScriptFunctions;   // bhkConvert::fHk2BSScaleSC
 extern const float DEG_180_TESScriptFunctions;   // DEG_180
 
-class NiCamera
-{
-public:
-    void ViewPointToRay(float fX, float fY, NiPoint3& kOrigin, NiPoint3& kDirection) const;
-};
 
 // Returns a placement orientation facing opposite the ray direction on Z.
 static inline NiPoint3 MakePlacedRotation(const NiPoint3& arDirection)

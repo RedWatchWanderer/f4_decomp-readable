@@ -16,6 +16,9 @@
 #include "BSSpinLock.h"
 #include "shared/Member10_Object.h"
 #include "NiObject.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiRTTI.h"
+#include "types/NiTimeController.h"
 
 // @f4 0x141b974b0
 namespace ns_NiObjectNET_LoadBinary {
@@ -522,7 +525,6 @@ public:
 
 // src: PDB 1.10.155
 class NiTimeController;
-class NiExtraDataContainer;
 class NiObjectNET : public NiObject
 {
 public:
@@ -614,12 +616,8 @@ Owner_NiObjectNET_GetExtraData::NiObjectNET_GetExtraData(const char* name)
 }   // namespace ns_NiObjectNET_GetExtraData
 
 // @f4 0x141b97a60
-namespace ns_NiObjectNET_RemoveExtraData {
-struct NiRTTI;
 
 
-class NiTimeController;
-class NiExtraDataContainer;
 
 class NiObjectNET : public NiObject {
 public:
@@ -630,11 +628,6 @@ public:
     bool RemoveExtraData(const BSFixedString& key);
 };
 
-class NiExtraDataContainer {
-    friend class NiObjectNET;
-protected:
-    bool RemoveExtra(const BSFixedString& key);
-};
 
 // src: PC_PDB_2019 0x141b97a60
 bool NiObjectNET::RemoveExtraData(const BSFixedString& key)
@@ -643,7 +636,6 @@ bool NiObjectNET::RemoveExtraData(const BSFixedString& key)
         return false;
     return extraData ? extraData->RemoveExtra(key) : false;
 }
-}   // namespace ns_NiObjectNET_RemoveExtraData
 
 // @f4 0x141b97ae0
 namespace ns_NiObjectNET_RemoveAllExtraData {
@@ -1117,7 +1109,6 @@ NiObjectNET* NiObjectNET::NiObjectNET_scalar_deleting_dtor(unsigned flags){vtabl
 
 // @f4 0x141b98380
 namespace ns_NiObjectNET_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiObjectNET_ms_RTTI;
 
 class NiObjectNET {

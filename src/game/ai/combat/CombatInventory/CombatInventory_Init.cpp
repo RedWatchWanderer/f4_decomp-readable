@@ -4,8 +4,9 @@
 #include <intrin.h>
 #include "shared/TESObjectWEAP.h"
 #include "shared/HandleManager.h"
+#include "types/BGSEquipSlot.h"
+#include "types/EquipSlotData.h"
 
-class BGSEquipSlot;
 class SpellItem;
 class TESContainer;
 class TESRace;
@@ -209,7 +210,6 @@ public:
     Actor* pCachedAttacker;     // 0x178
 };
 
-struct EquipSlotData;
 
 // Actor routines called by address.
 class CombatActor : public Actor

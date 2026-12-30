@@ -678,7 +678,6 @@ void hkbJigglerModifier::computeJiggleBoneOrientation(const hkQsTransformf& mode
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hkbJigglerModifier_computeRotation {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 #define g_vectorfConstants g_vectorfConstants_2
@@ -697,7 +696,6 @@ void hkbJigglerModifier::computeRotation(const hkVector4f &a, const hkVector4f &
     aToc.normalize<3>();
     hkQuaternionUtilImpl<float>::_computeShortestRotation(aTob, aToc, rotation);
 }
-}   // namespace ns_hkbJigglerModifier_computeRotation
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")

@@ -5,6 +5,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
+#include "types/ActorPackageData.h"
 extern const unsigned BSUntypedPointerHandle_21_5_hNull;
 
 class TESObjectCELL;
@@ -107,7 +108,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
 typedef BSPointerHandleManagerInterface<TESObjectREFR,HandleManager> ReferenceHandles;
 
 
-class ActorPackageData;
 struct ActorPackage {
     BSSpinLock PackageLock;
     TESPackage* pPackage;

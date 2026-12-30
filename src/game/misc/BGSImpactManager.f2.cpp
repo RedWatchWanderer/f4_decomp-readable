@@ -5,12 +5,12 @@
 #include <xmmintrin.h>
 #include <math.h>
 #include "BSTSingletonImplicit.h"
+#include "types/BGSAction.h"
 
 // @f4 0x140d1b490
 namespace ns_BGSImpactManager_ApplyActorKnockEffect {
 // BGSImpactManager::ApplyActorKnockEffect
 
-class BGSAction;
 class HitData;
 
 struct __declspec(align(16)) NiPoint3A

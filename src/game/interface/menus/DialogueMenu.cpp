@@ -17,6 +17,10 @@
 #include "shared/BSTValueRequestEvent.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/TESCamera.h"
+#include "types/IUIMessageData.h"
+#include "types/UI.h"
+#include "types/PlayerControls.h"
+#include "types/BSInputEnableLayer.h"
 
 // @f4 0x14126b180
 namespace ns_DialogueMenu_ctor {
@@ -405,7 +409,6 @@ enum UI_MESSAGE_RESULTS {
     kMessageResult_Handled = 0,
 };
 
-class IUIMessageData;
 
 // A message to a menu.  src: PC_PDB_2019 (class name and layout)
 class UIMessage {
@@ -419,9 +422,6 @@ public:
     UI_MESSAGE_TYPE eType;        // +10
 };
 
-// The data of a UI message.  src: PC_PDB_2019 (class name)
-class IUIMessageData : public UIMessage {
-};
 
 // The engine's string.  src: PC_PDB_2019 (class name and layout)
 template <class C, int N, class Policy>
@@ -570,19 +570,11 @@ public:
     BSTSmartPointer<TESCameraState> currentState;
 };
 
-class UI {
-public:
-    bool GetMenuOpen(const BSFixedString& menuName);
-};
 
 namespace InterfaceStrings {
 const BSFixedString& QCursorMenu();
 }
 
-class PlayerControls {
-public:
-    void SetCameraAutoRotation(float yaw, float pitch);
-};
 
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -797,7 +789,6 @@ public:
     uint8_t pad00[0x18];
 };
 
-class BSInputEnableLayer;
 
 // The menu helpers.  src: PC_PDB_2019 (namespace name)
 namespace UIUtils {

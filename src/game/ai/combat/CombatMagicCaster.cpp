@@ -31,6 +31,19 @@
 #include "BSTSingletonSDM.h"
 #include "BSTSingletonImplicit.h"
 #include "shared/EffectSetting.h"
+#include "types/EffectItem.h"
+#include "types/CombatController.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "AITimer.h"
+#include "types/CombatGroup.h"
+#include "types/CombatInventory.h"
+#include "types/CombatEventSource.h"
+#include "types/CombatBlackboard.h"
+#include "types/CombatBehaviorController.h"
+#include "types/TESCombatStyle.h"
 
 // @f4 0x141053a70
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -84,8 +97,6 @@ public:
         return reinterpret_cast<Query>(const_cast<void*>(methods[107]))(this);
     }
 };
-class EffectItem;
-class CombatController;
 class CombatMagicEffectData;
 template<class T> class NiPointer {T* ptr;public:NiPointer():ptr(0) {}};
 class MagicItemTraversalFunctor {
@@ -266,19 +277,12 @@ BSContainer::ForEachResult CombatMagicItemData::operator()(EffectItem *apEffect)
 namespace ns_CombatMagicItemData_CreateMagicItem {
 class CombatInventoryItemMagic;
 class CombatMagicItemData;
-class EffectItem;
-class TESForm;
 namespace CombatInventoryItem {
 enum TYPE {};
 }
 class CombatMagicItemData {
 public:
     CombatInventoryItemMagic * CreateMagicItem(CombatInventoryItem::TYPE aeType, TESForm * apItem, float afScore) const;
-};
-class EffectItem {
-public:
-    float GetMagnitude() const;
-    int GetDuration() const;
 };
 
 // src: PC_PDB_2019 0x141053f70
@@ -1900,20 +1904,12 @@ void CombatMagicCasterOffensive_SaveGame(Object* apThis, unsigned __int64 auiArg
 
 // @f4 0x141055380
 namespace ns_CombatMagicCasterOffensive_LoadGame {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-};
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
-class BGSSaveFormBuffer;
 
 
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -1962,14 +1958,6 @@ public:
     virtual MagicItem* GetMagic() const;
 };
 
-// A timer of the combat AI.  src: PC_PDB_2019 AITimer
-class AITimer {
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    float fStartTime;
-    float fTargetTime;
-};
 
 // Casts the magic of an inventory item.  src: PC_PDB_2019 CombatMagicCaster
 class CombatMagicCaster : public CombatFormObject {
@@ -2318,20 +2306,12 @@ void CombatMagicCasterWard_SaveGame(Object* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x141055900
 namespace ns_CombatMagicCasterWard_LoadGame {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-};
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
-class BGSSaveFormBuffer;
 
 
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -2380,14 +2360,6 @@ public:
     virtual MagicItem* GetMagic() const;
 };
 
-// A timer of the combat AI.  src: PC_PDB_2019 AITimer
-class AITimer {
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    float fStartTime;
-    float fTargetTime;
-};
 
 // Casts the magic of an inventory item.  src: PC_PDB_2019 CombatMagicCaster
 class CombatMagicCaster : public CombatFormObject {
@@ -2605,9 +2577,7 @@ AITimer CombatBlackboard::GetValue<AITimer>(const CombatBlackboardKey<AITimer>& 
 extern CombatBlackboardKey<AITimer> MagicRestoreRestrictionTimerKey;
 
 // src: PC_PDB_2019 (CombatController; its blackboard at 58)
-class CombatGroup;
 class CombatState;
-class CombatInventory;
 class CombatController
 {
 public:
@@ -2625,16 +2595,6 @@ public:
     CombatBlackboard* pCombatBlackboard;    // 58
 };
 
-// src: PC_PDB_2019 (EffectItem)
-// src: modding-community layout (magnitude, area and duration, then the effect setting at 10)
-class EffectItem
-{
-public:
-    float fMagnitude;                   // 00
-    uint32_t uiArea;                    // 04
-    uint32_t uiDuration;                // 08
-    EffectSetting* pEffectSetting;      // 10
-};
 
 // src: PC_PDB_2019 (CombatInventoryItemMagic)
 // src: reasoned layout (the effect of the spell at 38)
@@ -3222,21 +3182,8 @@ public:
     T GetValue(const CombatBlackboardKey<T>& arKey) const;
 };
 
-class CombatEventSource {
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t Map_pTerminator;
-    uint64_t unk20;
-    uint64_t Map_pTable;
-    uint64_t unk30;
-    uint64_t unk38;
-};
 
-class CombatGroup;
 class CombatState;
-class CombatInventory;
 class CombatController : public CombatEventSource {
 public:
     CombatGroup* pCombatGroup;
@@ -3565,10 +3512,6 @@ public:
 };
 extern const CombatBlackboardKey<AITimer> MagicDisarmRestrictionTimerKey;
 
-struct CombatInventory {
-  char inventoryState[0x1c4];
-  float fEffectiveDistanceMin;
-};
 extern float CombatUtilities_CalculateItemAttackRange(Actor *, TESObjectREFR *) throw();
 extern float fCombatMagicDisarmDistance_uValue_str;
 class CombatController {
@@ -3715,10 +3658,6 @@ namespace ns_CombatMagicCasterCloak_CheckStopCast {
 extern float fCombatMagicCloakDistanceMax_uValue_str;
 extern float fMagicUnitsPerFoot_uValue_str;
 
-struct EffectItem
-{
-    float GetMagnitude() const;
-};
 
 struct MagicItemObject
 {
@@ -3726,17 +3665,7 @@ struct MagicItemObject
     EffectItem* pEffect;
 };
 
-struct CombatInventory
-{
-    char pad[0x1c4];
-    float fEffectiveDistanceMin;
-};
 
-struct CombatController
-{
-    char pad[0x50];
-    CombatInventory* pCombatInventory;
-};
 
 struct MagicItemHandle
 {
@@ -4211,16 +4140,12 @@ int CombatMagicCasterBoundItem_GetCategory(Object* apObject)
 // @f4 0x141058000
 namespace ns_CombatMagicCasterBoundItem_CheckShouldEquip {
 class CombatController;
-class CombatGroup;
 class CombatInventory;
-class CombatBlackboard;
-class CombatBehaviorController;
 class CombatInventoryItemMagic;
 class CombatAimController;
 class CombatArea;
 class CombatTargetSelector;
 class CombatObject;
-class TESCombatStyle;
 class MagicItem;
 class TESAmmo;
 
@@ -4670,11 +4595,6 @@ struct ActorRef {
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
     ObjectManager;
 
-class CombatInventory {
-public:
-  char itemAndRangeState[0x1c4];
-  float fEffectiveDistanceMin;
-};
 class CombatController {
 public:
   char state[0x50];
@@ -5262,7 +5182,6 @@ namespace ns_CombatMagicCasterReanimate_CheckStartCast {
 class TESObjectCELL;
 
 
-class HandleManager;
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject() throw();

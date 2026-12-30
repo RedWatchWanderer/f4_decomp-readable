@@ -15,6 +15,9 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "AIProcess.h"
+#include "types/ActorMover.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSLocation.h"
 
 // @f4 0x14123caa0
 namespace ns_CombatAIFormulas_Cover_lambda_3917b636_operator_call {
@@ -51,9 +54,6 @@ bool CombatAIFormulas_Cover_lambda_4b841932_operator_call(void* context, Managed
 
 // @f4 0x14123cb40
 namespace ns_CombatAIFormulas_CalcCoverRanges {
-class ActorMover;
-class BGSKeyword;
-class BGSLocation;
 class MovementControllerNPC;
 class TESPackage;
 

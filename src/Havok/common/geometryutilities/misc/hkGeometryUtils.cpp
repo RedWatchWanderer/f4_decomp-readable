@@ -12,6 +12,8 @@
 #include "shared/hkTypeIsPod.h"
 #include "havok_base.h"
 #include "shared/hkSignal.h"
+#include "types/hkGeometryUtils.h"
+#include "types/triInfo.h"
 
 // @f4 0x14182f830
 namespace ns_hkMath_quadAsin_hkGeometryUtils {
@@ -144,17 +146,11 @@ void hkGeometryUtils::createGrid(const hkGeometryUtils::GridInput& input, hkGeom
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141831810
-namespace ns_hkGeometryUtils_quantize {
 struct hkGeometry : hkReferencedObject
 {
     hkArray<hkVector4f> m_vertices;
 };
 
-class hkGeometryUtils
-{
-public:
-    static void quantize(hkGeometry& mesh, int resolution);
-};
 
 // src: PC_PDB_2019 0x141831810
 void hkGeometryUtils::quantize(hkGeometry& mesh, int resolution)
@@ -183,7 +179,6 @@ void hkGeometryUtils::quantize(hkGeometry& mesh, int resolution)
         mesh.m_vertices[i].setAddMul(bounds.m_min, position, cellSize);
     }
 }
-}   // namespace ns_hkGeometryUtils_quantize
 
 // @f4 0x1418335c0
 #pragma push_macro("g_vectorfConstants")
@@ -1542,9 +1537,6 @@ void hkAlgorithm_quickSort_weldVerticesVirtualNs(void* apData, int count, BSSort
 namespace ns_hkAlgorithm_quickSort_triInfo_sortByIndex {
 // src: PC_PDB_2019 0x141835b50
 
-struct triInfo
-{
-};
 
 struct sortByIndex
 {
@@ -2699,12 +2691,6 @@ template struct hkArrayBase<Elem>;
 namespace ns_hkArrayBase_triInfo_clearAndDeallocate {
 // src: PC_PDB_2019 0x141836e80
 
-// One triangle of a Havok geometry: three vertex indices and a flag word.
-struct triInfo
-{
-    int m_vertexIndex[3];
-    int m_flags;
-};
 
 class hkMemoryAllocator
 {

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkTask.h"
 
 // @f4 0x1418e6260
 namespace ns_hkTaskScheduler_reshuffleTasks {
@@ -24,7 +25,6 @@ public:
   int m_initialCapacity;
 };
 
-class hkTask;
 struct hkTaskGraph {
   struct TaskIdDiscriminant;
 };

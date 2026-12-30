@@ -21,6 +21,9 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "BSTArray_inst.h"
 #include "BSTEventSource.h"
+#include "types/DoorTeleportData.h"
+#include "types/TESObjectCELL.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // @f4 0x140a386e0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -98,7 +101,6 @@ enum MARKER_TYPE {
     kMarkerTypeInvalid = 0x5A
 };
 
-class DoorTeleportData;
 
 class MapMarkerData {
 public:
@@ -106,15 +108,10 @@ public:
     bool GetTravelLoc() const;
 };
 
-class TESObjectCELL : public TESForm {
-public:
-    float GetNorthRotation();
-};
 
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 class Event;
 }
@@ -544,7 +541,6 @@ bool HUDMarkerData::CalculateFloatingMarkerPositionAndVisiblity(const Scaleform:
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140a392c0
-namespace ns_HUDMarkerData_CalculateFloatingQuestMarkerAlpha {
 extern const float real_42c80000;
 extern float fFloatQuestMarkerMinDistance_uValue_str;
 extern float fFloatQuestMarkerMaxDistance_uValue_str;
@@ -583,4 +579,3 @@ float HUDMarkerData::CalculateFloatingQuestMarkerAlpha() const {
     }
     return fullAlpha;
 }
-}   // namespace ns_HUDMarkerData_CalculateFloatingQuestMarkerAlpha

@@ -7,6 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/hkStridedVertices.h"
+#include "types/hkgpConvexHull.h"
 
 // @f4 0x14194ff60
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -16,10 +17,6 @@ namespace ns_hkgpMesh_generateSurfaceSamples {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkgpMesh
 
 extern int hkError_messageWarning(int, const char *, const char *, int);
-class hkgpConvexHull {
-public:
-  hkBool isPointInside(const hkVector4f &, hkBool, float) const;
-};
 struct hkgpMeshBase {
   struct Vertex {
     Vertex *m_next, *m_prev;

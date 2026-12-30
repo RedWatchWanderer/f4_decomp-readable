@@ -22,6 +22,13 @@
 #include "shared/FindTriangleForLocationFilter.h"
 #include "shared/NavMeshInfo.h"
 #include "fields/BSPathingLocation.h"
+#include "types/BSNavmesh.h"
+#include "types/BSCompressedNavmeshBounds.h"
+#include "types/BSPathingCell.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingStreamWrite.h"
+#include "types/BSPathingSpace.h"
+#include "types/bhkWorld.h"
 
 // @f4 0x142488da0
 uint32_t * BSPathingLocation_ctor(uint32_t *self)
@@ -398,8 +405,6 @@ public:
     T* pPtr;
 };
 
-class BSNavmesh;
-class BSCompressedNavmeshBounds;
 class BSNavmeshInfo {
 public:
     uint32_t NavMeshID;                                 // 0x00
@@ -460,11 +465,6 @@ struct Point
     int32_t x, y, z;
 };
 
-struct RefCounted
-{
-    void*         vtable;
-    volatile long refCount; // 0x08
-};
 
 struct Source
 {
@@ -1164,7 +1164,6 @@ public:
 };
 extern bool BSTArray_CopyTo_BSNavmeshInfo_BSPathingLocation(const MeshArray *,
                           ScrapMeshArray &) throw(); /* Q14: nonthrowing bounds and array operations */
-class BSPathingCell;
 
 class BSPathingLocation {
   NiPoint3 Location;
@@ -1241,22 +1240,8 @@ void BSPathingLocation_ResolveNavMeshLocation(void* a_object)
 
 // @f4 0x14248a890
 namespace ns_BSPathingLocation_QValid {
-// BSPathingCell, virtual QValid at slot 8.  src: PDB 1.10.155
-class BSPathingCell {
-public:
-    virtual void unused0() = 0;
-    virtual void unused1() = 0;
-    virtual void unused2() = 0;
-    virtual void unused3() = 0;
-    virtual void unused4() = 0;
-    virtual void unused5() = 0;
-    virtual void unused6() = 0;
-    virtual void unused7() = 0;
-    virtual bool QValid() = 0;
-};
 
 // src: PDB 1.10.155 BSPathingLocation
-class BSNavmeshInfo;
 struct BSPathingLocation {
     float Location[3];
     BSNavmeshInfo* pNavMesh;
@@ -1360,11 +1345,6 @@ namespace ns_BSPathingLocation_IsValidLocation {
 // src: PC_PDB_2019 0x14248acf0
 
 
-class BSNavmesh;
-struct BSNavmeshInfo {
-    uint8_t pad00[0x40];
-    BSNavmesh* pNavMesh;
-};
 
 
 class BSPathingLocation;
@@ -1386,7 +1366,6 @@ extern const __m128 xmm_3f3504f3bf3504f33f80000000000000;
 extern const __m128 xmm_bf3504f33f3504f3bf80000000000000;
 extern const __m128 xmm_bf3504f3bf3504f300000000bf800000;
 
-class BSPathingCell;
 class BSPathingLocation {
 public:
     NiPoint3 Location;
@@ -1464,7 +1443,6 @@ public:
 
 typedef BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> SmartPtr;
 class BSNavmeshInfo { public: char pad[0x40]; void* x; bool GetNavMesh(SmartPtr& out) const throw(); };
-class BSPathingCell;
 extern unsigned char* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 extern float real_7f7fffff;
 class BSPathingLocation {
@@ -1652,8 +1630,6 @@ public:
     virtual bool ReadNumericID(unsigned int& value);
 };
 
-class BSPathingStreamWrite;
-class BSPathingSpace;
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -1685,7 +1661,6 @@ private:
     T* pointer;
 };
 
-class bhkWorld;
 struct PathingCellHandle;
 
 class BSPathingCell {
@@ -1709,7 +1684,6 @@ public:
     static bool Read(BSPathingStreamRead& stream, BSTSmartPointer<T, Policy>& value);
 };
 
-class BSNavmeshInfo;
 class BSNavmeshInfoMap {
 public:
     virtual ~BSNavmeshInfoMap();

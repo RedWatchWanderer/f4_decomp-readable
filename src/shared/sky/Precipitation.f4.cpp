@@ -9,12 +9,14 @@
 #include "Setting.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "types/BSGeometry.h"
+#include "types/NiCamera.h"
+#include "types/NiAccumulator.h"
+#include "types/BSCuller.h"
+#include "types/BSCompoundFrustum.h"
 
 // @f4 0x140649190
 namespace ns_Precipitation_dtor {
-class BSGeometry : public NiRefObject
-{
-};
 
 
 struct TextureEntry;
@@ -113,9 +115,6 @@ Precipitation::~Precipitation()
 namespace ns_Precipitation_RenderOcclusionMapImpl {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
-class NiCamera : public NiAVObject
-{
-};
 template <class T> class NiPointer
 {
   public:
@@ -255,13 +254,9 @@ class NiCullingProcess
 class BSCullingProcess : public NiCullingProcess
 {
 };
-class NiAccumulator : public NiRefObject
-{
-};
 class BSShaderAccumulator : public NiAccumulator
 {
 };
-class BSCuller;
 namespace CullingJob
 {
 struct SubGroup;
@@ -275,7 +270,6 @@ template <class T, class A, unsigned N> class BSTObjectArena
     BSTObjectArena() : head(0), next(&head), tail(0), freePages(0), pEnd(0), pBegin(0), size(0) {}
     ~BSTObjectArena();
 };
-class BSCompoundFrustum;
 class BSCullingGroup
 {
   public:

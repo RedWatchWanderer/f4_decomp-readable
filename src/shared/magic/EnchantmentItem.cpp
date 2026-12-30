@@ -11,6 +11,8 @@
 #include <intrin.h>
 #include "shared/ManagedObject.h"
 #include "shared/EffectItemData.h"
+#include "types/BGSListForm.h"
+#include "types/BGSMaterialSwap.h"
 
 // @f4 0x140073520
 namespace ns_EnchantmentItem_dtor {
@@ -83,8 +85,7 @@ void EnchantmentItem_ClearData(void* self) { MagicItem_RemoveAllEffects(self); }
 // @f4 0x1400735e0
 namespace ns_EnchantmentItem_InitItemImpl {
 class TESForm{public:virtual ~TESForm();unsigned f8,fc,flags,f14;bool IsDeleted()const{return (flags>>3)&1;}void* GetFile(int);};
-class EnchantmentItem:public TESForm{};class BGSListForm:public TESForm{};
-void TESForm_AddCompileIndex(unsigned&,void*);TESForm* TESForm_GetFormByNumericID(unsigned);
+class EnchantmentItem:public TESForm{};void TESForm_AddCompileIndex(unsigned&,void*);TESForm* TESForm_GetFormByNumericID(unsigned);
 class Object:public TESForm{public:char unknown18[0xd8];EnchantmentItem* enchantment;BGSListForm* list;void MagicItem_InitItemImpl();void EnchantmentItem_InitItemImpl();};
 void Object::EnchantmentItem_InitItemImpl(){if(IsDeleted())return;MagicItem_InitItemImpl();EnchantmentItem* e=enchantment;unsigned id=(unsigned)(size_t)e;if(id){TESForm_AddCompileIndex(id,GetFile(-1));e=dynamic_cast<EnchantmentItem*>(TESForm_GetFormByNumericID(id));}enchantment=e;BGSListForm* l=list;id=(unsigned)(size_t)l;if(id){TESForm_AddCompileIndex(id,GetFile(-1));l=dynamic_cast<BGSListForm*>(TESForm_GetFormByNumericID(id));}list=l;}
 }   // namespace ns_EnchantmentItem_InitItemImpl
@@ -1104,7 +1105,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_BGSListForm_DEFINED
 #define F4_FORM_REFERENCE_BGSListForm_DEFINED
-class BGSListForm : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);
@@ -1171,7 +1171,6 @@ namespace ns_RemoveAllEqual_EnchantmentItem {
 // addr: 0x1402d7870
 // src: public symbol RemoveAllEqual for an array of BGSMaterialSwap pointers, PC_PDB_2019 0x1402d7870
 
-class BGSMaterialSwap;
 
 // BSTArray<BGSMaterialSwap*, BSTArrayHeapAllocator>
 struct MaterialSwapArray : BSTArrayHeapAllocator, BSTArrayBase
@@ -1324,7 +1323,6 @@ ConcreteObjectFormFactory<EnchantmentItem, 24, 16, 2>::~ConcreteObjectFormFactor
 
 // @f4 0x1400747b0
 namespace ns_TESForm_DefaultFormIDResolver_BGSListForm_operator_call {
-class BGSListForm : public TESForm {};
 extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // src: RTTI for TESForm and BGSListForm; looks up a form and checks the requested type.

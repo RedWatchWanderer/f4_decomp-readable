@@ -27,6 +27,7 @@
 #include "shared/SortedRange.h"
 #include "shared/TableEntry.h"
 #include "BSTArray_inst.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1426f3140
 namespace ns_BSScript_ObjectTypeInfo_dtor {
@@ -1645,7 +1646,6 @@ namespace ns_BSScript_ObjectTypeInfo_GetVariableNameArray {
 // src: PC_PDB_2019 0x1426f43a0
 
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void* pScrapHeap;
@@ -5289,7 +5289,6 @@ bool SmartPtrArray::BSTArray_SetSize_PropertyGroupInfo(uint32_t newSize) {
 }   // namespace ns_BSTArray_SetSize_PropertyGroupInfo
 
 // @f4 0x1426fc980
-namespace ns_BSBitWriter_Write {
 // src: PC_PDB_2019 0x1426fc980
 
 class BSBitWriter {
@@ -5315,7 +5314,6 @@ void BSBitWriter::Write(uint64_t aBits, uint64_t aCount) {
     m_bitOffset = newOffset & 63;
     m_buf += newOffset >> 6;
 }
-}   // namespace ns_BSBitWriter_Write
 
 // @f4 0x1426fca10
 namespace ns_BSBitWriter_ZeroToAlignment {

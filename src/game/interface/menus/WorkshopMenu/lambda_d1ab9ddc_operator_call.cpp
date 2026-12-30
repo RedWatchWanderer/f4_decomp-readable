@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include "Workshop_WorkshopMenuNode.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSListForm.h"
 
 namespace BSContainer
 {
@@ -13,7 +15,6 @@ namespace BSContainer
     };
 }
 
-class BGSKeyword;
 
 template <unsigned int T>
 class BGSTypedKeywordValueArray
@@ -43,11 +44,6 @@ public:
     BGSTypedKeywordValueArray<9> FilterKeywordA;
 };
 
-class BGSListForm : public TESForm
-{
-public:
-    TESForm* GetItemAtIndex(unsigned int auiIndex);
-};
 
 namespace Workshop
 {

@@ -12,6 +12,7 @@
 #include "BSTEventSink.h"
 #include "NiPointer.h"
 #include "shared/BSTScatterTableEntry.h"
+#include "types/BGSSaveLoadFile.h"
 
 // @f4 0x140cec640
 namespace ns_BGSSaveLoadManager_ctor {
@@ -110,7 +111,6 @@ public:
     T* m_pObject;
 };
 class BGSSaveLoadFileEntry;
-class BGSSaveLoadFile;
 class NiTexture;
 
 // Writes and loads save games.  src: PC_PDB_2019 (class name, base and layout)
@@ -357,7 +357,6 @@ void PlayerDifficultySettingChanged_UnregisterSink(void* pSink);
 extern char IDUpdater[];
 
 class BGSSaveLoadFileEntry;
-class BGSSaveLoadFile;
 
 inline void BSFree(void* pMemory)
 {

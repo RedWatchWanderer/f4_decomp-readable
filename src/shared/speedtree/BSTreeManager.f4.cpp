@@ -13,12 +13,15 @@
 #include "BSTSingletonSDM.h"
 #include "shared/NiFrustum.h"
 #include "BSTArray_inst.h"
+#include "types/BSTreeNode.h"
+#include "types/BSLeafAnimNode.h"
+#include "types/NiRTTI.h"
+#include "types/BSCompoundFrustum.h"
 
 // @f4 0x140694f80
 namespace ns_BSTreeManager_dtor {
 void BSTArrayBase_dtor(BSTArrayBase*);void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
 template<class T,class Allocator>class BSTArray:public Allocator,public BSTArrayBase {public:~BSTArray(){if(this->data){this->Deallocate();this->size=0;}BSTArrayBase_dtor(this);BSTArrayHeapAllocator_dtor(this);}};
-class BSTreeNode;class BSLeafAnimNode;
 template<> BSTArray<NiPointer<BSTreeNode>,BSTArrayHeapAllocator>::~BSTArray();
 template<> BSTArray<NiPointer<BSLeafAnimNode>,BSTArrayHeapAllocator>::~BSTArray();
 class BSTreeManager;extern "C" BSTreeManager* BSTSingletonSDMBase_pinstanceS_BSTreeManager;
@@ -67,14 +70,6 @@ public:
     char _pad118[0xA8];
 };
 
-class BSLeafAnimNode : public BSFadeNode {
-public:
-    float fSqrDistanceToCamera;  // src: PDB 1.10.155
-    float fLeafAmplitudeRefr;    // src: PDB 1.10.155
-    float fLeafFrequency;        // src: PDB 1.10.155
-    float fRunningTime;          // src: PDB 1.10.155
-    float fPreviousTimer;        // src: PDB 1.10.155
-};
 
 // The leaf-animation parameters reached through the user-data pointer.
 struct LeafAnimParameters {
@@ -169,7 +164,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
 }
 
 // src: PC_PDB_2019 (class name)
-class NiRTTI;
 
 // src: PC_PDB_2019 (class name)
 class NiAVObject
@@ -498,7 +492,6 @@ public:
 
 // The engine's culling process.  src: PC_PDB_2019 BSCullingProcess
 class BSPortalGraphEntry;
-class BSCompoundFrustum;
 class NiAccumulator;
 class BSCullingProcess : public NiCullingProcess {
 public:
@@ -740,8 +733,6 @@ void BSTreeManager::UpdateTreeVisibility(BSCullingProcess* apCullingProcess)
 
 // @f4 0x140695f00
 namespace ns_BSTreeManager_UpdateTreeAnimations {
-class BSLeafAnimNode;
-class BSTreeNode;
 class BSTreeManager;
 class NiVisibleArray;
 

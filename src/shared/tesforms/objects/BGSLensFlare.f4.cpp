@@ -5,6 +5,7 @@
 #include <new>
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "types/TESTexture.h"
 
 // @f4 0x1402ef830
 namespace ns_BGSLensFlare_Load {
@@ -288,13 +289,6 @@ public:
     uint32_t uiRefCount;
 };
 
-// A texture file name form component.  src: PC_PDB_2019 TESTexture
-class TESTexture {
-public:
-    virtual ~TESTexture();
-
-    const char* TextureName;
-};
 
 // A lens flare sprite form part.  src: PC_PDB_2019 BGSLensFlareSprite
 class BGSLensFlareSprite : public BSLensFlareSpriteRenderData {

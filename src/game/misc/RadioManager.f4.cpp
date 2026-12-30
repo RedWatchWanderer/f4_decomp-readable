@@ -29,6 +29,15 @@
 #include "shared/ReferenceHandle.h"
 #include "shared/BSAutoLockWriteLockPolicy.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "BSSoundHandle.h"
+#include "types/BGSSoundOutput.h"
+#include "types/BGSSoundCategory.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/ScrapHeap.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/RADIO_DATA.h"
+#include "types/TeleportPath.h"
 
 // @f4 0x140cc0bc0
 namespace ns_RadioManager_Reset {
@@ -432,16 +441,6 @@ class BSPointerHandle : public H
 
 class TESObjectREFR;
 
-// src: PC_PDB_2019 (class BSSoundHandle, 8 bytes)
-class BSSoundHandle
-{
-public:
-    bool Release(bool abUnknown);
-
-    unsigned int iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
-};
 
 // BSSoundHandle::GetSoundType (pdb name; the bool result is tested here).
 bool BSSoundHandle_IsValid(BSSoundHandle* apHandle);
@@ -577,7 +576,6 @@ struct BSTDefaultScatterTable
 {
 };
 
-class BGSSoundOutput;
 
 class TESObjectREFR
 {
@@ -1145,11 +1143,9 @@ public:
 struct TransmitterData {
   RadioMap<SceneChannel *> channels;
 };
-struct BGSSoundOutput : TESForm, BSISoundOutputModel {};
 struct CategoryForm : TESForm {
   char categoryData[0x10];
 };
-struct BGSSoundCategory : CategoryForm, BSISoundCategory {};
 struct Receiver {
   char stationData[0x38];
   ReferenceHandle handle;
@@ -1417,8 +1413,6 @@ public:
     uint64_t unk18;
 };
 
-class BGSSoundOutput : public BGSSoundOutputBase, public BSISoundOutputModel {
-};
 
 class BGSSoundCategoryBase {
 public:
@@ -1430,8 +1424,6 @@ public:
     uint64_t unk28;
 };
 
-class BGSSoundCategory : public BGSSoundCategoryBase, public BSISoundCategory {
-};
 
 class BSSoundHandle {
 public:
@@ -1938,16 +1930,6 @@ class BSPointerHandle : public H
 };
 
 
-// src: PC_PDB_2019 (class BSSoundHandle, 8 bytes)
-class BSSoundHandle
-{
-public:
-    bool Release(bool abUnknown);
-
-    unsigned int iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
-};
 
 // BSSoundHandle::GetSoundType (pdb name; the bool result is tested here).
 bool BSSoundHandle_IsValid(BSSoundHandle* apHandle);
@@ -2550,7 +2532,6 @@ namespace ns_UpdateInteriorReception {
 
 
 
-struct BSTObjectArenaScrapAlloc {};
 
 template <class T, class Alloc, int N>
 class BSTObjectArena : public BSTObjectArenaScrapAllocBase {
@@ -2640,32 +2621,6 @@ public:
     bool IsDisabled() const { return (iFormFlags >> 11) & 1; }
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer& operator=(T* object)
-    {
-        if (m_pObject != object) {
-            if (object)
-                object->IncRefCount();
-            T* previous = m_pObject;
-            m_pObject = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
@@ -2681,7 +2636,6 @@ public:
     bool operator==(const BSPointerHandle& other) const { return this->handle == other.handle; }
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -2926,10 +2880,6 @@ namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
 }
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc {
-    ScrapHeap* pHeap;
-};
 
 template <class T, class Alloc, int N>
 class BSTObjectArena : public Alloc {
@@ -3091,32 +3041,6 @@ public:
     bool GetTransmitterData(RADIO_DATA& arData) const;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer& operator=(T* object)
-    {
-        if (m_pObject != object) {
-            if (object)
-                object->IncRefCount();
-            T* previous = m_pObject;
-            m_pObject = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
@@ -3132,7 +3056,6 @@ public:
     bool operator==(const BSPointerHandle& other) const { return this->handle == other.handle; }
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -3405,8 +3328,6 @@ namespace ns_RequestDeferredTeleportDoorDistance {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 class TESObjectREFR;
-class BSNavmeshInfo;
-class BSPathingCell;
 
 // src: PC_PDB_2019 (reference counting kept in the object itself)
 template <class T>
@@ -3655,13 +3576,6 @@ void RequestDeferredTeleportDoorDistance(const TESObjectREFR& arTransmitter, con
 
 // @f4 0x140cc68b0
 namespace ns_CheckForDeferredTeleportDoorDistanceResults {
-struct RADIO_DATA
-{
-    float fRadioStation;
-    float fMinWeakSignalRange;
-    float fMaxWeakSignalRange;
-    bool bIgnoreDistanceCheck;
-};
 
 struct ReceiverData;
 
@@ -3703,12 +3617,6 @@ inline void FreeGameMemory(void* apMemory)
     reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)->Deallocate(apMemory, false);
 }
 
-class TeleportPath
-{
-public:
-    uint64_t Spaces_pBuffer;
-    float ComputeLength();
-};
 
 class BSPathingRequest
 {

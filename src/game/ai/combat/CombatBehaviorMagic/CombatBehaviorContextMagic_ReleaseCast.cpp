@@ -1,9 +1,9 @@
 #include "f4_common.h"
+#include "types/MagicCaster.h"
 typedef uint64_t vfunc_t(...);
 
 class CombatBehaviorContextMagic;
 class CombatProjectileAimController;
-class MagicCaster;
 class CombatBehaviorContextMagic {
 public:
     void ReleaseCast() const;
@@ -11,10 +11,6 @@ public:
 class CombatProjectileAimController {
 public:
     void StartFiring();
-};
-class MagicCaster {
-public:
-    void StartCast();
 };
 
 extern __declspec(thread) int64_t CombatBehaviorController_pCurrentThread;

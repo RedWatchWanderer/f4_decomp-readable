@@ -3,6 +3,7 @@
 #include "Setting.h"
 #include "shared/NiTMallocInterface.h"
 #include "shared/BSShader.h"
+#include "types/ImageSpaceEffectParam.h"
 
 // @f4 0x142871640
 namespace ns_ImageSpaceEffectMotionBlur_Setup {
@@ -107,12 +108,6 @@ public:
 void ImageSpaceTexture_SetTextureRenderTarget(ImageSpaceTexture* texture, int value);
 void ImageSpaceTexture_SetClampMode(ImageSpaceTexture* texture, int value);
 
-// src: RTTI (ImageSpaceEffectParam)
-class ImageSpaceEffectParam
-{
-public:
-    virtual ~ImageSpaceEffectParam();
-};
 
 // src: RTTI (ImageSpaceShaderParam)
 class ImageSpaceShaderParam : public ImageSpaceEffectParam

@@ -27,6 +27,11 @@
 #include "shared/BSPathingLockData.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSFastNavmeshTriHandle.h"
+#include "types/BSNavmeshTriangle.h"
+#include "types/EdgeFilterFunctor.h"
+#include "types/BSNavmeshVertex.h"
+#include "types/BSFastNavmeshEdgeLocation.h"
+#include "types/BSNavmesh.h"
 
 // @f4 0x14252a0e0
 namespace ns_IPathSmootherRayCast_dtor {
@@ -1155,7 +1160,6 @@ BSTScatterTable::BSTScatterTable(uint32_t count)
 // @f4 0x14252d270
 namespace ns_PathSmootherCountPreferredPercentFunctor_ctor {
 
-struct BSNavmeshTriangle { char data[0x18]; };
 
 struct BSNavmesh
 {
@@ -1177,7 +1181,6 @@ struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle
     NiPoint3 Location;              // 0x10
 };
 
-class EdgeFilterFunctor;
 
 struct PathTriangleArePreferredFunctor
 {
@@ -1263,8 +1266,6 @@ void BSTScatterTableBase_dtor_BSNavmeshTriangle(Collection* object)
 
 // @f4 0x14252d6b0
 namespace ns_EdgeFilterFunctor_operator_call {
-struct BSNavmeshVertex;
-struct BSFastNavmeshEdgeLocation;
 enum EDGE_EXTRA_INFO_TYPE : int
 {
     kUnknown1 = 1  // meaning unknown
@@ -1276,24 +1277,7 @@ public:
     BSPathingLockData* pPtr;
 };
 
-// Layout from the PC PDB for the navmesh triangle.
-struct BSNavmeshTriangle
-{
-    unsigned short Vertices[3];   // Vertex indices.
-    unsigned short Triangles[3];  // Adjacent triangle indices.
-    float fHeight;
-    unsigned int TriangleFlags;
-    unsigned char ucTraversalFlags;
-};
 
-class BSNavmesh : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~BSNavmesh();
-
-    BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator> Vertices;
-    BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> Triangles;
-};
 
 // Field names follow BSPathingLocation (pNavMesh, usTriangle) in the PC PDB.
 struct BSFastNavmeshTriHandle
@@ -1663,8 +1647,6 @@ uint32_t BSTScatterTableDefaultHashPolicy_BSNavmeshTriangle_Hash(void* unused, c
 
 // @f4 0x14252dd20
 namespace ns_PathTriangleArePreferredFunctor_IsPreferred {
-struct BSNavmeshTriangle;
-class BSNavmesh;
 
 // src: PC_PDB_2019 (the scatter table templates behind BSTHashMap)
 template <class K, class V>

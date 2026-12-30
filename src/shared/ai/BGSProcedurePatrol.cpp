@@ -33,6 +33,11 @@
 #include "AIProcess.h"
 #include "ActorPackage.h"
 #include "fields/BGSProcedurePatrolExecState.h"
+#include "types/PackageTarget.h"
+#include "types/BGSProcedureUseIdleMarkerExecState.h"
+#include "types/BGSVisitProceduresInitActorLocation.h"
+#include "types/BSActorPathingMessageQueue.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1406ebe90
 namespace ns_BGSProcedurePatrol_lambda_3763db3e_ctor {
@@ -423,7 +428,6 @@ public:
   RefHandle GetCurrentReference();
   bool QHasPatrolPoints() const;
 };
-struct PackageTarget;
 class IAITarget {
 public:
   char policy[0x18];
@@ -481,7 +485,6 @@ template <class T, unsigned N> struct FactoryManager {
 };
 extern FactoryManager<ExecStateCreator, 256> &BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 extern BSFixedString BGSTypedItem_TypeName_BGSProcedureSitSleepExecState;
-class BGSProcedureUseIdleMarkerExecState;
 struct BGSProcedurePatrolExecState {
   char treeState[0x10];
   PatrolActorPackageData *pPatrolData;
@@ -1062,7 +1065,6 @@ namespace ns_BGSProcedurePatrol_ProcessLow {
 class TESObjectREFR;
 class BGSProcessContext;
 class TESFile;
-class BGSVisitProceduresInitActorLocation;
 
 
 class TESObjectREFR {
@@ -1107,10 +1109,6 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T>& handle, NiPointer<T>& result);
 };
 
-class AIProcess {
-public:
-    float GetTimeDelta() const;
-};
 
 // src: modding community (flight states)
 enum FLY_STATE {
@@ -1166,7 +1164,6 @@ public:
     void* parentState;
 };
 
-class BSActorPathingMessageQueue;
 class BGSProcedurePatrolExecState : public IProcedureTreeExecState {
 public:
     PatrolActorPackageData* patrolData;
@@ -2264,7 +2261,6 @@ extern "C" BSScrapArrayAllocator* BSScrapArray_BSPathingLocation_ctor(BSScrapArr
 // @f4 0x1406f16b0
 namespace ns_BSTArray_BSPathingLocation_BSScrapArrayAllocator_ctor {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

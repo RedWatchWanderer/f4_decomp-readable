@@ -21,6 +21,8 @@
 #include "shared/RefCountedBlock.h"
 #include "shared/VirtualObject.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/BSGeometrySegmentSharedData.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x141b9a610
 namespace ns_BSGeometrySegmentFlagData_EnableAll {
@@ -300,7 +302,6 @@ bool BSGeometrySegmentFlagData::GetAllSegmentsAreEnabled() const
 
 // @f4 0x141b9a900
 namespace ns_BSGeometrySegmentFlagData_ApplyTo {
-class BSGeometrySegmentSharedData;
 
 class BSGeometrySegmentData {
 public:
@@ -1204,7 +1205,6 @@ struct Segments {
   char indexState[8];
   unsigned root;
 };
-struct ScrapHeap;
 void *ScrapHeap_Allocate(ScrapHeap *, size_t, size_t);
 struct Block {
   unsigned values[32];

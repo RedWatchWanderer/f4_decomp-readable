@@ -26,6 +26,14 @@
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
 #include "shared/ArrayEqualFunctor.h"
+#include "types/MiddleLowProcessData.h"
+#include "types/MiddleHighProcessData.h"
+#include "types/BGSWorldLocation.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSKeyword.h"
+#include "types/AttractionObjectLOSManager.h"
 
 // @f4 0x140e3bf70
 namespace ns_AIProcess_DelayPackAndProcEval {
@@ -573,8 +581,6 @@ public:
     float fRadsRegenDelay;             // +0x6c
 };
 
-class MiddleLowProcessData;
-class MiddleHighProcessData;
 class AIProcess {
 public:
     MiddleLowProcessData* pMiddleLow;                  // +0x00
@@ -1027,14 +1033,6 @@ namespace ns_CheckShouldHelp {
 class Actor;
 
 class TESForm;
-class BGSWorldLocation
-{
-public:
-    float fX;
-    float fY;
-    float fZ;
-    TESForm* pWorldSpace;
-};
 
 class AITimeStamp
 {
@@ -1419,11 +1417,6 @@ public:
 
 
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 class ActorValueOwner
@@ -1436,14 +1429,12 @@ public:
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
 class TESBoundObject;
 class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
 
 struct __declspec(align(16)) NiPoint3A : public NiPoint3
 {
@@ -1579,7 +1570,6 @@ bool CheckShouldAvoid(Actor* apOwner, Actor* apTarget)
 }   // namespace ns_CheckShouldAvoid
 
 // @f4 0x140e64e70
-namespace ns_AIProcess_High_lambda_ce48759b_operator_call {
 namespace BSContainer
 {
     enum ForEachResult
@@ -1592,12 +1582,6 @@ namespace BSContainer
 
 class BGSAttractionRule;
 
-// src: PC_PDB_2019 (BGSKeyword::GetAttractionRuleForKeyword, 0x140568f70)
-class BGSKeyword : public TESForm
-{
-public:
-    static BGSAttractionRule* GetAttractionRuleForKeyword(const BGSKeyword* apKeyword);
-};
 
 // src: PC_PDB_2019 (BGSAttractionRule: nested ATTRACTION_RULE_DATA at +0x20)
 class BGSAttractionRule : public TESForm
@@ -1615,12 +1599,6 @@ public:
     ATTRACTION_RULE_DATA Data;   // 0x20
 };
 
-// src: PC_PDB_2019 (AttractionObjectLOSManager::CalculateAttractionObjectLOS, 0x1408350f0)
-class AttractionObjectLOSManager
-{
-public:
-    bool CalculateAttractionObjectLOS(Actor* apOwner, TESObjectREFR* apRef, float afRadius);
-};
 
 // TESObjectREFR methods not yet declared in TESObjectREFR.h:
 // CheckKeywordAttraction (0x1403f72a0), GetDistanceSqFromReference (0x14040f6f0), GetHandle (0x140411410).
@@ -1800,10 +1778,8 @@ BSContainer::ForEachResult lambda_ce48759b82db5b174c4cf4cb276f15a1::operator()(T
     }
     return BSContainer::Continue;
 }
-}   // namespace ns_AIProcess_High_lambda_ce48759b_operator_call
 
 // @f4 0x140e65170
-namespace ns_AIProcess_High_lambda_53ba5a99_operator_call {
 // A projectile in flight; layout stand-in exposing only the shooter handle at +0x1A8.
 class Projectile : public TESObjectREFR
 {
@@ -1884,7 +1860,6 @@ bool lambda_53ba5a99b26e1012ca675fe7277392a1::operator()(Projectile* const& aspP
     }
     return !*pbDetected;
 }
-}   // namespace ns_AIProcess_High_lambda_53ba5a99_operator_call
 
 // @f4 0x140e668d0
 namespace ns_Find_AnimationStateAdjustment {

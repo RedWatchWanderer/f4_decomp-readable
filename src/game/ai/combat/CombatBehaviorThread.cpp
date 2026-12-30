@@ -16,6 +16,10 @@
 #include "BSTSingletonImplicit.h"
 #include "shared/CombatBehaviorStack.h"
 #include "TESForm.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatController.h"
+#include "types/CombatBehaviorController.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x1410c7670
 namespace ns_CombatBehaviorThread_lambda_3917b636_operator_call {
@@ -52,7 +56,6 @@ bool CombatBehaviorThread_lambda_4b841932_operator_call(void* context, ManagedOb
 
 // @f4 0x1410c7710
 namespace ns_CombatBehaviorThread_ctor {
-class CombatBehaviorTreeNode;
 class CombatBehaviorController;
 
 void BSTArrayBase_ctor(BSTArrayBase* apArray);     // BSTArrayBase::BSTArrayBase
@@ -99,7 +102,6 @@ public:
     T iFlags;
 };
 
-class CombatController;
 class CombatBehaviorController {
 public:
     uint8_t ResourceMap[0x30];
@@ -205,7 +207,6 @@ public:
     uint8_t padding[4];
 };
 
-class CombatBehaviorController;
 
 // src: PC_PDB_2019 0x1410c7810
 class CombatBehaviorThread {
@@ -274,16 +275,6 @@ CombatBehaviorThread::~CombatBehaviorThread()
 
 // @f4 0x1410c7930
 namespace ns_CombatBehaviorThread_StartUpdate {
-// src: PC_PDB_2019 (BGSLoadGameBuffer)
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    uint32_t LoadVariableSizedValue();
-    void BGSLoadGameBuffer_LoadStringA_BSFixedString(BSFixedString& string);     // loads a pooled string
-
-    uint8_t pad00[0x28];
-};
 
 
 // src: PC_PDB_2019 (BGSLoadFormBuffer)
@@ -919,16 +910,6 @@ bool AreBehaviorNodesRelated(const void *first, const void *second) {
 
 // @f4 0x1410c7de0
 namespace ns_CombatBehaviorThread_Resume {
-// src: PC_PDB_2019 (BGSLoadGameBuffer)
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    uint32_t LoadVariableSizedValue();
-    void BGSLoadGameBuffer_LoadStringA_BSFixedString(BSFixedString& string);     // loads a pooled string
-
-    uint8_t pad00[0x28];
-};
 
 
 // src: PC_PDB_2019 (BGSLoadFormBuffer)
@@ -1110,16 +1091,6 @@ void Node::CombatBehaviorThread_Suspend() {
 
 // @f4 0x1410c7f30
 namespace ns_CombatBehaviorThread_Unsuspend {
-// src: PC_PDB_2019 (BGSLoadGameBuffer)
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    uint32_t LoadVariableSizedValue();
-    void BGSLoadGameBuffer_LoadStringA_BSFixedString(BSFixedString& string);     // loads a pooled string
-
-    uint8_t pad00[0x28];
-};
 
 
 // src: PC_PDB_2019 (BGSLoadFormBuffer)
@@ -1539,7 +1510,6 @@ public:
 };
 
 class CombatBehaviorThread;
-class CombatBehaviorController;
 
 // src: RTTI (CombatBehaviorTreeNode)
 class CombatBehaviorTreeNode

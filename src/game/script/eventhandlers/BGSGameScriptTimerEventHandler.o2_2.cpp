@@ -8,6 +8,7 @@
 #include <new>
 #include "MemoryManager.h"
 #include "BSIntrusiveRefCounted.h"
+#include "types/Calendar.h"
 
 // @f4 0x14146d670
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -614,11 +615,6 @@ namespace BSScript
     };
 }
 
-class Calendar
-{
-public:
-    float GetDaysPassedExact() const;
-};
 
 // Calendar::pinstanceS
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;

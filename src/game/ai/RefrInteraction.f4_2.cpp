@@ -5,6 +5,8 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "BSReadWriteLock.h"
+#include "BSExtraData.h"
+#include "types/BaseExtraList.h"
 
 // @f4 0x140f1d0d0
 namespace ns_RefrInteraction_BeginInteractionFinalize {
@@ -24,16 +26,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class BSExtraData;
-class BaseExtraList
-{
-public:
-    bool HasExtra(unsigned char aucType) const;
-
-    BSExtraData* pHead;     // 0x00
-    void* pTail;     // 0x08
-    void* pFlags;    // 0x10
-};
 
 class ExtraDataList
 {

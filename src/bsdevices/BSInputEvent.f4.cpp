@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include <stdint.h>
+#include "types/InputEvent.h"
+#include "types/BSInputEventQueue.h"
 
 // @f4 0x141b2d300
 namespace ns_BSInputEventQueue_StartInputProcessing {
@@ -27,21 +29,6 @@ struct BSInputEventReceiver {
     int32_t iLastEventTime;
 };
 
-class InputEvent;
-struct BSInputEventQueue {
-    uint64_t singletonBase;
-    uint8_t ButtonEventsA[1920];
-    uint8_t CharEventsA[720];
-    uint8_t MouseEventsA[192];
-    uint8_t CursorEventsA[192];
-    uint8_t ThumbstickEventsA[432];
-    uint8_t ConnectEventsA[144];
-    uint8_t KinectEventsA[192];
-    BSReadWriteLock InputLock;
-    InputEvent* pQueueHead;
-    InputEvent* pQueueTail;
-    uint32_t uiEventTimeCounter;
-};
 
 // src: PC_PDB_2019 0x141b2d300
 void LocalFn(BSInputEventQueue* self, BSInputEventReceiver& arReceiver) {

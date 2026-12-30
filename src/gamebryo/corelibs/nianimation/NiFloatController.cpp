@@ -387,7 +387,6 @@ uint64_t NiFloatController_GetAnim(uint64_t self, uint64_t uiNumKeys, uint64_t e
 }
 
 // @f4 0x141c56920
-namespace ns_NiFloatController_ReplaceAnim {
 struct NiFloatKey {
     uint32_t m_type;
 };
@@ -476,7 +475,6 @@ void NiFloatController::ReplaceAnim(uint32_t uiNumKeys, NiFloatKey* pkKeys, int 
     m_fLoKeyTime = pkKeys->m_type;
     m_fHiKeyTime = *(uint32_t*)((uint8_t*)pkKeys + lastKeyIdx * keySize);
 }
-}   // namespace ns_NiFloatController_ReplaceAnim
 
 // @f4 0x141c56a30
 namespace ns_NiFloatController_ProcessClone {

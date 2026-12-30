@@ -13,6 +13,11 @@
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "Actor.h"
 #include "TESForm.h"
+#include "types/ExtraDataList.h"
+#include "types/TESContainer.h"
+#include "types/BGSInventoryItem.h"
+#include "types/BGSKeyword.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1403fa2b0
 namespace ns_TESObjectREFR_RemoveStolenItems {
@@ -704,7 +709,6 @@ enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
 class TESBoundObject;
-class ExtraDataList;
 class BGSInventoryItem {
 public:
   TESBoundObject *pObject;
@@ -718,7 +722,6 @@ public:
   char pad70[0x8];
   BSReadWriteLock Lock;
 };
-class TESContainer;
 class TESForm {
 public:
   virtual ~TESForm();
@@ -802,7 +805,6 @@ void TESObjectREFR::RemoveOutfitItems(BGSOutfit *apOutfit) {
 // @f4 0x1403fd5a0
 namespace ns_TESObjectREFR_RemoveAllFromLeveledItem {
 class TESForm;
-class BGSInventoryItem;
 struct TBO_InstanceData {
     char pad00[0x60];
     TESForm* ammo;
@@ -1095,9 +1097,7 @@ void TESObjectREFR::RemoveAllFromLeveledItem(TESForm* apLeveledItem)
 // @f4 0x1403fe8d0
 namespace ns_TESObjectREFR_RemoveMostValuableItem {
 class TESBoundObject;
-class BGSKeyword;
 class TESObjectREFR;
-class BGSInventoryItem;
 
 class TESForm {
 public:
@@ -1313,7 +1313,6 @@ public:
 
 
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pScrapHeap;

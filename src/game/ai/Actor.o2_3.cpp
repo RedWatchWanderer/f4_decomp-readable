@@ -36,6 +36,11 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "fields/Actor.h"
+#include "types/ScrapHeap.h"
+#include "types/ExtraDataList.h"
+#include "types/MovementMessageActivateDoor.h"
+#include "types/TESPackage.h"
+#include "types/BGSRefAlias.h"
 
 // @f4 0x140dde260
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_4f954974 {
@@ -2783,7 +2788,6 @@ public:
 };
 
 // src: RTTI.
-class Actor;
 // src: RTTI.
 class ActorTurnDeltaChannel;
 
@@ -3175,7 +3179,6 @@ Obj* BSTArray_ctor_MovementMessageUpdateRequestImmediate(Obj* self)
 // @f4 0x140de07e0
 namespace ns_BSTArray_Actor_BSScrapArrayAllocator_ctor_uint {
 // An allocator object: its vtable, a pointer to the object it serves and a scratch slot.
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     const ScrapHeap* vtable;    // +0x00
@@ -4676,7 +4679,6 @@ LocalDISMEMBERMENT_CREATION_DATA::LocalDISMEMBERMENT_CREATION_DATA()
 namespace ns_DefaultMessageMap_ctor {
 namespace BSContainer { enum ForEachResult { Continue,Stop }; }
 class MovementMessageWarpToLocation;
-class MovementMessageActivateDoor;
 class MovementMessageBlocked;
 class MovementMessagePlayIdle;
 class MovementMessageActorCollision;
@@ -7730,8 +7732,6 @@ int AddPackagesToListFunc_operator_call(Container* object, void* value)
 
 // @f4 0x140de5b00
 namespace ns_AliasAddPackagesToListFunc_operator_call {
-class TESPackage;
-class BGSRefAlias;
 
 template<class T>
 class BSTArray<T, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -8096,7 +8096,6 @@ int EnsureAliasCanBePickpocketedFunc_operator_call(Result* out, const Source* so
 // @f4 0x140de5eb0
 namespace ns_EquipActorOutfitItemsFunctor_operator_call_BSTTuple {
 // Forward declarations
-struct Actor;
 
 // BSTTuple<TESBoundObject*, SecondData> // src: PDB 1.10.155
 struct BSTTuple_TESBoundObject_SecondData
@@ -8895,7 +8894,6 @@ extern "C" bool FindObjRefIDFunctor_operator_call_BGSInventoryItem(FindObjRefIDF
 
 // @f4 0x140de6280
 namespace ns_FindObjRefIDFunctor_operator_call_ExtraDataList {
-struct ExtraDataList;
 
 struct NiRefObject
 {
@@ -11519,7 +11517,6 @@ uint32_t BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_Add(SmallPointerArray* 
 // @f4 0x140de8a20
 namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_Add {
 // The scrap-heap array allocator (src: RTTI, ??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@).
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -13263,12 +13260,6 @@ void BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_32_ClearFront(Objec
 
 // @f4 0x140dea090
 namespace ns_BSTObjectArena_ClearFront_BGSBodyPartDefs {
-// The scrap heap: a fast per-thread heap for short-lived blocks.  src: RTTI
-class ScrapHeap {
-public:
-    // ScrapHeap::Deallocate  // src: modding community (Buffout 4 PDB)
-    void Deallocate(void* block);
-};
 
 // The page allocator of an object arena: aligned pages from the scrap heap.  src: modding community (Buffout 4 PDB)
 template <uint32_t ALIGN>
@@ -13702,7 +13693,6 @@ public:
     }
 };
 
-class ScrapHeap;
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
     void DestructItems(unsigned aiStartIndex, unsigned aiCount);

@@ -25,6 +25,12 @@
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "MemoryManager.h"
 #include "fields/hknpWorld.h"
+#include "types/InitActionI.h"
+#include "types/ExtraInitActions.h"
+#include "types/hknpSurfaceVelocity.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
 
 // @f4 0x140056dc0
 namespace ns_BGSConveyorBelt_ContainsConveyorBelt {
@@ -41,13 +47,6 @@ bool BGSConveyorBelt_ContainsConveyorBelt(void* a)
 namespace ns_BGSConveyorBelt_Add_NiAVObject {
 class NiAVObject { public: char unk00[0x60]; float tx, ty, tz; };
 class hkVector4f { public: __m128 v; };
-class InitActionI;
-class ExtraInitActions
-{
-public:
-    static ExtraInitActions* GetOrCreate(TESObjectREFR& r);
-    InitActionI* Find(unsigned int id) const;
-};
 class BSUtilities { public: static NiAVObject* GetObjectByName(NiAVObject* root, const BSFixedString& name, bool a, bool b); };
 extern BSFixedString ConveyorBeltsNodeNameSC;
 extern BSFixedString ConveyorBeltVelocityNodeNameSC;
@@ -217,21 +216,7 @@ public:
     ExtraDataList* spExtraList;
 };
 
-// src: RTTI and reasoned names from the action chain and surface-velocity update.
-class InitActionI
-{
-public:
-    virtual ~InitActionI();
 
-private:
-    InitActionI* next;
-};
-
-class ExtraInitActions
-{
-public:
-    InitActionI* Find(unsigned int type) const throw();
-};
 
 class hknpLinearSurfaceVelocity : public hkReferencedObject
 {
@@ -375,7 +360,6 @@ struct ReadLock
 
 struct ExtraDataRecord;
 
-class BSExtraData;
 struct ExtraDataList
 {
     ExtraDataRecord* first;
@@ -821,13 +805,9 @@ bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSCon
 // @f4 0x140057e70
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_1365669b {
 class hknpBSWorld;
-class hknpSurfaceVelocity;
 struct NiAVObject;
 struct NiNode;
 
-class bhkNPCollisionObject
-{
-};
 
 struct NiCollisionObject
 {
@@ -1459,7 +1439,6 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
-class InitActionI;
 #ifndef IBST_CREATOR_DECLARED
 #define IBST_CREATOR_DECLARED
 template<class Product>
@@ -1485,7 +1464,6 @@ IBSTCreator<InitActionI>* AutoRegisterCreator_scalar_deleting_dtor_BGSConveyorBe
 
 // @f4 0x140058940
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSConveyorBelt {
-class InitActionI;
 
 template <class Product>
 class IBSTCreator
@@ -1528,7 +1506,6 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
-class InitActionI;
 #ifndef IBST_CREATOR_DECLARED
 #define IBST_CREATOR_DECLARED
 template<class Product>
@@ -1833,36 +1810,11 @@ void BSTScatterTableKernel_InitializeTable_InitActionI(ArrayObject* obj, void** 
 
 // @f4 0x140058d10
 namespace ns_BGSConveyorBelt_ConveyorBelt_LoadGame {
-// src: symbol map (BGSLoadGameBuffer)
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    void LoadStringA(BSFixedString& string);     // loads a pooled string
 
-    uint8_t pad00[0x28];
-};
-
-// src: PC_PDB_2019 (BGSLoadFormBuffer)
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-public:
-    uint8_t pad28[0x50 - 0x28];
-};
 
 
 class ExtraInitActions;
 
-// src: RTTI (InitActionI)
-class InitActionI
-{
-public:
-    virtual ~InitActionI();
-    virtual void OnInit();
-    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, ExtraInitActions& arActions);   // slot 2
-
-    uint8_t pad08[0x10 - 0x08];
-};
 
 // src: PC_PDB_2019 (ExtraInitActions)
 class ExtraInitActions

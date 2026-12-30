@@ -38,6 +38,12 @@
 #include "shared/HandleManager.h"
 #include "shared/BSISoundOutputModel.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/PlayerCamera.h"
+#include "types/BGSScene.h"
+#include "types/PlayerRegionState.h"
+#include "types/BGSSoundCategory.h"
+#include "types/BSFixedStringCS.h"
+#include "types/BSIReverbType.h"
 
 // @f4 0x140c8be90
 namespace ns_TESAudio_InitSDM {
@@ -188,11 +194,6 @@ void KillSDM()
 
 // @f4 0x140c8c3b0
 namespace ns_TESAudio_UpdateVoiceCategories {
-class PlayerCamera;
-class BGSScene {
-public:
-    float CalcClosestActorDistSq() const;
-};
 class TESObjectREFR {
 public:
     char pad[0xd0];
@@ -395,7 +396,6 @@ public:
   char pad[0x98];
   Sky *sky;
 };
-class PlayerRegionState;
 
 template <class T> class RegionSoundArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
@@ -848,7 +848,6 @@ namespace TESAudio {
 
 // @f4 0x140c8ed70
 namespace ns_TESAudio_PauseUnpauseAllAudio {
-class BSISoundCategory;
 
 class BSSoundCategoryHandle
 {
@@ -973,7 +972,6 @@ enum BSEventNotifyControl
     Stop = 1
 };
 
-class BGSSoundCategory;
 
 // src: PDB 1.10.155 (struct template BSTScatterTableDefaultHashPolicy)
 template <class TLookup>
@@ -1121,12 +1119,6 @@ public:
     BSISoundCategory* pCategory;
 };
 
-// src: PDB 1.10.155 (class BGSLocalizedString: its string member)
-class BSFixedStringCS
-{
-public:
-    uint8_t unknown000[0x8];
-};
 
 
 // src: PDB 1.10.155 (the full-name component: its base and its member)
@@ -1136,12 +1128,6 @@ public:
     BGSLocalizedString strFullName;
 };
 
-// src: PDB 1.10.155 (bases; the size, 0x78)
-class BGSSoundCategory : public TESForm, public TESFullName, public BSISoundCategory
-{
-public:
-    uint8_t unknown038[0x40];
-};
 
 namespace BGSAudio
 {
@@ -1377,7 +1363,6 @@ enum BSEventNotifyControl
     Stop = 1
 };
 
-class BGSSoundCategory;
 
 // src: PDB 1.10.155 (struct template BSTScatterTableDefaultHashPolicy)
 template <class TLookup>
@@ -2877,12 +2862,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (BSIReverbType, BSISoundCategory: interfaces)
-class BSIReverbType
-{
-public:
-    void* pVTable;
-};
 
 
 

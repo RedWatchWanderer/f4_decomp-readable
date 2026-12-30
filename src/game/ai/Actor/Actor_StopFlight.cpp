@@ -6,9 +6,9 @@
 #include "BSPathingLocation.h"
 #include "TESObjectREFR.h"
 #include "shared/BGSDefaultObjectManager.h"
+#include "types/BGSAction.h"
 
 class TESIdleForm;
-class BGSAction;
 
 class ActionInput {
 public:

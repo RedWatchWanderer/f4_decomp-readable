@@ -18,6 +18,7 @@
 #include "shared/TESObjectWEAP.h"
 #include "NiExtraData.h"
 #include "shared/BGSEquipIndex.h"
+#include "types/BSIAlignBoneModifierSingleton.h"
 class NiAVObject;
 class NiNode;
 class TBO_InstanceData;
@@ -382,12 +383,6 @@ public:
     {
         CONTEXT_1 = 1
     };
-};
-class BSIAlignBoneModifierSingleton
-{
-public:
-    virtual ~BSIAlignBoneModifierSingleton();
-    virtual void GetTargetInfoImpl(const hkbContext& rContext, BSAlignBoneModifier::CONTEXT aModifierContext, const char* pcTargetBoneName, hkBool bMirrored, const hkQsTransformf& rWeapParentMSC, hkQsTransformf& rWeapMS, const hkQsTransformf& rWeapMirrorMSC, hkBool& rHasTarget, hkQsTransformf& rTargetMS) = 0;
 };
 #include <stddef.h>
 static_assert(offsetof(BSConnectPoint::Parent, refCount) == 0, "BSConnectPoint::Parent refCount");

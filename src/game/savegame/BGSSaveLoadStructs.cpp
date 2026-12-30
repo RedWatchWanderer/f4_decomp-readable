@@ -37,6 +37,14 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "BSHandleRefObject.h"
 #include "shared/HandleManager.h"
+#include "types/TESObjectCELL.h"
+#include "types/ExtraDataList.h"
+#include "types/ScrapHeap.h"
+#include "types/internal_state.h"
+#include "types/z_stream_s.h"
+#include "types/BGSStoryManagerTreeForm.h"
+#include "types/BGSFormChanges.h"
+#include "types/BGSSaveLoadBaseObjectStats.h"
 
 // @f4 0x140cff3f0
 namespace ns_BGSSaveLoadStructs_lambda_3917b636_operator_call {
@@ -165,13 +173,11 @@ void BGSSaveLoadFormInfo_SetFormType(uint8_t* object, int32_t index)
 }   // namespace ns_BGSSaveLoadFormInfo_SetFormType
 
 // @f4 0x140cff5f0
-namespace ns_BGSSaveLoadFormInfo_InitSaveGameFormTypes {
 class BGSSaveLoadFormInfo {
 public:
     static void InitSaveGameFormTypes();
 };
 
-enum ENUM_FORM_ID : int;
 
 enum { kFormTypeCount = 159, kSaveFormTypeCount = 50, kUnsupportedFormType = 0xFF };
 
@@ -187,16 +193,9 @@ void BGSSaveLoadFormInfo::InitSaveGameFormTypes()
     for (uint8_t index = 0; index < iSaveGameFormTypeCount; ++index)
         cSaveGameFormTypeArray[cSaveGameFormTypes[index]] = index;
 }
-}   // namespace ns_BGSSaveLoadFormInfo_InitSaveGameFormTypes
 
 // @f4 0x140cff640
 namespace ns_BGSSaveLoadUtilities_CompressBuffer {
-// src: PC_PDB_2019 0x140cff640
-class ScrapHeap {
-public:
-    void* Allocate(unsigned long long size, unsigned long long alignment);
-    void Deallocate(void* block);
-};
 
 class MemoryManager {
 public:
@@ -215,7 +214,6 @@ inline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-struct internal_state;
 struct z_stream {
     unsigned char* next_in;
     unsigned int avail_in;
@@ -283,24 +281,7 @@ unsigned int BGSSaveLoadUtilities::CompressBuffer(void* apInputBuffer, unsigned 
 
 // @f4 0x140cff7a0
 namespace ns_BGSSaveLoadUtilities_DecompressBuffer {
-struct internal_state;
 
-struct z_stream_s {
-    unsigned char* next_in;
-    unsigned int avail_in;
-    unsigned long total_in;
-    unsigned char* next_out;
-    unsigned int avail_out;
-    unsigned long total_out;
-    char* msg;
-    internal_state* state;
-    void* (*zalloc)(void*, unsigned int, unsigned int);
-    void (*zfree)(void*, void*);
-    void* opaque;
-    int data_type;
-    unsigned long adler;
-    unsigned long reserved;
-};
 
 extern "C" {
     int inflateInit_(z_stream_s*, const char*, int);
@@ -457,11 +438,6 @@ public:
     const char* GetBaseFullName() const;
 };
 
-// src: RTTI (class key)
-class BGSStoryManagerTreeForm : public TESForm {
-public:
-    uint64_t unk20;
-};
 
 // src: RTTI (class key)
 class TESQuest : public BGSStoryManagerTreeForm, public TESFullName {
@@ -1180,7 +1156,6 @@ struct BGSSaveLoadBaseObjectStats {
     unsigned remainingStats[2];
 };
 
-class ScrapHeap;
 template <class T> struct ArrayQuickSortFunctor {
     bool operator()(const T& item, const T& pivot) const {
         return pivot.sortKey > item.sortKey;
@@ -1355,11 +1330,6 @@ struct ArrayElementDeleter {
 }
 
 
-// The saved changes of one form.  src: RTTI; layout src: reasoned (16 bytes, 8-byte aligned)
-class BGSFormChanges {
-public:
-    void* data[2];
-};
 
 // A hash table: form ids to their saved changes.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
@@ -1462,11 +1432,6 @@ struct ArrayElementDeleter {
 }
 
 
-// The saved changes of one form.  src: RTTI; layout src: reasoned (16 bytes, 8-byte aligned)
-class BGSFormChanges {
-public:
-    void* data[2];
-};
 
 // A hash table: form ids to their saved changes.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
@@ -1533,12 +1498,6 @@ namespace ns_BSTScatterTableKernel_GetAt_BGSSaveLoadStructs {
 
 
 
-struct BGSSaveLoadBaseObjectStats {
-    TESForm* pBaseObject;       // +0x00
-    unsigned int uiCount;       // +0x08
-    unsigned int uiSize;        // +0x0C
-    BGSChangeFlags iChangeFlags;// +0x10
-};
 
 struct BSTScatterTableEntry {
     TESForm* key;                       // +0x00
@@ -2771,13 +2730,6 @@ extern "C" uint32_t BSTArray_BGSChangeFlagStats_BSTArrayHeapAllocator_Add(Array*
 
 // @f4 0x140d04590
 namespace ns_BSTArray_BGSSaveLoadBaseObjectStats_BSScrapArrayAllocator_Add {
-// BGSSaveLoadBaseObjectStats
-struct BGSSaveLoadBaseObjectStats {
-    uint64_t value0;
-    uint64_t value1;
-    uint64_t value2;
-};
-class ScrapHeap;
 
 // BSTArray<BGSSaveLoadBaseObjectStats, BSScrapArrayAllocator>
 struct BGSSaveLoadBaseObjectStatsArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
@@ -3274,24 +3226,6 @@ namespace ns_BSTScatterTableBase_GetAtImpl_BGSFormChanges_BSTScatterTableScrapAl
 // Hash helper: writes the CRC32 of a key into a_crc.
 void BSCRC32_GenerateCRC_2(uint32_t* a_crc, uint32_t a_key, uint32_t a_initial);
 
-// src: PDB 1.10.155
-struct BGSFormChanges
-{
-	struct ChangeFlags
-	{
-		uint64_t iFlags;
-	};
-	ChangeFlags iChangeFlags;
-	struct UnloadedFormBufferState
-	{
-		struct BufferState
-		{
-			void* pBuffer;
-		};
-		BufferState Buffer;
-	};
-	UnloadedFormBufferState UnloadedFormBuffer;
-};
 
 // src: PDB 1.10.155
 struct BSTScatterTableEntry
@@ -3822,13 +3756,7 @@ namespace ns_BSTScatterTableBase_Rehash_BGSFormChanges_BSTScatterTableScrapAlloc
 // Table implementation of the form-change map held while a save is loaded.
 // Real name: BSTScatterTableBase<...unsigned int,BGSFormChanges...>::Rehash  // src: PDB 1.10.155
 
-struct ScrapHeap;  // src: PDB 1.10.155
 
-struct BGSFormChanges
-{
-    int iChangeFlags;         // BGSChangeFlags
-    char* pUnloadedFormBuffer;  // BGSSaveLoadBuffer holds only this pointer
-};
 
 struct BSTScatterTableEntry
 {
@@ -4699,7 +4627,6 @@ public:
     BGSChangeFlags ChangeFlags;
 };
 
-class TESObjectCELL;
 class TESObjectREFR;
 class BGSSaveFormBuffer;
 
@@ -4749,10 +4676,6 @@ public:
     static void Destroy(const BSPointerHandle<T>& aHandle) throw();
 };
 
-class ExtraDataList {
-public:
-    void SetPersistentCell(TESObjectCELL* apCell) throw();
-};
 
 template <class T>
 class BSTSmartPointer {

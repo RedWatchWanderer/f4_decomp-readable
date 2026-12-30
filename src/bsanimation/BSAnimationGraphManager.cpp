@@ -28,6 +28,12 @@
 #include "BSTEventSink.h"
 #include "shared/RefObj.h"
 #include "shared/SmartPtr.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BSAnimationGraphChannel.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/ScrapHeap.h"
+#include "types/BSAnimationGraphLoadScrapper.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x141607a50
 namespace ns_BSAnimationGraphManager_ctor {
@@ -629,9 +635,6 @@ extern __declspec(thread) int etMemContextS; struct Smc_etMemContextS { int save
 
 // @f4 0x1416094a0
 namespace ns_BSAnimationGraphManager_QueryAnimations {
-// Private stand-ins for types the shared headers do not define yet.
-struct BSTObjectArenaScrapAlloc {
-};
 namespace AnimationGraphData {
 struct WeightedClipData;
 }
@@ -647,7 +650,6 @@ public:
     uint32_t Size;
 };
 
-struct BSAnimationGraphChannel;
 class BSAnimationGraphManager;
 class BShkbAnimationGraph {
     friend class BSAnimationGraphManager;
@@ -734,14 +736,6 @@ struct BSTSmartPointer {
     }
 }; // src: PDB 1.10.155
 
-class BSAnimationGraphChannel : public BSIntrusiveRefCounted {
-public:
-    virtual ~BSAnimationGraphChannel();
-    virtual void PollChannelUpdateImpl(const bool update);
-
-    const BSFixedString ChannelName;
-    unsigned int iValue;
-}; // src: PDB 1.10.155
 
 typedef BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount> AnimationChannelPointer;
 
@@ -779,7 +773,6 @@ struct BSTArray : Allocator, BSTArrayBase {
     }
 }; // src: PDB 1.10.155
 
-struct BSAnimationGraphEvent;
 
 
 class BSAnimationGraphManager : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted {
@@ -1165,12 +1158,8 @@ public:
     T* pPtr;
 };
 
-class ScrapHeap;
 
 
-struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase
-{
-};
 
 // src: PDB 1.10.155 (members, Initialize, QAllocSize, QBuffer and Deallocate)
 class BSTSmallArrayHeapAllocatorCore
@@ -1541,7 +1530,6 @@ void BSTScatterTableBase_KillTable_BSAnimationGraphLoadScrapper(SlotTable* table
 // @f4 0x14160b4e0
 namespace ns_BSAnimationGraphManager_ResetChannelArray_BSScrapArrayAllocator {
 // A BSTArray block taken from a scrap heap.  src: modding community (Buffout 4 PDB)
-class ScrapHeap;
 
 // The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
 // layout src: shared header
@@ -1564,13 +1552,6 @@ public:
     T* ptr;
 };
 
-// A value the animation graphs read from the game.  src: RTTI
-class BSAnimationGraphChannel {
-public:
-    virtual ~BSAnimationGraphChannel();
-    virtual void PollChannelUpdateImpl(bool ignoreDelta) = 0;  // src: modding community (CommonLibSSE, the Skyrim class)
-    virtual void ResetImpl() = 0;                              // src: modding community (CommonLibSSE, the Skyrim class)
-};
 
 // Runs the animation graphs of an object.  src: RTTI
 class BSAnimationGraphManager {
@@ -2787,7 +2768,6 @@ void TaggedPtrArray::Clear(bool freeMemory)
 
 // @f4 0x14160cdf0
 namespace ns_BSTArray_ConstructDefaultItems_BSTObjectArena {
-class ScrapHeap;
 
 struct BSTObjectArenaScrapAllocBase;
 extern void BSTObjectArenaScrapAllocBase_ctor(BSTObjectArenaScrapAllocBase*) throw();
@@ -3188,7 +3168,6 @@ void Array::BSTArray_InitialReserve_BSTObjectArena(uint32_t count)
 namespace ns_BSTArray_InitialSetup_BSTObjectArena {
 // The scrap allocator at the head of the owning container.  src: RTTI (vtable of
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>).
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* data;
@@ -3405,13 +3384,11 @@ void Unknown::BSTEventSource_BSActiveGraphIfInactiveEvent_Notify(const UnknownEv
 }   // namespace ns_BSTEventSource_BSActiveGraphIfInactiveEvent_Notify
 
 // @f4 0x14160d760
-namespace ns_BSTSingletonImplicit_QInstance_BSAnimationGraphLoadScrapper {
 // src: PC_PDB_2019 0x14160d760
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,BSAnimationGraphLoadScrapper,64,BSTSingletonImplicit> >::QInstance
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-class BSAnimationGraphLoadScrapper;
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_BSAnimationGraphLoadScrapper;
@@ -3436,12 +3413,6 @@ public:
     Entry* pEntries;                    // 620 (N = 64)
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 typedef BSTFactoryManager<BSFixedString, BSAnimationGraphLoadScrapper, 2, BSTSingletonImplicit> FactoryInstance;
 
@@ -3491,7 +3462,6 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
     }
     return BSTSingletonImplicit_instance_BSAnimationGraphLoadScrapper;
 }
-}   // namespace ns_BSTSingletonImplicit_QInstance_BSAnimationGraphLoadScrapper
 
 // @f4 0x14160d8c0
 namespace ns_BSTArray_Remove_BSAnimationGraphChannel {

@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "TESObjectREFR.h"
+#include "types/ActorCause.h"
 
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
@@ -10,7 +11,6 @@ struct MemoryContext {
     explicit MemoryContext(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
     ~MemoryContext() { etMemContextS = previous; }
 };
-class ActorCause;
 class Projectile;
 struct RefrMethods {
     void *formMethods[101];

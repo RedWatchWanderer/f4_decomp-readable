@@ -1,9 +1,10 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "types/ScrapHeap.h"
+#include "types/BSAnimationGraphChannel.h"
 
 // A BSTArray block taken from a scrap heap.  src: modding community (Buffout 4 PDB)
-class ScrapHeap;
 
 // The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
 // layout src: shared header
@@ -26,13 +27,6 @@ public:
     T* ptr;
 };
 
-// A value the animation graphs read from the game.  src: RTTI
-class BSAnimationGraphChannel {
-public:
-    virtual ~BSAnimationGraphChannel();
-    virtual void PollChannelUpdateImpl(bool ignoreDelta) = 0;  // src: modding community (CommonLibSSE, the Skyrim class)
-    virtual void ResetImpl() = 0;                              // src: modding community (CommonLibSSE, the Skyrim class)
-};
 
 // Runs the animation graphs of an object.  src: RTTI
 class BSAnimationGraphManager {

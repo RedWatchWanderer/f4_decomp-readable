@@ -11,6 +11,16 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "BSHandleRefObject.h"
 #include "BSTEventSink.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/ClipGeneratorData.h"
+#include "types/BoundAnimationData.h"
+#include "TESObjectREFR.h"
+#include "types/BGSAction.h"
+#include "types/ActionInput.h"
+#include "types/ActionOutput.h"
+#include "types/BGSActionData.h"
+#include "types/TESActionData.h"
 
 // @f4 0x140ffa4a0
 namespace ns_CombatAnimation_CalculateEventTime {
@@ -35,7 +45,6 @@ struct WeightedClipData {
 class ScrapHeap;
 
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Allocator, unsigned PageSize>
 class BSTObjectArena : private Allocator {
@@ -155,7 +164,6 @@ class TESFile;
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 struct Event;
 }
@@ -170,8 +178,6 @@ class TESObjectREFR : public TESForm,
 
 class Actor : public TESObjectREFR {};
 
-class ClipGeneratorData;
-class BoundAnimationData;
 
 // src: PC_PDB_2019 lookup declarations, reasoned clip data fields
 class AnimationClipDataSingleton {
@@ -232,44 +238,11 @@ namespace ns_CombatAnimation_LoadClipData {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class TESObjectREFR;
-class BGSAction;
 class TESIdleForm;
-class ClipGeneratorData;
-class BoundAnimationData;
 
-// Who acts and what action they take.  src: PC_PDB_2019 ActionInput
-class ActionInput {
-public:
-    virtual ~ActionInput();
 
-    TESObjectREFR* spRef;
-    TESObjectREFR* spTargetRef;
-    BGSAction* pAction;
-    uint32_t ePriority;
-    uint32_t ActionData;
-};
 
-// What an action produced.  src: PC_PDB_2019 ActionOutput
-class ActionOutput {
-public:
-    BSFixedString AnimEvent;
-    BSFixedString TargetAnimEvent;
-    int32_t iResult;
-    TESIdleForm* pSequence;
-    const TESIdleForm* pAnimObjIdle;
-    uint32_t uiSequenceIndex;
-};
 
-// src: PC_PDB_2019 BGSActionData
-class BGSActionData : public ActionInput, public ActionOutput {
-public:
-    uint32_t uiFlags;
-};
-
-// src: PC_PDB_2019 TESActionData
-class TESActionData : public BGSActionData {
-};
 
 namespace AnimationSystemUtils {
 

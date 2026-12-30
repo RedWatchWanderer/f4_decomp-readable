@@ -4,24 +4,18 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclTaperedCapsuleShape
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hclShape.h"
 
 // @f4 0x141f8e660
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hclTaperedCapsuleShape_getClosestPoint4 {
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclTaperedCapsuleShape
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 extern const hkVector4f hclShape_s_kEpsilon;
 
-// Stand-in layouts (no shared header has the cloth shapes); offsets as in the debug info.
-class hclShape : public hkReferencedObject
-{
-public:
-	int32_t m_type;
-};
 
 class hclTaperedCapsuleShape : public hclShape
 {
@@ -428,7 +422,6 @@ void hclTaperedCapsuleShape::getClosestPoint4(hkVector4f const* const P, hkVecto
 	int __kq55 = 0; (void)__kq55;
 	signedDistance.set(dist0, dist1, dist2, dist3);
 }
-}   // namespace ns_hclTaperedCapsuleShape_getClosestPoint4
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")

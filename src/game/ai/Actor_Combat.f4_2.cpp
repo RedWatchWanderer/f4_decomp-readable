@@ -287,12 +287,6 @@ float Actor::GetAttackReach(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon) c
 
 // @f4 0x140dfe2c0
 namespace ns_Actor_CalculateCachedOwnerIsInCombatantFaction {
-class TESForm {
-public:
-    virtual ~TESForm();
-private:
-    unsigned char formData[0x18];
-};
 
 
 

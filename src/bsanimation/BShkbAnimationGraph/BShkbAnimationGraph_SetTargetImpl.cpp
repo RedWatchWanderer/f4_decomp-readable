@@ -6,6 +6,7 @@
 #include "NiPointer.h"
 #include "hkbGeneratorOutput.h"
 #include <float.h>
+#include "types/BSBoneLODSetting.h"
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -197,7 +198,6 @@ __forceinline void ResetOutput(hkbGeneratorOutput& arOutput, const hkaSkeleton& 
 }
 
 class BSFlattenedBoneRef;
-struct BSBoneLODSetting;
 
 namespace BShkbUtils
 {

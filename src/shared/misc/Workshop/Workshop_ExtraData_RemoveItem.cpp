@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include "PowerUtils_GridConnection.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 template <class T> class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
 public:
@@ -119,7 +120,6 @@ static inline FormIterator begin(const FormArray &grids) {
 static inline FormIterator end(const FormArray &grids) {
   return Empty(grids) ? 0 : static_cast<unsigned *>(grids.data) + grids.size;
 }
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 extern void *BSTObjectArenaScrapAlloc_Allocate(BSTObjectArenaScrapAlloc const *self, unsigned int auiSize);
 extern class TESForm *TESForm_GetFormByNumericID(unsigned int aiSearchID);
 // Both key and value refer to the same reference in the set.

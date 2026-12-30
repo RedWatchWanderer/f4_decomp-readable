@@ -5,6 +5,8 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "havok_base.h"
+#include "types/hkMeshShape.h"
+#include "types/hkMeshSection.h"
 
 // @f4 0x141f56e70
 namespace ns_hkSkinnedMeshShape_dbgOut {
@@ -322,7 +324,6 @@ void hkSkinnedMeshShape::dbgOut() const
 
 // @f4 0x141f57640
 namespace ns_hkSkinnedMeshShape_computeBoneSectionMapping {
-class hkMeshShape : public hkReferencedObject {};
 struct hkMeshBoneIndexMapping {
     hkArray<short> m_mapping;
 };
@@ -385,17 +386,7 @@ void hkSkinnedMeshShape::computeBoneSectionMapping(int boneSectionIdx, hkMeshBon
 
 // @f4 0x141f57950
 namespace ns_hkSkinnedMeshShape_computeMeshSectionMappings {
-struct hkMeshSection;
 
-// Havok 2014.1 hkMeshShape.h
-class hkMeshShape : public hkReferencedObject
-{
-	public:
-
-		virtual int getNumSections() const = 0;
-		virtual void lockSection(int sectionIndex, hkUint8 accessFlags, hkMeshSection& sectionOut) const = 0;
-		virtual void unlockSection(const hkMeshSection& section) const = 0;
-};
 
 // Havok 2014.1 hkIndexedTransformSet.h
 struct hkMeshBoneIndexMapping

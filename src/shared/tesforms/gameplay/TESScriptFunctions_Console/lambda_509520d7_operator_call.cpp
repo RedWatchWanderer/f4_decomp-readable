@@ -9,6 +9,8 @@
 #include "NiExtraData.h"
 #include "shared/NiTFlags.h"
 #include "NiPointer.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
 
 class NiRTTI;
 class NiNode;
@@ -23,7 +25,6 @@ struct LOADED_REF_DATA;
 
 
 class NiTimeController;
-class NiExtraDataContainer;
 class NiObjectNET : public NiObject
 {
 public:
@@ -34,7 +35,6 @@ public:
     NiExtraData* GetExtraData(const BSFixedString& arName) const;   // src: PDB 1.10.155 0x141b97a10
 };
 
-class NiCollisionObject;
 class NiAVObject : public NiObjectNET
 {
 public:

@@ -7,11 +7,11 @@
 #include "Actor.h"
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/EffectItem.h"
+#include "types/EffectSetting.h"
 
 class ActorValueInfo;
 class BGSProjectile;
-class EffectItem;
-class EffectSetting;
 class MagicItem;
 class Projectile;
 
@@ -133,20 +133,7 @@ struct ReferenceDispatch {
     void (*UseSkill)(Actor *, ActorValueInfo *, float, TESForm *);
 };
 
-class EffectSetting {
-  public:
-    bool DoesExplosionHandleMagicFindTargets() const;
-    bool RewardsSkillUseWithoutTarget() const;
-};
 
-class EffectItem {
-  public:
-    float GetMagnitude() const;
-    int GetArea() const;
-
-    unsigned char data[0x10];
-    EffectSetting *pEffectSetting;
-};
 
 class MagicItemTraversalFunctor {
   public:

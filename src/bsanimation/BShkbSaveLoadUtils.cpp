@@ -27,6 +27,8 @@
 #include "hkbContext.h"
 #include "shared/PoolBlock.h"
 #include "fields/hkbStateMachine.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x14172d000
 namespace ns_BShkbUtils_SavedStateMachineData_ctor_char {
@@ -167,7 +169,6 @@ public:
     ~BSFixedString() throw();
     const char* p;
 };
-struct BSTObjectArenaScrapAlloc {};
 template<class T, class A, unsigned N> class BSTObjectArena { public: char pad[16]; };
 template<class T, class A, unsigned N>
 unsigned int AddUnique(BSTObjectArena<T, A, N>& arr, const T& v) throw();
@@ -315,7 +316,6 @@ int32_t SlotTable::FindStateIDByName(const NameKey* name)
 namespace ns_GetIDFromIdentifier {
 class BSBehaviorGraphSwapSingleton;
 class BShkbAnimationGraph;
-struct SubgraphIdentifier;
 class hkbBehaviorGraph;
 namespace BShkbAnimationGraphHelpers { BShkbAnimationGraph * GetGraphFromRootBehavior(hkbBehaviorGraph const &); }
 int GetIDFromIdentifier(uint8_t *a1,int64_t a2,int64_t *a3, uint8_t *a4);
@@ -975,7 +975,6 @@ struct InternalStateArray
     int m_capacityAndFlags;     // 0x0c
 };
 
-struct hkbContext;
 
 struct hkbLayerGenerator
 {
@@ -3334,7 +3333,6 @@ struct BSTTuple
     V second;
 };
 
-class ScrapHeap;
 class BSTObjectArenaScrapAlloc
 {
 public:
@@ -3595,7 +3593,6 @@ struct BSTTuple
     T2 second;
 };
 
-class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
     void* Allocate(unsigned int aSize) const throw();
@@ -3907,14 +3904,6 @@ namespace BShkbUtils
     };
 }
 
-class ScrapHeap;
-class BSTObjectArenaScrapAlloc
-{
-public:
-    void* Allocate(unsigned int aSize) const;
-
-    ScrapHeap* pHeap;
-};
 
 template <class T, class Allocator, unsigned int N>
 class BSTObjectArena : public Allocator
@@ -3978,7 +3967,6 @@ namespace BShkbUtils
     };
 }
 
-class ScrapHeap;
 class BSTObjectArenaScrapAlloc
 {
 public:
@@ -4040,14 +4028,6 @@ template class BSTObjectArena<BShkbUtils::SavedIntervalTransitionInfo, BSTObject
 
 // @f4 0x1417345c0
 namespace ns_BSTObjectArena_Reserve_SavedLayerData {
-class ScrapHeap;
-class BSTObjectArenaScrapAlloc
-{
-public:
-    void* Allocate(unsigned int aSize) const;
-
-    ScrapHeap* pHeap;
-};
 
 namespace BShkbUtils
 {

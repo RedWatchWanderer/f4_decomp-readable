@@ -19,6 +19,14 @@
 #include "shared/BSTValueEvent.h"
 #include "shared/ShowingExperienceEvent.h"
 #include "BSTSingletonSDM.h"
+#include "types/BSFixedStringCS.h"
+#include "types/BGSQuestObjective.h"
+#include "types/MapMarkerData.h"
+#include "types/HUDQuestVaultBoySwfName.h"
+#include "types/ManualCountdownTimer.h"
+#include "types/ExperienceMeterDisplayData.h"
+#include "types/CountdownTimer.h"
+#include "types/HUDTutorialTextEvent.h"
 
 // @f4 0x140a65800
 namespace ns_HUDNotificationsModel_ProcessEvent_HUDNotificationEvent {
@@ -37,14 +45,8 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const T& arEvent, BSTEventSource<T>* source) = 0;
 };
 
-class BSFixedStringCS {
-public:
-    const char* pData;
-};
 
 class TESQuest;
-class BGSQuestObjective;
-class MapMarkerData;
 
 // An optional experience change.  src: PC_PDB_2019 (BSTOptional<XPChangeData> layout)
 struct Unknown_OptionalXP {
@@ -237,7 +239,6 @@ namespace BSMusicManager
     const BSIMusicType* QCurrentMusic();
 }
 
-class HUDQuestVaultBoySwfName;
 class HUDObjectiveDisplayEvent;
 
 template <>
@@ -258,18 +259,6 @@ public:
 
 
 
-struct ManualCountdownTimer
-{
-    void Start(float afDuration)
-    {
-        bRunning = true;
-        fRemaining = afDuration;
-        fDuration = afDuration;
-    }
-    float fRemaining;   // +00
-    float fDuration;    // +04
-    bool bRunning;      // +08
-};
 
 class HUDNotificationsModel
 {
@@ -331,12 +320,6 @@ struct BSTOptional {
     bool hasValue;
 };
 
-struct ExperienceMeterDisplayData {
-    uint32_t XPAmount;       // +0x00
-    float ProgressPercent;   // +0x04
-    bool ShowLevelUp;        // +0x08
-    bool SyncedXP;           // +0x09
-};
 
 struct ManualCountdownTimer {
     void Start(float a_duration)
@@ -426,7 +409,6 @@ public:
 };
 
 class TESQuest;
-class BGSQuestObjective;
 class MapMarkerData;
 
 // An optional value.  src: PC_PDB_2019 BSTOptional<XPChangeData>
@@ -549,7 +531,6 @@ public:
 };
 
 class TESQuest;
-class BGSQuestObjective;
 class MapMarkerData;
 
 // An optional value.  src: PC_PDB_2019 BSTOptional<XPChangeData>
@@ -1730,13 +1711,6 @@ public:
 
 
 
-// Three 64-bit tick counts.
-struct CountdownTimer
-{
-    int64_t duration;               // 0x00
-    int64_t accumulatedTicks;       // 0x08
-    int64_t startTick;              // 0x10
-};
 
 namespace nsHUDTypes
 {
@@ -2617,13 +2591,6 @@ public:
     bool hasValue;
 };
 
-// What the experience meter shows.  src: PC_PDB_2019 ExperienceMeterDisplayData
-struct ExperienceMeterDisplayData {
-    uint32_t XPAmount;
-    float ProgressPercent;
-    bool ShowLevelUp;
-    bool SyncedXP;
-};
 
 
 // Sent to show the experience meter.  src: PC_PDB_2019 ExperienceMeterDisplayEvent
@@ -3589,7 +3556,6 @@ struct BSTOptional {
 };
 
 // src: modding community (Buffout 4 PDB)
-class HUDQuestVaultBoySwfName;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
@@ -3703,7 +3669,6 @@ struct BSTOptional {
 };
 
 // src: modding community (Buffout 4 PDB)
-class HUDTutorialTextEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>

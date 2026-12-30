@@ -5,6 +5,7 @@
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "types/hknpBodyIdBaseDiscriminant.h"
 
 // src: Havok 2014.1.0 SDK, Common/Base/Types/Geometry/Aabb16/hkAabb16.h (members and getKey only)
 struct hkAabb16
@@ -136,8 +137,6 @@ public:
     hkMonitorStream* m_streamPtr;
 };
 
-// src: PDB 1.10.155 (the discriminant of the body id handle)
-struct hknpBodyIdBaseDiscriminant {};
 // src: PDB 1.10.155 (the discriminant of the material id handle)
 struct hknpMaterialIdBaseDiscriminant {};
 

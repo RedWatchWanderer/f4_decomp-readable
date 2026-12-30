@@ -9,6 +9,9 @@
 #include "NiBound.h"
 #include "shared/NiBoundingVolume.h"
 #include "NiObjectNET.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiOBBRoot.h"
+#include "types/NiNode.h"
 
 // @f4 0x141be1240
 namespace ns_NiCollisionUtils_BoundingVolumeTestIntersect {
@@ -36,12 +39,6 @@ public:
 NiBoundingVolume* NiBoundingVolume_ConvertToSphereBV_Fast(const NiBound& kBound);
 
 
-// src: PDB 1.10.155 (class): only its size is known here
-class NiCollisionObject
-{
-private:
-    uint8_t unknown000[0x18];
-};
 
 // src: PDB 1.10.155 (base, members, GetModelSpaceABV, GetWorldSpaceABV, GetWorldVelocity)
 class NiCollisionData : public NiCollisionObject
@@ -188,8 +185,6 @@ public:
     NiAVObject* m_pkSceneObject;  // +0x10
 };
 
-class NiBoundingVolume;
-class NiOBBRoot;
 class NiCollisionData : public NiCollisionObject
 {
 public:
@@ -214,7 +209,6 @@ public:
 };
 
 
-class NiNode;
 
 class NiAVObject : public NiObjectNET
 {
@@ -321,7 +315,6 @@ public:
     };
 };
 
-class NiCollisionObject;
 
 class NiCollisionData
 {

@@ -8,6 +8,7 @@
 #include "shared/hkbProjectData.h"
 #include "shared/hkbSpatialQueryInterface.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
+#include "types/hkCriticalSection.h"
 
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
@@ -44,7 +45,6 @@ class hkaDefaultAnimationControlMapperData;
 class hkaSkeleton;
 class hkaSkeletonMapper;
 class hkaMirroredSkeleton;
-class hkCriticalSection;
 class hkbAnimationBindingSet;
 class hkbCharacterControllerDriver;
 class hkbCharacterData;

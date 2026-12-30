@@ -1,9 +1,21 @@
 // Functions of shared/tesforms/character/TESActorBase in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <math.h>
+#include "types/TESPackage.h"
+#include "types/TESAIForm.h"
+#include "types/TESFullName.h"
+#include "ActorValueOwner.h"
+#include "types/DestructibleObjectData.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSSkinForm.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSAttackDataMap.h"
+#include "types/BGSAttackDataForm.h"
+#include "types/PerkRankData.h"
+#include "types/BGSPerkRankArray.h"
+#include "types/BGSPropertySheet.h"
 
 // @f4 0x1405a26e0
-namespace ns_TESActorBase_SetBaseActorValue {
 class ActorValueInfo;
 
 // The actor value singleton: one ActorValueInfo pointer per hard-coded actor value.
@@ -26,92 +38,15 @@ public:
 // BSTSingletonImplicit<ActorValue>::QInstance
 ActorValue& BSTSingletonImplicit_ActorValue_QInstance();
 
-class TESPackage;
-class TESAIForm
-{
-public:
-    virtual ~TESAIForm();
-    uint64_t uiAIData;
-    uint32_t uiNoiseInfo;
-    uint32_t uiUnused14;
-    TESPackage* pAIPackList;
-    void* pAIPackListNext;
 
-    void SetAggression(uint8_t aucAggression, bool abSet);   // SetAggression
-    void SetAssistance(uint8_t aucAssistance);               // SetAssistance
-    void SetConfidence(uint8_t aucConfidence, bool abSet);   // SetConfidence
-    void SetEnergy(uint8_t aucEnergy, bool abSet);       // SetEnergy
-    void SetMorality(uint8_t aucMorality, bool abSet);     // SetMorality
-};
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    const char* pFullName;
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const ActorValueInfo& arInfo);
-    virtual float GetPermanentActorValue(const ActorValueInfo& arInfo);
-    virtual float GetBaseActorValue(const ActorValueInfo& arInfo);
-    virtual void SetBaseActorValue(const ActorValueInfo& arInfo, float afValue);
-};
-
-class DestructibleObjectData;
-class BGSDestructibleObjectForm
-{
-public:
-    virtual ~BGSDestructibleObjectForm();
-    DestructibleObjectData* pData;
-};
 
 class TESObjectARMO;
-class BGSSkinForm
-{
-public:
-    virtual ~BGSSkinForm();
-    TESObjectARMO* pFormSkin;
-};
 
-class BGSKeywordForm
-{
-public:
-    virtual ~BGSKeywordForm();
-    void* pKeywords;
-    uint32_t uiNumKeywords;
-    uint32_t uiUnused14;
-    void* pUnused18;
-};
 
-class BGSAttackDataMap;
-class BGSAttackDataForm
-{
-public:
-    virtual ~BGSAttackDataForm();
-    BGSAttackDataMap* pAttackDataMap;
-};
 
-class PerkRankData;
-class BGSPerkRankArray
-{
-public:
-    virtual ~BGSPerkRankArray();
-    PerkRankData* pPerkRanks;
-    uint32_t uiPerkRankCount;
-};
 
-class BGSPropertySheet
-{
-public:
-    virtual ~BGSPropertySheet();
-    void* pProperties;
-
-    void SetPropertyValue(const ActorValueInfo& arInfo, float afValue);   // SetPropertyValue
-};
 
 class TESActorBase :
     public TESAIForm,
@@ -156,4 +91,3 @@ void TESActorBase::SetBaseActorValue(const ActorValueInfo& arInfo, float afValue
         BGSPropertySheet::SetPropertyValue(arInfo, floorf(afValue));
     }
 }
-}   // namespace ns_TESActorBase_SetBaseActorValue

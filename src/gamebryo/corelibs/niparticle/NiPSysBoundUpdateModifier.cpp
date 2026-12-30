@@ -341,7 +341,6 @@ extern "C" void MemoryManager_Deallocate(void* heap, void* member, uint32_t zero
 extern "C" void NiPSysModifier_dtor(void* self);
 
 // NiPSysBoundUpdateModifier.  src: RTTI
-class NiBound;
 struct NiPSysBoundUpdateModifier {
     void* vtable;                 // 0x00
     uint8_t pad08[0x30];          // 0x08 .. 0x37

@@ -8137,7 +8137,6 @@ ASString Slots::GetSlotName(AbsoluteIndex ind) const
 namespace ns_Scaleform_GFx_AS3_Slots_GetSlotNameNode {
 // src: Scaleform GFx 4.3.28 public source (GPL-3), Src/GFx/AS3/AS3_Traits.h; names and layouts from that header and the PDB.
 
-struct ASStringNode;
 
 struct SlotPair {
     ASStringNode* Key;

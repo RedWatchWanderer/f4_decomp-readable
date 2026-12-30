@@ -21,6 +21,12 @@
 #include "BSTSingletonImplicit.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "types/BGSExplosionData.h"
+#include "types/DestructibleObjectData.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatBlackboard.h"
+#include "types/BGSWorldLocation.h"
+#include "types/CombatEventSource.h"
 
 // @f4 0x1409b6040
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -83,14 +89,6 @@ public:
 };
 
 
-class BGSExplosionData
-{
-public:
-    uint8_t unknown000[0x48];
-    float fDamage;
-    float fInnerRadius;
-    float fOuterRadius;
-};
 
 class BGSExplosion : public TESForm
 {
@@ -144,12 +142,6 @@ public:
     Iter end() { T* last; if (!this->size) last = 0; else last = static_cast<T*>(this->data) + this->size; return Iter(last); }
 };
 
-class DestructibleObjectData
-{
-public:
-    uint8_t unknown000[5];
-    uint8_t cFlags;
-};
 
 class BGSDestructibleObjectForm
 {
@@ -303,10 +295,8 @@ public:
 };
 
 class CombatBehaviorResource;
-class CombatBehaviorThread;
 class CombatController;
 class CombatBehaviorController;
-class CombatBlackboard;
 class Actor;
 
 
@@ -355,14 +345,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (class, members; the size, 0x18)
-class BGSWorldLocation
-{
-public:
-    NiPoint3 Point;          // 0x00
-    uint8_t unknown00c[0x4];
-    TESForm* pSpace;         // 0x10
-};
 
 // src: PDB 1.10.155 (enumeration)
 namespace BSContainer
@@ -375,22 +357,7 @@ namespace BSContainer
     };
 }
 
-// src: PDB 1.10.155 (class and its member; the size, 0x40)
-class CombatEventSource
-{
-public:
-    uint8_t unknown000[0x30];
-    BSSpinLock Lock;            // 0x30
-    uint8_t unknown038[8];
-};
 
-// src: PDB 1.10.155 (class and its member; the size, 0x50)
-class CombatBlackboard
-{
-public:
-    uint8_t unknown000[0x48];
-    unsigned int uiFlags;    // 0x48
-};
 
 // src: PDB 1.10.155 (class, GetResource with its parameters; the size, 0x78)
 class CombatBehaviorController

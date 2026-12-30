@@ -7,6 +7,28 @@
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "NiMatrix3.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiControllerManager.h"
+#include "types/NiNode.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiRTTI.h"
+#include "types/NiStream.h"
+#include "types/NiSwitchNode.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSGeometry.h"
+#include "types/NiTriStrips.h"
+#include "types/BSTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/NiGeometry.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiParticles.h"
+#include "types/NiParticleSystem.h"
+#include "types/BSLines.h"
+#include "types/bhkNPCollisionObject.h"
 
 // @f4 0x141cbf290
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -17,34 +39,12 @@ namespace ns_BSOcclusionShape_TestQuadVisible {
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class NiCloningProcess;
-class NiControllerManager;
-class NiNode;
-class NiObjectGroup;
-class NiRTTI;
-class NiStream;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSDynamicTriShape;
 class BSMultiBoundShape;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
 
 // src: PDB 1.10.155 (virtual slots 0 to 39, the reference count)
 // src: PDB 1.10.155 (members, Distance)

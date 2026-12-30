@@ -16,6 +16,9 @@
 #include "shared/HandleManager.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "shared/BSTArrayConstIterator.h"
+#include "types/TESContainer.h"
+#include "types/PackageLocation.h"
+#include "types/TESFullName.h"
 
 // src: modding community, package object categories
 enum PACKAGE_OBJECT_TYPE
@@ -61,8 +64,6 @@ enum ForEachResult
 };
 }
 
-class TESContainer;
-class PackageLocation;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ReferenceHandle;
 
@@ -105,12 +106,6 @@ public:
     static BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > CreateHandle(T* object);
 };
 
-// src: RTTI, TESObjectCELL has a TESFullName base
-class TESFullName : public BaseFormComponent
-{
-public:
-    BSFixedString fullName;
-};
 
 // src: RTTI and modding community
 class TESObjectCELL : public TESForm, public TESFullName

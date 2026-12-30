@@ -7,12 +7,12 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include <string.h>
+#include "types/NiOBBRoot.h"
+#include "NiAVObject.h"
+#include "types/NiPick.h"
 
 // src: PC_PDB_2019 0x141c030d0 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
-class NiOBBRoot;
-class NiAVObject;
-class NiPick;
 
 // src: PDB 1.10.155 (the game's global array new and delete over the memory manager, and their parameters)
 inline void* operator new[](unsigned __int64 aSize)

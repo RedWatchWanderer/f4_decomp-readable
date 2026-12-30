@@ -2,10 +2,10 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "shared/hkDataObject_Handle.h"
+#include "types/hkClassNameRegistry.h"
 
 // @f4 0x14193b780
 namespace ns_hkDataObjectToNative_fillNativeSimpleMember_hkDataArray_Value {
-class hkClassNameRegistry;
 class hkDataClassImpl;
 class hkDataWorld;
 struct hkStridedBasicArray;

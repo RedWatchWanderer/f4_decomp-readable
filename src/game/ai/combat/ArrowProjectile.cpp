@@ -20,6 +20,7 @@
 #include "shared/NiRefObj.h"
 #include "BSFixedString.h"
 #include "NiAVObject.h"
+#include "types/ProjectileLaunchData.h"
 
 // @f4 0x140fa1f90
 namespace ns_ArrowProjectile_lambda_3917b636_operator_call {
@@ -108,18 +109,7 @@ Object* ArrowProjectile_ctor(Object* apThis)
 }   // namespace ns_ArrowProjectile_ctor
 
 // @f4 0x140fa20c0
-namespace ns_ArrowProjectile_ctor_ProjectileLaunchData {
-class TESObjectREFR;
 class TESAmmo;
-class ProjectileLaunchData {
-public:
-    char pad0[0x20];        // 0x00
-    TESObjectREFR* pShooter;         // 0x20
-    char pad1[0x18];        // 0x28
-    TESAmmo* pFromAmmo;        // 0x40
-    char pad2[0x30];        // 0x48
-    void* pPoison;          // 0x78
-};
 
 class TESBoundObject {
 public:
@@ -211,7 +201,6 @@ ArrowProjectile::ArrowProjectile(const ProjectileLaunchData& arLaunchData)
             BGSCreatedObjectManager_IncrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, pPoison);
     }
 }
-}   // namespace ns_ArrowProjectile_ctor_ProjectileLaunchData
 
 // @f4 0x140fa21d0
 namespace ns_ArrowProjectile_dtor {

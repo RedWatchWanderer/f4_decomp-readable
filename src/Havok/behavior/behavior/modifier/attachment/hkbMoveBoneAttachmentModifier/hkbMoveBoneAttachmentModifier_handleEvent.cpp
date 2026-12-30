@@ -2,6 +2,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "hkbContext.h"
 #include "shared/hkbEventBase.h"
+#include "types/hkLocalFrameCollector.h"
 
 // Havok behavior types used by hkbMoveBoneAttachmentModifier::handleEvent.
 // hkbContext comes from the shared header; the others are declared here because
@@ -9,7 +10,6 @@
 
 class hkbNode;
 class hkbEventPayload;
-class hkLocalFrameCollector;
 
 
 // src: PDB 1.10.155

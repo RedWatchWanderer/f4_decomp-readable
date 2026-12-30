@@ -6,6 +6,8 @@
 #include "ENUM_FORM_ID.h"
 #include "TESForm.h"
 #include "shared/BGSChangeFlags.h"
+#include "types/BGSSaveLoadFormInfo.h"
+#include "types/BGSSaveGameBuffer.h"
 
 
 
@@ -15,11 +17,6 @@ public:
     void SetNumericID(unsigned int id);
 };
 
-class BGSSaveLoadFormInfo
-{
-public:
-    void SetFormType(ENUM_FORM_ID type);
-};
 
 class BGSSaveLoadFormHeader
 {
@@ -31,11 +28,6 @@ public:
     uint8_t Version;
 };
 
-class BGSSaveGameBuffer
-{
-public:
-    uint8_t unknown000[0x18];
-};
 
 class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {

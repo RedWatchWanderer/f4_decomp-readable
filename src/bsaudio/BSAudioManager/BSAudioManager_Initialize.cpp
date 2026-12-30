@@ -8,6 +8,7 @@
 #include "BSTSingletonImplicit.h"
 #include "NiPoint3.h"
 #include "NiAVObject.h"
+#include "types/BSAudioCallbacks.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
@@ -127,9 +128,6 @@ public:
   void AddTail(BSSoundMessage *apMsg);
 };
 
-struct BSAudioCallbacks {
-  void *callbacks[3];
-};
 struct BSAudioInit {
   BSAudioCallbacks Callbacks;
   BSFixedString SystemName;

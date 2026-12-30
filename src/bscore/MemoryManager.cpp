@@ -1130,7 +1130,6 @@ void* MemoryManager::Reallocate(void* memory, size_t size, uint32_t alignment, b
 }   // namespace ns_MemoryManager_Reallocate_uint
 
 // @f4 0x141b0f2e0
-namespace ns_MemoryManager_Deallocate_bool {
 // src: PC_PDB_2019 0x141b0f2e0
 // MemoryManager layout from the PC development-build symbols (fields used here).
 class BSSmallBlockAllocator;
@@ -1221,7 +1220,6 @@ void MemoryManager::Deallocate(void* apMem, bool abAlignmentRequired)
 
     releasePointer(apMem, abAlignmentRequired);
 }
-}   // namespace ns_MemoryManager_Deallocate_bool
 
 // @f4 0x141b0f450
 namespace ns_MemoryManager_UpdateInitState {

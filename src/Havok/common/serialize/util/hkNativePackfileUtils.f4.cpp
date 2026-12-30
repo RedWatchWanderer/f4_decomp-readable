@@ -1,5 +1,6 @@
 // Functions of Havok/common/serialize/util/hkNativePackfileUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/hkPackfileSectionHeader.h"
 
 // @f4 0x14174b750
 namespace ns_hkLocalArray_hkPackfileSectionHeader_ctor {
@@ -127,7 +128,6 @@ public:
     int m_initialCapacity;
 };
 
-class hkPackfileSectionHeader;
 
 // src: PC_PDB_2019 0x14174b750
 template <>
@@ -241,7 +241,6 @@ public:
     int m_initialCapacity;
 };
 
-class hkPackfileSectionHeader;
 
 // src: PC_PDB_2019 0x14174ba10
 template <>

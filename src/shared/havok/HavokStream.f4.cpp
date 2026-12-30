@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "havok_base.h"
 #include "Setting.h"
+#include "types/BGSMaterialType.h"
 
 // @f4 0x140633270
 namespace ns_HavokSystem_Init {
@@ -31,10 +32,6 @@ public:
   void *operator new(size_t, void *p) { return p; }
 };
 
-class BGSMaterialType {
-public:
-  static bool GetIsStairs(unsigned int auiMaterial);
-};
 
 class bhkWorld {
 public:
@@ -161,16 +158,6 @@ HavokError::HavokError()
 
 // @f4 0x140634720
 namespace ns_HavokError_dtor {
-// src: PC_PDB_2019 0x140634720
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 struct Allocator
 {
@@ -215,13 +202,6 @@ public:
 };
 
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual ~hkReferencedObject() {}
-    unsigned short m_memSizeAndFlags;
-    unsigned short m_referenceCount;
-};
 
 class hkError : public hkReferencedObject
 {

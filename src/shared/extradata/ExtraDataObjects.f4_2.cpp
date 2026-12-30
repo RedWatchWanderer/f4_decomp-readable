@@ -26,6 +26,15 @@
 #include "Actor.h"
 #include "BSFixedString.h"
 #include "TESObjectREFR.h"
+#include "types/BipedAnim.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSKeyword.h"
+#include "types/ScrapHeap.h"
+#include "types/BGSBehaviorGraphModel.h"
+#include "types/BSAnimationGraphManager.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSMagicShaderParticles.h"
 
 // @f4 0x1400b72e0
 namespace ns_ExtraDismemberedLimbs_ctor {
@@ -54,7 +63,6 @@ struct BSTArray {
 };
 
 // The limbs cut off an actor.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class TESForm;
 class ExtraDismemberedLimbs : public BSExtraData {
 public:
     ExtraDismemberedLimbs();
@@ -127,7 +135,6 @@ struct DismemberedLimb {
         MemoryManager_Deallocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), memory, false);
     }
 };
-class TESForm;
 class ExtraDismemberedLimbs : public BSExtraData {
 public:
     unsigned short sLimbs, AppliedTo3D;
@@ -243,7 +250,6 @@ struct DismemberedLimb {
   }
 };
 
-class BipedAnim;
 extern void BipedAnim_BuildObjectArray(BipedAnim *self,
                           BSTArray<BGSObjectInstance> &arObjectArray) throw();
 
@@ -268,7 +274,6 @@ namespace BGSBodyPartDefs {
 enum LIMB_ENUM {};
 }
 
-class TESForm;
 class ExtraDismemberedLimbs : public BSExtraData {
 public:
   unsigned short sLimbs;
@@ -436,20 +441,7 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator) throw();
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
 
-// A save game being read.  src: f4decomp_symbols.json (BGSLoadGameBuffer members)
-class BGSLoadGameBuffer {
-public:
-    virtual void Unk_00();
-    virtual uint8_t GetVersion();
 
-    uint32_t LoadVariableSizedValue();
-    bool LoadFormID(uint32_t& arFormID);
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
-
-// The save game buffer of one form.  src: PC_PDB_2019 0x1400ba710 (parameter type)
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 
 // A BSTArray<ExtraPowerLinks::Element>.  src: f4decomp_symbols.json (Array::Resize)
@@ -609,7 +601,6 @@ void ExtraPowerLinks::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 namespace ns_ExtraActivateRef_Copy {
 extern __declspec(thread) uint32_t etMemContextS;
 
-class TESObjectREFR;
 
 struct AutoMemContext {
     uint32_t uiOldContext;
@@ -931,10 +922,7 @@ namespace ns_ExtraKeywords_SaveGame {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class BGSKeyword : public TESForm {
-};
 
-class ScrapHeap;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
 class BSScrapArrayAllocator {
@@ -1254,28 +1242,6 @@ class PlayerCharacter : public Actor {
 // The player.
 extern PlayerCharacter* TESObjectREFR_pPlayerRefr;
 
-// The behaviour graph of a race for one sex.  src: PC_PDB_2019 BGSBehaviorGraphModel (TESModel)
-class BGSBehaviorGraphModel {
-public:
-    virtual ~BGSBehaviorGraphModel();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual const char* GetModel() const;
-
-    BSFixedString cModel;
-    void* pTexturesA;
-    void* pMaterialsA;
-    uint32_t* pAddonsA;
-    uint8_t uiNumTextures;
-    uint8_t uiNumTexturesSRGB;
-    uint8_t uiNumAddons;
-    uint8_t NumMaterials;
-    uint8_t cFlags;
-};
 
 // src: PC_PDB_2019 TESRace (pBehaviorGraph at 0x2e8)
 class TESRace {
@@ -1389,7 +1355,6 @@ extern const char str_empty[];
 
 
 // src: PC_PDB_2019 SimpleAnimationGraphManagerHolder
-class BSAnimationGraphManager;
 class SimpleAnimationGraphManagerLoadingTask;
 class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder {
 protected:
@@ -1588,7 +1553,6 @@ public:
     T* pObject;
 };
 
-struct BSAnimationGraphEvent;
 
 // src: PC_PDB_2019 (class name)
 template <class Event>
@@ -1767,7 +1731,6 @@ public:
     };
 };
 
-class BSMagicShaderParticles;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 
@@ -2069,7 +2032,6 @@ public:
     }
 };
 
-class BGSKeyword;
 
 // src: modding community (CommonLibF4 field names)
 class BSExtraData

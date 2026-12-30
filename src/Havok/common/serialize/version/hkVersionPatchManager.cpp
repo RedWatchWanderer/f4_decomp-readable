@@ -18,6 +18,16 @@
 #include "shared/hkStringMapOperations.h"
 #include "shared/hkDataObject_Handle.h"
 #include "shared/hkDataObject.h"
+#include "types/hkDataObjectImpl.h"
+#include "types/hkDataArrayImpl.h"
+#include "types/hkDataClassImpl.h"
+#include "types/hkTypeManager.h"
+#include "types/hkDataClass_MemberInfo.h"
+#include "types/hkClassNameRegistry.h"
+#include "types/hkDataWorld.h"
+#include "shared/hkDataClass.h"
+#include "shared/hkCachedHashMap.h"
+#include "types/UidItem.h"
 
 // @f4 0x1417f4f70
 namespace ns_hkVersionPatchManager_dtor {
@@ -459,11 +469,6 @@ void* hkVersionPatchManager_UidFromClassVersion_cache(Object* apArg1, void* apAr
 
 // @f4 0x1417f6ff0
 namespace ns_hkDefaultClassWrapper_wrapClass {
-class hkDataObjectImpl;
-class hkDataArrayImpl;
-class hkDataClassImpl;
-class hkTypeManager;
-struct hkDataClass_MemberInfo;
 
 // Havok 2014.1 hkDataObjectDeclarations.h
 struct _hkDataObject_MemberHandle;
@@ -514,13 +519,6 @@ class hkDataWorldDict : public hkDataWorld
 		hkDataClassImpl* wrapClass(const hkClass& klass);
 };
 
-// Havok 2014.1 hkClassNameRegistry.h
-class hkClassNameRegistry : public hkReferencedObject
-{
-	public:
-		virtual const char* getName() const = 0;
-		virtual const hkClass* getClassByName(const char* className) const = 0;
-};
 
 // Havok 2014.1 hkVersionPatchManager.h
 class hkVersionPatchManager
@@ -749,35 +747,9 @@ int findPatchIndexInDependencies(int indexToFind, int startIndex, const hkIntMul
 namespace ns_setAllDependeciesToDo {
 extern "C" unsigned __int64 hkVersionPatchManager_getUid(const void* manager, const char* classname, int version);
 
-class hkDataWorld;
-class hkDataClass { public: struct Cinfo; };
-class hkDataObjectImpl;
-class hkDataArrayImpl;
 struct _hkDataObject_MemberHandle;
-struct hkDataClass_MemberInfo;
 
-class hkDataClassImpl
-{
-public:
-    virtual ~hkDataClassImpl();
-    virtual const hkDataWorld* getWorld() const = 0; // inferred
-    virtual const char* getName() const = 0;
-    virtual int getVersion() const = 0;
-};
 
-class hkDataWorld : public hkReferencedObject
-{
-public:
-    enum DataWorldType;
-    virtual hkDataClassImpl* newClass(const hkDataClass::Cinfo&) = 0;
-    virtual hkDataObjectImpl* newObject(const hkDataClass&, bool) const = 0;
-    virtual hkDataArrayImpl* newArray(hkDataObject&, const _hkDataObject_MemberHandle*,
-                                     const hkDataClass_MemberInfo&) const = 0;
-    virtual hkEnum<DataWorldType, int> getType() const = 0;
-    virtual hkDataObject getContents() const = 0;
-    virtual void findAllClasses(hkArray<hkDataClassImpl*>::Temp&) const = 0;
-    virtual hkDataClassImpl* findClass(const char*) const = 0;
-};
 
 struct UidItem
 {
@@ -874,19 +846,8 @@ namespace ns_hkStringMap_hkDataClassImpl_hkContainerHeapAllocator_ctor {
 // hkStringMap<hkDataClassImpl*, hkContainerHeapAllocator>::hkStringMap
 // Starts the map empty.
 
-class hkDataClassImpl;
 
-struct hkContainerHeapAllocator
-{
-};
 
-// The hash table a string map is built on.
-template <typename OPS, typename ALLOC>
-struct hkCachedHashMap
-{
-public:
-	hkCachedHashMap(OPS a_ops);
-};
 
 template <typename KEY, typename ALLOC>
 class hkStringMap : public hkCachedHashMap<hkStringMapOperations, ALLOC>
@@ -1975,9 +1936,6 @@ namespace ns_hkArrayBase_UidItem_insertAt_hkVersionPatchManager {
 // Inserts one element at the given index by forwarding to the counted overload.
 
 
-struct UidItem
-{
-};
 
 template <class T>
 class hkArrayBase
@@ -3011,11 +2969,6 @@ public:
 	static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
 };
 
-struct UidItem
-{
-	unsigned __int64 uid;	// 0x00
-	int patchIndex;			// 0x08
-};
 
 
 template <class T>

@@ -21,6 +21,10 @@
 #include "BSTEventSource.h"
 #include "shared/CFilter.h"
 #include "NiAVObject.h"
+#include "Actor.h"
+#include "types/BGSActionData.h"
+#include "types/TESActionData.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // @f4 0x140e93ae0
 namespace ns_MountInteraction_BeginInteractionImpl {
@@ -48,11 +52,6 @@ class BSPointerHandle : public Handle
 
 
 
-class Actor : public TESObjectREFR
-{
-public:
-    void SetMountDismount(bool abMountDismount);
-};
 
 
 // One slot of the global reference handle table (names are guesses).
@@ -131,20 +130,7 @@ public:
     volatile long uiRefCount;   // +0x08
 };
 
-class BGSActionData
-{
-public:
-    virtual ~BGSActionData();
-    virtual void UnknownVirtual08();   // placeholder, unused here
-    virtual void UnknownVirtual10();   // placeholder, unused here
-    virtual void UnknownVirtual18();   // placeholder, unused here
-    virtual BGSActionData* CreateCopy() const;
-    virtual bool DoIt();
-};
 
-class TESActionData : public BGSActionData
-{
-};
 
 enum INTERACTION_EXIT
 {
@@ -977,7 +963,6 @@ public:
 
 
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 
@@ -1207,13 +1192,6 @@ public:
     T* pPtr;
 };
 
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class CFilter {
 public:

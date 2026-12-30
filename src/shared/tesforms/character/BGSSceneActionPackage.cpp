@@ -20,6 +20,8 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
+#include "Actor.h"
+#include "types/TESPackage.h"
 
 // @f4 0x14059b9a0
 namespace ns_BGSSceneActionPackage_lambda_3917b636_operator_call {
@@ -428,7 +430,6 @@ void BGSSceneActionPackage_CleanUpActionActor(BGSSceneActionPackage* apThis, BGS
 }   // namespace ns_BGSSceneActionPackage_CleanUpActionActor
 
 // @f4 0x14059c1d0
-namespace ns_BGSSceneActionPackage_LoadGame {
 struct LoadContext;
 struct SaveStream;
 
@@ -460,7 +461,6 @@ void BGSSceneActionPackage::LoadGame(LoadContext* context, SaveStream* stream) t
     }
     BGSSceneAction_LoadGame(this, context, stream);
 }
-}   // namespace ns_BGSSceneActionPackage_LoadGame
 
 // @f4 0x14059c240
 namespace ns_BGSSceneActionPackage_SaveGame {
@@ -665,11 +665,9 @@ void BGSSceneActionPackage::CalculateCurrentScenePackage(BGSScene* apParentScene
 // @f4 0x14059c430
 namespace ns_BGSSceneActionPackage_CalculateCurrentScenePackageFunctor_operator_call {
 class AIProcess;
-class Actor;
 enum COMMAND_TYPE {};
 enum SCENE_ACTION_TYPE {};
 class TESObjectREFR;
-class TESPackage;
 uint32_t BGSSceneActionPackage_CalculateCurrentScenePackageFunctor_operator_call(uint8_t *self,uint8_t *a1);
 class AIProcess {
 public:
@@ -680,19 +678,9 @@ public:
     void StartNewPackage(Actor *, TESPackage *);
     void ClearCurrentDataforProcess(Actor *);
 };
-class Actor {
-public:
-    void EndInterruptPackage(bool);
-    void RememberPackageStartLocation();
-};
 class TESObjectREFR {
 public:
     void SetCurrentSceneActionComplete(SCENE_ACTION_TYPE);
-};
-class TESPackage {
-public:
-    bool QualifyAsCurrentPackage(Actor *);
-    void InitializeChosenPackage(Actor *);
 };
 
 extern uint8_t* Procedure_Action;

@@ -39,6 +39,27 @@
 #include "MemoryManager.h"
 #include "shared/BGSLocalizedString.h"
 #include "BSExtraData.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "types/TBO_InstanceData.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSKeyword.h"
+#include "types/ScrapHeap.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCollisionObject.h"
+#include "types/TaskQueueInterface.h"
+#include "types/BaseExtraList.h"
+#include "types/BGSObjectInstanceExtra.h"
+#include "types/TESFullName.h"
+#include "types/TESDescription.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/TESObject.h"
+#include "types/BGSTransform.h"
+#include "types/BGSPreviewTransform.h"
+#include "types/BGSSoundTagComponent.h"
+#include "types/NiNode.h"
 
 // @f4 0x1402f1550
 namespace ns_BGSMod_Object_lambda_3763db3e_ctor {
@@ -254,10 +275,6 @@ public:
 }
 
 
-struct TESForm
-{
-    static ENUM_FORM_ID GetFormTypeFromFormString(unsigned int auiFormString);
-};
 
 namespace BGSMod
 {
@@ -625,34 +642,13 @@ void BGSMod_Attachment_Mod_Set(Obj* obj, Arg* arg) {
 // @f4 0x1402f1b70
 namespace ns_BGSMod_Attachment_Mod_CanBeUsedOnForm {
 class BGSKeyword;
-class ExtraDataList;
-class TBO_InstanceData;
 class TESObjectMISC;
 
 
 
-class BaseExtraList {
-public:
-    BSExtraData* pHead;
-    BSExtraData** pTail;
-    unsigned char aPresence[8];
-};
-
-class ExtraDataList : public BSIntrusiveRefCounted {
-public:
-    BSExtraData* GetExtraData(unsigned char acType) const;
-    TBO_InstanceData* GetInstanceData() const;
-
-    BaseExtraList ExtraData;
-    BSReadWriteLock ExtraRWLock;
-};
 
 
-class BGSObjectInstanceExtra : public BSExtraData {
-public:
-    const void* pValues;
-    unsigned short usItemIndex;
-};
+
 
 class BGSKeywordForm : public BaseFormComponent {
 public:
@@ -688,23 +684,8 @@ public:
     unsigned int uiSize;
 };
 
-class TESFullName : public BaseFormComponent {
-public:
-    const char* cFullName;
-};
 
-class TESDescription : public BaseFormComponent {
-public:
-    unsigned int uiFileOffset;
-    unsigned int uiChunkOffset;
-    void* pText;
-};
 
-class BGSModelMaterialSwap {
-public:
-    virtual ~BGSModelMaterialSwap();
-    void* aData[7];
-};
 
 namespace BGSMod {
     class Container {
@@ -843,7 +824,6 @@ namespace BSResource {
     struct ID;
 }
 
-class BGSMaterialSwap;
 
 // src: reasoned from the model child resource and material swap members
 class TESModel : public BaseFormComponent {
@@ -857,11 +837,6 @@ class TESModel : public BaseFormComponent {
     unsigned char flags;
 };
 
-class BGSModelMaterialSwap : public TESModel {
-    BGSMaterialSwap* materialSwap;
-    float colorRemappingIndex;
-    unsigned int materialSwapFlags;
-};
 
 // src: PC_PDB_2019 typed keyword containers
 template <unsigned int Type>
@@ -1331,7 +1306,6 @@ struct TESModel : BaseFormComponent
     virtual void* GetAsModelMaterialSwap();      // 09
 };
 
-class BGSMaterialSwap;
 struct BGSModelMaterialSwap : TESModel
 {
     BGSMaterialSwap* swapForm;             // 30
@@ -1443,12 +1417,6 @@ struct TESModel : BaseFormComponent
     virtual void* GetAsModelMaterialSwap();      // 09
 };
 
-class BGSMaterialSwap;
-struct BGSModelMaterialSwap : TESModel
-{
-    BGSMaterialSwap* swapForm;             // 30
-    float colorRemappingIndex;  // 38
-};
 
 template <unsigned int N>
 struct FixedLengthMemoryManagementPol
@@ -2103,8 +2071,6 @@ void BGSMod::Attachment::Mod::InitItemImpl()
 
 // @f4 0x1402f2980
 namespace ns_BGSMod_Attachment_Mod_CalculateRankForPlayerMadeMod {
-class BGSKeyword;
-class TBO_InstanceData;
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -2113,8 +2079,6 @@ public:
     T* end() const { return (size == 0) ? NULL : static_cast<T*>(data) + size; }
 };
 
-class TESObject : public TESForm {
-};
 
 namespace BGSMod {
     namespace Template {
@@ -2135,15 +2099,7 @@ namespace BGSMod {
     }
 }
 
-class BGSTransform;
-class BGSPreviewTransform {
-public:
-    void* pTransform;
-    BGSTransform* pPad;
-};
 
-class BGSSoundTagComponent : public BaseFormComponent {
-};
 
 class TESBoundObject : public TESObject {
 public:
@@ -2172,8 +2128,6 @@ public:
     unsigned int uiNumKeywords;
 };
 
-class BGSKeyword : public TESForm {
-};
 
 struct BSString {
     const char* pData;
@@ -2206,22 +2160,8 @@ public:
     unsigned int uiSize;
 };
 
-class TESFullName : public BaseFormComponent {
-public:
-    const char* cFullName;
-};
 
-class TESDescription : public BaseFormComponent {
-public:
-    unsigned int uiFileOffset;
-    unsigned int uiChunkOffset;
-    void* pText;
-};
 
-class BGSModelMaterialSwap : public BaseFormComponent {
-public:
-    void* aData[7];
-};
 
 class BGSAttachParentArray : public BaseFormComponent {
 public:
@@ -2318,9 +2258,7 @@ void BGSMod_Attachment_Mod_FindModsForLooseMod(uint64_t apLooseMod, uint64_t arM
 
 // @f4 0x1402f2b10
 namespace ns_BGSMod_Attachment_Mod_CalculateModRank {
-class BGSKeyword;
 template <class First, class Second> struct BSTTuple;
-class BGSMaterialSwap;
 
 // src: reasoned, object template component lookup by chunk ID.
 extern "C" BaseFormComponent* TESForm_GetFormComponent_2(TESForm* apForm, unsigned int auiSignature);
@@ -2352,29 +2290,8 @@ struct INSTANCE_FILTER
     BSScrapArray<BSTTuple<BGSKeyword*, unsigned int>> KeywordChanceA;
 };
 
-// src: reasoned, form components and sizes from the Mod layout.
-class TESFullName : public BaseFormComponent
-{
-    BSFixedString cFullName;
-};
 
-class TESDescription : public BaseFormComponent
-{
-    TESFile* pDescriptionFile;
-    unsigned int uiDescriptionOffset;
-    unsigned int uiDescriptionText;
-};
 
-class BGSModelMaterialSwap : public BaseFormComponent
-{
-    BSFixedString cModel;
-    const void* pTextureFiles;
-    const void* pModelMaterials;
-    const void* pModelAddons;
-    unsigned int uiModelFlags;
-    BGSMaterialSwap* pMaterialSwap;
-    float fColorRemappingIndex;
-};
 
 class BGSAttachParentArray : public BaseFormComponent
 {
@@ -2556,12 +2473,6 @@ struct TESModel : BaseFormComponent
 };
 
 // BGSModelMaterialSwap  // src: PDB 1.10.155
-class BGSMaterialSwap;
-struct BGSModelMaterialSwap : TESModel
-{
-    BGSMaterialSwap* pSwapForm;
-    float fColorRemappingIndex;
-};
 
 // BGSMod::Attachment::Mod  // src: PDB 1.10.155
 struct BGSModAttachmentMod
@@ -2734,7 +2645,6 @@ public:
     unsigned int uiDescriptionFlags;
 };
 
-class BGSMaterialSwap;
 class BGSModelMaterialSwap : public TESModel
 {
 public:
@@ -2783,8 +2693,6 @@ unsigned int Mod::Queue(BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHand
 
 // @f4 0x1402f3290
 namespace ns_BGSMod_Attachment_Mod_Attach3D_LoadData {
-class NiNode;
-class NiAVObject;
 
 class ModelObject
 {
@@ -3541,12 +3449,6 @@ int BGSMod_Object_lambda_6a926313_operator_call(Holder* self, Mod* mod)
 namespace ns_BGSMod_Object_lambda_436208c6_operator_call {
 extern BSFixedString BSConnectPoint_Parents_TagS;
 
-class NiObjectNET
-{
-public:
-    NiExtraData* GetExtraData(const BSFixedString& arName) const;
-};
-class NiAVObject : public NiObjectNET {};
 
 namespace BSConnectPoint { struct Parent; }
 typedef BSConnectPoint::Parent* Entry;
@@ -4287,7 +4189,6 @@ void Array::BGSTypedKeywordValueArray_4_ForEachKeyword_lambda_5b313343(Ctx* ctx)
 
 // @f4 0x1402f4910
 namespace ns_BGSTypedKeywordValueArray_5_ForEachKeyword_lambda_65fe0648 {
-class TBO_InstanceData;
 
 class BGSKeyword {
 public:
@@ -4295,10 +4196,6 @@ public:
     static BGSKeyword* GetTypedKeywordByIndex(KeywordType type, uint16_t index);
 };
 
-class ExtraDataList {
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 class KeywordVisitor {
 public:
@@ -4350,7 +4247,6 @@ template void BGSTypedKeywordValueArray<5>::ForEachKeyword<KeywordCallback>(cons
 
 // @f4 0x1402f49c0
 namespace ns_INSTANCE_FILTER_ForEachKeywordChance_lambda_92c7de05 {
-class BGSKeyword;
 
 template <int N>
 class BGSTypedKeywordValueArray {
@@ -4365,7 +4261,6 @@ struct BSTTuple {
 };
 
 // BSScrapArray<T> stand-in: scrap allocator {heap, data, capacity} + BSTArrayBase size.
-class ScrapHeap;
 struct BSScrapArrayAllocator {
     ScrapHeap* pHeap;
     void* pData;
@@ -5010,9 +4905,6 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_436208c6(TraversalNode* node, Tra
 // @f4 0x1402f54d0
 namespace ns_BSVisit_TraverseScenegraphNodes_lambda_81b9bb63 {
 struct NiNode;
-class NiTimeController;
-class NiExtraDataContainer;
-class NiCollisionObject;
 struct NiAVObject {
     virtual void Destroy();
     virtual void DeleteThis();
@@ -5037,7 +4929,6 @@ struct NiNode : NiAVObject {
 };
 struct NamedAttachment { void* typeInfo; uint64_t identity; const char* name; };
 extern "C" void TESObjectREFR_RemoveAddonNodes(NiNode*);
-struct TaskQueueInterface;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern "C" void TaskQueueInterface_QueueNodeDetach(TaskQueueInterface*, NiAVObject*);
 
@@ -6471,10 +6362,6 @@ uint64_t BGSTypedKeywordValue_2_Load_TESFile(uint64_t self, uint64_t apFile, uin
 // @f4 0x1402f6ac0
 namespace ns_BGSTypedKeywordValue_4_Load {
 
-class BGSKeyword : public TESForm {
-public:
-    virtual void Unknown();
-};
 
 // The keyword slot table a form id is resolved through.
 struct KeywordSlotArray {

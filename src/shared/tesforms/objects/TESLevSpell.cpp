@@ -13,6 +13,9 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/ValueChainNode.h"
+#include "types/ContainerItemExtra.h"
+#include "types/LEVELED_OBJECT.h"
+#include "types/TESLeveledList.h"
 
 // @f4 0x14031e180
 namespace ns_TESLevSpell_lambda_3917b636_operator_call {
@@ -141,32 +144,8 @@ public:
 };
 
 class TESGlobal;
-struct ContainerItemExtra;
 
-struct LEVELED_OBJECT
-{
-    TESForm* pForm;
-    ContainerItemExtra* pItemExtra;
-    unsigned short sCount;
-    unsigned short sLevel;
-    unsigned char cChanceNone;
-};
 
-class TESLeveledList : public BaseFormComponent
-{
-public:
-    bool GetUseAll();
-
-    TESGlobal* pChanceGlobal;
-    void* pKeywordChanceA;
-    LEVELED_OBJECT* pLeveledListA;
-    LEVELED_OBJECT** pScriptAddedListA;
-    unsigned char ucScriptListCount;
-    unsigned char ucBaseListCount;
-    unsigned char cChanceNone;
-    unsigned char cLLFlags;
-    unsigned char cMaxUseAllCount;
-};
 
 class TESBoundObject : public TESForm
 {

@@ -9,7 +9,6 @@ extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToC
 // @f4 0x14081a1c0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_bhkCharacterController_GetPosition_NiPoint3 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_BGSSynchronizedAnimationManager
 
@@ -92,6 +91,5 @@ void bhkCharacterController::GetPosition(NiPoint3& arPos) const
     arPos.y = HavokToGameUnits(hkp.getComponent(1).getReal());
     arPos.z = HavokToGameUnits(hkp.getComponent(2).getReal());
 }
-}   // namespace ns_bhkCharacterController_GetPosition_NiPoint3
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")

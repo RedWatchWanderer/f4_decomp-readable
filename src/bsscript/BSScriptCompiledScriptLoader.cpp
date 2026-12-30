@@ -34,6 +34,8 @@
 #include "shared/TreeBlock.h"
 #include "shared/HashTable.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x14271d990
 namespace ns_BSScript_CompiledScriptLoader_ctor {
@@ -3531,10 +3533,6 @@ extern char MemoryManager_Instance_cbuffer[];      // cbuffer
 extern uint32_t MemoryManager_Instance_uiinitFence;    // uiinitFence
 extern uint32_t BSTScatterTableKernel_deadbeef_ObjVariable;    // deadbeef sentinel
 
-class ScrapHeap {
-public:
-    void* Allocate(size_t size, size_t alignment) throw();
-};
 
 class MemoryManager {
 public:
@@ -3908,7 +3906,6 @@ InitObject* BSTHashMapBase_ctor_ByteCode(InitObject* self)
 
 // @f4 0x142728a60
 namespace ns_BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_ObjStruct_BSScriptCompiledScriptLoader {
-class ScrapHeap;
 struct MemoryManager {
     ScrapHeap* GetThreadScrapHeap();
 };
@@ -3987,7 +3984,6 @@ ScrapTable::ScrapTable(uint32_t initialSize)
 
 // @f4 0x142728b50
 namespace ns_BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_Property_BSScriptCompiledScriptLoader {
-class ScrapHeap;
 struct MemoryManager {
     ScrapHeap* GetThreadScrapHeap();
 };
@@ -4066,7 +4062,6 @@ ScrapTable::ScrapTable(uint32_t initialSize)
 
 // @f4 0x142728c40
 namespace ns_BSTScatterTableBase_ctor_BSFixedString_BSTScrapHashMap_BSScriptCompiledScriptLoader {
-class ScrapHeap;
 struct MemoryManager {
     ScrapHeap* GetThreadScrapHeap();
 };
@@ -4192,7 +4187,6 @@ BSTScatterTableBase_ctor_UnlinkedTypes_Function::BSTScatterTableBase_ctor_Unlink
 
 // @f4 0x142728d90
 namespace ns_BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_BSScriptCompiledScriptLoader {
-class ScrapHeap;
 struct MemoryManager {
     ScrapHeap* GetThreadScrapHeap();
 };
@@ -5936,7 +5930,6 @@ void BSTScatterTableBase_dtor_ObjVariable(HashMap* map)
 
 // @f4 0x14272a660
 namespace ns_BSTScatterTableBase_dtor_ByteCode {
-struct ScrapHeap;
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* ptr);
 extern void BSFixedString_dtor(BSFixedString* str);
 
@@ -10055,7 +10048,6 @@ void BSTHashMapBase_QContainsKey_UnlinkedTypes_Function(Object* apArg1)
 
 // @f4 0x14272df10
 namespace ns_BSTHashMapBase_QContainsKey_BSTBTreePolicy_BSTScrapSet_Entry {
-struct BSTObjectArenaScrapAlloc;
 
 template <class Key>
 class BSTScrapSet {
@@ -10146,12 +10138,6 @@ bool BSTHashMapBase<ScrapSetTraits>::QContainsKey(const BSFixedString& key) cons
 
 // @f4 0x14272df30
 namespace ns_BSTScatterTableKernel_QContainsKey_BSTScrapHashMap {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -10719,13 +10705,6 @@ void HashTable::BSTScatterTableBase_Rehash_ByteCode()
 // @f4 0x14272eaa0
 namespace ns_BSTArray_SetAllocSize_FunctionDebugInfo {
 // Allocator that keeps its items in the scrap heap's block.
-class ScrapHeap;
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* heap;
-    void** entries;
-    uint32_t capacity;
-};
 
 // A BSTArray of pointer-sized items on the scrap allocator: the allocator followed by the element count.
 struct ScrapPointerArray {
@@ -10749,14 +10728,6 @@ bool BSTArray_SetAllocSize_FunctionDebugInfo(ScrapPointerArray* array, uint32_t 
 // @f4 0x14272eae0
 namespace ns_BSTArray_SetAllocSize_UnlinkedTypes_PropertyGroupInfo {
 // The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class ScrapHeap;
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -10778,14 +10749,6 @@ void Array::BSTArray_SetAllocSize_UnlinkedTypes_PropertyGroupInfo(uint32_t count
 // @f4 0x14272eb20
 namespace ns_BSTArray_SetAllocSize_StructOrderInfo {
 // The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class ScrapHeap;
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {

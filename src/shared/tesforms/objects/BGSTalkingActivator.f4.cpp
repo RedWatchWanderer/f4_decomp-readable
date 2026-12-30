@@ -5,13 +5,14 @@
 #include "shared/FormFactoryBase.h"
 #include "AIProcess.h"
 #include "BSHandleRefObject.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSStoryTeller.h"
+#include "types/MenuTopicManager.h"
 
 // @f4 0x1403060d0
 namespace ns_BGSTalkingActivator_Activate {
 class Actor;
-class BGSDialogueBranch;
-class BGSKeyword;
-class BGSStoryTeller;
 class TESObjectREFR;
 class TESBoundObject;
 class BGSVoiceType;
@@ -59,11 +60,6 @@ class PlayerCharacter : public Actor {
 public:
     char playerData[0xa80];
     unsigned char dialogueFlags;
-};
-class MenuTopicManager {
-public:
-    char menuData[0x56];
-    bool b3rdPersonCameraReady;
 };
 template<class T>
 class NiPointer {

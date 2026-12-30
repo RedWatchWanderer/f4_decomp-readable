@@ -10,6 +10,7 @@
 #include "shared/FormFactoryBase.h"
 #include "shared/QueuedFile.h"
 #include "NiPointer.h"
+#include "types/NiNode.h"
 
 // @f4 0x1402e53c0
 namespace ns_BGSArtObject_Load {
@@ -276,9 +277,6 @@ namespace ns_BGSArtObjectCloneTask_dtor {
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 
-class NiNode : public NiRefObject
-{
-};
 
 
 namespace BSResource {
@@ -438,7 +436,6 @@ public:
     struct BSStringPoolEntry* pData;
 };
 
-class NiNode;
 
 
 namespace BSModelDB
@@ -749,7 +746,6 @@ uint32_t BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTr
 
 // @f4 0x1402e6910
 namespace ns_BSTArray_Clear_BSModelDB_1 {
-class NiNode;
 class BSFixedString {
 public:
     const char* data;

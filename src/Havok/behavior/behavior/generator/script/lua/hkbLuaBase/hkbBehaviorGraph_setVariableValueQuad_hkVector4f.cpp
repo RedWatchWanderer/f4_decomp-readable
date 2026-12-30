@@ -3,8 +3,9 @@
 #include "shared/hkbVariableBindingSet.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "shared/hkbVariableValue.h"
+#include "types/hkbBehaviorGraphData.h"
+#include "shared/hkPseudoRandomGenerator.h"
 
-class hkbBehaviorGraphData;
 class hkbGeneratorSyncInfo;
 struct hkbNodeInfo;
 
@@ -51,7 +52,6 @@ public:
 };
 
 // Member names and extents follow the executable's class reflection.
-class hkPseudoRandomGenerator;
 class hkbBehaviorGraph : public hkbGenerator
 {
 public:

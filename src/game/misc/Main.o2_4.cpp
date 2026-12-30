@@ -19,6 +19,8 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "NiObjectNET.h"
+#include "types/NiCamera.h"
+#include "types/NiTimeController.h"
 
 // @f4 0x140d3ab00
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -38,9 +40,7 @@ __declspec(dllimport) int __stdcall SetWindowTextA(void *hWnd, const char *lpStr
 }
 int FormatTextBuffer(char *apBuffer, unsigned __int64 auiBufferSize, const char *apFormat, ...);
 
-class NiCamera;
 class NiNode;
-class NiTimeController;
 
 
 class NiUpdateData {
@@ -87,14 +87,6 @@ public:
 
 class BSSceneGraph : public NiNode {};
 
-class NiTimeController : public NiObject {
-public:
-    unsigned short m_uFlags;   // 0x10
-    float m_fFrequency;        // 0x14
-    float m_fPhase;            // 0x18
-    float m_fLoKeyTime;        // 0x1c
-    float m_fHiKeyTime;        // 0x20
-};
 
 class PlayerCamera {
 public:

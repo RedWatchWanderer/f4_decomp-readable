@@ -2,6 +2,7 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclPlaneShapeReflection
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hclShape.h"
 extern "C" __declspec(align(16)) extern const int hkVector4fComparison_maskToComparison_hclPlaneShapeReflection[16 * 4];
 
 // @f4 0x141dff6b0
@@ -87,28 +88,9 @@ void hclPlaneShape::getClosestPoint4(
 
 // @f4 0x141dff870
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hclPlaneShape_getClosestPoint4Virtual {
 
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclPlaneShapeReflection
 
-class hclShape : public hkReferencedObject
-{
-public:
-    virtual void createTransformedShapeVirtual();
-    virtual void getClosestPointVirtual();
-    virtual void vfunc03();
-    virtual void vfunc04();
-    virtual void vfunc05();
-    virtual void getClosestPoint4Virtual(
-        const hkVector4f* const localPos,
-        const hkVector4f& particleRadii,
-        const unsigned short* const particleIndices,
-        hkVector4f* const pointOnSurface,
-        hkVector4f* const normal,
-        hkVector4f& signedDistance) const = 0;
-
-    hkUint32 m_type;
-};
 
 class hclPlaneShape : public hclShape
 {
@@ -163,5 +145,4 @@ void hclPlaneShape::getClosestPoint4Virtual(
 
     signedDistance = dist;
 }
-}   // namespace ns_hclPlaneShape_getClosestPoint4Virtual
 #pragma pop_macro("HK_MASKTOCMP_F")

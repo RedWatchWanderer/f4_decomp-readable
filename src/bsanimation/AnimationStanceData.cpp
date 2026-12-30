@@ -27,6 +27,8 @@
 #include "BSTArray_inst.h"
 #include "shared/NiQuaternion.h"
 #include "NiAVObject.h"
+#include "types/AnimationBoneTransform.h"
+#include "types/IAnimationStanceData.h"
 
 // @f4 0x1416adcf0
 namespace ns_AnimationStanceDataUtils_InitSDM {
@@ -1202,7 +1204,6 @@ namespace ns_AutoRegisterFactory_ctor_AnimationBoneTransform {
 struct AnimationBoneTransform;
 template <class T0>
 class AnimationStanceData;
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class IAnimationStanceData;
@@ -1933,8 +1934,6 @@ void* BSTTuple_scalar_deleting_dtor_AnimationStanceNodeLocationData_AnimationBon
 }   // namespace ns_BSTTuple_scalar_deleting_dtor_AnimationStanceNodeLocationData_AnimationBoneTransform
 
 // @f4 0x1416b04f0
-namespace ns_IBSTCreator_IAnimationStanceData_scalar_deleting_dtor {
-class IAnimationStanceData;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1962,7 +1961,6 @@ IBSTCreator<IAnimationStanceData>* IBSTCreator_IAnimationStanceData_ScalarDeleti
     }
     return creator;
 }
-}   // namespace ns_IBSTCreator_IAnimationStanceData_scalar_deleting_dtor
 
 // @f4 0x1416b0540
 namespace ns_IAnimationStanceData_scalar_deleting_dtor {
@@ -3032,10 +3030,6 @@ struct BSTTuple
 extern const NiPoint3 NiPoint3_ZERO;   // NiPoint3::ZERO
 
 
-struct AnimationBoneTransform
-{
-	float data[7];
-};
 
 template <class T>
 class AnimationStanceNodeLocationData

@@ -11,6 +11,7 @@
 #include "BSTSingletonSDM.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/IGCQueue.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
 
 // @f4 0x141717890
 namespace ns_UniqueBehaviorServer_KillSDM {
@@ -197,11 +198,6 @@ class ObjMultiProdCons : public ObjQueueBase<PtrMultiProdCons<T, Capacity * 2, F
 };
 }
 
-// src: PDB 1.10.155 (Deallocate); a private stand-in until include/ has it
-struct BSTObjectArenaHeapAlloc
-{
-    void Deallocate(void* apMemory) const;
-};
 
 // src: PDB 1.10.155 (base, members, Page with its members, PageEnd, RemoveHeadPage, QEmpty, QFront, ClearFront and
 // their parameters, the destructor); a private stand-in until include/ has it

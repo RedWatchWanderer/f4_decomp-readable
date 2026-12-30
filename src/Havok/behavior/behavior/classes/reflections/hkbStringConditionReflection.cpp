@@ -98,7 +98,6 @@ void* getVtablehkbStringCondition()
 }   // namespace ns_getVtablehkbStringCondition
 
 // @f4 0x141de7730
-namespace ns_hkbStringCondition_ctor {
 // src: PC_PDB_2019 0x141de7730
 
 
@@ -123,7 +122,6 @@ hkbStringCondition::hkbStringCondition(hkFinishLoadedObjectFlag flag)
     : m_string(flag)
 {
 }
-}   // namespace ns_hkbStringCondition_ctor
 
 // @f4 0x141de7760
 namespace ns_hkbStringCondition_dtor {

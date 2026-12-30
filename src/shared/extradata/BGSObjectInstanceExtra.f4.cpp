@@ -21,6 +21,10 @@
 #include "BSNonReentrantSpinLock.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "shared/BSAutoLockWriteLockPolicy.h"
+#include "types/TBO_InstanceData.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/BaseExtraList.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x14003bae0
 namespace ns_BGSObjectInstanceExtra_Attach3D {
@@ -655,7 +659,6 @@ unsigned int BGSObjectInstanceExtra::RemoveInvalidMods(const BGSAttachParentArra
 // @f4 0x14003ca50
 namespace ns_BGSObjectInstanceExtra_AttachModToReference {
 class TESBoundObject;
-class TBO_InstanceData;
 class BGSAttachParentArray;
 class TESObjectREFR;
 struct AttachModFunctor;
@@ -758,7 +761,6 @@ public:
 
 class TESBoundObject : public TESForm {};
 
-class LOADED_REF_DATA;
 class BGSInventoryList;
 class TESObjectREFR
 {
@@ -984,12 +986,6 @@ ModDamageData& ModDamageData::DataForMod<BSScrapArray<ModDamageData>>(BSScrapArr
 
 // @f4 0x1400436a0
 namespace ns_ExtraDataList_GetExtraData {
-struct BSExtraData;
-struct BaseExtraList {
-    BSExtraData* head;
-    BSExtraData* tail;
-    uint8_t* presence;
-};
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 extern BSExtraData* BaseExtraList_GetExtraData(BaseExtraList* list, uint8_t type);
@@ -1020,7 +1016,6 @@ BSExtraData* ExtraDataList::GetByType(uint8_t type)
 
 // @f4 0x140043ea0
 #pragma push_macro("ENGINE_LOCKS_H")
-namespace ns_ExtraDataList_RemoveExtra_uchar {
 // engine-locks.h: the engine's scoped locks, written as the inline helpers the game's compiler expanded.
 // Our own code, written to the layouts and names in the 2019 PC development build's symbols.
 //
@@ -1079,26 +1074,7 @@ inline void UnlockWord(uint32_t& word) {
 #endif
 
 // ExtraDataList (2019 PC symbols): BSIntrusiveRefCounted at +0, BaseExtraList at +8, BSReadWriteLock at +0x20.
-class BSExtraData;
-class BaseExtraList {
-public:
-    bool HasExtra(uint8_t type) const;      // 0x140080710
-    bool RemoveExtra(uint8_t type);         // 0x1400804c0
 
-    BSExtraData* head;
-    void* tail;
-    uint8_t* presence;
-};
-
-class ExtraDataList {
-public:
-    bool HasExtra(uint8_t acType) const;
-    bool RemoveExtra(uint8_t acType);
-
-    uint32_t refCount;
-    BaseExtraList ExtraData;
-    mutable BSReadWriteLock ExtraRWLock;
-};
 
 
 // src: PC_PDB_2019 0x140043ea0
@@ -1107,5 +1083,4 @@ bool ExtraDataList::RemoveExtra(uint8_t acType)
     BSAutoWriteLock lock(ExtraRWLock);
     return ExtraData.RemoveExtra(acType);
 }
-}   // namespace ns_ExtraDataList_RemoveExtra_uchar
 #pragma pop_macro("ENGINE_LOCKS_H")

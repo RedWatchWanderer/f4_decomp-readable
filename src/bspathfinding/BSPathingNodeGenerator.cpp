@@ -21,6 +21,14 @@
 #include "shared/FindMatchingEdgeFunctorUseHandles.h"
 #include "shared/MovementMessage.h"
 #include "Setting.h"
+#include "types/BSFastNavmeshEdgeLocation.h"
+#include "types/BSPathingNode.h"
+#include "types/ScrapHeap.h"
+#include "types/BSNavmesh.h"
+#include "types/Sphere.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BSPathSmootherPOV.h"
+#include "types/GenerateNodeForArcParameters.h"
 
 // @f4 0x142557b50
 namespace ns_GroundPathRayValidator_ctor {
@@ -162,12 +170,8 @@ bool PathSmootherAddNodeForLargeZDeltaFunctor::GenerateLocationsAndTangents()
 }   // namespace ns_PathSmootherAddNodeForLargeZDeltaFunctor_GenerateLocationsAndTangents
 
 // @f4 0x142558010
-namespace ns_PathSmootherAddNodeForWaterPath_GenerateLocationsAndTangents {
-struct BSFastNavmeshEdgeLocation;
 struct NiPoint3;
-struct BSPathingNode;
 
-class ScrapHeap;
 struct PathSmootherAddNodeForWaterPath {
     ScrapHeap* pIntersections;                              // +0x00
     uint32_t nIntersections;                           // +0x08
@@ -202,7 +206,6 @@ bool PathSmootherAddNodeForWaterPath::GenerateLocationsAndTangents()
     }
     return bResult;
 }
-}   // namespace ns_PathSmootherAddNodeForWaterPath_GenerateLocationsAndTangents
 
 // @f4 0x142558090
 namespace ns_IPathingNodeGenerator_AddPathingNode {
@@ -438,8 +441,6 @@ enum ANGLE_DIRECTION
     AD_COUNT = 2
 };
 
-class BSNavmesh;
-struct BSFastNavmeshEdgeLocation;
 
 struct AngleSinCos
 {
@@ -477,41 +478,9 @@ struct AngleSinCosArc
     ANGLE_DIRECTION Dir;
 };
 
-struct Sphere
-{
-    NiPoint3 Center;
-    float fRadius;
-};
 
 
-struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle
-{
-    int iEdgeIndex;
-};
 
-struct BSPathSmootherPOV
-{
-    enum POV_TYPE
-    {
-        POV_TYPE_INVALID = -1,
-        POV_TYPE_LEFT_VERTEX = 0,
-        POV_TYPE_RIGHT_VERTEX = 1,
-        POV_TYPE_START = 2,
-        POV_TYPE_GOAL = 3,
-        POV_TYPE_AVOIDNODE = 4,
-        POV_TYPE_AVOIDNODE_ACTOR = 5,
-        POV_TYPE_NAVMESH_START_EDGE_HELPER = 6,
-        POV_TYPE_NAVMESH_GOAL_EDGE_HELPER = 7,
-        POV_TYPE_AVOIDNODE_START_HELPER = 8,
-        POV_TYPE_AVOIDNODE_GOAL_HELPER = 9
-    };
-
-    POV_TYPE eType;
-    Sphere SphereData;
-    BSFastNavmeshEdgeHandle EdgeHandle;
-    float fCostFactor;
-    BSPathSmootherPOV* pAvoidNode;
-};
 
 namespace BSPathSmootherRayCast
 {
@@ -851,34 +820,9 @@ struct AngleSinCosArc
     ANGLE_DIRECTION Dir;        // 10
 };
 
-// src: PC_PDB_2019 (layout)
-struct Sphere
-{
-    NiPoint3 Center;    // 00
-    float fRadius;      // 0c
-};
 
-// src: PC_PDB_2019 (layout up to the sphere; the edge handle, cost factor and avoid node are not used here)
-struct BSPathSmootherPOV
-{
-    int eType;              // 00
-    Sphere SphereData;      // 04
-};
 
-// src: PC_PDB_2019 (class key, 0x28 bytes; its members are not read here)
-struct BSFastNavmeshEdgeLocation
-{
-    uint64_t uiData[5];
-};
 
-// src: PC_PDB_2019 (layout)
-struct GenerateNodeForArcParameters
-{
-    float fMinThresholdAngle;   // 00
-    float fMinThresholdRadius;  // 04
-    float fMaxThresholdAngle;   // 08
-    float fStepAngle;           // 0c
-};
 
 // src: PC_PDB_2019 (anonymous-namespace NodeAndTangentFunctor<WaterNodeAndTangentModifyFunctor>; its operator() is 0x14255a570)
 class NodeAndTangentFunctor
@@ -919,19 +863,9 @@ bool GenerateNodesForArc_WaterNodeAndTangentModifyFunctor(const AngleSinCosArc& 
 
 // @f4 0x142559d20
 namespace ns_GenerateNodesForSegment_PathSmootherAddNodeForLargeZDeltaFunctor {
-struct BSFastNavmeshEdgeHandle {
-    uint64_t navmesh;
-    uint64_t edgeData;
-    uint64_t extraData;
-};
-
-struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
-    NiPoint3 Location;
-    uint32_t pad24;
-};
 
 
-struct BSPathingNode;
+
 
 
 template <class T, class Allocator = BSScrapArrayAllocator>
@@ -1367,7 +1301,6 @@ struct AngleSinCosArc
 };
 
 
-class BSNavmesh;
 struct BSFastNavmeshEdgeHandle
 {
     const BSNavmesh* navmesh;
@@ -1395,23 +1328,7 @@ struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle
     NiPoint3 Location;
 };
 
-struct Sphere
-{
-    NiPoint3 center;
-    float radius;
-};
 
-// src: PC_PDB_2019 0x14255a170
-struct BSPathSmootherPOV
-{
-    enum POV_TYPE : int;
-
-    POV_TYPE eType;
-    Sphere SphereData;
-    BSFastNavmeshEdgeHandle EdgeHandle;
-    float fCostFactor;
-    BSPathSmootherPOV* pAvoidNode;
-};
 
 namespace BSPathSmootherRayCast
 {

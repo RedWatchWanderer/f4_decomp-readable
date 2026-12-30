@@ -11,12 +11,15 @@
 #include "BSReadWriteLock.h"
 #include "BSTEventSource.h"
 #include "BSPointerHandle.h"
+#include "types/BGSActorCellEvent.h"
+#include "types/BGSMusicType.h"
+#include "types/TESWeather.h"
+#include "types/TESRegion.h"
 
 // @f4 0x140f01910
 namespace ns_PlayerRegionState_ctor {
 class PlayerRegionState;
 class TESDataHandler;
-struct BGSActorCellEvent;
 struct BGSHotloadCompletedEvent;
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;       // TESDataHandler* pinstanceS
@@ -343,7 +346,6 @@ struct BGSActorCellEvent : public BGSActorEvent {
 struct BGSHotloadCompletedEvent;
 class TESRegionSound;
 class TESRegion;
-class BGSMusicType;
 
 // src: PC_PDB_2019 BSTSingletonSDMOpStaticBuffer
 template <class T>
@@ -531,9 +533,6 @@ BSEventNotifyControl PlayerRegionState::ProcessEvent(const BGSHotloadCompletedEv
 
 // @f4 0x140f01c70
 namespace ns_PlayerRegionState_CurrentBorderRegionPointTest {
-struct BSReadWriteLock {
-    uint32_t data[2];
-};
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -638,7 +637,7 @@ void PlayerRegionState_SaveGame(Owner* self, void* arg)
 namespace ns_PlayerRegionState_LoadGame {
 extern "C" void BSReadWriteLock_LockForWrite(BSSpinLock*);extern "C" void BSReadWriteLock_UnlockWrite(BSSpinLock*);
 struct Guard{BSSpinLock* lock;Guard(BSSpinLock* p):lock(p){BSReadWriteLock_LockForWrite(p);}~Guard(){if(lock)BSReadWriteLock_UnlockWrite(lock);}};
-class TESWeather:public TESForm{};class TESRegion:public TESForm{public:void SetCurrentWeather(TESWeather*);};TESForm* TESForm_GetFormByNumericID(unsigned);
+TESForm* TESForm_GetFormByNumericID(unsigned);
 struct Buffer{void BGSLoadGameBuffer_LoadFormID(unsigned*);};
 template<class T>T* ReadForm(Buffer* b){unsigned id=0;b->BGSLoadGameBuffer_LoadFormID(&id);return dynamic_cast<T*>(TESForm_GetFormByNumericID(id));}
 struct Object{char fields[0x48];TESRegion* region;char rest50[0x18];BSSpinLock lock;void PlayerRegionState_LoadGame(Buffer*);};

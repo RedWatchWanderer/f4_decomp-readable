@@ -18,6 +18,7 @@
 #include "BSTEventSink.h"
 #include "shared/BGSObjectInstanceT.h"
 #include "MemoryManager.h"
+#include "types/Projectile.h"
 
 // @f4 0x140d20090
 namespace ns_ChainExplosion_lambda_3917b636_operator_call {
@@ -83,7 +84,6 @@ public:
 };
 
 
-class Projectile;
 class BGSProjectile;
 class MagicItem;
 
@@ -534,9 +534,6 @@ bool IsInArray(BSTEventSinkBeamProjectileImpactEventPtrArray& array, BSTEventSin
 
 // @f4 0x140d21600
 namespace ns_BGSLoadGameBuffer_LoadFormID_Projectile {
-// src: RTTI
-class Projectile : public TESForm {
-};
 
 struct Reader;
 bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);

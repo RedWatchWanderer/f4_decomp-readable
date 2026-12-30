@@ -16,6 +16,37 @@
 #include "NiObject.h"
 #include "NiObjectNET.h"
 #include "shared/NiTFlags.h"
+#include "types/NiFloatData.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiRTTI.h"
+#include "types/NiNode.h"
+#include "types/NiSwitchNode.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSGeometry.h"
+#include "types/NiTriStrips.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/NiGeometry.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiParticles.h"
+#include "types/NiParticleSystem.h"
+#include "types/BSLines.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/NiStream.h"
+#include "types/NiPosData.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiControllerManager.h"
+#include "types/NiUpdateData.h"
+#include "types/NiAlphaProperty.h"
+#include "types/NiCullingProcess.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiCamera.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiTimeController.h"
 
 // @f4 0x141c402a0
 namespace ns_NiPathController_CreateClone {
@@ -88,11 +119,7 @@ class NiPathData : public NiObject
 {
 };
 
-class NiFloatData : public NiObject
-{
-};
 
-class NiCloningProcess;
 
 struct NiTFlags
 {
@@ -170,40 +197,8 @@ NiObject* NiPathController::CreateClone(NiCloningProcess& kCloning)
 namespace ns_NiPathController_CopyMembers {
 // src: PC_PDB_2019 0x141c403c0
 
-class NiCloningProcess;
 
 
-class NiObject : public NiRefObject {
-protected:
-    NiObject();
-public:
-    void CopyMembers(NiObject* dest, NiCloningProcess& data);
-    virtual const class NiRTTI* GetRTTI() const;
-    virtual class NiNode* IsNode();
-    virtual const class NiNode* IsNode() const;
-    virtual class NiSwitchNode* IsSwitchNode();
-    virtual class BSFadeNode* IsFadeNode();
-    virtual class BSMultiBoundNode* IsMultiBoundNode();
-    virtual class BSGeometry* IsGeometry();
-    virtual class NiTriStrips* IsTriStrips();
-    virtual class BSTriShape* IsTriShape();
-    virtual class BSDynamicTriShape* IsDynamicTriShape();
-    virtual class BSSegmentedTriShape* IsSegmentedTriShape();
-    virtual class BSSubIndexTriShape* IsSubIndexTriShape();
-    virtual class NiGeometry* IsNiGeometry();
-    virtual class NiTriBasedGeom* IsNiTriBasedGeom();
-    virtual class NiTriShape* IsNiTriShape();
-    virtual class NiParticles* IsParticlesGeom();
-    virtual class NiParticleSystem* IsParticleSystem();
-    virtual class BSLines* IsLinesGeom();
-    virtual class NiLight* IsLight();
-    virtual class bhkNiCollisionObject* IsBhkNiCollisionObject();
-    virtual class bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual class bhkRigidBody* IsBhkRigidBody() const;
-    virtual class bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
-    virtual class bhkNPCollisionObject* IsBhkNPCollisionObject();
-    virtual NiObject* CreateClone(NiCloningProcess&);
-};
 
 
 
@@ -212,7 +207,6 @@ class NiPosData : public NiObject
 public:
     unsigned int keyCount;
 };
-class NiFloatData : public NiObject {};
 
 class NiTimeController : public NiObject
 {
@@ -469,71 +463,12 @@ namespace ns_NiPathController_RegisterStreamables {
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
-class NiStream;
 
-// Gamebryo's base object: its virtual slots 00-1F after CommonLibF4 NiObject.h and NiRefObject.h.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual NiTriStrips* IsTriStrips();
-    virtual BSTriShape* IsTriShape();
-    virtual BSDynamicTriShape* IsDynamicTriShape();
-    virtual BSSegmentedTriShape* IsSegmentedTriShape();
-    virtual BSSubIndexTriShape* IsSubIndexTriShape();
-    virtual NiGeometry* IsNiGeometry();
-    virtual NiTriBasedGeom* IsNiTriBasedGeom();
-    virtual NiTriShape* IsNiTriShape();
-    virtual NiParticles* IsParticlesGeom();
-    virtual NiParticleSystem* IsParticleSystem();
-    virtual BSLines* IsLinesGeom();
-    virtual NiLight* IsLight();
-    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
-    virtual NiObject* CreateClone(NiCloningProcess& cloneData);
-    virtual void LoadBinary(NiStream& stream);
-    virtual void LinkObject(NiStream& stream);
-    virtual bool RegisterStreamables(NiStream& stream);
-    virtual void SaveBinary(NiStream& stream);
-    virtual bool IsEqual(NiObject* object);
-
-    unsigned char unknown008[0x8];
-};
 
 // src: RTTI (NiTimeController)
 class NiTimeController : public NiObject
@@ -542,14 +477,7 @@ public:
     bool NiTimeController_RegisterStreamables(NiStream& stream);   // NiTimeController::RegisterStreamables, the base class's own
 };
 
-// src: RTTI (NiPosData, NiFloatData)
-class NiPosData : public NiObject
-{
-};
 
-class NiFloatData : public NiObject
-{
-};
 
 // src: RTTI (NiPathController); its two data fields named by their RTTI types.
 class NiPathController : public NiTimeController
@@ -765,55 +693,16 @@ namespace ns_NiPathController_Update {
 // src: PC_PDB_2019 0x141c40c00 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, parameter and enumeration names, bases, layouts, virtual
 // slots and template arguments of the stand-in types; template parameter names are ours)
-class NiRTTI;
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
-class NiStream;
-class NiObjectGroup;
-class NiControllerManager;
-class NiUpdateData;
 class NiTimeController;
 class PerformOpFunc;
-class NiAlphaProperty;
-class NiCullingProcess;
-class NiExtraDataContainer;
 class NiFloatKey;
 class NiPosKey;
-class NiCamera;
-class NiCollisionObject;
 
-// src: PDB 1.10.155 (class, members at their offsets, the size, 0x20)
-class NiUpdateData
-{
-public:
-    float fTime;
-    unsigned char unknown004[0x4];
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 
 
@@ -1304,11 +1193,6 @@ void NiPathController_ReplacePctData(__int64 self, __int64 pkKeys, int uiNumKeys
 
 // @f4 0x141c41100
 namespace ns_NiPathController_GetTotalPathLength {
-struct NiPosData
-{
-    uint8_t pad0[0x10];
-    unsigned int m_uiNumKeys;
-};
 
 struct NiPathController
 {
@@ -1354,72 +1238,12 @@ namespace ns_NiPathController_ProcessClone {
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
-class NiStream;
 
-// Gamebryo's base object: its virtual slots 00-20 after CommonLibF4 NiObject.h and NiRefObject.h.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual NiTriStrips* IsTriStrips();
-    virtual BSTriShape* IsTriShape();
-    virtual BSDynamicTriShape* IsDynamicTriShape();
-    virtual BSSegmentedTriShape* IsSegmentedTriShape();
-    virtual BSSubIndexTriShape* IsSubIndexTriShape();
-    virtual NiGeometry* IsNiGeometry();
-    virtual NiTriBasedGeom* IsNiTriBasedGeom();
-    virtual NiTriShape* IsNiTriShape();
-    virtual NiParticles* IsParticlesGeom();
-    virtual NiParticleSystem* IsParticleSystem();
-    virtual BSLines* IsLinesGeom();
-    virtual NiLight* IsLight();
-    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
-    virtual NiObject* CreateClone(NiCloningProcess& cloneData);
-    virtual void LoadBinary(NiStream& stream);
-    virtual void LinkObject(NiStream& stream);
-    virtual bool RegisterStreamables(NiStream& stream);
-    virtual void SaveBinary(NiStream& stream);
-    virtual bool IsEqual(NiObject* object);
-    virtual void ProcessClone(NiCloningProcess& cloning);
-
-    unsigned char unknown008[0x8];
-};
 
 // src: RTTI (NiTimeController)
 class NiTimeController : public NiObject
@@ -1428,15 +1252,7 @@ public:
     void NiTimeController_ProcessClone(NiCloningProcess& cloning);   // NiTimeController::ProcessClone, the base class's own
 };
 
-// src: RTTI (NiFloatData)
-class NiFloatData : public NiObject
-{
-};
 
-// src: RTTI (NiPosData)
-class NiPosData : public NiObject
-{
-};
 
 // src: RTTI (NiPathController); its two data fields named by their RTTI types.
 class NiPathController : public NiTimeController
@@ -1468,8 +1284,6 @@ public:
     virtual ~NiTimeController_ctor_() throw();
     char data08[0x48 - 0x8];
 };
-class NiPosData : public NiObject {};
-class NiFloatData : public NiObject {};
 struct NiTFlags_u16
 {
     NiTFlags_u16() throw() : m_uiFlags(0) {}
@@ -1555,8 +1369,6 @@ public:
 };
 
 
-class NiTimeController { unsigned char controllerState[72]; };
-class NiFloatData;
 class NiPathController : public NiTimeController
 {
 protected:
@@ -1674,13 +1486,6 @@ void NiBinaryStreamLoadEnum_NiPathController_BankDir(Stream* apThis, void* apVal
 
 // @f4 0x141c42460
 namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiPathController {
-// Reads and writes Gamebryo object files.  src: RTTI
-class NiStream {
-public:
-    uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
-};
 
 // src: RTTI (class key)
 class NiPathController;

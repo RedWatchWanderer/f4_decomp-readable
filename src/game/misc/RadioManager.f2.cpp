@@ -15,6 +15,9 @@
 #include "shared/BSISoundCategory.h"
 #include "shared/BSISoundOutputModel.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/BGSSoundCategory.h"
+#include "types/BGSSoundOutput.h"
+#include "types/BSActorPathingMessageQueue.h"
 
 // @f4 0x140cc0ed0
 namespace ns_RadioManager_LoadGame {
@@ -327,46 +330,7 @@ public:
     unsigned char unknown008[0x8];
 };
 
-// src: PDB 1.10.155 (class BGSSoundCategory: the bases and the members; the size, 0x78)
-class BGSSoundCategory : public TESForm, public TESFullName, public BSISoundCategory
-{
-public:
-    BGSSoundCategory* pParentCategory;  // 38
-    BGSSoundCategory* pSliderCategory;  // 40
-    float fVolumeMult;  // 48
-    float fSnapshotMult;  // 4C
-    float fCurrCompressionMult;  // 50
-    float fFullyCompressedMult;  // 54
-    float fFrequencyMult;  // 58
-    float fMinFrequencyMult;  // 5C
-    unsigned int uiAppFlags;  // 60
-    unsigned short usAttenuation[6];  // 64
-    unsigned short usStateFlags;  // 70
-    unsigned short usStaticMult;  // 72
-    unsigned short usDefaultMenuValue;  // 74
-};
 
-// src: PDB 1.10.155 (class BGSSoundOutput: the bases, the nested types, the members and the mode enumeration; the size, 0x50)
-class BGSSoundOutput : public TESForm, public BSISoundOutputModel
-{
-public:
-    struct DynamicAttenuationCharacteristics;
-    struct SpeakerArrays;
-
-    enum SPEAKER_OUTPUT_MODE
-    {
-        USES_HRTF = 0,
-        USES_SPEAKER_BIAS = 1,
-        COUNT = 2
-    };
-
-    DynamicAttenuationCharacteristics* pAttenuation;  // 28
-    SpeakerArrays* pSpeakerOutputArrays;  // 30
-    class BGSAudioEffectChain* pEffectChain;  // 38
-    unsigned int uiFlags;  // 40
-    SPEAKER_OUTPUT_MODE eMode;  // 44
-    unsigned short uiStaticAttenuation;  // 48
-};
 
 // src: PC_PDB_2019 0x141ac8360 (SetOutputModel), 0x141ac8310 (SetSoundCategory),
 // 0x141ac8150 (IsPlaying), 0x141ac81a0 (IsPaused), 0x141ac8450 (SetVolume),
@@ -892,8 +856,6 @@ BSContainer::ForEachResult RadioManager_lambda_a8793249_operator_call(const Freq
 
 // @f4 0x140cc7f30
 namespace ns_RadioManager_lambda_d5b93287_operator_call {
-class BGSSoundOutput;
-class BSActorPathingMessageQueue;
 class lambda_b575ef25277f41d5d3191f2b66e7ca30;
 
 // src: PDB 1.10.155, radio data and receiver range map layouts

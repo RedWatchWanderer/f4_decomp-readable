@@ -7,6 +7,8 @@
 #include "MemoryManager.h"
 #include "shared/OwnerStandIn.h"
 #include "TESForm.h"
+#include "types/TESConditionItem.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x1407f1d80
 namespace ns_BGSStoryManagerNodeBase_InitializeData {
@@ -72,14 +74,6 @@ public:
     unsigned char unknown014[0xC];
 };
 
-class TESConditionItem;
-class TESCondition
-{
-public:
-    void ClearAllConditionItems();
-
-    TESConditionItem* head;                          // src: CommonLibF4 TESCondition.h
-};
 
 class BGSStoryManagerNodeBase;
 

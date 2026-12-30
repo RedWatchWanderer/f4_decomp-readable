@@ -6,6 +6,8 @@
 #include <xmmintrin.h>
 #include <new>
 #include "shared/ImageSpaceEffectParam.h"
+#include "types/BSTriShape.h"
+#include "types/ImageSpaceEffectRainSplash.h"
 
 // @f4 0x14287c900
 namespace ns_ImageSpaceEffectRainSplash_Setup {
@@ -136,20 +138,13 @@ void ImageSpaceEffectRainSplash::Setup(ImageSpaceManager* apManager, ImageSpaceE
 }   // namespace ns_ImageSpaceEffectRainSplash_Setup
 
 // @f4 0x14287cc70
-namespace ns_ImageSpaceEffectRainSplash_Render {
-class BSTriShape;
 class ImageSpaceEffectParam;
 
-class ImageSpaceEffectRainSplash {
-public:
-    virtual void Render(BSTriShape* geometry, ImageSpaceEffectParam* parameters);
-};
 
 // src: RTTI identifies the owner. The modding community documents this ImageSpaceEffect slot.
 void ImageSpaceEffectRainSplash::Render(BSTriShape* geometry, ImageSpaceEffectParam* parameters)
 {
 }
-}   // namespace ns_ImageSpaceEffectRainSplash_Render
 
 // @f4 0x14287cc80
 namespace ns_ImageSpaceEffectRainSplash_lambda_5141b553_ctor {

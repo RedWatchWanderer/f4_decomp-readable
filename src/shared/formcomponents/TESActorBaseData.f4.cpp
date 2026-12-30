@@ -10,6 +10,9 @@
 #include <intrin.h>
 #include "Setting.h"
 #include "shared/FACTION_RANK.h"
+#include "types/TESFaction.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/ACTOR_BASE_DATA.h"
 
 // @f4 0x140148280
 namespace ns_TESActorBaseData_CopyComponent {
@@ -64,7 +67,6 @@ class TESBoundAnimObject : public TESForm {
     char boundObjectFields[0x60];
 };
 
-class TESFaction;
 class TESLevItem;
 class BGSVoiceType;
 class TESActorBase;
@@ -383,14 +385,6 @@ public:
     uint8_t unk1c[0x0c];
 };
 
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiCount);
-    bool LoadFormID(unsigned int& arFormID);
-    unsigned int LoadVariableSizedValue();
-    uint8_t unk00[0x28];
-};
 
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
 {
@@ -413,7 +407,6 @@ extern BGSSaveLoadGame* pSaveLoadGame;
 
 TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);   // TESForm::GetFormByNumericID
 
-class TESFaction : public TESForm {};
 class TESLevItem;
 class BGSVoiceType;
 class TESGlobal;
@@ -424,11 +417,6 @@ struct FACTION_RANK
     int8_t cRank;
 };
 
-struct ACTOR_BASE_DATA
-{
-    uint32_t iActorBaseFlags;
-    uint8_t unk04[0x10];
-};
 
 template <class T>
 class FactionArray : public BSTArrayHeapAllocator, public BSTArrayBase

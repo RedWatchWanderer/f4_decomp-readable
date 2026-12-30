@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include <string>
+#include "types/TESFullName.h"
 
 // src: PC_PDB_2019 0x14128ef00
 // Inventory3DManager lambda (Game/Interface/Inventory3DManager.cpp): folds the name of each attached mod into a
@@ -32,13 +33,6 @@ inline void __cdecl operator delete(void* apMemory)
 }
 
 
-// src: modding community (TESFullName)
-class TESFullName : public BaseFormComponent
-{
-public:
-    virtual unsigned int GetFullNameLength() const;
-    virtual const char* GetFullName() const;
-};
 
 // src: modding community (BGSMod::Attachment::Mod: TESForm, then TESFullName at +0x20)
 class BGSModAttachmentMod

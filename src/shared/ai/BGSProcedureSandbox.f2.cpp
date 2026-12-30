@@ -10,6 +10,13 @@
 #include <float.h>
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
+#include "Actor.h"
+#include "types/PackageTarget.h"
+#include "types/Calendar.h"
+#include "shared/IProcedureTreeExecState.h"
+#include "types/IPackageDataAIWorldLocationHandle.h"
+#include "types/TESObjectCELL.h"
+#include "types/BGSWorldLocation.h"
 
 // @f4 0x1406f3d40
 namespace ns_BGSProcedureSandbox_Process {
@@ -24,10 +31,6 @@ struct PackageParam {
 	union { float fValue; void* pValue; };
 };
 
-class Actor {
-public:
-	int GetActorBaseEnergyLevel();
-};
 
 struct PackageFlagsHolder {
 	uint8_t pad00[0x28];
@@ -56,7 +59,6 @@ public:
 
 class BGSProcessContext;
 
-class PackageTarget;
 class BGSProcedureSandboxExecState {
 public:
 	uint8_t pad00[0x40];
@@ -341,7 +343,6 @@ public:
   ActorState state;
   void StopInteractingQuick(bool, bool, bool);
 };
-class Calendar;
 extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
 extern float Calendar_GetHour(const Calendar *);
 extern bool Actor_IsPathing(const Actor *);
@@ -357,7 +358,6 @@ struct AITimeStamp {
   AITimeStamp() : fTimeStamp(-FLT_MAX) {}
 };
 template <class T> struct SandboxArray : BSTArrayHeapAllocator, BSTArrayBase {};
-class IProcedureTreeExecState;
 class BGSProcedureSandboxExecState {
 public:
   void *vftable;
@@ -647,10 +647,7 @@ inline NiPointer<TESObjectREFR> GetReferencePointer(const BSPointerHandle<TESObj
     return pointer;
 }
 
-class IPackageDataAIWorldLocationHandle;
 class TESWorldSpace;
-class TESObjectCELL;
-class BGSWorldLocation;
 
 // The location a procedure works around (slot order from the game's location vtables).
 class IAIWorldLocation

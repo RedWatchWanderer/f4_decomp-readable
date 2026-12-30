@@ -16,6 +16,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTSetKeyValuePolicy.h"
 #include "shared/SetForEachConstShimFunctor.h"
+#include "types/BSAnimationGraphEvent.h"
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -82,7 +83,6 @@ namespace ActorValueEvents {
 }
 class BGSInventoryList;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 struct LOADED_REF_DATA;
 class TESObjectCELL;
 namespace BGSInventoryListEvent {

@@ -1,6 +1,8 @@
 // Functions of gamebryo/corelibs/nianimation/NiKeyBasedInterpolator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
+#include "types/NiStream.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c2c970
 void NiInterpolator_CopyMembers();
@@ -21,9 +23,7 @@ void NiKeyBasedInterpolator_LoadBinary(void)
 }
 
 // @f4 0x141c2c990
-namespace ns_NiKeyBasedInterpolator_LinkObject {
 // src: PC_PDB_2019 0x141c2c990
-class NiStream;
 
 // src: PC_PDB_2019 0x141c2bce0
 class NiInterpolator
@@ -43,7 +43,6 @@ void NiKeyBasedInterpolator::LinkObject(NiStream& kStream)
 {
     NiInterpolator::LinkObject(kStream);
 }
-}   // namespace ns_NiKeyBasedInterpolator_LinkObject
 
 // @f4 0x141c2c9a0
 void NiInterpolator_RegisterStreamables();
@@ -559,7 +558,6 @@ NiKeyBasedInterpolator* NiKeyBasedInterpolator::NiKeyBasedInterpolator_scalar_de
 
 // @f4 0x141c2cf60
 namespace ns_NiKeyBasedInterpolator_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiKeyBasedInterpolator_ms_RTTI;
 
 class NiKeyBasedInterpolator {

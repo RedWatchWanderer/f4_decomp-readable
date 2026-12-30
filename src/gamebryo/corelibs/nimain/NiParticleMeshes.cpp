@@ -7,6 +7,8 @@
 #include <string.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141bd40b0
 namespace ns_NiParticleMeshes_CreateClone {
@@ -37,7 +39,6 @@ public:
     }
 };
 
-class NiCloningProcess;
 
 class NiParticles : public NiObject
 {
@@ -577,7 +578,6 @@ void* NiParticleMeshes_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141bd45d0
 namespace ns_NiParticleMeshes_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiParticleMeshes_ms_RTTI;
 
 class NiParticleMeshes {

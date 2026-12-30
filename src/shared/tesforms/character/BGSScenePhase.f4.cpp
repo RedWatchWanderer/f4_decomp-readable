@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "shared/TESCondition.h"
 #include "TESForm.h"
+#include "types/BGSScene.h"
 
 // @f4 0x14059f060
 namespace ns_BGSScenePhase_RunEndScript {
@@ -119,9 +120,6 @@ extern PhaseTableEntry* AllQuestStageDataMap_pTerminator;    // end-of-chain sen
 extern PhaseTableEntry* AllQuestStageDataMap_pTable;    // entries
 
 
-class BGSScene : public TESForm
-{
-};
 
 class BGSScenePhase
 {

@@ -15,6 +15,7 @@
 #include "hkPlanarPrelude.h"
 #include <float.h>
 #include "shared/hkpVehicleFrictionStatus.h"
+#include "types/hkpSolverElemTemp.h"
 
 // src: Havok 2014.1.0 SDK, Physics/ConstraintSolver/VehicleFriction/hkpVehicleFriction.h
 struct hkpVehicleStepInfo
@@ -238,15 +239,6 @@ namespace hkJacobianBuilder
     }
 }
 
-// src: Havok 2014.1.0 SDK, Physics/ConstraintSolver/Solve/hkpSolverElemTemp.h
-struct hkpSolverElemTemp
-{
-    union
-    {
-        hkReal m_impulseApplied;
-        hkReal m_usedImpulseFactor;
-    };
-};
 
 namespace hkSolver
 {

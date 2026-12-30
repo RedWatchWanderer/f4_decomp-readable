@@ -14,6 +14,7 @@
 #include "shared/TimerBuffer.h"
 #include "shared/TimerEntry.h"
 #include "shared/Worker.h"
+#include "types/hclVectorBuffer.h"
 
 // @f4 0x141e84770
 namespace ns_hclObjectSpaceSkinPOperator_ctor_hclObjectSpaceSkinPOperatorCpu {
@@ -595,12 +596,6 @@ extern "C" {
     extern __declspec(align(16)) const uint32_t hkIntVector_convertU32ToF32_two16[4];
 }
 
-struct hclVectorBuffer {
-    void* m_bufferStart;
-    uint32_t m_numElements;
-    uint8_t m_stride;
-    uint32_t m_flags;
-};
 
 static __forceinline void Prefetch128(const void* p)
 {
@@ -913,12 +908,6 @@ extern "C" {
     extern __declspec(align(16)) const uint32_t hkIntVector_convertU32ToF32_two16[4];
 }
 
-struct hclVectorBuffer {
-    void* m_bufferStart;
-    uint32_t m_numElements;
-    uint8_t m_stride;
-    uint32_t m_flags;
-};
 
 static __forceinline void Prefetch128(const void* p)
 {
@@ -1095,13 +1084,6 @@ namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_LocalBlockP_PackedBlo
 // src: PC_PDB_2019 0x141e85910
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	hkUint32 m_numElements;
-	hkUint8 m_stride;
-	hkUint32 m_flags;
-};
 
 namespace hclNSObjectSpaceDeformer
 {
@@ -1336,13 +1318,6 @@ namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_LocalBlockP_PackedBlo
 // src: PC_PDB_2019 0x141e85ba0
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	hkUint32 m_numElements;
-	hkUint8 m_stride;
-	hkUint32 m_flags;
-};
 
 namespace hclNSObjectSpaceDeformer
 {
@@ -1808,13 +1783,6 @@ namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_LocalBlockP_PackedBlo
 // src: PC_PDB_2019 0x141e85df0
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	hkUint32 m_numElements;
-	hkUint8 m_stride;
-	hkUint32 m_flags;
-};
 
 namespace hclNSObjectSpaceDeformer
 {
@@ -2407,13 +2375,6 @@ namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPOp
 // src: PC_PDB_2019 0x141e86210
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	hkUint32 m_numElements;
-	hkUint8 m_stride;
-	hkUint32 m_flags;
-};
 
 namespace hclNSObjectSpaceDeformer
 {
@@ -2653,12 +2614,6 @@ extern "C" {
     extern __declspec(align(16)) const uint32_t hkIntVector_convertU32ToF32_two16[4];
 }
 
-struct hclVectorBuffer {
-    void* m_bufferStart;
-    uint32_t m_numElements;
-    uint8_t m_stride;
-    uint32_t m_flags;
-};
 
 static __forceinline void Prefetch128(const void* p)
 {
@@ -3135,12 +3090,6 @@ void hclObjectSpaceDeformer::_objectSpaceDeformBlock<
 
 // @f4 0x141e88f20
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformOneBlendBlock_LocalBlockP_PackedBlockData_FloatComponent {
-struct hclVectorBuffer {
-    void* m_bufferStart;
-    uint32_t m_numElements;
-    uint8_t m_stride;
-    uint32_t m_flags;
-};
 
 static __forceinline void Prefetch128(const void* p)
 {
@@ -3308,13 +3257,6 @@ namespace ns_hclObjectSpaceDeformer_objectSpaceDeformOneBlendBlock_LocalBlockP_P
 // src: PC_PDB_2019 0x141e88fd0
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	hkUint32 m_numElements;
-	hkUint8 m_stride;
-	hkUint32 m_flags;
-};
 
 namespace hclNSObjectSpaceDeformer
 {
@@ -3478,12 +3420,6 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformOneBlendBlock<
 
 // @f4 0x141e89070
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformOneBlendBlock_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent {
-struct hclVectorBuffer {
-    void* m_bufferStart;
-    uint32_t m_numElements;
-    uint8_t m_stride;
-    uint32_t m_flags;
-};
 
 static __forceinline void Prefetch128(const void* p)
 {
@@ -3651,13 +3587,6 @@ namespace ns_hclObjectSpaceDeformer_objectSpaceDeformOneBlendBlock_LocalBlockUnp
 // src: PC_PDB_2019 0x141e89110
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-	void* m_bufferStart;
-	hkUint32 m_numElements;
-	hkUint8 m_stride;
-	hkUint32 m_flags;
-};
 
 namespace hclNSObjectSpaceDeformer
 {

@@ -12,6 +12,7 @@
 #include <new>
 #include "shared/ManagedObject.h"
 #include "hkPlanarPrelude.h"
+#include "IMovementState.h"
 
 // @f4 0x140f9b590
 namespace ns_BSPassByTargetTriggerModifierInterface_lambda_3917b636_operator_call {
@@ -253,13 +254,6 @@ void BSPassByTargetTriggerModifierInterface_GetInfoImpl(void* self, SourceRef* s
 // @f4 0x140f9b800
 namespace ns_BSPassByTargetTriggerModifierInterface_GetMovementDirectionImpl {
 
-class IMovementState
-{
-public:
-	virtual ~IMovementState();
-
-	void GetDirectionVector(NiPoint3& arDirection, bool abIncludePitch) const;
-};
 
 enum
 {

@@ -21,6 +21,12 @@
 #include "shared/hknpShapeQueryInfo.h"
 #include "shared/hknpStepInput.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/_LIST_ENTRY.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hkBlockStreamCommandWriter.h"
+#include "types/hkCommand.h"
 
 // @f4 0x1416e3880
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -38,11 +44,7 @@ template<class T0> struct hkSignal1;
 template<class T0, class T1, class T2> struct hkSignal3;
 template<class T0, class T1, int V2, class T3> struct hkFreeListArray;
 template<class T0> struct hkFreeListArrayElement;
-struct _LIST_ENTRY;
-struct _RTL_CRITICAL_SECTION;
-struct _RTL_CRITICAL_SECTION_DEBUG;
 class hkBitField;
-class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
 	struct Block;
 }
@@ -58,8 +60,6 @@ namespace hkBlockStreamBase {
 namespace hkBlockStreamBase {
 	class Writer;
 }
-class hkBlockStreamCommandWriter;
-class hkCommand;
 class hkCriticalSection;
 class hkIntSpaceUtil;
 class hkLocalFrame;
@@ -302,15 +302,6 @@ public:
 	hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_mutableShapeInfos;
 	hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_freeMutableShapeInfos;
 	hkBool m_isAnyShapeMutated;
-};
-struct _RTL_CRITICAL_SECTION
-{
-	_RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-	long LockCount;
-	long RecursionCount;
-	void* OwningThread;
-	void* LockSemaphore;
-	unsigned __int64 SpinCount;
 };
 class hkCriticalSection
 {
@@ -646,10 +637,6 @@ public:
 	unsigned short m_runtimeSize;
 	hkpConstraintRuntime* m_runtime;
 	unsigned __int64 m_userData;
-};
-class hkBlockStreamAllocator : public hkReferencedObject
-{
-public:
 };
 class hknpSpaceSplitter : public hkBaseObject
 {
@@ -1107,15 +1094,6 @@ public:
 	const hknpWorld* m_world;
 	hknpSolverData* m_solverData;
 };
-class hkCommand
-{
-public:
-	enum PrimaryType {};
-	unsigned short m_sizePaddedTo16;
-	unsigned char m_filterBits;
-	hkEnum<hkCommand::PrimaryType,unsigned char> m_primaryType;
-	unsigned short m_secondaryType;
-};
 template<> class hknpGrid<hkBlockStreamBase::LinkedRange>
 {
 public:
@@ -1171,23 +1149,6 @@ class hknpCollisionFilter : public hkReferencedObject
 public:
 	enum Type {};
 	hkEnum<hknpCollisionFilter::Type,unsigned char> m_type;
-};
-struct _LIST_ENTRY
-{
-	_LIST_ENTRY* Flink;
-	_LIST_ENTRY* Blink;
-};
-struct _RTL_CRITICAL_SECTION_DEBUG
-{
-	unsigned short Type;
-	unsigned short CreatorBackTraceIndex;
-	_RTL_CRITICAL_SECTION* CriticalSection;
-	_LIST_ENTRY ProcessLocksList;
-	unsigned long EntryCount;
-	unsigned long ContentionCount;
-	unsigned long Flags;
-	unsigned short CreatorBackTraceIndexHigh;
-	unsigned short SpareWORD;
 };
 struct hknpMaterialIdBaseDiscriminant
 {

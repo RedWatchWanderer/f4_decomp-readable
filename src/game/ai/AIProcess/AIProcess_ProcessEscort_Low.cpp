@@ -21,6 +21,7 @@
 #include "shared/BSPathingRequest.h"
 #include "BSHandleRefObject.h"
 #include "ActorState.h"
+#include "types/ActorMover.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t aSize)
@@ -39,11 +40,6 @@ inline void operator delete(void* apPtr)
 // and template arguments of the stand-in types; template parameter names (T, TObject, TManager, TUntyped, Manager,
 // TElement, TAllocator) are ours; bytes no member names are gaps named by their offset)
 
-class ActorMover
-{
-public:
-    bool IsPathingComplete() const;
-};
 class HandleManager;
 class Actor;
 class BGSScene;

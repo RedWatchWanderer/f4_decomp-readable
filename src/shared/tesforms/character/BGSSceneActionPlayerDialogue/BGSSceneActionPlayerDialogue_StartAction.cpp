@@ -6,6 +6,10 @@
 #include "Setting.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "types/BGSKeyword.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/BGSSoundOutput.h"
 
 // src: PC_PDB_2019 0x1402c4690 (function name, the parameter apParentScene and the locals spref,
 // spfurniture, sphead and spitem)
@@ -14,10 +18,6 @@
 
 class Actor;
 class AIProcess;
-class BGSKeyword;
-class BGSLoadFormBuffer;
-class BGSSaveFormBuffer;
-class BGSSoundOutput;
 class BGSScene;
 class HandleManager;
 class MenuTopicManager;

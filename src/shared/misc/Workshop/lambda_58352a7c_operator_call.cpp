@@ -4,8 +4,8 @@
 #include "PowerUtils_GridConnection.h"
 #include "TESObjectREFR.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/BGSKeyword.h"
 
-class BGSKeyword;
 
 namespace PowerUtils
 {

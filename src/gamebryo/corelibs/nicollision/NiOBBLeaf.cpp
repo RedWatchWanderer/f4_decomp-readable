@@ -7,6 +7,9 @@
 #include <float.h>
 #include "NiPoint3.h"
 #include "NiAVObject.h"
+#include "types/NiOBBNode.h"
+#include "types/NiOBBRoot.h"
+#include "types/NiOBBox.h"
 
 // @f4 0x141c05b50
 namespace ns_NiOBBLeaf_TestCollision {
@@ -336,32 +339,8 @@ namespace ns_NiOBBLeaf_FindIntersection_2 {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class NiOBBNode;
-class NiOBBRoot {
-public:
-    virtual ~NiOBBRoot();
-    float m_fDeltaTime;
-    NiOBBNode* m_pTree;
-    bool m_bTransformChanged;
-    NiPoint3 m_velocity;
-};
 
-class NiOBBox {
-public:
-    NiPoint3 m_center, m_basis[3];
-    float m_extent[3];
-    NiPoint3 m_wCenter, m_wBasis[3];
-    float m_wExtent[3];
-    NiOBBRoot* m_pRoot;
-};
 
-class NiOBBNode {
-protected:
-    virtual ~NiOBBNode();
-    NiOBBox m_box;
-    NiOBBNode *m_pLeft, *m_pRight;
-    unsigned int m_uiChangeStamp;
-};
 
 class NiOBBLeaf : public NiOBBNode {
 protected:

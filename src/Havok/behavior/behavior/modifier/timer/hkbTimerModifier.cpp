@@ -165,7 +165,6 @@ void hkbTimerModifier_cloneNode(uint64_t self)
 }   // namespace ns_hkbTimerModifier_cloneNode
 
 // @f4 0x141ef6230
-namespace ns_hkbTimerModifier_ctor_hkFinishLoadedObjectFlag {
 class hkbNode {
 public:
   virtual ~hkbNode();
@@ -190,7 +189,6 @@ hkbTimerModifier::hkbTimerModifier(hkFinishLoadedObjectFlag f)
 {
   if (f.m_finishing) m_flagByte = 0x59;
 }
-}   // namespace ns_hkbTimerModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141ef62c0
 namespace ns_hkbTimerModifier_operator_new {

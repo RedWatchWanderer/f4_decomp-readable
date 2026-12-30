@@ -11,6 +11,14 @@
 #include "NiAVObject.h"
 #include "shared/RefObject.h"
 #include "fields/LightEffect.h"
+#include "types/BSLight.h"
+#include "TESObjectREFR.h"
+#include "types/NiNode.h"
+#include "types/EffectItem.h"
+#include "types/LightEffect.h"
+#include "types/TESEffectShader.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/ActiveEffect.h"
 
 // @f4 0x140c61830
 namespace ns_LightEffect_lambda_3917b636_operator_call {
@@ -457,11 +465,6 @@ namespace ns_LightEffect_AttachLight {
 // src: PC_PDB_2019 0x140c61c60
 
 class NiLight {};
-class BSLight {};
-class TESObjectREFR {
-public:
-    bool HasSpellEffectLight() const;
-};
 
 class Actor;
 
@@ -657,9 +660,7 @@ public:
 };
 
 // src: RTTI (class name), reasoned names for the observed effect state.
-class NiNode;
 class MagicItem;
-class EffectItem;
 class ActiveEffect {
 public:
     virtual ~ActiveEffect();
@@ -684,16 +685,12 @@ public:
     uint32_t flags;
 };
 
-// src: RTTI.
-class LightEffect : public ActiveEffect {
-};
 
 // src: RTTI (class name), reasoned name for the effect archetype.
 class TESFileArray;
 class TESBoundObject;
 class ActorValueInfo;
 class TESObjectLIGH;
-class TESEffectShader;
 class EffectSetting {
 public:
     enum Archetype {
@@ -778,59 +775,18 @@ void UpdateStrongestLightEffect(MagicTarget* target)
 }   // namespace ns_LightEffect_AttachBestLightEffect
 
 // @f4 0x140c61f70
-namespace ns_LightEffect_FinishLoadGame {
 // Finishes loading a light effect from a save game: the base effect's own step, then the effect's virtual at
 // +0xB0.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-class BGSLoadFormBuffer;
 
-// Private stand-ins until include/ has the types; virtual slots that no allowed source names are named by their
-// vtable offset.
-// src: RTTI (ActiveEffect)
-class ActiveEffect
-{
-public:
-    virtual ~ActiveEffect();
-    virtual void AdjustForPerks();
-    virtual void OnAdd();
-    virtual void OnRemove();
-    virtual void GetVisualsTarget();
-    virtual void Update();
-    virtual void EvaluateConditions();
-    virtual void EvaluateActiveStatus();
-    virtual void IsCausingHealthDamage();
-    virtual void IsCausingRadDamage();
-    virtual void SetLocation();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void unknown068();
-    virtual void Revert();
-    virtual void Compare();
-    virtual void HandleEvent();
-    virtual void SwitchAttachedRoot();
-    virtual void HandleQueuedStart();
-    virtual void ShouldDispelOnDeath();
-    virtual void GetAllowMultipleCastingSourceStacking();
-    virtual void ClearTargetImpl();
-    virtual void Start();
 
-    void FinishLoadGame(BGSLoadFormBuffer* buffer);   // ActiveEffect's own step of this virtual
-};
-
-// src: RTTI (LightEffect)
-class LightEffect : public ActiveEffect
-{
-public:
-    void FinishLoadGame(BGSLoadFormBuffer* buffer);
-};
 
 void LightEffect::FinishLoadGame(BGSLoadFormBuffer* buffer)
 {
     ActiveEffect::FinishLoadGame(buffer);
     Start();
 }
-}   // namespace ns_LightEffect_FinishLoadGame
 
 // @f4 0x140c61fa0
 namespace ns_LightEffect_Revert {

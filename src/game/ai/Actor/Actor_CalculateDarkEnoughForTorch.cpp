@@ -8,6 +8,8 @@
 #include "BSIntrusiveRefCounted.h"
 #include "ActorValue.h"
 #include "AIProcess.h"
+#include "types/BGSEquipSlot.h"
+#include "types/Calendar.h"
 
 class TESObjectCELL : public TESForm {
 public:
@@ -34,7 +36,6 @@ class EquippedItemData : public NiRefObject {
 public:
     virtual ~EquippedItemData();
 };
-class BGSEquipSlot;
 struct EquippedItem {
     BGSObjectInstance Item;
     const BGSEquipSlot* pEquipSlot;
@@ -60,7 +61,6 @@ struct TorchCollector { BSScrapArray<EquippedItem>& items; };
 extern float AIProcess_GetActorLightLevel(const AIProcess*);
 extern void AIProcess_ForEachEquippedItem_lambda_5a7c05b1(AIProcess*, unsigned char, TorchCollector*);
 extern void AIProcess_SetTorchEvalTimer(AIProcess*, float);
-class Calendar;
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern float Calendar_GetHour(const Calendar*);
 struct SkyColor { float red, green, blue; };

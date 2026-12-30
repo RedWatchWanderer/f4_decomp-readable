@@ -6,14 +6,14 @@
 #include <stdint.h>
 #include "NiAVObject.h"
 #include "shared/TESDataHandler.h"
+#include "types/MagicCaster.h"
+#include "types/BGSCollisionLayer.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x140fb9010
 namespace ns_GrenadeProjectile_UpdateImpl {
 class hknpBSWorld;
 class Explosion;
-class MagicCaster;
-class BGSCollisionLayer;
-class TESObjectCELL;
 class GrenadeProjectile;
 
 struct bhkWorld {

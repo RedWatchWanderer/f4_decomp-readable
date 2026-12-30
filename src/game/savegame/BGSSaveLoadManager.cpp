@@ -45,6 +45,22 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "fields/BGSSaveLoadManager.h"
 #include "fields/TESObjectREFR.h"
+#include "types/ScrapHeap.h"
+#include "types/bhkCharProxyController.h"
+#include "types/NiCollisionObject.h"
+#include "types/bhkNPCollisionObjectBase.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/bhkNPCollisionObjectUnlinked.h"
+#include "types/bhkCharacterController.h"
+#include "types/hknpCharacterProxyListener.h"
+#include "types/BSSaveDataSystemUtility.h"
+#include "types/BGSSaveLoadFile.h"
+#include "types/BGSLocation.h"
+#include "types/TESObjectCELL.h"
+#include "types/NiNode.h"
+#include "types/NiFogProperty.h"
+#include "types/TESFullName.h"
+#include "types/PositionPlayerEvent.h"
 
 // @f4 0x140cec3b0
 namespace ns_BGSSaveLoadManager_lambda_3917b636_operator_call {
@@ -318,15 +334,6 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(unsigned char*, unsigned*);
 void MemoryManager_Deallocate(void*, void*, bool);
 
-struct BSSaveDataSystemUtility
-{
-    virtual void vf0();
-    virtual void Initialize();
-    virtual void Destroy();
-    virtual void FillPlayerIDNameMap();
-    virtual void CreateUtilFile();
-    virtual int GetSaveDataEntries(const char*, void*, int);
-};
 BSSaveDataSystemUtility* BSSaveDataSystemUtility_QInstance(void);
 
 struct BGSSaveLoadManager
@@ -481,10 +488,6 @@ void BGSSaveLoadStatsMap_OutputSaveLoadStats(const char*, unsigned int);        
 void Actor_FadeIn(unsigned __int64);                     // Actor::FadeIn
 void memset_2(__int64, int, int);                    // memset_0
 
-struct BGSSaveLoadFile
-{
-    char pSaveFileName[260];  // 0x0
-};
 
 struct BGSSaveLoadManager
 {
@@ -3152,10 +3155,6 @@ struct SaveMemoryContext {
     SaveMemoryContext() : previous(etMemContextS) { etMemContextS = 0x58; }
     ~SaveMemoryContext() { etMemContextS = previous; }
 };
-class BGSSaveLoadFile {
-public:
-    char pSaveFileName[260];
-};
 class BGSSaveLoadFileEntry {
 public:
     BGSSaveLoadFileEntry(const char*, int);
@@ -4521,7 +4520,6 @@ public:
 
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> String;
 
-class ScrapHeap;
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
     template<class P> void ConstructItems(unsigned aiStartIndex, unsigned aiCount, P aP0);
@@ -4705,7 +4703,6 @@ namespace ns_BSTSetBase_ForEach_BGSLocation {
 // src: reasoned from PC_PDB_2019 0x140cf53c0
 
 struct LocalTESForm { unsigned char pad[0x20]; };
-struct BGSLocation : LocalTESForm { void HandleLocationLoad(); };
 struct Entry { BGSLocation* key; void* marker; };
 
 struct Table {
@@ -4965,10 +4962,6 @@ namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_50a8b7ee {
 // addr: 0x14053fd70
 // src: Fallout4 PC_PDB_2019 0x14053fd70 TES::ForEachLoadedCell
 
-struct TESObjectCELL {
-    char pad[0x44];
-    unsigned char cCellState;
-};
 
 struct ForEachReferenceFunc {
     void* pLambda;
@@ -5065,9 +5058,7 @@ BSContainer::ForEachResult LocalTES::TES_ForEachLoadedCell_lambda_79152dff(const
 // @f4 0x140cf57f0
 namespace ns_TES_ForEachLoadedReference_lambda_50a8b7ee {
 struct GridDistantArray;
-struct NiNode;
 struct NiDirectionalLight;
-struct NiFogProperty;
 class lambda_50a8b7ee28d5089266454c6919cbed2f;
 typedef lambda_50a8b7ee28d5089266454c6919cbed2f LoadedRefFunc;
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
@@ -5078,10 +5069,6 @@ public:
     ForEachResult GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_50a8b7ee(const ForEachReferenceFunc<LoadedRefFunc>& func);
 };
 
-struct TESFullName {
-    virtual ~TESFullName();
-    const char* cFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
@@ -5094,7 +5081,6 @@ public:
 };
 
 namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
-class PositionPlayerEvent;
 
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
 public:
@@ -6175,7 +6161,6 @@ Obj* BSTArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator_ctor(Obj* self)
 // @f4 0x140cf6d70
 namespace ns_BSTArray_ctor_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllocator_uint {
 // The scrap-heap array allocator (src: RTTI, ??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@).
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -8020,10 +8005,6 @@ public:
     uint64_t unk08;
 };
 
-// src: PC_PDB_2019 (class name)
-class bhkCharProxyController : public Unknown_Base, public NiRefObject
-{
-};
 
 
 // The engine's dynamic array: the allocator's block followed by the element count.  src: PC_PDB_2019 (class name)
@@ -8258,16 +8239,8 @@ void BSTScatterTableKernel_DestructEntry_BSFixedString_BSTScatterTableHeapAlloca
 // @f4 0x140cf9710
 namespace ns_BSTArray_DestructItems_NiPointer_bhkCharProxyController {
 
-class NiCollisionObject : public NiObject {};
-class bhkNPCollisionObjectBase : public NiCollisionObject {};
-class bhkNPCollisionObject : public bhkNPCollisionObjectBase {};
-class bhkNPCollisionObjectUnlinked : public bhkNPCollisionObject {};
-class bhkCharacterController : public bhkNPCollisionObjectUnlinked {};
-class hknpCharacterProxyListener : public hkReferencedObject {};
-class bhkCharProxyController : public hknpCharacterProxyListener, public bhkCharacterController {};
 
 
-class ScrapHeap;
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
     void DestructItems(uint32_t first, uint32_t count);

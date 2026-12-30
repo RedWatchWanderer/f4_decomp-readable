@@ -2,6 +2,7 @@
 // explodes, or a destructible whose current damage stage leads to a dangerous explosion.
 #include "f4_common.h"
 #include "TESForm.h"
+#include "types/DestructibleObjectData.h"
 
 class BGSExplosion;
 class TESBoundObject;
@@ -26,7 +27,6 @@ public:
     float GetObjectHealth();
 };
 
-class DestructibleObjectData;
 class BGSDestructibleObjectForm
 {
 public:

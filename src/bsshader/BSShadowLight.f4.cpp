@@ -7,6 +7,12 @@
 #include <new>
 #include "NiAVObject.h"
 #include "NiPointer.h"
+#include "types/BSCuller.h"
+#include "types/NiCamera.h"
+#include "types/BSCompoundFrustum.h"
+#include "types/NiAccumulator.h"
+#include "types/NiFrustumPlanes.h"
+#include "types/BSCullingProcess.h"
 
 // @f4 0x1428c9580
 namespace ns_BSShadowLight_AccumulateShadowMap {
@@ -30,9 +36,6 @@ namespace DirectX {
 struct __declspec(align(16)) XMFLOAT4A { float x, y, z, w; };
 }
 namespace CullingJob { struct SubGroup; }
-class BSCuller;
-class NiCamera;
-class BSCompoundFrustum;
 
 class BSCullingGroup {
     struct CullerArenaAlloc {};
@@ -62,24 +65,9 @@ public:
     void SetUseExistingVis(bool use) { bUseExistingVis = use; }
 };
 
-class NiAccumulator {
-public:
-    char refObject[16];
-    const NiCamera* m_pkCamera;
-};
 class BSShaderAccumulator : public NiAccumulator {
 public:
     void ClearDebugStats();
-};
-class NiFrustumPlanes { float planes[28]; };
-class BSCullingProcess {
-public:
-    char cameraAndFrustum[0xac];
-    NiFrustumPlanes kCustomCullPlanes;
-    bool m_bCameraRelatedUpdates, bUpdateAccumulateFlag, bIgnorePreprocess, bCustomCullPlanes;
-    char cullModesAndRoomMap[104];
-    BSCompoundFrustum* pCompoundFrustum;
-    void SetAccumulator(NiAccumulator*);
 };
 class BSShadowLight {
 public:
@@ -213,9 +201,7 @@ public:
     NiPointer() : ptr(0) {}
 };
 
-class NiCamera;
 class BSShaderAccumulator;
-class BSCullingProcess;
 extern unsigned int BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil(void *self);
 namespace BSGraphics { class RenderTargetManager; }
 extern BSGraphics::RenderTargetManager BSGraphics_gRenderTargetManager;

@@ -1,19 +1,12 @@
 // Functions of Scaleform/gfx/GFx_ZlibSupport in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/z_stream_s.h"
 
 // @f4 0x1422e56d0
 namespace ns_Scaleform_GFx_ZlibSupport_InflateWrapper {
 // src: PC_PDB_2019 0x1422e56d0 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, local and helper names, layouts)
 
-// src: PDB 1.10.155 (zlib's stream state: members)
-struct z_stream_s
-{
-    unsigned char* next_in;
-    unsigned int avail_in;
-    unsigned long total_in;
-    uint8_t unknown010[0x48];
-};
 
 // zlib's decompressor entry points (C linkage, out of line in the game)
 extern "C" int inflate(z_stream_s* strm, int flush);

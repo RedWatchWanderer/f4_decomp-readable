@@ -19,6 +19,10 @@
 #include "shared/Member20_Object.h"
 #include "shared/Member8_Object.h"
 #include "fields/CombatBehaviorParallel.h"
+#include "types/CombatBehaviorController.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
 
 // @f4 0x1410c35e0
 namespace ns_CombatBehaviorFlowControl_lambda_3917b636_operator_call {
@@ -1029,20 +1033,8 @@ void CombatBehaviorParallel::CombatBehaviorParallel_SaveGame(BGSSaveGameBuffer* 
 
 // @f4 0x1410c4750
 namespace ns_CombatBehaviorParallel_LoadGame {
-class CombatBehaviorController;
-class CombatBehaviorTreeNode;
 
-// src: PC_PDB_2019 0x140d06dc0
-class BGSLoadGameBuffer
-{
-public:
-    unsigned int LoadVariableSizedValue();
-};
 
-// src: PC_PDB_2019 0x1410c4750
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
 
 // src: PC_PDB_2019 0x1408ab020
 template <class T>

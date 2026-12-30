@@ -27,6 +27,7 @@
 #include "shared/ScatterTable.h"
 #include "shared/TableEntry.h"
 #include "hkcdRay.h"
+#include "types/hknpRayCastQuery.h"
 
 // @f4 0x140834e20
 namespace ns_AttractionObjectLOS_lambda_3917b636_operator_call {
@@ -1689,17 +1690,6 @@ namespace ns_bhkPickData_SetStartEnd_hkVector4f {
 class hknpCollisionFilter;
 
 
-class hknpRayCastQuery
-{
-public:
-	hknpCollisionFilter* m_filter;
-	unsigned int m_materialId;
-	unsigned int m_collisionFilterInfo;
-	unsigned __int64 m_userData;
-	unsigned char m_levelOfDetail;
-	unsigned char m_headerPad[7];
-	hkcdRay m_ray;
-}; // src: PDB 1.10.155
 
 class bhkPickData
 {

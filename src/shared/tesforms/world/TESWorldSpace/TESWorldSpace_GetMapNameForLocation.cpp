@@ -1,6 +1,9 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "NiPoint3.h"
 #include "BSSimpleList.h"
+#include "types/TESRegionData.h"
+#include "types/TESRegionPoint.h"
+#include "types/TESRegionPointList.h"
 
 class BSFixedStringCS {
 public:
@@ -27,14 +30,6 @@ enum REGION_DATA_ID {
     RDT_MAP = 4
 };
 
-class TESRegionData {
-public:
-    virtual ~TESRegionData();
-
-    bool bOverride;
-    unsigned char cFlags;
-    unsigned char cPriority;
-};
 
 class TESRegionDataMap : public TESRegionData {
 public:
@@ -56,16 +51,7 @@ public:
     TESRegionData* Find(REGION_DATA_ID aeType);
 };
 
-class TESRegionPoint {
-public:
-    float x;
-    float y;
-};
 
-class TESRegionPointList {
-public:
-    bool IsInsideRegion(const TESRegionPoint* apPoint) const;
-};
 
 class TESWorldSpace;
 

@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include "shared/Member38_Object.h"
 #include "shared/BSTPointDefaultOps.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x1412452b0
 namespace ns_FreeCameraState_dtor {
@@ -443,17 +445,7 @@ namespace ns_FreeCameraState_Revert {
 // src: PC_PDB_2019 0x141245b30 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method and static names, bases, slots, layouts)
 
-class BGSSaveFormBuffer;
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x28)
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-
-private:
-    uint8_t unknown008[0x20];
-};
 
 // src: PDB 1.10.155 (member, GetRevertOnly; the flag's bit from the game's own copy of GetRevertOnly, 0x14042b580;
 // the size, 0x28)

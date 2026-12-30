@@ -6,6 +6,9 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "types/NiBSplineData.h"
+#include "types/NiBSplineBasisData.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c38640
 namespace ns_NiBSplineFloatInterpolator_CopyMembers {
@@ -239,8 +242,6 @@ public:
     }
 };
 
-class NiBSplineData;
-class NiBSplineBasisData;
 
 class NiBSplineInterpolator : public NiObject
 {
@@ -564,7 +565,6 @@ void* NiBSplineFloatInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c38b60
 namespace ns_NiBSplineFloatInterpolator_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiBSplineFloatInterpolator_ms_RTTI;
 
 class NiBSplineFloatInterpolator {

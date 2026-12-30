@@ -103,6 +103,10 @@
 #include "shared/CombatSharedPathT.h"
 #include "fields/CombatCoveredPath.h"
 #include "fields/BSPathingSolution.h"
+#include "types/BSNavmeshVertex.h"
+#include "types/BSNavmesh.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x1408ab200
 namespace ns_CombatCoveredPath_lambda_3917b636_operator_call {
@@ -2918,7 +2922,6 @@ bool CombatCoveredPath_lambda_c06c2dbc_helper_func_cdecl(ManagedObject* const& o
 // @f4 0x1408af750
 namespace ns_CombatCoveredPath_lambda_154e0a9a_operator_call {
 struct BSNavmesh;
-struct BSNavmeshVertex;
 struct BSNavmeshTriangle;
 
 // Element block of a BSTArray: only the data pointer is read here.
@@ -2929,11 +2932,6 @@ struct NavmeshArray
     char allocator[0x10];
 };
 
-// src: PDB 1.10.155 (layout of the 1.10.163 build)
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
-};
 
 // src: PDB 1.10.155
 struct BSNavmeshTriangle
@@ -5035,7 +5033,6 @@ void CombatObjectT_Load_CombatCoveredPath(void* owner, CountedRefHolder* result)
 
 // @f4 0x1408b1cd0
 namespace ns_BSTArray_PrependTo_BSFastNavmeshEdgeHandle {
-class BSNavmesh;
 
 // src: reasoned layout (BSFastNavmeshTriHandle, named in the map: the navmesh and a triangle index; copied member by
 // member, as the kept CombatNavmeshCoverEdge constructor 0x1410082f0 and this function show)
@@ -9089,13 +9086,6 @@ namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyCovered_Co
 
 // Private stand-ins until include/ has the types.
 
-// src: PDB 1.10.155 (QNavmeshID in slot 1)
-class BSNavmesh
-{
-public:
-    virtual ~BSNavmesh();
-    virtual unsigned int QNavmeshID() const = 0;
-};
 
 // src: PDB 1.10.155 (members, the copy constructor, operator unsigned __int64)
 struct BSFastNavmeshTriHandle
@@ -9126,7 +9116,6 @@ struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
     NiPoint3 Location;  // 10
 };
 
-struct BSFastNavmeshEdgeHandle;
 
 // src: PDB 1.10.155 (member, the constructor, operator char)
 template <class T>
@@ -9163,16 +9152,6 @@ public:
     CombatFlagsT<char> Flags;     // 27
 };
 
-// src: PDB 1.10.155 (member, operator T*, operator->)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (CheckPreferredLocation)
 class CombatPathingSearchArea
@@ -9281,14 +9260,6 @@ public:
     bool bCanFloat;
 };
 
-// src: PDB 1.10.155 (members)
-template <class T>
-class CombatPathingSearchPolicyTunnel : public T
-{
-public:
-    float fTunnelCost;  // 18
-    bool bTunneled;     // 1C
-};
 
 // src: PDB 1.10.155 (AddStartNode)
 template <class GoalPolicy, class SearchPolicy>
@@ -10853,7 +10824,6 @@ public:
 };
 
 class CombatObjectSaveLoadManager;
-class BGSLoadGameBuffer;
 template<class T, class Manager, class Save, class Load>
 class CombatObjectT : public CombatObjectBase {};
 class CombatObject : public CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> {};
@@ -14402,7 +14372,6 @@ public:
     void FinishedSearch();
 };
 
-class BSNavmesh;
 struct BSFastNavmeshTriLocation {
     BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -14418,9 +14387,6 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk1c;
 };
 
-struct BSFastNavmeshEdgeHandle {
-    uint64_t pNavMesh;
-};
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
 public:
@@ -14563,10 +14529,6 @@ public:
     CombatCoverSearch* pCoverSearch;
 };
 
-class CombatPathingSearchPolicyStandard {
-public:
-    uint8_t unk00[0x20];
-};
 
 template <class GoalPolicy, class SearchPolicy>
 class CombatNavmeshSearchT : public CombatNavmeshSearch, public GoalPolicy, public SearchPolicy {

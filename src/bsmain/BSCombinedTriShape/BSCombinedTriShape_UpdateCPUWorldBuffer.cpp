@@ -13,10 +13,12 @@
 #include "NiObjectNET.h"
 #include "shared/NiTFlags.h"
 #include "NiAVObject.h"
+#include "types/NiCollisionObject.h"
+#include "types/BSGeometry.h"
+#include "types/BSTriShape.h"
 
 class NiTimeController;
 class NiExtraDataContainer;
-class NiCollisionObject;
 class NiProperty;
 class NiNode;
 namespace BSSkin { class Instance; }
@@ -43,24 +45,7 @@ public:
 
 
 
-class BSGeometry : public NiAVObject
-{
-public:
-    NiBound kModelBound;
-    NiPointer<NiProperty> spProperties[2];
-    NiPointer<BSSkin::Instance> spSkinInstance;
-    void* pRendererData;
-    unsigned __int64 uiVertexDesc;
-    unsigned char ucType;
-    bool Registered;
-};
 
-class BSTriShape : public BSGeometry
-{
-public:
-    unsigned int TriangleCount;
-    unsigned short VertexCount;
-};
 
 class NiNode : public NiAVObject
 {

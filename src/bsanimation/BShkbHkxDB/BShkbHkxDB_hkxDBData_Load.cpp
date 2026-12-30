@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkClass.h"
 
 // src: PC_PDB_2019 0x1414a5d90 (symbol map: BShkbHkxDB::hkxDBData::Load(const void*, int); hkNativePackfileUtils::load,
 //      hkClass::getName, hkArrayUtil::_reserveMore, hkContainerHeapAllocator::s_alloc; Havok 2014.1 hkResource::getContents)
@@ -21,11 +22,6 @@ public:
 // hkRootLevelContainerClass
 extern const hkClass hkRootLevelContainerClass;
 
-class hkClass
-{
-public:
-    const char* getName() const;
-};
 
 class hkRootLevelContainer
 {

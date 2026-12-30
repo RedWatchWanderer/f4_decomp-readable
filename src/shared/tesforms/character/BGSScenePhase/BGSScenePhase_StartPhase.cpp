@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "shared/BGSPackageDataList.h"
 #include "shared/BGSSceneAction.h"
+#include "types/BGSStoryEvent.h"
 
 // src: PDB 1.10.155 (the game's global new over the memory manager)
 inline void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
@@ -28,7 +29,6 @@ template<class T, class Owner>
 struct NiTFlags { T Flags; };
 class TESObjectREFR;
 class TESQuest : public TESForm {};
-class BGSStoryEvent;
 class Actor;
 namespace BGSMod { namespace Template { class Item; } }
 struct TESConditionItem;

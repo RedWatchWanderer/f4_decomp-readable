@@ -14,6 +14,9 @@
 #include "shared/hkObj.h"
 #include "shared/hkbEventProperty.h"
 #include "shared/hkbVariableBindingSet.h"
+#include "types/hkbSymbolIdMap.h"
+#include "types/hkbEventQueue.h"
+#include "types/hkbEventPayload.h"
 
 // @f4 0x141ed8710
 namespace ns_hkMath_quadCos_hkbFootIkModifier {
@@ -396,7 +399,6 @@ void hkbFootIkModifier::activate(const hkbContext &context) {
 // @f4 0x141ed9080
 namespace ns_hkbFootIkModifier_update {
 class hkbNode;
-class hkbSymbolIdMap;
 class hkbBehaviorGraph
 {
 public:
@@ -405,9 +407,7 @@ public:
     hkbSymbolIdMap* pad;
 };
 
-struct hkbEventQueue;
 
-class hkbEventPayload;
 struct hkbEvent
 {
     int m_id;                   // 0x00
@@ -1064,13 +1064,6 @@ void* hkbFootIkModifier_Leg_ctor(Object2* apArg1, Object* apArg2)
 namespace ns_hkArray_hkbFootIkModifier_InternalLegData_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141edcc10)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1362,13 +1355,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 namespace ns_hkArrayBase_hkbFootIkModifier_InternalLegData_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141edd130)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 struct Elem {
     uint64_t f[4];
@@ -1822,13 +1808,6 @@ template void hkArrayBase<hkbFootIkModifier::Leg>::clear();
 namespace ns_hkArray_clearAndDeallocate_hkbFootIkModifier_InternalLegData {
 // src: PC_PDB_2019 0x140060630 (twin 0x141edd460)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1923,9 +1902,6 @@ namespace ns_hkArrayBase_hkbFootIkModifier_Leg_copy {
 
 // src: PC_PDB_2019 0x141edd590
 
-struct hkbEventPayload : hkReferencedObject
-{
-};
 
 struct hkbEventProperty
 {

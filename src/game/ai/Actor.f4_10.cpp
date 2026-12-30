@@ -3,11 +3,13 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "Setting.h"
+#include "types/IPackageDataAIWorldLocationHandle.h"
+#include "types/MiddleLowProcessData.h"
+#include "types/HighProcessData.h"
 
 // @f4 0x140d81990
 namespace ns_Actor_InitiateKeepAnEyeOnPackage {
 class TESCustomPackageData;
-class IPackageDataAIWorldLocationHandle;
 
 enum PTYPE { PTYPE_KEEP_AN_EYE_ON = 0x12 };
 
@@ -62,9 +64,7 @@ struct ActorPackage {
 class Actor;
 class TESObjectREFR;
 
-class MiddleLowProcessData;
 class MiddleHighProcessData;
-class HighProcessData;
 class AIProcess {
 public:
     void SetActionHeadTrackTarget(Actor* apActor, TESObjectREFR* apTarget);

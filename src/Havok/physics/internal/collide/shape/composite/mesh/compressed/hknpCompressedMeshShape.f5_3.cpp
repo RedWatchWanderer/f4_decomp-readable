@@ -9,6 +9,7 @@
 #include "shared/hknpCollisionQueryContext.h"
 #include "shared/hkBitFieldStorage.h"
 #include "shared/hkBitFieldBase.h"
+#include "types/hknpCollisionQueryDispatcherBase.h"
 
 // @f4 0x1415bd100
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -522,7 +523,6 @@ struct hknpCollisionQueryType
 
 typedef hkUint32 hknpShapeKey;
 
-class hknpCollisionQueryDispatcherBase;
 class hknpCollisionQueryCollector;
 
 struct hknpShapeKeyMask : public hkBaseObject

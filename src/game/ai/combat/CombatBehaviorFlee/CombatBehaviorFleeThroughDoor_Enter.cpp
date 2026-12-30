@@ -10,6 +10,8 @@
 #include "Actor.h"
 #include "AITimer.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/CombatBlackboard.h"
+#include "types/BGSEncounterZone.h"
 
 template <class T> class NiPointer {
 public:
@@ -77,10 +79,8 @@ struct ActorRef {
   }
 };
 
-class CombatBlackboard;
 class CombatGroup;
 class CombatThreatMap;
-class BGSEncounterZone;
 class Pathing;
 
 struct RACE_DATA {

@@ -18,6 +18,15 @@
 #include "shared/TESModel.h"
 #include "NiTransform.h"
 #include "shared/BSStaticStringT.h"
+#include "types/BGSSaveLoadGame.h"
+#include "types/BGSLocation.h"
+#include "types/BGSAnimationSequencer.h"
+#include "types/BGSScene.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/ActorCause.h"
+#include "types/BGSOutfit.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSBehaviorRootData.h"
 
 class NiCamera;
 class NiUpdateData {
@@ -69,12 +78,6 @@ public:
   void DeactivateAll(float);
 };
 class TESBoundObject : public TESForm {};
-class BGSSaveLoadGame {
-public:
-  char saveData[0x360];
-  unsigned iGlobalFlags;
-  bool GetChange(TESForm *, BGSChangeFlags) const;
-};
 extern BGSSaveLoadGame *pSaveLoadGame;
 extern const char *animGroupInfo, *animGroupInfo_2_pName;
 extern float fCellAppTime;
@@ -116,17 +119,10 @@ public:
 extern bool TESObjectREFR_GetOriginalOpenByDefaultState(TESObjectREFR *self);
 extern void TESObjectREFR_StoreRefAttachNodeInitialPosition(TESObjectREFR *self);
 
-class BGSLocation;
 class TESTopicInfo;
-class BGSAnimationSequencer;
 class TESPackage;
-class BGSScene;
 class DialogueResponse;
-class BGSDialogueBranch;
-class ActorCause;
-class BGSOutfit;
 class TrapData;
-class BGSEquipSlot;
 class BGSInventoryItem {
 public:
   class Stack;
@@ -139,7 +135,6 @@ class MagicCaster;
 class TESActorBase;
 class BSFaceGenNiNode;
 class TESRace;
-struct BGSBehaviorRootData;
 
 // The reference layout omits the virtuals. Get3D dispatches through slot 140.
 class TESObjectREFRAnimation : public TESObjectREFR {

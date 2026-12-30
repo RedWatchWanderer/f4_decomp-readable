@@ -7,6 +7,7 @@
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
 #include "BSPointerHandle.h"
+#include "types/BGSPrimitive.h"
 
 // @f4 0x140093100
 namespace ns_ExtraDataList_SetReflectsRef {
@@ -198,11 +199,6 @@ public:
     uint8_t ucType;      // 12
 };
 
-// src: PC_PDB_2019 (class name)
-class BGSPrimitive {
-public:
-    virtual ~BGSPrimitive();
-};
 
 // src: PC_PDB_2019 (class name)
 class ExtraPrimitive : public BSExtraData {

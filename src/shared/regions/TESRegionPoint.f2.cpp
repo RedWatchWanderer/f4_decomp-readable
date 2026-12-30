@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "NiPoint2.h"
 #include <math.h>
+#include "types/TESRegionPoint.h"
 
 // @f4 0x140296b30
 extern "C" float real_bf800000;
@@ -127,16 +128,7 @@ bool TESRegionPoint_LineSegmentsIntersect(const NiPoint2* apP1, const NiPoint2* 
 }
 
 // @f4 0x140296e20
-namespace ns_TESRegionPoint_PointLiesOnLine {
 
-// src: PC_PDB_2019 (class TESRegionPoint, 8 bytes)
-class TESRegionPoint
-{
-public:
-    static bool PointLiesOnLine(const TESRegionPoint* apVertex1, const TESRegionPoint* apVertex2, const TESRegionPoint* apTest, float afDelta);
-
-    NiPoint2 Point;
-};
 
 // src: PC_PDB_2019 0x140296e20
 bool TESRegionPoint::PointLiesOnLine(const TESRegionPoint* apVertex1, const TESRegionPoint* apVertex2, const TESRegionPoint* apTest, float afDelta)
@@ -172,4 +164,3 @@ bool TESRegionPoint::PointLiesOnLine(const TESRegionPoint* apVertex1, const TESR
     }
     return false;
 }
-}   // namespace ns_TESRegionPoint_PointLiesOnLine

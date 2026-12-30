@@ -20,6 +20,8 @@
 #include "shared/BSTArrayConstIterator.h"
 #include "BSTArray_inst.h"
 #include "BSTEventSource.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/ActorMover.h"
 
 // src: PC_PDB_2019 0x140db1240 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts and
@@ -27,7 +29,6 @@
 
 class HandleManager;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent
 {
     struct Event;
@@ -255,7 +256,6 @@ class TESBoundObject;
 class TESObjectCELL;
 class TESWorldSpace;
 class AIProcess;
-class ActorMover;
 class DoorTeleportData;
 class MovementMessageActivateDoor;
 class MovementMessageWarpToLocation;

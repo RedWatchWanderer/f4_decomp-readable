@@ -11,6 +11,8 @@
 #include "shared/hkBitFieldBase.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "hkbGeneratorOutput.h"
+#include "hkbContext.h"
+#include "types/hkbSceneModifierUtils.h"
 
 // @f4 0x1418c0d80
 namespace ns_hkbWorld_ctor {
@@ -1262,16 +1264,10 @@ void hkbWorld::allocateWorkingData(float deltaTime)
 #pragma pop_macro("s_memoryRouter")
 
 // @f4 0x1418c36a0
-namespace ns_hkbWorld_applySceneModifiers {
 class hkbSceneModifier;
 
 class hkbCharacter;
 
-class hkbContext {
-public:
-  hkbCharacter *m_character;
-  char m_pad[0x58];
-};
 
 
 struct hkbSceneCharacters {
@@ -1286,11 +1282,6 @@ struct hkbSceneCharacters {
   bool m_isPhysicsUpdated;
 };
 
-class hkbSceneModifierUtils {
-public:
-  static void applySceneModifiers(hkbSceneCharacters &sceneCharacters, hkbSceneModifier **sceneModifiers,
-                                  int numSceneModifiers, float timestep);
-};
 
 class hkbSceneModifier : public hkReferencedObject {
 };
@@ -1330,7 +1321,6 @@ void hkbWorld::applySceneModifiers(hkbContext *contexts, hkbGeneratorOutput *gen
     hkDeallocateStack(sceneModifiers, numSceneModifiers);
   }
 }
-}   // namespace ns_hkbWorld_applySceneModifiers
 
 // @f4 0x1418c3b50
 namespace ns_hkbWorld_notifyListenersOfEvents {

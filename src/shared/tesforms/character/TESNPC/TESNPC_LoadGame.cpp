@@ -10,12 +10,12 @@
 #include <new>
 #include "SEX.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "types/BGSAttackDataMap.h"
 
 class TESNPC;
 class TESRace;
 class BGSColorForm;
 class BGSTextureSet;
-class BGSAttackDataMap;
 class BGSLoadFormBuffer;
 class TESFileArray;
 class TESForm : public BaseFormComponent

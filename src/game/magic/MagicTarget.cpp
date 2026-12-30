@@ -42,6 +42,17 @@
 #include "shared/Filter.h"
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
+#include "types/ActiveEffect.h"
+#include "types/EffectItem.h"
+#include "types/TESFullName.h"
+#include "types/TESObject.h"
+#include "types/BGSPreviewTransform.h"
+#include "types/BGSSoundTagComponent.h"
+#include "types/NiNode.h"
+#include "types/ScrapHeap.h"
+#include "types/TESConditionItem.h"
+#include "types/ReferenceEffect.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x140c6ab60
 namespace ns_MagicTarget_lambda_3917b636_operator_call {
@@ -437,7 +448,6 @@ class MagicItem;
 class EffectItem;
 class TESBoundObject;
 class EffectSetting;
-class ActiveEffect;
 
 namespace MagicSystem { enum CastingSource { kCastingSourceNone = 0 }; }
 
@@ -460,12 +470,6 @@ public:
     char pad1[0x18];
 };
 
-class ActiveEffect {
-public:
-    char pad0[0x90];
-    MagicSystem::CastingSource eCastingSource;
-    char pad1[0x58];
-};
 
 class MemoryManager {
     friend ActiveEffect* ActiveEffectFactory::Activate(Actor*, MagicSystem::CastingSource, MagicItem*, EffectItem*, TESBoundObject*, bool);
@@ -740,10 +744,6 @@ struct ActiveEffectList {
   }
 };
 class MagicItem;
-class EffectItem {
-public:
-  bool Compare(const EffectItem *) const;
-};
 class TESBoundObject;
 namespace MagicSystem {
 enum CastingSource { kAny = 4 };
@@ -1145,11 +1145,6 @@ class AlchemyItem : public MagicItem
 {
 };
 
-class EffectItem
-{
-public:
-    bool Compare(const EffectItem* apOther) const;
-};
 
 class ActiveEffect
 {
@@ -2053,7 +2048,6 @@ bool MagicTarget_IsEnchantmentTarget(MagicTarget* target, TESBoundObject* apEnch
 
 // @f4 0x140c6bd20
 namespace ns_MagicTarget_HasEffect {
-class ActiveEffect;
 
 class ActiveEffectList : public BSTArrayHeapAllocator, public BSTArrayBase
 {
@@ -2087,11 +2081,6 @@ public:
     bool HasEffect(const EffectSetting* apSetting);
 };
 
-class ActiveEffect
-{
-public:
-    EffectSetting* QEffectSetting() const;
-};
 
 // src: PC_PDB_2019 0x140c6bd20
 bool MagicTarget::HasEffect(const EffectSetting* apSetting)
@@ -2311,12 +2300,6 @@ bool MagicTarget::IsTakingRadDamageFromActiveEffect()
 // @f4 0x140c6c020
 namespace ns_MagicTarget_GetEffectMagnitude {
 
-class ActiveEffect
-{
-public:
-    EffectSetting* QEffectSetting() const;
-    float GetMagnitude() const;
-};
 
 template <class T>
 struct BSTSmartPointer
@@ -2843,7 +2826,6 @@ class TESObjectREFR;
 class EffectItem;
 class EffectSetting;
 
-class TESConditionItem;
 class EffectSetting
 {
 public:
@@ -3842,7 +3824,6 @@ void MagicTarget_TransferEffect_Owner::MagicTarget_TransferEffect(void* a, void*
 namespace ns_MagicTarget_FindEffect_MagicItem {
 class ActiveEffect;
 class MagicItem;
-class EffectItem;
 
 class ActiveEffectList : public BSTArrayHeapAllocator, public BSTArrayBase
 {
@@ -4114,11 +4095,6 @@ namespace ns_MagicTarget_ResetEffectElapsedTime {
 
 class MagicItem;
 
-class EffectItem
-{
-public:
-    bool Compare(const EffectItem* apOther) const;
-};
 
 class ActiveEffect
 {
@@ -4304,7 +4280,6 @@ public:
 };
 
 class Actor;
-class ActiveEffect;
 
 class MagicTarget
 {
@@ -4418,17 +4393,7 @@ void MagicTarget_RemoveEffect(Target* target, Item* item, bool flag)
 
 // @f4 0x140c6dc70
 namespace ns_MagicTarget_DispelFromBoundObject_operator_call {
-class ActiveEffect;
-class EffectItem;
 uint32_t MagicTarget_DispelFromBoundObject_operator_call(uint8_t *self, uint8_t *a1);
-class ActiveEffect {
-public:
-    void Dispel(bool);
-};
-class EffectItem {
-public:
-    bool Compare(EffectItem const *) const;
-};
 
 extern int BSUntypedPointerHandle_21_5_hNull;
 
@@ -4620,11 +4585,6 @@ void MagicTarget::DispelQueuedSpells()
 // @f4 0x140c6df40
 namespace ns_ActiveEffectFactory_ReportAddTargetFailure {
 
-class TESObjectREFR
-{
-public:
-    const char* GetBaseFullName() const;
-};
 
 class MagicTarget
 {
@@ -4635,25 +4595,9 @@ public:
     virtual TESObjectREFR* GetTargetStatsObject();
 };
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void CopyComponent(void* source);
-    virtual void LoadComponent(void* file);
-    virtual void SaveComponent(void* file);
-    virtual void InitItem();
-    virtual unsigned int GetFullNameLength() const;
-    virtual const char* GetFullName() const;
-};
 
 
 
-class TESObject : public TESForm {};
-class BGSPreviewTransform : public BaseFormComponent { const void* transform; };
-class BGSSoundTagComponent : public BaseFormComponent {};
 
 class TESBoundObject : public TESObject
 {
@@ -4795,7 +4739,6 @@ namespace ns_MagicTarget_lambda_8cf0d581_operator_call {
 class MagicItem;
 class TESBoundObject;
 
-class EffectItem;
 struct ActiveEffect
 {
     uint64_t unknown00, unknown08, unknown10, unknown18, unknown20, unknown28;
@@ -5432,10 +5375,6 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 class MagicItem;
 
-class EffectItem {
-public:
-    bool Compare(const EffectItem* apOther) const;
-};
 
 template <int Bits, int Gen>
 class BSUntypedPointerHandle {
@@ -5703,8 +5642,6 @@ public:
     virtual bool unresolved_vfunc_117();   // +0x3a8
 };
 
-class NiNode;
-class EffectItem;
 class MagicTarget;
 class TESBoundObject;
 class MagicItem;
@@ -5858,7 +5795,6 @@ uint32_t MagicTarget_lambda_cadb6cdd_operator_call(uint64_t self, uint64_t arspA
 
 // @f4 0x140c6ebc0
 namespace ns_MagicTarget_lambda_f184e560_operator_call {
-struct ActiveEffect;
 struct EffectSetting;
 
 extern "C" {
@@ -5868,14 +5804,6 @@ void ActiveEffect_Dispel(ActiveEffect* pEffect, bool bDispel);
 void MagicTarget_QueueRemoveEffect(MagicTarget* pTarget, ActiveEffect& effect);
 }
 
-// src: PC_PDB_2019 0x140c6ebc0
-// addr: 0x140c6ebc0
-struct ActiveEffect
-{
-    void* pVtable;                     // +0x00
-    unsigned char pad[0x84 - 0x08];    // +0x08
-    unsigned int uiFlags;              // +0x84
-};
 
 struct EffectSetting
 {
@@ -6838,10 +6766,6 @@ public:
     virtual void VFunc14() = 0;
 };
 
-class ActiveEffect : public ActiveEffectBase {
-public:
-    virtual int Compare(ActiveEffect* apOther) = 0;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {};
@@ -7171,7 +7095,6 @@ namespace BSContainer
     };
 }
 
-class EffectItem;
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -7213,15 +7136,6 @@ public:
     BSContainer::ForEachResult ForEach(const F& functor);
 };
 
-// src: PC_PDB_2019 (ActiveEffect, 152 bytes: pEffect at 0x50)
-class ActiveEffect
-{
-public:
-    float GetMagnitude() const;
-
-    char cData[0x50];
-    EffectItem* pEffect;
-};
 
 // The lambda in MagicTarget.cpp that adds up the magnitude of the active effects of an effect item.
 class lambda_0269be6f67ce099fbe8f98ee00c9f5a0
@@ -7510,7 +7424,6 @@ void TESObjectREFR::ActiveEffectList_ForEach_lambda_1b8a4bc1()
 namespace ns_BSTArray_ForEach_lambda_31314e80 {
 class ActiveEffect;
 class MagicItem;
-class EffectItem;
 
 class ActiveEffect
 {
@@ -7685,7 +7598,6 @@ namespace BSContainer {enum ForEachResult {Stop,Continue};}
 // sol-3/clm_cc464684ba994ff0ab28/candidate.cpp. Own target semantics below.
 // Layouts: PC_PDB_2019 Mathisto edec9b8; lane2 600-active174 Library evidence.
 class MagicItem;
-class EffectItem;
 class TESBoundObject;
 class ActorValueInfo;
 class ActiveEffect;
@@ -7702,7 +7614,6 @@ public:
     }
 };
 template<int I,int A> class BSUntypedPointerHandle { public: unsigned int iBits; };
-class NiNode;
 class ActiveEffectReferenceEffectController : public ReferenceEffectController {
 public: ActiveEffect* pEffect; NiPoint3 WindPoint; BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > hTarget;
 };
@@ -7904,8 +7815,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_lambda_52cab948()
 // @f4 0x140c70220
 namespace ns_BSTArray_ForEach_lambda_592734d0 {
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
-class MagicItem;struct EffectItem;
-class ActiveEffect {
+class MagicItem;class ActiveEffect {
 public:
  bool IsCaster(const Actor*)const;void Dispel(bool);
  MagicItem* Spell()const{return *reinterpret_cast<MagicItem*const*>(reinterpret_cast<const char*>(this)+72);}
@@ -8023,20 +7933,7 @@ namespace ns_BSTArray_ForEach_lambda_777eb10d {
 // src: PC_PDB_2019 0x140c703b0
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 
-class Actor;
-class EffectItem
-{
-public:
-    bool IsHostile() const; // EffectItem::IsHostile
-};
 
-class ActiveEffect
-{
-public:
-    bool IsCaster(const Actor* apActor) const;
-    char pad[0x50];
-    EffectItem* pEffect; // +0x50
-};
 
 template <class T> class BSTSmartPointer
 {
@@ -8349,7 +8246,6 @@ namespace ns_BSTArray_ForEach_lambda_b6c43b3c {
 class MagicItem;
 class TESBoundObject;
 
-class EffectItem;
 class MagicTarget;
 class ActiveEffect
 {
@@ -8512,8 +8408,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_lambda_b810f9f5()
 // @f4 0x140c70980
 namespace ns_BSTArray_ForEach_lambda_cadb6cdd {
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
-class MagicItem;struct EffectItem;class MagicTarget;class TESBoundObject;class ReferenceEffect;
-class ActiveEffect {
+class MagicItem;class MagicTarget;class TESBoundObject;class ActiveEffect {
 public:
  unsigned char priorEffectState[72];MagicItem* pSpell;EffectItem* pEffect;MagicTarget* pTarget;TESBoundObject* pSource;BSSimpleList<ReferenceEffect*>* pHitEffects;MagicItem* pDisplacementSpell;
  float fElapsedSeconds,fDuration,fMagnitude;unsigned int uiFlags;
@@ -9449,7 +9344,6 @@ public:
 
     T* pPtr;
 };
-class EffectItem;
 class MagicItem;
 
 // src: PC_PDB_2019 (class name).  Reasoned fields: the spell and the effect item.
@@ -9552,11 +9446,6 @@ class Effect
 {
 public:
     bool MatchesReferenceEffectSetting() const;
-};
-class EffectItem
-{
-public:
-    bool IsUsageMonitorEffect();
 };
 
 class ActiveEffect
@@ -9901,7 +9790,6 @@ public:
 
     T* pPtr;
 };
-class BGSKeyword;
 class TBO_InstanceData;
 
 // src: PC_PDB_2019 (class and member names)
@@ -11468,7 +11356,6 @@ int32_t SortedInsert_BSTSmartPointer(SortedArray* entries, SortedObject* const& 
 // @f4 0x140c72000
 namespace ns_BSScrapArray_ActiveEffect_ctor {
 // A scratch-memory allocator: a block pointer, a second pointer and a capacity.
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pScrapHeap;
@@ -12185,11 +12072,6 @@ public:
     uint32_t flags;                     // 0x70
 };
 
-class EffectItem
-{
-public:
-    bool Compare(const EffectItem* other) const;
-};
 
 struct MagicTarget
 {
@@ -12445,7 +12327,6 @@ extern "C" Cls* MagicTarget_SpellDispelData_scalar_deleting_dtor(Cls* self, uint
 // @f4 0x140c72b00
 namespace ns_BSTArray_ActiveEffect_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

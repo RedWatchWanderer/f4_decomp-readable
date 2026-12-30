@@ -20,6 +20,17 @@
 #include "NiPointer.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "shared/BSSemaphore.h"
+#include "types/BGSActorCellEvent.h"
+#include "types/DoorTeleportData.h"
+#include "types/TESObjectCELL.h"
+#include "types/BGSBaseAlias.h"
+#include "types/ActorKnowledge.h"
+#include "types/MiddleLowProcessData.h"
+#include "types/MiddleHighProcessData.h"
+#include "types/HighProcessData.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/PositionPlayerEvent.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x1413b9130
 namespace ns_GameScript_st_Debug_CenterOnCell {
@@ -41,7 +52,6 @@ public:
 };
 
 
-class TESObjectCELL;
 
 class PlayerCharacter
 {
@@ -339,7 +349,6 @@ namespace BSScript
     };
 }
 
-class BGSBaseAlias;
 
 // src: PC_PDB_2019 (TESForm, reduced: slots 1-57 only keep the slot numbers)
 class TESForm
@@ -684,11 +693,6 @@ public:
     iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(data) + size); }
 };
 
-class ActorKnowledge
-{
-public:
-    void ClearDetectionState();
-};
 
 // One known actor: its handle and the process's knowledge of it.  src: reasoned name (16-byte entry)
 struct KnowledgeEntry
@@ -704,9 +708,6 @@ struct DetectionStateClearer
 };
 
 // src: PC_PDB_2019 (AIProcess; only the high-process data is read here)
-class MiddleLowProcessData;
-class MiddleHighProcessData;
-class HighProcessData;
 class AIProcess
 {
 public:
@@ -1140,7 +1141,6 @@ template <class T> class BSTThreadScrapFunction;
 template <class T, class Policy> class BSTSet;
 template <class T, class Allocator, int N> class BSTObjectArena;
 struct BSTScatterTableDefaultHashPolicy;
-struct BSTObjectArenaScrapAlloc;
 namespace BSContainer { enum ForEachResult : int; }
 namespace BSJobs { class JobList; }
 
@@ -1350,16 +1350,9 @@ struct BSTTuple
 };
 
 
-// src: PDB 1.10.155 (ClearDetectionState); a private stand-in until include/ has it
-class ActorKnowledge
-{
-public:
-    void ClearDetectionState();
-};
 
 
 
-class HighProcessData;
 
 // src: PDB 1.10.155 (pHigh, QKnowledgeLock, QKnowledgeArray, the member template ForEachActorKnowledge with its
 // parameter); a private stand-in until include/ has it
@@ -1492,15 +1485,8 @@ public:
     }
 };
 
-struct PositionPlayerEvent;
 
-struct BSTSingletonSDMOpStaticBuffer {};
 
-template <class T, class Op>
-struct BSTSingletonSDM
-{
-    Op Storage;
-};
 
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -3473,13 +3459,6 @@ public:
     __int64 iTargetTime;
 };
 
-// src: PC_PDB_2019 (BGSActorCellEvent)
-struct BGSActorCellEvent
-{
-    unsigned int uiActorID;
-    unsigned int uiCellID;
-    int eType;
-};
 
 enum BSEventNotifyControl
 {
@@ -3497,7 +3476,6 @@ public:
 
 class TESWorldSpace;
 class TESObjectREFR;
-class DoorTeleportData;
 
 // src: PC_PDB_2019 (NiPoint3)
 class NiPoint3

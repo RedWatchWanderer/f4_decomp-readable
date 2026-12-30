@@ -39,19 +39,44 @@
 #include "BSTEventSource.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "ActorState.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSFadeNode.h"
+#include "types/BSGeometry.h"
+#include "types/BSLines.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/BSTriShape.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiControllerManager.h"
+#include "types/NiGeometry.h"
+#include "types/NiNode.h"
+#include "types/NiObjectGroup.h"
+#include "types/NiParticleSystem.h"
+#include "types/NiParticles.h"
+#include "types/NiRTTI.h"
+#include "types/NiStream.h"
+#include "types/NiSwitchNode.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiTriStrips.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/TESObjectCELL.h"
+#include "AIProcess.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSAction.h"
+#include "types/ActorMover.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSEquipSlot.h"
+#include "types/EquippedItemData.h"
 
 // @f4 0x140f6b1d0
 namespace ns_WeaponSwingHandler_executeHandler {
-class BGSSoundDescriptorForm;
 
-// src: PC_PDB_2019 (TBO_InstanceData: reference counted, the count after the virtual table)
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    unsigned int uiRefCount;     // 0x08
-};
 
 // src: PC_PDB_2019 (TESObjectWEAP: its own instance data at 0x198)
 class TESObjectWEAP
@@ -669,35 +694,11 @@ namespace ns_FlightCrashLandStartHandler_executeHandler {
 #define NIPOINT3_SPECIAL_MEMBERS
 
 enum TEMP_EFFECT_TYPE {};
-class BSDynamicTriShape;
-class BSFadeNode;
-class BSGeometry;
-class BSLines;
-class BSMultiBoundNode;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class BSTriShape;
-class NiCloningProcess;
-class NiControllerManager;
-class NiGeometry;
 class NiLight;
-class NiNode;
-class NiObjectGroup;
-class NiParticleSystem;
-class NiParticles;
-class NiRTTI;
-class NiStream;
-class NiSwitchNode;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiTriStrips;
 struct bhkBlendCollisionObject;
 struct bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
 struct bhkNiCollisionObject;
 struct bhkRigidBody;
-class BGSLoadGameBuffer;
-class TESObjectCELL;
 class BSTempEffect : public NiObject
 {
 public:
@@ -806,7 +807,6 @@ class Actor : public TESObjectREFR {
 public:
     CFilter GetCollisionFilter() const;
 };
-class NiNode : public NiAVObject {};
 class BSPathingGoal {
 public:
     NiPoint3 TargetPoint;
@@ -1040,12 +1040,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
 
 class TESBoundObject;
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    bool ActivateRef(TESObjectREFR* apActivator, TESBoundObject* apObjectToGet, int aiCount, bool abDefaultProcessingOnly,
-                     bool abFromScript, bool abLooping);
-};
 
 // The reference a handle names, or none.
 inline NiPointer<TESObjectREFR> GetReference(const BSPointerHandle<TESObjectREFR>& ahHandle)
@@ -1179,11 +1173,6 @@ public:
     bhkWorld* GetHavokWorld();
 };
 
-class AIProcess
-{
-public:
-    void SetAllowDeathForce(bool abAllow);
-};
 
 class TESFileArray;
 class TESForm
@@ -1340,7 +1329,6 @@ public:
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 
 class IAnimationGraphManagerHolder
@@ -1831,7 +1819,6 @@ public:
     struct Entry;
 };
 
-class NiAVObject;
 class AIProcessData;
 
 
@@ -2004,11 +1991,6 @@ public:
     bhkWorld* GetHavokWorld();
 };
 
-class AIProcess
-{
-public:
-    void SetAllowDeathForce(bool abAllow);
-};
 
 class TESFileArray;
 class TESForm
@@ -2165,7 +2147,6 @@ public:
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 
 class IAnimationGraphManagerHolder
@@ -2183,8 +2164,6 @@ public:
     }
 };
 
-class BGSKeyword;
-class TBO_InstanceData;
 
 class IKeywordFormBase
 {
@@ -2391,7 +2370,6 @@ bool MountDismountEndHandler::executeHandler(Actor& arActor, const BSFixedString
 
 // @f4 0x140f6eaf0
 namespace ns_ReevaluateGraphStateHandler_executeHandler {
-class BGSAction;
 class BSStringPool;
 
 class BSFixedString
@@ -2501,7 +2479,6 @@ namespace ns_AttachReferenceHandler_executeHandler {
 class Actor;
 class TESObjectREFR;
 class TESForm;
-class BGSKeyword;
 struct FormVirtuals { void* entries[51]; TESObjectREFR* (*asReference)(TESForm*); void* referenceEntries[88]; NiAVObject* (*get3D)(TESObjectREFR*); };
 class TESForm { public: FormVirtuals* methods; };
 class TESBoundObject : public TESForm {};
@@ -2758,7 +2735,6 @@ namespace ns_FurnitureExitHelper {
 // Only the members this function needs. Base lists and offsets are from the PC_PDB_2019 layouts
 // (Actor) and the TESObjectREFR base list seen in the vtable symbols. Names marked "guess" are reasoned.
 
-class BGSKeyword;
 class TBO_InstanceData;
 class TESForm;
 class BGSLocation;
@@ -3001,7 +2977,6 @@ public:
 };
 
 class AIProcess;
-class ActorMover;
 
 class Actor : public TESObjectREFR,
               public MagicTarget,
@@ -3122,7 +3097,6 @@ IMovementMotionDrivenControl* GetControlFromActor(const Actor& arActor)
 namespace ns_GetUpStartImpl {
 // src: PC_PDB_2019 0x140f70850
 
-class bhkNPCollisionObject;
 
 extern const BSFixedString FixedStrings_strGetUpType;   // "iGetUpType"
 extern const BSFixedString FixedStrings_strSyncJumpState;   // graph bool cleared when the controller has a support body
@@ -3414,7 +3388,6 @@ namespace ns_HandleSightedStageChangeEvent {
 class HandleManager;
 class TESObjectWEAP;
 class TESObjectCELL;
-class ExtraDataList;
 
 // src: PC_PDB_2019 (BSStringPool::Entry)
 namespace BSStringPool
@@ -3856,10 +3829,7 @@ namespace ns_AIProcess_ForEachEquippedItem_lambda_75e11f0a {
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
 class TESForm {public:virtual ~TESForm();void* SourceFiles;unsigned int formFlags,formID;unsigned short inGameFlags;unsigned char formType;};
 class TESBoundObject:public TESForm {};
-class TBO_InstanceData;
 struct BGSObjectInstance {TESBoundObject* object;TBO_InstanceData* instanceData;};
-class BGSEquipSlot;
-class EquippedItemData;
 class EquippedWeaponData {
 public:unsigned int AttackState()const{return *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this)+56);}
 };

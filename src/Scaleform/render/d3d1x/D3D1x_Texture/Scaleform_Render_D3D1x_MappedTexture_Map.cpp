@@ -4,45 +4,22 @@
 // src: PC_PDB_2019 0x1421443e0
 
 #include <string.h>
+#include "types/D3D11_TEXTURE2D_DESC.h"
+#include "types/D3D11_MAPPED_SUBRESOURCE.h"
+#include "types/IUnknown.h"
 
 // Direct3D 11 interfaces, declared locally with their vtable slot order.
 // Q14: methods this function does not call are VirtualSlotNN placeholders; IUnknown's QueryInterface is one of them.
 struct ID3D11Resource;
 struct ID3D11Texture2D;
 
-struct D3D11_TEXTURE2D_DESC
-{
-    unsigned Width;
-    unsigned Height;
-    unsigned MipLevels;
-    unsigned ArraySize;
-    unsigned Format;
-    unsigned SampleCount;
-    unsigned SampleQuality;
-    unsigned Usage;
-    unsigned BindFlags;
-    unsigned CPUAccessFlags;
-    unsigned MiscFlags;
-};
 
-struct D3D11_MAPPED_SUBRESOURCE
-{
-    void*    pData;
-    unsigned RowPitch;
-    unsigned DepthPitch;
-};
 
 enum D3D11_USAGE      { D3D11_USAGE_STAGING = 3 };
 enum D3D11_CPU_ACCESS { D3D11_CPU_ACCESS_WRITE = 0x10000 };
 enum D3D11_MAP        { D3D11_MAP_WRITE = 2 };
 enum D3D_FEATURE_LEVEL { D3D_FEATURE_LEVEL_10_0 = 0xa000 };
 
-struct IUnknown
-{
-    virtual long          VirtualSlot00() = 0;
-    virtual unsigned long AddRef() = 0;
-    virtual unsigned long Release() = 0;
-};
 
 struct ID3D11DeviceChild : public IUnknown
 {

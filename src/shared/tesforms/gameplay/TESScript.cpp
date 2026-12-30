@@ -35,6 +35,14 @@
 #include "fields/ScriptLocals.h"
 #include "fields/Script.h"
 #include "fields/ScriptCompileData.h"
+#include "types/Script.h"
+#include "types/SCRIPT_LOCAL.h"
+#include "types/SCRIPT_EFFECT_DATA.h"
+#include "types/ACTION_OBJECT.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormData.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/SCRIPT_HEADER.h"
 
 // @f4 0x1404e05e0
 namespace ns_TESScript_lambda_3763db3e_ctor {
@@ -227,8 +235,6 @@ void ScriptLocals_ClearActionFlags(Owner* owner)
 
 // @f4 0x1404e07a0
 namespace ns_ScriptLocals_SetActionFlag {
-class Script;struct SCRIPT_LOCAL;struct SCRIPT_EFFECT_DATA;
-struct ACTION_OBJECT {TESForm* pForm;unsigned int iFlags;};
 class ScriptLocals {
 public:
  Script* m_pMasterScript;char m_cFlags;BSSimpleList<ACTION_OBJECT*>* m_pActionList;
@@ -382,12 +388,9 @@ fail:
 namespace ns_ScriptLocals_ClearVariableList {
 // Script local variable storage used by a running script instance.
 
-struct SCRIPT_LOCAL;
 
 
 // Per-instance script variable and action storage.  // src: PDB 1.10.155
-class Script;
-class SCRIPT_EFFECT_DATA;
 struct ScriptLocals
 {
     Script* m_pMasterScript;
@@ -744,7 +747,6 @@ bool ScriptLocals_IsReferenceVariable(Object* object, uint32_t value)
 
 // @f4 0x1404e1320
 namespace ns_ScriptLocals_LoadGame {
-class Script;
 
 // src: symbol map (MemoryManager::UpdateInitState)
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);
@@ -758,42 +760,9 @@ __forceinline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: PC_PDB_2019 (BGSLoadGameBuffer)
-class BGSLoadGameBuffer
-{
-public:
-    // src: symbol map (BGSLoadGameBuffer::LoadDataEndian)
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    // src: symbol map (BGSLoadGameBuffer::LoadVariableSizedValue)
-    uint32_t LoadVariableSizedValue();
-    // src: symbol map (BGSLoadGameBuffer::LoadFormID)
-    bool LoadFormID(uint32_t& formID);
 
-    uint8_t pad00[0x28];
-};
 
-// src: PC_PDB_2019 (BGSLoadFormData)
-class BGSLoadFormData
-{
-public:
-    // src: symbol map (BGSLoadFormData::GetReference)
-    TESObjectREFR* GetReference();
 
-    uint8_t pad00[0x28];
-};
-
-// src: PC_PDB_2019 (BGSLoadFormBuffer)
-class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
-{
-};
-
-// src: PC_PDB_2019 (SCRIPT_LOCAL)
-struct SCRIPT_LOCAL
-{
-    uint32_t uiID;      // 00
-    float fValue;       // 04
-    bool bIsInteger;    // 08
-};
 
 // src: PC_PDB_2019 (ACTION_OBJECT)
 struct ACTION_OBJECT
@@ -802,14 +771,6 @@ struct ACTION_OBJECT
     uint32_t uiFlags;   // 08
 };
 
-// src: PC_PDB_2019 (SCRIPT_EFFECT_DATA)
-struct SCRIPT_EFFECT_DATA
-{
-    bool bEffectStart;  // 00
-    bool bEffectFinish; // 01
-    uint8_t pad02[2];
-    float fSecondsElapsed;  // 04
-};
 
 class ScriptLocals;
 
@@ -922,11 +883,6 @@ void ScriptLocals::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }   // namespace ns_ScriptLocals_LoadGame
 
 // @f4 0x1404e1590
-namespace ns_ScriptLocals_Revert {
-class BGSLoadFormBuffer;
-class Script;
-struct SCRIPT_LOCAL;
-struct SCRIPT_EFFECT_DATA;
 
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -935,18 +891,6 @@ extern uint8_t MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(void* pool, int* initState) throw();
 void MemoryManager_Deallocate(void* pool, void* block, uint32_t flags) throw();
 
-class ScriptLocals
-{
-public:
-    void Revert(BGSLoadFormBuffer* buffer);
-
-    Script* m_pMasterScript;
-    char m_cFlags;
-    uint8_t pad09[0x7];
-    BSSimpleList<SCRIPT_LOCAL*>* m_pActionList;
-    BSSimpleList<SCRIPT_LOCAL*>* m_pLocalList;
-    SCRIPT_EFFECT_DATA* m_pScriptEffectData;
-};
 
 void ScriptLocals_ClearVariableList(ScriptLocals* locals) throw();
 BSSimpleList<SCRIPT_LOCAL*>* Script_CreateLocalList(Script* script) throw();
@@ -994,7 +938,6 @@ void ScriptLocals::Revert(BGSLoadFormBuffer* buffer)
     }
     m_pScriptEffectData = nullptr;
 }
-}   // namespace ns_ScriptLocals_Revert
 
 // @f4 0x1404e1630
 namespace ns_ScriptLocals_ClearOptimizations {
@@ -1116,15 +1059,6 @@ protected:
     uint8_t formType;
 };
 
-struct SCRIPT_HEADER {
-    uint32_t variableCount;
-    uint32_t refObjectCount;
-    uint32_t dataSize;
-    uint32_t lastID;
-    bool isQuestScript;
-    bool isMagicEffectScript;
-    bool isCompiled;
-};
 
 class TESQuest;
 class Script : public TESForm {

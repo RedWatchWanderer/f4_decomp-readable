@@ -8,16 +8,9 @@
 #include <float.h>
 #include "shared/BSPathingSearchParameters.h"
 #include "shared/BSPathingActorAttributes.h"
+#include "types/TESObjectCELL.h"
+#include "types/TESPackage.h"
 
-class TESObjectCELL {
-public:
-    char cellHeader[0x40];
-    unsigned short sCellFlags;
-};
-class TESPackage {
-public:
-    int GetEscortFollowDistance();
-};
 extern const float fAIEscortWaitDistanceInterior_uValue_str, fAIEscortWaitDistanceExterior_uValue_str, fAIEscortHysteresisWidth_uValue_str;
 extern Actor *pPlayer_2;
 extern bool Actor_IsPathing(const Actor *);

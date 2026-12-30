@@ -8,6 +8,7 @@
 #include "Actor.h"
 #include "shared/BSPathingActorAttributes.h"
 #include "shared/AStarSearchBase.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x1411ee870
 namespace ns_CombatPathingRequestMultiGoal_StartSearch {
@@ -105,9 +106,6 @@ struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
     NiPoint3 Location;
 };
 
-struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle {
-    int iEdgeIndex;
-};
 
 struct FindTriangleForLocationFilter {
     virtual bool CheckTriangle() const;

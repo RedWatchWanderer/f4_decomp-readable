@@ -4,10 +4,11 @@
 #include <math.h>
 #include <cmath>
 #include "shared/NiColorA.h"
+#include "types/NiCamera.h"
+#include "types/NiParticleInfo.h"
 
 // @f4 0x141c65940
 namespace ns_NiPSysMeshUpdateModifier_Update {
-class NiCamera;
 
 // src: PC_PDB_2019 (class and member names)
 class NiMatrix3 {
@@ -123,13 +124,6 @@ public:
     NiPointer<NiAVObject>* m_pkChildren;
 };
 
-// src: PC_PDB_2019 (class and member names)
-class NiParticleInfo {
-public:
-    uint8_t unk00[0x0c];
-    float m_fAge;
-    uint8_t unk10[0x20 - 0x10];
-};
 
 // src: PC_PDB_2019 (class and member names)
 class NiPSysData {

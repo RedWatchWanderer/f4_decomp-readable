@@ -9,6 +9,7 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include <new>
+#include "types/ScrapHeap.h"
 
 extern unsigned char BSTScatterTableKernel_deadbeef_TESObjectREFR_bool_BSTScatterTableScrapAllocator[];
 
@@ -212,12 +213,6 @@ struct ScatterTableBase
     ScatterEntry* pTable;
 };
 
-class ScrapHeap
-{
-  public:
-    void* Allocate(unsigned __int64 auiSize, unsigned __int64 auiAlignment);
-    void Deallocate(void* apBuffer);
-};
 
 // @f4-second-body 0x140486810
 ScatterEntry* BSTScatterTableKernel_GetNewEntry_TESObjectREFR_bool_BSTScatterTableScrapAllocator(ScatterTableBase* apTable, ScatterEntry* apEntries)

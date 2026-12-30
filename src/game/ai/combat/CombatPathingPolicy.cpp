@@ -17,6 +17,8 @@
 #include "shared/NiRefObj.h"
 #include "shared/CombatPathingGoalPolicy.h"
 #include "shared/BSPathingLockData.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
 
 // @f4 0x1411ec530
 namespace ns_CombatPathingPolicy_lambda_3917b636_operator_call {
@@ -129,7 +131,6 @@ int CombatPathingPolicy_lambda_9decd87b_operator_call(unsigned char** owner, uns
 }   // namespace ns_CombatPathingPolicy_lambda_9decd87b_operator_call
 
 // @f4 0x1411ec750
-namespace ns_CombatPathingGoalPolicyLocation_SetupGoal {
 extern float real_42800000;
 
 extern "C" void FindTriangleForLocationTraversableFilter_ctor(void* filter, uint8_t flags, float height, float radius);
@@ -178,7 +179,6 @@ void CombatPathingGoalPolicyLocation::SetupGoal(CombatPathingRequest* apRequest)
         Goal.position[2] = z;
     }
 }
-}   // namespace ns_CombatPathingGoalPolicyLocation_SetupGoal
 
 // @f4 0x1411ec7e0
 namespace ns_CombatPathingGoalPolicyStandard_Setup {
@@ -290,8 +290,6 @@ public:
     BSPathingLockData* pPtr; // 0x0
 };
 
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingAvoidNodeArray;
 class CombatPathingRequest
 {

@@ -19,6 +19,11 @@
 #include "AIProcess.h"
 #include "Actor.h"
 #include "fields/BGSSceneActionPlayerDialogue.h"
+#include "types/BGSKeyword.h"
+#include "types/TESTopic.h"
+#include "types/TESTopicInfo.h"
+#include "types/BGSSceneActionConversationBase.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x1402c40d0
 namespace ns_BGSSceneActionPlayerDialogue_lambda_3917b636_operator_call {
@@ -237,9 +242,6 @@ public:
     TESQuest* m_ownerQuest;     // 40
 };
 
-class BGSKeyword : public TESForm
-{
-};
 
 template <class T>
 inline bool FixupForm(T*& form, BGSScene* scene)
@@ -409,12 +411,6 @@ void BGSSceneActionPlayerDialogue_ResetSpeechChallengeInfo(Object* obj)
 
 // @f4 0x1402c5d00
 namespace ns_BGSSceneActionPlayerDialogue_LoadGame {
-// src: RTTI
-class TESTopic : public TESForm
-{
-public:
-    virtual ~TESTopic();
-};
 
 struct Reader;
 
@@ -597,7 +593,6 @@ public:
                                                                        *this);
   }
 };
-class TESTopicInfo;
 class MenuTopicManager {
 public:
   char data[0x14];
@@ -618,10 +613,6 @@ extern TESObjectREFR *TESObjectREFR_pPlayerRefr;
 extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 void EvaluateSpeechChallengeText(TESTopicInfo *apInfo, unsigned char byActionType,
                                  TESTopicInfo *apResponse, TESQuest *apParentQuest) throw();
-class BGSSceneActionConversationBase : public BGSSceneAction {
-public:
-  char conversationData[0x90 - 0x20];
-};
 class BGSSceneActionPlayerDialogue : public BGSSceneActionConversationBase {
 public:
   TESTopicInfo *GetCurrentTopicInfo(BGSScene *apParentScene, TESObjectREFR *apTarget,
@@ -1061,7 +1052,6 @@ public:
   unsigned short inGameFormFlags;
   unsigned char formType;
 };
-class ExtraDataList;
 class DialogueItem {
 public:
   char data[0x18];

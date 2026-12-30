@@ -16,6 +16,12 @@
 #include <DirectXPackedVector.h>
 #include <new>
 #include "NiExtraData.h"
+#include "types/NiTimeController.h"
+#include "types/NiNode.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiAlphaProperty.h"
+#include "types/BSShaderProperty.h"
+#include "types/NiSkinInstance.h"
 
 class BSTriShape;
 
@@ -68,14 +74,8 @@ namespace BSGraphics {
     }
 }
 
-class NiTimeController;
-class NiNode;
-class NiCollisionObject;
 static_assert(sizeof(NiAVObject) == 288, "NiAVObject layout");
 
-class NiAlphaProperty;
-class BSShaderProperty;
-class NiSkinInstance;
 class BSGeometry : public NiAVObject {
 public:
     uint64_t GetVertexDesc() const;

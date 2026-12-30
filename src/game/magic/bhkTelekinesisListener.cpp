@@ -11,6 +11,10 @@
 #include "shared/NiRefObj.h"
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpEventHandlerInput.h"
+#include "types/hknpEvent.h"
+#include "shared/hkSignal.h"
+#include "types/bhkNPCollisionObject.h"
 
 // @f4 0x140c56ac0
 namespace ns_bhkTelekinesisListener_lambda_3917b636_operator_call {
@@ -104,15 +108,7 @@ struct hknpEventType
     };
 };
 
-struct hknpEventHandlerInput;
-struct hknpEvent;
 
-// src: Havok (hkSignal)
-class hkSignal
-{
-public:
-    hkBool unsubscribeInternal(void* object, const void* method, int methodSize);
-};
 
 // src: Havok (hknpEventSignal: hkSignal2<const hknpEventHandlerInput&, const hknpEvent&>)
 struct hknpEventSignal : public hkSignal
@@ -180,12 +176,6 @@ struct bhkWorldWriteScope
     int eMode;
 };
 
-// src: PC_PDB_2019 (bhkNPCollisionObject)
-class bhkNPCollisionObject
-{
-public:
-    hknpBodyId GetBodyId() const;
-};
 
 hknpBSWorld* bhkNPCollisionObject_AccessWorld(bhkNPCollisionObject* apColObj) throw();  // bhkNPCollisionObject::AccessWorld (src: PC_PDB_2019)
 

@@ -3,21 +3,9 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include <cmath>
+#include "types/NiParticles.h"
 
 // @f4 0x141bb7110
-namespace ns_NiParticles_ComputeParticleDistanceFadeSettings {
-// src: PC_PDB_2019 (NiParticles, 0x170 bytes; only the fade distances are needed here)
-class NiParticles
-{
-public:
-    float ComputeParticleDistanceFadeSettings(const NiPoint3& aCameraPos, const NiPoint3& aParticlePos) const;
-
-    unsigned char pad_0000[0x168];   // BSGeometry base and the particle data pointer
-    unsigned short sFarFadeBegin;    // +0x168
-    unsigned short sFarFadeEnd;      // +0x16a
-    unsigned short sNearFadeBegin;   // +0x16c
-    unsigned short sNearFadeEnd;     // +0x16e
-};
 
 // NiParticles::ComputeParticleDistanceFadeSettings: the particles' opacity (0 to 1) at the camera's distance, from the
 // near and far fade distances (a far fade only applies when sFarFadeEnd is set).
@@ -46,7 +34,6 @@ float NiParticles::ComputeParticleDistanceFadeSettings(const NiPoint3& aCameraPo
         fFade = (fDistance - fNearFadeEnd) / (fNearFadeBegin - fNearFadeEnd);
     return fFade;
 }
-}   // namespace ns_NiParticles_ComputeParticleDistanceFadeSettings
 
 // @f4 0x142aef350
 extern "C" float real_3f758559;

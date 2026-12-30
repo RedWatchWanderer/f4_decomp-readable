@@ -19,6 +19,8 @@
 #include "AIProcess.h"
 #include "shared/TESDataHandler.h"
 #include "Actor.h"
+#include "types/EffectItem.h"
+#include "types/ActiveEffect.h"
 
 // @f4 0x140c7ab00
 namespace ns_ReanimateEffect_lambda_3917b636_operator_call {
@@ -611,7 +613,6 @@ struct MemoryContextScope
 };
 
 class MagicItem;
-class EffectItem;
 
 // src: PC_PDB_2019 (ActiveEffect, reduced)
 class ActiveEffect
@@ -678,15 +679,7 @@ public:
 };
 
 class MagicItem;
-class EffectItem;
 
-// src: RTTI.
-class ActiveEffect
-{
-public:
-    virtual ~ActiveEffect();
-    char pad08[0x98 - 8];
-};
 
 // src: RTTI.
 class CommandEffect : public ActiveEffect

@@ -15,6 +15,8 @@
 #include "shared/hknpShapeKeyPath.h"
 #include "shared/hkFixedInplaceArray.h"
 #include "havok_base.h"
+#include "types/hknpExternMeshShapeGeometry.h"
+#include "types/hknpExternMeshShapeData.h"
 
 // @f4 0x141e253d0
 int hkMath_min2_int_int_hknpExternMeshShape(int apArg1, int apArg2)
@@ -238,15 +240,7 @@ protected:
     hkAabb m_aabb;
 };
 
-class hknpExternMeshShapeGeometry : public hkReferencedObject
-{
-public:
-    virtual int getNumTriangles() const = 0;
-    virtual void getTriangleVertices(int triangleIndex, hkVector4f* vertices) const = 0;
-    virtual hkUint16 getTriangleShapeTag(int triangleIndex) const = 0;
-};
 
-struct hknpExternMeshShapeData;
 
 
 struct __declspec(align(16)) hknpShapeTagPathEntry
@@ -353,14 +347,6 @@ int hknpExternMeshShape::getLeafShapes(const unsigned int* keys, int numKeys, hk
 
 // @f4 0x141e25830
 namespace ns_hknpExternMeshShape_buildSurfaceGeometry {
-class hknpExternMeshShapeGeometry : public hkReferencedObject
-{
-public:
-    virtual int getNumTriangles() const = 0;
-    virtual void getTriangleVertices(int triangleIndex, hkVector4f* vertices) const = 0;
-    virtual hkUint16 getTriangleShapeTag(int triangleIndex) const = 0;
-    virtual bool isMutable() const;
-};
 
 struct hkGeometry : public hkReferencedObject
 {
@@ -433,16 +419,7 @@ hkResult hknpExternMeshShape::buildSurfaceGeometry(const BuildSurfaceGeometryCon
 namespace ns_hknpExternMeshShape_init {
 
 
-// src: PC_PDB_2019 (class name)
-class hknpExternMeshShapeGeometry : public hkReferencedObject {
-public:
-    // src: reasoned name
-    virtual int getNumTriangles() const;
-};
 
-// src: PC_PDB_2019 (class name)
-struct hknpExternMeshShapeData : public hkReferencedObject {
-};
 
 // src: PC_PDB_2019 (class name)
 class hknpShape : public hkReferencedObject {

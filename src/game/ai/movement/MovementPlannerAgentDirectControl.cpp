@@ -420,7 +420,6 @@ public:
     char pad14[0xc];
 };
 
-class IMovementControllerRegisterInterface;
 class MovementPlannerAgentDirectControl
 {
 public:
@@ -558,7 +557,6 @@ AutoRegisterCreator<MovementPlannerAgentDirectControl, BSTCreateFactoryManager<B
 
 // @f4 0x140f3c510
 namespace ns_AutoRegisterFactory_ctor_MovementPlannerAgentDirectControl {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class MovementAgent;

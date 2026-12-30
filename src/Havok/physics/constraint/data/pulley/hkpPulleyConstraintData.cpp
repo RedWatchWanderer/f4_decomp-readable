@@ -3,6 +3,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "havok_base.h"
+#include "types/hkBool.h"
 
 // @f4 0x141930db0
 namespace ns_hkpPulleyConstraintData_ctor {
@@ -102,12 +103,6 @@ void hkpPulleyConstraintData_getConstraintInfo(char* object, const void* src)
 namespace ns_hkpPulleyConstraintData_getRuntimeInfo {
 // src: PC_PDB_2019 0x141930e70
 
-// A one-byte boolean the engine passes by value.
-class hkBool
-{
-public:
-    char m_bool;  // 0x00
-};
 
 // The constraint data interface; only the runtime-info fields this function writes are described.
 class hkpConstraintData

@@ -5,11 +5,13 @@
 #include "NiPoint3.h"
 #include <d3d11.h>
 #include <math.h>
+#include "types/BSShaderManager.h"
+#include "shared/BSShader.h"
+#include "types/BSDistantTreeShader.h"
 
 // @f4 0x142889440
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_BSDistantTreeShader_SetupTechnique {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
@@ -51,10 +53,6 @@ public:
     NiPoint3 kWorldDir;   // 170
 };
 
-class BSShaderManager {
-public:
-    static BSFogProperty* GetFogProperty(int iFogType);
-};
 
 namespace BSGraphics {
     enum ConstantGroupLevel {
@@ -230,29 +228,12 @@ namespace BSGraphics {
     }
 }
 
-class BSShader {
-public:
-    virtual ~BSShader();
-
-protected:
-    bool BeginTechnique(unsigned int uiVertexShaderID, unsigned int uiArg2, unsigned int uiArg3,
-                        unsigned int uiPixelShaderID);
-
-    char pad08[0x118 - 0x08];
-};
 
 namespace BSDistantTreeShaderMacros {
     unsigned int GetVertexShaderID(unsigned int uiTechnique);
     unsigned int GetPixelShaderID(unsigned int uiTechnique);
 }
 
-class BSDistantTreeShader : public BSShader {
-public:
-    virtual bool SetupTechnique(unsigned int auiCurrentPass);
-
-    unsigned int uiCurrentTechnique;  // 118
-    unsigned int uiNumInstances;      // 11C
-};
 
 // src: PC_PDB_2019 0x142889440
 bool BSDistantTreeShader::SetupTechnique(unsigned int auiCurrentPass)
@@ -307,6 +288,5 @@ bool BSDistantTreeShader::SetupTechnique(unsigned int auiCurrentPass)
     }
     return bResult;
 }
-}   // namespace ns_BSDistantTreeShader_SetupTechnique
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

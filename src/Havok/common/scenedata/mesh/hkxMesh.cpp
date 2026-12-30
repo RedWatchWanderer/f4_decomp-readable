@@ -10,6 +10,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkRefObj.h"
+#include "types/hkxMeshSection.h"
 
 // @f4 0x141a88040
 namespace ns_hkxMesh_ctor {
@@ -259,19 +260,6 @@ struct hkContainerHeapAllocator
 };
 
 
-template <class T>
-class hkRefPtr
-{
-public:
-    ~hkRefPtr()
-    {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-
-    T* m_pntr;
-};
 
 
 namespace hkArrayUtil
@@ -320,9 +308,6 @@ __forceinline void hkArray<T, Allocator>::clearAndDeallocate()
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
 }
 
-class hkxMeshSection : public hkReferencedObject
-{
-};
 
 // src: PC_PDB_2019 0x141a88810
 template <>
@@ -548,13 +533,6 @@ struct hkRefPtr {
     }
 };
 
-struct hkMemoryAllocator {
-    virtual void f00() = 0;
-    virtual void blockAlloc() = 0;
-    virtual void blockFree() = 0;
-    virtual void bufAlloc() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 struct hkArrayBase {
     hkRefPtr* m_data;

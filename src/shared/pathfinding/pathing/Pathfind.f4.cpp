@@ -45,6 +45,23 @@
 #include "shared/BSPathingSolution.h"
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/BSNavmesh.h"
+#include "types/ScrapHeap.h"
+#include "types/BSPathingDoor.h"
+#include "types/BSPathingCell.h"
+#include "types/BSCompressedNavmeshBounds.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/TeleportLink.h"
+#include "types/TESObjectCELL.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/TESFullName.h"
+#include "types/ExtraDataList.h"
+#include "types/TESObjectLAND.h"
+#include "types/NavMeshArray.h"
+#include "types/INTERIOR_DATA.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/PathingCell.h"
 
 // @f4 0x140768510
 namespace ns_Pathing_GetSelectedDebugRef {
@@ -324,7 +341,6 @@ public:
   ExpiredNavmeshesAutoReadLock();
   ~ExpiredNavmeshesAutoReadLock();
 };
-struct BSFastNavmeshEdgeHandle;
 struct BSFastNavmeshTriHandle {
   BSNavmesh *mesh;
   unsigned short triangle;
@@ -515,10 +531,6 @@ private:
     BSTArrayBase array;
 };
 
-struct TeleportLink {
-    TESObjectREFR* door;
-    NiPoint3 position;
-};
 
 class TeleportPath {
 public:
@@ -565,8 +577,6 @@ bool Pathing::BuildTeleportDoorPath(const BSPathingLocation& start, const BSPath
 
 // @f4 0x14076b7e0
 namespace ns_Pathing_ComputeLowPathDistance {
-class BSPathingLocation;
-class BSPathingLockData;
 
 namespace BSPathing {
 	enum DOOR_LOCK_DISPOSITION { DOOR_LOCK_DISPOSITION_0, DOOR_LOCK_DISPOSITION_1 };
@@ -694,7 +704,6 @@ private:
     uint32_t uiPrevious;
 };
 
-class TESObjectCELL : public TESForm {};
 
 class TESWorldSpace : public TESForm {
 public:
@@ -718,7 +727,6 @@ struct PathingCellInfo {
     uint32_t uiCellID;        // 0x04
 };
 
-class BSPathingCell;
 
 struct BSTSmartPointerIntrusiveRefCount {};
 
@@ -1056,14 +1064,6 @@ bool Pathing::GetPathingCell(const PathingCellInfo& arCellInfo, BSTSmartPointer<
 namespace ns_Pathing_GetPathingDoorRefrAngle {
 
 class TESFileArray;
-class TESForm : public BaseFormComponent {
-public:
-    const TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 
 
@@ -1071,7 +1071,6 @@ public:
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 
@@ -1085,7 +1084,6 @@ public:
 };
 
 class TESBoundObject : public TESForm {};
-class TESObjectCELL;
 struct OBJ_REFR {
     NiPoint3A angle;
     NiPoint3A location;
@@ -1152,10 +1150,6 @@ NiPointer<T> BSPointerHandle<T, Handle>::get() const
     return result;
 }
 
-class BSPathingDoor : public BSIntrusiveRefCounted {
-public:
-    virtual ~BSPathingDoor();
-};
 class PathingDoor : public BSPathingDoor {
 public:
     BSPointerHandle<TESObjectREFR> QDoor() const;
@@ -1427,17 +1421,9 @@ public:
 
 class TESWorldSpace : public TESForm {};
 
-class TESFullName : public BaseFormComponent {
-public:
-    BSFixedString strFullName;
-};
 
-class ExtraDataList;
-class TESObjectLAND;
-class NavMeshArray;
 class BGSWaterAutoWater;
 
-class INTERIOR_DATA;
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
     void GetDataXandY(int& arX, int& arY) const;
@@ -1470,7 +1456,6 @@ struct CellAttachDetachEvent {
     EVENT_TYPE eType;
 };
 
-class BSNavmesh;
 class MovementArbitrationVectorAdd;
 class MovementArbitrationAverageFloat;
 class MovementArbitrationMaxWeightPoint;
@@ -1657,10 +1642,6 @@ public:
     T* pPtr;
 };
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc {
-    ScrapHeap* pAllocator;
-};
 
 template <class T, class Allocator, unsigned int PageSize>
 class BSTObjectArena : public Allocator {
@@ -1703,8 +1684,6 @@ public:
     NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
 };
 
-class BSNavmeshInfo;
-class BSPathingCell;
 template <class T, class A> class BSTArray;
 
 class BSPathingLocation {
@@ -1756,16 +1735,9 @@ namespace ns_FindNavmeshesForLocation_BSTObjectArena {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 
-class BSPathingCell : public BSIntrusiveRefCounted {
-public:
-    virtual ~BSPathingCell();
-};
-class PathingCell : public BSPathingCell {};
 class BSPathing;
 class TESWorldSpace;
 class NavMeshArray;
-class ExtraDataList;
-class INTERIOR_DATA;
 class TESObjectCELL : public TESForm {
 public:
     void *fullNameTable;
@@ -1908,7 +1880,6 @@ public:
     }
 };
 
-struct BSTObjectArenaScrapAlloc { ScrapHeap *pScrapHeap; };
 template<class T, class Allocator, unsigned N>
 class BSTObjectArena : public Allocator {
     struct Page { T entries[N]; Page *next; };
@@ -2984,12 +2955,6 @@ public:
     T* pPtr;
 };
 
-// src: PC_PDB_2019 (BSNavmesh: virtual destructor, then the intrusive count at 0x08)
-class BSNavmesh : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~BSNavmesh();
-};
 
 // src: PC_PDB_2019 (NavMesh: TESForm, TESChildCell at 0x20, BSNavmesh at 0x28)
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh
@@ -3103,8 +3068,6 @@ void NavMeshArray::ForEachNonDeleted(FetchNavmeshPtr<BSNavmeshPtrArray>& arFunct
 
 // @f4 0x140773350
 namespace ns_FetchConnectedNavmeshPtrFunctor_operator_call_BSScrapArray {
-class ScrapHeap;
-class BSNavmesh:public BSIntrusiveRefCounted {public:virtual ~BSNavmesh();};
 struct BSTSmartPointerIntrusiveRefCount {};
 template<class T,class Policy>class BSTSmartPointer {
 public:T* pPtr;
@@ -3129,7 +3092,6 @@ public:
  }
 };
 template<class T>class BSScrapArray:public BSTArray<T,BSScrapArrayAllocator> {};
-class BSPathingDoor;class BSPathingCell;class BSCompressedNavmeshBounds;
 class BSNavmeshInfo {
 public:
  unsigned int NavMeshID;NiPoint3 ApproxLocation;
@@ -3161,7 +3123,6 @@ namespace {
 
 // @f4 0x140773450
 namespace ns_FetchConnectedNavmeshPtrFunctor_operator_call_BSTArray {
-class BSNavmesh:public BSIntrusiveRefCounted {public:virtual ~BSNavmesh();};
 struct BSTSmartPointerIntrusiveRefCount {};
 template<class T,class Policy>class BSTSmartPointer {
 public:T* pPtr;
@@ -3185,7 +3146,6 @@ public:
   return index;
  }
 };
-class BSPathingDoor;class BSPathingCell;class BSCompressedNavmeshBounds;
 class BSNavmeshInfo {
 public:
  unsigned int NavMeshID;NiPoint3 ApproxLocation;
@@ -3264,9 +3224,6 @@ public:
     volatile long iRefCount;
 };
 
-class BSPathingDoor;
-class BSPathingCell;
-class BSCompressedNavmeshBounds;
 
 
 class BSNavmeshInfo {
@@ -3288,10 +3245,6 @@ public:
     unsigned char uiFlags;
 };
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc {
-    ScrapHeap* pHeap;
-};
 
 template <class T, class Alloc, int N>
 class BSTObjectArena : public Alloc {
@@ -3574,7 +3527,6 @@ public:
     T* pObject;
 };
 
-struct BSTObjectArenaScrapAlloc;
 
 template <class T, class Allocator, uint32_t PAGE_SIZE>
 class BSTObjectArena

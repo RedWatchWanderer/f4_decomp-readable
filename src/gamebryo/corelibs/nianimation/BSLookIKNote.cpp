@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "shared/NiBinaryStream.h"
 #include "shared/VirtualObject.h"
+#include "types/NiStream.h"
 
 // @f4 0x141c48c00
 namespace ns_BSLookIKNote_LoadBinary {
@@ -405,13 +406,6 @@ void NiBinaryStreamLoad_BSLookIKNote_LOOKIK_STATE(Object* object, uint64_t value
 namespace ns_NiBinaryStreamSave_BSLookIKNote_LOOKIK_STATE {
 // The same machine code as NiBinaryStreamSave<uint>(NiBinaryStream&,uint*,uint) (0x140541140); the declarations below are named after that copy's types.
 
-// Reads and writes Gamebryo object files.  src: RTTI
-class NiStream {
-public:
-    uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
-};
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>

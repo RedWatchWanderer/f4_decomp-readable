@@ -3,11 +3,11 @@
 #include "Actor.h"
 #include "TESObjectREFR.h"
 #include "NiPoint3.h"
+#include "types/EffectSetting.h"
+#include "types/CombatController.h"
 
-class EffectSetting;
 class BGSProjectile;
 class bhkPickData;
-class CombatController;
 
 class EffectItem {
 public:
@@ -17,10 +17,6 @@ public:
     int GetArea() const;
 };
 
-class EffectSetting {
-public:
-    BGSProjectile* GetProjectile(bool a_isDualCast);
-};
 
 class MagicCaster {
 public:

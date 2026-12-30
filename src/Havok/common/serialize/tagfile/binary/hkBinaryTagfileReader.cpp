@@ -11,6 +11,7 @@
 #include "shared/StackAlloc.h"
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
+#include "types/hkDataClass_MemberInfo.h"
 
 // @f4 0x1417e2b20
 namespace ns_hkBinaryTagfileReader_ctor {
@@ -517,9 +518,6 @@ public:
 template <typename T, typename Allocator>
 class hkArray : public hkArrayBase<T> {
 };
-struct hkDataClass_MemberInfo {
-    uint64_t a, b, c, d;
-};
 template <typename T>
 class hkLocalArray : public hkArray<T, hkContainerHeapAllocator> {
 public:
@@ -884,11 +882,6 @@ public:
     virtual void bufFree(void* p, int numBytes);   // 0x20
 };
 
-struct hkDataClass_MemberInfo
-{
-public:
-    char data[32];
-};
 
 template <typename T>
 class hkLocalArray
@@ -1628,13 +1621,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_hkDataClassImpl_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417e56f0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1666,13 +1652,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_hkDataObjectImpl_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417e5750)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1704,13 +1683,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_clearAndDeallocate_hkDataObject_MemberHandle {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417e57b0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1780,13 +1752,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_hkDataArray_Value_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417e5870)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1818,13 +1783,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_hkDataObject_Value_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417e58d0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 

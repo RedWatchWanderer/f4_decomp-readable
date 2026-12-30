@@ -5,6 +5,7 @@
 #include "AIProcess.h"
 #include "hkPlanarPrelude.h"
 #include "NiPointer.h"
+#include "types/PlayerCamera.h"
 
 // @f4 0x1409e03a0
 namespace ns_ViewCaster_IsCameraLookingAtTeammate {
@@ -33,10 +34,6 @@ public:
     float GetHeight() const;
 };
 
-class PlayerCamera {
-public:
-    bool GetCameraPosition(NiPoint3& arPos, bool abUnk);
-};
 
 class PlayerCharacter : public Actor {
 public:

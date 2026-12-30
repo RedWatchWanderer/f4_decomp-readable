@@ -454,7 +454,6 @@ void ObjectReference::TESObjectREFR_SetTimeLeft(float value)
 }   // namespace ns_TESObjectREFR_SetTimeLeft
 
 // @f4 0x1404807a0
-namespace ns_TESObjectREFR_GetMultiBoundHalfExtent {
 class TESBoundObject;
 class MultiBoundMarkerData {
 public:
@@ -510,4 +509,3 @@ const NiPoint3& TESObjectREFR::GetMultiBoundHalfExtent()
         return marker->halfExtent;
     return MultiBoundMarkerData_DefHalfExtents;
 }
-}   // namespace ns_TESObjectREFR_GetMultiBoundHalfExtent

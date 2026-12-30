@@ -7,6 +7,9 @@
 #include "BSReadWriteLock.h"
 #include "AIProcess.h"
 #include "BSExtraData.h"
+#include "types/BaseExtraList.h"
+#include "types/CombatController.h"
+#include "types/CastPowerItem.h"
 
 // @f4 0x140da0660
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -19,7 +22,6 @@ template<class F> struct PtrTo { typedef F* T; };
 
 struct RefObj { virtual void Delete(uint32_t flag); long refCount; };
 
-class BaseExtraList;
 class ExtraDataList {
 public:
     uint8_t pad00[0x08];
@@ -120,8 +122,6 @@ struct ActorValueOwnerSub {
 };
 
 class MovementControllerNPC;
-class CombatController;
-class CastPowerItem;
 class Actor {
 public:
     virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);

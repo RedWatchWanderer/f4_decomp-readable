@@ -7,6 +7,8 @@
 #include <stdint.h>
 #include "hknpCollisionTypes.h"
 #include "havok_base.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpBodyIdPair.h"
 
 // @f4 0x14176a090
 namespace ns_hknpCollisionDispatcher_ctor {
@@ -104,10 +106,6 @@ public:
   };
   void acquireReadAccess();
   void releaseReadAccess();
-};
-struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyIdPair {
-  hknpBodyId m_bodyA, m_bodyB;
 };
 
 

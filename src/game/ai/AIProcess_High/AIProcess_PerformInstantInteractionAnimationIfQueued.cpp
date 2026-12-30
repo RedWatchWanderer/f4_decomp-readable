@@ -2,8 +2,8 @@
 #include "Actor.h"
 #include "shared/ProcessLists.h"
 #include "shared/SubgraphHandle.h"
+#include "types/BGSKeyword.h"
 
-class BGSKeyword;
 class TES;
 class TESFurniture;
 

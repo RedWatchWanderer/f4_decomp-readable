@@ -143,7 +143,6 @@ hkUint32 hkcdDynamicAabbTree::insert(const hkAabb& aabb, hkUint32 id)
 }   // namespace ns_hkcdDynamicAabbTree_insert
 
 // @f4 0x141f354b0
-namespace ns_hkcdDynamicAabbTree_tryInsert {
 namespace hkcdDynamicTree {
 struct AnisotropicMetric {
   struct MetricData {
@@ -269,4 +268,3 @@ unsigned hkcdDynamicAabbTree::tryInsert(const hkAabb &aabb, unsigned key,
   }
   return tree->tryInsert(aabb, key, res);
 }
-}   // namespace ns_hkcdDynamicAabbTree_tryInsert

@@ -9,6 +9,7 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 #include "MemoryManager.h"
+#include "types/BGSFootstep.h"
 
 // @f4 0x1404aa850
 namespace ns_BGSFootstepSet_Load {
@@ -205,7 +206,6 @@ struct Unknown_Functor {
 // BSTArrayBase::SetAllocSize  src: f4decomp_symbols.json
 bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, const Unknown_Functor& functor, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
 
-class BGSFootstep;
 
 // A BSTArray<BGSFootstep*, BSTArrayHeapAllocator>.  src: PC_PDB_2019 (BSTArray layout)
 struct Unknown_FootstepArray {
@@ -340,7 +340,6 @@ enum ForEachResult
 };
 }
 
-class BGSFootstep;
 class BGSFootstepSet;
 struct lambda_37a9c43331a83d894e0fd8b2f3d41a58;
 
@@ -388,11 +387,6 @@ public:
     BSContainer::ForEachResult ForEach(const lambda_37a9c43331a83d894e0fd8b2f3d41a58& aFunctor);
 };
 
-class BGSFootstep : public TESForm
-{
-public:
-    virtual ~BGSFootstep();
-};
 
 // src: PC_PDB_2019 (BGSFootstepSet: a TESForm with five footstep arrays)
 class BGSFootstepSet : public TESForm

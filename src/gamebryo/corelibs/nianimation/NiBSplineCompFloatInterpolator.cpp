@@ -4,6 +4,8 @@
 #include "NiRefObject.h"
 #include <float.h>
 #include <stdint.h>
+#include "NiObjectNET.h"
+#include "types/NiBSplineFloatInterpolator.h"
 
 // @f4 0x141c371c0
 namespace ns_NiBSplineCompFloatInterpolator_CopyMembers {
@@ -263,7 +265,6 @@ void NiBSplineCompFloatInterpolator_Update_NiColorA(void)
 // @f4 0x141c37660
 namespace ns_NiBSplineCompFloatInterpolator_Update_NiPoint3 {
 // src: PC_PDB_2019 0x141c37660
-class NiObjectNET;
 
 class NiInterpolator
 {
@@ -271,9 +272,6 @@ public:
     virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, NiPoint3& kValue);
 };
 
-class NiBSplineFloatInterpolator : public NiInterpolator
-{
-};
 
 class NiBSplineCompFloatInterpolator : public NiBSplineFloatInterpolator
 {

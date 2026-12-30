@@ -8,6 +8,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "types/hkGeometry.h"
 
 // @f4 0x141aa9820
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -235,7 +236,6 @@ hkVector4f hkDisplayCone::getPosition()
 }   // namespace ns_hkDisplayCone_getPosition
 
 // @f4 0x141aa9ca0
-namespace ns_hkDisplayCone_getAxis {
 // src: PC_PDB_2019 0x141aa9ca0
 //
 // hkDisplayCone::getAxis: hands back the cone's axis vector. The display
@@ -253,7 +253,6 @@ hkVector4f hkDisplayCone::getAxis()
 {
 	return *(const hkVector4f*)((char*)this + 0x80);
 }
-}   // namespace ns_hkDisplayCone_getAxis
 
 // @f4 0x141aa9cc0
 namespace ns_hkDisplayCone_getHeight {
@@ -383,7 +382,6 @@ namespace ns_hkDisplayCone_generateConeVertices {
 
 class hkDisplayCone;
 class hkDisplayGeometry;
-struct hkGeometry;
 enum hkDisplayGeometryType {};   // enumerators are not in the PDB facts
 // Havok/common/visualize/shape/hkdisplaygeometry.h:19  (size 0x70)
 class hkDisplayGeometry : public hkReferencedObject
@@ -405,21 +403,6 @@ public:
     int m_numSegments;   // 0x90
     float m_coneAngle;   // 0x94
     float m_coneHeight;   // 0x98
-};
-// Havok/common/base/types/geometry/hkgeometry.h:19  (size 0x30)
-struct hkGeometry : public hkReferencedObject
-{
-    struct Triangle;
-    // Havok/common/base/types/geometry/hkgeometry.h:35  (size 0x10)
-    struct Triangle
-    {
-        int m_a;   // 0x0
-        int m_b;   // 0x4
-        int m_c;   // 0x8
-        int m_material;   // 0xc
-    };
-    hkArray<hkVector4f,hkContainerHeapAllocator> m_vertices;   // 0x10
-    hkArray<hkGeometry::Triangle,hkContainerHeapAllocator> m_triangles;   // 0x20
 };
 
 // Layout checks (PDB size and field offsets): a wrong layout fails to compile; no code is generated.

@@ -6,6 +6,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "shared/IOTask.h"
+#include "TESForm.h"
+#include "types/NiCamera.h"
 
 // @f4 0x14128af80
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -48,7 +50,6 @@ public:
         float m_fScale;
     } m_kLocal;
 };
-class TESForm;
 class TESBoundObject;
 struct LoadedInventoryModel {
     TESForm* pItemBase;
@@ -143,10 +144,6 @@ static inline NiPoint3 operator+(const NiPoint3& a, const NiPoint3& b)
     return NiPoint3(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 
-class NiCamera {
-public:
-    void WorldPtToScreenPtNoClip(const NiPoint3& worldPt, float& screenX, float& screenY, float extentTest) const;
-};
 
 struct Inventory3DManager {
     char pad[0x30];
@@ -187,10 +184,6 @@ static inline NiPoint3 operator+(const NiPoint3& a, const NiPoint3& b)
     return NiPoint3(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 
-class NiCamera {
-public:
-    void WorldPtToScreenPtNoClip(const NiPoint3& worldPt, float& screenX, float& screenY, float extentTest) const;
-};
 
 struct Inventory3DItem {
     char pad[1];
@@ -243,10 +236,6 @@ static inline NiPoint3 operator+(const NiPoint3& a, const NiPoint3& b)
     return NiPoint3(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 
-class NiCamera {
-public:
-    void WorldPtToScreenPtNoClip(const NiPoint3& worldPt, float& screenX, float& screenY, float extentTest) const;
-};
 
 struct Inventory3DManager {
     char pad[0x34];
@@ -286,10 +275,6 @@ static inline NiPoint3 operator+(const NiPoint3& a, const NiPoint3& b)
     return NiPoint3(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 
-class NiCamera {
-public:
-    void WorldPtToScreenPtNoClip(const NiPoint3& worldPt, float& screenX, float& screenY, float extentTest) const;
-};
 
 struct Inventory3DManager {
     char pad[0x34];
@@ -329,10 +314,6 @@ static inline NiPoint3 operator+(const NiPoint3& a, const NiPoint3& b)
     return NiPoint3(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 
-class NiCamera {
-public:
-    void WorldPtToScreenPtNoClip(const NiPoint3& worldPt, float& screenX, float& screenY, float extentTest) const;
-};
 
 extern const float fInventory3DMaxScreenThreshold_uValue_str;
 

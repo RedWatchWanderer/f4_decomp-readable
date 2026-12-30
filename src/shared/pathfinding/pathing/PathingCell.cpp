@@ -16,6 +16,9 @@
 #include "shared/PolymorphicObject.h"
 #include "shared/Form.h"
 #include "TESForm.h"
+#include "types/BSPathingCell.h"
+#include "types/PathingCell.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x140776160
 namespace ns_PathingCell_ctor {
@@ -51,19 +54,12 @@ PathingCell::PathingCell(const Position* pos)
 }   // namespace ns_PathingCell_ctor
 
 // @f4 0x140776190
-namespace ns_PathingCell_dtor {
 // The destructor of BSPathingCell: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
-// src: RTTI
-class BSPathingCell {
-public:
-    virtual ~BSPathingCell();
-};
 
 BSPathingCell::~BSPathingCell()
 {
 }
-}   // namespace ns_PathingCell_dtor
 
 // @f4 0x1407761b0
 namespace ns_PathingCell_GetClassType {
@@ -810,10 +806,8 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_Pathin
 
 // @f4 0x140776c80
 namespace ns_AutoRegisterCreator_ctor_PathingCell {
-class BSPathingCell;
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
-class PathingCell;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
 template <class T>
@@ -1086,7 +1080,6 @@ HeapObject* HeapObject::BSTScatterTableEntry_scalar_deleting_dtor_BSPathingCell(
 
 // @f4 0x140777190
 namespace ns_IBSTCreator_BSPathingCell_scalar_deleting_dtor {
-class BSPathingCell;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1229,10 +1222,6 @@ namespace ns_BSTDerivedCreator_PathingCell_BSPathingCell_Destroy {
 
 #ifndef BSPathingCell_DESTRUCTOR_DECLARED
 #define BSPathingCell_DESTRUCTOR_DECLARED
-class BSPathingCell {
-public:
-    virtual ~BSPathingCell();
-};
 #endif
 
 void BSTDerivedCreator_PathingCell_BSPathingCell_Destroy(void*, BSPathingCell* product)
@@ -1468,12 +1457,6 @@ void BSTScatterTableBase_Rehash_BSPathingCell(void* self)
 
 // @f4 0x1407776b0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell_PathingCell_2 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

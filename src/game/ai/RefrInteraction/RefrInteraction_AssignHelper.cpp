@@ -2,6 +2,8 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "shared/HandleManager.h"
+#include "BSExtraData.h"
+#include "types/BaseExtraList.h"
 
 template<unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle {
@@ -25,14 +27,6 @@ public:
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer;
 template<class T> class NiPointer;
-class BSExtraData;
-class BaseExtraList {
-public:
-    bool HasExtra(unsigned char) const throw();
-    BSExtraData* head;
-    void** tail;
-    unsigned char* flags;
-};
 class ExtraDataList {
 public:
     void SetInteraction(const BSTSmartPointer<RefrInteraction>&) throw();

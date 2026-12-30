@@ -3,6 +3,13 @@
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/FlexCollisionPlane.h"
+#include "types/FlexCollisionCapsule.h"
+#include "types/FlexCollisionSphere.h"
+#include "types/FlexCollisionTriangleMesh.h"
+#include "types/FlexCollisionSDF.h"
+#include "types/FlexCollisionGeometry.h"
 // This unit's float mask table (the prelude's HK_MASKTOCMP_F hook), as in the matched NVFlex::printWorld 0x14027a120.
 // Q14: declared 16-byte aligned, in the prelude's own extern "C" form, so its rows load with movaps as in the game.
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_utility
@@ -11,7 +18,6 @@ extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToC
 #include "BSTArray.h"
 #include "NiPoint4.h"
 
-class hkRefCountedProperties;
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
 public:
     hkUint16 m_flags;
@@ -45,18 +51,6 @@ public:
 struct hknpBodyIdBaseDiscriminant;
 struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant> {};
 
-struct FlexCollisionPlane { float mPlane[4]; };
-struct FlexCollisionCapsule { float mRadius,mHalfHeight; };
-struct FlexCollisionSphere { float mRadius; };
-struct FlexCollisionTriangleMesh { struct FlexTriangleMesh* mMesh; float mScale; };
-struct FlexCollisionSDF { struct FlexSDF* mField; float mScale; };
-union FlexCollisionGeometry {
-    FlexCollisionSphere mSphere;
-    FlexCollisionCapsule mCapsule;
-    FlexCollisionPlane mPlane;
-    FlexCollisionTriangleMesh mTriMesh;
-    FlexCollisionSDF mSDF;
-};
 static_assert(sizeof(FlexCollisionGeometry)==16 && __alignof(FlexCollisionGeometry)==8,"collision geometry");
 namespace NVFlex {
     namespace timer { class CPU; }

@@ -9,6 +9,8 @@
 #include "shared/ManagedObject.h"
 #include "TESForm.h"
 #include "BaseFormComponent.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSEquipSlot.h"
 
 // @f4 0x14013f3b0
 namespace ns_BGSEquipType_ctor {
@@ -152,7 +154,6 @@ void* fn_14013f4c0(Form_14013f4c0* f) {
 // @f4 0x14013f630
 namespace ns_BGSEquipType_GetEquipSlotForForm {
 // BGSEquipType_GetEquipSlotForForm  // src: PDB 1.10.155 (BGSEquipType::GetEquipSlotForForm)
-class TESForm;
 
 class BGSEquipType {
 public:
@@ -180,7 +181,6 @@ void* BGSEquipType_GetEquipSlotForForm(TESForm* form, TESForm* target)
 
 // @f4 0x14013f670
 namespace ns_BGSEquipType_GetEquipSlot_BGSObjectInstance {
-class TBO_InstanceData;
 class BGSEquipSlot;
 
 struct BGSObjectInstance
@@ -314,7 +314,6 @@ public:
     int8_t eWeaponType;
 };
 
-class BGSEquipSlot;
 
 class BGSEquipType : public BaseFormComponent_13f770
 {

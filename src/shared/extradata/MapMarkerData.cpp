@@ -284,7 +284,6 @@ bool MapMarkerData_GetHidden(const Flags* apThis)
 }   // namespace ns_MapMarkerData_GetHidden
 
 // @f4 0x1400deab0
-namespace ns_MapMarkerData_SetHidden {
 // class key unknown (no RTTI)
 class MapMarkerData {
 public:
@@ -303,7 +302,6 @@ void MapMarkerData::SetHidden(bool set)
         flags &= ~0x4;
     }
 }
-}   // namespace ns_MapMarkerData_SetHidden
 
 // @f4 0x1400dead0
 namespace ns_MapMarkerData_GetMarkerType {

@@ -5,6 +5,7 @@
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x140c73b00
 namespace ns_MagicUtilities_CanBeReanimated {
@@ -21,7 +22,6 @@ namespace BGSBodyPartDefs
         LIMB_RIGHTLEG1 = 13
     };
 }
-class TESObjectCELL;
 
 class ExtraDataList;
 

@@ -14,20 +14,23 @@
 #include "BSFixedString.h"
 #include "shared/BGSEquipIndex.h"
 #include "BSTSingletonImplicit.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BGSAction.h"
+#include "types/BSAnimationGraphChannel.h"
+#include "types/BSAnimationGraphManager.h"
+#include "types/BShkbAnimationGraph.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
 }
 class BGSInventoryList;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 class ExtraDataList;
 struct LOADED_REF_DATA;
 class TESObjectCELL;
 namespace BGSInventoryListEvent {
     struct Event;
 }
-class BGSAction;
 
 enum GUN_STATE { };   // enumerator names are not in the PDB facts: values below are the game's numbers
 
@@ -41,9 +44,6 @@ public:
 };
 
 // IAnimationGraphManagerHolder.h copy (shared header text), slot 18 corrected
-class BSAnimationGraphChannel;
-class BSAnimationGraphManager;
-class BShkbAnimationGraph;
 template<class T0> class BSScrapArray;
 template<class T0, template<class> class T1> class BSTSmartPointer;
 template<class T0> struct BSTSmartPointerIntrusiveRefCount;

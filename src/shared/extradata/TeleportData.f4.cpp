@@ -8,17 +8,12 @@
 #include "Setting.h"
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
+#include "types/BSFixedStringCS.h"
 
 // @f4 0x1400e0020
 namespace ns_DoorTeleportData_GetTeleportCellMapName {
 class TESObjectCELL;
 
-// src: PC_PDB_2019 (BSFixedStringCS)
-class BSFixedStringCS
-{
-public:
-    const char* pString;
-};
 
 // src: PC_PDB_2019 (BGSLocalizedString; 8 bytes)
 class BGSLocalizedString

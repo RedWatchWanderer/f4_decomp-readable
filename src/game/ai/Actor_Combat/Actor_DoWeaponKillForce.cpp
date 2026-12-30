@@ -24,18 +24,18 @@
 #include "TESForm.h"
 #include "BSTSingletonImplicit.h"
 #include "ActorValue.h"
+#include "AIProcess.h"
+#include "types/ActorMagicCaster.h"
+#include "types/ActorMover.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSLocation.h"
+#include "types/BSMovementDataChangedEvent.h"
+#include "types/BSSubGraphActivationUpdate.h"
 
-class AIProcess;
 class HitData;
 class NiAVObject;
 struct ActorCPMEvent;
-class ActorMagicCaster;
-class ActorMover;
-class BGSDialogueBranch;
-class BGSKeyword;
-class BGSLocation;
-struct BSMovementDataChangedEvent;
-struct BSSubGraphActivationUpdate;
 class BSTransformDeltaEvent;
 class BipedAnim;
 struct CastPowerItem;
@@ -143,10 +143,6 @@ public:
     void UpdateSelected(NiUpdateData& arData);
 };
 
-class AIProcess {
-public:
-    bool GetAllowDeathForce() const;
-};
 
 class CombatFormulas {
 public:

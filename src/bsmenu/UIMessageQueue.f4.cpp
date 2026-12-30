@@ -7,6 +7,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "BSTSingletonSDM.h"
+#include "types/UIMessage.h"
 
 // @f4 0x14204cb90
 namespace ns_UIMessageQueue_AddMessage {
@@ -255,11 +256,6 @@ public:
     BSTArrayBase base;
 };
 
-// A message to a menu.  src: RTTI
-class UIMessage {
-public:
-    virtual ~UIMessage();
-};
 
 
 // The queue of messages waiting for the menus.  src: PC_PDB_2019 UIMessageQueue

@@ -12,6 +12,13 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/RefPtr.h"
+#include "types/BGSInventoryItem.h"
+#include "types/TESFullName.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/TESIcon.h"
+#include "types/BGSMessageIcon.h"
+#include "types/ScrapHeap.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x14030c560
 namespace ns_TESAmmo_lambda_3763db3e_ctor {
@@ -951,7 +958,6 @@ struct AmmoStackVisitor {
     TESAmmo*& ammo;
     float& healthMult;
 };
-class BGSInventoryItem;
 extern const float real_3f800000;
 bool BGSInventoryItem_ForEachStack_lambda_6d0ff646(const BGSInventoryItem*, const AmmoStackVisitor&);
 class TESObjectREFR : public TESForm {
@@ -1053,37 +1059,9 @@ public:
     unsigned char unknown020[0x48];
 };
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
 
-    unsigned char unknown008[0x8];
-};
 
-class BGSModelMaterialSwap
-{
-public:
-    virtual ~BGSModelMaterialSwap();
 
-    unsigned char unknown008[0x38];
-};
-
-class TESIcon
-{
-public:
-    virtual ~TESIcon();
-
-    unsigned char unknown008[0x8];
-};
-
-class BGSMessageIcon
-{
-public:
-    virtual ~BGSMessageIcon();
-
-    unsigned char unknown008[0x10];
-};
 
 class TESValueForm
 {
@@ -2442,7 +2420,6 @@ protected:
 };
 
 // src: PC_PDB_2019 (class name).  Reasoned layout.
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void Deallocate();
@@ -2762,7 +2739,6 @@ namespace ns_TESAmmo_GetPlayable {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-class TBO_InstanceData;
 
 // Private stand-ins until include/ has the types; data after CommonLibF4 TESBoundObjects.h (flags read unsigned,
 // as the code reads them).

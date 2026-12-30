@@ -115,7 +115,6 @@ hkTypeManager::Type* hkTypeManager::copyType(Type* type)
 }   // namespace ns_hkTypeManager_copyType
 
 // @f4 0x141936a30
-namespace ns_hkTypeManager_replaceTerminal {
 // hkTypeManager::replaceTerminal
 // src: PC_PDB_2019 0x141936a30
 
@@ -147,7 +146,6 @@ hkTypeManager::Type* hkTypeManager::replaceTerminal(Type* type, Type* newTermina
     }
     return result;
 }
-}   // namespace ns_hkTypeManager_replaceTerminal
 
 // @f4 0x1419372e0
 namespace ns_hkTypeManager_ctor {

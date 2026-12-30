@@ -6,6 +6,7 @@
 #include "BSTArray_inst.h"
 #include "BSTSingletonSDM.h"
 #include <new>
+#include "types/BGSKeyword.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
@@ -90,7 +91,6 @@ public:
     iTargetTime = (__int64)(BSPrecisionTimer_fFrequencyMS * limit);
   }
 };
-class BGSKeyword;
 class BGSStoryEvent {
 public:
   unsigned uiID, uiIndex;

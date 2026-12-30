@@ -4,24 +4,13 @@
 #include "Workshop_WorkshopMenuNode.h"
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSPickupPutdownSounds.h"
+#include "types/TESDescription.h"
 
 class BGSComponent;
-class BGSSoundDescriptorForm;
 
-// src: RTTI and the recipe's component layout
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-    BGSSoundDescriptorForm* pickupSound;
-    BGSSoundDescriptorForm* putdownSound;
-};
 
-// src: RTTI and the recipe's component layout
-class TESDescription : public BaseFormComponent
-{
-    unsigned int fileOffset;
-    unsigned int chunkOffset;
-    unsigned int descriptionTextID;
-};
 
 namespace BGSTypedFormValuePair
 {

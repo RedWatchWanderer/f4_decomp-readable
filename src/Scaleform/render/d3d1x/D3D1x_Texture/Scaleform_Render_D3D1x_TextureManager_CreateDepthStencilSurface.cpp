@@ -1,4 +1,11 @@
 #include "f4_common.h"
+#include "types/IUnknown.h"
+#include "types/DXGI_SAMPLE_DESC.h"
+#include "types/D3D11_TEXTURE2D_DESC.h"
+#include "types/ID3D11DeviceChild.h"
+#include "types/ID3D11Resource.h"
+#include "types/ID3D11Texture2D.h"
+#include "types/ID3D11DepthStencilView.h"
 
 // __declspec(novtable) (spelled as a macro so the lint sees these as class bodies)
 #define SF_NOVTABLE __declspec(novtable)
@@ -7,54 +14,12 @@
 extern const void* const Scaleform_Render_DepthStencilSurface_vftable[];
 extern const void* const Scaleform_Render_D3D1x_DepthStencilSurface_vftable[];
 
-struct IUnknown
-{
-    virtual long __stdcall QueryInterface(const void* riid, void** ppvObject) = 0;
-    virtual unsigned long __stdcall AddRef() = 0;
-    virtual unsigned long __stdcall Release() = 0;
-};
 
-struct DXGI_SAMPLE_DESC
-{
-    unsigned int Count;
-    unsigned int Quality;
-};
 
-struct D3D11_TEXTURE2D_DESC
-{
-    unsigned int Width;
-    unsigned int Height;
-    unsigned int MipLevels;
-    unsigned int ArraySize;
-    int Format;
-    DXGI_SAMPLE_DESC SampleDesc;
-    int Usage;
-    unsigned int BindFlags;
-    unsigned int CPUAccessFlags;
-    unsigned int MiscFlags;
-};
 
-struct ID3D11DeviceChild : public IUnknown
-{
-    virtual void __stdcall GetDevice() = 0;
-    virtual void __stdcall GetPrivateData() = 0;
-    virtual void __stdcall SetPrivateData() = 0;
-    virtual void __stdcall SetPrivateDataInterface() = 0;
-};
 
-struct ID3D11Resource : public ID3D11DeviceChild
-{
-    virtual void __stdcall GetType() = 0;
-    virtual void __stdcall SetEvictionPriority() = 0;
-    virtual void __stdcall GetEvictionPriority() = 0;
-};
 
-struct ID3D11Texture2D : public ID3D11Resource
-{
-    virtual void __stdcall GetDesc(D3D11_TEXTURE2D_DESC* pDesc) = 0;
-};
 
-struct ID3D11DepthStencilView;
 
 namespace Scaleform
 {

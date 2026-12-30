@@ -22,6 +22,7 @@
 #include "shared/CombatPathingGoalPolicy.h"
 #include "BSScrapArray.h"
 #include "shared/CombatPathingSearchPolicyStandard.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x141092190
 namespace ns_CombatTargetLocation_CheckPoint {
@@ -374,7 +375,6 @@ class CombatTargetArc : public CombatTargetLocationAngle {
 public:
   CombatArcReservation *reservation;
 };
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
   ScrapHeap* pScrapHeap;
@@ -758,7 +758,6 @@ class CombatTargetArc : public CombatTargetLocationAngle {
 public:
   CombatArcReservation *reservation;
 };
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
   ScrapHeap* pScrapHeap;
@@ -2112,12 +2111,6 @@ extern SettingT<GameSettingCollection> fCombatTargetLocationWidthMin; // min ang
 extern SettingT<GameSettingCollection> fCombatTargetLocationWidthMax; // max angle, degrees (180)
 extern const float DEG_1_CombatTargetMap; // DEG_1
 
-class Actor
-{
-public:
-    float GetRadius() const;
-    float GetWidth() const; // GetActorWidthOrRefDiameter
-};
 
 class CombatTargetLocationSearch
 {

@@ -10,20 +10,17 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "havok_base.h"
+#include "types/hkStreamReader.h"
+#include "types/hkProcessContext.h"
+#include "types/hkProcessHandler.h"
 
 // @f4 0x141a775e0
 namespace ns_hkServerProcessHandler_dtor {
-class hkStreamReader
-{
-public:
-    virtual ~hkStreamReader() throw() {}
-};
 class hkDisplayHandler
 {
 public:
     virtual ~hkDisplayHandler() throw() {}
 };
-class hkProcessContext;
 
 class hkProcessHandler
 {
@@ -382,7 +379,6 @@ namespace hkMemUtil {
 
 
 
-class hkProcessContext;
 
 class hkDisplaySerializeIStream;
 class hkDisplaySerializeOStream;
@@ -398,12 +394,6 @@ public:
     void* pUnknown28;
 };
 
-class hkProcessHandler {
-public:
-    virtual ~hkProcessHandler();
-    virtual hkResult createProcess(int tag) = 0;
-    virtual hkResult deleteProcess(int tag) = 0;
-};
 
 class hkCommandRouter {
 public:
@@ -633,12 +623,6 @@ struct hkResult
 };
 
 
-class hkProcessHandler
-{
-public:
-    virtual ~hkProcessHandler();
-    virtual hkResult registerProcess(const char* name, int id);
-};
 
 class hkProcess
 {
@@ -1141,7 +1125,6 @@ void hkServerProcessHandler_getProcessName()
 }
 
 // @f4 0x141a78320
-namespace ns_hkServerProcessHandler_getProcessTag {
 extern int hkServerProcessHandler_m_tag;
 
 class hkServerProcessHandler {
@@ -1153,7 +1136,6 @@ public:
 int hkServerProcessHandler::getProcessTag() {
     return hkServerProcessHandler_m_tag;
 }
-}   // namespace ns_hkServerProcessHandler_getProcessTag
 
 // @f4 0x141a78330
 namespace ns_hkArray_hkProcess_hkContainerHeapAllocator_pushBack {

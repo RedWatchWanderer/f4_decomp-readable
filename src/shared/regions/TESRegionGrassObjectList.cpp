@@ -9,13 +9,12 @@
 #include "TESForm.h"
 #include <string.h>
 #include "shared/ListNode.h"
+#include "types/TESRegionGrassObject.h"
 
 // @f4 0x140291550
-namespace ns_TESRegionGrassObjectList_ctor {
 struct SimpleListHead { SimpleListHead() : head(0), tail(0) {} void* head; void* tail; };
 class TESRegionGrassObjectList : public SimpleListHead { public: TESRegionGrassObjectList(bool owns); virtual ~TESRegionGrassObjectList(); bool ownsObjects; uint32_t count; };
 TESRegionGrassObjectList::TESRegionGrassObjectList(bool owns) : ownsObjects(owns), count(0) {}
-}   // namespace ns_TESRegionGrassObjectList_ctor
 
 // @f4 0x140291580
 namespace ns_TESRegionGrassObjectList_dtor {
@@ -278,16 +277,6 @@ Object* List::TESRegionGrassObjectList_Find(int required,int optional){Node* it=
 
 // @f4 0x140291a40
 namespace ns_TESRegionGrassObjectList_Copy {
-// src: PC_PDB_2019 class and Copy. Four virtual methods precede Copy after the destructor.
-class TESRegionGrassObject {
-public:
-    virtual ~TESRegionGrassObject();
-    virtual void UnidentifiedVirtual1();
-    virtual void UnidentifiedVirtual2();
-    virtual void UnidentifiedVirtual3();
-    virtual void UnidentifiedVirtual4();
-    virtual TESRegionGrassObject* Copy(TESRegionGrassObject* apCopyInto) const;
-};
 
 // src: Reasoned name for the list's node type.
 typedef BSSimpleList<TESRegionGrassObject*> GrassObjectNode;

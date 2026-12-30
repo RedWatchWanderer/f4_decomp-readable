@@ -10,6 +10,12 @@
 #include "BSFixedString.h"
 #include <emmintrin.h>
 #include <string.h>
+#include "types/NiProperty.h"
+#include "types/NiNode.h"
+#include "types/BSGeometry.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/ScrapHeap.h"
 
 // The aliases, triangle and texture types, and unbound helper names are ours.
 // The target uses the six recorded local names. Other local names are ours.
@@ -67,8 +73,6 @@ static inline unsigned vertexStream(VertexDesc desc, VertexDesc mask) {
     return (desc & (mask << 10)) ? 1u : ~0u;
 }
 
-// src: PC_PDB_2019. Stand-ins through the last member needed.
-class NiProperty : public NiObjectNET {};
 class BSShaderProperty : public NiProperty {
 public:
     float fAlpha;
@@ -77,30 +81,7 @@ public:
     // Q14: Test the masked flags with an unsigned greater-than comparison.
     bool doubleSided() const { return (ulFlags & 0x1000000000ULL) > 0; }
 };
-class NiNode;
 namespace BSSkin { class Instance; }
-class BSGeometry : public NiAVObject {
-public:
-    NiBound kModelBound;
-    NiPointer<NiProperty> spProperties[2];
-    NiPointer<BSSkin::Instance> spSkinInstance;
-    void *pRendererData;
-    VertexDesc uiVertexDesc;
-    Byte ucType;
-    bool Registered;
-    VertexDesc GetVertexDesc() const;
-};
-class __declspec(align(16)) BSTriShape : public BSGeometry {
-public:
-    unsigned TriangleCount;
-    unsigned short VertexCount;
-};
-class BSDynamicTriShape : public BSTriShape {
-public:
-    unsigned uiDynamicDataSize;
-    const void *LockDynamicDataForRead(); // LockDynamicDataForRead
-    void UnlockDynamicData();
-};
 
 static inline Vector unpackNormal(unsigned packed, Vector scale, Vector bias) {
     const Byte* component = reinterpret_cast<const Byte*>(&packed);
@@ -173,11 +154,6 @@ public:
 extern Renderer gRenderer;
 }
 
-class ScrapHeap {
-public:
-    void *Allocate(size_t, size_t);
-    void Deallocate(void *);
-};
 extern NiPoint2 NiPoint2_ZERO;
 
 // Q14: Name the XYZ mask and both products. Reuse the first shuffles for the second pair.

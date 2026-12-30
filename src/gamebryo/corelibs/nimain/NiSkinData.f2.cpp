@@ -8,7 +8,6 @@
 #include "NiObject.h"
 
 // @f4 0x141bcccb0
-namespace ns_NiSkinData_IsEqual {
 // src: PC_PDB_2019 0x141bcccb0
 
 
@@ -107,7 +106,6 @@ bool NiSkinData::IsEqual(NiObject* pkObject) {
 
     return true;
 }
-}   // namespace ns_NiSkinData_IsEqual
 
 // @f4 0x142aefc60
 extern "C" float real_3f758559;

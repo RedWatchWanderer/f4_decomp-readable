@@ -5,37 +5,20 @@
 #include <float.h>
 #include "NiTransform.h"
 #include "shared/NiBoundingVolume.h"
+#include "types/NiStream.h"
+#include "types/NiBox.h"
+#include "types/NiSphere.h"
+#include "types/NiBoxBV.h"
+#include "types/NiIntersector.h"
 
 // @f4 0x141bfbfa0
 namespace ns_NiBoxSphereIntersector_ctor {
 // src: PC_PDB_2019 0x141bfbfa0 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
-class NiStream;
-
-// src: PDB 1.10.155 (members)
-class NiBox
-{
-public:
-    NiPoint3 m_kCenter;
-    NiPoint3 m_akAxis[3];
-    float m_afExtent[3];
-};
-
-// src: PDB 1.10.155 (members)
-class NiSphere
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 
-// src: PDB 1.10.155 (base, member)
-class NiBoxBV : public NiBoundingVolume
-{
-private:
-    NiBox m_kBox;
-};
+
+
 
 // src: PDB 1.10.155 (base, member, GetRadius)
 class NiSphereBV : public NiBoundingVolume
@@ -208,35 +191,6 @@ public:
                          float& fBoxParam2);
 };
 
-// src: PDB 1.10.155 (members, virtual slots 0 to 4 and their names)
-class NiIntersector
-{
-public:
-    enum IntersectionType
-    {
-        IT_INVALID = 0,
-        IT_EMPTY = 1,
-        IT_CONTACT = 2,
-        IT_OVERLAP = 3
-    };
-
-    virtual ~NiIntersector();
-    virtual void Test(const NiPoint3&, const NiPoint3&);
-    virtual void Find(const NiPoint3&, const NiPoint3&);
-    virtual float Pseudodistance(const NiPoint3&, const NiPoint3&, float) const = 0;
-    virtual void ComputeContactInformation(const NiPoint3&, const NiPoint3&) = 0;
-
-protected:
-    float m_fMaxTime;
-    float m_fDerivativeTimeStep;
-    float m_fInvDerivativeTimeStep;
-    float m_fPseudodistanceThreshold;
-    int m_iMaxIterations;
-    IntersectionType m_eIntersectionType;
-    float m_fContactTime;
-    NiPoint3 m_kContactPoint;
-    NiPoint3 m_kContactNormal;
-};
 
 // src: PDB 1.10.155 (base, members, Pseudodistance and its parameters)
 class NiBoxSphereIntersector : public NiIntersector

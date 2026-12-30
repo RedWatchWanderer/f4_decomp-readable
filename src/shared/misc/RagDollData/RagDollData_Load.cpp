@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "types/RagDollBone.h"
 
 // The engine heap.  src: f4decomp_symbols.json (MemoryManager members)
 class MemoryManager {
@@ -84,12 +85,6 @@ public:
 };
 
 
-// One bone of a stored ragdoll pose.  src: PC_PDB_2019 RagDollBone
-struct RagDollBone {
-    char iBoneID;
-    NiPoint3 BonePos;
-    NiPoint3 BoneRot;
-};
 
 // A stored ragdoll pose.  src: PC_PDB_2019 RagDollData
 class RagDollData {

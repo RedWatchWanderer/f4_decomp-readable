@@ -163,7 +163,6 @@ void NiQuatTransform::Invert(NiQuatTransform& kDest) const
 }   // namespace ns_NiQuatTransform_Invert
 
 // @f4 0x141c1bb80
-namespace ns_NiQuatTransform_HierInvert {
 // src: PC_PDB_2019 0x141c1bb80 (Gamebryo/CoreLibs/NiAnimation/NiQuatTransform.cpp)
 // NiQuatTransform::HierInvert: the inverse transform; invalid components (-FLT_MAX) stay invalid.
 
@@ -270,7 +269,6 @@ void NiQuatTransform::HierInvert(NiQuatTransform& kDest) const
         kDest.m_kTranslate.z = _mm_cvtss_f32(_mm_shuffle_ps(v, v, 0xaa));
     }
 }
-}   // namespace ns_NiQuatTransform_HierInvert
 
 // @f4 0x141c1bd40
 namespace ns_NiQuatTransform_HierApply {

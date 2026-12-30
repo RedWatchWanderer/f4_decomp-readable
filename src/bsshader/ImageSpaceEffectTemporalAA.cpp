@@ -3,41 +3,23 @@
 #include "Setting.h"
 #include "shared/NiTPrimitiveArray.h"
 #include "shared/ImageSpaceEffectParam.h"
+#include "types/IUnknown.h"
+#include "types/ID3D11Resource.h"
+#include "types/ID3D11View.h"
+#include "types/NV_GET_CURRENT_SLI_STATE.h"
+#include "types/BSTriShape.h"
+#include "types/ImageSpaceTexture.h"
 
 // @f4 0x142874940
 namespace ns_ImageSpaceEffectTemporalAA_Render {
 
-// The Direct3D 11 interfaces this unit calls through (vtable order of d3d11.h).
-struct IUnknown {
-    virtual long QueryInterface(const void* riid, void** ppvObject) = 0;
-    virtual unsigned long AddRef() = 0;
-    virtual unsigned long Release() = 0;
-};
 
-struct ID3D11Resource : IUnknown {
-};
 
-struct ID3D11View : IUnknown {
-    virtual void GetDevice(void** ppDevice) = 0;
-    virtual long GetPrivateData(const void* guid, unsigned int* pDataSize, void* pData) = 0;
-    virtual long SetPrivateData(const void* guid, unsigned int DataSize, const void* pData) = 0;
-    virtual long SetPrivateDataInterface(const void* guid, const IUnknown* pData) = 0;
-    virtual void GetResource(ID3D11Resource** ppResource) = 0;
-};
 
 // NVAPI (nvapi.h declarations, only what this unit uses)
 struct NVDX_ObjectHandle__;
 typedef NVDX_ObjectHandle__* NVDX_ObjectHandle;
 
-struct NV_GET_CURRENT_SLI_STATE {
-    unsigned int version;
-    unsigned int maxNumAFRGroups;
-    unsigned int numAFRGroups;
-    unsigned int currentAFRIndex;
-    unsigned int nextFrameAFRIndex;
-    unsigned int previousFrameAFRIndex;
-    unsigned int bIsCurAFRGroupNew;
-};
 
 extern "C" {
 int NvAPI_D3D_GetCurrentSLIState(IUnknown* pDevice, NV_GET_CURRENT_SLI_STATE* pSliState);
@@ -67,10 +49,8 @@ extern uint32_t ImageSpaceEffectTemporalAA_MaskS;                               
 extern bool ImageSpaceEffectTemporalAA_HandleSceneChangeS;                              // reset the temporal history this frame
 extern uint32_t BSGraphics_gState_iCurrentFrameOffset;                               // temporal frame parity
 
-class BSTriShape;
 
 // src: PC_PDB_2019 (class name)
-class ImageSpaceTexture;
 
 // An ImageSpaceTexture target getter (bound in the shared symbol map)
 uint32_t ImageSpaceTexture_GetRenderTarget(ImageSpaceTexture* texture);

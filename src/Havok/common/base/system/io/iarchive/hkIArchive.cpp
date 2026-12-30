@@ -6,6 +6,7 @@
 #include "shared/HkReferencedObject.h"
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 #include "havok_base.h"
+#include "types/hkStreamReader.h"
 
 // @f4 0x141941100
 namespace ns_hkIArchive_ctor_hkStreamReader {
@@ -171,18 +172,8 @@ void hkIArchive::readArrayFloat32(double* buf, int nelem)
 }   // namespace ns_hkIArchive_readArrayFloat32
 
 // @f4 0x1419413e0
-namespace ns_hkIArchive_readArrayGeneric {
 // src: PC_PDB_2019 0x1419413e0
 
-class hkStreamReader {
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject();
-    virtual void isOk();
-    virtual int read(void* buf, int nbytes);
-};
 
 class hkIArchive {
 public:
@@ -231,7 +222,6 @@ void hkIArchive::readArrayGeneric(void* array, int elemSize, int numElem) {
         }
     }
 }
-}   // namespace ns_hkIArchive_readArrayGeneric
 
 // @f4 0x141941500
 namespace ns_hkIArchive_readRaw {

@@ -7,6 +7,7 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
+#include "types/BaseExtraList.h"
 
 // @f4 0x1409ce860
 namespace ns_PowerArmor_SwitchFromPowerArmorFurnitureLoaded {
@@ -65,14 +66,6 @@ public:
     bool bUse;
 };
 
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(uint8_t type) const;
-
-    BSExtraData* head;
-    BSExtraData** tail;
-    void* presence;
-};
 
 class ExtraDataList {
 public:

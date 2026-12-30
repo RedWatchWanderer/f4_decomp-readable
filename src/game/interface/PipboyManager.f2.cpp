@@ -16,16 +16,19 @@
 #include "shared/BSTPointDefaultOps.h"
 #include "BSSoundHandle.h"
 #include "TESObjectREFR.h"
+#include "types/ButtonEvent.h"
+#include "types/CharacterEvent.h"
+#include "types/CursorMoveEvent.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSTriShape.h"
+#include "types/BSInputDeviceManager.h"
 
 // @f4 0x140c20210
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
 namespace ns_PipboyManager_HandleEvent_MouseMoveEvent {
 #define NIPOINT2_SPECIAL_MEMBERS
 
-class ButtonEvent;
-class CharacterEvent;
 class MouseMoveEvent;
-class CursorMoveEvent;
 class ThumbstickEvent;
 class DeviceConnectEvent;
 class KinectEvent;
@@ -116,12 +119,9 @@ namespace InventoryInterface
     };
 }
 
-struct BSAnimationGraphEvent;
-class BSTriShape;
 class BGSNote;
 class BGSTerminal;
 class TESBoundObject;
-class BSInputDeviceManager;
 
 // src: PC_PDB_2019 0x140c20210 for the member type. The pointer layout follows the texture specialization.
 template <>

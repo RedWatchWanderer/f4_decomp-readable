@@ -14,8 +14,10 @@
 #include "BSPointerHandle.h"
 #include "Actor.h"
 #include "AITimeStamp.h"
+#include "types/BGSSoundCategorySnapshot.h"
+#include "BSSoundHandle.h"
+#include "types/PlayerCamera.h"
 
-class Actor;
 class BGSLoadFormBuffer
 {
 public:
@@ -27,8 +29,6 @@ public:
 };
 
 static_assert(sizeof(BGSLoadFormBuffer) == 0x50, "load buffer extent");
-class BGSSoundCategorySnapshot;
-class BSSoundHandle;
 class PlayerCharacter
 {
 public:
@@ -432,11 +432,6 @@ static __forceinline void ClearPlayerQuestTargetStorage(PlayerCharacter& player)
     lock.Unlock();
 }
 
-class PlayerCamera
-{
-public:
-    void Revert(BGSLoadFormBuffer*);
-};
 
 class PlayerAutoAimActorEvent;
 class TeleportPath

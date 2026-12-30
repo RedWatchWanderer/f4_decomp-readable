@@ -10,6 +10,7 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "shared/BSAudio.h"
+#include "types/BSGameSound.h"
 
 // @f4 0x141af0f20
 namespace ns_BSNullImplAudio_Init {
@@ -143,12 +144,6 @@ namespace BSResource
     };
 }
 
-class BSGameSound
-{
-public:
-    virtual ~BSGameSound();
-    char pad08[0xc0];
-};
 
 class BSNullImplGameSound : public BSGameSound
 {
@@ -184,12 +179,6 @@ struct MemoryContextScope {
     int32_t saved;
 };
 
-// src: PC_PDB_2019 0x141af10e0
-class BSGameSound {
-public:
-    virtual void VSlot00();         // src: reasoned
-    virtual ~BSGameSound();         // src: reasoned
-};
 
 
 // src: PC_PDB_2019 0x141af10e0

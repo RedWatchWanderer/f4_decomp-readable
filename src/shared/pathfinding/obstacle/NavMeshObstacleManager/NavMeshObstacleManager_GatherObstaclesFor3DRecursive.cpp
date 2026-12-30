@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include <new>
 #include "NiPointer.h"
+#include "types/NiRTTI.h"
 
 
 namespace BSContainer
@@ -19,7 +20,6 @@ enum ForEachResult
 }
 
 class NiNode;
-class NiRTTI;
 
 // src: PC_PDB_2019 (NiObject: GetRTTI and the IsNode pair follow the NiRefObject slots)
 class NiAVObject : public NiObject

@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkGeometry.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x141658b00
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -11,7 +13,6 @@ namespace ns_hknpCapsuleShape_buildSurfaceGeometry {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define g_vectorfConstants g_vectorfConstants_2
 
-struct hkGeometry;
 struct hkStridedVertices {
     const float *m_vertices;
     int m_numVertices, m_striding;
@@ -39,7 +40,6 @@ public:
     static void octahedronToNormal(const hkVector4f &, hkVector4f &);
 };
 
-class hkRefCountedProperties;
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
 public:
     hkUint16 m_flags;

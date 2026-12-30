@@ -5,6 +5,8 @@
 #include "NiTransform.h"
 #include "BSSoundHandle.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSAddonNodeSoundHandleExtra.h"
 
 // @f4-second-body 0x140003110
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
@@ -24,16 +26,6 @@ __forceinline void operator delete(void* apPtr)
 
 class NiAVObject;
 
-// src: PC_PDB_2019 0x1404bf060 (GetMaxAudibleDistance); src: PDB 1.10.155 (class; the size, 0x30)
-class BGSSoundDescriptorForm
-{
-public:
-    float GetMaxAudibleDistance() const;
-    // BGSSoundDescriptorForm::GetIsLoop: the shared map has no name at its address, so it is called through its placeholder.
-    bool GetIsLoop() const;
-
-    unsigned char unknown000[0x30];
-};
 
 // src: PC_PDB_2019 0x141accf70 (GetListenerDistanceSq); src: PDB 1.10.155 (class; the size, 0x238)
 class BSAudioManager
@@ -46,11 +38,6 @@ public:
     unsigned char unknown000[0x238];
 };
 
-// src: PDB 1.10.155 (class BGSAddonNodeSoundHandleExtra: the sound handle after its NiExtraData base; the size, 0x20)
-struct BGSAddonNodeSoundHandleExtra {
-    unsigned char unknown000[0x18];
-    BSSoundHandle SoundHandle;          // 0x18
-};
 
 // src: PDB 1.10.155 (class NiAVObject: the parent, the local and world transforms; the size, 0x120)
 class NiAVObject {

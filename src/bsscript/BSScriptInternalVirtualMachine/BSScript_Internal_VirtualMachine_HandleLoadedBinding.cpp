@@ -7,6 +7,7 @@
 #include <string.h>
 #include <new>
 #include "shared/BSIntToType.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 void* BSScript_Internal_AttachedScript_scalar_deleting_dtor(void* apThis, unsigned int auiFlags);
 
@@ -143,10 +144,6 @@ struct BSTScatterTableEntry : public TKVStorage<TLookup, TStored>
     BSTScatterTableEntry* pNext;
 };
 
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 template <class TLookup, class TStored, template <class, class> class TKVStorage, class THashPolicy, class TAllocator, unsigned int uiMinSize>
 struct BSTScatterTableTraits

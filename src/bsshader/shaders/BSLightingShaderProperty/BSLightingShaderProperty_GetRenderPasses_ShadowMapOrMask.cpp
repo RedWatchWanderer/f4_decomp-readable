@@ -1,6 +1,9 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include "shared/BSShader.h"
+#include "types/BSLight.h"
+#include "types/BSShaderPropertyLightData.h"
+#include "types/BSUtilityShader.h"
 
 // Files this thread's allocations under one memory context for the scope and restores it on exit.
 struct MemoryContextScope
@@ -18,7 +21,6 @@ void operator delete[](void* pMemory);
 
 extern void* BSShaderManager_St_spClipVolumeGeom_m_pObject; // shadow-pass gate global
 
-class BSLight;
 class BSGeometry;
 class BSRenderPass;
 class BSShaderAccumulator;
@@ -32,14 +34,6 @@ public:
     float fLODFade; // 0x80
 };
 
-// src: PC_PDB_2019 class BSShaderPropertyLightData (shadow accumulator flags at 0x4)
-class BSShaderPropertyLightData
-{
-public:
-    char pad_0000[0x4];
-    uint32_t uiShadowAccumFlags; // 0x4
-    char pad_0008[0x20];
-};
 
 // src: PC_PDB_2019 class BSFadeNode (light data at 0x140, current fade at 0x1a0)
 class BSFadeNode
@@ -191,11 +185,6 @@ namespace BSGraphics
 extern BSGraphics::Renderer BSGraphics_gRenderer; // ?gRenderer@BSGraphics@@3VRenderer@1@A
 
 
-class BSUtilityShader : public BSShader
-{
-public:
-    void* CreateCommandBuffer(BSRenderPass* pPass);
-};
 extern BSUtilityShader* BSUtilityShader_pInstance;
 
 // src: PC_PDB_2019 BSLightingShaderProperty::GetRenderPasses_ShadowMapOrMask

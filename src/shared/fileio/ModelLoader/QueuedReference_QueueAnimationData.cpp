@@ -10,6 +10,7 @@
 #include "shared/FixedLengthMemoryManagementPol.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/SubgraphIdentifier.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // The thread-local memory context the game switches around allocations.
 extern __declspec(thread) unsigned etMemContextS;
@@ -33,9 +34,6 @@ template <class CharT, int N, class Pol> class BSStringT {
 template <unsigned N>
 class BSStaticStringT : public BSStringT<char, N, FixedLengthMemoryManagementPol> {};
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
-    void *Allocate(unsigned auiSize) const;
-};
 
 template <class T, class Alloc, unsigned N> class BSTObjectArena : public Alloc {
   public:

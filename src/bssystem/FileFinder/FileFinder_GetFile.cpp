@@ -1,22 +1,16 @@
 #include "f4_common.h"
+#include "types/FileFinder.h"
 typedef uint64_t vfunc_t(...);
 
 enum ARCHIVE_TYPE {};
 class ArchiveFile;
 class ArchiveManager;
-class FileFinder;
 class MemoryManager;
 void * AllocateDefaultAlignedBytes(unsigned __int64);
 uint8_t * FileFinder_GetFile_2(char *a1,uint32_t a2,uint32_t a3,uint32_t a4);
 class ArchiveManager {
 public:
     static ::ArchiveFile * GetFile(char const *, unsigned int, ::ARCHIVE_TYPE);
-};
-class FileFinder {
-public:
-    enum FILE_LOCATION {};
-public:
-    ::FileFinder::FILE_LOCATION Exist(char const *, char *, unsigned int, unsigned int);
 };
 class MemoryManager {
     friend uint8_t * ::FileFinder_GetFile_2(char *a1,uint32_t a2,uint32_t a3,uint32_t a4);

@@ -9,15 +9,15 @@
 #include "BSFixedString.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "TESObjectREFR.h"
+#include "types/BGSListForm.h"
+#include "types/CachedValues.h"
+#include "types/MiddleHighProcessData.h"
+#include "types/MiddleLowProcessData.h"
+#include "types/ObjectstoAcquire.h"
+#include "types/LipSynchAnim.h"
 
-class BGSListForm;
-class CachedValues;
-struct MiddleHighProcessData;
-struct MiddleLowProcessData;
-struct ObjectstoAcquire;
 class TESBoundObject;
 
-class LipSynchAnim;
 
 // The resource database traits of the lip-synch animations (private stand-ins for the BSResource templates).
 namespace LipSynchAnimDB

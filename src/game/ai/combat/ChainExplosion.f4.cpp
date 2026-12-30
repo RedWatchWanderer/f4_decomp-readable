@@ -19,6 +19,10 @@
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/Projectile.h"
+#include "types/TESObjectCELL.h"
+#include "types/CombatController.h"
 
 // @f4 0x140d20330
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -54,7 +58,6 @@ public:
 };
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 struct BeamProjectileImpactEvent;
 
@@ -189,8 +192,6 @@ ChainExplosion::~ChainExplosion()
 
 // @f4 0x140d20550
 namespace ns_ChainExplosion_SaveGame {
-class Actor : public TESObjectREFR {};
-class Projectile : public TESObjectREFR {};
 class BGSSaveGameBuffer;
 extern void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer *self, unsigned auiMinSize);
 extern void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer *self, const void *apData,
@@ -887,7 +888,6 @@ public:
       DeleteThis();
   }
 };
-class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   unsigned char referenceData[136];
@@ -936,7 +936,6 @@ public:
   }
   BGSObjectInstance &operator=(const BGSObjectInstance &);
 };
-class CombatController;
 class TESAmmo;
 class AlchemyItem;
 struct ProjectileLaunchData {

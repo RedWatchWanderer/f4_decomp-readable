@@ -19,12 +19,12 @@
 #include "shared/TESChildCell.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/HandleManager.h"
+#include "types/BSCompressedNavmeshBounds.h"
 
 class TESWorldSpace;
 class DoorTeleportData;
 class NavMeshInfo;
 class BSNavmeshInfo;
-class BSCompressedNavmeshBounds;
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount

@@ -19,6 +19,12 @@
 #include "shared/BSIntToType.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "NiPointer.h"
+#include "types/BGSBodyPartData.h"
+#include "types/BGSMaterialType.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "shared/TESObjectWEAP.h"
+#include "shared/BGSLocalizedString.h"
+#include "types/BGSKeywordForm.h"
 
 // @f4 0x140602d10
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -581,12 +587,8 @@ public:
 };
 
 // src: PC_PDB_2019 (TESRace, 1752 bytes; MorphSliders at +0x648)
-class BGSBodyPartData;
-class BGSMaterialType;
 class BGSArtObject;
 class BGSTextureSet;
-class BGSSoundDescriptorForm;
-class TESObjectWEAP;
 class TESQuest;
 class TESRace : public TESForm
 {
@@ -1372,11 +1374,6 @@ extern int FormatTextBuffer(char *apDest, size_t auiSize, const char *apFormat, 
 extern const char *GetFaceTintCategoryName(int aSlot);
 
 
-class BGSLocalizedString {
-public:
-  void SetString(const char *apData);
-  BSFixedString *pData;
-};
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned &aiCRC, unsigned __int64 auiData, unsigned aInitialValue);
@@ -1744,11 +1741,6 @@ public:
     virtual ~BGSKeywordForm_();
 };
 
-class BGSKeywordForm : public BGSKeywordForm_, public IKeywordFormBase {
-public:
-    void* pKeywords;
-    uint32_t uiNumKeywords;
-};
 
 class BGSAttackDataForm {
 public:

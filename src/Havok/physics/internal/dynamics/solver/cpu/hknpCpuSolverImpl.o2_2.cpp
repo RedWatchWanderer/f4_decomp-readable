@@ -4,6 +4,9 @@
 #include <new>
 #include <atomic>
 #include "hkPlanarPrelude.h"
+#include "types/hknpIdxRange.h"
+#include "types/hkUnionFind.h"
+#include "types/hknpCollisionCacheManager.h"
 
 // @f4 0x141a7c2b0
 namespace ns_hknpAddActiveBodyPairsProcess {
@@ -25,10 +28,6 @@ struct ProfileLog {
     ProfileEvent* m_end;     // +0x18
 };
 
-struct hknpIdxRange {
-    unsigned int m_start;
-    unsigned int m_length;
-};
 
 template <class T>
 class hknpGrid {
@@ -59,10 +58,6 @@ public:
     hkArray<hknpCdPairStream> m_threadData; // +0x140
 };
 
-class hkUnionFind {
-public:
-    int collapseTree();
-};
 
 class hknpDeactivationStepInfo {
 public:
@@ -113,7 +108,6 @@ class hknpDeactivationManager;
 
 // The world object the thread context points at; only the two members this
 // path reads are named.
-class hknpCollisionCacheManager;
 struct hknpWorld
 {
     unsigned char m_unknown0000[0x1f0];

@@ -3,7 +3,6 @@
 #include <math.h>
 
 // @f4 0x1420f1e90
-namespace ns_BSGFxShaderFXTarget_ShouldProvideQuads {
 namespace Scaleform {
 namespace Render {
 class Cxform {
@@ -124,4 +123,3 @@ bool BSGFxShaderFXTarget::ShouldProvideQuads() const
     }
     return bResult;
 }
-}   // namespace ns_BSGFxShaderFXTarget_ShouldProvideQuads

@@ -11,11 +11,11 @@
 #include "BSTEventSink.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "TESObjectREFR.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // @f4 0x140fa4220
 namespace ns_BeamProjectile_ctor {
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 struct Event;
 }
@@ -88,7 +88,6 @@ BeamProjectile::BeamProjectile() {
 // @f4 0x140fa4350
 namespace ns_BeamProjectile_ctor_ProjectileLaunchData {
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 struct Event;
 }

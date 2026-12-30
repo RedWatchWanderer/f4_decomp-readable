@@ -10,10 +10,10 @@
 #include "shared/RefObject.h"
 #include "shared/BSPathingRequest.h"
 #include "shared/BSTDerivedCreator.h"
+#include "types/IValidateGoalFunctor.h"
 
 // @f4 0x14078e5e0
 namespace ns_PathingRequestClosePoint_ctor {
-class IValidateGoalFunctor;
 
 template <class T>
 class BSTSmartPointer
@@ -753,7 +753,6 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 }   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequestClosePoint
 
 // @f4 0x14078ed80
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PathingRequestClosePoint {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -783,7 +782,6 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestClosePoint_Scalar
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PathingRequestClosePoint
 
 // @f4 0x14078edd0
 namespace ns_PathingRequestClosePoint_scalar_deleting_dtor {

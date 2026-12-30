@@ -306,29 +306,16 @@ int hkReferencedObject_getClassType()
 }   // namespace ns_hkReferencedObject_getClassType
 
 // @f4 0x1414ba340
-namespace ns_hkReferencedObject_deleteThisReferencedObject {
 // Havok base object types. The shared headers do not declare them.
 // src: PC_PDB_2019 0x1414ba340
 
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-protected:
-    virtual void deleteThisReferencedObject() const;
-
-public:
-    unsigned int m_memSizeAndRefCount; // 0x08
-};
 
 void hkReferencedObject::deleteThisReferencedObject() const
 {
     if (this)
         delete this;
 }
-}   // namespace ns_hkReferencedObject_deleteThisReferencedObject
 
 // @f4 0x1414ba360
 namespace ns_finishLoadedObjecthkBaseObject {

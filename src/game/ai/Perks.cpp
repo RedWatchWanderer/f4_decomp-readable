@@ -17,6 +17,8 @@
 #include "shared/RegistryKey.h"
 #include "Actor.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/BGSPerk.h"
+#include "types/PerkRankData.h"
 
 // @f4 0x1409c87e0
 namespace ns_Perks_lambda_3917b636_operator_call {
@@ -263,7 +265,6 @@ extern "C" void Perks_RemovePerk(Obj* self, void* arOwner, void* apPerk)
 
 // @f4 0x1409c8b80
 namespace ns_Perks_AddTemporaryPerk {
-class BGSPerk;
 
 struct ReferenceCountedPerk {
     BGSPerk* pPerk;
@@ -459,7 +460,6 @@ void Perks::ApplyPerksFromBase(Actor& arOwner)
 
 // @f4 0x1409c8e50
 namespace ns_Perks_DoRemovePerk {
-class BGSPerk;
 
 struct ReferenceCountedPerk {
     BGSPerk* pPerk;
@@ -538,9 +538,6 @@ void Perks::DoRemovePerk(Actor& arOwner, BGSPerk* apPerk, bool abTemporary) {
 // @f4 0x1409c9020
 namespace ns_Perks_SaveGame {
 
-class BGSPerk : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -665,8 +662,6 @@ void Perks::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 namespace ns_Perks_LoadGame {
 // Loads three perk lists from a save stream: perks with a rank, plain perks, and perks with a value.
 
-class BGSPerk : public TESForm {
-};
 
 struct PerkArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
@@ -962,8 +957,6 @@ bool Perks::AddPerkImpl(Actor& arOwner, BGSPerk* apPerk, unsigned char acRank)
 
 // @f4 0x1409c97f0
 namespace ns_Perks_RemovePerkImpl {
-class Actor;
-struct PerkRankData;
 
 namespace BSContainer
 {
@@ -1027,11 +1020,6 @@ public:
     void RemovePerk(Actor* apActor);
 };
 
-class Actor
-{
-public:
-    void ResetCachedValuesForPerk();
-};
 
 void RemoveFirstEqual_PerkRankData_BSTArrayHeapAllocator_PerkRankData(BSTArray<PerkRankData*>& arArray, PerkRankData* const& arValue);
 
@@ -1472,9 +1460,6 @@ bool IsInArray_PerkRankData_BSTArrayHeapAllocator_PerkRankData(const PointerArra
 
 // @f4 0x1409ca0b0
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSPerk {
-// src: RTTI
-class BGSPerk : public TESForm {
-};
 
 struct Reader;
 bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
@@ -2194,7 +2179,6 @@ bool BSTArray_BGSPerk_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_
 
 // @f4 0x1409caea0
 namespace ns_BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_SetSize {
-class BGSPerk;
 
 // The element type named by the PDB declaration of SetSize (a struct). Its layout is inferred, not a
 // PDB fact: 16 bytes, a perk pointer then a 32-bit reference count, both zeroed by the default

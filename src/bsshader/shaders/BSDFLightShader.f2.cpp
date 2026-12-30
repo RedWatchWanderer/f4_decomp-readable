@@ -15,6 +15,13 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "shared/BSShader.h"
+#include "types/D3D11_VIEWPORT.h"
+#include "types/D3D11_MAPPED_SUBRESOURCE.h"
+#include "types/ID3D11Resource.h"
+#include "types/BSLensFlareRenderData.h"
+#include "types/BSGeometry.h"
+#include "types/ImageSpaceBaseData.h"
+#include "types/ImageSpaceData.h"
 
 // @f4 0x1428c0780
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -34,15 +41,6 @@ struct NiTexture;
 #define NIPOINT3A_SPECIAL_MEMBERS
 struct ID3D11PixelShader;
 struct ID3D11VertexShader;
-struct D3D11_VIEWPORT {
-    float TopLeftX, TopLeftY, Width, Height, MinDepth, MaxDepth;
-};
-struct D3D11_MAPPED_SUBRESOURCE {
-    void *pData;
-    unsigned RowPitch;
-    unsigned DepthPitch;
-};
-struct ID3D11Resource {};
 struct ID3D11Buffer : ID3D11Resource {};
 enum D3D11_MAP { D3D11_MAP_WRITE_DISCARD = 4 };
 struct ID3D11DeviceContext {
@@ -124,7 +122,6 @@ struct NiPointLight : NiLight {
 };
 
 struct ShadowMapData;
-class BSLensFlareRenderData;
 struct BSLight : NiRefObject {
     virtual void SetLight(NiLight *light);
     virtual bool IsShadowLight() const;
@@ -295,7 +292,6 @@ struct TechniqueMap {
     uint64_t allocatorState;
     void *entries;
 };
-class BSGeometry;
 class BSDFLightShader : public BSShader {
   public:
     virtual void SetupGeometry(BSRenderPass *apCurrentPass);
@@ -449,16 +445,8 @@ extern BSGraphics::Renderer BSGraphics_gRenderer;
 inline BSGraphics::Renderer &BSGraphics::Renderer::GetSingleton() { return BSGraphics_gRenderer; }
 extern char ImageSpaceEffectHDR_spAdaptedLight;
 extern float BSShadowLight_fFadeDistanceSquared, BSShadowLight_fDirShadowDistance, BSShadowLight_fDepthBiasScale, BSShadowLight_fSunShadowBlend, BSShadowLight_fSecondSplitBiasScale;
-struct ImageSpaceBaseData {
-    float fHDRDataA[9], fCinematicDataA[3], fTintDataA[4], fDOFDataA[6];
-};
 struct ImageSpaceModData {
     float fDataA[20];
-};
-struct ImageSpaceData {
-    ImageSpaceBaseData kBaseData;
-    ImageSpaceModData kModData;
-    float fHighestTintAmount, fHighestFadeAmount;
 };
 static_assert(offsetof(ImageSpaceData, kModData) + 16 * sizeof(float) == 0x98, "directional scale field");
 struct AmbientTransforms {

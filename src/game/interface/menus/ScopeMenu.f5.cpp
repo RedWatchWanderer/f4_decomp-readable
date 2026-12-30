@@ -1,6 +1,23 @@
 // Functions of game/interface/menus/ScopeMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "types/InputEvent.h"
+#include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/ExtraDataList.h"
+#include "TESForm.h"
+#include "types/BGSLocation.h"
+#include "AIProcess.h"
+#include "types/ActorMover.h"
+#include "types/BGSKeyword.h"
+#include "types/TESPackage.h"
+#include "types/CombatController.h"
+#include "types/TESFaction.h"
+#include "types/BGSDialogueBranch.h"
+#include "types/CastPowerItem.h"
+#include "types/TESRace.h"
+#include "types/Perks.h"
+#include "types/BipedAnim.h"
 
 // @f4 0x140bb77b0
 namespace ns_ScopeMenu_HandleEvent {
@@ -20,7 +37,6 @@ public:
 };
 
 // The base of every input event.
-class InputEvent;
 class IDEvent
 {
 public:
@@ -52,25 +68,9 @@ enum DIALOGUE_SUBTYPE {};
 
 // A living form; the player is one.
 class TESFileArray;
-class TESObjectCELL;
 class TESBoundObject;
-class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
-class TESForm;
-class BGSLocation;
-class AIProcess;
-class ActorMover;
-class BGSKeyword;
 class MovementControllerNPC;
-class TESPackage;
-class CombatController;
-class TESFaction;
-class BGSDialogueBranch;
-class CastPowerItem;
-class TESRace;
-class Perks;
-class BipedAnim;
 class Actor
 {
 public:

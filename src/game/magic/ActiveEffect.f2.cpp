@@ -13,6 +13,8 @@
 #include "NiPointer.h"
 #include "TESObjectREFR.h"
 #include "Actor.h"
+#include "TESForm.h"
+#include "types/TESConditionItem.h"
 
 // @f4 0x140c4e230
 namespace ns_ActiveEffectFactory_CheckTargetLevelMagnitude {
@@ -57,7 +59,6 @@ struct TBO_InstanceData
     volatile long refCount;           // 0x08
 };
 
-class TESForm;
 struct BGSObjectInstance
 {
     TESForm* pForm;                      // 0x00
@@ -120,7 +121,6 @@ namespace ns_ActiveEffect_ctor {
 class ActiveEffect;
 class ActorValueInfo;
 class EffectSetting;
-class MagicTarget;
 class NiNode;
 class ReferenceEffect;
 class TESConditionItem;
@@ -738,7 +738,6 @@ public:
 };
 
 // src: PC_PDB_2019 (TESCondition)
-class TESConditionItem;
 class TESCondition
 {
 public:

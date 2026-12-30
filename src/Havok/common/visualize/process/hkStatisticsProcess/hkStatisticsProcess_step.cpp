@@ -6,8 +6,8 @@
 #endif
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
+#include "types/hkClass.h"
 
-class hkClass;
 class hkDebugDisplayHandler;
 class hkDisplaySerializeIStream;
 class hkDisplaySerializeOStream;

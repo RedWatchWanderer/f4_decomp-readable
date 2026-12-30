@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x141611750
 namespace ns_AddDataToBoundAnimArray {
@@ -32,7 +33,6 @@ struct BSTTuple {
 };
 
 // src: PC_PDB_2019 (class and member names).  Reasoned layout.
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void Deallocate();
@@ -87,7 +87,6 @@ namespace {
 
 // @f4 0x141612d80
 namespace ns_ArrayPartitionRecursive_BSFixedString_FirstObjectSortingFunctor {
-class ScrapHeap;
 
 template <class K, class V>
 struct BSTTuple {

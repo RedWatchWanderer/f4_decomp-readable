@@ -4,21 +4,13 @@
 #include "NiTransform.h"
 #include <DirectXMath.h>
 #include <math.h>
+#include "types/NiParticleInfo.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x141c773c0
 namespace ns_NiPSysRadialFieldModifier_Update {
 using namespace DirectX;
 
-class NiParticleInfo {
-public:
-    NiPoint3 m_kVelocity;
-    float m_fAge;
-    float m_fLifeSpan;
-    float m_fLastUpdate;
-    unsigned short m_usGeneration;
-    unsigned short m_usCode;
-    unsigned int unknown1C;
-};
 
 class NiPSysData {
 public:
@@ -28,7 +20,6 @@ public:
     NiParticleInfo* m_pkParticleInfo;  // 0x90
 };
 
-class NiColorA;
 
 class NiPSysRadialFieldModifier {
 public:

@@ -6,6 +6,10 @@
 #include <type_traits>
 #include "BSTSingletonSDM.h"
 #include "shared/BSInputEventUser.h"
+#include "types/CharacterEvent.h"
+#include "types/CursorMoveEvent.h"
+#include "types/DeviceConnectEvent.h"
+#include "types/BSInputEnableManager.h"
 
 // @f4 0x140a911d0
 namespace ns_HUDQuickContainerDataModel_HandleEvent {
@@ -13,9 +17,6 @@ namespace ns_HUDQuickContainerDataModel_HandleEvent {
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and layout of the stand-in types; untouched ranges
 // are gaps named by their offset)
 
-class CharacterEvent;
-class CursorMoveEvent;
-class DeviceConnectEvent;
 class KinectEvent;
 class MouseMoveEvent;
 class ThumbstickEvent;
@@ -279,12 +280,6 @@ public:
 // a .data global with no name in the shared map: the player (src: PDB 1.10.155)
 extern NiPointer<PlayerCharacter> pPlayer_2;
 
-// src: PDB 1.10.155 (class, OtherEventEnabled with its parameter)
-class BSInputEnableManager
-{
-public:
-    bool OtherEventEnabled(unsigned int auiOtherEventFlags) const;
-};
 
 // the singleton's instance pointer, read at its use through its placeholder because the checker binds only
 // placeholders: the zero-initialised static pinstanceS of the singleton base (src: PDB 1.10.155), which the game

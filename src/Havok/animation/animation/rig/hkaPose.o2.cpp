@@ -5,7 +5,6 @@
 #include <emmintrin.h>
 
 // @f4 0x1418bd9a0
-namespace ns_hkaPose_enforceSkeletonConstraintsModelSpace {
 struct hkaBone {
     hkStringPtr m_name;
     hkBool m_lockTranslation;
@@ -86,4 +85,3 @@ void hkaPose::enforceSkeletonConstraintsModelSpace()
         m_boneFlags[bone] &= ~F_BONE_TEMPORARY_MASK;
     }
 }
-}   // namespace ns_hkaPose_enforceSkeletonConstraintsModelSpace

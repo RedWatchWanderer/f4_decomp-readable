@@ -9,13 +9,16 @@
 #include "ActorValue.h"
 #include "NiAVObject.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 extern const __m128 DirectX_g_XMMask3;
 extern const __m128 DirectX_g_XMIdentityR3;
 
 class TESBoundObject;
 class TESFurniture;
-class bhkNPCollisionObject;
 
 class TESObjectCELL {
 public:
@@ -24,7 +27,6 @@ public:
   unsigned short sCellFlags;
 };
 
-class hkRefCountedProperties;
 
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
 public:
@@ -235,8 +237,6 @@ public:
   int m_initialCapacity;
 };
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Alloc, unsigned N> class BSTObjectArena : public Alloc {
 public:

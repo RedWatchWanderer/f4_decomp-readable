@@ -16,6 +16,7 @@
 #include "shared/BGSLocalizedString.h"
 #include "shared/BSDataBufferHeapAllocator.h"
 #include "shared/BSTDataBuffer.h"
+#include "types/BSFixedStringCS.h"
 
 // @f4 0x140050470
 namespace ns_BGSMod_Template_Item_Data_ClearName {
@@ -1840,8 +1841,6 @@ ManagedBufferCursor* BSStreamer_ScrapStreamer_ctor(ManagedBufferCursor* buffer, 
 }   // namespace ns_BSStreamer_ScrapStreamer_ctor
 
 // @f4 0x1400524a0
-namespace ns_TESFullName_ctor {
-struct BSFixedStringCS { const char* data; };
 extern void BGSLocalizedString_ctor(BSFixedStringCS* string);
 class TESFullName {
 public:
@@ -1855,7 +1854,6 @@ TESFullName::TESFullName()
 {
     BGSLocalizedString_ctor(&fullName);
 }
-}   // namespace ns_TESFullName_ctor
 
 // @f4 0x1400524d0
 namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_dtor {

@@ -1,10 +1,10 @@
+#include "types/hkCriticalSection.h"
 // src: PC_PDB_2019 0x141f2d8c0
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define hkVector4dComparison_maskToComparison_hkcdPlanarGeometry hkVector4dComparison_maskToComparison_hkcdPlanarSolid   // this unit's copy of the double mask table (SDK: static HK_ALIGN16 hkVector4dComparison_maskToComparison, hkSseVector4Comparison_D.inl:9), rebound as in verified 0x141ff5280
 extern "C" __declspec(align(16)) const long long hkVector4dComparison_maskToComparison_hkcdPlanarSolid[4*2];
 #include "hkPlanarPrelude.h"
 
-class hkCriticalSection;
 
 // src: Havok 2013.2 hkcdPlanarGeometryPlanesCollection.h, hkcdPlanarGeometryPlanesCollection.inl (getPlane, addPlane)
 class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject

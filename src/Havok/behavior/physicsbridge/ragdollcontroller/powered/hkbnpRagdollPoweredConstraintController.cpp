@@ -12,6 +12,7 @@
 #include "shared/hkObj.h"
 #include "shared/hknpThreadSafetyCheck.h"
 #include "shared/hknpConstraintIdDiscriminant.h"
+#include "types/hkbRagdollController.h"
 
 // @f4 0x1419c0a90
 namespace ns_hkbnpRagdollPoweredConstraintController_ctor {
@@ -176,11 +177,6 @@ public:
     hkArrayRef<float> m_boneWeights;
 };
 
-class hkbRagdollController {
-public:
-    virtual ~hkbRagdollController();
-    uint64_t unk08;
-};
 
 class hkbnpRagdollPoweredConstraintController : public hkbRagdollController {
 public:

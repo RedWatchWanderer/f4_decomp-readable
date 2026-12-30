@@ -23,9 +23,12 @@
 #include "shared/ReadWriteLock.h"
 #include "fields/BSParticleSystemManager.h"
 #include "fields/NiParticleSystem.h"
+#include "types/NiRTTI.h"
+#include "types/NiNode.h"
+#include "types/BSValueNode.h"
+#include "types/BSParticleSystemManager.h"
 
 // @f4 0x141cd5910
-namespace ns_BSParticleSystemManager_lambda_615dbdd5_ctor {
 struct PointerPair {
     PointerPair(void* a_first, void* a_second);
     void* first;
@@ -36,7 +39,6 @@ struct PointerPair {
 PointerPair::PointerPair(void* a_first, void* a_second) : first(a_first), second(a_second)
 {
 }
-}   // namespace ns_BSParticleSystemManager_lambda_615dbdd5_ctor
 
 // @f4 0x141cd5930
 namespace ns_BSParticleSystemManager_lambda_615dbdd5_operator_call {
@@ -991,7 +993,6 @@ public:
     }
 };
 
-class NiRTTI;
 extern NiRTTI BSMasterParticleSystem_ms_RTTI;
 
 class NiObject : public NiRefObject
@@ -1930,10 +1931,7 @@ void BSTArrayBase_ctor(BSTArrayBase* base);
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 
-class NiNode;
 
-class BSValueNode : public NiRefObject {
-};
 
 
 namespace BSModelDB {
@@ -2419,21 +2417,14 @@ uint32_t Owner::BSMasterParticleSystem_GetChildParticleCount()
 }   // namespace ns_BSMasterParticleSystem_GetChildParticleCount
 
 // @f4 0x141cd7520
-namespace ns_BSParticleSystemManager_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSParticleSystemManager_ms_RTTI;
 
-class BSParticleSystemManager {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* BSParticleSystemManager::GetRTTI() const
 {
     return &BSParticleSystemManager_ms_RTTI;
 }
-}   // namespace ns_BSParticleSystemManager_GetRTTI
 
 // @f4 0x141cd7530
 // movzx eax, byte ptr [rcx + 0x19e]. // src: reasoned name

@@ -13,11 +13,15 @@
 #include "BSHandleRefObject.h"
 #include "shared/HandleManager.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
+#include "types/TESContainer.h"
+#include "types/BGSAIOperationsMeter.h"
+#include "types/TESFaction.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x1406d1c60
 namespace ns_BGSProcedureFind_Process {
 class Actor;
-class TESContainer;
 class TESWorldSpace;
 class TESBoundObject;
 
@@ -294,10 +298,6 @@ template <class Functor> static __forceinline void ForEachInventoryItem(TESObjec
   }
 }
 
-class BGSAIOperationsMeter {
-public:
-  bool CheckPermissionForEnumRefs();
-};
 extern void BGSAIOperationsMeter_LogEnumRefs(BGSAIOperationsMeter *self);
 extern BGSAIOperationsMeter *BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;
 extern unsigned int Main_iSceneIsComplex;
@@ -504,9 +504,6 @@ void BGSProcedureFind::Process(BGSProcessContext &arContext) const {
 namespace ns_ValidateAndAddToObjectListFunctor_ValidateAndAddToObjectList {
 // src: PC_PDB_2019 0x1406d2bb0
 
-class TESFaction;
-class BGSKeyword;
-class TBO_InstanceData;
 class Actor;
 class TESObjectREFR;
 

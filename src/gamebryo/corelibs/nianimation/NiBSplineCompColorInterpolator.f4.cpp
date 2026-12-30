@@ -3,6 +3,9 @@
 #include "NiObject.h"
 #include <new>
 #include <cfloat>
+#include "types/NiCloningProcess.h"
+#include "types/NiBSplineData.h"
+#include "types/NiBSplineBasisData.h"
 
 // @f4 0x141c36ab0
 namespace ns_NiBSplineCompColorInterpolator_CreateClone {
@@ -24,7 +27,6 @@ protected:
 
 
 extern __declspec(thread) unsigned int etMemContextS;
-class NiCloningProcess;
 class MemoryContext {
 public:
     explicit MemoryContext(unsigned int current) : previous(etMemContextS) { etMemContextS = current; }
@@ -33,8 +35,6 @@ private:
     unsigned int previous;
 };
 
-class NiBSplineData;
-class NiBSplineBasisData;
 class NiBSplineColorInterpolator : public NiObject {
 public:
     NiBSplineColorInterpolator(NiBSplineData*, unsigned int, NiBSplineBasisData*);

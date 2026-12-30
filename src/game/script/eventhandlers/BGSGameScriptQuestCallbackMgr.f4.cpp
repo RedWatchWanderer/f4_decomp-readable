@@ -1223,7 +1223,6 @@ public:
     T* pPtr;
 };
 
-template <class T0, class T1> struct BSTSDMTraits { typedef T1 OpType; };   // src: PC_PDB_2019 (empty; OpType src: reasoned)
 template <class Tr> struct BSTSingletonSDMBase : public Tr, public Tr::OpType {};   // src: PC_PDB_2019 (traits at 0, the op at 1)
 
 namespace GameScript {

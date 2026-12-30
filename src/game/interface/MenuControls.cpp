@@ -26,6 +26,10 @@
 #include "shared/Form.h"
 #include "BSFixedString.h"
 #include "shared/BSInputEventUser.h"
+#include "types/GFxConvertHandler.h"
+#include "types/CameraZoomHandler.h"
+#include "types/PipboyHandler.h"
+#include "types/BSUIScaleformData.h"
 
 // @f4 0x1412a7a50
 namespace ns_MenuControls_lambda_3917b636_operator_call {
@@ -76,7 +80,6 @@ void BSTArrayBase_ctor(BSTArrayBase* arrayBase);
 class MenuControls;
 extern MenuControls* BSTSingletonSDMBase_pinstanceS_MenuControls;
 
-class BSInputEventUser;
 
 struct HandlerArray
 {
@@ -106,14 +109,11 @@ public:
     uint64_t singletonStorage;
 };
 
-class GFxConvertHandler;
 class DisconnectHandler;
 class ClickHandler;
 class QuickSaveLoadHandler;
 class MenuOpenHandler;
 class ScreenshotHandler;
-class CameraZoomHandler;
-class PipboyHandler;
 class MenuControls : public BSInputEventReceiver, public BSTSingletonMenuControls
 {
 public:
@@ -2421,10 +2421,6 @@ namespace InterfaceStrings {
 const BSFixedString& QTopMenu();
 }
 
-class BSUIScaleformData {
-public:
-    static void SendUIScaleformEvent(const BSFixedString& menuName, Scaleform::GFx::Event* event);
-};
 
 class BSGFxEventBuffer {
 public:

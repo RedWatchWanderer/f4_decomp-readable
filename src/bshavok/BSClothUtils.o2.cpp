@@ -6,11 +6,11 @@
 #include "hkPlanarPrelude.h"
 #include "BSScrapArray.h"
 #include <stdint.h>
+#include "types/ScrapHeap.h"
 
 // @f4 0x141db2c60
 namespace ns_BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

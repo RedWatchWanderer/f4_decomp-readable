@@ -1,15 +1,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkStreamReader.h"
 
-// The stream the parser reads: only skip (+0x30) and peek (+0x38) are used here.
-class hkStreamReader : public hkReferencedObject
-{
-public:
-    virtual hkBool isOk() const = 0;
-    virtual int read(void* buf, int nbytes) = 0;
-    virtual int skip(int nbytes);
-    virtual int peek(void* buf, int nbytes);
-};
 
 // Compiled out of line in the game (its unit inlines only marked functions).
 template <>

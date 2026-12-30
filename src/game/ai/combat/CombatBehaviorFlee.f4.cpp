@@ -46,34 +46,25 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "Actor.h"
 #include "shared/BSPointerHandleManagerInterface.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/CombatObjectSharedSaveLoadManager.h"
+#include "TESFileContainer.h"
+#include "types/CombatDelegateBase.h"
+#include "shared/TESObjectWEAP.h"
+#include "types/BGSWorldLocation.h"
+#include "types/ActionInput.h"
+#include "types/CombatBehaviorContextFlee.h"
+#include "types/CombatBlackboardFlag.h"
 
 // @f4 0x14113a6e0
 namespace ns_CombatBehaviorContextFlee_CheckShouldFlee {
 
 
-// Only the members this function needs. No virtual function of TESForm is called here.
-struct TESFileContainer
-{
-    class TESFileArray* pFiles; // inferred from TESForm source-file access
-};
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
 
-    TESFileContainer SourceFiles;               // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags; // +18
-    unsigned char cFormType;          // +1A
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    TESForm* GetSpace() const;
-};
 enum PROCESS_TYPE { kHigh }; // high process level is zero
 class Actor : public TESObjectREFR
 {
@@ -256,7 +247,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<Key, Value, Table<Key,
 {
 };
 
-class CombatDelegateBase;
 class CombatEventSource
 {
     BSTHashMap<unsigned, BSTSmallArray<CombatDelegateBase, 2>*> delegates; // name inferred
@@ -383,7 +373,6 @@ namespace ns_CombatBehaviorContextFlee_AddFleeAvoidNodes {
 // The avoid node lives at function scope (its address escapes to AddAvoidNode every iteration), which gives the
 // game's load/store interleave of the node fields; Set is a stand-in name for the field writes.
 
-class TESObjectWEAP;
 
 class BSHandleRefObject : public NiRefObject
 {
@@ -398,12 +387,6 @@ public:
 };
 
 
-class BGSWorldLocation
-{
-public:
-	NiPoint3 kLocation;
-	void* pWorldSpace;
-};
 
 class TESObjectREFR : public TESForm
 {
@@ -562,15 +545,6 @@ public:
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
 
-class ActionInput
-{
-public:
-	struct Data
-	{
-		BGSEquipIndex kEquipIndex;
-		Data(BGSEquipIndex akEquipIndex) { kEquipIndex = akEquipIndex; }
-	};
-};
 
 extern const float fCombatFleeTargetGatherRadius_uValue_str;
 extern const float fCombatFleeTargetAvoidRadius_uValue_str;
@@ -705,12 +679,6 @@ public:
 	uint8_t pad08[0x18];
 };
 
-class BGSWorldLocation
-{
-public:
-	NiPoint3 kLocation;
-	TESForm* pWorldSpace;
-};
 
 class TESObjectREFR : public TESForm
 {
@@ -2314,11 +2282,6 @@ void CombatBehaviorPanic::Enter()
 namespace ns_CombatBehaviorPanic_Update {
 
 
-class Actor : public TESForm, public BSHandleRefObject
-{
-public:
-    bool IsMovementAnimationDriven() const;
-};
 
 
 template <unsigned int IndexBits, unsigned int AgeBits>
@@ -3108,7 +3071,6 @@ public:
 };
 
 
-class CombatBehaviorContextFlee : public CombatBehaviorContext<CombatBehaviorContextFlee> {};
 
 template <class Context>
 class CombatBehaviorContextAction : public CombatBehaviorContextChild<Context, CombatBehaviorAction>
@@ -3153,7 +3115,6 @@ void CombatBehaviorHide::Enter()
 
 // @f4 0x14113cc60
 namespace ns_CombatBehaviorContextHide_Update {
-class HandleManager;
 class TESObjectWEAP;
 
 class BSHandleRefObject : public NiRefObject
@@ -3331,30 +3292,6 @@ struct ActorSmartPtr
 	operator T*() const { return pPointer; }
 };
 
-struct CombatBehaviorStack
-{
-	char* pDataBuffer;
-	uint64_t unk08;
-	uint32_t uiCapacity : 31;
-	uint32_t bLocal : 1;
-	uint32_t unk14;
-	union
-	{
-		CombatBehaviorStackFrame* pHeap;
-		CombatBehaviorStackFrame kLocal[1];
-	};
-
-	CombatBehaviorStackFrame* GetFrames() { return bLocal ? kLocal : pHeap; }
-	template <class T> T* GetData(uint32_t uiFrame) { return (T*)(pDataBuffer + GetFrames()[uiFrame].uiDataOffset); }
-
-	struct ObjectPtr
-	{
-		CombatBehaviorStack* pStack;
-		uint32_t uiIndex;
-
-		template <class T> T* Get() const { return pStack->GetData<T>(uiIndex); }
-	};
-};
 
 extern float AITimer_fTimer;
 
@@ -3848,7 +3785,6 @@ public:
 };
 
 // src: modding community (Buffout 4 PDB)
-class CombatBlackboardFlag;
 
 // A behavior that sets a blackboard flag while it runs.  src: RTTI (name); layout src: reasoned (8 bytes)
 class CombatBehaviorEnableBlackboardFlag {
@@ -4747,15 +4683,6 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFlee>::Exit(CombatBehaviorTh
 
 // @f4 0x14114c1f0
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextFlee_LoadGame {
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual uint8_t GetVersion();
-    void LoadDataEndian(void* apDst, uint32_t auiSize, uint32_t auiElemSize);
-    bool LoadFormID(uint32_t& aruiFormID);
-};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
-class CombatBehaviorTreeNode;
 
 
 template <class T>
@@ -4765,8 +4692,6 @@ public:
     void LoadGame(BGSLoadGameBuffer* apBuffer);
 };
 
-class CombatObjectSaveLoadManager;
-class CombatObjectSharedSaveLoadManager;
 
 class CombatRefBase {
 public:
@@ -4820,14 +4745,6 @@ public:
     }
 };
 
-class CombatBehaviorStack {
-public:
-    uint8_t* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
-
-    void CheckBuffer(uint32_t auiNewSize);
-};
 
 class CombatBehaviorThread {
 public:

@@ -18,6 +18,12 @@
 #include "NiAVObject.h"
 #include "Setting.h"
 #include "fields/BSWaterShaderProperty.h"
+#include "types/NiStream.h"
+#include "types/BSLight.h"
+#include "types/BSGeometry.h"
+#include "types/BSShaderMaterial.h"
+#include "types/BSFadeNode.h"
+#include "types/BSEffectShaderData.h"
 
 // @f4 0x1428316e0
 namespace ns_BSWaterShaderProperty_CreateClone {
@@ -175,9 +181,7 @@ void BSWaterShaderProperty_LinkObject(int64_t self)
 }   // namespace ns_BSWaterShaderProperty_LinkObject
 
 // @f4 0x1428318f0
-namespace ns_BSWaterShaderProperty_RegisterStreamables {
 // src: PC_PDB_2019 0x1428318f0
-class NiStream;
 
 class BSWaterShaderProperty
 {
@@ -192,7 +196,6 @@ bool BSWaterShaderProperty::RegisterStreamables(NiStream& kStream)
 {
     return BSShaderProperty_RegisterStreamables(this, kStream);
 }
-}   // namespace ns_BSWaterShaderProperty_RegisterStreamables
 
 // @f4 0x142831900
 namespace ns_BSWaterShaderProperty_SaveBinary {
@@ -732,19 +735,10 @@ public:
 };
 
 
-class BSLight;
 class BSShaderProperty;
 
 
 
-class BSGeometry : public NiAVObject {
-public:
-    NiBound kModelBound;
-    void* spProperties[2];
-    void* spSkinInstance;
-    void* pRendererData;
-    unsigned __int64 uiVertexDesc;
-};
 
 class BSInstanceGroupPass;
 class BSRenderPass {
@@ -763,15 +757,6 @@ public:
     unsigned char ucExtraParam;
 };
 
-class BSShaderMaterial {
-public:
-    virtual ~BSShaderMaterial();
-    unsigned int uiRefCount;
-    float kTexCoordOffset[4];
-    float kTexCoordScale[4];
-    unsigned int uiHashKey;
-    unsigned int uiUniqueCode;
-};
 
 class BSWaterShaderMaterial : public BSShaderMaterial {
 public:
@@ -779,8 +764,6 @@ public:
     NiTexture* spNormalMap01;
 };
 
-class BSFadeNode;
-class BSEffectShaderData;
 class BSShaderProperty : public NiObjectNET {
 public:
     float fAlpha;

@@ -6,6 +6,11 @@
 #include "BaseFormComponent.h"
 #include "NiPointer.h"
 #include "TESFileContainer.h"
+#include "types/BGSBipedObjectForm.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSPerkRankArray.h"
+#include "types/BGSPropertySheet.h"
 
 // @f4 0x140138260
 namespace ns_BGSAttackDataForm_InitComponent {
@@ -75,19 +80,7 @@ public:
     uint64_t uiUnknown08;   // meaning unknown
 };
 
-class BGSBipedObjectForm : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;   // meaning unknown
-};
 
-class BGSKeywordForm : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-};
 
 class TESRace : public TESForm, public TESFullName, public TESDescription, public TESSpellList,
                 public BGSSkinForm, public BGSBipedObjectForm, public BGSKeywordForm, public BGSAttackDataForm
@@ -143,24 +136,8 @@ public:
 };
 
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown8;   // meaning unknown
-};
 
-class BGSPerkRankArray : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown8;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-};
 
-class BGSPropertySheet : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown8;   // meaning unknown
-};
 
 class TESActorBase : public TESBoundAnimObject, public TESActorBaseData, public TESContainer, public TESSpellList,
                      public TESAIForm, public TESFullName, public ActorValueOwner, public BGSDestructibleObjectForm,

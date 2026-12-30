@@ -5,6 +5,8 @@
 #include <new>
 #include "NiPoint3.h"
 #include "shared/NiBinaryStream.h"
+#include "types/NiSearchPath.h"
+#include "types/NiStream.h"
 
 // @f4 0x141c52eb0
 namespace ns_NiTCBPosKey_CreateFromStream {
@@ -30,27 +32,7 @@ inline MemoryManager& GetMemoryManager()
 }
 
 
-class NiSearchPath;
 
-class NiStream
-{
-public:
-    virtual ~NiStream();
-
-    uint8_t m_BSStreamHeader[0x1c8];
-    uint8_t m_kGroups[0x30];
-    uint32_t m_uiNifFileVersion;
-    uint32_t m_uiNifFileUserDefinedVersion;
-    char m_acFileName[260];
-    bool m_bSaveLittleEndian;
-    bool m_bSourceIsLittleEndian;
-    NiSearchPath* m_pkSearchPath;
-    uint8_t m_kObjects[0x20];
-    uint8_t m_kObjectSizes[0x20];
-    uint8_t m_kTopObjects[0x20];
-    uint8_t m_kFixedStrings[0x20];
-    NiBinaryStream* m_pkIstr;
-};
 
 inline void NiStreamLoadBinary(NiStream& stream, float& value)
 {

@@ -16,6 +16,7 @@
 #include "shared/HkReferencedObject.h"
 #include "shared/SlotBlock.h"
 #include "shared/IBSTCreator.h"
+#include "types/hkBool.h"
 
 // @f4 0x1414ab050
 namespace ns_LoadedBehavior_scalar_deleting_dtor {
@@ -258,13 +259,6 @@ public:
     unsigned long m_slotID;
 };
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
 
 template<typename T> class hkThreadLocalData;

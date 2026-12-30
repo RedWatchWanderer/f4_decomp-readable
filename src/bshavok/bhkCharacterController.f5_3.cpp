@@ -18,6 +18,10 @@
 #include "NiPoint3A.h"
 #include "hknpCollisionTypes.h"
 #include "stddef.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiNode.h"
 
 // @f4 0x141d96830
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -44,7 +48,6 @@ struct MemoryContextScope  // Our name for the context guard.
 };
 
 class hknpShapeInstance;
-class bhkNPCollisionObject;
 class hknpCapsuleShape;
 
 class bhkCharacterControllerShapeManager {
@@ -72,9 +75,6 @@ extern "C" void* hknpCompoundShapeCinfo_ctor_hknpShapeInstance(void* apCinfo, co
 extern "C" void* hknpDynamicCompoundShape_ctor_hknpCompoundShapeCinfo(void* apThis, const void* apCinfo);     // hknpDynamicCompoundShape ctor
 
 // The inherited fields through the world bound are laid out as in NiObjectNET and NiAVObject.
-class NiTimeController;
-class NiExtraDataContainer;
-class NiNode;
 class BSBound : public NiRefObject {
 public:
     static BSBound* Find(const NiObjectNET* apObject);
@@ -83,10 +83,6 @@ public:
     NiPoint3 Extents;        // 0x24
 };
 
-class bhkNPCollisionObject : public NiRefObject {
-public:
-    const hknpShape* GetShape() const;
-};
 class hknpCapsuleShape : public hknpConvexShape {};
 
 class hknpShapeInstance {

@@ -19,6 +19,13 @@
 #include "shared/IAIWorldLocation.h"
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
+#include "types/TESObjectCELL.h"
+#include "types/PACK_LOC_FILE.h"
+#include "types/TESFaction.h"
+#include "types/BGSListForm.h"
+#include "types/TESActorBaseData.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSLocation.h"
 
 // @f4 0x140726450
 namespace ns_PackageLocation_lambda_3917b636_operator_call {
@@ -88,7 +95,6 @@ Object* PackageLocation_ctor(Object* apThis)
 
 // @f4 0x140726520
 namespace ns_PackageLocation_ctor_PACK_LOC_FILE {
-class TESObjectCELL;
 
 // src: reasoned name (the invalid handle value a default handle copies)
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -117,14 +123,6 @@ enum PACK_INTERRUPT_LOCATION
 {
 };
 
-// src: PC_PDB_2019 (PACK_LOC_FILE)
-struct PACK_LOC_FILE
-{
-    char eLocType;                  // 00
-    uint32_t iFormID;               // 04
-    uint32_t iRadius;               // 08
-    uint32_t uiRefCollectionIndex;  // 0c
-};
 
 // src: PC_PDB_2019 (PackageLocation)
 class PackageLocation : public IAIWorldLocationHandle
@@ -1271,7 +1269,6 @@ bool PackageLocation::IsLocationGeneric()
 // @f4 0x140726f30
 namespace ns_PackageLocation_GetIsValidLocation {
 class TESObjectREFR;
-class TESObjectCELL;
 
 // src: reasoned name (the invalid handle value a default handle copies)
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -1343,25 +1340,9 @@ public:
     BSHandleRefObject handleRefObject;  // 20
 };
 
-class TESObjectCELL : public TESForm
-{
-};
 
-class TESFaction : public TESForm
-{
-};
 
-class BGSListForm : public TESForm
-{
-public:
-    int GetItemIndex(const TESForm* apForm) const;
-};
 
-class TESActorBaseData
-{
-public:
-    char GetFactionRank(const TESFaction* apFaction, bool abPlayer) const;
-};
 
 class TESNPC : public TESForm
 {
@@ -1520,9 +1501,6 @@ TESObjectCELL* PackageLocation::GetAsInteriorCell(Actor& actor) const {
 
 // @f4 0x140728190
 namespace ns_PackageLocation_GetRunningPackageLocReference {
-class BGSKeyword;
-class BGSLocation;
-class TESObjectCELL;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -1541,45 +1519,6 @@ public:
 };
 
 
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    TESObjectREFR* GetLinkedRef(BGSKeyword* apKeyword) const;   // src: PC_PDB_2019 0x140481000
-
-    // src: RTTI (further base sub-objects, each one virtual table pointer)
-    void* activeGraphIfInactiveEventSink;   // 30  BSTEventSink<BSActiveGraphIfInactiveEvent>
-    void* animationGraphEventSink;          // 38  BSTEventSink<BSAnimationGraphEvent>
-    void* inventoryListEventSink;           // 40  BSTEventSink<BGSInventoryListEvent::Event>
-    void* animationGraphManagerHolder;      // 48  IAnimationGraphManagerHolder
-    void* keywordFormBase;                  // 50  IKeywordFormBase
-    void* actorValueOwner;                  // 58  ActorValueOwner
-    // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
-    uint64_t unk60;                         // 60
-    uint64_t pSinksA_pBuffer;                         // 68
-    uint64_t unk70;                         // 70
-    uint64_t unk78;                         // 78
-    uint64_t pPendingRegistersA_pBuffer;                         // 80
-    uint64_t unk88;                         // 88
-    uint64_t unk90;                         // 90
-    uint64_t pPendingUnregistersA_pBuffer;                         // 98
-    uint64_t unka0;                         // a0
-    uint64_t unka8;                         // a8
-    uint64_t unkb0;                         // b0
-    // src: modding-community layout (the parent cell, then a 16-byte rotation and a 16-byte position)
-    TESObjectCELL* parentCell;              // b8
-    NiPoint3 angle;                         // c0
-    float unkcc;                            // cc
-    NiPoint3 location;                      // d0
-    float unkdc;                            // dc
-    // src: PC_PDB_2019 (TESObjectREFR is 0x110 bytes: the first base sub-object of Actor after it starts at 110)
-    uint64_t data_pObjectReference;                         // e0
-    uint64_t unke8;                         // e8
-    uint64_t pLoadedData;                         // f0
-    uint64_t pInventoryList;                         // f8
-    uint64_t spExtraList_pPtr;                        // 100
-    uint64_t unk108;                        // 108
-};
 
 // src: PC_PDB_2019 (AIProcess)
 class AIProcess

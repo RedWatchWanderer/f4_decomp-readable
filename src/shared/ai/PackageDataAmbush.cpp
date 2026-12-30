@@ -127,7 +127,6 @@ bool TESAmbushPackageData::Compare(TESPackageData* other)
 }   // namespace ns_TESAmbushPackageData_Compare
 
 // @f4 0x14071fbc0
-namespace ns_TESAmbushPackageData_InitItem {
 // src: RTTI .?AVTESAmbushPackageData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class TESAmbushPackageData {
@@ -139,7 +138,6 @@ public:
 void TESAmbushPackageData::InitItem()
 {
 }
-}   // namespace ns_TESAmbushPackageData_InitItem
 
 // @f4 0x14071fbd0
 namespace ns_TESAmbushPackageData_SaveGame {

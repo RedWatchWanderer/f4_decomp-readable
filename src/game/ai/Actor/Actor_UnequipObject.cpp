@@ -6,12 +6,12 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "shared/BGSEquipIndex.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSKeyword.h"
 
 class Actor;
 class ActorValueInfo;
 class AIProcess;
-class BGSEquipSlot;
-class BGSKeyword;
 class CombatController;
 class ExtraDataList;
 class NiPoint3;

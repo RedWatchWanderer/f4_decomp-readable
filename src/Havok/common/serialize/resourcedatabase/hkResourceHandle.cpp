@@ -18,6 +18,8 @@
 #include "shared/hkStringMapOperations.h"
 #include "fields/hkMemoryResourceHandle.h"
 #include "fields/hkMemoryResourceContainer.h"
+#include "types/hkResourceContainer.h"
+#include "types/hkResourceHandle.h"
 
 // @f4 0x141ef7940
 namespace ns_hkResourceContainer_findAllResourceRecursively {
@@ -507,10 +509,6 @@ void hkMemoryResourceContainer::destroyResource(hkResourceHandle* resourceHandle
 }   // namespace ns_hkMemoryResourceContainer_destroyResource
 
 // @f4 0x141ef8b90
-namespace ns_hkMemoryResourceContainer_destroyContainer {
-class hkResourceContainer : public hkReferencedObject
-{
-};
 
 class hkMemoryResourceContainer : public hkResourceContainer
 {
@@ -531,7 +529,6 @@ void hkMemoryResourceContainer::destroyContainer(hkResourceContainer* container2
         m_children.removeAt(idx);
     }
 }
-}   // namespace ns_hkMemoryResourceContainer_destroyContainer
 
 // @f4 0x141ef8cc0
 namespace ns_hkMemoryResourceContainer_getNumContainers {
@@ -1544,13 +1541,6 @@ void hkArrayBase_hkResourceHandle_clearAndDeallocate(ValueBuffer* buffer, Alloca
 namespace ns_hkArrayBase_hkResourceHandle_Link_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141efa540)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 struct Elem {
     uint64_t f[4];
@@ -1795,11 +1785,6 @@ template void hkArrayBase<hkResourceContainer*>::_pushBack(hkMemoryAllocator& al
 
 // @f4 0x141efa800
 namespace ns_hkArrayBase_hkResourceHandle_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -1816,7 +1801,6 @@ public:
     }
 };
 
-class hkResourceHandle;
 
 template<typename T>
 class hkArrayBase

@@ -17,10 +17,6 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;  // container heap allocator
 
-struct hkContainerHeapAllocator
-{
-	static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
 
 

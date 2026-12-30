@@ -3,9 +3,11 @@
 #include "Actor.h"
 #include "havok_base.h"
 #include "shared/CFilter.h"
+#include "types/bhkCharacterController.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/hknpCollisionQueryCollector.h"
 
 class bhkWorld;
-class bhkCharacterController;
 
 // Casts a spell for an actor; this static member needs no caster
 class MagicCaster
@@ -20,15 +22,7 @@ public:
 __declspec(noalias) float Actor_GetHeight(Actor* apActor);                  // Actor::GetHeight
 bhkCharacterController* Actor_GetCharController(Actor* apActor);                    // Actor::GetCharController
 
-class bhkNPCollisionObject
-{
-public:
-    CFilter GetCollisionFilterInfo() const;
-};
 
-class bhkCharacterController : public bhkNPCollisionObject
-{
-};
 
 class TESObjectCELL
 {
@@ -41,7 +35,6 @@ class hknpBSWorld : public hkReferencedObject
 };
 
 // A ray pick against the Havok world: the query, its result, and the world it ran in, which the pick holds a reference on.
-class hknpCollisionQueryCollector;
 class bhkPickData
 {
 public:

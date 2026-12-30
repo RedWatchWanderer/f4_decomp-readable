@@ -169,7 +169,6 @@ void hkbTransformVectorModifier_modify(LocalObject* object)
 }   // namespace ns_hkbTransformVectorModifier_modify
 
 // @f4 0x141ef6560
-namespace ns_hkbTransformVectorModifier_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141ef6560
 
 
@@ -219,7 +218,6 @@ hkbTransformVectorModifier::hkbTransformVectorModifier(hkFinishLoadedObjectFlag 
     if (flag.m_finishing)
         m_nodeType = 0x5A;
 }
-}   // namespace ns_hkbTransformVectorModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141ef65a0
 namespace ns_hkbTransformVectorModifier_operator_new {

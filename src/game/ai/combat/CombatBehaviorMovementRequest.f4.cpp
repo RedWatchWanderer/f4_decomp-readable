@@ -24,6 +24,13 @@
 #include "shared/CombatBehaviorStaticBlackboardBase.h"
 #include "BSTSingletonImplicit.h"
 #include "shared/CombatStaticBlackboard.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatObjectBase.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/CombatObjectSharedSaveLoadManager.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "shared/CombatBehaviorStack.h"
 
 // @f4 0x140882b10
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -33,7 +40,6 @@ namespace ns_CombatMovementRequestFollowActor_Start {
 // src: PC_PDB_2019 0x140882b10 (function name, the locals)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and layout names of the stand-in types; untouched ranges are gaps named by their offset)
 
-class BGSLoadGameBuffer;
 class CombatPath;
 
 // src: PDB 1.10.155 (member, the constructors, the destructor, the assignments, the conversion, the dereference, getPtr, the comparisons, Acquire and Release)
@@ -230,16 +236,7 @@ public:
     float fTargetTime;
 };
 
-// src: PDB 1.10.155 (classes, the virtual destructor and virtual slot 2, the size 0x10)
-class CombatObjectBase : public NiRefObject
-{
-public:
-    virtual ~CombatObjectBase();
-    virtual unsigned int GetObjectType() const = 0;
-};
 
-class CombatObjectSaveLoadManager;
-class CombatObjectSharedSaveLoadManager;
 
 // src: PDB 1.10.155 (the class template over its instance, virtual slots 3 and 4, the size 0x10)
 template <class TOMaker, class TMaker, class TSaveBuffer, class TLoadBuffer>
@@ -390,7 +387,6 @@ public:
 
 
 
-class Actor;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
 template <class T, class Manager>
@@ -400,17 +396,6 @@ public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer) throw();
 };
 
-// src: PC_PDB_2019 (Actor: a handle-reachable reference, its BSHandleRefObject at 0x20)
-class Actor
-{
-public:
-    bool IsMobile() const throw();
-    unsigned char GetMobilityCrippled() const throw();
-    void DecRefCount() { kHandleRefObject.DecRefCount(); }
-
-    char cFormData[0x20];
-    BSHandleRefObject kHandleRefObject;   // 0x20
-};
 
 // An actor held through its handle: the looked-up smart pointer and the plain pointer.
 class ActorPtr
@@ -579,7 +564,6 @@ public:
 };
 
 // One running behavior tree.  src: RTTI
-class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -681,15 +665,6 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMovementRequest>::
 
 // @f4 0x1408864f0
 namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextMovementRequest {
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual uint8_t GetVersion();
-    void LoadDataEndian(void* apDst, uint32_t auiSize, uint32_t auiElemSize);
-    bool LoadFormID(uint32_t& aruiFormID);
-};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
-class CombatBehaviorTreeNode;
 
 
 
@@ -700,8 +675,6 @@ public:
     void LoadGame(BGSLoadGameBuffer* apBuffer);
 };
 
-class CombatObjectSaveLoadManager;
-class CombatObjectSharedSaveLoadManager;
 
 class CombatRefBase {
 public:
@@ -753,14 +726,6 @@ public:
     }
 };
 
-class CombatBehaviorStack {
-public:
-    uint8_t* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
-
-    void CheckBuffer(uint32_t auiNewSize);
-};
 
 class CombatBehaviorThread {
 public:
@@ -814,13 +779,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMovementRequest>::
 
 // @f4 0x140886650
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_LoadGame {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-};
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 
 
@@ -834,7 +793,6 @@ class CombatMovementRequest : public CombatSharedObject {
 };
 
 // src: PC_PDB_2019 (CombatObjectSharedSaveLoadManager)
-class CombatObjectSharedSaveLoadManager;
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>

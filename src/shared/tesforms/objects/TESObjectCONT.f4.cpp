@@ -9,6 +9,8 @@
 #include <new>
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "types/TESFullName.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x140339850
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -25,11 +27,6 @@ enum PACKAGE_OBJECT_TYPE { kNoObjectType = 0 };
 enum ContainerMenuMode : int;
 enum ITEM_REMOVE_REASON : int;
 
-class TESFullName : public BaseFormComponent {
-public:
-    virtual unsigned int GetFullNameLength() const;
-    virtual const char* GetFullName() const;
-};
 
 class TESBoundObject : public TESForm {
 public:
@@ -124,10 +121,6 @@ struct ReferenceMethods {
     ReferenceHandle* (*RemoveItem)(TESObjectREFR*, ReferenceHandle*, RemoveItemData*);
 };
 
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-    virtual ~TBO_InstanceData();
-};
 
 class BGSObjectInstance {
 public:

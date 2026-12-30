@@ -25,6 +25,9 @@
 #include "shared/BSPathingRequest.h"
 #include "shared/IProcedureTreeExecState.h"
 #include "BSFixedString.h"
+#include "types/TESObjectCELL.h"
+#include "AIProcess.h"
+#include "types/CustomActorPackageData.h"
 
 // @f4 0x1406ea100
 namespace ns_BGSProcedureOrbit_lambda_3763db3e_ctor {
@@ -241,7 +244,6 @@ void Handler::BGSProcedureOrbit_InitExecState(ActionContext* context) {
 
 // @f4 0x1406ea300
 namespace ns_BGSProcedureOrbit_InitActorLocation {
-class TESObjectCELL;
 class TESWorldSpace;
 
 enum FLY_STATE {
@@ -686,7 +688,6 @@ public:
   long refCount;
 };
 extern char IMovementQueryPathingState_TypeString;
-class TESObjectCELL;
 class TESWorldSpace;
 class IAIWorldLocation {
 public:
@@ -703,7 +704,6 @@ public:
 };
 enum FLY_STATE { FLY_STATE_CRUISING = 2 };
 struct ActorMethods;
-class AIProcess;
 class Actor {
 public:
   ActorMethods *methods;
@@ -1034,7 +1034,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer
 {
 };
 
-class CustomActorPackageData;
 
 // src: RTTI (IAIWorldLocation)
 class IAIWorldLocation

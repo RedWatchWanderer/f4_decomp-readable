@@ -14,6 +14,7 @@
 #include "shared/hknpQueryFilterData.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hknpShapeKeyMask.h"
 
 // @f4 0x1418976d0
 namespace ns_hknpDecoratorShape_ctor_hknpShape {
@@ -547,23 +548,8 @@ namespace ns_hknpDecoratorShape_createShapeKeyMask {
 // Havok shape types this accessor uses. The shared headers do not declare them.
 // src: PC_PDB_2019 0x1418978e0
 
-class hknpShapeKeyMask;
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject();
-    virtual void __first_virtual_table_function__();
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual const void* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
-
-    unsigned int m_memSizeAndRefCount; // 0x08
-};
 
 class hknpShape : public hkReferencedObject
 {
@@ -611,23 +597,8 @@ namespace ns_hknpDecoratorShape_getShapeKeys {
 // Havok shape types this accessor uses. The shared headers do not declare them.
 // src: PC_PDB_2019 0x141897900
 
-class hknpShapeKeyMask;
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject();
-    virtual void __first_virtual_table_function__();
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual const void* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
-
-    unsigned int m_memSizeAndRefCount; // 0x08
-};
 
 class hknpShape : public hkReferencedObject
 {
@@ -1145,13 +1116,6 @@ void hknpDecoratorShape_operator_delete(GameObject* object, uint64_t index)
 namespace ns_hknpDecoratorShape_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
-// Havok's allocator interface: slot 0 is the destructor, slot 2 frees a block.
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
 // Each thread's allocators; heap() serves the class allocators of Havok objects.
 class hkMemoryRouter {
@@ -1167,10 +1131,6 @@ public:
     static unsigned long hkMemoryRouter_s_memoryRouter;
 };
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
 // The reference-counted base of Havok objects; the allocated size lives in the top half of the count word.
 class hkReferencedObject : public hkBaseObject {

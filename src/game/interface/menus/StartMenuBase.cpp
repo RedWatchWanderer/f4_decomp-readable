@@ -16,6 +16,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/Part.h"
 #include "shared/BSGFxShaderFXTarget.h"
+#include "types/BSInputDeviceManager.h"
 
 // @f4 0x140bbb9d0
 namespace ns_StartMenuBase_lambda_3917b636_operator_call {
@@ -481,11 +482,6 @@ void StartMenuBase_QuitToDesktop()
 namespace ns_StartMenuBase_SaveSettings {
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, size_t size, const char* src);
 
-class BSInputDeviceManager
-{
-public:
-    void ProcessGamepadEnabledChange();
-};
 extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;   // BSInputDeviceManager::pInstance
 
 namespace Scaleform

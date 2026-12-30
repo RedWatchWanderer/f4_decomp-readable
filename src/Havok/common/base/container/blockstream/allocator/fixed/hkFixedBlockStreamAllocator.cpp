@@ -12,6 +12,7 @@
 #include "shared/hkBlockStreamBase.h"
 #include "havok_base.h"
 #include "fields/hkFixedBlockStreamAllocator.h"
+#include "types/hkBlockStreamAllocator.h"
 
 // @f4 0x1419bf150
 namespace ns_hkFixedBlockStreamAllocator_blockFreeBatch {
@@ -23,14 +24,6 @@ public:
     CRITICAL_SECTION m_section;
 };
 
-// src: RTTI and virtual slots in the allocator hierarchy
-class hkBlockStreamAllocator : public hkReferencedObject
-{
-public:
-    virtual void blockAllocBatch(hkBlockStreamBase::Block** blocks, int nblocks) = 0;
-    virtual void blockFreeBatch(hkBlockStreamBase::Block** blocks, int nblocks) = 0;
-    virtual int getBytesUsed() const = 0; // src: reasoned from the memory size counter
-};
 
 // src: reasoned from the per-thread command buffer and its memory size counter
 class hkMonitorStream
@@ -167,7 +160,6 @@ protected:
 	_RTL_CRITICAL_SECTION m_section;
 };
 
-class hkBlockStreamAllocator;
 
 // Havok 2014.1 hkBlockStreamBaseBlock.h
 namespace hkBlockStreamBase
@@ -196,20 +188,6 @@ namespace hkBlockStreamBase
 	};
 }
 
-// Havok 2014.1 hkBlockStreamAllocator.h
-class hkBlockStreamAllocator : public hkReferencedObject
-{
-public:
-	typedef hkBlockStreamBase::Block Block;
-
-	virtual void blockAllocBatch(Block** blocksOut, int nblocks) = 0;
-	virtual void blockFreeBatch(Block** blocks, int nblocks) = 0;
-	virtual int getBytesUsed() const = 0;
-	virtual int getMaxBytesUsed() const = 0;
-	virtual int getCapacity() const = 0;
-	virtual void freeAllRemainingAllocations() = 0;
-	virtual void getMemoryStatistics(hkMemoryAllocator::MemoryStatistics& statsOut) const = 0;
-};
 
 // Havok 2014.1 hkFixedBlockStreamAllocator.h
 class hkFixedBlockStreamAllocator : public hkBlockStreamAllocator
@@ -436,7 +414,6 @@ protected:
 	_RTL_CRITICAL_SECTION m_section;
 };
 
-class hkBlockStreamAllocator;
 
 // Havok 2014.1 hkBlockStreamBaseBlock.h
 namespace hkBlockStreamBase
@@ -465,20 +442,6 @@ namespace hkBlockStreamBase
 	};
 }
 
-// Havok 2014.1 hkBlockStreamAllocator.h
-class hkBlockStreamAllocator : public hkReferencedObject
-{
-public:
-	typedef hkBlockStreamBase::Block Block;
-
-	virtual void blockAllocBatch(Block** blocksOut, int nblocks) = 0;
-	virtual void blockFreeBatch(Block** blocks, int nblocks) = 0;
-	virtual int getBytesUsed() const = 0;
-	virtual int getMaxBytesUsed() const = 0;
-	virtual int getCapacity() const = 0;
-	virtual void freeAllRemainingAllocations() = 0;
-	virtual void getMemoryStatistics(hkMemoryAllocator::MemoryStatistics& statsOut) const = 0;
-};
 
 // Havok 2014.1 hkFixedBlockStreamAllocator.h
 class hkFixedBlockStreamAllocator : public hkBlockStreamAllocator

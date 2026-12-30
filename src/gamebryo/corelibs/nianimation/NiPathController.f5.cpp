@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiObjectNET.h"
+#include "types/NiFloatData.h"
+#include "types/NiTimeController.h"
 
 // @f4 0x141c40e20
 namespace ns_NiPathController_ReplacePathData {
@@ -119,24 +121,7 @@ public:
     unsigned char m_ucKeySize;
 };
 
-class NiFloatData;
 
-// Field names follow the Gamebryo NiTimeController; together they end at 0x48.
-class NiTimeController : public NiObject
-{
-public:
-    unsigned short m_uFlags;
-    float m_fFrequency;
-    float m_fPhase;
-    float m_fLoKeyTime;
-    float m_fHiKeyTime;
-    float m_fStartTime;
-    float m_fLastTime;
-    float m_fWeightedLastTime;
-    float m_fScaledTime;
-    NiObjectNET* m_pkTarget;
-    NiPointer<NiTimeController> m_spNext;
-};
 
 class NiPathController : public NiTimeController
 {

@@ -6,6 +6,7 @@
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x1408100b0
 namespace ns_BGSSynchronizedAnimationInstance_getCharactersAtMarksImpl {
@@ -39,7 +40,6 @@ public:
     bool operator==(const NiPoint3& arPt) const { return x == arPt.x && y == arPt.y && z == arPt.z; }
 };
 
-class TESObjectCELL;
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

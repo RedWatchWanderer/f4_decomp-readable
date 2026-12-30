@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "havok_base.h"
 #include "shared/hclFloatVectorAccessor.h"
+#include "types/hclSimdVectorAccessor.h"
 
 // @f4 0x141f8f340
 namespace ns_hclTransitionConstraintInstanceData_ctor {
@@ -464,7 +465,6 @@ public:
     int m_buffersSize;
 };
 
-struct hclSimdVectorAccessor;
 
 class hclConstraintSet
 {
@@ -1163,13 +1163,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 // Thread-local slot that holds the current thread's memory router.
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 struct hkMemoryRouter
 {

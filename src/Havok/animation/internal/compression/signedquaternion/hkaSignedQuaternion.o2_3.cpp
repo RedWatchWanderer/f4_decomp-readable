@@ -3,12 +3,12 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkaSignedQuaternion
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkaSignedQuaternion.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkaSignedQuaternion[16*4]; }
 
 // @f4 0x141fbf580
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkaSignedQuaternion_unpackSignedQuaternion24 {
 // hkaSignedQuaternion::unpackSignedQuaternion24  // src: PC_PDB_2019 0x141fbf580
 // Written after the Havok 2014.1.0 SDK (Animation/Internal/Compression/SignedQuaternion/hkaSignedQuaternion.h).
 // Unpacks a quaternion stored in 24 bits: the three smallest components, 7 bits each, and the index of the largest
@@ -19,13 +19,6 @@ namespace ns_hkaSignedQuaternion_unpackSignedQuaternion24 {
 // hkVector4fComparison_maskToComparison table, declared HK_ALIGN16 (hkInt32 is int)
 
 
-// src: Havok 2014.1.0 SDK, Animation/Internal/Compression/SignedQuaternion/hkaSignedQuaternion.h (the member this
-// file defines); a private stand-in until include/ has the class
-class hkaSignedQuaternion
-{
-public:
-    static void unpackSignedQuaternion24(const hkUint8* in, hkQuaternionf* out);
-};
 
 void hkaSignedQuaternion::unpackSignedQuaternion24(const hkUint8* in, hkQuaternionf* out)
 {
@@ -64,14 +57,12 @@ void hkaSignedQuaternion::unpackSignedQuaternion24(const hkUint8* in, hkQuaterni
     quat.setComponent(maxi, maxLen);
     out->m_vec = quat;
 }
-}   // namespace ns_hkaSignedQuaternion_unpackSignedQuaternion24
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
 // @f4 0x141fbfc40
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkaSignedQuaternion_unpackSignedQuaternion48 {
 // hkaSignedQuaternion::unpackSignedQuaternion48  // src: PC_PDB_2019 0x141fbfc40
 // Written after the Havok 2014.1.0 SDK (Animation/Internal/Compression/SignedQuaternion/hkaSignedQuaternion.h).
 // Unpacks a quaternion stored in 48 bits: the three smallest components, 15 bits each, and the index of the largest
@@ -82,13 +73,6 @@ namespace ns_hkaSignedQuaternion_unpackSignedQuaternion48 {
 // hkVector4fComparison_maskToComparison table, declared HK_ALIGN16 (hkInt32 is int)
 
 
-// src: Havok 2014.1.0 SDK, Animation/Internal/Compression/SignedQuaternion/hkaSignedQuaternion.h (the member this
-// file defines); a private stand-in until include/ has the class
-class hkaSignedQuaternion
-{
-public:
-    static void unpackSignedQuaternion48(const hkUint8* in8, hkQuaternionf* out);
-};
 
 void hkaSignedQuaternion::unpackSignedQuaternion48(const hkUint8* in8, hkQuaternionf* out)
 {
@@ -129,6 +113,5 @@ void hkaSignedQuaternion::unpackSignedQuaternion48(const hkUint8* in8, hkQuatern
     quat.setComponent(maxi, maxLen);
     out->m_vec = quat;
 }
-}   // namespace ns_hkaSignedQuaternion_unpackSignedQuaternion48
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")

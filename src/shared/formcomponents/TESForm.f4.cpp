@@ -15,6 +15,9 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/TESDataHandler.h"
 #include "TESForm.h"
+#include "types/TESFullName.h"
+#include "types/TESValueForm.h"
+#include "types/TESWeightForm.h"
 
 // @f4 0x140151e30
 namespace ns_TESForm_ctor {
@@ -208,13 +211,6 @@ public:
     uint8_t unknown01b[5];
 };
 
-class TESFullName
-{
-public:
-    virtual void unknown000();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-};
 
 class FullNameForm : public TESForm
 {
@@ -276,12 +272,6 @@ public:
     unsigned int m_actualChunkSize;
 };
 
-class TESValueForm : public BaseFormComponent
-{
-public:
-    void SetFormValue(int aiValue);
-    int iValue;
-};
 
 class TESHealthForm : public BaseFormComponent
 {
@@ -289,11 +279,6 @@ public:
     unsigned int iHealth;
 };
 
-class TESWeightForm : public BaseFormComponent
-{
-public:
-    float fWeight;
-};
 
 class TESAttackDamageForm : public BaseFormComponent
 {
@@ -432,7 +417,6 @@ bool TESForm_IsUnloadedFormID(uint32_t id)
 }   // namespace ns_TESForm_IsUnloadedFormID
 
 // @f4 0x140154550
-namespace ns_TESForm_CopyComponent {
 // src: PC_PDB_2019 0x140154550
 // Shared/FormComponents/TESForm.cpp
 
@@ -441,64 +425,7 @@ namespace ns_TESForm_CopyComponent {
 const uint32_t kContextFormCopy = 0x62;
 const unsigned int kFormFlagDestination = 0x4000;
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual void Init();
-    virtual void Release();
-    virtual void CopyComponent(BaseFormComponent* apCopyFC);
-    virtual bool CompareComponent(BaseFormComponent* apCompare);
-};
 
-class TESForm : public BaseFormComponent
-{
-public:
-    virtual void CopyComponent(BaseFormComponent* apCopyFC);
-    virtual void v05();
-    virtual void v06();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered(bool abAltered);
-
-    uint64_t SourceFiles;            // 0x08
-    unsigned int iFormFlags;         // 0x10
-    unsigned int iFormID;            // 0x14
-    unsigned short sInGameFormFlags; // 0x18
-    unsigned char cFormType;         // 0x1A
-};
 
 // Runs the enclosed code in a memory context and restores the thread's previous
 // context on the way out.
@@ -535,7 +462,6 @@ void TESForm::CopyComponent(BaseFormComponent* apCopyFC)
         iFormFlags = (pForm->iFormFlags & ~kFormFlagDestination) | (iFormFlags & kFormFlagDestination);
     }
 }
-}   // namespace ns_TESForm_CopyComponent
 
 // @f4 0x140154800
 namespace ns_TESForm_SetFormID {

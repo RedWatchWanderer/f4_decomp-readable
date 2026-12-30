@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkcdPlanarEntity.h"
 
 class hkMonitorStream;
 
@@ -99,12 +100,6 @@ class hkcdConvexCellsCollection : public hkcdPlanarGeometryPrimitives::Collectio
 		};
 };
 
-class hkcdPlanarEntity : public hkReferencedObject
-{
-	protected:
-
-		hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;
-};
 
 class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject
 {

@@ -1,27 +1,17 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "types/DoorTeleportData.h"
+#include "types/TESObjectCELL.h"
+#include "TESObjectREFR.h"
 
-class DoorTeleportData;
 class TES;
-class TESObjectCELL;
-class TESObjectREFR;
 class TESWorldSpace;
 uint64_t PlayerCharacter_lambda_c4e693f9_operator_call(uint64_t *a1,uint8_t *a2);
-class DoorTeleportData {
-public:
-    ::NiPoint3 const & GetTeleportPosition();
-    ::TESObjectCELL * GetTeleportCell();
-    ::TESWorldSpace * GetTeleportWorldSpace();
-};
 class TES {
 public:
     bool ClearOldestBufferedCell();
     ::TESWorldSpace * GetWorldSpace() const;
     void PreloadWorld(::TESWorldSpace *, int, int, bool);
-};
-class TESObjectREFR {
-public:
-    ::DoorTeleportData * GetTeleport() const;
 };
 
 extern uint8_t * tes_2;

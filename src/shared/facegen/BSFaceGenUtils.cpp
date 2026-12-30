@@ -40,6 +40,20 @@
 #include "NiTransform.h"
 #include "ENUM_FORM_ID.h"
 #include "shared/Visitor.h"
+#include "types/NiRTTI.h"
+#include "types/BSFaceGenModel.h"
+#include "types/BGSColorForm.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/TESFullName.h"
+#include "types/TESModel.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/TESRace.h"
+#include "types/hclBSWorld.h"
+#include "types/NiNode.h"
+#include "types/BSFadeNode.h"
+#include "types/BSGeometry.h"
+#include "types/BSTriShape.h"
+#include "types/BSFaceGenModelExtraData.h"
 
 // @f4 0x1406877b0
 namespace ns_BSFaceGenUtils_lambda_3917b636_operator_call {
@@ -440,8 +454,6 @@ namespace ns_BSFaceGenUtils_GetFaceGenMorphDataHead {
 // addr: 0x140687d80
 // src: reasoned; PC_PDB_2019 0x140687d80 (BSFaceGenUtils::GetFaceGenMorphDataHead, param apGeom)
 
-struct NiRTTI;
-struct BSFaceGenModel;
 
 struct NiObject {
     virtual ~NiObject();
@@ -505,8 +517,6 @@ namespace ns_BSFaceGenUtils_GetFaceGenMorphDataHair {
 // addr: 0x140687e10
 // src: reasoned; PC_PDB_2019 0x140687e10 (BSFaceGenUtils::GetFaceGenMorphDataHair, param apGeom)
 
-struct NiRTTI;
-struct BSFaceGenModel;
 
 struct NiObject {
     virtual ~NiObject();
@@ -2143,7 +2153,6 @@ void BSFaceGenUtils_ReplaceHeadPartOnActor(Actor* actor, Procedure* previous, Pr
 // @f4 0x14068c900
 namespace ns_BSFaceGenUtils_ApplyGeneticsToActor {
 class Actor;
-class BGSColorForm;
 class TESRace;
 
 
@@ -4368,33 +4377,9 @@ namespace BSResource {
 struct ID;
 }
 
-class BGSMaterialSwap;
 
-// src: RTTI and modding community
-class TESFullName : public BaseFormComponent {
-public:
-    BSFixedString fullName;
-};
 
-// src: RTTI and modding community
-class TESModel : public BaseFormComponent {
-public:
-    BSFixedString model;
-    BSResource::ID* textures;
-    BSResource::ID* materials;
-    BSResource::ID* addons;
-    uint16_t numTextures;
-    uint16_t numMaterials;
-    uint16_t numAddons;
-    uint8_t flags;
-};
 
-// src: RTTI and modding community
-class BGSModelMaterialSwap : public TESModel {
-public:
-    BGSMaterialSwap* materialSwap;
-    float colorRemappingIndex;
-};
 
 // src: PC_PDB_2019
 namespace BSContainer {
@@ -4597,7 +4582,6 @@ struct Group {
 };
 } // namespace BGSCharacterMorph
 class TESNPC;
-class TESRace;
 extern float TESNPC_GetMorphSliderValue(TESNPC const *, unsigned);
 extern void TESNPC_SetMorphSliderValue(TESNPC *, unsigned, float);
 extern int TESActorBase_GetSex(TESNPC const *);
@@ -4836,7 +4820,6 @@ public:
     void* pData;
 };
 
-class hclBSWorld;
 
 class NiAVObject
 {
@@ -5245,7 +5228,6 @@ public:
     __forceinline NiPointer() : m_pObject(0) {}
 };
 
-class NiNode;
 namespace BSModelDB { struct DBTraits {}; }
 
 namespace anon {
@@ -5520,8 +5502,6 @@ void ArrayQuickSortRecursive_BSFaceGenUtils(SortedRange* range, void* items, uns
 namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_DemandUserCreate_lambda_2cbd58e2 {
 extern void BSFaceGenUtils_lambda_8fbaf7f8_operator_call(void*);
 
-class NiNode : public NiRefObject {
-};
 
 template <class T>
 class NiPointer {
@@ -6407,8 +6387,7 @@ void BGSHeadPart_ForEachExtraHeadPart_lambda_a18f3f1b(const EntryGroup& group, c
 // @f4 0x140691c20
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_aa13ca36 {
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
- class TESRace;
- class BGSTextureSet;
+  class BGSTextureSet;
 class TESNPC {public:SEX GetSex();TESRace* Race()const{return *reinterpret_cast<TESRace*const*>(reinterpret_cast<const char*>(this)+440);}};
 class BGSHeadPart:public TESForm {
 public:enum HeadPartType {};
@@ -6830,7 +6809,6 @@ namespace ns_BSVisit_TraverseScenegraphAVObjectsPostOrder_BSFaceGenUtils {
 struct NiRTTI;
 class NiNode;
 class NiSwitchNode;
-class BSFadeNode;
 class BSMultiBoundNode;
 class BSGeometry;
 class NiTriStrips;
@@ -6998,10 +6976,6 @@ class TESModel : public BaseFormComponent
 
 class TESModelTri : public TESModel {};
 
-class BGSModelMaterialSwap : public TESModel
-{
-    unsigned char materialSwapData[0x10];
-};
 
 class BGSHeadPart : public TESForm, public TESFullName, public BGSModelMaterialSwap
 {
@@ -7341,8 +7315,6 @@ int BSVisit_TraverseScenegraphGeometries_lambda_8689f2c3(Object* object, void* v
 // @f4 0x140692630
 namespace ns_BSVisit_TraverseScenegraphGeometries_CopyToBackBufferFunctor {
 class NiNode;
-class BSGeometry;
-class BSTriShape;
 
 class NiAVObject {
 public:
@@ -7361,8 +7333,6 @@ public:
     uint8_t pad08[0x118];
 };
 
-class BSGeometry : public NiAVObject {
-};
 
 // The child list of a node: a NiTObjectArray of NiAVObject pointers.
 template <class T>
@@ -8035,10 +8005,6 @@ class NiAVObject : public NiObjectNET {
 public:
 };
 
-class BSFaceGenModelExtraData : public NiExtraData {
-public:
-    void SetBoneName(unsigned int auiIndex, const BSFixedString& arName);
-};
 
 template <class T>
 struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {

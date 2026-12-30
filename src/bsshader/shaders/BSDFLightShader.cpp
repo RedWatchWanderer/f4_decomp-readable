@@ -18,6 +18,8 @@
 #include "shared/BSShader.h"
 #include "shared/NiColor.h"
 #include "shared/RenderTargetManager.h"
+#include "types/BSShaderMaterial.h"
+#include "types/BSDFLightShader.h"
 
 // @f4 0x1428c0130
 namespace ns_BSDFLightShader_ctor {
@@ -341,19 +343,12 @@ bool BSDFLightShader::SetupTechnique(uint32_t technique)
 }   // namespace ns_BSDFLightShader_SetupTechnique
 
 // @f4 0x1428c0760
-namespace ns_BSDFLightShader_SetupMaterial {
-class BSShaderMaterial;
 
-class BSDFLightShader {
-public:
-    virtual void SetupMaterial(const BSShaderMaterial* material);
-};
 
 // src: RTTI identifies the owner. The modding community documents this BSShader slot.
 void BSDFLightShader::SetupMaterial(const BSShaderMaterial* material)
 {
 }
-}   // namespace ns_BSDFLightShader_SetupMaterial
 
 // @f4 0x1428c0770
 namespace ns_BSDFLightShader_RestoreMaterial {
@@ -881,11 +876,6 @@ extern float BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRen
 extern ConstantLayout *BSShader_pCurrentVertexShader, *BSShader_pCurrentPixelShader;
 extern float BSGraphics_Renderer_GetShaderConstantPointer_tmp_2[];
 
-class BSShader {
-protected:
-    bool BeginTechnique(unsigned int auiVsID, unsigned int auiHsID, unsigned int auiDsID, unsigned int auiPsID);
-    char shaderData[0x118];
-};
 class BSDFLightShader : public BSShader {
 public:
     bool SetupPointLightGeometry(BSLight *apLight, unsigned int auiTechnique, bool abSetupState);

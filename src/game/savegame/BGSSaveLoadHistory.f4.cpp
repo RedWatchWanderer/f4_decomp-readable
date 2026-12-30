@@ -4,10 +4,10 @@
 #include <string.h>
 #include "Setting.h"
 #include "shared/BGSSaveLoadBuffer.h"
+#include "types/BGSSaveLoadFile.h"
 
 // @f4 0x140ce9d60
 namespace ns_BGSSaveLoadHistory_Save {
-class BGSSaveLoadFile;
 class BGSSaveGameBuffer {
 public:BGSSaveGameBuffer();virtual ~BGSSaveGameBuffer();
  BGSSaveLoadBuffer Buffer;unsigned iBufferSize,iBufferPosition;

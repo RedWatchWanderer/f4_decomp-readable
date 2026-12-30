@@ -18,6 +18,7 @@
 #include "shared/HandleManager.h"
 #include "NiPoint3.h"
 #include "shared/ReferenceEffectController.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x140c7b960
 namespace ns_ReferenceEffect_lambda_3917b636_operator_call {
@@ -1282,7 +1283,6 @@ extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
 extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 
 
-class TESObjectCELL;
 class BSTempEffect;
 extern void BSTempEffect_ctor_TESObjectCELL(BSTempEffect*, TESObjectCELL*, float) throw();
 

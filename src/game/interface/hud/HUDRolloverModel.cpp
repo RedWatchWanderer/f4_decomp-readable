@@ -35,6 +35,7 @@
 #include "shared/BSPointerHandleManagerInterface.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/BGSEquipIndex.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x140ab6060
 namespace ns_HUDRolloverModel_lambda_3917b636_operator_call {
@@ -2666,7 +2667,6 @@ bool HUDRolloverModel_lambda_9bcf67cd_operator_call(void** object)
 // @f4 0x140aba120
 namespace ns_HUDRolloverModel_lambda_803b1499_operator_call {
 struct TESObjectREFR;
-struct ExtraDataList;
 
 // Extra data flag that hides the activation prompt.
 enum ExtraFlag // src: PDB 1.10.155
@@ -5445,7 +5445,6 @@ public:
 };
 namespace detail { template<class C, int B> class BSFixedString { public: const C* data; }; }
 const char* GetTextAfterLocalizationId(const detail::BSFixedString<char, 1>&);
-class TESObjectREFR { public: const char* GetDisplayFullName(); };
 struct CachedCategory { unsigned int value; bool valid; void* calculation; };
 struct HUDNameContext { CachedCategory* category; void* first; void* second; void* third; void* fourth; void* fifth; };
 unsigned int HUDRolloverModel_lambda_b5fa5026_operator_call(void*);
@@ -6754,11 +6753,6 @@ public:
 };
 
 
-class TESObjectREFR : public TESForm
-{
-public:
-    uint8_t unknown020[0xf0];
-};
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
 {

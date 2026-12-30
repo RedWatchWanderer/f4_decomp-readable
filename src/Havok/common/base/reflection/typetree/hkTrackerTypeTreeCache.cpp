@@ -11,6 +11,8 @@
 #include "shared/hkStringMapOperations.h"
 #include "shared/hkSubString.h"
 #include "havok_base.h"
+#include "types/hkFreeList.h"
+#include "types/hkTrackerTypeTreeNode.h"
 
 // @f4 0x141abc570
 namespace ns_hkTrackerTypeTreeCache_getTypeExpressionTree {
@@ -321,28 +323,6 @@ public:
 	}
 };
 
-// Havok 2014.1 hkFreeList.h
-class hkFreeList
-{
-public:
-	struct Element;
-	struct Block;
-
-	Element* m_free;
-	hk_size_t m_elementSize;
-	Block* m_lastIncrementalBlock;
-	Block* m_activeBlocks;
-	Block* m_freeBlocks;
-	hk_size_t m_blockSize;
-	hk_size_t m_align;
-	hk_size_t m_numBlockElements;
-	hkUint8* m_top;
-	hkUint8* m_blockEnd;
-	hkMemoryAllocator* m_elementAllocator;
-	hkMemoryAllocator* m_blockAllocator;
-	hk_size_t m_totalNumElements;
-	hk_size_t m_numFreeElements;
-};
 
 // Havok 2014.1 hkTrackerTypeTreeNode.h
 class hkTrackerTypeTreeNode
@@ -451,7 +431,6 @@ void hkFreeList_ctor(void* pThis, unsigned __int64 auiA, unsigned __int64 auiB, 
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(void* pThis, hkStringMapOperations aOperations);
 void hkString_memSet(void* pDest, int aiValue, unsigned __int64 auiSize);
 
-class hkTrackerTypeTreeNode;
 
 class hkTrackerTypeTreeCache
 {
@@ -494,9 +473,6 @@ namespace ns_hkStringMap_hkTrackerTypeTreeNode_hkContainerHeapAllocator_ctor {
 // src: PC_PDB_2019 0x141abcae0
 
 
-class hkTrackerTypeTreeNode
-{
-};
 
 template<class T, class Alloc>
 class hkStringMap : public hkCachedHashMap<hkStringMapOperations, Alloc>

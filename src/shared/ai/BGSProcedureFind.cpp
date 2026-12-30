@@ -30,6 +30,10 @@
 #include "BSTArray_inst.h"
 #include "shared/BGSPackageDataList.h"
 #include "shared/IBSTCreator.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/CustomActorPackageData.h"
+#include "types/TESObjectCELL.h"
+#include "types/IPackageDataAIWorldLocationHandle.h"
 
 // @f4 0x1406d1a50
 namespace ns_BGSProcedureFind_lambda_3763db3e_ctor {
@@ -446,9 +450,6 @@ private:
 };
 
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
-class BGSLoadFormBuffer;
-class CustomActorPackageData;
-class TESObjectCELL;
 class TESWorldSpace;
 
 class IAIWorldLocation {
@@ -560,20 +561,8 @@ public:
     virtual ~IPackageDataAIWorldLocationHandleBase();
 };
 
-// src: RTTI (IPackageDataAIWorldLocationHandle)
-class IPackageDataAIWorldLocationHandle : public IPackageDataAIWorldLocationHandleBase, public IPackageData
-{
-};
 
 
-// src: PC_PDB_2019 (CustomActorPackageData)
-class CustomActorPackageData
-{
-public:
-    void* m_vtable;                     // 00 (ActorPackageData)
-    BGSPackageDataList PackageData;     // 08
-    void* pProcedureExecState;          // 20
-};
 
 // src: RTTI (IAIWorldLocation)
 class IAIWorldLocation

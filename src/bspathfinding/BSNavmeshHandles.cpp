@@ -4,6 +4,8 @@
 #include <atomic>
 #include <intrin.h>
 #include <stdint.h>
+#include "types/BSNavmeshInfo.h"
+#include "types/BSNavmeshTriHandle.h"
 
 // @f4 0x1425552f0
 namespace ns_BSNavmeshVertHandle_ctor {
@@ -94,19 +96,11 @@ char* BSNavmeshEdgeHandle_ctor(char* target, const char* source)
 }
 
 // @f4 0x142555430
-namespace ns_BSNavmeshEdgeHandle_Print {
 extern const char str_Nav_0x_08x_Tri_u_Edge_d[];  // "(Nav 0x%08x, Tri %u, Edge %d)"
 
 int BSsprintf_char_uint64(char* apBuffer, unsigned __int64 aiSize, char* apFormat, ...);  // BSsprintf(char*,unsigned __int64,char*,...)  // src: F4SE address library
 
-struct BSNavmeshInfo {  // src: PDB 1.10.155
-    unsigned int NavMeshID;
-};
 
-struct BSNavmeshTriHandle {  // src: PDB 1.10.155
-    BSNavmeshInfo* pNavMeshInfo;
-    unsigned short usTriangle;
-};
 
 struct BSNavmeshEdgeHandle : BSNavmeshTriHandle {  // src: PDB 1.10.155
     int iEdgeIndex;
@@ -121,7 +115,6 @@ void BSNavmeshEdgeHandle::Print(char* apBuffer, unsigned int aiSize)
     unsigned int bufferSize = aiSize;
     BSsprintf_char_uint64(buffer, bufferSize, (char*)str_Nav_0x_08x_Tri_u_Edge_d, navMeshID, usTriangle, iEdgeIndex);
 }
-}   // namespace ns_BSNavmeshEdgeHandle_Print
 
 // @f4 0x142555480
 namespace ns_BSNavmeshTriLocation_ctor {

@@ -6,6 +6,8 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "BSHandleRefObject.h"
+#include "types/TESPackage.h"
+#include "types/TESEscortPackageData.h"
 
 // @f4 0x140f53660
 namespace ns_EscortActorPackageData_GetNumEscortedActorsOfType {
@@ -58,8 +60,6 @@ static inline void DestroyNode(ActorList* node) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), node, false);
 }
-class TESPackage;
-class TESEscortPackageData;
 class EscortActorPackageData {
     void* vtable;
     ActorHandle hActor;

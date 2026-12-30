@@ -2,12 +2,13 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkbAttachmentManager.h"
+#include "shared/hkbEvent.h"
 
 // @f4 0x1418c3f40
 namespace ns_hkbWorld_singleStepCharacter {
 class hkbCharacter;
 class hkbPhysicsInterface;
-class hkbAttachmentManager;
 class hkbRagdollDriver;
 
 class hkbContext {
@@ -74,7 +75,6 @@ public:
   }
 };
 
-class hkbEvent;
 struct hkbEventQueue {
   hkbEvent* m_data;
   int m_capacity;

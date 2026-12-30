@@ -5,6 +5,13 @@
 #include <intrin.h>
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
+#include "types/hknpBodyIdPair.h"
+#include "types/hknpConstraint.h"
+#include "types/hknpIslandIdDiscriminant.h"
+#include "types/hkCommand.h"
+#include "types/hkTaskGraph.h"
+#include "types/hkTask.h"
 
 // @f4 0x1418fc970
 #pragma push_macro("HK_TIMER_CMD")
@@ -59,7 +66,6 @@ public:
     char* m_capacityMinus16;
 };
 
-class hkThreadLocalBlockStreamAllocator;
 
 class hkBlockStreamBase
 {
@@ -184,14 +190,7 @@ public:
     };
 };
 
-struct hknpBodyIdPair
-{
-    hkUint32 m_bodyA;
-    hkUint32 m_bodyB;
-};
 
-class hknpConstraint;
-struct hknpIslandIdDiscriminant;
 
 typedef hkHandle<hkUint16, 0xffff, hknpIslandIdDiscriminant> hknpIslandId;
 
@@ -203,7 +202,6 @@ class __declspec(align(16)) hknpCollisionCacheRange : public hkBlockStreamBase::
 {
 };
 
-class hkCommand;
 
 class hkBlockStreamCommandWriter : public hkReferencedObject
 {
@@ -306,7 +304,6 @@ public:
     int m_currentGridEntryDebug;
 };
 
-class hkTaskGraph;
 class hknpSimulationContext
 {
 public:
@@ -316,11 +313,6 @@ public:
     hknpSimulationThreadContext m_threadContexts[12];
 };
 
-class hkTask : public hkReferencedObject
-{
-public:
-    virtual void process() = 0;
-};
 
 class hknpNarrowPhaseTask : public hkTask
 {

@@ -11,6 +11,8 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "fields/ActorPackage.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/ActorPackageLoadFormBuffer.h"
 
 // @f4 0x140e21680
 namespace ns_ActorPackage_lambda_3917b636_operator_call {
@@ -375,7 +377,6 @@ extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern unsigned __int64 pSaveLoadGame;
 }
 
-struct BGSLoadFormBuffer;
 struct TESPackage;
 struct ActorPackageData;
 
@@ -407,9 +408,6 @@ struct ActorPackageData {
     void** vtable;
 };
 
-struct ActorPackageLoadFormBuffer {
-    char storage[0x10];
-};
 
 struct ActorPackage {
     BSSpinLock PackageLock;           // 0x00

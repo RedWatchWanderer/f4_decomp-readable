@@ -6,7 +6,6 @@
 
 // @f4 0x142534790
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
-namespace ns_BSPathingFaceTarget_ComputeTargetAngle_NiPoint3A {
 #define NIPOINT3A_SPECIAL_MEMBERS
 
 extern const __m128 DirectX_g_XMInfinity;
@@ -100,7 +99,6 @@ void BSPathingFaceTarget::ComputeTargetAngle(const NiPoint3A &arSourceLocationC,
         break;
     }
 }
-}   // namespace ns_BSPathingFaceTarget_ComputeTargetAngle_NiPoint3A
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 
 // @f4 0x142534a00

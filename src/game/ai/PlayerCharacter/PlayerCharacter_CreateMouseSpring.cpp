@@ -26,17 +26,14 @@
 #include "BSTArray.h"
 #include "OBJ_REFR.h"
 #include "shared/HandleManager.h"
+#include "types/NiNode.h"
 
 // src: PC_PDB_2019 0x140eaea50 (function name, parameters and locals)
 
-class NiNode;
 class TESObjectCELL;
 class bhkCharacterController;
 class hknpBSWorld;
 
-class NiNode : public NiAVObject
-{
-};
 
 // stand-in for the reference: its virtual slots by offset, the parent cell at its offset
 class TESObjectREFR : public TESForm, public BSHandleRefObject

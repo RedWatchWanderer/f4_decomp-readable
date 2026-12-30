@@ -8,11 +8,11 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/BGSBodyPartData.h"
 class TBO_InstanceData;
 class TESRace;
 class ExtraDataList;
 class BGSTextureSet;
-class BGSBodyPartData;
 namespace BGSBodyPartDefs {
 enum LIMB_ENUM : int;
 }

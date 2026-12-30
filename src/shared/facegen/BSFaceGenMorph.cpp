@@ -5,6 +5,7 @@
 #include "shared/DispatchSink.h"
 #include "shared/Dispatcher.h"
 #include "shared/OwnerStandIn.h"
+#include "types/FffTriMorphS.h"
 
 // @f4 0x1406821f0
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -108,11 +109,6 @@ struct CSArray
     }
 };
 
-struct FffTriMorphS
-{
-    uint64_t label_pData;
-    uint64_t unk08;
-};
 
 struct FffTriStatMorphS : FffTriMorphS
 {

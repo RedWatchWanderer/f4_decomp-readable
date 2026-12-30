@@ -13,6 +13,9 @@
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
+#include "types/TESFaction.h"
+#include "types/BGSStoryEventManager.h"
+#include "types/Calendar.h"
 
 // @f4 0x140f50410
 namespace ns_Crime_AddtoActorKnowList {
@@ -182,7 +185,6 @@ public:
 };
 
 class Crime;
-class TESFaction;
 
 
 Crime* AIProcess_GetCrimeReaction(AIProcess* process);
@@ -311,11 +313,9 @@ struct BGSCrimeGoldEvent {
 
 void BGSCrimeGoldEvent_ctor(BGSCrimeGoldEvent* event, TESObjectREFR* victim, TESObjectREFR* criminal, TESForm* faction, uint32_t goldAmount, uint32_t crimeType);
 
-class BGSStoryEventManager;
 BGSStoryEventManager* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 uint32_t BGSStoryEventManager_AddEvent(BGSStoryEventManager* manager, uint32_t eventIndex, const void* eventData);
 
-class Calendar;
 uint32_t Calendar_GetDaysPassed(const Calendar* calendar);
 
 struct PlayerCharacter {
@@ -412,7 +412,6 @@ bool Crime::ShouldCrimeBeRemoved()
 // @f4 0x140f50a70
 namespace ns_Crime_SaveGame {
 class TESBoundObject : public TESForm {};
-class TESFaction : public TESForm {};
 class BGSSaveGameBuffer;
 extern void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer *self, unsigned auiMinSize);
 extern void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer *self, const void *apData,

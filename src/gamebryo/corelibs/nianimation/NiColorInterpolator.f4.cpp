@@ -6,6 +6,8 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "shared/NiColorA.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiColorData.h"
 
 // @f4 0x141c1ebe0
 namespace ns_NiColorInterpolator_CreateClone {
@@ -51,7 +53,6 @@ public:
     static void operator delete(void* memory);
 };
 
-class NiCloningProcess;
 
 
 class NiKeyBasedInterpolator : public NiObject
@@ -66,9 +67,6 @@ private:
 
 extern const NiColorA NiInterpolator_INVALID_COLORA;
 
-class NiColorData : public NiObject
-{
-};
 
 // The clone call passes three arguments to this entry point.
 extern "C" void NiKeyBasedInterpolator_CopyMembers(NiKeyBasedInterpolator* source, NiKeyBasedInterpolator* clone,
@@ -112,12 +110,6 @@ namespace ns_NiColorInterpolator_GetSequenceInterpolator {
 
 
 
-// src: PDB 1.10.155 (base, GetSequenceData and its parameters)
-class NiColorData : public NiRefObject
-{
-public:
-    void GetSequenceData(float fStartTime, float fEndTime, NiPointer<NiColorData>& aspColorData);
-};
 
 // src: PDB 1.10.155 (members, the virtual destructor, GetSequenceInterpolator and its parameters)
 class NiInterpolator

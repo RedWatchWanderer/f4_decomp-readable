@@ -21,6 +21,9 @@
 #include "BSPathingLocation.h"
 #include "shared/BSPointerHandleManagerInterface.h"
 #include "shared/Handler.h"
+#include "types/BSPathingAvoidNode.h"
+#include "types/BSPathingStreamWrite.h"
+#include "types/BSNavmeshInfo.h"
 
 // @f4 0x1407a10c0
 namespace ns_PathBuilderFlight_ValidateFlightPathLocation {
@@ -111,8 +114,6 @@ namespace ns_PathBuilderFlight_lambda_1db7676f_operator_call {
 // and template arguments of the stand-in types; template parameter names are ours; bytes no member names are
 // gaps named by their offset)
 
-class BSPathingAvoidNode;
-class BSPathingStreamWrite;
 class BSPathingRequest;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <class T, template <class> class RefCountPolicy> class BSTSmartPointer;
@@ -412,8 +413,6 @@ namespace ns_PathBuilderFlight_FindNavMeshLandingLocation {
 #define NIPOINT3_SPECIAL_MEMBERS
 
 inline NiPoint3 operator-(const NiPoint3& a, const NiPoint3& b) { NiPoint3 r; r.z = a.z - b.z; r.y = a.y - b.y; r.x = a.x - b.x; return r; }
-class BSNavmeshInfo;
-class BSPathingAvoidNode;
 
 
 class BSPathingGoal

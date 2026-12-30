@@ -17,6 +17,9 @@
 #include "BSPointerHandle.h"
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BGSConstructibleObject.h"
+#include "types/TaskQueueInterface.h"
 
 // @f4 0x1401f5900
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -240,9 +243,6 @@ public:
 };
 
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
-    void* Allocate(unsigned int size) const;
-};
 
 struct PoweredBeforeLambda;
 struct PoweredAfterLambda;
@@ -571,12 +571,6 @@ public:
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
 class TESBoundObject : public TESForm {};
-class BGSConstructibleObject : public TESForm {
-public:
-  char pickupPutdownSounds[0x18];
-  char description[0x18];
-  void *pRequiredItemA;
-};
 struct UsedItem {
   TESBoundObject *object;
   unsigned count;
@@ -600,7 +594,6 @@ public:
     return BSTArrayIterator<T>(size ? static_cast<T *>(data) + size : 0);
   }
 };
-class TaskQueueInterface;
 class IMessageBoxCallback : public NiRefObject {
 public:
   virtual void operator()(char) = 0;

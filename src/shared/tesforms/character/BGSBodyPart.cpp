@@ -17,6 +17,10 @@
 #include "shared/OwnerStandIn.h"
 #include "BSFixedString.h"
 #include "fields/BGSBodyPart.h"
+#include "types/BGSDebris.h"
+#include "types/BGSImpactDataSet.h"
+#include "types/BGSMaterialType.h"
+#include "types/ModelReferenceEffect.h"
 
 // @f4 0x14055b7d0
 namespace ns_BGSBodyPart_lambda_3763db3e_ctor {
@@ -129,9 +133,7 @@ public:
 
 extern NiPoint3 NiPoint3_ZERO;
 
-class BGSDebris;
 class BGSExplosion;
-class BGSImpactDataSet;
 class ActorValueInfo;
 class BGSArtObject;
 
@@ -458,9 +460,6 @@ void BGSBodyPart_ClearData(Object* self)
 // @f4 0x14055cae0
 namespace ns_BGSBodyPart_InitItem {
 class BGSExplosion : public TESForm {};
-class BGSDebris : public TESForm {};
-class BGSImpactDataSet : public TESForm {};
-class BGSMaterialType : public TESForm {};
 class BGSArtObject : public TESForm {};
 class BGSTextureSet : public TESForm {};
 class ActorValueInfo : public TESForm {};
@@ -1684,7 +1683,6 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, size_t alignment);
 
-class ModelReferenceEffect;
 
 struct ListNode
 {

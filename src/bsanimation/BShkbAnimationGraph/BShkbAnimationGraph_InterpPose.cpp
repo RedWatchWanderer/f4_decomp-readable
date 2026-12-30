@@ -10,13 +10,10 @@
 #include "NiRefObject.h"
 #include <float.h>
 #include "NiAVObject.h"
+#include "types/ScrapHeap.h"
+#include "types/BSFlattenedBoneRef.h"
+#include "shared/NiQuaternion.h"
 
-class ScrapHeap
-{
-  public:
-    void *Allocate(uint64_t auiSize, uint64_t auiAlignment);
-    void Deallocate(void *apMemory);
-};
 
 class hknpBSWorld
 {
@@ -207,7 +204,6 @@ class hkbGeneratorOutputUtils
 };
 
 class hkaSkeleton;
-class BSFlattenedBoneRef;
 
 class hkbCharacterData : public hkReferencedObject
 {
@@ -348,12 +344,6 @@ extern bool bHandIKS_uValue_str;
 #include "BSIntrusiveRefCounted.h"
 #include <DirectXMath.h>
 
-class NiQuaternion
-{
-  public:
-    float m_fW, m_fX, m_fY, m_fZ;
-    void ToRotation(NiMatrix3 &result) const;
-};
 
 class BSTransformDeltaEvent
 {

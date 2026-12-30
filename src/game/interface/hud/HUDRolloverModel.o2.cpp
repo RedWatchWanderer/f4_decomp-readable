@@ -21,6 +21,7 @@
 #include "shared/RolloverSuppressedEvent.h"
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
+#include "types/CompanionMenuEnabled.h"
 
 // @f4 0x140ac7a10
 namespace ns_BSTCachedCalculation_lambda_8d2ff190_operator_call {
@@ -2934,7 +2935,6 @@ inline void GameHeapFree(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
-class CompanionMenuEnabled;
 
 // Receiver of events of one type.
 template <class Event>
@@ -5890,12 +5890,6 @@ struct BSAutoLock
 
 class PlayerCommandTypeEvent;
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class Event>
 class BSTValueEventSink : public BSTEventSink<Event>

@@ -10,6 +10,7 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 #include "shared/Subject.h"
+#include "types/PipboyCommand.h"
 
 // @f4 0x1409fa4f0
 namespace ns_SetQuickkeyCommand_lambda_3917b636_operator_call {
@@ -142,17 +143,6 @@ public:
     }
 };
 
-// A command sent from the Pip-Boy app.  src: PC_PDB_2019 PipboyCommand
-class PipboyCommand {
-public:
-    virtual ~PipboyCommand();
-    virtual void Init(Json::Value& arParams) = 0;
-
-    uint64_t unk08;
-    uint64_t pValidationResult;
-    uint64_t pExecutionResult;
-    uint64_t unk20;
-};
 
 // The Pip-Boy app's command that assigns an item to a quick key.  src: PC_PDB_2019 SetQuickkeyCommand
 class SetQuickkeyCommand : public PipboyCommand {

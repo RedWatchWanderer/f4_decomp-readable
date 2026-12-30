@@ -21,6 +21,11 @@
 #include "shared/BSInputEventUser.h"
 #include "BSTSingletonImplicit.h"
 #include "shared/SWFToCodeFunctionHandler.h"
+#include "types/NiNode.h"
+#include "types/NiControllerManager.h"
+#include "types/NiCamera.h"
+#include "types/ExtraDataList.h"
+#include "types/NiControllerSequence.h"
 
 // @f4 0x14129c770
 namespace ns_LockpickingMenu_AdvanceMovie {
@@ -129,7 +134,6 @@ void LockpickingMenu_AdvanceMovie(LockpickingMenu* self, float afTimeDelta, unsi
 
 // @f4 0x14129dc00
 namespace ns_LockpickingMenu_UpdateAnimations {
-class NiNode;
 
 class NiControllerSequence {
 public:
@@ -155,9 +159,7 @@ public:
     float fEndKeyTime;    // +0x4c
 };
 
-class NiControllerManager;
 
-class NiCamera;
 struct NiUpdateData {
     float fTime;
     NiCamera* pCamera;
@@ -347,7 +349,6 @@ void LockpickingMenu::CalculateDamagePickAngle()
 namespace ns_LockpickingMenu_DamageLockpick {
 class Actor;
 class ActorValueInfo;
-class ExtraDataList;
 class NiControllerManager;
 class NiNode;
 class TESBoundObject;
@@ -722,7 +723,6 @@ void LockpickingMenu::DamageLockpick() {
 
 // @f4 0x14129e2c0
 namespace ns_LockpickingMenu_RotateLockpick {
-class NiControllerManager;
 
 extern bool Scaleform_GFx_Value_ObjectInterface_Invoke(void *self, void *pdata, void *presult,
                           char const *name, void *pargs, unsigned __int64 nargs,
@@ -789,7 +789,6 @@ protected:
 extern float fPickMaxAngle_uValue_str, LockpickingMenu_fPickHealth_S;
 extern float fprevAngleDelta;
 
-class NiNode;
 class LockpickingMenu : public GameMenuBase {
 public:
   NiMatrix3 OrigPickRotate;
@@ -885,7 +884,6 @@ void XMScalarSinCos(float* pSin, float* pCos, float Value) {
 extern const __m128 DirectX_g_XMNegateZ, DirectX_g_XMIdentityR1;
 extern float DEG_TO_RAD_LockpickingMenu, fLockMaxAngle_uValue_str, fLockCenterOffset_uValue_str, fLockRotCenterOffsetX_uValue_str, fLockRotCenterOffsetZ_uValue_str;
 
-class NiCamera;
 class NiUpdateData {
 public:
   float fTime;
@@ -894,7 +892,6 @@ public:
   NiUpdateData() : fTime(0.f), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
 };
 extern void NiAVObject_Update(NiAVObject *self, NiUpdateData &arData);
-class NiNode : public NiAVObject {};
 // The handle points to the resource entry. Only its node at offset 0x20 is read.
 struct PickModel {
   char resourceData[0x20];
@@ -944,8 +941,6 @@ static __forceinline NiMatrix3 Product(const NiMatrix3 &orig, const NiMatrix3 &r
   return product;
 }
 
-class NiControllerManager;
-class NiControllerSequence;
 
 class LockpickingMenu {
 protected:

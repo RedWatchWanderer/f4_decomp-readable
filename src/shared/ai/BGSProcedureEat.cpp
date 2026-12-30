@@ -366,7 +366,6 @@ void BGSProcedureEatExecState::LoadGame(BGSLoadFormBuffer* buffer)
 }   // namespace ns_BGSProcedureEatExecState_LoadGame
 
 // @f4 0x1406cc170
-namespace ns_BGSProcedureEatExecState_InitLoadGame {
 // src: RTTI .?AVBGSProcedureEatExecState@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSProcedureEatExecState {
@@ -378,7 +377,6 @@ public:
 void BGSProcedureEatExecState::InitLoadGame()
 {
 }
-}   // namespace ns_BGSProcedureEatExecState_InitLoadGame
 
 // @f4 0x1406cc4e0
 namespace ns_BGSProcedureEat_lambda_a9777aed_operator_call {
@@ -1291,7 +1289,6 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureEatParamTypes(void* apArg
 }   // namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureEatParamTypes
 
 // @f4 0x1406cd0c0
-namespace ns_BSTDerivedCreator_BGSProcedureEat_IProcedure_scalar_deleting_dtor {
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1321,7 +1318,6 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureEat_ScalarDeletingDestruc
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedureEat_IProcedure_scalar_deleting_dtor
 
 // @f4 0x1406cd110
 namespace ns_BGSProcedureEat_scalar_deleting_dtor {

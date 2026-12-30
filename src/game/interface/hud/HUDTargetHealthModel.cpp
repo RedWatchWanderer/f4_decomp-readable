@@ -23,6 +23,8 @@
 #include "shared/HandleManager.h"
 #include "shared/BSPointerHandleManagerInterface.h"
 #include "shared/Sink.h"
+#include "types/HUDEnemyHealthDisplayData.h"
+#include "types/VATSForcedEnemyHealthPercentEvent.h"
 
 // @f4 0x140ad99d0
 namespace ns_HUDTargetHealthModel_lambda_3917b636_operator_call {
@@ -2761,17 +2763,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PDB 1.10.155 (struct, members)
-struct HUDEnemyHealthDisplayData
-{
-    BSFixedString TargetName;       // 00
-    float EnemyHealth;              // 08
-    float BackgroundHealth;         // 0c
-    bool UseHUDWarningColor;        // 10
-    bool ShowLegendaryIcon;         // 11
-    bool ShowSkullIcon;             // 12
-    uint8_t unknown013[0x5];
-};
 
 // src: PDB 1.10.155 (class template, the buffer, the flag and the accessors)
 template <class T>
@@ -7347,7 +7338,6 @@ struct BSTOptional {
 };
 
 // src: modding community (Buffout 4 PDB)
-class VATSForcedEnemyHealthPercentEvent;
 
 // The value type an event carries.  src: reasoned (4 bytes, from the copy)
 template <class Event>

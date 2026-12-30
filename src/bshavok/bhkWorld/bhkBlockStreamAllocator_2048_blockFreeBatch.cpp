@@ -1,11 +1,10 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "BSSpinLock.h"
+#include "types/hkBlockStreamAllocator.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-// src: PC_PDB_2019, Havok block stream allocator base and 4 KiB block layout.
-class hkBlockStreamAllocator : public hkReferencedObject {};
 
 struct hkBlockStreamBase
 {

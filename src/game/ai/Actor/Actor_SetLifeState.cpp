@@ -8,8 +8,8 @@
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
 #include "BSTSingletonImplicit.h"
+#include "types/ActorMover.h"
 
-class ActorMover;
 class BGSAction;
 class ExtraDataList;
 class TESClass;

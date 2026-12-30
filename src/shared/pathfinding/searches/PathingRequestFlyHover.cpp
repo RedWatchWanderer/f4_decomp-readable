@@ -982,7 +982,6 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 }   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequestFlyHover
 
 // @f4 0x140794820
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PathingRequestFlyHover {
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -1012,7 +1011,6 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestFlyHover_BSPathin
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PathingRequestFlyHover
 
 // @f4 0x140794870
 namespace ns_BSPathingGoal_scalar_deleting_dtor {

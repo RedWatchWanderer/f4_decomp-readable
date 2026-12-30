@@ -11,6 +11,8 @@
 #include "shared/NiColor.h"
 #include "BSTEventSink.h"
 #include "fields/VertibirdMenu.h"
+#include "types/UIMessage.h"
+#include "types/HUDModeType.h"
 
 // @f4 0x140be9500
 namespace ns_VertibirdMenu_ctor {
@@ -99,9 +101,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-class UIMessage;
 class IMenu;
-class HUDModeType;
 
 // Loads the menus' movies.  src: PC_PDB_2019 (class name)
 class BSScaleformManager {

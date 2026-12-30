@@ -6,6 +6,8 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include "NiPoint2.h"
+#include "types/TESObjectCELL.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140491780
 namespace ns_TESWorldSpace_LoadPartial {
@@ -267,10 +269,6 @@ void TESWorldSpace::AdjustMapMarkerCoord(NiPoint3& aMapCoord, bool abInverse)
 
 // @f4 0x140497320
 namespace ns_TESWorldSpace_GetMaxHeightAtPoint {
-class TESObjectCELL {
-public:
-    bool GetMaxHeightAtPoint(const NiPoint3& aPoint, float& afOutMaxHeight) const;
-};
 
 extern const float HALF_CELL_WIDTH_FLOAT;
 extern int TESWorldSpace_iMinLowResMaxHeight;
@@ -313,13 +311,6 @@ bool TESWorldSpace::GetMaxHeightAtPoint(const NiPoint3& aPoint, float& afOutMaxH
 
 // @f4 0x140497b20
 namespace ns_TESWorldSpace_EnumReferencesCloseToPoint {
-class TESObjectREFR;
-class TESObjectCELL {
-public:
-    bool EnumReferencesCloseToPoint(const NiPoint3& arPoint1, float afRadius1, const NiPoint3& arPoint2, float afRadius2,
-                                    bool (*apfnEnumFunc)(TESObjectREFR*, __int64), __int64 aiEnumData);
-    float GetDistanceFromPoint(const NiPoint3& arPoint);
-};
 
 inline int GetCellCoordinate(float afCoordinate)
 {

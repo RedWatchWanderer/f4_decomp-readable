@@ -5,6 +5,8 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiFloatData.h"
 
 // @f4 0x141c1dad0
 namespace ns_NiFloatInterpolator_CreateClone {
@@ -51,7 +53,6 @@ public:
     static void operator delete(void* memory);
 };
 
-class NiCloningProcess;
 
 
 class NiKeyBasedInterpolator : public NiObject
@@ -63,9 +64,6 @@ private:
     unsigned char m_padding[24 - 16];
 };
 
-class NiFloatData : public NiObject
-{
-};
 
 // The clone call passes three arguments to this entry point.
 extern "C" void NiKeyBasedInterpolator_CopyMembers(NiKeyBasedInterpolator* source, NiKeyBasedInterpolator* clone,

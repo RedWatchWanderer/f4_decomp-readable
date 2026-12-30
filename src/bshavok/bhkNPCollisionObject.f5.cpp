@@ -5,6 +5,8 @@
 #include "NiPointer.h"
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/NiCollisionObject.h"
+#include "types/bhkNPCollisionObjectBase.h"
 
 // @f4 0x141d815a0
 namespace ns_bhkNPCollisionObject_ForceNewDynamicMotion {
@@ -82,20 +84,7 @@ public:
     const hknpBSWorld* getWorld() const;
 };
 
-// src: PC_PDB_2019 (class name; reasoned layout)
-class NiCollisionObject {
-public:
-    virtual ~NiCollisionObject();
 
-    unsigned int m_uiRefCount;
-    NiAVObject* m_pSceneObject;
-};
-
-// src: PC_PDB_2019 (class name; reasoned layout)
-class bhkNPCollisionObjectBase : public NiCollisionObject {
-public:
-    unsigned short m_usFlags;
-};
 
 // src: PC_PDB_2019 (class and member names; reasoned layout)
 class bhkNPCollisionObject : public bhkNPCollisionObjectBase {

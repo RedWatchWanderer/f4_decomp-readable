@@ -11,6 +11,12 @@
 #include "shared/BGSOpenCloseForm.h"
 #include "shared/FormFactoryBase.h"
 #include "shared/TESMagicTargetForm.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSKeywordForm.h"
+#include "types/BGSLocationRefType.h"
+#include "types/BGSForcedLocRefType.h"
+#include "types/BGSColorForm.h"
+#include "types/BGSListForm.h"
 
 // @f4 0x1405660a0
 namespace ns_BGSHeadPart_ctor {
@@ -58,21 +64,6 @@ public:
 };
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
 class DestructibleObjectData;
-class BGSDestructibleObjectForm : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSDestructibleObjectForm();
-    virtual ~BGSDestructibleObjectForm();
-    DestructibleObjectData* data;
-};
-// A form with keywords.  src: PC_PDB_2019 (class name)
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSKeywordForm();
-    virtual ~BGSKeywordForm();
-    uint8_t pad10[0x10];
-};
 // A form's property sheet.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class BGSPropertySheet : public BaseFormComponent {
 public:
@@ -81,14 +72,6 @@ public:
     void* properties;   // +08
 };
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
-class BGSLocationRefType;
-class BGSForcedLocRefType : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSForcedLocRefType();
-    virtual ~BGSForcedLocRefType();
-    BGSLocationRefType* forcedType;
-};
 // A form's terminal.  src: PC_PDB_2019 (class name)
 class BGSTerminal;
 class BGSNativeTerminalForm : public BaseFormComponent {
@@ -145,8 +128,6 @@ public:
 // A head part: a piece of a face (hair, eyes, brows...).  src: PC_PDB_2019 (class name); bases src: the game's
 // vtables; layout src: PC_PDB_2019 (field offsets)
 class BGSTextureSet;
-class BGSColorForm;
-class BGSListForm;
 class BGSHeadPart : public TESForm, public TESFullName, public BGSModelMaterialSwap {
 public:
     // src: PC_PDB_2019 (bound name)
@@ -361,9 +342,7 @@ public:
   void Load(TESFile *);
 };
 class TESModelTri : public TESModel {};
-class BGSColorForm;
 class BGSTextureSet;
-class BGSListForm;
 
 extern bool BSTArrayBase_InsertUninitialized(BSTArrayBase *, void *, void *, unsigned, unsigned,
                           unsigned);

@@ -7,9 +7,12 @@
 #include "BSIntrusiveRefCounted.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "types/NiNode.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSMaterialSwap.h"
+#include "shared/BSTDataBuffer.h"
+#include "shared/BSDataBufferHeapAllocator.h"
 
-class NiNode;
-class TBO_InstanceData;
 class TESBoundObject;
 class ExtraDataList;
 class BGSObjectInstanceExtra;
@@ -26,15 +29,7 @@ struct DBTraits
 };
 }
 
-class NiNode : public NiAVObject
-{
-};
 
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 // Instance-data smart pointer over the intrusive reference count at 0x8.
 template <class T>
@@ -89,7 +84,6 @@ public:
                    const BGSObjectInstanceExtra* apExtra) const throw();   // Q14: This call does not unwind the local instance-data owner.
 };
 
-class BGSMaterialSwap;
 namespace BSTextureDB
 {
 class QueuedHandles;
@@ -108,8 +102,6 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_43a69a45(const BGSObjectI
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_16ba4b32(const BGSObjectInstanceExtra* apExtra, const void* apFunctor);
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_cf4c8134(const BGSObjectInstanceExtra* apExtra, const void* apFunctor) throw();   // Q14: This call does not unwind the local instance-data owner.
 
-template <int, class> class BSTDataBuffer;
-class BSDataBufferHeapAllocator;
 
 class BGSObjectInstanceExtra : public BSExtraData
 {

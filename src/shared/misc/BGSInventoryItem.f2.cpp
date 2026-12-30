@@ -3,11 +3,11 @@
 #include "TESForm.h"
 #include <math.h>
 #include "Actor.h"
+#include "types/ExtraDataList.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x1401a8830
 namespace ns_BGSInventoryItemUtils_GetInventoryValue {
-class ExtraDataList;
-class TBO_InstanceData;
 class TESBoundObject : public TESForm {};
 
 class MagicItem {
@@ -36,11 +36,6 @@ public:
 };
 class EnchantmentItem : public MagicItem {};
 
-class ExtraDataList {
-public:
-    float GetHealthPerc() const;
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 class TESEnchantableForm {
 public:

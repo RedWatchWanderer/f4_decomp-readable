@@ -4,6 +4,7 @@
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "shared/hknpMaterialIdDiscriminant.h"
 #include "shared/hknpCollisionQueryContext.h"
+#include "types/hkRefCountedProperties.h"
 
 // Havok 2014.1 compressed mesh shape cast (hknpCompressedMeshShape.cpp): a leaf of the mesh tree is one primitive,
 // decoded into the context's target triangle (triangles and quads) or into a convex shape built on the stack
@@ -346,7 +347,6 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 	hkVector4f m_direction;
 };
 
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 	public:

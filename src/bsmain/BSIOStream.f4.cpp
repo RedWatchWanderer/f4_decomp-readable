@@ -8,6 +8,7 @@
 #include <cstdlib>
 #include "BSTArray.h"
 #include <stdlib.h>
+#include "types/BSIOStreamTraits.h"
 
 // @f4 0x141cc5b30
 namespace ns_BSIStream_ctor_char {
@@ -313,9 +314,6 @@ namespace BSResource
 	};
 }
 
-struct BSIOStreamTraits
-{
-};
 
 template <class T>
 class BSTSmartPointer

@@ -9,6 +9,7 @@
 #include <type_traits>
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/hknpCompositeShape.h"
 
 // @f4 0x1418eab50
 namespace ns_hknpCompositeCompositeCollisionCache_construct {
@@ -19,11 +20,6 @@ struct hknpShapeInstance {
   unsigned short m_shapeTag, m_destructionTag;
   unsigned char m_padding[30];
   bool isEmpty() const { return m_padding[4] != 0; }
-};
-class hknpCompositeShape : public hknpShape {
-public:
-  __declspec(align(16)) char m_edgeWeldingMap[40];
-  unsigned m_shapeTagCodecInfo;
 };
 class hknpCompoundShape : public hknpCompositeShape {
 public:
@@ -187,11 +183,6 @@ struct hknpShapeInstance {
   unsigned short m_shapeTag, m_destructionTag;
   unsigned char m_padding[30];
   bool isEmpty() const { return m_padding[4] != 0; }
-};
-class hknpCompositeShape : public hknpShape {
-public:
-  __declspec(align(16)) char m_edgeWeldingMap[40];
-  unsigned m_shapeTagCodecInfo;
 };
 class hknpCompoundShape : public hknpCompositeShape {
 public:

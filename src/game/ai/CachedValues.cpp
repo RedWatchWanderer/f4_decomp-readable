@@ -12,14 +12,12 @@
 #include "TESForm.h"
 #include "BSTArray_inst.h"
 #include "fields/CachedValues.h"
+#include "types/CachedValueData.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
 
 // @f4 0x140e91cb0
 namespace ns_CachedValueData_SaveGame {
-// CachedValueData::SaveGame  // src: PDB 1.10.155
-struct CachedValueData {
-  float fValue;
-  bool bDirty;
-};
 
 // BGSSaveFormBuffer  // src: PDB 1.10.155
 struct BGSSaveFormBuffer {
@@ -621,14 +619,7 @@ public:
 class ActorValueInfo : public TESForm {
 };
 
-class BGSLoadGameBuffer {
-public:
-    bool LoadFormID(uint32_t& formId);
-    void LoadDataEndian(void* data, uint32_t size, uint32_t count);
-};
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 
 struct CachedValueData {
@@ -782,13 +773,6 @@ public:
     uint32_t GetSize() const { return size; }
 };
 
-// src: PDB 1.10.155 (members; the size, 0x8)
-class CachedValueData
-{
-public:
-    float fValue;
-    bool bDirty;
-};
 
 void SaveCachedActorValues_ActorValueInfo_cdecl_unsigned_int(BGSSaveFormBuffer* apSaveGameBuffer, BSTArray<CachedValueData, BSTArrayHeapAllocator>& arArray,
                    const ActorValueInfo* (&arConvertFn)(unsigned int));

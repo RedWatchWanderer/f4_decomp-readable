@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "types/FanFgFileDataS.h"
 
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
@@ -38,7 +39,6 @@ public:
 };
 
 // src: PC_PDB_2019 (struct name)
-struct FanFgFileDataS;
 
 bool fanReadFgFile(FutBinaryFileC& ff, FanFgFileDataS& fgData);
 

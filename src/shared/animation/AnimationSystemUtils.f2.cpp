@@ -9,10 +9,12 @@
 #include "NiPoint3.h"
 #include "BSFixedString.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/ScrapHeap.h"
+#include "types/AnimationClipDataSingleton.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x1407fff40
 namespace ns_AnimationSystemUtils_GetTimesForClipDataFromEvent {
-class BSFixedString;
 
 class ClipGeneratorData {
 public:
@@ -107,7 +109,6 @@ bool GetTimesForClipDataFromEvent(const BSScrapArray<UtilsClipData> &arClipData,
 // @f4 0x140800140
 namespace ns_AnimationSystemUtils_GetAnimationEndTime {
 // Scrap-heap allocator block of a BSScrapArray.  src: PC_PDB_2019 (BSScrapArrayAllocator)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pScrapHeap;
@@ -242,7 +243,6 @@ struct AnimationClipData {
   ClipGeneratorData *clip;
   AnimationData *animation;
 };
-class AnimationClipDataSingleton;
 extern AnimationClipDataSingleton *BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
 extern bool BSAnimationGraphManager_QueryAnimations(BSAnimationGraphManager const *, float, ClipArena &,
                           int);
@@ -525,7 +525,6 @@ namespace ns_AnimationSystemUtils_CalculateSpeedAdjustToSyncAnimationCycles {
 // The index check rejects out-of-range values with an unsigned comparison.
 enum SyncPointTypes : unsigned;
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {};
 
 template <class T, class A, unsigned N> class BSTObjectArena : public A {
   public:
@@ -777,7 +776,6 @@ bool GetAnimationDataAtTime(
 }   // namespace ns_GetAnimationDataAtTime
 
 // @f4 0x1408067e0
-namespace ns_NiQuaternion_FastNormalize {
 extern "C" float ISQRT_FACTOR_AnimationSystemUtils;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_AnimationSystemUtils;
 
@@ -809,7 +807,6 @@ void NiQuaternion::FastNormalize()
     m_fZ *= k;
     m_fW *= k;
 }
-}   // namespace ns_NiQuaternion_FastNormalize
 
 // @f4 0x142a6be50
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the

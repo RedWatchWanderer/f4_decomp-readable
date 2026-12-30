@@ -5820,7 +5820,6 @@ int32_t* hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandOne
 }   // namespace ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandOne
 
 // @f4 0x141846f80
-namespace ns_hkcdDynamicSimdTree_findInsertionPoint {
 
 
 // src: PC_PDB_2019 (hkcdSimdTree, reduced)
@@ -5886,7 +5885,6 @@ int hkcdDynamicSimdTree::findInsertionPoint(const hkAabb& aabb, int nodeIndex) c
     }
     return nodeIndex;
 }
-}   // namespace ns_hkcdDynamicSimdTree_findInsertionPoint
 
 // @f4 0x141847320
 namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitBranch_GetLeafAabbFromAabbs16 {

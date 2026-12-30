@@ -28,6 +28,10 @@
 #include "shared/BGSPackageDataList.h"
 #include "BSTSingletonSDM.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "types/BGSStoryEvent.h"
+#include "types/BGSStoryManagerBranchNode.h"
+#include "types/BGSStoryManagerNodeBase.h"
+#include "types/BGSStoryManagerEventNode.h"
 
 // @f4 0x1407ee510
 namespace ns_BGSStoryManager_lambda_3917b636_operator_call {
@@ -124,7 +128,6 @@ void BGSStoryManager_dtor(Object* apThis)
 // @f4 0x1407ee740
 namespace ns_BGSStoryManager_GetQuestsForEvent {
 
-class BGSStoryEvent;
 class BGSStoryManagerBranchNode;
 class BGSStoryManagerQuestNode;
 class TESQuest;
@@ -214,10 +217,6 @@ public:
   const BGSStoryEvent *pEvent;
   BSScrapArray<TESQuest *> *pFoundQuestA;
   bool bSharedEvent, bStillLooking;
-};
-class BGSStoryEvent {
-public:
-  unsigned uiID, uiIndex;
 };
 class BGSRegisteredStoryEvent {
 public:
@@ -468,7 +467,6 @@ uint64_t BGSStoryManager_Revert(uint64_t self)
 // @f4 0x1407ef070
 namespace ns_BGSStoryManager_AddEventNode {
 class BGSRegisteredStoryEvent;
-class BGSStoryManagerBranchNode;
 class BGSStoryManagerQuestFinder;
 class BSLog;
 struct TESConditionItem;
@@ -495,14 +493,6 @@ class BGSStoryManagerNodeBase : public BGSStoryManagerTreeForm
     unsigned int uiNumQuests;
 };
 
-class BGSStoryManagerBranchNode : public BGSStoryManagerNodeBase
-{
-public:
-    void AddChild(BGSStoryManagerNodeBase* apChild, int aiIndex, bool abInitialized);
-
-private:
-    BSTArray<BGSStoryManagerNodeBase*, BSTArrayHeapAllocator> Children;
-};
 
 class BGSStoryManagerEventNode : public BGSStoryManagerBranchNode
 {
@@ -729,14 +719,6 @@ void BGSStoryManager::AddEventNode(const BGSRegisteredStoryEvent* apEvent, BGSSt
 // @f4 0x1407ef130
 namespace ns_BGSStoryManager_RemoveEventNode {
 class BGSRegisteredStoryEvent;
-class BGSStoryManagerNodeBase;
-class BGSStoryManagerEventNode;
-class BGSStoryManagerBranchNode {
-public:
-  bool RemoveChild(BGSStoryManagerNodeBase *apChild, bool abUpdatePointers);
-};
-class BGSStoryManagerNodeBase {};
-class BGSStoryManagerEventNode : public BGSStoryManagerNodeBase {};
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned &, unsigned __int64, unsigned);

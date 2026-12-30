@@ -19,6 +19,13 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "BSTSingletonImplicit.h"
+#include "types/BSGFxShaderFXTarget.h"
+#include "types/BSAnimationGraphManager.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "TESObjectREFR.h"
+#include "types/NiNode.h"
+#include "types/BSGeometry.h"
+#include "types/BSInputDeviceManager.h"
 
 // @f4 0x141257680
 namespace ns_BookMenu_lambda_3917b636_operator_call {
@@ -197,7 +204,6 @@ protected:
 class GameMenuBase;
 void GameMenuBase_dtor(GameMenuBase*);
 
-class BSGFxShaderFXTarget;
 class ButtonHintBar;
 class GameMenuBase : public IMenu {
 protected:
@@ -222,7 +228,6 @@ protected:
 class SimpleAnimationGraphManagerHolder;
 void SimpleAnimationGraphManagerHolder_dtor(SimpleAnimationGraphManagerHolder*);
 
-class BSAnimationGraphManager;
 class SimpleAnimationGraphManagerLoadingTask;
 class SimpleAnimationGraphManagerHolder {
 public:
@@ -232,7 +237,6 @@ public:
     SimpleAnimationGraphManagerLoadingTask* animationGraphOwner;
 };
 
-struct BSAnimationGraphEvent;
 template <class Event>
 class BSTEventSink {
 public:
@@ -388,7 +392,6 @@ unsigned char BookMenu_ShouldHandleEvent(Object* apThis)
 
 // @f4 0x141258330
 namespace ns_BookMenu_OnButtonEventRelease {
-class TESObjectREFR;
 
 // src: RTTI; PickUpObject is virtual slot 0xEC (+0x760), the slots before it are placeholders
 class PlayerCharacter {
@@ -633,7 +636,6 @@ public:
 };
 
 // src: PDB 1.10.155
-class BSAnimationGraphManager;
 class SimpleAnimationGraphManagerLoadingTask;
 class SimpleAnimationGraphManagerHolder {
     // Virtual methods preceding the Boolean graph-variable getter.
@@ -667,7 +669,6 @@ private:
     SimpleAnimationGraphManagerLoadingTask* spAnimationLoadingTask;
 };
 
-class BSAnimationGraphEvent;
 
 // src: RTTI
 class GameMenuBase {
@@ -694,8 +695,6 @@ private:
     char menuState[0xD8];
 };
 
-class NiNode;
-class BSGeometry;
 
 // src: PC_PDB_2019 0x141258330
 class BookMenu : public GameMenuBase,
@@ -731,11 +730,6 @@ public:
     void AddMessage(const BSFixedString& menuName, UI_MESSAGE_TYPE type);
 };
 
-class BSInputDeviceManager {
-public:
-    // src: PC_PDB_2019 BSInputDeviceManager::IsGamepadConnected (not bound by name in the symbol map)
-    bool QUsingGamepad();
-};
 
 namespace UserEvents {
 const BSFixedString& QActivate();

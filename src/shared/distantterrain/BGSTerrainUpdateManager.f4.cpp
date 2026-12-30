@@ -1,19 +1,10 @@
 // Functions of shared/distantterrain/BGSTerrainUpdateManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "types/BGSTerrainNode.h"
 
 // @f4 0x1407c8ee0
 namespace ns_BGSQueuedObjectDowngrade_ctor {
-class BGSTerrainNode
-{
-public:
-    char pad00[0x40];
-    uint32_t uiNodeState;   // 0x40
-    uint32_t uiNodeNumber;  // 0x44
-    short sBaseCellX;       // 0x48
-    short sBaseCellY;       // 0x4a
-    char pad4c[4];
-};
 
 struct BlockHandle { BlockHandle() : p(0) {} void* p; };
 int BGSBtoDB_Request(BlockHandle& h, BGSTerrainNode* n, int level, short x, short y);

@@ -23,6 +23,8 @@
 #include "shared/HandleManager.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "types/BSNavmesh.h"
+#include "shared/BSTScatterTableEntry.h"
 
 // @f4 0x140015280
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -603,7 +605,6 @@ namespace ns_IsStraightPathToPointClearForActor {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class BSNavmesh;
 class BSNavmeshInfo;
 class BSPathingCell;
 
@@ -811,11 +812,6 @@ struct BSTScatterTableDefaultHashPolicy
 {
 };
 
-// src: PC_PDB_2019 (BSTScatterTableEntry<BSPointerHandle<Actor>,RangeFollowerInfo*,BSTScatterTableDefaultKVStorage>)
-template <class Key, class T, class Storage>
-struct BSTScatterTableEntry
-{
-};
 
 // src: PC_PDB_2019 (BSTScatterTableTraits<...>)
 template <class Key, class T, class Storage, class Hash, class Allocator, int N>

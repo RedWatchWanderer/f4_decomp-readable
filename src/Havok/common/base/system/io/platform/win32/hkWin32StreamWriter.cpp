@@ -219,7 +219,6 @@ void hkWin32StreamWriter_flush(hkWin32StreamWriter* writer)
 }   // namespace ns_hkWin32StreamWriter_flush
 
 // @f4 0x141897070
-namespace ns_hkWin32StreamWriter_isOk {
 // src: PC_PDB_2019 0x141897070
 
 // The Havok boolean wrapper and the Win32 stream writer are not part of the shared headers, so
@@ -241,7 +240,6 @@ hkBool hkWin32StreamWriter::isOk() const
 {
     return hkBool(m_handle != (void*)-1);
 }
-}   // namespace ns_hkWin32StreamWriter_isOk
 
 // @f4 0x1418970d0
 namespace ns_hkWin32StreamWriter_tell {

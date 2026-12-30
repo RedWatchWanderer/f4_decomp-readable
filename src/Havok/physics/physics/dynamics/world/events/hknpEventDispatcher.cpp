@@ -26,6 +26,68 @@
 #include "hkAabb16.h"
 #include "shared/hkSignal2.h"
 #include "shared/hkCachedHashMap.h"
+#include "types/hknpEventHandlerInput.h"
+#include "types/hknpEvent.h"
+#include "types/hkSecondaryCommandDispatcher.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hkBlockStreamCommandWriter.h"
+#include "types/hkCommand.h"
+#include "types/hkLocalFrame.h"
+#include "types/hkPrimaryCommandDispatcher.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hkSignal0.h"
+#include "types/hkTask.h"
+#include "types/hkTaskGraph.h"
+#include "types/hkThreadLocalBlockStreamAllocator.h"
+#include "types/hkUnionFind.h"
+#include "types/hknpAction.h"
+#include "types/hknpActionManager.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpBodyIdPair.h"
+#include "types/hknpBodyQualityIdBaseDiscriminant.h"
+#include "types/hknpBroadPhaseConfig.h"
+#include "types/hknpClosestPointsQuery.h"
+#include "types/hknpCollisionCacheManager.h"
+#include "types/hknpCollisionDetector.h"
+#include "types/hknpCollisionDispatcher.h"
+#include "shared/hknpCollisionQueryContext.h"
+#include "types/hknpCollisionQueryDispatcherBase.h"
+#include "types/hknpConstraint.h"
+#include "types/hknpConstraintAtomSolver.h"
+#include "types/hknpConstraintCinfo.h"
+#include "types/hknpConstraintSolver.h"
+#include "types/hknpContactConstraintSolver.h"
+#include "types/hknpCsAbstractJacGrid.h"
+#include "types/hknpDeactivationManager.h"
+#include "shared/hknpDeactivationState.h"
+#include "types/hknpDeactivationStepInfo.h"
+#include "types/hknpIdxRange.h"
+#include "types/hknpImmediateConstraintIdDiscriminant.h"
+#include "types/hknpInternalCommandProcessor.h"
+#include "types/hknpIslandIdDiscriminant.h"
+#include "types/hknpMaterialIdBaseDiscriminant.h"
+#include "types/hknpMaterialLibrary.h"
+#include "types/hknpMotionIdBaseDiscriminant.h"
+#include "types/hknpMotionPropertiesIdBaseDiscriminant.h"
+#include "types/hknpMotionPropertiesLibrary.h"
+#include "types/hknpNullShapeTagCodec.h"
+#include "types/hknpPostCollideTask.h"
+#include "types/hknpPostSolveTask.h"
+#include "shared/hknpQueryFilterData.h"
+#include "types/hknpShapeCastQuery.h"
+#include "shared/hknpShapeQueryInfo.h"
+#include "types/hknpShapeSignals.h"
+#include "types/hknpShapeTagCodec.h"
+#include "types/hknpSimulationContext.h"
+#include "types/hknpSolverIdDiscriminant.h"
+#include "hknpSolverInfo.h"
+#include "types/hknpSpaceSplitter.h"
+#include "types/hknpSpaceSplitterData.h"
+#include "shared/hknpStepInput.h"
+#include "types/hknpSurfaceVelocity.h"
+#include "types/hknpWorldSignals.h"
+#include "types/hkpConstraintAtom.h"
+#include "types/hkpConstraintData.h"
 
 // @f4 0x141773500
 namespace ns_hknpEventDispatcher_getSignal {
@@ -34,8 +96,6 @@ typedef uint32_t hkUint32;
 
 class hknpWorld;
 struct hknpSolverData;
-struct hknpEventHandlerInput;
-struct hknpEvent;
 
 
 
@@ -58,13 +118,6 @@ struct hknpEventSignal : public hkSignal2<const hknpEventHandlerInput&, const hk
 {
 };
 
-class hkSecondaryCommandDispatcher
-{
-public:
-    virtual ~hkSecondaryCommandDispatcher();
-
-    uint32_t m_memSizeAndRefCount;
-};
 
 class hknpEventDispatcher : public hkSecondaryCommandDispatcher
 {
@@ -1619,7 +1672,6 @@ struct _LIST_ENTRY;
 struct _RTL_CRITICAL_SECTION;
 struct _RTL_CRITICAL_SECTION_DEBUG;
 class hkBitField;
-class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
 	struct Block;
 }
@@ -1635,61 +1687,20 @@ namespace hkBlockStreamBase {
 namespace hkBlockStreamBase {
 	class Writer;
 }
-class hkBlockStreamCommandWriter;
-class hkCommand;
 class hkCriticalSection;
 class hkIntSpaceUtil;
-class hkLocalFrame;
-class hkPrimaryCommandDispatcher;
-class hkRefCountedProperties;
-class hkSecondaryCommandDispatcher;
-struct hkSignal;
-struct hkSignal0;
 struct hkSlot;
-class hkTask;
-struct hkTaskGraph;
-class hkThreadLocalBlockStreamAllocator;
-class hkUnionFind;
-class hknpAction;
-class hknpActionManager;
 struct hknpBodyCinfo;
-struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyIdPair;
 class hknpBodyManager;
-class hknpBodyQuality;
-struct hknpBodyQualityId;
-struct hknpBodyQualityIdBaseDiscriminant;
 class hknpBodyQualityLibrary;
-class hknpBroadPhase;
-class hknpBroadPhaseConfig;
 class hknpCdPairStream;
-struct hknpClosestPointsQuery;
-struct hknpCollisionCache;
-class hknpCollisionCacheManager;
 class hknpCollisionCacheRange;
 class hknpCollisionCacheStream;
-struct hknpCollisionCacheType;
-class hknpCollisionDetector;
-struct hknpCollisionDispatchType;
-class hknpCollisionDispatcher;
 class hknpCollisionFilter;
-struct hknpCollisionFlags;
 struct hknpCollisionPair;
 class hknpCollisionQueryCollector;
-struct hknpCollisionQueryContext;
-class hknpCollisionQueryDispatcherBase;
 class hknpCommandGrid;
-class hknpConstraint;
-class hknpConstraintAtomSolver;
-class hknpConstraintCinfo;
-struct hknpConstraintIdDiscriminant;
 class hknpConstraintManager;
-class hknpConstraintSolver;
-class hknpContactConstraintSolver;
-struct hknpContactSolverType;
-class hknpConvexPolytopeShape;
-class hknpConvexShape;
-class hknpCsAbstractJacGrid;
 class hknpCsAtomJacGrid;
 class hknpCsAtomJacRange;
 class hknpCsContactJacGrid;
@@ -1699,66 +1710,20 @@ class hknpCsContactJacWriter;
 class hknpCsJacAndTempsRange;
 class hknpCsJacRange;
 class hknpDeactivatedIsland;
-class hknpDeactivationManager;
-struct hknpDeactivationState;
-class hknpDeactivationStepInfo;
 struct hknpDeactivationThreadData;
-struct hknpEvent;
 class hknpEventDispatcher;
-struct hknpEventHandlerInput;
 struct hknpEventSignal;
 struct hknpEventType;
-struct hknpIdxRange;
-struct hknpImmediateConstraintIdDiscriminant;
-class hknpInplaceTriangleShape;
-class hknpInternalCommandProcessor;
-struct hknpIslandIdDiscriminant;
-class hknpMaterial;
-struct hknpMaterialId;
-struct hknpMaterialIdBaseDiscriminant;
-class hknpMaterialLibrary;
-class hknpModifier;
-class hknpModifierManager;
-class hknpMotion;
 struct hknpMotionCinfo;
-struct hknpMotionId;
-struct hknpMotionIdBaseDiscriminant;
 class hknpMotionManager;
-class hknpMotionProperties;
-struct hknpMotionPropertiesId;
-struct hknpMotionPropertiesIdBaseDiscriminant;
-class hknpMotionPropertiesLibrary;
-class hknpNullShapeTagCodec;
-class hknpPostCollideTask;
-class hknpPostSolveTask;
-struct hknpQueryFilterData;
-class hknpShape;
-struct hknpShapeCastQuery;
 class hknpShapeManager;
-struct hknpShapeQueryInfo;
-class hknpShapeSignals;
-class hknpShapeTagCodec;
-class hknpSimulation;
-class hknpSimulationContext;
-class hknpSimulationThreadContext;
 class hknpSolverData;
-struct hknpSolverIdDiscriminant;
-struct hknpSolverInfo;
 class hknpSolverStepInfo;
 class hknpSolverSumVelocity;
 class hknpSolverVelocity;
-class hknpSpaceSplitter;
-struct hknpSpaceSplitterData;
-struct hknpStepInput;
-class hknpSurfaceVelocity;
 class hknpThreadSafetyCheck;
-class hknpTriangleShape;
-class hknpWeldingModifier;
 class hknpWorld;
 struct hknpWorldCinfo;
-struct hknpWorldSignals;
-struct hkpConstraintAtom;
-class hkpConstraintData;
 struct hkpConstraintRuntime;
 namespace hkBlockStreamBase {
 	class Stream
@@ -1779,10 +1744,6 @@ template<> class hkBlockStream<hkCommand> : public hkBlockStreamBase::Stream
 public:
 	class Writer;
 };
-class hkSecondaryCommandDispatcher : public hkReferencedObject
-{
-public:
-};
 template<> class hkPtrAndInt<hkSlot,unsigned int,3>
 {
 public:
@@ -1793,11 +1754,6 @@ struct hkSlot
 	virtual ~hkSlot();
 	hkPtrAndInt<hkSlot,unsigned int,3> m_next;
 	void* m_object;
-};
-struct hkSignal
-{
-	void reset();
-	hkPtrAndInt<hkSlot,unsigned int,3> m_slots;
 };
 template<> struct hkSignal2<hknpEventHandlerInput const &,hknpEvent const &> : public hkSignal
 {
@@ -1827,29 +1783,6 @@ public:
 	unsigned short m_firstFreeElement;
 	hkArray<hknpEventDispatcher::Entry,hkContainerHeapAllocator> m_entryPool;
 	hkArray<unsigned short,hkContainerHeapAllocator> m_bodyToEntryMap;
-};
-struct hknpBodyIdBaseDiscriminant
-{
-};
-class hkCommand
-{
-public:
-	enum PrimaryType {};
-	unsigned short m_sizePaddedTo16;
-	unsigned char m_filterBits;
-	hkEnum<hkCommand::PrimaryType,unsigned char> m_primaryType;
-	unsigned short m_secondaryType;
-};
-struct hknpEventHandlerInput
-{
-	hknpWorld* m_world;
-	hknpSolverData* m_solverData;
-	hkBlockStream<hkCommand>::Writer* m_commandWriter;
-	hknpSimulationThreadContext* m_simulationThreadContext;
-	unsigned int m_bodiesAreReversed;
-};
-struct hknpEvent : public hkCommand
-{
 };
 // src: PC_PDB_2019 0x1417736b0
 void hknpEventDispatcher::unsubscribeAllSignals(hknpBodyId id)
@@ -2105,16 +2038,9 @@ hknpEventDispatcher::Entry* hknpEventDispatcher::allocateEntry(hknpBodyId id) {
 namespace ns_hknpEventDispatcher_freeEntry {
 
 
-class hkSecondaryCommandDispatcher
-{
-public:
-    virtual void Slot0();
-    uint64_t pad08;
-};
 
 class hknpWorld;
 class hknpSolverData;
-class hknpSimulationThreadContext;
 class hknpEventDispatcher : public hkSecondaryCommandDispatcher
 {
 public:

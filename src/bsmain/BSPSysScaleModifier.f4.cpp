@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "NiPoint3.h"
+#include "types/NiCloningProcess.h"
 
 // @f4 0x141cfe190
 namespace ns_BSPSysScaleModifier_CreateClone {
@@ -23,7 +24,6 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-class NiCloningProcess;
 
 class NiRefObject
 {

@@ -6,6 +6,8 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "shared/SubgraphIdentifier.h"
+#include "types/QueuedChildren.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x141713200
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -84,7 +86,6 @@ public:
     const bool bPausable;               // 0x38
 };
 
-class QueuedChildren;
 
 // src: PDB 1.10.155
 class QueuedFile : public IOTask
@@ -163,10 +164,6 @@ private:
     unsigned char GraphData[0x118];
 };
 
-// src: PDB 1.10.155
-struct BSTObjectArenaScrapAlloc
-{
-};
 
 template <class T0, class T1, int iN>
 class BSTObjectArena;

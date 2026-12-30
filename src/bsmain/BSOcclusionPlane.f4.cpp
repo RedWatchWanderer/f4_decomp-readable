@@ -6,11 +6,11 @@
 #include "NiPoint4.h"
 #include "NiMatrix3.h"
 #include "NiObject.h"
+#include "types/NiCloningProcess.h"
 
 // @f4 0x141cc9af0
 namespace ns_BSOcclusionPlane_ctor {
 class NiRTTI;
-class NiCloningProcess;
 
 class NiPoint2 {
 public:

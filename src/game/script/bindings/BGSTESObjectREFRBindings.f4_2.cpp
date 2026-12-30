@@ -15,6 +15,14 @@
 #include "BSHandleRefObject.h"
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
+#include "types/ScrapHeap.h"
+#include "types/ExtraDataList.h"
+#include "types/TESContainer.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "BSTArray_inst.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x1413fbbe0
 namespace ns_GameScript_AddNonRefItem {
@@ -22,7 +30,6 @@ namespace ns_GameScript_AddNonRefItem {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
 class TESGlobal;
 class TESBoundObject;
 struct DoorOwner;
@@ -473,8 +480,6 @@ public:
 };
 
 class TESBoundObject;
-class ExtraDataList;
-class TESContainer;
 
 // src: PC_PDB_2019 (class name)
 class TESForm
@@ -992,7 +997,6 @@ namespace GameScript {
 namespace ns_GameScript_DropRefIfNecessary {
 class TESBoundObject;
 class ExtraDataList;
-class HandleManager;
 class TESObjectREFR;
 
 void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -1162,10 +1166,8 @@ public:
 };
 
 class TESObjectCELL;
-class LOADED_REF_DATA;
 class BGSInventoryList;
 class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 class Event;
 }
@@ -1181,15 +1183,8 @@ struct __declspec(align(16)) NiPoint3A {
 };
 
 
-// The engine's dynamic array of pointers: heap allocator first, then the element count.
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {};
 
 
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 
@@ -1571,7 +1566,6 @@ BSScript::ArrayWrapper<BGSLocationRefType*> mem_ObjectReference_GetLocRefTypes(B
 namespace ns_GameScript_mem_ObjectReference_GetWorkshopResourceObjects {
 class ActorValueInfo;
 class BGSInventoryList;
-class BGSKeyword;
 class ExtraDataList;
 class ScrapHeap;
 class TESBoundObject;
@@ -1611,7 +1605,6 @@ public:
 
 // src: PC_PDB_2019 0x141407dd0
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 struct Event;
 }

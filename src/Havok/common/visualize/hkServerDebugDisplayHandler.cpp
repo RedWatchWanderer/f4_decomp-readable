@@ -10,20 +10,13 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "fields/hkServerDebugDisplayHandler.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/hkDisplayGeometryBuilder.h"
 
 // @f4 0x141a92410
 namespace ns_hkServerDebugDisplayHandler_addGeometry {
 // Windows critical section (the kit has no windows.h)
-class _RTL_CRITICAL_SECTION_DEBUG;
-struct _RTL_CRITICAL_SECTION
-{
-	_RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-	long LockCount;
-	long RecursionCount;
-	void* OwningThread;
-	void* LockSemaphore;
-	unsigned __int64 SpinCount;
-};
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* section);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION* section);
 
@@ -197,16 +190,6 @@ finish:
 // @f4 0x141a925c0
 namespace ns_hkServerDebugDisplayHandler_setGeometryPickable {
 // Windows critical section (the kit has no windows.h)
-class _RTL_CRITICAL_SECTION_DEBUG;
-struct _RTL_CRITICAL_SECTION
-{
-	_RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-	long LockCount;
-	long RecursionCount;
-	void* OwningThread;
-	void* LockSemaphore;
-	unsigned __int64 SpinCount;
-};
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* section);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION* section);
 
@@ -594,16 +577,6 @@ uint32_t * hkServerDebugDisplayHandler_updateGeometryVerts(int64_t argument1,uin
 #pragma push_macro("HK_TIMER_INTERN")
 namespace ns_hkServerDebugDisplayHandler_skinGeometry {
 // Windows critical section (the kit has no windows.h)
-class _RTL_CRITICAL_SECTION_DEBUG;
-struct _RTL_CRITICAL_SECTION
-{
-	_RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-	long LockCount;
-	long RecursionCount;
-	void* OwningThread;
-	void* LockSemaphore;
-	unsigned __int64 SpinCount;
-};
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* section);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION* section);
 
@@ -1650,7 +1623,6 @@ public:
     uint64_t m_displayHandler;
     uint64_t m_processHandler;
 };
-class hkDisplayGeometryBuilder;
 class hkDebugDisplayHandler {
 public:
     virtual ~hkDebugDisplayHandler();
@@ -1711,16 +1683,6 @@ Object2* hkServerDebugDisplayHandler_doesSupportHashes(Object* apArg1, Object2* 
 // @f4 0x141a93ba0
 namespace ns_hkServerDebugDisplayHandler_addGeometryHash {
 // Windows critical section (the kit has no windows.h)
-class _RTL_CRITICAL_SECTION_DEBUG;
-struct _RTL_CRITICAL_SECTION
-{
-	_RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-	long LockCount;
-	long RecursionCount;
-	void* OwningThread;
-	void* LockSemaphore;
-	unsigned __int64 SpinCount;
-};
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* section);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION* section);
 
@@ -1781,10 +1743,6 @@ public:
 	hkProcessHandler* m_processHandler;
 };
 
-// Havok 2014.1 hkDisplayGeometryBuilder.h
-class hkDisplayGeometryBuilder : public hkReferencedObject
-{
-};
 
 // Havok 2014.1 hkDebugDisplayHandler.h
 class hkDebugDisplayHandler
@@ -2469,9 +2427,6 @@ namespace ns_hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_getValue {
 
 class Dummy;
 
-struct hkContainerHeapAllocator
-{
-};
 
 template <typename K, typename V>
 struct hkMapPair

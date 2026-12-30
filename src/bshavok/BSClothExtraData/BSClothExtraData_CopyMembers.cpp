@@ -1,15 +1,11 @@
 #include "f4_common.h"
+#include "types/NiCloningProcess.h"
+#include "NiExtraData.h"
 
 class BSClothExtraData;
-class NiCloningProcess;
-class NiExtraData;
 class BSClothExtraData {
 public:
     void CopyMembers(::BSClothExtraData * apDest, ::NiCloningProcess & arCloning);
-};
-class NiExtraData {
-public:
-    void CopyMembers(::NiExtraData *, ::NiCloningProcess &);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;

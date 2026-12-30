@@ -1,5 +1,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkcdPlanarEntityDebugger.h"
+#include "types/hkcdPlanarEntity.h"
 
 namespace hkcdPlanarGeometryPrimitives {
 template <int NumBits>
@@ -83,11 +85,6 @@ public:
     hkArray<Plane> m_planes;
 };
 
-class hkcdPlanarEntityDebugger;
-class hkcdPlanarEntity : public hkReferencedObject {
-protected:
-    hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;
-};
 
 class hkcdPlanarGeometry : public hkcdPlanarEntity {
 public:

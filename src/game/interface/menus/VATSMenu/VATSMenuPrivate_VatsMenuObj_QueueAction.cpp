@@ -15,6 +15,10 @@
 #include <intrin.h>
 #include <new>
 #include "shared/BGSEquipIndex.h"
+#include "types/BGSBodyPart.h"
+#include "types/BGSKeyword.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/AMMO_DATA.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t aSize)
@@ -32,15 +36,12 @@ inline void operator delete(void* apPtr)
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, member, virtual function and template argument names, the
 // layouts of the stand-in types; untouched ranges are gaps named by their offset)
 
-class BGSBodyPart;
-class BGSKeyword;
 class TBO_InstanceData;
 class TESAmmo;
 class TESObjectWEAP;
 class VATSCommand;
 class VatsEffectTarget;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 template <class T> class BSScrapArray;
 
@@ -231,20 +232,6 @@ inline unsigned short QWeaponAmmoCapacity(const BGSObjectInstanceT<TESObjectWEAP
 
 // src: PDB 1.10.155 (struct AMMO_DATA in class TESAmmo: the members at their offsets)
 class BGSProjectile;
-struct AMMO_DATA
-{
-	BGSProjectile* pProjectile;
-	unsigned int uiHealth;
-	union {
-		unsigned char cFlags;
-		struct {
-			unsigned char bFlag0 : 1;
-			unsigned char bNonPlayable : 1;
-		};
-	};
-	unsigned char unknown00d[0x3];
-	float fDamage;
-};
 
 // src: PDB 1.10.155 (class TESAmmo: the data member and the size, 0x1b0)
 class TESAmmo

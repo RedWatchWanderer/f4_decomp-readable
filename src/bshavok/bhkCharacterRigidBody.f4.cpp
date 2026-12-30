@@ -10,6 +10,10 @@
 #include "Setting.h"
 #include <type_traits>
 #include "hknpCollisionTypes.h"
+#include "types/hkStepInfo.h"
+#include "types/hknpCharacterRigidBodyListener.h"
+#include "types/hknpEventHandlerInput.h"
+#include "types/hknpEvent.h"
 
 // @f4 0x141e1d260
 namespace ns_hknpBSCharacterRigidBody_dtor {
@@ -135,33 +139,6 @@ class hkLocalArray : public hkArray<T>
 		int m_initialCapacity;
 };
 
-// src: Havok 2014.1.0 SDK, Common/Base/Types/Physics/hkStepInfo.h
-class hkStepInfo
-{
-	public:
-
-		hkStepInfo() {}
-
-		hkStepInfo(hkTime startTime, hkTime endTime)
-		{
-			set(startTime, endTime);
-		}
-
-		void set(hkTime startTime, hkTime endTime)
-		{
-			m_startTime = startTime;
-			m_endTime = endTime;
-			m_deltaTime = endTime - startTime;
-			m_invDeltaTime = m_deltaTime == 0.0f ? 0.0f : 1.0f / m_deltaTime;
-		}
-
-	public:
-
-		hkPadSpu<hkTime> m_startTime;
-		hkPadSpu<hkTime> m_endTime;
-		hkPadSpu<hkReal> m_deltaTime;
-		hkPadSpu<hkReal> m_invDeltaTime;
-};
 
 struct hkContactPoint
 {
@@ -169,11 +146,7 @@ struct hkContactPoint
 	hkVector4f separatingNormal;
 };
 
-class hknpShape;
 class hknpWorld;
-class hknpCharacterRigidBodyListener;
-class hknpEventHandlerInput;
-class hknpEvent;
 
 typedef hkUint32 hknpBodyId;
 
@@ -307,33 +280,6 @@ class hkLocalArray : public hkArray<T>
 		int m_initialCapacity;
 };
 
-// src: Havok 2014.1.0 SDK, Common/Base/Types/Physics/hkStepInfo.h
-class hkStepInfo
-{
-	public:
-
-		hkStepInfo() {}
-
-		hkStepInfo(hkTime startTime, hkTime endTime)
-		{
-			set(startTime, endTime);
-		}
-
-		void set(hkTime startTime, hkTime endTime)
-		{
-			m_startTime = startTime;
-			m_endTime = endTime;
-			m_deltaTime = endTime - startTime;
-			m_invDeltaTime = m_deltaTime == 0.0f ? 0.0f : 1.0f / m_deltaTime;
-		}
-
-	public:
-
-		hkPadSpu<hkTime> m_startTime;
-		hkPadSpu<hkTime> m_endTime;
-		hkPadSpu<hkReal> m_deltaTime;
-		hkPadSpu<hkReal> m_invDeltaTime;
-};
 
 struct hkContactPoint
 {
@@ -341,11 +287,7 @@ struct hkContactPoint
 	hkVector4f separatingNormal;
 };
 
-class hknpShape;
 class hknpWorld;
-class hknpCharacterRigidBodyListener;
-class hknpEventHandlerInput;
-class hknpEvent;
 
 typedef hkUint32 hknpBodyId;
 

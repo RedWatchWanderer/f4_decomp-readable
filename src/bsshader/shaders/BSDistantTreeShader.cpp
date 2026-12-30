@@ -5,6 +5,9 @@
 #include <DirectXMath.h>
 #include "NiPoint3A.h"
 #include "BSTArray.h"
+#include "shared/BSShader.h"
+#include "types/BSRenderPass.h"
+#include "types/BSDistantTreeShader.h"
 
 // @f4 0x142889380
 namespace ns_BSDistantTreeShader_ctor {
@@ -74,7 +77,6 @@ void BSDistantTreeShader_RestoreTechnique(void)
 
 // @f4 0x1428899a0
 namespace ns_BSDistantTreeShader_SetupGeometry {
-class BSShader;
 class BSShaderProperty;
 
 // src: reasoned (NiAVObject world transform at 0x70: rotation rows, then translate with scale in w)
@@ -204,19 +206,12 @@ void BSDistantTreeShader::SetupGeometry(BSRenderPass* apCurrentPass) {
 }   // namespace ns_BSDistantTreeShader_SetupGeometry
 
 // @f4 0x142889bb0
-namespace ns_BSDistantTreeShader_RestoreGeometry {
-class BSRenderPass;
 
-class BSDistantTreeShader {
-public:
-    virtual void RestoreGeometry(BSRenderPass* currentPass);
-};
 
 // src: RTTI identifies the owner. The modding community documents this BSShader slot.
 void BSDistantTreeShader::RestoreGeometry(BSRenderPass* currentPass)
 {
 }
-}   // namespace ns_BSDistantTreeShader_RestoreGeometry
 
 // @f4 0x142889bc0
 namespace ns_BSDistantTreeShader_GetTechniqueName {

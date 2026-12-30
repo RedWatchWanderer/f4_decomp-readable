@@ -13,6 +13,7 @@
 #include "BSTArray.h"
 #include "shared/HandleManager.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/BGSAction.h"
 
 // @f4 0x14070bc90
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -401,7 +402,6 @@ struct CoverVisitRef
 };
 
 
-class BGSAction;
 
 class ActionInput
 {

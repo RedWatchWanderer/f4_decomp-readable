@@ -14,9 +14,9 @@
 #include <intrin.h>
 #include "Actor.h"
 #include "shared/BGSNavmeshableObject.h"
+#include "types/BGSKeyword.h"
 
 class ActorValueInfo;
-class BGSKeyword;
 class BGSLocation;
 class BGSLocationRefType;
 class BGSSoundDescriptorForm;

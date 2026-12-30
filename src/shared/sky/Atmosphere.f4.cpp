@@ -1,6 +1,7 @@
 // Functions of shared/sky/Atmosphere in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiRefObject.h"
+#include "types/BSFogProperty.h"
 
 // @f4 0x140644a50
 namespace ns_Atmosphere_Init {
@@ -116,9 +117,6 @@ public:
     unsigned short usChildCount;    // 0x132
 };
 
-class BSFogProperty : public NiObject
-{
-};
 
 template <class T>
 class NiPointer

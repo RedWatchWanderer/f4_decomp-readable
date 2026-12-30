@@ -5,30 +5,15 @@
 #include <math.h>
 #include "BSFaceGenAnimationData.h"
 #include "shared/TESPackageData.h"
+#include "types/Calendar.h"
+#include "types/PackageLocation.h"
+#include "types/PACKAGE_DATA.h"
+#include "types/PACK_SCHED_DATA.h"
 
 class BSPathingAvoidNodeArray;
-class Calendar;
-class PackageLocation;
 class PlayerCharacter;
 class TESWorldSpace;
 
-// Stand-ins for types the kit does not carry: PDB names and offsets, only the fields the listing touches.
-struct PACKAGE_DATA {
-    unsigned int iPackFlags;              // 0x0
-    char cPackType;                       // 0x4
-    char cInterruptOverrideType;          // 0x5
-    unsigned char ucMaxSpeed;             // 0x6
-    unsigned short iFOBehaviorFlags;      // 0x8
-    unsigned short iPackageSpecificFlags; // 0xa
-};
-struct PACK_SCHED_DATA {
-    char eMonth;     // 0x0
-    char eDayOfWeek; // 0x1
-    char cDate;      // 0x2
-    char cHour;      // 0x3
-    char cMin;       // 0x4
-    int iDuration;   // 0x8
-};
 class PackageSchedule {
 public:
     PACK_SCHED_DATA psData;

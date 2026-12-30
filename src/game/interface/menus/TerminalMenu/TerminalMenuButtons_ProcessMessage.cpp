@@ -4,6 +4,7 @@
 #include "Setting.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "TESObjectREFR.h"
+#include "types/TESFullName.h"
 
 namespace Scaleform {
 namespace GFx {
@@ -127,19 +128,6 @@ class BSPointerHandle : public H
 {
 };
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void GetFullNameLength();
-    virtual const char* GetFullName() const;
-};
 
 class BGSNote
 {

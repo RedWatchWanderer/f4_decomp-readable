@@ -8,6 +8,8 @@
 #include "TESObjectREFR.h"
 #include "Actor.h"
 #include "BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount.h"
+#include "types/BGSEquipSlot.h"
+#include "types/BGSEquipType.h"
 
 extern const unsigned BGSEquipIndex_DEFAULT;   // BGSEquipIndex::DEFAULT.uiIndex
 
@@ -45,14 +47,6 @@ public:
   }
 };
 class TESObjectLIGH;
-class BGSEquipSlot {
-public:
-  const BGSEquipSlot *GetBaseSlot(unsigned auiSlotIndex) const;
-};
-class BGSEquipType {
-public:
-  static const BGSEquipSlot *GetEquipSlot(const BGSObjectInstance &arObject, unsigned auiSlotIndex);
-};
 // One entry of a race's equip slot table: the slot and the bone data it drives.
 struct EquipSlotData {
   const BGSEquipSlot *pSlot;

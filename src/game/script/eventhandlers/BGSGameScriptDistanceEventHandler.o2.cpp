@@ -9,7 +9,6 @@
 #include <new>
 
 // @f4 0x14147ece0
-namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7bc3597f_GetErrorMsg {
 // BSFixedString: one pooled string pointer; equality compares the pointers.  src: symbol map (ctor/operator= names)
 class BSFixedString {
 public:
@@ -54,4 +53,3 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
     }
     BSFixedString_operator_assign(out, &message);
 }
-}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7bc3597f_GetErrorMsg

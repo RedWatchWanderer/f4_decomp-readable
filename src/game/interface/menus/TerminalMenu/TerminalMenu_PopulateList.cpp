@@ -5,6 +5,7 @@
 #include <new>
 #include <stdlib.h>
 #include "shared/BSTArrayIterator.h"
+#include "types/BaseExtraList.h"
 
 class BSFixedString {
 public:
@@ -96,13 +97,6 @@ public:
 };
 
 
-class BaseExtraList {
-public:
-    BSExtraData *pHead;
-    BSExtraData **ppTail;
-    unsigned char *pFlags;
-    BSExtraData *GetExtraData(unsigned char acType) const;
-};
 
 class ExtraDataList {
 public:

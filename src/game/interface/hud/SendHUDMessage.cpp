@@ -15,6 +15,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/Part.h"
+#include "types/BSFixedStringCS.h"
 
 // @f4 0x140ae1ff0
 namespace ns_SendHUDMessage_PushHudMode {
@@ -211,11 +212,6 @@ void SendHUDMessage_SendFlashMeterMessage(IdHolder14* holder)
 
 // @f4 0x140ae21f0
 namespace ns_SendHUDMessage_DisplayQuestStarted {
-class BSFixedStringCS
-{
-public:
-    void* data;
-};
 
 class TESQuest;
 class HUDNotificationEvent;
@@ -1449,7 +1445,6 @@ extern "C" HUDData* HUDData_ctor(HUDData* self)
 }   // namespace ns_HUDData_ctor
 
 // @f4 0x140ae3aa0
-namespace ns_HUDDataBase_ctor {
 // The base of every HUD data object.  src: RTTI (UIMessage)
 class UIMessage {
 public:
@@ -1479,7 +1474,6 @@ HUDDataBase::HUDDataBase(int32_t type)
     BSFixedString_ctor_char(m_name, 0);
     m_type = type;
 }
-}   // namespace ns_HUDDataBase_ctor
 
 // @f4 0x140ae3ae0
 namespace ns_HUDPerkVaultBoyData_ctor_SendHUDMessage {

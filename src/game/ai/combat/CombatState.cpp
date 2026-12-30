@@ -22,6 +22,10 @@
 #include "Actor.h"
 #include "TESForm.h"
 #include "BSPointerHandle.h"
+#include "types/CombatController.h"
+#include "types/CombatDialogueManager.h"
+#include "types/CombatUnreachableTarget.h"
+#include "types/DoorTeleportData.h"
 
 // @f4 0x14108c3d0
 namespace ns_CombatState_lambda_3917b636_operator_call {
@@ -134,7 +138,6 @@ uint64_t CombatUnreachableTarget_LoadGame(uint64_t self, uint64_t apLoadGameBuff
 
 // @f4 0x14108c6b0
 namespace ns_CombatState_ctor {
-class CombatController;
 
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);  // BSTArrayHeapAllocator::BSTArrayHeapAllocator
 extern void BSTArrayBase_ctor(BSTArrayBase* self);           // BSTArrayBase::BSTArrayBase
@@ -175,17 +178,12 @@ namespace BSRandom {
 float Float(float aMin, float aMax);
 }
 
-class CombatDialogueManager {
-public:
-    void SetDialogueTimer(CombatController* apCombatController, int aiDialogueType, int aiDialogueTopic, bool abResult, float afTime) const;
-};
 extern CombatDialogueManager* BSTSingletonSDMBase_pinstanceS_CombatDialogueManager;
 
 extern SettingT<GameSettingCollection> fCombatConfidenceModifierMin;
 extern SettingT<GameSettingCollection> fCombatConfidenceModifierMax;
 
 enum ACTOR_LOS_LOCATION { ACTOR_LOS_LOCATION_NONE = 0 };
-class CombatUnreachableTarget;
 class CombatThreat;
 class UnreachableLocation;
 
@@ -475,7 +473,6 @@ public:
 };
 
 class TESObjectREFR;
-class DoorTeleportData;
 
 template <class T1, class T2>
 struct BSTTuple
@@ -1058,7 +1055,6 @@ private:
     Actor* cachedTargetActor;
 };
 
-class CombatUnreachableTarget;
 class CombatThreat;
 class UnreachableLocation;
 
@@ -2043,7 +2039,6 @@ public:
   unsigned value;
 };
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
-class CombatController;
 class BGSLoadGameBuffer {
 public:
   virtual ~BGSLoadGameBuffer();

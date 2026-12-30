@@ -4,8 +4,8 @@
 #include "IKeywordFormBase.h"
 #include "BSFixedString.h"
 #include "shared/SubgraphIdentifier.h"
+#include "types/BGSKeyword.h"
 
-class BGSKeyword;
 
 // A BSTArray whose block comes from the thread's scrap heap (the allocator is in BSScrapArray.h).
 template <class T>

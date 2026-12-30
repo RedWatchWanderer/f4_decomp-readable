@@ -26,6 +26,14 @@
 #include "shared/BSTArrayIterator.h"
 #include "BSTSingletonSDM.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSNavmeshEdgeHandle.h"
+#include "types/CombatCoverEdge.h"
+#include "types/CombatCoverSearchData.h"
+#include "types/BSNavmeshTriHandle.h"
+#include "types/CombatCoverSegment.h"
+#include "types/CombatCoverReservation.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x141003950
 namespace ns_CombatCoverMap_lambda_3917b636_operator_call {
@@ -311,22 +319,7 @@ public:
     static float CalculateReservationWidth(float afActorWidth) throw();
 };
 
-class BSNavmeshInfo;
-struct BSNavmeshEdgeHandle {
-    BSNavmeshInfo* pNavmeshInfo;
-    char Data[0x10];
-};
 
-class CombatCoverEdge {
-public:
-    BSNavmeshEdgeHandle hEdge;
-    NiPoint3 VertexArray[2];
-    NiPoint3 Normal;
-    NiPoint3 EdgeVector;
-    float fLength;
-    unsigned int uiCoverKey;
-    unsigned short usCoverEdgeIndexArray[2];
-};
 
 class CombatCoverEdgeSegment {
 public:
@@ -339,14 +332,6 @@ public:
     bool IsFlagSet(int iBit) const { return ((static_cast<unsigned int>(sFlags) >> iBit) & 1) != 0; }
 };
 
-class CombatCoverSearchData {
-public:
-    unsigned int hActor;
-    int Flags;
-    float OptimalRange[2];
-    float MaximumRange[2];
-    float fActorRadius;
-};
 
 class CombatCoverSearch {
 public:
@@ -431,27 +416,10 @@ CombatCoverLocation* CombatCoverReservation::ReserveCover(const CombatCoverEdgeS
 namespace ns_CombatCoverReservation_UnreserveCover {
 // src: PC_PDB_2019 0x1410044e0
 
-struct BSNavmeshInfo;
 class CombatCoverLocation;
 
-struct BSNavmeshTriHandle {
-	BSNavmeshInfo* pNavMeshInfo;
-	unsigned short usTriangle;
-};
 
-struct BSNavmeshEdgeHandle : public BSNavmeshTriHandle {
-	int iEdgeIndex;
-};
 
-struct CombatCoverEdge {
-	BSNavmeshEdgeHandle hEdge;
-	NiPoint3 VertexArray[2];
-	NiPoint3 Normal;
-	NiPoint3 EdgeVector;
-	float fLength;
-	unsigned int uiCoverKey;
-	unsigned short usCoverEdgeIndexArray[2];
-};
 
 struct CombatCoverSegment {
 	CombatCoverLocation* pCoverLocation;
@@ -528,11 +496,6 @@ struct SegArray {
 
 struct CombatCoverLocation;
 
-struct CombatCoverSegment {
-    CombatCoverLocation* pCoverLocation;
-    float fStart;
-    float fEnd;
-};
 
 struct CombatCoverEdge {
     uint8_t pad00[72];
@@ -613,7 +576,6 @@ void LocalCombatCoverReservation::CombatCoverReservation_FindUnreservedSegment(f
 // @f4 0x141004900
 namespace ns_CombatCoverReservation_ValidateCoverEdge {
 
-class BSNavmeshInfo;
 class CombatCoverEdge {
 public:
     CombatCoverEdge& operator=(const CombatCoverEdge& rhs)
@@ -777,7 +739,6 @@ bool RangeSet::CombatCoverReservation_CheckOffset(float center, float width)
 
 // @f4 0x141004e60
 namespace ns_CombatCoverMap_ctor {
-class CombatCoverReservation;
 class CombatCoverMap;
 extern "C" CombatCoverMap* BSTSingletonSDMBase_pinstanceS_CombatCoverMap;
 
@@ -1954,7 +1915,6 @@ uint32_t SmallArray::BSTArray_float_BSTSmallArrayHeapAllocator_128_Add(const uin
 // @f4 0x141006f00
 namespace ns_BSTArray_CombatCoverReservation_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "TESFileContainer.h"
 #include "OBJ_REFR.h"
+#include "types/DoorTeleportData.h"
 
 
 class ScrapHeap
@@ -130,7 +131,6 @@ public:
 };
 
 
-class DoorTeleportData;
 class TESObjectCELL;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

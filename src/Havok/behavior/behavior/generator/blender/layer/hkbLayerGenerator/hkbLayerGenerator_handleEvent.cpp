@@ -2,6 +2,7 @@
 #include "hkPlanarPrelude.h"
 #include "hkbContext.h"
 #include "shared/hkbEventBase.h"
+#include "havok_base.h"
 
 class hkbBehaviorGraph;
 class hkbBoneWeightArray;
@@ -16,7 +17,6 @@ class hkbCharacterControllerDriver;
 class hkbFootIkDriver;
 class hkbHandIkDriver;
 class hkbDockingDriver;
-class hkReferencedObject;
 class hkbCharacterSetup;
 class hkbCharacter : public hkReferencedObject
 {

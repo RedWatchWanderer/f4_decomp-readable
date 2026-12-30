@@ -5,9 +5,9 @@
 #include "Setting.h"
 #include <stdlib.h>
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "types/MovementAgent.h"
 
 // @f4 0x1409c2e90
-namespace ns_GameMovementAgentSaveLoadCompatibility_InitSDM {
 // src: PC_PDB_2019 0x141b41d40
 class BSFixedString {
 public:
@@ -16,10 +16,6 @@ public:
     const char* data;  // src: Interned string pointer used by the hash.
 };
 
-class MovementAgent {
-public:
-    static void RegisterSaveType(unsigned char type, const BSFixedString& name);
-};
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
@@ -148,4 +144,3 @@ void InitSDM()
 
 }
 }
-}   // namespace ns_GameMovementAgentSaveLoadCompatibility_InitSDM

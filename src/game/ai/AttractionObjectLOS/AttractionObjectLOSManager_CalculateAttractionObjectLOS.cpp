@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "NiAVObject.h"
+#include "types/TESObjectCELL.h"
 
 extern void *AllocateDefaultAlignedBytes(unsigned __int64);
 extern __declspec(thread) unsigned etMemContextS;
@@ -107,11 +108,6 @@ struct Kernel {
   }
 };
 
-class TESObjectCELL {
-public:
-  char cellData[0x44];
-  unsigned char cCellState;
-};
 
 // Get3D is the virtual call at slot 140 on the target reference.
 struct ReferenceMethods {

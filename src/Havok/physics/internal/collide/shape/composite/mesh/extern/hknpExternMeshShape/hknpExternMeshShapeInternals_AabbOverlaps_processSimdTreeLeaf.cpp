@@ -10,6 +10,10 @@
 #include "shared/hkDiagonalizedMassProperties.h"
 #include "shared/hkSignal.h"
 #include "shared/hkSlot.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hkClass.h"
+#include "types/hkGeometry.h"
+#include "types/hkRefCountedProperties.h"
 
 extern const unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
 
@@ -23,16 +27,12 @@ namespace hkcdStaticTree {
 template<class T0> struct hkSignal1;
 template<class T0> class hkRelArray;
 template<class T0> class hkBlockStream;
-class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
     struct Block;
 }
 namespace hkBlockStreamBase {
     class Stream;
 }
-class hkClass;
-struct hkGeometry;
-class hkRefCountedProperties;
 struct hkSignal0;
 struct hkcdFourAabb;
 namespace hkcdGsk {
@@ -223,18 +223,6 @@ struct hknpExternMeshShapeInternals : public hknpExternMeshShape
         const hknpQueryFilterData* m_targetShapeFilterData;   // 0x30
         T0* m_collector;   // 0x38
     };
-};
-class hkRefCountedProperties
-{
-public:
-    struct Entry;
-    struct Entry
-    {
-        hkRefPtr<hkReferencedObject> m_object;   // 0x0
-        unsigned short m_key;   // 0x8
-        unsigned short m_flags;   // 0xa
-    };
-    hkArray<hkRefCountedProperties::Entry,hkContainerHeapAllocator> m_entries;   // 0x0
 };
 class hknpExternMeshShapeGeometry : public hkReferencedObject
 {

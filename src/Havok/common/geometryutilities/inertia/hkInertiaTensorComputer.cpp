@@ -9,6 +9,7 @@
 #include <new>
 #include <cstdint>
 #include "shared/hkStridedVertices.h"
+#include "types/hkInertiaTensorComputer.h"
 
 // @f4 0x141765020
 namespace ns_hkMath_quadAsin_hkInertiaTensorComputer {
@@ -644,7 +645,6 @@ OutputSlot* hkInertiaTensorComputer_computeConvexHullMassProperties(OutputSlot* 
 }   // namespace ns_hkInertiaTensorComputer_computeConvexHullMassProperties
 
 // @f4 0x141766dc0
-namespace ns_hkInertiaTensorComputer_computeApproximateConvexHullMassProperties {
 struct hkMassProperties
 {
     float m_volume;
@@ -660,13 +660,6 @@ struct InternalInertiaTensorComputer
                                  hkVector4f& aabbCenter, hkVector4f& aabbExtents);
 };
 
-struct hkInertiaTensorComputer
-{
-    static hkResult computeBoxVolumeMassProperties(const hkVector4f& halfExtents, float density,
-                                                   hkMassProperties& result);
-    static hkResult computeApproximateConvexHullMassProperties(const hkStridedVertices& vertices,
-                                                               float radius, hkMassProperties& result);
-};
 
 extern __declspec(align(16)) const float g_vectorfConstants_18_m128_f32_0[4];
 extern const float real_3f800000;
@@ -692,7 +685,6 @@ hkResult hkInertiaTensorComputer::computeApproximateConvexHullMassProperties(
     result.m_centerOfMass = aabbCenter;
     return status;
 }
-}   // namespace ns_hkInertiaTensorComputer_computeApproximateConvexHullMassProperties
 
 // @f4 0x141766e60
 namespace ns_hkInertiaTensorComputer_computeVertexHullVolumeMassProperties {

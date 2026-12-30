@@ -3,6 +3,8 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkStreamReader.h"
+#include "types/hkClass.h"
 
 // @f4 0x1417486a0
 namespace ns_hkLoader_dtor {
@@ -102,12 +104,7 @@ hkLoader::~hkLoader() {
 
 // @f4 0x1417489c0
 namespace ns_hkLoader_load_hkStreamReader_hkClass_hkTypeInfoRegistry {
-class hkStreamReader;
 class hkTypeInfoRegistry;
-class hkClass {
-public:
-    const char* getName() const;
-};
 class hkResource {
 public:
     virtual void v0() = 0;

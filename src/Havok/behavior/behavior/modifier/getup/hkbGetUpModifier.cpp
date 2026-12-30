@@ -7,6 +7,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "hkbContext.h"
 
 // @f4 0x141ede200
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -97,10 +98,8 @@ void hkbGetUpModifier_activate(hkbGetUpModifier* object, const hkbContext& conte
 }   // namespace ns_hkbGetUpModifier_activate
 
 // @f4 0x141ede2f0
-namespace ns_hkbGetUpModifier_update {
 // src: PC_PDB_2019 0x141ede2f0
 
-class hkbContext;
 
 class hkbGetUpModifier
 {
@@ -117,7 +116,6 @@ void hkbGetUpModifier::update(const hkbContext& context, float deltaTime)
     m_startTime += deltaTime;
     m_elapsedTime += deltaTime;
 }
-}   // namespace ns_hkbGetUpModifier_update
 
 // @f4 0x141ede4e0
 namespace ns_hkbGetUpModifier_cloneNode {

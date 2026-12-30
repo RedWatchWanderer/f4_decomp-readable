@@ -1,10 +1,10 @@
 // src: PC_PDB_2019 0x141ed8530
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkbEventPayload.h"
 
 extern "C" const hkVector4f g_vectorfConstants_2_m128_f32_0;
 
-class hkbEventPayload : public hkReferencedObject {};
 
 class hkbEventBase {
 public:

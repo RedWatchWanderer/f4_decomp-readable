@@ -5,6 +5,9 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <string.h>
+#include "types/BSShaderMaterial.h"
+#include "types/BSFaceCustomizationShader.h"
+#include "types/BSRenderPass.h"
 
 // @f4 0x142883b20
 namespace ns_BSFaceCustomizationShader_dtor {
@@ -262,19 +265,12 @@ void BSFaceCustomizationShader::SetupMaterial(const BSShaderMaterial* material)
 }   // namespace ns_BSFaceCustomizationShader_SetupMaterial
 
 // @f4 0x1428840a0
-namespace ns_BSFaceCustomizationShader_RestoreMaterial {
-class BSShaderMaterial;
 
-class BSFaceCustomizationShader {
-public:
-    virtual void RestoreMaterial(const BSShaderMaterial* material);
-};
 
 // src: RTTI identifies the owner. The modding community documents this BSShader slot.
 void BSFaceCustomizationShader::RestoreMaterial(const BSShaderMaterial* material)
 {
 }
-}   // namespace ns_BSFaceCustomizationShader_RestoreMaterial
 
 // @f4 0x1428840b0
 namespace ns_BSFaceCustomizationShader_SetupGeometry {
@@ -423,19 +419,12 @@ void BSFaceCustomizationShader::SetupGeometry() {
 }   // namespace ns_BSFaceCustomizationShader_SetupGeometry
 
 // @f4 0x1428843f0
-namespace ns_BSFaceCustomizationShader_RestoreGeometry {
-class BSRenderPass;
 
-class BSFaceCustomizationShader {
-public:
-    virtual void RestoreGeometry(BSRenderPass* currentPass);
-};
 
 // src: RTTI identifies the owner. The modding community documents this BSShader slot.
 void BSFaceCustomizationShader::RestoreGeometry(BSRenderPass* currentPass)
 {
 }
-}   // namespace ns_BSFaceCustomizationShader_RestoreGeometry
 
 // @f4 0x142884400
 // Returns zero.

@@ -21,10 +21,15 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "NiExtraData.h"
+#include "types/NiNode.h"
+#include "types/BSInputEnableLayer.h"
+#include "NiObject.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "types/TESModel.h"
+#include "types/TESObjectANIO.h"
 
-class NiExtraData;
-class NiNode;
-class BSInputEnableLayer;
 class AnimationObject;
 enum BIPED_OBJECT { BIPED_NONE = -1 };
 enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_MID = 3 };
@@ -35,46 +40,10 @@ namespace UserEvents {
     enum USER_EVENT_FLAG { USER_EVENT_FLAG_POVSWITCH = 1u << 5 };
 }
 
-class NiObject : public NiRefObject {
-public:
-    virtual void unknownVirtual010();
-    virtual void unknownVirtual018();
-    virtual NiNode* IsNode();
-    NiObject* Clone();
-};
 
-class NiObjectNET : public NiObject {
-public:
-    NiExtraData* GetExtraData(const BSFixedString& akName) const;
-    void SetName(const BSFixedString& arName);
-};
 
-class NiAVObject : public NiObjectNET {
-public:
-    virtual void unknownVirtual028(); virtual void unknownVirtual030(); virtual void unknownVirtual038();
-    virtual void unknownVirtual040(); virtual void unknownVirtual048(); virtual void unknownVirtual050();
-    virtual void unknownVirtual058(); virtual void unknownVirtual060(); virtual void unknownVirtual068();
-    virtual void unknownVirtual070(); virtual void unknownVirtual078(); virtual void unknownVirtual080();
-    virtual void unknownVirtual088(); virtual void unknownVirtual090(); virtual void unknownVirtual098();
-    virtual void unknownVirtual0a0(); virtual void unknownVirtual0a8(); virtual void unknownVirtual0b0();
-    virtual void unknownVirtual0b8(); virtual void unknownVirtual0c0(); virtual void unknownVirtual0c8();
-    virtual void unknownVirtual0d0(); virtual void unknownVirtual0d8(); virtual void unknownVirtual0e0();
-    virtual void unknownVirtual0e8(); virtual void unknownVirtual0f0(); virtual void unknownVirtual0f8();
-    virtual void unknownVirtual100(); virtual void unknownVirtual108(); virtual void unknownVirtual110();
-    virtual void unknownVirtual118(); virtual void unknownVirtual120(); virtual void unknownVirtual128();
-    virtual void unknownVirtual130(); virtual void unknownVirtual138(); virtual void unknownVirtual140();
-    virtual void unknownVirtual148(); virtual void unknownVirtual150(); virtual void unknownVirtual158();
-    virtual void unknownVirtual160();
-    virtual void SetAppCulled(bool abAppCulled);
-};
 
-class NiNode : public NiAVObject {};
 
-class BSInputEnableLayer {
-public:
-    unsigned int uiLayerID;
-    unsigned int uiRefCount;
-};
 
 template<> class BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> {
 public:
@@ -96,12 +65,7 @@ public:
     }
 };
 
-class TESModel : public BaseFormComponent {
-public:
-    virtual const char* GetModel() const;
-};
 
-class TESObjectANIO : public TESForm, public TESModel {};
 
 class IOTask {
 public:

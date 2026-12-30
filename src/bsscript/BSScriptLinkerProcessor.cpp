@@ -32,6 +32,8 @@
 #include "BSTArray_inst.h"
 #include "shared/FixedStr.h"
 #include "shared/RefCounted.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x142799190
 namespace ns_BSScript_Internal_LinkedType_dtor {
@@ -5772,10 +5774,6 @@ public:
 	};
 };
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc {
-	ScrapHeap* pArena;
-};
 
 template <class Key, class Value, class EntryT, class Alloc, int Size, int Unk>
 class BSTBTreePolicy : public Alloc {
@@ -8520,7 +8518,6 @@ ArrayOwner* BSScript_UnlinkedTypes_DebugInfo_ctor(ArrayOwner* self)
 namespace ns_BSScript_Internal_LinkedType_ctor {
 extern void BSTArrayBase_ctor(BSTArrayBase *);
 
-struct ScrapHeap;
 struct MemoryManager {
   void MemoryManager_UpdateInitState(int *);
   ScrapHeap *MemoryManager_GetThreadScrapHeap();
@@ -11663,7 +11660,6 @@ public:
 };
 
 typedef BSTSmartPointer<BSScript::PropertyGroupInfo, BSTSmartPointerIntrusiveRefCount> BSScript_PropertyGroupInfoPtr;
-class ScrapHeap;
 
 // BSTArray<BSTSmartPointer<BSScript::PropertyGroupInfo, BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>
 struct BSScript_PropertyGroupInfoPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
@@ -14112,10 +14108,6 @@ namespace BSStringPool { struct Entry; }
 
 template <class T> class BSTScrapSet { public: struct Entry; };
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc {
-    ScrapHeap* pAllocator;
-};
 
 struct BSTBTreePolicyScrapNode {
     char pad00[0x30];
@@ -14478,13 +14470,6 @@ void ReserveArrayStorage(ManagedArray* self, uint32_t count)
 namespace ns_BSTArray_SetAllocSize_BSTSmartPointer_BSScript_PropertyGroupInfo_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
 // The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
 class ScrapHeap;
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {

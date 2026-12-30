@@ -7,13 +7,14 @@
 #include "BSFixedString.h"
 #include <stdlib.h>
 #include "shared/DynamicMemoryManagementPol.h"
+#include "types/Script.h"
+#include "types/SCRIPT_LINE.h"
+#include "types/SCRIPT_HEADER.h"
 
 // @f4 0x1404e72f0
 namespace ns_ScriptCompileData_ctor {
-class Script;
 class ScriptVariable;
 struct SCRIPT_REFERENCED_OBJECT;
-struct SCRIPT_LINE;
 
 template <class T, int N, class Policy>
 class BSStringT
@@ -45,15 +46,6 @@ protected:
     static void UpdateInitState(char* pBuffer, unsigned int* pFence);
 };
 
-struct SCRIPT_HEADER
-{
-    unsigned int uiUnknown0;
-    unsigned int uiUnknown4;
-    unsigned int uiUnknown8;
-    unsigned int uiUnknownC;
-    unsigned int uiUnknown10;
-
-};
 
 class ScriptCompileData
 {

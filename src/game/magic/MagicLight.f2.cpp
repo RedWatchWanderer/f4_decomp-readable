@@ -3,6 +3,9 @@
 #include "NiAVObject.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "types/BSLight.h"
+#include "types/NiNode.h"
+#include "types/OBJ_LIGH.h"
 
 // @f4 0x140c6a410
 namespace ns_MagicLight_Update {
@@ -11,9 +14,7 @@ namespace ns_MagicLight_Update {
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes no
 // member names are gaps named by their offset)
 
-class BSLight;
 class NiLight;
-class NiNode;
 
 
 // src: PDB 1.10.155 (the constructor, the members at their offsets, static members, the size, 0xc)
@@ -68,24 +69,6 @@ public:
     uint8_t unknown148[0x28];
 };
 
-// src: PDB 1.10.155 (members at their offsets, the size, 0x38)
-struct OBJ_LIGH
-{
-    int time;
-    unsigned int radius;
-    unsigned int color;
-    unsigned int flags;
-    float fFallOffExponent;
-    float fFOV;
-    float fNearDistance;
-    float fFlickerPeriodRecip;
-    float fFlickerIntensityAmplitude;
-    float fFlickerMovementAmplitude;
-    float fAttenConstant;
-    float fAttenScalar;
-    float fAttenExponent;
-    float GodrayNearClipDistance;
-};
 
 // src: PDB 1.10.155 (members at their offsets, the size, 0x1c0; the bases and the members this function does
 // not touch are gaps named by their offset)

@@ -8,6 +8,7 @@
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "MagicTarget.h"
 
 // @f4 0x140c62790
 namespace ns_LockEffect_ctor {
@@ -78,14 +79,6 @@ struct Lock{char level;unsigned char field01;unsigned short field02;unsigned fie
 
 // @f4 0x140c62930
 namespace ns_CheckLockEffectTarget {
-class MagicTarget
-{
-public:
-    virtual void Unknown00();
-    virtual void AddTarget();
-    virtual void* GetTargetStatsObject();
-    virtual bool MagicTargetIsActor();
-};
 
 struct CheckTargetArgs
 {

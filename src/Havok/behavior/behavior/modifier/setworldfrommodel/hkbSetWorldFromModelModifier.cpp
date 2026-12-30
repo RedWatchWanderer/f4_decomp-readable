@@ -191,7 +191,6 @@ void hkbSetWorldFromModelModifier_predictiveModify(Object* apArg1)
 }   // namespace ns_hkbSetWorldFromModelModifier_predictiveModify
 
 // @f4 0x141ef5e70
-namespace ns_hkbSetWorldFromModelModifier_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141ef5e70
 
 
@@ -241,7 +240,6 @@ hkbSetWorldFromModelModifier::hkbSetWorldFromModelModifier(hkFinishLoadedObjectF
         m_nodeType = HKB_NODE_TYPE_SET_WORLD_FROM_MODEL;
     }
 }
-}   // namespace ns_hkbSetWorldFromModelModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141ef5eb0
 namespace ns_hkbSetWorldFromModelModifier_operator_new {

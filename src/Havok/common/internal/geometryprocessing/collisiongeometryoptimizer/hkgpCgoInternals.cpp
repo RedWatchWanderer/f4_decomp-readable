@@ -14,6 +14,7 @@
 #include "shared/Less.h"
 #include "shared/AllocatorVtable.h"
 #include "fields/hkgpCgoInternal.h"
+#include "types/hkGeometry.h"
 
 // @f4 0x1419ef240
 namespace ns_hkMath_quadCos_hkgpCgoInternals {
@@ -944,7 +945,6 @@ inline void copyElements(T* dst, const T* src, int count)
 }
 
 
-class hkGeometry;
 struct hkgpCgoInternal
 {
     struct EdgeInfo

@@ -8,6 +8,8 @@
 #include "MemoryManager.h"
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
+#include "types/UI.h"
+#include "types/NiCamera.h"
 
 // @f4 0x140a01e60
 namespace ns_FlatScreenModel_dtor {
@@ -64,7 +66,6 @@ FlatScreenModel::~FlatScreenModel()
 }   // namespace ns_FlatScreenModel_dtor
 
 // @f4 0x140a01f30
-namespace ns_FlatScreenModel_ProcessEvent {
 // A named render target of the interface (enabled flag at +0x4c).
 class UIRenderTarget
 {
@@ -73,7 +74,6 @@ public:
     bool enabled;  // +0x4c
 };
 
-class UI;
 
 UIRenderTarget* Interface3D_Renderer_GetByName(const BSFixedString& name);
 bool UI_CustomRendererHasQuads(UI* ui, const BSFixedString& menuName);
@@ -109,7 +109,6 @@ int FlatScreenModel::ProcessEvent(const void* event, void* source)
     }
     return 0;
 }
-}   // namespace ns_FlatScreenModel_ProcessEvent
 
 // @f4 0x140a01fb0
 namespace ns_FlatScreenModel_InitModel {
@@ -154,7 +153,6 @@ class NiNode : public NiAVObject
 };
 
 // src: modding community (NiUpdateData)
-class NiCamera;
 struct NiUpdateData
 {
     NiUpdateData() : time(0.0f), camera(NULL), unk10(NULL), flags(0) {}

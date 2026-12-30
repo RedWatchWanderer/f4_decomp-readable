@@ -126,7 +126,6 @@ void BSNavmeshTriangleEdgePortal_FixupNumericID(void* object, Visitor* visitor)
 }   // namespace ns_BSNavmeshTriangleEdgePortal_FixupNumericID
 
 // @f4 0x142510040
-namespace ns_BSNavmeshTriangleEdgePortal_IsValid {
 struct BSNavmeshTriangleEdgePortal
 {
     uint32_t meshID;
@@ -148,7 +147,6 @@ bool BSNavmeshTriangleEdgePortal::IsValid() const
         valid = false;
     return valid;
 }
-}   // namespace ns_BSNavmeshTriangleEdgePortal_IsValid
 
 // @f4 0x142510070
 namespace ns_BSNavmeshTriangleDoorPortal_Write {

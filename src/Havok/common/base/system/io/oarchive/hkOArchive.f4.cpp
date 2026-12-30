@@ -144,7 +144,6 @@ hkOArchive::hkOArchive(void* mem, int memSize, hkBool bs)
 }   // namespace ns_hkOArchive_ctor_int
 
 // @f4 0x1417c58a0
-namespace ns_hkOArchive_dtor {
 class hkOArchive : public hkReferencedObject {
 public:
     virtual ~hkOArchive();
@@ -155,4 +154,3 @@ public:
 // src: PC_PDB_2019 0x1417c58a0
 hkOArchive::~hkOArchive() {
 }
-}   // namespace ns_hkOArchive_dtor

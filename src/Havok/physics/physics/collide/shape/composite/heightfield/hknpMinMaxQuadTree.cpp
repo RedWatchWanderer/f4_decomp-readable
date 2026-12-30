@@ -9,7 +9,6 @@
 
 // @f4 0x1417c2e10
 #pragma push_macro("g_vectorfConstants")
-namespace ns_hknpMinMaxQuadTree_init {
 #define g_vectorfConstants g_vectorfConstants_2
 
 class hknpMinMaxQuadTree {
@@ -51,7 +50,6 @@ void hknpMinMaxQuadTree::init(int sizeX, int sizeZ,
   m_multiplier = (unit * (hi - lo)).getReal();
   m_invMultiplier = 1.0f / m_multiplier;
 }
-}   // namespace ns_hknpMinMaxQuadTree_init
 #pragma pop_macro("g_vectorfConstants")
 
 // @f4 0x1417c3040

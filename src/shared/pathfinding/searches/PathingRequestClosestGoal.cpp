@@ -12,10 +12,10 @@
 #include "BSPathingLocation.h"
 #include "shared/BSPathingStreamRead.h"
 #include "shared/BSPathingRequest.h"
+#include "types/BSPathingStreamWrite.h"
 
 // @f4 0x14078ef20
 namespace ns_PathingRequestClosestGoal_ctor {
-class BSPathingStreamWrite;
 class BSPathingDebugInterface;
 
 class BSPathingRequest {
@@ -488,7 +488,6 @@ AutoRegisterFactory<BSTDerivedCreator<PathingRequestClosestGoal, BSPathingReques
 }   // namespace ns_AutoRegisterFactory_ctor_PathingRequestClosestGoal
 
 // @f4 0x14078fb80
-namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestClosestGoal {
 class PathingRequestClosestGoal
 {
 public:
@@ -529,7 +528,6 @@ AutoRegisterPathBuilderFactory<Request, Builder>::AutoRegisterPathBuilderFactory
 }
 
 template AutoRegisterPathBuilderFactory<PathingRequestClosestGoal, PathingRequestClosestGoal::PathBuilder>::AutoRegisterPathBuilderFactory(unsigned int);
-}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestClosestGoal
 
 // @f4 0x14078fc40
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosestGoal {
@@ -1007,7 +1005,6 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 }   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequestClosestGoal
 
 // @f4 0x1407903a0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PathingRequestClosestGoal {
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -1037,7 +1034,6 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestClosestGoal_BSPat
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PathingRequestClosestGoal
 
 // @f4 0x1407903f0
 namespace ns_PathingRequestClosestGoal_scalar_deleting_dtor {

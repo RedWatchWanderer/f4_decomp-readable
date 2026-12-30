@@ -72,7 +72,6 @@ NiObject* NiSwitchNode::CreateObject()
 }   // namespace ns_NiSwitchNode_CreateObject
 
 // @f4 0x141ba76c0
-namespace ns_NiSwitchNode_DetachChild_NiPointer {
 class NiAVObject;
 template <class T> class NiPointer;
 
@@ -185,4 +184,3 @@ void NiSwitchNode::DetachChild(NiAVObject* child, NiPointer<NiAVObject>& result)
 
     result = spObject;
 }
-}   // namespace ns_NiSwitchNode_DetachChild_NiPointer

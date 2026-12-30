@@ -1,5 +1,6 @@
 // Functions of Havok/physics/constraint/classes/reflections/hkpRagdollLimitsDataReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141df2f90
 // Empty stub: returns immediately without touching any state.
@@ -47,11 +48,6 @@ void cleanupLoadedObjecthkpRagdollLimitsData(Object* apArg1)
 
 // @f4 0x141df3010
 namespace ns_getVtablehkpRagdollLimitsData {
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_value;  // 0x00
-};
 
 class hkpConstraintData
 {

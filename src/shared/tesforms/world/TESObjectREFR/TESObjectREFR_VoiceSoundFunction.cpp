@@ -5,6 +5,8 @@
 #include "shared/BSISoundDescriptor.h"
 #include "shared/BSISoundOutputModel.h"
 #include "NiAVObject.h"
+#include "types/BGSScene.h"
+#include "types/BGSKeyword.h"
 extern const char str_sound[];
 #include "Setting.h"
 extern SettingT<GameSettingCollection> fSubtitleSpeechDelay;
@@ -14,7 +16,6 @@ extern SettingT<GameSettingCollection> fSubtitleSpeechDelay;
 class Actor;
 class BGSSoundCategory;
 class BGSDefaultObjectManager;
-class BGSScene;
 class BGSSoundDescriptorForm;
 class BGSSoundOutput;
 class BSFixedStringCS;
@@ -85,7 +86,6 @@ public:
   char menuData[16];
   BSISoundCategory category;
 };
-class BGSScene : public TESForm {};
 struct BSReadLockGuard {
   BSReadWriteLock *lock;
   BSReadLockGuard(BSReadWriteLock *p) : lock(p) { BSReadWriteLock_LockForRead(lock); }
@@ -133,7 +133,6 @@ public:
   TESTopicInfo *pInfo;
   TESTopic *pTopic;
 };
-class BGSKeyword;
 class DialogueResponse {
 public:
   BSFixedStringCS cText;

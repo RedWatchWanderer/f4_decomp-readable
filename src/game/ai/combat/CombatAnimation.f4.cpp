@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSTSingletonImplicit.h"
 #include "NiPointer.h"
+#include "types/BGSAction.h"
 
 // @f4 0x140ff9600
 namespace ns_CombatAnimation_ctor_ANIM {
@@ -182,7 +183,6 @@ CombatAnimation::CombatAnimation(Actor* apActor, BGSAction* apAction, ActionInpu
 
 // @f4 0x140ff9750
 namespace ns_CombatAnimation_ctor_TESObjectREFR_ANIM {
-class BGSAction:public TESForm {};
 class ActionInput {
 public:
     struct Data {union {float fData;int iData;unsigned int uiData;};Data():fData(0) {}};
@@ -255,7 +255,6 @@ namespace ns_CombatAnimation_ctor_TESObjectREFR_BGSAction {
 // CombatAnimation::CombatAnimation: the combat AI's animation request, an action (priority 2) by the actor on the
 // target, plus an empty scrap array for the clips it selects.
 
-class BGSAction;
 class ScrapHeap;
 
 // src: PC_PDB_2019 (BSFixedString)

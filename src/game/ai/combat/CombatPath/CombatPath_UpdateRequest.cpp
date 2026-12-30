@@ -4,16 +4,10 @@
 #include "BSIntrusiveRefCounted.h"
 #include "shared/HandleManager.h"
 #include "NiPointer.h"
+#include "types/BSPathingRequest.h"
+#include "types/CombatPathingRequest.h"
 
-class BSPathingRequest : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~BSPathingRequest();
-};
 
-class CombatPathingRequest : public BSPathingRequest
-{
-};
 
 template <class T, template <class> class Policy>
 class BSTSmartPointer

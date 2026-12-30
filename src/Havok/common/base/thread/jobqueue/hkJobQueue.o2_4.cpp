@@ -3,6 +3,10 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "types/_LIST_ENTRY.h"
+#include "types/_RTL_CRITICAL_SECTION.h"
+#include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
+#include "types/hkCriticalSection.h"
 
 // @f4 0x1418f1b00
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -14,10 +18,6 @@ namespace ns_hkJobQueue_findJobInternal {
 #endif
 
 template<class T0> class hkQueue;
-struct _LIST_ENTRY;
-struct _RTL_CRITICAL_SECTION;
-struct _RTL_CRITICAL_SECTION_DEBUG;
-class hkCriticalSection;
 class hkExternalJobProfiler;
 struct hkJob;
 class hkJobQueue;
@@ -26,22 +26,6 @@ class hkSemaphore;
 struct hkSpuThreadPool;
 enum hkJobSpuType {};   // enumerators are not in the PDB facts
 enum hkJobType {};   // enumerators are not in the PDB facts
-// winnt.h:17231  (size 0x28)
-struct _RTL_CRITICAL_SECTION
-{
-    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;   // 0x0
-    long LockCount;   // 0x8
-    long RecursionCount;   // 0xc
-    void* OwningThread;   // 0x10
-    void* LockSemaphore;   // 0x18
-    unsigned __int64 SpinCount;   // 0x20
-};
-// havok/source/common/base/thread/criticalsection/hkcriticalsection.h:56  (size 0x28)
-class hkCriticalSection
-{
-public:
-    _RTL_CRITICAL_SECTION m_section;   // 0x0
-};
 // havok/source/common/base/thread/jobqueue/hkjobqueue.h:60  (size 0x10)
 struct hkJob
 {
@@ -170,25 +154,6 @@ public:
     hkArray<hkJobQueue::CustomJobTypeSetup,hkContainerHeapAllocator> m_customJobSetup;   // 0x330
     hkExternalJobProfiler* m_externalJobProfiler;   // 0x340
     unsigned char pad_0348[0x8];
-};
-// winnt.h:993  (size 0x10)
-struct _LIST_ENTRY
-{
-    _LIST_ENTRY* Flink;   // 0x0
-    _LIST_ENTRY* Blink;   // 0x8
-};
-// winnt.h:17198  (size 0x30)
-struct _RTL_CRITICAL_SECTION_DEBUG
-{
-    unsigned short Type;   // 0x0
-    unsigned short CreatorBackTraceIndex;   // 0x2
-    _RTL_CRITICAL_SECTION* CriticalSection;   // 0x8
-    _LIST_ENTRY ProcessLocksList;   // 0x10
-    unsigned long EntryCount;   // 0x20
-    unsigned long ContentionCount;   // 0x24
-    unsigned long Flags;   // 0x28
-    unsigned short CreatorBackTraceIndexHigh;   // 0x2c
-    unsigned short SpareWORD;   // 0x2e
 };
 // havok/source/common/base/thread/semaphore/hksemaphore.h:40  (size 0x8)
 class hkSemaphore

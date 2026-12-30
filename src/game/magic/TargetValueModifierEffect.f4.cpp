@@ -7,6 +7,7 @@
 #include "shared/HandleManager.h"
 #include "BSTSingletonSDM.h"
 #include "shared/BSSemaphore.h"
+#include "types/PositionPlayerEvent.h"
 
 // @f4 0x140c889f0
 namespace ns_ProcessLists_ForHighProcessArray_FinishFrenzyFunctor {
@@ -89,7 +90,6 @@ public:
     }
 };
 
-struct PositionPlayerEvent;
 
 
 

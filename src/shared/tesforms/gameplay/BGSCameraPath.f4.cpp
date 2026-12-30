@@ -11,11 +11,15 @@
 #include "shared/NiTArray.h"
 #include "shared/NiTPrimitiveArray.h"
 #include "shared/TESCondition.h"
+#include "types/BGSCameraPathManager.h"
+#include "types/TESConditionItem.h"
+#include "types/BGSCameraShot.h"
+#include "types/PATH_DATA.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x14049f370
 namespace ns_BGSCameraPath_dtor {
 class BGSCameraPath;
-class BGSCameraPathManager;
 class NiFormArray;
 extern void BGSCameraPath_ClearData(BGSCameraPath *self);
 extern unsigned int NiFormArray_GetIndexForForm(NiFormArray const *self, class TESForm * apForm);
@@ -30,13 +34,11 @@ public:
     char storage[12];
     unsigned size;
 };
-class TESConditionItem;
 class TESCondition {
 public:
     TESConditionItem* head;
     ~TESCondition();
 };
-class BGSCameraShot;
 class TESDataHandler {
 public:
     char formState[0x100d];
@@ -102,8 +104,6 @@ namespace ns_BGSCameraPath_InitParents {
 // src: PC_PDB_2019 0x14049fd10, FNV_DECOMP BGSCameraPath::InitParents (bgscamerapath.cpp:251)
 
 class BGSCameraPath;
-class BGSCameraShot;
-class TESConditionItem;
 class TESFile;
 
 
@@ -128,9 +128,6 @@ public:
 
 
 
-struct PATH_DATA {
-    unsigned char cFlags;
-};
 
 
 class BGSCameraPath : public TESForm {
@@ -355,7 +352,6 @@ void BGSCameraPath::FixNextPaths(NiFormArray *apArray) {
 
 // @f4 0x1404a0420
 namespace ns_BGSCameraPath_GetCameraPathToPlay {
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
   ScrapHeap* scrapHeap;
@@ -421,11 +417,6 @@ public:
     unsigned count;
 };
 extern TESForm* NiFormArray_GetFormAt(NiFormArray const*, unsigned);
-class BGSCameraShot {
-public:
-    char form[0xa0];
-    TESCondition Conditions;
-};
 typedef BSSimpleList<BGSCameraShot*> ShotNode;
 inline bool IsEmpty(const ShotNode& node) { return !node.m_pkNext && !node.m_item; }
 class BGSCameraPath : public TESForm {

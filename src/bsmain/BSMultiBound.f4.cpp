@@ -5,10 +5,11 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "types/NiCloningProcess.h"
+#include "types/BSMultiBoundShape.h"
 
 // @f4 0x141caa510
 namespace ns_BSMultiBound_CreateClone {
-class NiCloningProcess;
 
 
 // src: PC_PDB_2019 (class key); virtual slots before CreateClone are placeholders
@@ -46,8 +47,6 @@ public:
     void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
 };
 
-class BSMultiBoundShape : public NiObject {
-};
 
 // src: PC_PDB_2019 (layout)
 class BSMultiBound : public NiObject {

@@ -1720,12 +1720,7 @@ void hkbNode::setInternalState(hkReferencedObject const& internalState)
 }   // namespace ns_hkbNode_setInternalState
 
 // @f4 0x14171d610
-namespace ns_hkbNode_setInternalStateUser {
-class hkbContext;
-class hkReferencedObject;
 class hkbNodeInternalStateInfo;
-struct hkContainerHeapAllocator;
-template <class Key, class Value, class Allocator> class hkPointerMap;
 
 // src: PC_PDB_2019 (hkbNode), 80 bytes
 class hkbNode
@@ -1741,7 +1736,6 @@ void hkbNode::setInternalStateUser(const hkbContext& context, const hkReferenced
     hkPointerMap<short, const hkbNodeInternalStateInfo*, hkContainerHeapAllocator>& nodeIdToInternalStateMap)
 {
 }
-}   // namespace ns_hkbNode_setInternalStateUser
 
 // @f4 0x14171d620
 namespace ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_setSize {

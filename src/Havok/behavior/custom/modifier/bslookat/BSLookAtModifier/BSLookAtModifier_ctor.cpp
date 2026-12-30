@@ -2,6 +2,8 @@
 #include "havok_base.h"
 #include <stddef.h>
 #include "shared/hkbVariableBindingSet.h"
+#include "types/hkbNodeInfo.h"
+#include "types/hkbEventPayload.h"
 
 class hkbBindable : public hkReferencedObject
 {
@@ -12,7 +14,6 @@ class hkbBindable : public hkReferencedObject
     hkBool m_hasEnableChanged;
     virtual ~hkbBindable();
 };
-class hkbNodeInfo;
 enum hkbNodeType
 {
 };
@@ -44,9 +45,6 @@ class hkbModifier : public hkbNode
     __forceinline hkbModifier(const hkbModifier &mod) : hkbNode(mod), m_enable(mod.m_enable)
     {
     }
-};
-class hkbEventPayload : public hkReferencedObject
-{
 };
 class hkbEventBase
 {

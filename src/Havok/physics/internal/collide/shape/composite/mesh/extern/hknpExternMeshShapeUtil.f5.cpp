@@ -5,6 +5,8 @@
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
 #include "shared/hknpQueryFilterData.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hknpCollisionQuery.h"
 
 // @f4 0x141602d80
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -48,7 +50,6 @@ public:
 };
 
 // src: PDB 1.10.155 (class, members m_flags to m_properties, and the virtual slots to calcAabb)
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -189,10 +190,6 @@ struct hknpCollisionQueryContext
     unsigned int m_externallyAllocatedTriangles;            // 20
 };
 
-struct hknpCollisionQuery
-{
-    uint8_t unknown000[0x20];
-};
 
 struct hknpClosestPointsQuery : public hknpCollisionQuery
 {

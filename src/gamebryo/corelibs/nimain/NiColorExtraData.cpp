@@ -11,6 +11,7 @@
 #include <xmmintrin.h>
 #include "shared/NiColor.h"
 #include "NiExtraData.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141bd0e80
 namespace ns_NiColorExtraData_CopyMembers {
@@ -310,7 +311,6 @@ void* NiColorExtraData::NiColorExtraData_scalar_deleting_dtor(unsigned int flags
 
 // @f4 0x141bd1260
 namespace ns_NiColorExtraData_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiColorExtraData_ms_RTTI;
 
 class NiColorExtraData {

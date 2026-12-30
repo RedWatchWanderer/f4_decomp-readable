@@ -1585,7 +1585,6 @@ public:
     unsigned int m_ThreadID, m_ParentID;
     volatile bool bThreadIsActive;
 };
-class BSSemaphore;
 namespace BSJobs {
 class JobListLocal;
 struct ThreadJobListState {

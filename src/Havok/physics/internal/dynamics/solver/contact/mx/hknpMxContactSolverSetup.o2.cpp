@@ -9,6 +9,7 @@
 #include "havok_base.h"
 #include "shared/hknpMaterialIdDiscriminant.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
 
 // @f4 0x14191e1c0
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -1558,7 +1559,6 @@ public:
     struct Block;
 };
 
-struct hknpBodyIdBaseDiscriminant {};
 struct hknpMotionIdBaseDiscriminant {};
 struct hknpMotionPropertiesIdBaseDiscriminant {};
 struct hknpMaterialIdBaseDiscriminant {};
@@ -3052,7 +3052,6 @@ public:
 };
 
 namespace hkBlockStreamBase { struct Block; }
-struct hknpBodyIdBaseDiscriminant {};
 struct hknpMotionIdBaseDiscriminant {};
 struct hknpMotionPropertiesIdBaseDiscriminant {};
 struct hknpMaterialIdBaseDiscriminant {};
@@ -3080,7 +3079,6 @@ struct hknpMaterialId : public hkHandle<unsigned short, 65535, hknpMaterialIdBas
     explicit __forceinline hknpMaterialId(int value) : hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>(value) {}
 };
 
-struct hknpCollisionFlags : public hkFlags<void, int> {};
 
 namespace hkcdGsk
 {
@@ -3091,28 +3089,8 @@ namespace hkcdGsk
     };
 }
 
-class hknpBodyQuality
-{
-public:
-    enum FlagsEnum {};
-    int m_priority;
-    hkFlags<hknpBodyQuality::FlagsEnum, unsigned int> m_supportedFlags;
-    hkFlags<hknpBodyQuality::FlagsEnum, unsigned int> m_requestedFlags;
-    float m_contactCachingRelativeMovementThreshold;
-};
 
-struct hknpCollisionCacheType { enum Enum {}; };
 
-struct hknpCollisionCache
-{
-    hknpBodyId m_bodyA;
-    hknpBodyId m_bodyB;
-    hkEnum<hknpCollisionCacheType::Enum, unsigned char> m_type;
-    unsigned char m_sizeDiv16;
-    __declspec(align(2)) unsigned char m_scratch[2];
-    unsigned short m_linearTim;
-    hkFlags<hknpBodyQuality::FlagsEnum, unsigned short> m_qualityFlagsOrTriggerFlags;
-};
 
 struct hknpManifoldCollisionCache;
 
@@ -3327,11 +3305,6 @@ struct hknpCdBodyBase
     unsigned int m_shapeKey;
 };
 
-struct hknpCdBody : public hknpCdBodyBase
-{
-    const hknpShape* m_leafShape;
-    const hkTransformf* m_transform;
-};
 
 class __declspec(align(16)) hknpSolverSumVelocity
 {
@@ -4330,7 +4303,6 @@ public:
 };
 
 namespace hkBlockStreamBase { struct Block; }
-struct hknpBodyIdBaseDiscriminant {};
 struct hknpMotionIdBaseDiscriminant {};
 struct hknpMotionPropertiesIdBaseDiscriminant {};
 struct hknpMaterialIdBaseDiscriminant {};
@@ -4369,28 +4341,8 @@ namespace hkcdGsk
     };
 }
 
-class hknpBodyQuality
-{
-public:
-    enum FlagsEnum {};
-    int m_priority;
-    hkFlags<hknpBodyQuality::FlagsEnum, unsigned int> m_supportedFlags;
-    hkFlags<hknpBodyQuality::FlagsEnum, unsigned int> m_requestedFlags;
-    float m_contactCachingRelativeMovementThreshold;
-};
 
-struct hknpCollisionCacheType { enum Enum {}; };
 
-struct hknpCollisionCache
-{
-    hknpBodyId m_bodyA;
-    hknpBodyId m_bodyB;
-    hkEnum<hknpCollisionCacheType::Enum, unsigned char> m_type;
-    unsigned char m_sizeDiv16;
-    __declspec(align(2)) unsigned char m_scratch[2];
-    unsigned short m_linearTim;
-    hkFlags<hknpBodyQuality::FlagsEnum, unsigned short> m_qualityFlagsOrTriggerFlags;
-};
 
 struct hknpManifoldCollisionCache;
 

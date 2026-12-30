@@ -17,6 +17,10 @@
 #include "shared/hkStringMapOperations.h"
 #include "hkbGeneratorOutput.h"
 #include "shared/hkCachedHashMap.h"
+#include "types/hkbHandIkDriverInfo.h"
+#include "types/hkLocalFrame.h"
+#include "types/hkbPhysicsInterface.h"
+#include "hkbContext.h"
 
 // @f4 0x14187a090
 namespace ns_hkMath_quadCos_hkbHandIkDriver {
@@ -627,11 +631,9 @@ void hkbHandIkDriver::doArmIKModelSpace(int handIndex, hkReal firstJointGain, hk
 // @f4 0x14187bfd0
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_hkbHandIkDriver_doArmIKWorldSpace {
 #define g_vectorfConstants g_vectorfConstants_2
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 
-class hkbHandIkDriverInfo;
 class hkaPose;
 class hkbHandIkDriver {
     void doArmIKModelSpace(int, float, float, float, const hkVector4f &, const hkQuaternionf &,
@@ -661,7 +663,6 @@ void hkbHandIkDriver::doArmIKWorldSpace(int handIndex, float firstJointGain, flo
     doArmIKModelSpace(handIndex, firstJointGain, secondJointGain, endJointGain, modelFromTarget.m_translation,
                       modelFromTarget.m_rotation, info, poseInOut);
 }
-}   // namespace ns_hkbHandIkDriver_doArmIKWorldSpace
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")
 
@@ -674,10 +675,7 @@ namespace ns_hkbHandIkDriver_computeTargetFromHandle {
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 #define hkSse_floatThree hkMath_hkSse_floatThree
 
-class hkLocalFrame;
 class hkbCharacter;
-class hkbPhysicsInterface;
-class hkbHandIkDriverInfo;
 
 extern const hkReal real_3a83126f;
 
@@ -717,10 +715,6 @@ struct hkbHandIkControlData {
   hkBool m_fixUp;
 };
 
-class hkbContext {
-public:
-  hkbPhysicsInterface *getPhysicsInterface() const throw();
-};
 
 class hkbHandIkDriver {
 public:
@@ -1129,7 +1123,6 @@ typedef uint32_t hkUint32;
 
 
 
-class hkLocalFrame;
 class hkbCharacter;
 
 class hkbHandle : public hkReferencedObject
@@ -1449,14 +1442,12 @@ template void hkArrayBase<hkbHandIkDriver::InternalHandData>::clear();
 }   // namespace ns_hkArrayBase_hkbHandIkDriver_InternalHandData_clear
 
 // @f4 0x14187d490
-namespace ns_hkbHandle_clear {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
 
 
 
-class hkLocalFrame;
 class hkbCharacter;
 
 class hkbHandle : public hkReferencedObject
@@ -1479,7 +1470,6 @@ void hkbHandle::clear()
     m_character = 0;
     m_animationBoneIndex = -1;
 }
-}   // namespace ns_hkbHandle_clear
 
 // @f4 0x14187d500
 namespace ns_hkArray_clearAndDeallocate_hkbHandIkDriver {
@@ -1559,7 +1549,6 @@ hkResult& normalize3IfNotZeroResult(hkVector4f& vector, hkResult& result)
 
 // @f4 0x14187d660
 namespace ns_hkArray_setSize_hkbHandIkDriver {
-class hkLocalFrame;
 class hkbCharacter;
 class hkbHandle : public hkReferencedObject {
 public:

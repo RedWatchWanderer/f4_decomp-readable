@@ -2,8 +2,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "shared/BGSLocalizedString.h"
 
-class BGSLocalizedString { public: void SetString(const char* str); uint8_t pad[8]; };
 
 namespace BGSCharacterTint {
 enum EntrySlot { eSlotNone = 0 };

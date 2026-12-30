@@ -10,6 +10,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "types/hkGeometry.h"
 
 // @f4 0x141aab250
 namespace ns_hkDisplayBox_ctor_hkVector4f {
@@ -61,7 +62,6 @@ DisplayBox* hkDisplayBox_ctor(DisplayBox* self, const float* extents)
 }   // namespace ns_hkDisplayBox_ctor_hkVector4f
 
 // @f4 0x141aab2c0
-namespace ns_hkDisplayBox_ctor {
 // src: PC_PDB_2019 0x141aab2c0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -104,7 +104,6 @@ hkDisplayBox::hkDisplayBox()
     m_halfExtents.unk00 = _mm_setzero_ps();
     ((void**)this)[0] = (void*)hkDisplayBox_vftable;
 }
-}   // namespace ns_hkDisplayBox_ctor
 
 // @f4 0x141aab320
 namespace ns_hkDisplayBox_setParameters {
@@ -226,7 +225,6 @@ namespace ns_hkDisplayBox_getWireframeGeometry {
 
 class hkDisplayBox;
 class hkDisplayGeometry;
-struct hkGeometry;
 enum hkDisplayGeometryType {};   // enumerators are not in the PDB facts
 class hkDisplayGeometry : public hkReferencedObject
 {
@@ -240,19 +238,6 @@ class hkDisplayBox : public hkDisplayGeometry
 public:
     virtual void getWireframeGeometry(hkArrayBase<hkVector4f> & lines, hkMemoryAllocator & a);   // the target
     hkVector4f m_halfExtents;   // 0x70
-};
-struct hkGeometry : public hkReferencedObject
-{
-    struct Triangle;
-    struct Triangle
-    {
-        int m_a;   // 0x0
-        int m_b;   // 0x4
-        int m_c;   // 0x8
-        int m_material;   // 0xc
-    };
-    hkArray<hkVector4f,hkContainerHeapAllocator> m_vertices;   // 0x10
-    hkArray<hkGeometry::Triangle,hkContainerHeapAllocator> m_triangles;   // 0x20
 };
 
 void hkDisplayBox::getWireframeGeometry(hkArrayBase<hkVector4f>& lines, hkMemoryAllocator& a)

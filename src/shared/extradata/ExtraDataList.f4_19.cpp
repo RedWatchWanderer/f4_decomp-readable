@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiRefObject.h"
+#include "types/SeenData.h"
 
 // @f4 0x140094630
 namespace ns_ExtraDataList_SetSeenData {
@@ -61,11 +62,6 @@ public:
 // ExtraDataList::GetByType (bound in the shared symbol map)
 BSExtraData* ExtraDataList_GetExtraData(class ExtraDataList* apList, uint8_t aeType);
 
-// src: PC_PDB_2019 (class name)
-class SeenData {
-public:
-    virtual ~SeenData();
-};
 
 // src: PC_PDB_2019 (class name).  Reasoned layout.
 class ExtraSeenData : public BSExtraData {

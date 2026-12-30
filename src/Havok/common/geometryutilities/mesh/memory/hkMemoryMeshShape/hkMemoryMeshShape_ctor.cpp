@@ -1,9 +1,9 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkMeshVertexBuffer.h"
+#include "types/hkMeshMaterial.h"
+#include "types/hkMeshShape.h"
 
-class hkMeshVertexBuffer : public hkReferencedObject {};
-class hkMeshMaterial : public hkReferencedObject {};
-class hkMeshShape : public hkReferencedObject {};
 struct hkMeshSection {
     enum PrimitiveType { PRIMITIVE_TYPE_UNKNOWN };
     enum MeshSectionIndexType { INDEX_TYPE_NONE, INDEX_TYPE_UINT16, INDEX_TYPE_UINT32 };

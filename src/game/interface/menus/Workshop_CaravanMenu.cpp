@@ -29,6 +29,7 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "IKeywordFormBase.h"
 #include "BSTSingletonImplicit.h"
+#include "types/BGSLocation.h"
 
 // @f4 0x140c00a10
 namespace ns_Workshop_CaravanMenu_lambda_3917b636_operator_call {
@@ -142,7 +143,6 @@ int Workshop_CaravanMenu_lambda_2f8dd3ac_helper_func_cdecl(Closable221* self)
 // @f4 0x140c01830
 namespace ns_Workshop_CaravanMenu_lambda_68481d89_operator_call {
 
-class BGSLocation;
 
 template <class TRefObject>
 class NiPointer

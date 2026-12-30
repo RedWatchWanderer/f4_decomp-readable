@@ -11,6 +11,8 @@
 #include "havok_base.h"
 #include "BSTArray_inst.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpCompositeShape.h"
+#include "types/FlexCollisionGeometry.h"
 extern "C"
 {
     extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_utility[16 * 4];
@@ -28,11 +30,6 @@ namespace ns_NVFlex_convertCompressedHeightFieldShape {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_utility
 
 
-class hknpCompositeShape : public hknpShape
-{
-    char m_edgeWeldingMap[40];
-    unsigned m_shapeTagCodecInfo;
-};
 class hknpHeightFieldShape : public hknpCompositeShape
 {
   public:
@@ -94,7 +91,6 @@ template <class T> class MeshArray : public BSTArray<T, BSTArrayHeapAllocator>
 };
 
 struct FlexTriangleMesh;
-union FlexCollisionGeometry;
 extern "C" void flexUpdateTriangleMesh(FlexTriangleMesh* mesh, const float* positions, const int* indices,
                                        int numVertices, int numTriangles, const float* lower,
                                        const float* upper, int flags);

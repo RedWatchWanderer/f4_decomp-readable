@@ -38,6 +38,16 @@
 #include "shared/CombatMember.h"
 #include "shared/HandleManager.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/CombatBlackboard.h"
+#include "types/CombatSearchLocation.h"
+#include "types/CombatSearchDoor.h"
+#include "types/BSPathingLOSGridMap.h"
+#include "types/BGSWorldLocation.h"
+#include "types/BSPathingCell.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/ScrapHeap.h"
+#include "types/ClusterMember.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x141025c00
 namespace ns_CombatGroup_Update {
@@ -64,20 +74,9 @@ public:
 
 class CombatCluster;
 class CombatGroupDetectionListener;
-class CombatBlackboard;
-class CombatSearchLocation;
-class CombatSearchDoor;
-class BSPathingLOSGridMap;
 
 
 
-// src: PC_PDB_2019 (class BGSWorldLocation, 24 bytes)
-class BGSWorldLocation
-{
-public:
-    NiPoint3 Point;   // +00
-    TESForm* pSpace;  // +10
-};
 
 extern SettingT<GameSettingCollection> fCombatGroupUpdateTime;
 extern SettingT<GameSettingCollection> fCombatMusicGroupThreatRatioTimer;
@@ -393,14 +392,6 @@ private:
     uint8_t formData[0x18];
 };
 
-class BGSWorldLocation {
-public:
-    float GetDistanceSquared(const BGSWorldLocation& location) const;
-
-private:
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -881,13 +872,7 @@ void CombatGroup::ComputeMemberBoundingBox(NiPoint3* apCorners, bool abAlreadyIn
 // @f4 0x14102c0c0
 namespace ns_CombatGroup_StartSearch {
 class Actor;
-class CombatBlackboard;
 
-class BGSWorldLocation {
-public:
-    float position[3];
-    void* space;
-};
 
 class BSHandleRefObject : public NiRefObject {
 public:
@@ -1169,7 +1154,6 @@ class CombatGroup;
 class TESObjectREFR;
 class Actor;
 class Pathing;
-class BSPathingCell;
 
 template <class T0, template <class> class T1> class BSTSmartPointer;
 template <class T0> struct BSTSmartPointerIntrusiveRefCount;
@@ -1187,19 +1171,6 @@ public:
     BSPathingLOSGridMap* pPtr;
 };
 
-// src: PDB 1.10.155 (members, GetDistanceSquared); the point and space layout the code touches
-class BGSWorldLocation
-{
-public:
-    // src: PDB 1.10.155 (the copy constructor and assignment, member-wise)
-    BGSWorldLocation(const BGSWorldLocation& arOther) : Point(arOther.Point), pSpace(arOther.pSpace) {}
-    BGSWorldLocation& operator=(const BGSWorldLocation& arOther) { Point = arOther.Point; pSpace = arOther.pSpace; return *this; }
-
-    float GetDistanceSquared(const BGSWorldLocation& arOther) const;
-
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 
 // src: PDB 1.10.155 (GetWorldLocation); the refcounted second base sits at +0x20
@@ -1531,7 +1502,6 @@ private:
 };
 
 // The pathing location the center resolves to (the PDB's layout; the kit header declares no methods)
-class BSNavmeshInfo;
 class BSPathingLocation
 {
 public:
@@ -1785,7 +1755,6 @@ static const float g_fMaxTimeStamp = FLT_MAX;
 
 class CombatCluster;
 class CombatGroupDetectionListener;
-class CombatSearchDoor;
 
 extern SettingT<GameSettingCollection> fCombatSearchLocationInvestigateDistance;
 
@@ -1798,14 +1767,6 @@ enum ForEachResult
 };
 }
 
-class BGSWorldLocation
-{
-public:
-    float GetModifiedDistanceSquared(const BGSWorldLocation& arOther, const NiPoint3& arMult) const;
-
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 class CombatSearchLocation
 {
@@ -1873,8 +1834,6 @@ inline BSContainer::ForEachResult BSTArray_ForEach(BSTArray<T, Alloc>& arArray, 
     return BSContainer::kContinue;
 }
 
-class CombatBlackboard;
-class BSPathingLOSGridMap;
 class CombatGroup
 {
 public:
@@ -1961,12 +1920,8 @@ void CombatGroup::InvestigatedSearchLocation(const BGSWorldLocation& arLocation)
 namespace ns_CombatGroup_UpdateMembers {
 // src: PC_PDB_2019 0x141030e60   CombatGroup::UpdateMembers
 
-class CombatBlackboard;
 class CombatCluster;
 class CombatGroupDetectionListener;
-class CombatSearchDoor;
-class CombatSearchLocation;
-class BSPathingLOSGridMap;
 
 extern SettingT<GameSettingCollection> fCombatDetectionLowDetectionDistance;
 
@@ -2230,15 +2185,7 @@ extern SettingT<GameSettingCollection> fCombatClusterDistanceMultDoubleCluster;
 extern SettingT<GameSettingCollection> fCombatClusterDistanceMultSingleCluster;
 
 class CombatCluster;
-class ScrapHeap;
 
-// src: PDB 1.10.155 (class struct, members and layout)
-struct ClusterMember
-{
-    CombatMember* pMember;
-    const CombatCluster* pCluster;
-    NiPoint3 Location;
-};
 
 // src: PDB 1.10.155 (class template over the kit's allocator and base: the constructor, destructor, operator[], Clear,
 // AddN, ConstructItems, InitialReserve and SetAllocSize with their parameters); the inline members with their bodies
@@ -2320,12 +2267,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (struct, base and members)
-struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase
-{
-    void* Allocate(unsigned int auiSize) const;
-    void Deallocate(void* apBuffer) const;
-};
 
 // src: PDB 1.10.155 (struct template, base, members and constructor)
 template <class T1, class T2>

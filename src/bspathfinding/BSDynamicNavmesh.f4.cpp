@@ -41,6 +41,8 @@
 #include "shared/BSEventFlag.h"
 #include "shared/BSNavmeshEdgeExtraInfo.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSNavmeshObstacleData.h"
 
 // @f4 0x1424d75d0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -2331,10 +2333,8 @@ template <class T>
 class BSScrapArray : public NavmeshArrayOps<T, BSScrapArrayAllocator> {};
 
 #define GetSaveParentCell GetParentCell
-class BSNavmeshInfo;
 class TESObjectCELL;
 class bhkWorld;
-class BSNavmeshObstacleData;
 struct BSNavmeshTriangle {
   unsigned short Vertices[3];
   unsigned short Triangles[3];

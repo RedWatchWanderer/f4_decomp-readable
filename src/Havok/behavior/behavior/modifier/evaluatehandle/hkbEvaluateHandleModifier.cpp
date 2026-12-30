@@ -13,6 +13,8 @@
 #include "shared/hkTypeIsClass.h"
 #include "shared/hkTypeIsPod.h"
 #include "havok_base.h"
+#include "types/hkLocalFrame.h"
+#include "hkbContext.h"
 
 // @f4 0x141ed2ad0
 namespace ns_hkbEvaluateHandleModifier_ctor {
@@ -132,7 +134,6 @@ template <> struct hkIsPodType<hkQsTransformf> { typedef hkTypeIsPod type; };
 template <> struct hkIsPodType<hkVector4f> { typedef hkTypeIsPod type; };
 
 
-class hkLocalFrame;
 class hkbCharacter;
 // A handle to a point on a character or in the world.  src: PC_PDB_2019 (class name)
 class hkbHandle : public hkReferencedObject {
@@ -230,7 +231,6 @@ void hkbEvaluateHandleModifier::activate(const hkbContext &context) {
 namespace ns_hkbEvaluateHandleModifier_update {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-class hkbContext;
 
 class hkbEvaluateHandleModifier
 {
@@ -311,7 +311,6 @@ public:
     hkRefPtr(hkFinishLoadedObjectFlag) {}
 };
 
-class hkLocalFrame;
 class hkpRigidBody;
 class hkbCharacter;
 

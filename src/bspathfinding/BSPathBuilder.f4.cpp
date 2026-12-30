@@ -25,12 +25,18 @@
 #include "shared/BSPathingRequest.h"
 #include "shared/BSPathingSolution.h"
 #include "shared/BSTScatterTableScrapAllocator.h"
+#include "types/BSNavmesh.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
+#include "types/BSVirtualPathingNode.h"
+#include "types/BSPathingRestrictions.h"
+#include "types/ScrapHeap.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BSNavmeshEdgeLocation.h"
+#include "types/BSPathManager.h"
 
 // @f4 0x142520750
 namespace ns_BSPathBuilder_BuildPath {
-class BSNavmesh;
-class BSNavmeshInfo;
-class BSPathingCell;
 struct FindTriangleForLocationFilter;
 
 class BSPathingLocation {
@@ -296,9 +302,6 @@ namespace ns_BSPathBuilder_BuildNavMeshInfoPath {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class BSNavmeshInfo;
-class BSPathingCell;
-class BSVirtualPathingNode;
 class BSPathingLockData;
 class BSPathingDoor;
 
@@ -512,12 +515,6 @@ class BSPathingGoal
     float fNormalizedSpeedAtGoal;
 };
 
-// src: PC_PDB_2019 BSPathingRestrictions
-class BSPathingRestrictions
-{
-  public:
-    void* pRestrictions[3];
-};
 
 
 // src: PC_PDB_2019 BSPathingActorAttributes
@@ -580,7 +577,6 @@ extern BSPathing* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 extern const char str_BuildNavMeshInfoPath_returning_only_1_Vi[];
 void IPathBuilderTracker_Error(IPathBuilderTracker* apTracker, const char* apFormatString, ...);  // IPathBuilderTracker::Error
 
-class ScrapHeap;
 
 // src: PC_PDB_2019 BSPathBuilder
 class BSPathBuilder : public IPathBuilder
@@ -994,9 +990,6 @@ struct BSFastNavmeshTriHandle {
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
   NiPoint3 Location;
 };
-struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
-  int iEdgeIndex;
-};
 
 extern BSPathingLocation *BSPathingLocation_ctor_2(BSPathingLocation *self, const BSPathingLocation &arOther);
 extern BSPathingLocation *BSPathingLocation_ctor_BSFastNavmeshTriLocation(BSPathingLocation *self, const BSFastNavmeshTriLocation &arTriLocation);
@@ -1406,8 +1399,6 @@ BSPathBuilder::ADD_NODES_FROM_NAVMESH_RESULT BSPathBuilder::AddNodesFromNavMesh(
 namespace ns_BSPathBuilder_BuildPathToValidNavMeshTriangle {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSNavmeshInfo;
-class BSPathingCell;
 template <class T, class Allocator> class BSTArray;
 
 struct BSIntrusiveRefCounted
@@ -1459,15 +1450,6 @@ public:
     unsigned char uiClientData;                                          // 0x2b
 };
 
-struct BSNavmeshEdgeLocation
-{
-    const BSNavmeshInfo* pNavMesh;
-    unsigned short usTriangle;
-    uint16_t uiUnknown0A;   // meaning unknown
-    uint32_t uiUnknown0C;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    NiPoint3 Location;
-};
 
 class BSPathingNode
 {
@@ -1531,11 +1513,6 @@ public:
     float fNormalizedSpeedAtGoal;     // 0x48
 };
 
-class BSPathingRestrictions
-{
-public:
-    unsigned __int64 uiUnknown00, uiUnknown08, uiUnknown10;   // meaning unknown
-};
 
 
 
@@ -1796,7 +1773,6 @@ public:
   RAYCASTPATH_RESULT BuildPath(BSRayCastPathRequest &, BSRayCastPath &);
 };
 
-class BSPathManager;
 extern BSPathManager BSPathManager_QInstance_instance;
 extern unsigned BSPathManager_QInstance_local_static_guard;
 extern void BSPathManager_ctor(BSPathManager *);
@@ -1867,7 +1843,6 @@ public:
   NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
 };
 extern const NiPoint3 NiPoint3_ZERO, NiPoint3_INFINITY_POINT3;
-class BSNavmeshInfo;
 class BSPathingCell;
 class BSPathingLocation {
 public:
@@ -2079,12 +2054,6 @@ bool BSPathBuilder::CheckStraightPath(BSPathingLocation& aStartLocation, BSPathi
 namespace ns_UseAllLoadedNavmeshes {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSNavmeshInfo;
-class BSNavmesh : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~BSNavmesh();
-};
 
 // src: PC_PDB_2019 0x1424acdf0 (BSNavmesh::QNavmeshInfo)
 BSNavmeshInfo* BSNavmesh_QNavmeshInfo(BSNavmesh* apNavmesh);

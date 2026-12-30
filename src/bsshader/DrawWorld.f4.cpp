@@ -29,6 +29,17 @@
 #include "shared/NiRect.h"
 #include "shared/BSShader.h"
 #include "NiAVObject.h"
+#include "types/NiRTTI.h"
+#include "types/NiCamera.h"
+#include "types/BSCompoundFrustum.h"
+#include "types/BSCuller.h"
+#include "types/NiAccumulator.h"
+#include "types/NiFrustumPlanes.h"
+#include "types/BSGeometry.h"
+#include "types/BSDFCompositeShader.h"
+#include "types/BSComputeShader.h"
+#include "types/NiBackToFrontAccumulator.h"
+#include "types/NiAlphaAccumulator.h"
 
 // @f4 0x14284df50
 #pragma push_macro("BSTALIGNEDHEAPARRAYALLOCATOR_SPECIAL_MEMBERS")
@@ -37,16 +48,12 @@ namespace ns_DrawWorld_BuildSceneLists {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTALIGNEDHEAPARRAYALLOCATOR_SPECIAL_MEMBERS
 
-class NiRTTI;
-class NiCamera;
 class NiNode;
 class BSMultiBoundNode;
 class BSMultiBoundRoom;
-class BSCompoundFrustum;
 class BSPortal;
 class BSPortalGraph;
 class BSPortalGraphEntry;
-class BSCuller;
 namespace CullingJob { struct SubGroup; }
 
 // The thread saves its current memory context while it builds the scene lists.
@@ -545,13 +552,6 @@ namespace ns_DrawWorld_MainAccum {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTALIGNEDHEAPARRAYALLOCATOR_SPECIAL_MEMBERS
 
-class NiCamera;
-class NiAccumulator;
-class NiFrustumPlanes;
-class BSCompoundFrustum {
-public:
-    void PrethreadOpList();
-};
 class BSShaderAccumulator;
 class BSCullingProcess;
 class ShadowSceneNode;
@@ -984,7 +984,6 @@ enum BSVisitControl {
     BSVC_CONTINUE = 0
 };
 
-class BSGeometry;
 
 // BSVisit::TraverseScenegraphGeometries<lambda>
 template <class F>
@@ -1358,14 +1357,6 @@ public:
 };
 
 
-class BSDFCompositeShader : public BSShader
-{
-public:
-    void SetupDecalGeometry(BSDeferredDecal::BSDFDecal* __restrict apDecal, unsigned int auiInstanceStart, bool abUseNormalTexture);
-
-    unsigned int uiCurrentTechniqueID;   // 0x118
-    unsigned int uiCurrentDecl;          // 0x11c
-};
 
 class BSShaderManager
 {
@@ -1394,14 +1385,6 @@ public:
     void ReleaseBuffers();
 };
 
-// The decal compute shader.  src: reasoned
-class BSComputeShader
-{
-public:
-    virtual ~BSComputeShader();
-    virtual void DeleteThis();
-    virtual void Run(unsigned int auiTechnique, unsigned int auiGroupsX, unsigned int auiGroupsY, unsigned int auiGroupsZ);
-};
 
 namespace DrawWorld
 {
@@ -1756,9 +1739,6 @@ private:
     NiRect<float> m_kPort;
 };
 
-class NiAccumulator {};
-class NiBackToFrontAccumulator : public NiAccumulator {};
-class NiAlphaAccumulator : public NiBackToFrontAccumulator {};
 class BSShaderAccumulator : public NiAlphaAccumulator {};
 
 class BSCullingProcess

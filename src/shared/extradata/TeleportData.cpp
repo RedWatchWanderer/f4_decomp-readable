@@ -21,6 +21,10 @@
 #include "BSTEventSink.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "Actor.h"
+#include "types/TESObjectCELL.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/ExtraDataList.h"
+#include "types/TESFullName.h"
 
 // @f4 0x1400dfe30
 namespace ns_TeleportData_lambda_3763db3e_ctor {
@@ -728,7 +732,6 @@ void DoorTeleportData_SetConnectedCellsPublic(uint64_t self, uint64_t apDoorRef,
 
 // @f4 0x1400e0300
 namespace ns_DoorTeleportData_Load {
-class TESObjectCELL;
 
 struct NiPoint3
 {
@@ -834,7 +837,6 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRef
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 
 
@@ -874,19 +876,7 @@ public:
     TESForm* baseObject;
 };
 
-// src: PC_PDB_2019 0x140043ea0
-class ExtraDataList
-{
-public:
-    bool RemoveExtra(unsigned char type);
-};
 
-// src: PC_PDB_2019 vtables and localized full name
-class TESFullName : public BaseFormComponent
-{
-public:
-    BSFixedString fullName;
-};
 
 // src: RTTI and the transition cell's extra-data access
 class TESObjectCELL : public TESForm, public TESFullName
@@ -1078,7 +1068,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 };
 
 
-class HandleManager;
 
 // src: PC_PDB_2019 (NiPointer<T>; released explicitly here)
 template <class T>
@@ -1324,7 +1313,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_TESObjectCELL_DEFINED
 #define F4_FORM_REFERENCE_TESObjectCELL_DEFINED
-class TESObjectCELL : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);
@@ -1349,10 +1337,6 @@ bool TESForm_InitItemTT_TESObjectCELL(FormReference<TESObjectCELL>& reference, u
 
 // @f4 0x1400e0bf0
 namespace ns_TESForm_DefaultFormIDResolver_TESObjectCELL_operator_call {
-class TESObjectCELL : public TESForm {
-public:
-    virtual ~TESObjectCELL() {}
-};
 
 struct FormRequest {
     int formID;

@@ -16,9 +16,10 @@
 #include <float.h>
 #include <intrin.h>
 #include "shared/BGSEquipIndex.h"
+#include "types/BGSBodyPart.h"
+#include "types/BGSKeyword.h"
+#include "types/TBO_InstanceData.h"
 
-class BGSBodyPart;
-class BGSKeyword;
 class BSPathing;
 class BSPathingAvoidNodeArray;
 class TESAmmo;
@@ -65,10 +66,6 @@ public:
     unsigned char cellState;
 };
 
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-    virtual ~TBO_InstanceData();
-};
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <class T, template <class> class RefManager = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
 public:

@@ -16,6 +16,7 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "hknpCollisionTypes.h"
 #include "shared/hkPtrAndInt.h"
+#include "types/hknpMotionPropertiesIdBaseDiscriminant.h"
 
 // @f4 0x1416e6f40
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
@@ -118,7 +119,6 @@ private:
     mutable hknpThreadSafetyCheck m_threadSafetyCheck;
 };
 
-struct hknpMotionPropertiesIdBaseDiscriminant;
 struct hknpMotionPropertiesId : hkHandle<hkUint16, 65535, hknpMotionPropertiesIdBaseDiscriminant> {
     enum Preset { PRESET_DYNAMIC = 1, PRESET_COUNT = 5 };
 };
@@ -1015,26 +1015,8 @@ int32_t* hkArrayBase_hkFreeListArrayElement_hknpMotionProperties_reserveExactly(
 
 // @f4 0x1416e8180
 namespace ns_hkFreeListArray_allocate_hknpMotionProperties {
-// src: PC_PDB_2019 0x1416e8180 (types)
-struct hknpMotionPropertiesIdBaseDiscriminant
-{
-};
 
-template <class T, T INVALID, class Discriminant>
-struct hkHandle
-{
-    hkHandle() {}
-    explicit hkHandle(int value) { m_value = static_cast<T>(value); }
-    T value() const { return m_value; }
 
-    T m_value;
-};
-
-struct hknpMotionPropertiesId : hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant>
-{
-    hknpMotionPropertiesId() {}
-    explicit hknpMotionPropertiesId(int index) : hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant>(index) {}
-};
 
 class __declspec(align(16)) hknpMotionProperties
 {
@@ -1073,9 +1055,6 @@ struct hkFreeListArrayElement
     T m_value;
 };
 
-struct hkContainerHeapAllocator
-{
-};
 
 template <class T, class Allocator>
 class hkArray

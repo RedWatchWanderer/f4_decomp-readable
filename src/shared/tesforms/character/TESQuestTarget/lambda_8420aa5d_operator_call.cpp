@@ -21,6 +21,7 @@
 #include <intrin.h>
 #include <new>
 #include "shared/BGSPackageDataList.h"
+#include "types/BGSKeyword.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager (declared only here).
 
@@ -272,7 +273,6 @@ public:
     uint8_t unknown004[0x34];
 };
 
-class BGSKeyword;
 struct ParentSpaceNode;
 struct TeleportLink;
 

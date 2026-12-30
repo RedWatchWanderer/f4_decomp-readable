@@ -27,6 +27,13 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "BSHandleRefObject.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSStorage.h"
+#include "types/PositionPlayerEvent.h"
+#include "types/BSAnimationGraphManager.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "shared/BSTScatterTableEntry.h"
 
 // @f4 0x1412c8bb0
 namespace ns_GameScript_Internal_LatentAnimationCallback_Send {
@@ -505,17 +512,12 @@ namespace BSScript
     };
 }
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 
 
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
 
 struct InputEnableLayerDestroyedEvent;
-struct PositionPlayerEvent;
 struct TESFormDeleteEvent;
 struct TESFormIDRemapEvent;
 struct TESInitScriptEvent;
@@ -1522,7 +1524,6 @@ namespace BSCRC32 {
     void GenerateCRC(unsigned int& auiCRC, uint64_t aulData, unsigned int auiSeed);
 }
 
-class BSAnimationGraphEvent;
 
 class BSIntrusiveRefCounted {
 public:
@@ -1808,7 +1809,6 @@ namespace BSCRC32 {
     void GenerateCRC(unsigned int& auiCRC, uint64_t aulData, unsigned int auiSeed);
 }
 
-class BSAnimationGraphEvent;
 
 class BSIntrusiveRefCounted {
 public:
@@ -2187,7 +2187,6 @@ public:
 
 
 
-struct BSAnimationGraphEvent;
 
 namespace BSScript {
 class Object;
@@ -2776,7 +2775,6 @@ public:
     void RegisterSink(BSTEventSink<E>* apSink);
 };
 
-struct BSAnimationGraphEvent;
 struct BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent {
 struct Event;
@@ -3452,7 +3450,6 @@ template <class K> struct BSTScatterTableDefaultHashPolicy
         return uiCRC;
     }
 };
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, template <class, class> class S, class Hash, class Alloc, unsigned int N>
 struct BSTScatterTableTraits
 {
@@ -3860,60 +3857,6 @@ public:
 };
 
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    BSTArray() {}
-    ~BSTArray()
-    {
-        T* items = static_cast<T*>(this->QBuffer());
-        if (items) {
-            uint32_t count = size;
-            for (uint32_t i = 0; i < count; ++i)
-                items[i].~T();
-            this->Deallocate();
-            size = 0;
-        }
-    }
-    void Clear()
-    {
-        T* items = static_cast<T*>(this->QBuffer());
-        if (items) {
-            uint32_t count = size;
-            for (uint32_t i = 0; i < count; ++i)
-                items[i].~T();
-            this->Deallocate();
-            size = 0;
-        }
-    }
-    class iterator {
-    public:
-        iterator(T* apItem) : item(apItem) {}
-        iterator(const iterator& o) : item(o.item) {}
-        T& operator*() const { return *item; }
-        bool operator!=(const iterator& other) const { return item != other.item; }
-        iterator& operator++()
-        {
-            ++item;
-            return *this;
-        }
-
-        T* item;
-    };
-
-    __forceinline T* begin()
-    {
-        if (!size)
-            return 0;
-        return static_cast<T*>(this->data);
-    }
-    __forceinline T* end()
-    {
-        if (!size)
-            return 0;
-        return static_cast<T*>(this->data) + size;
-    }
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
@@ -4009,7 +3952,6 @@ public:
     void RegisterSink(BSTEventSink<E>* apSink);
 };
 
-struct BSAnimationGraphEvent;
 struct BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent {
 struct Event;
@@ -4025,12 +3967,6 @@ struct GetEventSourcePointersFunctor {
 };
 }
 
-class BSAnimationGraphManager : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted {
-public:
-    virtual ~BSAnimationGraphManager();
-    template <class F>
-    void ForEachAnimationGraph(F& arFunctor);
-};
 
 class IAnimationGraphManagerHolder {
 public:
@@ -4041,12 +3977,6 @@ public:
     virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arspManager) const;
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-
-    uint32_t uiRefCount;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>,
                       public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>,
@@ -4311,16 +4241,7 @@ public:
 
 extern BSFixedString FixedStrings_strGraphDeleting;
 
-class BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArenaScrapAllocBase();
 
-    uint64_t pScrapHeap;
-};
-
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
-    void* Allocate(unsigned int auiSize) const;
-};
 
 template <class T, class Alloc, int N>
 class BSTObjectArena : public Alloc {
@@ -4473,15 +4394,7 @@ public:
     T* pPtr;
 };
 
-class BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArenaScrapAllocBase();
 
-    uint64_t pScrapHeap;
-};
-
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
-};
 
 template <class T, class Allocator, int N>
 class BSTObjectArena : public Allocator {
@@ -4610,37 +4523,7 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-struct BSTScatterTableDefaultKVStorage {
-    template <class E>
-    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
-    template <class E>
-    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
-    template <class E, class K, class V>
-    static void Construct(E& entry, const K& key, const V& value)
-    {
-        entry.first = key;
-        entry.second = value;
-    }
-};
 
-template <class K, class V, class Storage>
-struct BSTScatterTableEntry {
-    bool IsEmpty() const { return !next; }
-    const K& GetKey() const { return Storage::GetKey(*this); }
-    V& GetValue() { return Storage::GetValue(*this); }
-    BSTScatterTableEntry* GetNext() const { return next; }
-    void SetNext(BSTScatterTableEntry* entry) { next = entry; }
-    void Construct(const K& key, const V& value, BSTScatterTableEntry* nextEntry)
-    {
-        Storage::Construct(*this, key, value);
-        next = nextEntry;
-    }
-    void Relocate(const BSTScatterTableEntry& other) { memcpy_s(this, sizeof(BSTScatterTableEntry), &other, sizeof(other)); }
-
-    K first;
-    V second;
-    BSTScatterTableEntry* next;
-};
 
 template <class K>
 struct BSTScatterTableDefaultHashPolicy {
@@ -4987,7 +4870,6 @@ public:
     void RegisterSink(BSTEventSink<E>* apSink);
 };
 
-struct BSAnimationGraphEvent;
 struct BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent {
 struct Event;
@@ -5019,12 +4901,6 @@ public:
     virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arspManager) const;
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-
-    uint32_t uiRefCount;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>,
                       public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>,
@@ -5701,19 +5577,6 @@ enum ErrorCode {
 };
 }
 
-class BSStorage : public BSIntrusiveRefCounted {
-public:
-    virtual ~BSStorage();
-    virtual uint64_t GetSize() const;
-    virtual uint64_t GetPosition() const;
-    virtual int Seek(uint64_t aOffset, int aSeekMode) const;
-    virtual int Read(uint64_t aNumBytes, void* apBytes) const;
-
-    BSStorageDefs::ErrorCode ReadString(BSFixedString& asString, bool abUnk) const;
-
-    void* upStreamBuffer;
-    bool UseStreamBuffer;
-};
 
 struct BSTScatterTableDefaultKVStorage {
     template <class E>

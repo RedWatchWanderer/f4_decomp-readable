@@ -21,6 +21,9 @@
 #include "NiAVObject.h"
 #include "hknpCollisionTypes.h"
 #include "shared/CFilter.h"
+#include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x140fb86c0
 namespace ns_GrenadeProjectile_lambda_3917b636_operator_call {
@@ -688,11 +691,8 @@ public:
 };
 
 class TESFileArray;
-class TESObjectCELL;
 class TESBoundObject;
-class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
 class Projectile {
 public:
     // What a projectile hit and where.
@@ -2048,7 +2048,6 @@ void GrenadeProjectile_KillDecalGroup(Object_140fb9d70* object)
 }   // namespace ns_GrenadeProjectile_KillDecalGroup
 
 // @f4 0x140fb9d90
-namespace ns_GrenadeProjectile_OnEnterTrigger {
 // Marks the grenade as having entered a trigger: sets bit 0x40000000 of the projectile's flags.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -2076,7 +2075,6 @@ void GrenadeProjectile::OnEnterTrigger()
 {
     flags |= 0x40000000;
 }
-}   // namespace ns_GrenadeProjectile_OnEnterTrigger
 
 // @f4 0x140fba520
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;

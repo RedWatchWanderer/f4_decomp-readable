@@ -3,6 +3,14 @@
 #include "BSSimpleList.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "types/ImageSpaceModifierInstance.h"
+#include "types/TESObjectCELL.h"
+#include "types/Sky.h"
+#include "types/GridCellArray.h"
+#include "types/NiNode.h"
+#include "types/NiFogProperty.h"
+#include "types/TESRegion.h"
+#include "types/BSParticleSystemManager.h"
 
 extern char MemoryManager_Instance_cbuffer[];          // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
@@ -30,15 +38,6 @@ inline void operator delete(void* p)
 
 
 
-class ImageSpaceModifierInstance : public NiRefObject
-{
-public:
-    float fStrength;           // 0x10 (name a guess)
-    unsigned int uiUnknown14;  // meaning unknown
-    uint64_t uiUnknown18;      // meaning unknown
-    unsigned int uiUnknown20;  // meaning unknown
-    unsigned int uiFlags;      // 0x24 (name a guess); bit 0 keeps the modifier on revert
-};
 
 typedef NiPointer<ImageSpaceModifierInstance> ImageSpaceModifierInstancePtr;
 
@@ -100,15 +99,9 @@ public:
 };
 
 class TESWorldSpace;
-class TESObjectCELL;
-class Sky;
 
 // Layout from PC_PDB_2019, declared up to listActiveImageSpaceModifiers.
-class GridCellArray;
-class NiNode;
 class NiDirectionalLight;
-class NiFogProperty;
-class TESRegion;
 class TES
 {
 public:
@@ -141,11 +134,6 @@ public:
 
 extern TES* tes_2;   // TES singleton
 
-class BSParticleSystemManager
-{
-public:
-    void ClearAllParticles();
-};
 
 extern BSParticleSystemManager* BSParticleSystemManager_spInstance;   // BSParticleSystemManager singleton
 

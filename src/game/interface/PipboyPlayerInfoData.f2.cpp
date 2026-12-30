@@ -10,6 +10,10 @@
 #include "BSTEventSource.h"
 #include "shared/PipboyDataGroup.h"
 #include "BSTEventSink.h"
+#include "types/Calendar.h"
+#include "types/PerkPointIncreaseEvent.h"
+#include "types/BSBinarySerializer.h"
+#include "types/PipboyThrottleManager.h"
 
 // @f4 0x140c3beb0
 namespace ns_PipboyPlayerInfoData_ProcessEvent_ActorValueEvents {
@@ -241,11 +245,6 @@ public:
     }
 };
 enum CALENDAR_MONTH : int;
-class Calendar {
-public:
-    CALENDAR_MONTH GetMonth() const;
-    unsigned GetYear() const;
-};
 extern float Calendar_GetHour(const Calendar*);
 extern char Calendar_GetDay(const Calendar*);
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
@@ -256,7 +255,6 @@ namespace ActorValueEvents { struct ActorValueChangedEvent; }
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorEquipManagerEvent { struct Event; }
 namespace LevelIncrease { struct Event; }
-struct PerkPointIncreaseEvent;
 namespace PerkValueEvents { struct PerkEntryUpdatedEvent; }
 class PipboyPlayerInfoData : public PipboyDataGroup,
     public BSTEventSink<ActorValueEvents::ActorValueChangedEvent>,
@@ -315,8 +313,6 @@ extern const char* PipboyPlayerInfoData_CurrentHPGainKeySC;
 extern const float real_38d1b717;
 
 namespace Json { class Value; }
-class BSBinarySerializer;
-class PipboyThrottleManager;
 
 // src: RTTI and PC_PDB_2019 member symbols. Field names describe their roles.
 class PipboyValue
@@ -377,7 +373,6 @@ namespace ActorValueEvents { struct ActorValueChangedEvent; }
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorEquipManagerEvent { struct Event; }
 namespace LevelIncrease { struct Event; }
-struct PerkPointIncreaseEvent;
 namespace PerkValueEvents { struct PerkEntryUpdatedEvent; }
 namespace HourPassed { struct Event; }
 namespace SPECIALMenuEvent { struct NameChangedEvent; }

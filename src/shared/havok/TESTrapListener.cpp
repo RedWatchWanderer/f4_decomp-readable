@@ -31,6 +31,8 @@
 #include "shared/HandleManager.h"
 #include "havok_base.h"
 #include "fields/TrapEntry.h"
+#include "types/hknpEvent.h"
+#include "types/MemoryManager.h"
 
 // @f4 0x1406407f0
 namespace ns_TESTrapListener_lambda_3917b636_operator_call {
@@ -750,7 +752,6 @@ struct hknpBodyId
 };
 
 struct hknpEventHandlerInput;
-struct hknpEvent;
 
 namespace hknpEventType
 {
@@ -2601,7 +2602,6 @@ int ActiveTriggers::RemoveFoundTrigger::operator()(const TrapTriggerInfo& arOne,
 
 // @f4 0x140643840
 namespace ns_TESTrapListener_scalar_deleting_dtor {
-struct MemoryManager;
 struct ZoneTarget;
 
 struct TESTrapListener

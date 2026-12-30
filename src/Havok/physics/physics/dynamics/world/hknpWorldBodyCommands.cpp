@@ -33,6 +33,37 @@
 #include "shared/hknpSimulation.h"
 #include "shared/hkDiagonalizedMassProperties.h"
 #include "shared/hkSlot.h"
+#include "types/hkpConstraintData.h"
+#include "types/hkpConstraintAtom.h"
+#include "types/hknpConstraint.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hkCommand.h"
+#include "types/hknpWorldSignals.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpMotionIdBaseDiscriminant.h"
+#include "types/hknpMaterialIdBaseDiscriminant.h"
+#include "types/hknpBodyQualityIdBaseDiscriminant.h"
+#include "types/hknpSpaceSplitter.h"
+#include "types/hknpCollisionCacheManager.h"
+#include "types/hknpCollisionDispatcher.h"
+#include "types/hknpCollisionQueryDispatcherBase.h"
+#include "types/hknpContactConstraintSolver.h"
+#include "types/hknpConstraintAtomSolver.h"
+#include "types/hkPrimaryCommandDispatcher.h"
+#include "types/hkSecondaryCommandDispatcher.h"
+#include "types/hknpMaterialLibrary.h"
+#include "types/hknpMotionPropertiesLibrary.h"
+#include "types/hknpShapeTagCodec.h"
+#include "types/hknpNullShapeTagCodec.h"
+#include "types/hknpEventDispatcher.h"
+#include "types/hknpInternalCommandProcessor.h"
+#include "types/hknpPostCollideTask.h"
+#include "types/hknpPostSolveTask.h"
+#include "types/hknpSimulationContext.h"
+#include "types/hknpActionManager.h"
+#include "types/hknpIslandIdDiscriminant.h"
+#include "types/hknpBodyIdPair.h"
+#include "types/hknpSolverIdDiscriminant.h"
 
 // @f4 0x1414b2b20
 namespace ns_hkMath_quadAsin_hknpWorldBodyCommands {
@@ -4244,7 +4275,6 @@ struct hkPackedUnitVector3 {
 };
 
 
-struct hknpSolverIdDiscriminant {};
 
 class hknpMotion { public:
     void _setAngularVelocity(hkVector4f const&);
@@ -4281,10 +4311,6 @@ namespace ns_hkArrayBase_hknpBodyIdPair_setSize {
 // Common/Base/Types/hkBaseTypes.h
 // src: PC_PDB_2019 0x1414b8490 (void hkArrayBase<struct hknpBodyIdPair>::_setSize(class hkMemoryAllocator &,int)); 0x1414d7140 (hkArrayUtil::_reserve)
 
-struct hknpBodyIdPair
-{
-    uint8_t unknown000[0x8];
-};
 
 
 
@@ -4966,29 +4992,7 @@ struct hknpThreadSafetyCheck
     };
 };
 
-class hkpConstraintData;
-class hkpConstraintAtom;
-struct hknpConstraint
-{
-    unsigned int m_bodyIdA;
-    unsigned int m_bodyIdB;
-    hkpConstraintData* m_data;
-    hknpConstraintId m_id;
-    unsigned short m_immediateId;
-    unsigned char m_flags;
-    unsigned char m_type;
-    const hkpConstraintAtom* m_atoms;
-    unsigned short m_sizeOfAtoms;
-    unsigned short m_sizeOfSchemas;
-    unsigned char m_numSolverResults;
-    unsigned char m_numSolverElemTemps;
-    unsigned short m_runtimeSize;
-    void* m_runtime;
-    unsigned long long m_userData;
-};
 
-class hkBlockStreamAllocator;
-class hkCommand;
 
 class hkBlockStreamBase
 {
@@ -5018,66 +5022,6 @@ public:
 
 template <class T> class hkBlockStream : public hkBlockStreamBase::Stream {};
 
-struct hknpWorldSignals {
-    struct WorldDestroyedSignal : hkSignal {};
-    WorldDestroyedSignal m_worldDestroyed;
-    struct WorldShiftedSignal : hkSignal {};
-    WorldShiftedSignal m_worldShifted;
-    struct BodyBufferFullSignal : hkSignal {};
-    BodyBufferFullSignal m_bodyBufferFull;
-    struct BodyBufferChangedSignal : hkSignal {};
-    BodyBufferChangedSignal m_bodyBufferChanged;
-    struct BodyCreatedSignal : hkSignal {};
-    BodyCreatedSignal m_bodyCreated;
-    struct BodyAddedSignal : hkSignal {};
-    BodyAddedSignal m_bodyAdded;
-    struct BodyRemovedSignal : hkSignal {};
-    BodyRemovedSignal m_bodyRemoved;
-    struct BodyDestroyedSignal : hkSignal {};
-    BodyDestroyedSignal m_bodyDestroyed;
-    struct MotionBufferFullSignal : hkSignal {};
-    MotionBufferFullSignal m_motionBufferFull;
-    struct MotionBufferChangedSignal : hkSignal {};
-    MotionBufferChangedSignal m_motionBufferChanged;
-    struct MotionCreatedSignal : hkSignal {};
-    MotionCreatedSignal m_motionCreated;
-    struct MotionDestroyedSignal : hkSignal {};
-    MotionDestroyedSignal m_motionDestroyed;
-    struct StaticBodyMovedSignal : hkSignal {};
-    StaticBodyMovedSignal m_staticBodyMoved;
-    struct BodySwitchStaticDynamicSignal : hkSignal {};
-    BodySwitchStaticDynamicSignal m_bodySwitchStaticDynamic;
-    struct BodyAttachToCompoundSignal : hkSignal {};
-    BodyAttachToCompoundSignal m_bodyAttached;
-    struct BodyDetachToCompoundSignal : hkSignal {};
-    BodyDetachToCompoundSignal m_bodyDetached;
-    struct BodyShapeSetSignal : hkSignal {};
-    BodyShapeSetSignal m_bodyShapeChanged;
-    struct BodyChangedSignal : hkSignal {};
-    BodyChangedSignal m_bodyChanged;
-    struct ConstraintBufferFullSignal : hkSignal {};
-    ConstraintBufferFullSignal m_constraintBufferFull;
-    struct ConstraintBufferChangedSignal : hkSignal {};
-    ConstraintBufferChangedSignal m_constraintBufferChanged;
-    struct ConstraintCreatedSignal : hkSignal {};
-    ConstraintCreatedSignal m_constraintCreated;
-    struct ConstraintDestroyedSignal : hkSignal {};
-    ConstraintDestroyedSignal m_constraintDestroyed;
-    struct ConstraintEnabledSignal : hkSignal {};
-    ConstraintEnabledSignal m_constraintEnabled;
-    struct ConstraintDisabledSignal : hkSignal {};
-    ConstraintDisabledSignal m_constraintDisabled;
-    struct ImmediateConstraintAddedSignal : hkSignal {};
-    ImmediateConstraintAddedSignal m_immediateConstraintAdded;
-    struct PreCollideSignal : hkSignal {};
-    PreCollideSignal m_preCollide;
-    struct PostCollideSignal : hkSignal {};
-    PostCollideSignal m_postCollide;
-    struct PreSolveSignal : hkSignal {};
-    PreSolveSignal m_preSolve;
-    struct PostSolveSignal : hkSignal {};
-    PostSolveSignal m_postSolve;
-};
 
 struct hknpWorld;
 
@@ -5095,13 +5039,9 @@ struct hknpConstraintManager
 };
 
 class hknpBody;
-class hknpBodyIdBaseDiscriminant;
-class hknpMotionIdBaseDiscriminant;
 class hknpBodyManager;
 class hknpMotionManager;
 
-struct hknpMaterialIdBaseDiscriminant;
-struct hknpBodyQualityIdBaseDiscriminant;
 class hknpBody
 {
 public:
@@ -5194,34 +5134,14 @@ public:
     hkBool m_isAnyShapeMutated;
 };
 
-class hknpSpaceSplitter;
-class hknpCollisionCacheManager;
-class hknpCollisionDispatcher;
-class hknpCollisionQueryDispatcherBase;
-class hknpContactConstraintSolver;
-class hknpConstraintAtomSolver;
 class hknpSolverVelocity;
 class hknpSolverSumVelocity;
 class hknpDeactivationManager;
-class hkPrimaryCommandDispatcher;
-class hkSecondaryCommandDispatcher;
-class hknpMaterialLibrary;
-class hknpMotionPropertiesLibrary;
 class hknpBodyQualityLibrary;
-class hknpShapeTagCodec;
-class hknpNullShapeTagCodec;
-class hknpEventDispatcher;
-class hknpInternalCommandProcessor;
-class hknpPostCollideTask;
-class hknpPostSolveTask;
-class hknpSimulationContext;
-class hknpActionManager;
 namespace hknpContactSolverType { enum Enum { DEFAULT_SOLVER }; }
 
-struct hknpIslandIdDiscriminant;
 typedef hkHandle<unsigned short, 0xffff, hknpIslandIdDiscriminant> hknpIslandId;
 class hknpCollisionCacheRange : public hkBlockStreamBase::Range {};
-struct hknpBodyIdPair;
 
 class hknpDeactivatedIsland
 {
@@ -5488,29 +5408,7 @@ struct hknpThreadSafetyCheck
     };
 };
 
-class hkpConstraintData;
-class hkpConstraintAtom;
-struct hknpConstraint
-{
-    unsigned int m_bodyIdA;
-    unsigned int m_bodyIdB;
-    hkpConstraintData* m_data;
-    hknpConstraintId m_id;
-    unsigned short m_immediateId;
-    unsigned char m_flags;
-    unsigned char m_type;
-    const hkpConstraintAtom* m_atoms;
-    unsigned short m_sizeOfAtoms;
-    unsigned short m_sizeOfSchemas;
-    unsigned char m_numSolverResults;
-    unsigned char m_numSolverElemTemps;
-    unsigned short m_runtimeSize;
-    void* m_runtime;
-    unsigned long long m_userData;
-};
 
-class hkBlockStreamAllocator;
-class hkCommand;
 
 class hkBlockStreamBase
 {
@@ -5540,66 +5438,6 @@ public:
 
 template <class T> class hkBlockStream : public hkBlockStreamBase::Stream {};
 
-struct hknpWorldSignals {
-    struct WorldDestroyedSignal : hkSignal {};
-    WorldDestroyedSignal m_worldDestroyed;
-    struct WorldShiftedSignal : hkSignal {};
-    WorldShiftedSignal m_worldShifted;
-    struct BodyBufferFullSignal : hkSignal {};
-    BodyBufferFullSignal m_bodyBufferFull;
-    struct BodyBufferChangedSignal : hkSignal {};
-    BodyBufferChangedSignal m_bodyBufferChanged;
-    struct BodyCreatedSignal : hkSignal {};
-    BodyCreatedSignal m_bodyCreated;
-    struct BodyAddedSignal : hkSignal {};
-    BodyAddedSignal m_bodyAdded;
-    struct BodyRemovedSignal : hkSignal {};
-    BodyRemovedSignal m_bodyRemoved;
-    struct BodyDestroyedSignal : hkSignal {};
-    BodyDestroyedSignal m_bodyDestroyed;
-    struct MotionBufferFullSignal : hkSignal {};
-    MotionBufferFullSignal m_motionBufferFull;
-    struct MotionBufferChangedSignal : hkSignal {};
-    MotionBufferChangedSignal m_motionBufferChanged;
-    struct MotionCreatedSignal : hkSignal {};
-    MotionCreatedSignal m_motionCreated;
-    struct MotionDestroyedSignal : hkSignal {};
-    MotionDestroyedSignal m_motionDestroyed;
-    struct StaticBodyMovedSignal : hkSignal {};
-    StaticBodyMovedSignal m_staticBodyMoved;
-    struct BodySwitchStaticDynamicSignal : hkSignal {};
-    BodySwitchStaticDynamicSignal m_bodySwitchStaticDynamic;
-    struct BodyAttachToCompoundSignal : hkSignal {};
-    BodyAttachToCompoundSignal m_bodyAttached;
-    struct BodyDetachToCompoundSignal : hkSignal {};
-    BodyDetachToCompoundSignal m_bodyDetached;
-    struct BodyShapeSetSignal : hkSignal {};
-    BodyShapeSetSignal m_bodyShapeChanged;
-    struct BodyChangedSignal : hkSignal {};
-    BodyChangedSignal m_bodyChanged;
-    struct ConstraintBufferFullSignal : hkSignal {};
-    ConstraintBufferFullSignal m_constraintBufferFull;
-    struct ConstraintBufferChangedSignal : hkSignal {};
-    ConstraintBufferChangedSignal m_constraintBufferChanged;
-    struct ConstraintCreatedSignal : hkSignal {};
-    ConstraintCreatedSignal m_constraintCreated;
-    struct ConstraintDestroyedSignal : hkSignal {};
-    ConstraintDestroyedSignal m_constraintDestroyed;
-    struct ConstraintEnabledSignal : hkSignal {};
-    ConstraintEnabledSignal m_constraintEnabled;
-    struct ConstraintDisabledSignal : hkSignal {};
-    ConstraintDisabledSignal m_constraintDisabled;
-    struct ImmediateConstraintAddedSignal : hkSignal {};
-    ImmediateConstraintAddedSignal m_immediateConstraintAdded;
-    struct PreCollideSignal : hkSignal {};
-    PreCollideSignal m_preCollide;
-    struct PostCollideSignal : hkSignal {};
-    PostCollideSignal m_postCollide;
-    struct PreSolveSignal : hkSignal {};
-    PreSolveSignal m_preSolve;
-    struct PostSolveSignal : hkSignal {};
-    PostSolveSignal m_postSolve;
-};
 
 struct hknpWorld;
 
@@ -5617,13 +5455,9 @@ struct hknpConstraintManager
 };
 
 class hknpBody;
-class hknpBodyIdBaseDiscriminant;
-class hknpMotionIdBaseDiscriminant;
 class hknpBodyManager;
 class hknpMotionManager;
 
-struct hknpMaterialIdBaseDiscriminant;
-struct hknpBodyQualityIdBaseDiscriminant;
 class hknpBody
 {
 public:
@@ -5716,34 +5550,14 @@ public:
     hkBool m_isAnyShapeMutated;
 };
 
-class hknpSpaceSplitter;
-class hknpCollisionCacheManager;
-class hknpCollisionDispatcher;
-class hknpCollisionQueryDispatcherBase;
-class hknpContactConstraintSolver;
-class hknpConstraintAtomSolver;
 class hknpSolverVelocity;
 class hknpSolverSumVelocity;
 class hknpDeactivationManager;
-class hkPrimaryCommandDispatcher;
-class hkSecondaryCommandDispatcher;
-class hknpMaterialLibrary;
-class hknpMotionPropertiesLibrary;
 class hknpBodyQualityLibrary;
-class hknpShapeTagCodec;
-class hknpNullShapeTagCodec;
-class hknpEventDispatcher;
-class hknpInternalCommandProcessor;
-class hknpPostCollideTask;
-class hknpPostSolveTask;
-class hknpSimulationContext;
-class hknpActionManager;
 namespace hknpContactSolverType { enum Enum { DEFAULT_SOLVER }; }
 
-struct hknpIslandIdDiscriminant;
 typedef hkHandle<unsigned short, 0xffff, hknpIslandIdDiscriminant> hknpIslandId;
 class hknpCollisionCacheRange : public hkBlockStreamBase::Range {};
-struct hknpBodyIdPair;
 
 class hknpDeactivatedIsland
 {

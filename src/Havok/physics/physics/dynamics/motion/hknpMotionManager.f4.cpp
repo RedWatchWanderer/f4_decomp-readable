@@ -3,6 +3,8 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpMotionIdBaseDiscriminant.h"
+#include "types/hknpSolverIdDiscriminant.h"
 
 // @f4 0x14175ebb0
 namespace ns_hknpMotionManager_dtor {
@@ -64,8 +66,6 @@ hknpMotionManager::~hknpMotionManager()
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpMotionManager_allocateMotion {
 #define g_vectorfConstants g_vectorfConstants_2
-struct hknpMotionIdBaseDiscriminant;
-struct hknpSolverIdDiscriminant;
 struct MotionPropertiesIdTag; struct hknpMotion {
  hknpMotionId m_nextFreeId;unsigned field04;unsigned __int64 field08;
  hkQuaternionf m_orientation;unsigned __int64 field20;unsigned field28;

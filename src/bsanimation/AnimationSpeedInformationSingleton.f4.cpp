@@ -13,13 +13,13 @@
 #include "shared/NiBinaryStream.h"
 #include "shared/BSStaticStringT.h"
 #include "shared/BSAnimationDBData.h"
+#include "types/AnimationSpeedInformation.h"
 
 // @f4 0x14164bd40
 namespace ns_AnimationSpeedInformationHelperSingleton_AddSpeedInformationForSubgraph {
 // src: PC_PDB_2019 0x14164bd40 (function name, parameters)
 // src: PDB 1.10.155 (class, struct, member, method and template argument names of the stand-in types; untouched ranges are gaps named by their offset)
 
-class AnimationSpeedInformation;
 
 namespace BSCRC32
 {
@@ -240,23 +240,6 @@ struct SubgraphIdentifier {
     uint64_t id;
 };
 
-class AnimationSpeedInformation {
-public:
-    bool LoadBinary(NiBinaryStream&);
-
-private:
-    struct ClipSpeedEntry;
-    uint64_t loadFlags;
-    struct {
-        unsigned int hashPolicy;
-        unsigned int capacity;
-        unsigned int freeCount;
-        unsigned int lastFree;
-        const ClipSpeedEntry* sentinel;
-        uint64_t allocator;
-        ClipSpeedEntry* entries;
-    } clipSpeedTable;
-};
 
 class AnimationSpeedInformationHelperSingleton {
 public:
@@ -294,7 +277,6 @@ bool AnimationSpeedInformationDBData::LoadImpl(const char* filePath, ResourceStr
 namespace ns_AnimationSpeedInformationHelperSingleton_RemoveSpeedInformationForSubgraph {
 // src: PC_PDB_2019 0x14164c7c0
 
-class AnimationSpeedInformation;
 
 namespace BSCRC32
 {

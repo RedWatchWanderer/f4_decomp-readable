@@ -32,6 +32,7 @@
 #include <xmmintrin.h>
 #include "shared/CombatBlackboardKey.h"
 #include "shared/FindTriangleForLocationFilter.h"
+#include "Actor.h"
 
 // @f4 0x141009a60
 namespace ns_CombatCoverSearchData_dtor {
@@ -828,11 +829,6 @@ AITimeStamp CombatCoverUtilities::GetDynamicCoverUpdateTimeStamp(const BSNavmesh
 
 // @f4 0x141012c60
 namespace ns_CombatEnterCoverPathController_EnterCoverLocation {
-class Actor
-{
-public:
-    float GetTweenerTimeRemaining() const;
-};
 
 class CombatPath
 {

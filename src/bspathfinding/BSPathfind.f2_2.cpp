@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
 
 // @f4 0x142490b90
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -15,8 +17,6 @@ struct PathingMemoryContext {
   PathingMemoryContext() : previous(etMemContextS) { etMemContextS = 0x47; }
   ~PathingMemoryContext() { etMemContextS = previous; }
 };
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingLocation {
 public:
   BSPathingLocation() throw();

@@ -9,6 +9,7 @@
 #include "shared/VirtualObject.h"
 #include "BSFixedString.h"
 #include "NiAVObject.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c6a790
 namespace ns_NiPSysBombModifier_CopyMembers {
@@ -371,7 +372,6 @@ extern "C" char NiPSysBombModifier_vftable[];
 extern "C" const float NiPoint3_UNIT_X[];
 
 // A particle-system bomb modifier.  src: reasoned name
-class NiAVObject;
 struct NiPSysBombModifier {
     void* vtable;       // +0x00
     char pad08[0x28];   // +0x08
@@ -598,7 +598,6 @@ void* NiPSysBombModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c6b540
 namespace ns_NiPSysBombModifier_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiPSysBombModifier_ms_RTTI;
 
 class NiPSysBombModifier {

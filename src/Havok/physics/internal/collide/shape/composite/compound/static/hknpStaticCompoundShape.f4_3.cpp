@@ -4,6 +4,8 @@
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
 #include "shared/hknpSparseCompactMap.h"
+#include "types/hknpCompositeShape.h"
+#include "types/hknpShapeSignals.h"
 
 // @f4 0x141543740
 #pragma push_macro("g_vectorfConstants")
@@ -158,10 +160,6 @@ template <class Storage> class Tree : public Storage {
 };
 class DefaultTreeStorage6 : public Tree<DynamicStorage6> {};
 }
-class hknpCompositeShape : public hknpShape {
-    hknpSparseCompactMap<hkUint16> m_edgeWeldingMap;
-    hkUint32 m_shapeTagCodecInfo;
-};
 struct hknpShapeInstance {
     hkTransformf m_transform;
     hkVector4f m_scale;
@@ -179,14 +177,6 @@ template <class T> struct hkFreeListArrayElement {
 template <class T, class Handle, int Growth, class Operations> struct hkFreeListArray {
     hkArray<hkFreeListArrayElement<T>> m_elements;
     int m_firstFree;
-};
-struct hknpShapeSignals {
-    struct ShapeMutatedSignal {
-        void *m_slots;
-    } m_shapeMutated;
-    struct ShapeDestroyedSignal {
-        void *m_slots;
-    } m_shapeDestroyed;
 };
 typedef hkHandle<short, 32767, struct hknpShapeInstanceIdDiscriminant> hknpShapeInstanceId;
 class hknpCompoundShape : public hknpCompositeShape {

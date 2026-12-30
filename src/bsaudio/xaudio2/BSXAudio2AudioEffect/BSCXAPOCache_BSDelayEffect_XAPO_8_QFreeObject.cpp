@@ -2,11 +2,11 @@
 #include "MemoryManager.h"
 #include <windows.h>
 #include <xapobase.h>
+#include "BSFixedString.h"
+#include "shared/BSIAudioEffectParameters.h"
 
 inline void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
-class BSFixedString;
-class BSIAudioEffectParameters;
 
 // src: PC_PDB_2019 (the effect's XAPO registration properties)
 extern XAPO_REGISTRATION_PROPERTIES BSDelayEffect_XAPO_RegPropC;

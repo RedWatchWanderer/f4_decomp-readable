@@ -2,15 +2,12 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkMeshVertexBuffer.h"
 
 // @f4 0x141f5db20
 namespace ns_hkMemoryMeshVertexBuffer_ctor_hkVertexFormat {
 
 
-class hkMeshVertexBuffer : public hkReferencedObject
-{
-public:
-};
 
 struct hkVertexFormat
 {

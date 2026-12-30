@@ -22,6 +22,7 @@
 #include "shared/InputEvent.h"
 #include "BSTSingletonSDM.h"
 #include "shared/BSTValueRequestEvent.h"
+#include "types/FaderMenuDisplayState.h"
 
 // @f4 0x140a50c90
 namespace ns_HUDDataModel_lambda_3917b636_operator_call {
@@ -11032,7 +11033,6 @@ struct BSTOptional {
 };
 
 // src: modding community (Buffout 4 PDB)
-class FaderMenuDisplayState;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>

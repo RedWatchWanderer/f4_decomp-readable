@@ -6,12 +6,24 @@
 #include "shared/NiColorA.h"
 #include "shared/NiColor.h"
 #include "NiAVObject.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicLines.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSLines.h"
+#include "types/BSMeshLODTriShape.h"
+#include "types/BSMultiStreamInstanceTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/NiDefaultAVObjectPalette.h"
+#include "types/NiNode.h"
+#include "types/NiPick.h"
+#include "types/NiShadeProperty.h"
+#include "types/NiStream.h"
+#include "types/IRendererResourceManager.h"
 
 // src: PC_PDB_2019 0x141cdbcc0 (function name and parameter names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes with no
 // member names are gaps named by their offset)
-class BSTriShape;
 namespace BSProceduralGeometry
 {
     class Geometry;
@@ -107,84 +119,12 @@ private:
     MEM_CONTEXT iOldMemContext;
 };
 
-class BSDynamicLines;
-class BSDynamicTriShape;
-class BSLines;
-class BSMeshLODTriShape;
-class BSMultiStreamInstanceTriShape;
-class BSSubIndexTriShape;
-class NiDefaultAVObjectPalette;
-class NiNode;
-class NiPick;
-class NiShadeProperty;
-class NiStream;
 class NiTexture;
 namespace BSGraphics
 {
     class Texture;
 }
 
-// src: PDB 1.10.155 (the destructor, virtual slots 1 to 51 (overload groups in descending slot order), parameter names, static members, the size, 0x8)
-class IRendererResourceManager
-{
-public:
-    struct FadeNodeSettings;
-
-    virtual ~IRendererResourceManager();
-    virtual void* CreateTriShape(NiStream&, unsigned __int64, unsigned int, unsigned int, char*&) = 0;
-    virtual BSTriShape* CreateTriShape(unsigned int, unsigned int, NiPoint3*, NiPoint2*, NiColorA*, unsigned short*) = 0;
-    virtual BSTriShape* CreateTriShape(unsigned int, unsigned short*, unsigned int, NiPoint3*, NiPoint2*, NiColorA*, NiPoint3*, NiPoint3*, NiPoint3*, NiColorA*, NiColorA*, unsigned char*, NiColorA*, NiColorA*, float*, bool) = 0;
-    virtual void* CreateTriShapeRendererData(void*, unsigned __int64, unsigned short*, unsigned int) = 0;
-    virtual BSSubIndexTriShape* CreateSubIndexTriShape(unsigned int, unsigned int, unsigned short*, unsigned int, NiPoint3*, NiPoint2*, NiColorA*, NiPoint3*, NiPoint3*, NiPoint3*, NiColorA*, NiColorA*, unsigned char*, NiColorA*, NiColorA*, float*) = 0;
-    virtual void IncRefTriShape(void*) = 0;
-    virtual void DecRefTriShape(void*) = 0;
-    virtual BSDynamicTriShape* CreateDynamicTriShape(unsigned int, unsigned int, unsigned int, NiPoint3*, NiPoint2*, NiColorA*, unsigned short*) = 0;
-    virtual BSDynamicTriShape* CreateDynamicTriShape(unsigned int, unsigned int, unsigned short*, unsigned int, NiPoint3*, NiPoint2*, NiColorA*, NiPoint3*, NiPoint3*, NiPoint3*, NiColorA*, NiColorA*, unsigned char*, NiColorA*, NiColorA*, float*) = 0;
-    virtual void IncRefDynamicTriShape(void*) = 0;
-    virtual void DecRefDynamicTriShape(void*) = 0;
-    virtual void ConvertBSTriShapeToBSDynamicTriShape(NiNode*, NiDefaultAVObjectPalette*) = 0;
-    virtual void ApplyMaterials(NiAVObject*) = 0;
-    virtual void SetTriShapeStreamDynamicFlags(unsigned int) = 0;
-    virtual void* CreateParticleShape() = 0;
-    virtual void IncRefParticleShape(void*) = 0;
-    virtual void DecRefParticleShape(void*) = 0;
-    virtual BSLines* CreateLineShape(unsigned int, unsigned short*, unsigned int, NiPoint3*, NiPoint2*, NiColorA*, NiPoint3*, NiPoint3*, NiPoint3*, NiColorA*, NiColorA*, unsigned char*, NiColorA*, NiColorA*, float*) = 0;
-    virtual BSDynamicLines* CreateDynamicLineShape(unsigned int, unsigned int, unsigned short*, unsigned int, NiPoint3*, NiPoint2*, NiColorA*, NiPoint3*, NiPoint3*, NiPoint3*, NiColorA*, NiColorA*, unsigned char*, NiColorA*, NiColorA*, float*) = 0;
-    virtual void* CreateDynamicLineShape(NiStream&, unsigned __int64, unsigned int, unsigned int) = 0;
-    virtual BSDynamicLines* CreateDynamicLineShape(unsigned int, unsigned int, unsigned int, NiPoint3*, NiPoint2*, NiColorA*, NiPoint3*, NiPoint3*, NiPoint3*, NiColorA*, NiColorA*, unsigned char*, NiColorA*, NiColorA*, float*) = 0;
-    virtual void IncRefLines(void*) = 0;
-    virtual void DecRefLines(void*) = 0;
-    virtual void IncRefDynamicLines(void*) = 0;
-    virtual void DecRefDynamicLines(void*) = 0;
-    virtual void LoadTexture(NiTexture*) = 0;
-    virtual void CreateStreamingTexture(NiTexture*, const void*, void*) = 0;
-    virtual bool ReadStreamingTextureData(NiTexture*, void*) = 0;
-    virtual bool CreateStreamingTextureArraySlice(NiTexture*, const void*, void*, unsigned int) = 0;
-    virtual bool ReadStreamingTextureDataToArraySlice(NiTexture*, void*, unsigned int) = 0;
-    virtual void FinishStreamingTexture(NiTexture*) = 0;
-    virtual void IncRefTexture(BSGraphics::Texture*) = 0;
-    virtual void DecRefTexture(BSGraphics::Texture*) = 0;
-    virtual void GetTextureWidthHeight(NiTexture*, unsigned int&, unsigned int&) = 0;
-    virtual unsigned int GetTextureFormat(NiTexture*) = 0;
-    virtual bool UpdateTextureToDesiredMipLevel(NiTexture*, unsigned int&) = 0;
-    virtual void LoadUpgradeTextureData(NiTexture*) = 0;
-    virtual bool UpdateStreamingTextureToDesiredMipLevel(NiTexture*, unsigned int&, void*, void*) = 0;
-    virtual void FinishStreamingTextureUpgade(NiTexture*) = 0;
-    virtual void* CreateVertexBuffer(unsigned int&, void*, unsigned int, unsigned __int64) = 0;
-    virtual void DecRefVertexBuffer(void*) = 0;
-    virtual NiShadeProperty* CreateDefaultEffectShaderProperty(bool, bool) = 0;
-    virtual BSMeshLODTriShape* CreateMeshLODTriShape(BSTriShape*, unsigned int*, unsigned int) = 0;
-    virtual BSMeshLODTriShape* CreateMeshLODTriShape(unsigned int*, unsigned int, unsigned __int64, unsigned int, unsigned int, void*) = 0;
-    virtual unsigned int UpdateIndexBufferForInstancing(BSMultiStreamInstanceTriShape*, unsigned int) = 0;
-    virtual bool FindIntersectionsTriShapeFastPath(const NiPoint3&, const NiPoint3&, NiPick&, BSTriShape*) = 0;
-    virtual void CreateTangentSpace(unsigned int, unsigned short*, unsigned int, NiPoint3*, NiPoint2*, NiPoint3*, NiPoint3*, NiPoint3*) = 0;
-    virtual float GetShaderFrameCount() = 0;
-    virtual float GetShaderTimerDelta() = 0;
-    virtual void GetFadeNodeSettings(IRendererResourceManager::FadeNodeSettings&) = 0;
-    virtual void GetCameraVectors(NiPoint3&, NiPoint3&, NiPoint3&) = 0;
-
-    static IRendererResourceManager* pInstance;
-};
 
 extern IRendererResourceManager* IRendererResourceManager_pInstance;   // IRendererResourceManager::pInstance (src: PDB 1.10.155)
 

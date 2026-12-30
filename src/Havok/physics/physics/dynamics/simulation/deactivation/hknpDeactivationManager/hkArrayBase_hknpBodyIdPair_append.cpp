@@ -1,9 +1,9 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpBodyIdBaseDiscriminant.h"
 
 // Havok 2014.1 hknpTypes.h
-struct hknpBodyIdBaseDiscriminant;
 
 
 struct hknpBodyIdPair

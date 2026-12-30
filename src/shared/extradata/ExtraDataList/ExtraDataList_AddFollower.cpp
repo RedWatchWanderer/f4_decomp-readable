@@ -10,6 +10,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include "shared/BSAutoLockWriteLockPolicy.h"
+#include "types/BaseExtraList.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -152,14 +153,6 @@ public:
     BSTArray<FollowerInfo, BSTArrayHeapAllocator> ActorFollowerArray;
 };
 
-// src: PDB 1.10.155 (members; the size, 0x18)
-class BaseExtraList
-{
-public:
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
-};
 
 // src: PDB 1.10.155 (the reference count of the BSIntrusiveRefCounted base, members, methods and their parameters; the
 // size, 0x28)

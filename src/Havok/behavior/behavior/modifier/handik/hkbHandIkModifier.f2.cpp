@@ -1,6 +1,7 @@
 // Functions of Havok/behavior/behavior/modifier/handik/hkbHandIkModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkLocalFrame.h"
 
 // @f4 0x141ee2150
 namespace ns_hkbHandIkModifier_update {
@@ -8,7 +9,6 @@ class hkbCharacter;
 class hkbContext;
 class hkbNodeInfo;
 class hkbVariableBindingSet;
-class hkLocalFrame;
 
 class hkbBindable : public hkReferencedObject
 {

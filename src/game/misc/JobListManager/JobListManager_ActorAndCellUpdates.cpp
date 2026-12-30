@@ -1,18 +1,18 @@
 #include "f4_common.h"
 #include "Actor.h"
+#include "types/AnimationFileManagerSingleton.h"
+#include "types/BGSFootIkRaycastInterfaceDB.h"
+#include "types/BGSRangeFormationsSingleton.h"
+#include "types/BGSSceneFillerSingleton.h"
+#include "types/Main.h"
+#include "types/TESObjectCELL.h"
+#include "types/bhkWorld.h"
 typedef uint64_t vfunc_t(...);
 
-class AnimationFileManagerSingleton;
-class BGSFootIkRaycastInterfaceDB;
-class BGSRangeFormationsSingleton;
-class BGSSceneFillerSingleton;
 class CombatManager;
-class Main;
 class PlayerCharacter;
 class ProcessLists;
 class TES;
-class TESObjectCELL;
-class bhkWorld;
 namespace BSJobs {
 class JobList;
 enum SyncType {};
@@ -36,31 +36,9 @@ public:
     bool GetQueryLaunched() const;
 };
 }
-class AnimationFileManagerSingleton {
-public:
-    void Update();
-};
-class BGSFootIkRaycastInterfaceDB {
-public:
-    void ResetFootIKCastResults();
-};
-class BGSRangeFormationsSingleton {
-public:
-    void Update();
-};
-class BGSSceneFillerSingleton {
-public:
-    void UpdateSceneFillers();
-};
 class CombatManager {
 public:
     void QueueCombatJobs(::BSJobs::JobList &) const;
-};
-class Main {
-public:
-    void OnIdle_PollControls();
-    void OnIdle_UpdatePlayer();
-    void LaunchVisibilityQueries();
 };
 class PlayerCharacter {
 public:
@@ -75,10 +53,6 @@ public:
 class TES {
 public:
     void UpdateCellAnimations(::BSJobs::JobList *);
-};
-class TESObjectCELL {
-public:
-    ::bhkWorld * GetbhkWorld() const;
 };
 
 extern char bLaunchVisibilityQueriesInPlayerUpdate_uValue_str;

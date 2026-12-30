@@ -13,6 +13,13 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSPathingStreamRead.h"
 #include "BSTArray_inst.h"
+#include "types/BSPathingLOSMap.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BSPathingLOSGrid.h"
+#include "types/BSPathingLOSGridCell.h"
+#include "types/BSPathingStreamWrite.h"
 
 // @f4 0x14251b6d0
 namespace ns_BSPathingLOSGridMap_SetLOSMapFromSeenTriangles {
@@ -36,15 +43,6 @@ public:
     if (mesh && !_InterlockedDecrement(&mesh->references))
       delete mesh;
   }
-};
-class BSPathingLOSMap;
-class BSNavmeshInfo;
-class ScrapHeap;
-class BSTObjectArenaScrapAlloc {
-public:
-  ScrapHeap* heap;
-  void BSTObjectArenaScrapAllocBase_ctor();
-  BSTObjectArenaScrapAlloc() { BSTObjectArenaScrapAllocBase_ctor(); }
 };
 extern void *BSTObjectArenaScrapAlloc_Allocate(const BSTObjectArenaScrapAlloc *, unsigned);
 typedef BSTSmartPointer<BSNavmesh> MeshPointer;
@@ -82,11 +80,6 @@ struct MeshArena : BSTObjectArenaScrapAlloc {
       new (slot) MeshPointer(mesh);
   }
   void BSTObjectArena_dtor_BSNavmesh();
-};
-class BSPathingLOSGrid {
-public:
-  char cells[0x20];
-  BSNavmeshInfo *pNavMeshInfo;
 };
 struct GridTable {
   struct Entry {
@@ -212,7 +205,6 @@ public:
     T* pPtr;
 };
 
-class BSNavmeshInfo;
 
 class BSNavmesh {
 public:
@@ -456,10 +448,6 @@ public:
   }
 };
 typedef BSTSmartPointer<BSNavmesh> MeshPointer;
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc {
-  ScrapHeap* heap;
-};
 template <class T, class A, unsigned N> class BSTObjectArena : private A {
   struct Page {
     T entries[N];
@@ -504,8 +492,6 @@ public:
 };
 
 typedef BSTObjectArena<MeshPointer, BSTObjectArenaScrapAlloc, 32> MeshArena;
-class BSNavmeshInfo;
-class BSPathingLOSGridCell;
 class BSPathingLOSGrid {
 public:
   virtual ~BSPathingLOSGrid();
@@ -787,10 +773,6 @@ struct BSPathingLOSGridCell {
     unsigned gridIndex;
 };
 
-class BSPathingLOSMap {
-public:
-    char* GetArrayForNavMesh(unsigned navmeshID);
-};
 
 class BSPathingLOSGrid {
 public:
@@ -921,12 +903,6 @@ public:
     uint32_t navmeshID;
 };
 
-// Line-of-sight values per navmesh triangle.  src: PC_PDB_2019
-class BSPathingLOSMap {
-public:
-    // src: PC_PDB_2019 0x14251fde0
-    char* GetArrayForNavMesh(uint32_t navmeshID);
-};
 
 // One cell of a line-of-sight grid.  src: RTTI
 class BSPathingLOSGridCell {
@@ -1033,10 +1009,6 @@ public:
     unsigned int navmeshID;
 };
 
-class BSPathingLOSMap {
-public:
-    char* GetArrayForNavMesh(unsigned int navmeshID);
-};
 
 class BSPathingLOSGridCell {
 public:
@@ -1459,8 +1431,6 @@ public:
     bool GetNavMesh(BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>& aReturnNavMeshPtr) const;
 };
 
-class BSPathingLOSGridCell;
-class BSPathingStreamWrite;
 
 // src: PDB 1.10.155 (members, the constructor, Setup's two overloads, the virtual functions); a private stand-in
 // until include/ has it
@@ -1513,11 +1483,6 @@ struct BSTArrayBase_dtor_ : public BSTArrayBase
     ~BSTArrayBase_dtor_() throw();
 };
 
-class BSPathingLOSGridCell
-{
-public:
-    virtual ~BSPathingLOSGridCell();
-};
 
 class CellArray : public BSTArrayHeapAllocator_dtor_, public BSTArrayBase_dtor_
 {
@@ -1532,7 +1497,6 @@ public:
     }
 };
 
-class BSNavmeshInfo;
 
 // src: PC_PDB_2019 0x14251e000
 class BSPathingLOSGrid

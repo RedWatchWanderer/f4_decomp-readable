@@ -8,6 +8,7 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "fields/BSFadeNode.h"
+#include "types/BSTriShape.h"
 
 // @f4 0x141cd7c60
 namespace ns_BSMergeInstancedTriShape_CopyMembers {
@@ -267,11 +268,6 @@ int32_t Counter::BSMergeInstancedTriShape_GetStartIndex(uint32_t flags) const {
 
 // @f4 0x141cd8040
 namespace ns_BSMergeInstancedTriShape_GetNumPrimitivesAtLodMode {
-class BSTriShape
-{
-public:
-    uint64_t unk00[46];
-};
 
 class BSMergeInstancedTriShape : public BSTriShape
 {

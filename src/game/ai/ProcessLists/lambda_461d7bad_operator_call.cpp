@@ -13,10 +13,13 @@
 #include "NiPointer.h"
 #include <stdlib.h>
 #include "shared/HandleManager.h"
+#include "types/BSPathingCell.h"
+#include "types/BSActorPathingMessage.h"
+#include "types/BSActorPathingMessageQueue.h"
+#include "types/PathingCell.h"
+#include "types/BSPathManager.h"
 
 class TESWorldSpace;
-class BSPathingCell;
-class BSActorPathingMessage;
 
 struct BSHandleEntry
 {
@@ -61,11 +64,6 @@ bool BSPointerHandleManagerInterface<T, U>::GetSmartPointer(
     return static_cast<T*>(spSmartPointerOut) != 0;
 }
 
-class BSActorPathingMessageQueue
-{
-public:
-    bool TryPop(BSActorPathingMessage& arMessage);
-};
 
 // src: PC_PDB_2019 BSPathingGoal
 class BSPathingGoal
@@ -90,28 +88,16 @@ public:
     BSPathingGoal Goal;   // 0x48
 };
 
-class PathingCell
-{
-public:
-    TESObjectCELL* GetCell() const;
-    TESWorldSpace* GetWorldSpace() const;
-};
 
 const BSTSmartPointer<BSPathingCell, ::BSTSmartPointerIntrusiveRefCount>& BSPathingLocation_GetCell(const BSPathingLocation* apLocation);
 void Actor_FinalizeInitPackageLocationsFromPathing(Actor* apActor, const NiPoint3& arLocation, float afAngle, TESObjectCELL* apCell, TESWorldSpace* apWorldSpace);
 
-class BSPathManager;
 extern BSPathManager BSPathManager_QInstance_instance;
 extern unsigned int BSPathManager_QInstance_local_static_guard;
 extern const float real_7f7fffff;
 void BSPathManager_ctor(BSPathManager* apManager);
 void atexit_BSPathManager_QInstance_instance();
 
-class BSPathManager
-{
-public:
-    bool QPaused();
-};
 
 template <class T>
 struct ProcessListsSmartPointer

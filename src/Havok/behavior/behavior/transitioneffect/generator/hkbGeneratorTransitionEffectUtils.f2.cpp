@@ -1,18 +1,13 @@
 // Functions of Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffectUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkbGeneratorOutput.h"
+#include "types/hkbGeneratorOutputUtils.h"
+#include "types/hkbGeneratorTransitionEffectUtils.h"
 
 // @f4 0x1419beb00
-namespace ns_hkbGeneratorTransitionEffectUtils_generateInternal {
 class hkaSkeleton;
-class hkbGeneratorOutput;
 
-class hkbGeneratorOutputUtils {
-public:
-  static void blendOutputs(const hkaSkeleton *skeleton, const hkbGeneratorOutput &outputA,
-                           const hkbGeneratorOutput &outputB, float weightB, hkbGeneratorOutput &output);
-  static void copyGeneratorOutput(const hkbGeneratorOutput &from, hkbGeneratorOutput &to);
-};
 
 class hkbGeneratorTransitionEffect {
 public:
@@ -24,13 +19,6 @@ public:
   float m_duration;
 };
 
-class hkbGeneratorTransitionEffectUtils {
-public:
-  static void generateInternal(const hkbGeneratorTransitionEffect &gen, const hkaSkeleton *skeleton,
-                               const hkbGeneratorOutput *activeChildrenOutput[2], hkbGeneratorOutput &output);
-  static void getCappedBlendInAndBlendOutDuration(const hkbGeneratorTransitionEffect &gen,
-                                                  float &blendInDuration, float &blendOutDuration);
-};
 
 static __forceinline float getBlendWeight(const hkbGeneratorTransitionEffect &gen)
 {
@@ -71,4 +59,3 @@ void hkbGeneratorTransitionEffectUtils::generateInternal(const hkbGeneratorTrans
     hkbGeneratorOutputUtils::blendOutputs(skeleton, *activeChildrenOutput[0], *activeChildrenOutput[1], weight, output);
   }
 }
-}   // namespace ns_hkbGeneratorTransitionEffectUtils_generateInternal

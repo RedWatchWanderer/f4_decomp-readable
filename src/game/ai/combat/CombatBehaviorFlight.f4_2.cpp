@@ -14,6 +14,13 @@
 #include "Actor.h"
 #include "shared/OpNot.h"
 #include "NiPointer.h"
+#include "types/CombatBehaviorOrbit.h"
+#include "types/CombatBehaviorSequence.h"
+#include "types/CombatBehaviorTakeoff.h"
+#include "types/CombatBehaviorFlyingAttack.h"
+#include "types/CombatBehaviorPerchAttack.h"
+#include "types/ConditionalChildSelector.h"
+#include "types/OpEquals.h"
 
 // @f4 0x141152c80
 namespace ns_CombatBehaviorTreeFlight_Initialize {
@@ -44,10 +51,6 @@ public:
 class ActorForm {
 public:
     virtual void Unk00();
-};
-class Actor : public ActorForm, public ActorState {
-public:
-    bool CanFly() const;
 };
 
 float CombatAIFormulas_CalcFlyingAttackChance(Actor* actor);
@@ -89,14 +92,9 @@ public:
     class CombatBehaviorTarget {};
 };
 
-class CombatBehaviorOrbit;
 class CombatBehaviorOrbitDistant;
 class CombatBehaviorLand;
 class CombatBehaviorLandNearby;
-class CombatBehaviorSequence;
-class CombatBehaviorTakeoff;
-class CombatBehaviorFlyingAttack;
-class CombatBehaviorPerchAttack;
 class CombatBehaviorDiveBomb;
 class CombatBehaviorHover;
 class CombatBehaviorGroundAttack;
@@ -106,10 +104,8 @@ public:
 };
 class NextChildSelector;
 class WeightedRandomChildSelector;
-class ConditionalChildSelector;
 template <class S> class CombatBehaviorFallbackSelector;
 template <class S> class CombatBehaviorDynamicSelector;
-struct OpEquals;
 
 template <class C, class F>
 class CombatBehaviorMemberFunc {

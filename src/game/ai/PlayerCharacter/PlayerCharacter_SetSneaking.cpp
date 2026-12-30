@@ -25,6 +25,7 @@
 #include <new>
 #include "shared/BSTArrayIterator.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
+#include "types/BSAnimationGraphEvent.h"
 
 // src: PC_PDB_2019 0x140ebf4a0 (function name, parameter and locals)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration, parameter and layout of the stand-in types; template
@@ -38,7 +39,6 @@ class TESObjectCELL;
 class ExtraFollower;
 class HandleManager;
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent
 {
     struct Event;

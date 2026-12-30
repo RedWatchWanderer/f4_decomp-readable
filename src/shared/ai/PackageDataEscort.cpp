@@ -155,7 +155,6 @@ bool EscortComparison::TESEscortPackageData_Compare(TESPackageData* compare)
 }   // namespace ns_TESEscortPackageData_Compare
 
 // @f4 0x140723330
-namespace ns_TESEscortPackageData_InitItem {
 // src: RTTI .?AVTESEscortPackageData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class TESEscortPackageData {
@@ -167,7 +166,6 @@ public:
 void TESEscortPackageData::InitItem()
 {
 }
-}   // namespace ns_TESEscortPackageData_InitItem
 
 // @f4 0x140723340
 namespace ns_TESEscortPackageData_SaveGame {

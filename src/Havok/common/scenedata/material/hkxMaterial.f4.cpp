@@ -88,7 +88,6 @@ hkxMaterial::~hkxMaterial() {
 }   // namespace ns_hkxMaterial_dtor
 
 // @f4 0x141ab5d20
-namespace ns_hkxMaterial_sortTextureStageOrder {
 class hkxMaterial {
 public:
   enum TextureType { Unknown };
@@ -121,7 +120,6 @@ void hkxMaterial::sortTextureStageOrder() {
     stages[j] = value;
   }
 }
-}   // namespace ns_hkxMaterial_sortTextureStageOrder
 
 // @f4 0x141ab6390
 namespace ns_hkAlgorithm_insertionSort_hkxMaterial_TextureStage_texStageLessFn {

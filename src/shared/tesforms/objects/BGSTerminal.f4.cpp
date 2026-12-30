@@ -13,6 +13,16 @@
 #include "shared/BGSOpenCloseForm.h"
 #include "IKeywordFormBase.h"
 #include "CHUNK_ID.h"
+#include "types/TESTexture.h"
+#include "types/TESConditionItem.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSDestructibleObjectForm.h"
+#include "types/BGSEquipType.h"
+#include "types/BGSAttackDataForm.h"
+#include "types/BGSForcedLocRefType.h"
+#include "types/FORM.h"
+#include "types/BGSMaterialSwap.h"
+#include "types/DestructibleObjectData.h"
 
 // @f4 0x140306f60
 namespace ns_BGSTerminal_MenuItem_ctor_2 {
@@ -52,10 +62,8 @@ public:
     BGSLocalizedString(const BGSLocalizedString& arString) : BSFixedStringCS(arString) {}
 };
 
-class TESTexture;
 class BGSTerminal;
 
-class TESConditionItem;
 class TESCondition
 {
 public:
@@ -223,7 +231,7 @@ void BGSTerminal::MenuItem::SetDisplayResult(const TESTexture* apTexture)
 namespace ns_BGSTerminal_dtor {
 // Reference: FNV tesobjectclot.cpp and local task-0981 component adapters. src: this target RTTI/vtables identify TESActorBase and each component.
 // Inline constructor adapters invoke the separately verified original component constructors; novtable avoids duplicating their vptr initialization.
-struct BGSKeyword;struct TBO_InstanceData;template<class T>struct BSScrapArray;
+struct TBO_InstanceData;template<class T>struct BSScrapArray;
 struct __declspec(novtable) TESFurniture:BaseFormComponent {virtual ~TESFurniture();unsigned __int64 field8,field10;unsigned short field18;unsigned char formType,field1b;unsigned int field1c;
 unsigned __int64 field20;
 unsigned __int64 field28;
@@ -257,12 +265,6 @@ void TESWeightForm_ctor();TESWeightForm(){TESWeightForm_ctor();}};
 struct __declspec(novtable) TESValueForm:BaseFormComponent {virtual ~TESValueForm();
 unsigned __int64 field8;
 void TESValueForm_ctor();TESValueForm(){TESValueForm_ctor();}};
-struct __declspec(novtable) BGSDestructibleObjectForm:BaseFormComponent {virtual ~BGSDestructibleObjectForm();
-unsigned __int64 pData;
-void BGSDestructibleObjectForm_ctor();BGSDestructibleObjectForm(){BGSDestructibleObjectForm_ctor();}};
-struct __declspec(novtable) BGSEquipType:BaseFormComponent {virtual ~BGSEquipType();
-unsigned __int64 pEquipSlot;
-void BGSEquipType_ctor();BGSEquipType(){BGSEquipType_ctor();}};
 struct BGSPropertySheet:BaseFormComponent {virtual ~BGSPropertySheet();void* field8;BGSPropertySheet():field8(0){}};
 // BGSKeywordForm is a vptr-prefix view, not a complete class-size declaration.
 // KeywordComponent holds the complete verified 0x20-byte layout and invokes its original constructor.
@@ -300,14 +302,10 @@ void TESAIForm_ctor();TESAIForm(){TESAIForm_ctor();}};
 struct __declspec(novtable) BGSSkinForm:BaseFormComponent {virtual ~BGSSkinForm();
 unsigned __int64 pFormSkin;
 void BGSSkinForm_ctor();BGSSkinForm(){BGSSkinForm_ctor();}};
-struct __declspec(novtable) BGSAttackDataForm:BaseFormComponent {virtual ~BGSAttackDataForm();
-unsigned __int64 spAttackDataMap_m_pObject;
-void BGSAttackDataForm_ctor();BGSAttackDataForm(){BGSAttackDataForm_ctor();}};
 struct __declspec(novtable) BGSPerkRankArray:BaseFormComponent {virtual ~BGSPerkRankArray();
 unsigned __int64 pPerksA;
 unsigned __int64 field10;
 void BGSPerkRankArray_ctor();BGSPerkRankArray(){BGSPerkRankArray_ctor();}};
-struct BGSForcedLocRefType:BaseFormComponent {virtual ~BGSForcedLocRefType();void* location;};
 struct BGSNativeTerminalForm:BaseFormComponent {virtual ~BGSNativeTerminalForm();void* terminal;};
 // TESFurniture above is a primary-prefix view; this adapter stores the complete 0x1a0-byte layout.
 // Own target RTTI confirms TESFurniture as direct base. Address suffix binds its verified external destructor.
@@ -338,11 +336,6 @@ BGSTerminal::~BGSTerminal(){BGSTerminal_ClearData();}
 
 // @f4 0x140307650
 namespace ns_BGSTerminal_Load {
-struct FORM {
-    char recordHeader[0x14];
-    uint16_t sFormVersion;
-    uint16_t versionControl;
-};
 
 class TESFile {
 public:
@@ -461,7 +454,6 @@ public:
     char modelData[0x30];
 };
 
-class BGSMaterialSwap;
 class BGSModelMaterialSwap : public TESModel {
 public:
     BGSMaterialSwap* pSwapForm;
@@ -469,7 +461,6 @@ public:
     unsigned int modelFlags;
 };
 
-class DestructibleObjectData;
 class BGSDestructibleObjectForm {
 public:
     static void LoadChunk(BGSDestructibleObjectForm*, TESFile*);
@@ -490,7 +481,6 @@ public:
     void* text;
 };
 
-class TESConditionItem;
 class TESCondition {
 public:
     void Load(TESFile*);

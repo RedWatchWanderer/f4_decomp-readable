@@ -26,6 +26,13 @@
 #include "shared/BSPathingRequest.h"
 #include "shared/BSTArrayIterator.h"
 #include "fields/BSPathSmootherPOVSearch.h"
+#include "types/BSPathSmootherPOVLink.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/Sphere.h"
+#include "types/AngleSinCosArc.h"
+#include "types/BSPathSmootherPOVNode.h"
+#include "types/BSPathSmootherPOV.h"
+#include "types/BSFastNavmeshEdgeLocation.h"
 
 // @f4 0x1424cc740
 namespace ns_BSPathSmootherPOVSearch_ctor {
@@ -165,10 +172,6 @@ struct BSPathSmootherPOV
     int32_t ePovType;   // 0x00
 };
 
-struct BSPathSmootherPOVLink
-{
-    char unk00[0x60];
-};
 
 struct BSPathSmootherPOVNode
 {
@@ -540,9 +543,6 @@ struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
     NiPoint3 Location;
 };
 
-struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
-    int iEdgeIndex;
-};
 
 struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
     NiPoint3 Location;
@@ -830,14 +830,6 @@ enum ANGLE_DIRECTION
     kRight
 };
 
-// src: PC_PDB_2019
-struct Sphere
-{
-    float centerX;
-    float centerY;
-    float centerZ;
-    float radius;
-};
 
 // src: PC_PDB_2019, sine and cosine components of a planar angle
 struct AngleSinCos
@@ -1145,10 +1137,6 @@ namespace ns_ArrayPartitionRecursive_AngleSinCosArc {
 class ScrapHeap;
 
 enum ANGLE_DIRECTION : int;
-struct AngleSinCosArc {
-    AngleSinCos Start, End;
-    ANGLE_DIRECTION Dir;
-};
 
 template <class T, class A>
 class BSTArray : public A, public BSTArrayBase {
@@ -2582,8 +2570,6 @@ private:
     bool bIsRunningInTasklet;
 };
 
-struct BSPathSmootherPOVNode;
-struct BSPathSmootherPOVLink;
 
 // The instance is written as its explicit specialization, because the checker binds no explicit instantiation of a
 // class template's member; the body is the template's for these node and link types. A new search: no nodes, an empty
@@ -3681,8 +3667,6 @@ void* BSPathSmootherPOVSearch_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1424d4750
 namespace ns_AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_AddNode {
-struct BSPathSmootherPOVNode;
-struct BSPathSmootherPOVLink;
 
 // src: PC_PDB_2019 (AStarNode<Node, Link>, reduced to the fields used here)
 template <class Node, class Link>
@@ -3992,15 +3976,7 @@ BSTObjectArena<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>, BSTObjec
 
 // @f4 0x1424d4b80
 namespace ns_AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_BuildNodePath {
-struct BSPathSmootherPOVNode
-{
-    char data[16];
-};
 
-struct BSPathSmootherPOVLink
-{
-    char data[96];
-};
 
 
 template <class N, class L>
@@ -4445,7 +4421,6 @@ void BlockPool::BSTBTreePolicy_ClearImpl_BSPathSmootherPOVNode(bool release)
 namespace ns_CopyConstructNodeHelper_Create_BSPathSmootherPOVNode {
 // src: PC_PDB_2019 0x1424d5190
 
-class BSPathSmootherPOV;
 
 enum ANGLE_DIRECTION
 {
@@ -4464,25 +4439,8 @@ struct BSPathSmootherPOVNode
     }
 };
 
-struct BSFastNavmeshEdgeHandle
-{
-    unsigned __int64 uiHandle;  // +0x00
-    unsigned __int64 uiCell;    // +0x08
-    unsigned __int64 uiEdge;    // +0x10
-};
 
-struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle
-{
-    NiPoint3 Location;  // +0x18
-};
 
-struct BSPathSmootherPOVLink
-{
-    AngleSinCos ExitAngle;                    // +0x00
-    AngleSinCos EntryAngle;                   // +0x08
-    BSFastNavmeshEdgeLocation ExitLocation;   // +0x10
-    BSFastNavmeshEdgeLocation EntryLocation;  // +0x38
-};
 
 
 template <class TNode, class TLink>
@@ -4584,13 +4542,6 @@ void BSTBTreePolicy_DeleteNode_BSPathSmootherPOVNode(void* apArg1, void* apArg2,
 }   // namespace ns_BSTBTreePolicy_DeleteNode_BSPathSmootherPOVNode
 
 // @f4 0x1424d52a0
-namespace ns_AngleSinCos_DivideBy2 {
-struct AngleSinCos
-{
-    float fCos;
-    float fSin;
-    void DivideBy2();
-};
 
 extern float AngleSinCos_fAngleSinCosDefaultToleranceC;
 
@@ -4622,7 +4573,6 @@ void AngleSinCos::DivideBy2()
         fSin = 1.0f;
     }
 }
-}   // namespace ns_AngleSinCos_DivideBy2
 
 // @f4 0x1424d5340
 namespace ns_AngleSinCos_GetAngle {
@@ -4804,14 +4754,7 @@ Object* BSTBTreePolicy_NewNode_BSPathSmootherPOVNode(Container* container)
 
 // @f4 0x1424d5990
 namespace ns_AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_PopFront {
-// src: PC_PDB_2019 0x1424d5990
-struct BSPathSmootherPOVNode {
-    char pad[16];
-};
 
-struct BSPathSmootherPOVLink {
-    char pad[96];
-};
 
 template <class TNode, class TEdge>
 class AStarNode {

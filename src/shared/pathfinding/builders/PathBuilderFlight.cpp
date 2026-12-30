@@ -25,6 +25,8 @@
 #include "shared/HandleManager.h"
 #include "shared/BSPointerHandleManagerInterface.h"
 #include "shared/NiQuaternion.h"
+#include "types/PathingRequestFly.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x14079b400
 namespace ns_PathBuilderFlight_lambda_3917b636_operator_call {
@@ -135,7 +137,6 @@ public:
     }
     float x, y, z;
 };
-class PathingRequestFly;
 struct BSTSmartPointerIntrusiveRefCount {};
 template<class T, class RefCountPolicy> class BSTSmartPointer {
 public:
@@ -973,7 +974,6 @@ template AutoRegisterPathBuilderFactory<PathingRequestFlyTakeOff, PathBuilderFli
 // @f4 0x1407a2cb0
 namespace ns_BSScrapArray_PathBuilderFlight_ActionInfo_ctor {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

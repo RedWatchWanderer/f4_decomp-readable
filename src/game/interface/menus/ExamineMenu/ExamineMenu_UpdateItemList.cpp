@@ -8,6 +8,7 @@
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
 #include "shared/BSTArrayIteratorBase.h"
+#include "types/BGSInventoryItem.h"
 
 extern TESObjectREFR* pPlayer_2;
 
@@ -108,10 +109,6 @@ public:
     }
 };
 
-struct BGSInventoryItem
-{
-    uint8_t unk00[0x10];
-};
 
 
 template <class T>

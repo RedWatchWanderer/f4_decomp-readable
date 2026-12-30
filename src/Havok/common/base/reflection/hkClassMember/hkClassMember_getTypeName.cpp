@@ -1,13 +1,7 @@
 #include "hkPlanarPrelude.h"
+#include "types/hkClass.h"
+#include "types/hkClassEnum.h"
 
-class hkClass {
-public:
-    const char *getName() const;
-};
-class hkClassEnum {
-public:
-    const char *m_name;
-};
 extern void getSimpleTypeName(hkClassMember::Type type, int arraySize, hkStringBuf &name);
 extern const hkClassMember::TypeProperties ClassMemberProperties[];
 

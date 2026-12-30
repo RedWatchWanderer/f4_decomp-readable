@@ -6,6 +6,7 @@
 #include "shared/BGSSaveGameBuffer.h"
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x1402f7c70
 namespace ns_BGSObjectInstance_SaveGame_BSPointerHandle {
@@ -141,7 +142,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-class TBO_InstanceData;
 
 // src: PC_PDB_2019 BSTSmartPointerIntrusiveRefCount
 struct BSTSmartPointerIntrusiveRefCount {

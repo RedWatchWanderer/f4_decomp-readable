@@ -17,8 +17,6 @@ namespace ns_hkbScriptAssetLoader_ctor {
 // Vtable of the script asset loader.  src: PDB 1.10.155
 extern "C" const unsigned char hkbScriptAssetLoader_vftable[];
 
-// Operations passed by value to the cached hash map constructor.  src: PDB 1.10.155
-struct hkStringMapOperations {};
 
 // Constructs the cached hash map at +0x18.  src: PDB 1.10.155
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(void* map, hkStringMapOperations ops);
@@ -430,7 +428,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 namespace ns_hkStorageStringMap_clear_hkbScriptAssetLoader {
 class Dummy;
 class hkMemoryAllocator;
-struct hkStringMapOperations {};
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;     // hkContainerHeapAllocator::s_alloc
 
@@ -512,7 +509,6 @@ extern char hkContainerHeapAllocator_s_alloc;
 class Dummy;
 
 // src: PC_PDB_2019 0x141654ea0
-class hkMemoryAllocator;
 
 // src: PC_PDB_2019 hkBool
 class hkBool {
@@ -524,7 +520,6 @@ private:
 };
 
 // src: PC_PDB_2019 hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>
-struct hkContainerHeapAllocator;
 
 // src: PC_PDB_2019 hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>
 template <class Operations, class Allocator>

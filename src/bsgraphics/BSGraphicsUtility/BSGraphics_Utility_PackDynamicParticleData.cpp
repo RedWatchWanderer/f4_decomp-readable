@@ -30,6 +30,17 @@
 #include "NiAVObject.h"
 #include "shared/NiQuaternion.h"
 #include "shared/NiRect.h"
+#include "types/NiTimeController.h"
+#include "types/NiExtraDataContainer.h"
+#include "types/NiNode.h"
+#include "types/NiCollisionObject.h"
+#include "types/NiProperty.h"
+#include "types/BSGeometry.h"
+#include "types/NiParticleInfo.h"
+#include "types/ID3D11Buffer.h"
+#include "types/ID3D11DeviceContext.h"
+#include "types/ID3D11ShaderResourceView.h"
+#include "types/D3D11_VIEWPORT.h"
 #undef g_XMInfinity
 #undef g_XMQNaN
 #undef g_XMSelect1110
@@ -49,40 +60,13 @@ template <class T> class BSTArray<T, BSScrapArrayAllocator> : public BSScrapArra
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(data)[auiIndex]; }
 };
 
-class NiTimeController;
-class NiExtraDataContainer;
-class NiNode;
-class NiCollisionObject;
 
-class NiProperty;
 namespace BSSkin
 {
 class Instance;
 }
-class BSGeometry : public NiAVObject
-{
-  public:
-    NiBound kModelBound;
-    NiPointer<NiProperty> spProperties[2];
-    NiPointer<BSSkin::Instance> spSkinInstance;
-    void* pRendererData;
-    unsigned __int64 uiVertexDesc;
-    unsigned char ucType;
-    bool Registered;
-};
 
 extern NiColorA NiColorA_WHITE; // Default particle color
-class NiParticleInfo
-{
-  public:
-    NiPoint3 m_kVelocity; // 0x00
-    float m_fAge;         // 0x0c
-    float m_fLifeSpan;    // 0x10
-    float m_fLastUpdate;  // 0x14
-    unsigned short m_usGeneration, m_usCode;
-    short sSubTexFrame;
-    unsigned short sSubTexFrameCount;
-};
 
 class NiParticlesData : public NiObject
 {
@@ -146,14 +130,7 @@ static_assert(sizeof(NiParticles) == 0x170 && sizeof(NiParticlesData) == 0x90 &&
                   sizeof(NiPSysData) == 0xb0,
               "Particle layouts");
 
-struct ID3D11Buffer;
-struct ID3D11DeviceContext;
-struct ID3D11ShaderResourceView;
 struct ID3D11UnorderedAccessView;
-struct D3D11_VIEWPORT
-{
-    float TopLeftX, TopLeftY, Width, Height, MinDepth, MaxDepth;
-};
 
 namespace BSGraphics
 {

@@ -1,5 +1,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "types/ScrapHeap.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // src: PC_PDB_2019 (SubGraphData, 0x70 bytes; operator= is out of line, 0x1400314b0)
 struct SubGraphData
@@ -9,11 +11,6 @@ struct SubGraphData
     uint64_t uiData[14];
 };
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc
-{
-    ScrapHeap* pAllocator;
-};
 
 // A heap allocator with a local buffer of N bytes, used until the array outgrows it (top bit of the size).
 template <int N>

@@ -12,6 +12,7 @@
 #include "shared/TESModel.h"
 #include "TESForm.h"
 #include "shared/IFormFactory.h"
+#include "types/BSParticleShaderProperty.h"
 
 // @f4 0x14038e7e0
 namespace ns_BGSShaderParticleGeometryData_ctor {
@@ -698,7 +699,6 @@ struct BSParticleShaderEmitterSlot {
     float f2c;
 };
 
-class BSParticleShaderProperty;
 class BSParticleShaderEmitter : public NiRefObject {
 public:
     enum EMITTER_TYPE {

@@ -48,6 +48,15 @@
 #include "shared/CombatInventory.h"
 #include "BSTArray_inst.h"
 #include "shared/CombatBehaviorStack.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/CombatObjectSharedSaveLoadManager.h"
+#include "types/CombatAcquireObject.h"
+#include "types/CombatBehaviorContextAcquireObject.h"
 
 // @f4 0x1410cc580
 namespace ns_CombatAcquireObject_IsValid {
@@ -283,15 +292,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -1049,7 +1049,6 @@ public:
 };
 extern __declspec(thread) CombatBehaviorThread *CombatBehaviorController_pCurrentThread;
 
-class BGSLoadGameBuffer;
 class CombatPathingRequest;
 class CombatPath : public NiRefObject {
 public:
@@ -2629,7 +2628,6 @@ class CombatPathingRequest : public BSPathingRequest
 {
 };
 
-class BGSLoadGameBuffer;
 class NiPoint3;
 
 class CombatObjectBase : public NiRefObject
@@ -3145,7 +3143,6 @@ struct BSTTuple
     U second;
 };
 
-class CombatBehaviorTreeNode;
 
 
 class CombatBehaviorThread
@@ -3808,31 +3805,6 @@ inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
 
 
-// src: PC_PDB_2019 NiPointer<CombatPath>  (gamebryo/corelibs/nimain/nismartpointer.h)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-
-    NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 CombatPath  (game/ai/combat/combatpath.h)
 class CombatObject : public NiRefObject
@@ -3843,7 +3815,6 @@ class CombatPath : public CombatObject
 {
 };
 
-class CombatBehaviorContextAcquireObject;
 
 // game/ai/combat/combatbehaviorexpression.h
 template <class TMemberFunc>
@@ -4300,7 +4271,6 @@ template <class K, class V> struct BSTScatterTableDefaultKVStorage
 template <class K, class V, template <class, class> class S>
 struct BSTScatterTableEntry : S<K,V> { BSTScatterTableEntry* pNext; };
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, template <class, class> class S, class Hash, class Alloc, unsigned N>
 struct BSTScatterTableTraits
 {
@@ -4496,7 +4466,6 @@ void TESObjectREFR_ForEachInventoryItem_ActorUtils_ArmorRatingVisitor(Holder* ho
 
 // @f4 0x1410d74c0
 namespace ns_BSTArray_ConstructDefaultItems_CombatAcquireSearchDebugData {
-class TBO_InstanceData;
 class BGSObjectInstance;
 extern void BGSObjectInstance_ctor_TESForm(BGSObjectInstance*, TESForm*, TBO_InstanceData*);
 
@@ -4554,7 +4523,6 @@ void BSTArray<ObjectData, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned
 
 // @f4 0x1410d75b0
 namespace ns_BSTArray_ConstructDefaultItems_CombatBehaviorFindObject {
-class TBO_InstanceData;
 class BGSObjectInstance;
 extern void BGSObjectInstance_ctor_TESForm(BGSObjectInstance*, TESForm*, TBO_InstanceData*);
 
@@ -4827,15 +4795,6 @@ template void CombatBehaviorTreeNodeObject1<CombatBehaviorFollowPath,
 
 // @f4 0x1410d8860
 namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextAcquireObject {
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual uint8_t GetVersion();
-    void LoadDataEndian(void* apDst, uint32_t auiSize, uint32_t auiElemSize);
-    bool LoadFormID(uint32_t& aruiFormID);
-};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
-class CombatBehaviorTreeNode;
 
 
 
@@ -4846,8 +4805,6 @@ public:
     void LoadGame(BGSLoadGameBuffer* apBuffer);
 };
 
-class CombatObjectSaveLoadManager;
-class CombatObjectSharedSaveLoadManager;
 
 class CombatRefBase {
 public:
@@ -4889,11 +4846,6 @@ public:
 
 struct SingletonArray { uint64_t aBase[3]; uint32_t uiDataSize; };
 SingletonArray* GetSingletonArray();
-class CombatAcquireObject {
-public:
-    uint64_t aData[6];
-    void LoadGame(BGSLoadGameBuffer* apBuffer);
-};
 class CombatBehaviorContextAcquireObject : public CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextAcquireObject, CombatBehaviorContextBase> > {
 public:
     CombatAcquireObject kObj0;
@@ -4908,14 +4860,6 @@ public:
     }
 };
 
-class CombatBehaviorStack {
-public:
-    uint8_t* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
-
-    void CheckBuffer(uint32_t auiNewSize);
-};
 
 class CombatBehaviorThread {
 public:
@@ -4969,13 +4913,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextAcquireObject>::Lo
 
 // @f4 0x1410d8960
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireFurniture_LoadGame {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-};
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 
 
@@ -4989,7 +4927,6 @@ class CombatPath : public CombatObject {
 };
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -5085,7 +5022,6 @@ public:
     uint32_t uiHandle;
 };
 
-class TBO_InstanceData;
 
 
 // An object an actor is trying to reach and use.  src: PC_PDB_2019 CombatAcquireObject
@@ -5127,13 +5063,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireFurniture>::LoadGame(
 
 // @f4 0x1410d89f0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireItem_LoadGame {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-};
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 
 
@@ -5147,7 +5077,6 @@ class CombatPath : public CombatObject {
 };
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
-class CombatObjectSaveLoadManager;
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -5233,16 +5162,6 @@ public:
     virtual void LoadGame(CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer) const;
 };
 
-// A timer of the combat AI; a new timer has not started.  src: PC_PDB_2019 AITimer
-class AITimer {
-public:
-    AITimer() : fStartTime(-FLT_MAX), fTargetTime(-FLT_MAX) {}
-
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    float fStartTime;
-    float fTargetTime;
-};
 
 // A reference handle.  src: PC_PDB_2019 BSPointerHandle
 class Unknown_Handle {
@@ -5250,7 +5169,6 @@ public:
     uint32_t uiHandle;
 };
 
-class TBO_InstanceData;
 
 
 // An object an actor is trying to reach and use.  src: PC_PDB_2019 CombatAcquireObject
@@ -5266,7 +5184,6 @@ public:
 };
 
 // src: PC_PDB_2019 (CombatBehaviorContextAcquireObject)
-class CombatBehaviorContextAcquireObject;
 
 // The action base of a behavior with a context.  src: PC_PDB_2019 CombatBehaviorContextAction
 template <class Context>

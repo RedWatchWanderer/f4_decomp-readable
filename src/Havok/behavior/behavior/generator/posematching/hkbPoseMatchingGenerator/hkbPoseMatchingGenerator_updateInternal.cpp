@@ -5,6 +5,8 @@
 #include "hkPlanarPrelude.h"
 #include "hkbContext.h"
 #include "havok_base.h"
+#include "types/hkLocalFrame.h"
+#include "types/hkRootLevelContainer.h"
 
 template <class T> class hkFixedArray
 {
@@ -78,13 +80,11 @@ class hkbRagdollInterface : public hkReferencedObject
 
 class hkbCharacterController;
 class hkbRagdollController;
-class hkLocalFrame;
 struct hkbCharacterSetup;
 struct hkbCharacterControllerSetup;
 struct hkbCharacterControllerInstanceSetup;
 struct hkbRagdollControllerSetup;
 struct hkbRagdollControllerInstanceSetup;
-class hkRootLevelContainer;
 
 // Only the primary interface participates in the velocity query.
 class hkbPhysicsInterface : public hkReferencedObject

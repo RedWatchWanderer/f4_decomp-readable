@@ -17,12 +17,17 @@
 #include "BSHandleRefObject.h"
 #include "shared/BSInputEventUser.h"
 #include "shared/BSTAtomicValue.h"
+#include "Actor.h"
+#include "ActorValue.h"
+#include "BSTEventSink.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "ActorValueOwner.h"
+#include "shared/BSTOptional.h"
 
 // @f4 0x14129d520
 namespace ns_LockpickingMenu_CreateSweetSpot {
 // src: PC_PDB_2019 0x14129d520
 
-class Actor;
 class ActorValueInfo;
 class ButtonHintBar;
 class NiControllerManager;
@@ -44,59 +49,10 @@ struct BSTSingletonImplicit {
     static T& QInstance();
 };
 
-class ActorValue : public BSTSingletonImplicit<ActorValue> {
-public:
-    ActorValueInfo* pABSORB_CHANCE;
-    ActorValueInfo* pACTION_POINTS;
-    ActorValueInfo* pAGGRESSION;
-    ActorValueInfo* pAGILITY;
-    ActorValueInfo* pAIM_STABILITY;
-    ActorValueInfo* pALCHEMY;
-    ActorValueInfo* pANIMATION_MULT;
-    ActorValueInfo* pARMOR_PERKS;
-    ActorValueInfo* pASSISTANCE;
-    ActorValueInfo* pATTACK_DAMAGE_MULT;
-    ActorValueInfo* pBLINDNESS;
-    ActorValueInfo* pBLOCK;
-    ActorValueInfo* pBLOODY_MESS;
-    ActorValueInfo* pBOW_SPEED_BONUS;
-    ActorValueInfo* pBOW_STAGGER_BONUS;
-    ActorValueInfo* pBRAIN_CONDITION;
-    ActorValueInfo* pCARRY_WEIGHT;
-    ActorValueInfo* pCHARISMA;
-    ActorValueInfo* pCOMBAT_HEALTH_REGEN_MULT;
-    ActorValueInfo* pCONFIDENCE;
-    ActorValueInfo* pCRITICAL_CHANCE;
-    ActorValueInfo* pDAMAGE_RESISTANCE;
-    ActorValueInfo* pDEAFNESS;
-    ActorValueInfo* pENCHANTING;
-    ActorValueInfo* pENDURANCE;
-    ActorValueInfo* pENDURANCE_CONDITION;
-    ActorValueInfo* pEXPERIENCE;
-    ActorValueInfo* pHEALTH;
-    ActorValueInfo* pHEAL_RATE_MULT;
-    ActorValueInfo* pIDLE_CHATTER_TIME_MIN;
-    ActorValueInfo* pIDLE_CHATTER_TIME_MAX;
-    ActorValueInfo* pIGNORE_CRIPPLED_LIMBS;
-    ActorValueInfo* pINTELLIGENCE;
-    ActorValueInfo* pINVISIBILITY;
-    ActorValueInfo* pKARMA;
-    ActorValueInfo* pLEFT_ATTACK_CONDITION;
-    ActorValueInfo* pLEFT_ITEM_CHARGE;
-    ActorValueInfo* pLEFT_MOBILITY_CONDITION;
-    ActorValueInfo* pLEFT_WEAPON_SPEED_MULT;
-    ActorValueInfo* pLOCKPICKING;
-};
 
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 
 class IAnimationGraphManagerHolder {
@@ -105,11 +61,6 @@ public:
 };
 
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-    float GetClampedActorValue(const ActorValueInfo& arInfo) const;
-};
 
 class TESObjectREFR
     : public TESForm
@@ -123,7 +74,6 @@ class TESObjectREFR
 {
 };
 
-class Actor : public TESObjectREFR {};
 
 class TBO_InstanceData : public BSIntrusiveRefCounted {
 public:
@@ -291,11 +241,6 @@ struct HUDModeType {
     BSFixedString Name;
 };
 
-template <class T>
-struct BSTOptional {
-    T Value;
-    bool bHasValue;
-};
 
 class GameMenuBase : public IMenu {
 public:
@@ -467,16 +412,6 @@ public:
 } // namespace Scaleform
 
 
-// src: PC_PDB_2019 (BSSoundHandle)
-class BSSoundHandle
-{
-public:
-    bool Play();
-
-    unsigned int iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
-};
 
 namespace UIUtils
 {

@@ -13,15 +13,35 @@
 #include "BSFixedString.h"
 #include "shared/NiColorA.h"
 #include "fields/NiColorInterpolator.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiColorData.h"
+#include "types/NiRTTI.h"
+#include "types/NiNode.h"
+#include "types/NiSwitchNode.h"
+#include "types/BSFadeNode.h"
+#include "types/BSMultiBoundNode.h"
+#include "types/BSGeometry.h"
+#include "types/NiTriStrips.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/NiGeometry.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiParticles.h"
+#include "types/NiParticleSystem.h"
+#include "types/BSLines.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/NiStream.h"
+#include "types/NiColorKey.h"
 
 // @f4 0x141c1ed20
 namespace ns_NiColorInterpolator_CopyMembers {
-class NiCloningProcess;
 
 
 
 class NiColorInterpolator;
-struct NiColorData;
 
 class NiKeyBasedInterpolator
 {
@@ -44,9 +64,6 @@ public:
     uint32_t m_uiLastIdx;
 };
 
-struct NiColorData : NiRefObject
-{
-};
 
 // src: PC_PDB_2019 0x141c1ed20 (function name)
 // src: PDB 1.10.155 (parameter names, class names, member names, member types, base classes)
@@ -70,30 +87,11 @@ namespace ns_NiColorInterpolator_LoadBinary {
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
 class NiStream;
 
 
@@ -124,10 +122,6 @@ public:
     void NiKeyBasedInterpolator_LoadBinary(NiStream& stream);   // NiKeyBasedInterpolator::LoadBinary, the base class's own
 };
 
-// src: RTTI (NiColorData)
-class NiColorData : public NiObject
-{
-};
 
 // src: RTTI (NiColorInterpolator); its fields as the NIF format names them (NifTools nif.xml).
 class NiColorInterpolator : public NiKeyBasedInterpolator
@@ -164,71 +158,12 @@ namespace ns_NiColorInterpolator_RegisterStreamables {
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
-class NiStream;
 
-// Gamebryo's base object: its virtual slots 00-1F after CommonLibF4 NiObject.h and NiRefObject.h.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual NiTriStrips* IsTriStrips();
-    virtual BSTriShape* IsTriShape();
-    virtual BSDynamicTriShape* IsDynamicTriShape();
-    virtual BSSegmentedTriShape* IsSegmentedTriShape();
-    virtual BSSubIndexTriShape* IsSubIndexTriShape();
-    virtual NiGeometry* IsNiGeometry();
-    virtual NiTriBasedGeom* IsNiTriBasedGeom();
-    virtual NiTriShape* IsNiTriShape();
-    virtual NiParticles* IsParticlesGeom();
-    virtual NiParticleSystem* IsParticleSystem();
-    virtual BSLines* IsLinesGeom();
-    virtual NiLight* IsLight();
-    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
-    virtual NiObject* CreateClone(NiCloningProcess& cloneData);
-    virtual void LoadBinary(NiStream& stream);
-    virtual void LinkObject(NiStream& stream);
-    virtual bool RegisterStreamables(NiStream& stream);
-    virtual void SaveBinary(NiStream& stream);
-    virtual bool IsEqual(NiObject* object);
-
-    unsigned char unknown008[0x8];
-};
 
 // src: RTTI (NiKeyBasedInterpolator)
 class NiKeyBasedInterpolator : public NiObject
@@ -237,10 +172,6 @@ public:
     bool NiKeyBasedInterpolator_RegisterStreamables(NiStream& stream);   // NiKeyBasedInterpolator::RegisterStreamables, the base class's own
 };
 
-// src: RTTI (NiColorData)
-class NiColorData : public NiObject
-{
-};
 
 // src: RTTI (NiColorInterpolator); the data field as the NIF format names it (NifTools nif.xml).
 class NiColorInterpolator : public NiKeyBasedInterpolator
@@ -269,56 +200,15 @@ namespace ns_NiColorInterpolator_SaveBinary {
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
-class NiStream;
 
 
 
 
-// Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
-// declared in reverse, the order Visual C++ gives their slots).
-class NiStream
-{
-public:
-    virtual ~NiStream();
-    virtual bool Load(const char* fileName);
-    virtual bool Load(char* buffer, uint64_t bufferSize);
-    virtual bool Load(NiBinaryStream* input);
-    virtual bool Save(const char* fileName);
-    virtual bool Save(char*& buffer, uint64_t& bufferSize);
-    virtual bool Save(NiBinaryStream* output);
-    virtual bool RegisterFixedString(const BSFixedString& string);
-    virtual bool RegisterSaveObject(NiObject* object);
-    virtual void ChangeObject(NiObject* newObject);
-    virtual uint32_t GetLinkIDFromObject(const NiObject* object) const;
-    virtual void SaveLinkID(const NiObject* object);
-
-    unsigned char unknown008[0x398];
-    NiBinaryStream* ostr;        // src: CommonLibF4 NiStream.h
-};
 
 // Layout after CommonLibF4 NiColor.h.
 class NiColorA
@@ -340,10 +230,6 @@ public:
     void NiKeyBasedInterpolator_SaveBinary(NiStream& stream);   // NiKeyBasedInterpolator::SaveBinary, the base class's own
 };
 
-// src: RTTI (NiColorData)
-class NiColorData : public NiObject
-{
-};
 
 // src: RTTI (NiColorInterpolator); its fields as the NIF format names them (NifTools nif.xml).
 class NiColorInterpolator : public NiKeyBasedInterpolator
@@ -438,18 +324,7 @@ static_assert(sizeof(NiKeyBasedInterpolator) == 24, "layout");
 
 extern const NiColorA NiInterpolator_INVALID_COLORA;
 
-class NiColorData;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() {}
-    NiPointer(T* ptr) : m_ptr(ptr) {}
-
-private:
-    T* m_ptr;
-};
 
 class NiColorInterpolator : public NiKeyBasedInterpolator
 {
@@ -606,7 +481,6 @@ namespace ns_NiColorInterpolator_GetKeyCount {
 
 // src: RTTI (NiColorData); its key group as the NIF format describes it (src: nif.xml (NifTools), KeyGroup: Num Keys,
 // Interpolation, Keys).
-class NiColorKey;
 class NiColorData : public NiObject
 {
 public:
@@ -643,7 +517,6 @@ namespace ns_NiColorInterpolator_GetKeyType {
 
 // src: RTTI (NiColorData); its key group as the NIF format describes it (NifTools nif.xml: Num Keys, Interpolation,
 // Keys), with the size in bytes of one key after them.
-class NiColorKey;
 class NiColorData : public NiObject
 {
 public:
@@ -688,7 +561,6 @@ namespace ns_NiColorInterpolator_GetKeyArray {
 
 // src: RTTI (NiColorData); its key group as the NIF format describes it (src: nif.xml (NifTools), KeyGroup: Num Keys,
 // Interpolation, Keys).
-class NiColorKey;
 class NiColorData : public NiObject
 {
 public:
@@ -725,7 +597,6 @@ namespace ns_NiColorInterpolator_GetKeyStride {
 
 // src: RTTI (NiColorData); its key group as the NIF format describes it (NifTools nif.xml: Num Keys, Interpolation,
 // Keys), with the size in bytes of one key after them.
-class NiColorKey;
 class NiColorData : public NiObject
 {
 public:
@@ -763,15 +634,6 @@ namespace ns_NiColorInterpolator_GuaranteeTimeRange {
 
 // src: RTTI (NiColorData); its key group as the NIF format describes it (src: nif.xml (NifTools), KeyGroup: Num Keys,
 // Interpolation, Keys).
-class NiColorKey;
-class NiColorData : public NiObject
-{
-public:
-    uint32_t numKeys;
-    unsigned char unknown014[0x4];
-    NiColorKey* keys;
-    uint32_t interpolation;
-};
 
 // Makes a color data's keys cover a time range.
 void NiColorData_GuaranteeKeysAtStartAndEnd(NiColorData* data, float start, float end);
@@ -918,7 +780,6 @@ void* ScalarDeletingDestructor(NiColorInterpolatorDtorView* object, unsigned int
 
 // @f4 0x141c1f750
 namespace ns_NiColorInterpolator_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiColorInterpolator_ms_RTTI;
 
 class NiColorInterpolator {

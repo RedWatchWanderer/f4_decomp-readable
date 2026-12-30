@@ -16,6 +16,10 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "shared/BSTArrayIterator.h"
+#include "types/CombatBehaviorController.h"
+#include "types/CombatBlackboard.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingCell.h"
 
 // @f4 0x14089d760
 namespace ns_CombatController_ChangeProcessLevel {
@@ -120,7 +124,6 @@ struct ActorRef {
   }
 };
 class CombatGroup;
-class CombatBehaviorController;
 class TaskQueueInterface;
 enum PROCESS_TYPE { PROCESS_HIGH };
 class CombatBlackboard;
@@ -393,8 +396,6 @@ public:
 };
 class CombatState;
 class CombatInventory;
-class CombatBlackboard;
-class CombatBehaviorController;
 class CombatController {
 public:
     uint64_t eventSource[8];
@@ -581,8 +582,6 @@ struct ActorRef {
   }
 };
 
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingLocation {
 public:
   NiPoint3 point;

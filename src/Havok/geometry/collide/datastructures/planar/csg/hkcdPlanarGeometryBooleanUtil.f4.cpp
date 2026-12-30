@@ -3,15 +3,12 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <intrin.h>
+#include "types/hkcdPlanarCsgOperand.h"
+#include "types/hkcdPlanarGeometry.h"
 
 // @f4 0x141fe9820
 namespace ns_hkcdPlanarGeometryBooleanUtil_setOperatorsForInPlaceMerge {
-// Reference-counted object the CSG boolean utilities merge.
-class hkcdPlanarCsgOperand : public hkReferencedObject   // src: PDB 1.10.155
-{
-};
 
-struct hkcdPlanarGeometry;   // src: PDB 1.10.155
 
 struct hkcdPlanarGeometryBooleanUtil   // src: PDB 1.10.155
 {
@@ -52,10 +49,6 @@ struct hkcdBspBooleanImpl : hkcdPlanarGeometryBooleanUtil::BooleanState   // src
     hkRefPtr<hkcdPlanarCsgOperand> m_result[2];              // 0x20
 };
 
-struct hkcdPlanarGeometry   // src: PDB 1.10.155
-{
-    char m_data[0x30];
-};
 
 void hkcdBspBooleanImpl_setOperatorsForInPlaceMerge(hkcdBspBooleanImpl* state, hkcdPlanarCsgOperand* inputOutputOperand, hkcdPlanarGeometry& commonGeom);
 
@@ -293,7 +286,6 @@ void hkcdBspBooleanImpl::setOperatorsForInPlaceMerge(hkcdPlanarCsgOperand* input
 
 // @f4 0x141fed4e0
 namespace ns_hkcdBspBooleanImpl_ctor {
-struct hkcdPlanarCsgOperand : hkReferencedObject {};
 struct hkcdConvexCellsTree3D;
 struct hkcdConvexCellsTree2D;
 struct hkcdBspBooleanImpl {
@@ -316,9 +308,6 @@ hkcdBspBooleanImpl::hkcdBspBooleanImpl() : m_operandToMerge(0), m_regions(0), m_
 namespace ns_hkcdBspBooleanImpl_dtor {
 
 
-class hkcdPlanarCsgOperand : public hkReferencedObject
-{
-};
 
 class hkcdConvexCellsTree3D;
 class hkcdConvexCellsTree2D;

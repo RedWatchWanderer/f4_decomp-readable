@@ -13,6 +13,9 @@
 #include "MemoryManager.h"
 #include "TESFileContainer.h"
 #include "fields/BGSLocation.h"
+#include "Actor.h"
+#include "types/ENCOUNTER_ZONE_GAME_DATA.h"
+#include "types/BGSLocation.h"
 
 // @f4 0x1403726a0
 namespace ns_BGSEncounterZone_lambda_3763db3e_ctor {
@@ -554,10 +557,6 @@ void BGSEncounterZone_SetZoneLevel(Object* apThis, unsigned short auiArg1)
 
 // @f4 0x140372d70
 namespace ns_BGSEncounterZone_GetCalcedZoneLevel {
-class Actor {
-public:
-    uint16_t GetLevel() const;
-};
 
 extern Actor* pPlayer_2;
 extern float fLevelScalingMult_uValue_str;
@@ -574,10 +573,6 @@ struct ENCOUNTER_ZONE_DATA {
     bool MatchesPlayerBelowMinimum() const { return (flags & 2) != 0; }
 };
 
-struct ENCOUNTER_ZONE_GAME_DATA {
-    uint32_t detachTime, attachTime, resetTime;
-    uint16_t level;
-};
 
 class BGSEncounterZone : public TESForm {
     ENCOUNTER_ZONE_DATA Data;
@@ -791,13 +786,6 @@ public:
     uint32_t changeFlags;   // the form's change flags in this save
 };
 
-struct ENCOUNTER_ZONE_GAME_DATA
-{
-    uint32_t detachTime;
-    uint32_t attachTime;
-    uint32_t resetTime;
-    uint16_t zoneLevel;
-};
 
 // src: RTTI (TESForm)
 class TESForm
@@ -1013,7 +1001,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_BGSLocation_DEFINED
 #define F4_FORM_REFERENCE_BGSLocation_DEFINED
-class BGSLocation : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);
@@ -1205,7 +1192,6 @@ public:
     TESForm() { TESForm_ctor(this); }
 };
 
-class BGSLocation;
 struct ENCOUNTER_ZONE_DATA {
     TESForm* zoneOwner;
     BGSLocation* location;
@@ -1213,10 +1199,6 @@ struct ENCOUNTER_ZONE_DATA {
     unsigned char flags;
     signed char maxLevel;
     ENCOUNTER_ZONE_DATA() : zoneOwner(0), location(0), ownerRank(0), minLevel(0), flags(0), maxLevel(0) {}
-};
-struct ENCOUNTER_ZONE_GAME_DATA {
-    unsigned detachTime, attachTime, resetTime;
-    unsigned short zoneLevel;
 };
 class BGSEncounterZone : public TESForm {
 public:

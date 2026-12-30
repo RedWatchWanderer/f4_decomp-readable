@@ -11,11 +11,25 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <new>
+#include "types/BGSLocation.h"
+#include "types/BSCullingProcess.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSGrassManager.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "types/DynamicNavmesh.h"
+#include "types/NavMeshObstacleManager.h"
+#include "types/CombatManager.h"
+#include "types/ShadowSceneNode.h"
+#include "types/BSInputEnableManager.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/CombatObjectBase.h"
+#include "BSTEventSource.h"
 
-class BGSLocation;
 class TESWorldSpace;
 class TESQuest;
-class BSCullingProcess;
 
 namespace BSContainer {
     enum ForEachResult {
@@ -60,10 +74,6 @@ struct Block1000 {
 class PlayerCharacter : public Actor {
 };
 
-class ExtraDataList {
-public:
-    unsigned int GetTransCellCount() const;
-};
 
 class bhkWorld;
 
@@ -180,20 +190,12 @@ public:
     void ClearUnusedModels(bool abUnk);
 };
 
-class BGSGrassManager {
-public:
-    void ProcessAttachQueue();
-};
 
 class VATS {
 public:
     void ClearCommandList();
 };
 
-class BGSLocation {
-public:
-    void HandleLocationLoad();
-};
 
 class BGSTerrainManager {
 public:
@@ -400,10 +402,6 @@ struct WorldWriteLocker {
     int iMode;
 };
 
-class BSTArrayIteratorBase {
-public:
-    ~BSTArrayIteratorBase() {}
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
@@ -449,15 +447,7 @@ public:
     static void GetProxies(BSScrapArray<NiPointer<bhkCharProxyController> >& arProxies);
 };
 
-class DynamicNavmesh {
-public:
-    void ForceUpdate();
-};
 
-class NavMeshObstacleManager {
-public:
-    void ForceUpdateAllObstacles();
-};
 
 class BSPathManager;
 extern uint32_t BSPathManager_QInstance_local_static_guard;
@@ -485,15 +475,7 @@ public:
     uint64_t pImpl;
 };
 
-class CombatManager {
-public:
-    void EndLoadGame();
-};
 
-class ShadowSceneNode {
-public:
-    void ProcessQueuedLights(BSCullingProcess* apCuller);
-};
 
 class NiObjectGarbage {
 public:
@@ -541,10 +523,6 @@ public:
     void EndSaveLoad();
 };
 
-class BSInputEnableManager {
-public:
-    void EndSaveLoad();
-};
 
 namespace BGSWaterCollisionManager {
     class BGSWaterUpdateI {
@@ -553,11 +531,7 @@ namespace BGSWaterCollisionManager {
     };
 }
 
-struct BSTScatterTableDefaultKVStorage {};
-struct BSTSetKeyValuePolicy {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class K, class V, class S> struct BSTScatterTableEntry {};
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, class S, class H, class A, int N> struct BSTScatterTableTraits {};
 
 struct BSTSetEntry {
@@ -645,7 +619,6 @@ public:
     }
 };
 
-class CombatObjectBase;
 
 typedef BSTScatterTableTraits<uint64_t, NiPointer<CombatObjectBase>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<uint64_t>,
     BSTScatterTableHeapAllocator<BSTScatterTableEntry<uint64_t, NiPointer<CombatObjectBase>, BSTScatterTableDefaultKVStorage> >, 8> CombatObjectMapTraits;
@@ -712,8 +685,6 @@ namespace BSGraphics {
 void BSGraphics_Renderer_Lock(BSGraphics::Renderer* apRenderer);
 void BSGraphics_Renderer_Unlock(BSGraphics::Renderer* apRenderer);
 
-template <class T>
-class BSTEventSource;
 
 struct EndLoadGameEvent {
 };

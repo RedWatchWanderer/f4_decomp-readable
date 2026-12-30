@@ -11,6 +11,8 @@
 #include "shared/NiRefObj.h"
 #include "BSPointerHandle.h"
 #include "fields/ScriptEffect.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/Script.h"
 
 // @f4 0x140c7eaf0
 namespace ns_ScriptEffect_lambda_3917b636_operator_call {
@@ -215,7 +217,6 @@ namespace ns_ScriptEffect_SaveGame {
 // src: PC_PDB_2019 0x140c7eec0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and parameter names, bases, slots, layouts, the save helpers' layering)
 
-class BGSLoadFormBuffer;
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, the SaveData overload used here
 // and SaveSimpleData, with their parameters); SaveData writes a value of its own size directly and hands any other
@@ -267,7 +268,6 @@ public:
     void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 };
 
-class Script;
 
 // src: PDB 1.10.155 (the virtual destructor, slots 1 to 10, SaveGame and LoadGame in slots 11 and 12; the size, 0x98)
 class ActiveEffect

@@ -348,7 +348,6 @@ void hkbCharacterData::getBoneAttachment(int index, hkaBoneAttachment &attachmen
 }   // namespace ns_hkbCharacterData_getBoneAttachment
 
 // @f4 0x14198e1a0
-namespace ns_hkbCharacterControllerSetup_dtor {
 // src: PC_PDB_2019 0x14198e1a0
 
 
@@ -380,4 +379,3 @@ public:
 hkbCharacterControllerSetup::~hkbCharacterControllerSetup()
 {
 }
-}   // namespace ns_hkbCharacterControllerSetup_dtor

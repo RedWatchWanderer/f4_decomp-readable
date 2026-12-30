@@ -33,6 +33,9 @@
 #include "AITimer.h"
 #include "fields/CombatBehaviorThread.h"
 #include "fields/CombatBehaviorTreeNode.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatBehaviorContextBlock.h"
+#include "types/BGSLoadGameBuffer.h"
 
 // @f4 0x1410f1750
 namespace ns_CombatBehaviorBlock_lambda_3763db3e_ctor {
@@ -229,7 +232,6 @@ namespace ns_CombatBehaviorBash_Update {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
 class Actor;
-class CombatBehaviorTreeNode;
 template <int A, int B> class BSUntypedPointerHandle;
 template <class T> class NiPointer;
 
@@ -4000,7 +4002,6 @@ public:
 };
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 inline CombatBehaviorThread* CombatBehaviorThread::Current(){return CombatBehaviorController_pCurrentThread;}
-class CombatBehaviorContextBlock {};
 template<class Context, class FunctionType> class CombatBehaviorMemberFunc {
 public:
     FunctionType Function;
@@ -4287,7 +4288,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 };
 
 // src: RTTI (class key)
-class BGSLoadGameBuffer;
 
 // class key unknown (no RTTI)
 class AITimer {

@@ -31,6 +31,18 @@
 #include "shared/BGSEquipIndex.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "fields/ButtonEvent.h"
+#include "types/BSInputDeviceManager.h"
+#include "types/TBO_InstanceData.h"
+#include "types/PlayerControls.h"
+#include "types/MagicCaster.h"
+#include "types/ActorMagicCaster.h"
+#include "ActorValue.h"
+#include "AIProcess.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "types/ButtonEvent.h"
+#include "types/IDEvent.h"
+#include "types/VATS.h"
 
 // @f4 0x140f42340
 namespace ns_HeldStateHandler_UpdateHeldStateActive {
@@ -785,7 +797,6 @@ public:
     NiPoint2 lookInputOffset;
     void ProcessLookInput(NiPoint2 &arInput, NiPoint2 *apLookNormalized);
 };
-class BSInputDeviceManager;
 extern bool BSInputDeviceManager_QUsingGamepad(const BSInputDeviceManager *self);
 namespace BSSpring {
 template <class T> class SpringState {
@@ -994,14 +1005,6 @@ class TESBoundObject
 };
 
 
-// src: PC_PDB_2019 (TBO_InstanceData: intrusively counted, count at +8, virtual destructor in slot 0)
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    volatile long uiRefCount;   // 0x08
-};
 
 // src: PC_PDB_2019 (BGSObjectInstanceT: the object and its instance data)
 template <class T>
@@ -1012,9 +1015,6 @@ public:
     TBO_InstanceData* spInstanceData;
 };
 
-class PlayerControls
-{
-};
 
 
 // src: PC_PDB_2019 (PlayerCharacter; IsInCombat is vftable slot 254, +0x7f0)
@@ -1403,13 +1403,6 @@ public:
   bool IsSelfTargetedOnly();
 };
 
-class MagicCaster {
-public:
-  virtual ~MagicCaster();
-  virtual void CasterVirtual1(); virtual void CasterVirtual2(); virtual void CasterVirtual3(); virtual void CasterVirtual4(); virtual void CasterVirtual5(); virtual void CasterVirtual6(); virtual void CasterVirtual7(); virtual void CasterVirtual8(); virtual void CasterVirtual9(); virtual void CasterVirtual10(); virtual void CasterVirtual11(); virtual void CasterVirtual12(); virtual void CasterVirtual13(); virtual void CasterVirtual14(); virtual void CasterVirtual15(); virtual void CasterVirtual16(); virtual void CasterVirtual17(); virtual void CasterVirtual18(); virtual void CasterVirtual19(); virtual void CasterVirtual20(); virtual void CasterVirtual21();
-  virtual MagicSystem::CastingSource GetCastingSource() const;
-};
-class ActorMagicCaster : public MagicCaster {};
 
 class ActorState {
 public:
@@ -1875,17 +1868,12 @@ struct ObjectInstance {
 };
 
 class ActorValueInfo;
-struct ActorValue {
-    uint8_t unk00[0x190];
-    ActorValueInfo* pPOWER_ARMOR_BATTERY;
-};
 
 struct PowerArmorComponent {
     virtual void Unk00();
     virtual float SetValue(void* value);
 };
 
-class AIProcess;
 struct Actor {
     virtual void Unk000() = 0; virtual void GetFormComponentType() = 0; virtual void InitializeDataComponent() = 0; virtual void ClearDataComponent() = 0;
     virtual void InitComponent() = 0; virtual void Unk028() = 0; virtual void Unk030() = 0; virtual void InitializeData() = 0;
@@ -2245,9 +2233,7 @@ public:
     BSUntypedPointerHandle() {}
     BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : value(other.value) {}
 };
-template<class T, class H> class BSPointerHandle : public H {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
-class HandleManager;
 struct HandleEntry {
   unsigned state;
   BSHandleRefObject *object;
@@ -2530,14 +2516,6 @@ extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern void* pPlayer_2;
 
 
-struct ButtonEvent
-{
-    unsigned char pad00[0x24];
-    unsigned int eHandled;
-    unsigned char pad28[0x10];
-    float fValue;
-    float fHeldDownSecs;
-};
 
 struct InputLayer
 {
@@ -2732,10 +2710,6 @@ private:
     const char* data;
 };
 
-// src: PC_PDB_2019 for the event types and button fields; reasoned names for the predicates.
-class IDEvent {
-    std::aligned_storage<56, 8>::type eventData;
-};
 
 class ButtonEvent : public IDEvent {
 public:
@@ -3367,7 +3341,6 @@ public:
   MagicItem *selectedSpell[4];
 };
 class PlayerCharacter : public Actor {};
-class VATS;
 
 class ButtonEvent {
 public:
@@ -3561,7 +3534,6 @@ class BGSEquipType {
 public:
   static short GetEquipTypeID(TESForm *);
 };
-class BSInputDeviceManager;
 extern bool BSInputDeviceManager_IsGamepadConnected(BSInputDeviceManager const *);
 extern BSInputDeviceManager *BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 extern PlayerCharacter *pPlayer_2;

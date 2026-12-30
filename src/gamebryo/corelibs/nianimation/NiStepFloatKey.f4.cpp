@@ -4,6 +4,7 @@
 #include <new>
 #include <string.h>
 #include "NiPoint3.h"
+#include "types/NiStream.h"
 
 // @f4 0x141c50dc0
 namespace ns_NiStepFloatKey_CreateFromStream {
@@ -13,7 +14,6 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(char* manager, unsigned int* state) throw();
 void* MemoryManager_Allocate(void* manager, unsigned long long size, unsigned int alignment, bool aligned) throw();
 
-class NiStream;
 
 class NiAnimationKey
 {

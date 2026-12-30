@@ -14,6 +14,13 @@
 #include "shared/ManagedObject.h"
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
+#include "types/UI.h"
+#include "shared/SWFToCodeFunctionHandler.h"
+#include "types/BSInputDeviceManager.h"
+#include "types/MenuOpenCloseEvent.h"
+#include "types/ControlMap.h"
+#include "types/MenuCursor.h"
+#include "types/PipboyDataManager.h"
 
 // @f4 0x140b92f20
 namespace ns_PipboyMenu_lambda_3917b636_operator_call {
@@ -480,13 +487,7 @@ void PipboyMenu_dtor(PipboyMenu* apThis)
 
 // @f4 0x140b93c10
 namespace ns_PipboyMenu_PreDisplay {
-class BSFixedString;
 
-// src: modding community (UI: the menu manager; GetMenuOpen is UI::GetMenuOpen)
-class UI {
-public:
-    bool GetMenuOpen(const BSFixedString& menu);
-};
 
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;  // the UI singleton (modding community: UI::GetSingleton)
 
@@ -622,10 +623,6 @@ bool PipboyMenu_CanAdvanceMovie()
 
 // @f4 0x140b93d30
 namespace ns_PipboyMenu_MapCodeObjectFunctions {
-class SWFToCodeFunctionHandler {
-public:
-    void MapCodeMethodToASFunction(const char* name, unsigned id);
-};
 
 class PipboyMenu : public SWFToCodeFunctionHandler {
 public:
@@ -796,7 +793,6 @@ public:
     virtual void OnThumbstickEvent(const ThumbstickEvent* event);
 };
 
-class BSInputDeviceManager;
 
 // src: reasoned name (gamepad availability is queried before examining an item)
 class BSGamepadDevice
@@ -1265,7 +1261,6 @@ extern "C" void IMenu_SetMenuCanBeVisible(void*, bool);
 extern "C" int atexit(void (*)());
 
 enum BSEventNotifyControl { kContinue = 0 };
-class MenuOpenCloseEvent { public: BSFixedString MenuName; bool bOpening; };
 class PipboyMenu {
 public:
     virtual BSEventNotifyControl ProcessEvent(MenuOpenCloseEvent const& arEvent, BSTEventSource<MenuOpenCloseEvent>*);
@@ -1416,26 +1411,9 @@ namespace UserEvents
     enum INPUT_CONTEXT_ID { kContextPipboy = 5 };
 }
 
-class ControlMap
-{
-public:
-    void PushInputContext(UserEvents::INPUT_CONTEXT_ID aeContext);
-    bool PopInputContext(UserEvents::INPUT_CONTEXT_ID aeContext);
-};
 
-class UI
-{
-public:
-    void RefreshCursor();
-};
 
-class MenuCursor
-{
-public:
-    void CenterCursor();
-};
 
-class BSInputDeviceManager;
 bool BSInputDeviceManager_QUsingGamepad(BSInputDeviceManager* self);
 
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -1637,7 +1615,6 @@ public:
 };
 
 // src: PC_PDB_2019 (class name)
-class PipboyDataManager;
 
 // Releases the data bindings registered for a sub-menu of the given page slot.
 void PipboyDataManager_UnregisterSink(PipboyDataManager* manager, PipboySubMenu* menu, uint32_t slot);
@@ -1708,12 +1685,6 @@ namespace UserEvents {
     };
 }
 
-// src: PC_PDB_2019 (class name)
-class ControlMap {
-public:
-    // src: PC_PDB_2019 0x141b28690
-    bool PopInputContext(UserEvents::INPUT_CONTEXT_ID context);
-};
 
 extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
@@ -1984,7 +1955,6 @@ public:
     uint8_t _3DModelManager_DisableInputUserCount;  // +0x128
 };
 
-class PipboyDataManager;
 
 extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern PipboyDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;

@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include "BaseFormComponent.h"
+#include "types/BGSPropertySheet.h"
 
 // @f4 0x140054d30
 namespace ns_BGSPropertySheet_dtor {
@@ -189,8 +190,6 @@ bool BGSPropertySheet_lambda_4ec7a831_helper_func_cdecl(void** handle)
 }   // namespace ns_BGSPropertySheet_lambda_4ec7a831_helper_func_cdecl
 
 // @f4 0x140054f70
-namespace ns_BGSPropertySheet_scalar_deleting_dtor {
-class BGSPropertySheet : public BaseFormComponent { public: virtual void vf2(); };
 
 extern "C" void BGSTypedFormValuePair_Clear(void*);
 extern int MemoryManager_Instance_uiinitFence;
@@ -210,7 +209,6 @@ BGSPropertySheet* BGSPropertySheet_scalar_deleting_dtor(BGSPropertySheet* self, 
     }
     return self;
 }
-}   // namespace ns_BGSPropertySheet_scalar_deleting_dtor
 
 // @f4 0x140054fe0
 // Does nothing (an empty override or callback).

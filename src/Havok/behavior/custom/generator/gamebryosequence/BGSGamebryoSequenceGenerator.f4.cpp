@@ -34,7 +34,6 @@ BGSGamebryoSequenceGenerator::BGSGamebryoSequenceGenerator(hkFinishLoadedObjectF
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x14171da00
-namespace ns_BGSGamebryoSequenceGenerator_dtor {
 struct BGSGamebryoSequenceTrigger {
     uint64_t m_unk00;
     uint64_t m_unk08;
@@ -82,4 +81,3 @@ public:
 BGSGamebryoSequenceGenerator::~BGSGamebryoSequenceGenerator()
 {
 }
-}   // namespace ns_BGSGamebryoSequenceGenerator_dtor

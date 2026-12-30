@@ -1,21 +1,13 @@
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkaAnimatedReferenceFrame.h"
+#include "types/hkaAnimation.h"
 
-class hkaAnimatedReferenceFrame;
 class hkaAnnotationTrack;
 
 
 
-class hkaAnimation : public hkReferencedObject
-{
-    int m_type;
-    float m_duration;
-    int m_numberOfTransformTracks;
-    int m_numberOfFloatTracks;
-    hkaAnimatedReferenceFrame* m_extractedMotion;
-    hkArray<hkaAnnotationTrack, hkContainerHeapAllocator> m_annotationTracks;
-};
 
 class hkaSplineCompressedAnimation : public hkaAnimation
 {

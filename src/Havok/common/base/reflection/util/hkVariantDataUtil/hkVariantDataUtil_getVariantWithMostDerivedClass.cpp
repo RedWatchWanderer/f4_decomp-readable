@@ -1,16 +1,10 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkClassNameRegistry.h"
+#include "types/hkClass.h"
 
 class hkVtableClassRegistry;
-class hkClassNameRegistry;
 
-// Havok 2014.1 hkClass.h, only what this function uses.
-class hkClass
-{
-	public:
-		const char* getName() const;
-		hkBool hasVtable() const;
-};
 
 // hkError::messageWarning (name missing from the shared map)
 int hkError_messageWarning(int id, const char* description, const char* file, int line);

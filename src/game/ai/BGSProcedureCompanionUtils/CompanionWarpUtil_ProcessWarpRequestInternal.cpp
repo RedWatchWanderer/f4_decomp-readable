@@ -22,9 +22,9 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "IMovementInterface.h"
+#include "types/ActorMover.h"
 
 class TESObjectCELL;
-class ActorMover;
 class BSNavmesh;
 class BSNavmeshInfo;
 class Actor;
@@ -270,11 +270,6 @@ public:
     ActorState MovementState;
 };
 
-class ActorMover
-{
-public:
-    void ClearPath();
-};
 
 class IPathingWaterHeight
 {

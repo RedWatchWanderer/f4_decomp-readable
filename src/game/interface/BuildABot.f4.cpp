@@ -29,6 +29,14 @@
 #include "NiPointer.h"
 #include "BSTSingletonImplicit.h"
 #include "AIProcess.h"
+#include "types/BSInputEventReceiver.h"
+#include "types/BaseExtraList.h"
+#include "types/BGSObjectInstanceExtra.h"
+#include "types/TESObjectCELL.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BSFadeNode.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x1409e6e20
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -304,7 +312,6 @@ inline void GeometrySet::Clear() {
   uiLastFree = uiSize;
 }
 
-class BSInputEventReceiver;
 class BSInputEventQueue {
 public:
   void RestartTimeCount(BSInputEventReceiver &arReceiver);
@@ -689,20 +696,6 @@ namespace ns_BuildABot_BuildModTree {
 
 class TESActorBase;
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRef()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long refCount;
-};
 
 
 class BSAutoReadLock
@@ -718,16 +711,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class BSExtraData;
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char aeType) const;
-
-    BSExtraData* pHead;
-    void* pTail;
-    void* pPresence;
-};
 
 class ExtraDataList
 {
@@ -809,27 +792,7 @@ public:
     ExtraDataList* spExtraList;
 };
 
-class Actor : public TESObjectREFR
-{
-public:
-    void CastPermanentMagic(bool abForceAdd, bool abInitial);
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRef();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T>
 class BSPointerHandle
@@ -1108,24 +1071,10 @@ void BuildABot_UpdateActorModEffects(Actor& arRobot) {
 // @f4 0x1409eb680
 namespace ns_BuildABot_UpdateRobotAndModTreeSelection {
 class BGSInventoryList;
-class BGSObjectInstanceExtra;
 class TESBoundObject;
 class TESFile;
-class TESObjectCELL;
-struct LOADED_REF_DATA;
 
 
-// src: PC_PDB_2019, with layout inferred from the extra-data lookup.
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(uint8_t type) const;
-
-private:
-    BSExtraData* head;
-    BSExtraData** tail;
-    uint8_t* presenceBits;
-};
 
 // src: reasoned from the scoped read lock in the extra-data lookup.
 template <class T>
@@ -1152,7 +1101,6 @@ public:
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 
@@ -1294,16 +1242,12 @@ struct NiAVObject {
   char base[0x28];
   NiNode *parent;
 };
-struct BSFadeNode {
-  void UpdateGeomArray(int);
-};
 struct ChunkQueueCopy : ChunkQueue<NiAVObject *> {
   ~ChunkQueueCopy();
 };
 struct LocalChunkQueue : ChunkQueue<BSFadeNode *> {
   ~LocalChunkQueue();
 };
-class BGSObjectInstanceExtra;
 namespace BGSMod {
 namespace Attachment {
 class Mod;
@@ -1349,7 +1293,6 @@ namespace ns_BuildABot_SwapMods {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 class TESObjectCELL;
-struct LOADED_REF_DATA;
 class BGSInventoryList;
 
 namespace BSCRC32 {
@@ -1381,15 +1324,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class BSExtraData;
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(unsigned char aeType) const;
-
-    BSExtraData* pHead;
-    void* pTail;
-    void* pPresence;
-};
 
 class ExtraDataList {
 public:
@@ -1781,7 +1715,6 @@ public:
     iterator end() { return iterator(this->size == 0 ? 0 : static_cast<T*>(this->data) + this->size); }
 };
 
-class BGSKeyword;
 
 namespace BuildABot
 {

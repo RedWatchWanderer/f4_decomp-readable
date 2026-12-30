@@ -11,13 +11,20 @@
 #include <intrin.h>
 #include "shared/BSTArrayIterator.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSLocation.h"
+#include "types/BGSQuestInstanceText.h"
+#include "types/TESContainer.h"
+#include "types/TESObjectCELL.h"
+#include "types/ExtraTextDisplayData.h"
+#include "types/BaseExtraList.h"
+#include "types/BGSPrimitive.h"
+#include "types/INSTANCE_FILTER.h"
+#include "types/BGSObjectInstanceExtra.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BGSStoryEvent.h"
 
-class BGSKeyword;
-class BGSLocation;
-class BGSQuestInstanceText;
 class TESBoundObject : public TESForm {};
-class TESContainer;
-class TESObjectCELL;
 class TESWorldSpace;
 
 // Memory context for the current thread.
@@ -110,16 +117,8 @@ extern bool Actor_RecalcLeveledActor(Actor* self, unsigned int auiCurrentTime); 
 // form flag 14: the reference was created at run time
 static inline bool IsTemporary(const TESForm* apForm) { return (apForm->iFormFlags >> 14) & 1; }
 
-class ExtraTextDisplayData : public BSExtraData {};
 extern void ExtraTextDisplayData_SetCustomName_ExtraDataObjects(ExtraTextDisplayData* self, ExtraTextDisplayData& arDisplayData); // SetCustomName
 
-class BSExtraData;
-class BaseExtraList {
-public:
-    BSExtraData* pHead;
-    void* pTail;
-    void* pFlags;
-};
 extern bool BaseExtraList_HasExtra(const BaseExtraList* self, unsigned char acType);       // HasExtra
 extern BSExtraData* BaseExtraList_UnlinkExtra(BaseExtraList* self, unsigned char acType);     // UnlinkExtra
 extern BSExtraData* BaseExtraList_AddExtra(BaseExtraList* self, BSExtraData* apExtra);     // AddExtra
@@ -161,9 +160,6 @@ struct ExtraListPointer : BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiv
             delete pList;
     }
 };
-class BGSPrimitive;
-struct INSTANCE_FILTER;
-class BGSObjectInstanceExtra : public BSExtraData {};
 struct NEW_REFR_DATA {
     NEW_REFR_DATA(const NiPoint3& arLocation, const NiPoint3& arDirection, TESBoundObject* apObject, TESObjectCELL* apInterior,
                   TESWorldSpace* apWorld)
@@ -355,9 +351,6 @@ template <class T> static inline void ArrayPush(BSTArray<T, BSTArrayHeapAllocato
 }
 extern unsigned int AddUnique_BSPointerHandle_TESObjectREFR(BSTArray<RefHandle, BSTArrayHeapAllocator>& arArray, const RefHandle& arValue); // AddUnique
 
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
-    void* Allocate(unsigned int auiSize) const;
-};
 template <class T, class Alloc, unsigned int N> class BSTObjectArena : public Alloc {
 public:
     struct Page {
@@ -437,7 +430,6 @@ public:
 };
 extern BGSQuestInstanceText* BGSQuestInstanceText_CreateInstanceData(const TESQuest* apQuest, unsigned int auiInstanceID); // CreateInstanceData
 
-class BGSStoryEvent;
 class TESQuest : public TESForm {
 public:
     void FinishedLoadingQuestReferences();

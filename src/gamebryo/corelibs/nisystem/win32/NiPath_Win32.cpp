@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <windows.h>
+#include "types/NiPath.h"
 
 // @f4 0x141b3e620
 namespace ns_NiPath_IsRelative {
@@ -60,11 +61,6 @@ bool GetExecutableDirectory(char* path, size_t capacity)
 }   // namespace ns_NiPath_GetExecutableDirectory
 
 // @f4 0x141b3e730
-namespace ns_NiPath_StripAbsoluteBase_NiPath_Win32 {
-class NiPath {
-protected:
-    static const char* StripAbsoluteBase(const char* pcAbsolutePath);
-};
 
 // src: PC_PDB_2019 0x141b3e730
 const char* NiPath::StripAbsoluteBase(const char* pcAbsolutePath) {
@@ -83,4 +79,3 @@ const char* NiPath::StripAbsoluteBase(const char* pcAbsolutePath) {
     }
     return pcAbsolutePath;
 }
-}   // namespace ns_NiPath_StripAbsoluteBase_NiPath_Win32

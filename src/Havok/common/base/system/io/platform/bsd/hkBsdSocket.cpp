@@ -10,6 +10,9 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "havok_base.h"
+#include "types/hkClass.h"
+#include "types/hkSocket.h"
+#include "types/hkBsdSocket.h"
 
 // @f4 0x141a604e0
 namespace ns_hkBsdSocket_ctor {
@@ -103,38 +106,11 @@ void hkBsdSocket_close(SocketHolder* self)
 }   // namespace ns_hkBsdSocket_close
 
 // @f4 0x141a605c0
-namespace ns_hkBsdSocket_read {
-class hkClass;
 
 
 
 
-class hkSocket : public hkReferencedObject
-{
-public:
-    virtual hkBool isOk() const = 0;
-    virtual void close() = 0;
-    virtual int read(void* buf, int nbytes) = 0;
-    virtual int write(const void* buf, int nbytes) = 0;
 
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t m_reader_m_socket;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t m_writer_m_socket;
-};
-
-class hkBsdSocket : public hkSocket
-{
-public:
-    virtual hkBool isOk() const;
-    virtual void close();
-    virtual int read(void* buf, int nbytes);
-    virtual int write(const void* buf, int nbytes);
-
-    SOCKET m_socket;
-};
 
 // A receive that would block reads nothing; any other failure closes the socket.
 // src: PC_PDB_2019 0x141a605c0
@@ -155,41 +131,13 @@ int hkBsdSocket::read(void* buf, int nbytes)
     }
     return 0;
 }
-}   // namespace ns_hkBsdSocket_read
 
 // @f4 0x141a60610
-namespace ns_hkBsdSocket_write {
-class hkClass;
 
 
 
 
-class hkSocket : public hkReferencedObject
-{
-public:
-    virtual hkBool isOk() const = 0;
-    virtual void close() = 0;
-    virtual int read(void* buf, int nbytes) = 0;
-    virtual int write(const void* buf, int nbytes) = 0;
 
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t m_reader_m_socket;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t m_writer_m_socket;
-};
-
-class hkBsdSocket : public hkSocket
-{
-public:
-    virtual hkBool isOk() const;
-    virtual void close();
-    virtual int read(void* buf, int nbytes);
-    virtual int write(const void* buf, int nbytes);
-
-    SOCKET m_socket;
-};
 
 // A send that would block writes nothing; any other failure closes the socket.
 // src: PC_PDB_2019 0x141a60610
@@ -210,7 +158,6 @@ int hkBsdSocket::write(const void* buf, int nbytes)
     }
     return 0;
 }
-}   // namespace ns_hkBsdSocket_write
 
 // @f4 0x141a60660
 namespace ns_hkBsdSocket_connect {
@@ -381,19 +328,7 @@ void* hkBsdSocket_asyncSelect(Object* apArg1, Object2* apArg2, void* apArg3, int
 }   // namespace ns_hkBsdSocket_asyncSelect
 
 // @f4 0x141a607c0
-namespace ns_hkBsdSocket_canRead {
-class hkSocket {
-public:
-    virtual ~hkSocket();
-    char m_pad[56];
-};
 
-class hkBsdSocket : public hkSocket {
-public:
-    unsigned __int64 m_socket;
-
-    virtual bool canRead();
-};
 
 // src: PC_PDB_2019 0x141a607c0
 bool hkBsdSocket::canRead()
@@ -412,7 +347,6 @@ bool hkBsdSocket::canRead()
 
     return false;
 }
-}   // namespace ns_hkBsdSocket_canRead
 
 // @f4 0x141a60c40
 namespace ns_hkBsdSocket_getAddress {
@@ -448,14 +382,8 @@ void hkBsdSocket_getAddress(SocketInfo* info, void* arg, uint32_t* outPort)
 }   // namespace ns_hkBsdSocket_getAddress
 
 // @f4 0x141a60ca0
-namespace ns_hkBsdSocket_setBlocking {
-struct hkSocket { char pad[64]; };
 extern "C" __declspec(dllimport) int __stdcall ioctlsocket(unsigned __int64 s, long cmd, unsigned long* argp);
 
-struct hkBsdSocket : hkSocket {
-    unsigned __int64 m_socket;
-    hkResult setBlocking(hkBool blocking);
-};
 
 // src: PC_PDB_2019 0x141a60ca0
 hkResult hkBsdSocket::setBlocking(hkBool blocking)
@@ -464,23 +392,9 @@ hkResult hkBsdSocket::setBlocking(hkBool blocking)
     int r = ioctlsocket(m_socket, (long)0x8004667e, &iMode);
     return r != 0 ? HK_FAILURE : HK_SUCCESS;
 }
-}   // namespace ns_hkBsdSocket_setBlocking
 
 // @f4 0x141a60cf0
-namespace ns_hkBsdSocket_createSocket {
-// src: PC_PDB_2019 0x141a60cf0
-class hkSocket {
-public:
-    virtual ~hkSocket();
-    char m_pad[56];
-};
 
-class hkBsdSocket : public hkSocket {
-public:
-    unsigned __int64 m_socket;
-protected:
-    hkResult createSocket();
-};
 
 hkResult hkBsdSocket::createSocket()
 {
@@ -509,7 +423,6 @@ hkResult hkBsdSocket::createSocket()
     else { if (!modern) SetHandleInformation((HANDLE)s, HANDLE_FLAG_INHERIT, 0); r = HK_SUCCESS; }
     return r;
 }
-}   // namespace ns_hkBsdSocket_createSocket
 
 // @f4 0x141a60e20
 namespace ns_hkBsdNetworkInit {

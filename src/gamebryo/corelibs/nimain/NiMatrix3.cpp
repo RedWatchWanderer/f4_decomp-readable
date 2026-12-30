@@ -915,7 +915,6 @@ extern "C" void NiMatrix3_SaveBinary(float* data, Cls* self)
 }   // namespace ns_NiMatrix3_SaveBinary
 
 // @f4 0x141b92c90
-namespace ns_NiMatrix3_Determinant {
 // NiPoint4 and NiMatrix3 (Gamebryo/CoreLibs/NiMain): PC_PDB_2019 layouts. NiMatrix3 is 48 bytes: three rows of four
 // floats (the fourth row of the 4x4 used below is the identity). Neither is a shared header yet.
 class NiPoint4
@@ -942,7 +941,6 @@ float NiMatrix3::Determinant()
     return XMVectorGetX(XMMatrixDeterminant(
         XMMATRIX(_mm_load_ps(&m_pEntry[0].x), _mm_load_ps(&m_pEntry[1].x), _mm_load_ps(&m_pEntry[2].x), g_XMIdentityR3.v)));
 }
-}   // namespace ns_NiMatrix3_Determinant
 
 // @f4 0x141b93590
 namespace ns_NiMatrix3_lambda_a1d1594f_operator_call {

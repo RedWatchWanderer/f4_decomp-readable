@@ -5,6 +5,7 @@
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpShapeKeyPath.h"
 #include "shared/hknpStaticCompoundShapeInternals.h"
+#include "types/hknpClosestPointsQuery.h"
 
 
 
@@ -13,7 +14,6 @@
 struct hknpShapeKeyMask;
 class hknpShapeTagCodec;
 class hknpCollisionQueryDispatcherBase;
-struct hknpClosestPointsQuery;
 class hknpCollisionQueryCollector;
 class hknpStaticCompoundShape;
 

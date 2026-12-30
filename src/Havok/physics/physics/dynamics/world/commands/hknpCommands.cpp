@@ -25,6 +25,7 @@
 #include "fields/hknpSetBodyMotionCommand.h"
 #include "fields/hknpSetBodyShapeCommand.h"
 #include "fields/hknpUpdateBodyCollisionCachesCommand.h"
+#include "types/hkCommand.h"
 
 // @f4 0x14176fd80
 namespace ns_hknpApiCommandProcessor_print {
@@ -594,13 +595,6 @@ public:
 };
 
 
-// src: Havok (hkCommand header: size, type, filter bits)
-struct hkCommand
-{
-    unsigned short m_sizePaddedTo16;   // 00
-    unsigned short m_type;             // 02
-    unsigned char m_filterBits;        // 04
-};
 
 struct hknpApiCommand : public hkCommand
 {

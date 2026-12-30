@@ -4,6 +4,9 @@
 #include <stdint.h>
 #include <new>
 #include "NiObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiCamera.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141c61230
 namespace ns_NiMeshParticleSystem_CreateClone {
@@ -27,7 +30,6 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-class NiCloningProcess;
 
 // neutral stand-in: NiParticleSystem (ctor 0x141c57f20)
 class __declspec(align(16)) NiParticleSystem_ctor_
@@ -197,7 +199,6 @@ struct NiRTTI
 };
 extern const NiRTTI NiPSysUpdateCtlr_ms_RTTI;
 
-class NiCamera;
 class NiUpdateData
 {
 public:
@@ -765,7 +766,6 @@ void* NiMeshParticleSystem_scalar_deleting_dtor(Object* apArg1, int apArg2)
 
 // @f4 0x141c61a40
 namespace ns_NiMeshParticleSystem_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiMeshParticleSystem_ms_RTTI;
 
 class NiMeshParticleSystem {

@@ -9,6 +9,7 @@
 #include "shared/DispatchView.h"
 #include "shared/IFormFactory.h"
 #include "shared/PointerEntry.h"
+#include "types/BGSFootstep.h"
 
 // @f4 0x1404aa6d0
 namespace ns_BGSFootstepSet_ctor {
@@ -251,19 +252,7 @@ struct Unknown_Functor {
 
 class TESFile;
 
-// A game form.  src: PC_PDB_2019 TESForm
-class TESForm {
-public:
-    virtual ~TESForm();
 
-    TESFile* GetFile(int32_t aiIndex);
-    static void AddCompileIndex(uint32_t& aFormID, TESFile* apFile);
-    static TESForm* GetFormByNumericID(uint32_t aFormID);
-};
-
-// A footstep form.  src: PC_PDB_2019 BGSFootstep
-class BGSFootstep : public TESForm {
-};
 
 namespace BSContainer {
 // What a ForEach callback asks for next.  src: PC_PDB_2019 BSContainer::ForEachResult
@@ -362,7 +351,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_BGSFootstep_DEFINED
 #define F4_FORM_REFERENCE_BGSFootstep_DEFINED
-class BGSFootstep : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);
@@ -544,9 +532,6 @@ void BGSFootstepSet_dtor(Object* apArg1)
 
 // @f4 0x1404ab3b0
 namespace ns_TESForm_DefaultFormIDResolver_BGSFootstep_operator_call {
-// src: RTTI
-class BGSFootstep : public TESForm {
-};
 
 struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);

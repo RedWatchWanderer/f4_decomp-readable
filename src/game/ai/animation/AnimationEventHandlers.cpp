@@ -41,6 +41,17 @@
 #include "shared/TESCameraState.h"
 #include "NiTransform.h"
 #include "ActorPackage.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/MagicCaster.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BGSKeyword.h"
+#include "types/ExtraDataList.h"
+#include "types/PlayerCamera.h"
+#include "types/BSInputEnableManager.h"
+#include "types/BipedAnim.h"
+#include "types/BGSAction.h"
+#include "types/ActionOutput.h"
+#include "types/BGSSynchronizedAnimationManager.h"
 
 // @f4 0x140f673a0
 namespace ns_AnimationEventHandlers_lambda_3917b636_operator_call {
@@ -1632,7 +1643,6 @@ namespace ns_VoiceSpellFireHandler_executeHandler {
 class AIProcess;
 class Actor;
 class ActorValue;
-class MagicCaster;
 class TESBoundObject;
 class TESShout;
 
@@ -1669,13 +1679,6 @@ public:
     static void Rumble(VariationID aVariation);
 };
 
-class MagicCaster {
-public:
-    char reserved[0x28];
-    TESBoundObject* pCurrentSpell;
-
-    bool ReleaseCast(TESBoundObject* apTarget, bool abInstant);
-};
 
 class AIProcess {
 public:
@@ -2399,13 +2402,6 @@ bool CameraOverrideStopHandler::executeHandler(void* event, void* source)
 
 // @f4 0x140f6b920
 namespace ns_HitFrameHandler_executeHandler {
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    long iRefCount;
-};
 
 
 
@@ -2719,9 +2715,7 @@ bool ExecuteHandler(StaggeredStopHandler* handler, Actor& actor, const BSFixedSt
 
 // @f4 0x140f6bbc0
 namespace ns_PlayerChairEnterHandler_executeHandler {
-class BGSKeyword;
 class TESObjectREFR;
-class TBO_InstanceData;
 
 template <int I, int J> class BSUntypedPointerHandle {
 public:
@@ -2747,7 +2741,6 @@ public:
   char sinkData[0x18];
 };
 
-class ExtraDataList;
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
                       public TESObjectREFRSinks,
@@ -2861,8 +2854,6 @@ public:
                            : ObjectRefHandle(BSUntypedPointerHandle_21_5_hNull);
   }
 };
-class PlayerCamera;
-class BSInputEnableManager;
 class BSInputEnableLayer {
 public:
   unsigned uiLayer;
@@ -3989,7 +3980,6 @@ __declspec(dllimport) int atoi(const char* aString);     // msvcr110.dll!atoi
 
 struct TBO_InstanceData;
 
-class TESForm;
 struct BGSObjectInstance {
     TESForm* base;
     TBO_InstanceData* spInstanceData;
@@ -4109,7 +4099,6 @@ class TESObjectWEAP : public TESForm
 {
 };
 
-class BipedAnim;
 
 // Which equipped item an attack uses.
 class BGSEquipIndex
@@ -4467,7 +4456,6 @@ class TESObjectWEAP : public TESForm
 {
 };
 
-class BipedAnim;
 
 // Which equipped item an attack uses.
 class BGSEquipIndex
@@ -7731,7 +7719,6 @@ unsigned char UncullWeaponsHandler_executeHandler(void*, Arg1* apArg1)
 
 // @f4 0x140f6edf0
 namespace ns_IdleFlavorHandler_executeHandler {
-struct BGSAction;
 struct ActionInputData { // ActionInput::Data  // src: PDB 1.10.155
     union {
         float fData;
@@ -7740,7 +7727,6 @@ struct ActionInputData { // ActionInput::Data  // src: PDB 1.10.155
     };
 };
 
-class TESObjectREFR;
 struct ActionInput { // src: PDB 1.10.155
     void** vftable;
     TESObjectREFR* spRef;
@@ -7751,14 +7737,6 @@ struct ActionInput { // src: PDB 1.10.155
 };
 
 class TESIdleForm;
-struct ActionOutput { // src: PDB 1.10.155
-    BSFixedString AnimEvent;
-    BSFixedString TargetAnimEvent;
-    int iResult;
-    TESIdleForm* pSequence;
-    TESIdleForm* pAnimObjIdle;
-    unsigned int uiSequenceIndex;
-};
 
 struct BGSActionData : ActionInput, ActionOutput { // src: PDB 1.10.155
     unsigned int uiFlags;
@@ -8112,7 +8090,6 @@ struct BSPointerHandle {
     uint32_t value;
 };
 
-class AIProcess;
 struct Actor {
     virtual void unk00() {}  virtual void GetFormComponentType() {}  virtual void InitializeDataComponent() {}  virtual void ClearDataComponent() {}
     virtual void InitComponent() {}  virtual void unk28() {}  virtual void unk30() {}  virtual void InitializeData() {}
@@ -8146,7 +8123,6 @@ struct Actor {
 
 void TESObjectREFR_GetHandle(Actor* actor, BSPointerHandle* handle);
 
-struct BGSSynchronizedAnimationManager;
 
 extern "C" {
     extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
@@ -8585,7 +8561,6 @@ bool ExecuteHandler(SandManKillHandler* handler, Actor& actor, const BSFixedStri
 
 // @f4 0x140f6fba0
 namespace ns_KnockdownHandler_executeHandler {
-struct BGSAction;
 
 struct ActionInputData { // ActionInput::Data  // src: PDB 1.10.155
     union {
@@ -8595,7 +8570,6 @@ struct ActionInputData { // ActionInput::Data  // src: PDB 1.10.155
     };
 };
 
-class TESObjectREFR;
 struct ActionInput { // src: PDB 1.10.155
     void** vftable;
     TESObjectREFR* spRef;
@@ -8606,14 +8580,6 @@ struct ActionInput { // src: PDB 1.10.155
 };
 
 class TESIdleForm;
-struct ActionOutput { // src: PDB 1.10.155
-    BSFixedString AnimEvent;
-    BSFixedString TargetAnimEvent;
-    int iResult;
-    TESIdleForm* pSequence;
-    const TESIdleForm* pAnimObjIdle;
-    unsigned int uiSequenceIndex;
-};
 
 struct BGSActionData : ActionInput, ActionOutput { // src: PDB 1.10.155
     unsigned int uiFlags;
@@ -8707,10 +8673,6 @@ public:
     uint32_t handle;
 };
 
-template <class T, class U>
-class BSPointerHandle : public U
-{
-};
 
 class Actor;
 class AIProcess;
@@ -10820,7 +10782,6 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_fd55d80e
 // src: PC_PDB_2019 0x140f718f0
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 
-class BGSSoundDescriptorForm;
 namespace BGSAudio
 {
     void PlayOneShot(const BGSSoundDescriptorForm* apSound, unsigned int auiFlags, const NiPoint3* apPosition, NiAVObject* apNode);
@@ -23580,8 +23541,6 @@ public:
 	virtual Base* Create();
 };
 
-template <class Derived, class Base>
-struct BSTDerivedCreator;  // src: RTTI
 
 template <class Key, class Base, int SIZE>
 class BSTCreateFactoryManager  // src: RTTI

@@ -13,6 +13,15 @@
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
 #include "shared/BSAudio.h"
+#include "types/X3DAUDIO_CONE.h"
+#include "types/BSAudioDataSrcBase.h"
+#include "shared/BSISoundCategory.h"
+#include "types/IXAudio2SourceVoice.h"
+#include "types/WAVEFORMATEXTENSIBLE.h"
+#include "types/IXAudio2VoiceCallback.h"
+#include "types/X3DAUDIO_DISTANCE_CURVE_POINT.h"
+#include "types/X3DAUDIO_DISTANCE_CURVE.h"
+#include "shared/BSIAudioEffectChain.h"
 
 // @f4 0x141afb760
 #pragma push_macro("X3DAUDIO_PI")
@@ -42,7 +51,6 @@ struct X3DAUDIO_DSP_SETTINGS
     float DopplerFactor;
 };
 
-class X3DAUDIO_CONE;
 class X3DAUDIO_DISTANCE_CURVE;
 struct X3DAUDIO_EMITTER
 {
@@ -221,11 +229,6 @@ struct BSAudioMonitorRequestArray
     }
 };
 
-struct BSAudioDataSrcBase
-{
-    void** __vftable;
-    unsigned int uiFlags;
-};
 
 // BSAudioDataSrc<BSXAudio2DataSrc> on top of the reference-counted base
 struct BSAudioDataSrc : BSAudioDataSrcBase
@@ -248,7 +251,6 @@ struct BSXAudio2DataSrc : BSAudioDataSrc
 // The sound objects are 4-byte aligned: their members leave no room for 8-byte padding.
 #pragma pack(push, 4)
 
-class BSISoundCategory;
 class BSGameSound
 {
 public:
@@ -428,38 +430,6 @@ extern const float real_3a800000;
 // BSGameSound: base frequency of the sound (output model and static modifiers).
 float BSGameSound_UpdateFrequencyModifier(void* sound);
 
-// The XAudio2 source voice, declared up to SetFrequencyRatio (IXAudio2SourceVoice slot 26).
-class IXAudio2SourceVoice
-{
-public:
-    virtual void GetVoiceDetails(void* details) = 0;
-    virtual long SetOutputVoices(const void* sendList) = 0;
-    virtual long SetEffectChain(const void* effectChain) = 0;
-    virtual long EnableEffect(unsigned int effectIndex, unsigned int operationSet) = 0;
-    virtual long DisableEffect(unsigned int effectIndex, unsigned int operationSet) = 0;
-    virtual void GetEffectState(unsigned int effectIndex, int* enabled) = 0;
-    virtual long SetEffectParameters(unsigned int effectIndex, const void* parameters, unsigned int size, unsigned int operationSet) = 0;
-    virtual long GetEffectParameters(unsigned int effectIndex, void* parameters, unsigned int size) = 0;
-    virtual long SetFilterParameters(const void* parameters, unsigned int operationSet) = 0;
-    virtual void GetFilterParameters(void* parameters) = 0;
-    virtual long SetOutputFilterParameters(void* destinationVoice, const void* parameters, unsigned int operationSet) = 0;
-    virtual void GetOutputFilterParameters(void* destinationVoice, void* parameters) = 0;
-    virtual long SetVolume(float volume, unsigned int operationSet) = 0;
-    virtual void GetVolume(float* volume) = 0;
-    virtual long SetChannelVolumes(unsigned int channels, const float* volumes, unsigned int operationSet) = 0;
-    virtual void GetChannelVolumes(unsigned int channels, float* volumes) = 0;
-    virtual long SetOutputMatrix(void* destinationVoice, unsigned int sourceChannels, unsigned int destinationChannels, const float* levelMatrix, unsigned int operationSet) = 0;
-    virtual void GetOutputMatrix(void* destinationVoice, unsigned int sourceChannels, unsigned int destinationChannels, float* levelMatrix) = 0;
-    virtual void DestroyVoice() = 0;
-    virtual long Start(unsigned int flags, unsigned int operationSet) = 0;
-    virtual long Stop(unsigned int flags, unsigned int operationSet) = 0;
-    virtual long SubmitSourceBuffer(const void* buffer, const void* bufferWMA) = 0;
-    virtual long FlushSourceBuffers() = 0;
-    virtual long Discontinuity() = 0;
-    virtual long ExitLoop(unsigned int operationSet) = 0;
-    virtual void GetState(void* voiceState, unsigned int flags) = 0;
-    virtual long SetFrequencyRatio(float ratio, unsigned int operationSet) = 0;
-};
 
 // Object at +0x78; slot 5 tells whether its doppler/pitch factor applies.
 class BSSoundPitchSource
@@ -550,7 +520,6 @@ class BSXAudio2StreamState;
 class BSGameSound;
 class BSISoundOutputModel;
 struct BSXAudio2StreamEvent;
-struct IXAudio2SourceVoice;
 struct X3DAUDIO_LISTENER;
 
 // src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator the code sets)
@@ -651,19 +620,6 @@ struct _GUID
     unsigned char Data4[8];
 };
 
-// src: PDB 1.10.155 (struct WAVEFORMATEXTENSIBLE: the members at their offsets and the size, 0x28)
-struct WAVEFORMATEXTENSIBLE
-{
-    tWAVEFORMATEX Format;
-    union
-    {
-        unsigned short wValidBitsPerSample;
-        unsigned short wSamplesPerBlock;
-        unsigned short wReserved;
-    } Samples;
-    unsigned long dwChannelMask;
-    _GUID SubFormat;
-};
 
 // src: PDB 1.10.155 (struct XMA2WAVEFORMATEX: the members at their offsets and the size, 0x34)
 struct XMA2WAVEFORMATEX
@@ -830,31 +786,9 @@ public:
     bool bStopped;                                     // 97
 };
 
-// src: PDB 1.10.155 (struct IXAudio2VoiceCallback: virtual slots 0 to 6; the size, 0x8)
-struct IXAudio2VoiceCallback
-{
-    virtual void OnVoiceProcessingPassStart(unsigned int) = 0;
-    virtual void OnVoiceProcessingPassEnd() = 0;
-    virtual void OnStreamEnd() = 0;
-    virtual void OnBufferStart(void*) = 0;
-    virtual void OnBufferEnd(void*) = 0;
-    virtual void OnLoopEnd(void*) = 0;
-    virtual void OnVoiceError(void*, HRESULT) = 0;
-};
 
-// src: PDB 1.10.155 (struct X3DAUDIO_DISTANCE_CURVE_POINT and X3DAUDIO_DISTANCE_CURVE: their members and sizes)
-struct X3DAUDIO_DISTANCE_CURVE_POINT
-{
-    float Distance;
-    float DSPSetting;
-};
 
 #pragma pack(push, 1)
-struct X3DAUDIO_DISTANCE_CURVE
-{
-    X3DAUDIO_DISTANCE_CURVE_POINT* pPoints;
-    unsigned int PointCount;
-};
 #pragma pack(pop)
 
 #pragma pack(push, 1)
@@ -875,17 +809,6 @@ struct X3DAUDIO_DSP_SETTINGS
     float ListenerVelocityComponent;
 };
 
-struct X3DAUDIO_CONE
-{
-    float InnerAngle;
-    float OuterAngle;
-    float InnerVolume;
-    float OuterVolume;
-    float InnerLPF;
-    float OuterLPF;
-    float InnerReverb;
-    float OuterReverb;
-};
 
 struct _D3DVECTOR
 {
@@ -991,8 +914,6 @@ extern BSXAudio2Audio* BSXAudio2GameSound_pAudioImplementation;
 
 // src: PDB 1.10.155 (class BSGameSound: virtual slots 0 to 28, the flag accessors the code uses, its members at
 // their offsets and the size, 0xc8; untouched ranges are gaps named by their offset)
-class BSISoundCategory;
-class BSIAudioEffectChain;
 class BSGameSound
 {
 public:

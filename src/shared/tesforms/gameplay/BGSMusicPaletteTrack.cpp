@@ -399,18 +399,8 @@ void BGSMusicPaletteTrack::DoFinish(bool immediate, float fadeTime)
 }   // namespace ns_BGSMusicPaletteTrack_DoFinish
 
 // @f4 0x1404b7150
-namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_ForEach_InitTrackFunctor {
 class TESFile;
 
-class TESForm
-{
-public:
-    TESFile* GetFile(int index);
-    static void AddCompileIndex(uint32_t& formId, TESFile* file);
-
-    virtual ~TESForm();
-    char pad08[0x20 - 0x8];
-};
 
 class FormSecondBase
 {
@@ -465,7 +455,6 @@ int BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_ForEach_InitTrackFunctor(FormRe
     }
     return 1;
 }
-}   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_ForEach_InitTrackFunctor
 
 // @f4 0x1404b71f0
 namespace ns_BGSMusicPaletteTrack_ForEachPlayingSubTrack_FinishFunctor {
@@ -1521,7 +1510,6 @@ void BSIMusicTrack_Finish(__int64 self)
 // @f4 0x1404b8040
 namespace ns_BGSMusicPaletteTrack_GetDurationImpl {
 // Base music track.  src: RTTI
-class TESCondition;
 class BGSMusicTrack {
 public:
     virtual ~BGSMusicTrack();
@@ -1792,7 +1780,6 @@ void BSIMusicTrack::Play()
 }   // namespace ns_BSIMusicTrack_Play
 
 // @f4 0x1404b8250
-namespace ns_BSTSingletonImplicit_QInstance_BSIMusicTrack {
 // src: PC_PDB_2019 0x1404b8250
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSIMusicTrack>,64,BSTSingletonImplicit> >::QInstance
 
@@ -1877,7 +1864,6 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
     }
     return BSTSingletonImplicit_instance_BSIMusicTrack;
 }
-}   // namespace ns_BSTSingletonImplicit_QInstance_BSIMusicTrack
 
 // @f4 0x1404b8380
 namespace ns_BSTFactoryManager_RegisterFactory_BSIMusicTrack {

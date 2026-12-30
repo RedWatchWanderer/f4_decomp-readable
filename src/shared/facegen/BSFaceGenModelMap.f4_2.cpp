@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "NiPointer.h"
+#include "types/BSFaceGenModel.h"
 
 // @f4 0x1406800f0
 namespace ns_BSFaceGenModelMap_GetAt_char_BSFaceGenModel {
@@ -45,9 +46,6 @@ public:
 
 
 
-class BSFaceGenModel : public NiRefObject
-{
-};
 
 template <class Key, class Value>
 struct BSTScatterTableEntry

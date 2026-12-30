@@ -8,6 +8,8 @@
 #include <intrin.h>
 #include <math.h>
 #include <DirectXMath.h>
+#include "types/NiTimeController.h"
+#include "types/BSShaderMaterial.h"
 
 // src: PDB 1.10.155
 struct NiColor
@@ -236,7 +238,6 @@ public:
 };
 
 // src: PDB 1.10.155
-class NiTimeController;
 class NiAlphaProperty
 {
 public:
@@ -257,23 +258,6 @@ public:
     unsigned char ucAlphaTestRef;
 };
 
-// src: PDB 1.10.155
-class BSShaderMaterial
-{
-public:
-    virtual ~BSShaderMaterial();
-    virtual BSShaderMaterial* Create() = 0;
-    virtual void CopyMembers(const BSShaderMaterial*) = 0;
-    virtual unsigned int ComputeCRC32(unsigned int, bool) const = 0;
-    virtual BSShaderMaterial* GetDefault() const = 0;
-    virtual unsigned int GetFeature() const = 0;
-
-    unsigned int uiRefCount;
-    NiPoint2 kTexCoordOffset[2];
-    NiPoint2 kTexCoordScale[2];
-    unsigned int uiHashKey;
-    unsigned int uiUniqueCode;
-};
 
 // src: PDB 1.10.155
 class BSTextureSet;

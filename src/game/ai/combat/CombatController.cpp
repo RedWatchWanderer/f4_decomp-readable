@@ -75,6 +75,24 @@
 #include "shared/BGSSaveGameBuffer.h"
 #include "BSTSingletonImplicit.h"
 #include "fields/CombatArea.h"
+#include "types/CombatDelegateBase.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatBehaviorController.h"
+#include "types/CombatGroup.h"
+#include "types/CombatBlackboard.h"
+#include "types/TESCombatStyle.h"
+#include "types/CombatEventSource.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/StaticAvoidNode.h"
+#include "AIProcess.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/CombatManager.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/MovementMessage.h"
+#include "types/TESObjectCELL.h"
+#include "types/BGSWorldLocation.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/CombatController.h"
 
 // @f4 0x14089c520
 namespace ns_CombatController_lambda_3763db3e_ctor {
@@ -314,13 +332,7 @@ public:
     BSPointerHandle(const BSPointerHandle &h) { this->value = h.value; }
 };
 
-class AIProcess {
-public:
-    bool IsInCombatFurniture() const;
-    bool DoesFadeProhibitAction() const;
-};
 
-struct LOADED_REF_DATA;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -911,8 +923,6 @@ void RefreshOwner::CombatController_TargetChanged()
 namespace ns_CombatController_AddTarget {
 // src: PC_PDB_2019 0x14089de40
 
-class CombatGroup;
-class CombatManager;
 
 
 class Actor {
@@ -1237,10 +1247,6 @@ unsigned ArrayPartitionRecursive(BSTArray<T, Allocator> &, const Order &, unsign
 template <class T, class Order, class Allocator>
 void ArrayQuickSortRecursive(BSTArray<T, Allocator> &, const Order &, unsigned, unsigned) throw();
 
-class CombatEventSource {
-public:
-  char pad[0x40];
-};
 
 class CombatController : public CombatEventSource {
 public:
@@ -1775,15 +1781,9 @@ namespace ns_CombatController_GetAimTarget {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-class Actor;
-class CombatBehaviorController;
-class CombatBlackboard;
 class CombatController;
-class CombatGroup;
 class CombatInventory;
 class CombatState;
-class TESCombatStyle;
-class TESObjectREFR;
 enum COMBAT_STANCE { COMBAT_STANCE_NONE = 0 };
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -1827,20 +1827,6 @@ public:
     AITimer UpdateTimer;                   // 0x38
 };
 
-// src: PC_PDB_2019 (CombatEventSource, size 0x40; untouched leading range named by offset)
-class CombatEventSource
-{
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    BSSpinLock Lock;                  // 0x30
-    unsigned int uiRegisteredEvents;  // 0x38
-    unsigned int uiModifiedCount;     // 0x3C
-};
 
 // src: PC_PDB_2019 (CombatController; fields up through AimControllerArray at their PDB offsets)
 class CombatController : public CombatEventSource
@@ -1915,9 +1901,6 @@ ActorHandle CombatController::GetAimTarget(unsigned int auiOwnerID) const
 // @f4 0x1408a04e0
 namespace ns_CombatController_CheckAim_ActorStance {
 class CombatController;
-class CombatGroup;
-class CombatBlackboard;
-class CombatBehaviorController;
 class CombatArea;
 class CombatTargetSelector;
 class CombatObject;
@@ -1928,7 +1911,6 @@ class TESObjectREFR;
 
 
 struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent
 {
     struct Event;
@@ -2065,7 +2047,6 @@ class BSTHashMap
     uint64_t : 64;
 };
 
-class CombatDelegateBase;
 template <class T, unsigned int N>
 class BSTSmallArray;
 
@@ -2334,7 +2315,6 @@ namespace ns_CombatController_AddViewController {
 extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern uint32_t BSTArrayBase_AddUninitialized(void* array, void* functor, uint32_t capacity, uint32_t elemSize);
 
-class CombatViewController;
 
 class CombatController {
 public:
@@ -2840,7 +2820,6 @@ public:
 };
 
 // src: PC_PDB_2019 (BSPathingNode : BSPathingLocation, 0x48; only the location is read here)
-class MovementMessage;
 class BSPathingNode : public BSPathingLocation
 {
 public:
@@ -2875,26 +2854,8 @@ public:
     virtual bool CheckLocation(const BSPathingLocation& aLocation, float aRadius) const = 0;
 };
 
-// The combat event source base (0x40 bytes; its event map and lock are not read here).
-class CombatEventSource
-{
-public:
-    void* unk00;                        // 0x00
-    void* unk08;                        // 0x08
-    void* unk10;                        // 0x10
-    void* unk18;                        // 0x18
-    void* unk20;                        // 0x20
-    void* unk28;                        // 0x28
-    unsigned int unk30;                 // 0x30
-    unsigned int unk34;                 // 0x34
-    unsigned int uiRegisteredEvents;    // 0x38
-    unsigned int uiModifiedCount;       // 0x3c
-};
 
-class CombatGroup;
 class CombatBlackboard;
-class CombatBehaviorController;
-class TESCombatStyle;
 class CombatAimController;
 enum COMBAT_STANCE : int;
 
@@ -2952,14 +2913,8 @@ namespace ns_CombatController_CheckTargetReachable {
 
 class TESFile;
 
-class TESObjectCELL;
 class TESWorldSpace;
 
-class BGSWorldLocation {
-    NiPoint3 position;
-    TESObjectCELL* cell;
-    TESWorldSpace* worldSpace;
-};
 
 // src: PC_PDB_2019 0x14040bcb0
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -2967,7 +2922,6 @@ public:
     BGSWorldLocation GetWorldLocation() const;
 };
 
-class Actor : public TESObjectREFR {};
 
 // src: PC_PDB_2019 0x140023870
 template <unsigned IndexBits, unsigned AgeBits>
@@ -3036,7 +2990,6 @@ private:
     T* target;
 };
 
-class BGSLoadGameBuffer;
 
 // src: PC_PDB_2019 0x140ffb3d0 and 0x140ffb630 (area virtual methods)
 class CombatArea {
@@ -3056,10 +3009,6 @@ public:
     void ModifyUnreachableTargetDistance(Actor*, const BGSWorldLocation&, float, bool);
 };
 
-class CombatGroup;
-class CombatBlackboard;
-class CombatBehaviorController;
-class TESCombatStyle;
 class CombatAimController;
 class CombatTargetSelector;
 class CombatObject;
@@ -3081,7 +3030,6 @@ class BSTHashMap {
 };
 
 // src: reasoned name (event delegate table and dispatch state)
-class CombatDelegateBase;
 class CombatEventSource {
     BSTHashMap<unsigned, CombatDelegateBase*> delegates;
     BSSpinLock delegateLock;
@@ -3268,7 +3216,6 @@ public:
     void AddPathController(CombatPathController*);
 };
 class CombatInventory;
-class CombatBehaviorController;
 class CombatController {
 public:
     char controllerState[0x48];
@@ -3525,18 +3472,7 @@ void CombatController_CacheActorHandles(uint64_t self)
 }   // namespace ns_CombatController_CacheActorHandles
 
 // @f4 0x1408a2330
-namespace ns_CombatController_UnCacheActorHandles {
 
-class CombatController
-{
-public:
-    void UnCacheActorHandles();
-
-    char pad000[0x170];
-    unsigned int uiCacheCount;              // 0x170
-    NiPointer<Actor> spCachedAttacker;      // 0x178
-    NiPointer<Actor> spCachedTarget;        // 0x180
-};
 
 // src: PC_PDB_2019 0x1408a2330
 void CombatController::UnCacheActorHandles()
@@ -3547,7 +3483,6 @@ void CombatController::UnCacheActorHandles()
         spCachedTarget = 0;
     }
 }
-}   // namespace ns_CombatController_UnCacheActorHandles
 
 // @f4 0x1408a2410
 namespace ns_CombatController_GetBehaviorTree {
@@ -3713,15 +3648,10 @@ namespace ns_CombatController_ClearBehaviorTree {
 // src: PC_PDB_2019 0x1408a2600
 // Game/AI/Combat/CombatController.cpp
 
-class CombatBehaviorTreeNode;
-class CombatBehaviorController;
 class CombatAimController;
 class CombatArea;
 class CombatTargetSelector;
 class CombatObject;
-class CombatGroup;
-class CombatBlackboard;
-class TESCombatStyle;
 
 namespace BSCRC32
 {
@@ -3826,24 +3756,7 @@ public:
     CombatBehaviorTreeNode* pRoot;         // 0x10
 };
 
-class CombatBehaviorController
-{
-public:
-    void AbortThreads(const CombatBehaviorTreeNode* apNode);
-};
 
-class CombatEventSource
-{
-public:
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-};
 
 class CombatController : public CombatEventSource
 {
@@ -3897,8 +3810,6 @@ void CombatController::ClearBehaviorTree(const BSFixedString& arTreeName)
 
 // @f4 0x1408a2680
 namespace ns_CombatController_StartBehaviorController {
-struct CombatBehaviorController;
-struct CombatBehaviorTreeNode;
 
 struct CombatBehaviorTree
 {
@@ -5536,13 +5447,6 @@ public:
     __declspec(align(8)) unsigned char ExtendedBuffer[0x188];
 };
 
-class CombatDelegateBase
-{
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
 template <class T, class Allocator>
 class BSTArray;
@@ -6363,16 +6267,8 @@ namespace BSContainer
     };
 }
 
-class BSNavmeshInfo;
 class CombatPathingRequest;
 
-// src: PDB 1.10.155 (members, the size, 0x14)
-struct StaticAvoidNode
-{
-    NiPoint3 Location;
-    float fRadius;
-    unsigned int uiFlags;
-};
 
 // src: PDB 1.10.155 (enumerators)
 class BSPathingAvoidNode
@@ -6528,11 +6424,6 @@ struct BSTScatterTableDefaultHashPolicy
 {
 };
 
-// src: PDB 1.10.155 (struct template BSTScatterTableHeapAllocator)
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 // src: PDB 1.10.155 (struct template BSTScatterTableEntry: the storage policy base, the link, QKey and QValue)
 template <class TLookup, class TStored, template <class, class> class TStorage>
@@ -9208,11 +9099,6 @@ public:
     };
 };
 
-struct CombatDelegateBase
-{
-    void* pObjectPtr[2];    // CombatPtr
-    void* pFunction;        // 0x10
-};
 
 class CombatDelegateArray : public BSTSmallArrayHeapAllocator<384>
 {
@@ -11574,11 +11460,6 @@ public:
     };
 };
 
-class CombatDelegateBase
-{
-public:
-    char data[0x18];
-};
 
 template <class T, class A>
 class BSTArray : public A, public BSTArrayBase

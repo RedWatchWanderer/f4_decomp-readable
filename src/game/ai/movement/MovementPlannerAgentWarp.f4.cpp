@@ -16,6 +16,8 @@
 #include "shared/IMovementPlannerAgent.h"
 #include "BSHandleRefObject.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "types/BSActorPathingMessage.h"
+#include "types/MovementAgent.h"
 
 // @f4 0x140f3d7e0
 namespace ns_MovementPlannerAgentWarp_OnPathFailed {
@@ -432,7 +434,6 @@ public:
     T* pObject;
 };
 
-class BSActorPathingMessage;
 
 class BSActorPathingMessageQueue : public BSIntrusiveRefCounted
 {
@@ -474,7 +475,6 @@ void MovementPlannerAgentWarp::ResetStateToIdle()
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x142aaf970
-namespace ns_init_autoRegisterMovementPathManagerAgentFailSafeWarp {
 class BSFixedString {
 public:
     const char* data;
@@ -485,10 +485,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
 }
 
-class MovementAgent {
-public:
-    static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
-};
 
 
 extern "C" {
@@ -537,4 +533,3 @@ int InitMovementPlannerAgentWarpCreator() {
     }
     return atexit(atexit_autoRegisterMovementPathManagerAgentFailSafeWarp);
 }
-}   // namespace ns_init_autoRegisterMovementPathManagerAgentFailSafeWarp

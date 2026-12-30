@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "types/NiCamera.h"
 
 // @f4 0x141248500
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -41,7 +42,6 @@ public:
   void ToRotation(NiMatrix3 &rot) const;
 };
 
-class NiCamera;
 class NiUpdateData {
 public:
   NiUpdateData()

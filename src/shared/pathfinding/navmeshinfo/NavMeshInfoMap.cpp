@@ -28,6 +28,9 @@
 #include "shared/ScatterTableEntry.h"
 #include "shared/NavMeshInfo.h"
 #include "Setting.h"
+#include "types/BSNavmeshInfo.h"
+#include "BSTArray_inst.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x14074da80
 namespace ns_NavMeshInfoMap_dtor {
@@ -126,10 +129,6 @@ void NavMeshInfoMap_SetAltered(Owner* self, bool b)
 // @f4 0x14074ec50
 namespace ns_NavMeshInfoMap_GetNavMeshInfoFixID {
 class TESFile;
-class BSNavmeshInfo {
-public:
-    uint32_t NavMeshID;   // 0x00
-};
 
 class NavMeshInfo : public BSNavmeshInfo {
 };
@@ -768,10 +767,7 @@ const NavmeshInfoArray* NavMeshInfoMap::FindNavMeshInfoForCellKey(TESWorldSpace*
 
 // @f4 0x140750bd0
 namespace ns_NavMeshInfoMap_FindNavMeshInfoForInteriorCell {
-class BSNavmeshInfo;
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray;
 
 class TESObjectCELL {
 public:
@@ -1752,7 +1748,6 @@ void* BSScrapArray_unsigned_int64_ctor(void* apThis)
 // @f4 0x140752210
 namespace ns_BSTArray_ctor_BSNavmeshInfo_BSScrapArrayAllocator {
 // The scrap-heap block of a BSScrapArray.  src: RTTI (BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : heap(NULL), data(NULL), capacity(0) {}
@@ -2448,7 +2443,6 @@ void* NavMeshInfoMap_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x1407530d0
 namespace ns_BSTArray_Add_BSNavmeshInfo_BSScrapArrayAllocator {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -2525,7 +2519,6 @@ uint32_t BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Add_NavMeshInfoMap(Pointer
 
 // @f4 0x1407531f0
 namespace ns_BSTArray_NavMeshInfo_BSScrapArrayAllocator_Add {
-class ScrapHeap;    // src: PDB 1.10.155
 
 // BSScrapArrayAllocator  // src: PDB 1.10.155
 struct BSScrapArrayAllocator

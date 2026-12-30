@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiObjectNET.h"
+#include "types/NiInterpolator.h"
 
 // @f4 0x141c32440
 namespace ns_NiBlendPoint3Interpolator_LoadBinary {
@@ -88,7 +89,6 @@ bool IsEqual(NiBlendPoint3Interpolator* object, NiBlendPoint3Interpolator* other
 }   // namespace ns_NiBlendPoint3Interpolator_IsEqual
 
 // @f4 0x141c327b0
-namespace ns_NiBlendPoint3Interpolator_StoreSingleValue {
 // src: PC_PDB_2019 0x141c327b0
 class NiPoint3
 {
@@ -100,53 +100,6 @@ public:
 };
 
 
-class NiInterpolator
-{
-public:
-    virtual void Unk00();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void Unk40();
-    virtual void Unk41();
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, NiPoint3& kValue);
-};
 
 extern float NiBlendInterpolator_INVALID_TIME;
 extern NiPoint3 NiInterpolator_INVALID_POINT3;
@@ -188,7 +141,6 @@ bool NiBlendPoint3Interpolator::StoreSingleValue(float fTime, NiObjectNET* pkInt
     }
     return false;
 }
-}   // namespace ns_NiBlendPoint3Interpolator_StoreSingleValue
 
 // @f4 0x141c32860
 namespace ns_NiBlendPoint3Interpolator_BlendValues {

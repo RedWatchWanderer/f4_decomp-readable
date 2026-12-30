@@ -9,6 +9,9 @@
 #include "Setting.h"
 #include "shared/UsesBSGFXFunctionHandler.h"
 #include "BSTEventSink.h"
+#include "types/InventoryItemDisplayData.h"
+#include "types/BSGFxShaderFXTarget.h"
+#include "types/BSGFxFunctionBase.h"
 
 // @f4 0x140a8a090
 #pragma push_macro("SF_INLINE")
@@ -399,7 +402,6 @@ private:
     const char* data;
 };
 
-class InventoryItemDisplayData;
 class SmallArr {
 public:
     ~SmallArr() { Clear(); }
@@ -630,13 +632,6 @@ private:
     mutable BSSpinLock lock;
 };
 
-class BSGFxShaderFXTarget {
-public:
-    void SetToHUDColor(bool warning);
-
-private:
-    void* state[0xB0 / sizeof(void*)];
-};
 
 class ButtonHintBar : public BSGFxShaderFXTarget {
     void* buttonBarState[5];
@@ -1321,7 +1316,6 @@ public:
 }
 }
 
-class BSGFxFunctionBase;
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase

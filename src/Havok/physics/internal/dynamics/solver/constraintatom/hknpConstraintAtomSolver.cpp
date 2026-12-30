@@ -11,6 +11,11 @@
 #include "hknpCollisionTypes.h"
 #include "shared/hkpSolverResults.h"
 #include "fields/hknpCsJacRange.h"
+#include "types/hkBlockStreamAllocator.h"
+#include "types/hkCommand.h"
+#include "types/hkSecondaryCommandDispatcher.h"
+#include "types/hknpIdxRange.h"
+#include "types/hkpSolverElemTemp.h"
 
 // @f4 0x1417a0db0
 extern void hknpConstraintAtomSolverSetup_buildJacobiansSt(uint64_t, uint64_t, uint64_t, uint32_t, uint64_t, uint64_t, uint64_t);
@@ -26,9 +31,7 @@ void hknpConstraintAtomSolver_setupConstraints(uint64_t self,int64_t *tl,uint64_
 
 // @f4 0x1417a0e00
 namespace ns_hknpConstraintAtomSolver_solveJacobians {
-struct hknpSimulationThreadContext;
 struct hknpSolverStep;
-struct hknpSolverInfo;
 
 // src: PC_PDB_2019 0x1417a0e00
 struct hknpConstraintAtomSolver
@@ -67,12 +70,6 @@ struct hknpCsJacRange
     hkBlockStreamRange m_tempsRange;
 };
 
-// src: PDB 1.10.155
-struct hknpIdxRange
-{
-    int m_start;
-    int m_size;
-};
 
 // src: PDB 1.10.155
 struct hknpSolverStepInfo
@@ -2589,14 +2586,6 @@ public:
 	hkp2Lin2AngJacobian m_jac;
 };
 
-struct hkpSolverElemTemp
-{
-	union
-	{
-		float m_impulseApplied;
-		float m_usedImpulseFactor;
-	};
-};
 
 namespace
 {
@@ -3080,8 +3069,6 @@ inline TYPE* hkAddByteOffset(TYPE* base, hkLong offset)
 
 
 
-class hkBlockStreamAllocator;
-struct hkCommand;
 
 namespace hkBlockStreamBase
 {
@@ -3174,9 +3161,6 @@ inline T* hkBlockStream<T>::Writer::reserve(int numBytes)
     return (T*)hkBlockStreamBase::Writer::reserveBytes(numBytes);
 }
 
-class hkSecondaryCommandDispatcher : public hkReferencedObject
-{
-};
 
 class hkBlockStreamCommandWriter : public hkSecondaryCommandDispatcher
 {

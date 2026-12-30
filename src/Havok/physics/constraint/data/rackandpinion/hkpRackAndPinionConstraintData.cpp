@@ -7,6 +7,8 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include <new>
+#include "types/hkpConstraintAtom.h"
+#include "types/hkpConstraintData.h"
 
 // @f4 0x141f769d0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -16,23 +18,9 @@ namespace ns_hkpRackAndPinionConstraintData_setInWorldSpace {
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 
-struct hkpConstraintAtom;
-class hkpConstraintData;
 struct hkpRackAndPinionConstraintAtom;
 class hkpRackAndPinionConstraintData;
 struct hkpSetLocalTransformsConstraintAtom;
-// havok/source/physics/constraint/data/hkpconstraintdata.h:33  (size 0x18)
-class hkpConstraintData : public hkReferencedObject
-{
-public:
-    unsigned __int64 m_userData;   // 0x10
-};
-// havok/source/physics/constraint/atom/hkpconstraintatom.h:32  (size 0x2)
-struct hkpConstraintAtom
-{
-    enum AtomType {};   // enumerators are not in the PDB facts
-    hkEnum<hkpConstraintAtom::AtomType,unsigned short> m_type;   // 0x0
-};
 // havok/source/physics/constraint/atom/hkpconstraintatom.h:1254  (size 0x10)
 struct hkpRackAndPinionConstraintAtom : public hkpConstraintAtom
 {
@@ -107,17 +95,7 @@ namespace ns_hkpRackAndPinionConstraintData_setInBodySpace {
 #undef hkSse_floatHalf
 #undef hkSse_floatThree
 
-// src: reasoned from the constraint data and atom layouts
-class hkpConstraintData : public hkReferencedObject
-{
-    hkUlong m_userData;
-};
 
-// src: reasoned name for the shared atom header
-struct hkpConstraintAtom
-{
-    hkUint16 m_type;
-};
 
 // src: PC_PDB_2019 symbols and the two local transforms
 struct hkpSetLocalTransformsConstraintAtom : hkpConstraintAtom
@@ -192,13 +170,6 @@ void hkpRackAndPinionConstraintData::setInBodySpace(const hkVector4f& pinionARot
 
 // @f4 0x141f76f70
 namespace ns_hkpRackAndPinionConstraintData_getType {
-// The constraint-data hierarchy only needs the virtual slot that this function occupies;
-// the rest of the class is irrelevant to the value it returns.
-class hkpConstraintData
-{
-public:
-    virtual ~hkpConstraintData();
-};
 
 class hkpRackAndPinionConstraintData : public hkpConstraintData
 {

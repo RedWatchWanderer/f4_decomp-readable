@@ -12,6 +12,8 @@
 #include "shared/VtableObject.h"
 #include "BSFixedString.h"
 #include "SEX.h"
+#include "types/TESIcon.h"
+#include "types/BGSMessageIcon.h"
 
 // @f4 0x14014d3d0
 namespace ns_TESBipedModelForm_lambda_3917b636_operator_call {
@@ -131,17 +133,7 @@ public:
     unsigned char unknown008[0x38];
 };
 
-class TESIcon : public BaseFormComponent
-{
-public:
-    unsigned char unknown008[0x8];
-};
 
-class BGSMessageIcon : public BaseFormComponent
-{
-public:
-    unsigned char unknown008[0x10];
-};
 
 class TESModelRDT : public BaseFormComponent
 {
@@ -185,17 +177,7 @@ public:
     unsigned char unknown008[0x38];
 };
 
-class TESIcon : public BaseFormComponent
-{
-public:
-    unsigned char unknown008[0x8];
-};
 
-class BGSMessageIcon : public BaseFormComponent
-{
-public:
-    unsigned char unknown008[0x10];
-};
 
 class TESModelRDT : public BaseFormComponent
 {
@@ -255,17 +237,7 @@ public:
     unsigned char unknown008[0x38];
 };
 
-class TESIcon : public BaseFormComponent
-{
-public:
-    unsigned char unknown008[0x8];
-};
 
-class BGSMessageIcon : public BaseFormComponent
-{
-public:
-    unsigned char unknown008[0x10];
-};
 
 class TESModelRDT : public BaseFormComponent
 {

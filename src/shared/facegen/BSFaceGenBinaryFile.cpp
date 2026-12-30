@@ -18,6 +18,7 @@
 #include "shared/Dispatcher.h"
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
+#include "types/FutBinaryFileC.h"
 
 // @f4 0x140669d20
 namespace ns_BSFaceGenBinaryFile_lambda_3917b636_ctor {
@@ -164,14 +165,6 @@ public:
 };
 
 class _iobuf;
-class FutBinaryFileC
-{
-public:
-    virtual ~FutBinaryFileC();
-    std::string fileName;
-    std::string fileId;
-    _iobuf* pFile;
-};
 
 class BSResourceFaceGenBinaryFile : public FutBinaryFileC
 {

@@ -8,6 +8,7 @@
 #include "shared/hkObj.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkGeometry.h"
 
 // @f4 0x141aaabd0
 namespace ns_hkDisplayMesh_ctor {
@@ -86,7 +87,6 @@ struct hkArrayChar {
     hkArrayChar() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000u) {}
 };
 
-class hkGeometry;
 class hkDisplayGeometry {
 public:
     hkDisplayGeometry() {

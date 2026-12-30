@@ -7,7 +7,6 @@
 
 // @f4 0x141847080
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdFourAabb_getAabb {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
 struct hkcdFourAabb {
     hkVector4f m_lx, m_hx, m_ly, m_hy, m_lz, m_hz;
@@ -19,7 +18,6 @@ void hkcdFourAabb::getAabb(int index, hkAabb* __restrict aabb) const {
     aabb->m_max.set(m_hx.getComponent(index), m_hy.getComponent(index), m_hz.getComponent(index), hkSimdFloat32::getConstant<HK_QUADREAL_0>());
 }
 
-}   // namespace ns_hkcdFourAabb_getAabb
 #pragma pop_macro("HK_MASKTOCMP_F")
 
 // @f4 0x1418474f0

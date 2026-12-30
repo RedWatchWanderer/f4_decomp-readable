@@ -10,6 +10,10 @@
 #include "BSTEventSink.h"
 #include "Actor.h"
 #include "NiPointer.h"
+#include "types/PositionPlayerEvent.h"
+#include "types/BSPackedTask.h"
+#include "types/ScrapHeap.h"
+#include "types/BSSaveDataSystemUtilityImage.h"
 
 // @f4 0x140d35c10
 namespace ns_Main_ctor {
@@ -47,7 +51,6 @@ public:
     void RegisterSink(BSTEventSink<Event>* apSink);
 };
 
-struct PositionPlayerEvent;
 struct BGSFootstepEvent;
 
 template <class A, class B>
@@ -75,9 +78,6 @@ public:
     char pad08[0x88];
 };
 
-struct BSPackedTask {
-    char data[0x80];
-};
 
 template <class T>
 class BSTCommonMessageQueue : public BSTMessageQueue<T> {
@@ -305,7 +305,6 @@ public:
     void UnregisterSink(BSTEventSink<Event>* apSink);
 };
 
-struct PositionPlayerEvent;
 struct BGSFootstepEvent;
 
 template <class A, class B>
@@ -324,12 +323,6 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 };
 
-class ScrapHeap {
-public:
-    virtual ~ScrapHeap();
-
-    char pad08[0x88];
-};
 
 struct BSPackedTask {
     BSPackedTask() { memset(this, 0, sizeof(*this)); }
@@ -406,9 +399,6 @@ namespace DrawWorld {
     void Shutdown();
 }
 
-struct BSSaveDataSystemUtilityImage {
-    char pad00[0x18];
-};
 
 struct HWND__;
 struct HINSTANCE__;

@@ -8,6 +8,8 @@
 #include "shared/hkbSpatialQueryInterface.h"
 #include "shared/hkbVariableValue.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
+#include "types/hkCriticalSection.h"
+#include "shared/hkPseudoRandomGenerator.h"
 
 class hkbNodeInfo;
 class hkbGeneratorSyncInfo;
@@ -23,7 +25,6 @@ class hkaSkeleton;
 class hkaSkeletonMapper;
 class hkaMirroredSkeleton;
 class hkbAnimationBindingSet;
-class hkCriticalSection;
 class hkbRagdollDriver;
 class hkbRagdollInterface;
 class hkbCharacterControllerDriver;
@@ -68,15 +69,6 @@ public:
     int m_initialCapacity;
 };
 
-class hkPseudoRandomGenerator
-{
-public:
-    hkUint32 m_seed;
-    hkUint32 m_current;
-
-    hkReal getRandReal01();
-    hkReal getRandRange(hkReal minVal, hkReal maxVal);
-};
 
 struct hkbRoleAttribute
 {

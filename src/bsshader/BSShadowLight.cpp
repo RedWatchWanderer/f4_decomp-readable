@@ -9,6 +9,10 @@
 #include "shared/NiFrustum.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "types/NiCamera.h"
+#include "types/BSCullingProcess.h"
+#include "types/BSLight.h"
+#include "types/NiAccumulator.h"
 
 // @f4 0x1428c9200
 namespace ns_BSShadowLight_ctor {
@@ -242,9 +246,7 @@ public:
 };
 template<class T> class NiPointer {T* ptr;public:NiPointer():ptr(0) {}};
 template<class T> class NiRect {public:T left,right,top,bottom;NiRect(T l,T r,T t,T b):left(l),right(r),top(t),bottom(b) {}};
-class NiCamera;
 class BSShaderAccumulator;
-class BSCullingProcess;
 namespace BSGraphics {class RenderTargetManager {public:unsigned int QShadowMapArrayDepthStencil();};}
 extern BSGraphics::RenderTargetManager BSGraphics_gRenderTargetManager;
 class BSShadowLight {
@@ -281,7 +283,6 @@ class BSShaderAccumulator : public NiRefObject
 {
 };
 
-class BSCullingProcess;
 
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: element access, SetSize)
@@ -293,12 +294,6 @@ public:
     bool SetSize(uint32_t auiSize);
 };
 
-// src: PDB 1.10.155 (base; the light's own members are not used here)
-class BSLight : public NiRefObject
-{
-private:
-    uint8_t unknown010[0x180];
-};
 
 // src: PDB 1.10.155 (members, slot 11 SetShadowMapCount and its parameter)
 class BSShadowLight : public BSLight
@@ -357,12 +352,6 @@ struct __declspec(align(16)) XMFLOAT4X4A {
   float m[4][4];
 };
 } // namespace DirectX
-class NiCamera {
-public:
-  char cameraAndTransform[0x160];
-  NiFrustum m_kViewFrustum;
-};
-class NiAccumulator;
 class NiLight;
 class BSLight : public NiRefObject {
 public:
@@ -375,14 +364,9 @@ public:
 private:
   char lightState[0x190 - sizeof(NiRefObject)];
 };
-class NiAccumulator {};
 class BSShaderAccumulator : public NiAccumulator {
 public:
   void SetShadowLight(BSLight *);
-};
-class BSCullingProcess {
-public:
-  void SetAccumulator(NiAccumulator *);
 };
 class BSShaderUtil {
 public:

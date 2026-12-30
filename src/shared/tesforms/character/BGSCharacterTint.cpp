@@ -29,6 +29,10 @@
 #include "shared/BGSSaveLoadBuffer.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/TESCondition.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/TESConditionItem.h"
+#include "types/BGSColorForm.h"
 
 // @f4 0x1402a44c0
 namespace ns_BGSCharacterTint_lambda_3917b636_operator_call {
@@ -459,11 +463,6 @@ struct Unknown_Functor {
 
 extern const float real_42c80000;
 
-class BGSLoadGameBuffer {
-public:
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
-};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 
 namespace BGSCharacterTint {
 namespace Template {
@@ -1816,7 +1815,6 @@ struct BGSLocalizedString
     void* data;
 };
 
-class TESConditionItem;
 struct TESCondition
 {
     void Load(TESFile* apFile);
@@ -3570,11 +3568,6 @@ void ClearArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator(RecordArra
 
 // @f4 0x1402a8140
 namespace ns_BSTArray_ConditionalRemove_lambda_7848109b {
-class BGSColorForm : public TESForm
-{
-public:
-    virtual ~BGSColorForm();
-};
 
 class TESFile;
 
@@ -4890,7 +4883,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_BGSColorForm_DEFINED
 #define F4_FORM_REFERENCE_BGSColorForm_DEFINED
-class BGSColorForm : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);
@@ -5790,9 +5782,6 @@ int BSContainer_ArrayElementDeleter_BGSCharacterTint_Entry_operator_call(void* o
 
 // @f4 0x1402aa1b0
 namespace ns_TESForm_DefaultFormIDResolver_BGSColorForm_operator_call {
-// src: RTTI
-class BGSColorForm : public TESForm {
-};
 
 struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);

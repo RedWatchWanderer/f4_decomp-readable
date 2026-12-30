@@ -13,6 +13,11 @@
 #include "BSFixedString.h"
 #include "shared/TESObjectWEAP.h"
 #include "fields/Projectile.h"
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSCollisionLayer.h"
+#include "types/BGSProjectileData.h"
+#include "types/ExtraDataList.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x1402f9580
 namespace ns_BGSProjectile_lambda_3763db3e_ctor {
@@ -312,36 +317,7 @@ struct TESModel_vtable {
 
 class TESObjectLIGH;
 class BGSExplosion;
-class BGSSoundDescriptorForm;
-class TESObjectWEAP;
 class BGSTextureSet;
-class BGSCollisionLayer;
-struct BGSProjectileData {
-    unsigned int iFlags;             // +0x00
-    float fGravity;                  // +0x04
-    float fSpeed;                    // +0x08
-    float fRange;                    // +0x0C
-    TESObjectLIGH* pLight;                    // +0x10
-    TESObjectLIGH* pMuzzleFlashLight;         // +0x18
-    float fExplosionProximity;       // +0x20
-    float fExplosionTimer;           // +0x24
-    BGSExplosion* pExplosionType;            // +0x28
-    BGSSoundDescriptorForm* pActiveSoundLoop;          // +0x30
-    float fMuzzleFlashDuration;      // +0x38
-    float fFadeOutTime;              // +0x3C
-    float fForce;                    // +0x40
-    BGSSoundDescriptorForm* pCountdownSound;           // +0x48
-    BGSSoundDescriptorForm* pDeactivateSound;          // +0x50
-    TESObjectWEAP* pDefaultWeaponSource;      // +0x58
-    float fConeSpread;               // +0x60
-    float fCollisionRadius;          // +0x64
-    float fLifetime;                 // +0x68
-    float fRelaunchInterval;         // +0x6C
-    BGSTextureSet* pDecalData;                // +0x70
-    BGSCollisionLayer* pCollisionLayer;           // +0x78
-    void *pVATSProjectile;           // +0x80
-    unsigned __int8 ucTracerFrequency; // +0x88
-};
 
 enum SOUND_LEVEL : int {
     SOUND_LEVEL_NORMAL = 1,
@@ -688,8 +664,6 @@ public:
 class TESObjectLIGH : public TESForm {};
 class BGSExplosion : public TESForm {};
 class BGSTextureSet : public TESForm {};
-class BGSCollisionLayer : public TESForm {};
-class BGSSoundDescriptorForm;
 extern TESFile *TESForm_GetFile(TESForm *, int);
 extern void TESForm_AddCompileIndex(unsigned &, TESFile *);
 extern TESForm *TESForm_GetFormByNumericID(unsigned);
@@ -1410,11 +1384,6 @@ public:
     int32_t SPrintF(const char* apFmt, ...);
 };
 
-class ExtraDataList
-{
-public:
-    int16_t GetCount() const;
-};
 
 class Projectile
 {
@@ -1542,7 +1511,6 @@ bool BGSProjectile::GetActivateText(TESObjectREFR* apItemActivated, BSStringT<ch
 
 // @f4 0x1402fb1a0
 namespace ns_BGSProjectile_GetPreCloneCount {
-class TBO_InstanceData;
 
 class BGSObjectInstance
 {
@@ -1835,7 +1803,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_BGSCollisionLayer_DEFINED
 #define F4_FORM_REFERENCE_BGSCollisionLayer_DEFINED
-class BGSCollisionLayer : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);
@@ -1950,11 +1917,6 @@ ConcreteFormFactory<BGSProjectile, 51>::~ConcreteFormFactory()
 namespace ns_TESForm_DefaultFormIDResolver_BGSCollisionLayer_operator_call {
 // Looks up a form by its form ID and casts it to BGSCollisionLayer.
 
-class BGSCollisionLayer : public TESForm
-{
-public:
-    virtual ~BGSCollisionLayer();
-};
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 

@@ -17,10 +17,13 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "TESForm.h"
 #include "shared/TESObjectWEAP.h"
+#include "types/Calendar.h"
+#include "types/PerkPointIncreaseEvent.h"
+#include "shared/PipboyDataGroup.h"
+#include "types/BGSInventoryItem.h"
 
 // @f4 0x140c3af30
 namespace ns_PipboyPlayerInfoData_Populate {
-class Calendar;
 class PipboyThrottleManager;
 class TBO_InstanceData;
 
@@ -96,7 +99,6 @@ extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;          // Calendar s
 
 namespace ActorEquipManagerEvent { struct Event; }
 namespace LevelIncrease { struct Event; }
-struct PerkPointIncreaseEvent;
 namespace HourPassed { struct Event; }
 namespace SPECIALMenuEvent { struct NameChangedEvent; }
 struct PlayerUpdateEvent;
@@ -508,7 +510,6 @@ struct Event;
 namespace LevelIncrease {
 struct Event;
 }
-struct PerkPointIncreaseEvent;
 namespace PerkValueEvents {
 struct PerkEntryUpdatedEvent;
 }
@@ -525,34 +526,6 @@ namespace PlayerActiveEffectChanged {
 struct Event;
 }
 
-// The pip-boy data groups; their members are not modelled.  src: PC_PDB_2019 (PipboyDataGroup, 152 bytes)
-class PipboyDataGroup {
-public:
-    virtual ~PipboyDataGroup();
-
-    // Lock and unlock the group's data.  src: PC_PDB_2019 0x140c05110, 0x140c05130
-    void LockDataGroup();
-    void UnlockDataGroup();
-
-    uint64_t unk08;
-    uint64_t pSinksA_pBuffer;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t pPendingRegistersA_pBuffer;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t pPendingUnregistersA_pBuffer;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t PipboyDataMutex_CriticalSection_DebugInfo;
-    uint64_t unk68;
-    uint64_t PipboyDataMutex_CriticalSection_OwningThread;
-    uint64_t PipboyDataMutex_CriticalSection_LockSemaphore;
-    uint64_t PipboyDataMutex_CriticalSection_SpinCount;
-    uint64_t rThrottleManager;
-    uint64_t rRootValue;
-};
 
 // The pip-boy's player info data.  src: PC_PDB_2019 (PipboyPlayerInfoData); only the sinks up to this one are modelled
 class PipboyPlayerInfoData : public PipboyDataGroup,
@@ -1431,14 +1404,6 @@ public:
 };
 
 
-class BGSInventoryItem
-{
-public:
-    class Stack;
-
-    TESForm* pObject;       // 00
-    Stack* pStackData;      // 08
-};
 
 bool HasIndexedStackActivity(const void* apItem, unsigned int auiIndex);
 

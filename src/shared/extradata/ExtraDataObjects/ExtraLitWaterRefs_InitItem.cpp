@@ -4,6 +4,7 @@
 #include "Setting.h"
 
 #include <typeinfo>
+#include "BSExtraData.h"
 extern "C" void* __cdecl __RTDynamicCast(void* inptr, long VfDelta, void* SrcType, void* TargetType, int isReference) throw();
 class TESFile;
 
@@ -121,7 +122,6 @@ struct ScopedMemoryContext
     uint32_t uiOld;
 };
 
-class BSExtraData;
 class ExtraLitWaterRefs
 {
 public:

@@ -16,6 +16,17 @@
 #include "NiExtraData.h"
 #include "NiPointer.h"
 #include "fields/BSLightingShader.h"
+#include "types/ID3D11Buffer.h"
+#include "types/NiTimeController.h"
+#include "types/BSRenderPass.h"
+#include "types/BSFadeNode.h"
+#include "types/BSEffectShaderData.h"
+#include "types/BSShaderMaterial.h"
+#include "NiObjectNET.h"
+#include "types/NiProperty.h"
+#include "types/NiShadeProperty.h"
+#include "types/BSShaderProperty.h"
+#include "types/BSLightingShaderProperty.h"
 
 // @f4 0x14289ccf0
 namespace ns_BSLightingShader_ctor {
@@ -1029,7 +1040,6 @@ void BSLightingShader::GetTechniqueName(unsigned int auiTechniqueID, char * apBu
 
 // @f4 0x14289e900
 namespace ns_BSLightingShader_GeometrySetupConstantWorldViewProj {
-struct ID3D11Buffer;
 
 namespace DirectX
 {
@@ -1153,7 +1163,6 @@ void BSLightingShader::GeometrySetupConstantWorldViewProj(BSGraphics::ConstantGr
 
 // @f4 0x14289ea10
 namespace ns_BSLightingShader_GeometrySetupConstantWorld {
-struct ID3D11Buffer;
 
 namespace BSGraphics {
 class ConstantGroup {
@@ -1564,7 +1573,6 @@ void BSLightingShader::MaterialSetupConstantSpecular(BSGraphics::ConstantGroup* 
 
 // @f4 0x14289fb40
 namespace ns_BSLightingShader_GeometrySetupConstantEmit {
-struct ID3D11Buffer;
 struct ID3D11PixelShader;
 
 namespace BSGraphics
@@ -1590,71 +1598,11 @@ namespace BSGraphics
 }
 
 // src: modding community, scene object and shader property layouts
-class NiTimeController;
-class BSRenderPass;
-class BSFadeNode;
-class BSEffectShaderData;
-class BSShaderMaterial;
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString name;
-    NiTimeController* controller;
-    NiExtraData** extraData;
-    uint16_t extraDataSize;
-    uint16_t extraDataCapacity;
-};
 
-class NiProperty : public NiObjectNET
-{
-};
 
-class NiShadeProperty : public NiProperty
-{
-};
 
-class BSShaderProperty : public NiShadeProperty
-{
-public:
-    class RenderPassArray
-    {
-    public:
-        BSRenderPass* head;
-    };
 
-    float alpha;
-    int lastRenderPassState;
-    uint64_t flags;
-    RenderPassArray renderPasses;
-    RenderPassArray debugRenderPasses;
-    BSFadeNode* fadeNode;
-    BSEffectShaderData* effectData;
-    BSShaderMaterial* material;
-    unsigned int lastAccumTime;
-    float lodFade;
-};
-
-// src: PC_PDB_2019, lighting shader property layout
-class BSLightingShaderProperty : public BSShaderProperty
-{
-public:
-    NiColorA kProjectedUVParams;
-    NiColorA kProjectedUVColor;
-    RenderPassArray kDepthMapRenderPassListA[3];
-    BSRenderPass* pDepthRenderPass;
-    RenderPassArray kForwardPassList;
-    NiColor* pEmitColor;
-    BSFixedString rootName;
-    float fEmitColorScale;
-    float fForcedDarkness;
-    float fSpecularLODFade;
-    float fEnvmapLODFade;
-    unsigned int uiBaseTechniqueID;
-    unsigned int ClearCommandBufferCount;
-    unsigned short usDebugTintIndex;
-    unsigned short usStencilRef;
-};
 
 extern BSGraphics::PixelShader* BSShader_pCurrentPixelShader; // src: reasoned, current pixel shader
 extern NiColor BSGraphics_Renderer_GetShaderConstantPointer_tmp_2; // src: PC_PDB_2019, tmp
@@ -1693,7 +1641,6 @@ void BSLightingShader::GeometrySetupConstantEmit(
 
 // @f4 0x14289fd50
 namespace ns_BSLightingShader_TechniqueSetupConstantHighDetailRange {
-struct ID3D11Buffer;
 struct ID3D11VertexShader;
 
 class NiColorA
@@ -1787,7 +1734,6 @@ void BSLightingShader::TechniqueSetupConstantHighDetailRange(BSGraphics::Constan
 
 // @f4 0x1428a0040
 namespace ns_BSLightingShader_GeometrySetupConstantProjectedUVData {
-struct ID3D11Buffer;
 
 class NiPoint4 {
 public:

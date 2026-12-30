@@ -13,6 +13,8 @@
 #include "shared/HandleManager.h"
 #include "BSPointerHandle.h"
 #include "shared/BGSEquipIndex.h"
+#include "types/BGSAttackData.h"
+#include "types/CombatInventory.h"
 
 // @f4 0x141055760
 namespace ns_CombatMagicCasterWard_CheckStopCast {
@@ -290,7 +292,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
 
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
 
-class BGSAttackData : public NiRefObject {};
 class MagicItem;
 class CheckForHostileCasterFunctor {
 public:
@@ -690,11 +691,6 @@ struct ActorRef {
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
     ObjectManager;
 
-class CombatInventory {
-public:
-  char itemAndRangeState[0x1c4];
-  float fEffectiveDistanceMin;
-};
 class CombatController {
 public:
   char state[0x50];

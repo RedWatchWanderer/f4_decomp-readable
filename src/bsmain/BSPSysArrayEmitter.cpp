@@ -16,6 +16,9 @@
 #include "shared/NiTArray.h"
 #include "NiExtraData.h"
 #include "shared/NiTMallocInterface.h"
+#include "types/NiCloningProcess.h"
+#include "types/NiPSysVolumeEmitter.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x141cc1620
 namespace ns_PArrayPoint_CreateClone {
@@ -98,7 +101,6 @@ extern int MemoryManager_Instance_uiinitFence;       // its initialization state
 
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
-class NiCloningProcess;
 
 
 
@@ -194,15 +196,10 @@ NiObject* BSPSysArrayEmitter::CreateClone(NiCloningProcess& arCloneData)
 
 // @f4 0x141cc17b0
 namespace ns_BSPSysArrayEmitter_CopyMembers {
-class NiCloningProcess;
 
 
 
 
-class NiPSysVolumeEmitter {
-public:
-    uint8_t unk00[0x78];
-};
 
 class BSPSysArrayEmitter : public NiPSysVolumeEmitter {
 public:
@@ -1094,7 +1091,6 @@ template void NiTArray<NiPointer<NiAVObject>, NiTMallocInterface<NiPointer<NiAVO
 
 // @f4 0x141cc27d0
 namespace ns_BSPSysArrayEmitter_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI BSPSysArrayEmitter_ms_RTTI;
 
 class BSPSysArrayEmitter {

@@ -7,6 +7,11 @@
 #include "NiPoint3.h"
 #include "shared/NiBoundingVolume.h"
 #include "NiTransform.h"
+#include "types/NiSegment.h"
+#include "types/NiCapsule.h"
+#include "types/NiCapsuleBV.h"
+#include "types/NiIntersector.h"
+#include "types/NiTrigon.h"
 
 // @f4 0x141bfef60
 namespace ns_NiCapsuleTriIntersector_ctor {
@@ -22,28 +27,8 @@ public:
     NiTrigon() : m_kOrigin(NiPoint3_ZERO), m_kEdge0(NiPoint3_ZERO), m_kEdge1(NiPoint3_ZERO) {}
 };
 
-class NiSegment
-{
-public:
-    NiPoint3 m_kOrigin;
-    NiPoint3 m_kDirection;
-};
 
-class NiCapsule
-{
-public:
-    NiSegment m_kSegment;
-    float m_fRadius;
-};
 
-class NiCapsuleBV : public NiBoundingVolume
-{
-public:
-    NiPoint3 m_kCenter;
-    NiPoint3 m_kAxis;
-    float m_fExtent;
-    NiCapsule m_kCapsule;
-};
 
 class NiIntersector
 {
@@ -188,35 +173,6 @@ private:
     NiCapsule m_kCapsule;
 };
 
-// src: PDB 1.10.155 (members, virtual slots 0 to 4 and their names)
-class NiIntersector
-{
-public:
-    enum IntersectionType
-    {
-        IT_INVALID = 0,
-        IT_EMPTY = 1,
-        IT_CONTACT = 2,
-        IT_OVERLAP = 3
-    };
-
-    virtual ~NiIntersector();
-    virtual void Test(const NiPoint3&, const NiPoint3&);
-    virtual void Find(const NiPoint3&, const NiPoint3&);
-    virtual float Pseudodistance(const NiPoint3&, const NiPoint3&, float) const = 0;
-    virtual void ComputeContactInformation(const NiPoint3&, const NiPoint3&) = 0;
-
-protected:
-    float m_fMaxTime;
-    float m_fDerivativeTimeStep;
-    float m_fInvDerivativeTimeStep;
-    float m_fPseudodistanceThreshold;
-    int m_iMaxIterations;
-    IntersectionType m_eIntersectionType;
-    float m_fContactTime;
-    NiPoint3 m_kContactPoint;
-    NiPoint3 m_kContactNormal;
-};
 
 // src: PDB 1.10.155 (base, members, Pseudodistance and its parameters)
 class NiCapsuleTriIntersector : public NiIntersector
@@ -258,17 +214,6 @@ namespace ns_NiCapsuleTriIntersector_ComputeContactInformation {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-// src: Gamebryo 2.6 source (CoreLibs/NiCollision/NiTrigon.h)
-// src: PC_PDB_2019 (NiTrigon)
-class NiTrigon
-{
-public:
-    NiPoint3 GetNormal() const;
-
-    NiPoint3 m_kOrigin;
-    NiPoint3 m_kEdge0;
-    NiPoint3 m_kEdge1;
-};
 
 // src: Gamebryo 2.6 source (CoreLibs/NiCollision/NiIntersector.h)
 // src: PC_PDB_2019 (NiIntersector)
@@ -300,7 +245,6 @@ protected:
     NiPoint3 m_kContactPoint, m_kContactNormal;
 };
 
-class NiCapsuleBV;
 
 // src: Gamebryo 2.6 source (CoreLibs/NiCollision/NiCapsuleTriIntersector.h)
 // src: PC_PDB_2019 (NiCapsuleTriIntersector)

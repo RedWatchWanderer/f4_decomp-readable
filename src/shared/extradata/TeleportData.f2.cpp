@@ -2,10 +2,10 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "TESObjectREFR.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x1400e0660
 namespace ns_DoorTeleportData_Compare {
-class TESObjectCELL;
 
 template <unsigned int A, unsigned int B>
 class BSUntypedPointerHandle {

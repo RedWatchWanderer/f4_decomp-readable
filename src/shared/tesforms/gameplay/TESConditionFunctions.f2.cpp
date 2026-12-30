@@ -16,6 +16,9 @@
 #include "shared/Form.h"
 #include "Actor.h"
 #include "AIProcess.h"
+#include "types/ExtraDataList.h"
+#include "types/BGSScene.h"
+#include "types/BGSEquipSlot.h"
 
 // @f4 0x1404c6dc0
 namespace ns_Script_IsInCritStageConditionFunction {
@@ -294,11 +297,6 @@ public:
     TESForm* m_baseObject;              // e0
 };
 
-// stand-in: AIProcess
-class AIProcess {
-public:
-    bool GetDyingFromBleedout();               // whether the actor is in its bleedout animation
-};
 
 // stand-in: Actor
 class Actor : public TESObjectREFR {
@@ -401,7 +399,6 @@ bool Cmd_IsAllowedToFly_Eval(ConditionCheckParams& params, void* param1, void* p
 
 // @f4 0x1404ca300
 namespace ns_Script_GetCanFlyHereConditionFunction {
-class Actor;
 
 // stand-in: TESObjectREFR (only the form type and the display name are used here)
 class TESObjectREFR {
@@ -413,11 +410,6 @@ public:
     uint8_t m_formType;                 // 1a
 };
 
-// stand-in: Actor
-class Actor : public TESObjectREFR {
-public:
-    bool CanFlyHere();               // whether the actor can fly where it is
-};
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
@@ -1028,11 +1020,6 @@ bool IsCellOwner(TESObjectREFR** subject, TESObjectCELL* cell, TESForm* owner, C
 // @f4 0x1404ce8d0
 namespace ns_Script_GetActorRefOwnerConditionFunction {
 
-// stand-in: ExtraDataList (the extra data of a reference)
-class ExtraDataList {
-public:
-    TESForm* GetOwnerAsRef();               // the owner of the reference
-};
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -1079,11 +1066,6 @@ bool Cmd_IsActorRefOwner_Eval(ConditionCheckParams& params, void* param1, void* 
 // @f4 0x1404ce980
 namespace ns_Script_HasActorRefOwnerConditionFunction {
 
-// stand-in: ExtraDataList (the extra data of a reference)
-class ExtraDataList {
-public:
-    bool HasOwnerRef();                  // whether the reference has an owner
-};
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -1192,7 +1174,6 @@ bool Cmd_IsSneaking_Eval(ConditionCheckParams& params, void* param1, void* param
 
 // @f4 0x1404cefa0
 namespace ns_Script_IsRunningConditionFunction {
-class Actor;
 
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
@@ -1203,11 +1184,6 @@ public:
     uint8_t m_formType;                 // 1a
 };
 
-// stand-in: Actor
-class Actor : public TESObjectREFR {
-public:
-    bool IsRunning();               // whether the actor is running
-};
 
 const char* TESFullName_GetFullName_TESForm(Actor* actor);            // the name of an actor for console output
 
@@ -2074,11 +2050,6 @@ public:
     uint8_t m_formType;                 // 1a
 };
 
-// stand-in: BGSScene
-class BGSScene : public TESForm {
-public:
-    bool GetSceneActionComplete(uint32_t actionID);  // whether the scene action has completed
-};
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);    // looks a form up by its ID
 
@@ -2900,11 +2871,6 @@ bool GetPathingCurrentSpeedAngle_Condition(ConditionContext *context,
 namespace ns_Script_GetLastBumpDirectionConditionFunction {
 class Actor;
 
-// stand-in: AIProcess (only the bump query is used here)
-class AIProcess {
-public:
-    float GetLastBumpDirection();              // the direction of the last bump, in radians
-};
 
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
@@ -3011,7 +2977,6 @@ bool Script_GetBribeSuccessConditionFunction(Form* const* subject, const void*, 
 
 // @f4 0x1404d6240
 namespace ns_Script_GetIntimidateSuccessConditionFunction {
-class Actor;
 
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
@@ -3022,11 +2987,6 @@ public:
     uint8_t m_formType;                 // 1a
 };
 
-// stand-in: Actor
-class Actor : public TESObjectREFR {
-public:
-    bool CalculateIntimidateSuccess();               // whether the player intimidated the actor
-};
 
 const char* TESFullName_GetFullName_TESForm(TESForm* form);           // the name of a form for console output
 
@@ -3070,10 +3030,6 @@ public:
     uint8_t m_formType;                 // 1a
 };
 
-// stand-in: AIProcess
-struct AIProcess {
-    bool GetArrested();               // whether the actor is being arrested
-};
 
 // stand-in: Actor
 class Actor : public TESObjectREFR {
@@ -3113,7 +3069,6 @@ bool Cmd_GetArrestedState_Eval(ConditionCheckParams& params, void* param1, void*
 
 // @f4 0x1404d63c0
 namespace ns_Script_GetArrestingActorConditionFunction {
-class Actor;
 
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
@@ -3124,11 +3079,6 @@ public:
     uint8_t m_formType;                 // 1a
 };
 
-// stand-in: Actor
-class Actor : public TESObjectREFR {
-public:
-    bool IsArrestingActor();               // whether the actor is arresting someone
-};
 
 const char* TESFullName_GetFullName_TESForm(TESForm* form);           // the name of a form for console output
 
@@ -3199,69 +3149,6 @@ bool Cmd_EPIsDamageType_Eval(ConditionCheckParams& params, void* param1, void* p
 // @f4 0x1404d7140
 namespace ns_Script_PlayerKnowsConditionFunction {
 
-// stand-in: TESForm (only the known flag and the name getter are used here)
-class TESForm {
-public:
-    virtual void vf000();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void vf028();
-    virtual void vf030();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual bool GetKnown();               // d8 whether the player knows the form
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual void IsMagicItem();
-    virtual void IsWater();
-    virtual void vf190();
-    virtual void vf198();
-    virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag();
-    virtual void Copy();
-    virtual void BelongsInGroup();
-    virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual const char* GetFormEditorID();        // 1d0 the full name
-};
 
 
 // stand-in: the console log
@@ -3387,7 +3274,6 @@ bool Cmd_IsCloserToAThanB_Eval(ConditionCheckParams& params, void* param1, void*
 // @f4 0x1404d75c0
 namespace ns_Script_HasBoundWeaponEquippedConditionFunction {
 class Actor;
-class BGSEquipSlot;
 
 // stand-in: TESForm (only the form type is used here)
 class TESForm {
@@ -3748,11 +3634,6 @@ public:
 };
 
 
-// stand-in: BGSScene
-class BGSScene : public TESForm {
-public:
-    float GetSceneActionPercent(uint32_t actionID);    // how far a scene action has got, in percent
-};
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);    // looks a form up by its ID
 

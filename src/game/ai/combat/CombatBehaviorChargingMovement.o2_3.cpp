@@ -37,6 +37,13 @@
 #include "shared/BehaviorFrame.h"
 #include "shared/BehaviorFrames.h"
 #include "fields/CombatBehaviorThread.h"
+#include "types/CombatObjectSaveLoadManager.h"
+#include "types/CombatObjectSharedSaveLoadManager.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BSNavmesh.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/CombatBehaviorTreeNode.h"
+#include "types/CombatBehaviorContextChargingMovement.h"
 
 // @f4 0x14087b390
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_SaveGame {
@@ -597,9 +604,6 @@ class CombatSharedObject : public CombatObject
 {
 };
 
-class CombatObjectSaveLoadManager;
-class CombatObjectSharedSaveLoadManager;
-class BGSLoadGameBuffer;
 
 // src: symbol map (CombatObjectT<T, Manager, BGSSaveGameBuffer, BGSLoadGameBuffer>)
 template <class T, class Manager, class SaveBuffer, class LoadBuffer>
@@ -904,9 +908,6 @@ class CombatSharedObject : public CombatObject
 {
 };
 
-class CombatObjectSaveLoadManager;
-class CombatObjectSharedSaveLoadManager;
-class BGSLoadGameBuffer;
 
 // src: symbol map (CombatObjectT<T, Manager, BGSSaveGameBuffer, BGSLoadGameBuffer>)
 template <class T, class Manager, class SaveBuffer, class LoadBuffer>
@@ -1075,7 +1076,6 @@ namespace ns_CombatNavmeshSearchT_Search_CombatPathingGoalPolicyWithdraw_CombatP
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
 
 
-class BSNavmesh;
 struct BSFastNavmeshTriLocation {
     BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -1091,9 +1091,6 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk1c;
 };
 
-struct BSFastNavmeshEdgeHandle {
-    uint64_t pNavMesh;
-};
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
 public:
@@ -1305,7 +1302,6 @@ namespace ns_CombatNavmeshSearchT_Search_CombatPathingGoalPolicyWithdraw_CombatP
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
 
 
-class BSNavmesh;
 struct BSFastNavmeshTriLocation {
     BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -1321,9 +1317,6 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk1c;
 };
 
-struct BSFastNavmeshEdgeHandle {
-    uint64_t pNavMesh;
-};
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
 public:
@@ -2864,7 +2857,6 @@ namespace ns_CombatBehaviorDynamicSelector_ConditionalChildSelector_Update {
 // src: PC_PDB_2019 0x14087eef0
 // CombatBehaviorDynamicSelector<ConditionalChildSelector>::Update
 
-class CombatBehaviorTreeNode;
 class CombatBehaviorThread;
 
 class CombatBehavior {
@@ -2987,7 +2979,6 @@ void CombatBehaviorFallbackSelector_NextChildSelector_Update(void* object)
 
 // @f4 0x14087f060
 namespace ns_CombatBehaviorTreeNodeExecuteFunction_Update_float {
-struct CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -3009,7 +3000,6 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 inline CombatBehaviorThread* CombatBehaviorThread::Current(){return CombatBehaviorController_pCurrentThread;}
 class BehaviorBaseA {};
 class BehaviorBaseB {};
-class CombatBehaviorContextChargingMovement : public BehaviorBaseA, public BehaviorBaseB {};
 template<class Context, class F, class A> class CombatBehaviorMemberFunc1 {
 public:
     F Function;
@@ -3023,10 +3013,6 @@ template<class Context> inline Context* CurrentBehaviorContext() {
     CombatBehaviorThread::ObjectPtr c = CombatBehaviorThread::Current()->ContextPtr;
     return reinterpret_cast<Context*>(c.pThread->Stack.pBuffer + c.pThread->StackFrameArray.data()[c.uiStackIndex].offset);
 }
-struct CombatBehaviorTreeNode {
-    virtual ~CombatBehaviorTreeNode();
-    char pad08[0x20];
-};
 template<class E> class CombatBehaviorTreeNodeExecuteFunction : public CombatBehaviorTreeNode {
 public:
     E Value;
@@ -3044,7 +3030,6 @@ void CombatBehaviorTreeNodeExecuteFunction<CombatBehaviorExpression<CombatBehavi
 
 // @f4 0x14087f0f0
 namespace ns_CombatBehaviorTreeNodeExecuteFunction_Update_CombatBehaviorMemberFunc {
-struct CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -3066,7 +3051,6 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 inline CombatBehaviorThread* CombatBehaviorThread::Current(){return CombatBehaviorController_pCurrentThread;}
 class BehaviorBaseA {};
 class BehaviorBaseB {};
-class CombatBehaviorContextChargingMovement : public BehaviorBaseA, public BehaviorBaseB {};
 template<class Context, class F> class CombatBehaviorMemberFunc {
 public:
     F Function;
@@ -3079,10 +3063,6 @@ template<class Context> inline Context* CurrentBehaviorContext() {
     CombatBehaviorThread::ObjectPtr c = CombatBehaviorThread::Current()->ContextPtr;
     return reinterpret_cast<Context*>(c.pThread->Stack.pBuffer + c.pThread->StackFrameArray.data()[c.uiStackIndex].offset);
 }
-struct CombatBehaviorTreeNode {
-    virtual ~CombatBehaviorTreeNode();
-    char pad08[0x20];
-};
 template<class E> class CombatBehaviorTreeNodeExecuteFunction : public CombatBehaviorTreeNode {
 public:
     E Value;

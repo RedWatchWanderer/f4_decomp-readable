@@ -8,10 +8,10 @@
 #include "shared/ReferenceEffectController.h"
 #include "shared/TESObjectWEAP.h"
 #include "shared/BGSEquipIndex.h"
+#include "types/BGSEquipSlot.h"
 
 // @f4 0x140c7ded0
 namespace ns_WeaponEnchantmentController_GetParticleAttachExtent {
-class BGSEquipSlot;
 class NiUpdateData;
 
 namespace MagicSystem

@@ -36,6 +36,12 @@
 #include "AITimeStamp.h"
 #include "shared/BGSProcedureParamInfo.h"
 #include "MemoryManager.h"
+#include "types/TESPackage.h"
+#include "AIProcess.h"
+#include "types/CustomActorPackageData.h"
+#include "types/IPackageDataAIWorldLocationHandle.h"
+#include "shared/HandleManager.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x140709450
 namespace ns_BGSProcedureUseIdleMarker_lambda_3917b636_operator_call {
@@ -146,7 +152,6 @@ struct ObjectRefHandle
     uint32_t uiHandle;
 };
 
-class TESPackage;
 
 // src: PC_PDB_2019 (BGSProcessParams, reduced)
 class TESQuest;
@@ -573,7 +578,6 @@ public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetHandle() throw();
 };
 
-class AIProcess;
 class Actor : public TESObjectREFR
 {
 public:
@@ -861,7 +865,6 @@ public:
     uint8_t pad18[0x30 - 0x18];
 };
 
-class CustomActorPackageData;
 
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
@@ -1026,20 +1029,8 @@ public:
     virtual ~IPackageDataAIWorldLocationHandleBase();
 };
 
-// src: RTTI (IPackageDataAIWorldLocationHandle)
-class IPackageDataAIWorldLocationHandle : public IPackageDataAIWorldLocationHandleBase, public IPackageData
-{
-};
 
 
-// src: PC_PDB_2019 (CustomActorPackageData)
-class CustomActorPackageData
-{
-public:
-    void* m_vtable;                     // 00 (ActorPackageData)
-    BGSPackageDataList PackageData;     // 08
-    void* pProcedureExecState;          // 20
-};
 
 
 
@@ -1280,7 +1271,6 @@ public:
     ~NiPointer() throw() { if (ptr) ptr->DecRefCount(); }
 };
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut) throw();
@@ -1845,7 +1835,6 @@ void* BSScrapArray_TESIdleForm_ctor_BGSProcedureUseIdleMarker(void* apThis)
 // @f4 0x14070b050
 namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_ctor_BGSProcedureUseIdleMarker {
 // The scrap-heap array allocator (src: RTTI, ??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@).
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

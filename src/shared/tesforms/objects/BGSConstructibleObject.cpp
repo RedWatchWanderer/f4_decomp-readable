@@ -31,6 +31,9 @@
 #include "shared/BGSLocalizedStringDL.h"
 #include "shared/BSTArrayIterator.h"
 #include "ENUM_FORM_ID.h"
+#include "NiAVObject.h"
+#include "types/TESLeveledList.h"
+#include "types/ContainerItemExtra.h"
 
 // @f4 0x1402e74c0
 namespace ns_BGSConstructibleObject_lambda_3763db3e_ctor {
@@ -884,9 +887,7 @@ void BGSConstructibleObject::InitItemImpl() {
 }   // namespace ns_BGSConstructibleObject_InitItemImpl
 
 // @f4 0x1402e7e30
-namespace ns_BGSConstructibleObject_GetMenuArt {
 // src: RTTI (class key)
-class TESForm;
 // src: RTTI (class key)
 class BGSConstructibleObject;
 
@@ -955,7 +956,6 @@ TESForm* BGSConstructibleObject::GetMenuArt() const
     }
     return art;
 }
-}   // namespace ns_BGSConstructibleObject_GetMenuArt
 
 // @f4 0x1402e7eb0
 namespace ns_BGSConstructibleObject_SetMenuArt {
@@ -1670,8 +1670,6 @@ uint32_t __cdecl SetFormFlagOne::Invoke(TESForm* form)
 
 // @f4 0x1402e8640
 namespace ns_BGSConstructibleObject_lambda_8bb27b98_operator_call {
-class NiAVObject;
-class TESLeveledList;
 class ValueArray;
 
 namespace BSContainer
@@ -1690,17 +1688,6 @@ struct ScrapArrayStorage
     uint32_t size;
 };
 
-struct ContainerItemExtra
-{
-    TESForm* pOwnerForm;
-    union
-    {
-        void* pOwnerGlobal;
-        int32_t iOwnerRank;
-        void* pUnion;
-    };
-    float fHealthMult;
-};
 
 struct INSTANCE_FILTER
 {

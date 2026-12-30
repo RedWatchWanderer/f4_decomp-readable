@@ -101,7 +101,6 @@ bool TESPatrolPackageData::Compare(TESPackageData* apCompare) {
 }   // namespace ns_TESPatrolPackageData_Compare
 
 // @f4 0x1407239e0
-namespace ns_TESPatrolPackageData_InitItem {
 // src: RTTI .?AVTESPatrolPackageData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class TESPatrolPackageData {
@@ -113,7 +112,6 @@ public:
 void TESPatrolPackageData::InitItem()
 {
 }
-}   // namespace ns_TESPatrolPackageData_InitItem
 
 // @f4 0x1407239f0
 namespace ns_TESPatrolPackageData_SaveGame {

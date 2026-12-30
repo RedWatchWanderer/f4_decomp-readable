@@ -16,6 +16,9 @@
 #include "shared/hkObj.h"
 #include "shared/hkStringMapOperations.h"
 #include "shared/hkSubString.h"
+#include "types/hkTrackerTypeTreeNode.h"
+#include "types/hkTrackerTypeTreeCache.h"
+#include "types/hkTrackerLayoutHandler.h"
 
 // @f4 0x141abcd00
 namespace ns_hkTrackerLayoutCalculator_addHandler {
@@ -113,7 +116,6 @@ int64_t hkTrackerLayoutCalculator_getLayout(int64_t self,uint64_t type)
 
 // @f4 0x141abcf80
 namespace ns_hkTrackerLayoutCalculator_setLayout {
-class hkTrackerTypeTreeNode;
 
 // Havok 2014.1 hkTrackerLayoutCalculator.h
 class hkTrackerTypeLayout : public hkReferencedObject
@@ -148,7 +150,6 @@ void hkTrackerLayoutCalculator::setLayout(const Node* node, const hkTrackerTypeL
 
 // @f4 0x141abd050
 namespace ns_hkTrackerLayoutCalculator_getReferences {
-class hkTrackerTypeTreeNode;
 
 struct hkTrackerLayoutBlock
 {
@@ -189,12 +190,7 @@ void hkTrackerLayoutCalculator::getReferences(hkTrackerLayoutBlock* block, hkArr
 
 // @f4 0x141abd350
 namespace ns_hkTrackerLayoutCalculator_clear {
-class hkTrackerTypeTreeNode;
 
-// Havok 2014.1 hkTrackerTypeTreeCache.h
-class hkTrackerTypeTreeCache : public hkReferencedObject
-{
-};
 
 // Havok 2014.1 hkCachedHashMap.h
 template <typename Operations, typename Allocator>
@@ -553,7 +549,6 @@ extern "C" hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
 
 
-class hkTrackerTypeTreeNode;
 
 class hkTrackerLayoutCalculator {
 public:
@@ -1182,9 +1177,6 @@ namespace ns_hkStorageStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_
 // src: PC_PDB_2019 0x141abf1d0
 
 
-class hkTrackerLayoutHandler
-{
-};
 
 template<class T, class Alloc>
 class hkStringMap : public hkCachedHashMap<hkStringMapOperations, Alloc>
@@ -1616,12 +1608,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIn
 
 
 
-class hkTrackerLayoutHandler {
-public:
-    virtual ~hkTrackerLayoutHandler();
-
-    int m_referenceCount;
-};
 
 class hkTrackerSetLayoutHandler : public hkTrackerLayoutHandler {
 public:
@@ -2710,7 +2696,6 @@ LocalHashSlot* hkArrayBase_hkTrackerLayoutBlock_reserve(LocalHashTable* table, L
 
 // @f4 0x141ac07d0
 namespace ns_hkArrayBase_hkMemoryTracker_TypeDefinition_setSize {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}

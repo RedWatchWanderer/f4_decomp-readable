@@ -9,6 +9,7 @@
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
 #include <intrin.h>
 #include <new>
+#include "types/BSNavmeshTriangle.h"
 
 class BSNavmesh;
 class BSNavmeshInfo;
@@ -44,17 +45,6 @@ namespace BSNavMeshInternal
     };
 }
 
-struct BSNavmeshTriangle
-{
-    unsigned short Vertices[3];
-    unsigned short unk06;
-    unsigned short unk08;
-    unsigned short unk0A;
-    unsigned short unk0E;
-    unsigned short unk0C;
-    unsigned int TriangleFlags;
-    unsigned int unk14;
-};
 
 class BSNavmesh
 {

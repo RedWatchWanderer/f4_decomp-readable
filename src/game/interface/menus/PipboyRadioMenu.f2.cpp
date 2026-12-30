@@ -1,5 +1,6 @@
 // Functions of game/interface/menus/PipboyRadioMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "types/PipboyRadioController.h"
 
 // @f4 0x140b9b250
 namespace ns_PipboyRadioMenu_ToggleRadioMode {
@@ -39,10 +40,6 @@ float QCurrentPlayerFreq();
 float QInvalidStation();
 }
 
-class PipboyRadioController {
-public:
-    void SetRadioStation(float frequency, bool force);
-};
 
 class PipboyManager {
 public:

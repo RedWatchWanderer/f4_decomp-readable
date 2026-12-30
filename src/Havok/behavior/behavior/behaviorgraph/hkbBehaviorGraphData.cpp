@@ -13,10 +13,10 @@
 #include "shared/hkObj.h"
 #include "shared/hkbVariableBounds.h"
 #include "shared/hkbVariableValue.h"
+#include "types/hkbBehaviorGraphStringData.h"
+#include "types/hkbEventInfo.h"
 
 // @f4 0x1419af870
-namespace ns_hkbBehaviorGraphData_setStringData {
-class hkbBehaviorGraphStringData : public hkReferencedObject {};
 class hkbBehaviorGraphData {
 public:
     void setStringData(hkbBehaviorGraphStringData* stringData);
@@ -40,7 +40,6 @@ public:
 void hkbBehaviorGraphData::setStringData(hkbBehaviorGraphStringData* stringData) {
     m_stringData = stringData;
 }
-}   // namespace ns_hkbBehaviorGraphData_setStringData
 
 // @f4 0x1419afa20
 namespace ns_hkbBehaviorGraphData_removeLastVariable {
@@ -117,10 +116,6 @@ public:
     hkArray<hkStringPtr> m_characterPropertyNames;
 };
 
-class hkbEventInfo
-{
-    hkUint32 m_flags;
-};
 
 
 class hkbBehaviorGraphData : public hkReferencedObject
@@ -340,11 +335,6 @@ void hkArrayBase_hkbVariableBounds_clearAndDeallocate(ValueBuffer* buffer, Alloc
 // @f4 0x1419b0140
 namespace ns_hkArrayBase_hkbEventInfo_clearAndDeallocate {
 
-class hkbEventInfo
-{
-public:
-	uint8_t raw[4];
-};
 
 template <class T> class hkArrayBase
 {
@@ -381,22 +371,6 @@ struct Elem {
     uint64_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbVariableBounds_hkContainerHeapAllocator_clearAndDeallocate

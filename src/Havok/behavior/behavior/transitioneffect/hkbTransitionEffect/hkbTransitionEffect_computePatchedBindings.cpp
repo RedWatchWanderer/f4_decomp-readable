@@ -3,6 +3,7 @@
 #include "hkbContext.h"
 #include "shared/hkbProjectData.h"
 #include "hkbGeneratorOutput.h"
+#include "types/hkbAnimationBindingSet.h"
 
 // src: PC_PDB_2019 0x1418795d0
 class hkbSymbolIdMap : public hkReferencedObject
@@ -22,7 +23,6 @@ class hkbRagdollDriver;
 class hkbCharacterControllerDriver;
 class hkbFootIkDriver;
 class hkbHandIkDriver;
-class hkbAnimationBindingSet;
 class hkbCharacterData;
 class hkbCharacterStringData;
 class hkbCharacterController;

@@ -6,6 +6,8 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "types/BSMeshCombiner.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // Scene graph
 
@@ -220,7 +222,6 @@ extern void NiAVObject_Update(NiAVObject *self, NiUpdateData &arData);
 
 // Callees
 
-class BSMeshCombiner;
 extern unsigned BSMeshCombiner_AddAllMeshes(BSMeshCombiner *self, NiAVObject *apObject,
                               bool abPreserveMarkers);
 
@@ -271,7 +272,6 @@ struct NodeOwner {
   HandleArrayHolder *holder;
 };
 
-struct BSTObjectArenaScrapAlloc {};
 template <class T, class Alloc, unsigned Count> class BSTObjectArena {
   void *Reserve();
 

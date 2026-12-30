@@ -12,6 +12,8 @@
 #include <memory>
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/BGSLocalizedString.h"
+#include "types/BGSKeyword.h"
+#include "types/BGSPerk.h"
 
 // @f4 0x140bdacb0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -21,8 +23,6 @@ namespace ns_VATSMenuPrivate_VatsMenuObj_SelectTarget {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
 class ActorValueInfo;
-class BGSKeyword;
-class BGSPerk;
 class TBO_InstanceData;
 
 // The kit's BSFixedString is data only, so its constructor, destructor and assignment are called by address.

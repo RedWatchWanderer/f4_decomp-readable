@@ -6,6 +6,7 @@
 #include <float.h>
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
+#include "types/LOADED_CELL_DATA.h"
 
 // @f4 0x1403e2d30
 namespace ns_TESObjectCELL_FindParentMultiBoundNode {
@@ -196,7 +197,6 @@ public:
 
 };
 typedef BSTHashMap<ObjectRefHandle, NiPointer<BSMultiBoundNode>, BSTDefaultScatterTable> MultiBoundMap;
-class LOADED_CELL_DATA;
 class TESObjectCELL : public TESForm {
 public:
     char beforeLoadedData[0xb0];

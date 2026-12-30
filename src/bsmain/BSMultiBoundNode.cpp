@@ -11,6 +11,23 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "types/NiSwitchNode.h"
+#include "types/BSFadeNode.h"
+#include "types/BSGeometry.h"
+#include "types/NiTriStrips.h"
+#include "types/BSTriShape.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/BSSegmentedTriShape.h"
+#include "types/BSSubIndexTriShape.h"
+#include "types/NiGeometry.h"
+#include "types/NiTriBasedGeom.h"
+#include "types/NiTriShape.h"
+#include "types/NiParticles.h"
+#include "types/NiParticleSystem.h"
+#include "types/BSLines.h"
+#include "types/bhkNPCollisionObject.h"
+#include "types/NiCloningProcess.h"
+#include "types/BSMultiBound.h"
 
 // @f4 0x141cd84e0
 namespace ns_BSMultiBoundNode_CopyMembers {
@@ -183,28 +200,12 @@ namespace ns_BSMultiBoundNode_SaveBinary {
 // Private stand-ins until include/ has the types.
 class NiRTTI;
 class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
 class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
 class NiLight;
 class bhkNiCollisionObject;
 class bhkBlendCollisionObject;
 class bhkRigidBody;
 class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
 class NiStream;
 
 
@@ -238,10 +239,6 @@ public:
     void NiNode_SaveBinary(NiStream& stream);   // NiNode::SaveBinary, the base class's own
 };
 
-// src: RTTI (BSMultiBound)
-class BSMultiBound : public NiObject
-{
-};
 
 // src: RTTI (BSMultiBoundNode); its two fields as the NIF format names them (NifTools nif.xml).
 class BSMultiBoundNode : public NiNode
@@ -270,7 +267,6 @@ namespace ns_BSMultiBoundNode_IsEqual {
 
 // Private stand-ins until include/ has the types.
 
-class BSMultiBound;
 
 // src: RTTI (NiObject)
 // src: RTTI (NiNode; bases NiAVObject, NiObjectNET)
@@ -677,7 +673,6 @@ public:
 };
 class NiNode : public NiAVObject { unsigned char childState[0x20]; };
 class BSNiNode : public NiNode {};
-class BSMultiBound;
 class BSCullingProcess { public: enum BSCPCullingType : int; };
 
 class BSMultiBoundNode : public BSNiNode

@@ -1,6 +1,7 @@
 // Functions of Havok/common/serialize/tagfile/xml/hkXmlTagfileWriter in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "types/hkDataClassImpl.h"
 
 // @f4 0x1417f0e40
 namespace ns_worthPrinting_hkDataObject_Value {
@@ -465,7 +466,6 @@ struct hkDataObject_Handle
     bool operator!=(const hkDataObject_Handle& o) const { return !(*this == o); }
 };
 
-class hkDataClassImpl;
 
 class hkDataClass
 {

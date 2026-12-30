@@ -5,6 +5,7 @@
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "types/PackageTarget.h"
 
 // @f4 0x1406a23e0
 namespace ns_GuardUtils_FindActorToWarn_operator_call {
@@ -16,7 +17,6 @@ namespace BSContainer
 }
 
 class TESQuest;
-class PackageTarget;
 
 template <int A, int B>
 class BSUntypedPointerHandle

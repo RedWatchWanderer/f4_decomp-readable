@@ -3,6 +3,7 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpHeightFieldShape
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkRefCountedProperties.h"
 
 class hknpShape;
 struct hknpShapeKeyMask;
@@ -88,7 +89,6 @@ template <class T> class hkBlockStream {
   public:
     class Writer;
 };
-class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
   public:
     unsigned short m_flags;

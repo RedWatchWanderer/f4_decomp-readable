@@ -9,6 +9,7 @@
 #include "shared/ManagedObject.h"
 #include "BSFixedString.h"
 #include "shared/MemoryHeap.h"
+#include "types/UIMessageQueue.h"
 
 // @f4 0x140b34030
 namespace ns_GenericMenu_lambda_f831fef2_operator_call {
@@ -231,11 +232,6 @@ namespace ns_PipboyOpeningSequenceMenu_scalar_deleting_dtor {
 
 const BSFixedString& InterfaceStrings_QPipboyMenu();  // static "PipboyMenu" name
 
-class UIMessageQueue
-{
-public:
-    void AddMessage(const BSFixedString& menu, uint32_t type);
-};
 
 
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;

@@ -14,6 +14,7 @@
 #include "shared/SmartPtr.h"
 #include "shared/QueueEntry.h"
 #include "fields/BSInputEnableManager.h"
+#include "types/BSInputEnableLayer.h"
 
 // @f4 0x141b20510
 namespace ns_BSInputEnableManager_ctor {
@@ -1010,12 +1011,6 @@ void BSInputEnableManager_GetLayerDebugName(Container* container, uint32_t index
 
 // @f4 0x141b22180
 namespace ns_BSInputEnableManager_AllocateNewLayerImpl {
-// src: PC_PDB_2019
-class BSInputEnableLayer {
-public:
-    unsigned int uiLayerID;    // 0x0
-    unsigned int uiRefCount;   // 0x4
-};
 
 // src: PC_PDB_2019
 struct BSTSmartPointerIntrusiveRefCount {

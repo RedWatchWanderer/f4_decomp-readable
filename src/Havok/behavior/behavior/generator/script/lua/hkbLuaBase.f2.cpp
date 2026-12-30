@@ -39,7 +39,6 @@ int hkbLuaBase::hkQuaternion___pow(hkbInternal::lua_State* L)
 }   // namespace ns_hkbLuaBase_hkQuaternion_pow
 
 // @f4 0x141a01520
-namespace ns_hkbLuaBase_hkQsTransform_pow {
 namespace hkbInternal
 {
     struct lua_State;
@@ -69,4 +68,3 @@ int hkbLuaBase::hkQsTransform___pow(hkbInternal::lua_State* L)
     hkQsTransform_push(L, tmp);
     return 1;
 }
-}   // namespace ns_hkbLuaBase_hkQsTransform_pow

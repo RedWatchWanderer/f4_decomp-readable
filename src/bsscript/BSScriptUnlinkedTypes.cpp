@@ -21,6 +21,7 @@
 #include "BSFixedString.h"
 #include "shared/BSTArrayIterator.h"
 #include "BSTArray_inst.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x14278aa00
 namespace ns_BSScript_UnlinkedTypes_InstructionStream_ctor_uint {
@@ -760,7 +761,6 @@ extern uint8_t BSTScatterTableKernel_deadbeef_uint_BSTScatterTableScrapAllocator
 extern uint8_t BSScript_UnlinkedTypes_UnpackInstructionsFunctor_vftable;
 extern uint8_t BSScript_UnlinkedTypes_BuildInstructionOffsetMapFunctor_vftable;
 
-struct ScrapHeap;
 
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(void* manager);
 extern void MemoryManager_UpdateInitState(void* allocator, int* state);
@@ -2192,12 +2192,6 @@ namespace BSContainer
     enum ForEachResult { kContinue = 1 }; // src: reasoned from the iteration callback
 }
 
-class ScrapHeap // src: PC_PDB_2019 0x141b13f70
-{
-public:
-    void* Allocate(size_t size, size_t alignment);
-    void Deallocate(void* block);
-};
 
 namespace BSScript
 {
@@ -2823,7 +2817,6 @@ public:
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
 
-class ScrapHeap;
 
 // src: PC_PDB_2019 (member names)
 class MemoryManager {
@@ -2843,11 +2836,6 @@ protected:
     static void UpdateInitState(char* buffer, unsigned int* initFence);
 };
 
-// src: PC_PDB_2019 (class and member names)
-class ScrapHeap {
-public:
-    void Deallocate(void* pBlock);
-};
 
 
 namespace BSContainer {
@@ -3120,14 +3108,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-// src: PC_PDB_2019 0x141b14580; src: PDB 1.10.155 (class ScrapHeap: Deallocate with its parameter; the size, 0x90)
-class ScrapHeap
-{
-public:
-    void Deallocate(void* apMem);
-
-    uint8_t unknown000[0x90];
-};
 
 
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult: the enumerators)
@@ -4821,7 +4801,6 @@ void BSTScatterTableBase_dtor_uint_BSTScatterTableScrapAllocator(HashTable* tabl
 
 // @f4 0x142791b40
 namespace ns_BSTScatterTableBase_dtor_uchar_BSTScatterTableScrapAllocator {
-struct ScrapHeap;
 
 
 struct TableEntry

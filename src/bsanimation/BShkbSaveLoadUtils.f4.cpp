@@ -12,6 +12,8 @@
 #include "hkbGeneratorOutput.h"
 #include "shared/BSTScatterTableScrapAllocator.h"
 #include "shared/BSStaticStringT.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/ScrapHeap.h"
 
 // @f4 0x14172faa0
 namespace ns_ValidateTransitionIndex {
@@ -1536,9 +1538,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTObjectArenaScrapAlloc
-{
-};
 
 template <class T, class Alloc, unsigned int N>
 class BSTObjectArena
@@ -1598,9 +1597,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTObjectArenaScrapAlloc
-{
-};
 
 template <class T, class Alloc, unsigned int N>
 class BSTObjectArena
@@ -1675,9 +1671,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTObjectArenaScrapAlloc
-{
-};
 
 template <class T, class Alloc, unsigned int N>
 class BSTObjectArena
@@ -1736,9 +1729,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTObjectArenaScrapAlloc
-{
-};
 
 template <class T, class Alloc, unsigned int N>
 class BSTObjectArena
@@ -1778,12 +1768,6 @@ struct BSTTuple
     V Second;
 };
 
-class ScrapHeap;
-struct BSTObjectArenaScrapAlloc
-{
-public:
-    ScrapHeap* pHeap;
-};
 
 template <class T, class Allocator, unsigned int N>
 class BSTObjectArena : public Allocator

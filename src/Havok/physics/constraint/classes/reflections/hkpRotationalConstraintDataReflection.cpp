@@ -4,6 +4,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141df3150
 // Empty stub: returns immediately without touching any state.
@@ -47,11 +48,6 @@ void cleanupLoadedObjecthkpRotationalConstraintData(Object* apArg1)
 
 // @f4 0x141df31b0
 namespace ns_getVtablehkpRotationalConstraintData {
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_value;  // 0x00
-};
 
 class hkpConstraintData
 {

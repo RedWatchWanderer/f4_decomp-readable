@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include "TESForm.h"
 #include "BSTSingletonImplicit.h"
+#include "types/ScrapHeap.h"
 
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -56,7 +57,6 @@ namespace BSContainer {
     };
 }
 
-class ScrapHeap;
 
 // BSTArrayBase::BSTArrayBase  // src: PC_PDB_2019 0x141b10d00 (called by placeholder: BSTArray.h does not declare it)
 void BSTArrayBase_ctor(BSTArrayBase* array);

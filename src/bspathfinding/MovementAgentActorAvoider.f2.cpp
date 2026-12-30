@@ -7,6 +7,8 @@
 #include "shared/IMovementPathManagerAgent.h"
 #include "shared/IMovementPlannerAgent.h"
 #include "shared/IMovementQueryActorAvoidance.h"
+#include "types/MovementAvoidancePriority.h"
+#include "types/AvoidActorInfo.h"
 
 // @f4 0x1425451f0
 namespace ns_MovementAgentActorAvoider_IsActorOverlappingPath {
@@ -23,17 +25,6 @@ struct __declspec(align(16)) NiPoint3A {
     }
 };
 
-struct MovementAvoidancePriority {
-    int priority;
-    unsigned flags;
-};
-struct AvoidActorInfo {
-    NiPoint3 CurrentLocation, AvoidNodeLocation, MovementDirection;
-    MovementAvoidancePriority Priority;
-    unsigned iActorID;
-    float fActorRadius, fTimeSinceLastCheck, fMovementSpeed;
-    bool bTriggerRepath;
-};
 
 class IMovementPathManager {
 public:

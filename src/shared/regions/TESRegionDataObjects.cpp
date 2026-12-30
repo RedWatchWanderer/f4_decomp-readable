@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "types/TESRegionObjectList.h"
 
 // @f4 0x14028eaa0
 namespace ns_TESRegionDataObjects_ctor {
@@ -328,11 +329,6 @@ extern const void* TESRegionDataObjects_vftable[];
 void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
 void MemoryManager_Deallocate(HeapManager* heap, void* block, bool aligned);
 
-class TESRegionObjectList
-{
-public:
-    virtual ~TESRegionObjectList();
-};
 
 class TESRegionDataObjects;
 

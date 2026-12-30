@@ -9,6 +9,8 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "BSPointerHandle.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BGSModelMaterialSwap.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -22,7 +24,6 @@ class NiAVObject : public NiRefObject {};
 class QueuedAnimationObject : public NiRefObject {};
 class SimpleAnimationGraphManagerLoadingTask;
 class TESObjectREFR;
-struct BSAnimationGraphEvent;
 
 template <class T> class BSScrapArray;
 
@@ -248,12 +249,6 @@ struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, TOperations<
 {
 };
 
-// src: PDB 1.10.155 (base; the size, 0x40)
-class BGSModelMaterialSwap
-{
-public:
-    uint8_t unknown000[0x40];
-};
 
 // src: PDB 1.10.155 (bases, members, the size, 0x70)
 class TESObjectANIO : public TESForm, public BGSModelMaterialSwap

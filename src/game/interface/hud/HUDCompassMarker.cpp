@@ -539,7 +539,6 @@ Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
 }   // namespace ns_std_unique_ptr_operator_assign_BSGFxDisplayObject
 
 // @f4 0x140a22338
-namespace ns_HUDCompassDirectionMarker_vector_deleting_dtor {
 // src: RTTI, display state inferred from the event sink's position
 struct ApplyColorUpdateEvent;
 
@@ -557,7 +556,6 @@ inline HUDCompassDirectionMarker::~HUDCompassDirectionMarker()
 
 // Q14: Instantiate construction and destruction so both virtual tables are emitted.
 template class std::allocator<HUDCompassDirectionMarker>;
-}   // namespace ns_HUDCompassDirectionMarker_vector_deleting_dtor
 
 // @f4 0x140a22344
 namespace ns_HUDCompassMarker_vector_deleting_dtor {

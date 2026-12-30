@@ -9,6 +9,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141ab87f0
 namespace ns_finishLoadedObjecthkxSparselyAnimatedInt {
@@ -70,11 +71,6 @@ Object* hkxSparselyAnimatedInt_ctor(Object* apArg1)
 
 // @f4 0x141ab8840
 namespace ns_hkxSparselyAnimatedInt_dtor {
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() throw() {}
-};
 
 class hkMemoryAllocator {
 public:
@@ -87,12 +83,6 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    uint16_t m_memSizeAndFlags;
-    uint16_t m_referenceCount;
-};
 
 
 class __declspec(novtable) hkxSparselyAnimatedInt : public hkReferencedObject

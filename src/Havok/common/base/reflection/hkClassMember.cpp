@@ -7,6 +7,9 @@
 #include <algorithm>
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 #include "fields/hkClassMember.h"
+#include "types/hkClass.h"
+#include "types/hkClassEnum.h"
+#include "types/hkCustomAttributes.h"
 
 // @f4 0x1417c4720
 namespace ns_hkClassMember_getArrayType {
@@ -28,10 +31,6 @@ unsigned char hkClassMember_getArrayType(const Record* record)
 namespace ns_hkClassMember_getArrayMemberSize {
 // src: PC_PDB_2019 0x1417c4c40
 
-class hkClass {
-public:
-    int getObjectSize() const;
-};
 
 class hkClassMember {
 public:
@@ -153,9 +152,6 @@ uint64_t hkClassMember_getEnumClass(Scaleform_ArrayDataBase_GetCapacity_ButtonAc
 
 // @f4 0x1417c4ce0
 namespace ns_hkClassMember_getCstyleArraySize {
-class hkClass;
-class hkClassEnum;
-class hkCustomAttributes;
 
 // Layout from the PDB: hkClassMember, 40 bytes.
 class hkClassMember {
