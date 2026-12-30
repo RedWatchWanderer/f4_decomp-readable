@@ -150,6 +150,43 @@ class bhkCharacterController;
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState, public BSTEventSink<BSMovementDataChangedEvent>, public BSTEventSink<BSTransformDeltaEvent>, public BSTEventSink<BSSubGraphActivationUpdate>, public BSTEventSink<bhkCharacterMoveFinishEvent>, public BSTEventSink<bhkNonSupportContactEvent>, public BSTEventSink<bhkCharacterStateChangeEvent>, public IPostAnimationChannelUpdateFunctor, public BSTEventSource<MovementMessageUpdateRequestImmediate>, public BSTEventSource<PerkValueEvents::PerkValueChangedEvent>, public BSTEventSource<PerkValueEvents::PerkEntryUpdatedEvent>, public BSTEventSource<ActorCPMEvent>
 {
 public:
+    // src: PC_PDB_2019
+    enum BOOL_FLAGS
+    {
+        BOOL_SCENE_PACKAGE,
+        BOOL_IS_A_MOUNT,
+        BOOL_IS_MOUNT_POINT_CLEAR,
+        BOOL_IS_GETTING_ONOFF_MOUNT,
+        BOOL_IN_RANDOM_SCENE,
+        BOOL_NO_BLEEDOUT_RECOVERY,
+        BOOL_IN_BLEEDOUT_ANIMATION,
+        BOOL_CAN_DO_FAVOR,
+        BOOL_SHOULD_ANIMGRAPH_UPDATE,
+        BOOL_CAN_SPEAK_TO_ESSENTIAL_DOWN,
+        BOOL_BRIBED_BY_PLAYER,
+        BOOL_ANGRY_WITH_PLAYER,
+        BOOL_TRESPASSING,
+        BOOL_CAN_SPEAK,
+        BOOL_IN_KILL_MOVE,
+        BOOL_ATTACK_ON_SIGHT,
+        BOOL_IS_COMMANDED_ACTOR,
+        BOOL_FORCE_ONE_ANIMGRAPH_UPDATE,
+        BOOL_ESSENTIAL,
+        BOOL_PROTECTED,
+        BOOL_ATTACKING_DISABLED,
+        BOOL_CASTING_DISABLED,
+        BOOL_SCENE_HEADTRACK_ROTATION,
+        BOOL_FORCE_INC_MIN_BONE_UPDATE,
+        BOOL_CRIME_SEARCH,
+        BOOL_MOVING_INTO_LOADED_AREA,
+        BOOL_DO_NOT_SHOW_0N_STEALTH_METER,
+        BOOL_MOVEMENT_BLOCKED,
+        BOOL_ALLOW_INSTANT_FURNITURE_POP_IN_PLAYER_CELL,
+        BOOL_FORCE_ANIMGRAPH_UPDATE,
+        BOOL_CHECK_ADD_EFFECT_DUAL_CAST,
+        BOOL_UNDERWATER,
+    };
+
     // virtual list not emitted: no vftable symbol for Actor in the symbol map
     // 10 Dec 2026 (RedWatchWanderer): two non-virtual members, out of line, named in the shared map
     float GetEyeLevel() const;              // 0x140d896e0

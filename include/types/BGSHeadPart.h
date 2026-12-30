@@ -23,6 +23,22 @@ class TESCondition;
 class BGSHeadPart : public TESForm, public TESFullName, public BGSModelMaterialSwap
 {
 public:
+    // src: PC_PDB_2019
+    enum HeadPartType
+    {
+        HeadPartMisc,
+        HeadPartFace,
+        HeadPartEyes,
+        HeadPartHair,
+        HeadPartFacialHair,
+        HeadPartScar,
+        HeadPartEyebrows,
+        HeadPartMeatcaps,
+        HeadPartTeeth,
+        HeadPartHeadRear,
+        HeadPartCount,
+    };
+
     virtual ~BGSHeadPart();
     virtual void InitializeData();
     virtual void ClearData();

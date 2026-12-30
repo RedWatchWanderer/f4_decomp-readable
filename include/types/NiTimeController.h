@@ -16,6 +16,15 @@ class NiUpdateData;
 class NiTimeController : public NiObject
 {
 public:
+    // src: PC_PDB_2019
+    enum CycleType
+    {
+        LOOP,
+        REVERSE,
+        CLAMP,
+        MAX_CYCLE_TYPES,
+    };
+
     virtual ~NiTimeController();
     virtual void Start(float);
     virtual void Stop();

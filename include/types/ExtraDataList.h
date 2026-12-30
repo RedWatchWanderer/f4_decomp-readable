@@ -116,6 +116,13 @@ class bhkWorld;
 class ExtraDataList : public BSIntrusiveRefCounted
 {
 public:
+    // src: PC_PDB_2019
+    enum CLEAR_FOR
+    {
+        CF_CONTAINER,
+        CF_REFERENCE,
+    };
+
     void RemoveAll(bool);
     void RemoveAllDefault(bool);
     BSExtraData *AddExtra(BSExtraData *);

@@ -15,6 +15,34 @@ class TESObjectREFR;
 class BGSCameraShot : public TESForm, public TESModel, public TESImageSpaceModifiableForm
 {
 public:
+    // src: PC_PDB_2019
+    enum CAM_ACTION
+    {
+        CA_SHOOT,
+        CA_FLY,
+        CA_HIT,
+        CA_ZOOM,
+        CA_COUNT,
+    };
+
+    // src: PC_PDB_2019
+    enum CAM_USER
+    {
+        CAM_NONE,
+        CAM_VATS,
+        CAM_DIALOGUE,
+    };
+
+    // src: PC_PDB_2019
+    enum CAM_OBJECT
+    {
+        CO_ATTACKER,
+        CO_PROJECTILE,
+        CO_TARGET,
+        CO_LEAD_ACTOR,
+        CO_COUNT,
+    };
+
     virtual ~BGSCameraShot();
     virtual bool Load(TESFile *);
     void InitCamera(TESObjectREFR *, TESObjectREFR *, float, int, float, float);

@@ -7,6 +7,24 @@
 class BSThread
 {
 public:
+    // src: PC_PDB_2019
+    enum StackSize
+    {
+        SS_16K = 0x4000,
+        SS_32K = 0x8000,
+        SS_64K = 0x10000,
+        SS_128K = 0x20000,
+        SS_256K = 0x40000,
+        SS_512K = 0x80000,
+        SS_1024K = 0x100000,
+        INHERIT_MAIN = 0,
+        SMALL_STACK_SIZE = 0x4000,
+        MEDIUM_STACK_SIZE = 0x8000,
+        LARGE_STACK_SIZE = 0x10000,
+        MAINTHREAD_STACK_SIZE = 0x20000,
+        VERY_LARGE_STACK_SIZE = 0x40000,
+    };
+
     virtual ~BSThread();
     virtual unsigned int ThreadProc();
     bool Initialize(int, const char *);

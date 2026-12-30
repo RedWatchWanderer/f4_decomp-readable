@@ -10,6 +10,14 @@ class hkMemoryTrack;
 class hkMemoryTrackStreamReader : public hkStreamReader
 {
 public:
+    // src: PC_PDB_2019
+    enum MemoryType
+    {
+        MEMORY_COPY,
+        MEMORY_TAKE,
+        MEMORY_INPLACE,
+    };
+
     virtual ~hkMemoryTrackStreamReader();
     virtual int read(void *, int);
     virtual int skip(int);

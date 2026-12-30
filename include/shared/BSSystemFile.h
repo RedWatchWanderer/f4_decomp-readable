@@ -5,6 +5,44 @@ class BSSystemFileAsyncFunctor;
 struct _FILETIME;
 class BSSystemFile {
 public:
+    // src: PC_PDB_2019
+    enum SeekMode
+    {
+        SM_SET,
+        SM_CUR,
+        SM_END,
+    };
+
+    // src: PC_PDB_2019
+    enum AccessMode
+    {
+        AM_RDONLY,
+        AM_RDWR,
+        AM_WRONLY,
+    };
+
+    // src: PC_PDB_2019
+    enum OpenMode
+    {
+        OM_NONE,
+        OM_APPEND,
+        OM_CREAT,
+        OM_TRUNC,
+        OM_EXCL,
+    };
+
+    // src: PC_PDB_2019
+    enum ErrorCode
+    {
+        EC_NONE,
+        EC_INVALID_FILE,
+        EC_NOT_EXIST,
+        EC_ALREADY_EXISTS,
+        EC_INVALID_PATH,
+        EC_NO_PERMISSION,
+        EC_FAILED,
+    };
+
     unsigned int uiFlags;
     void* hFile;
 

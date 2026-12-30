@@ -9,6 +9,14 @@ class hkQsTransformf;
 class hkaAnimatedReferenceFrame : public hkReferencedObject
 {
 public:
+    // src: PC_PDB_2019
+    enum hkaReferenceFrameTypeEnum
+    {
+        REFERENCE_FRAME_UNKNOWN,
+        REFERENCE_FRAME_DEFAULT,
+        REFERENCE_FRAME_PARAMETRIC,
+    };
+
     virtual ~hkaAnimatedReferenceFrame();
     virtual void getReferenceFrame(float, hkQsTransformf &) const;
     virtual void getDeltaReferenceFrame(float, float, int, hkQsTransformf &, float, float) const;

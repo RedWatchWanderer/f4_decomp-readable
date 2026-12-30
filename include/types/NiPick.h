@@ -11,6 +11,34 @@ class NiPoint3;
 class NiPick
 {
 public:
+    // src: PC_PDB_2019
+    enum CoordinateType
+    {
+        MODEL_COORDINATES,
+        WORLD_COORDINATES,
+    };
+
+    // src: PC_PDB_2019
+    enum PickType
+    {
+        FIND_ALL,
+        FIND_FIRST,
+    };
+
+    // src: PC_PDB_2019
+    enum SortType
+    {
+        SORT,
+        NO_SORT,
+    };
+
+    // src: PC_PDB_2019
+    enum IntersectType
+    {
+        BOUND_INTERSECT,
+        TRIANGLE_INTERSECT,
+    };
+
     bool GetFrontOnly() const;
     bool GetReturnNormal() const;
     bool PickObjects(const NiPoint3 &, const NiPoint3 &, bool);

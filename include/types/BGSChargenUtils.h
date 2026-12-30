@@ -20,6 +20,20 @@ class TESObjectREFR;
 class BGSChargenUtils : public BSTEventSource<ChargenCharacterUpdateEvent>
 {
 public:
+    // src: PC_PDB_2019
+    enum UndoType
+    {
+        UNDO_WEIGHT,
+        UNDO_SCULPT,
+        UNDO_HAIRCOLOR,
+        UNDO_HAIRSTYLE,
+        UNDO_BEARD,
+        UNDO_DETAILS,
+        UNDO_COLOR,
+        UNDO_MORPHS,
+        UNDO_NONE,
+    };
+
     void Initialize(TESObjectREFR *, int);
     void PreLoadAllPresetTextures();
     void UnloadAllPresetTextures();

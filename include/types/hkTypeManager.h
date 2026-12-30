@@ -11,6 +11,22 @@ class hkOstream;
 class hkTypeManager : public hkReferencedObject
 {
 public:
+    // src: PC_PDB_2019
+    enum SubType
+    {
+        SUB_TYPE_INVALID,
+        SUB_TYPE_VOID,
+        SUB_TYPE_BYTE,
+        SUB_TYPE_REAL,
+        SUB_TYPE_INT,
+        SUB_TYPE_CSTRING,
+        SUB_TYPE_CLASS,
+        SUB_TYPE_POINTER,
+        SUB_TYPE_ARRAY,
+        SUB_TYPE_TUPLE,
+        SUB_TYPE_COUNT_OF,
+    };
+
     virtual ~hkTypeManager();
     void *addClass(const char *);
     void removeClass(void *);

@@ -41,6 +41,24 @@ class BSFixedString;
 class Sky
 {
 public:
+    // src: PC_PDB_2019
+    enum WeatherStateOperation
+    {
+        WSO_SAVE,
+        WSO_RESTORE,
+        WSO_CLEAR,
+    };
+
+    // src: PC_PDB_2019
+    enum SKY_MODE
+    {
+        SM_NONE,
+        SM_INTERIOR,
+        SM_SKYDOME_ONLY,
+        SM_FULL,
+        SM_COUNT,
+    };
+
     virtual ~Sky();
     BGSLightingTemplate *GetCurrentRoomLightingTemplate() const;
     BGSLightingTemplate *GetPreviousRoomLightingTemplate() const;

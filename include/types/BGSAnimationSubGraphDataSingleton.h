@@ -15,6 +15,17 @@ struct SubgraphIdentifier;
 class BGSAnimationSubGraphDataSingleton : public BSTSingletonSDM<BGSAnimationSubGraphDataSingleton,BSTSingletonSDMOpStaticBuffer>
 {
 public:
+    // src: PC_PDB_2019
+    enum Role
+    {
+        SGR_MT,
+        SGR_WEAPON,
+        SGR_FURNITURE,
+        SGR_IDLE,
+        SGR_PIPBOY,
+        SGR_COUNT,
+    };
+
     void RemoveSubGraphData(const unsigned int, const unsigned int, const SubGraphData &);
     bool AddMatchedRace(unsigned int, unsigned int);
     void ClearSubGraphData(const unsigned int);

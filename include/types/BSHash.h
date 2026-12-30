@@ -6,6 +6,14 @@
 class BSHash
 {
 public:
+    // src: PC_PDB_2019
+    enum HASHPROCESS
+    {
+        HASH_FILENAME,
+        HASH_DIRECTORY,
+        HASH_NORMAL,
+    };
+
     const unsigned __int64 &Hash();
     int Compare(BSHash *);
     int Compare(BSHash &);

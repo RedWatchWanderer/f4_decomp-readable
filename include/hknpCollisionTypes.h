@@ -443,6 +443,13 @@ public:
 class hknpModifierManager
 {
 public:
+    // src: PC_PDB_2019
+    enum Priority
+    {
+        PRIORITY_HIGHER,
+        PRIORITY_LOWER,
+    };
+
     struct ModifierEntries;
     struct ModifierEntry;
     // havok/source/physics/physics/dynamics/world/modifiermanager/hknpmodifiermanager.h:44  (size 0x10)
@@ -552,6 +559,13 @@ class hknpCompositeShape;
 class hknpShape : public hkReferencedObject
 {
 public:
+    // src: PC_PDB_2019
+    enum ScaleMode
+    {
+        SCALE_SURFACE,
+        SCALE_VERTICES,
+    };
+
     // src: PC_PDB_2019 hknpShape::FlagsEnum
     enum FlagsEnum
     {
@@ -875,6 +889,18 @@ public:
 // havok/source/physics/physics/dynamics/motion/hknpmotionpropertiesid.h:18  (size 0x2)
 struct hknpMotionPropertiesId : public hkHandle<unsigned short,65535,hknpMotionPropertiesIdBaseDiscriminant>
 {
+    // src: PC_PDB_2019
+    enum Preset
+    {
+        INVALID = 0xffff,
+        PRESET_STATIC = 0,
+        PRESET_DYNAMIC,
+        PRESET_KEYFRAMED,
+        PRESET_FROZEN,
+        PRESET_DEBRIS,
+        NUM_PRESETS,
+    };
+
     hknpMotionPropertiesId() {}
     explicit hknpMotionPropertiesId(int value) :
         hkHandle<unsigned short,65535,hknpMotionPropertiesIdBaseDiscriminant>(value) {}

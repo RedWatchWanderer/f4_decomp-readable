@@ -14,6 +14,15 @@ struct PortalEdgeSwap;
 class BSNavmeshObstacleUndoData : public NiRefObject
 {
 public:
+    // src: PC_PDB_2019
+    enum OBSTACLE_UNDO_STATE
+    {
+        OBSTACLE_UNDO_STATE_INVALID,
+        OBSTACLE_UNDO_STATE_ACTIVE,
+        OBSTACLE_UNDO_STATE_UNDONE,
+        OBSTACLE_UNDO_STATE_RESET,
+    };
+
     virtual ~BSNavmeshObstacleUndoData();
 
     int eState;   // 0x10

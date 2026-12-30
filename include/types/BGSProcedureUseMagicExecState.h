@@ -18,6 +18,40 @@ struct TESSpellCastEvent;
 class BGSProcedureUseMagicExecState : public BGSTypedItem<BGSProcedureUseMagicExecState,IProcedureTreeExecState>, public BSTEventSink<TESSpellCastEvent>
 {
 public:
+    // src: PC_PDB_2019
+    enum USEMAGIC_MOVEMENT_STATE
+    {
+        MOVING,
+        WAITING_FOR_TARGET,
+        AIMING,
+        MOVEMENT_READY,
+        NUM_MOVEMENT_STATES,
+    };
+
+    // src: PC_PDB_2019
+    enum USEMAGIC_CASTING_STATE
+    {
+        SELECTING,
+        EQUIPPING,
+        CASTING_READY,
+        CASTING,
+        COOLDOWN,
+        BEGIN_COOLDOWN,
+        WAIT_FOR_CAST_SUCCESS,
+        NUM_CASTING_STATES,
+    };
+
+    // src: PC_PDB_2019
+    enum USEMAGIC_FAILURE_REASON
+    {
+        NOCAST_OK,
+        NOCAST_MAGICKA,
+        NOCAST_POWERUSED,
+        NOCAST_RANGEDUNDERWATER,
+        NOCAST_MULTIPLECAST,
+        NUM_FAILURE_REASONS,
+    };
+
     virtual ~BGSProcedureUseMagicExecState();
     virtual int ProcessEvent(const TESSpellCastEvent &, BSTEventSource<TESSpellCastEvent> *);
     virtual void SaveGame(BGSSaveFormBuffer *, CustomActorPackageData *);

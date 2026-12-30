@@ -30,6 +30,21 @@ class BSSoundHandle;
 class MagicCaster
 {
 public:
+    // src: PC_PDB_2019
+    enum State
+    {
+        NO_SPELL,
+        REQUEST,
+        CHARGE,
+        READY,
+        CAST,
+        RELEASE,
+        FIND_TARGETS,
+        ERR_SPELL_DISABLED,
+        ERR_ALREADY_CASTING,
+        ERR_CANNOT_CAST,
+    };
+
     virtual ~MagicCaster();
     virtual void Update(float);
     virtual void CastSpellImmediate(MagicItem *, bool, TESObjectREFR *, float, bool, float, Actor *);

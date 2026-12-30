@@ -28,6 +28,38 @@ class SpellItem;
 class EffectSetting : public TESForm, public TESFullName, public BGSMenuDisplayObject, public BGSKeywordForm
 {
 public:
+    // src: PC_PDB_2019
+    enum EffectFlag
+    {
+        HOSTILE = 1,
+        RECOVER,
+        DETRIMENTAL = 4,
+        SNAP_TO_NAVMESH = 8,
+        NO_HIT_EVENT = 0x10,
+        DYNAMIC_RESTART = 0x20,
+        DISPEL_SAME_KEYWORD = 0x100,
+        NO_DURATION = 0x200,
+        NO_MAGNITUDE = 0x400,
+        NO_AREA = 0x800,
+        PERSIST = 0x1000,
+        CREATE_SPELLMAKING = 0x2000,
+        GORY_VISUALS = 0x4000,
+        HIDDEN = 0x8000,
+        NO_RECAST = 0x20000,
+        USE_ASSOCIATED_WEAPON = 0x40000,
+        DIFFICULTY_AFFECTS_MAGNITUDE = 0x80000,
+        DIFFICULTY_AFFECTS_DURATION = 0x100000,
+        POWER_AFFECTS_MAGNITUDE = 0x200000,
+        POWER_AFFECTS_DURATION = 0x400000,
+        DISABLED = 0x1000000,
+        BARRIER_EFFECT = 0x2000000,
+        PAINLESS = 0x4000000,
+        NO_HIT_EFFECT = 0x8000000,
+        NO_DEATH_DISPEL = 0x10000000,
+        HAVOK_EXPLOSION = 0x20000000,
+        ACCUMULATE = 0x40000000,
+    };
+
     virtual ~EffectSetting();
     virtual bool Load(TESFile *);
     virtual void Copy(TESForm *);

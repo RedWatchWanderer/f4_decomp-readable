@@ -11,6 +11,31 @@ class TESFile;
 class BGSKeyword : public TESForm
 {
 public:
+    // src: PC_PDB_2019
+    enum KeywordType
+    {
+        NO_TYPE,
+        ComponentTechLevel,
+        AttachPoint,
+        ComponentProperty,
+        InstantiationFilter,
+        ModAssociation,
+        Sound,
+        AnimArchetype,
+        FunctionCall,
+        RecipeFilter,
+        AttractionType,
+        DialogueSubtype,
+        QuestTarget,
+        AnimFlavor,
+        AnimGender,
+        AnimFaceArchetype,
+        QuestGroup,
+        AnimInjured,
+        DispelEffect,
+        TYPE_COUNT,
+    };
+
     virtual ~BGSKeyword();
     virtual void ClearData();
     virtual bool Load(TESFile *);

@@ -7,6 +7,15 @@
 struct BGSAwakeSoundData
 {
 public:
+    // src: PC_PDB_2019
+    enum State
+    {
+        ASD_PLAYING,
+        ASD_PAUSED,
+        ASD_STOPPED,
+        ASD_COUNT,
+    };
+
     bool ShouldSave() const;
 
     BSSoundHandle hSound;   // 0x0

@@ -10,6 +10,13 @@ class hkClass;
 class hkResourceBase : public hkReferencedObject
 {
 public:
+    // src: PC_PDB_2019
+    enum Type
+    {
+        TYPE_RESOURCE,
+        TYPE_CONTAINER,
+    };
+
     virtual ~hkResourceBase();
     virtual int getType() const;
     virtual const char *getName(hkStringBuf &) const;

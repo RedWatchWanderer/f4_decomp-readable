@@ -11,6 +11,47 @@ struct hkVariant;
 class hkClassMember
 {
 public:
+    // src: PC_PDB_2019
+    enum Type
+    {
+        TYPE_VOID,
+        TYPE_BOOL,
+        TYPE_CHAR,
+        TYPE_INT8,
+        TYPE_UINT8,
+        TYPE_INT16,
+        TYPE_UINT16,
+        TYPE_INT32,
+        TYPE_UINT32,
+        TYPE_INT64,
+        TYPE_UINT64,
+        TYPE_REAL,
+        TYPE_VECTOR4,
+        TYPE_QUATERNION,
+        TYPE_MATRIX3,
+        TYPE_ROTATION,
+        TYPE_QSTRANSFORM,
+        TYPE_MATRIX4,
+        TYPE_TRANSFORM,
+        TYPE_ZERO,
+        TYPE_POINTER,
+        TYPE_FUNCTIONPOINTER,
+        TYPE_ARRAY,
+        TYPE_INPLACEARRAY,
+        TYPE_ENUM,
+        TYPE_STRUCT,
+        TYPE_SIMPLEARRAY,
+        TYPE_HOMOGENEOUSARRAY,
+        TYPE_VARIANT,
+        TYPE_CSTRING,
+        TYPE_ULONG,
+        TYPE_FLAGS,
+        TYPE_HALF,
+        TYPE_STRINGPTR,
+        TYPE_RELARRAY,
+        TYPE_MAX,
+    };
+
     int getType() const;
     int getArrayType() const;
     int getArrayMemberSize() const;

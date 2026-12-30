@@ -11,6 +11,17 @@ class NiBinaryStream;
 class ConsoleData : public IUIMessageData
 {
 public:
+    // src: PC_PDB_2019
+    enum DataType
+    {
+        HistoryLine,
+        PickRef,
+        BatchFile,
+        ClearConsole,
+        ActiveOverlay,
+        None,
+    };
+
     virtual ~ConsoleData();
 
     int Type;   // 0x18

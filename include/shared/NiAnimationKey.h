@@ -4,6 +4,32 @@
 class NiStream;
 class NiAnimationKey
 {
+public:
+    // src: PC_PDB_2019
+    enum KeyType
+    {
+        NOINTERP,
+        LINKEY,
+        BEZKEY,
+        TCBKEY,
+        EULERKEY,
+        STEPKEY,
+        NUMKEYTYPES,
+    };
+
+    // src: PC_PDB_2019
+    enum KeyContent
+    {
+        FLOATKEY,
+        POSKEY,
+        ROTKEY,
+        COLORKEY,
+        TEXTKEY,
+        BOOLKEY,
+        NUMKEYCONTENTS,
+    };
+
+private:
 protected:
     float time;         // 0x00
 

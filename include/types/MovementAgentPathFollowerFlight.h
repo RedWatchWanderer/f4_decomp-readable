@@ -25,6 +25,15 @@ class NiPoint3;
 class MovementAgentPathFollowerFlight : public MovementAgent, public IMovementSetState, public IMovementQueryState, public IMovementPlannerAgent, public IMovementPathManagerAgent, public IMovementHandlerAgent, public IMovementQueryPathFollowing, public IMovementQueryFlight
 {
 public:
+    // src: PC_PDB_2019
+    enum PATH_FOLLOWER_STATE
+    {
+        PATH_FOLLOWER_STATE_IDLE,
+        PATH_FOLLOWER_STATE_FOLLOWING_PATH,
+        PATH_FOLLOWER_STATE_PATH_COMPLETE_FACING_GOAL_ANGLE,
+        PATH_FOLLOWER_STATE_PATH_COMPLETE,
+    };
+
     virtual ~MovementAgentPathFollowerFlight();
     static const BSFixedString &QClassAgentType();
     virtual void UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta &);

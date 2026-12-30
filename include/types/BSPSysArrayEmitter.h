@@ -17,6 +17,14 @@ class NiPoint3;
 class BSPSysArrayEmitter : public NiPSysVolumeEmitter
 {
 public:
+    // src: PC_PDB_2019
+    enum PARTICLEARRAYTYPE
+    {
+        PAT_VERTICES,
+        PAT_SPECIFICOBJS,
+        PAT_NODES,
+    };
+
     virtual ~BSPSysArrayEmitter();
     virtual const NiRTTI *GetRTTI() const;
     virtual NiObject *CreateClone(NiCloningProcess &);

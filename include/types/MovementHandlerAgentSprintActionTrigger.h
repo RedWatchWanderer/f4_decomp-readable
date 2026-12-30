@@ -12,6 +12,13 @@ class BSFixedString;
 class MovementHandlerAgentSprintActionTrigger : public MovementHandlerAgent, public IMovementSetSprinting
 {
 public:
+    // src: PC_PDB_2019
+    enum SPRINT_AGENT_STATE
+    {
+        SEND_EVENTS,
+        DONT_SEND_EVENTS,
+    };
+
     virtual ~MovementHandlerAgentSprintActionTrigger();
     virtual void UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta &);
     void DoSprintAction(bool);

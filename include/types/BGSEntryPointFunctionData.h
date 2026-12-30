@@ -11,6 +11,20 @@ class TESForm;
 class BGSEntryPointFunctionData
 {
 public:
+    // src: PC_PDB_2019
+    enum ENTRY_POINT_FUNCTION_DATA
+    {
+        NONE,
+        ONE_VALUE,
+        TWO_VALUE,
+        LEVELED_LIST,
+        ACTIVATE_CHOICE,
+        SPELL,
+        BOOLEAN_GRAPH_VARIABLE,
+        TEXT,
+        AV_AND_VALUE,
+    };
+
     virtual ~BGSEntryPointFunctionData();
     virtual int GetType() const;
     virtual void InitItem(TESForm *);

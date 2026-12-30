@@ -8,6 +8,16 @@ class BSIMusicType;
 struct BSMusicEvent
 {
 public:
+    // src: PC_PDB_2019
+    enum MUSIC_MESSAGE_TYPE
+    {
+        MMT_ADD,
+        MMT_REMOVE,
+        MMT_REMOVE_IMMEDIATE,
+        MMT_PAUSE,
+        MMT_UNPAUSE,
+    };
+
     static void ProcessEvent(const BSMusicEvent &);
 
     BSIMusicType *pMusicType;   // 0x0

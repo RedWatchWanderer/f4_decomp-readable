@@ -70,6 +70,23 @@ class TESRegionPoint;
 class TESObjectCELL : public TESForm, public TESFullName
 {
 public:
+    // src: PC_PDB_2019
+    enum CELLNODE
+    {
+        CN_ACTOR,
+        CN_MARKER,
+        CN_LAND,
+        CN_STATIC,
+        CN_DYNAMIC,
+        CN_OCCLUSION_PLANE,
+        CN_PORTAL,
+        CN_MULTIBOUND,
+        CN_COLLISION,
+        CN_SMALL_OBJECTS,
+        CN_LIGHT_MARKER,
+        CN_SOUND_MARKER,
+    };
+
     virtual ~TESObjectCELL();
     virtual void ClearData();
     virtual bool Load(TESFile *);

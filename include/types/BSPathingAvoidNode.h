@@ -11,6 +11,17 @@ class BSPathingStreamWrite;
 class BSPathingAvoidNode
 {
 public:
+    // src: PC_PDB_2019
+    enum AVOID_NODE_TYPE
+    {
+        AVOID_NODE_SPHERE,
+        AVOID_NODE_CYLINDER,
+        AVOID_NODE_SPHERE_ACTOR,
+        AVOID_NODE_SPHERE_TARGET,
+        AVOID_NODE_SPHERE_THREAT,
+        AVOID_NODE_SPHERE_OBSTACLE,
+    };
+
     float GetCostForPoint(const NiPoint3 &) const;
     void Read(BSPathingStreamRead &);
 

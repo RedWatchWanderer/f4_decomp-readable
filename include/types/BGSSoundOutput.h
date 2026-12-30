@@ -11,6 +11,14 @@ class TESFile;
 class BGSSoundOutput : public TESForm, public BSISoundOutputModel
 {
 public:
+    // src: PC_PDB_2019
+    enum SPEAKER_OUTPUT_MODE
+    {
+        USES_HRTF,
+        USES_SPEAKER_BIAS,
+        COUNT,
+    };
+
     virtual ~BGSSoundOutput();
     virtual bool Load(TESFile *);
     virtual void InitItemImpl();

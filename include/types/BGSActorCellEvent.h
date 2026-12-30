@@ -7,6 +7,13 @@
 struct BGSActorCellEvent : public BGSActorEvent
 {
 public:
+    // src: PC_PDB_2019
+    enum CELL_EVENT_TYPE
+    {
+        ENTERING_CELL,
+        EXITING_CELL,
+    };
+
     unsigned int uiCellID;   // 0x4
     int eType;   // 0x8
 };   // 0xc

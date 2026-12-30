@@ -16,6 +16,14 @@ class hclAction;
 class hclClothInstance : public hkReferencedObject
 {
 public:
+    // src: PC_PDB_2019
+    enum AabbType
+    {
+        PARTICLES_AABB,
+        COLLISION_PARTICLES_AABB,
+        LANDSCAPE_COLLISION_PARTICLES_AABB,
+    };
+
     virtual ~hclClothInstance();
     void setCurrentState(unsigned int);
     void setBuffer(unsigned int, hclBuffer *);

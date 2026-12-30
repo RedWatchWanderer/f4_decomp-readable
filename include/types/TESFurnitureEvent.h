@@ -8,6 +8,14 @@
 struct TESFurnitureEvent
 {
 public:
+    // src: PC_PDB_2019
+    enum FurnitureEventType
+    {
+        FURNITURE_EVENT_ENTER,
+        FURNITURE_EVENT_EXIT,
+        FURNITURE_EVENT_COUNT,
+    };
+
     NiPointer<TESObjectREFR> hActor;   // 0x0
     NiPointer<TESObjectREFR> hTargetFurniture;   // 0x8
     int eType;   // 0x10

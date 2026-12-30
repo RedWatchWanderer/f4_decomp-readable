@@ -18,6 +18,21 @@ class BSFixedString;
 class MovementAgentActorState : public MovementPlannerAgent, public IMovementSetState, public IMovementQueryState
 {
 public:
+    // src: PC_PDB_2019
+    enum STATE
+    {
+        STATE_MATCHING_FACE_TARGET,
+        STATE_FACE_TARGET_MATCHED,
+        STATE_FACE_TARGET_INACTIVE,
+    };
+
+    // src: PC_PDB_2019
+    enum FACE_TARGET_PRIORITY
+    {
+        PRIORITY_NORMAL,
+        PRIORITY_ALLOW_ROTATION,
+    };
+
     virtual ~MovementAgentActorState();
     virtual void UpdateSmallDelta(const MovementPlannerUpdateDataSmallDelta &, MovementPlannerAgentReturnDataSmallDelta &);
     virtual void SetFaceTarget(const BSPathingFaceTarget &, const float, const float);

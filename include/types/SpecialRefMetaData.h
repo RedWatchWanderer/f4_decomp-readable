@@ -6,6 +6,14 @@
 struct SpecialRefMetaData
 {
 public:
+    // src: PC_PDB_2019
+    enum FLAG
+    {
+        DEAD,
+        DISABLED,
+        DESTROYED,
+    };
+
     bool GetFlag(int) const;
 
     unsigned int uiFlags;   // 0x0

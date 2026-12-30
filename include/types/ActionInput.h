@@ -14,6 +14,14 @@ class TESObjectREFR;
 class ActionInput
 {
 public:
+    // src: PC_PDB_2019
+    enum ACTIONPRIORITY
+    {
+        AP_IMPERATIVE,
+        AP_QUEUE,
+        AP_TRY,
+    };
+
     virtual ~ActionInput();
     virtual ActorState *GetActorState() const;
     virtual ActionQueue *GetActionQueue() const;

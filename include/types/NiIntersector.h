@@ -9,6 +9,15 @@ class NiPoint3;
 class NiIntersector
 {
 public:
+    // src: PC_PDB_2019
+    enum IntersectionType
+    {
+        IT_INVALID,
+        IT_EMPTY,
+        IT_CONTACT,
+        IT_OVERLAP,
+    };
+
     virtual ~NiIntersector();
     virtual void Test(const NiPoint3 &, const NiPoint3 &);
     virtual void Find(const NiPoint3 &, const NiPoint3 &);

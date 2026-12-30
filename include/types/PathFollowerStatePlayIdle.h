@@ -7,6 +7,17 @@
 class PathFollowerStatePlayIdle : public IPathFollowerState
 {
 public:
+    // src: PC_PDB_2019
+    enum STATE
+    {
+        STATE_IDLE,
+        STATE_PLAYING,
+        STATE_DONE,
+        STATE_PLAYED,
+        STATE_PLAYING_THIS_FRAME,
+        STATE_PLAYED_WAITING_ONE_FRAME,
+    };
+
     virtual ~PathFollowerStatePlayIdle();
 
     __declspec(align(8)) uint8_t spIdleData[0x8];   // BSTSmartPointer<PathIdleData,BSTSmartPointerIntrusiveRefCount>, 0x8

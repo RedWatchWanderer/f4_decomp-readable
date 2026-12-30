@@ -19,6 +19,15 @@ class UserEventEnabledEvent;
 class HUDMenu : public GameMenuBase, public BSTEventSink<UserEventEnabledEvent>, public BSTEventSink<RequestHUDModesEvent>
 {
 public:
+    // src: PC_PDB_2019
+    enum ShowMenuState
+    {
+        SMS_CONSTRUCTED,
+        SMS_SHOWN,
+        SMS_HIDDEN,
+        SMS_RESHOW_ON_DESTRUCTOR,
+    };
+
     virtual ~HUDMenu();
     virtual int ProcessMessage(UIMessage &);
     void UpdateHUD();

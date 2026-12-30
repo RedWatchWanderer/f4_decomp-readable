@@ -17,6 +17,13 @@ class hkMatrix3f;
 class hkgpConvexHull : public hkReferencedObject
 {
 public:
+    // src: PC_PDB_2019
+    enum Inputs
+    {
+        SOURCE_VERTICES,
+        INTERNAL_VERTICES,
+    };
+
     virtual ~hkgpConvexHull();
     hkgpConvexHull *clone() const;
     hkBool decimateVertices(int, hkBool, hkBool);

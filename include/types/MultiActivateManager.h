@@ -13,6 +13,17 @@ struct PickRefUpdateEvent;
 class MultiActivateManager : public BSTSingletonSDM<MultiActivateManager,BSTSingletonSDMOpStaticBuffer>, public BSTEventSink<MenuOpenCloseEvent>, public BSTEventSink<PickRefUpdateEvent>
 {
 public:
+    // src: PC_PDB_2019
+    enum BUTTON_INDEX
+    {
+        BTN_A,
+        BTN_B,
+        BTN_SECONDARYACTIVATE = 1,
+        BTN_X,
+        BTN_Y,
+        BTN_COUNT,
+    };
+
     virtual ~MultiActivateManager();
     virtual int ProcessEvent(const PickRefUpdateEvent &, BSTEventSource<PickRefUpdateEvent> *);
     virtual int ProcessEvent(const MenuOpenCloseEvent &, BSTEventSource<MenuOpenCloseEvent> *);

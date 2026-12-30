@@ -8,6 +8,22 @@
 struct BSPathSmootherPOV
 {
 public:
+    // src: PC_PDB_2019
+    enum POV_TYPE
+    {
+        POV_TYPE_INVALID = -1,
+        POV_TYPE_LEFT_VERTEX,
+        POV_TYPE_RIGHT_VERTEX,
+        POV_TYPE_START,
+        POV_TYPE_GOAL,
+        POV_TYPE_AVOIDNODE,
+        POV_TYPE_AVOIDNODE_ACTOR,
+        POV_TYPE_NAVMESH_START_EDGE_HELPER,
+        POV_TYPE_NAVMESH_GOAL_EDGE_HELPER,
+        POV_TYPE_AVOIDNODE_START_HELPER,
+        POV_TYPE_AVOIDNODE_GOAL_HELPER,
+    };
+
     int eType;   // 0x0
     Sphere SphereData;   // 0x4
     BSFastNavmeshEdgeHandle EdgeHandle;   // 0x18

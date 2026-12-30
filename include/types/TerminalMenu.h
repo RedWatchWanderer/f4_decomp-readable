@@ -20,6 +20,32 @@ class UIMessage;
 class TerminalMenu : public GameMenuBase
 {
 public:
+    // src: PC_PDB_2019
+    enum Element
+    {
+        TME_HEADER_TEXT,
+        TME_WELCOME_TEXT,
+        TME_DISPLAY_TEXT,
+        TME_RESPONSE_TEXT,
+        TME_MENUITEM_LIST,
+        TME_DISPLAY_IMAGE,
+        TME_NUM_ELEMENTS,
+    };
+
+    // src: PC_PDB_2019
+    enum Mode
+    {
+        TMM_INIT,
+        TMM_HACK,
+        TMM_LOGIN,
+        TMM_LIST,
+        TMM_TEXT,
+        TMM_IMAGE,
+        TMM_HOLOTAPE,
+        TMM_WAITING_FOR_PAPYRUS,
+        TMM_NUM_MODES,
+    };
+
     virtual ~TerminalMenu();
     virtual void MapCodeObjectFunctions();
     virtual void AdvanceMovie(float, unsigned __int64);

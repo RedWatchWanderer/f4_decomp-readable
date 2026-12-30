@@ -192,6 +192,14 @@ public:
 class hkReferencedObject : public hkBaseObject
 {
 public:
+    // src: PC_PDB_2019
+    enum LockMode
+    {
+        LOCK_MODE_NONE,
+        LOCK_MODE_AUTO,
+        LOCK_MODE_MANUAL,
+    };
+
     // HK_DECLARE_CLASS_ALLOCATOR: a size of 0xffff means "use the size the caller passes"
     __forceinline void* __cdecl operator new(hk_size_t nbytes)
     {

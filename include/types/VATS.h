@@ -36,6 +36,14 @@ class BGSSaveGameBuffer;
 class VATS : public BSTSingletonSDM<VATS,BSTSingletonSDMOpStaticBuffer>, public BSTEventSink<WeaponFiredEvent>, public BSTEventSink<ProjectileBeginUpdateEvent>, public BSTEventSink<TESHitEvent>, public BSTEventSink<TESDeathEvent>
 {
 public:
+    // src: PC_PDB_2019
+    enum VATS_MODE_ENUM
+    {
+        VATS_MODE_NONE,
+        VATS_PLAYBACK,
+        VATS_MODE_COUNT,
+    };
+
     virtual ~VATS();
     static void AimActorAtObject(Actor &, NiPointer<NiAVObject> &, bool);
     static bool IsValidForCritical(const VATSCommand &);

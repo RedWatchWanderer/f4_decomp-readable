@@ -19,6 +19,17 @@ class BGSPrimitiveEllipsoid;
 class BGSPrimitive
 {
 public:
+    // src: PC_PDB_2019
+    enum PRIMITIVE_TYPE
+    {
+        PRIMITIVE_NONE,
+        PRIMITIVE_BOX,
+        PRIMITIVE_SPHERE,
+        PRIMITIVE_PLANE,
+        PRIMITIVE_LINE,
+        PRIMITIVE_ELLIPSOID,
+    };
+
     virtual ~BGSPrimitive();
     virtual void SetColor(const NiColorA &);
     virtual void SetRadii(const NiPoint3 &);

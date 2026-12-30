@@ -14,6 +14,14 @@ class NiTexture;
 class BSDistantObjectInstanceRenderer
 {
 public:
+    // src: PC_PDB_2019
+    enum BlockState : unsigned int
+    {
+        NORMAL,
+        SHOWING_ALL,
+        CULLED,
+    };
+
     void SetTextures(NiTexture *, NiTexture *, NiTexture *);
     unsigned int AddBlock(BSTriShape *, BSDistantObjectInstanceDataBlock *);
     void RemoveBlock(unsigned int);

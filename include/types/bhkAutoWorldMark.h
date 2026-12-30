@@ -8,6 +8,14 @@ class hknpBSWorld;
 class bhkAutoWorldMark
 {
 public:
+    // src: PC_PDB_2019
+    enum MarkType
+    {
+        Read,
+        Write,
+        Empty,
+    };
+
     void MarkWorld() const;
     void UnmarkWorld() const;
 

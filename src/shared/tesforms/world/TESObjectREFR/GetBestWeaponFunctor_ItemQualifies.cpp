@@ -31,9 +31,6 @@ class TESObjectARMO;
 class TESRace;
 
 // src: PDB 1.10.155
-const unsigned char WEAP_ID = 0x2b;
-const unsigned char NPC__ID = 0x2d;
-const unsigned char ACHR_ID = 0x41;
 
 enum COMBAT_WEAPON_TYPE
 {

@@ -33,6 +33,18 @@ class NiPoint3A;
 class BSLight : public NiRefObject
 {
 public:
+    // src: PC_PDB_2019
+    enum eShape
+    {
+        BSL_SHAPE_NONE,
+        BSL_SHAPE_SCREENQUAD,
+        BSL_SHAPE_SPHERE,
+        BSL_SHAPE_HEMISPHERE,
+        BSL_SHAPE_OVOID,
+        BSL_SHAPE_BOX,
+        BSL_SHAPE_CONE,
+    };
+
     virtual ~BSLight();
     virtual void SetLight(NiLight *);
     virtual bool GetIsShadowLight() const;

@@ -12,6 +12,14 @@ class NiTextKey;
 class BSGrabIKNote : public BSAnimNote
 {
 public:
+    // src: PC_PDB_2019
+    enum GRABIK_STATE
+    {
+        BS_GIK_NONE,
+        BS_GIK_START,
+        BS_GIK_STOP,
+    };
+
     virtual ~BSGrabIKNote();
     virtual const NiRTTI *GetRTTI() const;
     static NiObject *CreateObject();

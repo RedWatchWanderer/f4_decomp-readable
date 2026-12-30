@@ -13,6 +13,15 @@ struct hkbSyncVariableSetup;
 class hkbTransitionEffect : public hkbGenerator
 {
 public:
+    // src: PC_PDB_2019
+    enum SelfTransitionMode
+    {
+        SELF_TRANSITION_MODE_CONTINUE_IF_CYCLIC_BLEND_IF_ACYCLIC,
+        SELF_TRANSITION_MODE_CONTINUE,
+        SELF_TRANSITION_MODE_RESET,
+        SELF_TRANSITION_MODE_BLEND,
+    };
+
     virtual ~hkbTransitionEffect();
     virtual bool isDone();
     virtual float getFromGeneratorBlendOutTime();

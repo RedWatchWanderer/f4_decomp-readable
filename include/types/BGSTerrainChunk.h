@@ -15,6 +15,13 @@ class NiCamera;
 class BGSTerrainChunk
 {
 public:
+    // src: PC_PDB_2019
+    enum ChunkTextureType
+    {
+        CHUNK_TEXTURE_DIFFUSE,
+        CHUNK_TEXTURE_NORMAL,
+    };
+
     void Attach();
     void Detach();
     static void AttachWater(const bool);

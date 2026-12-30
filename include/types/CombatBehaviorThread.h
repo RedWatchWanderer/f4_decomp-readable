@@ -12,6 +12,24 @@ class CombatBehaviorTreeNode;
 class CombatBehaviorThread
 {
 public:
+    // src: PC_PDB_2019
+    enum STATUS
+    {
+        NORMAL,
+        FAILED,
+        ABORTED,
+        STATUS_COUNT,
+    };
+
+    // src: PC_PDB_2019
+    enum STATE
+    {
+        ASCENDING,
+        UPDATING,
+        DESCENDING,
+        RESTARTING,
+    };
+
     bool StartUpdate();
     bool Update();
     void Ascend(const CombatBehaviorTreeNode *);

@@ -22,6 +22,14 @@ class NiRTTI;
 class NiObjectNET : public NiObject
 {
 public:
+    // src: PC_PDB_2019
+    enum CopyType
+    {
+        COPY_NONE,
+        COPY_EXACT,
+        COPY_UNIQUE,
+    };
+
     // the slots of NiObject this class overrides: the same slots, so the table does not change. They are declared so
     // that a qualified call, NiObjectNET::LoadBinary(...), reaches this class and not NiObject.
     virtual ~NiObjectNET();                                  // slot 0  (+0x0)

@@ -27,6 +27,18 @@ class NiTimeController;
 class NiControllerSequence : public NiObject
 {
 public:
+    // src: PC_PDB_2019
+    enum AnimState
+    {
+        INACTIVE,
+        ANIMATING,
+        EASEIN,
+        EASEOUT,
+        TRANSSOURCE,
+        TRANSDEST,
+        MORPHSOURCE,
+    };
+
     virtual ~NiControllerSequence();
     virtual bool Deactivate(float, bool);
     virtual const NiRTTI *GetRTTI() const;

@@ -12,6 +12,14 @@ class hkaSkeletonMapperData;
 class hkaSkeletonMapper : public hkReferencedObject
 {
 public:
+    // src: PC_PDB_2019
+    enum ConstraintSource
+    {
+        NO_CONSTRAINTS,
+        REFERENCE_POSE,
+        CURRENT_POSE,
+    };
+
     virtual ~hkaSkeletonMapper();
     void mapPose(const hkaPose &, hkaPose &, int) const;
     void mapPose(const hkQsTransformf *, const hkQsTransformf *, hkQsTransformf *, int) const;

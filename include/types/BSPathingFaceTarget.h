@@ -13,6 +13,15 @@ class BSPathingStreamWrite;
 struct BSPathingFaceTarget
 {
 public:
+    // src: PC_PDB_2019
+    enum FACE_TARGET_TYPE
+    {
+        FACE_TARGET_NONE,
+        FACE_TARGET_ANGLE,
+        FACE_TARGET_POINT,
+        FACE_TARGET_POINT_HEADING,
+    };
+
     void Read(BSPathingStreamRead &);
     bool HasFaceTarget() const;
     void ComputeTargetAngle(const NiPoint3A &, const NiPoint3A &, const NiPoint3A &, const NiPoint3A &, NiPoint3 &, bool) const;

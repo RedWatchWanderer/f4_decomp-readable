@@ -14,6 +14,59 @@ class TESObjectCELL;
 class BGSTerrainNode
 {
 public:
+    // src: PC_PDB_2019
+    enum CONTENT_TYPE
+    {
+        NONE,
+        LAND,
+        OBJECTS,
+        TREES = 4,
+        CLOUDS = 8,
+        MAP = 0x10,
+        OBJECT_VIS = 0x20,
+        WATER_VIS = 0x40,
+        OBJECT_TOGGLES = 0x80,
+        ALL = 0x7f,
+    };
+
+    // src: PC_PDB_2019
+    enum NodeState
+    {
+        DUMMY_NODE = 1,
+        LAND_NOT_LOADED,
+        LAND_LOADED = 4,
+        LAND_SPLIT = 8,
+        LAND_NO_FILE = 0x10,
+        LAND_MASK = 0x1e,
+        OBJECTS_NOT_LOADED = 0x20,
+        OBJECTS_SPLIT = 0x40,
+        OBJECTS_LOADED = 0x80,
+        OBJECTS_NO_FILE = 0x100,
+        OBJECTS_MASK = 0x1e0,
+        TREES_NOT_LOADED = 0x200,
+        TREES_LOADED = 0x400,
+        TREES_NO_FILE = 0x800,
+        TREES_MASK = 0xe00,
+        CLOUDS_EXIST = 0x1000,
+        NEEDS_UPDATE = 0x1000,
+        NEEDS_TREE_VIS_UPDATE = 0x2000,
+        INTERSECTS_LOADED_RANGE = 0x4000,
+        FADE_IN = 0x8000,
+        FADE_OUT_UNLOAD = 0x10000,
+        FADE_OUT_SPLIT = 0x20000,
+        FADE_MASK = 0x38000,
+        LEVEL_4 = 0x800000,
+        LEVEL_8 = 0x1000000,
+        LEVEL_16 = 0x2000000,
+        LEVEL_32 = 0x4000000,
+        LEVEL_64 = 0x8000000,
+        LEVEL_128 = 0x10000000,
+        LEVEL_256 = 0x20000000,
+        LEVEL_512 = 0x40000000,
+        LEVEL_MASK = 0x7f800000,
+        LEVEL_CALC_OFFSET = 0x15,
+    };
+
     bool QState(const int) const;
     void Update(const NiPoint3 &, TESObjectCELL *, const unsigned int);
     bool UpdateTerrain(const NiPoint3 &, const bool, const bool);

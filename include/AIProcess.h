@@ -93,6 +93,31 @@ class bhkNPCollisionObject;
 class AIProcess
 {
 public:
+    // src: PC_PDB_2019
+    enum HEAD_TRACK_TYPE
+    {
+        HEAD_TRACK_TYPE_DEFAULT,
+        HEAD_TRACK_TYPE_ACTION,
+        HEAD_TRACK_TYPE_COMBAT,
+        HEAD_TRACK_TYPE_DIALOG,
+        HEAD_TRACK_TYPE_SCRIPT,
+        HEAD_TRACK_TYPE_PROCEDURE,
+        HEAD_TRACK_TYPE_COUNT,
+    };
+
+    // src: PC_PDB_2019
+    enum FADE_STATE
+    {
+        FADE_NORMAL,
+        FADE_IN,
+        FADE_OUT,
+        FADE_TELEPORT_IN,
+        FADE_TELEPORT_OUT,
+        FADE_OUT_DISABLE,
+        FADE_OUT_DELETE,
+        FADE_STATE_COUNT,
+    };
+
     MiddleLowProcessData* pMiddleLow;   // 0x0
     MiddleHighProcessData* pMiddleHigh;   // 0x8
     HighProcessData* pHigh;   // 0x10

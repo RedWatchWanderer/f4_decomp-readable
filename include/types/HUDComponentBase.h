@@ -14,6 +14,15 @@ class HUDModeType;
 class HUDComponentBase : public BSGFxShaderFXTarget
 {
 public:
+    // src: PC_PDB_2019
+    enum FADE_STATE
+    {
+        FS_IN,
+        FS_OUT,
+        FS_FADING_IN,
+        FS_FADING_OUT,
+    };
+
     virtual ~HUDComponentBase();
     virtual bool ProcessHUDMessage(const HUDDataBase &);
     virtual void Reinitialize();

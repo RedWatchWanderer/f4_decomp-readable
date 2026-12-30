@@ -10,6 +10,13 @@ class TESWorldSpace;
 class MapMarker
 {
 public:
+    // src: PC_PDB_2019
+    enum MARKER_SCOPE
+    {
+        MS_WORLD,
+        MS_LOCAL,
+    };
+
     static bool GetPlayerMapPosition(NiPoint3 &, TESWorldSpace *, NiAVObject *);
     static void CreatePlayerMarker();
 

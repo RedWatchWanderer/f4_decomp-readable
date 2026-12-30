@@ -22,6 +22,15 @@ class hkClass;
 class hkbStateMachine : public hkbGenerator
 {
 public:
+    // src: PC_PDB_2019
+    enum StartStateMode
+    {
+        START_STATE_MODE_DEFAULT,
+        START_STATE_MODE_SYNC,
+        START_STATE_MODE_RANDOM,
+        START_STATE_MODE_CHOOSER,
+    };
+
     virtual ~hkbStateMachine();
     virtual void activate(const hkbContext &);
     virtual void update(const hkbContext &, float);

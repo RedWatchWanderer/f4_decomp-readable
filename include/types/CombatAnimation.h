@@ -11,6 +11,53 @@ class NiPoint3;
 class CombatAnimation
 {
 public:
+    // src: PC_PDB_2019
+    enum ANIM
+    {
+        MELEE_ATTACK,
+        BASH_ATTACK,
+        SPECIAL_ATTACK_LEFT,
+        SPECIAL_ATTACK_RIGHT,
+        STOP_ATTACK,
+        INTERRUPT_ATTACK,
+        START_BLOCK,
+        STOP_BLOCK,
+        PARRY,
+        DRAW_BOW,
+        RELEASE_BOW,
+        LOWER_BOW,
+        SNEAK,
+        ACTIVATE,
+        FIRE,
+        START_FIRING,
+        STOP_FIRING,
+        START_CHARGING,
+        FIRE_CHARGE,
+        FIRE_RELEASE,
+        THROW,
+        ENTER_IRONSIGHTS,
+        EXIT_IRONSIGHTS,
+        COVER_SPRINT_START,
+        COVER_SPRINT_STOP,
+        INTIMIDATE,
+        RELOAD,
+        FLIP_THROW,
+        MANTLE,
+        SHUFFLE,
+        EVADE,
+        DODGE,
+        AOE_ATTACK,
+        PANIC,
+        COWER,
+        REMOVE_TURRET,
+        TUNNEL,
+        GUN_RELAX,
+        GUN_READY,
+        HIDE,
+        STOP_IDLE,
+        ANIM_COUNT,
+    };
+
     bool Check();
     bool Execute();
     bool ExecuteTween(float);

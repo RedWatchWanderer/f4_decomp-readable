@@ -11,6 +11,13 @@ class TESTopicInfo;
 class BGSTopicSubtypeUnion
 {
 public:
+    // src: PC_PDB_2019
+    enum TOPIC_MODE
+    {
+        TOPIC_MODE_SPECIFIC,
+        TOPIC_MODE_GENERAL,
+    };
+
     TESTopicInfo *GetTopicInfo(TESObjectREFR *, TESObjectREFR *, bool &) const;
     bool Compare(const BGSTopicSubtypeUnion *) const;
     void SaveGame(BGSSaveFormBuffer *);

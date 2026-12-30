@@ -13,6 +13,14 @@ class NiTextKey;
 class BSAnimNote : public NiObject
 {
 public:
+    // src: PC_PDB_2019
+    enum AnimNoteType
+    {
+        BS_ANT_INVALID,
+        BS_ANT_GRABIK,
+        BS_ANT_LOOKIK,
+    };
+
     virtual ~BSAnimNote();
     virtual bool ParseTextKey(const NiTextKey *);
     virtual const NiRTTI *GetRTTI() const;

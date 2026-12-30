@@ -12,6 +12,18 @@ class CombatPathingRequest;
 class CombatPathingGoalPolicy
 {
 public:
+    // src: PC_PDB_2019
+    enum RESULT
+    {
+        NONE,
+        GOAL,
+        ALTERNATE_GOAL,
+        POTENTIAL_GOAL,
+        SPLIT,
+        WAYPOINT,
+        RESULT_COUNT,
+    };
+
     void* pSearch;                  // 00 (reasoned name: the search the policy belongs to)
 
 public:

@@ -11,6 +11,18 @@ class NiPoint3;
 class PatrolActorPackageData : public ActorPackageData
 {
 public:
+    // src: PC_PDB_2019
+    enum PATROL_STATE
+    {
+        PATROL_STATE_INIT,
+        PATROL_STATE_ATTACH_TO_PATH,
+        PATROL_STATE_TRAVELING_TO_NEXT_REF,
+        PATROL_STATE_AT_REF,
+        PATROL_STATE_DEBUG_ACTOR_DELETED,
+        PATROL_STATE_DEBUG_DESTRUCTED,
+        NUM_PATROL_STATES,
+    };
+
     virtual ~PatrolActorPackageData();
     bool SetNextReferenceForPatrol(bool, bool);
     bool QHasPatrolPoints() const;

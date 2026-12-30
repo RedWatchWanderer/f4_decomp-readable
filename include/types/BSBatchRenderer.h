@@ -13,6 +13,36 @@ struct PersistentPassList;
 class BSBatchRenderer
 {
 public:
+    // src: PC_PDB_2019
+    enum GEOMETRY_GROUP_ENUM
+    {
+        GG_LODLAND,
+        GG_LODOBJECTS,
+        GG_MULTIINDEX_DECAL,
+        GG_OPAQUE_DECAL,
+        GG_BLENDED_DECAL,
+        GG_REFRACTIVE,
+        GG_1ST_PERSON_NONREFRACTIVE,
+        GG_FADING,
+        GG_NO_SHADOW,
+        GG_LOW_ANISO,
+        GG_UNDERWATER_FOG,
+        GG_SSLR,
+        GG_ZONLY,
+        GG_POST_ZONLY,
+        GG_SKYCLOUDS,
+        GG_SMOOTHALPHATEST,
+        GG_VATS_MASK_DEPTHONLY,
+        GG_VATS_MASK,
+        GG_SUN_GLARE,
+        GG_BLOODSPLATTER,
+        GG_Z_PREPASS,
+        GG_WATER_STENCIL,
+        GG_WATER_DEPTH,
+        GG_COUNT,
+        GG_NONE = -1,
+    };
+
     virtual ~BSBatchRenderer();
     void ClearRenderPasses(int, bool, bool);
     void ClearPassGroups();

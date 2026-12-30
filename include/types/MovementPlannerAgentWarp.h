@@ -17,6 +17,16 @@ class BSFixedString;
 class MovementPlannerAgentWarp : public MovementPlannerAgent, public IMovementSetWarp
 {
 public:
+    // src: PC_PDB_2019
+    enum STATE
+    {
+        IDLE,
+        COUNTING_FAILURES,
+        WAITING_FOR_PATHS,
+        WAITING_TO_WARP,
+        PAUSED_WAITING_TO_WARP,
+    };
+
     virtual ~MovementPlannerAgentWarp();
     virtual void Init(BSPathingStreamRead &);
     virtual void UpdateSmallDelta(const MovementPlannerUpdateDataSmallDelta &, MovementPlannerAgentReturnDataSmallDelta &);

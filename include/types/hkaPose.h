@@ -12,6 +12,13 @@ class hkaSkeleton;
 class hkaPose
 {
 public:
+    // src: PC_PDB_2019
+    enum PoseSpace
+    {
+        MODEL_SPACE,
+        LOCAL_SPACE,
+    };
+
     static int getRequiredMemorySize(const hkaSkeleton *);
     const hkaSkeleton *getSkeleton() const;
     const hkQsTransformf &getBoneLocalSpace(int) const;

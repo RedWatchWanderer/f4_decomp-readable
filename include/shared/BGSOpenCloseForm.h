@@ -8,6 +8,16 @@ class TESForm;
 class TESObjectREFR;
 class BGSOpenCloseForm {
 public:
+    // src: PC_PDB_2019
+    enum OPEN_STATE
+    {
+        OBJECT_NONE,
+        OBJECT_OPEN,
+        OBJECT_OPENING,
+        OBJECT_CLOSED,
+        OBJECT_CLOSING,
+    };
+
     virtual ~BGSOpenCloseForm();
 
 public:

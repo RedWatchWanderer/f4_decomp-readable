@@ -7,6 +7,15 @@ class CombatNavmeshSearch;
 class BSSpinLock;
 class NiPoint3;
 struct CombatTargetLocationSearch {
+    // src: PC_PDB_2019
+    enum STATE
+    {
+        NONE,
+        FAILED,
+        FULL,
+        SUCCESS,
+    };
+
     uint64_t aPrefix[13];
     uint32_t eState;
     uint32_t uiGoalLocationIndex;

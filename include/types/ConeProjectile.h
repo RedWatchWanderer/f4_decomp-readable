@@ -19,6 +19,13 @@ class hknpShape;
 class ConeProjectile : public Projectile
 {
 public:
+    // src: PC_PDB_2019
+    enum ImpactResult
+    {
+        IR_NONE,
+        IR_DESTROY,
+    };
+
     virtual ~ConeProjectile();
     virtual void UpdateImpl(float);
     virtual bool ProcessImpacts();

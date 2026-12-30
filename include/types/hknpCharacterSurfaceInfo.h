@@ -10,6 +10,14 @@ class hkBool;
 struct hknpCharacterSurfaceInfo
 {
 public:
+    // src: PC_PDB_2019
+    enum SupportedState
+    {
+        UNSUPPORTED,
+        SLIDING,
+        SUPPORTED,
+    };
+
     hkBool isValid() const;
 
     hkBool m_isSurfaceDynamic;   // 0x0

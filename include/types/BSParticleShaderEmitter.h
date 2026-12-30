@@ -11,6 +11,17 @@ class NiPoint3;
 class BSParticleShaderEmitter : public NiRefObject
 {
 public:
+    // src: PC_PDB_2019
+    enum EMITTER_TYPE
+    {
+        EMIT_GEOMETRY,
+        EMIT_COLLISION,
+        EMIT_RAY,
+        EMIT_ENVCUBESNOW,
+        EMIT_ENVCUBERAIN,
+        EMIT_TOTAL,
+    };
+
     virtual ~BSParticleShaderEmitter();
     virtual NiAVObject *GetBoundsObject() const;
     virtual bool Generate(bool, NiPoint3 &, NiPoint3 &);

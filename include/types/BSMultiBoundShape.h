@@ -19,6 +19,23 @@ class NiTransform;
 class BSMultiBoundShape : public NiObject
 {
 public:
+    // src: PC_PDB_2019
+    enum BSMBIntersectResult
+    {
+        BS_INTERSECT_NONE,
+        BS_INTERSECT_PARTIAL,
+        BS_INTERSECT_CONTAINSTARGET,
+    };
+
+    // src: PC_PDB_2019
+    enum BSMBCullResult
+    {
+        BS_CULL_UNTESTED,
+        BS_CULL_VISIBLE,
+        BS_CULL_CULLED,
+        BS_CULL_OCCLUDED,
+    };
+
     virtual ~BSMultiBoundShape();
     virtual int QType() const;
     virtual float QMultiBoundRadius() const;

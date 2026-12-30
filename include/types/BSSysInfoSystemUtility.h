@@ -6,6 +6,33 @@
 class BSSysInfoSystemUtility
 {
 public:
+    // src: PC_PDB_2019
+    enum LANGUAGE
+    {
+        LANGUAGE_NONE,
+        LANGUAGE_ENGLISH,
+        LANGUAGE_FRENCH,
+        LANGUAGE_ITALIAN,
+        LANGUAGE_GERMAN,
+        LANGUAGE_SPANISH,
+        LANGUAGE_MEXICAN_SPANISH,
+        LANGUAGE_POLISH,
+        LANGUAGE_JAPANESE,
+        LANGUAGE_DUTCH,
+        LANGUAGE_PORTUGUESE,
+        LANGUAGE_BRAZILIAN_PORTUGUESE,
+        LANGUAGE_RUSSIAN,
+        LANGUAGE_KOREAN,
+        LANGUAGE_CHINESE_TRADITIONAL,
+        LANGUAGE_CHINESE_SIMPLIFIED,
+        LANGUAGE_FINNISH,
+        LANGUAGE_SWEDISH,
+        LANGUAGE_DANISH,
+        LANGUAGE_NORWEGIAN,
+        LANGUAGE_UNKNOWN,
+        MAX_LANGUAGES,
+    };
+
     virtual ~BSSysInfoSystemUtility();
     virtual void DoInitialize();
     virtual void DoDestroy();

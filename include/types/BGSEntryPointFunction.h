@@ -8,6 +8,19 @@ class TESObjectREFR;
 class BGSEntryPointFunction
 {
 public:
+    // src: PC_PDB_2019
+    enum ENTRY_POINT_FUNCTION_TYPE
+    {
+        VALUE_FUNCTION,
+        LEVELED_LIST_FUNCTION,
+        ACTIVATE_FUNCTION,
+        SPECIAL_FUNCTION,
+        SELECT_SPELL_FUNCTION,
+        SET_BOOLEAN_GRAPH_VARIABLE_FUNCTION,
+        SET_TEXT_FUNCTION,
+        ENTRY_POINT_FUNCTION_TYPE_COUNT,
+    };
+
     static void AddActorValueMultFunction(TESObjectREFR *, int, unsigned char, void **, void *);
     static void MultiplyActorValueMultFunction(TESObjectREFR *, int, unsigned char, void **, void *);
     static void MultiplyOnePlusActorValueMultFunction(TESObjectREFR *, int, unsigned char, void **, void *);

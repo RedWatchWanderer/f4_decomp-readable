@@ -11,6 +11,14 @@ class hkVector4f;
 class hkaLosslessCompressedAnimation : public hkaAnimation
 {
 public:
+    // src: PC_PDB_2019
+    enum LosslessTrackType
+    {
+        TRACK_TYPE_CLEAR,
+        TRACK_TYPE_STATIC,
+        TRACK_TYPE_DYNAMIC,
+    };
+
     virtual ~hkaLosslessCompressedAnimation();
     virtual void sampleTracks(float, hkQsTransformf *, float *) const;
     virtual void samplePartialTracks(float, unsigned int, hkQsTransformf *, unsigned int, float *) const;

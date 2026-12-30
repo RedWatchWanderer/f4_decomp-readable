@@ -92,8 +92,6 @@ class Actor;
 class TESObjectREFR;
 class CombatController;
 class bhkPickData;
-// src: PDB 1.10.155 (enumeration ENUM_FORM_ID, the actor reference enumerator)
-enum { ACHR_ID = 0x41 };
 
 // src: PDB 1.10.155 (the handle manager interface, GetSmartPointer; the size, 0x1)
 template <class HandleType> class BSPointerHandleManager;

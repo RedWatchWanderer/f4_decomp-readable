@@ -18,6 +18,27 @@ class NiNode;
 class NiCollisionData : public NiCollisionObject
 {
 public:
+    // src: PC_PDB_2019
+    enum PropagationMode
+    {
+        PROPAGATE_ON_SUCCESS,
+        PROPAGATE_ON_FAILURE,
+        PROPAGATE_ALWAYS,
+        PROPAGATE_NEVER,
+        PROPAGATIONMODE_POS,
+    };
+
+    // src: PC_PDB_2019
+    enum CollisionMode
+    {
+        USE_OBB,
+        USE_TRI,
+        USE_ABV,
+        NOTEST,
+        USE_NIBOUND,
+        COLLISIONMODE_POS,
+    };
+
     virtual ~NiCollisionData();
     virtual NiPoint3 GetVelocity();
     virtual const NiRTTI *GetRTTI() const;

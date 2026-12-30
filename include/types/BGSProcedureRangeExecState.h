@@ -25,6 +25,28 @@ class NiPoint3;
 class BGSProcedureRangeExecState : public BGSTypedItem<BGSProcedureRangeExecState,IProcedureTreeExecState>, public BSTEventSink<MovementMessageUpdateRequestImmediate>
 {
 public:
+    // src: PC_PDB_2019
+    enum RANGE_STATE
+    {
+        RANGE_STATE_RANGING,
+        RANGE_STATE_WAITING_FOR_PATH,
+        RANGE_STATE_CHECKING_PATH_FROM_LEADER,
+        RANGE_STATE_FOLLOW,
+        RANGE_STATE_WAYPOINT,
+        RANGE_STATE_STAND,
+    };
+
+    // src: PC_PDB_2019
+    enum DESTINATION_MODE
+    {
+        DESTINATION_MODE_OUT_AHEAD,
+        DESTINATION_MODE_WANDER,
+        DESTINATION_MODE_IDLE,
+        DESTINATION_MODE_LEADER_STOPPED_TURN_TO_LEADER,
+        DESTINATION_MODE_LEADER_STOPPED_GO_TO_LEADER,
+        DESTINATION_MODE_LEADER_STOPPED_IDLE_AT_LEADER,
+    };
+
     virtual ~BGSProcedureRangeExecState();
     virtual void RecycleChildren();
     virtual void SaveGame(BGSSaveFormBuffer *, CustomActorPackageData *);

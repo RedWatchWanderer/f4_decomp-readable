@@ -9,6 +9,14 @@ struct hkVertexFormat;
 class hkMeshVertexBuffer : public hkReferencedObject
 {
 public:
+    // src: PC_PDB_2019
+    enum LockResult
+    {
+        RESULT_FAILURE,
+        RESULT_SUCCESS,
+        RESULT_IN_USE,
+    };
+
     virtual ~hkMeshVertexBuffer();
     virtual hkMeshVertexBuffer *clone();
     virtual bool isSharable();

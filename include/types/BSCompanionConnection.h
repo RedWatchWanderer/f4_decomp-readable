@@ -10,6 +10,19 @@
 class BSCompanionConnection
 {
 public:
+    // src: PC_PDB_2019
+    enum MESSAGE_TYPE : unsigned char
+    {
+        KEEP_ALIVE,
+        CONNECTION_ACCEPTED,
+        CONNECTION_REFUSED,
+        DATA_UPDATE,
+        LOCAL_MAP_UPDATE,
+        COMMAND,
+        COMMAND_RESULT,
+        COUNT,
+    };
+
     virtual ~BSCompanionConnection();
     virtual bool IsConnected() const;
     virtual void Disconnect();

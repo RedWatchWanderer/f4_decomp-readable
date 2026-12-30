@@ -13,6 +13,17 @@ class NiTexture;
 class BSCombinedTriShape : public BSTriShape
 {
 public:
+    // src: PC_PDB_2019
+    enum TexTypes : unsigned int
+    {
+        DIFFUSE,
+        NORMAL,
+        SPECULAR,
+        GLOW,
+        LOOKUP,
+        TT_COUNT,
+    };
+
     virtual ~BSCombinedTriShape();
     virtual NiObject *CreateClone(NiCloningProcess &);
     void CopyMembers(BSCombinedTriShape *, NiCloningProcess &);

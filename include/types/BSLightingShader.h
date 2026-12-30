@@ -20,6 +20,13 @@ class NiTexture;
 class BSLightingShader : public BSShader
 {
 public:
+    // src: PC_PDB_2019
+    enum Space
+    {
+        WORLDSPACE,
+        MODELSPACE,
+    };
+
     virtual ~BSLightingShader();
     virtual void RestoreTechnique(unsigned int);
     virtual void SetupMaterial(const BSShaderMaterial *);

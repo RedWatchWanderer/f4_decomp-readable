@@ -14,6 +14,17 @@ class TESRace;
 class BGSAttackDataMap : public NiRefObject
 {
 public:
+    // src: PC_PDB_2019
+    enum ATTACK_TYPE
+    {
+        NONE,
+        ATTACK,
+        POWER_ATTACK,
+        BASH,
+        POWER_BASH,
+        SYNC_ATTACK,
+    };
+
     virtual ~BGSAttackDataMap();
     void Clear();
     void Load(TESForm *, TESFile *);

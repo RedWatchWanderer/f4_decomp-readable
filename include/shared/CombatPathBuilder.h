@@ -3,6 +3,17 @@
 
 class CombatPathBuilder {
 public:
+    // src: PC_PDB_2019
+    enum STATE
+    {
+        NORMAL,
+        RESUMING,
+        RETRYING,
+        WAITING,
+        SUCCESS,
+        FAILURE,
+    };
+
     virtual ~CombatPathBuilder();
     virtual void vfn08();
     virtual void vfn10();

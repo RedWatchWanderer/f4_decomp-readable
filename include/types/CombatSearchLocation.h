@@ -13,6 +13,16 @@ class BGSWorldLocation;
 class CombatSearchLocation
 {
 public:
+    // src: PC_PDB_2019
+    enum TYPE
+    {
+        ALERT_TARGET,
+        LOST_TARGET,
+        DETECTION_EVENT,
+        ATTACK_LOCATION,
+        TYPE_COUNT,
+    };
+
     AITimeStamp QTimeStamp() const;
     float GetBaseScore() const;
     float GetScore() const;

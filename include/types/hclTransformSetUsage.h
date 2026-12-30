@@ -7,6 +7,14 @@ class hkClass;
 struct hclTransformSetUsage
 {
 public:
+    // src: PC_PDB_2019
+    enum Component
+    {
+        COMPONENT_TRANSFORM,
+        COMPONENT_INVTRANSPOSE,
+        NUM_COMPONENTS,
+    };
+
     unsigned char m_perComponentFlags[2];   // 0x0
     __declspec(align(8)) uint8_t m_perComponentTransformTrackers[0x10];   // hkArray<hclTransformSetUsage::TransformTracker,hkContainerHeapAllocator>, 0x8
 

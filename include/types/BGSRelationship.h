@@ -12,6 +12,21 @@ class TESNPC;
 class BGSRelationship : public TESForm
 {
 public:
+    // src: PC_PDB_2019
+    enum RELATIONSHIP_LEVEL
+    {
+        LOVER,
+        ALLY,
+        CONFIDANT,
+        FRIEND,
+        ACQUAINTANCE,
+        RIVAL,
+        FOE,
+        ENEMY,
+        ARCHNEMESIS,
+        RELATIONSHIP_COUNT,
+    };
+
     virtual ~BGSRelationship();
     virtual void InitializeData();
     virtual bool Load(TESFile *);

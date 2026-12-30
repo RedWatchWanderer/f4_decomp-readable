@@ -11,6 +11,13 @@ class PackageTarget;
 class GuardActorPackageData : public ActorPackageData
 {
 public:
+    // src: PC_PDB_2019
+    enum GUARD_STATE
+    {
+        GUARD_STATE_INIT,
+        GUARD_STATE_WAIT_TO_ATTACK,
+    };
+
     virtual ~GuardActorPackageData();
     virtual void SaveGame(BGSSaveFormBuffer *);
     void IncWarningTimer(float);

@@ -8,6 +8,14 @@ class BSFixedString;
 class InputEvent
 {
 public:
+    // src: PC_PDB_2019
+    enum HANDLED_RESULT
+    {
+        HR_UNHANDLED,
+        HR_HANDLED_CONTINUE,
+        HR_HANDLED_STOP,
+    };
+
     virtual ~InputEvent();
     virtual bool HasIDCode() const;
     virtual const BSFixedString &QUserEvent() const;

@@ -44,6 +44,14 @@ class hknpShape;
 class bhkCharacterController : public bhkNPCollisionObjectUnlinked, public BSTEventSource<bhkCharacterMoveFinishEvent>, public BSTEventSource<bhkNonSupportContactEvent>, public BSTEventSource<bhkCharacterStateChangeEvent>
 {
 public:
+    // src: PC_PDB_2019
+    enum CHARACTER_SIZE
+    {
+        CS_NORMAL,
+        CS_SIZED,
+        CS_SIZING,
+    };
+
     virtual ~bhkCharacterController();
     virtual float GetKeepDistanceImpl() const;
     virtual void InitPhysicsSystemImpl(const bhkCharacterControllerCinfo &);

@@ -22,6 +22,37 @@ class TESObjectREFR;
 class TESActorBaseData : public BaseFormComponent
 {
 public:
+    // src: PC_PDB_2019
+    enum TEMPLATE_USE_FLAG
+    {
+        TU_TRAITS,
+        TU_STATS,
+        TU_FACTIONS,
+        TU_SPELLS,
+        TU_AIDATA,
+        TU_AIPACKAGES,
+        TU_UNUSED,
+        TU_BASEDATA,
+        TU_INVENTORY,
+        TU_SCRIPT,
+        TU_AIDEFPACKLIST,
+        TU_ATTACKDATA,
+        TU_KEYWORDS,
+        TU_COUNT,
+        TU_COPIED = 0xf,
+    };
+
+    // src: PC_PDB_2019
+    enum ALIGNMENT
+    {
+        ALIGNMENT_GOOD,
+        ALIGNMENT_NEUTRAL,
+        ALIGNMENT_EVIL,
+        ALIGNMENT_VERY_GOOD,
+        ALIGNMENT_VERY_EVIL,
+        ALIGNMENT_COUNT,
+    };
+
     virtual ~TESActorBaseData();
     virtual void CopyFromTemplateForms(TESActorBase **);
     virtual bool GetIsGhost() const;

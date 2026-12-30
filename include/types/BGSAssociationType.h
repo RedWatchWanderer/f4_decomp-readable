@@ -11,6 +11,14 @@ class TESFile;
 class BGSAssociationType : public TESForm
 {
 public:
+    // src: PC_PDB_2019
+    enum MEMBER
+    {
+        PARENT,
+        CHILD,
+        MEMBER_COUNT,
+    };
+
     virtual ~BGSAssociationType();
     virtual void InitializeData();
     virtual bool Load(TESFile *);

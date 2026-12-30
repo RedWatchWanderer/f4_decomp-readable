@@ -18,6 +18,16 @@ struct MovementPathManagerUpdateData;
 class MovementPathManagerArbiter : public MovementArbiter, public IMovementSetGoal, public IMovementQueryPathingState
 {
 public:
+    // src: PC_PDB_2019
+    enum PATH_MANAGER_STATE
+    {
+        PATH_MANAGER_STATE_IDLE,
+        PATH_MANAGER_STATE_BUILDING_PATH,
+        PATH_MANAGER_STATE_PROCESSING_PATH,
+        PATH_MANAGER_STATE_COMPLETE,
+        PATH_MANAGER_STATE_COUNT,
+    };
+
     virtual ~MovementPathManagerArbiter();
     static const BSFixedString &QClassArbiterType();
     virtual void ClearGoal();

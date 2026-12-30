@@ -42,6 +42,15 @@ class BGSLoadGameBuffer;
 class PlayerControls : public BSInputEventReceiver, public BSTEventSink<MenuOpenCloseEvent>, public BSTEventSink<MenuModeChangeEvent>, public BSTSingletonSDM<PlayerControls,BSTSingletonSDMOpStaticBuffer>, public BSTEventSink<TESFurnitureEvent>, public BSTEventSink<UserEventEnabledEvent>, public IMovementPlayerControls, public BSTEventSink<QuickContainerStateEvent>
 {
 public:
+    // src: PC_PDB_2019
+    enum LERP_GRAPH
+    {
+        LG_MOVEMENT_THIRD,
+        LG_MOVEMENT_FIRST,
+        LG_LOOKING,
+        LG_COUNT,
+    };
+
     virtual ~PlayerControls();
     virtual int ProcessEvent(const QuickContainerStateEvent &, BSTEventSource<QuickContainerStateEvent> *);
     virtual int ProcessEvent(const UserEventEnabledEvent &, BSTEventSource<UserEventEnabledEvent> *);

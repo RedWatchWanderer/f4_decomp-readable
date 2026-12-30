@@ -20,6 +20,16 @@ class NiVisibleArray;
 class BSCullingProcess : public NiCullingProcess
 {
 public:
+    // src: PC_PDB_2019
+    enum BSCPCullingType
+    {
+        BSCP_CULL_NORMAL,
+        BSCP_CULL_ALLPASS,
+        BSCP_CULL_ALLFAIL,
+        BSCP_CULL_IGNOREMULTIBOUNDS,
+        BSCP_CULL_FORCEMULTIBOUNDSNOUPDATE,
+    };
+
     virtual ~BSCullingProcess();
     virtual void AppendNonAccum(NiAVObject &);
     virtual bool TestBaseVisibility(const NiBound &) const;

@@ -31,6 +31,17 @@ class BSSkyShaderProperty;
 class BSShaderData : public BSIntrusiveRefCounted
 {
 public:
+    // src: PC_PDB_2019
+    enum LightingShaderEnum
+    {
+        LS_STANDARD,
+        LS_WATER,
+        LS_EFFECT,
+        LS_SKY,
+        LS_TALLGRASS,
+        LS_COUNT,
+    };
+
     void Convert(NiAVObject *, unsigned int);
     void AddShaderProperty(NiAVObject *, bool);
     void AddAlphaProperty(NiAVObject *);

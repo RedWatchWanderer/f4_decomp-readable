@@ -13,6 +13,16 @@ struct hkResult;
 class hkMemorySystem
 {
 public:
+    // src: PC_PDB_2019
+    enum FlagBits
+    {
+        FLAG_PERSISTENT = 1,
+        FLAG_TEMPORARY,
+        FLAG_ALL,
+        FLAG_ROUTER = 1,
+        FLAG_FRAME,
+    };
+
     virtual ~hkMemorySystem();
     virtual void mainInit();
     virtual void mainQuit();

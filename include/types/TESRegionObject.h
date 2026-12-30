@@ -12,6 +12,20 @@ class TESRegionObjectList;
 class TESRegionObject : public TESRegionObjectBase
 {
 public:
+    // src: PC_PDB_2019
+    enum REGION_OBJECT_WATER_STATE
+    {
+        ROWS_ABOVE_ONLY_ATLEAST,
+        ROWS_ABOVE_ONLY_ATMOST,
+        ROWS_BELOW_ONLY_ATLEAST,
+        ROWS_BELOW_ONLY_ATMOST,
+        ROWS_BOTH_ATLEAST,
+        ROWS_BOTH_ATMOST,
+        ROWS_BOTH_ATMOST_ABOVE,
+        ROWS_BOTH_ATMOST_BELOW,
+        ROWS_COUNT,
+    };
+
     virtual ~TESRegionObject();
     virtual int GetID() const;
     virtual TESForm *GetObjectA() const;

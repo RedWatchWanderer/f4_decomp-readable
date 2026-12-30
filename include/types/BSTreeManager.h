@@ -20,6 +20,14 @@ class NiPoint2;
 class BSTreeManager : public BSTSingletonSDM<BSTreeManager,BSTSingletonSDMOpStaticBuffer>
 {
 public:
+    // src: PC_PDB_2019
+    enum etTreePart
+    {
+        TREE_PART_TRUNK,
+        TREE_PART_BRANCH,
+        TREE_PART_LEAF,
+    };
+
     void AddSkinnedTree(BSTreeNode *);
     void AddTree(BSLeafAnimNode *);
     void RemoveTree(NiAVObject *);

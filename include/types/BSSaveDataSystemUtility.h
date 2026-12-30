@@ -8,6 +8,22 @@ class BSSaveDataSystemUtilityFile;
 class BSSaveDataSystemUtility
 {
 public:
+    // src: PC_PDB_2019
+    enum SAVE_DATA_EVENT
+    {
+        SAVE_DATA_EVENT_UNSPECIFIED_FAILURE,
+        SAVE_DATA_EVENT_INSUFFICIENT_SPACE_FAILURE,
+        SAVE_DATA_EVENT_POST_OP,
+    };
+
+    // src: PC_PDB_2019
+    enum RESULT
+    {
+        RESULT_SUCCESS,
+        RESULT_CANCEL,
+        RESULT_FAILED,
+    };
+
     virtual ~BSSaveDataSystemUtility();
     virtual void Initialize();
     virtual void Destroy();

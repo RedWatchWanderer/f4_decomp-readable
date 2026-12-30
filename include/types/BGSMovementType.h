@@ -10,6 +10,16 @@ class TESFile;
 class BGSMovementType : public TESForm
 {
 public:
+    // src: PC_PDB_2019
+    enum BaseMoveType
+    {
+        DEFAULT,
+        SWIM,
+        FLY,
+        SNEAK,
+        BMT_COUNT,
+    };
+
     virtual ~BGSMovementType();
     virtual bool Load(TESFile *);
     virtual void InitItemImpl();

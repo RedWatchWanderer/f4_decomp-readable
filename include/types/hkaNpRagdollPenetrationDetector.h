@@ -8,6 +8,14 @@
 class hkaNpRagdollPenetrationDetector : public hkReferencedObject
 {
 public:
+    // src: PC_PDB_2019
+    enum BonePenetrationStatus
+    {
+        HK_NOP,
+        HK_YESP,
+        HK_YESP_DESCENDANT,
+    };
+
     virtual ~hkaNpRagdollPenetrationDetector();
     void resetBoneStates();
 

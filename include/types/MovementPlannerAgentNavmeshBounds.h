@@ -17,6 +17,14 @@ class BSFixedString;
 class MovementPlannerAgentNavmeshBounds : public MovementAgent, public IMovementPlannerAgent, public IMovementPathManagerAgent
 {
 public:
+    // src: PC_PDB_2019
+    enum OBSTACLE_STATE
+    {
+        OS_INVALID = -1,
+        OS_BUILDING,
+        OS_TESTING,
+    };
+
     virtual ~MovementPlannerAgentNavmeshBounds();
     virtual void PathManagerUpdate(const MovementPathManagerUpdateData &, MovementPathManagerAgentReturnData &);
     bool RequestObstacleSet(BSPathingLocation &, float);

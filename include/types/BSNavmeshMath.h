@@ -13,6 +13,15 @@ struct Sphere;
 class BSNavmeshMath
 {
 public:
+    // src: PC_PDB_2019
+    enum CIRCLE_CIRCLE_TANGENT
+    {
+        CCT_NONE,
+        CCT_ONEPOINT,
+        CCT_TWOPOINTS,
+        CCT_COUNT,
+    };
+
     static float DistanceFromLine(const NiPoint3A &, const NiPoint3A &, const NiPoint3A &);
     static float SqrDistanceFromLine(const NiPoint3A &, const NiPoint3A &, const NiPoint3A &);
     static float DistanceFromSegment(const NiPoint3 &, const NiPoint3 &, const NiPoint3 &, bool *, NiPoint3 *);

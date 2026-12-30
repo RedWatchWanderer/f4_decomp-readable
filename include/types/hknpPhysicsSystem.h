@@ -9,6 +9,15 @@ class hknpWorld;
 class hknpPhysicsSystem : public hkReferencedObject
 {
 public:
+    // src: PC_PDB_2019
+    enum Flags
+    {
+        CLONE_POWERABLE_CONSTRAINT_DATAS = 1,
+        FORCE_EXPORTABLE_CONSTRAINTS,
+        CREATE_CONSTRAINTS = 4,
+        DEFAULT_FLAGS,
+    };
+
     virtual ~hknpPhysicsSystem();
     const hknpWorld *getWorld() const;
     void removeFromWorld();

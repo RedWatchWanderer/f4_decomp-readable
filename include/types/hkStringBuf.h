@@ -6,6 +6,13 @@
 class hkStringBuf
 {
 public:
+    // src: PC_PDB_2019
+    enum ReplaceType
+    {
+        REPLACE_ONE,
+        REPLACE_ALL,
+    };
+
     void setLength(int);
     const char *cString() const;
     int getLength() const;

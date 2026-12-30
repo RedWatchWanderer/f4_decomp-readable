@@ -6,4 +6,11 @@
 struct hknpActivationMode
 {
 public:
+    // src: PC_PDB_2019
+    enum Enum
+    {
+        KEEP_DEACTIVATED,
+        ACTIVATE,
+    };
+
 };   // 0x1

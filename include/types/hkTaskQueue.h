@@ -10,6 +10,15 @@
 class hkTaskQueue : public hkReferencedObject
 {
 public:
+    // src: PC_PDB_2019
+    enum WaitingMode
+    {
+        WAIT_UNTIL_ALL_TASKS_FINISHED,
+        WAIT_UNTIL_NO_TASKS_REMAIN,
+        WAIT_UNTIL_QUEUE_CLOSED,
+        DONT_WAIT,
+    };
+
     virtual ~hkTaskQueue();
     void processTasks(int);
     void close();

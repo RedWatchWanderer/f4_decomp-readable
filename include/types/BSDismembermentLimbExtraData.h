@@ -10,6 +10,17 @@ class NiRTTI;
 class BSDismembermentLimbExtraData : public NiExtraData
 {
 public:
+    // src: PC_PDB_2019
+    enum GEOMETRY_TYPE
+    {
+        GEOMETRY_TYPE_LIMB,
+        GEOMETRY_TYPE_BODY_STUMP,
+        GEOMETRY_TYPE_LIMB_STUMP,
+        GEOMETRY_TYPE_BODY_MEAT_CUFF,
+        GEOMETRY_TYPE_LIMB_MEAT_CUFF,
+        GEOMETRY_TYPE_COUNT,
+    };
+
     virtual ~BSDismembermentLimbExtraData();
     virtual const NiRTTI *GetRTTI() const;
     static const BSFixedString &Tag();

@@ -7,6 +7,13 @@
 class ThumbstickEvent : public IDEvent
 {
 public:
+    // src: PC_PDB_2019
+    enum THUMBSTICK_ID
+    {
+        TI_LEFT = 0xb,
+        TI_RIGHT,
+    };
+
     virtual ~ThumbstickEvent();
 
     float fXValue;   // 0x38

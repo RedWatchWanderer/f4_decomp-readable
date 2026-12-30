@@ -6,6 +6,14 @@
 struct hkSurfaceConstraintInteraction
 {
 public:
+    // src: PC_PDB_2019
+    enum hkStatus
+    {
+        HK_STATUS_OK,
+        HK_STATUS_3D_FAILURE,
+        HK_STATUS_2D_FAILURE,
+    };
+
     unsigned char m_touched;   // 0x0
     unsigned char m_stopped;   // 0x1
     float m_surfaceTime;   // 0x4

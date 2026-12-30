@@ -26,6 +26,13 @@ class NiFloatKey;
 class NiPathInterpolator : public NiKeyBasedInterpolator
 {
 public:
+    // src: PC_PDB_2019
+    enum BankDir
+    {
+        NEGATIVE = -1,
+        POSITIVE = 1,
+    };
+
     virtual ~NiPathInterpolator();
     virtual const NiRTTI *GetRTTI() const;
     void CopyMembers(NiPathInterpolator *, NiCloningProcess &);

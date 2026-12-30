@@ -7,6 +7,17 @@
 class hkMeshTexture : public hkReferencedObject
 {
 public:
+    // src: PC_PDB_2019
+    enum Format
+    {
+        Unknown,
+        PNG,
+        TGA,
+        BMP,
+        DDS,
+        RAW,
+    };
+
     virtual ~hkMeshTexture();
     virtual void getData(unsigned char *&, int &, int &);
     virtual void setData(unsigned char *, int, int);

@@ -14,6 +14,22 @@ class MovementCorrection;
 class IMovementSelectIdle : public IMovementInterface
 {
 public:
+    // src: PC_PDB_2019
+    enum MOVEMENT_IDLE_TYPE
+    {
+        MOVEMENT_IDLE_INVALID = -1,
+        MOVEMENT_IDLE_PATH_START,
+        MOVEMENT_IDLE_PATH_END,
+        MOVEMENT_IDLE_LARGE_DELTA,
+    };
+
+    // src: PC_PDB_2019
+    enum SYNC_CHANNEL
+    {
+        SYNC_IDLE_LOCOMOTION,
+        SYNC_DIRECTION,
+    };
+
     virtual ~IMovementSelectIdle();
     virtual bool SelectIdle(const IdleSelectionMovementData &, ISelectIdleFilter &, IdleResultMovementData &);
     virtual bool RetrieveIdleData(const unsigned int, const BSFixedString &, const int &, IdleMovementData &) const;

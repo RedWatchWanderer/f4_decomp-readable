@@ -12,6 +12,13 @@ class hkRemoteObjectServerSideListener;
 class hkRemoteObjectProcess : public hkReferencedObject, public hkProcess
 {
 public:
+    // src: PC_PDB_2019
+    enum SendObjectType
+    {
+        SEND_OBJECT_PACKFILE,
+        SEND_OBJECT_TAGFILE,
+    };
+
     virtual ~hkRemoteObjectProcess();
     static void sendObject(hkDisplaySerializeOStream *, hkReferencedObject *, int);
     virtual void consumeCommand(unsigned char);

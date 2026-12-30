@@ -10,6 +10,18 @@ class hkaSkeleton;
 class hkaAnimation : public hkReferencedObject
 {
 public:
+    // src: PC_PDB_2019
+    enum AnimationType
+    {
+        HK_UNKNOWN_ANIMATION,
+        HK_INTERLEAVED_ANIMATION,
+        HK_MIRRORED_ANIMATION,
+        HK_SPLINE_COMPRESSED_ANIMATION,
+        HK_QUANTIZED_COMPRESSED_ANIMATION,
+        HK_PREDICTIVE_COMPRESSED_ANIMATION,
+        HK_REFERENCE_POSE_ANIMATION,
+    };
+
     virtual ~hkaAnimation();
     virtual void sampleTracks(float, hkQsTransformf *, float *) const;
     virtual void samplePartialTracks(float, unsigned int, hkQsTransformf *, unsigned int, float *) const;

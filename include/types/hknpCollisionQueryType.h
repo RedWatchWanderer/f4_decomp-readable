@@ -6,4 +6,15 @@
 struct hknpCollisionQueryType
 {
 public:
+    // src: PC_PDB_2019
+    enum Enum
+    {
+        UNDEFINED,
+        RAY_CAST,
+        SHAPE_CAST,
+        POINT_QUERY,
+        GET_CLOSEST_POINTS,
+        QUERY_AABB,
+    };
+
 };   // 0x1

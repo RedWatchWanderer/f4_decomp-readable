@@ -7,6 +7,14 @@
 struct MeanderSettingsData
 {
 public:
+    // src: PC_PDB_2019
+    enum MeanderType
+    {
+        MT_None,
+        MT_StartLeft,
+        MT_StartRight,
+    };
+
     int eType;   // 0x0
     NiPoint2 AmplitudeRange;   // 0x4
     NiPoint2 WavelengthRange;   // 0xc

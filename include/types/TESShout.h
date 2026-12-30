@@ -15,6 +15,16 @@ class TESFile;
 class TESShout : public TESForm, public TESFullName, public BGSMenuDisplayObject, public BGSEquipType, public TESDescription
 {
 public:
+    // src: PC_PDB_2019
+    enum VariationID
+    {
+        SHOUT_VARIATION_NONE = -1,
+        SHOUT_VARIATION_ONE,
+        SHOUT_VARIATION_TWO,
+        SHOUT_VARIATION_THREE,
+        SHOUT_VARIATION_COUNT,
+    };
+
     virtual ~TESShout();
     virtual bool Load(TESFile *);
     virtual void InitItemImpl();

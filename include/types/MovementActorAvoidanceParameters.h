@@ -10,6 +10,16 @@ class BSPathingStreamRead;
 class MovementActorAvoidanceParameters
 {
 public:
+    // src: PC_PDB_2019
+    enum AVOIDANCE_TYPE
+    {
+        AVOID_ALL_ACTORS,
+        AVOID_NO_ACTORS,
+        AVOID_SELECTED,
+        IGNORE_SELECTED,
+        AVOIDANCE_TYPE_MASK = 3,
+    };
+
     bool ShouldAvoidActor(unsigned int, const MovementAvoidancePriority &, unsigned int, const MovementAvoidancePriority &) const;
     bool ShouldAvoidActor(unsigned int, unsigned int) const;
     void AddActor(unsigned int);

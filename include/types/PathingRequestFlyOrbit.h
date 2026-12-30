@@ -7,6 +7,14 @@
 class PathingRequestFlyOrbit : public PathingRequestFly
 {
 public:
+    // src: PC_PDB_2019
+    enum DIRECTION
+    {
+        DIR_BEST_FIT,
+        DIR_CW,
+        DIR_CCW,
+    };
+
     virtual ~PathingRequestFlyOrbit();
 
     float fRadius;   // 0x160

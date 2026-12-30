@@ -15,6 +15,23 @@ struct PipboyValueChangedEvent;
 class PipboyDataManager : public BSTSingletonSDM<PipboyDataManager,BSTSingletonSDMOpStaticBuffer>
 {
 public:
+    // src: PC_PDB_2019
+    enum DATA_GROUP
+    {
+        STATS,
+        SPECIAL,
+        PERKS,
+        INVENTORY,
+        QUEST,
+        WORKSHOP,
+        LOG,
+        MAP,
+        RADIO,
+        PLAYER_INFO,
+        STATUS,
+        DATA_GROUP_COUNT,
+    };
+
     void Clear();
     void SerializeChanges(BSBinarySerializer &, bool);
     const PipboyMapData &QMapData() const;

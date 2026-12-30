@@ -13,6 +13,37 @@ class NiRTTI;
 class NiAlphaProperty : public NiProperty
 {
 public:
+    // src: PC_PDB_2019
+    enum AlphaFunction
+    {
+        ALPHA_ONE,
+        ALPHA_ZERO,
+        ALPHA_SRCCOLOR,
+        ALPHA_INVSRCCOLOR,
+        ALPHA_DESTCOLOR,
+        ALPHA_INVDESTCOLOR,
+        ALPHA_SRCALPHA,
+        ALPHA_INVSRCALPHA,
+        ALPHA_DESTALPHA,
+        ALPHA_INVDESTALPHA,
+        ALPHA_SRCALPHASAT,
+        ALPHA_MAX_MODES,
+    };
+
+    // src: PC_PDB_2019
+    enum TestFunction
+    {
+        TEST_ALWAYS,
+        TEST_LESS,
+        TEST_EQUAL,
+        TEST_LESSEQUAL,
+        TEST_GREATER,
+        TEST_NOTEQUAL,
+        TEST_GREATEREQUAL,
+        TEST_NEVER,
+        TEST_MAX_MODES,
+    };
+
     virtual ~NiAlphaProperty();
     virtual const NiRTTI *GetRTTI() const;
     virtual NiObject *CreateClone(NiCloningProcess &);

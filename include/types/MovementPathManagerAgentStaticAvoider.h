@@ -15,6 +15,13 @@ class BSFixedString;
 class MovementPathManagerAgentStaticAvoider : public MovementPathManagerAgent, public IMovementQueryStaticAvoider, public IMovementSetStaticAvoider
 {
 public:
+    // src: PC_PDB_2019
+    enum STATE
+    {
+        IDLE,
+        IGNORING,
+    };
+
     virtual ~MovementPathManagerAgentStaticAvoider();
     virtual void PathManagerUpdate(const MovementPathManagerUpdateData &, MovementPathManagerAgentReturnData &);
     virtual void ClearPath();

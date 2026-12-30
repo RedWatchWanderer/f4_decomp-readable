@@ -12,6 +12,18 @@ class NiPoint3;
 class NiTransform;
 struct IMovementState : public IMovementInterface
 {
+    // src: PC_PDB_2019
+    enum CHARACTER_STATE
+    {
+        CS_ON_GROUND,
+        CS_JUMPING,
+        CS_IN_AIR,
+        CS_CLIMBING,
+        CS_FLYING,
+        CS_SWIMMING,
+        CS_FLOATING,
+    };
+
     // virtual functions in vftable order (the overrides and new slots of this class)
     virtual ~IMovementState();   // slot 0 (+0x0)
     virtual void unresolved_vfunc_1();   // unresolved: slot 1 (+0x8) holds __atonexitinit (folded code or pure; name and signature are not in the facts)

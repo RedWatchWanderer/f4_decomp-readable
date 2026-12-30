@@ -10,6 +10,13 @@ class TESBoundObject;
 struct HUDInventoryChangeMessageEvent
 {
 public:
+    // src: PC_PDB_2019
+    enum ItemChangeType
+    {
+        ICT_ADDED,
+        ICT_REMOVED,
+    };
+
     static void HandlePlayerItemAdded(TESBoundObject *, const ExtraDataList &, unsigned int);
     static bool MatchesDisplayName(const HUDInventoryChangeMessageEvent &, const HUDInventoryChangeMessageEvent &);
 
