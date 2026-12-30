@@ -56620,7 +56620,7 @@
 "functions":[
 {
 "address":"0x140c52a00",
-"symbol":"?ActorMagicCaster_InterruptCastImpl@ns_ActorMagicCaster_InterruptCastImpl@@YAXPEAUActorMagicCaster@1@_N@Z",
+"symbol":"?InterruptCastImpl@ActorMagicCaster@ns_ActorMagicCaster_InterruptCastImpl@@UEAAX_N@Z",
 "size":259
 },
 {
@@ -56634,7 +56634,10 @@
 "?Actor_IsInCastPowerList@ns_ActorMagicCaster_CheckCast@@YA_NPEAUActor@1@PEAUObjectReference@1@@Z":"0x140e11e80",
 "?Actor_WhoIsCasting@ns_ActorMagicCaster_CheckCast@@YAEPEAUActor@1@@Z":"0x140e137f0",
 "?BSTSingletonImplicit_ActorValue_QInstance@ns_ActorMagicCaster_CheckCast@@YAPEAUSettings@1@XZ":"0x14006b1f0",
+"?DAT_143786494@ns_ActorMagicCaster_InterruptCastImpl@@3QAY03$$CBW4DEFAULT_OBJECT@1@A":"0x143786494",
+"?DoAction@SourceActionMap@ns_ActorMagicCaster_InterruptCastImpl@@YA_NPEAVActor@2@W4DEFAULT_OBJECT@2@@Z":"0x140c550b0",
 "?EffectArchetypes_IsFlagSet@ns_ActorMagicCaster_CheckCast@@YA_NII@Z":"0x14006c3c0",
+"?GetAssociatedResource@MagicUtilities@ns_ActorMagicCaster_InterruptCastImpl@@YAPEBVActorValueInfo@2@PEBVMagicItem@2@W4CastingSource@MagicSystem@2@@Z":"0x140c73650",
 "?MagicFormulas_CalcDualCastCost@ns_ActorMagicCaster_CheckCast@@YAMPEAUActorValueOwner@1@M@Z":"0x140666140",
 "?MagicFormulas_GetWortcraftEffectStrength@ns_ActorMagicCaster_CheckCast@@YAMM@Z":"0x140665ef0",
 "?MagicItem_GetCost@ns_ActorMagicCaster_CheckCast@@YAMPEAUObjectReference@1@PEAUActor@1@@Z":"0x140078da0",
@@ -56644,6 +56647,7 @@
 "?MagicUtilities_UsesResourceWhileCasting@ns_ActorMagicCaster_CheckCast@@YA_NPEAUObjectReference@1@I@Z":"0x140c737e0",
 "?PlayerCharacter_IsGodMode@ns_ActorMagicCaster_CheckCast@@YA_NXZ":"0x140ea3ba0",
 "?TESObjectREFR_pPlayerRefr@ns_ActorMagicCaster_CheckCast@@3PEAUActor@1@EA":"0x1459d6fd0",
+"?UsesResourceWhileCharging@MagicUtilities@ns_ActorMagicCaster_InterruptCastImpl@@YA_NPEBVMagicItem@2@W4CastingSource@MagicSystem@2@@Z":"0x140c73730",
 "MagicUtilities_GetAssociatedResource":"0x140c73650",
 "MagicUtilities_UsesResourceWhileCharging":"0x140c73730",
 "SourceActionMap_DoAction":"0x140c550b0",
