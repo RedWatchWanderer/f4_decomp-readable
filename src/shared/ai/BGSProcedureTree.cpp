@@ -410,8 +410,7 @@ extern "C" void BGSProcedureTreeProcedure_dtor(BGSProcedureTreeProcedure* self)
     self->vtable = &BGSProcedureTreeProcedure_vftable;
     void* p = self->pProcedure;
     if (p != nullptr) {
-        void** vt = *reinterpret_cast<void***>(p);
-        reinterpret_cast<void(*)(void*, int)>(vt[0])(p, 1);
+        delete reinterpret_cast<IProcedure*>(p);
     }
     self->vtable = &BGSProcedureTreeConditionalItem_vftable;
     TESCondition_dtor(&self->Condition_pHead);

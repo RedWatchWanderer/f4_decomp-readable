@@ -54,6 +54,7 @@
 #include "enums/QuickContainerMode.h"
 #include "enums/SetValueCondition.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "types/IMultiActivateUser.h"
 
 // @f4 0x140a8f830
 namespace ns_HUDQuickContainerDataModel_lambda_3917b636_operator_call {
@@ -11671,8 +11672,7 @@ extern "C" Cls* MultiActivateManager_ButtonInfo_operator_assign(Cls* self, Cls* 
         self->unk10 = src;
         if (dst != nullptr) {
             if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(dst)->refCount) == 0) {
-                void** vtbl = *reinterpret_cast<void***>(dst);
-                reinterpret_cast<void(*)(void*, int)>(vtbl[0])(dst, 1);
+                delete reinterpret_cast<IMultiActivateUser*>(dst);
             }
         }
     }

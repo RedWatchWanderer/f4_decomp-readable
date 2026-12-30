@@ -1663,8 +1663,7 @@ void BSTScatterTableBase_KillTable_ActiveEffect(BSTScatterTable* table, void (*a
                     {
                         if (_InterlockedDecrement(&ref->refCount) == 0)
                         {
-                            void** vtable = (void**)ref->vf0;
-                            ((void (__stdcall *)(RefCounted*, int))vtable[0])(ref, 1);
+                            delete reinterpret_cast<ActiveEffect*>(ref);
                         }
                     }
                 }

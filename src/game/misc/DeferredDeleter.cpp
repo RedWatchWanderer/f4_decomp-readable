@@ -30,6 +30,7 @@
 #include "types/BSTempEffect.h"
 #include "types/PositionPlayerEvent.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
+#include "types/BSAnimationGraphManager.h"
 
 // @f4 0x140d24120
 namespace ns_DeferredDeleter_lambda_3917b636_operator_call {
@@ -11146,8 +11147,7 @@ extern "C" void BSTObjectArena_ClearFront_BSAnimationGraphManager(Cls* self, uin
     RefCounted* p = *self->cur;
     if (p != nullptr) {
         if (_InterlockedDecrement(&p->refCount) == 0) {
-            void** vt = *reinterpret_cast<void***>(p);
-            reinterpret_cast<void(__fastcall*)(void*, int)>(vt[0])(p, 1);
+            delete reinterpret_cast<BSAnimationGraphManager*>(p);
         }
     }
     self->cur = self->cur + 1;

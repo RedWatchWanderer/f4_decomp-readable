@@ -74,6 +74,7 @@
 #include "shared/CreatedObject.h"
 #include "enums/BSContainer.h"
 #include "types/BSPathingAvoidNode.h"
+#include "types/IValidateGoalFunctor.h"
 
 // @f4 0x140767ed0
 namespace ns_Pathfind_lambda_3917b636_operator_call {
@@ -6150,8 +6151,7 @@ extern "C" void BSPathfindingTemporary_PathingRequestSafeStraightLine_dtor(Cls* 
     RefCounted* p = static_cast<RefCounted*>(self->ptr140);
     if (p != nullptr) {
         if (_InterlockedDecrement(&p->refCount) == 0) {
-            void** vt = *reinterpret_cast<void***>(p);
-            reinterpret_cast<void(*)(void*, int)>(vt[0])(p, 1);
+            delete reinterpret_cast<IValidateGoalFunctor*>(p);
         }
     }
     PathingRequest_dtor(self);
@@ -8555,7 +8555,7 @@ void BSTArray_RemoveFast_PathingCell(Array* self, uint32_t aiIndex, uint32_t aiH
     for (uint32_t i = 0; i < aiHowMany; ++i) {
         RefObject* object = element[i].object;
         if (object != NULL && _InterlockedDecrement(&object->refCount) == 0)
-            reinterpret_cast<void (*)(RefObject*, uint32_t)>(object->vtable[0])(object, 1);
+            delete reinterpret_cast<PathingCell*>(object);
     }
 
     self->base.MoveItems(self->data, aiIndex, self->base.size - move, move,

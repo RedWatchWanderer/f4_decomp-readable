@@ -23856,7 +23856,7 @@ extern "C" Cls* hkcdDynamicTree_Tree_SAHTask_scalar_deleting_dtor(Cls* self, uin
         void** vtbl = *reinterpret_cast<void***>(&hkContainerHeapAllocator_s_alloc);
         r8d &= 0x3FFFFFFF;
         r8d += r8d;
-        reinterpret_cast<void(__fastcall*)(void*, void*, uint32_t)>(vtbl[4])(&hkContainerHeapAllocator_s_alloc, data, r8d);
+        reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(data, r8d);
     }
     self->data = nullptr;
     self->flags = 0x80000000;
@@ -23864,7 +23864,7 @@ extern "C" Cls* hkcdDynamicTree_Tree_SAHTask_scalar_deleting_dtor(Cls* self, uin
         void* tls = reinterpret_cast<void*(__stdcall*)(uint32_t)>(imp_TlsGetValue)(hkMemoryRouter_s_memoryRouter);
         void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(tls) + 0x58);
         void** vtbl = *reinterpret_cast<void***>(obj);
-        reinterpret_cast<void(__fastcall*)(void*, Cls*, uint32_t)>(vtbl[2])(obj, self, 0x18);
+        reinterpret_cast<hkMemoryAllocator*>(obj)->blockFree(self, 0x18);
     }
     return self;
 }

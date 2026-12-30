@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "types/TESRegionGrassObjectList.h"
 
 // @f4 0x14028c5a0
 namespace ns_TESRegionDataGrass_ctor {
@@ -125,7 +126,6 @@ namespace ns_TESRegionDataGrass_dtor {
 extern "C" void* TESRegionDataGrass_vftable;
 extern "C" void TESRegionData_dtor(void* self);
 
-class TESRegionGrassObjectList;
 struct TESRegionDataGrass {
     void* vtable;
     uint64_t unk08;
@@ -137,8 +137,7 @@ extern "C" void TESRegionDataGrass_dtor(TESRegionDataGrass* self)
     self->vtable = &TESRegionDataGrass_vftable;
     void* p = self->pObjects;
     if (p != nullptr) {
-        void** vt = *reinterpret_cast<void***>(p);
-        reinterpret_cast<void (*)(void*, int)>(vt[0])(p, 1);
+        delete reinterpret_cast<TESRegionGrassObjectList*>(p);
     }
     TESRegionData_dtor(self);
 }
@@ -225,7 +224,6 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-class TESRegionGrassObjectList;
 struct TESRegionDataGrass {
     void* vtable;
     uint32_t unk08;
@@ -238,8 +236,7 @@ extern "C" void* TESRegionDataGrass_scalar_deleting_dtor(TESRegionDataGrass* sel
     self->vtable = &TESRegionDataGrass_vftable;
     void* p = self->pObjects;
     if (p != nullptr) {
-        void** vt = *reinterpret_cast<void***>(p);
-        reinterpret_cast<void(*)(void*, int)>(vt[0])(p, 1);
+        delete reinterpret_cast<TESRegionGrassObjectList*>(p);
     }
     TESRegionData_dtor(self);
     if (flags & 1) {

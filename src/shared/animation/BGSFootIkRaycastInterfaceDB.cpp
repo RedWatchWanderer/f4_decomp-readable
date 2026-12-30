@@ -364,8 +364,7 @@ extern "C" void BGSFootIkRaycastInterfaceDB_ExtractFootIKGraphVar(BGSFootIkRayca
     if (rc != nullptr) {
         RefCounted* obj = reinterpret_cast<RefCounted*>(rc);
         if (_InterlockedDecrement(&obj->refCount) == 0) {
-            void** v = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*, int)>(v[0])(rc, 1);
+            delete reinterpret_cast<IAnimationGraphManagerHolder*>(rc);
         }
     }
 

@@ -18,6 +18,7 @@
 #include "types/BGSLocationRefType.h"
 #include "types/NavMesh.h"
 #include "types/TESObjectSTATData.h"
+#include "types/BSFadeNode.h"
 
 // @f4 0x140346230
 namespace ns_TESObjectSTATData_LoadFrom {
@@ -173,8 +174,7 @@ extern "C" void TESObjectSTAT_dtor(TESObjectSTAT* self)
     RefCounted* rc = static_cast<RefCounted*>(self->spEmbeddedNavmesh);
     if (rc != nullptr) {
         if (_InterlockedDecrement(&rc->refCount) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rc, 1);
+            delete reinterpret_cast<NavMesh*>(rc);
         }
     }
     self->vtbl_b8 = &BaseFormComponent_vftable;
@@ -615,13 +615,11 @@ extern "C" void TESObjectSTAT_Clone3D(TESObjectSTAT* self, TESObjectREFR* apRequ
     TESBoundObject_Clone3D_TESObject(self);
     void* p = *arsp3d;
     if (p != nullptr) {
-        void** vt = *reinterpret_cast<void***>(p);
         typedef void* (__fastcall *Fn30)(void*);
-        void* r = reinterpret_cast<Fn30>(vt[6])(p);
+        void* r = reinterpret_cast<BSFadeNode*>(p)->IsFadeNode();
         if (r != nullptr) {
-            void** vt2 = *reinterpret_cast<void***>(r);
             typedef void* (__fastcall *Fn220)(void*);
-            void* r2 = reinterpret_cast<Fn220>(vt2[0x44])(r);
+            void* r2 = reinterpret_cast<BSFadeNode*>(r)->IsLeafAnimNode();
             if (r2 != nullptr) {
                 *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(r2) + 0x1c4) = self->data_fLeafAmplitude;
                 *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(r2) + 0x1c8) = self->data_fLeafFrequency;

@@ -992,14 +992,14 @@ extern "C" void SwapNavmesh(Cls* self, void* arg)
         if (p0 != nullptr) {
             if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(p0)->refCount) == 0) {
                 void** vtbl = *reinterpret_cast<void***>(p0);
-                reinterpret_cast<void(*)(void*, int)>(vtbl[0])(p0, 1);
+                delete reinterpret_cast<NavMesh*>(p0);
             }
         }
         void* p1 = slot1;
         if (p1 != nullptr) {
             if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(p1)->refCount) == 0) {
                 void** vtbl = *reinterpret_cast<void***>(p1);
-                reinterpret_cast<void(*)(void*, int)>(vtbl[0])(p1, 1);
+                delete reinterpret_cast<NavMesh*>(p1);
             }
         }
     }
@@ -3291,7 +3291,7 @@ extern "C" void BSTObjectArena_ClearFront_NavMesh(Cls* self, uint8_t abFreeMemor
     RefCounted* p = *reinterpret_cast<RefCounted**>(self->unk30);
     if (p != nullptr) {
         if (_InterlockedDecrement(&p->refCount) == 0) {
-            reinterpret_cast<void(__fastcall*)(RefCounted*, int)>(p->vtable[0])(p, 1);
+            delete reinterpret_cast<NavMesh*>(p);
         }
     }
     uint64_t limit = self->unk08 + 0x100;

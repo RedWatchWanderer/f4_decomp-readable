@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "shared/RefCounted.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140fafd30
 extern "C" float appTimer_fDelta;
@@ -36,8 +37,7 @@ extern "C" void Explosion_AttachLight(Explosion* self)
                     self->spLight = rax;
                     if (rcx != nullptr) {
                         if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(rcx)->refCount) == 0) {
-                            void** vtbl3 = *reinterpret_cast<void***>(rcx);
-                            reinterpret_cast<void(*)(void*)>(vtbl3[1])(rcx);
+                            reinterpret_cast<TESObjectREFR*>(rcx)->GetFormComponentType();
                         }
                     }
                 }

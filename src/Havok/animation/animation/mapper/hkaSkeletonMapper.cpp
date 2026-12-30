@@ -917,10 +917,9 @@ void hkLocalArray_hkaSkeleton_Partition_dtor(LocalArray* self, int dummy)
     self->m_size = 0;
     if (cap >= 0)
     {
-        void** vtable = (void**)hkContainerHeapAllocator_s_alloc;
         void* block = self->m_data;
         int bytes = (cap & 0x3fffffff) * 16;
-        ((void (__fastcall *)(void*, void*, int))vtable[4])((void*)&hkContainerHeapAllocator_s_alloc, block, bytes);
+        reinterpret_cast<hkMemoryAllocator*>((void*)&hkContainerHeapAllocator_s_alloc)->bufFree(block, bytes);
     }
 
     self->m_data = 0;

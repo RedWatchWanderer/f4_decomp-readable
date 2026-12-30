@@ -625,9 +625,8 @@ extern "C" bool CellLoaderTask_GetDescription(const CellLoaderTask* self, char* 
     if (self->CellData_bInterior != 0) {
         void* p = self->CellData_pCell;
         if (p != nullptr) {
-            void** vtbl = *reinterpret_cast<void***>(p);
             int32_t ebx = reinterpret_cast<Sub*>(p)->unk14;
-            const char* name = reinterpret_cast<const char*(*)(void*)>(vtbl[0x3a])(p);
+            const char* name = reinterpret_cast<TESObjectCELL*>(p)->GetFormEditorID();
             BSsprintf_char_uint64(apDescription, aiBufferSize, str_CellLoaderTask_for_interior_cell_s_08X, name, ebx);
             return true;
         }

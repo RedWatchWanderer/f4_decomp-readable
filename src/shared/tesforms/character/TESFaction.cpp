@@ -816,8 +816,7 @@ extern "C" bool TESFaction_TryResetVendorContainer(TESFaction* self)
         }
     }
     self->unk_d8 = eax;
-    void** vtbl = *reinterpret_cast<void***>(self);
-    reinterpret_cast<void(*)(void*, uint32_t)>(vtbl[0xd])(self, 0x40000000U);
+    reinterpret_cast<TESObjectREFR*>(self)->AddChange(0x40000000U);
     void* rcx = self->unk_d0;
     if (rcx != nullptr) {
         void** vtbl2 = *reinterpret_cast<void***>(rcx);

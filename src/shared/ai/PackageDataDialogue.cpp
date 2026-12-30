@@ -115,9 +115,8 @@ extern "C" void TESDialoguePackageData_dtor(TESDialoguePackageData* self)
     self->vtable = &TESDialoguePackageData_vftable;
     void* p = self->pTargetLocation;
     if (p != nullptr) {
-        void** vt = *reinterpret_cast<void***>(p);
         typedef void (*Fn)(void*, int);
-        reinterpret_cast<Fn>(vt[0])(p, 1);
+        delete reinterpret_cast<PackageLocation*>(p);
     }
     self->vtable = &TESPackageData_vftable;
 }

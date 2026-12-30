@@ -4297,7 +4297,7 @@ struct NodeData
 
 __int64 TESScriptFunctions_Console_lambda_3b1c5883_operator_call(void* apObj, VisitorState* state)
 {
-	if (((__int64 (__fastcall *)(VisitorState*))state->vtbl[0x14])(state) != 0)
+	if (reinterpret_cast<NiNode*>(state)->IsLight() != 0)
 	{
 		__int64 zero = 0;
 		PointLightData* light = (PointLightData*)RTDynamicCast((__int64)state, 0, (__int64)NiAVObject_RTTI_Type_Descriptor, (__int64)NiPointLight_RTTI_Type_Descriptor, (int)zero);

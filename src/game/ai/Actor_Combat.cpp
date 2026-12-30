@@ -2479,8 +2479,7 @@ extern "C" void* Actor_GetCurrentShield(Cls* self, void* dst)
             RefCounted* rc = reinterpret_cast<RefCounted*>(tmp.second);
             if (rc != nullptr) {
                 if (_InterlockedDecrement(&rc->refCount) == 0) {
-                    void** vtbl2 = *reinterpret_cast<void***>(rc);
-                    reinterpret_cast<void(*)(void*, int)>(vtbl2[0])(rc, 1);
+                    delete reinterpret_cast<Actor*>(rc);
                 }
             }
         }
@@ -4078,7 +4077,7 @@ void Actor::StartMeleeAttack(BGSEquipIndex aEquipIndex, NiPointer<BGSAttackData>
     if (ref != nullptr)
     {
         if (_InterlockedDecrement(&ref->count) == 0)
-            ((void (*)(RefCounted*, int))ref->vtable[0])(ref, 1);
+            delete reinterpret_cast<TBO_InstanceData*>(ref);
     }
 }
 }   // namespace ns_Actor_StartMeleeAttack

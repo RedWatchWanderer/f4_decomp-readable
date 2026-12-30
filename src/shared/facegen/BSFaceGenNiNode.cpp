@@ -885,8 +885,7 @@ extern "C" bool BSFaceGenNiNode_QMorphLoaded(const BSFaceGenNiNode* self, uint8_
         do {
             void* ptr = self->m_kChildren_m_pBase[i];
             if (ptr != nullptr) {
-                void** vtbl = *reinterpret_cast<void***>(ptr);
-                void* r = reinterpret_cast<void*(*)(void*)>(vtbl[0xa])(ptr);
+                void* r = reinterpret_cast<NiObject*>(ptr)->IsTriShape();
                 if (r != nullptr) {
                     void* faceGenMorphDataHead = BSFaceGenUtils_GetFaceGenMorphDataHead(r);
                     if (faceGenMorphDataHead != nullptr) {

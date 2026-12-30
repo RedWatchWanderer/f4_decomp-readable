@@ -602,8 +602,7 @@ extern "C" void hkbBehaviorGraph_copySyncInfo_0_1(Cls* self, void* from, Cls* to
     if (to->unk78 == nullptr) {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(tls) + 0x58);
-        void** vtbl = *reinterpret_cast<void***>(obj);
-        void* mem = reinterpret_cast<void*(*)(void*, uint32_t)>(vtbl[1])(obj, 0xa8);
+        void* mem = reinterpret_cast<hkMemoryAllocator*>(obj)->blockAlloc(0xa8);
         if (mem != nullptr) {
             mem = hkbGeneratorSyncInfo_ctor(mem);
         }
@@ -737,15 +736,13 @@ extern "C" void hkbNode_dtor(hkbNode* self)
         if (static_cast<int32_t>(eax) >= 0) {
             void* rdx = sub->unk28;
             uint32_t count = (eax & 0x3fffffffU) * 3;
-            void** vtbl = static_cast<void**>(hkContainerHeapAllocator_s_alloc);
-            reinterpret_cast<void(*)(void*, void*, uint32_t)>(vtbl[4])(&hkContainerHeapAllocator_s_alloc, rdx, count << 3);
+            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(rdx, count << 3);
         }
         sub->unk28 = nullptr;
         sub->unk34 = 0x80000000U;
         void* tls = reinterpret_cast<void*(__stdcall*)(uint32_t)>(imp_TlsGetValue)(hkMemoryRouter_s_memoryRouter);
         void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(tls) + 0x58);
-        void** vtbl2 = *reinterpret_cast<void***>(obj);
-        reinterpret_cast<void(*)(void*, void*, int)>(vtbl2[2])(obj, sub, 0x40);
+        reinterpret_cast<hkMemoryAllocator*>(obj)->blockFree(sub, 0x40);
         self->unk48 = nullptr;
     }
     hkStringPtr_dtor(&self->unk38);

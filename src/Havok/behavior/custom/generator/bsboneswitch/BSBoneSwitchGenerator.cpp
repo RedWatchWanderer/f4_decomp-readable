@@ -379,7 +379,7 @@ void UpdateBoneSwitchGeneratorSync(void* generator, const GeneratorSyncContext* 
             void* router = TlsGetValue(hkMemoryRouter_s_memoryRouter);
             void* allocator = *reinterpret_cast<void**>(static_cast<char*>(router) + 0x58);
             typedef void* (*Allocate)(void*, size_t);
-            void* info = ((Allocate)(*static_cast<void***>(allocator))[1])(allocator, 0xa8);
+            void* info = reinterpret_cast<hkMemoryAllocator*>(allocator)->blockAlloc(0xa8);
             if (info)
                 info = hkbGeneratorSyncInfo_ctor(info);
             *reinterpret_cast<void**>(state + 0x78) = info;

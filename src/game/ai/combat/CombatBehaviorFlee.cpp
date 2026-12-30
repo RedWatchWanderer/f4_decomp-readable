@@ -511,9 +511,8 @@ extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* dst, uint32_t
 extern "C" void CombatBehaviorContextHide_LoadGame(CombatBehaviorContextHide* self, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     CombatStaticBlackboard_LoadGame_CombatBehaviorContextFlee(self);
-    void** vtable = *reinterpret_cast<void***>(apLoadGameBuffer);
     typedef uint8_t (*Fn)(void*);
-    uint8_t result = reinterpret_cast<Fn>(vtable[1])(apLoadGameBuffer);
+    uint8_t result = apLoadGameBuffer->GetVersion();
     if (result >= 8) {
         BGSWorldLocation_LoadGame(self, apLoadGameBuffer);
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->fUnreachableTargetDistance, 4, 4);

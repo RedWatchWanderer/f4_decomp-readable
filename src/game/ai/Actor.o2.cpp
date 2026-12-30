@@ -129,6 +129,7 @@
 #include "enums/GUN_STATE.h"
 #include "enums/PROCESS_TYPE.h"
 #include "enums/RACE_SIZE.h"
+#include "types/hknpCharacterState.h"
 
 // @f4 0x140da6680
 namespace ns_Actor_HasPerkEntries {
@@ -1332,8 +1333,7 @@ extern "C" bool Actor_IsInAir(const Actor* self)
                 void* b = obj->unk2b8;
                 int id2 = hknpCharacterContext_getState(obj->unk2a0);
                 void* state = hknpCharacterStateManager_getState(b, static_cast<uint32_t>(id2));
-                void** vtbl = *reinterpret_cast<void***>(state);
-                int v = reinterpret_cast<int(*)(void*)>(vtbl[4])(state);
+                int v = reinterpret_cast<hknpCharacterState*>(state)->getType();
                 if (v == 2) {
                     result = true;
                 }

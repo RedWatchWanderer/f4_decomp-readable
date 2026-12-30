@@ -22,6 +22,7 @@
 #include "shared/ObjectPtr.h"
 #include "enums/BSContainer.h"
 #include "types/CombatBehaviorThread.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x1411d7140
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -131,9 +132,8 @@ extern "C" CombatBehaviorContextUsePotion* CombatBehaviorContextUsePotion_ctor_C
     self->pPotion = result[0];
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
-            void** vt = ref->vtable;
             typedef void (*Fn)(Ref*, int);
-            reinterpret_cast<Fn>(vt[0])(ref, 1);
+            delete reinterpret_cast<TBO_InstanceData*>(ref);
         }
     }
     return self;

@@ -2561,8 +2561,7 @@ void hkRefCountedProperties_operator_new_CellHfCollision()
 {
     void* tls = __imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void** obj = *(void***)((char*)tls + 0x58);
-    void** vt = (void**)*obj;
-    ((void (*)(void*, uint32_t))vt[1])(obj, 0x10);
+    reinterpret_cast<hkMemoryAllocator*>(obj)->blockAlloc(0x10);
 }
 }   // namespace ns_hkRefCountedProperties_operator_new_CellHfCollision
 
@@ -2574,8 +2573,7 @@ void hknpCompressedHeightFieldShape_operator_new(uint64_t nbytes)
 {
     void* tls = __imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void** obj = *(void***)((char*)tls + 0x58);
-    void** vt = (void**)*obj;
-    ((void (*)(void*, uint32_t))vt[1])(obj, (uint32_t)nbytes);
+    reinterpret_cast<hkMemoryAllocator*>(obj)->blockAlloc((uint32_t)nbytes);
 }
 }   // namespace ns_hknpCompressedHeightFieldShape_operator_new
 
@@ -2587,8 +2585,7 @@ void hknpPhysicsSystemData_operator_new(uint64_t nbytes)
 {
     void* tls = __imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void** obj = *(void***)((char*)tls + 0x58);
-    void** vt = (void**)*obj;
-    ((void (*)(void*, uint32_t))vt[1])(obj, (uint32_t)nbytes);
+    reinterpret_cast<hkMemoryAllocator*>(obj)->blockAlloc((uint32_t)nbytes);
 }
 }   // namespace ns_hknpPhysicsSystemData_operator_new
 
@@ -2631,8 +2628,7 @@ void hknpBodyCinfo_operator_delete(void* p)
     if (!p) return;
     void* tls = __imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void** obj = *(void***)((char*)tls + 0x58);
-    void** vt = (void**)*obj;
-    ((void (*)(void*, void*, uint32_t))vt[2])(obj, p, 0x60);
+    reinterpret_cast<hkMemoryAllocator*>(obj)->blockFree(p, 0x60);
 }
 }   // namespace ns_hknpBodyCinfo_operator_delete
 
@@ -2645,8 +2641,7 @@ void hknpConstraintCinfo_operator_delete(void* p)
     if (!p) return;
     void* tls = __imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void** obj = *(void***)((char*)tls + 0x58);
-    void** vt = (void**)*obj;
-    ((void (*)(void*, void*, uint32_t))vt[2])(obj, p, 0x18);
+    reinterpret_cast<hkMemoryAllocator*>(obj)->blockFree(p, 0x18);
 }
 }   // namespace ns_hknpConstraintCinfo_operator_delete
 
@@ -2696,8 +2691,7 @@ void hknpMaterial_operator_delete(void* p)
     if (!p) return;
     void* tls = __imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void** obj = *(void***)((char*)tls + 0x58);
-    void** vt = (void**)*obj;
-    ((void (*)(void*, void*, uint32_t))vt[2])(obj, p, 0x50);
+    reinterpret_cast<hkMemoryAllocator*>(obj)->blockFree(p, 0x50);
 }
 }   // namespace ns_hknpMaterial_operator_delete
 

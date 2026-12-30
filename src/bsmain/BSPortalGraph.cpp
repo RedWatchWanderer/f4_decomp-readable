@@ -1239,7 +1239,7 @@ void BSPortalGraph::RemoveAllAlwaysRenderChildren()
         RefObject* child = static_cast<RefObject**>(m_kAlwaysRenderChildren.data)[i];
         if (child) {
             _InterlockedIncrement(&child->refCount);
-            ((DetachCall)child->vtable[45])(child, 0);
+            reinterpret_cast<NiAVObject*>(child)->SetAppCulled(0);
             DecRef(child);
         }
     }

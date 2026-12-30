@@ -8604,7 +8604,7 @@ void ProcessLists_ForHighProcessArray_FindHorsetoRideFunctor(ProcessLists* self,
             HandleRefObject* ref = &pActor->refObject;
             long remaining = _InterlockedExchangeAdd(&ref->refCount, -1) - 1;
             if ((remaining & 0x3ff) == 0)
-                ((void (__fastcall *)(HandleRefObject*))ref->vtable[1])(ref);
+                reinterpret_cast<TESObjectREFR*>(ref)->GetFormComponentType();
         }
         ++index;
     } while (index < self->count);

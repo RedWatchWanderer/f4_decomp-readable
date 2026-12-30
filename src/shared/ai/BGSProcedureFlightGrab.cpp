@@ -28,6 +28,7 @@
 #include "types/CustomActorPackageData.h"
 #include "enums/BSContainer.h"
 #include "enums/FLY_STATE.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1406d8760
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -724,7 +725,7 @@ extern "C" void BGSProcedureFlightGrabExecState_CleanUp(BGSProcedureFlightGrabEx
         RefCounted* rc = reinterpret_cast<RefCounted*>(ptr);
         if (_InterlockedDecrement(&rc->refCount) == 0) {
             void** vtbl = *reinterpret_cast<void***>(ptr);
-            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(ptr, 1);
+            delete reinterpret_cast<TESObjectREFR*>(ptr);
         }
     }
 }

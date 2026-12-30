@@ -18939,7 +18939,7 @@ void List::Remove(Node* item)
         if (g->next) {
             g->next->prev = g->prev;
         }
-        ((FreeFn)hkContainerHeapAllocator_s_alloc.vtable[2])(&hkContainerHeapAllocator_s_alloc, g, 0xe20);
+        reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->blockFree(g, 0xe20);
     }
 }
 }   // namespace ns_hkgpAbstractMeshDefinitions_List_release_hkgpMeshBase_BaseVertex

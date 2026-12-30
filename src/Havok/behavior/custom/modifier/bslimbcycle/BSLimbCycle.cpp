@@ -636,7 +636,7 @@ extern "C" Cls* hkArray_short_hkContainerHeapAllocator_scalar_deleting_dtor(Cls*
         void** vtbl = *reinterpret_cast<void***>(&hkContainerHeapAllocator_s_alloc);
         r8d &= 0x3fffffffU;
         r8d += r8d;
-        reinterpret_cast<void(*)(void*, void*, uint32_t)>(vtbl[4])(&hkContainerHeapAllocator_s_alloc, rdx, r8d);
+        reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(rdx, r8d);
     }
     self->unk00 = nullptr;
     self->unk0c = 0x80000000U;
@@ -644,7 +644,7 @@ extern "C" Cls* hkArray_short_hkContainerHeapAllocator_scalar_deleting_dtor(Cls*
         void* tls = reinterpret_cast<void*(*)(uint32_t)>(imp_TlsGetValue)(hkMemoryRouter_s_memoryRouter);
         void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(tls) + 0x58);
         void** vtbl = *reinterpret_cast<void***>(obj);
-        reinterpret_cast<void(*)(void*, Cls*, uint32_t)>(vtbl[2])(obj, self, 0x10);
+        reinterpret_cast<hkMemoryAllocator*>(obj)->blockFree(self, 0x10);
     }
     return self;
 }

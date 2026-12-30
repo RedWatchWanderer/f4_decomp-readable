@@ -23,6 +23,7 @@
 #include "Setting.h"
 #include "NiPoint3.h"
 #include "types/RunAnimationsParams.h"
+#include "types/bhkWorld.h"
 
 // @f4 0x140cbc160
 namespace ns_JobListManager_lambda_3917b636_operator_call {
@@ -1674,8 +1675,7 @@ extern "C" void JobListManager_lambda_1677db30_helper_func_cdecl()
 
     if (world != nullptr) {
         hknpBSWorld_ProcessDeferredCommands();
-        void** vtbl = *reinterpret_cast<void***>(world);
-        reinterpret_cast<void(*)(void*, uint32_t)>(vtbl[0x28])(world, 0);
+        reinterpret_cast<bhkWorld*>(world)->Update(0);
     }
 
     BSJobs_JobList_Submit(JobListManager_pPostPhysicsUpdateJobList, 0, 0);

@@ -323,8 +323,7 @@ extern "C" void TESRegionDataList_Clear(TESRegionDataList* self)
             self->m_item = nullptr;
         }
         if (self->bOwnsDataMemory != 0 && rsi != nullptr) {
-            void** vtbl = *reinterpret_cast<void***>(rsi);
-            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rsi, 1);
+            delete reinterpret_cast<TESRegionData*>(rsi);
         }
         if (BSSimpleList_TESRegionData_ItemsInList(self) == 0) {
             break;

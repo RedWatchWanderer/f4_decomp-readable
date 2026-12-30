@@ -3165,8 +3165,7 @@ hkbSetNodePropertyCommand* hkbSetNodePropertyCommand_scalar_deleting_dtor(hkbSet
             allocSize = size;
         void* tls = ((void*(__stdcall*)(uint32_t))imp_TlsGetValue)(hkMemoryRouter_s_memoryRouter);
         void* manager = *(void**)((uint8_t*)tls + 0x58);
-        void** vtbl = *(void***)manager;
-        ((void(__fastcall*)(void*, hkbSetNodePropertyCommand*, uint32_t))vtbl[2])(manager, object, allocSize);
+        reinterpret_cast<hkMemoryAllocator*>(manager)->blockFree(object, allocSize);
     }
     return object;
 }

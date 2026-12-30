@@ -9514,7 +9514,7 @@ void* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyCharge(void* 
         ((void(*)(RefCounted*))p->vtable[1])(p);
     p = request.spRequest;
     if (p && _InterlockedDecrement(&p->refCount) == 0)
-        ((void(*)(RefCounted*, int))p->vtable[0])(p, 1);
+        delete reinterpret_cast<NiRefObject*>(p);
     return result;
 }
 }   // namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyCharge

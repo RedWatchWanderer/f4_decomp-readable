@@ -743,7 +743,6 @@ extern "C" int BSsprintf_char_uint64(char* buffer, size_t size, const char* form
 extern "C" const char str_s_s_7[];
 extern "C" void* imp_strcpy_s;
 
-class TESForm;
 struct CombatInventoryItemComposite {
     uint8_t unk00[0x10];
     TESForm* Item_pObject;
@@ -757,14 +756,13 @@ extern "C" int CombatInventoryItemComposite_GetDescription(CombatInventoryItemCo
     if (r9 != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(r9);
         void* rbx = self->Item_pObject;
-        const char* s1 = reinterpret_cast<const char*(*)(void*)>(vtbl[0x3a])(r9);
-        void** vtbl2 = *reinterpret_cast<void***>(rbx);
-        const char* s2 = reinterpret_cast<const char*(*)(void*)>(vtbl2[0x3a])(rbx);
+        const char* s1 = reinterpret_cast<TESForm*>(r9)->GetFormEditorID();
+        const char* s2 = reinterpret_cast<TESForm*>(rbx)->GetFormEditorID();
         return BSsprintf_char_uint64(apBuffer, auiBufferSize, str_s_s_7, s2, s1);
     }
     void* rcx = self->Item_pObject;
     void** vtbl = *reinterpret_cast<void***>(rcx);
-    const char* s = reinterpret_cast<const char*(*)(void*)>(vtbl[0x3a])(rcx);
+    const char* s = reinterpret_cast<TESForm*>(rcx)->GetFormEditorID();
     return reinterpret_cast<int(*)(char*, size_t, const char*)>(imp_strcpy_s)(apBuffer, auiBufferSize, s);
 }
 }   // namespace ns_CombatInventoryItemComposite_GetDescription

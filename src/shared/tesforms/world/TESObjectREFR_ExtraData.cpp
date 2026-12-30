@@ -3660,10 +3660,9 @@ struct Cls {
 
 extern "C" uint8_t TESObjectREFR_IsValidLeveledItemBase(Cls* self, Cls* other)
 {
-    void** vtable = *reinterpret_cast<void***>(self);
     uint8_t flag = 1;
     typedef uint32_t (__fastcall *Fn)(void*);
-    uint32_t result = reinterpret_cast<Fn>(vtable[0x19])(self);
+    uint32_t result = reinterpret_cast<TESObjectREFR*>(self)->GetSavedFormType();
     struct {
         uint8_t* pFlag;
         uint32_t* pResult;

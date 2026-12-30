@@ -14,6 +14,7 @@
 #include "SEX.h"
 #include "types/TESIcon.h"
 #include "types/BGSMessageIcon.h"
+#include "types/BGSModelMaterialSwap.h"
 
 // @f4 0x14014d3d0
 namespace ns_TESBipedModelForm_lambda_3917b636_operator_call {
@@ -99,19 +100,19 @@ extern "C" TESBipedModelForm* TESBipedModelForm_ctor(TESBipedModelForm* self)
     self->vtbl_d8 = &TESModelRDT_vftable;
 
     void** vtbl = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(self) + 8);
-    reinterpret_cast<void(*)(void*)>(vtbl[2])(reinterpret_cast<uint8_t*>(self) + 8);
+    reinterpret_cast<BGSModelMaterialSwap*>(reinterpret_cast<uint8_t*>(self) + 8)->InitializeDataComponent();
 
     vtbl = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(self) + 0x48);
-    reinterpret_cast<void(*)(void*)>(vtbl[2])(reinterpret_cast<uint8_t*>(self) + 0x48);
+    reinterpret_cast<BGSModelMaterialSwap*>(reinterpret_cast<uint8_t*>(self) + 0x48)->InitializeDataComponent();
 
     vtbl = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(self) + 0x88);
-    reinterpret_cast<void(*)(void*)>(vtbl[2])(reinterpret_cast<uint8_t*>(self) + 0x88);
+    reinterpret_cast<BGSModelMaterialSwap*>(reinterpret_cast<uint8_t*>(self) + 0x88)->InitializeDataComponent();
 
     vtbl = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(self) + 0x98);
-    reinterpret_cast<void(*)(void*)>(vtbl[2])(reinterpret_cast<uint8_t*>(self) + 0x98);
+    reinterpret_cast<BGSModelMaterialSwap*>(reinterpret_cast<uint8_t*>(self) + 0x98)->InitializeDataComponent();
 
     vtbl = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(self) + 0xd8);
-    reinterpret_cast<void(*)(void*)>(vtbl[2])(reinterpret_cast<uint8_t*>(self) + 0xd8);
+    reinterpret_cast<BGSModelMaterialSwap*>(reinterpret_cast<uint8_t*>(self) + 0xd8)->InitializeDataComponent();
 
     return self;
 }

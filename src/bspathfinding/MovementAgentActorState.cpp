@@ -13,6 +13,7 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "shared/BSTDerivedCreator.h"
+#include "shared/IMovementControllerRegisterInterface.h"
 
 // @f4 0x142502540
 namespace ns_MovementAgentActorState_ctor {
@@ -148,7 +149,6 @@ extern "C" void* MovementAgentActorState_vftable_IMovementQueryState;
 extern "C" void* IMovementQueryState_vftable;
 extern "C" void* IMovementSetState_vftable;
 
-class IMovementControllerRegisterInterface;
 class MovementParameters;
 struct MovementAgentActorState {
     void* vtbl00;
@@ -184,7 +184,7 @@ extern "C" void MovementAgentActorState_dtor(MovementAgentActorState* self)
         RefCounted* rc = reinterpret_cast<RefCounted*>(p60);
         if (_InterlockedDecrement(&rc->refCount) == 0) {
             void** vtbl = *reinterpret_cast<void***>(p60);
-            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(p60, 1);
+            delete reinterpret_cast<IMovementControllerRegisterInterface*>(p60);
         }
     }
 

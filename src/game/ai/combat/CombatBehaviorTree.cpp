@@ -151,8 +151,7 @@ extern "C" void CombatBehaviorTree_dtor(CombatBehaviorTree* self)
     self->vtable = &CombatBehaviorTree_vftable;
     void* p = self->pRoot;
     if (p != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(p);
-        reinterpret_cast<void(*)(void*, int)>(vtbl[0])(p, 1);
+        delete reinterpret_cast<CombatBehaviorTreeNode*>(p);
     }
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 8);
 }

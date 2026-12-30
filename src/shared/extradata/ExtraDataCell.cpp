@@ -10,6 +10,7 @@
 #include "types/bhkWorld.h"
 #include "types/BGSGodRays.h"
 #include "types/CellHfCollision.h"
+#include "types/SeenData.h"
 
 // @f4 0x14007f070
 namespace ns_ExtraCell3D_ctor {
@@ -404,7 +405,7 @@ void* ExtraSeenData_dtor(ExtraSeenData* self)
     self->vtbl = ExtraSeenData_vftable;
     RC* p = self->field18;
     if (p)
-        ((void (*)(RC*, int))p->vtable[0])(p, 1);
+        delete reinterpret_cast<SeenData*>(p);
     self->vtbl = BSExtraData_vftable;
     return self->vtbl;
 }

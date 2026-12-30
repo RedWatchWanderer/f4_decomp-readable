@@ -113,8 +113,7 @@ extern "C" void BSNavmeshSearchFilters_dtor(BSNavmeshSearchFilters* self)
     void* rc = self->DoorFilter_spActorLockData;
     if (rc != nullptr) {
         if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(rc)->refCount) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rc, 1);
+            delete reinterpret_cast<BSPathingLockData*>(rc);
         }
     }
 

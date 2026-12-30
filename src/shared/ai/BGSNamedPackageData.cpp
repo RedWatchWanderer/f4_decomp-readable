@@ -351,8 +351,7 @@ extern "C" void BGSPackageDataList_DeleteData(BGSPackageDataList* self)
         for (uint32_t i = 0; i < self->uiDataSize; ++i) {
             void* p = self->data[i];
             if (p != nullptr) {
-                void** vtbl = *reinterpret_cast<void***>(p);
-                reinterpret_cast<void(*)(void*, int)>(vtbl[0])(p, 1);
+                delete reinterpret_cast<IPackageData*>(p);
             }
         }
         void** data = self->data;

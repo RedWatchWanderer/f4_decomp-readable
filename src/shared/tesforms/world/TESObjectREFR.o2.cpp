@@ -2563,8 +2563,7 @@ extern "C" int TESObjectREFR_lambda_4bdac7d4_operator_call(Callback* self, bhkNP
             break;
         void* body = current->m_body;
         if (body) {
-            void** vtable = *(void***)body;
-            result = ((void* (*)(void*))vtable[25])(body);
+            result = reinterpret_cast<NiObject*>(body)->IsbhkNPCollisionObject();
         }
         current = current->m_next;
     }

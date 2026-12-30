@@ -66,6 +66,7 @@
 #include "enums/LeveledListAllBelowForce.h"
 #include "enums/OBJECT_ACTION.h"
 #include "types/ExtraDataList.h"
+#include "types/BSAnimationGraphManager.h"
 
 // @f4 0x14007fc10
 namespace ns_ExtraDataList_lambda_3917b636_operator_call {
@@ -4011,7 +4012,7 @@ bool ExtraDataList_GetAnimationGraphManager(void* owner, ExtraAnimGraphManager**
         if (old)
         {
             if (_InterlockedExchangeAdd(&old->refCount, -1) - 1 == 0)
-                ((void (*)(ExtraAnimGraphManager*, int))old->vtable[0])(old, 1);
+                delete reinterpret_cast<BSAnimationGraphManager*>(old);
         }
     }
 
@@ -4020,7 +4021,7 @@ bool ExtraDataList_GetAnimationGraphManager(void* owner, ExtraAnimGraphManager**
     if (dying)
     {
         if (_InterlockedDecrement(&dying->refCount) == 0)
-            ((void (*)(ExtraAnimGraphManager*, int))dying->vtable[0])(dying, 1);
+            delete reinterpret_cast<BSAnimationGraphManager*>(dying);
     }
     return result;
 }
@@ -7176,7 +7177,7 @@ void ExtraDataList::CleanUpLinkedRefs(TESObjectREFR* apOwner, bool abRemoveFromC
         if (extra)
         {
             void** vtbl = *(void***)extra;
-            ((void (__fastcall*)(void*, int))vtbl[0])(extra, 1);
+            delete reinterpret_cast<BSExtraData*>(extra);
         }
     }
 
@@ -7201,7 +7202,7 @@ void ExtraDataList::CleanUpLinkedRefs(TESObjectREFR* apOwner, bool abRemoveFromC
             if (extra)
             {
                 void** vtbl = *(void***)extra;
-                ((void (__fastcall*)(void*, int))vtbl[0])(extra, 1);
+                delete reinterpret_cast<BSExtraData*>(extra);
             }
         }
     }
@@ -9927,8 +9928,7 @@ void ExtraDataList_RemoveScriptedAnimDependentRefr(ExtraDataList* list, void* ar
     uint8_t type = *(uint8_t*)((char*)extra + 0x12);
     void* unlinked = BaseExtraList_UnlinkExtra((char*)list + 8, type);
     if (unlinked) {
-        void** vt = *(void***)unlinked;
-        ((void(*)(void*, int))vt[0])(unlinked, 1);
+        delete reinterpret_cast<BSExtraData*>(unlinked);
     }
     if (lock)
         BSReadWriteLock_UnlockWrite(lock);

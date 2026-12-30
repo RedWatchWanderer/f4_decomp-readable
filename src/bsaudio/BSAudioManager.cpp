@@ -3609,8 +3609,7 @@ extern "C" void BSAudioManager_PostPrepareStuff(Cls* self, Cls* arSound)
         }
         SoundMessageList_dtor(tmpQueue);
     }
-    void** vtbl = *reinterpret_cast<void***>(arSound);
-    reinterpret_cast<void(*)(Cls*)>(vtbl[0xd])(arSound);
+    reinterpret_cast<BSGameSound*>(arSound)->Update();
 }
 }   // namespace ns_BSAudioManager_PostPrepareStuff
 

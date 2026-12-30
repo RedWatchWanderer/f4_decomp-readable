@@ -3604,8 +3604,7 @@ extern "C" int BSDismember_lambda_ec2ceb63_operator_call(Cls* self, void* apChil
     if (found != nullptr) {
         Inner* inner = reinterpret_cast<Inner*>(self->unk08);
         if (reinterpret_cast<Found*>(found)->unk18 == inner->unk8c) {
-            void** vtbl = *reinterpret_cast<void***>(apChild);
-            void* newPtr = reinterpret_cast<void*(*)(void*)>(vtbl[4])(apChild);
+            void* newPtr = reinterpret_cast<NiObject*>(apChild)->IsNode();
             void** slot = self->unk00;
             void* oldPtr = *slot;
             if (oldPtr != newPtr) {

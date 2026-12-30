@@ -7830,8 +7830,7 @@ extern "C" void CombatPathManager_QueuedPathData_dtor(QueuedPathData* self)
     void* rcx = self->spRequest;
     if (rcx != nullptr) {
         if (_InterlockedDecrement(&reinterpret_cast<RefCounted8*>(rcx)->refCount) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rcx);
-            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rcx, 1);
+            delete reinterpret_cast<BSPathingRequest*>(rcx);
         }
     }
     void* rcx2 = self->spQueue;
@@ -7958,8 +7957,7 @@ extern "C" Cls* CombatPathManager_QueuedPathData_operator_assign(Cls* self, Cls*
         self->unk08 = rax2;
         if (rcx2 != nullptr) {
             if (_InterlockedDecrement(&rcx2->refCount) == 0) {
-                void** vtbl = *reinterpret_cast<void***>(rcx2);
-                reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rcx2, 1);
+                delete reinterpret_cast<BSPathingRequest*>(rcx2);
             }
         }
     }

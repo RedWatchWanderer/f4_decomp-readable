@@ -648,8 +648,7 @@ extern "C" void BSPathingLocation_SetNavMeshInfo(BSPathingLocation* self, void* 
         self->spCell = rax;
         if (rcx != nullptr) {
             if (_InterlockedDecrement(&rcx->refCount) == 0) {
-                void** vtbl = *reinterpret_cast<void***>(rcx);
-                reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rcx, 1);
+                delete reinterpret_cast<BSPathingCell*>(rcx);
             }
         }
     }
@@ -984,8 +983,7 @@ extern "C" bool BSPathingLocation_GetFastNavMeshTriLocation(const BSPathingLocat
         }
         if (rcx != nullptr) {
             if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(rcx)->refCount) == 0) {
-                void** vtbl = *reinterpret_cast<void***>(rcx);
-                reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rcx, 1);
+                delete reinterpret_cast<BSNavmesh*>(rcx);
             }
         }
     }
@@ -1838,8 +1836,7 @@ extern "C" void BSPathingLocation_SetupData_NiPoint3(BSPathingLocation* self, co
         self->spCell = rax;
         if (rcx != nullptr) {
             if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(rcx)->refCount) == 0) {
-                void** vtbl = *reinterpret_cast<void***>(rcx);
-                reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rcx, 1);
+                delete reinterpret_cast<BSPathingCell*>(rcx);
             }
         }
     }

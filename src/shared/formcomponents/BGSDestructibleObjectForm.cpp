@@ -34,6 +34,7 @@
 #include "shared/QueuedFile.h"
 #include "types/BGSDestructibleObjectForm.h"
 #include "enums/BSVisit.h"
+#include "shared/IOTask.h"
 
 // @f4 0x140139240
 namespace ns_DestructibleObjectStage_dtor {
@@ -1577,8 +1578,7 @@ extern "C" void BGSDestructibleObjectForm_UnloadReplacementModels(BGSDestructibl
             if (ref != nullptr) {
                 inner3->ptr20 = nullptr;
                 if (_InterlockedDecrement(&ref->refCount30) == 0) {
-                    void** vtbl = ref->vtable;
-                    reinterpret_cast<void(*)(void*, int)>(vtbl[0])(ref, 1);
+                    delete reinterpret_cast<IOTask*>(ref);
                 }
             }
         }

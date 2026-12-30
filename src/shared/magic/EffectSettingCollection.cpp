@@ -559,8 +559,8 @@ void EffectSettingCollection_CreateDefaultEffects(void)
         effect = (Effect *)EffectSetting_ctor(storage);
     else
         effect = 0;
-    ((EffectInitFn)effect->vtbl[0x41])(effect, 0x14b, true);
-    ((EffectSetEditorIdFn)effect->vtbl[0x3b])(effect, str_UMON);
+    reinterpret_cast<TESForm*>(effect)->SetFormID(0x14b, true);
+    reinterpret_cast<TESForm*>(effect)->SetFormEditorID(str_UMON);
     effect->unk70 = 2;
     EffectSetting_SetEffectName(effect, str_Usage_Monitor_Effect);
     effect->unk74 = 0;

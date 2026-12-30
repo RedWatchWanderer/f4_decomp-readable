@@ -12,6 +12,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "Setting.h"
+#include "types/IRendererResourceManager.h"
 
 // @f4 0x141ba4af0
 namespace ns_NiTexture_dtor {
@@ -42,7 +43,7 @@ extern "C" void NiTexture_dtor(NiTexture* self)
     if (rdx != nullptr) {
         void* rcx = IRendererResourceManager_pInstance;
         void** vtbl = *reinterpret_cast<void***>(rcx);
-        reinterpret_cast<void(*)(void*, void*)>(vtbl[0x21])(rcx, rdx);
+        reinterpret_cast<IRendererResourceManager*>(rcx)->DecRefTexture(rdx);
         self->pRendererTexture = nullptr;
     }
     NiTexture_RemoveTextureFromList(self);
@@ -59,7 +60,7 @@ extern "C" void NiTexture_dtor(NiTexture* self)
         } while (eax != edx);
         if ((r8d & 0xfffff000) == 0) {
             void** vtbl = *reinterpret_cast<void***>(rcx);
-            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rcx, 1);
+            delete reinterpret_cast<IRendererResourceManager*>(rcx);
         }
     }
     BSFixedString_dtor(&self->unk10);

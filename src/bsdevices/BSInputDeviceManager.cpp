@@ -85,12 +85,10 @@ extern "C" void BSInputDeviceManager_dtor(BSInputDeviceManager* self)
     do {
         void* obj = *slot;
         if (obj != nullptr) {
-            void** vtbl = *reinterpret_cast<void***>(obj);
-            reinterpret_cast<void(*)(void*)>(vtbl[2])(obj);
+            reinterpret_cast<BSInputDevice*>(obj)->Shutdown();
             void* obj2 = *slot;
             if (obj2 != nullptr) {
-                void** vtbl2 = *reinterpret_cast<void***>(obj2);
-                reinterpret_cast<void(*)(void*, int)>(vtbl2[4])(obj2, 1);
+                delete reinterpret_cast<BSInputDevice*>(obj2);
             }
             *slot = nullptr;
         }
@@ -527,11 +525,11 @@ extern "C" void BSInputDeviceManager_DestroyInputDevices(BSInputDeviceManager* s
         void* obj = *slot;
         if (obj != nullptr) {
             void** vtable = *reinterpret_cast<void***>(obj);
-            reinterpret_cast<void(*)(void*)>(vtable[2])(obj);
+            reinterpret_cast<BSInputDevice*>(obj)->Shutdown();
             obj = *slot;
             if (obj != nullptr) {
                 vtable = *reinterpret_cast<void***>(obj);
-                reinterpret_cast<void(*)(void*, int)>(vtable[4])(obj, 1);
+                delete reinterpret_cast<BSInputDevice*>(obj);
             }
             *slot = nullptr;
         }

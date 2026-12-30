@@ -10,6 +10,7 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "fields/TESRegionObject.h"
 #include "types/TESRegionObjectBase.h"
+#include "types/TESRegionObjectList.h"
 
 // @f4 0x1402945a0
 namespace ns_TESRegionObject_AddToSaveArray {
@@ -194,7 +195,6 @@ namespace ns_TESRegionObject_dtor {
 extern "C" void* TESRegionObject_vftable;
 extern "C" void* TESRegionObjectBase_vftable;
 
-class TESRegionObjectList;
 struct TESRegionObject {
     void* vtable;
     uint64_t pForm;
@@ -212,8 +212,7 @@ extern "C" void TESRegionObject_dtor(TESRegionObject* self)
     self->vtable = &TESRegionObject_vftable;
     void* p = self->pChildren;
     if (p != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(p);
-        reinterpret_cast<void(*)(void*, int)>(vtbl[0])(p, 1);
+        delete reinterpret_cast<TESRegionObjectList*>(p);
     }
     self->vtable = &TESRegionObjectBase_vftable;
 }
@@ -639,7 +638,6 @@ extern "C" void* TESRegionObjectBase_vftable;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-class TESRegionObjectList;
 struct TESRegionObject {
     void* vtable;
     uint64_t pForm;
@@ -657,9 +655,8 @@ extern "C" TESRegionObject* TESRegionObject_scalar_deleting_dtor(TESRegionObject
     self->vtable = &TESRegionObject_vftable;
     void* p = self->pChildren;
     if (p != nullptr) {
-        void** vt = *reinterpret_cast<void***>(p);
         typedef void (*Dtor)(void*, int);
-        reinterpret_cast<Dtor>(vt[0])(p, 1);
+        delete reinterpret_cast<TESRegionObjectList*>(p);
     }
     self->vtable = &TESRegionObjectBase_vftable;
     if ((flags & 1) != 0) {

@@ -7,6 +7,7 @@
 #include "shared/TlsAlloc.h"
 #include "shared/ValueBuffer.h"
 #include "shared/hkArr.h"
+#include "havok_base.h"
 
 // @f4 0x141de64f0
 namespace ns_hkBitField_staticClass {
@@ -714,9 +715,8 @@ void* hkOffsetBitFieldStorage_scalar_deleting_dtor(BitFieldStorage* self, unsign
     self->m_words.m_size = 0;
     if ((int)n >= 0) {
         void* data = self->m_words.m_data;
-        void** vt = (void**)hkContainerHeapAllocator_s_alloc;
         int count = (n & 0x3fffffff) * 4;
-        ((void (__fastcall*)(void*, void*, int))vt[4])(&hkContainerHeapAllocator_s_alloc, data, count);
+        reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(data, count);
     }
     self->m_words.m_data = 0;
     self->m_words.m_capacityAndFlags = 0x80000000;

@@ -11,6 +11,7 @@
 #include "shared/HandleOwner.h"
 #include "shared/ManagedObject.h"
 #include "types/BSAnimationGraphEvent.h"
+#include "types/BGSActionData.h"
 
 // @f4 0x140e20ea0
 namespace ns_ActorMediator_lambda_3917b636_operator_call {
@@ -177,8 +178,7 @@ extern "C" void ActorMediator_ProcessEvent(ActorMediator* self, void* arEvent, v
     void* rbx = BGSAnimationSequencer_TriggerNextAnim(arEvent, apSource);
     if (rbx != nullptr) {
         ActorMediator_DoAction(self, rbx);
-        void** vtbl = *reinterpret_cast<void***>(rbx);
-        reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rbx, 1);
+        delete reinterpret_cast<BGSActionData*>(rbx);
     }
     void (*fn)(void*, void*) = self->unk10;
     if (fn != nullptr) {

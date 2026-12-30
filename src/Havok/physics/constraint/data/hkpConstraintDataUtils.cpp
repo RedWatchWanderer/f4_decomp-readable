@@ -2344,7 +2344,7 @@ hkpPulleyConstraintData* hkpConstraintDataUtils_copyAtoms_hkpPulleyConstraintDat
     TlsSlot* tls = static_cast<TlsSlot*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     Allocator* allocator = static_cast<Allocator*>(tls->allocator);
 
-    void* memory = reinterpret_cast<void* (*)(void*, size_t)>(allocator->vtbl[1])(allocator, 0x90);
+    void* memory = reinterpret_cast<hkMemoryAllocator*>(allocator)->blockAlloc(0x90);
 
     hkpPulleyConstraintData* node;
     if (memory != 0)

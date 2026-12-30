@@ -77,8 +77,7 @@ extern "C" void* hclVolumeConstraintMx_createInstanceData()
 {
     void* tls = reinterpret_cast<void*(*)(uint32_t)>(imp_TlsGetValue)(hkMemoryRouter_s_memoryRouter);
     void* mgr = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(tls) + 0x58);
-    void** vtbl = *reinterpret_cast<void***>(mgr);
-    void* rax = reinterpret_cast<void*(*)(void*, uint32_t)>(vtbl[1])(mgr, 0x80);
+    void* rax = reinterpret_cast<hkMemoryAllocator*>(mgr)->blockAlloc(0x80);
     if (rax != nullptr) {
         *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rax) + 8) = 0xffff0001U;
         *reinterpret_cast<void**>(rax) = &hclVolumeConstraintMxInstanceData_vftable;

@@ -154,8 +154,7 @@ extern "C" void NavMeshSearchLOS_dtor(NavMeshSearchLOS* self)
     if (rcx != nullptr) {
         RefCounted2* rc = reinterpret_cast<RefCounted2*>(rcx);
         if (_InterlockedDecrement(&rc->refCount) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rcx);
-            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rcx, 1);
+            delete reinterpret_cast<PathingRequestLOS*>(rcx);
         }
     }
     AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(self);

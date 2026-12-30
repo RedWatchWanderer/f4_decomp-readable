@@ -136,9 +136,8 @@ extern "C" void ScriptEffect_Start(ScriptEffect* self)
     void* r = Script_CloneLocals(p98);
     void* p58 = self->pTarget;
     self->pEffectLocals = r;
-    void** vtbl = *reinterpret_cast<void***>(p58);
     typedef void* (*Fn)(void*);
-    void* v = reinterpret_cast<Fn>(vtbl[2])(p58);
+    void* v = reinterpret_cast<MagicTarget*>(p58)->GetTargetStatsObject();
     Script_RunScriptEffectStart(self->pScript, v, r);
 }
 }   // namespace ns_ScriptEffect_Start

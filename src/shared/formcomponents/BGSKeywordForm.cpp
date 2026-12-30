@@ -868,7 +868,7 @@ int KeywordIndex(KeywordForm_140142070* arKW, void* apKeyword) {
             ++n;
         } while (n < count);
     }
-    void* p = ((void*(__fastcall*)(void*))arKW->vtable[7])(arKW);
+    void* p = reinterpret_cast<BGSKeywordForm*>(arKW)->GetDefaultKeyword();
     if (p && p == apKeyword) found = (int)i;
     return found;
 }

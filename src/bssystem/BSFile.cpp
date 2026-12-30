@@ -883,9 +883,8 @@ extern "C" uint64_t BSFile_GetLine(BSFile* self, char* buf, uint64_t uiMaxBytes,
     if (uiMaxBytes > 1) {
         uint64_t idx = 1;
         do {
-            void** vtbl = *reinterpret_cast<void***>(self);
             char ch;
-            uint64_t n = reinterpret_cast<uint64_t(*)(BSFile*, char*, uint32_t)>(vtbl[5])(self, &ch, 1);
+            uint64_t n = reinterpret_cast<NiBinaryStream*>(self)->DoRead(&ch, 1);
             self->m_uiAbsoluteCurrentPos += n;
             total += n;
             if (n != 1) {

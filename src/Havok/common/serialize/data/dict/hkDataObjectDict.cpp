@@ -7226,7 +7226,7 @@ extern "C" void* VecArrayImplementation_asArray(const VecArrayImplementation* se
     void* obj = t->unk58;
     void** vtbl = *reinterpret_cast<void***>(obj);
     Alloc* mem = static_cast<Alloc*>(
-        reinterpret_cast<void*(*)(void*, uint32_t)>(vtbl[1])(obj, 0x28));
+        reinterpret_cast<hkMemoryAllocator*>(obj)->blockAlloc(0x28));
     if (mem != nullptr) {
         int total = stride * index;
         void* end = reinterpret_cast<uint8_t*>(self->m_data_m_data) + static_cast<int64_t>(total) * 4;
@@ -8823,7 +8823,6 @@ void Object::StructArrayImplementation_Object_assign_float(uint64_t handle, floa
 
 // @f4 0x1417d2720
 namespace ns_StructArrayImplementation_Object_assign_hkDataArrayImpl {
-class hkDataArrayImpl;
 extern "C" int32_t StructArrayImplementation_findOrAdd(void* self);
 
 struct Object {
@@ -8839,9 +8838,8 @@ extern "C" void StructArrayImplementation_Object_assign_hkDataArrayImpl(Object* 
     int32_t index = StructArrayImplementation_findOrAdd(self->m_impl);
     uint8_t* base = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(self->m_impl) + 0x10);
     void* obj = *reinterpret_cast<void**>(base + (static_cast<int64_t>(index) * 2) * 8 + 8);
-    void** vtable = *reinterpret_cast<void***>(obj);
     uint32_t value = self->m_index;
-    reinterpret_cast<void(*)(void*, uint32_t, void*)>(vtable[0x18])(obj, value, valueIn);
+    reinterpret_cast<hkDataArrayImpl*>(obj)->setArray(value, valueIn);
 }
 }   // namespace ns_StructArrayImplementation_Object_assign_hkDataArrayImpl
 
@@ -9966,9 +9964,8 @@ extern "C" void ArrayArrayImplementation_clear(ArrayArrayImplementation* self)
         RefObj* obj = static_cast<RefObj*>(self->m_data_m_data[i]);
         if (obj != nullptr) {
             if (--obj->refCount == 0) {
-                void** vt = obj->vtable;
                 typedef void (*DtorFn)(RefObj*, int);
-                reinterpret_cast<DtorFn>(vt[0])(obj, 1);
+                delete reinterpret_cast<hkDataRefCounted*>(obj);
             }
         }
         ++i;

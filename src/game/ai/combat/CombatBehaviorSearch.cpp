@@ -1933,8 +1933,7 @@ extern "C" void CombatPathingGoalPolicySearch_operator_assign(Cls* self, Cls* ar
         self->unk10 = rax;
         if (rcx != nullptr) {
             if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(rcx)->refCount) == 0) {
-                void** vtbl = *reinterpret_cast<void***>(rcx);
-                reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rcx, 1);
+                delete reinterpret_cast<BSPathingLOSGridMap*>(rcx);
             }
         }
     }
@@ -15114,8 +15113,7 @@ extern "C" void CombatPathingGoalPolicySearchWander_dtor(CombatPathingGoalPolicy
     if (rcx != nullptr) {
         RefCounted2* rc2 = reinterpret_cast<RefCounted2*>(rcx);
         if (_InterlockedDecrement(&rc2->refCount) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rcx);
-            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rcx, 1);
+            delete reinterpret_cast<BSPathingLOSGridMap*>(rcx);
         }
     }
 }
@@ -15278,8 +15276,7 @@ extern "C" Cls* CombatPathingGoalPolicySearchWander_operator_assign(Cls* self, C
         self->unk10 = rax;
         if (rcx != nullptr) {
             if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(rcx)->refCount) == 0) {
-                void** vtbl = *reinterpret_cast<void***>(rcx);
-                reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rcx, 1);
+                delete reinterpret_cast<BSPathingLOSGridMap*>(rcx);
             }
         }
     }

@@ -47,6 +47,7 @@
 #include "types/ICheckEndReachedFunctor.h"
 #include "types/BSPathingSolution.h"
 #include "shared/IPathFollowerState.h"
+#include "types/IMovementSelectIdle.h"
 
 // @f4 0x142503a80
 namespace ns_IMovementSelectIdle_dtor {
@@ -4138,9 +4139,8 @@ extern "C" void MovementAgentPathFollowerStandard_FlushStoredIdle(MovementAgentP
         typedef void* (__fastcall *Fn18)(void*, void*);
         void* r = reinterpret_cast<Fn18>(vt[3])(p, &IMovementSelectIdle_TypeString);
         if (r != nullptr) {
-            void** vt2 = *reinterpret_cast<void***>(r);
             typedef void (__fastcall *Fn28)(void*);
-            reinterpret_cast<Fn28>(vt2[5])(r);
+            reinterpret_cast<IMovementSelectIdle*>(r)->FlushIdle();
         }
     }
     void* q = self->spStoredIdle;

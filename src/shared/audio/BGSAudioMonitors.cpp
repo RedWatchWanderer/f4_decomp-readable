@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "enums/Rumble.h"
+#include "types/BSAudio.h"
 
 // @f4 0x140832260
 namespace ns_BGSAudioMonitors_InitSDM {
@@ -36,11 +37,9 @@ extern "C" void BGSAudioMonitors_InitSDM()
     BSAudioManager_QInstance();
     void* obj = BSAudioManager_QPlatformInstance();
     if (bAudioRumbleEnabled_uValue_str != 0) {
-        void** vtbl = *reinterpret_cast<void***>(obj);
-        int v1 = reinterpret_cast<int(*)(void*, float)>(vtbl[9])(obj, fSmallRumbleDecayHalflife_uValue_str);
+        int v1 = reinterpret_cast<BSAudio*>(obj)->CreateMonitor(fSmallRumbleDecayHalflife_uValue_str);
         uiSmallRumbleMonitorID = v1;
-        void** vtbl2 = *reinterpret_cast<void***>(obj);
-        int v2 = reinterpret_cast<int(*)(void*, float)>(vtbl2[9])(obj, fBigRumbleDecayHalflife_uValue_str);
+        int v2 = reinterpret_cast<BSAudio*>(obj)->CreateMonitor(fBigRumbleDecayHalflife_uValue_str);
         uiBigRumbleMonitorID = v2;
         uiBigRumbleID = Rumble_AddContinuousRumble(Rumble::BIG_MOTOR, 0.0f);
         uiSmallRumbleID = Rumble_AddContinuousRumble(Rumble::SMALL_MOTOR, 0.0f);
@@ -49,8 +48,7 @@ extern "C" void BGSAudioMonitors_InitSDM()
         void** vtbl4 = *reinterpret_cast<void***>(obj);
         reinterpret_cast<void(*)(void*, char*, int)>(vtbl4[11])(obj, &bigAmp, uiBigRumbleMonitorID);
     }
-    void** vtbl5 = *reinterpret_cast<void***>(obj);
-    int v3 = reinterpret_cast<int(*)(void*, float)>(vtbl5[9])(obj, fSidechainDecayHalflife_uValue_str);
+    int v3 = reinterpret_cast<BSAudio*>(obj)->CreateMonitor(fSidechainDecayHalflife_uValue_str);
     uiSidechainMonitorID = v3;
     void** vtbl6 = *reinterpret_cast<void***>(obj);
     reinterpret_cast<void(*)(void*, char*, int)>(vtbl6[11])(obj, &SidechainMR, v3);

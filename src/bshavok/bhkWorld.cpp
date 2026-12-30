@@ -8165,8 +8165,7 @@ struct Cls {
 
 extern "C" Cls* hkMultiMap_ctor_uint(Cls* self)
 {
-    void** vtbl = *reinterpret_cast<void***>(&hkContainerHeapAllocator_s_alloc);
-    void* rax = reinterpret_cast<void*(__fastcall*)(void*, int)>(vtbl[1])(&hkContainerHeapAllocator_s_alloc, 0x80);
+    void* rax = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->blockAlloc(0x80);
     self->unk0c = 0xF;
     self->data = rax;
     self->unk08 = 0;

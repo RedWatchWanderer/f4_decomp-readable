@@ -564,8 +564,7 @@ void* hknpBuildConstraintJacobiansTask_scalar_deleting_dtor(hknpBuildConstraintJ
         }
         void** context = static_cast<void**>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
         void** allocator = static_cast<void**>(context[11]);
-        void** allocatorTable = static_cast<void**>(allocator[0]);
-        reinterpret_cast<BlockFreeFn>(allocatorTable[2])(allocator, self, size);
+        reinterpret_cast<hkMemoryAllocator*>(allocator)->blockFree(self, size);
     }
     return self;
 }

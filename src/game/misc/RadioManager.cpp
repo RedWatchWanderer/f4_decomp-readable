@@ -1608,7 +1608,7 @@ void SetSoundPositionFromReceiver(void* arHandle, void* ahReceiverRef)
     RefCounted* ref = &object->refcount;
     long old = _InterlockedExchangeAdd(&ref->count, -1);
     if (((old - 1) & 0x3ff) == 0)
-        ((void (*)(RefCounted*))ref->vtable[1])(ref);
+        reinterpret_cast<TESObjectREFR*>(ref)->GetFormComponentType();
 }
 }   // namespace ns_SetSoundPositionFromReceiver
 

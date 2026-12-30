@@ -813,8 +813,7 @@ void* hkaPredictiveCompressedAnimation_scalar_deleting_dtor(void* object, unsign
 
         char* threadBlock = (char*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void** allocator = *(void***)(threadBlock + 0x58);
-        void** table = *(void***)allocator;
-        ((void (*)(void*, void*, unsigned int))table[2])(allocator, object, byteCount);
+        reinterpret_cast<hkMemoryAllocator*>(allocator)->blockFree(object, byteCount);
     }
 
     return object;

@@ -82,9 +82,8 @@ extern "C" void BSXAudio2Audio_dtor(BSXAudio2Audio* self)
     self->vtable = &BSXAudio2Audio_vftable;
     void* p = self->pListener;
     if (p != nullptr) {
-        void** vt = *reinterpret_cast<void***>(p);
         typedef void (*Fn)(void*, int);
-        reinterpret_cast<Fn>(vt[0])(p, 1);
+        delete reinterpret_cast<BSAudioListener*>(p);
     }
     self->pListener = nullptr;
     BSXAudio2GameSound_ClearDefaultOutputMatrices();

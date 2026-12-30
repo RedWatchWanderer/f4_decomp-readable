@@ -109,14 +109,12 @@ extern "C" void BGSLoadGameSubBuffer_LoadAnimation(BGSLoadGameSubBuffer* self, T
     BGSLoadFormData_ctor(reinterpret_cast<uint8_t*>(&lfb) + 0x28);
     lfb.vtable = BGSLoadFormBuffer_vftable;
     BGSLoadGameSubBuffer_CreateLoadFormData(self, &lfb, apForm);
-    void** vtbl = *reinterpret_cast<void***>(apForm);
-    void* r = reinterpret_cast<void*(*)(void*)>(vtbl[0x33])(apForm);
+    void* r = apForm->IsReference();
     if (r != nullptr) {
         TESObjectREFR_LoadAnimation(r, &lfb);
     } else {
-        void** vtbl2 = *reinterpret_cast<void***>(apForm);
         uint32_t id = apForm->iFormID;
-        const char* name = reinterpret_cast<const char*(*)(void*)>(vtbl2[0x3a])(apForm);
+        const char* name = apForm->GetFormEditorID();
         SaveGameWarning_char(str_Form_s_08X_with_queued_havok_data_is_not, name, id);
     }
     BGSLoadGameBuffer_dtor(&lfb);

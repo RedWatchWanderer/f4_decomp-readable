@@ -322,8 +322,7 @@ void* hkMemoryResourceHandle_ExternalLink_scalar_deleting_dtor(void* object, uin
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadContext* context = (ThreadContext*)tls;
         AllocatorDispatch* dispatch = (AllocatorDispatch*)context->allocator;
-        void** vtable = *(void***)dispatch;
-        ((void (*)(void*, void*, uint32_t))vtable[2])(dispatch, object, 0x10);
+        reinterpret_cast<hkMemoryAllocator*>(dispatch)->blockFree(object, 0x10);
     }
 
     return object;

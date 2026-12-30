@@ -4665,7 +4665,7 @@ extern "C" Cls* BSNavmeshClosedDoorInfo_operator_assign(Cls* self, Cls* arPortal
         if (rcx != nullptr) {
             if (_InterlockedDecrement(&rcx->refCount) == 0) {
                 typedef void (*Fn)(RefCounted*, int);
-                reinterpret_cast<Fn>(rcx->vtable[0])(rcx, 1);
+                delete reinterpret_cast<BSPathingDoor*>(rcx);
             }
         }
     }
@@ -4699,7 +4699,7 @@ extern "C" Cls* BSNavmeshTriangleDoorPortal_operator_assign(Cls* self, Cls* arPo
         if (rcx != nullptr) {
             if (_InterlockedDecrement(&rcx->refCount) == 0) {
                 typedef void (*Fn)(RefCounted*, int);
-                reinterpret_cast<Fn>(rcx->vtable[0])(rcx, 1);
+                delete reinterpret_cast<BSPathingDoor*>(rcx);
             }
         }
     }

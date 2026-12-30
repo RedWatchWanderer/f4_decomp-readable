@@ -1328,9 +1328,8 @@ extern "C" bool DeepCopyStream_LoadHeader(DeepCopyStream* self)
 {
     void* obj = self->m_pkIstr;
     uint32_t value;
-    void** vtable = *reinterpret_cast<void***>(obj);
     typedef uint64_t(__fastcall* LocalFn)(void*, uint32_t*, uint32_t);
-    uint64_t result = reinterpret_cast<LocalFn>(vtable[5])(obj, &value, 4);
+    uint64_t result = reinterpret_cast<NiBinaryStream*>(obj)->DoRead(&value, 4);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(obj) + 8) += result;
     NiTLargeArray_SetSize(self->field318, value);
     return true;

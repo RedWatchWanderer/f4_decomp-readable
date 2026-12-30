@@ -95,12 +95,12 @@ extern "C" void PipboyCommand_dtor(PipboyCommand* self)
     void* p10 = self->pValidationResult;
     if (p10 != nullptr) {
         void** vt = *reinterpret_cast<void***>(p10);
-        reinterpret_cast<void(__fastcall*)(void*, int)>(vt[0])(p10, 1);
+        delete reinterpret_cast<PipboyCommandResult*>(p10);
     }
     void* p18 = self->pExecutionResult;
     if (p18 != nullptr) {
         void** vt = *reinterpret_cast<void***>(p18);
-        reinterpret_cast<void(__fastcall*)(void*, int)>(vt[0])(p18, 1);
+        delete reinterpret_cast<PipboyCommandResult*>(p18);
     }
 }
 }   // namespace ns_PipboyCommand_dtor

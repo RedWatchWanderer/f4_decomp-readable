@@ -41,6 +41,7 @@
 #include "types/TESImageSpaceModifiableForm.h"
 #include "types/BGSBaseAlias.h"
 #include "enums/BSContainer.h"
+#include "types/BGSLoadFormBuffer.h"
 
 // @f4 0x140838f30
 namespace ns_DialogueCameraState_lambda_3917b636_operator_call {
@@ -1200,9 +1201,8 @@ struct Cls {
 extern "C" void DialogueCameraState_LoadGame(Cls* self, Cls* apLoadGameBuffer)
 {
     ThirdPersonState_LoadGame(self);
-    void** vtbl = *reinterpret_cast<void***>(apLoadGameBuffer);
     typedef uint8_t (*Fn)(void*);
-    uint8_t result = reinterpret_cast<Fn>(vtbl[1])(apLoadGameBuffer);
+    uint8_t result = reinterpret_cast<BGSLoadFormBuffer*>(apLoadGameBuffer)->GetVersion();
     if (result >= 0x26) {
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &iInputLayerID_2, 4, 4);
     }

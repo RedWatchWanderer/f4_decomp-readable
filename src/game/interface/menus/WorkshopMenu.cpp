@@ -50,6 +50,7 @@
 #include "enums/BSVisit.h"
 #include "enums/MENU_RENDER_CONTEXT.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "shared/IOTask.h"
 
 // @f4 0x140beddf0
 namespace ns_WorkshopMenu_lambda_3917b636_operator_call {
@@ -2497,7 +2498,7 @@ extern "C" bool WorkshopMenu_lambda_248698bd_helper_func_cdecl(Cls* self, Cls* a
     if (c != nullptr) {
         if (_InterlockedDecrement(&reinterpret_cast<Ref*>(c)->refCount) == 0) {
             void** vtbl = *reinterpret_cast<void***>(c);
-            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(c, 1);
+            delete reinterpret_cast<IOTask*>(c);
         }
     }
     void* d = aItem->ptr00;
@@ -2505,7 +2506,7 @@ extern "C" bool WorkshopMenu_lambda_248698bd_helper_func_cdecl(Cls* self, Cls* a
         long count57 = _InterlockedDecrement(&reinterpret_cast<Ref*>(d)->refCount);
         if (count57 == 0) {
             void** vtbl = *reinterpret_cast<void***>(d);
-            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(d, 1);
+            delete reinterpret_cast<IOTask*>(d);
         }
     }
     return result;

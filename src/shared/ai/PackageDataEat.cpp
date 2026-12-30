@@ -257,8 +257,7 @@ extern "C" TESEatPackageData* TESEatPackageData_scalar_deleting_dtor(TESEatPacka
     self->vtable = &TESEatPackageData_vftable;
     void* p = self->pSearchLocation;
     if (p != nullptr) {
-        void** vt = *reinterpret_cast<void***>(p);
-        reinterpret_cast<void(*)(void*, int)>(vt[0])(p, 1);
+        delete reinterpret_cast<PackageLocation*>(p);
     }
     self->vtable = &TESPackageData_vftable;
     if (flags & 1) {

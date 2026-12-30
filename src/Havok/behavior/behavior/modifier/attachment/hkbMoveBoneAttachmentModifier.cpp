@@ -302,8 +302,7 @@ hkbMoveBoneAttachmentModifier* hkbMoveBoneAttachmentModifier_scalar_deleting_dto
             size = object->allocSize;
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* allocator = *(void**)((char*)tls + 0x58);
-        void** vtbl = *(void***)allocator;
-        ((void(__fastcall*)(void*, hkbMoveBoneAttachmentModifier*, uint32_t))vtbl[2])(allocator, object, size);
+        reinterpret_cast<hkMemoryAllocator*>(allocator)->blockFree(object, size);
     }
     return object;
 }

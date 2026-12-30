@@ -129,8 +129,7 @@ extern "C" void MovementMessagePlayIdle_dtor(MovementMessagePlayIdle* self)
     if (rdi != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(rdi);
         if (reinterpret_cast<int(*)(void*)>(vtbl[3])(rdi) == 0) {
-            void** vtbl2 = *reinterpret_cast<void***>(rdi);
-            reinterpret_cast<void(*)(void*, int)>(vtbl2[0])(rdi, 1);
+            delete reinterpret_cast<IMovementPlayIdleResult*>(rdi);
         }
     }
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0xa0);

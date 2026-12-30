@@ -345,8 +345,7 @@ extern "C" void* hclOperator_scalar_deleting_dtor(hclOperator* self, uint32_t fl
         }
         void* tls = reinterpret_cast<void*(*)(uint32_t)>(__imp_TlsGetValue)(hkMemoryRouter_s_memoryRouter);
         void* mgr = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(tls) + 0x58);
-        void** vt = *reinterpret_cast<void***>(mgr);
-        reinterpret_cast<void(*)(void*, void*, uint32_t)>(vt[2])(mgr, self, size);
+        reinterpret_cast<hkMemoryAllocator*>(mgr)->blockFree(self, size);
     }
     return self;
 }

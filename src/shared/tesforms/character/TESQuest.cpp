@@ -10773,8 +10773,7 @@ extern "C" int TESQuest_lambda_d90fba81_operator_call(void* self, Cls* apScene, 
         if (rax != nullptr && *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0xd70) == apScene) {
             *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0xd70) = nullptr;
         }
-        void** vtbl = apScene->vtable;
-        reinterpret_cast<void(*)(void*, int)>(vtbl[0])(apScene, 1);
+        delete reinterpret_cast<BGSScene*>(apScene);
         *abRemove = 1;
     }
     return BSContainer::Continue;

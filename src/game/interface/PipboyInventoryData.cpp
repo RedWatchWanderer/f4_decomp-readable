@@ -10727,10 +10727,8 @@ extern "C" int ItemEntrySorter_HealthSorter(void* self, void* apItem1, uint32_t 
     }
     int result = 0;
     if (rsi != nullptr && rdi != nullptr) {
-        void** vtbl1 = *reinterpret_cast<void***>(rsi);
-        uint32_t v1 = reinterpret_cast<uint32_t(*)(void*)>(vtbl1[0xf])(rsi);
-        void** vtbl2 = *reinterpret_cast<void***>(rdi);
-        uint32_t v2 = reinterpret_cast<uint32_t(*)(void*)>(vtbl2[0xf])(rdi);
+        uint32_t v1 = reinterpret_cast<TBO_InstanceData*>(rsi)->GetHealth();
+        uint32_t v2 = reinterpret_cast<TBO_InstanceData*>(rdi)->GetHealth();
         if (v2 > v1) {
             return 1;
         }

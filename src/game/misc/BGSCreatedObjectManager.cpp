@@ -2961,9 +2961,8 @@ extern "C" int FreeFunc_operator_call_BGSCreatedObjectManager_CreatedMagicItemDa
     void** saved = arData;
     TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_TESDataHandler, obj);
     if (obj != nullptr) {
-        void** vtable = *reinterpret_cast<void***>(obj);
         typedef void (*Fn)(void*, int);
-        reinterpret_cast<Fn>(vtable[0])(obj, 1);
+        delete reinterpret_cast<TESForm*>(obj);
     }
     *saved = nullptr;
     return BSContainer::Continue;
@@ -2984,9 +2983,8 @@ extern "C" int FreeFunc_operator_call_uint(void* a, void* b, Cls** arData)
     Cls* obj = *arData;
     TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_TESDataHandler, obj);
     if (obj != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(obj);
         typedef void (*Fn)(void*, int);
-        reinterpret_cast<Fn>(vtbl[0])(obj, 1);
+        delete reinterpret_cast<TESForm*>(obj);
     }
     return BSContainer::Continue;
 }

@@ -50,6 +50,7 @@
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
 #include "enums/FIGHT_REACTION.h"
+#include "shared/IMovementPlayIdleResult.h"
 
 // @f4 0x140dde260
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_4f954974 {
@@ -12551,8 +12552,7 @@ void ObjectList::Clear(bool abFreeMemory)
     for (uint32_t i = 0; i < n; ++i) {
         void* object = entries[i].object;
         if (object != NULL && !((IsWantedFn)(*(void***)object)[3])(object)) {
-            void** vtable = *(void***)object;
-            ((DeleteObjectFn)vtable[0])(object, 1);
+            delete reinterpret_cast<IMovementPlayIdleResult*>(object);
         }
     }
 

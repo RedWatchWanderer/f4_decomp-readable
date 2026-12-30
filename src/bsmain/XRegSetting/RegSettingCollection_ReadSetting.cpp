@@ -19,7 +19,7 @@ bool RegSettingCollection::ReadSetting(Setting& setting)
     if (opened)
     {
         void** vt = *(void***)this;
-        ((void(*)(void*, int))vt[5])(this, 0);
+        reinterpret_cast<RegSettingCollection*>(this)->Open(0);
     }
 
     if (this->pHandle == 0)
@@ -65,7 +65,7 @@ done:
     if (opened)
     {
         void** vt = *(void***)this;
-        ((void(*)(void*))vt[6])(this);
+        reinterpret_cast<RegSettingCollection*>(this)->Close();
     }
     return ok;
 }

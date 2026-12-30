@@ -392,7 +392,7 @@ int MenuTopicManager_ProcessEvent_MenuOpenCloseEvent(MenuTopicManager* manager, 
     {
         MenuTopicRefCounted* ref = &temp->ref;
         if ((_InterlockedDecrement(&ref->refCount) & 0x3FF) == 0)
-            ((void (*)(MenuTopicRefCounted*))ref->vtable[1])(ref);
+            reinterpret_cast<Actor*>(ref)->GetFormComponentType();
     }
 
     if (!isTarget)
@@ -1034,8 +1034,7 @@ extern "C" void MenuTopicManager_ComputeCenterPoint(MenuTopicManager* self)
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long val = old - 1;
         if ((val & 0x3ff) == 0) {
-            void** vtbl2 = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl2[1])(rc);
+            reinterpret_cast<TESObjectREFR*>(rc)->GetFormComponentType();
         }
     }
 }

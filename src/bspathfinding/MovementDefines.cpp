@@ -194,10 +194,9 @@ extern "C" bool BSPathingStreamWrite_Write_Movement_MaxSpeeds(BSPathingStreamWri
 {
     for (int i = 0; i < 7; ++i) {
         for (int j = 0; j < 4; ++j) {
-            void** vtbl = *reinterpret_cast<void***>(self);
             float v = *arVal;
             typedef void (*Fn)(BSPathingStreamWrite*, float);
-            reinterpret_cast<Fn>(vtbl[1])(self, v);
+            self->DoWrite(v);
             ++arVal;
         }
     }
@@ -231,10 +230,9 @@ extern "C" bool BSPathingStream_Trait_Movement_MaxSpeeds_Write(BSPathingStreamWr
 {
     for (int i = 0; i < 7; ++i) {
         for (int j = 0; j < 4; ++j) {
-            void** vtbl = *reinterpret_cast<void***>(arStream);
             float v = *arVal;
             typedef void (*Fn)(BSPathingStreamWrite*, float);
-            reinterpret_cast<Fn>(vtbl[1])(arStream, v);
+            arStream->DoWrite(v);
             ++arVal;
         }
     }

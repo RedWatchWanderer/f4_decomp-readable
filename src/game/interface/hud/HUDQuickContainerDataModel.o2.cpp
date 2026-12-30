@@ -24,6 +24,7 @@
 #include "types/BSFixedStringCS.h"
 #include "types/InventoryItemDisplayData.h"
 #include "enums/BSEventNotifyControl.h"
+#include "types/IMultiActivateUser.h"
 
 // @f4 0x140aa08d0
 namespace ns_InventoryUserUIInterfaceEntry_AddStackID {
@@ -1508,8 +1509,7 @@ extern "C" void BSTArray_DestructItems_MultiActivateManager(Cls* self, uint32_t 
         if (rc != nullptr) {
             RefCounted* r = reinterpret_cast<RefCounted*>(rc);
             if (_InterlockedDecrement(&r->refCount) == 0) {
-                void** vtbl = *reinterpret_cast<void***>(rc);
-                reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rc, 1);
+                delete reinterpret_cast<IMultiActivateUser*>(rc);
             }
         }
         void* ptr = elem->unk00;

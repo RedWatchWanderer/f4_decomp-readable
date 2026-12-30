@@ -104,9 +104,8 @@ void* DeleteThreadAllocatedSizedObject(void* object, unsigned int flags)
             size = recordedSize;
         void* router = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* allocator = *reinterpret_cast<void**>(static_cast<char*>(router) + 0x58);
-        void** vtable = *static_cast<void***>(allocator);
         typedef void (*FreeSized)(void*, void*, unsigned int);
-        ((FreeSized)vtable[2])(allocator, object, size);
+        reinterpret_cast<hkMemoryAllocator*>(allocator)->blockFree(object, size);
     }
     return object;
 }

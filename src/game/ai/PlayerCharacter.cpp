@@ -2063,7 +2063,6 @@ extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" void* pDefLootBag;
 
-class TESObjectREFR;
 struct PlayerCharacter {
     uint8_t unk00[0xd80];
     void* pWeaponAmmoRef;
@@ -2082,8 +2081,7 @@ extern "C" void PlayerCharacter_CreateJunkContainer(PlayerCharacter* self)
         obj = nullptr;
     }
     self->pWeaponAmmoRef = obj;
-    void** vtbl = *reinterpret_cast<void***>(obj);
-    reinterpret_cast<void(*)(void*, uint32_t, bool)>(vtbl[0x41])(obj, 0x295, true);
+    reinterpret_cast<TESObjectREFR*>(obj)->SetFormID(0x295, true);
     void* p = self->pWeaponAmmoRef;
     void** vtbl2 = *reinterpret_cast<void***>(p);
     reinterpret_cast<void(*)(void*, void*)>(vtbl2[0xaa])(p, pDefLootBag);

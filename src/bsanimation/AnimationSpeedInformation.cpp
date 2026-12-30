@@ -32,6 +32,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "shared/RefCountedObject.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x1416eb4d0
 namespace ns_AnimationSpeedInformationTypes_RequestedSpeed_ctor {
@@ -1544,12 +1545,11 @@ extern "C" void SaveStringHelper_BSFixedString(Cls* self, void* arStringC)
         flag = 0;
     }
     void** vtbl = self->vtbl;
-    uint64_t r = reinterpret_cast<uint64_t(*)(void*, uint8_t*, uint32_t)>(vtbl[6])(self, &flag, 1);
+    uint64_t r = reinterpret_cast<NiBinaryStream*>(self)->DoWrite(&flag, 1);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 8) += r;
     if (flag != 0) {
         void* p = BSFixedString_QString(arStringC);
-        void** vtbl2 = self->vtbl;
-        uint64_t r2 = reinterpret_cast<uint64_t(*)(void*, void*, uint32_t)>(vtbl2[6])(self, p, flag);
+        uint64_t r2 = reinterpret_cast<NiBinaryStream*>(self)->DoWrite(p, flag);
         *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 8) += r2;
     }
 }

@@ -63,6 +63,9 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSPrimitive.h"
 #include "enums/BSContainer.h"
+#include "types/BSAnimationGraphManager.h"
+#include "types/TBO_InstanceData.h"
+#include "shared/IOTask.h"
 
 // @f4 0x140099e90
 namespace ns_ExtraDataList_GetWater {
@@ -10924,8 +10927,7 @@ Holder* BSTSmartPointer_operator_assign_BSAnimationGraphManager_ExtraDataList(Ho
     if (n) _InterlockedIncrement(&n->refs);
     self->ptr = n;
     if (o && _InterlockedDecrement(&o->refs) == 0) {
-        void** vt = (void**)o->vtbl;
-        ((void(*)(Counted*, int))vt[0])(o, 1);
+        delete reinterpret_cast<BSAnimationGraphManager*>(o);
     }
     return self;
 }
@@ -11028,8 +11030,7 @@ Holder* BSTSmartPointer_operator_assign_TBO_InstanceData_ExtraDataList(Holder* s
     if (apRhs) _InterlockedIncrement(&apRhs->refs);
     self->ptr = apRhs;
     if (o && _InterlockedDecrement(&o->refs) == 0) {
-        void** vt = (void**)o->vtbl;
-        ((void(*)(Counted*, int))vt[0])(o, 1);
+        delete reinterpret_cast<TBO_InstanceData*>(o);
     }
     return self;
 }
@@ -11069,8 +11070,7 @@ Holder* NiPointer_AddCellGrassTask_operator_assign_ExtraDataList(Holder* self, H
     if (n) _InterlockedIncrement(&n->refs);
     self->ptr = n;
     if (o && _InterlockedDecrement(&o->refs) == 0) {
-        void** vt = (void**)o->vtbl;
-        ((void(*)(Counted*, int))vt[0])(o, 1);
+        delete reinterpret_cast<IOTask*>(o);
     }
     return self;
 }
@@ -11086,8 +11086,7 @@ Holder* NiPointer_AddCellGrassTask_operator_assign_ExtraDataList_2(Holder* self,
     if (apObject) _InterlockedIncrement(&apObject->refs);
     self->ptr = apObject;
     if (o && _InterlockedDecrement(&o->refs) == 0) {
-        void** vt = (void**)o->vtbl;
-        ((void(*)(Counted*, int))vt[0])(o, 1);
+        delete reinterpret_cast<IOTask*>(o);
     }
     return self;
 }

@@ -6259,8 +6259,7 @@ void hknpClosestHitCollector_operator_delete(Obj* p)
     if (!p) return;
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void** mgr = *(void***)((char*)tls + 0x58);
-    void** vt = (void**)*mgr;
-    ((void(*)(void*, Obj*, uint32_t))vt[2])(mgr, p, 0x90);
+    reinterpret_cast<hkMemoryAllocator*>(mgr)->blockFree(p, 0x90);
 }
 }   // namespace ns_hknpClosestHitCollector_operator_delete
 
@@ -6278,8 +6277,7 @@ void hknpCollisionQueryCollector_operator_delete(Obj* p)
     if (!p) return;
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void** mgr = *(void***)((char*)tls + 0x58);
-    void** vt = (void**)*mgr;
-    ((void(*)(void*, Obj*, uint32_t))vt[2])(mgr, p, 0x20);
+    reinterpret_cast<hkMemoryAllocator*>(mgr)->blockFree(p, 0x20);
 }
 }   // namespace ns_hknpCollisionQueryCollector_operator_delete
 
@@ -6326,8 +6324,7 @@ Holder* BSTSmartPointer_operator_assign_IMovementParameters_BGSProcedureRange(Ho
     if (old) {
         long r = _InterlockedDecrement(&old->refs);
         if (r == 0) {
-            void** vt = old->vtbl;
-            ((void (*)(Ref*, int))vt[0])(old, 1);
+            delete reinterpret_cast<IMovementParameters*>(old);
         }
     }
     return self;
@@ -6348,8 +6345,7 @@ Holder* BSTSmartPointer_operator_assign_MovementParameters(Holder* self, Ref* ap
     if (old) {
         long r = _InterlockedDecrement(&old->refs);
         if (r == 0) {
-            void** vt = old->vtbl;
-            ((void (*)(Ref*, int))vt[0])(old, 1);
+            delete reinterpret_cast<MovementParameters*>(old);
         }
     }
     return self;
@@ -7800,8 +7796,7 @@ void BSTObjectArena_ClearFront_BSNavmesh(S* self, uint8_t abFreeMemory)
     void* p = *(void**)self->cur;
     if (p) {
         if (_InterlockedDecrement((long*)((char*)p + 8)) == 0) {
-            void** vt = *(void***)p;
-            ((void(*)(void*, int))vt[0])(p, 1);
+            delete reinterpret_cast<BSNavmesh*>(p);
         }
     }
     uint64_t limit = self->base + 0x100;

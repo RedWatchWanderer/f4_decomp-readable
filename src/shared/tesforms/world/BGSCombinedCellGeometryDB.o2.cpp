@@ -21,6 +21,7 @@
 #include "types/TESObjectCELL.h"
 #include "TESForm.h"
 #include "types/BSThread.h"
+#include "shared/IOTask.h"
 
 // @f4 0x140370730
 namespace ns_BSTScatterTableKernel_SetAt_NiPointer_NiNode_BSTScatterTableHeapAllocator {
@@ -1011,7 +1012,7 @@ extern "C" bool BSTCommonStaticMessageQueue_TryPop_PreloadTask(Cls* self, Preloa
                 long val = _InterlockedExchangeAdd(&reinterpret_cast<RefCounted*>(old)->refCount, dec) + dec;
                 if (val == 0) {
                     void** vtbl = *reinterpret_cast<void***>(old);
-                    reinterpret_cast<void(*)(void*, int)>(vtbl[0])(old, 1);
+                    delete reinterpret_cast<IOTask*>(old);
                 }
             }
         }
@@ -1020,7 +1021,7 @@ extern "C" bool BSTCommonStaticMessageQueue_TryPop_PreloadTask(Cls* self, Preloa
             long val = _InterlockedDecrement(&reinterpret_cast<RefCounted*>(rc)->refCount);
             if (val == 0) {
                 void** vtbl = *reinterpret_cast<void***>(rc);
-                reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rc, 1);
+                delete reinterpret_cast<IOTask*>(rc);
             }
         }
         BSTLocklessQueue_PtrMultiProdCons_Add_PreloadTask(reinterpret_cast<uint8_t*>(self->unk_e480) + 0xa200, rbx);
@@ -1067,8 +1068,7 @@ extern "C" bool BSTCommonStaticMessageQueue_TryPop_ModelDB(Cls* self, void* aMes
             long old = _InterlockedExchangeAdd(&rc->refCount, -1);
             long val = old - 1;
             if (val == 0) {
-                void** vtbl = *reinterpret_cast<void***>(rc);
-                reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rc, 1);
+                delete reinterpret_cast<IOTask*>(rc);
             }
         }
         RefCounted2* rc2 = *reinterpret_cast<RefCounted2**>(rbx);

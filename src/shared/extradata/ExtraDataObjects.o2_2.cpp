@@ -88,6 +88,7 @@
 #include "shared/FACTION_RANK.h"
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
+#include "shared/IOTask.h"
 
 // @f4 0x1400b9d40
 namespace ns_ExtraLocationRefType_ctor {
@@ -1748,9 +1749,8 @@ int ExtraDataObjects_lambda_4aba0cd2_operator_call(Holder* self, void* apColObj)
 // @f4 0x1400c9fa0
 namespace ns_ExtraDataObjects_lambda_d2bf2f59_operator_call {
 int ExtraDataObjects_lambda_d2bf2f59_operator_call(void* a, void* ap3d) {
-    void** vt = *(void***)ap3d;
     void* self = ap3d;
-    ((void(*)(void*, int))vt[52])(self, 0);
+    reinterpret_cast<NiAVObject*>(self)->UpdateWorldData(0);
     return BSVisit::Continue;
 }
 }   // namespace ns_ExtraDataObjects_lambda_d2bf2f59_operator_call
@@ -9950,8 +9950,7 @@ void ExtraFurnitureEntryData_dtor(char* self)
     R* p = *(R* *)&((fields::ExtraFurnitureEntryData *)self)->spFurnitureTextData_pPtr;
     if (p) {
         if (_InterlockedDecrement(&p->refs) == 0) {
-            void** vt = *(void***)p;
-            ((void (*)(R*, int))vt[0])(p, 1);
+            delete reinterpret_cast<IOTask*>(p);
         }
     }
     ((BSExtraData*)self)->BSExtraData::BSExtraData();
@@ -10015,8 +10014,7 @@ void ExtraInstanceData_dtor(char* self)
     R* p = *(R* *)&((fields::ExtraInstanceData *)self)->spData_pPtr;
     if (p) {
         if (_InterlockedDecrement(&p->refs) == 0) {
-            void** vt = *(void***)p;
-            ((void (*)(R*, int))vt[0])(p, 1);
+            delete reinterpret_cast<TBO_InstanceData*>(p);
         }
     }
     ((BSExtraData*)self)->BSExtraData::BSExtraData();
@@ -10321,7 +10319,7 @@ RefHolder* BSTSmartPointer_operator_assign_BSAnimationGraphManager_ExtraDataObje
         holder->object = apRhs;
         if (old) {
             if (_InterlockedDecrement(reinterpret_cast<long*>(&old->field_08)) == 0) {
-                reinterpret_cast<void (*)(RefObject*, int)>(old->vtable[0])(old, 1);
+                delete reinterpret_cast<BSAnimationGraphManager*>(old);
             }
         }
     }
@@ -10554,8 +10552,7 @@ Holder* BSTSmartPointer_operator_assign_TBO_InstanceData_ExtraDataObjects(Holder
     if (n) _InterlockedIncrement(&n->refs);
     self->ptr = n;
     if (o && _InterlockedDecrement(&o->refs) == 0) {
-        void** vt = (void**)o->vtbl;
-        ((void(*)(Counted*, int))vt[0])(o, 1);
+        delete reinterpret_cast<TBO_InstanceData*>(o);
     }
     return self;
 }
@@ -10608,8 +10605,7 @@ Holder* NiPointer_QueuedFile_operator_assign_ExtraDataObjects(Holder* self, Coun
     if (apObject) _InterlockedIncrement(&apObject->refs);
     self->ptr = apObject;
     if (o && _InterlockedDecrement(&o->refs) == 0) {
-        void** vt = (void**)o->vtbl;
-        ((void(*)(Counted*, int))vt[0])(o, 1);
+        delete reinterpret_cast<IOTask*>(o);
     }
     return self;
 }

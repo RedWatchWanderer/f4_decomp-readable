@@ -52,6 +52,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 #include "enums/SIT_SLEEP_STATE.h"
+#include "types/BSAnimationGraphManager.h"
 
 // @f4 0x140e6e770
 namespace ns_AIProcess_MiddleHigh_lambda_3917b636_operator_call {
@@ -2875,7 +2876,7 @@ extern "C" bool AIProcess_GetAnimationGraphManager(const AIProcess* self, void**
             if (rcx != nullptr) {
                 if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(rcx)->refCount) == 0) {
                     void** vtbl = *reinterpret_cast<void***>(rcx);
-                    reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rcx, 1);
+                    delete reinterpret_cast<BSAnimationGraphManager*>(rcx);
                 }
             }
         }
@@ -2884,7 +2885,7 @@ extern "C" bool AIProcess_GetAnimationGraphManager(const AIProcess* self, void**
             *arspAnimGraphMgr = nullptr;
             if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(rcx)->refCount) == 0) {
                 void** vtbl = *reinterpret_cast<void***>(rcx);
-                reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rcx, 1);
+                delete reinterpret_cast<BSAnimationGraphManager*>(rcx);
             }
         }
     }

@@ -219,9 +219,8 @@ int hkbBehaviorQueryUtils_getReferencedAssetsToLoad(hkbBehaviorGraph* behavior, 
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(&assetLoadedMap);
     nodeInfos.m_size = 0;
     if (nodeInfos.m_capacityAndFlags >= 0) {
-        void** vtable = *(void***)hkContainerTempAllocator_s_alloc;
         auto t4 = nodeInfos.m_capacityAndFlags;
-        ((void (*)(void*, void*, int))vtable[4])(hkContainerTempAllocator_s_alloc, nodeInfos.m_data, (t4 & 0x3fffffff) * 16);
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerTempAllocator_s_alloc)->bufFree(nodeInfos.m_data, (t4 & 0x3fffffff) * 16);
     }
     auto t1 = out->m_size;
       { ret_p2 = (uint32_t)(t1); goto exit_p2;

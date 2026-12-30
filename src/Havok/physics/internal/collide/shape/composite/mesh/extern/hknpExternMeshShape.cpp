@@ -17842,8 +17842,7 @@ void hknpExternMeshShapeBuildContext_operator_delete(DeferredTask* p)
     void* tls = ((void* (*)(uint32_t))imp_TlsGetValue)(hkMemoryRouter_s_memoryRouter);
     ThreadContext* context = (ThreadContext*)tls;
     DeferredTask* queue = context->unk58;
-    void** vtable = *(void***)queue;
-    ((void (__stdcall *)(DeferredTask*, DeferredTask*, uint32_t))vtable[2])(queue, p, 0x58);
+    reinterpret_cast<hkMemoryAllocator*>(queue)->blockFree(p, 0x58);
 }
 }   // namespace ns_hknpExternMeshShapeBuildContext_operator_delete
 

@@ -4395,8 +4395,7 @@ extern "C" int PowerArmor_lambda_6471e187_operator_call(void** self, void** arIt
             RefCounted* rc = static_cast<RefCounted*>(out.ptr);
             if (rc != nullptr) {
                 if (_InterlockedDecrement(&rc->refCount) == 0) {
-                    void** vtbl = *reinterpret_cast<void***>(rc);
-                    reinterpret_cast<void(*)(void*, uint32_t)>(vtbl[0])(rc, 1);
+                    delete reinterpret_cast<BGSKeywordForm*>(rc);
                 }
             }
         }

@@ -32,6 +32,7 @@
 #include "types/ScrapHeap.h"
 #include "BSTArray_inst.h"
 #include "types/ActionInput.h"
+#include "types/TESActionData.h"
 
 // @f4 0x140ff9560
 namespace ns_CombatAnimation_lambda_3917b636_operator_call {
@@ -910,7 +911,7 @@ bool CombatAnimation_Execute_Actor(Actor* apActor, int aeAnim, uint32_t aActionD
     Object2* manager = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
     anim.reference = manager->objects[index];
 
-    bool executed = ((ExecuteFn)anim.vtable[5])(&anim);
+    bool executed = reinterpret_cast<TESActionData*>(&anim)->DoIt();
 
     ClipData* clip = anim.allocator.pBuffer;
     if (clip != 0) {

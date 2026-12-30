@@ -5602,8 +5602,7 @@ extern "C" void BSTArray_Clear_UIMessage(Cls* self, uint8_t abFreeMemory)
         do {
             void* p = *rbx;
             if (p != nullptr) {
-                void** vtbl = *reinterpret_cast<void***>(p);
-                reinterpret_cast<void(*)(void*, int)>(vtbl[0])(p, 1);
+                delete reinterpret_cast<UIMessage*>(p);
             }
             ++rbx;
         } while (--n);

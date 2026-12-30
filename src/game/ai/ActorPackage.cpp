@@ -716,8 +716,7 @@ extern "C" void ActorPackage_SetPackageData(ActorPackage* self, ActorPackageData
     if (apNewData != old) {
         self->pData = apNewData;
         if (old != nullptr) {
-            void** vtbl = *reinterpret_cast<void***>(old);
-            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(old, 1);
+            delete reinterpret_cast<ActorPackageData*>(old);
         }
     }
     long count = self->refCount;

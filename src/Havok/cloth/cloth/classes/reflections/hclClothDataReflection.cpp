@@ -198,7 +198,7 @@ void hkArray_hclTransformSetDefinition_hkContainerHeapAllocator_dtor(void* _this
         void* data = *m_data;
         // bufFree via vtable[4] (offset 0x20), this=&hkContainerHeapAllocator_s_alloc // src: reasoned
         void** vtable = (void**)hkContainerHeapAllocator_s_alloc.vtable;
-        ((void(*)(void*, void*, int32_t))vtable[4])(&hkContainerHeapAllocator_s_alloc, data, (capacityAndFlags & 0x3FFFFFFF) * 8);
+        reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(data, (capacityAndFlags & 0x3FFFFFFF) * 8);
         *m_data = 0;
         *m_capacityAndFlags = 0x80000000;
     } else {

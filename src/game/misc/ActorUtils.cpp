@@ -856,14 +856,14 @@ int ActorUtils_GetAttackAction_Actor(void* arActor)
     if (first != 0)
     {
         if (_InterlockedDecrement(&first->count) == 0)
-            ((void (*)(RefCounted*, int))first->vtable[0])(first, 1);
+            delete reinterpret_cast<TBO_InstanceData*>(first);
     }
 
     RefCounted* second = state.field08;
     if (second != 0)
     {
         if (_InterlockedDecrement(&second->count) == 0)
-            ((void (*)(RefCounted*, int))second->vtable[0])(second, 1);
+            delete reinterpret_cast<TBO_InstanceData*>(second);
     }
 
     return status;

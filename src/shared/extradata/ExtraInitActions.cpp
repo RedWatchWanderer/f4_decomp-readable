@@ -173,13 +173,13 @@ void ExtraInitActions_dtor(ExtraInitActions* self) {
     void* p = self->f18;
     if (p) {
         void** vt = *(void***)p;
-        ((void(*)(void*, int))vt[0])(p, 1);
+        delete reinterpret_cast<InitActionI*>(p);
         self->f18 = nullptr;
     }
     void* q = self->f18;
     if (q) {
         void** vt = *(void***)q;
-        ((void(*)(void*, int))vt[0])(q, 1);
+        delete reinterpret_cast<InitActionI*>(q);
     }
     self->vtbl = BSExtraData_vftable;
 }
@@ -783,7 +783,7 @@ struct A {
 
 bool ExtraInitActions_lambda_363e0d7d_operator_call(A* a, B* arAction)
 {
-    uint32_t v = ((uint32_t (*)(B*))arAction->vtbl[6])(arAction);
+    uint32_t v = reinterpret_cast<InitActionI*>(arAction)->GetType();
     if (v == *(uint32_t*)a->p)
         *a->out = arAction;
     return *a->out == nullptr;

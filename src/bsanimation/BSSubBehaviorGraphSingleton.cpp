@@ -3723,8 +3723,7 @@ extern "C" bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSSubBehaviorGraph
         if (old != nullptr) {
             long v = _InterlockedExchangeAdd(&reinterpret_cast<RefCounted*>(old)->refCount, -1) - 1;
             if (v == 0) {
-                void** vtbl = *reinterpret_cast<void***>(old);
-                reinterpret_cast<void(*)(void*, int)>(vtbl[0])(old, 1);
+                delete reinterpret_cast<IOTask*>(old);
             }
         }
     }

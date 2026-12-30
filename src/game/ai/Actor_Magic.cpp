@@ -33,6 +33,7 @@
 #include "enums/MagicSystem.h"
 #include "enums/SOUL_LEVEL.h"
 #include "types/ActionInput.h"
+#include "types/BGSEquipType.h"
 
 // @f4 0x140e10680
 namespace ns_Actor_Magic_lambda_3917b636_operator_call {
@@ -3816,8 +3817,7 @@ extern "C" void Actor_SetSelectedSpell(Actor* self, int aeWhichHand, MagicItem* 
     }
     void* r = BGSEquipType_GetFormAsEquipType(obj);
     if (r != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(r);
-        void* r2 = reinterpret_cast<void*(*)(void*, int)>(vtbl[7])(r, 0);
+        void* r2 = reinterpret_cast<BGSEquipType*>(r)->GetEquipSlot(0);
         if (r2 != nullptr) {
             if ((*(reinterpret_cast<uint8_t*>(r2) + 0x38) & 1) != 0) {
                 Actor_DoSetSelectedSpell(self, MagicSystem::LEFT_HAND, apSelectedSpell);

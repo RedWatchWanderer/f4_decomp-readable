@@ -101,6 +101,7 @@
 #include "enums/BGSCharacterMorph.h"
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
+#include "types/BSGeometry.h"
 
 // @f4 0x1405ae4c0
 namespace ns_TESNPC_lambda_3917b636_operator_call {
@@ -225,15 +226,12 @@ extern "C" void HeadPart_HideShowHair(NiAVObject* apObj, uint32_t auiObjectNumbe
     if (apObj == nullptr) {
         return;
     }
-    void** vtbl = *reinterpret_cast<void***>(apObj);
-    void* r = reinterpret_cast<void*(*)(void*)>(vtbl[8])(apObj);
+    void* r = reinterpret_cast<BSGeometry*>(apObj)->IsGeometry();
     if (r == nullptr) {
         return;
     }
-    void** vtbl2 = *reinterpret_cast<void***>(apObj);
-    void* obj = reinterpret_cast<void*(*)(void*)>(vtbl2[8])(apObj);
-    void** objVtbl = *reinterpret_cast<void***>(obj);
-    void* list = reinterpret_cast<void*(*)(void*)>(objVtbl[0x3b])(obj);
+    void* obj = reinterpret_cast<BSGeometry*>(apObj)->IsGeometry();
+    void* list = reinterpret_cast<BSGeometry*>(obj)->GetSegmentData();
     bool found = false;
     if (list != nullptr) {
         uint32_t limit = auiObjectNumber + 0x1e;
@@ -254,8 +252,7 @@ extern "C" void HeadPart_HideShowHair(NiAVObject* apObj, uint32_t auiObjectNumbe
         }
     }
     if (!found) {
-        void** vtbl3 = *reinterpret_cast<void***>(apObj);
-        reinterpret_cast<void(*)(void*, uint32_t)>(vtbl3[0x2d])(apObj, abHide);
+        reinterpret_cast<BSGeometry*>(apObj)->SetAppCulled(abHide);
     }
 }
 }   // namespace ns_HeadPart_HideShowHair

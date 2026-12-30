@@ -1740,7 +1740,7 @@ extern "C" int Actor_lambda_b23d0e6b_operator_call(Cls* self, Ref** handle)
     if (h != nullptr) {
         if (_InterlockedDecrement(&h->refCount) == 0) {
             void** vt = *reinterpret_cast<void***>(h);
-            reinterpret_cast<void(*)(void*, int)>(vt[0])(h, 1);
+            delete reinterpret_cast<NiRefObject*>(h);
         }
     }
     return BSContainer::Continue;
@@ -1790,7 +1790,7 @@ extern "C" int Actor_lambda_f2f103e8_operator_call(Cls* self, Ref** handle)
     if (h != nullptr) {
         if (_InterlockedDecrement(&h->refCount) == 0) {
             void** vt = *reinterpret_cast<void***>(h);
-            reinterpret_cast<void(*)(void*, int)>(vt[0])(h, 1);
+            delete reinterpret_cast<NiRefObject*>(h);
         }
     }
     return BSContainer::Continue;

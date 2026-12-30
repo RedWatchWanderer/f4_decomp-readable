@@ -871,8 +871,7 @@ extern "C" bool BGSAIWorldLocationRefRadius_IsAirborne(BGSAIWorldLocationRefRadi
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long val = old - 1;
         if ((val & 0x3ff) == 0) {
-            void** vtbl2 = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl2[1])(rc);
+            reinterpret_cast<TESObjectREFR*>(rc)->GetFormComponentType();
         }
         return r;
     }

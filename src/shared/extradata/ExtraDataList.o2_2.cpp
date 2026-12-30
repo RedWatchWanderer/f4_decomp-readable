@@ -6965,8 +6965,7 @@ void ExtraMissingRefIDs_GetAttachRef(const ExtraMissingRefIDs* self)
 {
     void* p = TESForm_GetFormByNumericID(*(int *)&((fields::ExtraMissingRefIDs *)self)->uiAttachRefID);
     if (!p) return;
-    void** vt = (void**)(*(void**)p);
-    ((void (*)(void*))vt[51])(p);
+    reinterpret_cast<TESForm*>(p)->IsReference();
 }
 }   // namespace ns_ExtraMissingRefIDs_GetAttachRef
 
@@ -6978,8 +6977,7 @@ void ExtraMissingRefIDs_GetEnableParentRef(const ExtraMissingRefIDs* self)
 {
     void* p = TESForm_GetFormByNumericID(*(int *)&((fields::ExtraMissingRefIDs *)self)->uiEnableParentID);
     if (!p) return;
-    void** vt = (void**)(*(void**)p);
-    ((void (*)(void*))vt[51])(p);
+    reinterpret_cast<TESForm*>(p)->IsReference();
 }
 }   // namespace ns_ExtraMissingRefIDs_GetEnableParentRef
 

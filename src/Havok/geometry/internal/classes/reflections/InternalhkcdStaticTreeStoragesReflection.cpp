@@ -481,9 +481,8 @@ void* hkcdStaticTree_DynamicStorage_scalar_deleting_dtor_Codec3Axis4(DynStorage*
     self->m_nodes.m_size = 0;
     if ((int)n >= 0) {
         void* data = self->m_nodes.m_data;
-        void** vt = (void**)hkContainerHeapAllocator_s_alloc;
         int count = (n & 0x3fffffff) * 4;
-        ((void (__fastcall*)(void*, void*, int))vt[4])(&hkContainerHeapAllocator_s_alloc, data, count);
+        reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(data, count);
     }
     self->m_nodes.m_data = 0;
     self->m_nodes.m_capacityAndFlags = 0x80000000;

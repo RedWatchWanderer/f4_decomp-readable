@@ -345,7 +345,7 @@ extern "C" void ActiveEffectList_Revert(ActiveEffectList* self, BGSLoadFormBuffe
         void* item = self->DataA_pBuffer[idx];
         if (item != nullptr && apLoadGameBuffer != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(item);
-            reinterpret_cast<void(*)(void*, void*)>(vtbl[0xe])(item, apLoadGameBuffer);
+            reinterpret_cast<ActiveEffect*>(item)->Revert(apLoadGameBuffer);
         }
         TaskQueueInterface_QueueDeleteActiveEffect(TaskQueueInterface_pInstance, item);
 
@@ -357,7 +357,7 @@ extern "C" void ActiveEffectList_Revert(ActiveEffectList* self, BGSLoadFormBuffe
             RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(p) + 8);
             if (_InterlockedDecrement(&rc->refCount) == 0) {
                 void** vtbl = *reinterpret_cast<void***>(p);
-                reinterpret_cast<void(*)(void*, int)>(vtbl[0])(p, 1);
+                delete reinterpret_cast<ActiveEffect*>(p);
             }
         }
 
@@ -367,7 +367,7 @@ extern "C" void ActiveEffectList_Revert(ActiveEffectList* self, BGSLoadFormBuffe
             RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(q) + 8);
             if (_InterlockedDecrement(&rc->refCount) == 0) {
                 void** vtbl = *reinterpret_cast<void***>(q);
-                reinterpret_cast<void(*)(void*, int)>(vtbl[0])(q, 1);
+                delete reinterpret_cast<ActiveEffect*>(q);
             }
         }
     } while (--self->DataA_iSize != 0);

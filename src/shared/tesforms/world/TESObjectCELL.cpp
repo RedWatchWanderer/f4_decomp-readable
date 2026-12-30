@@ -8182,7 +8182,7 @@ void TESObjectCELL::SetCantTravelFrom(bool abVal)
         sCellFlags |= 4;
     else
         sCellFlags &= ~4;
-    ((VFunc)m_pVt[13])(this, 2);
+    reinterpret_cast<TESForm*>(this)->AddChange(2);
 }
 }   // namespace ns_TESObjectCELL_SetCantTravelFrom
 
@@ -15129,7 +15129,7 @@ void TESObjectCELL_DetachHavokForReferences(TESObjectCELL* self)
         long previous = _InterlockedExchangeAdd((long*)(inner + 8), -1);
         if (((previous - 1) & 0x3ff) == 0) {
             void** vtbl = *(void***)inner;
-            ((void (*)(void*))vtbl[1])(inner);
+            reinterpret_cast<TESObjectREFR*>(inner)->GetFormComponentType();
         }
     }
 

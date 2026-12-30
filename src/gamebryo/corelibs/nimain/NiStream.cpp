@@ -322,7 +322,6 @@ void NiStream_SetLastError(Obj* self, int v) { self->m_value = v; }
 namespace ns_NiStream_LoadCString {
 extern "C" void* NiMalloc_uint64(int64_t size);
 
-class NiBinaryStream;
 struct NiStream {
     uint8_t unk00[0x398];
     void* m_pkIstr;
@@ -337,15 +336,13 @@ extern "C" void NiStream_LoadCString(NiStream* self, void** pcString)
 {
     Reader* reader = static_cast<Reader*>(self->m_pkIstr);
     int32_t count;
-    void** vtbl = *reinterpret_cast<void***>(reader);
-    uint64_t read = reinterpret_cast<uint64_t(*)(void*, int32_t*, int)>(vtbl[5])(reader, &count, 4);
+    uint64_t read = reinterpret_cast<NiBinaryStream*>(reader)->DoRead(&count, 4);
     reader->unk08 += read;
     if (count > 0) {
         void* buf = NiMalloc_uint64(static_cast<int64_t>(count + 1));
         *pcString = buf;
         Reader* reader2 = static_cast<Reader*>(self->m_pkIstr);
-        void** vtbl2 = *reinterpret_cast<void***>(reader2);
-        uint64_t read2 = reinterpret_cast<uint64_t(*)(void*, void*, int64_t)>(vtbl2[5])(reader2, buf, static_cast<int64_t>(count));
+        uint64_t read2 = reinterpret_cast<NiBinaryStream*>(reader2)->DoRead(buf, static_cast<int64_t>(count));
         reader2->unk08 += read2;
         reinterpret_cast<uint8_t*>(*pcString)[static_cast<int64_t>(count)] = 0;
         return;
@@ -2557,7 +2554,6 @@ void NiStream::LoadObjectGroups()
 
 // @f4 0x141bbc760
 namespace ns_NiStream_SaveObjectGroups {
-class NiBinaryStream;
 struct NiStream {
     uint8_t unk00[0x1d0];
     uint32_t unk1d0;
@@ -2575,8 +2571,7 @@ extern "C" void NiStream_SaveObjectGroups(NiStream* self)
     void* rbx = self->m_pkOstr;
     void* rdi = self;
     uint32_t local = eax - 1;
-    void** vtbl = *reinterpret_cast<void***>(rbx);
-    uint64_t rax = reinterpret_cast<uint64_t(*)(void*, uint32_t*, uint32_t)>(vtbl[6])(rbx, &local, 4);
+    uint64_t rax = reinterpret_cast<NiBinaryStream*>(rbx)->DoWrite(&local, 4);
     uint32_t ebp = 1;
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(rbx) + 8) += rax;
     if (self->m_kGroups_iSize <= ebp) {
@@ -2594,8 +2589,7 @@ extern "C" void NiStream_SaveObjectGroups(NiStream* self)
         void* rdx = reinterpret_cast<void**>(rax2)[ecx];
         uint32_t eax3 = *reinterpret_cast<uint32_t*>(rdx);
         local = eax3;
-        void** vtbl2 = *reinterpret_cast<void***>(rbx2);
-        uint64_t rax4 = reinterpret_cast<uint64_t(*)(void*, uint32_t*, uint32_t)>(vtbl2[6])(rbx2, &local, 4);
+        uint64_t rax4 = reinterpret_cast<NiBinaryStream*>(rbx2)->DoWrite(&local, 4);
         ++ebp;
         *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(rbx2) + 8) += rax4;
     } while (ebp < self->m_kGroups_iSize);

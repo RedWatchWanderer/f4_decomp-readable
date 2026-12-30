@@ -65,6 +65,8 @@
 #include "enums/BSContainer.h"
 #include "enums/DETECTION_PRIORITY.h"
 #include "types/ActionPoints.h"
+#include "types/TBO_InstanceData.h"
+#include "types/BSPathingRequest.h"
 
 // @f4 0x140fdf760
 namespace ns_VATS_lambda_3917b636_operator_call {
@@ -3770,8 +3772,7 @@ extern "C" void* GetVATSWeapon(Cls* self, void* arAttacker)
         RefCounted* rc = static_cast<RefCounted*>(out.ptr);
         if (rc != nullptr) {
             if (_InterlockedDecrement(&rc->refCount) == 0) {
-                void** vtbl = *reinterpret_cast<void***>(rc);
-                reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rc, 1);
+                delete reinterpret_cast<TBO_InstanceData*>(rc);
             }
         }
     }
@@ -9160,7 +9161,7 @@ extern "C" void atexit_VATSUtils_DeferredPathHelper()
     RefCounted* a = static_cast<RefCounted*>(VATSUtils_DeferredPathHelper_spRequest_pPtr);
     if (a != nullptr) {
         if (_InterlockedDecrement(&a->refCount) == 0) {
-            reinterpret_cast<DtorFn>(a->vtable[0])(a, 1);
+            delete reinterpret_cast<BSPathingRequest*>(a);
         }
     }
     RefCounted_142be92e0b* b = static_cast<RefCounted_142be92e0b*>(VATSUtils_DeferredPathHelper);

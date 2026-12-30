@@ -8649,9 +8649,8 @@ extern "C" bool FindEquippedItemFunctor2_operator_call(void* a, void** arEquippe
     RefCounted* rc = static_cast<RefCounted*>(out[1]);
     if (rc != nullptr) {
         if (_InterlockedDecrement(&rc->refCount) == 0) {
-            void** vt = static_cast<void**>(rc->vtable);
             typedef void (*Fn)(RefCounted*, int);
-            reinterpret_cast<Fn>(vt[0])(rc, 1);
+            delete reinterpret_cast<TBO_InstanceData*>(rc);
         }
     }
     return result;
@@ -8710,7 +8709,7 @@ extern "C" Cls* BSTScatterTableEntry_scalar_deleting_dtor_BGSObjectInstance_BSTS
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
             typedef void (*Fn)(void*, int);
-            reinterpret_cast<Fn>(ref->vtable[0])(ref, 1);
+            delete reinterpret_cast<TBO_InstanceData*>(ref);
         }
     }
     if (flags & 1) {

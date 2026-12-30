@@ -1326,12 +1326,10 @@ struct Ctx {
 extern "C" int BSConnectPoint_lambda_d0ce573f_operator_call(Cls* self, void* obj, Inner* arBone)
 {
     if (obj != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(obj);
-        void* rbp = reinterpret_cast<void*(*)(void*)>(vtbl[4])(obj);
+        void* rbp = reinterpret_cast<NiNode*>(obj)->IsNode();
         if (rbp != nullptr && arBone->unk08 < 0) {
             void* p = arBone->unk00;
-            void** vtbl2 = *reinterpret_cast<void***>(p);
-            void* r = reinterpret_cast<void*(*)(void*)>(vtbl2[4])(p);
+            void* r = reinterpret_cast<NiNode*>(p)->IsNode();
             if (r != nullptr) {
                 Ctx ctx;
                 ctx.unk00 = self;

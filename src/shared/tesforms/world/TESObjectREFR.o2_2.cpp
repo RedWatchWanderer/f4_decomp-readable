@@ -1791,8 +1791,7 @@ extern "C" void CompletelyRemoveWornFunctor_operator_call(Cls_Outer* self, void*
     Cls_Ref* ref = *reinterpret_cast<Cls_Ref**>(local + 8);
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
-            void** vt = *reinterpret_cast<void***>(ref);
-            reinterpret_cast<void (__fastcall*)(void*, int)>(vt[0])(ref, 1);
+            delete reinterpret_cast<TESObjectREFR*>(ref);
         }
     }
 }

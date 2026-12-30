@@ -85,8 +85,7 @@ extern "C" void MovementPathManagerAgentLoadedAreaMonitor_dtor(MovementPathManag
     if (p != nullptr) {
         RefCounted2* rc2 = static_cast<RefCounted2*>(p);
         if (_InterlockedDecrement(&rc2->refCount) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(p);
-            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(p, 1);
+            delete reinterpret_cast<BSPathingRequest*>(p);
         }
     }
     MovementPathManagerAgent_dtor(self);

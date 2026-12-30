@@ -2619,11 +2619,9 @@ extern "C" void ShaderError(char* apErrorString, void* apObject)
     Obj_140d40780* obj = static_cast<Obj_140d40780*>(TESObjectREFR_FindReferenceFor3D(apObject));
     if (obj != nullptr) {
         _InterlockedIncrement(&obj->refCount);
-        void** vtbl = *reinterpret_cast<void***>(obj);
-        const char* s1 = reinterpret_cast<const char*(*)(void*)>(vtbl[0x3a])(obj);
+        const char* s1 = reinterpret_cast<TESObjectREFR*>(obj)->GetFormEditorID();
         if (s1 != nullptr) {
-            void** vtbl2 = *reinterpret_cast<void***>(obj);
-            const char* s2 = reinterpret_cast<const char*(*)(void*)>(vtbl2[0x3a])(obj);
+            const char* s2 = reinterpret_cast<TESObjectREFR*>(obj)->GetFormEditorID();
             char perror[0x100];
             BSsprintf_char_uint64(perror, 0xff, "%s :: %s", s2, apErrorString);
             strcat_s(perror, 0xff, apErrorString);
@@ -2632,8 +2630,7 @@ extern "C" void ShaderError(char* apErrorString, void* apObject)
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long val = old - 1;
         if ((val & 0x3ff) == 0) {
-            void** vtbl3 = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl3[1])(rc);
+            reinterpret_cast<TESObjectREFR*>(rc)->GetFormComponentType();
         }
     }
 }

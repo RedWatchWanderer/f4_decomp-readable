@@ -1579,7 +1579,7 @@ void* DeleteHavokSlot(void* slot, unsigned int flags)
         void* router = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* allocator = *reinterpret_cast<void**>(static_cast<char*>(router) + 0x58);
         typedef void (*FreeSized)(void*, void*, unsigned int);
-        ((FreeSized)(*static_cast<void***>(allocator))[2])(allocator, slot, 24);
+        reinterpret_cast<hkMemoryAllocator*>(allocator)->blockFree(slot, 24);
     }
     return slot;
 }

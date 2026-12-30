@@ -23,6 +23,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/BSNavmeshTriangle.h"
 #include "shared/BSPathingLockData.h"
+#include "types/PathingRequestClosePoint.h"
 
 // @f4 0x140780b80
 namespace ns_NavMeshSearchClosePoint_ctor {
@@ -1979,8 +1980,7 @@ extern "C" void NavmeshSearchClosePointFilters_dtor(NavmeshSearchClosePointFilte
     if (rc != nullptr) {
         RefCounted* obj = static_cast<RefCounted*>(rc);
         if (_InterlockedDecrement(&obj->refCount) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(obj);
-            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(obj, 1);
+            delete reinterpret_cast<BSPathingLockData*>(obj);
         }
     }
     uint8_t* rbx = reinterpret_cast<uint8_t*>(self) + 0x118;
@@ -2161,7 +2161,6 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-class PathingRequestClosePoint;
 struct NavMeshSearchClosePoint {
     void* vtable;
     uint8_t unk08[0x160];
@@ -2176,8 +2175,7 @@ extern "C" NavMeshSearchClosePoint* NavMeshSearchClosePoint_scalar_deleting_dtor
     if (ref != nullptr) {
         long* count = reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8);
         if (_InterlockedDecrement(count) == 0) {
-            void** vt = *reinterpret_cast<void***>(ref);
-            reinterpret_cast<void(__fastcall*)(void*, int)>(vt[0])(ref, 1);
+            delete reinterpret_cast<PathingRequestClosePoint*>(ref);
         }
     }
     AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(self);

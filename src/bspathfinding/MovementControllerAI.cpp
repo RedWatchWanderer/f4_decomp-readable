@@ -24,6 +24,7 @@
 #include "IMovementState.h"
 #include "BSReadWriteLock.h"
 #include "enums/BSContainer.h"
+#include "types/MovementArbiter.h"
 
 // @f4 0x1424ec510
 namespace ns_MovementControllerAI_dtor {
@@ -3181,7 +3182,7 @@ ActiveArbiterSmartPtr* MovementControllerAI_ActiveArbiterSmartPtr_scalar_deletin
     if (object != nullptr)
     {
         if (_InterlockedDecrement(&object->count) == 0)
-            ((void (*)(RefCounted*, int))object->vtable[0])(object, 1);
+            delete reinterpret_cast<MovementArbiter*>(object);
     }
 
     if (flags & 1)

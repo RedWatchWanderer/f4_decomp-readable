@@ -10,6 +10,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/RefCounted.h"
 #include "enums/EffectArchetypes.h"
+#include "Actor.h"
 
 // @f4 0x140c5b200
 namespace ns_DisguiseEffect_lambda_3917b636_operator_call {
@@ -608,8 +609,7 @@ extern "C" bool DisguiseEffect_InitiatePlayerDetectionFunctor_operator_call(Cls*
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long val = old - 1;
         if ((val & 0x3ff) == 0) {
-            void** vtbl2 = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl2[1])(rc);
+            reinterpret_cast<Actor*>(rc)->GetFormComponentType();
         }
     }
     return true;

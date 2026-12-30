@@ -268,8 +268,7 @@ extern "C" int NavMesh_GetFormDetailedString(NavMesh* self, char* apDest, uint32
     char cellString[0x200];
     void* obj = NavMesh_GetParentCell(self);
     if (obj != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(obj);
-        reinterpret_cast<void(*)(void*, char*, uint32_t)>(vtbl[0x1a])(obj, cellString, 0x200);
+        reinterpret_cast<TESObjectCELL*>(obj)->GetFormDetailedString(cellString, 0x200);
     } else {
         cellString[0] = 0;
     }

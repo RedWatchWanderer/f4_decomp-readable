@@ -13502,8 +13502,7 @@ extern "C" int Workshop_lambda_f87b9cb6_operator_call(void** self, Cls* obj)
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long val = old - 1;
         if ((val & 0x3ff) == 0) {
-            void** vtbl2 = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl2[1])(rc);
+            reinterpret_cast<TESObjectREFR*>(rc)->GetFormComponentType();
         }
     }
     return BSContainer::Continue;
@@ -13660,7 +13659,7 @@ extern "C" int Workshop_lambda_7de2ebf9_operator_call(Cls* self, void* arhItem)
         long val = old - 1;
         if ((val & 0x3ff) == 0) {
             void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
+            reinterpret_cast<TESObjectREFR*>(rc)->GetFormComponentType();
         }
     }
     return BSContainer::Continue;
@@ -14968,8 +14967,7 @@ extern "C" uint32_t Workshop_lambda_c37305b3_operator_call(Cls* self, Other* arh
             long old = _InterlockedExchangeAdd(&rc->refCount, -1);
             long val = old - 1;
             if ((val & 0x3ff) == 0) {
-                void** vtbl2 = *reinterpret_cast<void***>(rc);
-                reinterpret_cast<void(*)(void*)>(vtbl2[1])(rc);
+                reinterpret_cast<TESObjectREFR*>(rc)->GetFormComponentType();
             }
         }
     }

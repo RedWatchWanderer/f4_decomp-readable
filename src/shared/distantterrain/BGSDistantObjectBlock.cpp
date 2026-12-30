@@ -1014,12 +1014,10 @@ extern "C" void BGSDistantObjectBlock_UpdateLODFade(BGSDistantObjectBlock* self,
                 goto next;
             }
             void* obj = sub->unk128[i];
-            void** vtbl = *reinterpret_cast<void***>(obj);
-            void* r = reinterpret_cast<void*(*)(void*)>(vtbl[4])(obj);
+            void* r = reinterpret_cast<NiObject*>(obj)->IsNode();
             void* r2 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r) + 0x128);
             void* r3 = *reinterpret_cast<void**>(r2);
-            void** vtbl2 = *reinterpret_cast<void***>(r3);
-            void* r4 = reinterpret_cast<void*(*)(void*)>(vtbl2[0xd])(r3);
+            void* r4 = reinterpret_cast<NiObject*>(r3)->IsSubIndexTriShape();
             if (r4 != nullptr) {
                 Prop* prop = static_cast<Prop*>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r4) + 0x138));
                 prop->unk64 = afFade;

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <cstdint>
 #include <intrin.h>
+#include "havok_base.h"
 
 // @f4 0x141e08c50
 // Empty stub: returns immediately without touching any state.
@@ -114,8 +115,7 @@ void hclObjectSpaceDeformer_operator_delete(DeferredTask* p)
     void* tls = ((void* (*)(uint32_t))imp_TlsGetValue)(hkMemoryRouter_s_memoryRouter);
     ThreadContext* context = (ThreadContext*)tls;
     DeferredTask* queue = context->unk58;
-    void** vtable = *(void***)queue;
-    ((void (__stdcall *)(DeferredTask*, DeferredTask*, uint32_t))vtable[2])(queue, p, 0x58);
+    reinterpret_cast<hkMemoryAllocator*>(queue)->blockFree(p, 0x58);
 }
 }   // namespace ns_hclObjectSpaceDeformer_operator_delete
 

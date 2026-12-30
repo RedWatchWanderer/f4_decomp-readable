@@ -3205,8 +3205,7 @@ void BSAutoQueuedResourceCollection_dtor_AnimationSystemUtils(Type* self)
     if (p) QueuedFile_QueueMe(p);
     p = *(void**)((char*)self + 8);
     if (p && _InterlockedDecrement((long*)((char*)p + 0x30)) == 0) {
-        void** vt = *(void***)p;
-        ((void(*)(void*, int))vt[0])(p, 1);
+        delete reinterpret_cast<IOTask*>(p);
     }
 }
 }   // namespace ns_BSAutoQueuedResourceCollection_dtor_AnimationSystemUtils
@@ -3624,8 +3623,7 @@ void* BSAutoQueuedResourceCollection_scalar_deleting_dtor_AnimationSystemUtils(T
     if (p) QueuedFile_QueueMe(p);
     p = *(void**)((char*)self + 8);
     if (p && _InterlockedDecrement((long*)((char*)p + 0x30)) == 0) {
-        void** vt = *(void***)p;
-        ((void(*)(void*, int))vt[0])(p, 1);
+        delete reinterpret_cast<IOTask*>(p);
     }
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)

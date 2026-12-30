@@ -96,6 +96,7 @@
 #include "types/BSPathingNode.h"
 #include "types/CombatPathStateChangeEvent.h"
 #include "enums/BSContainer.h"
+#include "types/CombatObjectBase.h"
 
 // @f4 0x14089c520
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -4374,7 +4375,7 @@ void CombatController::RemoveCombatArea(TESForm* apOwner, unsigned int auiCombat
                 break;
             Element* element = CombatAreaArray_pBuffer[i];
             if (element->key == apOwner) {
-                if (!auiCombatAreaType || ((int32_t (*)(Element*))element->vtable[2])(element) == auiCombatAreaType)
+                if (!auiCombatAreaType || reinterpret_cast<CombatObjectBase*>(element)->GetObjectType() == auiCombatAreaType)
                     found = i;
             }
             ++i;

@@ -13232,7 +13232,6 @@ void DispatchToOptionalChild(void* const* fields, void* apObject, bool abLock) {
 namespace ns_TESObjectREFR_SendContainerChangedEvent_ExtraDataList {
 class ExtraDataList;
 class TESBoundObject;
-class TESObjectREFR;
 extern "C" void ExtraDataList_GetUniqueID(void* self, uint16_t* id, uint32_t* count);
 extern "C" uint64_t ExtraDataList_GetOriginalReferenceHandle(void* self, void* out);
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(uint64_t handle, void* out);
@@ -13272,7 +13271,7 @@ void TESObjectREFR_SendContainerChangedEvent_ExtraDataList(void* self, void* ext
             long previous = _InterlockedExchangeAdd(counter, -1);
             if (((previous - 1) & 0x3ff) == 0) {
                 void** vt = *(void***)obj;
-                ((void (__stdcall*)(void*))vt[1])(obj);
+                reinterpret_cast<TESObjectREFR*>(obj)->GetFormComponentType();
             }
         }
     }
@@ -19479,8 +19478,7 @@ extern "C" bool TESObjectREFR_ShouldAttachLightsFor3D()
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long val = old - 1;
         if ((val & 0x3ff) == 0) {
-            void** vtbl2 = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl2[1])(rc);
+            reinterpret_cast<TESObjectREFR*>(rc)->GetFormComponentType();
         }
     }
     return result;

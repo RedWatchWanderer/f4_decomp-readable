@@ -5464,7 +5464,7 @@ extern "C" int DoAddWater_operator_call(Cls* self, Obj* apAVObject)
         void* rax = self->unk00;
         if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0xa8) != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(apAVObject);
-            void* r = reinterpret_cast<void*(*)(void*)>(vtbl[4])(apAVObject);
+            void* r = reinterpret_cast<NiObject*>(apAVObject)->IsNode();
             void* rdi2 = r;
             if (BGSWaterAudio_IsSoundNode(BSTSingletonSDMBase_pinstanceS_BGSWaterAudio, r)) {
                 void* r8 = self->unk00;

@@ -60,6 +60,7 @@
 #include "types/BSFadeNode.h"
 #include "enums/BSContainer.h"
 #include "enums/BSResource.h"
+#include "shared/IOTask.h"
 
 // @f4 0x14035bf00
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -7990,8 +7991,7 @@ extern "C" Cls* BGSCombinedCellGeometryDB_PreloadTask_PreloadRequest_operator_as
         self->unk10 = newPtr;
         if (oldPtr != nullptr) {
             if (_InterlockedDecrement(&static_cast<RefCounted*>(oldPtr)->refCount) == 0) {
-                void** vtbl = *reinterpret_cast<void***>(oldPtr);
-                reinterpret_cast<void(*)(void*, uint32_t)>(vtbl[0])(oldPtr, 1);
+                delete reinterpret_cast<IOTask*>(oldPtr);
             }
         }
     }
